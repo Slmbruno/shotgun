@@ -1,0 +1,50 @@
+import React from 'react'
+
+import { cn } from '../../utils'
+import { formatPercentage } from '../../utils/format'
+import { useCurrencyFormat } from '../../hooks'
+
+interface Props {
+  value?: string | number | null
+  percentage?: boolean
+  className?: string
+  colorCoded?: boolean
+}
+
+const Cell = ({ value, colorCoded = true, percentage = false, className = '' }: Props) => {
+  const { formatCurrency } = useCurrencyFormat()
+
+  if (!value && value !== 0) {
+    return <p className={cn('text-text-muted', className)}>N / A</p>
+  }
+
+  const numberValue = Number(value)
+
+  if (colorCoded)
+    return (
+      <p
+        className={cn(
+          {
+            ['text-loss-light']: numberValue < 0,
+            ['text-text-muted']: numberValue === 0,
+            ['text-profit-light']: numberValue > 0,
+          },
+          className
+        )}
+      >
+        {percentage
+          ? formatPercentage(numberValue)
+          : formatCurrency(numberValue, { allowNegatives: true })}
+      </p>
+    )
+
+  return (
+    <p className={className}>
+      {percentage
+        ? formatPercentage(numberValue)
+        : formatCurrency(numberValue, { allowNegatives: true })}
+    </p>
+  )
+}
+
+export default Cell

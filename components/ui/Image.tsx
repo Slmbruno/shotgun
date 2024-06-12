@@ -1,0 +1,21 @@
+import React from 'react'
+
+interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+  fallback?: string
+}
+
+const Image = ({ fallback = '/', src, ...restProps }: ImageProps) => {
+  return (
+    <img
+      {...restProps}
+      alt=""
+      src={src || fallback}
+      onError={({ currentTarget }) => {
+        currentTarget.onerror = null // prevents looping
+        currentTarget.src = fallback
+      }}
+    />
+  )
+}
+
+export default Image

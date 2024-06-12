@@ -17,11 +17,11 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        DEFAULT: `'Inter', sans-serif`,
+        mono: ['"IBM Plex Mono"', 'monospace'],
       },
       colors: {
         primary: {
-          DEFAULT: '#EC487E',
+          DEFAULT: '#D9FBCD',
           light: '#FBCFE8',
           dark: '#5A2B49',
           hover: '#EB336F',

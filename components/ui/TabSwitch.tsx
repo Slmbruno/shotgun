@@ -1,0 +1,78 @@
+import { motion } from 'framer-motion'
+
+import { cn } from '../../utils'
+
+interface Props<T> {
+  tabs: { value: T; label: string }[]
+  activeTab: T
+  size?: 'small' | 'medium' | 'large'
+  variant?: 'default' | 'secondary'
+  className?: string
+  pillClassname?: string
+  role?: string
+  onChange: (tab: T) => void
+}
+
+const TabSwitch = <T extends string>({
+  tabs,
+  activeTab,
+  onChange,
+  className = '',
+  pillClassname = '',
+  size = 'medium',
+  variant = 'default',
+  role = 'switch',
+}: Props<T>) => {
+  return (
+    <div
+      className={cn(
+        'relative flex gap-1 rounded-[10px] border border-border-secondary bg-background p-0.5 text-center',
+        {
+          'h-7': size === 'small',
+          'h-8': size === 'medium',
+          'h-10': size === 'large',
+        },
+        className
+      )}
+    >
+      {tabs.map((tab, index) => (
+        <button
+          key={index}
+          onClick={() => onChange(tab.value)}
+          className={cn(
+            'relative grid w-full place-content-center whitespace-nowrap rounded-lg transition',
+            activeTab === tab.value ? 'text-white' : 'text-text-secondary',
+            {
+              'hover:bg-hover': variant === 'default' && activeTab !== tab.value,
+              'hover:bg-hover-secondary': variant === 'secondary' && activeTab !== tab.value,
+            },
+            {
+              'px-1': size === 'small',
+              'px-2': size === 'medium',
+              'px-3': size === 'large',
+            }
+          )}
+        >
+          <span className="relative z-10">{tab.label}</span>
+
+          {activeTab === tab.value && (
+            <motion.span
+              layoutId={`pill-tab-${role}`}
+              transition={{ type: 'spring', duration: 0.3 }}
+              className={cn(
+                'absolute inset-0 z-0 rounded-lg text-text',
+                {
+                  'border border-[#282D42] bg-[#25283F]': variant === 'default',
+                  'bg-background': variant === 'secondary',
+                },
+                pillClassname
+              )}
+            />
+          )}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export default TabSwitch
