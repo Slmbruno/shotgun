@@ -5,6 +5,17 @@ export enum SortDir {
   DESC = 'desc',
 }
 
+export enum FilterType {
+  GREATER_THAN = 'GT',
+  LOWER_THAN = 'LT',
+}
+
+export type Filter = {
+  filter: string
+  type: FilterType
+  value: number
+}
+
 export enum Tier {
   WEEK = '7d',
   TWO_WEEKS = '14d',

@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
 
 import { cn } from '../../utils'
+import { Icon } from 'react-feather'
 
 interface Props<T> {
-  tabs: { value: T; label: string }[]
+  tabs: { value: T; label: string; Icon?: Icon }[]
   activeTab: T
   size?: 'small' | 'medium' | 'large'
   variant?: 'default' | 'secondary'
@@ -53,7 +54,7 @@ const TabSwitch = <T extends string>({
             }
           )}
         >
-          <span className="relative z-10">{tab.label}</span>
+          <span className="relative z-10">{tab.Icon ? <tab.Icon size={16} /> : tab.label}</span>
 
           {activeTab === tab.value && (
             <motion.span

@@ -33,7 +33,8 @@ const Button = ({
           ['h-12 rounded-md text-base']: size === 'large',
         },
         {
-          ['bg-primary hover:bg-primary-hover disabled:bg-primary-dark']: variant === 'primary',
+          ['bg-primary text-background hover:bg-primary-hover disabled:bg-primary-dark']:
+            variant === 'primary',
           ['bg-secondary text-text hover:bg-secondary-hover disabled:bg-secondary-dark']:
             variant === 'secondary',
           ['border border-border bg-transparent text-text hover:bg-hover-secondary']:

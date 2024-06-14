@@ -3,22 +3,11 @@ import { useQuery } from '@tanstack/react-query'
 import { queryKeys } from '../constants/queryKeys'
 import { perpetualsApiBaseUrl } from './useCurrenciesApi'
 import { MARKETS, MarketKeys } from '../constants/markets'
-import { SortDir, StatsKeys, Tier, TraderStats } from '../types'
+import { Filter, SortDir, StatsKeys, Tier, TraderStats } from '../types'
 
 interface ApiResponse {
   response: TraderStats[]
   total: number
-}
-
-enum FilterType {
-  GREATER_THAN = 'GT',
-  LOWER_THAN = 'LT',
-}
-
-export type Filter = {
-  filter: string
-  type: FilterType
-  value: number
 }
 
 export type Pagination = {

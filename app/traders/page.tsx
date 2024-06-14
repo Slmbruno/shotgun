@@ -5,6 +5,12 @@ import { ChevronUp } from 'react-feather'
 
 import TradersTable from './TradersTable'
 import ActivityFeed from './ActivityFeed'
+import Filters from './Filters'
+import TraderInsights from './TraderInsights'
+import { useState } from 'react'
+import { MARKETS, MarketKeys } from '../../constants/markets'
+import { Filter, Tier } from '../../types'
+import { useTraderInsightsQuery } from '../../hooks'
 
 const Dropdown = ({
   children,
@@ -15,7 +21,7 @@ const Dropdown = ({
   name: string
   sub?: string
 }) => (
-  <div className="flex-1">
+  <div className="relative flex min-h-0 flex-1 flex-col">
     <div className="flex w-full justify-between bg-[#1E2034] px-4 py-2">
       <p>
         {name} <span className="text-text-secondary">{sub}</span>
@@ -23,27 +29,42 @@ const Dropdown = ({
 
       <ChevronUp size={16} className="stroke-text-secondary" />
     </div>
-
-    {children}
+    <div className="h-full flex-1">{children}</div>
   </div>
 )
 
 const Traders = () => {
+  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(
+    Object.values(MARKETS).map((e) => e.key)
+  )
+  const [filter] = useState<Filter>()
+  const [traderAddresses] = useState<string[]>([])
+
+  const traderInsightsQuery = useTraderInsightsQuery(
+    Tier.ALL_TIME, // TODO
+    selectedProtocols,
+    traderAddresses,
+    filter
+  )
+
   return (
     <div className="flex h-full w-full">
       <Head>
         <title>Traders</title>
       </Head>
 
-      <TradersTable />
+      <TradersTable protocolsState={[selectedProtocols, setSelectedProtocols]} />
 
       <div className="flex h-full w-full flex-col justify-between">
         <Dropdown name="Filters">
-          <p></p>
+          <Filters selectedProtocols={[selectedProtocols, setSelectedProtocols]} />
         </Dropdown>
 
-        <Dropdown name="Trader Insights">
-          <p></p>
+        <Dropdown name="Trader Insights" sub="24h">
+          <TraderInsights
+            tableData={traderInsightsQuery.data}
+            isLoading={traderInsightsQuery.isLoading}
+          />
         </Dropdown>
 
         <Dropdown name="Activity Feed">

@@ -1,4 +1,5 @@
 import { Copy } from 'react-feather'
+import Identicon from 'react-identicons'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import Cell from '../Cell'
@@ -19,7 +20,7 @@ export const columns = [
       <div className="relative flex items-center gap-3">
         <div className="relative grid size-8">
           <div className="size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3">
-            {/* <Identicon string={row.original.wallet_address} size={32} /> */}
+            <Identicon string={row.original.wallet_address} size={32} />
             {row.original.has_open_trade && (
               <div className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light" />
             )}

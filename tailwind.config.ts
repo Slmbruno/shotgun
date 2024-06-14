@@ -23,7 +23,7 @@ const config: Config = {
         primary: {
           DEFAULT: '#D9FBCD',
           light: '#FBCFE8',
-          dark: '#5A2B49',
+          dark: '#94C284',
           hover: '#EB336F',
           focus: '#EA1A5F',
         },

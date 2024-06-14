@@ -11,7 +11,7 @@ const Wrapper = ({ error, children, className, size }: WrapperProps) => (
   <div
     className={`${
       size === 'large' ? 'h-12' : size === 'small' ? 'h-8' : 'h-10'
-    } flex items-center rounded-xl border bg-background-surface1 text-base font-medium hover:bg-hover-surface1 lg:text-sm ${
+    } flex items-center rounded-xl border text-base font-medium hover:bg-hover-surface1 lg:text-sm ${
       error ? 'border-loss focus-within:border-loss' : 'border-border focus-within:border-text'
     } ${className}`}
   >
@@ -45,6 +45,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
   return (
     <Wrapper className={className} error={error} size={inputSize}>
       {prefix && <span className="ml-3 stroke-text-secondary">{prefix}</span>}
+
       <input
         className={`block h-full w-full truncate bg-transparent px-3 outline-none placeholder:text-text-secondary focus-within:placeholder:text-text-muted ${inputClassname}`}
         placeholder={placeholder}

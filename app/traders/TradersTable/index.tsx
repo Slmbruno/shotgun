@@ -60,12 +60,15 @@ const initialGlobalColumnVisibility = {
   max_drawdown_pnl: false,
 }
 
-const TradersTable = () => {
+type Props = {
+  protocolsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
+}
+
+const TradersTable = ({ protocolsState }: Props) => {
+  const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [inputValue, setInputValue] = useState('')
   const [statsFilter] = useState<Filter[]>([])
   const [pagination] = useState<Pagination>([])
-  // const [selectedTokens, setSelectedTokens] = useState<string[]>([])
-  const [selectedProtocols] = useState<MarketKeys[]>([])
 
   const initialVisibility = initialGlobalColumnVisibility
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
@@ -90,7 +93,7 @@ const TradersTable = () => {
     pageSize * page,
     pageSize,
     openOrders,
-    selectedProtocols,
+    protocolsState[0],
     statsFilter,
     pagination
   )
@@ -163,12 +166,12 @@ const TradersTable = () => {
       <div className="flex items-center justify-between px-5 py-[10px]">
         <div className="flex flex-1 items-center gap-6">
           <TabSwitch
-            activeTab="Perps"
+            activeTab={activeTab}
             tabs={[
               { value: 'Perps', label: 'Perps' },
               { value: 'Spot', label: 'Spot' },
             ]}
-            onChange={() => {}}
+            onChange={setActiveTab}
           />
 
           <form

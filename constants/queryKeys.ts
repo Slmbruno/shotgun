@@ -1,5 +1,5 @@
 import { MarketKeys } from './markets'
-import { SortDir, StatsKeys, Tier, TradeStatus } from '../types'
+import { SortDir, StatsKeys, Tier } from '../types'
 
 export const queryKeys = {
   getAllCurrencies: ['getAllCurrencies'],
@@ -37,6 +37,11 @@ export const queryKeys = {
     market,
   ],
   traderGeneralStats: (traderAddress: string) => ['traderGeneralStats', traderAddress],
+  traderInsights: (
+    protocols: MarketKeys[] | null,
+    tier: Tier | null,
+    tradersAddressList: string[] | null
+  ) => ['traderInsights', protocols, tier, tradersAddressList],
   // avgTraderStatsAggregated: (
   //   aggregatedBy: AggregationType,
   //   protocols: MarketKeys[],
