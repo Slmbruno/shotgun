@@ -2,8 +2,8 @@ import { Copy } from 'react-feather'
 import Identicon from 'react-identicons'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import Cell from '../Cell'
-import DurationCell from '../DurationCell'
+import Cell from '../TraderInsights/Cell'
+import DurationCell from '../TraderInsights/DurationCell'
 import { Image } from '../../../components/ui'
 
 import { MARKETS } from '../../../constants/markets'

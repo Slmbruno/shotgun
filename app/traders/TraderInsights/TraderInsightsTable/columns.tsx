@@ -4,8 +4,8 @@ import Identicon from 'react-identicons'
 import SizeCell from './SizeCell'
 import EntryCell from './EntryCell'
 
-import { Trade } from '../../../types'
-import { formatAddress } from '../../../utils/format'
+import { Trade } from '../../../../types'
+import { formatAddress } from '../../../../utils/format'
 
 const columnHelper = createColumnHelper<Trade>()
 

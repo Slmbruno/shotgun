@@ -1,10 +1,10 @@
 import React from 'react'
 import { Row } from '@tanstack/react-table'
 
-import { useCurrencyFormat } from '../../../hooks'
+import { useCurrencyFormat } from '../../../../hooks'
 
-import { Trade } from '../../../types'
-import { Image } from '../../../components/ui'
+import { Trade } from '../../../../types'
+import { Image } from '../../../../components/ui'
 
 interface Props {
   row: Row<Trade>

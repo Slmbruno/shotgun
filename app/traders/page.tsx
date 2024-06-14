@@ -6,11 +6,11 @@ import { ChevronUp } from 'react-feather'
 import TradersTable from './TradersTable'
 import ActivityFeed from './ActivityFeed'
 import Filters from './Filters'
-import TraderInsights from './TraderInsights'
 import { useState } from 'react'
 import { MARKETS, MarketKeys } from '../../constants/markets'
 import { Filter, Tier } from '../../types'
 import { useTraderInsightsQuery } from '../../hooks'
+import TraderInsights from './TraderInsights'
 
 const Dropdown = ({
   children,

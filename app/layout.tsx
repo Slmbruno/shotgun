@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { SkeletonTheme } from 'react-loading-skeleton'
 
 import './globals.css'
+import 'react-loading-skeleton/dist/skeleton.css'
 
-import TanstackQueryClientProvider from '../components/TanstackQueryClientProvider'
 import Layout from '../components/Layout'
+import TanstackQueryClientProvider from '../components/TanstackQueryClientProvider'
 
 export const metadata: Metadata = {
   title: 'BrandX',
@@ -13,11 +15,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <TanstackQueryClientProvider>
-      <html lang="en">
-        <body>
-          <Layout>{children}</Layout>
-        </body>
-      </html>
+      <SkeletonTheme baseColor="#25293D" highlightColor="#353B52">
+        <html lang="en">
+          <body>
+            <Layout>{children}</Layout>
+          </body>
+        </html>
+      </SkeletonTheme>
     </TanstackQueryClientProvider>
   )
 }
