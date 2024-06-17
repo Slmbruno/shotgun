@@ -3,6 +3,7 @@ import { Row } from '@tanstack/react-table'
 
 import { useCurrencyFormat } from '../../../../hooks'
 
+import { cn } from '../../../../utils'
 import { Trade } from '../../../../types'
 
 interface Props {
@@ -16,6 +17,8 @@ const SizeCell = ({ row }: Props) => {
     <div className="flex items-center gap-x-1 divide-x divide-border">
       <p>{formatCurrency(row.original.size, {})}</p>
       <p className="pl-1">{row.original.leverage.toFixed(1)}x</p>
+
+      <div className={cn('h-px w-full bg-background-surface2', row.original.liquidation_price)} />
     </div>
   )
 }

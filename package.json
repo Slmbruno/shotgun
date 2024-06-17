@@ -32,7 +32,8 @@
     "react-feather": "^2.0.10",
     "react-identicons": "^1.2.5",
     "react-loading-skeleton": "^3.4.0",
-    "tailwind-merge": "^2.3.0"
+    "tailwind-merge": "^2.3.0",
+    "zustand": "^4.5.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.4.0",

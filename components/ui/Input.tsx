@@ -1,5 +1,7 @@
 import React from 'react'
 
+import { cn } from '../../utils'
+
 interface WrapperProps {
   children: React.ReactNode
   error?: boolean
@@ -30,10 +32,6 @@ interface Props extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefi
 const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
   const {
     placeholder,
-    value,
-    onChange,
-    onBlur,
-    onKeyPress,
     error = false,
     className = '',
     inputClassname = '',
@@ -47,13 +45,12 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
       {prefix && <span className="ml-3 stroke-text-secondary">{prefix}</span>}
 
       <input
-        className={`block h-full w-full truncate bg-transparent px-3 outline-none placeholder:text-text-secondary focus-within:placeholder:text-text-muted ${inputClassname}`}
-        placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-        onBlur={onBlur}
-        onKeyPress={onKeyPress}
         ref={ref}
+        className={cn(
+          'block h-full w-full truncate bg-transparent px-3 outline-none placeholder:text-text-secondary focus-within:placeholder:text-text-muted',
+          inputClassname
+        )}
+        placeholder={placeholder}
         {...otherProps}
       />
     </Wrapper>

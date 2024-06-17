@@ -21,6 +21,8 @@ type FilterProps = {
 const Filter = ({ name, selectedProtocols, defaultValue, type, onClick }: FilterProps) => {
   const [inputValue, setInputValue] = useState(String(defaultValue))
 
+  // const [filter, setFilter] = useState({ filter: 'pnl', type: 'GT', value: defaultValue })
+
   return (
     <div className="flex w-full gap-4 border-b border-border-background px-3 py-2">
       <div className="flex flex-1 items-center gap-3">
@@ -57,7 +59,8 @@ type FilterType = 'input'
 interface Filter {
   name: string
   type?: FilterType
-  defaultValue?: number
+  active: boolean
+  value?: number
   selectedProtocols?: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
 }
 
@@ -69,22 +72,26 @@ const Filters = ({ selectedProtocols }: Props) => {
   const filters: Filter[] = [
     {
       name: 'Protocols',
+      active: true,
       selectedProtocols: selectedProtocols,
     },
     {
       name: 'Runtime',
+      active: true,
       type: 'input',
-      defaultValue: 10,
+      value: 10,
     },
     {
       name: 'Trades',
       type: 'input',
-      defaultValue: 2,
+      active: true,
+      value: 2,
     },
     {
       name: 'Avg. Volume',
       type: 'input',
-      defaultValue: 100,
+      active: true,
+      value: 100,
     },
   ]
 
@@ -115,7 +122,7 @@ const Filters = ({ selectedProtocols }: Props) => {
                 key={entry.name}
                 type={entry.type}
                 name={entry.name}
-                defaultValue={entry.defaultValue}
+                defaultValue={entry.value}
                 selectedProtocols={selectedProtocols}
                 onClick={() => setActiveFilters((prev) => prev.filter((e) => e !== entry.name))}
               />

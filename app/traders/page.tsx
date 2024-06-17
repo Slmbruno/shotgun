@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Head from 'next/head'
 import { ChevronUp } from 'react-feather'
+import { AnimatePresence, motion } from 'framer-motion'
 
 import { useTraderInsightsQuery } from '../../hooks'
 
@@ -22,18 +23,53 @@ const Dropdown = ({
   children: React.ReactNode
   name: string
   sub?: string
-}) => (
-  <div className="relative flex min-h-0 flex-1 flex-col">
-    <div className="flex w-full justify-between bg-[#1E2034] px-4 py-2">
-      <p>
-        {name} <span className="text-text-secondary">{sub}</span>
-      </p>
+}) => {
+  const [showDropdown, setShowDropdown] = useState(true)
 
-      <ChevronUp size={16} className="stroke-text-secondary" />
+  return (
+    <div className="relative flex min-h-0 flex-1 flex-col">
+      <div
+        onClick={() => setShowDropdown(!showDropdown)}
+        className="flex w-full cursor-pointer justify-between border-y border-border-background bg-[#1E2034] px-4 py-2"
+      >
+        <p>
+          {name} <span className="text-text-secondary">{sub}</span>
+        </p>
+
+        <div className="grid content-center p-1">
+          <AnimatePresence>
+            <motion.div
+              initial={{ rotate: 0, transformOrigin: 'center' }}
+              animate={{ rotate: showDropdown ? 0 : 180 }}
+              transition={{ duration: 0.2 }}
+              style={{ display: 'inline-block' }}
+            >
+              <ChevronUp size={16} className="stroke-text-secondary" />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {showDropdown && (
+          <motion.div
+            initial="collapsed"
+            animate="open"
+            exit="collapsed"
+            variants={{
+              open: { height: 'auto', opacity: 1 },
+              collapsed: { height: 0, opacity: 0 },
+            }}
+            transition={{ duration: 0.2 }}
+            className="h-full w-full flex-1 overflow-auto"
+          >
+            {children}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
-    <div className="h-full flex-1">{children}</div>
-  </div>
-)
+  )
+}
 
 const Traders = () => {
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(
@@ -57,7 +93,7 @@ const Traders = () => {
 
       <TradersTable protocolsState={[selectedProtocols, setSelectedProtocols]} />
 
-      <div className="flex h-full w-full flex-col justify-between">
+      <div className="flex h-full w-full flex-col">
         <Dropdown name="Filters">
           <Filters selectedProtocols={[selectedProtocols, setSelectedProtocols]} />
         </Dropdown>

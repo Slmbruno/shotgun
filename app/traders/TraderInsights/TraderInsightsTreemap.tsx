@@ -73,8 +73,6 @@ const TraderInsightsTreemap = ({ data }: Props) => {
     },
     plotOptions: {
       treemap: {
-        borderRadius: 8,
-
         dataLabels: {
           enabled: true,
           className: 'text-center',

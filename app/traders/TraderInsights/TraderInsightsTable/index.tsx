@@ -35,7 +35,7 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar relative h-full overflow-auto rounded-[10px] border border-border-background">
+    <div className="custom-scrollbar relative h-full overflow-auto">
       <table className="grid border-collapse">
         <tbody className="relative grid h-full">
           {!isLoading && data.length === 0 ? (
