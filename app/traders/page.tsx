@@ -1,16 +1,18 @@
 'use client'
 
+import { useState } from 'react'
 import Head from 'next/head'
 import { ChevronUp } from 'react-feather'
 
-import TradersTable from './TradersTable'
-import ActivityFeed from './ActivityFeed'
-import Filters from './Filters'
-import { useState } from 'react'
-import { MARKETS, MarketKeys } from '../../constants/markets'
-import { Filter, Tier } from '../../types'
 import { useTraderInsightsQuery } from '../../hooks'
+
+import Filters from './Filters'
+import ActivityFeed from './ActivityFeed'
+import TradersTable from './TradersTable'
 import TraderInsights from './TraderInsights'
+
+import { Filter, Tier } from '../../types'
+import { MARKETS, MarketKeys } from '../../constants/markets'
 
 const Dropdown = ({
   children,

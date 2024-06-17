@@ -5,7 +5,7 @@ import './globals.css'
 import 'react-loading-skeleton/dist/skeleton.css'
 
 import Layout from '../components/Layout'
-import TanstackQueryClientProvider from '../components/TanstackQueryClientProvider'
+import TanstackQueryClientProvider from '../context/TanstackQueryClientProvider'
 
 export const metadata: Metadata = {
   title: 'BrandX',

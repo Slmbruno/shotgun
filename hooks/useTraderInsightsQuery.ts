@@ -31,7 +31,7 @@ const useTraderInsightsQuery = (
     traderAddresses && traderAddresses.length > 0
       ? `&traders_address_list=${traderAddresses.join(`&traders_address_list=`)}`
       : ''
-  console.log(traderAddresses)
+
   return useQuery<TraderInsights>({
     queryKey: queryKeys.traderInsights(selectedProtocols, tier, traderAddresses),
     queryFn: async () => {

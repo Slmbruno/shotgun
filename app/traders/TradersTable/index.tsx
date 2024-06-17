@@ -12,20 +12,22 @@ import { useVirtualizer } from '@tanstack/react-virtual'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Search } from 'react-feather'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
-import { columns } from './columns'
-import { SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
-import { MarketKeys } from '../../../constants/markets'
-import Switch from '../../../components/ui/Switch'
+import useTradersQuery, { Pagination } from '../../../hooks/useTradersQuery'
+
 import {
   Select,
-  SelectContent,
   SelectItem,
-  SelectTrigger,
   SelectValue,
+  SelectTrigger,
+  SelectContent,
 } from '../../../components/ui/Select'
-import { cn } from '../../../utils'
+import Switch from '../../../components/ui/Switch'
 import { Input, TabSwitch } from '../../../components/ui'
-import useTradersQuery, { Filter, Pagination } from '../../../hooks/useTradersQuery'
+
+import { cn } from '../../../utils'
+import { columns } from './columns'
+import { MarketKeys } from '../../../constants/markets'
+import { Filter, SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
 
 const sortByArray = [
   'first_open_trade',
@@ -38,6 +40,7 @@ const sortByArray = [
   'avg_leverage',
   'max_drawdown',
 ] as const
+
 type SortType = (typeof sortByArray)[number]
 
 const initialGlobalColumnVisibility = {

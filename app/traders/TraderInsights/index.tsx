@@ -6,12 +6,12 @@ import { Layout, Table } from 'react-feather'
 import { TraderInsights as TraderInsightsType } from '../../../hooks/useTraderInsightsQuery'
 
 import SentimentTable from './SentimentTable'
+import TradersComparison from './TradersComparison'
 import TraderInsightsTable from './TraderInsightsTable'
 import TraderInsightsTreemap from './TraderInsightsTreemap'
 import { TabButton, TabSwitch } from '../../../components/ui'
 
 import { formatAmount, formatPercentage } from '../../../utils/format'
-import TradersComparison from './TradersComparison'
 
 const tabs = ['Open Orders', 'Sentiment', 'Breakdown'] as const
 type Tab = (typeof tabs)[number]
@@ -35,10 +35,10 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         ))}
       </div>
 
-      <div className="flex items-center justify-between border-y border-border-background px-3 py-2">
+      <div className="flex h-[52px] items-center justify-between border-y border-border-background px-3">
         {activeTab === 'Open Orders' ? (
           <>
-            <p>Open Interest: {formatAmount(1040000, { shortenLongNumbers: true })}</p>
+            <p>Open Interest: {formatAmount(0, { shortenLongNumbers: true })}</p>
 
             <TabSwitch
               activeTab={activeLayout}
@@ -55,7 +55,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
               Short <span className="text-white">{formatPercentage(0)}</span>
             </p>
             <p className="text-text-secondary">
-              <span className="text-white">{formatPercentage(80)}</span> {12} Orders
+              <span className="text-white">{formatPercentage(0)}</span> {0} Orders
             </p>
           </>
         ) : (

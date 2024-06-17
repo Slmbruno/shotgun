@@ -2,7 +2,7 @@ import React, { useMemo } from 'react'
 import Skeleton from 'react-loading-skeleton'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
-import TableFallback from '../../TableFallback'
+import TableFallback from '../../../../components/TableFallback'
 
 import { columns } from './columns'
 import { cn } from '../../../../utils'

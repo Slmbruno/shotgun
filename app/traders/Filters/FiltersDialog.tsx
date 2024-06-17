@@ -11,11 +11,11 @@ import {
   DialogTrigger,
   DialogContent,
   DialogDescription,
-} from '../../components/ui/Dialog'
-import { Button, Image, Switch } from '../../components/ui'
+} from '../../../components/ui/Dialog'
+import { Button, Image, Switch } from '../../../components/ui'
 
-import { cn } from '../../utils'
-import { MARKETS, MarketInfo, MarketKeys } from '../../constants/markets'
+import { cn } from '../../../utils'
+import { MARKETS, MarketInfo, MarketKeys } from '../../../constants/markets'
 
 type Props = {
   items: MarketInfo[]
@@ -32,7 +32,7 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
     return items.every((entry) => selectedItems.includes(entry.key))
   }, [selectedItems, items])
 
-  const handleSelectSection = () => {
+  const handleSelectAll = () => {
     const unselectedItems = selectedItems.filter((entry) => !items.some((e) => e.key === entry))
 
     setSelectedItems(
@@ -80,7 +80,7 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
             <div className="grid size-4 place-content-center rounded-full"></div>
           </div>
 
-          <Switch checked={isAllSelected} onCheckedChange={handleSelectSection} />
+          <Switch checked={isAllSelected} onCheckedChange={handleSelectAll} />
         </div>
 
         <div

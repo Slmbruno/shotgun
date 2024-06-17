@@ -52,6 +52,12 @@ const TraderInsightsTreemap = ({ data }: Props) => {
                   ],
             },
           })) || [],
+        levels: [
+          {
+            level: 1,
+            borderColor: '#2D3247',
+          },
+        ],
       },
     ],
     title: { text: '' },
@@ -68,8 +74,7 @@ const TraderInsightsTreemap = ({ data }: Props) => {
     plotOptions: {
       treemap: {
         borderRadius: 8,
-        // borderWidth: 2,
-        // borderColor: 'var(--bg-surface-1, #25293D)',
+
         dataLabels: {
           enabled: true,
           className: 'text-center',
