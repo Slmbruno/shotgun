@@ -12,8 +12,7 @@ export interface Currency {
   price: number
 }
 
-export const apiBaseUrl = process.env.NEXT_PUBLIC_API_PATH
-export const perpetualsApiBaseUrl = 'https://copy-trading.pulsar.finance'
+export const perpetualsApiBaseUrl = process.env.NEXT_PUBLIC_API_PATH
 
 export type CurrencyData = { [key in CurrencyKeys]: Currency }
 
@@ -25,7 +24,7 @@ const useCurrenciesApi = () => {
   return useQuery({
     queryKey: queryKeys.getAllCurrencies,
     queryFn: async () => {
-      const res = await fetch(`${apiBaseUrl}/v1/currency/all`)
+      const res = await fetch(`${perpetualsApiBaseUrl}/v1/currency/all`)
       const currencies = (await res.json()) as APICurrencyModel
 
       const fiatCurrencies = currencies['fiat_currencies']
@@ -56,7 +55,6 @@ const useCurrenciesApi = () => {
         defiCurrencies: filteredDefiCurrencies,
       }
     },
-    staleTime: 60000, // 1min stale time so that we don't trigger a network request whenever a new observer comes in
   })
 }
 

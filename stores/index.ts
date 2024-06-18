@@ -1,7 +1,9 @@
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { VisibilityState } from '@tanstack/react-table'
 import { devtools, persist } from 'zustand/middleware'
+import { VisibilityState } from '@tanstack/react-table'
+
+import { CurrencyKeys } from '../types/currencies'
 
 const initialGlobalColumnVisibility = {
   total_gain: false,
@@ -50,24 +52,60 @@ const initialTraderColumnVisibility = {
   max_drawdown_pnl: true,
 }
 
+interface CurrencyInfo {
+  id: string | null
+  key: CurrencyKeys
+  symbol?: string
+}
+
+export enum DateFormat {
+  EN_GB = 'en-GB',
+  EN_US = 'en-US',
+  EN_ZA = 'en-ZA',
+}
+
 interface Actions {
+  toggleDevMode: () => void
+  formatDate: (format: DateFormat) => void
+  updateCurrency: (currency: CurrencyInfo) => void
   toggleGlobalColumnVisibility: (option: string) => void
   toggleTraderColumnVisibility: (option: string) => void
 }
 
-interface State {
+export interface SettingsState {
+  dateFormat: DateFormat
+  currency: CurrencyInfo
+  devMode: boolean
   globalColumnVisibility: VisibilityState
   traderColumnVisibility: VisibilityState
   actions: Actions
 }
 
-const useTradersExplorerStore = create<State>()(
+const useSettingsStore = create<SettingsState>()(
   devtools(
     persist(
       immer((set, get) => ({
+        dateFormat: DateFormat.EN_GB,
+        currency: {
+          id: null,
+          key: CurrencyKeys.USD,
+          symbol: '$',
+        },
+        devMode: false,
         globalColumnVisibility: initialGlobalColumnVisibility,
         traderColumnVisibility: initialTraderColumnVisibility,
         actions: {
+          toggleDevMode: () => {
+            set({ devMode: !get().devMode }, false, 'toggleDevMode')
+          },
+          formatDate: (format: DateFormat) => {
+            set({ dateFormat: format }, false, `formatDate (${format})`)
+          },
+          updateCurrency: (newCurrency) => {
+            if (!newCurrency) return
+
+            set({ currency: newCurrency }, false, `updateCurrency(${newCurrency})`)
+          },
           toggleTraderColumnVisibility: (option: string) => {
             const prevVisibilityState = { ...get().traderColumnVisibility }
 
@@ -116,10 +154,10 @@ const useTradersExplorerStore = create<State>()(
     ),
     {
       name: 'Settings',
-      trace: true,
       enabled: process.env.NODE_ENV === 'development',
+      trace: true,
     }
   )
 )
 
-export default useTradersExplorerStore
+export default useSettingsStore

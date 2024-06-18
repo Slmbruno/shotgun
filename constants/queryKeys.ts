@@ -1,5 +1,7 @@
 import { MarketKeys } from './markets'
-import { SortDir, StatsKeys, Tier } from '../types'
+
+import { TradesSortType } from '../app/orders/TradesTable'
+import { SortDir, StatsKeys, Tier, TradeStatus } from '../types'
 
 export const queryKeys = {
   getAllCurrencies: ['getAllCurrencies'],
@@ -7,15 +9,15 @@ export const queryKeys = {
   marketTokens: ['marketTokens'],
   recentTrades: (market: MarketKeys) => ['recentTrades', market],
   trade: (id: string) => ['trade', id],
-  // trades: (
-  //   selectedProtocols: MarketKeys[],
-  //   status: TradeStatus,
-  //   sortBy: TradesSortType,
-  //   sortDir: SortDir,
-  //   limit: number,
-  //   offset: number,
-  //   pairs: string[]
-  // ) => ['trades', selectedProtocols, status, sortBy, sortDir, limit, offset, pairs],
+  trades: (
+    selectedProtocols: MarketKeys[],
+    status: TradeStatus,
+    sortBy: TradesSortType,
+    sortDir: SortDir,
+    limit: number,
+    offset: number,
+    pairs: string[]
+  ) => ['trades', selectedProtocols, status, sortBy, sortDir, limit, offset, pairs],
   traderTrades: (traderAddress: string, market: MarketKeys) => [
     'traderTrades',
     traderAddress,

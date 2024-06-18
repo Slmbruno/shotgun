@@ -2,7 +2,7 @@ import { Copy } from 'react-feather'
 import Identicon from 'react-identicons'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import Cell from '../TraderInsights/Cell'
+import Cell from '../../../components/Cell'
 import DurationCell from '../TraderInsights/DurationCell'
 import { Image } from '../../../components/ui'
 

@@ -1,7 +1,7 @@
+import { Icon } from 'react-feather'
 import { motion } from 'framer-motion'
 
 import { cn } from '../../utils'
-import { Icon } from 'react-feather'
 
 interface Props<T> {
   tabs: { value: T; label: string; Icon?: Icon }[]
@@ -30,7 +30,7 @@ const TabSwitch = <T extends string>({
         'relative flex gap-1 rounded-[10px] border border-border-secondary bg-background p-0.5 text-center',
         {
           'h-7': size === 'small',
-          'h-8': size === 'medium',
+          'h-9': size === 'medium',
           'h-10': size === 'large',
         },
         className
