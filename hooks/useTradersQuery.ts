@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { queryKeys } from '../constants/queryKeys'
-import { perpetualsApiBaseUrl } from './useCurrenciesApi'
+import { apiBaseUrl } from './useCurrenciesApi'
 import { MARKETS, MarketKeys } from '../constants/markets'
 import { Filter, SortDir, StatsKeys, Tier, TraderStats } from '../types'
 
@@ -43,7 +43,7 @@ const useTradersQuery = (
     ),
     queryFn: async () => {
       const res = await fetch(
-        `${perpetualsApiBaseUrl}/v1/traders/tier_stats?protocols=${protocolsParam}&tier=${tier}${
+        `${apiBaseUrl}/v1/traders/tier_stats?protocols=${protocolsParam}&tier=${tier}${
           sortBy ? `&sort_by=${sortBy}` : ''
         }${sortDir ? `&sort_direction=${sortDir}` : ''}&limit=${limit}&has_open_trade=${hasOpenTrade}`,
         {

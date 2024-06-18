@@ -4,7 +4,7 @@ import { queryKeys } from '../constants/queryKeys'
 import { SortDir, Trade, TradeStatus } from '../types'
 import { MARKETS, MarketKeys } from '../constants/markets'
 import { TradesSortType } from '../app/orders/TradesTable'
-import { perpetualsApiBaseUrl } from './useCurrenciesApi'
+import { apiBaseUrl } from './useCurrenciesApi'
 
 interface ApiResponse {
   response: Trade[]
@@ -31,7 +31,7 @@ const useTradesQuery = (
     queryKey: queryKeys.trades(protocols, status, sortBy, sortDir, limit, offset, pairs),
     queryFn: async () => {
       const res = await fetch(
-        `${perpetualsApiBaseUrl}/v1/trades?protocols=${protocolsParam}&status=${status}${pairsParam}&offset=${offset}&limit=${limit}&sort_by=${sortBy}&sort_direction=${sortDir}`
+        `${apiBaseUrl}/v1/trades?protocols=${protocolsParam}&status=${status}${pairsParam}&offset=${offset}&limit=${limit}&sort_by=${sortBy}&sort_direction=${sortDir}`
       ).then((res) => {
         if (!res.ok) {
           return { response: [], total: 0 }

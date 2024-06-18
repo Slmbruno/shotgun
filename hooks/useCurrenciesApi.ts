@@ -12,7 +12,7 @@ export interface Currency {
   price: number
 }
 
-export const perpetualsApiBaseUrl = process.env.NEXT_PUBLIC_API_PATH
+export const apiBaseUrl = process.env.NEXT_PUBLIC_API_PATH
 
 export type CurrencyData = { [key in CurrencyKeys]: Currency }
 
@@ -24,7 +24,7 @@ const useCurrenciesApi = () => {
   return useQuery({
     queryKey: queryKeys.getAllCurrencies,
     queryFn: async () => {
-      const res = await fetch(`${perpetualsApiBaseUrl}/v1/currency/all`)
+      const res = await fetch(`${apiBaseUrl}/v1/currency/all`)
       const currencies = (await res.json()) as APICurrencyModel
 
       const fiatCurrencies = currencies['fiat_currencies']
