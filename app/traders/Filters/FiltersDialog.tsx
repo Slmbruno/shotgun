@@ -52,7 +52,7 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
 
   return (
     <Dialog>
-      <DialogTrigger className="w-full">
+      <DialogTrigger asChild className="w-full">
         <Button
           variant="clear"
           className="flex h-10 w-full items-center justify-end rounded-[10px] border border-border px-2"

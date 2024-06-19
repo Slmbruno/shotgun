@@ -27,11 +27,11 @@ export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
   pairs?: string[]
-  compact?: boolean
+  isCompactTable?: boolean
   protocols?: MarketKeys[]
 }
 
-const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => {
+const TradesTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [inputValue, setInputValue] = useState('')
   const [selectedTokens] = useState(pairs)
@@ -43,7 +43,9 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
     ordersTab: parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(tradesSorting).withDefault(compact ? 'size' : 'open_block_time'),
+    sortBy: parseAsStringLiteral(tradesSorting).withDefault(
+      isCompactTable ? 'size' : 'open_block_time'
+    ),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
@@ -102,7 +104,7 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
 
   return (
     <>
-      {!compact && (
+      {!isCompactTable && (
         <div className="flex items-center gap-6 px-4 py-[10px]">
           <TabSwitch
             activeTab={activeTab}
@@ -154,7 +156,7 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
                           header.id === 'PnL' ||
                           header.id === 'size' ||
                           header.id === 'Liq. Price',
-                        ['bg-background']: !compact,
+                        ['bg-background']: !isCompactTable,
                       }
                     )}
                   >
@@ -248,14 +250,16 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
         </table>
       </div>
 
-      <TableFooter
-        page={page}
-        pageSize={pageSize}
-        isLoading={isLoading}
-        total={tableData?.total}
-        hasData={Boolean(tableData)}
-        setParams={setParams}
-      />
+      {!isCompactTable && (
+        <TableFooter
+          page={page}
+          pageSize={pageSize}
+          isLoading={isLoading}
+          total={tableData?.total}
+          hasData={Boolean(tableData)}
+          setParams={setParams}
+        />
+      )}
 
       {showTradeModal && (
         <TradeDialog

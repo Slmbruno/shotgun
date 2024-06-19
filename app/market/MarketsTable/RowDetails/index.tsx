@@ -50,7 +50,7 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
             selectedProtocols={selectedProtocols}
           />
         ) : selectedTab === 'Top Open Orders' ? (
-          <TradesTable compact pairs={selectedTokens} protocols={selectedProtocols} />
+          <TradesTable isCompactTable pairs={selectedTokens} protocols={selectedProtocols} />
         ) : (
           <TreeMapChart data={data?.response} />
         )}

@@ -22,6 +22,7 @@ import { cn } from '../../../utils'
 import { MarketGlobalStats } from '../../../types'
 import { formatPercentage } from '../../../utils/format'
 import { MARKETS, MarketKeys, aggregatedPairs } from '../../../constants/markets'
+import Cell from '../../../components/Cell'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
@@ -144,7 +145,7 @@ const MarketsTable = () => {
       columnHelper.display({
         header: 'Avg. Funding Rate',
         cell: ({}) => {
-          return <span className="text-text">{formatPercentage(55.53)}</span>
+          return <Cell colorCoded={false} value={55.53} percentage className="text-end" />
         },
       }),
       columnHelper.display({

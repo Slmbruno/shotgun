@@ -7,6 +7,7 @@ import 'react-loading-skeleton/dist/skeleton.css'
 import Layout from '../components/Layout'
 import { Toaster } from '../components/ui/Sonner'
 import TanstackQueryClientProvider from '../context/TanstackQueryClientProvider'
+import { TooltipProvider } from '../components/ui/Tooltip'
 
 export const metadata: Metadata = {
   title: 'BrandX',
@@ -19,7 +20,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <SkeletonTheme baseColor="#25293D" highlightColor="#353B52">
         <html lang="en">
           <body>
-            <Layout>{children}</Layout>
+            <TooltipProvider>
+              <Layout>{children}</Layout>
+            </TooltipProvider>
             <Toaster />
           </body>
         </html>
