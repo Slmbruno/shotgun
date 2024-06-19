@@ -1,5 +1,6 @@
 import { twMerge } from 'tailwind-merge'
 import { type ClassValue, clsx } from 'clsx'
+import { toast } from 'sonner'
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 
@@ -22,6 +23,8 @@ export const copyClipboard = (text: string) => {
 
     document.body.removeChild(textarea)
   }
+
+  toast('Copied to your clipboard!')
 }
 
 export function getTimeDifference(timestamp: number): string {

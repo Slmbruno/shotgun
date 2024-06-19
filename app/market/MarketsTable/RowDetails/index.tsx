@@ -1,13 +1,16 @@
 import React, { useState } from 'react'
 
-import TreemapChart from './TreemapChart'
+import { useTradesQuery } from '../../../../hooks/queries'
+
 import TradersComparison from './TradersComparison'
 import TradesTable from '../../../orders/TradesTable'
 import { TabButton } from '../../../../components/ui'
+import TreeMapChart from '../../../../components/TreeMapChart'
 
+import { SortDir, TradeStatus } from '../../../../types'
 import { MarketKeys } from '../../../../constants/markets'
 
-const tabs = ['Long vs Short Traders', 'Funding Rates', 'Top Open Orders', 'Treemap'] as const
+const tabs = ['Long vs Short Traders', 'Top Open Orders', 'Treemap'] as const
 type Tab = (typeof tabs)[number]
 
 interface Props {
@@ -18,6 +21,16 @@ interface Props {
 
 const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => {
   const [selectedTab, setSelectedTab] = useState<Tab>('Long vs Short Traders')
+
+  const { data } = useTradesQuery(
+    selectedTokens,
+    selectedProtocols,
+    TradeStatus.OPEN,
+    'size',
+    SortDir.DESC,
+    10,
+    0
+  )
 
   return (
     <div className="bg-[radial-gradient(260.2%_141.42%_at_0%_100%,_rgba(167,_170,_254,_0.05)_0%,_rgba(30,_24,_46,_0.02)_100%)]">
@@ -37,11 +50,9 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
             selectedProtocols={selectedProtocols}
           />
         ) : selectedTab === 'Top Open Orders' ? (
-          <TradesTable pairs={selectedTokens} protocols={selectedProtocols} />
-        ) : selectedTab === 'Funding Rates' ? (
-          <></>
+          <TradesTable compact pairs={selectedTokens} protocols={selectedProtocols} />
         ) : (
-          <TreemapChart selectedTokens={selectedTokens} selectedProtocols={selectedProtocols} />
+          <TreeMapChart data={data?.response} />
         )}
       </div>
     </div>

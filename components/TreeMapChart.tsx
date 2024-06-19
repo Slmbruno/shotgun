@@ -4,12 +4,8 @@ import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsTreemap from 'highcharts/modules/treemap'
 import HighchartsExporting from 'highcharts/modules/exporting'
 import HighchartsAccessibility from 'highcharts/modules/accessibility'
-
-import { useTradesQuery } from '../../../../hooks/queries'
-
-import { SortDir, TradeStatus } from '../../../../types'
-import { MarketKeys } from '../../../../constants/markets'
-import { formatAddress, formatAmount } from '../../../../utils/format'
+import { formatAddress, formatAmount } from '../utils/format'
+import { Trade } from '../types'
 
 if (typeof Highcharts === 'object') {
   HighchartsMore(Highcharts)
@@ -19,21 +15,10 @@ if (typeof Highcharts === 'object') {
 }
 
 interface Props {
-  selectedTokens: string[]
-  selectedProtocols: MarketKeys[]
+  data?: Trade[]
 }
 
-const TreemapChart = ({ selectedProtocols, selectedTokens }: Props) => {
-  const { data } = useTradesQuery(
-    selectedTokens,
-    selectedProtocols,
-    TradeStatus.OPEN,
-    'size',
-    SortDir.DESC,
-    10,
-    0
-  )
-
+const TreeMapChart = ({ data }: Props) => {
   const options: Highcharts.Options = {
     chart: {
       height: 688,
@@ -46,7 +31,7 @@ const TreemapChart = ({ selectedProtocols, selectedTokens }: Props) => {
         type: 'treemap',
         layoutAlgorithm: 'squarified',
         data:
-          data?.response.map((entry) => ({
+          data?.map((entry) => ({
             type: 'treemap',
             address: formatAddress(entry.wallet_address),
             value: Number(entry.size.toFixed(0)),
@@ -66,6 +51,12 @@ const TreemapChart = ({ selectedProtocols, selectedTokens }: Props) => {
                   ],
             },
           })) || [],
+        levels: [
+          {
+            level: 1,
+            borderColor: '#2D3247',
+          },
+        ],
       },
     ],
     title: { text: '' },
@@ -81,9 +72,6 @@ const TreemapChart = ({ selectedProtocols, selectedTokens }: Props) => {
     },
     plotOptions: {
       treemap: {
-        borderRadius: 8,
-        // borderWidth: 2,
-        // borderColor: 'var(--bg-surface-1, #25293D)',
         dataLabels: {
           enabled: true,
           className: 'text-center',
@@ -136,4 +124,4 @@ const TreemapChart = ({ selectedProtocols, selectedTokens }: Props) => {
   return <HighchartsReact highcharts={Highcharts} options={options} />
 }
 
-export default TreemapChart
+export default TreeMapChart

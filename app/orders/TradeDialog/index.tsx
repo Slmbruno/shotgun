@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react'
-import { toast } from 'sonner'
 import Identicon from 'react-identicons'
 import { Copy, Star } from 'react-feather'
 
@@ -76,10 +75,7 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
             </div>
 
             <button
-              onClick={() => {
-                toast('Copied to your clipboard!')
-                copyClipboard(wallet_address)
-              }}
+              onClick={() => copyClipboard(wallet_address)}
               className="group flex items-center gap-2 text-base hover:underline"
             >
               <p>{formatAddress(wallet_address, true)}</p>
@@ -116,7 +112,9 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
 
             <div className="grid h-60">
               {isLoading ? (
-                <Loading />
+                <div className="grid place-content-center">
+                  <Loading />
+                </div>
               ) : (
                 <LineChart data={timeSeriesData} mode={TimeSeriesMode.MONTH} />
               )}
