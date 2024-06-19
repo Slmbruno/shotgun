@@ -99,8 +99,8 @@ const Filters = ({ selectedProtocols }: Props) => {
   const [activeFilters, setActiveFilters] = useState<string[]>(['Protocols', 'Runtime'])
 
   return (
-    <div className="flex h-full flex-col justify-between">
-      <div className="flex flex-col">
+    <div className="h-full">
+      <div className="flex flex-1 flex-col">
         <div className="flex gap-2 p-3">
           {tabs.map((tab) => (
             <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
@@ -114,7 +114,7 @@ const Filters = ({ selectedProtocols }: Props) => {
           activeFilters={[activeFilters, setActiveFilters]}
         />
 
-        <div className="overflow-y-scroll">
+        <div className="custom-scrollbar">
           {filters
             .filter((e) => activeFilters.includes(e.name))
             .map((entry) => (

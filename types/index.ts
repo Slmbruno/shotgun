@@ -103,7 +103,7 @@ export type TraderStats = {
 }
 
 export interface MarketGlobalStats {
-  protocol: MarketKeys | null
+  protocol: MarketKeys[] | null
   pair: {
     id: string
     name: string

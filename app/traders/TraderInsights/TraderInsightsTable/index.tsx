@@ -5,7 +5,6 @@ import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-tabl
 import TableFallback from '../../../../components/TableFallback'
 
 import { columns } from './columns'
-import { cn } from '../../../../utils'
 import { Trade } from '../../../../types'
 
 type Props = {
@@ -44,24 +43,10 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
             table.getRowModel().rows.map((row) => (
               <tr
                 key={row.id}
-                className="flex w-full cursor-pointer items-center border-b border-border-background hover:bg-hover"
+                className="flex w-full items-center border-b border-border-background"
               >
                 {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className={cn(
-                      'flex truncate px-4 py-3 text-sm',
-                      cell.column.id === 'expander' ? 'w-12' : 'flex-1',
-                      {
-                        ['justify-end']:
-                          cell.column.id === 'Leverage' ||
-                          cell.column.id === 'Paid Fees' ||
-                          cell.column.id === 'PnL' ||
-                          cell.column.id === 'size' ||
-                          cell.column.id === 'Liq. Price',
-                      }
-                    )}
-                  >
+                  <td key={cell.id} className="flex flex-1 truncate px-4 py-3 text-sm">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}

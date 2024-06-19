@@ -4,12 +4,13 @@ import { Slot } from '@radix-ui/react-slot'
 import { cn } from '../../utils'
 
 type ButtonSizes = 'small' | 'medium' | 'large'
+type ButtonVariant = 'primary' | 'secondary' | 'clear' | 'error' | 'custom'
 
 type Props = {
   className?: string
   size?: ButtonSizes
   asChild?: boolean
-  variant?: 'primary' | 'secondary' | 'clear' | 'error' | 'custom'
+  variant?: ButtonVariant
 } & React.ButtonHTMLAttributes<HTMLButtonElement>
 
 const Button = ({

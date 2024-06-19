@@ -10,10 +10,10 @@ const Image = ({ fallback = '/', src, ...restProps }: ImageProps) => {
       {...restProps}
       alt=""
       src={src || fallback}
-      onError={({ currentTarget }) => {
-        currentTarget.onerror = null // prevents looping
-        currentTarget.src = fallback
-      }}
+      // onError={({ currentTarget }) => {
+      //   currentTarget.onerror = null // prevents looping
+      //   currentTarget.src = fallback
+      // }}
     />
   )
 }

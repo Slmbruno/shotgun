@@ -70,14 +70,13 @@ const Header = () => {
         BRANDX
       </Link>
 
-      <div className="flex h-full items-center gap-4 divide-border-secondary p-2">
+      <div className="flex h-full items-center gap-4 p-2">
         {nav.map((item, idx) => (
-          <>
+          <div key={idx} className="flex h-full items-center gap-4 p-2">
             {idx > 0 && <Divider />}
 
             <Link
               passHref
-              key={item.text}
               href={item.route}
               className={cn(
                 'cursor-pointer whitespace-nowrap px-3',
@@ -86,7 +85,7 @@ const Header = () => {
             >
               {item.text}
             </Link>
-          </>
+          </div>
         ))}
       </div>
 

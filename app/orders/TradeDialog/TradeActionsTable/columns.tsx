@@ -1,0 +1,73 @@
+import { createColumnHelper } from '@tanstack/react-table'
+import { ArrowDown, ArrowUp, Square, X } from 'react-feather'
+
+import Cell from '../../../../components/Cell'
+import TimeCell from '../../../../components/TimeCell'
+
+import { TradeAction } from '../../../../types'
+
+const columnHelper = createColumnHelper<TradeAction>()
+
+export const columns = [
+  columnHelper.display({
+    header: 'Time',
+    cell: ({ row }) => <TimeCell timestamp={row.original.block_time} />,
+  }),
+  columnHelper.display({
+    header: 'Action',
+    cell: ({ row }) => {
+      if (row.original.is_close) {
+        return (
+          <div className="flex items-center gap-2">
+            {row.original.type === 'LIQUIDATE' ? (
+              <>
+                <Square size={16} className="stroke-text-muted" />
+
+                <p className="capitalize">{row.original.type.toLowerCase()}</p>
+              </>
+            ) : (
+              <>
+                <X size={16} className="stroke-text-muted" />
+                <p className="capitalize">Close</p>
+              </>
+            )}
+          </div>
+        )
+      }
+
+      if (row.original.is_open)
+        return (
+          <div className="flex items-center gap-2">
+            <ArrowUp size={16} className="stroke-text-muted" />
+            <p className="capitalize">Open</p>
+          </div>
+        )
+
+      return (
+        <div className="flex items-center gap-2">
+          {row.original.type === 'DECREASE' ? (
+            <ArrowDown size={16} className="stroke-text-muted" />
+          ) : row.original.type === 'INCREASE' ? (
+            <ArrowUp size={16} className="stroke-text-muted" />
+          ) : (
+            <X size={16} className="stroke-text-muted" />
+          )}
+
+          <p className="capitalize">{row.original.type.toLowerCase()}</p>
+        </div>
+      )
+    },
+  }),
+  columnHelper.display({
+    header: 'Collateral Delta',
+    cell: ({ row }) => <Cell value={row.original.collateral_delta} colorCoded={false} />,
+  }),
+  columnHelper.display({
+    header: 'Size Delta',
+    cell: ({ row }) => <Cell value={row.original.size_delta} colorCoded={false} />,
+  }),
+  columnHelper.display({
+    header: 'Market Price',
+    cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
+  }),
+]

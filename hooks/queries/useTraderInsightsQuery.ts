@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { queryKeys } from '../constants/queryKeys'
-import { apiBaseUrl } from './useCurrenciesApi'
-import { MARKETS, MarketKeys } from '../constants/markets'
-import { AvgTraderStats, Filter, MarketGlobalStats, Tier, Trade } from '../types'
+import { apiBaseUrl } from '../useCurrenciesApi'
+import { queryKeys } from '../../constants/queryKeys'
+import { MARKETS, MarketKeys } from '../../constants/markets'
+import { AvgTraderStats, Filter, MarketGlobalStats, Tier, Trade } from '../../types'
 
 export interface TraderInsights {
   open_trades: Trade[]

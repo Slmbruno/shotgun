@@ -115,8 +115,8 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
         <DialogFooter>
           <DialogClose asChild>
             <Button
-              disabled={selectedItems.length === 0}
               className="w-full"
+              disabled={selectedItems.length === 0}
               onClick={() => setActiveItems(selectedItems)}
             >
               Save

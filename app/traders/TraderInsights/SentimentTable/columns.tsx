@@ -1,8 +1,11 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Image } from '../../../../components/ui'
+import { Image, ImagesStack } from '../../../../components/ui'
+
 import { MarketGlobalStats } from '../../../../types'
 import { MARKETS } from '../../../../constants/markets'
+import { formatAmount, formatPercentage } from '../../../../utils/format'
+import { cn } from '../../../../utils'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
@@ -22,28 +25,52 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Markets',
-    cell: ({ row }) => (
-      <div>
-        {row.original.protocol && (
-          <Image
-            alt=""
-            className="size-[14px] rounded-full border border-background-surface2"
-            src={MARKETS[row.original.protocol].image}
-          />
-        )}
-      </div>
-    ),
+    cell: ({ row }) =>
+      row.original.protocol ? (
+        <ImagesStack images={row.original.protocol.map((e) => MARKETS[e].image)} />
+      ) : (
+        <>N / A</>
+      ),
   }),
   columnHelper.display({
     header: 'Volume',
-    cell: ({ row }) => <p>{row.original.long_total_volume + row.original.short_total_volume}</p>,
+    cell: ({ row }) => (
+      <p>
+        {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
+          shortenLongNumbers: true,
+        })}
+      </p>
+    ),
   }),
   columnHelper.display({
     header: 'Traders',
     cell: ({ row }) => <p>{row.original.long_total_count + row.original.short_total_count}</p>,
   }),
   columnHelper.display({
-    header: 'Perform',
-    cell: ({}) => <></>,
+    header: 'Sentiment',
+    cell: ({ row }) => {
+      const { short_total_volume, long_total_volume } = row.original
+
+      const isShort = short_total_volume > long_total_volume
+
+      const biggestPercentage = isShort ? short_total_volume : long_total_volume
+
+      return (
+        <div className="flex items-center gap-1">
+          <p>
+            {formatPercentage(
+              (biggestPercentage * 100) / (short_total_volume + long_total_volume),
+              undefined,
+              true
+            )}
+          </p>
+
+          <div className="h-full w-px bg-border" />
+          <p className={cn(isShort ? 'text-loss-light' : 'text-profit-light')}>
+            {isShort ? 'Short' : 'Long'}
+          </p>
+        </div>
+      )
+    },
   }),
 ]

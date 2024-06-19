@@ -11,7 +11,6 @@ import {
   DialogHeader,
   DialogTrigger,
   DialogContent,
-  DialogDescription,
 } from '../../../components/ui/Dialog'
 import { Button } from '../../../components/ui'
 
@@ -45,7 +44,6 @@ const AddFilterDialog = ({ filters, activeFilters }: Props) => {
       <DialogContent>
         <DialogHeader className="border-b border-border-background">
           <DialogTitle>Add Filter</DialogTitle>
-          <DialogDescription></DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col">

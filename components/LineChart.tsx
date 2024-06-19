@@ -1,0 +1,299 @@
+import React, { useMemo } from 'react'
+import Highcharts from 'highcharts'
+import HighchartsReact from 'highcharts-react-official'
+
+import { useCurrencyFormat } from '../hooks'
+
+import { TimeSeriesMap } from '../utils/timeSeries'
+import { formatPercentage } from '../utils/format'
+import { TimeSeriesMode } from '../types/timeSeries'
+
+interface Props {
+  data: TimeSeriesMap
+  mode: TimeSeriesMode
+  axes?: boolean
+  tooltipLabel?: boolean
+  displayTooltip?: boolean
+  tooltipFormatter?: (val: number) => void
+}
+
+const LineChart = ({
+  data,
+  mode,
+  axes = true,
+  tooltipLabel = false,
+  displayTooltip = true,
+  tooltipFormatter,
+}: Props) => {
+  const { formatTokenPrice } = useCurrencyFormat()
+
+  const { maxValue, minValue, defaultColor } = useMemo(() => {
+    let isNegative = false
+    let maxValue = 0
+    let minValue = Number.MAX_VALUE
+
+    data.forEach((timeseries, index) => {
+      if (timeseries.data.length === 0) return
+
+      const datapoints = timeseries.data
+
+      let initialValue = datapoints[0].y
+      const latestValue = datapoints[datapoints.length - 1].y
+
+      // calculates min values from timeseries
+      datapoints.forEach((entry) => {
+        // entry.y bugs because 0 is falsy
+        const yValue = Number(entry.y)
+
+        if (entry && entry.y !== null && entry.y !== undefined) {
+          if (yValue < minValue) {
+            minValue = yValue
+          }
+
+          if (yValue > maxValue) {
+            maxValue = yValue
+          }
+
+          if (initialValue === null) {
+            initialValue = yValue
+          }
+        }
+      })
+
+      if (index === 0) {
+        isNegative = Number(latestValue) < Number(initialValue)
+      }
+    })
+
+    return { maxValue, minValue, defaultColor: isNegative ? '#FA4D56' : '#4DFA8C' }
+  }, [data])
+
+  const yAxisOptions = {
+    title: { text: '' },
+    min: minValue,
+    max: maxValue,
+    gridLineWidth: 0,
+    labels: { enabled: false },
+  }
+
+  const options = {
+    series: data.map((line, index) => ({
+      ...line,
+      type: 'areaspline',
+      id: String((line as any).identifier),
+      data: line.data,
+      yAxis: index,
+      exporting: { enabled: false },
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      //@ts-expect-error
+      color: line?.color || defaultColor,
+      fillColor: {
+        linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+        stops: [
+          [
+            0,
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            //@ts-expect-error
+            Highcharts.color(line?.color || defaultColor)
+              .setOpacity(0.1)
+              .get(),
+          ],
+          [
+            1,
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            //@ts-expect-error
+            Highcharts.color(line?.color || defaultColor)
+              .setOpacity(0)
+              .get(),
+          ],
+        ],
+      },
+      animation: { defer: index * 1000 }, // animation delay
+    })),
+    chart: {
+      type: 'areaspline',
+      marginLeft: 0,
+      marginRight: 0,
+      marginBottom: axes ? 20 : 0,
+      backgroundColor: 'transparent',
+      zooming: {
+        type: 'x',
+        resetButton: {
+          theme: {
+            r: 6,
+            fill: '#1B1F30',
+            stroke: '#3C435D',
+            style: { color: '#A9B0D1' },
+            states: {
+              hover: {
+                fill: '#1F2437',
+                style: { color: 'white' },
+              },
+            },
+          },
+          position: { x: -2, y: -10 },
+        },
+      },
+    },
+    accessibility: { enabled: false },
+    title: { text: '' },
+    subtitle: { text: '' },
+    credits: { enabled: false },
+    legend: { enabled: false },
+    xAxis: {
+      visible: axes,
+      type: 'datetime',
+      tickWidth: 0,
+      lineColor: '#A9B0D1',
+      crosshair: {
+        dashStyle: 'Dash',
+        color: defaultColor,
+      },
+      dateTimeLabelFormats: {
+        day: mode === TimeSeriesMode.DAY ? '%H:%M' : '%d %b',
+      },
+      labels: {
+        y: 16,
+        padding: 0,
+        style: { fontSize: '12px', color: '#A9B0D1' },
+      },
+      margin: 0,
+    },
+    yAxis: [yAxisOptions, { ...yAxisOptions, opposite: true }],
+    plotOptions: {
+      areaspline: {
+        marker: { radius: 4, lineColor: '#666666', lineWidth: 1 },
+      },
+      series: {
+        lineWidth: 1,
+        marker: { enabled: false },
+        animation: { duration: 1000 },
+        threshold: null,
+        states: { select: { color: '#A9B0D1' } },
+      },
+    },
+    tooltip: {
+      padding: 8,
+      outside: true,
+      borderRadius: 6,
+      shared: true,
+      shadow: false,
+      useHTML: true,
+      enabled: displayTooltip,
+      backgroundColor: '#25293D',
+      formatter: function (this: Highcharts.TooltipFormatterContextObject) {
+        let pointsContent = ''
+
+        if (!this.points) return ''
+
+        this.points.forEach((point) => {
+          pointsContent += `
+              <div>
+                  ${
+                    data.length === 1
+                      ? `
+                      ${
+                        tooltipLabel
+                          ? `
+                          <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
+                            <div style="color: ${point.series.color};">&#9679;</div>
+                            <p style="color: #A9B0D1; font-size: 0.875rem;">${point.series.name}</p>
+                          </div>
+                        `
+                          : ''
+                      }
+
+                        <div style="color: #ECEFF6; font-size: 0.875rem;">
+                          ${
+                            tooltipFormatter
+                              ? tooltipFormatter(Number(point.y))
+                              : formatTokenPrice(Number(point.y), true)
+                          }
+                        </div>
+                      `
+                      : `
+                      ${
+                        tooltipLabel
+                          ? `
+                            <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
+                              <div style="color: ${point.series.color};">&#9679;</div>
+                              <p style="color: #A9B0D1; font-size: 0.875rem;">${point.series.name}</p>
+                            </div>
+                            `
+                          : ''
+                      }
+
+                        <div style="display: flex; align-items: end; gap: 4px">
+                          <p style="color: #ECEFF6; font-size: 0.875rem;">
+                            ${
+                              tooltipFormatter
+                                ? // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                                  //@ts-expect-error
+                                  tooltipFormatter(Number(point.point.value))
+                                : // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                                  //@ts-expect-error
+                                  formatTokenPrice(Number(point.point.value), true)
+                            }
+                          </p>
+
+                          <p style="color: ${Number(point.y) < 0 ? '#FA4D56' : '#4DFA8C'}; font-size: 0.75rem; ">
+                            (${Number(point.y) > 0 ? '+' : ''}${formatPercentage(Number(point.y))})
+                          </p>
+                        </div>
+                      `
+                  }
+              </div>
+          `
+        })
+
+        // Fallback
+        if (data.length > 1 && data[1].data.length === 0) {
+          pointsContent += `
+            <div>
+            ${
+              tooltipLabel
+                ? `
+              <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
+                <div style="color: ${
+                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                  //@ts-expect-error
+                  data[1].color
+                };">&#9679;</div>
+                <p style="color: #A9B0D1; font-size: 0.875rem;">${
+                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                  //@ts-expect-error
+                  data[1].name
+                }</p>
+              </div>
+              `
+                : ''
+            }
+           
+              <div style="display: flex; align-items: center; gap: 4px">
+                <p style="color: #606B83; font-size: 0.875rem;">
+                  (Not Found)
+                </p>
+              </div>
+            </div>
+          `
+        }
+
+        return `
+                <div>
+                  <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">
+                    ${pointsContent}
+                  </div>
+
+                  <p style="color: #606B83; margin-top: 4px;">
+                    ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+                  </p>
+                </div>
+              `
+      },
+    },
+  }
+
+  return <HighchartsReact highcharts={Highcharts} options={options} />
+}
+
+export default LineChart

@@ -1,0 +1,28 @@
+import React from 'react'
+import { Row } from '@tanstack/react-table'
+
+import { useCurrencyFormat } from '../hooks'
+
+import { Trade } from '../types'
+import { DebtIcon } from './Icons'
+
+interface Props {
+  row: Row<Trade>
+}
+
+const DebtCell = ({ row }: Props) => {
+  const { formatCurrency } = useCurrencyFormat()
+
+  return (
+    <div className="flex items-center gap-x-1 divide-x divide-border">
+      <p>{formatCurrency(row.original.size)}</p>
+      <p className="pl-1">{row.original.leverage.toFixed(1)}x</p>
+      <div className="flex items-center gap-1 pl-1">
+        <DebtIcon className="shrink-0" />
+        <p>{formatCurrency(row.original.collateral)}</p>
+      </div>
+    </div>
+  )
+}
+
+export default DebtCell

@@ -6,20 +6,15 @@ import {
   VisibilityState,
   getExpandedRowModel,
 } from '@tanstack/react-table'
+import { Search } from 'react-feather'
 import Skeleton from 'react-loading-skeleton'
-import { ChevronLeft, ChevronRight, Search } from 'react-feather'
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
-import { useTradesQuery } from '../../../hooks'
+import { useTradesQuery } from '../../../hooks/queries'
 
-import {
-  Select,
-  SelectItem,
-  SelectValue,
-  SelectTrigger,
-  SelectContent,
-} from '../../../components/ui/Select'
+import TradeDialog from '../TradeDialog'
 import { Input, TabSwitch } from '../../../components/ui'
+import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
@@ -41,13 +36,13 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
   const [inputValue, setInputValue] = useState('')
   const [selectedTokens] = useState(pairs)
   const [selectedProtocols] = useState(protocols)
-  const [, setShowTradeModal] = useState<string | null>(null)
+  const [showTradeModal, setShowTradeModal] = useState<Trade | null>(null)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
   const [{ ordersTab, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     ordersTab: parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN),
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(30),
+    pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(tradesSorting).withDefault(compact ? 'size' : 'open_block_time'),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
@@ -105,6 +100,7 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
     }
   }, [ordersTab, table])
 
+  console.log(showTradeModal)
   return (
     <>
       <div className="mb-4 flex justify-between">
@@ -127,7 +123,6 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
             tabs={[
               { value: TradeStatus.OPEN, label: 'Open' },
               { value: TradeStatus.CLOSE, label: 'Closed' },
-              { value: TradeStatus.LIQUIDATED, label: 'Liquidated' },
             ]}
           />
 
@@ -142,11 +137,7 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
         </div>
       </div>
 
-      <div
-        className={cn('custom-scrollbar relative h-full overflow-auto rounded-t-[10px]', {
-          ['border-x border-t border-border-background']: !compact,
-        })}
-      >
+      <div className="custom-scrollbar relative h-full overflow-auto rounded-t-[10px] border border-border-background">
         <table className="grid border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -226,7 +217,10 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
                 {table.getRowModel().rows.map((row) => (
                   <tr
                     key={row.id}
-                    onClick={() => !isLoading && setShowTradeModal(row.original.id)}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      !isLoading && setShowTradeModal(row.original)
+                    }}
                     className="flex w-full cursor-pointer hover:bg-hover"
                   >
                     {row.getVisibleCells().map((cell) => (
@@ -248,13 +242,6 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>
                     ))}
-
-                    {/* {showTradeModal === row.original.id && (
-                      <TradeModal
-                        tradeId={row.original.id}
-                        onClose={() => setShowTradeModal(null)}
-                      />
-                    )} */}
                   </tr>
                 ))}
               </>
@@ -263,66 +250,22 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
         </table>
       </div>
 
-      {/* TODO: DUPLICATED */}
-      <div className="flex items-center justify-between border-x border-b border-border-background px-4 py-2">
-        <p>
-          X<span className="text-text-secondary"> of {'Y'} Traders</span>
-        </p>
+      <TableFooter
+        page={page}
+        pageSize={pageSize}
+        isLoading={isLoading}
+        total={tableData?.total}
+        hasData={Boolean(tableData)}
+        setParams={setParams}
+      />
 
-        <div className="flex items-center gap-2">
-          <p className="mr-4 text-xs text-text-secondary">Results Per Page</p>
-
-          <Select
-            defaultValue={String(pageSize)}
-            onValueChange={(val) => setParams({ pageSize: Number(val) })}
-          >
-            <SelectTrigger size="sm" className="w-[70px]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {['20', '50', '100'].map((entry) => (
-                <SelectItem key={entry} value={entry}>
-                  {entry}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <div className="h-full w-px bg-border" />
-
-          <button
-            onClick={() => setParams({ page: page - 1 })}
-            disabled={page + 1 === 1 || !tableData}
-            className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
-          >
-            <ChevronLeft size={20} />
-          </button>
-
-          {isLoading ? (
-            <>
-              <div className="flex gap-2">
-                <Skeleton className="h-[14px] w-2" /> / <Skeleton className="h-[14px] w-2" />
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="text-xs">{page + 1}</p>
-
-              <p className="text-xs text-text-secondary">
-                / {Math.ceil((tableData?.total || 0) / pageSize)}
-              </p>
-            </>
-          )}
-
-          <button
-            onClick={() => setParams({ page: page + 1 })}
-            disabled={!tableData || page + 1 === Math.ceil(tableData.total / pageSize)}
-            className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
-          >
-            <ChevronRight size={20} />
-          </button>
-        </div>
-      </div>
+      {showTradeModal && (
+        <TradeDialog
+          trade={showTradeModal}
+          open={showTradeModal !== null}
+          onClose={() => setShowTradeModal(null)}
+        />
+      )}
     </>
   )
 }

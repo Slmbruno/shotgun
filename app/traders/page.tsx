@@ -5,7 +5,7 @@ import Head from 'next/head'
 import { ChevronUp } from 'react-feather'
 import { AnimatePresence, motion } from 'framer-motion'
 
-import { useTraderInsightsQuery } from '../../hooks'
+import { useTraderInsightsQuery } from '../../hooks/queries'
 
 import Filters from './Filters'
 import ActivityFeed from './ActivityFeed'
@@ -61,7 +61,7 @@ const Dropdown = ({
               collapsed: { height: 0, opacity: 0 },
             }}
             transition={{ duration: 0.2 }}
-            className="h-full w-full flex-1 overflow-auto"
+            className="custom-scrollbar min-h-0 flex-1 overflow-auto"
           >
             {children}
           </motion.div>
@@ -75,6 +75,7 @@ const Traders = () => {
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(
     Object.values(MARKETS).map((e) => e.key)
   )
+
   const [filter] = useState<Filter>()
   const [traderAddresses] = useState<string[]>([])
 
@@ -91,9 +92,11 @@ const Traders = () => {
         <title>Traders</title>
       </Head>
 
-      <TradersTable protocolsState={[selectedProtocols, setSelectedProtocols]} />
+      <div className="flexh-full w-[75%]">
+        <TradersTable protocolsState={[selectedProtocols, setSelectedProtocols]} />
+      </div>
 
-      <div className="flex h-full w-full flex-col">
+      <div className="flex h-full w-[25%] flex-col">
         <Dropdown name="Filters">
           <Filters selectedProtocols={[selectedProtocols, setSelectedProtocols]} />
         </Dropdown>

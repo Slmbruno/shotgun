@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { queryKeys } from '../constants/queryKeys'
-import { apiBaseUrl } from './useCurrenciesApi'
-import { MARKETS, MarketKeys } from '../constants/markets'
-import { Filter, SortDir, StatsKeys, Tier, TraderStats } from '../types'
+import { queryKeys } from '../../constants/queryKeys'
+import { apiBaseUrl } from './../useCurrenciesApi'
+import { MARKETS, MarketKeys } from '../../constants/markets'
+import { Filter, SortDir, StatsKeys, Tier, TraderStats } from '../../types'
 
 interface ApiResponse {
   response: TraderStats[]

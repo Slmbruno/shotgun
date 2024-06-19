@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { Trade } from '../types'
-import { queryKeys } from '../constants/queryKeys'
-import { MarketKeys } from '../constants/markets'
-import { apiBaseUrl } from './useCurrenciesApi'
+import { Trade } from '../../types'
+import { queryKeys } from '../../constants/queryKeys'
+import { MarketKeys } from '../../constants/markets'
+import { apiBaseUrl } from './../useCurrenciesApi'
 
 const useTraderTradesQuery = (traderAddress: string, protocol: MarketKeys) => {
   return useQuery<Trade[]>({

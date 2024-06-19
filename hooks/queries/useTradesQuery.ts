@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { queryKeys } from '../constants/queryKeys'
-import { SortDir, Trade, TradeStatus } from '../types'
-import { MARKETS, MarketKeys } from '../constants/markets'
-import { TradesSortType } from '../app/orders/TradesTable'
-import { apiBaseUrl } from './useCurrenciesApi'
+import { apiBaseUrl } from './../useCurrenciesApi'
+import { queryKeys } from '../../constants/queryKeys'
+import { SortDir, Trade, TradeStatus } from '../../types'
+import { MARKETS, MarketKeys } from '../../constants/markets'
+import { TradesSortType } from '../../app/orders/TradesTable'
 
 interface ApiResponse {
   response: Trade[]

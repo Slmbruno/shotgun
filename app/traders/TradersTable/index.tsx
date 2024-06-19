@@ -9,10 +9,10 @@ import {
 import { useRouter } from 'next/navigation'
 import Skeleton from 'react-loading-skeleton'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Search } from 'react-feather'
+import { ChevronDown, ChevronUp, Search } from 'react-feather'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
-import useTradersQuery, { Pagination } from '../../../hooks/useTradersQuery'
+import useTradersQuery, { Pagination } from '../../../hooks/queries/useTradersQuery'
 
 import {
   Select,
@@ -22,10 +22,13 @@ import {
   SelectContent,
 } from '../../../components/ui/Select'
 import Switch from '../../../components/ui/Switch'
+import TableFooter from '../../../components/TableFooter'
 import { Input, TabSwitch } from '../../../components/ui'
+import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
+import useSettingsStore from '../../../stores'
 import { MarketKeys } from '../../../constants/markets'
 import { Filter, SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
 
@@ -43,26 +46,6 @@ const sortByArray = [
 
 type SortType = (typeof sortByArray)[number]
 
-const initialGlobalColumnVisibility = {
-  total_gain: false,
-  total_loss: false,
-  min_roi: false,
-  max_roi: false,
-  wins: false,
-  losses: false,
-  win_loss_ratio: false,
-  order_pos_ratio: false,
-  pnl_ratio: false,
-  profit_factor: false,
-  profit_rate: false,
-  min_leverage: false,
-  max_leverage: false,
-  avg_duration: false,
-  min_duration: false,
-  max_duration: false,
-  max_drawdown_pnl: false,
-}
-
 type Props = {
   protocolsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
 }
@@ -73,7 +56,7 @@ const TradersTable = ({ protocolsState }: Props) => {
   const [statsFilter] = useState<Filter[]>([])
   const [pagination] = useState<Pagination>([])
 
-  const initialVisibility = initialGlobalColumnVisibility
+  const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
 
   const [{ openOrders, tier, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
@@ -86,8 +69,6 @@ const TradersTable = ({ protocolsState }: Props) => {
   })
 
   const router = useRouter()
-
-  // const { data: generalStats, isError } = useGeneralStatsQuery(inputValue)
 
   const { data: tableData, isLoading } = useTradersQuery(
     tier,
@@ -156,14 +137,6 @@ const TradersTable = ({ protocolsState }: Props) => {
     overscan: 5,
   })
 
-  const handleSubmit = () => {
-    // if (!generalStats || isError) {
-    //   notify('error', 'Invalid trader address')
-    // } else {
-    //   router.replace(`/traders-explorer/${inputValue}?protocol=${generalStats.protocol}`)
-    // }
-  }
-
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-5 py-[10px]">
@@ -177,23 +150,15 @@ const TradersTable = ({ protocolsState }: Props) => {
             onChange={setActiveTab}
           />
 
-          <form
-            className="w-full"
-            onSubmit={(e) => {
-              e.preventDefault()
-              handleSubmit()
-            }}
-          >
-            <Input
-              inputSize="small"
-              prefix={<Search size={16} className="stroke-text-secondary" />}
-              value={inputValue}
-              className="w-fit bg-transparent"
-              inputClassname="!placeholder:text-text-muted"
-              placeholder="Search for a trader address"
-              onChange={(e) => setInputValue(e.target.value)}
-            />
-          </form>
+          <Input
+            inputSize="small"
+            prefix={<Search size={16} className="stroke-text-secondary" />}
+            value={inputValue}
+            className="w-fit bg-transparent"
+            inputClassname="!placeholder:text-text-muted"
+            placeholder="Search for a trader address"
+            onChange={(e) => setInputValue(e.target.value)}
+          />
         </div>
 
         <div className="flex justify-end gap-4">
@@ -206,7 +171,7 @@ const TradersTable = ({ protocolsState }: Props) => {
           </div>
 
           <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger className="w-[100px]">
+            <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -217,19 +182,8 @@ const TradersTable = ({ protocolsState }: Props) => {
               ))}
             </SelectContent>
           </Select>
-
-          {/* <FiltersButton
-            protocolsOnly
-            tokensState={[selectedTokens, setSelectedTokens]}
-            protocolsState={[selectedProtocols, setSelectedProtocols]}
-          /> */}
         </div>
       </div>
-
-      {/* <FiltersSelection
-        tokensState={[selectedTokens, setSelectedTokens]}
-        protocolsState={[selectedProtocols, setSelectedProtocols]}
-      /> */}
 
       <div
         ref={tableContainerRef}
@@ -302,7 +256,7 @@ const TradersTable = ({ protocolsState }: Props) => {
             style={{ height: data.length === 0 ? '100%' : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
           >
             {!isLoading && data.length === 0 ? (
-              <>{/* <TableFallback colSpan={columnsData.length} /> */}</>
+              <TableFallback colSpan={columnsData.length} />
             ) : (
               <>
                 {rowVirtualizer.getVirtualItems().map((virtualRow) => {
@@ -343,65 +297,14 @@ const TradersTable = ({ protocolsState }: Props) => {
         </table>
       </div>
 
-      <div className="flex items-center justify-between border-x border-b border-border-background px-4 py-2">
-        <p>
-          X<span className="text-text-secondary"> of {'Y'} Traders</span>
-        </p>
-
-        <div className="flex items-center gap-2">
-          <p className="mr-4 text-xs text-text-secondary">Results Per Page</p>
-
-          <Select
-            defaultValue={String(pageSize)}
-            onValueChange={(val) => setParams({ pageSize: Number(val) })}
-          >
-            <SelectTrigger size="sm" className="w-[70px]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {['20', '50', '100'].map((entry) => (
-                <SelectItem key={entry} value={entry}>
-                  {entry}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <div className="h-full w-px bg-border" />
-
-          <button
-            onClick={() => setParams({ page: page - 1 })}
-            disabled={page + 1 === 1 || !tableData}
-            className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
-          >
-            <ChevronLeft size={20} />
-          </button>
-
-          {isLoading ? (
-            <>
-              <div className="flex gap-2">
-                <Skeleton className="h-[14px] w-2" /> / <Skeleton className="h-[14px] w-2" />
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="text-xs">{page + 1}</p>
-
-              <p className="text-xs text-text-secondary">
-                / {Math.ceil((tableData?.total || 0) / pageSize)}
-              </p>
-            </>
-          )}
-
-          <button
-            onClick={() => setParams({ page: page + 1 })}
-            disabled={!tableData || page + 1 === Math.ceil(tableData.total / pageSize)}
-            className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
-          >
-            <ChevronRight size={20} />
-          </button>
-        </div>
-      </div>
+      <TableFooter
+        page={page}
+        pageSize={pageSize}
+        isLoading={isLoading}
+        total={tableData?.total}
+        hasData={Boolean(tableData)}
+        setParams={setParams}
+      />
     </div>
   )
 }

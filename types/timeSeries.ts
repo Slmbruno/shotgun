@@ -1,0 +1,31 @@
+export type TimeSeriesResponse = { [key: number]: number | null }
+
+export type TimeSeriesEntry = [timestamp: string, value: number | null]
+
+export type TimeSeries = TimeSeriesEntry[]
+
+export interface TieredTimeSeries {
+  tier: TimeSeriesMode
+  timeseries: TimeSeriesResponse
+}
+
+export enum TimeSeriesMode {
+  DAY = '1d',
+  WEEK = '7d',
+  MONTH = '30d',
+  YEAR = '365d',
+}
+
+export const timeseriesLabelMap = {
+  [TimeSeriesMode.DAY]: '1D',
+  [TimeSeriesMode.WEEK]: '1W',
+  [TimeSeriesMode.MONTH]: '1M',
+  [TimeSeriesMode.YEAR]: '1Y',
+}
+
+type TimeSeriesEvent = {
+  event_key: string
+  event_data: any
+}
+
+export type TimeSeriesEvents = { [key in string]: TimeSeriesEvent }

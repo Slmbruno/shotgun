@@ -1,0 +1,14 @@
+{
+  "folders": [
+	{
+		"path": "../.."
+	},
+	{
+		"path": "../../../Pulsar/pulsar-frontend"
+	},
+	{
+		"path": "../../../Pulsar/pulsar-data"
+	}
+],
+  "settings": {}
+}
