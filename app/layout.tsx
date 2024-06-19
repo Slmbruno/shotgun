@@ -5,6 +5,7 @@ import './globals.css'
 import 'react-loading-skeleton/dist/skeleton.css'
 
 import Layout from '../components/Layout'
+import { Toaster } from '../components/ui/Sonner'
 import TanstackQueryClientProvider from '../context/TanstackQueryClientProvider'
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <html lang="en">
           <body>
             <Layout>{children}</Layout>
+            <Toaster />
           </body>
         </html>
       </SkeletonTheme>

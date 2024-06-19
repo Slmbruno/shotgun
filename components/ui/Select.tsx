@@ -10,7 +10,7 @@ const selectVariants = cva(
   {
     variants: {
       size: {
-        default: 'h-10 rounded-[10px] px-3',
+        default: 'h-9 rounded-[10px] px-3',
         sm: 'h-8 rounded-[10px] px-2',
       },
     },

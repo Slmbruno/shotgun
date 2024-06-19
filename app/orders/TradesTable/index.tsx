@@ -102,38 +102,35 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
 
   return (
     <>
-      <div className="mb-4 flex justify-between">
-        <div className="flex items-center gap-6 px-4 py-[10px]">
-          <TabSwitch
-            activeTab={activeTab}
-            tabs={[
-              { value: 'Perps', label: 'Perps' },
-              { value: 'Spot', label: 'Spot' },
-            ]}
-            role="perps"
-            onChange={setActiveTab}
-          />
+      <div className="flex items-center gap-6 px-4 py-[10px]">
+        <TabSwitch
+          activeTab={activeTab}
+          tabs={[
+            { value: 'Perps', label: 'Perps' },
+            { value: 'Spot', label: 'Spot' },
+          ]}
+          role="perps"
+          onChange={setActiveTab}
+        />
 
-          <TabSwitch
-            activeTab={ordersTab}
-            onChange={(val) => setParams({ ordersTab: val })}
-            size="large"
-            role="trades_status"
-            tabs={[
-              { value: TradeStatus.OPEN, label: 'Open' },
-              { value: TradeStatus.CLOSE, label: 'Closed' },
-            ]}
-          />
+        <TabSwitch
+          activeTab={ordersTab}
+          onChange={(val) => setParams({ ordersTab: val })}
+          role="trades_status"
+          tabs={[
+            { value: TradeStatus.OPEN, label: 'Open' },
+            { value: TradeStatus.CLOSE, label: 'Closed' },
+          ]}
+        />
 
-          <Input
-            prefix={<Search size={16} className="stroke-text-secondary" />}
-            value={inputValue}
-            className="w-[300px] bg-transparent"
-            inputClassname="!placeholder:text-text-muted"
-            placeholder="Search for a trader address"
-            onChange={(e) => setInputValue(e.target.value)}
-          />
-        </div>
+        <Input
+          prefix={<Search size={16} className="stroke-text-secondary" />}
+          value={inputValue}
+          className="w-[300px] bg-transparent"
+          inputClassname="!placeholder:text-text-muted"
+          placeholder="Search for a trader address"
+          onChange={(e) => setInputValue(e.target.value)}
+        />
       </div>
 
       <div className="custom-scrollbar relative h-full overflow-auto rounded-t-[10px] border border-border-background">

@@ -80,10 +80,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
             <TableFallback colSpan={columnsData.length} />
           ) : (
             table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                className="flex items-center border-b border-border-background hover:bg-hover"
-              >
+              <tr key={row.id} className="flex items-center border-b border-border-background">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}

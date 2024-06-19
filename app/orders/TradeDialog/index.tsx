@@ -1,23 +1,25 @@
 import React, { useMemo } from 'react'
+import { toast } from 'sonner'
 import Identicon from 'react-identicons'
-import { Star } from 'react-feather'
+import { Copy, Star } from 'react-feather'
 
 import { useCurrencyFormat } from '../../../hooks'
 import { useTradeTimeSeries } from '../../../hooks/queries'
 
-import { Dialog, DialogTitle, DialogHeader, DialogContent } from '../../../components/ui/Dialog'
 import TradeTable from './TradeTable'
+import { Image } from '../../../components/ui'
 import Loading from '../../../components/Loading'
 import TradeActionsTable from './TradeActionsTable'
 import LineChart from '../../../components/LineChart'
+import { Dialog, DialogTitle, DialogHeader, DialogContent } from '../../../components/ui/Dialog'
 
+import { Trade } from '../../../types'
 import CHAINS from '../../../constants/chains'
-import { Image } from '../../../components/ui'
+import { copyClipboard } from '../../../utils'
+import { MARKETS } from '../../../constants/markets'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { TimeSeriesMode } from '../../../types/timeSeries'
-import { MARKETS } from '../../../constants/markets'
 import { formatAddress, formatPercentage } from '../../../utils/format'
-import { Trade } from '../../../types'
 
 const mapSeriesData = (
   data: [string, { pnl: number | null; roi: number | null }][]
@@ -73,7 +75,16 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
               <Identicon string={wallet_address} size={24} />
             </div>
 
-            <p className="text-base">{formatAddress(wallet_address, true)}</p>
+            <button
+              onClick={() => {
+                toast('Copied to your clipboard!')
+                copyClipboard(wallet_address)
+              }}
+              className="group flex items-center gap-2 text-base hover:underline"
+            >
+              <p>{formatAddress(wallet_address, true)}</p>
+              <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={16} />
+            </button>
 
             <button className="p-2">
               <Star className="stroke-primary" size={16} />

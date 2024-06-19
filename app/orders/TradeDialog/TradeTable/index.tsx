@@ -30,9 +30,7 @@ const TradeTable = ({ tradeId }: Props) => {
   const table = useReactTable<Trade>({
     data,
     columns: columnsData,
-
     getCoreRowModel: getCoreRowModel(),
-
     debugTable: true,
     manualPagination: true,
   })
@@ -48,12 +46,12 @@ const TradeTable = ({ tradeId }: Props) => {
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn('truncate px-3 py-2 font-normal text-text-secondary', {
-                    ['text-end']: header.id === 'PnL' || header.id === 'Paid Fees',
+                    ['text-end']: header.id === 'PnL' || header.id === 'Fees',
                     ['text-start']:
                       header.id === 'Size' ||
                       header.id === 'Entry' ||
-                      header.id === 'Open Time' ||
-                      header.id === 'Status',
+                      header.id === 'Time' ||
+                      header.id === 'State',
                   })}
                 >
                   {header.isPlaceholder ? null : (

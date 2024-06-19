@@ -190,18 +190,16 @@ const MarketsTable = () => {
   const table = useReactTable<MarketGlobalStats>({
     data,
     columns,
-
     getRowCanExpand: () => true,
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
-
     debugTable: true,
     manualPagination: true,
   })
 
   return (
     <>
-      <div className="flex items-center gap-6 p-4">
+      <div className="flex items-center gap-6 px-4 py-[10px]">
         <TabSwitch
           activeTab={activeTab}
           tabs={[
@@ -213,7 +211,6 @@ const MarketsTable = () => {
         />
 
         <TabSwitch
-          size="large"
           role="market_type"
           activeTab={activeTab}
           onChange={setActiveTab}

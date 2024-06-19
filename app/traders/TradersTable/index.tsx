@@ -95,7 +95,7 @@ const TradersTable = ({ protocolsState }: Props) => {
             cell: () =>
               index === 0 ? (
                 <div className="flex h-[38px] items-center gap-3">
-                  <Skeleton className="h-8 w-8 rounded-full" />
+                  <Skeleton className="size-8 rounded-full" />
                   <div>
                     <Skeleton className="w-full min-w-[100px] flex-1" />
                     <Skeleton className="h-3 w-full min-w-[100px] flex-1" />
