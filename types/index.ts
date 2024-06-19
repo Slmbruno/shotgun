@@ -166,6 +166,8 @@ export enum TradeStatus {
   LIQUIDATED = 'LIQUIDATED',
 }
 
+export type AggregationType = 'TOKEN' | 'PROTOCOL'
+
 export interface Trade {
   actions: TradeAction[]
   average_price: number

@@ -1,7 +1,7 @@
 import { MarketKeys } from './markets'
 
 import { TradesSortType } from '../app/orders/TradesTable'
-import { SortDir, StatsKeys, Tier, TradeStatus } from '../types'
+import { AggregationType, SortDir, StatsKeys, Tier, TradeStatus } from '../types'
 
 export const queryKeys = {
   getAllCurrencies: ['getAllCurrencies'],
@@ -44,16 +44,16 @@ export const queryKeys = {
     tier: Tier | null,
     tradersAddressList: string[] | null
   ) => ['traderInsights', protocols, tier, tradersAddressList],
-  // avgTraderStatsAggregated: (
-  //   aggregatedBy: AggregationType,
-  //   protocols: MarketKeys[],
-  //   pairs: string[]
-  // ) => ['avgTraderStatsAggregated', aggregatedBy, protocols, pairs],
-  // globalStatsAggregated: (
-  //   aggregatedBy: AggregationType,
-  //   protocols: MarketKeys[],
-  //   pairs: string[]
-  // ) => ['globalStatsAggregated', aggregatedBy, protocols, pairs],
+  avgTraderStatsAggregated: (
+    aggregatedBy: AggregationType,
+    protocols: MarketKeys[],
+    pairs: string[]
+  ) => ['avgTraderStatsAggregated', aggregatedBy, protocols, pairs],
+  globalStatsAggregated: (
+    aggregatedBy: AggregationType,
+    protocols: MarketKeys[],
+    pairs: string[]
+  ) => ['globalStatsAggregated', aggregatedBy, protocols, pairs],
   traderTimeseries: (traderAddress: string, market: MarketKeys, tier: Tier) => [
     'traderTimeseries',
     traderAddress,

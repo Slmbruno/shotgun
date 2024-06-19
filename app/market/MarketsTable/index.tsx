@@ -1,0 +1,337 @@
+import React, { Fragment, useMemo, useState } from 'react'
+import {
+  flexRender,
+  useReactTable,
+  getCoreRowModel,
+  createColumnHelper,
+  getExpandedRowModel,
+} from '@tanstack/react-table'
+import Skeleton from 'react-loading-skeleton'
+import { ChevronRight, Search } from 'react-feather'
+import { AnimatePresence, motion } from 'framer-motion'
+import { parseAsStringLiteral, useQueryState } from 'nuqs'
+
+import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
+
+import RowDetails from './RowDetails'
+import CurrencyCell from './CurrencyCell'
+import TableFallback from '../../../components/TableFallback'
+import { Image, ImagesStack, Input, TabSwitch } from '../../../components/ui'
+
+import { cn } from '../../../utils'
+import { MarketGlobalStats } from '../../../types'
+import { formatPercentage } from '../../../utils/format'
+import { MARKETS, MarketKeys, aggregatedPairs } from '../../../constants/markets'
+
+const columnHelper = createColumnHelper<MarketGlobalStats>()
+
+const tabs = ['tokens', 'protocols'] as const
+
+const MarketsTable = () => {
+  const [inputValue, setInputValue] = useState('')
+  const [selectedTokens] = useState<string[]>([])
+  const [selectedProtocols] = useState<MarketKeys[]>([])
+
+  const [activeTab, setActiveTab] = useQueryState(
+    'marketsTab',
+    parseAsStringLiteral(tabs).withDefault('tokens')
+  )
+
+  // const { data: tokens } = useMarketTokens()
+
+  const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery(
+    activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
+    selectedTokens,
+    selectedProtocols
+  )
+
+  const columns = useMemo(() => {
+    const columns = [
+      columnHelper.display({
+        id: 'expander',
+        cell: ({ row }) => (
+          <AnimatePresence>
+            <motion.div
+              initial={{ rotate: 0, transformOrigin: 'center' }}
+              animate={{ rotate: row.getIsExpanded() ? 90 : 0 }}
+              transition={{ duration: 0.2 }}
+              style={{ display: 'inline-block' }}
+            >
+              <ChevronRight size={16} />
+            </motion.div>
+          </AnimatePresence>
+        ),
+      }),
+      columnHelper.display({
+        header: 'Market',
+        cell: ({ row }) => (
+          <div className="flex items-center gap-3">
+            {activeTab === 'tokens' ? (
+              <>
+                <Image
+                  alt=""
+                  src={row.original.pair?.image || ''}
+                  className="h-6 w-6 rounded-full"
+                />
+                <div>
+                  <p>{row.original.pair?.denom}</p>
+                  {selectedProtocols.length === 0 ? (
+                    <p className="text-text-muted">All Protocols</p>
+                  ) : (
+                    <ImagesStack
+                      className="mt-1"
+                      images={selectedProtocols
+                        .filter((entry) => aggregatedPairs[row.original.pair?.denom || '']?.[entry])
+                        .map((entry) => MARKETS[entry].image)}
+                    />
+                  )}
+                </div>
+              </>
+            ) : row.original.protocol ? (
+              <>
+                {/* <Image
+                  alt=""
+                  src={MARKETS[row.original.protocol].image}
+                  className="h-6 w-6 rounded-full"
+                />
+                <div>
+                  <p>{MARKETS[row.original.protocol].name}</p>
+                  {selectedTokens.length === 0 ? (
+                    <p className="text-text-muted">All Tokens</p>
+                  ) : (
+                    <ImagesStack
+                      className="mt-1"
+                      images={selectedTokens
+                        .filter((e) => aggregatedPairs[e][row.original.protocol as MarketKeys])
+                        .map((entry) => (tokens ? tokens[entry].image : ''))}
+                    />
+                  )}
+                </div> */}
+              </>
+            ) : (
+              <>N / A</>
+            )}
+          </div>
+        ),
+      }),
+      columnHelper.display({
+        header: 'Open Interest',
+        cell: ({ row }) => (
+          <CurrencyCell
+            vol={row.original.long_total_volume + row.original.short_total_volume}
+            orders={row.original.long_total_count + row.original.short_total_count}
+          />
+        ),
+      }),
+      columnHelper.display({
+        header: 'Long Volume',
+        cell: ({ row }) => (
+          <CurrencyCell
+            vol={row.original.long_total_volume}
+            orders={row.original.long_total_count}
+          />
+        ),
+      }),
+      columnHelper.display({
+        header: 'Short Volume',
+        cell: ({ row }) => (
+          <CurrencyCell
+            vol={row.original.short_total_volume}
+            orders={row.original.short_total_count}
+          />
+        ),
+      }),
+      columnHelper.display({
+        header: 'Avg. Funding Rate',
+        cell: ({}) => {
+          return <span className="text-text">{formatPercentage(55.53)}</span>
+        },
+      }),
+      columnHelper.display({
+        header: 'Sentiment',
+        cell: ({ row }) => {
+          const totalVolume = row.original.long_total_volume + row.original.short_total_volume
+
+          const longPercentage = (row.original.long_total_volume * 100) / totalVolume
+
+          return (
+            <div className="flex w-full flex-col gap-2">
+              {longPercentage > 50 ? (
+                <p className="text-text-secondary">
+                  Long <span className="text-text">{formatPercentage(longPercentage)}</span>
+                </p>
+              ) : (
+                <p className="text-text-secondary">
+                  Short <span className="text-text">{formatPercentage(100 - longPercentage)}</span>
+                </p>
+              )}
+              <div className="flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
+                <div
+                  className={cn('h-full rounded-3xl bg-[#539A67]')}
+                  style={{ width: `${longPercentage}%` }}
+                />
+              </div>
+            </div>
+          )
+        },
+      }),
+    ]
+
+    return isLoading
+      ? columns.map((col) => ({ ...col, cell: () => <Skeleton count={2} /> }))
+      : columns
+  }, [isLoading, selectedProtocols, activeTab])
+
+  const data = useMemo(
+    () => (isLoading ? Array(10).fill({}) : tableData ?? []),
+    [isLoading, tableData]
+  )
+
+  const table = useReactTable<MarketGlobalStats>({
+    data,
+    columns,
+
+    getRowCanExpand: () => true,
+    getCoreRowModel: getCoreRowModel(),
+    getExpandedRowModel: getExpandedRowModel(),
+
+    debugTable: true,
+    manualPagination: true,
+  })
+
+  return (
+    <>
+      <div className="flex items-center gap-6 p-4">
+        <TabSwitch
+          activeTab={activeTab}
+          tabs={[
+            { value: 'Perps', label: 'Perps' },
+            { value: 'Spot', label: 'Spot' },
+          ]}
+          role="perps"
+          onChange={() => {}}
+        />
+
+        <TabSwitch
+          size="large"
+          role="market_type"
+          activeTab={activeTab}
+          onChange={setActiveTab}
+          tabs={[
+            { value: 'tokens', label: 'Tokens' },
+            { value: 'protocols', label: 'Protocols' },
+          ]}
+        />
+
+        <Input
+          prefix={<Search size={16} className="stroke-text-secondary" />}
+          value={inputValue}
+          className="w-[300px] bg-transparent"
+          inputClassname="!placeholder:text-text-muted"
+          placeholder="Search for token or protocol"
+          onChange={(e) => setInputValue(e.target.value)}
+        />
+      </div>
+
+      <div className="custom-scrollbar relative h-full overflow-auto border border-border-background">
+        <div>
+          <table className="grid border-collapse">
+            <thead className="sticky top-0 z-20 border-b border-border-background">
+              {table.getHeaderGroups().map(({ headers, id }) => (
+                <tr key={id} className="flex w-full">
+                  {headers.map((header) => (
+                    <th
+                      key={header.id}
+                      colSpan={header.colSpan}
+                      className={cn(
+                        'flex items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
+                        header.id === 'expander' ? 'w-12' : 'flex-1',
+                        {
+                          ['justify-end']:
+                            header.id === 'Open Interest' ||
+                            header.id === 'Long Volume' ||
+                            header.id === 'Short Volume',
+                        }
+                      )}
+                    >
+                      {!header.isPlaceholder &&
+                        flexRender(header.column.columnDef.header, header.getContext())}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
+
+            <tbody className="grid">
+              {!isLoading && data.length === 0 ? (
+                <TableFallback colSpan={columns.length} />
+              ) : (
+                table.getRowModel().rows.map((row) => (
+                  <Fragment key={row.id}>
+                    <tr
+                      onClick={() => !isLoading && row.toggleExpanded()}
+                      className="flex w-full cursor-pointer hover:bg-hover"
+                    >
+                      {row.getVisibleCells().map((cell) => (
+                        <td
+                          key={cell.id}
+                          className={cn(
+                            'flex items-center border-b border-border-background px-4 py-3 text-sm',
+                            cell.column.id === 'expander' ? 'w-12' : 'flex-1',
+                            {
+                              ['justify-end']:
+                                cell.column.id === 'Open Interest' ||
+                                cell.column.id === 'Long Volume' ||
+                                cell.column.id === 'Short Volume',
+                            }
+                          )}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </td>
+                      ))}
+                    </tr>
+
+                    <AnimatePresence>
+                      {row.getIsExpanded() && (
+                        <tr className="flex w-full">
+                          <td
+                            className="flex w-full items-center"
+                            colSpan={row.getVisibleCells().length}
+                          >
+                            <motion.div
+                              initial="collapsed"
+                              animate="open"
+                              exit="collapsed"
+                              variants={{
+                                open: { height: 'auto', opacity: 1 },
+                                collapsed: { height: 0, opacity: 0 },
+                              }}
+                              transition={{ duration: 0.2 }}
+                              className="w-full"
+                            >
+                              <RowDetails
+                                tokenView={activeTab === 'tokens'}
+                                selectedTokens={
+                                  row.original.pair ? [row.original.pair.denom] : selectedTokens
+                                }
+                                selectedProtocols={
+                                  row.original.protocol ? row.original.protocol : selectedProtocols
+                                }
+                              />
+                            </motion.div>
+                          </td>
+                        </tr>
+                      )}
+                    </AnimatePresence>
+                  </Fragment>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  )
+}
+
+export default MarketsTable

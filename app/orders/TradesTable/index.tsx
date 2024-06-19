@@ -100,7 +100,6 @@ const TradesTable = ({ compact = false, protocols = [], pairs = [] }: Props) => 
     }
   }, [ordersTab, table])
 
-  console.log(showTradeModal)
   return (
     <>
       <div className="mb-4 flex justify-between">
