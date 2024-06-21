@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState, useMemo, useRef } from 'react'
 import {
   parseAsInteger,
@@ -28,9 +30,9 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import useSettingsStore from '../../../stores'
+import useSettingsStore from '../../../stores/useSettingsStore'
 import { MarketKeys } from '../../../constants/markets'
-import { Filter, SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
+import { SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
 
 const sortByArray = [
   'first_open_trade',
@@ -47,21 +49,23 @@ const sortByArray = [
 type SortType = (typeof sortByArray)[number]
 
 type Props = {
-  protocolsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
+  protocols: MarketKeys[]
 }
 
-const TradersTable = ({ protocolsState }: Props) => {
+const TradersTable = ({ protocols }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [inputValue, setInputValue] = useState('')
-  const [statsFilter] = useState<Filter[]>([])
+
   const [pagination] = useState<Pagination>([])
+
+  const filters = useSettingsStore((s) => s.filters)
 
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
 
   const [{ openOrders, tier, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     openOrders: parseAsBoolean.withDefault(false),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS), // ?? Also in traders/page
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(100),
     sortBy: parseAsStringLiteral(sortByArray).withDefault('pnl'),
@@ -77,8 +81,8 @@ const TradersTable = ({ protocolsState }: Props) => {
     pageSize * page,
     pageSize,
     openOrders,
-    protocolsState[0],
-    statsFilter,
+    protocols,
+    filters,
     pagination
   )
 
@@ -138,7 +142,7 @@ const TradersTable = ({ protocolsState }: Props) => {
   })
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full w-full flex-col">
       <div className="flex items-center justify-between px-5 py-[10px]">
         <div className="flex flex-1 items-center gap-6">
           <TabSwitch
@@ -270,7 +274,7 @@ const TradersTable = ({ protocolsState }: Props) => {
                       onClick={() =>
                         !isLoading &&
                         router.push(
-                          `/traders-explorer/${row.original.wallet_address}?protocol=${row.original.protocol}`
+                          `/traders/${row.original.wallet_address}?protocol=${row.original.protocol}`
                         )
                       }
                       className="absolute flex w-full cursor-pointer hover:bg-hover"

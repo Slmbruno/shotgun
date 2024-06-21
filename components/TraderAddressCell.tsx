@@ -16,6 +16,7 @@ interface Props {
 }
 
 const TraderAddressCell = ({ row, image }: Props) => {
+  //TODO : UNNECESSARY????
   return (
     <Tooltip>
       <TooltipTrigger asChild>

@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 
-import useSettingsStore from '../stores'
+import useSettingsStore from '../stores/useSettingsStore'
 
 const useTimeFormat = () => {
   const dateFormat = useSettingsStore((s) => s.dateFormat)

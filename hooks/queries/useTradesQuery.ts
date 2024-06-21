@@ -4,7 +4,7 @@ import { apiBaseUrl } from './../useCurrenciesApi'
 import { queryKeys } from '../../constants/queryKeys'
 import { SortDir, Trade, TradeStatus } from '../../types'
 import { MARKETS, MarketKeys } from '../../constants/markets'
-import { TradesSortType } from '../../app/orders/TradesTable'
+import { TradesSortType } from '../../app/orders/OrdersTable'
 
 interface ApiResponse {
   response: Trade[]

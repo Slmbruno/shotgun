@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useEffect, useMemo, useState } from 'react'
 import {
   flexRender,
@@ -31,7 +33,7 @@ interface Props {
   protocols?: MarketKeys[]
 }
 
-const TradesTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Props) => {
+const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [inputValue, setInputValue] = useState('')
   const [selectedTokens] = useState(pairs)
@@ -152,7 +154,7 @@ const TradesTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
                       {
                         ['justify-end']:
                           header.id === 'Leverage' ||
-                          header.id === 'Paid Fees' ||
+                          header.id === 'Fees' ||
                           header.id === 'PnL' ||
                           header.id === 'size' ||
                           header.id === 'Liq. Price',
@@ -232,7 +234,7 @@ const TradesTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
                           {
                             ['justify-end']:
                               cell.column.id === 'Leverage' ||
-                              cell.column.id === 'Paid Fees' ||
+                              cell.column.id === 'Fees' ||
                               cell.column.id === 'PnL' ||
                               cell.column.id === 'size' ||
                               cell.column.id === 'Liq. Price',
@@ -272,4 +274,4 @@ const TradesTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
   )
 }
 
-export default TradesTable
+export default OrdersTable

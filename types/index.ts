@@ -10,8 +10,13 @@ export enum FilterType {
   LOWER_THAN = 'LT',
 }
 
+export const filterTypeLabelMap = {
+  [FilterType.GREATER_THAN]: `≥`,
+  [FilterType.LOWER_THAN]: '≤',
+}
+
 export type Filter = {
-  filter: string
+  filter: TraderStatsFilter
   type: FilterType
   value: number
 }
@@ -102,6 +107,38 @@ export type TraderStats = {
   has_open_trade: boolean
 }
 
+export enum TraderStatsFilter {
+  // trader & tier specific
+  PNL = 'pnl',
+  TOTAL_GAIN = 'total_gain',
+  TOTAL_LOSS = 'total_loss',
+  AVG_VOLUME = 'avg_volume',
+  ROI = 'roi',
+  MIN_ROI = 'min_roi',
+  MAX_ROI = 'max_roi',
+  TRADE_COUNT = 'trade_count',
+  WINS = 'wins',
+  LOSSES = 'losses',
+  WIN_RATE = 'win_rate',
+  PROFIT_RATE = 'profit_rate',
+  WIN_LOSS_RATIO = 'win_loss_ratio',
+  ORDER_POS_RATIO = 'order_pos_ratio',
+  PNL_RATIO = 'pnl_ratio',
+  PROFIT_FACTOR = 'profit_factor',
+  AVG_LEVERAGE = 'avg_leverage',
+  MIN_LEVERAGE = 'min_leverage',
+  MAX_LEVERAGE = 'max_leverage',
+  AVG_DURATION = 'avg_duration',
+  MIN_DURATION = 'min_duration',
+  MAX_DURATION = 'max_duration',
+  MAX_DRAWDOWN = 'max_drawdown',
+  MAX_DRAWDOWN_PNL = 'max_drawdown_pnl',
+
+  // trader specific
+  FIRST_OPEN_TRADE = 'first_open_trade',
+  LAST_CLOSED_TRADE = 'last_closed_trade',
+}
+
 export interface MarketGlobalStats {
   protocol: MarketKeys[] | null
   pair: {
@@ -128,6 +165,21 @@ export type TraderTableStats = {
   [key in StatsKeys]: {
     [key in Tier]: string | number | null
   }
+}
+
+interface TraderComparisons {
+  roi: number
+  win_rate: number
+  profit_rate: number
+}
+
+export interface TraderGeneralStats {
+  protocol: MarketKeys
+  wallet_address: string
+  first_open_trade: number
+  last_closed_trade: number
+  has_open_trade: boolean
+  trader_comparisons: TraderComparisons
 }
 
 export const statsKeysLabelMap: { [key in TierStatsKeys]: string } = {
@@ -179,12 +231,7 @@ export interface Trade {
   fee: number
   funding: number
   id: string
-  index_token: {
-    id: string
-    name: string
-    denom: string
-    image: string
-  }
+  index_token: MarketToken
   is_long: boolean
   is_win: boolean
   leverage: number
@@ -220,3 +267,15 @@ export interface TradeAction {
   tx_hash: string
   type: 'INCREASE' | 'DECREASE' | 'LIQUIDATE' | 'MODIFY_COLLATERAL'
 }
+
+export interface TraderInsights {
+  open_trades: Trade[]
+  global_stats: MarketGlobalStats[]
+  avg_stats: AvgTraderStats[]
+}
+
+export type Pagination = {
+  protocol: MarketKeys
+  current_offset: number
+  total_stats: number
+}[]

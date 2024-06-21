@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useMemo } from 'react'
 import Skeleton from 'react-loading-skeleton'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'

@@ -1,3 +1,5 @@
+'use client'
+
 import { Copy } from 'react-feather'
 import Identicon from 'react-identicons'
 import { createColumnHelper } from '@tanstack/react-table'

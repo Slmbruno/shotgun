@@ -24,7 +24,7 @@ const useTradersQuery = (
   limit: number,
   hasOpenTrade: boolean,
   selectedProtocols: MarketKeys[],
-  stats_filters: Filter[],
+  filters: Filter[],
   pagination: Pagination
 ) => {
   const protocols =
@@ -39,7 +39,8 @@ const useTradersQuery = (
       offset,
       limit,
       hasOpenTrade,
-      selectedProtocols
+      selectedProtocols,
+      filters
     ),
     queryFn: async () => {
       const res = await fetch(
@@ -52,7 +53,7 @@ const useTradersQuery = (
             accept: 'application/json',
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ stats_filters, pagination }),
+          body: JSON.stringify({ stats_filters: filters, pagination }),
         }
       ).then((res) => {
         if (!res.ok) {

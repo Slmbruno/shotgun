@@ -10,7 +10,7 @@ import TraderInsightsTreemap from './TraderInsightsTreemap'
 import { TabButton, TabSwitch } from '../../../components/ui'
 
 import { formatPercentage } from '../../../utils/format'
-import { TraderInsights as TraderInsightsType } from '../../../hooks/queries/useTraderInsightsQuery'
+import { TraderInsights as TraderInsightsType } from '../../../types'
 
 const tabs = ['Open Orders', 'Sentiment', 'Breakdown'] as const
 type Tab = (typeof tabs)[number]
@@ -40,6 +40,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
             <p></p>
 
             <TabSwitch
+              role="trader_insights_table"
               activeTab={activeLayout}
               onChange={setActiveLayout}
               tabs={[

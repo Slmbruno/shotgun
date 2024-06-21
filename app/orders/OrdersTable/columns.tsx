@@ -3,7 +3,6 @@ import { createColumnHelper } from '@tanstack/react-table'
 
 import Cell from '../../../components/Cell'
 import TimeCell from '../../../components/TimeCell'
-import TraderAddressCell from '../../../components/TraderAddressCell'
 import EntryCell from '../../traders/TraderInsights/TraderInsightsTable/EntryCell'
 
 import { Trade } from '../../../types'
@@ -18,17 +17,11 @@ export const columns = [
     cell: ({ row }) => <TimeCell timestamp={row.original.open_block_time} />,
   }),
   columnHelper.display({
-    header: 'Trader',
+    header: 'Protocol',
     cell: ({ row }) => (
-      <div>
-        <TraderAddressCell row={row} />
-
-        <p className="capitalize text-text-muted">
-          {MARKETS[row.original.protocol].name +
-            ' • ' +
-            MARKETS[row.original.protocol].chain.toLowerCase()}
-        </p>
-      </div>
+      <p className="capitalize text-text-secondary">
+        {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chain.toLowerCase()}`}
+      </p>
     ),
   }),
   columnHelper.display({
@@ -50,7 +43,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Paid Fees',
+    header: 'Fees',
     cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} className="text-end" />,
   }),
   columnHelper.display({

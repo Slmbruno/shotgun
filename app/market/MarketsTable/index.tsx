@@ -15,6 +15,7 @@ import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
 import RowDetails from './RowDetails'
 import CurrencyCell from './CurrencyCell'
+import Cell from '../../../components/Cell'
 import TableFallback from '../../../components/TableFallback'
 import { Image, ImagesStack, Input, TabSwitch } from '../../../components/ui'
 
@@ -22,7 +23,6 @@ import { cn } from '../../../utils'
 import { MarketGlobalStats } from '../../../types'
 import { formatPercentage } from '../../../utils/format'
 import { MARKETS, MarketKeys, aggregatedPairs } from '../../../constants/markets'
-import Cell from '../../../components/Cell'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
@@ -37,8 +37,6 @@ const MarketsTable = () => {
     'marketsTab',
     parseAsStringLiteral(tabs).withDefault('tokens')
   )
-
-  // const { data: tokens } = useMarketTokens()
 
   const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery(
     activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',

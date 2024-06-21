@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, useMemo } from 'react'
 import { ChevronUp } from 'react-feather'
 import Skeleton from 'react-loading-skeleton'

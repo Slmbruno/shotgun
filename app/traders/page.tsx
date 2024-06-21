@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Head from 'next/head'
 import { ChevronUp } from 'react-feather'
 import { AnimatePresence, motion } from 'framer-motion'
+import { parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useTraderInsightsQuery } from '../../hooks/queries'
 
@@ -12,7 +13,9 @@ import ActivityFeed from './ActivityFeed'
 import TradersTable from './TradersTable'
 import TraderInsights from './TraderInsights'
 
-import { Filter, Tier } from '../../types'
+import { cn } from '../../utils'
+import { Tier } from '../../types'
+import useSettingsStore from '../../stores/useSettingsStore'
 import { MARKETS, MarketKeys } from '../../constants/markets'
 
 const Dropdown = ({
@@ -27,7 +30,7 @@ const Dropdown = ({
   const [showDropdown, setShowDropdown] = useState(true)
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col">
+    <div className={cn('relative flex flex-col', showDropdown ? 'min-h-0 flex-1' : '')}>
       <div
         onClick={() => setShowDropdown(!showDropdown)}
         className="flex w-full cursor-pointer justify-between border-y border-border-background bg-[#1E2034] px-4 py-2"
@@ -76,14 +79,19 @@ const Traders = () => {
     Object.values(MARKETS).map((e) => e.key)
   )
 
-  const [filter] = useState<Filter>()
+  const filters = useSettingsStore((s) => s.filters)
+
   const [traderAddresses] = useState<string[]>([])
 
+  const [{ tier }] = useQueryStates({
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
+  })
+
   const traderInsightsQuery = useTraderInsightsQuery(
-    Tier.ALL_TIME, // TODO
+    tier,
     selectedProtocols,
     traderAddresses,
-    filter
+    filters
   )
 
   return (
@@ -92,13 +100,16 @@ const Traders = () => {
         <title>Traders</title>
       </Head>
 
-      <div className="flexh-full w-[75%]">
-        <TradersTable protocolsState={[selectedProtocols, setSelectedProtocols]} />
+      <div className="flex h-full w-[70%]">
+        <TradersTable protocols={selectedProtocols} />
       </div>
 
-      <div className="flex h-full w-[25%] flex-col">
+      <div className="flex h-full w-[30%] flex-col">
         <Dropdown name="Filters">
-          <Filters selectedProtocols={[selectedProtocols, setSelectedProtocols]} />
+          <Filters
+            filters={filters}
+            selectedProtocols={[selectedProtocols, setSelectedProtocols]}
+          />
         </Dropdown>
 
         <Dropdown name="Trader Insights" sub="24h">

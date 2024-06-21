@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { useTradesQuery } from '../../../../hooks/queries'
 
 import TradersComparison from './TradersComparison'
-import TradesTable from '../../../orders/TradesTable'
+import OrdersTable from '../../../orders/OrdersTable'
 import { TabButton } from '../../../../components/ui'
 import TreeMapChart from '../../../../components/TreeMapChart'
 
@@ -50,7 +50,7 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
             selectedProtocols={selectedProtocols}
           />
         ) : selectedTab === 'Top Open Orders' ? (
-          <TradesTable isCompactTable pairs={selectedTokens} protocols={selectedProtocols} />
+          <OrdersTable isCompactTable pairs={selectedTokens} protocols={selectedProtocols} />
         ) : (
           <TreeMapChart data={data?.response} />
         )}

@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useMemo } from 'react'
 import Identicon from 'react-identicons'
 import { Copy, Star } from 'react-feather'

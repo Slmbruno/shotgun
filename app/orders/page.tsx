@@ -2,7 +2,7 @@
 
 import Head from 'next/head'
 
-import TradesTable from './TradesTable'
+import OrdersTable from './OrdersTable'
 
 function Orders() {
   return (
@@ -11,7 +11,7 @@ function Orders() {
         <title>Orders</title>
       </Head>
 
-      <TradesTable />
+      <OrdersTable />
     </div>
   )
 }
