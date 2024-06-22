@@ -24,6 +24,28 @@ import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 import { copyClipboard, getTimeDifference } from '../../../utils'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
+import PolarChart from './PolarChart'
+
+const PlacementTag = ({ value }: { value: number }) => {
+  let placement = ''
+
+  if (value === 1) {
+    placement === 'st'
+  } else if (value === 2) {
+    placement === 'nd'
+  } else if (value === 3) {
+    placement === 'rd'
+  } else {
+    placement = 'th'
+  }
+
+  return (
+    <p>
+      {value}
+      <sup>{placement}</sup>
+    </p>
+  )
+}
 
 interface WrapperProps {
   label: string
@@ -55,9 +77,9 @@ const TraderPage = () => {
     Tier.ALL_TIME,
     protocol
   )
-  console.log(protocol)
+
   if (!protocol) return null
-  console.log(generalStats)
+
   return (
     <div className="flex h-full w-full">
       <Head>
@@ -222,25 +244,23 @@ const TraderPage = () => {
               </div>
             </div>
             <div className="flex justify-between border-b border-border-background px-4 py-3">
-              <p className="text-text-secondary">Trades</p>
-              <p>{generalStats?.trader_comparisons.trade_count}</p>
-            </div>
-            <div className="flex justify-between border-b border-border-background px-4 py-3">
               <p className="text-text-secondary">ROI</p>
-              <p>{generalStats?.trader_comparisons.roi}</p>
+              <PlacementTag value={generalStats?.trader_comparisons.roi} />
             </div>
             <div className="flex justify-between border-b border-border-background px-4 py-3">
               <p className="text-text-secondary">Win Rate</p>
-              <p>{generalStats?.trader_comparisons.win_rate}</p>
+              <PlacementTag value={generalStats?.trader_comparisons.win_rate} />
             </div>
             <div className="flex justify-between border-b border-border-background px-4 py-3">
               <p className="text-text-secondary">Avg. Leverage</p>
-              <p>{generalStats?.trader_comparisons.avg_leverage}</p>
+              <PlacementTag value={generalStats?.trader_comparisons.avg_leverage} />
             </div>
             <div className="flex justify-between border-b border-border-background px-4 py-3">
               <p className="text-text-secondary">Avg. Volume</p>
-              <p>{generalStats?.trader_comparisons.avg_volume}</p>
+              <PlacementTag value={generalStats?.trader_comparisons.avg_volume} />
             </div>
+
+            <PolarChart />
           </Dropdown>
         )}
 
