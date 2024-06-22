@@ -9,11 +9,13 @@ import Skeleton from 'react-loading-skeleton'
 import { ArrowLeft, Copy, Share2, Star } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 
-import { useTierStatsQuery, useGeneralStatsQuery } from '../hooks'
+import { useTierStatsQuery, useTraderGeneralStatsQuery } from '../hooks'
 
 import Cell from '../../../components/Cell'
+import ActivityFeed from '../ActivityFeed'
 import TraderStatsTable from './TraderStatsTable'
 import TraderOrdersTable from './TraderOrdersTable'
+import Dropdown from '../../../components/Dropdown'
 import { Image, TabSwitch } from '../../../components/ui'
 
 import { Tier } from '../../../types'
@@ -21,6 +23,7 @@ import CHAINS from '../../../constants/chains'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 import { copyClipboard, getTimeDifference } from '../../../utils'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 interface WrapperProps {
   label: string
@@ -42,17 +45,19 @@ const TraderPage = () => {
 
   const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys)))
 
-  const { data: generalStats, isLoading: isGeneralStatsLoading } =
-    useGeneralStatsQuery(traderAddress)
+  const { data: generalStats, isLoading: isGeneralStatsLoading } = useTraderGeneralStatsQuery(
+    traderAddress,
+    protocol
+  )
 
   const { data: allTimeData, isLoading: isAllTimeDataLoading } = useTierStatsQuery(
     traderAddress,
     Tier.ALL_TIME,
     protocol
   )
-
+  console.log(protocol)
   if (!protocol) return null
-
+  console.log(generalStats)
   return (
     <div className="flex h-full w-full">
       <Head>
@@ -87,26 +92,41 @@ const TraderPage = () => {
           <p className="text-2xl">{formatAddress(traderAddress, true)}</p>
 
           <div className="flex items-center gap-2">
-            {/* <Tooltip trigger={['click']} title="Copied!"> */}
-            <button className="group p-[10px]" onClick={() => copyClipboard(traderAddress)}>
-              <Copy size={20} className="stroke-text-muted group-hover:stroke-text" />
-            </button>
-            {/* </Tooltip> */}
-            {/* <Tooltip title="Share"> */}
-            <button className="group p-[10px]" onClick={() => {}}>
-              <Star size={20} className="stroke-text-muted group-hover:stroke-text" />
-            </button>
-            {/* </Tooltip> */}
-            {/* <Tooltip title="Share"> */}
-            <button
-              className="group p-[10px]"
-              onClick={() =>
-                copyClipboard(`${window.location.host}/traders-explorer/${traderAddress}`)
-              }
-            >
-              <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
-            </button>
-            {/* </Tooltip> */}
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="group p-[10px]" onClick={() => copyClipboard(traderAddress)}>
+                  <Copy size={20} className="stroke-text-muted group-hover:stroke-text" />
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Copy</p>
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="group p-[10px]" onClick={() => {}}>
+                  <Star size={20} className="stroke-text-muted group-hover:stroke-text" />
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Add / Remove Favorite</p>
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button className="group p-[10px]" onClick={() => copyClipboard(traderAddress)}>
+                  <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Share</p>
+              </TooltipContent>
+            </Tooltip>
 
             <div className="ml-2 flex items-center gap-2 text-xs">
               <Image
@@ -181,7 +201,53 @@ const TraderPage = () => {
         </div>
       </div>
 
-      <div className="flex h-full w-[30%] flex-col border-l border-border-background"></div>
+      <div className="flex h-full w-[30%] flex-col border-l border-border-background">
+        {generalStats?.trader_comparisons && (
+          <Dropdown name="Rank">
+            <div className="flex border-b border-border-background">
+              <div className="flex flex-1 justify-between border-r border-border-background px-4 py-3">
+                <p className="text-text-secondary">Platform</p>
+                <div className="flex items-center gap-1">
+                  <Image
+                    className="size-4 shrink-0 rounded-full"
+                    src={MARKETS[protocol].image}
+                    alt=""
+                  />
+                  <p>{MARKETS[protocol].name}</p>
+                </div>
+              </div>
+              <div className="flex flex-1 justify-between px-4 py-3">
+                <p className="text-text-secondary">Total Traders</p>
+                <p>{generalStats?.trader_comparisons.total_traders}</p>
+              </div>
+            </div>
+            <div className="flex justify-between border-b border-border-background px-4 py-3">
+              <p className="text-text-secondary">Trades</p>
+              <p>{generalStats?.trader_comparisons.trade_count}</p>
+            </div>
+            <div className="flex justify-between border-b border-border-background px-4 py-3">
+              <p className="text-text-secondary">ROI</p>
+              <p>{generalStats?.trader_comparisons.roi}</p>
+            </div>
+            <div className="flex justify-between border-b border-border-background px-4 py-3">
+              <p className="text-text-secondary">Win Rate</p>
+              <p>{generalStats?.trader_comparisons.win_rate}</p>
+            </div>
+            <div className="flex justify-between border-b border-border-background px-4 py-3">
+              <p className="text-text-secondary">Avg. Leverage</p>
+              <p>{generalStats?.trader_comparisons.avg_leverage}</p>
+            </div>
+            <div className="flex justify-between border-b border-border-background px-4 py-3">
+              <p className="text-text-secondary">Avg. Volume</p>
+              <p>{generalStats?.trader_comparisons.avg_volume}</p>
+            </div>
+          </Dropdown>
+        )}
+
+        <Dropdown name="Activity Feed">
+          <ActivityFeed />
+        </Dropdown>
+      </div>
     </div>
   )
 }

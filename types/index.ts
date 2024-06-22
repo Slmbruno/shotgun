@@ -171,6 +171,10 @@ interface TraderComparisons {
   roi: number
   win_rate: number
   profit_rate: number
+  trade_count: number
+  avg_leverage: number
+  avg_volume: number
+  total_traders: number
 }
 
 export interface TraderGeneralStats {
