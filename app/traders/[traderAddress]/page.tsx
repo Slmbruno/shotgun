@@ -29,11 +29,11 @@ import { Image, TabSwitch } from '../../../components/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 import { Tier } from '../../../types'
+import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 import { copyClipboard, getTimeDifference } from '../../../utils'
-import { formatAddress } from '../../../utils/format'
 
-const PlacementTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
+const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
 
   if (value === 1) {
@@ -198,32 +198,18 @@ const TraderPage = () => {
                 </SelectGroup>
               </SelectContent>
             </Select>
-
-            {/* <div className="ml-2 flex items-center gap-2 text-xs">
-              <Image
-                alt=""
-                src={MARKETS[protocol].image}
-                width={16}
-                height={16}
-                className="rounded-full"
-              />
-              <p className="text-text-secondary">{MARKETS[protocol].name}</p>
-              <p className="leading-none text-text-muted">
-                {CHAINS[MARKETS[protocol].chain]?.name}
-              </p>
-            </div> */}
           </div>
         </div>
 
-        <div className="mb-8 grid w-full grid-cols-6 gap-6 rounded-xl border border-[#1E2034] bg-[#171926] p-4">
+        <div className="mb-8 flex w-full justify-evenly gap-6 rounded-xl border border-[#1E2034] bg-[#171926] p-4">
           <Wrapper label="PnL" isLoading={isAllTimeDataLoading}>
             <Cell className="text-lg" value={allTimeData?.pnl} />
           </Wrapper>
-
+          <div className="h-full w-px bg-border-secondary" />
           <Wrapper label="ROI" isLoading={isAllTimeDataLoading}>
             <Cell percentage className="text-lg" value={allTimeData?.roi} />
           </Wrapper>
-
+          <div className="h-full w-px bg-border-secondary" />
           <Wrapper label="Win Rate" isLoading={isAllTimeDataLoading}>
             <Cell
               percentage
@@ -235,7 +221,7 @@ const TraderPage = () => {
               }
             />
           </Wrapper>
-
+          <div className="h-full w-px bg-border-secondary" />
           <Wrapper label="Total Orders" isLoading={isAllTimeDataLoading}>
             {allTimeData?.trade_count ? (
               allTimeData.trade_count
@@ -243,7 +229,7 @@ const TraderPage = () => {
               <p className="text-text-muted">N / A</p>
             )}
           </Wrapper>
-
+          <div className="h-full w-px bg-border-secondary" />
           <Wrapper label="Runtime" isLoading={isGeneralStatsLoading}>
             {generalStats?.first_open_trade ? (
               getTimeDifference(generalStats?.first_open_trade)
@@ -251,13 +237,17 @@ const TraderPage = () => {
               <p className="text-text-muted">N / A</p>
             )}
           </Wrapper>
-
+          <div className="h-full w-px bg-border-secondary" />
           <Wrapper label="Last Trade" isLoading={isGeneralStatsLoading}>
             {generalStats?.first_open_trade ? (
               getTimeDifference(generalStats?.last_closed_trade)
             ) : (
               <p className="text-text-muted">N / A</p>
             )}
+          </Wrapper>
+          <div className="h-full w-px bg-border-secondary" />
+          <Wrapper label="Followers" isLoading={isGeneralStatsLoading}>
+            <p className="text-text-muted">N / A</p>
           </Wrapper>
         </div>
 
@@ -293,27 +283,36 @@ const TraderPage = () => {
           </div>
           <div className="flex justify-between border-b border-border-background px-4 py-3">
             <p className="text-text-secondary">PnL</p>
-            <PlacementTag
+            <RankingTag
               isLoading={isGeneralStatsLoading}
-              // value={generalStats?.trader_comparisons.pnl}
+              value={generalStats?.trader_comparisons.pnl}
             />
           </div>
           <div className="flex justify-between border-b border-border-background px-4 py-3">
             <p className="text-text-secondary">ROI</p>
-            <PlacementTag
+            <RankingTag
               isLoading={isGeneralStatsLoading}
               value={generalStats?.trader_comparisons.roi}
             />
           </div>
           <div className="flex justify-between border-b border-border-background px-4 py-3">
             <p className="text-text-secondary">Win Rate</p>
-            <PlacementTag
+            <RankingTag
               isLoading={isGeneralStatsLoading}
               value={generalStats?.trader_comparisons.win_rate}
             />
           </div>
-
-          <PolarChart />
+          <PolarChart
+            data={
+              generalStats //TODO
+                ? [
+                    generalStats?.trader_comparisons.pnl,
+                    generalStats?.trader_comparisons.roi,
+                    generalStats?.trader_comparisons.win_rate,
+                  ]
+                : []
+            }
+          />
         </Dropdown>
 
         <Dropdown name="Activity Feed">

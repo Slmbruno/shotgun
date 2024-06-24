@@ -39,7 +39,11 @@ export const queryKeys = {
     tier,
     market,
   ],
-  traderGeneralStats: (traderAddress: string) => ['traderGeneralStats', traderAddress],
+  traderGeneralStats: (traderAddress: string, protocol: MarketKeys | null) => [
+    'traderGeneralStats',
+    traderAddress,
+    protocol,
+  ],
   traderInsights: (
     protocols: MarketKeys[] | null,
     tier: Tier | null,

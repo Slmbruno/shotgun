@@ -1,3 +1,5 @@
+'use client'
+
 import React, { Fragment, useMemo, useState } from 'react'
 import {
   flexRender,

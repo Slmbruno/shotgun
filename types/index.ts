@@ -168,13 +168,14 @@ export type TraderTableStats = {
 }
 
 interface TraderComparisons {
-  roi: number
-  win_rate: number
-  profit_rate: number
-  trade_count: number
   avg_leverage: number
   avg_volume: number
+  pnl: number
+  profit_rate: number
+  roi: number
   total_traders: number
+  trade_count: number
+  win_rate: number
 }
 
 export interface TraderGeneralStats {

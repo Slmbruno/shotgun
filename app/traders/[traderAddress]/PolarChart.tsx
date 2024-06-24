@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsMore from 'highcharts/highcharts-more'
@@ -5,29 +7,17 @@ import HighchartsReact from 'highcharts-react-official'
 
 HighchartsMore(Highcharts)
 
-const PolarChart: React.FC = () => {
-  const data = [
-    { value: 1, label: 'ROI' },
-    { value: 8, label: 'PnL' },
-    { value: 2, label: 'Leverage' },
-  ]
-
+const PolarChart = ({ data }: { data: number[] }) => {
   const options: Highcharts.Options = {
     chart: {
       polar: true,
-      backgroundColor: 'transparent', // Remove background color
+      backgroundColor: 'transparent',
     },
     title: { text: '' },
     xAxis: {
-      tickInterval: 360 / data.length,
       min: 0,
       max: 360,
-      labels: {
-        formatter: function () {
-          const label = data.find((item) => item.value === this.value)
-          return label ? label.label : ''
-        },
-      },
+      tickInterval: 360 / data.length,
       gridLineColor: '#21263D',
       gridLineWidth: 1,
       gridLineDashStyle: 'LongDash',
@@ -36,6 +26,8 @@ const PolarChart: React.FC = () => {
       min: 0,
       gridLineWidth: 1,
       gridLineColor: '#21263D',
+      gridLineInterpolation: 'polygon',
+      tickAmount: 1,
     },
     plotOptions: {
       series: {
@@ -48,21 +40,11 @@ const PolarChart: React.FC = () => {
       },
     },
     credits: { enabled: false },
-    series: [
-      {
-        type: 'area',
-        name: 'Area',
-        data: data.map((item) => item.value),
-        color: '#C4FFAF',
-      },
-    ],
+    legend: { enabled: false },
+    series: [{ type: 'line', data, color: '#C4FFAF' }],
   }
 
-  return (
-    <div className="">
-      <HighchartsReact highcharts={Highcharts} options={options} />
-    </div>
-  )
+  return <HighchartsReact highcharts={Highcharts} options={options} />
 }
 
 export default PolarChart

@@ -7,7 +7,7 @@ import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 const useTraderGeneralStatsQuery = (traderAddress: string, protocol: MarketKeys | null) =>
   useQuery<TraderGeneralStats>({
-    queryKey: queryKeys.traderGeneralStats(traderAddress),
+    queryKey: queryKeys.traderGeneralStats(traderAddress, protocol),
     queryFn: async () => {
       const res = await fetch(
         `${apiBaseUrl}/v1/traders/${traderAddress}/stats?protocol=${protocol}`

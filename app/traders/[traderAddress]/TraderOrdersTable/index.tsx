@@ -23,12 +23,12 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   const [showTradeModal, setShowTradeModal] = useState<Trade | null>(null)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
+  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
+
   const [activeTab, setActiveTab] = useQueryState(
     'orders',
     parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN)
   )
-
-  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
 
   const { openingPositions, closedPositions } = useMemo(() => {
     const openingPositions: Trade[] = []
@@ -38,8 +38,12 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
       e.status === 'OPEN' ? openingPositions.push(e) : closedPositions.push(e)
     )
 
+    if (openingPositions.length === 0 && closedPositions.length > 0) {
+      setActiveTab(TradeStatus.CLOSE)
+    }
+
     return { openingPositions, closedPositions }
-  }, [tableData])
+  }, [setActiveTab, tableData])
 
   const data = useMemo<Trade[]>(() => {
     const activeTabData = activeTab === TradeStatus.OPEN ? openingPositions : closedPositions
@@ -120,14 +124,17 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
             {!isLoading && data.length === 0 ? (
               <TableFallback colSpan={columnsData.length} />
             ) : (
-              table.getRowModel().rows.map((row) => (
+              table.getRowModel().rows.map((row, idx) => (
                 <tr
                   key={row.id}
                   onClick={(e) => {
                     e.stopPropagation()
                     !isLoading && setShowTradeModal(row.original)
                   }}
-                  className="flex w-full cursor-pointer items-center hover:bg-hover"
+                  className={cn(
+                    'flex w-full cursor-pointer items-center hover:bg-hover',
+                    idx > 0 && 'border-t border-border-background'
+                  )}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td
