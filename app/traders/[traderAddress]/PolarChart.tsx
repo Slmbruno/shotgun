@@ -6,6 +6,12 @@ import HighchartsReact from 'highcharts-react-official'
 HighchartsMore(Highcharts)
 
 const PolarChart: React.FC = () => {
+  const data = [
+    { value: 1, label: 'ROI' },
+    { value: 8, label: 'PnL' },
+    { value: 2, label: 'Leverage' },
+  ]
+
   const options: Highcharts.Options = {
     chart: {
       polar: true,
@@ -13,43 +19,41 @@ const PolarChart: React.FC = () => {
     },
     title: { text: '' },
     xAxis: {
-      tickInterval: 45,
+      tickInterval: 360 / data.length,
       min: 0,
       max: 360,
       labels: {
-        format: '{value}°',
+        formatter: function () {
+          const label = data.find((item) => item.value === this.value)
+          return label ? label.label : ''
+        },
       },
+      gridLineColor: '#21263D',
+      gridLineWidth: 1,
+      gridLineDashStyle: 'LongDash',
     },
     yAxis: {
       min: 0,
+      gridLineWidth: 1,
+      gridLineColor: '#21263D',
     },
     plotOptions: {
       series: {
         pointStart: 0,
-        pointInterval: 45,
+        pointInterval: 360 / data.length,
       },
       column: {
         pointPadding: 0,
         groupPadding: 0,
       },
     },
-
+    credits: { enabled: false },
     series: [
-      {
-        type: 'column',
-        name: 'Column',
-        data: [8, 7, 6, 5, 4, 3, 2, 1],
-        pointPlacement: 'between',
-      },
-      {
-        type: 'line',
-        name: 'Line',
-        data: [1, 2, 3, 4, 5, 6, 7, 8],
-      },
       {
         type: 'area',
         name: 'Area',
-        data: [1, 8, 2, 7, 3, 6, 4, 5],
+        data: data.map((item) => item.value),
+        color: '#C4FFAF',
       },
     ],
   }

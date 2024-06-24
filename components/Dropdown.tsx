@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { ChevronUp } from 'react-feather'
 import { AnimatePresence, motion } from 'framer-motion'

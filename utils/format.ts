@@ -16,10 +16,14 @@ export const formatAddress = (address: string, small?: boolean) => {
 }
 
 export const formatPercentage = (
-  number: number | string,
+  number?: number | string | null,
   absolute?: boolean,
   noDecimals?: boolean
 ) => {
+  if (number === undefined || number === null) {
+    return 'N / A'
+  }
+
   let percentage: number | string = Number(number)
 
   if (absolute) {

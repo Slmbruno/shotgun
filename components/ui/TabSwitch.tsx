@@ -1,3 +1,5 @@
+'use client'
+
 import { Icon } from 'react-feather'
 import { motion } from 'framer-motion'
 

@@ -4,8 +4,9 @@ import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsTreemap from 'highcharts/modules/treemap'
 import HighchartsExporting from 'highcharts/modules/exporting'
 import HighchartsAccessibility from 'highcharts/modules/accessibility'
-import { formatAddress, formatAmount } from '../utils/format'
+
 import { Trade } from '../types'
+import { formatAddress, formatAmount } from '../utils/format'
 
 if (typeof Highcharts === 'object') {
   HighchartsMore(Highcharts)

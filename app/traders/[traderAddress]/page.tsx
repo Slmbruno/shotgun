@@ -6,27 +6,34 @@ import Head from 'next/head'
 import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
 import Skeleton from 'react-loading-skeleton'
-import { ArrowLeft, Copy, Share2, Star } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
+import { ArrowLeft, Copy, Share2, Star } from 'react-feather'
 
 import { useTierStatsQuery, useTraderGeneralStatsQuery } from '../hooks'
 
-import Cell from '../../../components/Cell'
+import {
+  Select,
+  SelectItem,
+  SelectValue,
+  SelectGroup,
+  SelectTrigger,
+  SelectContent,
+} from '../../../components/ui/Select'
+import PolarChart from './PolarChart'
 import ActivityFeed from '../ActivityFeed'
+import Cell from '../../../components/Cell'
 import TraderStatsTable from './TraderStatsTable'
 import TraderOrdersTable from './TraderOrdersTable'
 import Dropdown from '../../../components/Dropdown'
 import { Image, TabSwitch } from '../../../components/ui'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 import { Tier } from '../../../types'
-import CHAINS from '../../../constants/chains'
-import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 import { copyClipboard, getTimeDifference } from '../../../utils'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
-import PolarChart from './PolarChart'
+import { formatAddress } from '../../../utils/format'
 
-const PlacementTag = ({ value }: { value: number }) => {
+const PlacementTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
 
   if (value === 1) {
@@ -37,6 +44,14 @@ const PlacementTag = ({ value }: { value: number }) => {
     placement === 'rd'
   } else {
     placement = 'th'
+  }
+
+  if (isLoading) {
+    return <Skeleton width={50} />
+  }
+
+  if (!value) {
+    return <p className="text-text-muted">N / A</p>
   }
 
   return (
@@ -65,7 +80,10 @@ const TraderPage = () => {
 
   const { traderAddress } = useParams<{ traderAddress: string }>() //protocol???
 
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys)))
+  const [protocol, setProtocol] = useQueryState(
+    'protocol',
+    parseAsStringEnum(Object.values(MarketKeys))
+  )
 
   const { data: generalStats, isLoading: isGeneralStatsLoading } = useTraderGeneralStatsQuery(
     traderAddress,
@@ -150,7 +168,38 @@ const TraderPage = () => {
               </TooltipContent>
             </Tooltip>
 
-            <div className="ml-2 flex items-center gap-2 text-xs">
+            <Select value={protocol} onValueChange={(val: MarketKeys) => setProtocol(val)}>
+              <SelectTrigger size="sm">
+                <div className="flex items-center gap-2">
+                  <Image
+                    alt=""
+                    src={MARKETS[protocol].image}
+                    width={16}
+                    height={16}
+                    className="rounded-full"
+                  />
+                  <SelectValue />
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {Object.values(MarketKeys)?.map((entry, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <Image
+                        alt=""
+                        src={MARKETS[entry].image}
+                        width={16}
+                        height={16}
+                        className="rounded-full"
+                      />
+                      <SelectItem value={entry}>{entry}</SelectItem>
+                    </div>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+
+            {/* <div className="ml-2 flex items-center gap-2 text-xs">
               <Image
                 alt=""
                 src={MARKETS[protocol].image}
@@ -162,7 +211,7 @@ const TraderPage = () => {
               <p className="leading-none text-text-muted">
                 {CHAINS[MARKETS[protocol].chain]?.name}
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
 
@@ -224,45 +273,48 @@ const TraderPage = () => {
       </div>
 
       <div className="flex h-full w-[30%] flex-col border-l border-border-background">
-        {generalStats?.trader_comparisons && (
-          <Dropdown name="Rank">
-            <div className="flex border-b border-border-background">
-              <div className="flex flex-1 justify-between border-r border-border-background px-4 py-3">
-                <p className="text-text-secondary">Platform</p>
-                <div className="flex items-center gap-1">
-                  <Image
-                    className="size-4 shrink-0 rounded-full"
-                    src={MARKETS[protocol].image}
-                    alt=""
-                  />
-                  <p>{MARKETS[protocol].name}</p>
-                </div>
-              </div>
-              <div className="flex flex-1 justify-between px-4 py-3">
-                <p className="text-text-secondary">Total Traders</p>
-                <p>{generalStats?.trader_comparisons.total_traders}</p>
+        <Dropdown name="Rank">
+          <div className="flex border-b border-border-background">
+            <div className="flex flex-1 justify-between border-r border-border-background px-4 py-3">
+              <p className="text-text-secondary">Platform</p>
+              <div className="flex items-center gap-1">
+                <Image
+                  className="size-4 shrink-0 rounded-full"
+                  src={MARKETS[protocol].image}
+                  alt=""
+                />
+                <p>{MARKETS[protocol].name}</p>
               </div>
             </div>
-            <div className="flex justify-between border-b border-border-background px-4 py-3">
-              <p className="text-text-secondary">ROI</p>
-              <PlacementTag value={generalStats?.trader_comparisons.roi} />
+            <div className="flex flex-1 justify-between px-4 py-3">
+              <p className="text-text-secondary">Total Traders</p>
+              <p>{generalStats?.trader_comparisons.total_traders || 'N / A'}</p>
             </div>
-            <div className="flex justify-between border-b border-border-background px-4 py-3">
-              <p className="text-text-secondary">Win Rate</p>
-              <PlacementTag value={generalStats?.trader_comparisons.win_rate} />
-            </div>
-            <div className="flex justify-between border-b border-border-background px-4 py-3">
-              <p className="text-text-secondary">Avg. Leverage</p>
-              <PlacementTag value={generalStats?.trader_comparisons.avg_leverage} />
-            </div>
-            <div className="flex justify-between border-b border-border-background px-4 py-3">
-              <p className="text-text-secondary">Avg. Volume</p>
-              <PlacementTag value={generalStats?.trader_comparisons.avg_volume} />
-            </div>
+          </div>
+          <div className="flex justify-between border-b border-border-background px-4 py-3">
+            <p className="text-text-secondary">PnL</p>
+            <PlacementTag
+              isLoading={isGeneralStatsLoading}
+              // value={generalStats?.trader_comparisons.pnl}
+            />
+          </div>
+          <div className="flex justify-between border-b border-border-background px-4 py-3">
+            <p className="text-text-secondary">ROI</p>
+            <PlacementTag
+              isLoading={isGeneralStatsLoading}
+              value={generalStats?.trader_comparisons.roi}
+            />
+          </div>
+          <div className="flex justify-between border-b border-border-background px-4 py-3">
+            <p className="text-text-secondary">Win Rate</p>
+            <PlacementTag
+              isLoading={isGeneralStatsLoading}
+              value={generalStats?.trader_comparisons.win_rate}
+            />
+          </div>
 
-            <PolarChart />
-          </Dropdown>
-        )}
+          <PolarChart />
+        </Dropdown>
 
         <Dropdown name="Activity Feed">
           <ActivityFeed />

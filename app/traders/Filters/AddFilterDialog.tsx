@@ -16,7 +16,6 @@ import { Button } from '../../../components/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 import { TraderStatsFilter } from '../../../types'
-import { FILTER_DEFAULTS } from '../../../constants/filters'
 import { TradersFilter } from '../../../stores/useSettingsStore'
 
 type Props = {
@@ -26,7 +25,7 @@ type Props = {
 const availableFilters = Object.values(TraderStatsFilter)
 
 const AddFilterDialog = ({ activeFiltersState }: Props) => {
-  const [activeFilters, setActiveFilters] = activeFiltersState
+  const [activeFilters /* setActiveFilters */] = activeFiltersState
 
   const [selectedFilters, setSelectedFilters] = useState<TraderStatsFilter[]>([])
 
@@ -41,14 +40,13 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
   }
 
   const onSubmit = () => {
-    setActiveFilters((prev) => [
-      ...prev,
-      ...selectedFilters.map((item) => {
-        const newFilter: TradersFilter = FILTER_DEFAULTS.find((entry) => entry.filter === item)
-
-        return newFilter
-      }),
-    ])
+    // setActiveFilters((prev) => [
+    //   ...prev,
+    //   ...selectedFilters.map((item) => {
+    //     const newFilter: TradersFilter = FILTER_DEFAULTS.find((entry) => entry.filter === item)
+    //     return newFilter
+    //   }),
+    // ])
   }
 
   return (

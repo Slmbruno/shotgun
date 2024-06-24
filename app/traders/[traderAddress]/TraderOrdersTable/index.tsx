@@ -85,7 +85,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
         ]}
       />
 
-      <div className="custom-scrollbar relative h-[600px] overflow-auto rounded-[10px] border border-border-background">
+      <div className="custom-scrollbar relative max-h-[600px] overflow-auto rounded-[10px] border border-border-background">
         <table className="grid border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
