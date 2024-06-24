@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import { SkeletonTheme } from 'react-loading-skeleton'
 
 import './globals.css'
@@ -20,10 +21,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <SkeletonTheme baseColor="#25293D" highlightColor="#353B52">
         <html lang="en">
           <body>
-            <TooltipProvider>
-              <Layout>{children}</Layout>
-            </TooltipProvider>
-            <Toaster />
+            <Suspense>
+              <TooltipProvider>
+                <Layout>{children}</Layout>
+              </TooltipProvider>
+              <Toaster />
+            </Suspense>
           </body>
         </html>
       </SkeletonTheme>

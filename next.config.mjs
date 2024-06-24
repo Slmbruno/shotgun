@@ -17,14 +17,10 @@ const nextConfig = {
 
     return config
   },
- 
 }
 
-export default  withPWA({
+export default withPWA({
   dest: 'public',
   disable: process.env.NODE_ENV === 'development',
   skipWaiting: true,
 })(nextConfig)
-
-
-
