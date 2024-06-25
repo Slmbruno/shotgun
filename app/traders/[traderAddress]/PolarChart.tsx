@@ -4,6 +4,7 @@ import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsReact from 'highcharts-react-official'
+import { formatPercentage } from '../../../utils/format'
 
 HighchartsMore(Highcharts)
 
@@ -24,18 +25,35 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
       labels: {
         style: { color: '#fff' },
         formatter: function () {
-          console.log(this.pos % data.length)
-          const dataPoint = data[this.pos % data.length]
+          const dataPoint = data[this.pos / (360 / data.length)]
           return dataPoint?.label
         },
       },
     },
     yAxis: {
       min: 0,
+      max: 100,
       gridLineWidth: 1,
       gridLineColor: '#21263D',
       gridLineInterpolation: 'polygon',
       tickAmount: 1,
+      showFirstLabel: false,
+    },
+    tooltip: {
+      padding: 8,
+      outside: true,
+      borderRadius: 6,
+      shadow: false,
+      useHTML: true,
+      formatter: function (this: Highcharts.TooltipFormatterContextObject) {
+        return `
+                <div>
+                  <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">
+                     ${formatPercentage(this.y)}
+                  </div>
+                </div>
+              `
+      },
     },
     plotOptions: {
       series: {
@@ -60,6 +78,7 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
         data: data.map((item) => item.value),
         type: 'area',
         color: '#C4FFAF',
+        lineWidth: 1,
         fillColor: 'rgba(196, 255, 175, 0.1)',
       },
     ],

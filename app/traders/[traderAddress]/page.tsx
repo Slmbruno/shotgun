@@ -318,10 +318,28 @@ const TraderPage = () => {
 
                 <PolarChart
                   data={[
-                    { value: generalStatsQuery.data.trader_comparisons.pnl, label: 'PnL' },
-                    { value: generalStatsQuery.data.trader_comparisons.roi, label: 'ROI' },
                     {
-                      value: generalStatsQuery.data.trader_comparisons.win_rate,
+                      value:
+                        100 -
+                        (generalStatsQuery.data.trader_comparisons.pnl /
+                          generalStatsQuery.data.trader_comparisons.total_traders) *
+                          100,
+                      label: 'PNL',
+                    },
+                    {
+                      value:
+                        100 -
+                        (generalStatsQuery.data.trader_comparisons.roi /
+                          generalStatsQuery.data.trader_comparisons.total_traders) *
+                          100,
+                      label: 'ROI',
+                    },
+                    {
+                      value:
+                        100 -
+                        (generalStatsQuery.data.trader_comparisons.win_rate /
+                          generalStatsQuery.data.trader_comparisons.total_traders) *
+                          100,
                       label: 'Win Rate',
                     },
                   ]}
