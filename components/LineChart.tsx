@@ -132,11 +132,11 @@ const LineChart = ({
         },
       },
     },
-    accessibility: { enabled: false },
     title: { text: '' },
     subtitle: { text: '' },
-    credits: { enabled: false },
     legend: { enabled: false },
+    credits: { enabled: false },
+    exporting: { enabled: false },
     xAxis: {
       visible: axes,
       type: 'datetime',
@@ -176,6 +176,7 @@ const LineChart = ({
       useHTML: true,
       enabled: displayTooltip,
       backgroundColor: '#25293D',
+
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         let pointsContent = ''
 

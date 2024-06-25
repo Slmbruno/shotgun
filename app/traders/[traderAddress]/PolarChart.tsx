@@ -13,7 +13,6 @@ const PolarChart = ({ data }: { data: number[] }) => {
       polar: true,
       backgroundColor: 'transparent',
     },
-    title: { text: '' },
     xAxis: {
       min: 0,
       max: 360,
@@ -39,8 +38,11 @@ const PolarChart = ({ data }: { data: number[] }) => {
         groupPadding: 0,
       },
     },
-    credits: { enabled: false },
+    title: { text: '' },
+    subtitle: { text: '' },
     legend: { enabled: false },
+    credits: { enabled: false },
+    exporting: { enabled: false },
     series: [{ type: 'line', data, color: '#C4FFAF' }],
   }
 
