@@ -7,7 +7,7 @@ import HighchartsReact from 'highcharts-react-official'
 
 HighchartsMore(Highcharts)
 
-const PolarChart = ({ data }: { data: number[] }) => {
+const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
   const options: Highcharts.Options = {
     chart: {
       polar: true,
@@ -16,10 +16,19 @@ const PolarChart = ({ data }: { data: number[] }) => {
     xAxis: {
       min: 0,
       max: 360,
+      lineColor: '#21263D',
       tickInterval: 360 / data.length,
       gridLineColor: '#21263D',
       gridLineWidth: 1,
       gridLineDashStyle: 'LongDash',
+      labels: {
+        style: { color: '#fff' },
+        formatter: function () {
+          console.log(this.pos % data.length)
+          const dataPoint = data[this.pos % data.length]
+          return dataPoint?.label
+        },
+      },
     },
     yAxis: {
       min: 0,
@@ -30,8 +39,11 @@ const PolarChart = ({ data }: { data: number[] }) => {
     },
     plotOptions: {
       series: {
-        pointStart: 0,
+        // pointStart: 180,
         pointInterval: 360 / data.length,
+        marker: {
+          enabled: false, // Disable point markers
+        },
       },
       column: {
         pointPadding: 0,
@@ -43,7 +55,14 @@ const PolarChart = ({ data }: { data: number[] }) => {
     legend: { enabled: false },
     credits: { enabled: false },
     exporting: { enabled: false },
-    series: [{ type: 'line', data, color: '#C4FFAF' }],
+    series: [
+      {
+        data: data.map((item) => item.value),
+        type: 'area',
+        color: '#C4FFAF',
+        fillColor: 'rgba(196, 255, 175, 0.1)',
+      },
+    ],
   }
 
   return <HighchartsReact highcharts={Highcharts} options={options} />

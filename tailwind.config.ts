@@ -35,7 +35,7 @@ const config: Config = {
           focus: '#2E4060',
         },
         background: {
-          DEFAULT: '#131625',
+          DEFAULT: '#131520',
           surface: '#1B1F30',
           surface1: '#25293D',
           surface2: '#2D3247',
@@ -84,7 +84,9 @@ const config: Config = {
         },
       },
     },
-    backgroundImage: {},
+    backgroundImage: {
+      'radial-dark': '',
+    },
   },
   plugins: [require('tailwindcss-animate')],
 }

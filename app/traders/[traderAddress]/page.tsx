@@ -34,6 +34,7 @@ import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 import { copyClipboard, getTimeDifference } from '../../../utils'
 import { mapTimeSeriesData } from '../../../utils/timeSeries'
+import Loading from '../../../components/Loading'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
@@ -57,7 +58,7 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
   }
 
   return (
-    <p>
+    <p className="text-loss-focus">
       {value}
       <sup>{placement}</sup>
     </p>
@@ -87,28 +88,15 @@ const TraderPage = () => {
     parseAsStringEnum(Object.values(MarketKeys))
   )
 
-  const { data: generalStats, isLoading: isGeneralStatsLoading } = useTraderGeneralStatsQuery(
-    traderAddress,
-    protocol
-  )
-
-  const { data: allTimeData, isLoading: isAllTimeDataLoading } = useTierStatsQuery(
-    traderAddress,
-    protocol,
-    Tier.ALL_TIME
-  )
-  const { data: timeSeries, isLoading: isTimeSeriesLoading } = useTraderTimeSeries(
-    traderAddress,
-    protocol,
-    Tier.ALL_TIME
-  )
-  console.log(timeSeries)
+  const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
+  const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, Tier.ALL_TIME)
+  const timeSeriesQuery = useTraderTimeSeries(traderAddress, protocol, Tier.ALL_TIME)
 
   const timeSeriesData = useMemo(() => {
-    if (!timeSeries || isTimeSeriesLoading) return []
+    if (!timeSeriesQuery.data || timeSeriesQuery.isLoading) return []
 
-    return mapTimeSeriesData(Object.entries(timeSeries.timeseries || {}))
-  }, [isTimeSeriesLoading, timeSeries])
+    return mapTimeSeriesData(Object.entries(timeSeriesQuery.data.timeseries || {}))
+  }, [timeSeriesQuery.data, timeSeriesQuery.isLoading])
 
   if (!protocol) return null
 
@@ -216,9 +204,9 @@ const TraderPage = () => {
         </div>
 
         <div className="mb-8 flex w-full justify-evenly gap-6 rounded-xl border border-[#1E2034] bg-[#171926] p-4">
-          <Wrapper label="PnL" isLoading={isAllTimeDataLoading}>
+          <Wrapper label="PnL" isLoading={tierStatsQuery.isLoading}>
             <div className="flex items-center gap-3">
-              <Cell className="text-lg" value={allTimeData?.pnl} />
+              <Cell className="text-lg" value={tierStatsQuery.data?.pnl} />
 
               <div className="grid h-12 w-28">
                 <LineChart data={timeSeriesData} axes={false} />
@@ -226,47 +214,47 @@ const TraderPage = () => {
             </div>
           </Wrapper>
           <div className="h-full w-px bg-border-secondary" />
-          <Wrapper label="ROI" isLoading={isAllTimeDataLoading}>
-            <Cell percentage className="text-lg" value={allTimeData?.roi} />
+          <Wrapper label="ROI" isLoading={tierStatsQuery.isLoading}>
+            <Cell percentage className="text-lg" value={tierStatsQuery.data?.roi} />
           </Wrapper>
           <div className="h-full w-px bg-border-secondary" />
-          <Wrapper label="Win Rate" isLoading={isAllTimeDataLoading}>
+          <Wrapper label="Win Rate" isLoading={tierStatsQuery.isLoading}>
             <Cell
               percentage
               className="text-lg"
               value={
-                allTimeData?.wins && allTimeData?.trade_count
-                  ? (allTimeData?.wins / allTimeData?.trade_count) * 100
+                tierStatsQuery.data?.wins && tierStatsQuery.data?.trade_count
+                  ? (tierStatsQuery.data?.wins / tierStatsQuery.data?.trade_count) * 100
                   : null
               }
             />
           </Wrapper>
           <div className="h-full w-px bg-border-secondary" />
-          <Wrapper label="Total Orders" isLoading={isAllTimeDataLoading}>
-            {allTimeData?.trade_count ? (
-              allTimeData.trade_count
+          <Wrapper label="Total Orders" isLoading={tierStatsQuery.isLoading}>
+            {tierStatsQuery.data?.trade_count ? (
+              tierStatsQuery.data.trade_count
             ) : (
               <p className="text-text-muted">N / A</p>
             )}
           </Wrapper>
           <div className="h-full w-px bg-border-secondary" />
-          <Wrapper label="Runtime" isLoading={isGeneralStatsLoading}>
-            {generalStats?.first_open_trade ? (
-              getTimeDifference(generalStats?.first_open_trade)
+          <Wrapper label="Runtime" isLoading={generalStatsQuery.isLoading}>
+            {generalStatsQuery.data?.first_open_trade ? (
+              getTimeDifference(generalStatsQuery.data?.first_open_trade)
             ) : (
               <p className="text-text-muted">N / A</p>
             )}
           </Wrapper>
           <div className="h-full w-px bg-border-secondary" />
-          <Wrapper label="Last Trade" isLoading={isGeneralStatsLoading}>
-            {generalStats?.first_open_trade ? (
-              getTimeDifference(generalStats?.last_closed_trade)
+          <Wrapper label="Last Trade" isLoading={generalStatsQuery.isLoading}>
+            {generalStatsQuery.data?.first_open_trade ? (
+              getTimeDifference(generalStatsQuery.data?.last_closed_trade)
             ) : (
               <p className="text-text-muted">N / A</p>
             )}
           </Wrapper>
           <div className="h-full w-px bg-border-secondary" />
-          <Wrapper label="Followers" isLoading={isGeneralStatsLoading}>
+          <Wrapper label="Followers" isLoading={generalStatsQuery.isLoading}>
             <p className="text-text-muted">N / A</p>
           </Wrapper>
         </div>
@@ -298,41 +286,51 @@ const TraderPage = () => {
             </div>
             <div className="flex flex-1 justify-between px-4 py-3">
               <p className="text-text-secondary">Total Traders</p>
-              <p>{generalStats?.trader_comparisons.total_traders || 'N / A'}</p>
+              <p>{generalStatsQuery.data?.trader_comparisons.total_traders || 'N / A'}</p>
             </div>
           </div>
           <div className="flex justify-between border-b border-border-background px-4 py-3">
             <p className="text-text-secondary">PnL</p>
             <RankingTag
-              isLoading={isGeneralStatsLoading}
-              value={generalStats?.trader_comparisons.pnl}
+              isLoading={generalStatsQuery.isLoading}
+              value={generalStatsQuery.data?.trader_comparisons.pnl}
             />
           </div>
           <div className="flex justify-between border-b border-border-background px-4 py-3">
             <p className="text-text-secondary">ROI</p>
             <RankingTag
-              isLoading={isGeneralStatsLoading}
-              value={generalStats?.trader_comparisons.roi}
+              isLoading={generalStatsQuery.isLoading}
+              value={generalStatsQuery.data?.trader_comparisons.roi}
             />
           </div>
           <div className="flex justify-between border-b border-border-background px-4 py-3">
             <p className="text-text-secondary">Win Rate</p>
             <RankingTag
-              isLoading={isGeneralStatsLoading}
-              value={generalStats?.trader_comparisons.win_rate}
+              isLoading={generalStatsQuery.isLoading}
+              value={generalStatsQuery.data?.trader_comparisons.win_rate}
             />
           </div>
-          <PolarChart
-            data={
-              generalStats //TODO
-                ? [
-                    generalStats?.trader_comparisons.pnl,
-                    generalStats?.trader_comparisons.roi,
-                    generalStats?.trader_comparisons.win_rate,
-                  ]
-                : []
-            }
-          />
+
+          <div className="relative grid size-96 w-full flex-1 place-content-center">
+            {generalStatsQuery.data ? (
+              <>
+                <div className="absolute left-1/2 top-1/2 size-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(110,_122,_173,_0.3)_0%,_rgba(19,_21,_32,_0)_100%)]" />
+
+                <PolarChart
+                  data={[
+                    { value: generalStatsQuery.data.trader_comparisons.pnl, label: 'PnL' },
+                    { value: generalStatsQuery.data.trader_comparisons.roi, label: 'ROI' },
+                    {
+                      value: generalStatsQuery.data.trader_comparisons.win_rate,
+                      label: 'Win Rate',
+                    },
+                  ]}
+                />
+              </>
+            ) : (
+              <Loading />
+            )}
+          </div>
         </Dropdown>
 
         <Dropdown name="Activity Feed">
