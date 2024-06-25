@@ -10,7 +10,7 @@ import {
 } from '@tanstack/react-table'
 import { Search } from 'react-feather'
 import Skeleton from 'react-loading-skeleton'
-import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
 import { useTradesQuery } from '../../../hooks/queries'
 
@@ -21,8 +21,8 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
+import { SortDir, Trade } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
-import { SortDir, Trade, TradeStatus } from '../../../types'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -41,8 +41,8 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
   const [showTradeModal, setShowTradeModal] = useState<Trade | null>(null)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
-  const [{ ordersTab, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
-    ordersTab: parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN),
+  const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
+    isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(tradesSorting).withDefault(
@@ -54,7 +54,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
   const { data: tableData, isLoading } = useTradesQuery(
     selectedTokens,
     selectedProtocols,
-    ordersTab,
+    isOpen,
     sortBy,
     sortDir,
     pageSize,
@@ -97,12 +97,12 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
   })
 
   useEffect(() => {
-    if (ordersTab === TradeStatus.OPEN) {
+    if (isOpen) {
       setColumnVisibility({ PnL: false, 'Liq. Price': true })
     } else {
       setColumnVisibility({ PnL: true, 'Liq. Price': false })
     }
-  }, [ordersTab, table])
+  }, [isOpen, table])
 
   return (
     <>
@@ -119,12 +119,12 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
           />
 
           <TabSwitch
-            activeTab={ordersTab}
-            onChange={(val) => setParams({ ordersTab: val })}
+            activeTab={String(isOpen)}
+            onChange={(val) => setParams({ isOpen: val === 'true' })}
             role="trades_status"
             tabs={[
-              { value: TradeStatus.OPEN, label: 'Open' },
-              { value: TradeStatus.CLOSE, label: 'Closed' },
+              { value: 'true', label: 'Open' },
+              { value: 'false', label: 'Closed' },
             ]}
           />
 
@@ -154,7 +154,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
                       {
                         ['justify-end']:
                           header.id === 'Leverage' ||
-                          header.id === 'Fees' ||
+                          header.id === 'Paid Fees' ||
                           header.id === 'PnL' ||
                           header.id === 'size' ||
                           header.id === 'Liq. Price',
@@ -234,7 +234,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
                           {
                             ['justify-end']:
                               cell.column.id === 'Leverage' ||
-                              cell.column.id === 'Fees' ||
+                              cell.column.id === 'Paid Fees' ||
                               cell.column.id === 'PnL' ||
                               cell.column.id === 'size' ||
                               cell.column.id === 'Liq. Price',

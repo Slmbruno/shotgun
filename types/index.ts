@@ -42,6 +42,7 @@ export interface MarketToken {
   id: string
   image: string
   name: string
+  price: number
 }
 
 export interface AvgTraderStats {

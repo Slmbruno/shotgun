@@ -28,9 +28,7 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
   const table = useReactTable<Trade>({
     data,
     columns: columnsData,
-
     getCoreRowModel: getCoreRowModel(),
-
     debugTable: true,
     manualPagination: true,
   })

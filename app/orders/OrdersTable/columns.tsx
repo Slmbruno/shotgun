@@ -5,8 +5,9 @@ import Cell from '../../../components/Cell'
 import TimeCell from '../../../components/TimeCell'
 import EntryCell from '../../traders/TraderInsights/TraderInsightsTable/EntryCell'
 
-import { Trade } from '../../../types'
-import { MARKETS } from '../../../constants/markets'
+import { Trade, TradeStatus } from '../../../types'
+import LiquidationCell from '../../../components/LiquidationCell'
+import TraderAddressCell from '../../../components/TraderAddressCell'
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -18,15 +19,18 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Protocol',
-    cell: ({ row }) => (
-      <p className="capitalize text-text-secondary">
-        {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chain.toLowerCase()}`}
-      </p>
-    ),
+    cell: ({ row }) => <TraderAddressCell row={row} />,
   }),
   columnHelper.display({
     header: 'Entry',
-    cell: ({ row }) => <EntryCell row={row} />,
+    cell: ({ row }) => (
+      <div className="flex">
+        <EntryCell row={row} />
+        {row.original.status === TradeStatus.LIQUIDATED && (
+          <p className="border border-[#E57070] px-2 py-1 text-[#E57070]">LIQUIDATED</p>
+        )}
+      </div>
+    ),
   }),
   columnHelper.accessor('size', {
     header: 'Size',
@@ -39,11 +43,14 @@ export const columns = [
   columnHelper.display({
     header: 'Liq. Price',
     cell: ({ row }) => (
-      <Cell value={row.original.liquidation_price} colorCoded={false} className="text-end" />
+      <LiquidationCell
+        price={row.original.index_token.price}
+        liquidationPrice={row.original.liquidation_price}
+      />
     ),
   }),
   columnHelper.display({
-    header: 'Fees',
+    header: 'Paid Fees',
     cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} className="text-end" />,
   }),
   columnHelper.display({

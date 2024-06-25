@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
 import Identicon from 'react-identicons'
@@ -9,7 +9,7 @@ import Skeleton from 'react-loading-skeleton'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 import { ArrowLeft, Copy, Share2, Star } from 'react-feather'
 
-import { useTierStatsQuery, useTraderGeneralStatsQuery } from '../hooks'
+import { useTierStatsQuery, useTraderGeneralStatsQuery, useTraderTimeSeries } from '../hooks'
 
 import {
   Select,
@@ -25,6 +25,7 @@ import Cell from '../../../components/Cell'
 import TraderStatsTable from './TraderStatsTable'
 import TraderOrdersTable from './TraderOrdersTable'
 import Dropdown from '../../../components/Dropdown'
+import LineChart from '../../../components/LineChart'
 import { Image, TabSwitch } from '../../../components/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
@@ -32,16 +33,17 @@ import { Tier } from '../../../types'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 import { copyClipboard, getTimeDifference } from '../../../utils'
+import { mapTimeSeriesData } from '../../../utils/timeSeries'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
 
   if (value === 1) {
-    placement === 'st'
+    placement = 'st'
   } else if (value === 2) {
-    placement === 'nd'
+    placement = 'nd'
   } else if (value === 3) {
-    placement === 'rd'
+    placement = 'rd'
   } else {
     placement = 'th'
   }
@@ -92,9 +94,21 @@ const TraderPage = () => {
 
   const { data: allTimeData, isLoading: isAllTimeDataLoading } = useTierStatsQuery(
     traderAddress,
-    Tier.ALL_TIME,
-    protocol
+    protocol,
+    Tier.ALL_TIME
   )
+  const { data: timeSeries, isLoading: isTimeSeriesLoading } = useTraderTimeSeries(
+    traderAddress,
+    protocol,
+    Tier.ALL_TIME
+  )
+  console.log(timeSeries)
+
+  const timeSeriesData = useMemo(() => {
+    if (!timeSeries || isTimeSeriesLoading) return []
+
+    return mapTimeSeriesData(Object.entries(timeSeries.timeseries || {}))
+  }, [isTimeSeriesLoading, timeSeries])
 
   if (!protocol) return null
 
@@ -203,7 +217,13 @@ const TraderPage = () => {
 
         <div className="mb-8 flex w-full justify-evenly gap-6 rounded-xl border border-[#1E2034] bg-[#171926] p-4">
           <Wrapper label="PnL" isLoading={isAllTimeDataLoading}>
-            <Cell className="text-lg" value={allTimeData?.pnl} />
+            <div className="flex items-center gap-3">
+              <Cell className="text-lg" value={allTimeData?.pnl} />
+
+              <div className="grid h-12 w-28">
+                <LineChart data={timeSeriesData} axes={false} />
+              </div>
+            </div>
           </Wrapper>
           <div className="h-full w-px bg-border-secondary" />
           <Wrapper label="ROI" isLoading={isAllTimeDataLoading}>

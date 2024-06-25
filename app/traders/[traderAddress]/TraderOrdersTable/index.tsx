@@ -104,7 +104,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                       {
                         ['justify-end']:
                           header.id === 'Leverage' ||
-                          header.id === 'Fees' ||
+                          header.id === 'Paid Fees' ||
                           header.id === 'PnL' ||
                           header.id === 'size' ||
                           header.id === 'Liq. Price',
@@ -145,7 +145,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                         {
                           ['justify-end']:
                             cell.column.id === 'Leverage' ||
-                            cell.column.id === 'Fees' ||
+                            cell.column.id === 'Paid Fees' ||
                             cell.column.id === 'PnL' ||
                             cell.column.id === 'size' ||
                             cell.column.id === 'Liq. Price',

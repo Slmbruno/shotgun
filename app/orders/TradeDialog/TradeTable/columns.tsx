@@ -41,7 +41,7 @@ export const columns = [
     cell: ({ row }) => <DebtCell row={row} />,
   }),
   columnHelper.display({
-    header: 'Fees',
+    header: 'Paid Fees',
     cell: ({ row }) => <Cell colorCoded={false} value={row.original.fee} className="text-end" />,
   }),
   columnHelper.display({

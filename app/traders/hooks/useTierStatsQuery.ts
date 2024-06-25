@@ -5,7 +5,7 @@ import { MarketKeys } from '../../../constants/markets'
 import { queryKeys } from '../../../constants/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
-const useTierStatsQuery = (traderAddress: string, tier: Tier, protocol: MarketKeys | null) => {
+const useTierStatsQuery = (traderAddress: string, protocol: MarketKeys | null, tier: Tier) => {
   return useQuery({
     queryKey: queryKeys.traderTierStats(traderAddress, tier, protocol),
     queryFn: async () => {

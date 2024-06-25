@@ -111,7 +111,6 @@ const useSettingsStore = create<SettingsState>()(
         traderColumnVisibility: initialTraderColumnVisibility,
         actions: {
           resetFilters: () => {
-            console.log('RESET')
             set(
               (state) => ({
                 ...state,

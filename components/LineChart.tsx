@@ -6,11 +6,9 @@ import { useCurrencyFormat } from '../hooks'
 
 import { TimeSeriesMap } from '../utils/timeSeries'
 import { formatPercentage } from '../utils/format'
-import { TimeSeriesMode } from '../types/timeSeries'
 
 interface Props {
   data: TimeSeriesMap
-  mode: TimeSeriesMode
   axes?: boolean
   tooltipLabel?: boolean
   displayTooltip?: boolean
@@ -19,7 +17,6 @@ interface Props {
 
 const LineChart = ({
   data,
-  mode,
   axes = true,
   tooltipLabel = false,
   displayTooltip = true,
@@ -149,9 +146,7 @@ const LineChart = ({
         dashStyle: 'Dash',
         color: defaultColor,
       },
-      dateTimeLabelFormats: {
-        day: mode === TimeSeriesMode.DAY ? '%H:%M' : '%d %b',
-      },
+      dateTimeLabelFormats: { day: '%d %b' },
       labels: {
         y: 16,
         padding: 0,

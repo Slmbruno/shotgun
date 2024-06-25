@@ -19,7 +19,6 @@ import CHAINS from '../../../constants/chains'
 import { copyClipboard } from '../../../utils'
 import { MARKETS } from '../../../constants/markets'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
-import { TimeSeriesMode } from '../../../types/timeSeries'
 import { formatAddress, formatPercentage } from '../../../utils/format'
 
 const mapSeriesData = (
@@ -118,7 +117,7 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
                   <Loading />
                 </div>
               ) : (
-                <LineChart data={timeSeriesData} mode={TimeSeriesMode.MONTH} />
+                <LineChart data={timeSeriesData} />
               )}
             </div>
           </div>

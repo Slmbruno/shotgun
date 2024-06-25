@@ -1,14 +1,9 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
-import { SkeletonTheme } from 'react-loading-skeleton'
 
 import './globals.css'
 import 'react-loading-skeleton/dist/skeleton.css'
 
-import Layout from '../components/Layout'
-import { Toaster } from '../components/ui/Sonner'
-import TanstackQueryClientProvider from '../context/TanstackQueryClientProvider'
-import { TooltipProvider } from '../components/ui/Tooltip'
+import AppProvider from '../components/AppProvider'
 
 export const metadata: Metadata = {
   title: 'BrandX',
@@ -17,19 +12,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <TanstackQueryClientProvider>
-      <SkeletonTheme baseColor="#25293D" highlightColor="#353B52">
-        <html lang="en">
-          <body>
-            <Suspense>
-              <TooltipProvider>
-                <Layout>{children}</Layout>
-              </TooltipProvider>
-              <Toaster />
-            </Suspense>
-          </body>
-        </html>
-      </SkeletonTheme>
-    </TanstackQueryClientProvider>
+    <html lang="en">
+      <body>
+        <AppProvider>{children}</AppProvider>
+      </body>
+    </html>
   )
 }

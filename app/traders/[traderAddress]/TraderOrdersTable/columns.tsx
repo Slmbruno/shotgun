@@ -7,6 +7,7 @@ import EntryCell from '../../TraderInsights/TraderInsightsTable/EntryCell'
 
 import { Trade } from '../../../../types'
 import { MARKETS } from '../../../../constants/markets'
+import LiquidationCell from '../../../../components/LiquidationCell'
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -39,11 +40,14 @@ export const columns = [
   columnHelper.display({
     header: 'Liq. Price',
     cell: ({ row }) => (
-      <Cell value={row.original.liquidation_price} colorCoded={false} className="text-end" />
+      <LiquidationCell
+        price={row.original.index_token.price}
+        liquidationPrice={row.original.liquidation_price}
+      />
     ),
   }),
   columnHelper.display({
-    header: 'Fees',
+    header: 'Paid Fees',
     cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} className="text-end" />,
   }),
   columnHelper.display({
