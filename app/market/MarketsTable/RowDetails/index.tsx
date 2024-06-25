@@ -7,7 +7,7 @@ import OrdersTable from '../../../orders/OrdersTable'
 import { TabButton } from '../../../../components/ui'
 import TreeMapChart from '../../../../components/TreeMapChart'
 
-import { SortDir, TradeStatus } from '../../../../types'
+import { SortDir } from '../../../../types'
 import { MarketKeys } from '../../../../constants/markets'
 
 const tabs = ['Long vs Short Traders', 'Top Open Orders', 'Treemap'] as const
@@ -25,7 +25,7 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
   const { data } = useTradesQuery(
     selectedTokens,
     selectedProtocols,
-    TradeStatus.OPEN,
+    true,
     'size',
     SortDir.DESC,
     10,
