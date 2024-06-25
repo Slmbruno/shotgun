@@ -51,15 +51,12 @@ const LiquidationBar = ({ row }: Props) => {
     index_token.price
   )
 
-  console.log('healthPercentage', healthPercentage)
-  console.log('Curr Price', index_token.price)
-
   return (
     <div className="h-1 w-full rounded-full bg-[#21263D]">
       <div
         style={{ width: `${healthPercentage}%` }}
         className={cn(
-          'h-full',
+          'h-full rounded-full',
           healthPercentage < 10
             ? 'bg-[#E57070]'
             : healthPercentage < 30

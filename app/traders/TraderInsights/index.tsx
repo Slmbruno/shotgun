@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Layout, Table } from 'react-feather'
 
 import SentimentTable from './SentimentTable'
@@ -23,6 +23,21 @@ type Props = {
 const TraderInsights = ({ tableData, isLoading }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>('Open Orders')
   const [activeLayout, setActiveLayout] = useState<'table' | 'treemap'>('table')
+
+  const { bullSentiment, shortSentiment } = useMemo(() => {
+    let shortVolume = 0
+    let longVolume = 0
+
+    tableData?.global_stats.forEach((entry) => {
+      shortVolume += entry.short_total_volume
+      longVolume += entry.long_total_volume
+    })
+
+    return {
+      bullSentiment: (longVolume / (longVolume + shortVolume)) * 100,
+      shortSentiment: (shortVolume / (longVolume + shortVolume)) * 100,
+    }
+  }, [tableData?.global_stats])
 
   return (
     <div className="flex h-full flex-col">
@@ -52,19 +67,19 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         ) : activeTab === 'Sentiment' ? (
           <div className="flex w-full flex-col gap-2">
             <div className="flex justify-between">
-              {true ? (
-                <p className="text-text-secondary">
-                  Long <span className="text-text">{formatPercentage(50)}</span>
-                </p>
-              ) : (
-                <p className="text-text-secondary">
-                  Short <span className="text-text">{formatPercentage(100 - 50)}</span>
-                </p>
-              )}
-              <p className=""> Open Orders</p>
+              <p className="text-loss-focus">
+                Bulls <span className="text-text">{formatPercentage(bullSentiment)}</span>
+              </p>
+
+              <p className="text-loss-focus">
+                <span className="text-text">{formatPercentage(shortSentiment)}</span> Bears
+              </p>
             </div>
             <div className="flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
-              <div className="h-full rounded-3xl bg-[#539A67]" style={{ width: `${50}%` }} />
+              <div
+                className="h-full rounded-3xl bg-[#539A67]"
+                style={{ width: `${bullSentiment}%` }}
+              />
             </div>
           </div>
         ) : (
