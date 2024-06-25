@@ -21,7 +21,10 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
   )
 
   const columnsData = useMemo(
-    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton width={120} /> }))
+        : columns,
     [isLoading]
   )
 

@@ -42,12 +42,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Liq. Price',
-    cell: ({ row }) => (
-      <LiquidationCell
-        price={row.original.index_token.price}
-        liquidationPrice={row.original.liquidation_price}
-      />
-    ),
+    cell: ({ row }) => <LiquidationCell row={row} />,
   }),
   columnHelper.display({
     header: 'Paid Fees',

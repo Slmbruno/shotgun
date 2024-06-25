@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useEffect, useMemo, useState } from 'react'
 import Skeleton from 'react-loading-skeleton'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
@@ -52,7 +54,8 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   }, [closedPositions, isLoading, openingPositions, activeTab])
 
   const columnsData = useMemo(
-    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    () =>
+      isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton width={60} /> })) : columns,
     [isLoading]
   )
 
@@ -89,7 +92,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
         ]}
       />
 
-      <div className="custom-scrollbar relative max-h-[600px] overflow-auto rounded-[10px] border border-border-background">
+      <div className="custom-scrollbar relative h-[610px] overflow-auto rounded-[10px] border border-border-background">
         <table className="grid border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
