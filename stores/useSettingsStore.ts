@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { devtools, persist } from 'zustand/middleware'
+import { devtools } from 'zustand/middleware'
 import { VisibilityState } from '@tanstack/react-table'
 
 import { CurrencyKeys } from '../types/currencies'
@@ -74,6 +74,7 @@ export type TradersFilter = Filter & {
 interface Actions {
   formatDate: (format: DateFormat) => void
   setFilters: (filters: TradersFilter[]) => void
+  setAddress: (newAddress: string) => void
   resetFilters: () => void
   updateCurrency: (currency: CurrencyInfo) => void
   toggleGlobalColumnVisibility: (option: string) => void
@@ -81,6 +82,7 @@ interface Actions {
 }
 
 export interface SettingsState {
+  address: string | null
   filters: TradersFilter[]
   dateFormat: DateFormat
   currency: CurrencyInfo
@@ -97,86 +99,97 @@ const initialFiltersState = FILTER_DEFAULTS.filter(
 )
 const useSettingsStore = create<SettingsState>()(
   devtools(
-    persist(
-      immer((set, get) => ({
-        filters: initialFiltersState,
-        dateFormat: DateFormat.EN_GB,
-        currency: {
-          id: null,
-          key: CurrencyKeys.USD,
-          symbol: '$',
+    // persist(
+    immer((set, get) => ({
+      address: null,
+      filters: initialFiltersState,
+      dateFormat: DateFormat.EN_GB,
+      currency: {
+        id: null,
+        key: CurrencyKeys.USD,
+        symbol: '$',
+      },
+      devMode: false,
+      globalColumnVisibility: initialGlobalColumnVisibility,
+      traderColumnVisibility: initialTraderColumnVisibility,
+      actions: {
+        setAddress: (newAddress) => {
+          set(
+            (state) => ({
+              ...state,
+              address: newAddress,
+            }),
+            false,
+            `setAddress (${newAddress})`
+          )
         },
-        devMode: false,
-        globalColumnVisibility: initialGlobalColumnVisibility,
-        traderColumnVisibility: initialTraderColumnVisibility,
-        actions: {
-          resetFilters: () => {
-            set(
-              (state) => ({
-                ...state,
-                filters: initialFiltersState,
-              }),
-              false,
-              `resetFilters`
-            )
-          },
-          setFilters: (newFilters) => {
-            set({ filters: newFilters }, false, `setFilters (${newFilters})`)
-          },
-          formatDate: (format) => {
-            set({ dateFormat: format }, false, `formatDate (${format})`)
-          },
-          updateCurrency: (newCurrency) => {
-            if (!newCurrency) return
-
-            set({ currency: newCurrency }, false, `updateCurrency(${newCurrency})`)
-          },
-          toggleTraderColumnVisibility: (option: string) => {
-            const prevVisibilityState = { ...get().traderColumnVisibility }
-
-            const prevOptionState = prevVisibilityState[option]
-
-            let updatedOptions: VisibilityState = {}
-
-            if (prevOptionState === undefined) {
-              updatedOptions = { ...prevVisibilityState, [option]: false }
-            } else {
-              updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
-            }
-
-            set(
-              { traderColumnVisibility: updatedOptions },
-              false,
-              `toggleTraderColumnVisibility: ${option}`
-            )
-          },
-          toggleGlobalColumnVisibility: (option: string) => {
-            const prevVisibilityState = { ...get().globalColumnVisibility }
-
-            const prevOptionState = prevVisibilityState[option]
-
-            let updatedOptions: VisibilityState = {}
-
-            if (prevOptionState === undefined) {
-              updatedOptions = { ...prevVisibilityState, [option]: false }
-            } else {
-              updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
-            }
-
-            set(
-              { globalColumnVisibility: updatedOptions },
-              false,
-              `toggleGlobalColumnVisibility: ${option}`
-            )
-          },
+        resetFilters: () => {
+          set(
+            (state) => ({
+              ...state,
+              filters: initialFiltersState,
+            }),
+            false,
+            `resetFilters`
+          )
         },
-      })),
-      {
-        name: 'settings',
-        partialize: (state) =>
-          Object.fromEntries(Object.entries(state).filter(([key]) => !['actions'].includes(key))),
-      }
-    ),
+        setFilters: (newFilters) => {
+          set({ filters: newFilters }, false, `setFilters (${newFilters})`)
+        },
+        formatDate: (format) => {
+          set({ dateFormat: format }, false, `formatDate (${format})`)
+        },
+        updateCurrency: (newCurrency) => {
+          if (!newCurrency) return
+
+          set({ currency: newCurrency }, false, `updateCurrency(${newCurrency})`)
+        },
+        toggleTraderColumnVisibility: (option: string) => {
+          const prevVisibilityState = { ...get().traderColumnVisibility }
+
+          const prevOptionState = prevVisibilityState[option]
+
+          let updatedOptions: VisibilityState = {}
+
+          if (prevOptionState === undefined) {
+            updatedOptions = { ...prevVisibilityState, [option]: false }
+          } else {
+            updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
+          }
+
+          set(
+            { traderColumnVisibility: updatedOptions },
+            false,
+            `toggleTraderColumnVisibility: ${option}`
+          )
+        },
+        toggleGlobalColumnVisibility: (option: string) => {
+          const prevVisibilityState = { ...get().globalColumnVisibility }
+
+          const prevOptionState = prevVisibilityState[option]
+
+          let updatedOptions: VisibilityState = {}
+
+          if (prevOptionState === undefined) {
+            updatedOptions = { ...prevVisibilityState, [option]: false }
+          } else {
+            updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
+          }
+
+          set(
+            { globalColumnVisibility: updatedOptions },
+            false,
+            `toggleGlobalColumnVisibility: ${option}`
+          )
+        },
+      },
+    })),
+    // {
+    //   name: 'settings',
+    //   partialize: (state) =>
+    //     Object.fromEntries(Object.entries(state).filter(([key]) => !['actions'].includes(key))),
+    // }
+    // ),
     {
       name: 'Settings',
       enabled: process.env.NODE_ENV === 'development',

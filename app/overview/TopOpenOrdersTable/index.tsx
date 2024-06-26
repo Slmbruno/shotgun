@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 import Skeleton from 'react-loading-skeleton'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
@@ -18,15 +18,10 @@ const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
-  pairs?: string[]
-  isCompactTable?: boolean
-  protocols?: MarketKeys[]
+  protocols: MarketKeys[]
 }
 
-const TopOpenOrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Props) => {
-  const [selectedTokens] = useState(pairs)
-  const [selectedProtocols] = useState(protocols)
-
+const TopOpenOrdersTable = ({ protocols }: Props) => {
   const [{ isOpen, page, pageSize, sortBy, sortDir }] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
@@ -36,8 +31,8 @@ const TopOpenOrdersTable = ({ isCompactTable = false, protocols = [], pairs = []
   })
 
   const { data: tableData, isLoading } = useTradesQuery(
-    selectedTokens,
-    selectedProtocols,
+    [],
+    protocols,
     isOpen,
     sortBy,
     sortDir,
@@ -85,11 +80,7 @@ const TopOpenOrdersTable = ({ isCompactTable = false, protocols = [], pairs = []
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn(
-                    'flex truncate px-4 py-3 font-normal leading-none text-text-secondary',
-                    header.id === 'expander' ? 'w-12' : 'flex-1',
-                    {
-                      ['bg-background']: !isCompactTable,
-                    }
+                    'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary'
                   )}
                 >
                   {!header.isPlaceholder && (

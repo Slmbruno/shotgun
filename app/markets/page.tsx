@@ -2,11 +2,11 @@ import Head from 'next/head'
 
 import MarketsTable from './MarketsTable'
 
-function Market() {
+function Markets() {
   return (
     <div className="flex h-full flex-col">
       <Head>
-        <title>Market</title>
+        <title>Markets</title>
       </Head>
 
       <MarketsTable />
@@ -14,4 +14,4 @@ function Market() {
   )
 }
 
-export default Market
+export default Markets

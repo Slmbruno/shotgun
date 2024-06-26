@@ -1,8 +1,12 @@
 'use client'
 
 import Head from 'next/head'
+import Link from 'next/link'
+import { useState } from 'react'
 import { Share } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
+
+import { useCurrencyFormat } from '../../hooks'
 
 import {
   Select,
@@ -12,16 +16,17 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../components/ui/Select'
+import MyOrdersTable from './MyOrdersTable'
 import FollowersTable from './FollowersTable'
 import Dropdown from '../../components/Dropdown'
 import MarketStatsTable from './MarketStatsTable'
 import ActivityFeed from '../traders/ActivityFeed'
 import TopOpenOrdersTable from './TopOpenOrdersTable'
-import { Button, Image } from '../../components/ui'
+import { Button, Image, TabButton, TabSwitch } from '../../components/ui'
 
+import { useSettingsStore } from '../../stores'
 import { formatAddress } from '../../utils/format'
 import { MARKETS, MarketKeys } from '../../constants/markets'
-import Link from 'next/link'
 
 const Thread = () => (
   <div className="flex flex-col gap-3 px-4 py-3 text-loss-focus">
@@ -72,11 +77,22 @@ const Wrapper = ({
     {children}
   </div>
 )
+
+const tabs = ['Open', 'Closed'] as const
+type Tab = (typeof tabs)[number]
+
 function Overview() {
+  const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [protocol, setProtocol] = useQueryState(
     'protocol',
     parseAsStringEnum(Object.values(MarketKeys)).withDefault(MarketKeys.GMX)
   )
+  const [myTab, setMyTab] = useState<Tab>('Open')
+
+  const { formatCurrency } = useCurrencyFormat()
+
+  const address = useSettingsStore((s) => s.address)
+  const { setAddress } = useSettingsStore((s) => s.actions)
 
   return (
     <div className="flex h-full w-full">
@@ -85,49 +101,60 @@ function Overview() {
       </Head>
 
       <div className="flex h-full w-[70%] flex-col px-8 py-5">
-        <div className="mb-9 flex w-fit items-center gap-6">
-          <h1 className="text-2xl">Overview</h1>
+        <div className="flex items-center justify-between">
+          <div className="mb-9 flex w-fit items-center gap-6">
+            <h1 className="text-2xl">Overview</h1>
 
-          <Select value={protocol} onValueChange={(val: MarketKeys) => setProtocol(val)}>
-            <SelectTrigger size="sm">
-              <div className="flex items-center gap-2">
-                <Image
-                  alt=""
-                  src={MARKETS[protocol].image}
-                  width={16}
-                  height={16}
-                  className="rounded-full"
-                />
-                <SelectValue />
-              </div>
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {Object.values(MarketKeys)?.map((entry, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
-                    <Image
-                      alt=""
-                      src={MARKETS[entry].image}
-                      width={16}
-                      height={16}
-                      className="rounded-full"
-                    />
-                    <SelectItem value={entry}>{entry}</SelectItem>
-                  </div>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+            <Select value={protocol} onValueChange={(val: MarketKeys) => setProtocol(val)}>
+              <SelectTrigger size="sm">
+                <div className="flex items-center gap-2">
+                  <Image
+                    alt=""
+                    src={MARKETS[protocol].image}
+                    width={16}
+                    height={16}
+                    className="rounded-full"
+                  />
+                  <SelectValue />
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {Object.values(MarketKeys)?.map((entry, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <Image
+                        alt=""
+                        src={MARKETS[entry].image}
+                        width={16}
+                        height={16}
+                        className="rounded-full"
+                      />
+                      <SelectItem value={entry}>{entry}</SelectItem>
+                    </div>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <TabSwitch
+            activeTab={activeTab}
+            tabs={[
+              { value: 'Perps', label: 'Perps' },
+              { value: 'Spot', label: 'Spot' },
+            ]}
+            role="perps"
+            onChange={setActiveTab}
+          />
         </div>
-
         <div className="grid grid-cols-2 gap-x-7 gap-y-9">
           <Wrapper title="Most Followed Traders" route="/traders">
             <FollowersTable />
           </Wrapper>
           <Wrapper title="Top Open Orders" route="/orders">
-            <TopOpenOrdersTable />
+            <TopOpenOrdersTable protocols={[protocol]} />
           </Wrapper>
-          <Wrapper title="Market Stats" route="/market">
+          <Wrapper title="Market Stats" route="/markets">
             <MarketStatsTable />
           </Wrapper>
           <Wrapper title="Social Feed" route="">
@@ -142,17 +169,90 @@ function Overview() {
 
       <div className="flex h-full w-[30%] flex-col border-l border-border-background">
         <Dropdown name="Your Positions">
-          <div className="flex h-full flex-col items-center justify-center">
-            <p className="mb-6 text-center">CHECK YOUR CURRENT POSITIONS</p>
-            <Button>Connect Wallet</Button>
-          </div>
+          {address ? (
+            <div className="flex h-full flex-col">
+              <div className="flex gap-2 border-b border-border-background p-3">
+                {tabs.map((tab) => (
+                  <TabButton key={tab} active={myTab === tab} onClick={() => setMyTab(tab)}>
+                    {tab}
+                  </TabButton>
+                ))}
+              </div>
+
+              <MyOrdersTable address={address} protocol={protocol} />
+            </div>
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center">
+              <p className="mb-6 text-center">CHECK YOUR CURRENT POSITIONS</p>
+              <Button onClick={() => setAddress('0x4cd80aa0ce4881eb8679eda1f6fbe3d89aec0f7f')}>
+                Connect Wallet
+              </Button>
+            </div>
+          )}
         </Dropdown>
 
         <Dropdown name="Your Referral Stats">
-          <div className="flex h-full flex-col items-center justify-center">
-            <p className="mb-6 text-center">GET STARTED WITH YOUR FIRST REFERRAL AND EARN FEES</p>
-            <Button>Connect Wallet</Button>
-          </div>
+          {address ? (
+            <div className="flex h-full flex-col">
+              <div className="flex items-center justify-between border-b border-border-background px-4 py-3">
+                <div className="flex gap-5">
+                  <div>
+                    <p className="mb-1 text-text-secondary">Referral Points</p>
+                    <p className="font-semibold">
+                      123.42 <span className="text-text-muted">/180</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 text-primary">
+                  Tier 1
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between px-3 py-2">
+                <p className="text-text-secondary">Referral Code</p>
+
+                <div className="flex items-center gap-2 rounded-xl border border-border py-1.5 pl-3 pr-1.5">
+                  <p className="truncate">af345432r5sdr3425egfreg34wf25t1</p>
+                  <button className="rounded-md bg-[#25293D] px-2 py-1 font-semibold text-primary">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div className="h-2 w-full bg-border-background" />
+
+              <div className="flex justify-between border-b border-border-background p-3">
+                <p className="text-text-secondary">Total Volume</p>
+                <p>{formatCurrency(113214.65)}</p>
+              </div>
+              <div className="flex justify-between border-b border-border-background p-3">
+                <p className="text-text-secondary">Volume Per Trade</p>
+                <p>{formatCurrency(2600.23)}</p>
+              </div>
+              <div className="flex border-b border-border-background">
+                <div className="flex flex-1 justify-between border-r border-border-background p-3">
+                  <p className="text-text-secondary">Users</p>
+                  <p>12</p>
+                </div>
+                <div className="flex flex-1 justify-between border-r border-border-background p-3">
+                  <p className="text-text-secondary">Trades</p>
+                  <p>34</p>
+                </div>
+                <div className="flex flex-1 justify-between p-3">
+                  <p className="text-text-secondary">Sign Ups</p>
+                  <p>11</p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center">
+              <p className="mb-6 text-center">GET STARTED WITH YOUR FIRST REFERRAL AND EARN FEES</p>
+              <Button onClick={() => setAddress('0x4cd80aa0ce4881eb8679eda1f6fbe3d89aec0f7f')}>
+                Connect Wallet
+              </Button>
+            </div>
+          )}
         </Dropdown>
 
         <Dropdown name="Global Activity Feed">

@@ -1,9 +1,7 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { Trade, TradeStatus } from '../../../types'
-import SizeCell from '../../../components/tableCells/SizeCell'
-import EntryCell from '../../../components/tableCells/EntryCell'
-import { TraderAddressCell } from '../../../components/tableCells'
+import { EntryCell, TraderAddressCell, SizeCell } from '../../../components/tableCells'
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -25,6 +23,6 @@ export const columns = [
   }),
   columnHelper.accessor('size', {
     header: 'Size',
-    cell: ({ row }) => <SizeCell row={row} />,
+    cell: ({ row }) => <SizeCell data={row.original} />,
   }),
 ]

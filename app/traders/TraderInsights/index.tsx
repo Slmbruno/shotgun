@@ -65,22 +65,21 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
             />
           </>
         ) : activeTab === 'Sentiment' ? (
-          <div className="flex w-full flex-col gap-2">
-            <div className="flex justify-between">
-              <p className="text-loss-focus">
-                Bulls <span className="text-text">{formatPercentage(bullSentiment)}</span>
-              </p>
+          <div className="flex w-full items-center gap-3">
+            <p className="text-loss-focus">
+              Bulls <span className="text-text">{formatPercentage(bullSentiment)}</span>
+            </p>
 
-              <p className="text-loss-focus">
-                <span className="text-text">{formatPercentage(shortSentiment)}</span> Bears
-              </p>
-            </div>
-            <div className="flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
+            <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
               <div
                 className="h-full rounded-3xl bg-[#539A67]"
                 style={{ width: `${bullSentiment}%` }}
               />
             </div>
+
+            <p className="text-loss-focus">
+              <span className="text-text">{formatPercentage(shortSentiment)}</span> Bears
+            </p>
           </div>
         ) : (
           <p className="w-full text-center text-text-muted">Long Traders vs Short Traders</p>

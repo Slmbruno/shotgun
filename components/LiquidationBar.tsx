@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { Row } from '@tanstack/react-table'
 
 import { cn } from '../utils'
 import { Trade } from '../types'
@@ -38,14 +37,14 @@ function calculateHealthPercentage(
 }
 
 interface Props {
-  row: Row<Trade>
+  data: Trade
 }
 
-const LiquidationBar = ({ row }: Props) => {
-  const { index_token, liquidation_price, average_price, is_long } = row.original
+const LiquidationBar = ({ data }: Props) => {
+  const { index_token, liquidation_price, average_price, is_long } = data
 
   if (!index_token.price) {
-    return <p className="text-text-muted">N / A</p>
+    return null
   }
 
   const healthPercentage = calculateHealthPercentage(

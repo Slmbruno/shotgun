@@ -33,6 +33,6 @@ export const columns = [
   columnHelper.display({
     id: 'Size',
     header: () => null,
-    cell: ({ row }) => <SizeCell row={row} />,
+    cell: ({ row }) => <SizeCell data={row.original} />,
   }),
 ]

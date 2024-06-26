@@ -32,7 +32,7 @@ const nav: NavigationRoute[] = [
   },
   {
     text: 'Market',
-    route: '/market',
+    route: '/markets',
   },
   {
     text: 'Referral',

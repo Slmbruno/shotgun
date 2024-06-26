@@ -2,7 +2,7 @@ import { ChevronRight } from 'react-feather'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { Trade, TradeStatus } from '../../../types'
-import LiquidationCell from '../../../components/LiquidationCell'
+import LiquidationCell from '../../../components/tableCells/LiquidationCell'
 import { Cell, TimeCell, EntryCell, TraderAddressCell } from '../../../components/tableCells'
 
 const columnHelper = createColumnHelper<Trade>()
