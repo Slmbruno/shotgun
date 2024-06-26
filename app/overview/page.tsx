@@ -21,6 +21,7 @@ import { Button, Image } from '../../components/ui'
 
 import { formatAddress } from '../../utils/format'
 import { MARKETS, MarketKeys } from '../../constants/markets'
+import Link from 'next/link'
 
 const Thread = () => (
   <div className="flex flex-col gap-3 px-4 py-3 text-loss-focus">
@@ -49,11 +50,24 @@ const Thread = () => (
   </div>
 )
 
-const Wrapper = ({ children, title }: { children?: React.ReactNode; title: string }) => (
+const Wrapper = ({
+  route,
+  title,
+  children,
+}: {
+  route: string
+  title: string
+  children?: React.ReactNode
+}) => (
   <div className="flex flex-col gap-4">
     <div className="flex justify-between">
       <h2 className="text-base">{title}</h2>
-      <button className="px-3 py-1.5 text-xs font-semibold text-text-secondary">Show More</button>
+      <Link
+        href={route}
+        className="rounded-[10px] px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-[#222535]"
+      >
+        Show More
+      </Link>
     </div>
     {children}
   </div>
@@ -107,16 +121,16 @@ function Overview() {
         </div>
 
         <div className="grid grid-cols-2 gap-x-7 gap-y-9">
-          <Wrapper title="Most Followed Traders">
+          <Wrapper title="Most Followed Traders" route="/traders">
             <FollowersTable />
           </Wrapper>
-          <Wrapper title="Top Open Orders">
+          <Wrapper title="Top Open Orders" route="/orders">
             <TopOpenOrdersTable />
           </Wrapper>
-          <Wrapper title="Market Stats">
+          <Wrapper title="Market Stats" route="/market">
             <MarketStatsTable />
           </Wrapper>
-          <Wrapper title="Social Feed">
+          <Wrapper title="Social Feed" route="">
             <div className="rounded-xl border border-border-background">
               <Thread />
               <Thread />

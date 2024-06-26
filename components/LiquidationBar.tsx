@@ -44,6 +44,10 @@ interface Props {
 const LiquidationBar = ({ row }: Props) => {
   const { index_token, liquidation_price, average_price, is_long } = row.original
 
+  if (!index_token.price) {
+    return <p className="text-text-muted">N / A</p>
+  }
+
   const healthPercentage = calculateHealthPercentage(
     is_long,
     average_price,

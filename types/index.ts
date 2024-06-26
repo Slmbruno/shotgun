@@ -39,10 +39,10 @@ export const tierLabelMap = {
 
 export interface MarketToken {
   denom: string | null
-  id: string | null
+  id: string
   image: string | null
   name: string | null
-  price: number
+  price: number | null
 }
 
 export interface AvgTraderStats {

@@ -25,7 +25,7 @@ const EntryCell = ({ row }: Props) => {
 
       <Image
         alt=""
-        src={row.original.index_token.image}
+        src={row.original.index_token.image || ''}
         className="size-[14px] shrink-0 rounded-full border border-border"
       />
 
