@@ -13,6 +13,7 @@ import {
 } from '../../components/ui/Select'
 
 import { Tier, tierLabelMap } from '../../types'
+import Chart from './Chart'
 
 const GraphCard = ({
   title,
@@ -72,7 +73,7 @@ function Referral() {
 
       <div className="mb-4 flex justify-between">
         <h3 className="text-base font-semibold text-text-secondary">Total Stats</h3>
-        <Select defaultValue={tier} onValueChange={(val) => setTier({ tier: val as Tier })}>
+        <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
           <SelectTrigger className="w-[150px]">
             <SelectValue placeholder="Sort By" />
           </SelectTrigger>
@@ -97,19 +98,27 @@ function Referral() {
         <GraphCard
           title="Users Registered"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        ></GraphCard>
+        >
+          <Chart />
+        </GraphCard>
         <GraphCard
           title="Total Orders"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        ></GraphCard>
+        >
+          <Chart />
+        </GraphCard>
         <GraphCard
           title="Total Volume"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        ></GraphCard>
+        >
+          <Chart />
+        </GraphCard>
         <GraphCard
           title="Total Earnings/Points"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        ></GraphCard>
+        >
+          <Chart />
+        </GraphCard>
       </div>
     </div>
   )

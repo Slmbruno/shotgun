@@ -19,7 +19,7 @@ const LiquidationCell = ({ row }: Props) => {
   return (
     <div className="flex w-full flex-col items-end gap-2">
       <p>{formatCurrency(row.original.liquidation_price)}</p>
-      <LiquidationBar row={row} />
+      <LiquidationBar data={row.original} />
     </div>
   )
 }
