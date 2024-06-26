@@ -21,8 +21,8 @@ const config: Config = {
       },
       colors: {
         primary: {
-          DEFAULT: '#D9FBCD',
-          light: '#FBCFE8',
+          DEFAULT: '#C4FFAF',
+          light: '#D9FBCD',
           dark: '#94C284',
           hover: '#EB336F',
           focus: '#EA1A5F',
@@ -82,6 +82,20 @@ const config: Config = {
           DEFAULT: '#48F4FF',
           dark: '#2B5E61',
         },
+      },
+      keyframes: {
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' },
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
       },
     },
     backgroundImage: {

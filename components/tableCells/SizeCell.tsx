@@ -3,11 +3,11 @@
 import React from 'react'
 import { Row } from '@tanstack/react-table'
 
-import { useCurrencyFormat } from '../../../../hooks'
+import { useCurrencyFormat } from '../../hooks'
 
-import { cn } from '../../../../utils'
-import { Trade } from '../../../../types'
-import LiquidationBar from '../../../../components/LiquidationBar'
+import { cn } from '../../utils'
+import { Trade } from '../../types'
+import LiquidationBar from '../LiquidationBar'
 
 interface Props {
   row: Row<Trade>

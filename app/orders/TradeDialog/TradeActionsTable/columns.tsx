@@ -3,10 +3,8 @@
 import { createColumnHelper } from '@tanstack/react-table'
 import { ArrowDown, ArrowUp, Square, X } from 'react-feather'
 
-import Cell from '../../../../components/Cell'
-import TimeCell from '../../../../components/TimeCell'
-
 import { TradeAction } from '../../../../types'
+import { Cell, TimeCell } from '../../../../components/tableCells'
 
 const columnHelper = createColumnHelper<TradeAction>()
 

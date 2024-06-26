@@ -1,6 +1,8 @@
+'use client'
+
 import React from 'react'
 
-import { useCurrencyFormat } from '../../../hooks'
+import { useCurrencyFormat } from '../../hooks'
 
 interface Props {
   vol: number

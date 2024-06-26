@@ -15,7 +15,7 @@ interface NavigationRoute {
 const nav: NavigationRoute[] = [
   {
     text: 'Overview',
-    route: '/',
+    route: '/overview',
   },
   {
     text: 'Trade',
@@ -37,10 +37,6 @@ const nav: NavigationRoute[] = [
   {
     text: 'Referral',
     route: '/referral',
-  },
-  {
-    text: 'Leaderboard',
-    route: '/leaderboard',
   },
   {
     text: 'Stats',
@@ -80,7 +76,7 @@ const Header = () => {
               href={item.route}
               className={cn(
                 'cursor-pointer whitespace-nowrap px-3',
-                pathname === item.route ? 'font-semibold text-primary' : 'text-text-muted'
+                pathname === item.route ? 'font-semibold text-primary-light' : 'text-text-muted'
               )}
             >
               {item.text}

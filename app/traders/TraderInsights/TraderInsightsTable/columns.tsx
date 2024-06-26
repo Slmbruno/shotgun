@@ -1,8 +1,8 @@
 import { createColumnHelper } from '@tanstack/react-table'
 import Identicon from 'react-identicons'
 
-import SizeCell from './SizeCell'
-import EntryCell from './EntryCell'
+import SizeCell from '../../../../components/tableCells/SizeCell'
+import EntryCell from '../../../../components/tableCells/EntryCell'
 
 import { Trade } from '../../../../types'
 import { formatAddress } from '../../../../utils/format'

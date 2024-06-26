@@ -1,6 +1,5 @@
-'use client'
-
 import Head from 'next/head'
+
 import MarketsTable from './MarketsTable'
 
 function Market() {

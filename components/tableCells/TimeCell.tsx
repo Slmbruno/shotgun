@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { useDateFormat, useTimeFormat } from '../hooks'
+import { useDateFormat, useTimeFormat } from '../../hooks'
 
 const TimeCell = ({ timestamp }: { timestamp: number }) => {
   const formatDate = useDateFormat()

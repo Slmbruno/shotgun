@@ -21,11 +21,12 @@ import {
 } from '../../../components/ui/Select'
 import PolarChart from './PolarChart'
 import ActivityFeed from '../ActivityFeed'
-import Cell from '../../../components/Cell'
+import Loading from '../../../components/Loading'
 import TraderStatsTable from './TraderStatsTable'
 import TraderOrdersTable from './TraderOrdersTable'
 import Dropdown from '../../../components/Dropdown'
 import LineChart from '../../../components/LineChart'
+import { Cell } from '../../../components/tableCells'
 import { Image, TabSwitch } from '../../../components/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
@@ -34,7 +35,6 @@ import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 import { copyClipboard, getTimeDifference } from '../../../utils'
 import { mapTimeSeriesData } from '../../../utils/timeSeries'
-import Loading from '../../../components/Loading'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''

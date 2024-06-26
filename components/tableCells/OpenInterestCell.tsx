@@ -1,15 +1,13 @@
-'use client'
-
 import React from 'react'
 
-import { useCurrencyFormat } from '../../../../hooks'
+import { useCurrencyFormat } from '../../hooks'
 
 interface Props {
   vol: number
   orders: number
 }
 
-const CurrencyCell = ({ vol, orders }: Props) => {
+const OpenInterestCell = ({ vol, orders }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
   return (
@@ -20,4 +18,4 @@ const CurrencyCell = ({ vol, orders }: Props) => {
   )
 }
 
-export default CurrencyCell
+export default OpenInterestCell

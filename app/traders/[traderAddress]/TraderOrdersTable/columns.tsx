@@ -1,9 +1,7 @@
 import { ChevronRight } from 'react-feather'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import Cell from '../../../../components/Cell'
-import TimeCell from '../../../../components/TimeCell'
-import EntryCell from '../../TraderInsights/TraderInsightsTable/EntryCell'
+import { Cell, EntryCell, TimeCell } from '../../../../components/tableCells'
 
 import { Trade } from '../../../../types'
 import { MARKETS } from '../../../../constants/markets'

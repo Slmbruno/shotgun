@@ -16,13 +16,13 @@ import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
 import RowDetails from './RowDetails'
-import CurrencyCell from './CurrencyCell'
-import Cell from '../../../components/Cell'
+import CurrencyCell from '../../../components/tableCells/OpenInterestCell'
 import TableFallback from '../../../components/TableFallback'
 import { Image, ImagesStack, Input, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { MarketGlobalStats } from '../../../types'
+import { Cell } from '../../../components/tableCells'
 import { formatPercentage } from '../../../utils/format'
 import { MARKETS, MarketKeys, aggregatedPairs } from '../../../constants/markets'
 
@@ -145,7 +145,7 @@ const MarketsTable = () => {
       columnHelper.display({
         header: 'Avg. Funding Rate',
         cell: ({}) => {
-          return <Cell colorCoded={false} value={55.53} percentage className="text-end" />
+          return <Cell colorCoded={false} value={55.53} percentage className="text-end" /> //TODO
         },
       }),
       columnHelper.display({

@@ -1,13 +1,9 @@
 import { ChevronRight } from 'react-feather'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import Cell from '../../../components/Cell'
-import TimeCell from '../../../components/TimeCell'
-import EntryCell from '../../traders/TraderInsights/TraderInsightsTable/EntryCell'
-
 import { Trade, TradeStatus } from '../../../types'
 import LiquidationCell from '../../../components/LiquidationCell'
-import TraderAddressCell from '../../../components/TraderAddressCell'
+import { Cell, TimeCell, EntryCell, TraderAddressCell } from '../../../components/tableCells'
 
 const columnHelper = createColumnHelper<Trade>()
 

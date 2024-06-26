@@ -4,15 +4,14 @@ import { Copy } from 'react-feather'
 import Identicon from 'react-identicons'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import Cell from '../../../components/Cell'
-import DurationCell from '../TraderInsights/DurationCell'
 import { Image } from '../../../components/ui'
+import { Cell, DurationCell } from '../../../components/tableCells'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 import { MARKETS } from '../../../constants/markets'
 import { TraderStats, statsKeysLabelMap } from '../../../types'
 import { copyClipboard, getTimeDifference } from '../../../utils'
 import { formatAddress, formatAmount } from '../../../utils/format'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 const columnHelper = createColumnHelper<TraderStats>()
 
@@ -61,10 +60,10 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.accessor('first_open_trade', {
-    header: statsKeysLabelMap['first_open_trade'],
-    cell: ({ row }) => <p>{getTimeDifference(row.original.first_open_trade)}</p>,
-  }),
+  // columnHelper.accessor('first_open_trade', {
+  //   header: statsKeysLabelMap['first_open_trade'],
+  //   cell: ({ row }) => <p>{getTimeDifference(row.original.first_open_trade)}</p>,
+  // }),
   columnHelper.accessor('last_closed_trade', {
     header: statsKeysLabelMap['last_closed_trade'],
     cell: ({ row }) => <p>{getTimeDifference(row.original.last_closed_trade)}</p>,
@@ -157,10 +156,10 @@ export const columns = [
     header: statsKeysLabelMap['max_duration'],
     cell: ({ row }) => <DurationCell value={row.original.max_duration} />,
   }),
-  columnHelper.accessor('max_drawdown', {
-    header: statsKeysLabelMap['max_drawdown'],
-    cell: ({ row }) => <Cell value={row.original.max_drawdown} percentage />,
-  }),
+  // columnHelper.accessor('max_drawdown', {
+  //   header: statsKeysLabelMap['max_drawdown'],
+  //   cell: ({ row }) => <Cell value={row.original.max_drawdown} percentage />,
+  // }),
   columnHelper.accessor('max_drawdown_pnl', {
     header: statsKeysLabelMap['max_drawdown_pnl'],
     cell: ({ row }) => <Cell value={row.original.max_drawdown_pnl} percentage />,

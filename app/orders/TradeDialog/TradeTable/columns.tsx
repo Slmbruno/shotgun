@@ -1,11 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import Cell from '../../../../components/Cell'
-import TimeCell from '../../../../components/TimeCell'
-import DebtCell from '../../../../components/DebtCell'
-import EntryCell from '../../../traders/TraderInsights/TraderInsightsTable/EntryCell'
+import EntryCell from '../../../../components/tableCells/EntryCell'
 
 import { Trade, TradeStatus } from '../../../../types'
+import { Cell, DebtCell, TimeCell } from '../../../../components/tableCells'
 
 const columnHelper = createColumnHelper<Trade>()
 

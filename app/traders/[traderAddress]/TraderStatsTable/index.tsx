@@ -5,8 +5,7 @@ import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useTierStatsQueries } from '../../hooks'
 
-import Cell from '../../../../components/Cell'
-import DurationCell from '../../TraderInsights/DurationCell'
+import { Cell, DurationCell } from '../../../../components/tableCells'
 
 import { formatAmount } from '../../../../utils/format'
 import { MarketKeys } from '../../../../constants/markets'

@@ -2,13 +2,13 @@ import React from 'react'
 import { Copy } from 'react-feather'
 import { Row } from '@tanstack/react-table'
 
-import { Image } from './ui'
-import { Tooltip, TooltipContent, TooltipTrigger } from './ui/Tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 
-import { Trade } from '../types'
-import { copyClipboard } from '../utils'
-import { formatAddress } from '../utils/format'
-import { MARKETS } from '../constants/markets'
+import { Trade } from '../../types'
+import { copyClipboard } from '../../utils'
+import { MARKETS } from '../../constants/markets'
+import { formatAddress } from '../../utils/format'
+import { Image } from '../ui'
 
 interface Props {
   row: Row<Trade>

@@ -1,9 +1,9 @@
 import React from 'react'
 import { Row } from '@tanstack/react-table'
 
-import { useDateFormat } from '../hooks'
+import { useDateFormat } from '../../hooks'
 
-import { Trade } from '../types'
+import { Trade } from '../../types'
 
 interface Props {
   row: Row<Trade>
