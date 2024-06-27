@@ -2,7 +2,6 @@
 
 import React, { useMemo } from 'react'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
-import Skeleton from 'react-loading-skeleton'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
 import { useTradesQuery } from '../../../hooks/queries'
@@ -13,6 +12,7 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
+import { Skeleton } from '../../../components/ui'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -48,15 +48,7 @@ const TopOpenOrdersTable = ({ protocols }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col, index) => ({
-            ...col,
-            cell: () => (
-              <Skeleton
-                count={index === 0 || index === 1 ? 2 : 1}
-                className="w-full min-w-[100px] flex-1"
-              />
-            ),
-          }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-6 w-full" /> }))
         : columns,
     [isLoading]
   )
@@ -71,7 +63,7 @@ const TopOpenOrdersTable = ({ protocols }: Props) => {
 
   return (
     <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background">
-      <table className="grid border-collapse">
+      <table className="h-full w-full border-collapse">
         <thead className="sticky top-0 z-10 grid border-b border-border-background">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="flex w-full">
@@ -101,7 +93,7 @@ const TopOpenOrdersTable = ({ protocols }: Props) => {
           ))}
         </thead>
 
-        <tbody className="relative grid h-full">
+        <tbody>
           {!isLoading && data.length === 0 ? (
             <TableFallback colSpan={columnsData.length} />
           ) : (
@@ -112,9 +104,8 @@ const TopOpenOrdersTable = ({ protocols }: Props) => {
                     <td
                       key={cell.id}
                       className={cn(
-                        'flex items-center truncate px-4 py-3',
-                        index > 0 && 'border-t border-border-background',
-                        cell.column.id === 'expander' ? 'w-12' : 'flex-1'
+                        'flex flex-1 items-center truncate px-4 py-3',
+                        index > 0 && 'border-t border-border-background'
                       )}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

@@ -8,21 +8,16 @@ import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useCurrencyFormat } from '../../hooks'
 
-import {
-  Select,
-  SelectItem,
-  SelectValue,
-  SelectGroup,
-  SelectTrigger,
-  SelectContent,
-} from '../../components/ui/Select'
+import * as Select from '../../components/ui/Select'
+
 import MyOrdersTable from './MyOrdersTable'
 import FollowersTable from './FollowersTable'
 import Dropdown from '../../components/Dropdown'
 import MarketStatsTable from './MarketStatsTable'
 import ActivityFeed from '../traders/ActivityFeed'
 import TopOpenOrdersTable from './TopOpenOrdersTable'
-import { Button, Image, TabButton, TabSwitch } from '../../components/ui'
+import ConnectButton from '../../components/ConnectButton'
+import { Image, TabButton, TabSwitch } from '../../components/ui'
 
 import { useSettingsStore } from '../../stores'
 import { formatAddress } from '../../utils/format'
@@ -92,7 +87,6 @@ function Overview() {
   const { formatCurrency } = useCurrencyFormat()
 
   const address = useSettingsStore((s) => s.address)
-  const { setAddress } = useSettingsStore((s) => s.actions)
 
   return (
     <div className="flex h-full w-full">
@@ -105,8 +99,8 @@ function Overview() {
           <div className="mb-9 flex w-fit items-center gap-6">
             <h1 className="text-2xl">Overview</h1>
 
-            <Select value={protocol} onValueChange={(val: MarketKeys) => setProtocol(val)}>
-              <SelectTrigger size="sm">
+            <Select.Select value={protocol} onValueChange={(val: MarketKeys) => setProtocol(val)}>
+              <Select.SelectTrigger size="sm">
                 <div className="flex items-center gap-2">
                   <Image
                     alt=""
@@ -115,11 +109,11 @@ function Overview() {
                     height={16}
                     className="rounded-full"
                   />
-                  <SelectValue />
+                  <Select.SelectValue />
                 </div>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
+              </Select.SelectTrigger>
+              <Select.SelectContent>
+                <Select.SelectGroup>
                   {Object.values(MarketKeys)?.map((entry, idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <Image
@@ -129,12 +123,12 @@ function Overview() {
                         height={16}
                         className="rounded-full"
                       />
-                      <SelectItem value={entry}>{entry}</SelectItem>
+                      <Select.SelectItem value={entry}>{entry}</Select.SelectItem>
                     </div>
                   ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+                </Select.SelectGroup>
+              </Select.SelectContent>
+            </Select.Select>
           </div>
 
           <TabSwitch
@@ -149,7 +143,7 @@ function Overview() {
         </div>
         <div className="grid grid-cols-2 gap-x-7 gap-y-9">
           <Wrapper title="Most Followed Traders" route="/traders">
-            <FollowersTable />
+            <FollowersTable protocols={[protocol]} />
           </Wrapper>
           <Wrapper title="Top Open Orders" route="/orders">
             <TopOpenOrdersTable protocols={[protocol]} />
@@ -184,9 +178,7 @@ function Overview() {
           ) : (
             <div className="flex h-full flex-col items-center justify-center">
               <p className="mb-6 text-center">CHECK YOUR CURRENT POSITIONS</p>
-              <Button onClick={() => setAddress('0x4cd80aa0ce4881eb8679eda1f6fbe3d89aec0f7f')}>
-                Connect Wallet
-              </Button>
+              <ConnectButton />
             </div>
           )}
         </Dropdown>
@@ -248,9 +240,7 @@ function Overview() {
           ) : (
             <div className="flex h-full flex-col items-center justify-center">
               <p className="mb-6 text-center">GET STARTED WITH YOUR FIRST REFERRAL AND EARN FEES</p>
-              <Button onClick={() => setAddress('0x4cd80aa0ce4881eb8679eda1f6fbe3d89aec0f7f')}>
-                Connect Wallet
-              </Button>
+              <ConnectButton />
             </div>
           )}
         </Dropdown>
@@ -270,7 +260,7 @@ function Overview() {
           <AccordionContent>
             <div className="flex h-full flex-col items-center justify-center">
               <p className="mb-6 text-center">GET STARTED WITH YOUR FIRST REFERRAL AND EARN FEES</p>
-              <Button>Connect Wallet</Button>
+             <ConnectButton/>
             </div>
           </AccordionContent>
         </AccordionItem>
@@ -280,7 +270,7 @@ function Overview() {
           <AccordionContent>
             <div className="flex h-full flex-col items-center justify-center">
               <p className="mb-6 text-center">CHECK YOUR CURRENT POSITIONS</p>
-              <Button>Connect Wallet</Button>
+             <ConnectButton/>
             </div>
           </AccordionContent>
         </AccordionItem>

@@ -40,7 +40,7 @@ export const columns = [
                 }}
               >
                 <p className="text-text group-hover:text-text group-hover:underline">
-                  {formatAddress(row.original.wallet_address, true)}
+                  {formatAddress(row.original.wallet_address)}
                 </p>
                 <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={12} />
               </button>

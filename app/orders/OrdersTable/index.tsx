@@ -9,15 +9,14 @@ import {
   getExpandedRowModel,
 } from '@tanstack/react-table'
 import { Search } from 'react-feather'
-import Skeleton from 'react-loading-skeleton'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
 import { useTradesQuery } from '../../../hooks/queries'
 
 import TradeDialog from '../TradeDialog'
-import { Input, TabSwitch } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
+import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
@@ -67,18 +66,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
   )
 
   const columnsData = useMemo(
-    () =>
-      isLoading
-        ? columns.map((col, index) => ({
-            ...col,
-            cell: () => (
-              <Skeleton
-                count={index === 0 || index === 1 ? 2 : 1}
-                className="w-full min-w-[100px] flex-1"
-              />
-            ),
-          }))
-        : columns,
+    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
     [isLoading]
   )
 

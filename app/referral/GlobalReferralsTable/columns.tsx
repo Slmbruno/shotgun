@@ -1,9 +1,7 @@
 import { createColumnHelper } from '@tanstack/react-table'
-import Identicon from 'react-identicons'
 
 import { Trade } from '../../../types'
-import { formatAddress } from '../../../utils/format'
-import { Cell } from '../../../components/tableCells'
+import { Cell, TraderCell } from '../../../components/tableCells'
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -14,14 +12,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Address',
-    cell: ({ row }) => (
-      <div className="flex items-center gap-2">
-        <div className="grid size-4 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-          <Identicon string={row.original.wallet_address} size={16} />
-        </div>
-        <p>{formatAddress(row.original.wallet_address, true)}</p>
-      </div>
-    ),
+    cell: ({ row }) => <TraderCell data={row.original} />,
   }),
   columnHelper.display({
     header: 'Total Orders',

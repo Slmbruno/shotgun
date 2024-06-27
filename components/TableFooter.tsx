@@ -1,8 +1,8 @@
 import React from 'react'
 import { SetValues } from 'nuqs'
-import Skeleton from 'react-loading-skeleton'
 import { ChevronLeft, ChevronRight } from 'react-feather'
 
+import { Skeleton } from './ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select'
 
 type Props = {

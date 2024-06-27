@@ -55,7 +55,10 @@ function Referral() {
   )
 
   return (
-    <div className="mx-auto flex h-full w-full flex-col py-10" style={{ maxWidth: 1330 }}>
+    <div
+      className="mx-auto flex h-full w-full flex-col py-10 text-loss-focus"
+      style={{ maxWidth: 1330 }}
+    >
       <Head>
         <title>Traders</title>
       </Head>

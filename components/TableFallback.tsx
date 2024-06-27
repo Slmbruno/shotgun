@@ -6,8 +6,8 @@ interface Props {
 
 const TableFallback = ({ colSpan }: Props) => {
   return (
-    <tr className="flex h-full min-h-0 w-full flex-1">
-      <td colSpan={colSpan} className="flex flex-1 items-center justify-center text-text-muted">
+    <tr className="grid h-full place-content-center">
+      <td colSpan={colSpan} className="text-base text-text-muted">
         No results found.
       </td>
     </tr>

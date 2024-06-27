@@ -1,11 +1,11 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
-import Skeleton from 'react-loading-skeleton'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 
 import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
+import { Skeleton } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
@@ -24,7 +24,10 @@ const MarketStatsTable = () => {
   )
 
   const columnsData = useMemo(
-    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-full" /> }))
+        : columns,
     [isLoading]
   )
 
@@ -51,7 +54,7 @@ const MarketStatsTable = () => {
 
   return (
     <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background">
-      <table className="grid border-collapse">
+      <table className="h-full w-full border-collapse">
         <thead className="sticky top-0 z-20 border-b border-border-background">
           {table.getHeaderGroups().map(({ headers, id }) => (
             <tr key={id} className="flex w-full">
@@ -60,8 +63,7 @@ const MarketStatsTable = () => {
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn(
-                    'flex items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
-                    header.id === 'expander' ? 'w-12' : 'flex-1',
+                    'flex flex-1 items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
                     {
                       ['justify-end']:
                         header.id === 'OI' || header.id === 'Funding' || header.id === 'Sentiment',
@@ -75,8 +77,7 @@ const MarketStatsTable = () => {
             </tr>
           ))}
         </thead>
-
-        <tbody className="grid">
+        <tbody className="h-full">
           {!isLoading && data.length === 0 ? (
             <TableFallback colSpan={columns.length} />
           ) : (

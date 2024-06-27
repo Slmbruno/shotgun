@@ -1,28 +1,33 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Trade, TradeStatus } from '../../../types'
-import { EntryCell, TraderAddressCell, SizeCell } from '../../../components/tableCells'
+import { Trade } from '../../../types'
+import { Cell, TraderCell } from '../../../components/tableCells'
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    header: 'Trader',
-    cell: ({ row }) => <TraderAddressCell row={row} />,
+    header: '#',
+    cell: ({ row }) => <p className="text-text-muted">{row.index + 1}</p>,
   }),
   columnHelper.display({
-    header: 'Entry',
-    cell: ({ row }) => (
-      <div className="flex">
-        <EntryCell row={row} />
-        {row.original.status === TradeStatus.LIQUIDATED && (
-          <p className="border border-[#E57070] px-2 py-1 text-[#E57070]">LIQUIDATED</p>
-        )}
-      </div>
-    ),
+    header: 'Trader',
+    cell: ({ row }) => <TraderCell data={row.original} />,
   }),
-  columnHelper.accessor('size', {
-    header: 'Size',
-    cell: ({ row }) => <SizeCell data={row.original} />,
+  columnHelper.display({
+    header: 'Followers',
+    cell: ({}) => <p>50.1</p>,
+  }),
+  columnHelper.display({
+    header: 'PnL',
+    cell: ({}) => <Cell value={7634} colorCoded={false} />,
+  }),
+  columnHelper.display({
+    header: 'ROI',
+    cell: ({}) => <Cell value={4542} colorCoded={false} />,
+  }),
+  columnHelper.display({
+    header: 'Win Rate',
+    cell: ({}) => <p>50.1</p>,
   }),
 ]

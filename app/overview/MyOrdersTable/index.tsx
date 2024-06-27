@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useMemo } from 'react'
-import Skeleton from 'react-loading-skeleton'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
@@ -13,6 +12,7 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { Trade, TradeStatus } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
+import { Skeleton } from '../../../components/ui'
 
 interface Props {
   address: string
@@ -49,8 +49,7 @@ const MyOrdersTable = ({ address, protocol }: Props) => {
   }, [closedPositions, isLoading, openingPositions, activeTab])
 
   const columnsData = useMemo(
-    () =>
-      isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton width={60} /> })) : columns,
+    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
     [isLoading]
   )
 
@@ -63,10 +62,10 @@ const MyOrdersTable = ({ address, protocol }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar relative overflow-auto">
-      <table className="grid border-collapse">
-        <tbody className="relative grid h-full">
-          {!isLoading && data.length === 0 ? (
+    <div className="custom-scrollbar relative h-full overflow-auto">
+      <table className="h-full w-full border-collapse">
+        <tbody>
+          {true ? (
             <TableFallback colSpan={columnsData.length} />
           ) : (
             table.getRowModel().rows.map((row, idx) => (

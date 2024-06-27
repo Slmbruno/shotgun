@@ -3,10 +3,10 @@ interface FormatOptions {
   allowNegatives?: boolean
 }
 
-export const formatAddress = (address: string, small?: boolean) => {
-  if (address.length <= (small ? 8 : 11)) return address
+export const formatAddress = (address: string) => {
+  if (address.length <= 8) return address
 
-  const initialSubstring = address.substring(0, small ? 4 : 7)
+  const initialSubstring = address.substring(0, 4)
   // last 4 characters
   const finalSubstring = address.substring(address.length - 4)
 

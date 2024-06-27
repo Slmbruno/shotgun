@@ -79,7 +79,7 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
               onClick={() => copyClipboard(wallet_address)}
               className="group flex items-center gap-2 text-base hover:underline"
             >
-              <p>{formatAddress(wallet_address, true)}</p>
+              <p>{formatAddress(wallet_address)}</p>
               <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={16} />
             </button>
 

@@ -8,7 +8,6 @@ import {
   createColumnHelper,
   getExpandedRowModel,
 } from '@tanstack/react-table'
-import Skeleton from 'react-loading-skeleton'
 import { ChevronRight, Search } from 'react-feather'
 import { AnimatePresence, motion } from 'framer-motion'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
@@ -18,7 +17,7 @@ import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 import RowDetails from './RowDetails'
 import CurrencyCell from '../../../components/tableCells/OpenInterestCell'
 import TableFallback from '../../../components/TableFallback'
-import { Image, ImagesStack, Input, TabSwitch } from '../../../components/ui'
+import { Image, ImagesStack, Input, Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { MarketGlobalStats } from '../../../types'
@@ -178,9 +177,7 @@ const MarketsTable = () => {
       }),
     ]
 
-    return isLoading
-      ? columns.map((col) => ({ ...col, cell: () => <Skeleton count={2} /> }))
-      : columns
+    return isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns
   }, [isLoading, selectedProtocols, activeTab])
 
   const data = useMemo(
@@ -260,7 +257,7 @@ const MarketsTable = () => {
               ))}
             </thead>
 
-            <tbody className="grid">
+            <tbody>
               {!isLoading && data.length === 0 ? (
                 <TableFallback colSpan={columns.length} />
               ) : (

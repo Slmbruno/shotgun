@@ -1,0 +1,12 @@
+import { cn } from '../../utils'
+
+const Skeleton = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => {
+  return (
+    <div
+      className={cn('animate-pulse rounded-md bg-text-muted bg-opacity-20', className)}
+      {...props}
+    />
+  )
+}
+
+export default Skeleton

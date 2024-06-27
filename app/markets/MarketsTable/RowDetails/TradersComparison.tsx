@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react'
-import Skeleton from 'react-loading-skeleton'
 
 import { useCurrencyFormat } from '../../../../hooks'
 import { useAvgTraderStatsAggregatedQuery } from '../../../../hooks/queries'
+
+import { Skeleton } from '../../../../components/ui'
 
 import { cn } from '../../../../utils'
 import { MarketKeys } from '../../../../constants/markets'

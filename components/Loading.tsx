@@ -4,6 +4,7 @@ interface SpinnerProps {
   children: React.ReactNode
   size?: number
 }
+
 const Spinner = ({ children, size }: SpinnerProps) => (
   <svg
     width={size || '50px'}

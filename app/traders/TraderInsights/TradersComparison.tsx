@@ -1,9 +1,10 @@
 'use client'
 
 import React, { useMemo } from 'react'
-import Skeleton from 'react-loading-skeleton'
 
 import { useCurrencyFormat } from '../../../hooks'
+
+import { Skeleton } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { AvgTraderStats } from '../../../types'

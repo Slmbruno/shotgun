@@ -9,7 +9,6 @@ import {
   parseAsStringLiteral,
 } from 'nuqs'
 import { useRouter } from 'next/navigation'
-import Skeleton from 'react-loading-skeleton'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { ChevronDown, ChevronUp, Search } from 'react-feather'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
@@ -25,13 +24,13 @@ import {
 } from '../../../components/ui/Select'
 import Switch from '../../../components/ui/Switch'
 import TableFooter from '../../../components/TableFooter'
-import { Input, TabSwitch } from '../../../components/ui'
+import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import useSettingsStore from '../../../stores/useSettingsStore'
 import { MarketKeys } from '../../../constants/markets'
+import useSettingsStore from '../../../stores/useSettingsStore'
 import { SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
 
 const sortByArray = [
@@ -117,10 +116,8 @@ const TradersTable = ({ protocols }: Props) => {
     data,
     columns: columnsData,
     state: { columnVisibility },
-
     getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
-
     debugTable: true,
   })
 

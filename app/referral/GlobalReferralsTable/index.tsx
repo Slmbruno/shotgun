@@ -1,18 +1,18 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
-import Skeleton from 'react-loading-skeleton'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 
 import { useTradesQuery } from '../../../hooks/queries'
 
+import { Skeleton } from '../../../components/ui'
+import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
-import TableFooter from '../../../components/TableFooter'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]

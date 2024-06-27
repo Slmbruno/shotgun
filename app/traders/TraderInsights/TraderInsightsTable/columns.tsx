@@ -21,7 +21,7 @@ export const columns = [
           </div>
         </div>
 
-        {formatAddress(row.original.wallet_address, true)}
+        {formatAddress(row.original.wallet_address)}
       </div>
     ),
   }),

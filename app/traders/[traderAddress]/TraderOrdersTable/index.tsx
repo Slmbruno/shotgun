@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useEffect, useMemo, useState } from 'react'
-import Skeleton from 'react-loading-skeleton'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import { VisibilityState, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
@@ -12,7 +11,7 @@ import TableFallback from '../../../../components/TableFallback'
 
 import { columns } from './columns'
 import { cn } from '../../../../utils'
-import { TabSwitch } from '../../../../components/ui'
+import { Skeleton, TabSwitch } from '../../../../components/ui'
 import { Trade, TradeStatus } from '../../../../types'
 import { MarketKeys } from '../../../../constants/markets'
 
@@ -54,8 +53,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   }, [closedPositions, isLoading, openingPositions, activeTab])
 
   const columnsData = useMemo(
-    () =>
-      isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton width={60} /> })) : columns,
+    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
     [isLoading]
   )
 

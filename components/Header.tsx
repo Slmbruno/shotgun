@@ -2,10 +2,16 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { CheckCircle, ChevronDown, Bell as NotificationsIcon } from 'react-feather'
+import { CheckCircle, ChevronDown, Bell as NotificationsIcon, Search } from 'react-feather'
+
+import { Input } from './ui'
 
 import { cn } from '../utils'
 import { HEADER_HEIGHT } from '../constants'
+import ConnectButton from './ConnectButton'
+import { useState } from 'react'
+import { useSettingsStore } from '../stores'
+import { formatAddress } from '../utils/format'
 
 interface NavigationRoute {
   text: string
@@ -55,7 +61,11 @@ const nav: NavigationRoute[] = [
 const Divider = () => <div className="h-full w-px bg-border-secondary" />
 
 const Header = () => {
+  const [inputValue, setInputValue] = useState('')
+
   const pathname = usePathname()
+
+  const address = useSettingsStore((s) => s.address)
 
   return (
     <div
@@ -76,7 +86,9 @@ const Header = () => {
               href={item.route}
               className={cn(
                 'cursor-pointer whitespace-nowrap px-3',
-                pathname === item.route ? 'font-semibold text-primary-light' : 'text-text-muted'
+                pathname === item.route
+                  ? 'font-semibold text-primary-light'
+                  : 'text-text-muted hover:text-text-secondary'
               )}
             >
               {item.text}
@@ -85,21 +97,40 @@ const Header = () => {
         ))}
       </div>
 
-      <div className="flex h-full items-center">
-        <button className="cursor-pointer whitespace-nowrap px-3 text-text-muted">Favorites</button>
+      <div className="flex items-center gap-6">
+        <Input
+          prefix={<Search size={16} className="stroke-text-secondary" />}
+          value={inputValue}
+          className="w-[230px] bg-[#1E2034]"
+          placeholder="Search Address"
+          onChange={(e) => setInputValue(e.target.value)}
+        />
 
-        <Divider />
+        <div className="flex h-full items-center">
+          <button className="cursor-pointer whitespace-nowrap px-3 text-text-muted">
+            Favorites
+          </button>
 
-        <div className="px-2">
-          <NotificationsIcon size={16} />
+          <Divider />
+
+          <div className="px-2">
+            <NotificationsIcon size={16} />
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="ml-5 size-[28px] rounded-full bg-background-surface" />
-          <p>0xsdf..wq34</p>
-          <CheckCircle className="fill-primary stroke-transparent" size={12} />
-          <ChevronDown />
-        </div>
+        {address ? (
+          <div className="flex items-center gap-3">
+            <div className="ml-5 size-[28px] rounded-full bg-background-surface" />
+            <p>{formatAddress(address)}</p>
+            <CheckCircle className="fill-primary stroke-transparent" size={12} />
+
+            <button className="p-1">
+              <ChevronDown size={16} className="stroke-text-muted" />
+            </button>
+          </div>
+        ) : (
+          <ConnectButton />
+        )}
       </div>
     </div>
   )

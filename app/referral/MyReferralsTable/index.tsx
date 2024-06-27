@@ -1,11 +1,11 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
-import Skeleton from 'react-loading-skeleton'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 
 import { useTradesQuery } from '../../../hooks/queries'
 
+import { Skeleton } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'

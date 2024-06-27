@@ -26,11 +26,11 @@ const Button = ({
     <Comp
       {...restProps}
       className={cn(
-        'cursor-pointer px-3 py-2 disabled:pointer-events-none disabled:opacity-60',
+        'cursor-pointer px-4 py-2 disabled:pointer-events-none disabled:opacity-60',
         className,
         {
           ['h-8 rounded-[10px] text-xs']: size === 'small',
-          ['h-10 rounded-lg text-sm']: size === 'medium',
+          ['h-9 rounded-[10px] text-sm']: size === 'medium',
           ['h-12 rounded-md text-base']: size === 'large',
         },
         {

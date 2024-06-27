@@ -5,7 +5,6 @@ import Link from 'next/link'
 import Head from 'next/head'
 import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
-import Skeleton from 'react-loading-skeleton'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 import { ArrowLeft, Copy, Share2, Star } from 'react-feather'
 
@@ -27,7 +26,7 @@ import TraderOrdersTable from './TraderOrdersTable'
 import Dropdown from '../../../components/Dropdown'
 import LineChart from '../../../components/LineChart'
 import { Cell } from '../../../components/tableCells'
-import { Image, TabSwitch } from '../../../components/ui'
+import { Image, Skeleton, TabSwitch } from '../../../components/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 import { Tier } from '../../../types'
@@ -50,7 +49,7 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
   }
 
   if (isLoading) {
-    return <Skeleton width={50} />
+    return <Skeleton />
   }
 
   if (!value) {
@@ -73,7 +72,7 @@ interface WrapperProps {
 
 const Wrapper = ({ isLoading, children, label }: WrapperProps) => (
   <div>
-    <div className="text-lg">{isLoading ? <Skeleton width={60} /> : children}</div>
+    <div className="text-lg">{isLoading ? <Skeleton /> : children}</div>
     <p className="text-sm text-text-secondary">{label}</p>
   </div>
 )
@@ -131,7 +130,7 @@ const TraderPage = () => {
           <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
             <Identicon string={traderAddress} size={40} />
           </div>
-          <p className="text-2xl">{formatAddress(traderAddress, true)}</p>
+          <p className="text-2xl">{formatAddress(traderAddress)}</p>
 
           <div className="flex items-center gap-2">
             <Tooltip>
