@@ -9,10 +9,9 @@ const options: Highcharts.Options = {
     backgroundColor: 'transparent',
     type: 'column',
   },
-  title: {
-    text: '',
-  },
+  title: { text: '' },
   credits: { enabled: false },
+  exporting: { enabled: false },
   xAxis: [
     {
       labels: { style: { color: '#2D3247' } },
@@ -62,7 +61,7 @@ const options: Highcharts.Options = {
       data: [39.0, 34.1, 29.0, 28.4, 21.7, 60.0, 28.6, 32.1, 45.6, 28.8, 51.7, 27.6],
     },
     {
-      name: 'Cum. Orders',
+      name: 'Cum. Users',
       type: 'line',
       color: '#B3DAF6',
       marker: { enabled: false },

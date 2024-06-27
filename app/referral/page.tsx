@@ -1,6 +1,7 @@
 'use client'
 
 import Head from 'next/head'
+import { useState } from 'react'
 import { Copy } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 
@@ -11,9 +12,12 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../components/ui/Select'
+import Chart from './Chart'
+import { TabButton } from '../../components/ui'
+import GlobalReferralsTable from './GlobalReferralsTable'
 
 import { Tier, tierLabelMap } from '../../types'
-import Chart from './Chart'
+import MyReferralsTable from './MyReferralsTable'
 
 const GraphCard = ({
   title,
@@ -39,7 +43,12 @@ const StatsCard = ({ title, value }: { title: string; value: number }) => (
   </div>
 )
 
+const tabs = ['Global Referral System', 'My Referrals'] as const
+type Tab = (typeof tabs)[number]
+
 function Referral() {
+  const [activeTab, setActiveTab] = useState<Tab>('Global Referral System')
+
   const [tier, setTier] = useQueryState(
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
@@ -120,6 +129,18 @@ function Referral() {
           <Chart />
         </GraphCard>
       </div>
+
+      <div className="my-10 h-px w-full flex-1 bg-border-background" />
+
+      <div className="mb-5 flex gap-2">
+        {tabs.map((tab) => (
+          <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
+            {tab}
+          </TabButton>
+        ))}
+      </div>
+
+      {activeTab === 'Global Referral System' ? <GlobalReferralsTable /> : <MyReferralsTable />}
     </div>
   )
 }

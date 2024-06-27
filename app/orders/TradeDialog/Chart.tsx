@@ -133,13 +133,7 @@ const Chart = ({
     subtitle: { text: '' },
     credits: { enabled: false },
     legend: { enabled: false },
-    exporting: {
-      buttons: {
-        contextButton: {
-          enabled: false,
-        },
-      },
-    },
+    exporting: { enabled: false },
     xAxis: {
       visible: axes,
       type: 'datetime',
