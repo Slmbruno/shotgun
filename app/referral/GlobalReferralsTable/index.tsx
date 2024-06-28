@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
+import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
 import { useTradesQuery } from '../../../hooks/queries'
 
@@ -12,7 +13,6 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -45,7 +45,10 @@ const GlobalReferralsTable = () => {
   )
 
   const columnsData = useMemo(
-    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+        : columns,
     [isLoading]
   )
 
@@ -60,7 +63,7 @@ const GlobalReferralsTable = () => {
   return (
     <>
       <div className="custom-scrollbar relative rounded-t-[10px] border border-border-background">
-        <table className="grid border-collapse">
+        <table className="h-full w-full border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex w-full">
@@ -97,7 +100,7 @@ const GlobalReferralsTable = () => {
             ))}
           </thead>
 
-          <tbody className="relative grid h-full">
+          <tbody>
             {!isLoading && data.length === 0 ? (
               <TableFallback colSpan={columnsData.length} />
             ) : (

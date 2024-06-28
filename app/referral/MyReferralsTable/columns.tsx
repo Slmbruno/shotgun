@@ -23,8 +23,12 @@ export const columns = [
     cell: ({ row }) => <DateCell row={row} />,
   }),
   columnHelper.display({
+    header: 'Total Users',
+    cell: ({}) => <p>2</p>,
+  }),
+  columnHelper.display({
     header: 'Total Orders',
-    cell: ({}) => <p>124</p>,
+    cell: ({}) => <p>34</p>,
   }),
   columnHelper.display({
     header: 'Total Volume',

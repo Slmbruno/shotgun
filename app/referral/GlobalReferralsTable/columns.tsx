@@ -15,6 +15,10 @@ export const columns = [
     cell: ({ row }) => <TraderCell data={row.original} />,
   }),
   columnHelper.display({
+    header: 'Users Registered',
+    cell: ({}) => <p>124</p>,
+  }),
+  columnHelper.display({
     header: 'Total Orders',
     cell: ({}) => <p>124</p>,
   }),
@@ -23,7 +27,7 @@ export const columns = [
     cell: ({}) => <Cell value={10.62} />,
   }),
   columnHelper.display({
-    header: 'Total Earnings',
+    header: 'Total Earnings / Points',
     cell: ({}) => <Cell value={212} />,
   }),
 ]

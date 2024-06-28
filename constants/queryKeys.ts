@@ -17,7 +17,7 @@ export const queryKeys = {
     limit: number,
     offset: number,
     pairs: string[]
-  ) => ['trades', selectedProtocols, status, sortBy, sortDir, limit, offset, pairs],
+  ) => ['trades', selectedProtocols, sortBy, sortDir, limit, offset, pairs],
   traderTrades: (traderAddress: string, market: MarketKeys) => [
     'traderTrades',
     traderAddress,

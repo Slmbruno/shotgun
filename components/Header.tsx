@@ -70,7 +70,7 @@ const Header = () => {
   return (
     <div
       style={{ height: HEADER_HEIGHT }}
-      className="mx-auto flex w-full items-center justify-between border-b border-border-background bg-background px-4 py-3"
+      className="fixed top-0 z-20 mx-auto flex w-full items-center justify-between border-b border-border-background bg-background px-4 py-3"
     >
       <Link href="/" className="text-lg font-semibold text-primary">
         BRANDX
@@ -120,7 +120,7 @@ const Header = () => {
 
         {address ? (
           <div className="flex items-center gap-3">
-            <div className="ml-5 size-[28px] rounded-full bg-background-surface" />
+            <div className="size-[28px] rounded-full bg-background-surface" />
             <p>{formatAddress(address)}</p>
             <CheckCircle className="fill-primary stroke-transparent" size={12} />
 

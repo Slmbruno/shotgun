@@ -37,33 +37,35 @@ const Traders = () => {
   )
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex h-full w-full flex-col">
       <Head>
         <title>Traders</title>
       </Head>
 
-      <div className="flex h-full w-[70%]">
-        <TradersTable protocols={selectedProtocols} />
-      </div>
+      <div className="flex h-full">
+        <div className="flex h-full w-[70%]">
+          <TradersTable protocols={selectedProtocols} />
+        </div>
 
-      <div className="flex h-full w-[30%] flex-col">
-        <Dropdown name="Filters">
-          <Filters
-            filters={filters}
-            selectedProtocols={[selectedProtocols, setSelectedProtocols]}
-          />
-        </Dropdown>
+        <div className="flex h-full w-[30%] flex-col">
+          <Dropdown name="Filters">
+            <Filters
+              filters={filters}
+              selectedProtocols={[selectedProtocols, setSelectedProtocols]}
+            />
+          </Dropdown>
 
-        <Dropdown name="Trader Insights" sub="24h">
-          <TraderInsights
-            tableData={traderInsightsQuery.data}
-            isLoading={traderInsightsQuery.isLoading}
-          />
-        </Dropdown>
+          <Dropdown name="Trader Insights" sub="24h">
+            <TraderInsights
+              tableData={traderInsightsQuery.data}
+              isLoading={traderInsightsQuery.isLoading}
+            />
+          </Dropdown>
 
-        <Dropdown name="Activity Feed">
-          <ActivityFeed />
-        </Dropdown>
+          <Dropdown name="Activity Feed">
+            <ActivityFeed />
+          </Dropdown>
+        </div>
       </div>
     </div>
   )

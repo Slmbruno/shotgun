@@ -177,11 +177,13 @@ const MarketsTable = () => {
       }),
     ]
 
-    return isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns
+    return isLoading
+      ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
+      : columns
   }, [isLoading, selectedProtocols, activeTab])
 
   const data = useMemo(
-    () => (isLoading ? Array(10).fill({}) : tableData ?? []),
+    () => (isLoading ? Array(20).fill({}) : tableData ?? []),
     [isLoading, tableData]
   )
 
