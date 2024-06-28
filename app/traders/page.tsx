@@ -33,7 +33,7 @@ const Traders = () => {
     tier,
     selectedProtocols,
     traderAddresses,
-    filters
+    Object.values(filters).filter((filter) => filter.isActive)
   )
 
   return (

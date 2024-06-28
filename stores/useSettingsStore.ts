@@ -4,8 +4,8 @@ import { devtools } from 'zustand/middleware'
 import { VisibilityState } from '@tanstack/react-table'
 
 import { CurrencyKeys } from '../types/currencies'
-import { Filter, TraderStatsFilter } from '../types'
-import { FILTER_DEFAULTS } from '../constants/filters'
+import { FILTER_DEFAULTS, TradersFilters } from '../constants/filters'
+import { TraderStatsFilter } from '../types'
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
@@ -66,14 +66,9 @@ export enum DateFormat {
   EN_ZA = 'en-ZA',
 }
 
-export type TradersFilter = Filter & {
-  isActive: boolean
-  symbol?: '%' | 'd' | '$' | 'h' | 'x'
-}
-
 interface Actions {
   formatDate: (format: DateFormat) => void
-  setFilters: (filters: TradersFilter[]) => void
+  setFilters: (filters: TradersFilters) => void
   setAddress: (newAddress: string) => void
   resetFilters: () => void
   updateCurrency: (currency: CurrencyInfo) => void
@@ -83,7 +78,7 @@ interface Actions {
 
 export interface SettingsState {
   address: string | null
-  filters: TradersFilter[]
+  filters: TradersFilters
   dateFormat: DateFormat
   currency: CurrencyInfo
   globalColumnVisibility: VisibilityState
@@ -91,12 +86,13 @@ export interface SettingsState {
   actions: Actions
 }
 
-const initialFiltersState = FILTER_DEFAULTS.filter(
-  (entry) =>
-    entry.filter === TraderStatsFilter.FIRST_OPEN_TRADE ||
-    entry.filter === TraderStatsFilter.AVG_VOLUME ||
-    entry.filter === TraderStatsFilter.TRADE_COUNT
-)
+const initialFiltersState = {
+  // TODO
+  [TraderStatsFilter.FIRST_OPEN_TRADE]: FILTER_DEFAULTS[TraderStatsFilter.FIRST_OPEN_TRADE],
+  [TraderStatsFilter.AVG_VOLUME]: FILTER_DEFAULTS[TraderStatsFilter.AVG_VOLUME],
+  [TraderStatsFilter.TRADE_COUNT]: FILTER_DEFAULTS[TraderStatsFilter.TRADE_COUNT],
+}
+
 const useSettingsStore = create<SettingsState>()(
   devtools(
     // persist(
@@ -114,24 +110,10 @@ const useSettingsStore = create<SettingsState>()(
       traderColumnVisibility: initialTraderColumnVisibility,
       actions: {
         setAddress: (newAddress) => {
-          set(
-            (state) => ({
-              ...state,
-              address: newAddress,
-            }),
-            false,
-            `setAddress (${newAddress})`
-          )
+          set((state) => ({ ...state, address: newAddress }), false, `setAddress (${newAddress})`)
         },
         resetFilters: () => {
-          set(
-            (state) => ({
-              ...state,
-              filters: initialFiltersState,
-            }),
-            false,
-            `resetFilters`
-          )
+          set((state) => ({ ...state, filters: initialFiltersState }), false, `resetFilters`)
         },
         setFilters: (newFilters) => {
           set({ filters: newFilters }, false, `setFilters (${newFilters})`)

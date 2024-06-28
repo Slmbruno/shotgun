@@ -55,6 +55,7 @@ const useCurrenciesApi = () => {
         defiCurrencies: filteredDefiCurrencies,
       }
     },
+    enabled: false,
   })
 }
 

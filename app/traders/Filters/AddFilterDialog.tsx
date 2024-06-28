@@ -15,17 +15,17 @@ import {
 import { Button } from '../../../components/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
-import { TraderStatsFilter } from '../../../types'
-import { TradersFilter } from '../../../stores/useSettingsStore'
+import { TraderStatsFilter, statsKeysLabelMap } from '../../../types'
+import { FILTER_DEFAULTS, TradersFilters } from '../../../constants/filters'
 
 type Props = {
-  activeFiltersState: [TradersFilter[], React.Dispatch<React.SetStateAction<TradersFilter[]>>]
+  activeFiltersState: [TradersFilters, React.Dispatch<React.SetStateAction<TradersFilters>>]
 }
 
-const availableFilters = Object.values(TraderStatsFilter)
+const availableFilters = Object.keys(FILTER_DEFAULTS) as TraderStatsFilter[]
 
 const AddFilterDialog = ({ activeFiltersState }: Props) => {
-  const [activeFilters /* setActiveFilters */] = activeFiltersState
+  const [activeFilters, setActiveFilters] = activeFiltersState
 
   const [selectedFilters, setSelectedFilters] = useState<TraderStatsFilter[]>([])
 
@@ -40,18 +40,24 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
   }
 
   const onSubmit = () => {
-    // setActiveFilters((prev) => [
-    //   ...prev,
-    //   ...selectedFilters.map((item) => {
-    //     const newFilter: TradersFilter = FILTER_DEFAULTS.find((entry) => entry.filter === item)
-    //     return newFilter
-    //   }),
-    // ])
+    setActiveFilters((prev) => {
+      return {
+        ...prev,
+        ...selectedFilters.reduce((acc, filter) => {
+          acc[filter] = FILTER_DEFAULTS[filter]
+
+          return acc
+        }, {} as TradersFilters),
+      }
+    })
   }
 
   return (
     <Dialog onOpenChange={() => setSelectedFilters([])}>
-      <DialogTrigger className="w-full" disabled={activeFilters.length === availableFilters.length}>
+      <DialogTrigger
+        className="w-full"
+        disabled={Object.values(activeFilters).length === Object.values(availableFilters).length}
+      >
         <Tooltip>
           <TooltipTrigger asChild>
             <div className="flex w-full items-center gap-2 border-y border-border-background px-3 py-4 text-primary-dark hover:bg-hover">
@@ -60,7 +66,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
             </div>
           </TooltipTrigger>
 
-          {activeFilters.length === availableFilters.length && (
+          {Object.values(activeFilters).length === Object.values(availableFilters).length && (
             <TooltipContent>
               <p>All Filters Selected</p>
             </TooltipContent>
@@ -75,14 +81,14 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
 
         <div className="custom-scrollbar flex max-h-96 flex-col overflow-y-scroll">
           {availableFilters
-            .filter((entry) => !activeFilters.some((filter) => filter.filter === entry))
+            .filter((entry) => !activeFilters[entry])
             .map((entry, idx) => (
               <button
                 key={idx}
                 onClick={() => handleItemToggle(entry)}
                 className="flex items-center justify-between px-4 py-[10px] hover:bg-hover"
               >
-                <p>{entry}</p>
+                <p>{statsKeysLabelMap[entry]}</p>
 
                 {!!selectedFilters.includes(entry) && (
                   <Check className="stroke-primary" size={20} />

@@ -8,28 +8,42 @@ import AddFilterDialog from './AddFilterDialog'
 import { Button, Checkbox, Input, TabButton } from '../../../components/ui'
 
 import { useSettingsStore } from '../../../stores'
+import { filterTypeLabelMap, statsKeysLabelMap } from '../../../types'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
-import { TradersFilter } from '../../../stores/useSettingsStore'
-import { filterTypeLabelMap } from '../../../types'
+import { TradersFilter, TradersFilters } from '../../../constants/filters'
 
 type FilterProps = {
   filter: TradersFilter
-  onRemove: () => void
-  onCheckedChange: () => void
+  activeFiltersState: [TradersFilters, React.Dispatch<React.SetStateAction<TradersFilters>>]
 }
 
-const Filter = ({ filter, onCheckedChange, onRemove }: FilterProps) => {
+const Filter = ({ filter, activeFiltersState }: FilterProps) => {
+  const [, setActiveFilters] = activeFiltersState // TODO
   const [inputValue, setInputValue] = useState(String(filter.value))
 
   return (
     <div className="flex w-full gap-4 border-b border-border-background px-3 py-2">
       <div className="flex flex-1 items-center gap-3">
         <Checkbox
+          checked={filter.isActive}
           className="p-2 hover:!bg-inherit"
-          // checked={selectedFilters.some((filter) => filter.filter === 'Protocols')}
-          onCheckedChange={onCheckedChange}
+          onCheckedChange={() =>
+            setActiveFilters((prev) =>
+              Object.fromEntries(
+                Object.entries(prev).map(([key, entry]) => [
+                  key,
+                  entry.filter === filter.filter
+                    ? {
+                        ...entry,
+                        isActive: !entry.isActive,
+                      }
+                    : entry,
+                ])
+              )
+            )
+          }
         />
-        <p>{filter.filter}</p>
+        <p>{statsKeysLabelMap[filter.filter]}</p>
       </div>
 
       <div className="flex flex-[2] items-center">
@@ -38,10 +52,35 @@ const Filter = ({ filter, onCheckedChange, onRemove }: FilterProps) => {
           className="w-full"
           inputClassname="text-right"
           value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
+          onChange={(e) => {
+            setInputValue(e.target.value)
+            setActiveFilters((prev) =>
+              Object.fromEntries(
+                Object.entries(prev).map(([key, entry]) => [
+                  key,
+                  entry.filter === filter.filter
+                    ? { ...entry, value: Number(e.target.value) }
+                    : entry,
+                ])
+              )
+            )
+          }}
         />
 
-        <button className="p-3" onClick={onRemove}>
+        <button
+          className="p-3"
+          onClick={() =>
+            setActiveFilters((prev) =>
+              Object.values(prev).reduce((acc, entry) => {
+                if (entry.filter === filter.filter) {
+                  return acc
+                }
+
+                return { ...acc, [entry.filter]: entry }
+              }, {} as TradersFilters)
+            )
+          }
+        >
           <X size={16} />
         </button>
       </div>
@@ -53,7 +92,7 @@ const tabs = ['Custom'] as const
 type Tab = (typeof tabs)[number]
 
 type Props = {
-  filters: TradersFilter[]
+  filters: TradersFilters
   selectedProtocols: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
 }
 
@@ -67,9 +106,6 @@ const Filters = ({ filters, selectedProtocols }: Props) => {
   useEffect(() => {
     setActiveFilters(filters)
   }, [filters])
-
-  console.log(filters)
-  console.log('activeFilters =>', activeFilters)
 
   return (
     <div className="relative flex h-full flex-col justify-between">
@@ -95,14 +131,11 @@ const Filters = ({ filters, selectedProtocols }: Props) => {
             </div>
           </div>
 
-          {activeFilters.map((entry) => (
+          {Object.values(activeFilters).map((entry) => (
             <Filter
               key={entry.filter}
               filter={entry}
-              onCheckedChange={() => {}}
-              onRemove={() =>
-                setActiveFilters((prev) => prev.filter((e) => e.filter !== entry.filter))
-              }
+              activeFiltersState={[activeFilters, setActiveFilters]}
             />
           ))}
         </div>

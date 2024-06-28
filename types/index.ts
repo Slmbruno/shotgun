@@ -11,8 +11,8 @@ export enum FilterType {
 }
 
 export const filterTypeLabelMap = {
-  [FilterType.GREATER_THAN]: `≥`,
-  [FilterType.LOWER_THAN]: '≤',
+  [FilterType.GREATER_THAN]: `>`,
+  [FilterType.LOWER_THAN]: '<',
 }
 
 export type Filter = {
