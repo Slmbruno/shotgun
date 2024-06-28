@@ -14,10 +14,11 @@ import {
 } from '../../components/ui/Select'
 import Chart from './Chart'
 import { TabButton } from '../../components/ui'
+import MyReferralsTable from './MyReferralsTable'
 import GlobalReferralsTable from './GlobalReferralsTable'
 
 import { Tier, tierLabelMap } from '../../types'
-import MyReferralsTable from './MyReferralsTable'
+import { formatAmount } from '../../utils/format'
 
 const GraphCard = ({
   title,
@@ -39,7 +40,7 @@ const GraphCard = ({
 const StatsCard = ({ title, value }: { title: string; value: number }) => (
   <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
     <p className="text-base">{title}</p>
-    <p className="text-2xl font-semibold text-primary-light">{value}</p>
+    <p className="text-2xl font-semibold text-primary-light">{formatAmount(value)}</p>
   </div>
 )
 
@@ -99,7 +100,7 @@ function Referral() {
       <div className="mb-6 flex gap-6">
         <StatsCard title="Users Registered" value={14} />
         <StatsCard title="Total Orders" value={34} />
-        <StatsCard title="Total Volume" value={223.324} />
+        <StatsCard title="Total Volume" value={323223.324} />
         <StatsCard title="Total earning/points" value={2.6} />
       </div>
 

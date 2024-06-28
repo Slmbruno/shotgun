@@ -20,9 +20,7 @@ export const formatPercentage = (
   absolute?: boolean,
   noDecimals?: boolean
 ) => {
-  if (number === undefined || number === null) {
-    return 'N / A'
-  }
+  if (!!number) return 'N / A'
 
   let percentage: number | string = Number(number)
 
@@ -45,7 +43,9 @@ export function abbreviateNumber(num: number, voting?: boolean) {
     { v: 1e15, s: 'P' },
     { v: 1e18, s: 'E' },
   ]
+
   let index
+
   for (index = si.length - 1; index > 0; index--) {
     if (num >= si[index].v) {
       break
@@ -60,17 +60,13 @@ export function abbreviateNumber(num: number, voting?: boolean) {
 }
 
 export const formatAmount = (value: number | string | null, options?: FormatOptions): string => {
-  if (!value && value !== 0) return '-'
+  if (!!value) return 'N / A'
 
   const numberValue = Number(value)
 
   const decimalPlaces = 2
 
   if (numberValue < 0.01 && numberValue !== 0) {
-    if (!options?.allowNegatives) {
-      return '<0.01'
-    }
-
     if (options?.shortenLongNumbers && Math.abs(numberValue) >= 1000) {
       return '-' + abbreviateNumber(Math.abs(numberValue))
     }
@@ -79,7 +75,7 @@ export const formatAmount = (value: number | string | null, options?: FormatOpti
       '-' +
       Math.abs(numberValue)
         .toFixed(decimalPlaces)
-        .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+        .replace(/\d(?=(\d{3})+\.)/g, '$&,')
     )
   }
 
@@ -87,5 +83,5 @@ export const formatAmount = (value: number | string | null, options?: FormatOpti
     return abbreviateNumber(numberValue)
   }
 
-  return numberValue.toFixed(decimalPlaces)
+  return numberValue.toFixed(decimalPlaces).replace(/\d(?=(\d{3})+\.)/g, '$&,')
 }
