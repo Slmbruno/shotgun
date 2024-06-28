@@ -33,10 +33,19 @@ a {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
-
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
   height: 4px;
+}
+
+/* Vertical Scrollbar */
+.custom-scrollbar::-webkit-scrollbar:vertical {
+  border-left: 1px solid #21263d; /* Add red border */
+}
+
+/* Horizontal Scrollbar */
+.custom-scrollbar::-webkit-scrollbar:horizontal {
+  border-top: 1px solid #21263d; /* Add red border */
 }
 
 .custom-scrollbar::-webkit-scrollbar-corner {
@@ -45,7 +54,6 @@ a {
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #7e7b8f;
-  border-radius: 10px;
 }
 
 ::-webkit-scrollbar {
@@ -54,7 +62,6 @@ a {
 
 ::-webkit-scrollbar-thumb {
   background: #a9b0d1;
-  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

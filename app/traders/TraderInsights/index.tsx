@@ -41,53 +41,55 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex gap-2 p-3">
-        {tabs.map((tab) => (
-          <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
-            {tab}
-          </TabButton>
-        ))}
-      </div>
+      <div className="flex h-14 items-center justify-between px-3">
+        <div className="flex gap-2">
+          {tabs.map((tab) => (
+            <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
+              {tab}
+            </TabButton>
+          ))}
+        </div>
 
-      <div className="flex items-center justify-between border-y border-border-background px-3 py-2">
-        {activeTab === 'Open Orders' ? (
-          <>
-            <p></p>
-
-            <TabSwitch
-              role="trader_insights_table"
-              activeTab={activeLayout}
-              onChange={setActiveLayout}
-              tabs={[
-                { label: '', value: 'table', Icon: Table },
-                { label: '', value: 'treemap', Icon: Layout },
-              ]}
-            />
-          </>
-        ) : activeTab === 'Sentiment' ? (
-          <div className="flex w-full items-center gap-3">
-            <p className="text-loss-focus">
-              Bulls <span className="text-text">{formatPercentage(bullSentiment)}</span>
-            </p>
-
-            <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
-              <div
-                className="h-full rounded-3xl bg-[#539A67]"
-                style={{ width: `${bullSentiment}%` }}
-              />
-            </div>
-
-            <p className="text-loss-focus">
-              <span className="text-text">{formatPercentage(shortSentiment)}</span> Bears
-            </p>
-          </div>
-        ) : (
-          <p className="w-full text-center text-text-muted">Long Traders vs Short Traders</p>
+        {activeTab === 'Open Orders' && (
+          <TabSwitch
+            role="trader_insights_table"
+            activeTab={activeLayout}
+            onChange={setActiveLayout}
+            tabs={[
+              { label: '', value: 'table', Icon: Table },
+              { label: '', value: 'treemap', Icon: Layout },
+            ]}
+          />
         )}
       </div>
 
+      {activeTab !== 'Open Orders' && (
+        <div className="flex items-center justify-between border-y border-border-background px-3 py-2">
+          {activeTab === 'Sentiment' ? (
+            <div className="flex w-full items-center gap-3">
+              <p className="whitespace-nowrap text-loss-focus">
+                Bulls <span className="text-text">{formatPercentage(bullSentiment)}</span>
+              </p>
+
+              <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
+                <div
+                  className="h-full rounded-3xl bg-[#539A67]"
+                  style={{ width: `${bullSentiment}%` }}
+                />
+              </div>
+
+              <p className="whitespace-nowrap text-loss-focus">
+                <span className="text-text">{formatPercentage(shortSentiment)}</span> Bears
+              </p>
+            </div>
+          ) : (
+            <p className="w-full text-center text-text-muted">Long Traders vs Short Traders</p>
+          )}
+        </div>
+      )}
+
       {activeTab === 'Open Orders' ? (
-        <div className="custom-scrollbar flex-1 overflow-y-scroll">
+        <div className="custom-scrollbar flex-1 overflow-y-scroll border-t border-border-background">
           {activeLayout === 'table' ? (
             <TraderInsightsTable tableData={tableData?.open_trades} isLoading={isLoading} />
           ) : (

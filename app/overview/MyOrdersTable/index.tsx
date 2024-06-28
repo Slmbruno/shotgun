@@ -6,13 +6,13 @@ import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-tabl
 
 import { useTraderTradesQuery } from '../../../hooks/queries'
 
+import { Skeleton } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { Trade, TradeStatus } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
-import { Skeleton } from '../../../components/ui'
 
 interface Props {
   address: string
@@ -65,16 +65,13 @@ const MyOrdersTable = ({ address, protocol }: Props) => {
     <div className="custom-scrollbar relative h-full overflow-auto">
       <table className="h-full w-full border-collapse">
         <tbody>
-          {true ? (
-            <TableFallback colSpan={columnsData.length} />
-          ) : (
+          {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, idx) => (
               <tr
                 key={row.id}
-                className={cn(
-                  'flex w-full cursor-pointer items-center hover:bg-hover',
-                  idx > 0 && 'border-t border-border-background'
-                )}
+                className={cn('flex w-full cursor-pointer items-center hover:bg-hover', {
+                  'border-t border-border-background': idx > 0,
+                })}
               >
                 {row.getVisibleCells().map((cell) => (
                   <td key={cell.id} className={cn('flex flex-1 truncate px-4 py-3 text-sm')}>
@@ -83,6 +80,8 @@ const MyOrdersTable = ({ address, protocol }: Props) => {
                 ))}
               </tr>
             ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
           )}
         </tbody>
       </table>

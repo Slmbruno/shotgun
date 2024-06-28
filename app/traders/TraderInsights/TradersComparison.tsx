@@ -72,7 +72,7 @@ const TradersComparison = ({ data, isLoading }: Props) => {
           <div className="flex h-full w-full items-center border-b border-t border-border-background">
             <Skeleton className="mx-2 w-24 shrink-0" />
             <div className="flex w-full">
-              <Skeleton className={`h-4 w-[400px]`} />
+              <Skeleton className="h-4 w-[400px]" />
             </div>
           </div>
         </div>

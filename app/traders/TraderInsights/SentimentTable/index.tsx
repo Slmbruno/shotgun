@@ -20,7 +20,10 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
   )
 
   const columnsData = useMemo(
-    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-4 w-full" /> }))
+        : columns,
     [isLoading]
   )
 
@@ -34,7 +37,7 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
 
   return (
     <div className="custom-scrollbar relative h-full overflow-auto">
-      <table className="grid border-collapse">
+      <table className="h-full w-full border-collapse">
         <thead className="sticky top-0 z-10 grid border-b border-border-background bg-background">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="flex w-full">
@@ -43,11 +46,8 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn(
-                    'flex truncate px-4 py-3 font-normal leading-none text-text-secondary',
-                    header.id === 'expander' ? 'w-12' : 'flex-1',
-                    {
-                      ['justify-end']: header.id === 'Traders' || header.id === 'Volume',
-                    }
+                    'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                    { ['justify-end']: header.id === 'Traders' || header.id === 'Volume' }
                   )}
                 >
                   {header.isPlaceholder ? null : (
@@ -59,32 +59,25 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
           ))}
         </thead>
 
-        <tbody className="relative grid h-full">
-          {!isLoading && data.length === 0 ? (
-            <TableFallback colSpan={columnsData.length} />
-          ) : (
-            table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                className="flex w-full cursor-pointer items-center border-b border-border-background hover:bg-hover"
-              >
+        <tbody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row, index) => (
+              <tr key={row.id} className="flex w-full items-center">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className={cn(
-                      'flex truncate px-4 py-3 text-sm',
-                      cell.column.id === 'expander' ? 'w-12' : 'flex-1',
-                      {
-                        ['justify-end']:
-                          cell.column.id === 'Traders' || cell.column.id === 'Volume',
-                      }
-                    )}
+                    className={cn('flex flex-1 truncate px-4 py-3 text-sm', {
+                      ['border-t border-border-background']: index > 0,
+                      ['justify-end']: cell.column.id === 'Traders' || cell.column.id === 'Volume',
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
               </tr>
             ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
           )}
         </tbody>
       </table>

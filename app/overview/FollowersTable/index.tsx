@@ -101,33 +101,28 @@ const FollowersTable = ({ protocols }: Props) => {
         </thead>
 
         <tbody>
-          {!isLoading && data.length === 0 ? (
-            <TableFallback colSpan={columnsData.length} />
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row, index) => (
+              <tr key={row.id} className="flex w-full">
+                {row.getVisibleCells().map((cell) => (
+                  <td
+                    key={cell.id}
+                    className={cn('flex flex-1 items-center truncate px-4 py-3', {
+                      ['justify-end']:
+                        cell.column.id === 'Followers' ||
+                        cell.column.id === 'PnL' ||
+                        cell.column.id === 'ROI' ||
+                        cell.column.id === 'Win Rate',
+                      ['border-t border-border-background']: index > 0,
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            ))
           ) : (
-            <>
-              {table.getRowModel().rows.map((row, index) => (
-                <tr key={row.id} className="flex w-full">
-                  {row.getVisibleCells().map((cell) => (
-                    <td
-                      key={cell.id}
-                      className={cn(
-                        'flex flex-1 items-center truncate px-4 py-3',
-                        index > 0 && 'border-t border-border-background',
-                        {
-                          ['justify-end']:
-                            cell.column.id === 'Followers' ||
-                            cell.column.id === 'PnL' ||
-                            cell.column.id === 'ROI' ||
-                            cell.column.id === 'Win Rate',
-                        }
-                      )}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </>
+            <TableFallback colSpan={columnsData.length} />
           )}
         </tbody>
       </table>

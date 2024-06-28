@@ -91,7 +91,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
       />
 
       <div className="custom-scrollbar relative h-[610px] overflow-auto rounded-[10px] border border-border-background">
-        <table className="grid border-collapse">
+        <table className="h-full w-full border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex w-full">
@@ -100,8 +100,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex truncate px-4 py-3 font-normal leading-none text-text-secondary',
-                      header.id === 'expander' ? 'w-12' : 'flex-1',
+                      'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
                       {
                         ['justify-end']:
                           header.id === 'Leverage' ||
@@ -121,45 +120,35 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
             ))}
           </thead>
 
-          <tbody className="relative grid h-full">
-            {!isLoading && data.length === 0 ? (
-              <TableFallback colSpan={columnsData.length} />
-            ) : (
-              table.getRowModel().rows.map((row, idx) => (
+          <tbody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row, index) => (
                 <tr
                   key={row.id}
                   onClick={(e) => {
                     e.stopPropagation()
                     !isLoading && setShowTradeModal(row.original)
                   }}
-                  className={cn(
-                    'flex w-full cursor-pointer items-center hover:bg-hover',
-                    idx > 0 && 'border-t border-border-background'
-                  )}
+                  className={cn('flex w-full cursor-pointer items-center hover:bg-hover', {
+                    'border-t border-border-background': index > 0,
+                  })}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn(
-                        'flex truncate px-4 py-3 text-sm',
-                        cell.column.id === 'expander' ? 'w-12' : 'flex-1',
-                        {
-                          ['justify-end']:
-                            cell.column.id === 'Leverage' ||
-                            cell.column.id === 'Paid Fees' ||
-                            cell.column.id === 'PnL' ||
-                            cell.column.id === 'size' ||
-                            cell.column.id === 'Liq. Price',
-                        }
-                      )}
+                      className={cn('flex flex-1 truncate px-4 py-3 text-sm', {
+                        ['justify-end']:
+                          cell.column.id === 'Leverage' ||
+                          cell.column.id === 'Paid Fees' ||
+                          cell.column.id === 'PnL' ||
+                          cell.column.id === 'size' ||
+                          cell.column.id === 'Liq. Price',
+                      })}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}
 
-                  {/* {showTradeModal === row.original.id && (
-                    <TradeModal tradeId={row.original.id} onClose={() => setShowTradeModal(null)} />
-                  )} */}
                   {showTradeModal && (
                     <TradeDialog
                       trade={showTradeModal}
@@ -169,6 +158,8 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                   )}
                 </tr>
               ))
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
             )}
           </tbody>
         </table>

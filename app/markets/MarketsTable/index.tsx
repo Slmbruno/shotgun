@@ -231,101 +231,100 @@ const MarketsTable = () => {
       </div>
 
       <div className="custom-scrollbar relative h-full overflow-auto border border-border-background">
-        <div>
-          <table className="grid border-collapse">
-            <thead className="sticky top-0 z-20 border-b border-border-background">
-              {table.getHeaderGroups().map(({ headers, id }) => (
-                <tr key={id} className="flex w-full">
-                  {headers.map((header) => (
-                    <th
-                      key={header.id}
-                      colSpan={header.colSpan}
-                      className={cn(
-                        'flex items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
-                        header.id === 'expander' ? 'w-12' : 'flex-1',
-                        {
-                          ['justify-end']:
-                            header.id === 'Open Interest' ||
-                            header.id === 'Long Volume' ||
-                            header.id === 'Short Volume',
-                        }
-                      )}
-                    >
-                      {!header.isPlaceholder &&
-                        flexRender(header.column.columnDef.header, header.getContext())}
-                    </th>
-                  ))}
-                </tr>
-              ))}
-            </thead>
+        <table className="h-full w-full border-collapse">
+          <thead className="sticky top-0 z-20 border-b border-border-background">
+            {table.getHeaderGroups().map(({ headers, id }) => (
+              <tr key={id} className="flex w-full">
+                {headers.map((header) => (
+                  <th
+                    key={header.id}
+                    colSpan={header.colSpan}
+                    className={cn(
+                      'flex items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
+                      header.id === 'expander' ? 'w-12' : 'flex-1',
+                      {
+                        ['justify-end']:
+                          header.id === 'Open Interest' ||
+                          header.id === 'Long Volume' ||
+                          header.id === 'Short Volume',
+                      }
+                    )}
+                  >
+                    {!header.isPlaceholder &&
+                      flexRender(header.column.columnDef.header, header.getContext())}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
 
-            <tbody>
-              {!isLoading && data.length === 0 ? (
-                <TableFallback colSpan={columns.length} />
-              ) : (
-                table.getRowModel().rows.map((row) => (
-                  <Fragment key={row.id}>
-                    <tr
-                      onClick={() => !isLoading && row.toggleExpanded()}
-                      className="flex w-full cursor-pointer hover:bg-hover"
-                    >
-                      {row.getVisibleCells().map((cell) => (
+          <tbody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row, index) => (
+                <Fragment key={row.id}>
+                  <tr
+                    onClick={() => !isLoading && row.toggleExpanded()}
+                    className="flex w-full cursor-pointer hover:bg-hover"
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <td
+                        key={cell.id}
+                        className={cn(
+                          'flex items-center px-4 py-3 text-sm',
+                          cell.column.id === 'expander' ? 'w-12' : 'flex-1',
+                          {
+                            ['justify-end']:
+                              cell.column.id === 'Open Interest' ||
+                              cell.column.id === 'Long Volume' ||
+                              cell.column.id === 'Short Volume',
+                            ['border-t border-border-background']: index > 0,
+                          }
+                        )}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <AnimatePresence>
+                    {row.getIsExpanded() && (
+                      <tr className="flex w-full">
                         <td
-                          key={cell.id}
-                          className={cn(
-                            'flex items-center border-b border-border-background px-4 py-3 text-sm',
-                            cell.column.id === 'expander' ? 'w-12' : 'flex-1',
-                            {
-                              ['justify-end']:
-                                cell.column.id === 'Open Interest' ||
-                                cell.column.id === 'Long Volume' ||
-                                cell.column.id === 'Short Volume',
-                            }
-                          )}
+                          className="flex w-full items-center"
+                          colSpan={row.getVisibleCells().length}
                         >
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </td>
-                      ))}
-                    </tr>
-
-                    <AnimatePresence>
-                      {row.getIsExpanded() && (
-                        <tr className="flex w-full">
-                          <td
-                            className="flex w-full items-center"
-                            colSpan={row.getVisibleCells().length}
+                          <motion.div
+                            initial="collapsed"
+                            animate="open"
+                            exit="collapsed"
+                            variants={{
+                              open: { height: 'auto', opacity: 1 },
+                              collapsed: { height: 0, opacity: 0 },
+                            }}
+                            transition={{ duration: 0.2 }}
+                            className="w-full"
                           >
-                            <motion.div
-                              initial="collapsed"
-                              animate="open"
-                              exit="collapsed"
-                              variants={{
-                                open: { height: 'auto', opacity: 1 },
-                                collapsed: { height: 0, opacity: 0 },
-                              }}
-                              transition={{ duration: 0.2 }}
-                              className="w-full"
-                            >
-                              <RowDetails
-                                tokenView={activeTab === 'tokens'}
-                                selectedTokens={
-                                  row.original.pair ? [row.original.pair.denom] : selectedTokens
-                                }
-                                selectedProtocols={
-                                  row.original.protocol ? row.original.protocol : selectedProtocols
-                                }
-                              />
-                            </motion.div>
-                          </td>
-                        </tr>
-                      )}
-                    </AnimatePresence>
-                  </Fragment>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+                            <RowDetails
+                              tokenView={activeTab === 'tokens'}
+                              selectedTokens={
+                                row.original.pair ? [row.original.pair.denom] : selectedTokens
+                              }
+                              selectedProtocols={
+                                row.original.protocol ? row.original.protocol : selectedProtocols
+                              }
+                            />
+                          </motion.div>
+                        </td>
+                      </tr>
+                    )}
+                  </AnimatePresence>
+                </Fragment>
+              ))
+            ) : (
+              <TableFallback colSpan={columns.length} />
+            )}
+          </tbody>
+        </table>
       </div>
     </>
   )

@@ -36,10 +36,8 @@ const TradeActionsTable = ({ tradeId }: Props) => {
     data,
     columns: columnsData,
     state: { columnVisibility },
-
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
-
     debugTable: true,
     manualPagination: true,
   })
@@ -59,8 +57,8 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                     'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
                     {
                       ['justify-end']:
-                        header.id === 'Market Price' ||
                         header.id === 'Size Delta' ||
+                        header.id === 'Market Price' ||
                         header.id === 'Collateral Delta',
                     }
                   )}
@@ -78,29 +76,27 @@ const TradeActionsTable = ({ tradeId }: Props) => {
         </thead>
 
         <tbody className="grid">
-          {!isLoading && data.length === 0 ? (
-            <TableFallback colSpan={columnsData.length} />
-          ) : (
-            table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="flex items-center border-b border-border-background">
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row, index) => (
+              <tr key={row.id} className="flex items-center">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className={cn(
-                      {
-                        ['justify-end']:
-                          cell.column.id === 'Market Price' ||
-                          cell.column.id === 'Size Delta' ||
-                          cell.column.id === 'Collateral Delta',
-                      },
-                      'flex flex-1 items-center truncate px-4 py-3'
-                    )}
+                    className={cn('flex flex-1 items-center truncate px-4 py-3', {
+                      ['justify-end']:
+                        cell.column.id === 'Size Delta' ||
+                        cell.column.id === 'Market Price' ||
+                        cell.column.id === 'Collateral Delta',
+                      ['border-t border-border-background']: index > 0,
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
               </tr>
             ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
           )}
         </tbody>
       </table>

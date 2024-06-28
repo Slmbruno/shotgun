@@ -64,20 +64,18 @@ const TradeTable = ({ tradeId }: Props) => {
         </thead>
 
         <tbody>
-          {!isLoading && data.length === 0 ? (
-            <TableFallback colSpan={columnsData.length} />
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <tr key={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <td key={cell.id} className="truncate px-3 py-4">
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            ))
           ) : (
-            <>
-              {table.getRowModel().rows.map((row) => (
-                <tr key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="truncate px-3 py-4">
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </>
+            <TableFallback colSpan={columnsData.length} />
           )}
         </tbody>
       </table>

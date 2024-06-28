@@ -188,7 +188,7 @@ const TradersTable = ({ protocols }: Props) => {
 
       <div
         ref={tableContainerRef}
-        className="custom-scrollbar relative h-full overflow-auto border border-border-background"
+        className="custom-scrollbar relative h-full overflow-auto border-y border-border-background"
       >
         <table className="grid border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
@@ -256,43 +256,42 @@ const TradersTable = ({ protocols }: Props) => {
             className="relative grid"
             style={{ height: data.length === 0 ? '100%' : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
           >
-            {!isLoading && data.length === 0 ? (
-              <TableFallback colSpan={columnsData.length} />
-            ) : (
-              <>
-                {rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                  const row = rows[virtualRow.index]
+            {table.getRowModel().rows?.length ? (
+              rowVirtualizer.getVirtualItems().map((virtualRow, index) => {
+                const row = rows[virtualRow.index]
 
-                  return (
-                    <tr
-                      data-index={virtualRow.index} //needed for dynamic row height measurement
-                      ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                      key={row.id}
-                      onClick={() =>
-                        !isLoading &&
-                        router.push(
-                          `/traders/${row.original.wallet_address}?protocol=${row.original.protocol}`
-                        )
-                      }
-                      className="absolute flex w-full cursor-pointer hover:bg-hover"
-                      style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
-                    >
-                      {row.getVisibleCells().map((cell) => (
-                        <td
-                          key={cell.id}
-                          style={{ width: cell.column.getSize() }}
-                          className={cn(
-                            'flex flex-1 items-center truncate border-b border-border-background px-4 py-3',
-                            { 'justify-end': cell.column.id !== 'Account' }
-                          )}
-                        >
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </td>
-                      ))}
-                    </tr>
-                  )
-                })}
-              </>
+                return (
+                  <tr
+                    data-index={virtualRow.index} //needed for dynamic row height measurement
+                    ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                    key={row.id}
+                    onClick={() =>
+                      !isLoading &&
+                      router.push(
+                        `/traders/${row.original.wallet_address}?protocol=${row.original.protocol}`
+                      )
+                    }
+                    className="absolute flex w-full cursor-pointer hover:bg-hover"
+                    style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <td
+                        key={cell.id}
+                        style={{ width: cell.column.getSize() }}
+                        className={cn(
+                          'flex flex-1 items-center truncate px-4 py-3',
+                          index > 0 && 'border-t border-border-background',
+                          { 'justify-end': cell.column.id !== 'Account' }
+                        )}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
+                    ))}
+                  </tr>
+                )
+              })
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
             )}
           </tbody>
         </table>

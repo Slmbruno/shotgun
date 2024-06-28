@@ -47,7 +47,7 @@ const Traders = () => {
           <TradersTable protocols={selectedProtocols} />
         </div>
 
-        <div className="flex h-full w-[30%] flex-col">
+        <div className="flex h-full w-[30%] flex-col border-l border-border-background">
           <Dropdown name="Filters">
             <Filters
               filters={filters}

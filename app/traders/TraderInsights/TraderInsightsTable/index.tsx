@@ -7,6 +7,7 @@ import { Skeleton } from '../../../../components/ui'
 import TableFallback from '../../../../components/TableFallback'
 
 import { columns } from './columns'
+import { cn } from '../../../../utils'
 import { Trade } from '../../../../types'
 
 type Props = {
@@ -21,7 +22,10 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
   )
 
   const columnsData = useMemo(
-    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-4 w-full" /> }))
+        : columns,
     [isLoading]
   )
 
@@ -35,23 +39,25 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
 
   return (
     <div className="custom-scrollbar relative h-full overflow-auto">
-      <table className="grid border-collapse">
-        <tbody className="relative grid h-full">
-          {!isLoading && data.length === 0 ? (
-            <TableFallback colSpan={columnsData.length} />
-          ) : (
-            table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                className="flex w-full items-center border-b border-border-background"
-              >
+      <table className="h-full w-full border-collapse">
+        <tbody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row, index) => (
+              <tr key={row.id} className="flex w-full items-center">
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="flex flex-1 truncate px-4 py-3 text-sm">
+                  <td
+                    key={cell.id}
+                    className={cn('flex flex-1 truncate px-4 py-3 text-sm', {
+                      'border-t border-border-background': index > 0,
+                    })}
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
               </tr>
             ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
           )}
         </tbody>
       </table>

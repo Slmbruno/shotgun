@@ -21,7 +21,7 @@ const Dropdown = ({
     <div className={cn('relative flex flex-col', showDropdown ? 'min-h-0 flex-1' : '')}>
       <div
         onClick={() => setShowDropdown(!showDropdown)}
-        className="flex w-full cursor-pointer justify-between border-y border-border-background bg-[#1E2034] px-4 py-2"
+        className="flex w-full cursor-pointer justify-between border-b border-border-background bg-[#1E2034] px-4 py-2"
       >
         <p>
           {name} <span className="text-text-secondary">{sub}</span>

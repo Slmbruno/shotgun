@@ -78,9 +78,7 @@ const MarketStatsTable = () => {
           ))}
         </thead>
         <tbody className="h-full">
-          {!isLoading && data.length === 0 ? (
-            <TableFallback colSpan={columns.length} />
-          ) : (
+          {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
               <tr key={row.id} className="flex w-full">
                 {row.getVisibleCells().map((cell) => (
@@ -88,12 +86,13 @@ const MarketStatsTable = () => {
                     key={cell.id}
                     className={cn(
                       'flex flex-1 items-center px-4 py-3 text-sm',
-                      index > 0 && 'border-t border-border-background',
+
                       {
                         ['justify-end']:
                           cell.column.id === 'OI' ||
                           cell.column.id === 'Funding' ||
                           cell.column.id === 'Sentiment',
+                        ['border-t border-border-background']: index > 0,
                       }
                     )}
                   >
@@ -102,6 +101,8 @@ const MarketStatsTable = () => {
                 ))}
               </tr>
             ))
+          ) : (
+            <TableFallback colSpan={columns.length} />
           )}
         </tbody>
       </table>

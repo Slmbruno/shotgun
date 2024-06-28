@@ -200,41 +200,40 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
           </thead>
 
           <tbody className="relative grid h-full">
-            {!isLoading && data.length === 0 ? (
-              <TableFallback colSpan={columnsData.length} />
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row, index) => (
+                <tr
+                  key={row.id}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    !isLoading && setShowTradeModal(row.original)
+                  }}
+                  className="flex w-full cursor-pointer hover:bg-hover"
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className={cn(
+                        'flex items-center truncate px-4 py-3',
+                        cell.column.id === 'expander' ? 'w-12' : 'flex-1',
+                        {
+                          ['justify-end']:
+                            cell.column.id === 'Leverage' ||
+                            cell.column.id === 'Paid Fees' ||
+                            cell.column.id === 'PnL' ||
+                            cell.column.id === 'size' ||
+                            cell.column.id === 'Liq. Price',
+                          ['border-t border-border-background']: index > 0,
+                        }
+                      )}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </td>
+                  ))}
+                </tr>
+              ))
             ) : (
-              <>
-                {table.getRowModel().rows.map((row) => (
-                  <tr
-                    key={row.id}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      !isLoading && setShowTradeModal(row.original)
-                    }}
-                    className="flex w-full cursor-pointer hover:bg-hover"
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <td
-                        key={cell.id}
-                        className={cn(
-                          'flex items-center truncate border-b border-border-background px-4 py-3',
-                          cell.column.id === 'expander' ? 'w-12' : 'flex-1',
-                          {
-                            ['justify-end']:
-                              cell.column.id === 'Leverage' ||
-                              cell.column.id === 'Paid Fees' ||
-                              cell.column.id === 'PnL' ||
-                              cell.column.id === 'size' ||
-                              cell.column.id === 'Liq. Price',
-                          }
-                        )}
-                      >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </>
+              <TableFallback colSpan={columnsData.length} />
             )}
           </tbody>
         </table>

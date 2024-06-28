@@ -6,6 +6,7 @@ import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-tabl
 import { useTradesQuery } from '../../../hooks/queries'
 
 import { Skeleton } from '../../../components/ui'
+import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
@@ -20,7 +21,7 @@ const MyReferralsTable = () => {
   const [selectedTokens] = useState([])
   const [selectedProtocols] = useState([])
 
-  const [{ isOpen, page, pageSize, sortBy, sortDir }] = useQueryStates({
+  const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
@@ -99,35 +100,40 @@ const MyReferralsTable = () => {
         </thead>
 
         <tbody>
-          {!isLoading && data.length === 0 ? (
-            <TableFallback colSpan={columnsData.length} />
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row, index) => (
+              <tr key={row.id} className="flex w-full cursor-pointer hover:bg-hover">
+                {row.getVisibleCells().map((cell) => (
+                  <td
+                    key={cell.id}
+                    className={cn('flex flex-1 items-center truncate px-4 py-3', {
+                      ['justify-end']:
+                        cell.column.id === 'Users Registered' ||
+                        cell.column.id === 'Total Orders' ||
+                        cell.column.id === 'Total Volume' ||
+                        cell.column.id === 'Total Earnings',
+                      'border-t border-border-background': index > 0,
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            ))
           ) : (
-            <>
-              {table.getRowModel().rows.map((row) => (
-                <tr key={row.id} className="flex w-full cursor-pointer hover:bg-hover">
-                  {row.getVisibleCells().map((cell) => (
-                    <td
-                      key={cell.id}
-                      className={cn(
-                        'flex flex-1 items-center truncate border-b border-border-background px-4 py-3',
-                        {
-                          ['justify-end']:
-                            cell.column.id === 'Users Registered' ||
-                            cell.column.id === 'Total Orders' ||
-                            cell.column.id === 'Total Volume' ||
-                            cell.column.id === 'Total Earnings',
-                        }
-                      )}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </>
+            <TableFallback colSpan={columnsData.length} />
           )}
         </tbody>
       </table>
+
+      <TableFooter
+        page={page}
+        pageSize={pageSize}
+        isLoading={isLoading}
+        total={tableData?.total}
+        hasData={Boolean(tableData)}
+        setParams={setParams}
+      />
     </div>
   )
 }
