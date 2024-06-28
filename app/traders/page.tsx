@@ -37,7 +37,7 @@ const Traders = () => {
   )
 
   return (
-    <div className="flex h-full w-full flex-col">
+    <div className="flex size-full flex-col">
       <Head>
         <title>Traders</title>
       </Head>

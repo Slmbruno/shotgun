@@ -49,7 +49,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
       <input
         ref={ref}
         className={cn(
-          'block h-full w-full truncate bg-transparent px-3 outline-none placeholder:text-text-secondary focus-within:placeholder:text-text-muted',
+          'block size-full truncate bg-transparent px-3 outline-none placeholder:text-text-secondary focus-within:placeholder:text-text-muted',
           inputClassname
         )}
         placeholder={placeholder}

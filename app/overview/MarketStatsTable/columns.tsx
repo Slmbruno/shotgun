@@ -14,7 +14,7 @@ export const columns = [
     header: 'Tokens',
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
-        <Image alt="" src={row.original.pair?.image || ''} className="h-6 w-6 rounded-full" />
+        <Image alt="" src={row.original.pair?.image || ''} className="size-6 rounded-full" />
         <div>
           <p>{row.original.pair?.denom}</p>
         </div>

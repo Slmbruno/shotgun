@@ -100,7 +100,7 @@ const TraderPage = () => {
   if (!protocol) return null
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex size-full">
       <Head>
         <title>{formatAddress(traderAddress)}</title>
       </Head>

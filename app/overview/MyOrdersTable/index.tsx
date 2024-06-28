@@ -63,7 +63,7 @@ const MyOrdersTable = ({ address, protocol }: Props) => {
 
   return (
     <div className="custom-scrollbar relative h-full overflow-auto">
-      <table className="h-full w-full border-collapse">
+      <table className="size-full border-collapse">
         <tbody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, idx) => (

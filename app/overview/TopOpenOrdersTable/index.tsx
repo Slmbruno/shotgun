@@ -63,7 +63,7 @@ const TopOpenOrdersTable = ({ protocols }: Props) => {
 
   return (
     <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background">
-      <table className="h-full w-full border-collapse">
+      <table className="size-full border-collapse">
         <thead className="sticky top-0 z-10 grid border-b border-border-background">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="flex w-full">

@@ -231,7 +231,7 @@ const MarketsTable = () => {
       </div>
 
       <div className="custom-scrollbar relative h-full overflow-auto border border-border-background">
-        <table className="h-full w-full border-collapse">
+        <table className="size-full border-collapse">
           <thead className="sticky top-0 z-20 border-b border-border-background">
             {table.getHeaderGroups().map(({ headers, id }) => (
               <tr key={id} className="flex w-full">

@@ -89,7 +89,7 @@ function Overview() {
   const address = useSettingsStore((s) => s.address)
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex size-full">
       <Head>
         <title>Overview</title>
       </Head>

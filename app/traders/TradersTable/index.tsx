@@ -139,7 +139,7 @@ const TradersTable = ({ protocols }: Props) => {
   })
 
   return (
-    <div className="flex h-full w-full flex-col">
+    <div className="flex size-full flex-col">
       <div className="flex items-center justify-between px-5 py-[10px]">
         <div className="flex flex-1 items-center gap-6">
           <TabSwitch

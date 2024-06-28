@@ -2,7 +2,7 @@ import React from 'react'
 
 const Loading = () => {
   return (
-    <div className="grid h-full w-full place-content-center">
+    <div className="grid size-full place-content-center">
       <svg
         aria-hidden="true"
         className="size-20 animate-spin fill-primary text-gray-200 dark:text-gray-600"

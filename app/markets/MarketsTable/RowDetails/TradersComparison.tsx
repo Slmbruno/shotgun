@@ -64,7 +64,7 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
     if (isLoading)
       return (
         <div className="flex w-full flex-1 items-center">
-          <div className="flex h-full w-full items-center border-b border-t border-border-background">
+          <div className="flex size-full items-center border-b border-t border-border-background">
             <div className="flex w-full justify-end">
               <Skeleton className="h-4 w-[400px]" />
             </div>
@@ -76,7 +76,7 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
             {comparisonLabelMap[name]}
           </p>
 
-          <div className="flex h-full w-full items-center border-b border-t border-border-background">
+          <div className="flex size-full items-center border-b border-t border-border-background">
             <Skeleton className="mx-2 w-24 shrink-0" />
             <div className="flex w-full">
               <Skeleton className={`h-4 w-[400px]`} />
@@ -101,7 +101,7 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
           'border-b border-border-background': name !== 'avg_max_drawdown',
         })}
       >
-        <div className="flex h-full w-full items-center">
+        <div className="flex size-full items-center">
           <div className="flex w-full justify-end">
             <div
               style={{ width: `${longPercentage < 0 ? 0 : longPercentage}%` }}
@@ -123,7 +123,7 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
           {comparisonLabelMap[name]}
         </p>
 
-        <div className="flex h-full w-full items-center">
+        <div className="flex size-full items-center">
           <p className={`w-24 shrink-0 px-2 ${short > long ? 'text-text' : 'text-text-muted'}`}>
             {percentage
               ? formatPercentage(short)
