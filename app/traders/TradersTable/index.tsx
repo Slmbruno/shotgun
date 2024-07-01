@@ -10,7 +10,7 @@ import {
 } from 'nuqs'
 import { useRouter } from 'next/navigation'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { ChevronDown, ChevronUp, Search } from 'react-feather'
+import { ChevronDown, ChevronUp } from 'react-feather'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
 import useTradersQuery, { Pagination } from '../../../hooks/queries/useTradersQuery'
@@ -24,7 +24,7 @@ import {
 } from '../../../components/ui/Select'
 import Switch from '../../../components/ui/Switch'
 import TableFooter from '../../../components/TableFooter'
-import { Input, Skeleton, TabSwitch } from '../../../components/ui'
+import { Skeleton, TabSwitch } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
@@ -53,7 +53,6 @@ type Props = {
 
 const TradersTable = ({ protocols }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
-  const [inputValue, setInputValue] = useState('')
 
   const [pagination] = useState<Pagination>([])
 
@@ -141,26 +140,14 @@ const TradersTable = ({ protocols }: Props) => {
   return (
     <div className="flex size-full flex-col">
       <div className="flex items-center justify-between px-5 py-[10px]">
-        <div className="flex flex-1 items-center gap-6">
-          <TabSwitch
-            activeTab={activeTab}
-            tabs={[
-              { value: 'Perps', label: 'Perps' },
-              { value: 'Spot', label: 'Spot' },
-            ]}
-            onChange={setActiveTab}
-          />
-
-          <Input
-            inputSize="small"
-            prefix={<Search size={16} className="stroke-text-secondary" />}
-            value={inputValue}
-            className="w-fit bg-transparent"
-            inputClassname="!placeholder:text-text-muted"
-            placeholder="Search for a trader address"
-            onChange={(e) => setInputValue(e.target.value)}
-          />
-        </div>
+        <TabSwitch
+          activeTab={activeTab}
+          tabs={[
+            { value: 'Perps', label: 'Perps' },
+            { value: 'Spot', label: 'Spot' },
+          ]}
+          onChange={setActiveTab}
+        />
 
         <div className="flex justify-end gap-4">
           <div className="flex items-center gap-3">

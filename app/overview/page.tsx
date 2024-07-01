@@ -22,6 +22,12 @@ import { Image, TabButton, TabSwitch } from '../../components/ui'
 import { useSettingsStore } from '../../stores'
 import { formatAddress } from '../../utils/format'
 import { MARKETS, MarketKeys } from '../../constants/markets'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '../../components/ui/Accordion'
 
 const Thread = () => (
   <div className="flex flex-col gap-3 px-4 py-3 text-loss-focus">
@@ -250,7 +256,7 @@ function Overview() {
         </Dropdown>
       </div>
 
-      {/* <Accordion
+      <Accordion
         className="h-full w-[30%] border-l border-border-background"
         type="multiple"
         defaultValue={['item-1', 'item-2', 'item-3']}
@@ -279,7 +285,7 @@ function Overview() {
           </AccordionContent>
         </AccordionItem>
 
-        <AccordionItem value="item-1 ">
+        <AccordionItem value="item-1">
           <AccordionTrigger>Your Referral Stats</AccordionTrigger>
           <AccordionContent>
             {address ? (
@@ -352,7 +358,7 @@ function Overview() {
             <ActivityFeed />
           </AccordionContent>
         </AccordionItem>
-      </Accordion> */}
+      </Accordion>
     </div>
   )
 }

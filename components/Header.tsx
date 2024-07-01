@@ -1,15 +1,17 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { CheckCircle, ChevronDown, Bell as NotificationsIcon, Search } from 'react-feather'
 
+import { useTraderSearchMutation } from '../hooks/queries'
+
 import { Input } from './ui'
+import ConnectButton from './ConnectButton'
 
 import { cn } from '../utils'
 import { HEADER_HEIGHT } from '../constants'
-import ConnectButton from './ConnectButton'
-import { useState } from 'react'
 import { useSettingsStore } from '../stores'
 import { formatAddress } from '../utils/format'
 
@@ -63,6 +65,8 @@ const Divider = () => <div className="h-full w-px bg-border-secondary" />
 const Header = () => {
   const [inputValue, setInputValue] = useState('')
 
+  const { mutate } = useTraderSearchMutation()
+
   const pathname = usePathname()
 
   const address = useSettingsStore((s) => s.address)
@@ -76,7 +80,7 @@ const Header = () => {
         BRANDX
       </Link>
 
-      <div className="flex h-full items-center gap-4 p-2">
+      <div className="flex h-full items-center gap-4 overflow-auto p-2">
         {nav.map((item, idx) => (
           <div key={idx} className="flex h-full items-center gap-4 p-2">
             {idx > 0 && <Divider />}
@@ -98,13 +102,20 @@ const Header = () => {
       </div>
 
       <div className="flex items-center gap-6">
-        <Input
-          prefix={<Search size={16} className="stroke-text-secondary" />}
-          value={inputValue}
-          className="w-[230px] bg-[#1E2034]"
-          placeholder="Search Address"
-          onChange={(e) => setInputValue(e.target.value)}
-        />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            mutate({ address: inputValue })
+          }}
+        >
+          <Input
+            prefix={<Search size={16} className="stroke-text-secondary" />}
+            value={inputValue}
+            className="w-[230px] bg-[#1E2034]"
+            placeholder="Search Address"
+            onChange={(e) => setInputValue(e.target.value)}
+          />
+        </form>
 
         <div className="flex h-full items-center">
           <button className="cursor-pointer whitespace-nowrap px-3 text-text-muted">

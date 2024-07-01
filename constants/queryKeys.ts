@@ -9,6 +9,7 @@ export const queryKeys = {
   marketTokens: ['marketTokens'],
   recentTrades: (market: MarketKeys) => ['recentTrades', market],
   trade: (id: string) => ['trade', id],
+  searchTrader: (address: string) => ['searchTrader', address],
   trades: (
     selectedProtocols: MarketKeys[],
     isOpen: boolean,
