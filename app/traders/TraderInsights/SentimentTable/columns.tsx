@@ -2,10 +2,10 @@ import { createColumnHelper } from '@tanstack/react-table'
 
 import { Image, ImagesStack } from '../../../../components/ui'
 
+import { cn } from '../../../../utils'
 import { MarketGlobalStats } from '../../../../types'
 import { MARKETS } from '../../../../constants/markets'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
-import { cn } from '../../../../utils'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
@@ -26,8 +26,8 @@ export const columns = [
   columnHelper.display({
     header: 'Markets',
     cell: ({ row }) =>
-      row.original.protocol ? (
-        <ImagesStack images={row.original.protocol.map((e) => MARKETS[e].image)} />
+      row.original.protocols ? (
+        <ImagesStack images={row.original.protocols.map((e) => MARKETS[e].image)} />
       ) : (
         <>N / A</>
       ),
