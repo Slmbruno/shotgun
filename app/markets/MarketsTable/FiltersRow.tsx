@@ -7,8 +7,8 @@ import { MarketKeys } from '../../../constants/markets'
 
 type Item<T> = {
   key: T
-  name: string
-  image: string
+  name: string | null
+  image: string | null
 }
 
 interface Props<T extends MarketKeys | string> {
@@ -25,7 +25,7 @@ const FilterRow = <T extends MarketKeys | string>({ items, title, selectedState 
   const isAllSelected = useMemo(() => {
     if (selectedItems.length === 0) return false
 
-    return items.every((entry) => selectedItems.includes(entry.key))
+    return items.every((entry) => entry.key && selectedItems.includes(entry.key))
   }, [selectedItems, items])
 
   const handleSelectSection = () => {
@@ -72,8 +72,14 @@ const FilterRow = <T extends MarketKeys | string>({ items, title, selectedState 
                 : 'border-border bg-inherit'
             )}
           >
-            <Image src={entry.image} alt="chain" height={16} width={16} className="rounded-full" />
-            <OverflowTooltip content={entry.name} className="text-sm" />
+            <Image
+              src={entry.image || ''}
+              alt="chain"
+              height={16}
+              width={16}
+              className="rounded-full"
+            />
+            <OverflowTooltip content={entry.name || ''} className="text-sm" />
           </button>
         ))}
       </div>
