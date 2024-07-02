@@ -17,6 +17,7 @@ import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
 import RowDetails from './RowDetails'
 import FiltersDialog from './FiltersDialog'
+import FiltersSelection from './FiltersSelection'
 import TableFallback from '../../../components/TableFallback'
 import CurrencyCell from '../../../components/tableCells/OpenInterestCell'
 import { Image, ImagesStack, Input, Skeleton, TabSwitch } from '../../../components/ui'
@@ -26,7 +27,6 @@ import { MarketGlobalStats } from '../../../types'
 import { Cell } from '../../../components/tableCells'
 import { formatPercentage } from '../../../utils/format'
 import { MARKETS, MarketKeys, aggregatedPairs } from '../../../constants/markets'
-import FiltersSelection from './FiltersSelection'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
@@ -79,16 +79,12 @@ const MarketsTable = () => {
                 />
                 <div>
                   <p>{row.original.pair?.denom}</p>
-                  {selectedProtocols.length === 0 ? (
-                    <p className="text-text-muted">All Protocols</p>
-                  ) : (
-                    <ImagesStack
-                      className="mt-1"
-                      images={selectedProtocols
-                        .filter((entry) => aggregatedPairs[row.original.pair?.denom || '']?.[entry])
-                        .map((entry) => MARKETS[entry].image)}
-                    />
-                  )}
+                  <ImagesStack
+                    className="mt-1"
+                    images={selectedProtocols
+                      .filter((entry) => aggregatedPairs[row.original.pair?.denom || '']?.[entry])
+                      .map((entry) => MARKETS[entry].image)}
+                  />
                 </div>
               </>
             ) : row.original.protocols ? (
@@ -100,20 +96,16 @@ const MarketsTable = () => {
                 />
                 <div>
                   <p>{MARKETS[row.original.protocols[0]].name}</p>
-                  {selectedTokens.length === 0 ? (
-                    <p className="text-text-muted">All Tokens</p>
-                  ) : (
-                    <ImagesStack
-                      className="mt-1"
-                      images={selectedTokens
-                        .filter(
-                          (e) =>
-                            row.original.protocols?.[0] &&
-                            aggregatedPairs[e][row.original.protocols[0] as MarketKeys]
-                        )
-                        .map((entry) => tokens?.[entry].image || '')}
-                    />
-                  )}
+                  <ImagesStack
+                    className="mt-1"
+                    images={selectedTokens
+                      .filter(
+                        (e) =>
+                          row.original.protocols?.[0] &&
+                          aggregatedPairs[e][row.original.protocols[0] as MarketKeys]
+                      )
+                      .map((entry) => tokens?.[entry].image || '')}
+                  />
                 </div>
               </>
             ) : (
