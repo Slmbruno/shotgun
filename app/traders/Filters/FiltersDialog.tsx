@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 
 import {
   Dialog,
@@ -12,9 +12,9 @@ import {
   DialogContent,
   DialogDescription,
 } from '../../../components/ui/Dialog'
-import { Button, Image, Switch } from '../../../components/ui'
+import { Button, Image } from '../../../components/ui'
+import FilterRow from '../../markets/MarketsTable/FiltersRow'
 
-import { cn } from '../../../utils'
 import { MARKETS, MarketInfo, MarketKeys } from '../../../constants/markets'
 
 type Props = {
@@ -25,30 +25,6 @@ type Props = {
 const FiltersDialog = ({ items, itemsState }: Props) => {
   const [activeItems, setActiveItems] = itemsState
   const [selectedItems, setSelectedItems] = useState(activeItems)
-
-  const isAllSelected = useMemo(() => {
-    if (selectedItems.length === 0) return false
-
-    return items.every((entry) => selectedItems.includes(entry.key))
-  }, [selectedItems, items])
-
-  const handleSelectAll = () => {
-    const unselectedItems = selectedItems.filter((entry) => !items.some((e) => e.key === entry))
-
-    setSelectedItems(
-      isAllSelected ? unselectedItems : items.map((e) => e.key).concat(unselectedItems)
-    )
-  }
-
-  const handleItemToggle = (key: MarketKeys) => {
-    setSelectedItems((prev) => {
-      if (prev.includes(key)) {
-        return prev.filter((entry) => entry !== key)
-      }
-
-      return [...prev, key]
-    })
-  }
 
   return (
     <Dialog>
@@ -74,43 +50,12 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
           <DialogDescription></DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center justify-between bg-background-surface px-4 py-2">
-          <div className="flex gap-2">
-            <p>Protocols</p>
-            <div className="grid size-4 place-content-center rounded-full"></div>
-          </div>
-
-          <Switch checked={isAllSelected} onCheckedChange={handleSelectAll} />
-        </div>
-
-        <div
-          className={cn(
-            'custom-scrollbar grid h-[250px] max-h-full grid-cols-2 flex-col gap-4 overflow-y-scroll p-4 sm:grid-cols-3'
-          )}
-        >
-          {items.map((entry, idx) => (
-            <button
-              key={idx}
-              onClick={() => handleItemToggle(entry.key)}
-              className={cn(
-                'flex h-10 cursor-pointer items-center gap-2 truncate rounded-[10px] border px-2 py-2 hover:bg-border-secondary',
-                !!selectedItems.includes(entry.key)
-                  ? 'border-primary bg-background'
-                  : 'border-border bg-inherit'
-              )}
-            >
-              <Image
-                src={entry.image}
-                alt="chain"
-                height={16}
-                width={16}
-                className="rounded-full"
-              />
-              {/* <OverflowTooltip content={entry.name} className="text-sm" /> */}
-              {entry.name}
-            </button>
-          ))}
-        </div>
+        <FilterRow
+          title="Protocols"
+          className="border-none"
+          items={items}
+          selectedState={[selectedItems, setSelectedItems]}
+        />
 
         <DialogFooter>
           <DialogClose asChild>

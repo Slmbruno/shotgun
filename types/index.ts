@@ -141,7 +141,7 @@ export enum TraderStatsFilter {
 }
 
 export interface MarketGlobalStats {
-  protocol: MarketKeys[] | null
+  protocols: MarketKeys[] | null
   pair: {
     id: string
     name: string

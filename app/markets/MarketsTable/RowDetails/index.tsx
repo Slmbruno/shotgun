@@ -10,7 +10,7 @@ import TreeMapChart from '../../../../components/TreeMapChart'
 import { SortDir } from '../../../../types'
 import { MarketKeys } from '../../../../constants/markets'
 
-const tabs = ['Long vs Short Traders', 'Top Open Orders', 'Treemap'] as const
+const tabs = ['Long vs Short Traders', 'Funding Rate', 'Top Open Orders', 'Treemap'] as const
 type Tab = (typeof tabs)[number]
 
 interface Props {
@@ -48,9 +48,7 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
             aggregationType={tokenView ? 'TOKEN' : 'PROTOCOL'}
             selectedTokens={selectedTokens}
             selectedProtocols={selectedProtocols}
-          /> /* : selectedTab === 'Funding Rate' ? (
-          <FundingRateChart data={data?.response} />
-        )  */
+          />
         ) : selectedTab === 'Top Open Orders' ? (
           <OrdersTable isCompactTable pairs={selectedTokens} protocols={selectedProtocols} />
         ) : (

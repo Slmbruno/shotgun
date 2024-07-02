@@ -5,7 +5,7 @@ import { X } from 'react-feather'
 
 import FiltersDialog from './FiltersDialog'
 import AddFilterDialog from './AddFilterDialog'
-import { Button, Checkbox, Input, TabButton } from '../../../components/ui'
+import { Button, Checkbox, Input } from '../../../components/ui'
 
 import { useSettingsStore } from '../../../stores'
 import { filterTypeLabelMap, statsKeysLabelMap } from '../../../types'
@@ -88,8 +88,8 @@ const Filter = ({ filter, activeFiltersState }: FilterProps) => {
   )
 }
 
-const tabs = ['Custom'] as const
-type Tab = (typeof tabs)[number]
+// const tabs = ['Custom'] as const
+// type Tab = (typeof tabs)[number]
 
 type Props = {
   filters: TradersFilters
@@ -97,7 +97,7 @@ type Props = {
 }
 
 const Filters = ({ filters, selectedProtocols }: Props) => {
-  const [activeTab, setActiveTab] = useState<Tab>('Custom')
+  // const [activeTab, setActiveTab] = useState<Tab>('Custom')
 
   const [activeFilters, setActiveFilters] = useState(filters)
 
@@ -110,13 +110,13 @@ const Filters = ({ filters, selectedProtocols }: Props) => {
   return (
     <div className="relative flex h-full flex-col justify-between">
       <div>
-        <div className="flex gap-2 p-3">
+        {/* <div className="flex gap-2 p-3">
           {tabs.map((tab) => (
             <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
               {tab}
             </TabButton>
           ))}
-        </div>
+        </div> */}
 
         <AddFilterDialog activeFiltersState={[activeFilters, setActiveFilters]} />
 

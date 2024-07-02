@@ -11,6 +11,7 @@ import { TabButton, TabSwitch } from '../../../components/ui'
 
 import { formatPercentage } from '../../../utils/format'
 import { TraderInsights as TraderInsightsType } from '../../../types'
+import { cn } from '../../../utils'
 
 const tabs = ['Open Orders', 'Sentiment', 'Breakdown'] as const
 type Tab = (typeof tabs)[number]
@@ -89,7 +90,12 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
       )}
 
       {activeTab === 'Open Orders' ? (
-        <div className="custom-scrollbar flex-1 overflow-y-scroll border-t border-border-background">
+        <div
+          className={cn(
+            'h-full border-t border-border-background',
+            activeLayout === 'table' ? 'custom-scrollbar overflow-y-scroll' : ''
+          )}
+        >
           {activeLayout === 'table' ? (
             <TraderInsightsTable tableData={tableData?.open_trades} isLoading={isLoading} />
           ) : (

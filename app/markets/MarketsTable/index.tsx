@@ -12,11 +12,13 @@ import { ChevronRight, Search } from 'react-feather'
 import { AnimatePresence, motion } from 'framer-motion'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 
+import { useMarketTokens } from '../../../hooks'
 import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
 import RowDetails from './RowDetails'
-import CurrencyCell from '../../../components/tableCells/OpenInterestCell'
+import FiltersDialog from './FiltersDialog'
 import TableFallback from '../../../components/TableFallback'
+import CurrencyCell from '../../../components/tableCells/OpenInterestCell'
 import { Image, ImagesStack, Input, Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
@@ -24,6 +26,7 @@ import { MarketGlobalStats } from '../../../types'
 import { Cell } from '../../../components/tableCells'
 import { formatPercentage } from '../../../utils/format'
 import { MARKETS, MarketKeys, aggregatedPairs } from '../../../constants/markets'
+import FiltersSelection from './FiltersSelection'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
@@ -31,13 +34,14 @@ const tabs = ['tokens', 'protocols'] as const
 
 const MarketsTable = () => {
   const [inputValue, setInputValue] = useState('')
-  const [selectedTokens] = useState<string[]>([])
-  const [selectedProtocols] = useState<MarketKeys[]>([])
+  const [selectedTokens, setSelectedTokens] = useState<string[]>([])
+  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
   const [activeTab, setActiveTab] = useQueryState(
     'marketsTab',
     parseAsStringLiteral(tabs).withDefault('tokens')
   )
+  const { data: tokens } = useMarketTokens()
 
   const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery(
     activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
@@ -71,7 +75,7 @@ const MarketsTable = () => {
                 <Image
                   alt=""
                   src={row.original.pair?.image || ''}
-                  className="h-6 w-6 rounded-full"
+                  className="size-6 rounded-full"
                 />
                 <div>
                   <p>{row.original.pair?.denom}</p>
@@ -87,26 +91,30 @@ const MarketsTable = () => {
                   )}
                 </div>
               </>
-            ) : row.original.protocol ? (
+            ) : row.original.protocols ? (
               <>
-                {/* <Image
+                <Image
                   alt=""
-                  src={MARKETS[row.original.protocol].image}
-                  className="h-6 w-6 rounded-full"
+                  src={MARKETS[row.original.protocols[0]].image}
+                  className="size-6 rounded-full"
                 />
                 <div>
-                  <p>{MARKETS[row.original.protocol].name}</p>
+                  <p>{MARKETS[row.original.protocols[0]].name}</p>
                   {selectedTokens.length === 0 ? (
                     <p className="text-text-muted">All Tokens</p>
                   ) : (
                     <ImagesStack
                       className="mt-1"
                       images={selectedTokens
-                        .filter((e) => aggregatedPairs[e][row.original.protocol as MarketKeys])
-                        .map((entry) => (tokens ? tokens[entry].image : ''))}
+                        .filter(
+                          (e) =>
+                            row.original.protocols?.[0] &&
+                            aggregatedPairs[e][row.original.protocols[0] as MarketKeys]
+                        )
+                        .map((entry) => tokens?.[entry].image || '')}
                     />
                   )}
-                </div> */}
+                </div>
               </>
             ) : (
               <>N / A</>
@@ -144,7 +152,14 @@ const MarketsTable = () => {
       columnHelper.display({
         header: 'Avg. Funding Rate',
         cell: ({}) => {
-          return <Cell colorCoded={false} value={55.53} percentage className="text-end" /> //TODO
+          return (
+            <Cell
+              colorCoded={false}
+              value={55.53}
+              percentage
+              className="text-end text-loss-focus"
+            />
+          )
         },
       }),
       columnHelper.display({
@@ -180,7 +195,7 @@ const MarketsTable = () => {
     return isLoading
       ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
       : columns
-  }, [isLoading, selectedProtocols, activeTab])
+  }, [isLoading, activeTab, selectedProtocols, selectedTokens, tokens])
 
   const data = useMemo(
     () => (isLoading ? Array(20).fill({}) : tableData ?? []),
@@ -199,36 +214,48 @@ const MarketsTable = () => {
 
   return (
     <>
-      <div className="flex items-center gap-6 px-4 py-[10px]">
-        <TabSwitch
-          activeTab={activeTab}
-          tabs={[
-            { value: 'Perps', label: 'Perps' },
-            { value: 'Spot', label: 'Spot' },
-          ]}
-          role="perps"
-          onChange={() => {}}
-        />
+      <div className="flex justify-between px-4 py-[10px]">
+        <div className="flex items-center gap-6">
+          <TabSwitch
+            activeTab={activeTab}
+            tabs={[
+              { value: 'Perps', label: 'Perps' },
+              { value: 'Spot', label: 'Spot' },
+            ]}
+            role="perps"
+            onChange={() => {}}
+          />
 
-        <TabSwitch
-          role="market_type"
-          activeTab={activeTab}
-          onChange={setActiveTab}
-          tabs={[
-            { value: 'tokens', label: 'Tokens' },
-            { value: 'protocols', label: 'Protocols' },
-          ]}
-        />
+          <TabSwitch
+            role="market_type"
+            activeTab={activeTab}
+            onChange={setActiveTab}
+            tabs={[
+              { value: 'tokens', label: 'Tokens' },
+              { value: 'protocols', label: 'Protocols' },
+            ]}
+          />
 
-        <Input
-          prefix={<Search size={16} className="stroke-text-secondary" />}
-          value={inputValue}
-          className="w-[300px] bg-transparent"
-          inputClassname="!placeholder:text-text-muted"
-          placeholder="Search for token or protocol"
-          onChange={(e) => setInputValue(e.target.value)}
+          <Input
+            prefix={<Search size={16} className="stroke-text-secondary" />}
+            value={inputValue}
+            className="w-[300px] bg-transparent"
+            inputClassname="!placeholder:text-text-muted"
+            placeholder="Search for token or protocol"
+            onChange={(e) => setInputValue(e.target.value)}
+          />
+        </div>
+
+        <FiltersDialog
+          tokensState={[selectedTokens, setSelectedTokens]}
+          protocolsState={[selectedProtocols, setSelectedProtocols]}
         />
       </div>
+
+      <FiltersSelection
+        tokensState={[selectedTokens, setSelectedTokens]}
+        protocolsState={[selectedProtocols, setSelectedProtocols]}
+      />
 
       <div className="custom-scrollbar relative h-full overflow-auto border border-border-background">
         <table className="size-full border-collapse">
@@ -246,6 +273,7 @@ const MarketsTable = () => {
                         ['justify-end']:
                           header.id === 'Open Interest' ||
                           header.id === 'Long Volume' ||
+                          header.id === 'Avg. Funding Rate' ||
                           header.id === 'Short Volume',
                       }
                     )}
@@ -276,6 +304,7 @@ const MarketsTable = () => {
                             ['justify-end']:
                               cell.column.id === 'Open Interest' ||
                               cell.column.id === 'Long Volume' ||
+                              cell.column.id === 'Avg. Funding Rate' ||
                               cell.column.id === 'Short Volume',
                             ['border-t border-border-background']: index > 0,
                           }
@@ -310,7 +339,7 @@ const MarketsTable = () => {
                                 row.original.pair ? [row.original.pair.denom] : selectedTokens
                               }
                               selectedProtocols={
-                                row.original.protocol ? row.original.protocol : selectedProtocols
+                                row.original.protocols ? row.original.protocols : selectedProtocols
                               }
                             />
                           </motion.div>

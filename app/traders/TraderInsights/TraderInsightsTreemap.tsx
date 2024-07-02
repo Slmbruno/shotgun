@@ -24,8 +24,7 @@ interface Props {
 const TraderInsightsTreemap = ({ data }: Props) => {
   const options: Highcharts.Options = {
     chart: {
-      height: 688,
-      margin: 8,
+      margin: 0,
       backgroundColor: 'transparent',
     },
     tooltip: { enabled: false },
@@ -72,10 +71,10 @@ const TraderInsightsTreemap = ({ data }: Props) => {
           enabled: true,
           className: 'text-center',
           style: {
-            textAlign: 'center',
-            fontSize: '15px',
-            textOutline: 'none',
             color: 'white',
+            fontSize: '15px',
+            textAlign: 'center',
+            textOutline: 'none',
           },
           formatter: function () {
             return (
