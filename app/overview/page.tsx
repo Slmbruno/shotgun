@@ -22,12 +22,12 @@ import { Image, TabButton, TabSwitch } from '../../components/ui'
 import { useSettingsStore } from '../../stores'
 import { formatAddress } from '../../utils/format'
 import { MARKETS, MarketKeys } from '../../constants/markets'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '../../components/ui/Accordion'
+// import {
+//   Accordion,
+//   AccordionContent,
+//   AccordionItem,
+//   AccordionTrigger,
+// } from '../../components/ui/Accordion'
 
 const Thread = () => (
   <div className="flex flex-col gap-3 px-4 py-3 text-loss-focus">
@@ -255,7 +255,7 @@ function Overview() {
           <ActivityFeed />
         </Dropdown>
       </div>
-
+      {/* 
       <Accordion
         className="h-full w-[30%] border-l border-border-background"
         type="multiple"
@@ -358,7 +358,7 @@ function Overview() {
             <ActivityFeed />
           </AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion> */}
     </div>
   )
 }
