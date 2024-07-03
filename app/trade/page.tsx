@@ -8,8 +8,10 @@ import { useCurrencyFormat, useMarketTokens } from '../../hooks'
 
 import StockChart from './StockChart'
 import OrdersTable from '../orders/OrdersTable'
+import ConnectButton from '../../components/ConnectButton'
 import UnderlineTab from '../../components/ui/UnderlineTab'
 
+import { useSettingsStore } from '../../stores'
 import { formatAmount, formatPercentage } from '../../utils/format'
 import { Button, Image, Input, Slider, TabButton, TabSwitch } from '../../components/ui'
 
@@ -30,6 +32,8 @@ function Trade() {
   const { data: tokens } = useMarketTokens()
 
   const { formatCurrency } = useCurrencyFormat()
+
+  const address = useSettingsStore((s) => s.address)
 
   return (
     <div className="flex size-full">
@@ -104,7 +108,13 @@ function Trade() {
             </Button>
           </div>
 
-          <OrdersTable isCompactTable />
+          {address ? (
+            <OrdersTable isCompactTable />
+          ) : (
+            <div className="grid h-full place-content-center border-t border-border-background">
+              <ConnectButton />
+            </div>
+          )}
         </div>
       </div>
 
