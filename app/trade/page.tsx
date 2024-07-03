@@ -1,27 +1,176 @@
 'use client'
 
 import Head from 'next/head'
+import { useState } from 'react'
+import { Settings } from 'react-feather'
+
+import { useCurrencyFormat, useMarketTokens } from '../../hooks'
+
 import StockChart from './StockChart'
 import OrdersTable from '../orders/OrdersTable'
+import UnderlineTab from '../../components/ui/UnderlineTab'
+
+import { formatAmount, formatPercentage } from '../../utils/format'
+import { Button, Image, Input, Slider, TabButton, TabSwitch } from '../../components/ui'
+
+const tabs = ['Routes', 'Order Book'] as const
+type Tab = (typeof tabs)[number]
+
+const tableTabs = ['Portfolio', 'Current Orders', 'Pending Orders', 'History'] as const
+type TableTab = (typeof tableTabs)[number]
+
+const filterTabs = ['Market', 'Limit', 'Stop Market'] as const
+type FilterTab = (typeof filterTabs)[number]
 
 function Trade() {
+  const [activeTab, setActiveTab] = useState<Tab>('Routes')
+  const [filterTab, setFilterTab] = useState<FilterTab>('Market')
+  const [activeTableTab, setActiveTableTab] = useState<TableTab>('Portfolio')
+
+  const { data: tokens } = useMarketTokens()
+
+  const { formatCurrency } = useCurrencyFormat()
+
   return (
     <div className="flex size-full">
       <Head>
         <title>Trade</title>
       </Head>
 
-      <div className="flex h-full w-[70%] flex-col px-8 py-5">
-        <div>
-          <p>Watchlist</p>
+      <div className="custom-scrollbar flex h-full w-[80%] flex-col">
+        <div className="flex h-[60%] flex-col">
+          <div className="flex shrink-0 items-center gap-6 overflow-hidden px-5 py-[10px]">
+            <p className="text-text-secondary">Watchlist</p>
+
+            {Object.values(tokens || {})
+              .filter((t) => t.denom.length < 6)
+              .map((token, index) => (
+                <div key={index} className="flex items-center gap-1 text-xs">
+                  <p className="text-text-secondary">{token.denom}</p>
+                  <p>{formatCurrency(token.price)}</p>
+                </div>
+              ))}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-6 overflow-hidden border-y border-border-background px-5 py-[10px]">
+            <Button variant="clear">ETH - PERP</Button>
+            <p>
+              <span className="text-text-secondary">Price: </span>
+              {formatCurrency(3604.543)}
+            </p>
+            <p>
+              <span className="text-text-secondary">Total Open Interest: </span>
+              {formatCurrency(3892411.43)}
+            </p>
+            <p>
+              <span className="text-text-secondary">Funding Rate: </span>
+              <span className="text-loss-light">{formatPercentage(-12.42)}</span>
+            </p>
+            <p>
+              <span className="text-text-secondary">Market: </span>Hyperliquid
+            </p>
+          </div>
+
+          <div className="flex h-full">
+            <StockChart />
+
+            <div className="flex h-full w-[30%] flex-col border-b border-l border-border-background">
+              <div className="flex gap-2 border-b border-border-background p-3">
+                {tabs.map((tab) => (
+                  <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
+                    {tab}
+                  </TabButton>
+                ))}
+              </div>
+
+              <div></div>
+            </div>
+          </div>
         </div>
 
-        <StockChart />
+        <div className="flex h-[40%] flex-col">
+          <div className="flex justify-between px-4 py-[10px]">
+            <TabSwitch
+              role="tableTabs"
+              size="large"
+              className="w-fit shrink-0"
+              activeTab={activeTableTab}
+              tabs={tableTabs.map((tab) => ({ value: tab, label: tab }))}
+              onChange={setActiveTableTab}
+            />
 
-        <OrdersTable />
+            <Button className="grid place-content-center !p-[10px]" variant="clear">
+              <Settings size={16} className="stroke-text-secondary" />
+            </Button>
+          </div>
+
+          <OrdersTable isCompactTable />
+        </div>
       </div>
 
-      <div className="flex h-full w-[30%] flex-col border-l border-border-background"></div>
+      <div className="flex h-full w-[20%] flex-col border-l border-border-background">
+        <div className="flex justify-center gap-2 bg-[#181A27] p-3">
+          <Image alt="" className="size-4 rounded-full border border-border" />
+          <p className="font-semibold text-primary-light">Hyperliquid</p>
+        </div>
+
+        <div className="flex justify-center gap-2 px-4 py-3">
+          <button className="w-full rounded-full border border-primary px-3 py-2 font-semibold">
+            BUY/LONG
+          </button>
+          <button className="w-full rounded-full border border-border px-3 py-2 font-semibold">
+            SELL/SHORT
+          </button>
+        </div>
+
+        <UnderlineTab
+          activeTab={filterTab}
+          onChange={setFilterTab}
+          tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
+        />
+
+        <div className="flex flex-col gap-2 bg-[#181A27] p-3">
+          <div className="flex justify-between">
+            <p className="text-text-secondary">Available to trade</p>
+            <p>{formatCurrency(0)}</p>
+          </div>
+          <div className="flex justify-between">
+            <p className="text-text-secondary">Current Position</p>
+            <p>{formatAmount(0)} ETH</p>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3 px-4 py-3">
+          <p>Price</p>
+          <Input />
+        </div>
+        <div className="flex flex-col gap-3 px-4 py-3">
+          <p>Amount</p>
+          <Input />
+        </div>
+        <div className="flex flex-col gap-3 px-4 py-3">
+          <p>Order Size</p>
+          <Input />
+        </div>
+        <div className="flex flex-col gap-3 px-4 py-3">
+          <p>Leverage</p>
+          <div className="flex items-center gap-4">
+            <Input />
+
+            <div className="w-full">
+              <Slider defaultValue={[33]} max={100} step={1} />
+
+              <div className="mt-1 flex justify-between">
+                <p className="text-xs text-text-muted">0x</p>
+                <p className="text-xs text-primary-light">50x</p>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-border-background p-4">
+            <Button className="w-full">Enter Amount</Button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

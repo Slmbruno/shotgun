@@ -18,12 +18,11 @@ function TradingViewWidget() {
           "theme": "dark",
           "style": "1",
           "locale": "en",
-          "frameBorder": "0",
+          "frameBorder": "10",
           "withdateranges": true,
           "hide_side_toolbar": false,
-            "isTransparent": true,
           "allow_symbol_change": true,
-           "backgroundColor": "#131520",
+          "backgroundColor": "#131520",
           "calendar": false,
           "support_host": "https://www.tradingview.com"
         }`
