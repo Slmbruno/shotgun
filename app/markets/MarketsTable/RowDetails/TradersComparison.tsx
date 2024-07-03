@@ -157,7 +157,6 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
         <Row name="avg_pnl" />
         <Row name="avg_roi" percentage />
         <Row name="avg_profit_rate" percentage />
-        <Row name="avg_max_drawdown" percentage />
       </div>
     </div>
   )

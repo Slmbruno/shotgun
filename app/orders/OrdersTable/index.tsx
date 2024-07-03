@@ -1,13 +1,7 @@
 'use client'
 
 import React, { useEffect, useMemo, useState } from 'react'
-import {
-  flexRender,
-  useReactTable,
-  getCoreRowModel,
-  VisibilityState,
-  getExpandedRowModel,
-} from '@tanstack/react-table'
+import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 import { Search } from 'react-feather'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
@@ -43,7 +37,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
   const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
+    pageSize: parseAsInteger.withDefault(isCompactTable ? 10 : 20),
     sortBy: parseAsStringLiteral(tradesSorting).withDefault(
       isCompactTable ? 'size' : 'open_block_time'
     ),
@@ -69,17 +63,14 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
     () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
     [isLoading]
   )
+  console.log(data[0])
 
   const table = useReactTable<Trade>({
     data,
     columns: columnsData,
     state: { columnVisibility },
-
-    getRowCanExpand: () => true,
     getCoreRowModel: getCoreRowModel(),
-    getExpandedRowModel: getExpandedRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
-
     debugTable: true,
     manualPagination: true,
   })
