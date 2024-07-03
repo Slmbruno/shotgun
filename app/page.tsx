@@ -4,14 +4,14 @@ import Head from 'next/head'
 
 import { HEADER_HEIGHT } from '../constants'
 
-function BrandX() {
+function FarnelX() {
   return (
     <div className="relative" style={{ height: `calc(100vh - ${HEADER_HEIGHT}px)` }}>
       <Head>
-        <title>BrandX</title>
+        <title>FarnelX</title>
       </Head>
     </div>
   )
 }
 
-export default BrandX
+export default FarnelX

@@ -74,7 +74,7 @@ function Referral() {
             <p className="mb-3 text-base">Share your referral link:</p>
 
             <div className="flex items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-[10px]">
-              <p className="text-base">https://brandx/?fo2f1of1r183</p>
+              <p className="text-base">https://farnelx/?fo2f1of1r183</p>
               <Copy size={24} className="shrink-0 stroke-primary" />
             </div>
           </div>

@@ -77,10 +77,10 @@ const Header = () => {
       className="fixed top-0 z-20 mx-auto flex w-full items-center justify-between border-b border-border-background bg-background px-4 py-3"
     >
       <Link href="/" className="text-lg font-semibold text-primary">
-        BRANDX
+        FARNELX
       </Link>
 
-      <div className="flex h-full items-center gap-4 overflow-auto p-2">
+      <div className="custom-scrollbar flex h-full items-center gap-4 overflow-auto p-2">
         {nav.map((item, idx) => (
           <div key={idx} className="flex h-full items-center gap-4 p-2">
             {idx > 0 && <Divider />}
