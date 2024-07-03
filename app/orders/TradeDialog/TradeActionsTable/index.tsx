@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { ChevronUp } from 'react-feather'
-import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
+import { VisibilityState, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
 import { useTradeQuery } from '../../../../hooks/queries'
 
@@ -18,7 +18,7 @@ interface Props {
 }
 
 const TradeActionsTable = ({ tradeId }: Props) => {
-  const [columnVisibility, setColumnVisibility] = useState({})
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
   const { data: tableData, isLoading } = useTradeQuery(tradeId)
 

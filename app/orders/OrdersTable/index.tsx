@@ -63,7 +63,6 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
     () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
     [isLoading]
   )
-  console.log(data[0])
 
   const table = useReactTable<Trade>({
     data,

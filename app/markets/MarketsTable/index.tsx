@@ -1,12 +1,13 @@
 'use client'
 
-import React, { Fragment, useMemo, useState } from 'react'
+import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import {
   flexRender,
   useReactTable,
   getCoreRowModel,
   createColumnHelper,
   getExpandedRowModel,
+  ExpandedState,
 } from '@tanstack/react-table'
 import { ChevronRight, Search } from 'react-feather'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -35,6 +36,7 @@ const tabs = ['tokens', 'protocols'] as const
 const MarketsTable = () => {
   const [inputValue, setInputValue] = useState('')
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
+  const [expandedState, setExpandedState] = useState<ExpandedState>({})
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
   const [activeTab, setActiveTab] = useQueryState(
@@ -189,21 +191,47 @@ const MarketsTable = () => {
       : columns
   }, [isLoading, activeTab, selectedProtocols, selectedTokens, tokens])
 
-  const data = useMemo(
-    () => (isLoading ? Array(20).fill({}) : tableData ?? []),
-    [isLoading, tableData]
-  )
+  const data = useMemo<MarketGlobalStats[]>(() => {
+    if (isLoading) {
+      return Array(20).fill({})
+    }
+
+    if (!tableData) {
+      return []
+    }
+
+    if (!inputValue) {
+      return tableData
+    }
+
+    return tableData?.filter(
+      //TODO
+      (entry) =>
+        entry.pair?.denom.toLowerCase().includes(inputValue.toLowerCase()) ||
+        (entry.protocols?.[0] &&
+          MARKETS[entry.protocols?.[0]]?.name.toLowerCase().includes(inputValue.toLowerCase()))
+    )
+  }, [inputValue, isLoading, tableData])
 
   const table = useReactTable<MarketGlobalStats>({
     data,
     columns,
+    state: {
+      expanded: expandedState,
+    },
     getRowCanExpand: () => true,
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
+    onExpandedChange: setExpandedState,
     debugTable: true,
     manualPagination: true,
   })
 
+  useEffect(() => {
+    setExpandedState({})
+  }, [activeTab])
+
+  console.log(expandedState)
   return (
     <>
       <div className="flex justify-between px-4 py-[10px]">
@@ -233,7 +261,7 @@ const MarketsTable = () => {
             value={inputValue}
             className="w-[300px] bg-transparent"
             inputClassname="!placeholder:text-text-muted"
-            placeholder="Search for token or protocol"
+            placeholder={`Search for ${activeTab === 'tokens' ? 'token' : 'protocol'}`}
             onChange={(e) => setInputValue(e.target.value)}
           />
         </div>
