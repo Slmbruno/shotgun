@@ -49,11 +49,9 @@ const TableFooter = ({ total, pageSize, page, hasData, isLoading, setParams }: P
         </button>
 
         {isLoading ? (
-          <>
-            <div className="flex gap-2">
-              <Skeleton className="h-[14px] w-2" /> / <Skeleton className="h-[14px] w-2" />
-            </div>
-          </>
+          <div className="flex gap-2">
+            <Skeleton className="h-[14px] w-2" /> / <Skeleton className="h-[14px] w-2" />
+          </div>
         ) : (
           <>
             <p className="text-xs">{page + 1}</p>

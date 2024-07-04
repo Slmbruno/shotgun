@@ -92,7 +92,7 @@ function Overview() {
 
   const { formatCurrency } = useCurrencyFormat()
 
-  const address = useSettingsStore((s) => s.address)
+  const wallet = useSettingsStore((s) => s.wallet)
 
   return (
     <div className="flex size-full">
@@ -169,7 +169,7 @@ function Overview() {
 
       <div className="flex h-full w-[30%] flex-col border-l border-border-background">
         <Dropdown name="Your Positions">
-          {address ? (
+          {wallet ? (
             <div className="flex h-full flex-col">
               <div className="flex gap-2 border-b border-border-background p-3">
                 {tabs.map((tab) => (
@@ -179,7 +179,7 @@ function Overview() {
                 ))}
               </div>
 
-              <MyOrdersTable address={address} protocol={protocol} />
+              <MyOrdersTable address={wallet.address} protocol={protocol} />
             </div>
           ) : (
             <div className="flex h-full flex-col items-center justify-center">
@@ -190,7 +190,7 @@ function Overview() {
         </Dropdown>
 
         <Dropdown name="Your Referral Stats">
-          {address ? (
+          {wallet ? (
             <div className="flex h-full flex-col text-loss-focus">
               <div className="flex items-center justify-between border-b border-border-background px-4 py-3">
                 <div className="flex gap-5">

@@ -69,7 +69,7 @@ const Header = () => {
 
   const pathname = usePathname()
 
-  const address = useSettingsStore((s) => s.address)
+  const wallet = useSettingsStore((s) => s.wallet)
 
   return (
     <div
@@ -129,10 +129,10 @@ const Header = () => {
           </div>
         </div>
 
-        {address ? (
+        {wallet ? (
           <div className="flex items-center gap-3">
             <div className="size-[28px] rounded-full bg-background-surface" />
-            <p>{formatAddress(address)}</p>
+            <p>{formatAddress(wallet.address)}</p>
             <CheckCircle className="fill-primary stroke-transparent" size={12} />
 
             <button className="p-1">

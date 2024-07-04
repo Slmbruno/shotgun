@@ -1,0 +1,27 @@
+import { Skeleton } from '../../../components/ui'
+
+const SkeletonThread = () => (
+  <div className="flex flex-col gap-5 rounded-3xl bg-background-surface p-4 lg:gap-6">
+    <div className="flex items-center">
+      <Skeleton className="h-20 w-14 rounded-xl" />
+
+      <div className="ml-6 flex-1">
+        <Skeleton className="mb-3 w-24" />
+        <Skeleton className="mb-2 w-20" />
+        <Skeleton className="w-24" />
+      </div>
+    </div>
+
+    <div className="h-px bg-border-secondary" />
+
+    <Skeleton /* count={3} */ />
+
+    <div className="-mb-2 h-px bg-border-background" />
+    <div className="flex justify-between">
+      <Skeleton className="w-32" />
+      <Skeleton /* count={2} */ className="w-32" />
+    </div>
+  </div>
+)
+
+export default SkeletonThread

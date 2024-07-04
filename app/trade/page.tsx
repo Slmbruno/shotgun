@@ -33,7 +33,7 @@ function Trade() {
 
   const { formatCurrency } = useCurrencyFormat()
 
-  const address = useSettingsStore((s) => s.address)
+  const wallet = useSettingsStore((s) => s.wallet)
 
   return (
     <div className="flex size-full">
@@ -108,7 +108,7 @@ function Trade() {
             </Button>
           </div>
 
-          {address ? (
+          {wallet ? (
             <OrdersTable isCompactTable />
           ) : (
             <div className="grid h-full place-content-center border-t border-border-background">

@@ -6,6 +6,7 @@ import { VisibilityState } from '@tanstack/react-table'
 import { CurrencyKeys } from '../types/currencies'
 import { FILTER_DEFAULTS, TradersFilters } from '../constants/filters'
 import { TraderStatsFilter } from '../types'
+import { ChainKeys } from '../types/chains'
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
@@ -70,6 +71,7 @@ interface Actions {
   formatDate: (format: DateFormat) => void
   setFilters: (filters: TradersFilters) => void
   setAddress: (newAddress: string) => void
+  resetAddress: () => void
   resetFilters: () => void
   updateCurrency: (currency: CurrencyInfo) => void
   toggleGlobalColumnVisibility: (option: string) => void
@@ -77,7 +79,10 @@ interface Actions {
 }
 
 export interface SettingsState {
-  address: string | null
+  wallet: {
+    address: string
+    chain: ChainKeys
+  } | null
   filters: TradersFilters
   dateFormat: DateFormat
   currency: CurrencyInfo
@@ -97,7 +102,7 @@ const useSettingsStore = create<SettingsState>()(
   devtools(
     // persist(
     immer((set, get) => ({
-      address: null,
+      wallet: null,
       filters: initialFiltersState,
       dateFormat: DateFormat.EN_GB,
       currency: {
@@ -110,7 +115,14 @@ const useSettingsStore = create<SettingsState>()(
       traderColumnVisibility: initialTraderColumnVisibility,
       actions: {
         setAddress: (newAddress) => {
-          set((state) => ({ ...state, address: newAddress }), false, `setAddress (${newAddress})`)
+          set(
+            (state) => ({ ...state, wallet: { address: newAddress, chain: '' } }),
+            false,
+            `setAddress(${newAddress})`
+          )
+        },
+        resetAddress: () => {
+          set((state) => ({ ...state, wallet: null }), false, `resetAddress`)
         },
         resetFilters: () => {
           set((state) => ({ ...state, filters: initialFiltersState }), false, `resetFilters`)

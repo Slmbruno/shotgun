@@ -2,7 +2,7 @@ import { cn } from '../../utils'
 
 const Skeleton = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
-    <div
+    <span
       className={cn('animate-pulse rounded-md bg-text-muted bg-opacity-20', className)}
       {...props}
     />
