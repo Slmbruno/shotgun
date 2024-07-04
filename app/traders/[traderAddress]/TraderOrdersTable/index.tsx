@@ -92,7 +92,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
 
       <div className="custom-scrollbar relative h-[610px] overflow-auto rounded-[10px] border border-border-background">
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 z-10 grid border-b border-border-background">
+          <thead className="sticky top-0 z-10 border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex w-full">
                 {headerGroup.headers.map((header) => (
@@ -100,7 +100,8 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                      'flex truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                      header.id === 'expander' ? 'w-12' : 'flex-1',
                       {
                         ['justify-end']:
                           header.id === 'Leverage' ||
@@ -136,14 +137,18 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn('flex flex-1 truncate px-4 py-3 text-sm', {
-                        ['justify-end']:
-                          cell.column.id === 'Leverage' ||
-                          cell.column.id === 'Paid Fees' ||
-                          cell.column.id === 'PnL' ||
-                          cell.column.id === 'size' ||
-                          cell.column.id === 'Liq. Price',
-                      })}
+                      className={cn(
+                        'flex truncate px-4 py-3 text-sm',
+                        cell.column.id === 'expander' ? 'w-12' : 'flex-1',
+                        {
+                          ['justify-end']:
+                            cell.column.id === 'Leverage' ||
+                            cell.column.id === 'Paid Fees' ||
+                            cell.column.id === 'PnL' ||
+                            cell.column.id === 'size' ||
+                            cell.column.id === 'Liq. Price',
+                        }
+                      )}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>

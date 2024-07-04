@@ -318,6 +318,7 @@ const TraderPage = () => {
                 <PolarChart
                   data={[
                     {
+                      //TODO
                       value:
                         100 -
                         (generalStatsQuery.data.trader_comparisons.pnl /
