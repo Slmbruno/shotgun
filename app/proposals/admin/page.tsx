@@ -3,12 +3,12 @@ import Head from 'next/head'
 import { Search } from 'react-feather'
 import { GetServerSideProps } from 'next'
 
-import { Input } from 'domains/common/components/ui'
-import { AdminTable } from 'domains/Proposals/components'
+import { AdminTable } from '../components'
+import { Input } from '../../../components/ui'
 
-import { apiBaseUrl } from 'lib/api'
-import { statusLabel } from 'domains/Proposals/utils'
-import { ProposalStatus } from 'domains/Proposals/types'
+import { statusLabel } from '../utils'
+import { ProposalStatus } from '../types'
+import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 function ProposalsAdminPage() {
   const [inputValue, setInputValue] = useState<string | null>(null)

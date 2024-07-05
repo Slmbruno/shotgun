@@ -1,22 +1,11 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { toast } from 'sonner'
 import { File } from 'react-feather'
 import { useQuery } from '@tanstack/react-query'
-import { categoryPathLabelMap, categoryURLPathMap, statusLabel } from '../utils'
-import {
-  ProposalCategory as IProposalCategory,
-  Proposal,
-  ProposalSorting,
-  ProposalStatus,
-} from '../types'
-import { useSettingsStore } from '../../../stores'
-import { useAddVoteMutation, useDeleteVoteMutation } from '../hooks'
-import { queryKeys } from '../constants/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { toast } from 'sonner'
-import { Layout, SkeletonThread, Thread } from '../components'
-import { UnderlineTab } from '../../../components/ui'
+import { useParams, useRouter } from 'next/navigation'
+
 import {
   Select,
   SelectContent,
@@ -24,7 +13,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../components/ui/Select'
-import { useParams, useRouter } from 'next/navigation'
+import { Layout, SkeletonThread, Thread } from '../components'
+
+import { useAddVoteMutation, useDeleteVoteMutation } from '../hooks'
+
+import {
+  Proposal,
+  ProposalSorting,
+  ProposalStatus,
+  ProposalCategory as IProposalCategory,
+} from '../types'
+import { useSettingsStore } from '../../../stores'
+import { queryKeys } from '../constants/queryKeys'
+import { UnderlineTab } from '../../../components/ui'
+import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { categoryPathLabelMap, categoryURLPathMap, statusLabel } from '../utils'
 
 function ProposalCategory() {
   const [sortingMode, setSortingMode] = useState(ProposalSorting.TOPVOTED)
