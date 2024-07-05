@@ -1,6 +1,7 @@
+'use client'
+
 import React, { useEffect, useState } from 'react'
 import { File } from 'react-feather'
-import { useRouter } from 'next/router'
 import { useQuery } from '@tanstack/react-query'
 import { categoryPathLabelMap, categoryURLPathMap, statusLabel } from '../utils'
 import {
@@ -23,16 +24,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../components/ui/Select'
+import { useParams, useRouter } from 'next/navigation'
 
 function ProposalCategory() {
   const [sortingMode, setSortingMode] = useState(ProposalSorting.TOPVOTED)
   const [statusFilter, setStatusFilter] = useState<ProposalStatus | null>(ProposalStatus.PLANNED)
 
   const router = useRouter()
+  const params = useParams() //TODO
 
   const proposalCategory =
     Object.keys(categoryURLPathMap).find(
-      (key) => categoryURLPathMap[key as IProposalCategory] === router.query.categoryId
+      (key) => categoryURLPathMap[key as IProposalCategory] === params.categoryId
     ) || ''
 
   const connectedWallet = useSettingsStore((s) => s.wallet)
@@ -55,14 +58,22 @@ function ProposalCategory() {
               statusFilter ? `&proposal_status=${statusFilter}` : ''
             }&limit=9999&${walletQueryString}`
           : ''
-      ).then((res) => res.json()),
+      ).then((res) => {
+        if (!res.ok) {
+          throw new Error()
+        }
+
+        return res.json()
+      }),
   })
 
+  console.log(data)
+
   useEffect(() => {
-    if (!Object.values(categoryURLPathMap).includes(router.query.categoryId as string)) {
+    if (!Object.values(categoryURLPathMap).includes(params.categoryId as string)) {
       router.push('/proposals')
     }
-  }, [router])
+  }, [params.categoryId, router])
 
   const handleVoteClick = async (id: string, hasVoted: boolean) => {
     if (!connectedWallet) {
@@ -78,7 +89,7 @@ function ProposalCategory() {
   }
 
   return (
-    <Layout title={categoryPathLabelMap[router.query.categoryId as string]}>
+    <Layout title={categoryPathLabelMap[params.categoryId as string]}>
       <UnderlineTab
         activeTab={statusFilter}
         onChange={setStatusFilter}

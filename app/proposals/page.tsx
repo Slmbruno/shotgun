@@ -65,7 +65,7 @@ function Proposals() {
   }
 
   return (
-    <div className="mx-auto flex w-full flex-col py-10 text-loss-focus" style={{ maxWidth: 1330 }}>
+    <>
       <Head>
         <title>Proposals</title>
       </Head>
@@ -124,7 +124,7 @@ function Proposals() {
           </div>
         </section>
       </Layout>
-    </div>
+    </>
   )
 }
 

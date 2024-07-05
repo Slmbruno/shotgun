@@ -51,6 +51,14 @@ const nav: NavigationRoute[] = [
     route: '/stats',
   },
   {
+    text: 'OI',
+    route: '/open-interest',
+  },
+  {
+    text: 'Funding Rate',
+    route: '/funding-rate',
+  },
+  {
     text: 'Proposals',
     route: '/proposals',
   },

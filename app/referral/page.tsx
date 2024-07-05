@@ -32,7 +32,6 @@ const GraphCard = ({
   <div className="rounded-2xl border border-border-background p-4">
     <h2 className="mb-2 text-base">{title}</h2>
     <p className="mb-6 text-text-secondary">{subtitle}</p>
-
     {children}
   </div>
 )

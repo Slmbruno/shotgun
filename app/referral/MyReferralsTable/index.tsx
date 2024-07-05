@@ -61,71 +61,72 @@ const MyReferralsTable = () => {
   })
 
   return (
-    <div className="custom-scrollbar relative rounded-t-[10px] border border-border-background">
-      <table className="size-full border-collapse">
-        <thead className="sticky top-0 z-10 grid border-b border-border-background">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex w-full">
-              {headerGroup.headers.map((header) => (
-                <th
-                  key={header.id}
-                  colSpan={header.colSpan}
-                  className={cn(
-                    'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
-                    {
-                      ['justify-end']:
-                        header.id === 'Users Registered' ||
-                        header.id === 'Total Orders' ||
-                        header.id === 'Total Volume' ||
-                        header.id === 'Total Earnings',
-                    }
-                  )}
-                >
-                  {!header.isPlaceholder && (
-                    <div
-                      className={cn(
-                        'flex items-center gap-1 truncate',
-                        header.column.getCanSort()
-                          ? 'cursor-pointer select-none hover:text-text'
-                          : 'pointer-events-none'
-                      )}
-                    >
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-                    </div>
-                  )}
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-
-        <tbody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex w-full cursor-pointer hover:bg-hover">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className={cn('flex flex-1 items-center truncate px-4 py-3', {
-                      ['justify-end']:
-                        cell.column.id === 'Users Registered' ||
-                        cell.column.id === 'Total Orders' ||
-                        cell.column.id === 'Total Volume' ||
-                        cell.column.id === 'Total Earnings',
-                      'border-t border-border-background': index > 0,
-                    })}
+    <>
+      <div className="custom-scrollbar rounded-t-[10px] border border-border-background">
+        <table className="relative size-full border-collapse">
+          <thead className="sticky top-0 z-10 grid border-b border-border-background">
+            {table.getHeaderGroups().map((headerGroup) => (
+              <tr key={headerGroup.id} className="flex w-full">
+                {headerGroup.headers.map((header) => (
+                  <th
+                    key={header.id}
+                    colSpan={header.colSpan}
+                    className={cn(
+                      'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                      {
+                        ['justify-end']:
+                          header.id === 'Users Registered' ||
+                          header.id === 'Total Orders' ||
+                          header.id === 'Total Volume' ||
+                          header.id === 'Total Earnings',
+                      }
+                    )}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
+                    {!header.isPlaceholder && (
+                      <div
+                        className={cn(
+                          'flex items-center gap-1 truncate',
+                          header.column.getCanSort()
+                            ? 'cursor-pointer select-none hover:text-text'
+                            : 'pointer-events-none'
+                        )}
+                      >
+                        {flexRender(header.column.columnDef.header, header.getContext())}
+                      </div>
+                    )}
+                  </th>
                 ))}
               </tr>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </tbody>
-      </table>
+            ))}
+          </thead>
 
+          <tbody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row, index) => (
+                <tr key={row.id} className="flex w-full cursor-pointer hover:bg-hover">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className={cn('flex flex-1 items-center truncate px-4 py-3', {
+                        ['justify-end']:
+                          cell.column.id === 'Users Registered' ||
+                          cell.column.id === 'Total Orders' ||
+                          cell.column.id === 'Total Volume' ||
+                          cell.column.id === 'Total Earnings',
+                        'border-t border-border-background': index > 0,
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
+            )}
+          </tbody>
+        </table>
+      </div>
       <TableFooter
         page={page}
         pageSize={pageSize}
@@ -134,7 +135,7 @@ const MyReferralsTable = () => {
         hasData={Boolean(tableData)}
         setParams={setParams}
       />
-    </div>
+    </>
   )
 }
 
