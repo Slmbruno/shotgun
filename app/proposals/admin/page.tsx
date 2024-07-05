@@ -3,14 +3,13 @@
 import React, { useState } from 'react'
 import Head from 'next/head'
 import { Search } from 'react-feather'
-import { GetServerSideProps } from 'next'
+// import { GetServerSideProps } from 'next'
 
 import { AdminTable } from '../components'
 import { Input } from '../../../components/ui'
 
 import { statusLabel } from '../utils'
 import { ProposalStatus } from '../types'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 function ProposalsAdminPage() {
   const [inputValue, setInputValue] = useState<string | null>(null)
@@ -50,24 +49,24 @@ function ProposalsAdminPage() {
 
 export default ProposalsAdminPage
 
-export const getServerSideProps: GetServerSideProps<{ authorized: boolean }> = async ({
-  query,
-}) => {
-  const token = query.a
+// export const getServerSideProps: GetServerSideProps<{ authorized: boolean }> = async ({
+//   query,
+// }) => {
+//   const token = query.a
 
-  const authData = await fetch(`${apiBaseUrl}/v1/users/admin/${token}`)
-    .then((res) => {
-      if (!res.ok) return null
+//   const authData = await fetch(`${apiBaseUrl}/v1/users/admin/${token}`)
+//     .then((res) => {
+//       if (!res.ok) return null
 
-      return res.json()
-    })
-    .then((data) => data as { authorization: string })
+//       return res.json()
+//     })
+//     .then((data) => data as { authorization: string })
 
-  if (!authData || authData.authorization !== 'success') {
-    return {
-      notFound: true,
-    }
-  }
+//   if (!authData || authData.authorization !== 'success') {
+//     return {
+//       notFound: true,
+//     }
+//   }
 
-  return { props: { authorized: true } }
-}
+//   return { props: { authorized: true } }
+// }
