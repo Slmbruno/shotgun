@@ -15,13 +15,33 @@ import {
 import Chart from '../referral/Chart'
 import ExchangesDialog from './ExchangesDialog'
 import FundingRateTable from './FundingRateTable'
-import { Button, Image, Input, TabButton } from '../../components/ui'
+import { Button, Image, Input } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatPercentage } from '../../utils/format'
-import { MARKETS, MarketKeys } from '../../constants/markets'
+import { MARKETS } from '../../constants/markets'
 
+type Props = {
+  active: boolean
+} & React.ButtonHTMLAttributes<HTMLButtonElement>
+
+const TabButton = ({ active, children, ...props }: Props) => {
+  return (
+    <button
+      {...props}
+      className={cn(
+        'rounded-full border border-background-surface1 px-4 py-2',
+        active
+          ? 'bg-background-surface1 text-white'
+          : 'bg-[#181A27] text-text-secondary hover:bg-[#34384E]'
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+//TODO: DUPLICATED
 const StatsEntry = ({ value, market, image }: { value: number; market: string; image: string }) => (
   <div className="flex items-center justify-between">
     <div className="flex items-center gap-2">
@@ -50,16 +70,16 @@ const tabs = ['All', 'DEXes', 'CEXes'] as const
 type Tab = (typeof tabs)[number]
 
 function OpenInterest() {
-  const [selectedTab, setSelectedTab] = useState<Tab>('All')
+  const [primaryTab, setPrimaryTab] = useState<Tab>('All')
+  const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
+  const [selectedProtocols, setSelectedProtocols] = useState(
+    Object.values(MARKETS).map((e) => e.key)
+  )
 
+  const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
   const [tier, setTier] = useQueryState(
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
-  )
-  const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
-
-  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(
-    Object.values(MARKETS).map((e) => e.key)
   )
 
   return (
@@ -73,7 +93,7 @@ function OpenInterest() {
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {tabs.map((tab, index) => (
-            <TabButton key={index} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
+            <TabButton key={index} active={primaryTab === tab} onClick={() => setPrimaryTab(tab)}>
               {tab}
             </TabButton>
           ))}
@@ -83,7 +103,7 @@ function OpenInterest() {
           <Input prefix={<Search size={16} />} placeholder="Search for a token" />
 
           <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -109,7 +129,11 @@ function OpenInterest() {
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {tabs.map((tab, index) => (
-            <TabButton key={index} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
+            <TabButton
+              key={index}
+              active={secondaryTab === tab}
+              onClick={() => setSecondaryTab(tab)}
+            >
               {tab}
             </TabButton>
           ))}

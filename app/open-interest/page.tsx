@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import Head from 'next/head'
-import { Search, Settings, Share2 } from 'react-feather'
+import { Search, Share2 } from 'react-feather'
+import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
 
 import {
   Select,
@@ -11,13 +12,35 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../components/ui/Select'
-import { Button, Image, Input, TabButton } from '../../components/ui'
 import Chart from '../referral/Chart'
-import { Tier, tierLabelMap } from '../../types'
-import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
 import OpenInterestTable from './OpenInterestTable'
+import ExchangesDialog from '../funding-rate/ExchangesDialog'
+import { Button, Image, Input } from '../../components/ui'
+
 import { cn } from '../../utils'
+import { Tier, tierLabelMap } from '../../types'
+import { MARKETS } from '../../constants/markets'
 import { formatPercentage } from '../../utils/format'
+
+type Props = {
+  active: boolean
+} & React.ButtonHTMLAttributes<HTMLButtonElement>
+//TODO: DUPLICATED
+const TabButton = ({ active, children, ...props }: Props) => {
+  return (
+    <button
+      {...props}
+      className={cn(
+        'rounded-full border border-background-surface1 px-4 py-2',
+        active
+          ? 'bg-background-surface1 text-white'
+          : 'bg-[#181A27] text-text-secondary hover:bg-[#34384E]'
+      )}
+    >
+      {children}
+    </button>
+  )
+}
 
 const StatsEntry = ({ value, market }: { value: number; market: string }) => (
   <div className="flex items-center justify-between">
@@ -46,7 +69,11 @@ const tabs = ['All', 'DEXes', 'CEXes'] as const
 type Tab = (typeof tabs)[number]
 
 function OpenInterest() {
-  const [selectedTab, setSelectedTab] = useState<Tab>('All')
+  const [primaryTab, setPrimaryTab] = useState<Tab>('All')
+  const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
+  const [selectedProtocols, setSelectedProtocols] = useState(
+    Object.values(MARKETS).map((e) => e.key)
+  )
 
   const [tier, setTier] = useQueryState(
     'tier',
@@ -66,7 +93,7 @@ function OpenInterest() {
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {tabs.map((tab, index) => (
-            <TabButton key={index} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
+            <TabButton key={index} active={primaryTab === tab} onClick={() => setPrimaryTab(tab)}>
               {tab}
             </TabButton>
           ))}
@@ -76,7 +103,7 @@ function OpenInterest() {
           <Input prefix={<Search size={16} />} placeholder="Search for a token" />
 
           <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -84,9 +111,10 @@ function OpenInterest() {
             </SelectContent>
           </Select>
 
-          <Button variant="clear" className="grid place-content-center !p-[10px]">
-            <Settings size={16} />
-          </Button>
+          <ExchangesDialog
+            items={Object.values(MARKETS)}
+            itemsState={[selectedProtocols, setSelectedProtocols]}
+          />
 
           <Button variant="clear" className="grid place-content-center !p-[10px]">
             <Share2 size={16} />
@@ -101,7 +129,11 @@ function OpenInterest() {
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {tabs.map((tab, index) => (
-            <TabButton key={index} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
+            <TabButton
+              key={index}
+              active={secondaryTab === tab}
+              onClick={() => setSecondaryTab(tab)}
+            >
               {tab}
             </TabButton>
           ))}

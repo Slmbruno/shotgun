@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'react-feather'
 
 import { Skeleton } from './ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select'
+import { cn } from '../utils'
 
 type Props = {
   pageSize: number
@@ -12,12 +13,26 @@ type Props = {
   hasData: boolean
   isLoading: boolean
   setParams: SetValues<any>
+  showTotal?: boolean
 }
 
-const TableFooter = ({ total, pageSize, page, hasData, isLoading, setParams }: Props) => {
+const TableFooter = ({
+  total,
+  pageSize,
+  page,
+  hasData,
+  isLoading,
+  showTotal = true,
+  setParams,
+}: Props) => {
   return (
-    <div className="flex items-center justify-between border-x border-b border-border-background px-4 py-2">
-      <p className="text-text-secondary">{total} Traders found.</p>
+    <div
+      className={cn(
+        'flex items-center border-x border-b border-border-background px-4 py-2',
+        showTotal ? 'justify-between' : 'justify-end'
+      )}
+    >
+      {showTotal && <p className="text-text-secondary">{total} Traders found.</p>}
 
       <div className="flex items-center gap-2">
         <p className="mr-4 text-xs text-text-secondary">Results Per Page</p>
@@ -55,7 +70,6 @@ const TableFooter = ({ total, pageSize, page, hasData, isLoading, setParams }: P
         ) : (
           <>
             <p className="text-xs">{page + 1}</p>
-
             <p className="text-xs text-text-secondary">/ {Math.ceil((total || 0) / pageSize)}</p>
           </>
         )}

@@ -85,7 +85,7 @@ const FundingRateTable = () => {
           <tbody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
-                <tr key={row.id} className="flex w-full cursor-pointer hover:bg-hover">
+                <tr key={row.id} className="flex w-full">
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
@@ -112,6 +112,7 @@ const FundingRateTable = () => {
         total={tableData?.total}
         hasData={Boolean(tableData)}
         setParams={setParams}
+        showTotal={false}
       />
     </>
   )
