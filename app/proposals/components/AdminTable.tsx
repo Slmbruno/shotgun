@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import Router from 'next/router'
 import { useQuery } from '@tanstack/react-query'
+import { useParams } from 'next/navigation'
 
 import {
   Select,
@@ -26,7 +26,8 @@ interface Props {
 const AdminTable = ({ status, title, filter }: Props) => {
   const [sortingMode, setSortingMode] = useState<ProposalSorting>(ProposalSorting.TOPVOTED)
 
-  const authToken = Router.query.a as string
+  const params = useParams()
+  const authToken = params.a as string
 
   const connectedWallet = useSettingsStore((s) => s.wallet)
 

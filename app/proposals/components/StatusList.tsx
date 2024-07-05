@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import { toast } from 'sonner'
-import router from 'next/router'
+import { useRouter } from 'next/navigation'
 import { useQuery } from '@tanstack/react-query'
 
 import { useAddVoteMutation, useDeleteVoteMutation } from '../hooks'
@@ -32,6 +32,8 @@ interface Props {
 
 const StatusList = ({ filter, status, title }: Props) => {
   const connectedWallet = useSettingsStore((s) => s.wallet)
+
+  const router = useRouter()
 
   const walletQueryString = connectedWallet
     ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.chain}`
