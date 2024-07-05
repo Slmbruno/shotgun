@@ -14,64 +14,51 @@ import {
 import { Button, Image, Input, TabButton } from '../../components/ui'
 import Chart from '../referral/Chart'
 import { Tier, tierLabelMap } from '../../types'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
+import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
 import OpenInterestTable from './OpenInterestTable'
+import { cn } from '../../utils'
+import { formatPercentage } from '../../utils/format'
+
+const StatsEntry = ({ value, market }: { value: number; market: string }) => (
+  <div className="flex items-center justify-between">
+    <div className="flex items-center gap-2">
+      <Image alt="" src="" className="size-4 rounded-full border" />
+      <p className="text-text-secondary">{market}</p>
+    </div>
+
+    <p className={cn(value > 0 ? 'text-[#80C69A]' : 'text-[#E57070]')}>{formatPercentage(value)}</p>
+  </div>
+)
 
 const StatsCard = ({ title }: { title: string }) => (
   <div className="flex-1 rounded-lg border border-border-background p-4">
-    <h2 className="mb-4">{title}</h2>
+    <h2 className="mb-4 whitespace-nowrap">{title}</h2>
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Image alt="" src="" className="size-4 rounded-full border" />
-          <p className="text-text-secondary">Binance</p>
-        </div>
-
-        <p>1m</p>
-      </div>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Image alt="" src="" className="size-4 rounded-full border" />
-          <p className="text-text-secondary">Binance</p>
-        </div>
-
-        <p>1m</p>
-      </div>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Image alt="" src="" className="size-4 rounded-full border" />
-          <p className="text-text-secondary">Binance</p>
-        </div>
-
-        <p>1m</p>
-      </div>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Image alt="" src="" className="size-4 rounded-full border" />
-          <p className="text-text-secondary">Binance</p>
-        </div>
-
-        <p>1m</p>
-      </div>
+      <StatsEntry value={-0.123} market="Binance" />
+      <StatsEntry value={0.123} market="Binance" />
+      <StatsEntry value={-0.123} market="Binance" />
+      <StatsEntry value={-0.123} market="Binance" />
     </div>
   </div>
 )
 
-const tabs = ['ALL', 'DEXES', 'CEXES'] as const
+const tabs = ['All', 'DEXes', 'CEXes'] as const
 type Tab = (typeof tabs)[number]
 
 function OpenInterest() {
-  const [selectedTab, setSelectedTab] = useState<Tab>('ALL')
+  const [selectedTab, setSelectedTab] = useState<Tab>('All')
 
   const [tier, setTier] = useQueryState(
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
 
+  const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
+
   return (
     <div className="mx-auto flex w-full flex-col py-10" style={{ maxWidth: 1330 }}>
       <Head>
-        <title>Traders</title>
+        <title>Open Interest</title>
       </Head>
 
       <h1 className="mb-8 text-2xl font-semibold">Open Interest</h1>
@@ -84,20 +71,18 @@ function OpenInterest() {
             </TabButton>
           ))}
         </div>
+
         <div className="flex items-center gap-4">
-          <Select
-            defaultValue={'Current Time'}
-            // onValueChange={(val) => setSortingMode(val as ProposalSorting)}
-          >
+          <Input prefix={<Search size={16} />} placeholder="Search for a token" />
+
+          <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
             <SelectTrigger className="w-[130px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={'3'}>Top Voted</SelectItem>
+              <SelectItem value="Current Time">Current Time</SelectItem>
             </SelectContent>
           </Select>
-
-          <Input prefix={<Search size={16} />} placeholder="Search for a token" />
 
           <Button variant="clear" className="grid place-content-center !p-[10px]">
             <Settings size={16} />

@@ -1,7 +1,151 @@
-import React from 'react'
+'use client'
 
-const FundingRate = () => {
-  return <div>FundingRate</div>
+import { useState } from 'react'
+import Head from 'next/head'
+import { Search, Share2 } from 'react-feather'
+import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
+
+import {
+  Select,
+  SelectItem,
+  SelectValue,
+  SelectContent,
+  SelectTrigger,
+} from '../../components/ui/Select'
+import Chart from '../referral/Chart'
+import ExchangesDialog from './ExchangesDialog'
+import FundingRateTable from './FundingRateTable'
+import { Button, Image, Input, TabButton } from '../../components/ui'
+
+import { cn } from '../../utils'
+import { Tier, tierLabelMap } from '../../types'
+import { formatPercentage } from '../../utils/format'
+import { MARKETS, MarketKeys } from '../../constants/markets'
+
+const StatsEntry = ({ value, market, image }: { value: number; market: string; image: string }) => (
+  <div className="flex items-center justify-between">
+    <div className="flex items-center gap-2">
+      <Image alt="" src={image} className="size-4 rounded-full border" />
+      <p className="text-text-secondary">{market}</p>
+    </div>
+
+    <p className={cn(value > 0 ? 'text-[#80C69A]' : 'text-[#E57070]')}>{formatPercentage(value)}</p>
+  </div>
+)
+
+const StatsCard = ({ title }: { title: string }) => (
+  <div className="flex-1 rounded-lg border border-border-background p-4">
+    <h2 className="mb-4 whitespace-nowrap">{title}</h2>
+    <div className="flex flex-col gap-3">
+      <StatsEntry value={-0.123} market="Binance" image="" />
+      <StatsEntry value={0.123} market="Binance" image="" />
+      <StatsEntry value={-0.123} market="Binance" image="" />
+      <StatsEntry value={0.123} market="Binance" image="" />
+      <StatsEntry value={0.123} market="Binance" image="" />
+    </div>
+  </div>
+)
+
+const tabs = ['All', 'DEXes', 'CEXes'] as const
+type Tab = (typeof tabs)[number]
+
+function OpenInterest() {
+  const [selectedTab, setSelectedTab] = useState<Tab>('All')
+
+  const [tier, setTier] = useQueryState(
+    'tier',
+    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
+  )
+  const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
+
+  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(
+    Object.values(MARKETS).map((e) => e.key)
+  )
+
+  return (
+    <div className="mx-auto flex w-full flex-col py-10" style={{ maxWidth: 1330 }}>
+      <Head>
+        <title>Funding Rate</title>
+      </Head>
+
+      <h1 className="mb-8 text-2xl font-semibold">Funding Rate</h1>
+
+      <div className="mb-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {tabs.map((tab, index) => (
+            <TabButton key={index} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
+              {tab}
+            </TabButton>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-4">
+          <Input prefix={<Search size={16} />} placeholder="Search for a token" />
+
+          <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
+            <SelectTrigger className="w-[130px]">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Current Time">Current Time</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <ExchangesDialog
+            items={Object.values(MARKETS)}
+            itemsState={[selectedProtocols, setSelectedProtocols]}
+          />
+
+          <Button variant="clear" className="grid place-content-center !p-[10px]">
+            <Share2 size={16} />
+          </Button>
+        </div>
+      </div>
+
+      <FundingRateTable />
+
+      <h1 className="mb-8 mt-10 text-2xl font-semibold">Funding Rate Stats</h1>
+
+      <div className="mb-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {tabs.map((tab, index) => (
+            <TabButton key={index} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
+              {tab}
+            </TabButton>
+          ))}
+        </div>
+
+        <Input prefix={<Search size={16} />} placeholder="Search for a token" />
+      </div>
+
+      <div className="flex gap-6">
+        <div className="flex w-[20%] flex-col gap-6">
+          <StatsCard title="Highest Funding Rate" />
+          <StatsCard title="Lowest Funding Rate" />
+        </div>
+
+        <div className="h-full w-[80%] rounded-2xl border border-border-background p-4">
+          <div className="flex items-center justify-between">
+            <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
+            <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+              <SelectTrigger className="w-[150px]">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Tier).map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <Chart />
+        </div>
+      </div>
+    </div>
+  )
 }
 
-export default FundingRate
+export default OpenInterest
