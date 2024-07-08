@@ -2,15 +2,10 @@ import React from 'react'
 import { toast } from 'sonner'
 import { Copy, Share2 } from 'react-feather'
 
-// import utc from 'dayjs/plugin/utc'
-// import relativeTime from 'dayjs/plugin/relativeTime'
-// dayjs.extend(relativeTime)
-// dayjs.extend(utc)
-
 import VotingIndicator from './VotingIndicator'
 
 import { Proposal } from '../types'
-import { copyClipboard } from '../../../utils'
+import { copyClipboard, getTimeDifference } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { categoryLabelMap, statusColor, statusLabel } from '../utils'
 
@@ -23,17 +18,18 @@ interface Props {
 }
 
 function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
-  const { category, creator, description, address, stats, title, status, vote_count, id } = data
+  const { category, creator, description, address, date, stats, title, status, vote_count, id } =
+    data
 
   const handleShareClick = (e: React.MouseEvent) => {
     e.stopPropagation()
-    copyClipboard(window.location.host + '/proposals/p/' + id)
+    copyClipboard(window.location.host + '/proposals/' + id)
     toast('Url copied to your clipboard!')
   }
 
   return (
     <div
-      className={`flex flex-col gap-5 rounded-2xl border border-border border-transparent bg-background-surface p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:gap-6 lg:rounded-[20px] ${
+      className={`flex flex-col gap-5 rounded-2xl border border-background-surface1 border-transparent bg-background-surface p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] hover:border-border lg:gap-6 lg:rounded-[20px] ${
         !detailed ? 'cursor-pointer hover:border-border' : ''
       }`}
       onClick={onThreadClick}
@@ -68,7 +64,7 @@ function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
             {/* </Tooltip> */}
 
             {/* <TwitterShareButton
-              url={window.location.host + '/proposals/p/' + id}
+              url={window.location.host + '/proposals/' + id}
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
             >
               <Twitter className="hover:text-text" />
@@ -90,7 +86,7 @@ function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
       {address && (
         <div className="flex items-center justify-end gap-2">
           <p className="text-xs text-text-secondary">Reported address:</p>
-          {/* <Tooltip trigger={['click']} title="Copied!"> */}
+
           <div
             className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border"
             onClick={() => copyClipboard(address)}
@@ -98,18 +94,18 @@ function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
             <p className="text-xs text-text-secondary">{formatAddress(address)}</p>
             <Copy className="h-[14px] w-[14px] shrink-0" />
           </div>
-          {/* </Tooltip> */}
         </div>
       )}
 
       <div className="-mb-2 h-px bg-border-background" />
 
       <footer className="flex flex-wrap items-start justify-between gap-4">
-        {/* <p className="text-xs text-text-secondary">Posted {dayjs().to(dayjs.utc(date))}</p> */}
+        <p className="text-xs text-text-secondary">Posted {getTimeDifference(Number(date))}</p>
+
         {detailed && (
           <div className="flex items-center gap-2">
             <p className="text-xs text-text-secondary">Proposed by:</p>
-            {/* <Tooltip trigger={['click']} title="Copied!"> */}
+
             <div
               className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border"
               onClick={() => copyClipboard(creator.address)}
@@ -117,7 +113,6 @@ function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
               <p className="text-xs text-text-secondary">{formatAddress(creator.address)}</p>
               <Copy className="h-[14px] w-[14px] shrink-0" />
             </div>
-            {/* </Tooltip> */}
           </div>
         )}
       </footer>

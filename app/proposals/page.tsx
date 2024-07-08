@@ -72,18 +72,16 @@ function Proposals() {
 
       <Layout title="Proposals" isRoot onSubmitSuccess={handleSubmitDone}>
         <section className="mb-10">
-          <h2 className="mb-3 px-4 text-base font-semibold text-text-secondary sm:mb-4 sm:px-0">
-            Categories
-          </h2>
+          <h2 className="mb-4 text-base font-semibold text-text-secondary">Categories</h2>
           <div className="min-[600px]:grid-cols-2 grid grid-cols-1 items-start gap-4 sm:gap-6 xl:grid-cols-3">
             {categories.map((cat) => (
               <div //CARD
                 key={cat.id}
-                className="cursor-pointer !rounded-xl !p-3 hover:bg-hover-surface1 sm:!p-4"
+                className="cursor-pointer rounded-xl border border-background-surface1 bg-background-surface p-3 hover:bg-hover-surface1 sm:p-4"
                 onClick={() => {
                   const categoryPathValue = categoryURLPathMap[cat.id]
 
-                  router.push(`/proposals/${categoryPathValue}`)
+                  router.push(`/proposals/category/${categoryPathValue}`)
                 }}
               >
                 <div className="flex flex-1 items-center justify-between">
@@ -98,10 +96,11 @@ function Proposals() {
         </section>
 
         <section>
-          <div className="mb-3 flex items-center justify-between sm:mb-4">
-            <h2 className="px-4 text-base font-semibold text-text-secondary sm:px-0">Status</h2>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-base font-semibold text-text-secondary">Status</h2>
+
             <Input
-              prefix={<Search />}
+              prefix={<Search className="size-4 stroke-text-secondary" />}
               placeholder="Seach for a proposal"
               value={inputValue || ''}
               onChange={(e: React.FormEvent<HTMLInputElement>) =>
@@ -109,6 +108,7 @@ function Proposals() {
               }
             />
           </div>
+
           <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
             <StatusList
               status={ProposalStatus.PLANNED}

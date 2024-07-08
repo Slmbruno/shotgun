@@ -231,7 +231,6 @@ const MarketsTable = () => {
     setExpandedState({})
   }, [activeTab])
 
-  console.log(expandedState)
   return (
     <>
       <div className="flex justify-between px-4 py-[10px]">

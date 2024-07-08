@@ -15,7 +15,7 @@ import { Proposal, ProposalStatus } from '../types'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 const SkeletonSummaryThread = () => (
-  <div className="flex h-20 !rounded-2xl bg-background-surface1 p-4">
+  <div className="flex h-20 rounded-[10px] bg-background-surface p-4">
     <Skeleton className="h-full w-10 rounded-lg" />
     <div className="mr-4 flex h-full flex-1 flex-col justify-between gap-1">
       <Skeleton className="mx-4 w-full" />
@@ -81,18 +81,19 @@ const StatusList = ({ filter, status, title }: Props) => {
     }
   }
   return (
-    <div className="flex h-[630px] flex-1 flex-col gap-4 rounded-[20px] border-border bg-background-surface px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)]">
+    <div className="flex h-[630px] flex-1 flex-col gap-4 rounded-[20px] border border-border-background px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)]">
       <div className="flex items-center justify-between px-4">
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full" style={{ background: statusColor[status] }} />
+          <div className="size-3 rounded-full" style={{ background: statusColor[status] }} />
           <p className="text-base font-medium">{title}</p>
         </div>
+
         <p className="text-base text-text-secondary">
-          {filteredData?.length || <Skeleton className="w-4" />}
+          {filteredData?.length || <Skeleton className="w-5" />}
         </p>
       </div>
 
-      <div className="mx-4 h-px bg-border-secondary" />
+      <div className="mx-4 h-px bg-border-background" />
 
       <div className="custom-scrollbar justify-center-center mr-[6px] flex h-full flex-col gap-3 overflow-y-scroll pl-4 pr-[6px]">
         {isLoading ? (
@@ -113,7 +114,7 @@ const StatusList = ({ filter, status, title }: Props) => {
                     key={index}
                     proposal={entry}
                     isLoading={isAddLoading || isDeleteLoading}
-                    onThreadClick={() => router.push(`/proposals/p/${entry.id}`)}
+                    onThreadClick={() => router.push(`/proposals/${entry.id}`)}
                     onVote={() => handleVoteClick(entry.id, entry.stats.has_voted)}
                     isAdmin={false}
                   />

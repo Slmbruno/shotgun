@@ -1,6 +1,7 @@
 import React from 'react'
+import { toast } from 'sonner'
 import { Share2, Twitter } from 'react-feather'
-import { Button } from '../../../../components/ui'
+
 import {
   Dialog,
   DialogClose,
@@ -9,8 +10,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from '../../../../components/ui/Dialog'
+import { Button } from '../../../../components/ui'
+
 import { copyClipboard } from '../../../../utils'
-import { toast } from 'sonner'
 
 interface Props {
   id: string
@@ -20,14 +22,14 @@ interface Props {
 
 const ShareProposalDialog = ({ id, open, onClose }: Props) => {
   const handleShareClick = () => {
-    copyClipboard(window.location.host + '/proposals/p/' + id)
+    copyClipboard(window.location.host + '/proposals/' + id)
     toast('Url copied to your clipboard!')
   }
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="!max-w-[1000px]">
-        <DialogHeader className="border-b border-border-background">
+        <DialogHeader>
           <DialogTitle>Share Your Proposal</DialogTitle>
         </DialogHeader>
 
@@ -38,7 +40,7 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
 
         <div className="mt-7 flex flex-col items-center justify-center gap-6 lg:flex-row">
           {/* <TwitterShareButton
-          url={window.location.host + '/proposals/p/' + id}
+          url={window.location.host + '/proposals/' + id}
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
           className="w-full"
         > */}

@@ -34,7 +34,7 @@ const TabButton = ({ active, children, ...props }: Props) => {
         'rounded-full border border-background-surface1 px-4 py-2',
         active
           ? 'bg-background-surface1 text-white'
-          : 'bg-[#181A27] text-text-secondary hover:bg-[#34384E]'
+          : 'bg-background-surface text-text-secondary hover:bg-[#34384E]'
       )}
     >
       {children}

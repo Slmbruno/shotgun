@@ -6,30 +6,25 @@ import { File } from 'react-feather'
 import { useQuery } from '@tanstack/react-query'
 import { useParams, useRouter } from 'next/navigation'
 
+import { useAddVoteMutation, useDeleteVoteMutation } from '../../hooks'
+
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../../../components/ui/Select'
-import { Layout, SkeletonThread, Thread } from '../components'
+} from '../../../../components/ui/Select'
+import { Layout, SkeletonThread, Thread } from '../../components'
 
-import { useAddVoteMutation, useDeleteVoteMutation } from '../hooks'
+import { cn } from '../../../../utils'
+import { useSettingsStore } from '../../../../stores'
+import { queryKeys } from '../../constants/queryKeys'
+import { apiBaseUrl } from '../../../../hooks/useCurrenciesApi'
+import { categoryPathLabelMap, categoryURLPathMap, statusLabel } from '../../utils'
+import { Proposal, ProposalSorting, ProposalStatus, ProposalCategory } from '../../types'
 
-import {
-  Proposal,
-  ProposalSorting,
-  ProposalStatus,
-  ProposalCategory as IProposalCategory,
-} from '../types'
-import { useSettingsStore } from '../../../stores'
-import { queryKeys } from '../constants/queryKeys'
-import { UnderlineTab } from '../../../components/ui'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { categoryPathLabelMap, categoryURLPathMap, statusLabel } from '../utils'
-
-function ProposalCategory() {
+function ProposalCategoryPage() {
   const [sortingMode, setSortingMode] = useState(ProposalSorting.TOPVOTED)
   const [statusFilter, setStatusFilter] = useState<ProposalStatus | null>(ProposalStatus.PLANNED)
 
@@ -38,7 +33,7 @@ function ProposalCategory() {
 
   const proposalCategory =
     Object.keys(categoryURLPathMap).find(
-      (key) => categoryURLPathMap[key as IProposalCategory] === params.categoryId
+      (key) => categoryURLPathMap[key as ProposalCategory] === params.categoryId
     ) || ''
 
   const connectedWallet = useSettingsStore((s) => s.wallet)
@@ -57,9 +52,9 @@ function ProposalCategory() {
     queryFn: async () =>
       fetch(
         proposalCategory
-          ? `${apiBaseUrl}/proposals?sort_type=${sortingMode}&proposal_category=${proposalCategory}${
+          ? `${apiBaseUrl}/proposals?sort_type=${sortingMode}&proposal_category=${proposalCategory}&limit=9999&${walletQueryString}${
               statusFilter ? `&proposal_status=${statusFilter}` : ''
-            }&limit=9999&${walletQueryString}`
+            }`
           : ''
       ).then((res) => {
         if (!res.ok) {
@@ -69,8 +64,6 @@ function ProposalCategory() {
         return res.json()
       }),
   })
-
-  console.log(data)
 
   useEffect(() => {
     if (!Object.values(categoryURLPathMap).includes(params.categoryId as string)) {
@@ -91,11 +84,32 @@ function ProposalCategory() {
     }
   }
 
+  type Props = {
+    active: boolean
+  } & React.ButtonHTMLAttributes<HTMLButtonElement>
+  //TODO: DUPLICATED
+  const TabButton = ({ active, children, ...props }: Props) => {
+    return (
+      <button
+        {...props}
+        className={cn(
+          'rounded-full border border-background-surface1 px-4 py-2',
+          active
+            ? 'bg-background-surface1 text-white'
+            : 'bg-background-surface text-text-secondary hover:bg-[#34384E]'
+        )}
+      >
+        {children}
+      </button>
+    )
+  }
+
   return (
     <Layout title={categoryPathLabelMap[params.categoryId as string]}>
-      <UnderlineTab
+      {/* 
+      <TabButton
         activeTab={statusFilter}
-        onChange={setStatusFilter}
+        onChange={() => setStatusFilter()}
         color="bg-secondary-light"
         tabs={[
           { label: ' All', value: null },
@@ -103,9 +117,21 @@ function ProposalCategory() {
           { label: statusLabel.IN_PROGRESS, value: ProposalStatus.IN_PROGRESS },
           { label: statusLabel.DONE, value: ProposalStatus.DONE },
         ]}
-      />
+      /> */}
 
-      <div className="my-8 mr-4 flex justify-end sm:mr-3">
+      <div className="my-8 mr-4 flex justify-between">
+        <div className="flex items-center gap-3">
+          {Object.keys(statusLabel).map((tab, index) => (
+            <TabButton
+              key={index}
+              active={statusFilter === tab}
+              onClick={() => setStatusFilter(tab as ProposalStatus)}
+            >
+              {tab}
+            </TabButton>
+          ))}
+        </div>
+
         <Select
           defaultValue={sortingMode}
           onValueChange={(val) => setSortingMode(val as ProposalSorting)}
@@ -144,7 +170,7 @@ function ProposalCategory() {
           <Thread
             key={entry.id}
             data={entry}
-            onThreadClick={() => router.push(`/proposals/p/${entry.id}`)}
+            onThreadClick={() => router.push(`/proposals/${entry.id}`)}
             onVote={() => handleVoteClick(entry.id, entry.stats.has_voted)}
             isLoading={isDeleteLoading || isAddLoading}
           />
@@ -154,4 +180,4 @@ function ProposalCategory() {
   )
 }
 
-export default ProposalCategory
+export default ProposalCategoryPage

@@ -65,7 +65,7 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
   return (
     <Dialog open={open} onOpenChange={() => onClose()}>
       <DialogContent className="!max-w-[1000px]">
-        <DialogHeader className="border-b border-border-background">
+        <DialogHeader>
           <DialogTitle>Trade Details</DialogTitle>
         </DialogHeader>
 

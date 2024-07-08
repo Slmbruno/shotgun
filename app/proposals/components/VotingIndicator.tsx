@@ -57,8 +57,8 @@ function VotingIndicator({
           small ? 'h-12 w-10' : 'h-[64px] w-[48px]'
         } ${
           hasVoted
-            ? 'bg-secondary text-text hover:bg-secondary-hover'
-            : 'border border-text-muted bg-background-surface1 text-text-secondary hover:bg-hover-surface1 hover:text-text'
+            ? 'bg-primary text-background hover:bg-secondary-hover'
+            : 'border border-primary bg-background-surface1 text-text-secondary hover:bg-hover-surface1 hover:text-text'
         }`}
         disabled={isLoading || !connectedWallet || isAdmin /* && isDesktop */}
         onClick={(e) => handleClick(e)}

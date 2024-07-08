@@ -116,7 +116,7 @@ const useSettingsStore = create<SettingsState>()(
       actions: {
         setAddress: (newAddress) => {
           set(
-            (state) => ({ ...state, wallet: { address: newAddress, chain: '' } }),
+            (state) => ({ ...state, wallet: { address: newAddress, chain: ChainKeys.ETHEREUM } }),
             false,
             `setAddress(${newAddress})`
           )

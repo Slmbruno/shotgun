@@ -1,11 +1,10 @@
 import React, { useState } from 'react'
+import { toast } from 'sonner'
 import { Copy } from 'react-feather'
+import { DialogTrigger } from '@radix-ui/react-dialog'
 
 import { useSubmitProposalMutation } from '../../hooks'
-import { useSettingsStore } from '../../../../stores'
-import { ProposalCategory } from '../../types'
-import { toast } from 'sonner'
-import ShareProposalModal from './ShareProposalDialog'
+
 import {
   Select,
   SelectContent,
@@ -13,11 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../../components/ui/Select'
-import { categoryLabelMap } from '../../utils'
-import { Button, Input, TextArea } from '../../../../components/ui'
-import { copyClipboard } from '../../../../utils'
-import { formatAddress } from '../../../../utils/format'
-import Loading from '../../../../components/Loading'
 import {
   Dialog,
   DialogClose,
@@ -26,19 +20,25 @@ import {
   DialogHeader,
   DialogTitle,
 } from '../../../../components/ui/Dialog'
+import Loading from '../../../../components/Loading'
+import ShareProposalModal from './ShareProposalDialog'
+import { Button, Input, TextArea } from '../../../../components/ui'
+
+import { categoryLabelMap } from '../../utils'
+import { ProposalCategory } from '../../types'
+import { copyClipboard } from '../../../../utils'
+import { useSettingsStore } from '../../../../stores'
+import { formatAddress } from '../../../../utils/format'
+import { WALLET_MENU_WIDTH } from '../../../../constants'
 
 const titleCharLimit = 62
 const descriptionCharLimit = 2500
-const FORM_HEIGHT_DESKTOP = 'calc(100% - 48px - 44px)' //full height - button height - button spacing
-// const FORM_HEIGHT_MOBILE = 'calc(100% - 48px - 40px)'
 
 interface Props {
-  open: boolean
-  onClose: () => void
   onSuccess?: () => void
 }
 
-const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
+const CreateProposalDialog = ({ onSuccess }: Props) => {
   const [createdProposalId, setCreatedProposalId] = useState<string | null>(null)
   const [showShareProposalModal, setShowShareProposalModal] = useState(false)
 
@@ -130,7 +130,6 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
             setShowShareProposalModal(true)
           } else {
             onSuccess && onSuccess()
-            onClose()
           }
 
           return data
@@ -147,32 +146,36 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
         open={showShareProposalModal}
         onClose={() => {
           onSuccess && onSuccess()
-          onClose()
         }}
       />
     )
 
-  // const Wrapper = isDesktop ? ModalCustom : ModalFullPage
-
+  // TODO: react hook form
   return (
-    <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="!max-w-[1000px]">
-        <DialogHeader className="border-b border-border-background">
+    <Dialog>
+      <DialogTrigger asChild disabled={!connectedWallet}>
+        <Button className="flex-1" style={{ maxWidth: WALLET_MENU_WIDTH }}>
+          Create Proposal
+        </Button>
+      </DialogTrigger>
+
+      <DialogContent>
+        <DialogHeader>
           <DialogTitle>Submit Proposal</DialogTitle>
         </DialogHeader>
+
         <form
-          className="custom-scrollbar -mt-2 flex h-full flex-col overflow-y-scroll pr-2 lg:-mt-4"
-          style={{ height: FORM_HEIGHT_DESKTOP }}
+          className="custom-scrollbar flex h-full flex-col overflow-y-scroll p-4"
           onSubmit={(e) => e.preventDefault()}
         >
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <label htmlFor="category" className="text-base font-medium">
-                Category <span className="text-text-secondary">*</span>
+                Category <sup className="text-text-secondary">*</sup>
               </label>
 
               <Select onValueChange={handleCategoryChange}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full text-primary">
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent id="category">
@@ -195,7 +198,7 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
 
             <div className="mb-6 flex flex-col gap-2">
               <label htmlFor="title" className="text-base font-medium">
-                Title <span className="text-text-secondary">*</span>
+                Title <sup className="text-text-secondary">*</sup>
               </label>
 
               <Input
@@ -215,7 +218,7 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
 
           <div className="flex flex-1 flex-col gap-2">
             <label htmlFor="description" className="text-base font-medium">
-              Details <span className="text-text-secondary">*</span>
+              Details <sup className="text-text-secondary">*</sup>
             </label>
 
             <TextArea
@@ -234,7 +237,7 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
           {isURLRequired && (
             <div className="mt-6 flex flex-col gap-2">
               <label htmlFor="url" className="text-base font-medium">
-                URL <span className="text-text-secondary">*</span>
+                URL <sup className="text-text-secondary">*</sup>
               </label>
 
               <Input
@@ -249,7 +252,7 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
           {category === ProposalCategory.BUG_FIX && (
             <div className="mt-6 flex flex-col gap-2">
               <label htmlFor="address" className="text-base font-medium">
-                Address <span className="text-text-secondary">*</span>
+                Address <sup className="text-text-secondary">*</sup>
               </label>
               <Input
                 id="address"
@@ -268,9 +271,9 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
             </div>
           )}
 
-          <div className="mb-10 mt-4 flex items-center justify-end gap-2 sm:mb-8 sm:mt-6">
+          <div className="mt-6 flex items-center justify-end gap-2">
             <p className="text-xs font-medium text-text-secondary">Proposed by:</p>
-            {/* <Tooltip trigger={['click']} title="Copied!"> */}
+
             <div
               className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border"
               onClick={() => copyClipboard(connectedWallet?.address || '')}
@@ -280,7 +283,6 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
               </p>
               <Copy className="h-[14px] w-[14px] shrink-0" />
             </div>
-            {/* </Tooltip> */}
           </div>
         </form>
 
@@ -292,7 +294,7 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
               onClick={handleSubmit}
               disabled={isButtonDisabled || isLoading}
             >
-              {isLoading ? <Loading className="flex justify-center" size={24} /> : <p>Submit</p>}
+              {isLoading ? <Loading className="flex justify-center" size={24} /> : <p>Create</p>}
             </Button>
           </DialogClose>
         </DialogFooter>
@@ -301,4 +303,4 @@ const SubmitProposalDialog = ({ open, onClose, onSuccess }: Props) => {
   )
 }
 
-export default SubmitProposalDialog
+export default CreateProposalDialog

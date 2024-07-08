@@ -75,7 +75,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
       </DialogTrigger>
 
       <DialogContent>
-        <DialogHeader className="border-b border-border-background">
+        <DialogHeader>
           <DialogTitle>Add Filter</DialogTitle>
         </DialogHeader>
 

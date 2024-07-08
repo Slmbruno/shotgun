@@ -119,7 +119,7 @@ function Trade() {
       </div>
 
       <div className="flex h-full w-[20%] flex-col border-l border-border-background">
-        <div className="flex justify-center gap-2 bg-[#181A27] p-3">
+        <div className="flex justify-center gap-2 bg-background-surface p-3">
           <Image alt="" className="size-4 rounded-full border border-border" />
           <p className="font-semibold text-primary-light">Hyperliquid</p>
         </div>
@@ -139,7 +139,7 @@ function Trade() {
           tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
         />
 
-        <div className="flex flex-col gap-2 bg-[#181A27] p-3">
+        <div className="flex flex-col gap-2 bg-background-surface p-3">
           <div className="flex justify-between">
             <p className="text-text-secondary">Available to trade</p>
             <p>{formatCurrency(0)}</p>

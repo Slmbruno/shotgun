@@ -31,7 +31,7 @@ const ConnectWalletDialog = ({ onClose }: Props) => {
       </DialogTrigger>
 
       <DialogContent className="!max-w-[1000px]">
-        <DialogHeader className="border-b border-border-background">
+        <DialogHeader>
           <DialogTitle>Connect to Pulsar</DialogTitle>
         </DialogHeader>
         <div className="mb-10">

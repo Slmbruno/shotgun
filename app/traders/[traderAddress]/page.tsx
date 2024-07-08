@@ -210,7 +210,7 @@ const TraderPage = () => {
               </div>
             </Wrapper>
 
-            <div className="grid h-11 w-28 place-content-center">
+            <div className="grid h-12 w-28 place-content-center">
               <LineChart data={timeSeriesData} axes={false} />
             </div>
           </div>

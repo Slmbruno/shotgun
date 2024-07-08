@@ -36,7 +36,7 @@ const config: Config = {
         },
         background: {
           DEFAULT: '#131520',
-          surface: '#1B1F30',
+          surface: '#181A27',
           surface1: '#25293D',
           surface2: '#2D3247',
           surface3: '#353B52',

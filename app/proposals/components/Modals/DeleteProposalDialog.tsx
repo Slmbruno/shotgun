@@ -53,7 +53,7 @@ const DeleteProposalDialog = ({ authToken, proposalId }: Props) => {
       </DialogTrigger>
 
       <DialogContent>
-        <DialogHeader className="border-b border-border-background">
+        <DialogHeader>
           <DialogTitle>Add Filter</DialogTitle>
         </DialogHeader>
 

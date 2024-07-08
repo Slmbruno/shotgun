@@ -1,16 +1,13 @@
-import React, { useState } from 'react'
-import { toast } from 'sonner'
+import React from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, X as CrossIcon } from 'react-feather'
 
-import { Button } from '../../../components/ui'
 import ConnectButton from '../../../components/ConnectButton'
-import { SubmitProposalDialog } from './Modals'
+import { CreateProposalDialog } from './Modals'
 
 import { categoryPathLabelMap } from '../utils'
 import { useSettingsStore } from '../../../stores'
 import { formatAddress } from '../../../utils/format'
-import { WALLET_MENU_WIDTH } from '../../../constants'
 
 interface Props {
   children: React.ReactNode
@@ -21,23 +18,13 @@ interface Props {
 }
 
 const Layout = ({ children, isRoot = false, previousPage = '', title, onSubmitSuccess }: Props) => {
-  const [showModal, setShowModal] = useState(false)
-
   const router = useRouter()
 
   const connectedWallet = useSettingsStore((s) => s.wallet)
   const { resetAddress } = useSettingsStore((s) => s.actions)
 
-  const handleSubmitClick = () => {
-    if (connectedWallet) {
-      setShowModal(true)
-    } else {
-      toast('You need to connect a wallet to submit proposals')
-    }
-  }
-
   return (
-    <div className="mx-auto flex w-full flex-col py-10 text-loss-focus" style={{ maxWidth: 1330 }}>
+    <div className="mx-auto flex w-full flex-col py-10" style={{ maxWidth: 1330 }}>
       <div className="mb-36 flex h-full flex-col lg:mb-0">
         <div className="flex flex-col gap-4">
           {!isRoot && (
@@ -79,29 +66,8 @@ const Layout = ({ children, isRoot = false, previousPage = '', title, onSubmitSu
               ) : (
                 <ConnectButton />
               )}
-              {/* {!isMobile && (
-              <> */}
-              {connectedWallet ? (
-                <Button
-                  className="flex-1"
-                  style={{ maxWidth: WALLET_MENU_WIDTH }}
-                  onClick={() => connectedWallet && handleSubmitClick()}
-                >
-                  Submit Proposal
-                </Button>
-              ) : (
-                // <Tooltip title="Connect wallet to submit a proposal">
-                <Button
-                  className="flex-1 cursor-auto bg-primary-dark opacity-60 hover:!bg-primary-dark"
-                  style={{ maxWidth: WALLET_MENU_WIDTH }}
-                  onClick={() => connectedWallet && handleSubmitClick()}
-                >
-                  Submit Proposal
-                </Button>
-                // </Tooltip>
-              )}
-              {/* </>
-            )} */}
+
+              <CreateProposalDialog onSuccess={onSubmitSuccess} />
             </div>
           </div>
         </div>
@@ -119,12 +85,6 @@ const Layout = ({ children, isRoot = false, previousPage = '', title, onSubmitSu
           </Button>
         </div>
       )} */}
-
-        <SubmitProposalDialog
-          open={showModal}
-          onSuccess={onSubmitSuccess}
-          onClose={() => setShowModal(false)}
-        />
       </div>
     </div>
   )
