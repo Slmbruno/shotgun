@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { queryKeys } from '../../constants/queryKeys'
 import { apiBaseUrl } from './../useCurrenciesApi'
-import { MARKETS, MarketKeys } from '../../constants/markets'
+import { MarketKeys } from '../../constants/markets'
+import { queryKeys } from '../../constants/queryKeys'
 import { Filter, SortDir, StatsKeys, Tier, TraderStats } from '../../types'
 
 interface ApiResponse {
@@ -23,13 +23,11 @@ const useTradersQuery = (
   offset: number,
   limit: number,
   hasOpenTrade: boolean,
-  selectedProtocols: MarketKeys[],
+  protocols: MarketKeys[],
   filters: Filter[],
   pagination: Pagination
 ) => {
-  const protocols =
-    selectedProtocols.length === 0 ? (Object.keys(MARKETS) as MarketKeys[]) : selectedProtocols
-  const protocolsParam = `${protocols.join(`&protocols=`)}`
+  const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
 
   return useQuery<ApiResponse>({
     queryKey: queryKeys.traders(
@@ -39,14 +37,14 @@ const useTradersQuery = (
       offset,
       limit,
       hasOpenTrade,
-      selectedProtocols,
+      protocols,
       filters
     ),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/v1/traders/tier_stats?protocols=${protocolsParam}&tier=${tier}${
+        `${apiBaseUrl}/v1/traders/tier_stats?tier=${tier}&has_open_trade=${hasOpenTrade}${
           sortBy ? `&sort_by=${sortBy}` : ''
-        }${sortDir ? `&sort_direction=${sortDir}` : ''}&limit=${limit}&has_open_trade=${hasOpenTrade}`,
+        }${sortDir ? `&sort_direction=${sortDir}` : ''}&limit=${limit}${protocolsParam}`,
         {
           method: 'POST',
           headers: {

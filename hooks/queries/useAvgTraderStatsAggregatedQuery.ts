@@ -1,26 +1,23 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { apiBaseUrl } from '../useCurrenciesApi'
+import { MarketKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
 import { AggregationType, AvgTraderStats } from '../../types'
-import { MARKETS, MarketKeys } from '../../constants/markets'
 
 const useAvgTraderStatsAggregatedQuery = (
   aggregatedBy: AggregationType,
-  selectedTokens: string[],
-  selectedProtocols: MarketKeys[]
+  tokens: string[],
+  protocols: MarketKeys[]
 ) => {
-  const protocols =
-    selectedProtocols.length === 0 ? (Object.keys(MARKETS) as MarketKeys[]) : selectedProtocols
-
-  const protocolsParam = `${protocols.join(`&protocols=`)}`
-  const pairsParam = selectedTokens.length > 0 ? `&pairs=${selectedTokens.join(`&pairs=`)}` : ''
+  const pairsParam = tokens.length > 0 ? `&pairs=${tokens.join(`&pairs=`)}` : ''
+  const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
 
   return useQuery<AvgTraderStats[]>({
-    queryKey: queryKeys.avgTraderStatsAggregated(aggregatedBy, selectedProtocols, selectedTokens),
+    queryKey: queryKeys.avgTraderStatsAggregated(aggregatedBy, protocols, tokens),
     queryFn: async () =>
       await fetch(
-        `${apiBaseUrl}/v1/markets/avg_trader_stats_aggregated?protocols=${protocolsParam}${pairsParam}&aggregate_by=${aggregatedBy}`
+        `${apiBaseUrl}/v1/markets/avg_trader_stats_aggregated?aggregate_by=${aggregatedBy}${protocolsParam}${pairsParam}`
       ).then((res) => {
         if (!res.ok) {
           throw new Error('Network response was not ok')

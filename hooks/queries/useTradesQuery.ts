@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 
 import { SortDir, Trade } from '../../types'
 import { apiBaseUrl } from './../useCurrenciesApi'
+import { MarketKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
-import { MARKETS, MarketKeys } from '../../constants/markets'
 import { TradesSortType } from '../../app/orders/OrdersTable'
 
 interface ApiResponse {
@@ -12,26 +12,22 @@ interface ApiResponse {
 }
 
 const useTradesQuery = (
-  selectedTokens: string[],
-  selectedProtocols: MarketKeys[],
+  tokens: string[],
+  protocols: MarketKeys[],
   isOpen: boolean,
   sortBy: TradesSortType,
   sortDir: SortDir,
   limit: number,
   offset: number
 ) => {
-  const pairs = selectedTokens.length === 0 ? [] : selectedTokens
-  const protocols =
-    selectedProtocols.length === 0 ? (Object.keys(MARKETS) as MarketKeys[]) : selectedProtocols
-
-  const protocolsParam = `${protocols.join(`&protocols=`)}`
-  const pairsParam = pairs.length > 0 ? `&pairs=${pairs.join(`&pairs=`)}` : ''
+  const pairsParam = tokens.length > 0 ? `&pairs=${tokens.join(`&pairs=`)}` : ''
+  const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
 
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.trades(protocols, isOpen, sortBy, sortDir, limit, offset, pairs),
+    queryKey: queryKeys.trades(protocols, isOpen, sortBy, sortDir, limit, offset, tokens),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/v1/trades?protocols=${protocolsParam}&is_open=${isOpen}${pairsParam}&offset=${offset}&limit=${limit}&sort_direction=${sortDir}`
+        `${apiBaseUrl}/v1/trades?is_open=${isOpen}&offset=${offset}&limit=${limit}&sort_direction=${sortDir}${protocolsParam}${pairsParam}`
       ).then((res) => {
         if (!res.ok) {
           return { response: [], total: 0 }

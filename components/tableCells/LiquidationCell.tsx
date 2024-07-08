@@ -16,6 +16,7 @@ interface Props {
 const LiquidationCell = ({ row }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
+  console.log(row.original)
   return (
     <div className="flex w-full flex-col items-end gap-2">
       <p>{formatCurrency(row.original.liquidation_price)}</p>

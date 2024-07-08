@@ -203,20 +203,26 @@ const TraderPage = () => {
         </div>
 
         <div className="mb-8 flex w-full justify-evenly gap-6 rounded-xl border border-[#1E2034] bg-[#171926] p-4">
-          <Wrapper label="PnL" isLoading={tierStatsQuery.isLoading}>
-            <div className="flex items-center gap-3">
-              <Cell className="text-lg" value={tierStatsQuery.data?.pnl} />
-
-              <div className="grid h-12 w-28">
-                <LineChart data={timeSeriesData} axes={false} />
+          <div className="flex items-center gap-3">
+            <Wrapper label="PnL" isLoading={tierStatsQuery.isLoading}>
+              <div className="flex items-center gap-3">
+                <Cell className="text-lg" value={tierStatsQuery.data?.pnl} />
               </div>
+            </Wrapper>
+
+            <div className="grid h-11 w-28 place-content-center">
+              <LineChart data={timeSeriesData} axes={false} />
             </div>
-          </Wrapper>
+          </div>
+
           <div className="h-full w-px bg-border-secondary" />
+
           <Wrapper label="ROI" isLoading={tierStatsQuery.isLoading}>
             <Cell percentage className="text-lg" value={tierStatsQuery.data?.roi} />
           </Wrapper>
+
           <div className="h-full w-px bg-border-secondary" />
+
           <Wrapper label="Win Rate" isLoading={tierStatsQuery.isLoading}>
             <Cell
               percentage
@@ -228,7 +234,9 @@ const TraderPage = () => {
               }
             />
           </Wrapper>
+
           <div className="h-full w-px bg-border-secondary" />
+
           <Wrapper label="Total Orders" isLoading={tierStatsQuery.isLoading}>
             {tierStatsQuery.data?.trade_count ? (
               tierStatsQuery.data.trade_count
@@ -236,7 +244,9 @@ const TraderPage = () => {
               <p className="text-text-muted">N / A</p>
             )}
           </Wrapper>
+
           <div className="h-full w-px bg-border-secondary" />
+
           <Wrapper label="Runtime" isLoading={generalStatsQuery.isLoading}>
             {generalStatsQuery.data?.first_open_trade ? (
               getTimeDifference(generalStatsQuery.data?.first_open_trade)
@@ -244,7 +254,9 @@ const TraderPage = () => {
               <p className="text-text-muted">N / A</p>
             )}
           </Wrapper>
+
           <div className="h-full w-px bg-border-secondary" />
+
           <Wrapper label="Last Trade" isLoading={generalStatsQuery.isLoading}>
             {generalStatsQuery.data?.first_open_trade ? (
               getTimeDifference(generalStatsQuery.data?.last_closed_trade)
@@ -252,7 +264,9 @@ const TraderPage = () => {
               <p className="text-text-muted">N / A</p>
             )}
           </Wrapper>
+
           <div className="h-full w-px bg-border-secondary" />
+
           <Wrapper label="Followers" isLoading={generalStatsQuery.isLoading}>
             <p className="text-text-muted">N / A</p>
           </Wrapper>
