@@ -8,7 +8,7 @@ const useMarketTokens = () => {
   return useQuery<{ [key in string]: MarketToken }>({
     queryKey: queryKeys.marketTokens,
     queryFn: async () =>
-      await fetch(`${apiBaseUrl}/v1/markets/tokens`).then((res) => {
+      await fetch(`${apiBaseUrl}/markets/tokens`).then((res) => {
         if (!res.ok) {
           throw new Error('Network response was not ok')
         }

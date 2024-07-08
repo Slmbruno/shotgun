@@ -43,7 +43,7 @@ function Proposals() {
   const walletInitialized = true
 
   const globalStatsURL = walletInitialized
-    ? `${apiBaseUrl}/v1/proposals-global-stats?${walletQueryString}`
+    ? `${apiBaseUrl}/proposals-global-stats?${walletQueryString}`
     : ''
 
   const { data } = useQuery<ProposalsGlobalStats>({

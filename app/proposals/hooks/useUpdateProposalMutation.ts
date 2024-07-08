@@ -11,7 +11,7 @@ const useUpdateProposalMutation = (proposalId: string, authToken?: string | stri
   return useMutation({
     mutationKey: queryKeys.updateProposal(proposalId),
     mutationFn: async (proposal: Proposal) =>
-      fetch(`${apiBaseUrl}/v1/proposals/${proposal.id}?auth_token=${authToken}`, {
+      fetch(`${apiBaseUrl}/proposals/${proposal.id}?auth_token=${authToken}`, {
         method: 'PUT',
         headers: {
           accept: 'application/json',

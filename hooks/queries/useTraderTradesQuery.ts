@@ -9,7 +9,7 @@ const useTraderTradesQuery = (traderAddress: string, protocol: MarketKeys) => {
   return useQuery<Trade[]>({
     queryKey: queryKeys.traderTrades(traderAddress, protocol),
     queryFn: async () =>
-      await fetch(`${apiBaseUrl}/v1/traders/${traderAddress}/trades?protocol=${protocol}`).then(
+      await fetch(`${apiBaseUrl}/traders/${traderAddress}/trades?protocol=${protocol}`).then(
         async (res) => {
           if (!res.ok) {
             const errorMsg = await res

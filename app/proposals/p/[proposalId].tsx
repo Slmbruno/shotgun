@@ -31,7 +31,7 @@ function Proposal({ lastPage }: Props) {
     ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.chain}`
     : ''
 
-  const url = `${apiBaseUrl}/v1/proposals/${proposalId}?${walletQueryString}`
+  const url = `${apiBaseUrl}/proposals/${proposalId}?${walletQueryString}`
 
   const queryKey = queryKeys.proposal(proposalId)
 

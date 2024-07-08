@@ -42,7 +42,7 @@ const useTradersQuery = (
     ),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/v1/traders/tier_stats?tier=${tier}&has_open_trade=${hasOpenTrade}${
+        `${apiBaseUrl}/traders/tier_stats?tier=${tier}&has_open_trade=${hasOpenTrade}${
           sortBy ? `&sort_by=${sortBy}` : ''
         }${sortDir ? `&sort_direction=${sortDir}` : ''}&limit=${limit}${protocolsParam}`,
         {

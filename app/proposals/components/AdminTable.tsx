@@ -40,7 +40,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
     queryKey: queryKeys.proposalsAdminSorted(status, sortingMode),
     queryFn: () =>
       fetch(
-        `${apiBaseUrl}/v1/proposals?sort_type=${sortingMode}&proposal_status=${status}&limit=9999&${walletQueryString}`
+        `${apiBaseUrl}/proposals?sort_type=${sortingMode}&proposal_status=${status}&limit=9999&${walletQueryString}`
       ).then((res) => res.json()),
   })
 

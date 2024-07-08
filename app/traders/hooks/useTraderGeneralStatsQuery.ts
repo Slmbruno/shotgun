@@ -10,7 +10,7 @@ const useTraderGeneralStatsQuery = (traderAddress: string, protocol: MarketKeys 
     queryKey: queryKeys.traderGeneralStats(traderAddress, protocol),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/v1/traders/${traderAddress}/stats?protocol=${protocol}`
+        `${apiBaseUrl}/traders/${traderAddress}/stats?protocol=${protocol}`
       ).then((res) => {
         if (!res.ok) {
           throw new Error()

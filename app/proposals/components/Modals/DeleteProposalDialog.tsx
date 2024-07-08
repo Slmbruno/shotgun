@@ -29,7 +29,7 @@ const DeleteProposalDialog = ({ authToken, proposalId }: Props) => {
     // TODO
     mutationKey: queryKeys.deleteProposal(proposalId),
     mutationFn: () =>
-      fetch(`${apiBaseUrl}/v1/proposals/${proposalId}?auth_token=${authToken}`, {
+      fetch(`${apiBaseUrl}/proposals/${proposalId}?auth_token=${authToken}`, {
         method: 'DELETE',
       })
         .then((res) => res.json())

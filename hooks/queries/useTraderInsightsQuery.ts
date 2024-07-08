@@ -21,7 +21,7 @@ const useTraderInsightsQuery = (
     queryKey: queryKeys.traderInsights(protocols, tier, traderAddresses, filters),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/v1/traders/insights?tier=${tier}&open_trades_limit=${10}${traderAddressesParam}${protocolsParam}`,
+        `${apiBaseUrl}/traders/insights?tier=${tier}&open_trades_limit=${10}${traderAddressesParam}${protocolsParam}`,
         {
           method: 'POST',
           headers: {

@@ -18,7 +18,7 @@ function useDeleteVoteMutation() {
   >({
     mutationFn: async ({ proposalId }) =>
       fetch(
-        `${apiBaseUrl}/v1/proposals/${proposalId}/vote?wallet_address=${connectedWallet?.address}&chain=${connectedWallet?.chain}`,
+        `${apiBaseUrl}/proposals/${proposalId}/vote?wallet_address=${connectedWallet?.address}&chain=${connectedWallet?.chain}`,
         {
           method: 'DELETE',
         }

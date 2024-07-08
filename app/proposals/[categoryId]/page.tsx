@@ -57,7 +57,7 @@ function ProposalCategory() {
     queryFn: async () =>
       fetch(
         proposalCategory
-          ? `${apiBaseUrl}/v1/proposals?sort_type=${sortingMode}&proposal_category=${proposalCategory}${
+          ? `${apiBaseUrl}/proposals?sort_type=${sortingMode}&proposal_category=${proposalCategory}${
               statusFilter ? `&proposal_status=${statusFilter}` : ''
             }&limit=9999&${walletQueryString}`
           : ''

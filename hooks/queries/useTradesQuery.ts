@@ -27,7 +27,7 @@ const useTradesQuery = (
     queryKey: queryKeys.trades(protocols, isOpen, sortBy, sortDir, limit, offset, tokens),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/v1/trades?is_open=${isOpen}&offset=${offset}&limit=${limit}&sort_direction=${sortDir}${protocolsParam}${pairsParam}`
+        `${apiBaseUrl}/trades?is_open=${isOpen}&offset=${offset}&limit=${limit}&sort_direction=${sortDir}${protocolsParam}${pairsParam}`
       ).then((res) => {
         if (!res.ok) {
           return { response: [], total: 0 }

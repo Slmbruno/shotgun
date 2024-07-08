@@ -24,7 +24,7 @@ const useCurrenciesApi = () => {
   return useQuery({
     queryKey: queryKeys.getAllCurrencies,
     queryFn: async () => {
-      const res = await fetch(`${apiBaseUrl}/v1/currency/all`)
+      const res = await fetch(`${apiBaseUrl}/currency/all`)
       const currencies = (await res.json()) as APICurrencyModel
 
       const fiatCurrencies = currencies['fiat_currencies']

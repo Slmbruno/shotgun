@@ -18,7 +18,7 @@ const useTradeTimeSeries = (tradeId: string) => {
   return useQuery<TradeTimeseries>({
     queryKey: queryKeys.tradeTimeseries(tradeId),
     queryFn: async () =>
-      await fetch(`${apiBaseUrl}/v1/trades/${tradeId}/timeseries`).then((res) => {
+      await fetch(`${apiBaseUrl}/trades/${tradeId}/timeseries`).then((res) => {
         if (!res.ok) {
           throw new Error('Network response was not ok')
         }

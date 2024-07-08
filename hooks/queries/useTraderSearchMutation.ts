@@ -17,7 +17,7 @@ const useTraderSearchMutation = () => {
 
   return useMutation<ApiResponse[], unknown, { address: string }>({
     mutationFn: async (address) =>
-      await fetch(`${apiBaseUrl}/v1/search-traders?address=${address}`).then((res) => {
+      await fetch(`${apiBaseUrl}/search-traders?address=${address}`).then((res) => {
         if (!res.ok) {
           throw new Error('Address is not valid!')
         }

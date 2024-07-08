@@ -17,7 +17,7 @@ const useAvgTraderStatsAggregatedQuery = (
     queryKey: queryKeys.avgTraderStatsAggregated(aggregatedBy, protocols, tokens),
     queryFn: async () =>
       await fetch(
-        `${apiBaseUrl}/v1/markets/avg_trader_stats_aggregated?aggregate_by=${aggregatedBy}${protocolsParam}${pairsParam}`
+        `${apiBaseUrl}/markets/avg_trader_stats_aggregated?aggregate_by=${aggregatedBy}${protocolsParam}${pairsParam}`
       ).then((res) => {
         if (!res.ok) {
           throw new Error('Network response was not ok')

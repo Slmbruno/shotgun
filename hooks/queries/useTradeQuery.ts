@@ -8,7 +8,7 @@ const useTradeQuery = (id: string) => {
   return useQuery<Trade>({
     queryKey: queryKeys.trade(id),
     queryFn: async () =>
-      await fetch(`${apiBaseUrl}/v1/trades/${id}`).then((res) => {
+      await fetch(`${apiBaseUrl}/trades/${id}`).then((res) => {
         if (!res.ok) {
           throw new Error('Network response was not ok')
         }

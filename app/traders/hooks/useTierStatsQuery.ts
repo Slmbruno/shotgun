@@ -10,7 +10,7 @@ const useTierStatsQuery = (traderAddress: string, protocol: MarketKeys | null, t
     queryKey: queryKeys.traderTierStats(traderAddress, tier, protocol),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/v1/traders/${traderAddress}/tier_stats?protocol=${protocol}&tier=${tier}`
+        `${apiBaseUrl}/traders/${traderAddress}/tier_stats?protocol=${protocol}&tier=${tier}`
       ).then(async (res) => {
         if (!res.ok) {
           return null

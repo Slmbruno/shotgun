@@ -11,7 +11,7 @@ const useTraderTimeSeries = (traderAddress: string, protocol: MarketKeys | null,
     queryKey: queryKeys.traderTimeSeries(traderAddress, protocol, tier),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/v1/traders/${traderAddress}/timeseries?protocol=${protocol}&tier=${tier}`
+        `${apiBaseUrl}/traders/${traderAddress}/timeseries?protocol=${protocol}&tier=${tier}`
       ).then((res) => {
         if (!res.ok) {
           throw new Error()

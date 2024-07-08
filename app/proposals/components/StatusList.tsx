@@ -39,7 +39,7 @@ const StatusList = ({ filter, status, title }: Props) => {
     ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.chain}`
     : ''
 
-  const url = `${apiBaseUrl}/v1/proposals?sort_type=date&proposal_status=${status}&limit=9999&${walletQueryString}`
+  const url = `${apiBaseUrl}/proposals?sort_type=date&proposal_status=${status}&limit=9999&${walletQueryString}`
 
   const queryKey = queryKeys.proposalsByStatus(status)
 
