@@ -1,4 +1,5 @@
-import React from 'react'
+'use client'
+
 import { Suspense } from 'react'
 
 import Layout from '../components/Layout'

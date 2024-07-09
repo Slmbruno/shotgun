@@ -70,8 +70,8 @@ export enum DateFormat {
 interface Actions {
   formatDate: (format: DateFormat) => void
   setFilters: (filters: TradersFilters) => void
-  setAddress: (newAddress: string) => void
-  resetAddress: () => void
+  connect: (newAddress: string) => void
+  disconnect: () => void
   resetFilters: () => void
   updateCurrency: (currency: CurrencyInfo) => void
   toggleGlobalColumnVisibility: (option: string) => void
@@ -82,6 +82,7 @@ export interface SettingsState {
   wallet: {
     address: string
     chain: ChainKeys
+    balance: number
   } | null
   filters: TradersFilters
   dateFormat: DateFormat
@@ -114,15 +115,18 @@ const useSettingsStore = create<SettingsState>()(
       globalColumnVisibility: initialGlobalColumnVisibility,
       traderColumnVisibility: initialTraderColumnVisibility,
       actions: {
-        setAddress: (newAddress) => {
+        connect: (newAddress) => {
           set(
-            (state) => ({ ...state, wallet: { address: newAddress, chain: ChainKeys.ETHEREUM } }),
+            (state) => ({
+              ...state,
+              wallet: { address: newAddress, chain: ChainKeys.ETHEREUM, balance: 123.12 },
+            }),
             false,
-            `setAddress(${newAddress})`
+            `connect(${newAddress})`
           )
         },
-        resetAddress: () => {
-          set((state) => ({ ...state, wallet: null }), false, `resetAddress`)
+        disconnect: () => {
+          set((state) => ({ ...state, wallet: null }), false, `disconnect`)
         },
         resetFilters: () => {
           set((state) => ({ ...state, filters: initialFiltersState }), false, `resetFilters`)

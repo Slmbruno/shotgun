@@ -7,14 +7,6 @@ const config: Config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    screens: {
-      sm: '576px',
-      md: '768px',
-      lg: '992px',
-      xl: '1200px',
-      xxl: '1580px',
-      'custom-query': { raw: '(min-height: 1020px)' },
-    },
     extend: {
       fontFamily: {
         mono: ['"IBM Plex Mono"', 'monospace'],
@@ -24,7 +16,7 @@ const config: Config = {
           DEFAULT: '#C4FFAF',
           light: '#D9FBCD',
           dark: '#94C284',
-          hover: '#EB336F',
+          hover: '#A6F48B',
           focus: '#EA1A5F',
         },
         secondary: {

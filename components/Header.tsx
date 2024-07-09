@@ -3,12 +3,15 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { CheckCircle, ChevronDown, Bell as NotificationsIcon, Search } from 'react-feather'
+import { Wallet } from 'lucide-react'
+import { ChevronDown, Copy, Bell as NotificationsIcon, Search } from 'react-feather'
 
+import { useCurrencyFormat } from '../hooks'
 import { useTraderSearchMutation } from '../hooks/queries'
 
-import { Input } from './ui'
 import ConnectButton from './ConnectButton'
+import { Button, Image, Input } from './ui'
+import { Popover, PopoverContent, PopoverTrigger } from './ui/Popover'
 
 import { cn } from '../utils'
 import { HEADER_HEIGHT } from '../constants'
@@ -20,52 +23,18 @@ interface NavigationRoute {
   route: string
 }
 
-const nav: NavigationRoute[] = [
-  {
-    text: 'Overview',
-    route: '/overview',
-  },
-  {
-    text: 'Trade',
-    route: '/trade',
-  },
-  {
-    text: 'Traders',
-    route: '/traders',
-  },
-
-  {
-    text: 'Orders',
-    route: '/orders',
-  },
-  {
-    text: 'Market',
-    route: '/markets',
-  },
-  {
-    text: 'Referral',
-    route: '/referral',
-  },
-  {
-    text: 'Stats',
-    route: '/stats',
-  },
-  {
-    text: 'OI',
-    route: '/open-interest',
-  },
-  {
-    text: 'Funding Rate',
-    route: '/funding-rate',
-  },
-  {
-    text: 'Proposals',
-    route: '/proposals',
-  },
-  {
-    text: 'Telegram Bot',
-    route: '/tg-bot',
-  },
+const navItems: NavigationRoute[] = [
+  { text: 'Overview', route: '/overview' },
+  { text: 'Trade', route: '/trade' },
+  { text: 'Traders', route: '/traders' },
+  { text: 'Orders', route: '/orders' },
+  { text: 'Market', route: '/markets' },
+  { text: 'Referral', route: '/referral' },
+  { text: 'Stats', route: '/stats' },
+  { text: 'OI', route: '/open-interest' },
+  { text: 'Funding Rate', route: '/funding-rate' },
+  { text: 'Proposals', route: '/proposals' },
+  { text: 'Telegram Bot', route: '/tg-bot' },
 ]
 
 const Divider = () => <div className="h-full w-px bg-border-secondary" />
@@ -73,23 +42,26 @@ const Divider = () => <div className="h-full w-px bg-border-secondary" />
 const Header = () => {
   const [inputValue, setInputValue] = useState('')
 
+  const { formatCurrency } = useCurrencyFormat()
+
   const { mutate } = useTraderSearchMutation()
 
   const pathname = usePathname()
 
   const wallet = useSettingsStore((s) => s.wallet)
+  const { disconnect } = useSettingsStore((s) => s.actions)
 
   return (
     <div
       style={{ height: HEADER_HEIGHT }}
       className="fixed top-0 z-20 mx-auto flex w-full items-center justify-between border-b border-border-background bg-background px-4 py-3"
     >
-      <Link href="/" className="text-lg font-semibold text-primary">
+      <Link href="/overview" className="text-lg font-semibold text-primary">
         FARNELX
       </Link>
 
       <div className="custom-scrollbar flex h-full items-center gap-4 overflow-auto p-2">
-        {nav.map((item, idx) => (
+        {navItems.map((item, idx) => (
           <div key={idx} className="flex h-full items-center gap-4 p-2">
             {idx > 0 && <Divider />}
 
@@ -138,15 +110,51 @@ const Header = () => {
         </div>
 
         {wallet ? (
-          <div className="flex items-center gap-3">
-            <div className="size-[28px] rounded-full bg-background-surface" />
-            <p>{formatAddress(wallet.address)}</p>
-            <CheckCircle className="fill-primary stroke-transparent" size={12} />
+          <Popover>
+            <PopoverTrigger>
+              <div className="flex items-center gap-3 hover:bg-hover">
+                <Image alt="" className="size-7 rounded-[10px] bg-purple-300" />
+                <p>{formatCurrency(wallet.balance)}</p>
 
-            <button className="p-1">
-              <ChevronDown size={16} className="stroke-text-muted" />
-            </button>
-          </div>
+                <div className="p-1">
+                  <ChevronDown size={16} className="stroke-text-muted" />
+                </div>
+              </div>
+            </PopoverTrigger>
+            <PopoverContent align="end">
+              <div className="mb-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Image alt="" className="size-7 rounded-[10px] bg-purple-300" />
+                  <div>
+                    <p className="text-text-secondary">EOA Wallet</p>
+                    <p className="font-semibold">{formatAddress(wallet.address)}</p>
+                  </div>
+                </div>
+
+                <button className="group p-1">
+                  <Copy size={16} className="stroke-text-secondary group-hover:text-white" />
+                </button>
+              </div>
+
+              <div className="mb-6 flex items-center gap-3">
+                <div className="p-1">
+                  <Wallet size={16} className="stroke-text-secondary" />
+                </div>
+                <div>
+                  <p className="text-text-secondary">Wallet Balance</p>
+                  <p className="font-semibold">{formatCurrency(wallet.balance)}</p>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <Button variant="clear">Change Wallet</Button>
+                <Button variant="clear"> Profile</Button>
+                <Button variant="error" onClick={() => disconnect()}>
+                  Disconnect
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
         ) : (
           <ConnectButton />
         )}

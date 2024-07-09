@@ -38,15 +38,16 @@ a {
   height: 4px;
 }
 
-/* Vertical Scrollbar */
+/* Vertical Scrollbar
 .custom-scrollbar::-webkit-scrollbar:vertical {
-  border-left: 1px solid #21263d; /* Add red border */
+  border-left: 1px solid #21263d; 
 }
 
-/* Horizontal Scrollbar */
+ Horizontal Scrollbar
 .custom-scrollbar::-webkit-scrollbar:horizontal {
-  border-top: 1px solid #21263d; /* Add red border */
+  border-top: 1px solid #21263d; 
 }
+*/
 
 .custom-scrollbar::-webkit-scrollbar-corner {
   background: transparent;

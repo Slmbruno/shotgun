@@ -21,7 +21,7 @@ const Layout = ({ children, isRoot = false, previousPage = '', title, onSubmitSu
   const router = useRouter()
 
   const connectedWallet = useSettingsStore((s) => s.wallet)
-  const { resetAddress } = useSettingsStore((s) => s.actions)
+  const { disconnect } = useSettingsStore((s) => s.actions)
 
   return (
     <div className="mx-auto flex w-full flex-col py-10" style={{ maxWidth: 1330 }}>
@@ -58,7 +58,7 @@ const Layout = ({ children, isRoot = false, previousPage = '', title, onSubmitSu
                   </p>
                   <button
                     className="absolute right-[6px] rounded-md bg-background p-1 hover:bg-hover"
-                    onClick={resetAddress}
+                    onClick={disconnect}
                   >
                     <CrossIcon className="size-5" />
                   </button>
