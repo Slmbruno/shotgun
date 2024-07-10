@@ -62,15 +62,8 @@ const TreeMapChart = ({ data }: Props) => {
     ],
     title: { text: '' },
     credits: { enabled: false },
-    accessibility: { enabled: false },
-    exporting: {
-      enabled: false,
-      buttons: {
-        contextButton: {
-          menuItems: ['viewFullscreen', 'printChart', 'downloadPNG', 'downloadPDF', 'downloadSVG'],
-        },
-      },
-    },
+    exporting: { enabled: false },
+    accessibility: { enabled: true },
     plotOptions: {
       treemap: {
         dataLabels: {

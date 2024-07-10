@@ -43,7 +43,7 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
         <tbody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex w-full items-center">
+              <tr key={row.id} className="flex">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}

@@ -9,6 +9,7 @@ import TreeMapChart from '../../../../components/TreeMapChart'
 
 import { SortDir } from '../../../../types'
 import { MarketKeys } from '../../../../constants/markets'
+import FundingRateChart from './FundingRateChart'
 
 const tabs = ['Long vs Short Traders', 'Funding Rate', 'Top Open Orders', 'Treemap'] as const
 type Tab = (typeof tabs)[number]
@@ -42,7 +43,7 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
         ))}
       </div>
 
-      <div className="h-[688px]">
+      <div className="relative h-[688px]">
         {selectedTab === 'Long vs Short Traders' ? (
           <TradersComparison
             aggregationType={tokenView ? 'TOKEN' : 'PROTOCOL'}
@@ -52,7 +53,7 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
         ) : selectedTab === 'Top Open Orders' ? (
           <OrdersTable isCompactTable pairs={selectedTokens} protocols={selectedProtocols} />
         ) : selectedTab === 'Funding Rate' ? (
-          <div className="h-full bg-red-500"></div>
+          <FundingRateChart />
         ) : (
           <TreeMapChart data={data?.response} />
         )}

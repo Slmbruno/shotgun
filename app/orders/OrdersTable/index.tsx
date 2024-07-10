@@ -121,7 +121,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
         <table className="grid border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex w-full">
+              <tr key={headerGroup.id} className="flex">
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}

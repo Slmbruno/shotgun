@@ -63,8 +63,8 @@ const TraderInsightsTreemap = ({ data }: Props) => {
     ],
     title: { text: '' },
     credits: { enabled: false },
-    accessibility: { enabled: false },
     exporting: { enabled: false },
+    accessibility: { enabled: true },
     plotOptions: {
       treemap: {
         dataLabels: {

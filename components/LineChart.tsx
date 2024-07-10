@@ -80,7 +80,6 @@ const LineChart = ({
       id: String((line as any).identifier),
       data: line.data,
       yAxis: index,
-      exporting: { enabled: false },
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       //@ts-expect-error
       color: line?.color || defaultColor,
@@ -137,6 +136,7 @@ const LineChart = ({
     legend: { enabled: false },
     credits: { enabled: false },
     exporting: { enabled: false },
+    accessibility: { enabled: true },
     xAxis: {
       visible: axes,
       type: 'datetime',

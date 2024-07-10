@@ -48,7 +48,7 @@ const OpenInterestTable = () => {
         <table className="size-full border-collapse">
           <thead className="border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex w-full">
+              <tr key={headerGroup.id} className="flex">
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}

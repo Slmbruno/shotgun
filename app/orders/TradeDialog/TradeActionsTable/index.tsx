@@ -45,10 +45,10 @@ const TradeActionsTable = ({ tradeId }: Props) => {
   return (
     // <div className="flex h-full max-h-full min-h-0 flex-col overflow-auto">
     <div className="custom-scrollbar relative w-full overflow-auto">
-      <table className="grid border-collapse">
+      <table className="size-full border-collapse">
         <thead className="sticky top-0 z-20 grid bg-[#1E2034]">
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex w-full">
+            <tr key={headerGroup.id} className="flex">
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}
@@ -75,10 +75,10 @@ const TradeActionsTable = ({ tradeId }: Props) => {
           ))}
         </thead>
 
-        <tbody className="grid">
+        <tbody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex items-center">
+              <tr key={row.id} className="flex">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}

@@ -66,7 +66,7 @@ const GlobalReferralsTable = () => {
         <table className="size-full border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex w-full">
+              <tr key={headerGroup.id} className="flex">
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
@@ -103,7 +103,7 @@ const GlobalReferralsTable = () => {
           <tbody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
-                <tr key={row.id} className="flex w-full cursor-pointer hover:bg-hover">
+                <tr key={row.id} className="flex cursor-pointer hover:bg-hover">
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}

@@ -40,7 +40,7 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
       <table className="size-full border-collapse">
         <thead className="sticky top-0 z-10 grid border-b border-border-background bg-background">
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex w-full">
+            <tr key={headerGroup.id} className="flex">
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}
@@ -62,7 +62,7 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
         <tbody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex w-full items-center">
+              <tr key={row.id} className="flex">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}

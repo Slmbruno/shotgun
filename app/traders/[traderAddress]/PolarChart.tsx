@@ -73,6 +73,7 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
     legend: { enabled: false },
     credits: { enabled: false },
     exporting: { enabled: false },
+    accessibility: { enabled: true },
     series: [
       {
         data: data.map((item) => item.value),

@@ -128,12 +128,12 @@ const Chart = ({
         },
       },
     },
-    accessibility: { enabled: false },
     title: { text: '' },
     subtitle: { text: '' },
     credits: { enabled: false },
     legend: { enabled: false },
     exporting: { enabled: false },
+    accessibility: { enabled: true },
     xAxis: {
       visible: axes,
       type: 'datetime',

@@ -11,11 +11,12 @@ import { Layout, SkeletonThread, Thread } from '../components'
 
 import { useSettingsStore } from '../../../stores'
 
-interface Props {
-  lastPage?: string
-}
+// interface Props {
+//   lastPage?: string
+// }
 
-function ProposalPage({ lastPage }: Props) {
+const ProposalPage = (/* { lastPage }: Props */) => {
+  const lastPage = '' // TODO
   const params = useParams()
 
   const proposalId = params.proposalId as string

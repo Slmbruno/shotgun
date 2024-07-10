@@ -12,6 +12,7 @@ const options: Highcharts.Options = {
   title: { text: '' },
   credits: { enabled: false },
   exporting: { enabled: false },
+  accessibility: { enabled: true },
   xAxis: [
     {
       labels: { style: { color: '#2D3247' } },

@@ -37,15 +37,15 @@ const TradeTable = ({ tradeId }: Props) => {
 
   return (
     <div className="relative border-b border-border-secondary">
-      <table className="w-full border-collapse">
+      <table className="size-full border-collapse">
         <thead className="bg-[#1E2034]">
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id}>
+            <tr key={headerGroup.id} className="flex">
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn('truncate px-3 py-2 font-normal text-text-secondary', {
+                  className={cn('flex flex-1 truncate px-3 py-2 font-normal text-text-secondary', {
                     ['text-end']: header.id === 'PnL' || header.id === 'Fees',
                     ['text-start']:
                       header.id === 'Size' ||
@@ -66,9 +66,9 @@ const TradeTable = ({ tradeId }: Props) => {
         <tbody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <tr key={row.id}>
+              <tr key={row.id} className="flex">
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="truncate px-3 py-4">
+                  <td key={cell.id} className="flex flex-1 items-center truncate px-3 py-4">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
