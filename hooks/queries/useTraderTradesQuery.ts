@@ -1,28 +1,32 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { Trade } from '../../types'
-import { queryKeys } from '../../constants/queryKeys'
-import { MarketKeys } from '../../constants/markets'
 import { apiBaseUrl } from './../useCurrenciesApi'
+import { MarketKeys } from '../../constants/markets'
+import { queryKeys } from '../../constants/queryKeys'
 
-const useTraderTradesQuery = (traderAddress: string, protocol: MarketKeys) => {
+const useTraderTradesQuery = (traderAddress: string, protocol: MarketKeys | null) => {
   return useQuery<Trade[]>({
     queryKey: queryKeys.traderTrades(traderAddress, protocol),
-    queryFn: async () =>
-      await fetch(`${apiBaseUrl}/traders/${traderAddress}/trades?protocol=${protocol}`).then(
-        async (res) => {
-          if (!res.ok) {
-            const errorMsg = await res
-              .json()
-              .then((data: { error: string; error_type: string }) => data?.error ?? 'Server Error')
+    queryFn: async () => {
+      const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/trades`)
 
-            throw new Error(errorMsg)
-          }
+      if (protocol) {
+        url.searchParams.append('protocol', protocol)
+      }
 
-          return res.json()
-        }
-      ),
-    enabled: Boolean(traderAddress),
+      const res = await fetch(url.toString())
+
+      if (!res.ok) {
+        const errorMsg = await res
+          .json()
+          .then((data: { error: string; error_type: string }) => data?.error ?? 'Server Error')
+
+        throw new Error(errorMsg) //TODO
+      }
+
+      return res.json()
+    },
   })
 }
 

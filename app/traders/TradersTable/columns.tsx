@@ -4,7 +4,7 @@ import { Copy } from 'react-feather'
 import Identicon from 'react-identicons'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Image } from '../../../components/ui'
+import { Image, ImagesStack } from '../../../components/ui'
 import { Cell, DurationCell } from '../../../components/tableCells'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
@@ -50,12 +50,17 @@ export const columns = [
               <p>Copy</p>
             </TooltipContent>
           </Tooltip>
-
-          <Image
-            alt=""
-            src={MARKETS[row.original.protocol].image}
-            className="size-[14px] rounded-full border border-border-secondary"
-          />
+          {row.original.protocol ? (
+            <Image
+              alt=""
+              src={MARKETS[row.original.protocol]?.image}
+              className="size-[14px] rounded-full border border-border-secondary"
+            />
+          ) : (
+            <ImagesStack
+              images={row.original.interacted_protocols.map((protocol) => MARKETS[protocol].image)}
+            />
+          )}
         </div>
       </div>
     ),

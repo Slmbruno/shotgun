@@ -9,19 +9,20 @@ const useTraderGeneralStatsQuery = (traderAddress: string, protocol: MarketKeys 
   useQuery<TraderGeneralStats>({
     queryKey: queryKeys.traderGeneralStats(traderAddress, protocol),
     queryFn: async () => {
-      const res = await fetch(
-        `${apiBaseUrl}/traders/${traderAddress}/stats?protocol=${protocol}`
-      ).then((res) => {
+      const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/stats`)
+
+      if (protocol) {
+        url.searchParams.append('protocol', protocol)
+      }
+
+      return await fetch(url.toString()).then((res) => {
         if (!res.ok) {
           throw new Error()
         }
 
         return res.json()
       })
-
-      return res
     },
-    enabled: Boolean(traderAddress) && Boolean(protocol),
   })
 
 export default useTraderGeneralStatsQuery

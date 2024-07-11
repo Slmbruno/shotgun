@@ -117,7 +117,12 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
         </div>
       )}
 
-      <div className="custom-scrollbar relative h-full overflow-auto rounded-t-[10px] border border-border-background">
+      <div
+        className={cn(
+          'custom-scrollbar relative h-full overflow-auto border border-border-background',
+          isCompactTable ? '' : 'rounded-t-[10px]'
+        )}
+      >
         <table className="grid border-collapse">
           <thead className="sticky top-0 z-10 grid border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (

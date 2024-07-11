@@ -1,27 +1,30 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { Tier, TierStats } from '../../../types'
+import { Tier, TraderStats } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
 import { queryKeys } from '../../../constants/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 const useTierStatsQuery = (traderAddress: string, protocol: MarketKeys | null, tier: Tier) => {
-  return useQuery({
+  return useQuery<TraderStats>({
     queryKey: queryKeys.traderTierStats(traderAddress, tier, protocol),
     queryFn: async () => {
-      const res = await fetch(
-        `${apiBaseUrl}/traders/${traderAddress}/tier_stats?protocol=${protocol}&tier=${tier}`
-      ).then(async (res) => {
-        if (!res.ok) {
-          return null
-        }
+      const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/tier_stats`)
 
-        return res.json()
-      })
+      if (protocol) {
+        url.searchParams.append('protocol', protocol)
+      }
 
-      return res as TierStats
+      url.searchParams.append('tier', tier)
+
+      const res = await fetch(url.toString())
+
+      if (!res.ok) {
+        return null
+      }
+
+      return res.json()
     },
-    enabled: Boolean(traderAddress) && Boolean(protocol),
   })
 }
 

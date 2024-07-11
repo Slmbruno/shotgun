@@ -17,7 +17,7 @@ import MarketStatsTable from './MarketStatsTable'
 import ActivityFeed from '../traders/ActivityFeed'
 import TopOpenOrdersTable from './TopOpenOrdersTable'
 import ConnectButton from '../../components/ConnectButton'
-import { Image, TabButton, TabSwitch } from '../../components/ui'
+import { Image, TabSwitch } from '../../components/ui'
 
 import { useSettingsStore } from '../../stores'
 import { formatAddress } from '../../utils/format'
@@ -79,16 +79,12 @@ const Wrapper = ({
   </div>
 )
 
-const tabs = ['Open', 'Closed'] as const
-type Tab = (typeof tabs)[number]
-
 function Overview() {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [protocol, setProtocol] = useQueryState(
     'protocol',
     parseAsStringEnum(Object.values(MarketKeys)).withDefault(MarketKeys.GMX)
   )
-  const [myTab, setMyTab] = useState<Tab>('Open')
 
   const { formatCurrency } = useCurrencyFormat()
 
@@ -170,17 +166,7 @@ function Overview() {
       <div className="flex h-full w-[30%] flex-col border-l border-border-background">
         <Dropdown name="Your Positions">
           {wallet ? (
-            <div className="flex h-full flex-col">
-              <div className="flex gap-2 border-b border-border-background p-3">
-                {tabs.map((tab) => (
-                  <TabButton key={tab} active={myTab === tab} onClick={() => setMyTab(tab)}>
-                    {tab}
-                  </TabButton>
-                ))}
-              </div>
-
-              <MyOrdersTable address={wallet.address} protocol={protocol} />
-            </div>
+            <MyOrdersTable address={wallet.address} protocol={protocol} />
           ) : (
             <div className="flex h-full flex-col items-center justify-center">
               <p className="mb-6 text-center">CHECK YOUR CURRENT POSITIONS</p>

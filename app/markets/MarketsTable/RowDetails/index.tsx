@@ -32,7 +32,7 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
     10,
     0
   )
-
+  console.log(selectedProtocols)
   return (
     <div className="bg-[radial-gradient(260.2%_141.42%_at_0%_100%,_rgba(167,_170,_254,_0.05)_0%,_rgba(30,_24,_46,_0.02)_100%)]">
       <div className="flex justify-center gap-3 p-3">
@@ -43,7 +43,7 @@ const RowDetails = ({ selectedProtocols, selectedTokens, tokenView }: Props) => 
         ))}
       </div>
 
-      <div className="relative h-[688px]">
+      <div className="h-[688px]">
         {selectedTab === 'Long vs Short Traders' ? (
           <TradersComparison
             aggregationType={tokenView ? 'TOKEN' : 'PROTOCOL'}

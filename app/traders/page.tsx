@@ -14,12 +14,10 @@ import TraderInsights from './TraderInsights'
 import { Tier } from '../../types'
 import Dropdown from '../../components/Dropdown'
 import useSettingsStore from '../../stores/useSettingsStore'
-import { MARKETS, MarketKeys } from '../../constants/markets'
+import { MarketKeys } from '../../constants/markets'
 
 const Traders = () => {
-  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(
-    Object.values(MARKETS).map((e) => e.key)
-  )
+  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
   const filters = useSettingsStore((s) => s.filters)
 

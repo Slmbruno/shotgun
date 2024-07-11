@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
 import Identicon from 'react-identicons'
@@ -8,7 +8,7 @@ import { useParams } from 'next/navigation'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 import { ArrowLeft, Copy, Share2, Star } from 'react-feather'
 
-import { useTierStatsQuery, useTraderGeneralStatsQuery, useTraderTimeSeries } from '../hooks'
+import { useTierStatsQuery, useTraderGeneralStatsQuery } from '../hooks'
 
 import {
   Select,
@@ -19,21 +19,19 @@ import {
   SelectContent,
 } from '../../../components/ui/Select'
 import PolarChart from './PolarChart'
+import TraderStats from './TraderStats'
 import ActivityFeed from '../ActivityFeed'
 import Loading from '../../../components/Loading'
 import TraderStatsTable from './TraderStatsTable'
 import TraderOrdersTable from './TraderOrdersTable'
 import Dropdown from '../../../components/Dropdown'
-import LineChart from '../../../components/LineChart'
-import { Cell } from '../../../components/tableCells'
 import { Image, Skeleton, TabSwitch } from '../../../components/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
-import { Tier } from '../../../types'
+import { copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
-import { copyClipboard, getTimeDifference } from '../../../utils'
-import { mapTimeSeriesData } from '../../../utils/timeSeries'
+import { Tier } from '../../../types'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
@@ -64,19 +62,6 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
   )
 }
 
-interface WrapperProps {
-  label: string
-  isLoading: boolean
-  children: React.ReactNode
-}
-
-const Wrapper = ({ isLoading, children, label }: WrapperProps) => (
-  <div>
-    <div className="text-lg">{isLoading ? <Skeleton /> : children}</div>
-    <p className="text-sm text-text-secondary">{label}</p>
-  </div>
-)
-
 const TraderPage = () => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
 
@@ -87,18 +72,9 @@ const TraderPage = () => {
     parseAsStringEnum(Object.values(MarketKeys))
   )
 
+  const aggregatedTierStats = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
   const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
-  const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, Tier.ALL_TIME)
-  const timeSeriesQuery = useTraderTimeSeries(traderAddress, protocol, Tier.ALL_TIME)
-
-  const timeSeriesData = useMemo(() => {
-    if (!timeSeriesQuery.data || timeSeriesQuery.isLoading) return []
-
-    return mapTimeSeriesData(Object.entries(timeSeriesQuery.data.timeseries || {}))
-  }, [timeSeriesQuery.data, timeSeriesQuery.isLoading])
-
-  if (!protocol) return null
-
+  console.log(aggregatedTierStats)
   return (
     <div className="flex size-full">
       <Head>
@@ -169,21 +145,27 @@ const TraderPage = () => {
               </TooltipContent>
             </Tooltip>
 
-            <Select value={protocol} onValueChange={(val: MarketKeys) => setProtocol(val)}>
-              <SelectTrigger size="sm">
+            <Select
+              value={protocol ?? 'All'}
+              onValueChange={(val: MarketKeys | 'All') => setProtocol(val === 'All' ? null : val)}
+            >
+              <SelectTrigger size="sm" className="w-28">
                 <div className="flex items-center gap-2">
-                  <Image
-                    alt=""
-                    src={MARKETS[protocol].image}
-                    width={16}
-                    height={16}
-                    className="rounded-full"
-                  />
+                  {protocol && (
+                    <Image
+                      alt=""
+                      src={MARKETS[protocol].image}
+                      width={16}
+                      height={16}
+                      className="rounded-full"
+                    />
+                  )}
                   <SelectValue />
                 </div>
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
+                  <SelectItem value="All">All</SelectItem>
                   {Object.values(MarketKeys)?.map((entry, idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <Image
@@ -193,7 +175,12 @@ const TraderPage = () => {
                         height={16}
                         className="rounded-full"
                       />
-                      <SelectItem value={entry}>{entry}</SelectItem>
+                      <SelectItem
+                        disabled={!aggregatedTierStats.data?.interacted_protocols.includes(entry)}
+                        value={entry}
+                      >
+                        {entry}
+                      </SelectItem>
                     </div>
                   ))}
                 </SelectGroup>
@@ -202,75 +189,7 @@ const TraderPage = () => {
           </div>
         </div>
 
-        <div className="mb-8 flex w-full justify-evenly gap-6 rounded-xl border border-[#1E2034] bg-[#171926] p-4">
-          <div className="flex items-center gap-3">
-            <Wrapper label="PnL" isLoading={tierStatsQuery.isLoading}>
-              <div className="flex items-center gap-3">
-                <Cell className="text-lg" value={tierStatsQuery.data?.pnl} />
-              </div>
-            </Wrapper>
-
-            <div className="grid h-12 w-28 place-content-center">
-              <LineChart data={timeSeriesData} axes={false} />
-            </div>
-          </div>
-
-          <div className="h-full w-px bg-border-secondary" />
-
-          <Wrapper label="ROI" isLoading={tierStatsQuery.isLoading}>
-            <Cell percentage className="text-lg" value={tierStatsQuery.data?.roi} />
-          </Wrapper>
-
-          <div className="h-full w-px bg-border-secondary" />
-
-          <Wrapper label="Win Rate" isLoading={tierStatsQuery.isLoading}>
-            <Cell
-              percentage
-              className="text-lg"
-              value={
-                tierStatsQuery.data?.wins && tierStatsQuery.data?.trade_count
-                  ? (tierStatsQuery.data?.wins / tierStatsQuery.data?.trade_count) * 100
-                  : null
-              }
-            />
-          </Wrapper>
-
-          <div className="h-full w-px bg-border-secondary" />
-
-          <Wrapper label="Total Orders" isLoading={tierStatsQuery.isLoading}>
-            {tierStatsQuery.data?.trade_count ? (
-              tierStatsQuery.data.trade_count
-            ) : (
-              <p className="text-text-muted">N / A</p>
-            )}
-          </Wrapper>
-
-          <div className="h-full w-px bg-border-secondary" />
-
-          <Wrapper label="Runtime" isLoading={generalStatsQuery.isLoading}>
-            {generalStatsQuery.data?.first_open_trade ? (
-              getTimeDifference(generalStatsQuery.data?.first_open_trade)
-            ) : (
-              <p className="text-text-muted">N / A</p>
-            )}
-          </Wrapper>
-
-          <div className="h-full w-px bg-border-secondary" />
-
-          <Wrapper label="Last Trade" isLoading={generalStatsQuery.isLoading}>
-            {generalStatsQuery.data?.first_open_trade ? (
-              getTimeDifference(generalStatsQuery.data?.last_closed_trade)
-            ) : (
-              <p className="text-text-muted">N / A</p>
-            )}
-          </Wrapper>
-
-          <div className="h-full w-px bg-border-secondary" />
-
-          <Wrapper label="Followers" isLoading={generalStatsQuery.isLoading}>
-            <p className="text-text-muted">N / A</p>
-          </Wrapper>
-        </div>
+        <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
         <div className="mb-8">
           <h2 className="mb-4 text-base font-semibold">Orders</h2>
@@ -289,12 +208,16 @@ const TraderPage = () => {
             <div className="flex flex-1 justify-between border-r border-border-background px-4 py-3">
               <p className="text-text-secondary">Platform</p>
               <div className="flex items-center gap-1">
-                <Image
-                  className="size-4 shrink-0 rounded-full"
-                  src={MARKETS[protocol].image}
-                  alt=""
-                />
-                <p>{MARKETS[protocol].name}</p>
+                {protocol && (
+                  <>
+                    <Image
+                      className="size-4 shrink-0 rounded-full"
+                      src={MARKETS[protocol].image}
+                      alt=""
+                    />
+                    <p>{MARKETS[protocol].name}</p>
+                  </>
+                )}
               </div>
             </div>
             <div className="flex flex-1 justify-between px-4 py-3">

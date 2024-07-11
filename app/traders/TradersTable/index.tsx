@@ -255,7 +255,7 @@ const TradersTable = ({ protocols }: Props) => {
                     onClick={() =>
                       !isLoading &&
                       router.push(
-                        `/traders/${row.original.wallet_address}?protocol=${row.original.protocol}`
+                        `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ''}`
                       )
                     }
                     className="absolute flex w-full cursor-pointer hover:bg-hover"

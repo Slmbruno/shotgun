@@ -10,7 +10,7 @@ const ConnectButton = () => {
   return (
     <Button
       className="whitespace-nowrap"
-      onClick={() => connect('0x4cd80aa0ce4881eb8679eda1f6fbe3d89aec0f7f')}
+      onClick={() => connect('0x1501cf2e9afd2624a485e675427609a1932772ec')}
     >
       Connect Wallet
     </Button>

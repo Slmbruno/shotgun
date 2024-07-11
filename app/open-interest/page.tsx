@@ -19,7 +19,7 @@ import { Button, Image, Input } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
-import { MARKETS } from '../../constants/markets'
+import { MarketKeys, MARKETS } from '../../constants/markets'
 import { formatPercentage } from '../../utils/format'
 
 type Props = {
@@ -71,9 +71,7 @@ type Tab = (typeof tabs)[number]
 function OpenInterest() {
   const [primaryTab, setPrimaryTab] = useState<Tab>('All')
   const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
-  const [selectedProtocols, setSelectedProtocols] = useState(
-    Object.values(MARKETS).map((e) => e.key)
-  )
+  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
   const [tier, setTier] = useQueryState(
     'tier',

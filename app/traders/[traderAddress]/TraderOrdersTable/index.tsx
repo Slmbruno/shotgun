@@ -8,16 +8,16 @@ import { useTraderTradesQuery } from '../../../../hooks/queries'
 
 import TradeDialog from '../../../orders/TradeDialog'
 import TableFallback from '../../../../components/TableFallback'
+import { Skeleton, TabSwitch } from '../../../../components/ui'
 
 import { columns } from './columns'
 import { cn } from '../../../../utils'
-import { Skeleton, TabSwitch } from '../../../../components/ui'
 import { Trade, TradeStatus } from '../../../../types'
 import { MarketKeys } from '../../../../constants/markets'
 
 interface Props {
   address: string
-  protocol: MarketKeys
+  protocol: MarketKeys | null
 }
 
 const TraderOrdersTable = ({ address, protocol }: Props) => {

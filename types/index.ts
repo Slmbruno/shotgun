@@ -76,7 +76,8 @@ export interface AvgTraderStats {
 }
 
 export type TraderStats = {
-  protocol: MarketKeys
+  protocol: MarketKeys | null
+  interacted_protocols: MarketKeys[]
   wallet_address: string
   tier: Tier
   pnl: number
@@ -157,7 +158,10 @@ export interface MarketGlobalStats {
 }
 
 export interface TierStats
-  extends Omit<TraderStats, 'protocol' | 'wallet_address' | 'has_open_trade'> {}
+  extends Omit<
+    TraderStats,
+    'protocol' | 'wallet_address' | 'has_open_trade' | 'interacted_protocols'
+  > {}
 
 export type StatsKeys = keyof TraderStats
 export type TierStatsKeys = keyof TierStats
@@ -182,9 +186,6 @@ interface TraderComparisons {
 export interface TraderGeneralStats {
   protocol: MarketKeys
   wallet_address: string
-  first_open_trade: number
-  last_closed_trade: number
-  has_open_trade: boolean
   trader_comparisons: TraderComparisons
 }
 

@@ -77,7 +77,7 @@ const MarketStatsTable = () => {
             </tr>
           ))}
         </thead>
-        <tbody className="h-full">
+        <tbody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
               <tr key={row.id} className="flex w-full">
@@ -85,7 +85,7 @@ const MarketStatsTable = () => {
                   <td
                     key={cell.id}
                     className={cn(
-                      'flex flex-1 items-center px-4 py-3 text-sm',
+                      'flex flex-1 items-center truncate px-4 py-3 text-sm',
 
                       {
                         ['justify-end']:

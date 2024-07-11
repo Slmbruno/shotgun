@@ -22,8 +22,6 @@ interface Props {
 const TreeMapChart = ({ data }: Props) => {
   const options: Highcharts.Options = {
     chart: {
-      height: 688,
-      margin: 8,
       backgroundColor: 'transparent',
     },
     tooltip: { enabled: false },
@@ -115,7 +113,13 @@ const TreeMapChart = ({ data }: Props) => {
     },
   }
 
-  return <HighchartsReact highcharts={Highcharts} options={options} />
+  return (
+    <HighchartsReact
+      highcharts={Highcharts}
+      options={options}
+      containerProps={{ style: { width: '100%', height: '100%' } }}
+    />
+  )
 }
 
 export default TreeMapChart

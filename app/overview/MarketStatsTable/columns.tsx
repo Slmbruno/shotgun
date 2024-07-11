@@ -13,11 +13,9 @@ export const columns = [
   columnHelper.display({
     header: 'Tokens',
     cell: ({ row }) => (
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 truncate">
         <Image alt="" src={row.original.pair?.image || ''} className="size-6 rounded-full" />
-        <div>
-          <p>{row.original.pair?.denom}</p>
-        </div>
+        <p className="truncate">{row.original.pair?.denom}</p>
       </div>
     ),
   }),

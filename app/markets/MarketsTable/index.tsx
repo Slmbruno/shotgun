@@ -81,12 +81,14 @@ const MarketsTable = () => {
                 />
                 <div>
                   <p>{row.original.pair?.denom}</p>
-                  <ImagesStack
-                    className="mt-1"
-                    images={selectedProtocols
-                      .filter((entry) => aggregatedPairs[row.original.pair?.denom || '']?.[entry])
-                      .map((entry) => MARKETS[entry].image)}
-                  />
+                  {row.original.protocols && ( // TODO
+                    <ImagesStack
+                      className="mt-1"
+                      images={row.original.protocols
+                        .filter((entry) => aggregatedPairs[row.original.pair?.denom || '']?.[entry])
+                        .map((entry) => MARKETS[entry].image)}
+                    />
+                  )}
                 </div>
               </>
             ) : row.original.protocols ? (
@@ -189,7 +191,7 @@ const MarketsTable = () => {
     return isLoading
       ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
       : columns
-  }, [isLoading, activeTab, selectedProtocols, selectedTokens, tokens])
+  }, [isLoading, activeTab, selectedTokens, tokens])
 
   const data = useMemo<MarketGlobalStats[]>(() => {
     if (isLoading) {
@@ -357,9 +359,7 @@ const MarketsTable = () => {
                               selectedTokens={
                                 row.original.pair ? [row.original.pair.denom] : selectedTokens
                               }
-                              selectedProtocols={
-                                row.original.protocols ? row.original.protocols : selectedProtocols
-                              }
+                              selectedProtocols={selectedProtocols}
                             />
                           </motion.div>
                         </td>

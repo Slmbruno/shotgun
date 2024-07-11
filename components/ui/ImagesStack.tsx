@@ -12,9 +12,9 @@ const ImageIcon = ({ src, index }: { src: string; index: number }) => (
   <Image
     alt="icon"
     src={src}
-    width={14}
-    height={14}
-    className={cn('rounded-full border border-background-surface3', { '-ml-[6px]': index > 0 })}
+    className={cn('size-3.5 shrink-0 rounded-full border border-background-surface3', {
+      '-ml-[6px]': index > 0,
+    })}
   />
 )
 
@@ -26,7 +26,7 @@ interface Props {
 const ImagesStack = ({ className = '', images }: Props) => {
   if (images.length <= MAX_THRESHOLD) {
     return (
-      <div className={`flex ${className}`}>
+      <div className={cn('flex items-center', className)}>
         {images.map((img, index) => (
           <ImageIcon key={index} src={img} index={index} />
         ))}
@@ -39,7 +39,7 @@ const ImagesStack = ({ className = '', images }: Props) => {
   const additionalImagesCount = images.length - MAX_THRESHOLD
 
   return (
-    <div className={cn('flex', className)}>
+    <div className={cn('flex items-center', className)}>
       {firstImagesToShow.map((img, index) => (
         <ImageIcon key={index} src={img} index={index} />
       ))}

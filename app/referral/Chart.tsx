@@ -77,7 +77,13 @@ const options: Highcharts.Options = {
 }
 
 const Chart: React.FC = () => {
-  return <HighchartsReact highcharts={Highcharts} options={options} />
+  return (
+    <HighchartsReact
+      highcharts={Highcharts}
+      options={options}
+      containerProps={{ style: { width: '100%', height: '100%' } }}
+    />
+  )
 }
 
 export default Chart

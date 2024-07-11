@@ -4,12 +4,12 @@ import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useTierStatsQueries } from '../../hooks'
 
+import { Skeleton } from '../../../../components/ui'
 import { Cell, DurationCell } from '../../../../components/tableCells'
 
 import { formatAmount } from '../../../../utils/format'
 import { MarketKeys } from '../../../../constants/markets'
 import { Tier, TierStatsKeys, statsKeysLabelMap, tierLabelMap } from '../../../../types'
-import { Skeleton } from '../../../../components/ui'
 
 const tiers = Object.values(Tier)
 

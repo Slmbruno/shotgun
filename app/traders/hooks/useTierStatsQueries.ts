@@ -10,9 +10,15 @@ const useTierStatsQueries = (traderAddress: string, protocol: MarketKeys | null)
     queries: Object.values(Tier).map((tier) => ({
       queryKey: queryKeys.traderTierStats(traderAddress, tier, protocol),
       queryFn: async () => {
-        const res = await fetch(
-          `${apiBaseUrl}/traders/${traderAddress}/tier_stats?protocol=${protocol}&tier=${tier}`
-        ).then(async (res) => {
+        const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/tier_stats`)
+
+        if (protocol) {
+          url.searchParams.append('protocol', protocol)
+        }
+
+        url.searchParams.append('tier', tier)
+
+        const res = await fetch(url.toString()).then(async (res) => {
           if (!res.ok) {
             return null
           }
@@ -22,7 +28,6 @@ const useTierStatsQueries = (traderAddress: string, protocol: MarketKeys | null)
 
         return res as TierStats
       },
-      enabled: Boolean(traderAddress) && Boolean(protocol),
     })),
     combine: (result) => ({
       isLoading: result.some((query) => query.isLoading),

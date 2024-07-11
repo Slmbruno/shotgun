@@ -9,20 +9,24 @@ import { TimeSeriesEvents, TimeSeriesResponse } from '../../../types/timeSeries'
 const useTraderTimeSeries = (traderAddress: string, protocol: MarketKeys | null, tier: Tier) =>
   useQuery<{ timeseries: TimeSeriesResponse; events: TimeSeriesEvents }>({
     queryKey: queryKeys.traderTimeSeries(traderAddress, protocol, tier),
+
     queryFn: async () => {
-      const res = await fetch(
-        `${apiBaseUrl}/traders/${traderAddress}/timeseries?protocol=${protocol}&tier=${tier}`
-      ).then((res) => {
-        if (!res.ok) {
-          throw new Error()
-        }
+      const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/timeseries`)
 
-        return res.json()
-      })
+      if (protocol) {
+        url.searchParams.append('protocol', protocol)
+      }
 
-      return res
+      url.searchParams.append('tier', tier)
+
+      const res = await fetch(url.toString())
+
+      if (!res.ok) {
+        return null
+      }
+
+      return res.json()
     },
-    enabled: Boolean(traderAddress) && Boolean(protocol),
   })
 
 export default useTraderTimeSeries
