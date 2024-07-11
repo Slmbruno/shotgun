@@ -94,6 +94,10 @@ const MarketsTable = () => {
             ) : row.original.protocols && row.original.protocols?.length > 0 ? (
               <>
                 {console.log(row.original.protocols)}
+                {console.log(row.original.protocols)}
+                {console.log(row.original.protocols[0])}
+                {console.log(MARKETS[row.original.protocols[0]])}
+                {console.log(MARKETS[row.original.protocols[0]].image)}
                 <Image
                   alt=""
                   src={MARKETS[row.original.protocols[0]].image}
