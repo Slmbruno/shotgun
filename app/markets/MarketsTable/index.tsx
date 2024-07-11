@@ -91,8 +91,9 @@ const MarketsTable = () => {
                   )}
                 </div>
               </>
-            ) : row.original.protocols ? (
+            ) : row.original.protocols && row.original.protocols?.length > 0 ? (
               <>
+                {console.log(row.original.protocols)}
                 <Image
                   alt=""
                   src={MARKETS[row.original.protocols[0]].image}

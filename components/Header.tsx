@@ -28,7 +28,7 @@ const navItems: NavigationRoute[] = [
   { text: 'Trade', route: '/trade' },
   { text: 'Traders', route: '/traders' },
   { text: 'Orders', route: '/orders' },
-  { text: 'Market', route: '/markets' },
+  { text: 'Markets', route: '/markets' },
   { text: 'Referral', route: '/referral' },
   { text: 'Stats', route: '/stats' },
   { text: 'OI', route: '/open-interest' },
