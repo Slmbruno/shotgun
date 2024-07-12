@@ -81,7 +81,7 @@ function OpenInterest() {
   const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
 
   return (
-    <div className="mx-auto flex w-full flex-col py-10" style={{ maxWidth: 1330 }}>
+    <div className="mx-auto flex w-full flex-col py-10 text-loss-focus" style={{ maxWidth: 1330 }}>
       <Head>
         <title>Open Interest</title>
       </Head>

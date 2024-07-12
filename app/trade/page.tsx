@@ -36,7 +36,7 @@ function Trade() {
   const wallet = useSettingsStore((s) => s.wallet)
 
   return (
-    <div className="flex size-full">
+    <div className="flex size-full text-loss-focus">
       <Head>
         <title>Trade</title>
       </Head>

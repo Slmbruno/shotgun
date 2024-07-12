@@ -24,7 +24,7 @@ const Layout = ({ children, isRoot = false, previousPage = '', title, onSubmitSu
   const { disconnect } = useSettingsStore((s) => s.actions)
 
   return (
-    <div className="mx-auto flex w-full flex-col py-10" style={{ maxWidth: 1330 }}>
+    <div className="mx-auto flex w-full flex-col py-10 text-loss-focus" style={{ maxWidth: 1330 }}>
       <div className="mb-36 flex h-full flex-col lg:mb-0">
         <div className="flex flex-col gap-4">
           {!isRoot && (
