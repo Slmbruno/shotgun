@@ -52,6 +52,7 @@ const FundingRateChart = () => {
       {
         name: 'GMX',
         type: 'line',
+        color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           -Math.floor(Math.random() * 100),
@@ -82,6 +83,7 @@ const FundingRateChart = () => {
       {
         name: 'Hyperfluid',
         type: 'line',
+        color: 'red',
         data: [
           -Math.floor(Math.random() * 100),
           Math.floor(Math.random() * 100),
@@ -96,6 +98,7 @@ const FundingRateChart = () => {
       {
         name: 'Kwenta',
         type: 'line',
+        color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           -Math.floor(Math.random() * 100),
@@ -110,6 +113,7 @@ const FundingRateChart = () => {
       {
         name: 'Drift',
         type: 'line',
+        color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           -Math.floor(Math.random() * 100),
@@ -124,6 +128,7 @@ const FundingRateChart = () => {
       {
         name: 'dYdX',
         type: 'line',
+        color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           -Math.floor(Math.random() * 100),
@@ -138,6 +143,7 @@ const FundingRateChart = () => {
       {
         name: 'GMX v2',
         type: 'line',
+        color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           Math.floor(Math.random() * 100),
@@ -152,6 +158,7 @@ const FundingRateChart = () => {
       {
         name: 'Vertex',
         type: 'line',
+        color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           Math.floor(Math.random() * 100),
@@ -166,6 +173,7 @@ const FundingRateChart = () => {
       {
         name: 'Polynomial',
         type: 'line',
+        color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           Math.floor(Math.random() * 100),

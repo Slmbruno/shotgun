@@ -73,9 +73,7 @@ const AccountCell = ({ data }: Props) => {
             className="size-[14px] rounded-full border border-border-secondary"
           />
         ) : (
-          <ImagesStack
-            images={data.interacted_protocols.map((protocol) => MARKETS[protocol].image)}
-          />
+          <ImagesStack images={data.protocols.map((protocol) => MARKETS[protocol].image)} />
         )}
       </div>
     </div>

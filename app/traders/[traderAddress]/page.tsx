@@ -176,7 +176,7 @@ const TraderPage = () => {
                         className="rounded-full"
                       />
                       <SelectItem
-                        disabled={!aggregatedTierStats.data?.interacted_protocols.includes(entry)}
+                        disabled={!aggregatedTierStats.data?.protocols.includes(entry)}
                         value={entry}
                       >
                         {entry}
