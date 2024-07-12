@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Head from 'next/head'
-import { parseAsStringEnum, useQueryStates } from 'nuqs'
+import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useTraderInsightsQuery } from '../../hooks/queries'
 
@@ -23,7 +23,8 @@ const Traders = () => {
 
   const [traderAddresses] = useState<string[]>([])
 
-  const [{ tier }] = useQueryStates({
+  const [{ tier, favorites }] = useQueryStates({
+    favorites: parseAsBoolean,
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
   })
 
@@ -46,12 +47,14 @@ const Traders = () => {
         </div>
 
         <div className="flex h-full w-[30%] flex-col border-l border-border-background">
-          <Dropdown name="Filters">
-            <Filters
-              filters={filters}
-              selectedProtocols={[selectedProtocols, setSelectedProtocols]}
-            />
-          </Dropdown>
+          {!favorites && (
+            <Dropdown name="Filters">
+              <Filters
+                filters={filters}
+                selectedProtocols={[selectedProtocols, setSelectedProtocols]}
+              />
+            </Dropdown>
+          )}
 
           <Dropdown name="Trader Insights" sub="24h">
             <TraderInsights

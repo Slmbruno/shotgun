@@ -1,69 +1,20 @@
 'use client'
 
-import { Copy } from 'react-feather'
-import Identicon from 'react-identicons'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Image, ImagesStack } from '../../../components/ui'
 import { Cell, DurationCell } from '../../../components/tableCells'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
-import { MARKETS } from '../../../constants/markets'
+import { getTimeDifference } from '../../../utils'
+import { formatAmount } from '../../../utils/format'
 import { TraderStats, statsKeysLabelMap } from '../../../types'
-import { copyClipboard, getTimeDifference } from '../../../utils'
-import { formatAddress, formatAmount } from '../../../utils/format'
+import AccountCell from '../../../components/tableCells/AccountCell'
 
 const columnHelper = createColumnHelper<TraderStats>()
 
 export const columns = [
   columnHelper.display({
     header: 'Account',
-    cell: ({ row }) => (
-      <div className="relative flex items-center gap-3">
-        <div className="relative grid size-8">
-          <div className="size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3">
-            <Identicon string={row.original.wallet_address} size={32} />
-            {row.original.has_open_trade && (
-              <div className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light" />
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                className="group flex items-center gap-2"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  copyClipboard(row.original.wallet_address)
-                }}
-              >
-                <p className="text-text group-hover:text-text group-hover:underline">
-                  {formatAddress(row.original.wallet_address)}
-                </p>
-                <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={12} />
-              </button>
-            </TooltipTrigger>
-
-            <TooltipContent>
-              <p>Copy</p>
-            </TooltipContent>
-          </Tooltip>
-          {row.original.protocol ? (
-            <Image
-              alt=""
-              src={MARKETS[row.original.protocol]?.image}
-              className="size-[14px] rounded-full border border-border-secondary"
-            />
-          ) : (
-            <ImagesStack
-              images={row.original.interacted_protocols.map((protocol) => MARKETS[protocol].image)}
-            />
-          )}
-        </div>
-      </div>
-    ),
+    cell: ({ row }) => <AccountCell data={row.original} />,
   }),
   // columnHelper.accessor('first_open_trade', {
   //   header: statsKeysLabelMap['first_open_trade'],

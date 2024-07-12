@@ -364,7 +364,9 @@ const MarketsTable = () => {
                               selectedTokens={
                                 row.original.pair ? [row.original.pair.denom] : selectedTokens
                               }
-                              selectedProtocols={selectedProtocols}
+                              selectedProtocols={
+                                row.original.protocols ? row.original.protocols : selectedProtocols
+                              }
                             />
                           </motion.div>
                         </td>

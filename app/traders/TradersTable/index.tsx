@@ -9,8 +9,8 @@ import {
   parseAsStringLiteral,
 } from 'nuqs'
 import { useRouter } from 'next/navigation'
-import { useVirtualizer } from '@tanstack/react-virtual'
 import { ChevronDown, ChevronUp } from 'react-feather'
+import { useVirtualizer } from '@tanstack/react-virtual'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
 import useTradersQuery, { Pagination } from '../../../hooks/queries/useTradersQuery'

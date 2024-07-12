@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { Wallet } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { parseAsBoolean, useQueryState } from 'nuqs'
 import { ChevronDown, Copy, Bell as NotificationsIcon, Search } from 'react-feather'
 
 import { useCurrencyFormat } from '../hooks'
@@ -47,6 +48,7 @@ const Header = () => {
   const { mutate } = useTraderSearchMutation()
 
   const pathname = usePathname()
+  const [favorites] = useQueryState('favorites', parseAsBoolean)
 
   const wallet = useSettingsStore((s) => s.wallet)
   const { disconnect } = useSettingsStore((s) => s.actions)
@@ -98,9 +100,15 @@ const Header = () => {
         </form>
 
         <div className="flex h-full items-center">
-          <button className="cursor-pointer whitespace-nowrap px-3 text-text-muted">
+          <Link
+            href={`/traders?favorites=${!favorites}`}
+            className={cn(
+              'cursor-pointer whitespace-nowrap px-3 text-text-muted',
+              favorites ? 'text-primary' : ''
+            )}
+          >
             Favorites
-          </button>
+          </Link>
 
           <Divider />
 
