@@ -16,6 +16,8 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
+import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
+import FiltersSelection from '../../markets/MarketsTable/FiltersSelection'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -29,8 +31,8 @@ interface Props {
 const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [inputValue, setInputValue] = useState('')
-  const [selectedTokens] = useState(pairs)
-  const [selectedProtocols] = useState(protocols)
+  const [selectedTokens, setSelectedTokens] = useState(pairs)
+  const [selectedProtocols, setSelectedProtocols] = useState(protocols)
   const [showTradeModal, setShowTradeModal] = useState<Trade | null>(null)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
@@ -46,7 +48,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
 
   const { data: tableData, isLoading } = useTradesQuery(
     selectedTokens,
-    selectedProtocols,
+    selectedProtocols.length === 0 ? Object.values(MarketKeys) : selectedProtocols,
     isOpen,
     sortBy,
     sortDir,
@@ -85,36 +87,48 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
   return (
     <>
       {!isCompactTable && (
-        <div className="flex items-center gap-6 px-4 py-[10px]">
-          <TabSwitch
-            activeTab={activeTab}
-            tabs={[
-              { value: 'Perps', label: 'Perps' },
-              { value: 'Spot', label: 'Spot' },
-            ]}
-            role="perps"
-            onChange={setActiveTab}
-          />
+        <>
+          <div className="flex justify-between px-4 py-[10px]">
+            <div className="flex items-center gap-6">
+              <TabSwitch
+                activeTab={activeTab}
+                tabs={[
+                  { value: 'Perps', label: 'Perps' },
+                  { value: 'Spot', label: 'Spot' },
+                ]}
+                role="perps"
+                onChange={setActiveTab}
+              />
 
-          <TabSwitch
-            activeTab={String(isOpen)}
-            onChange={(val) => setParams({ isOpen: val === 'true' })}
-            role="trades_status"
-            tabs={[
-              { value: 'true', label: 'Open' },
-              { value: 'false', label: 'Closed' },
-            ]}
-          />
+              <TabSwitch
+                activeTab={String(isOpen)}
+                onChange={(val) => setParams({ isOpen: val === 'true' })}
+                role="trades_status"
+                tabs={[
+                  { value: 'true', label: 'Open' },
+                  { value: 'false', label: 'Closed' },
+                ]}
+              />
 
-          <Input
-            prefix={<Search size={16} className="stroke-text-secondary" />}
-            value={inputValue}
-            className="w-[300px] bg-transparent"
-            inputClassname="!placeholder:text-text-muted"
-            placeholder="Search for a trader address"
-            onChange={(e) => setInputValue(e.target.value)}
+              <Input
+                prefix={<Search size={16} className="stroke-text-secondary" />}
+                value={inputValue}
+                className="w-[300px] bg-transparent"
+                inputClassname="!placeholder:text-text-muted"
+                placeholder="Search for a trader address"
+                onChange={(e) => setInputValue(e.target.value)}
+              />
+            </div>
+            <FiltersDialog
+              tokensState={[selectedTokens, setSelectedTokens]}
+              protocolsState={[selectedProtocols, setSelectedProtocols]}
+            />
+          </div>
+          <FiltersSelection
+            tokensState={[selectedTokens, setSelectedTokens]}
+            protocolsState={[selectedProtocols, setSelectedProtocols]}
           />
-        </div>
+        </>
       )}
 
       <div

@@ -2,7 +2,7 @@ import { ChainKeys } from '../types/chains'
 
 export enum MarketKeys {
   GMX = 'GMX',
-  DYDX = 'DYDX',
+  // DYDX = 'DYDX',
   GMX_V2 = 'GMX_V2',
   KWENTA = 'KWENTA',
 }
@@ -33,12 +33,12 @@ export const MARKETS: Record<MarketKeys, MarketInfo> = {
     chain: ChainKeys.OPTIMISM,
     image: '/markets/Kwenta-logo.png',
   },
-  [MarketKeys.DYDX]: {
-    key: MarketKeys.DYDX,
-    name: 'dYdX',
-    chain: ChainKeys.ETHEREUM,
-    image: '/markets/dYdX-logo.png',
-  },
+  // [MarketKeys.DYDX]: {
+  //   key: MarketKeys.DYDX,
+  //   name: 'dYdX',
+  //   chain: ChainKeys.ETHEREUM,
+  //   image: '/markets/dYdX-logo.png',
+  // },
 }
 
 export enum GmxTokenPairs {

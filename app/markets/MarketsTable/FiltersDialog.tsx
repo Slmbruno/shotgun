@@ -24,6 +24,7 @@ interface Props {
   protocolsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
 }
 
+//TODO : duplicated name file
 const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: Props) => {
   const [showFiltersModal, setShowFiltersModal] = useState(false)
 
