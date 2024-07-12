@@ -22,6 +22,7 @@ import { Image, TabSwitch } from '../../components/ui'
 import { useSettingsStore } from '../../stores'
 import { formatAddress } from '../../utils/format'
 import { MARKETS, MarketKeys } from '../../constants/markets'
+import useGlobalActivityFeedQuery from './hooks/useGlobalActivityFeedQuery'
 // import {
 //   Accordion,
 //   AccordionContent,
@@ -85,6 +86,8 @@ function Overview() {
     'protocol',
     parseAsStringEnum(Object.values(MarketKeys)).withDefault(MarketKeys.GMX)
   )
+
+  const activityFeedQuery = useGlobalActivityFeedQuery(10)
 
   const { formatCurrency } = useCurrencyFormat()
 
@@ -238,7 +241,7 @@ function Overview() {
         </Dropdown>
 
         <Dropdown name="Global Activity Feed">
-          <ActivityFeed />
+          <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
         </Dropdown>
       </div>
       {/* 
@@ -341,7 +344,7 @@ function Overview() {
         <AccordionItem value="item-3">
           <AccordionTrigger>Global Activiy Feed</AccordionTrigger>
           <AccordionContent>
-            <ActivityFeed />
+          <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
           </AccordionContent>
         </AccordionItem>
       </Accordion> */}

@@ -35,6 +35,8 @@ const Traders = () => {
     Object.values(filters).filter((filter) => filter.isActive)
   )
 
+  console.log(traderInsightsQuery.data)
+
   return (
     <div className="flex size-full flex-col">
       <Head>
@@ -64,7 +66,10 @@ const Traders = () => {
           </Dropdown>
 
           <Dropdown name="Activity Feed">
-            <ActivityFeed />
+            <ActivityFeed
+              data={traderInsightsQuery.data?.activity_feed}
+              isLoading={traderInsightsQuery.isLoading}
+            />
           </Dropdown>
         </div>
       </div>

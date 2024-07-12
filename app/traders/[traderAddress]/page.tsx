@@ -289,7 +289,7 @@ const TraderPage = () => {
         </Dropdown>
 
         <Dropdown name="Activity Feed">
-          <ActivityFeed />
+          <ActivityFeed data={[]} isLoading={false} />
         </Dropdown>
       </div>
     </div>

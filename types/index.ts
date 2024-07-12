@@ -1,3 +1,4 @@
+import { ActivityFeed } from '../app/overview/hooks/useGlobalActivityFeedQuery'
 import { MarketKeys } from '../constants/markets'
 
 export enum SortDir {
@@ -276,6 +277,7 @@ export interface TraderInsights {
   open_trades: Trade[]
   global_stats: MarketGlobalStats[]
   avg_stats: AvgTraderStats[]
+  activity_feed: ActivityFeed[]
 }
 
 export type Pagination = {
