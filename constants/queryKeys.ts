@@ -45,12 +45,12 @@ export const queryKeys = {
     traderAddress,
     protocol,
   ],
-  traderInsights: (
-    protocols: MarketKeys[] | null,
-    tier: Tier | null,
-    tradersAddressList: string[] | null,
-    filters: Filter[]
-  ) => ['traderInsights', protocols, tier, tradersAddressList, filters],
+  traderInsights: (protocols: MarketKeys[] | null, tier: Tier | null, filters: Filter[]) => [
+    'traderInsights',
+    protocols,
+    tier,
+    filters,
+  ],
   avgTraderStatsAggregated: (
     aggregatedBy: AggregationType,
     protocols: MarketKeys[],

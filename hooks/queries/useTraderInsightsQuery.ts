@@ -5,23 +5,14 @@ import { queryKeys } from '../../constants/queryKeys'
 import { MarketKeys } from '../../constants/markets'
 import { Filter, Tier, TraderInsights } from '../../types'
 
-const useTraderInsightsQuery = (
-  tier: Tier,
-  protocols: MarketKeys[],
-  traderAddresses: string[] | null,
-  filters: Filter[]
-) => {
+const useTraderInsightsQuery = (tier: Tier, protocols: MarketKeys[], filters: Filter[]) => {
   const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
-  const traderAddressesParam =
-    traderAddresses && traderAddresses?.length > 0
-      ? `&traders_address_list=${traderAddresses.join(`&traders_address_list=`)}`
-      : ''
 
   return useQuery<TraderInsights>({
-    queryKey: queryKeys.traderInsights(protocols, tier, traderAddresses, filters),
+    queryKey: queryKeys.traderInsights(protocols, tier, filters),
     queryFn: async () => {
       const res = await fetch(
-        `${apiBaseUrl}/traders/insights?tier=${tier}&open_trades_limit=${10}&activity_feed_limit=${10}${traderAddressesParam}${protocolsParam}`,
+        `${apiBaseUrl}/traders/insights?tier=${tier}&open_trades_limit=${10}&activity_feed_limit=${10}${protocolsParam}`,
         {
           method: 'POST',
           headers: {

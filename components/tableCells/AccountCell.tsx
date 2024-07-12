@@ -4,6 +4,8 @@ import { Star } from 'lucide-react'
 import { Copy } from 'react-feather'
 import Identicon from 'react-identicons'
 
+import useAddFavoriteMutation from '../../app/traders/hooks/favorites/useAddFavoriteMutation'
+
 import { Image, ImagesStack } from '../ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 
@@ -17,13 +19,15 @@ type Props = {
 }
 
 const AccountCell = ({ data }: Props) => {
+  const { mutate: addFavorite } = useAddFavoriteMutation()
+
   return (
     <div className="relative flex items-center gap-3">
       <button
         className="group"
         onClick={(e) => {
           e.stopPropagation()
-          //   actions.updateWatchlist(id)
+          addFavorite({ list_id: 'list_id' })
         }}
       >
         <Star

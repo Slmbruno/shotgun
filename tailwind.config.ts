@@ -90,9 +90,6 @@ const config: Config = {
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
     },
-    backgroundImage: {
-      'radial-dark': '',
-    },
   },
   plugins: [require('tailwindcss-animate')],
 }

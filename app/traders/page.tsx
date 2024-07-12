@@ -7,21 +7,20 @@ import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
 import { useTraderInsightsQuery } from '../../hooks/queries'
 
 import Filters from './Filters'
+import Favorites from './Favorites'
 import ActivityFeed from './ActivityFeed'
 import TradersTable from './TradersTable'
 import TraderInsights from './TraderInsights'
+import Dropdown from '../../components/Dropdown'
 
 import { Tier } from '../../types'
-import Dropdown from '../../components/Dropdown'
-import useSettingsStore from '../../stores/useSettingsStore'
 import { MarketKeys } from '../../constants/markets'
+import useSettingsStore from '../../stores/useSettingsStore'
 
 const Traders = () => {
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
   const filters = useSettingsStore((s) => s.filters)
-
-  const [traderAddresses] = useState<string[]>([])
 
   const [{ tier, favorites }] = useQueryStates({
     favorites: parseAsBoolean,
@@ -31,11 +30,8 @@ const Traders = () => {
   const traderInsightsQuery = useTraderInsightsQuery(
     tier,
     selectedProtocols,
-    traderAddresses,
     Object.values(filters).filter((filter) => filter.isActive)
   )
-
-  console.log(traderInsightsQuery.data)
 
   return (
     <div className="flex size-full flex-col">
@@ -44,12 +40,16 @@ const Traders = () => {
       </Head>
 
       <div className="flex h-full">
-        <div className="flex h-full w-[70%]">
+        <div className="flex h-full min-w-0 flex-1">
           <TradersTable protocols={selectedProtocols} />
         </div>
 
-        <div className="flex h-full w-[30%] flex-col border-l border-border-background">
-          {!favorites && (
+        <div className="flex h-full w-[455px] flex-col border-l border-border-background">
+          {favorites ? (
+            <Dropdown name="Favorites List">
+              <Favorites />
+            </Dropdown>
+          ) : (
             <Dropdown name="Filters">
               <Filters
                 filters={filters}

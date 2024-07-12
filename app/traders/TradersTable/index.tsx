@@ -186,7 +186,8 @@ const TradersTable = ({ protocols }: Props) => {
                     key={header.id}
                     className={cn(
                       'flex flex-1 truncate bg-background px-4 py-3 font-normal leading-none text-text-secondary',
-                      { 'justify-end': header.id !== 'Account' }
+                      { 'flex-1 justify-end': header.id !== 'Account' },
+                      { 'flex-[2]': header.id === 'Account' }
                     )}
                     style={{ width: header.getSize() }}
                   >
@@ -266,9 +267,10 @@ const TradersTable = ({ protocols }: Props) => {
                         key={cell.id}
                         style={{ width: cell.column.getSize() }}
                         className={cn(
-                          'flex flex-1 items-center truncate px-4 py-3',
+                          'flex items-center truncate px-4 py-3',
                           index > 0 && 'border-t border-border-background',
-                          { 'justify-end': cell.column.id !== 'Account' }
+                          { 'flex-1 justify-end': cell.column.id !== 'Account' },
+                          { 'flex-[2]': cell.column.id === 'Account' }
                         )}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
