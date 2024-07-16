@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { Share } from 'lucide-react'
 import Identicon from 'react-identicons'
