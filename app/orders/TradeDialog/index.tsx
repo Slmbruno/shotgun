@@ -15,7 +15,6 @@ import LineChart from '../../../components/LineChart'
 import { Dialog, DialogTitle, DialogHeader, DialogContent } from '../../../components/ui/Dialog'
 
 import { Trade } from '../../../types'
-import CHAINS from '../../../constants/chains'
 import { copyClipboard } from '../../../utils'
 import { MARKETS } from '../../../constants/markets'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
@@ -97,7 +96,7 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
               className="rounded-full"
             />
             <p className="text-text-secondary">{MARKETS[protocol].name}</p>
-            <p className="leading-none text-text-muted">{CHAINS[MARKETS[protocol].chain]?.name}</p>
+            <p className="leading-none text-text-muted">{[MARKETS[protocol].chainName]}</p>
           </div>
         </div>
 

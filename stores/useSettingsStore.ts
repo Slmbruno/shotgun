@@ -6,7 +6,6 @@ import { VisibilityState } from '@tanstack/react-table'
 import { CurrencyKeys } from '../types/currencies'
 import { FILTER_DEFAULTS, TradersFilters } from '../constants/filters'
 import { TraderStatsFilter } from '../types'
-import { ChainKeys } from '../types/chains'
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
@@ -81,7 +80,6 @@ interface Actions {
 export interface SettingsState {
   wallet: {
     address: string
-    chain: ChainKeys
     balance: number
   } | null
   filters: TradersFilters
@@ -119,7 +117,7 @@ const useSettingsStore = create<SettingsState>()(
           set(
             (state) => ({
               ...state,
-              wallet: { address: newAddress, chain: ChainKeys.ETHEREUM, balance: 123.12 },
+              wallet: { address: newAddress, balance: 123.12 },
             }),
             false,
             `connect(${newAddress})`

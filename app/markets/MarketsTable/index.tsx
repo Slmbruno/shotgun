@@ -13,7 +13,6 @@ import { ChevronRight, Search } from 'react-feather'
 import { AnimatePresence, motion } from 'framer-motion'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 
-import { useMarketTokens } from '../../../hooks'
 import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
 import RowDetails from './RowDetails'
@@ -27,7 +26,7 @@ import { cn } from '../../../utils'
 import { MarketGlobalStats } from '../../../types'
 import { Cell } from '../../../components/tableCells'
 import { formatPercentage } from '../../../utils/format'
-import { MARKETS, MarketKeys, aggregatedPairs } from '../../../constants/markets'
+import { MARKETS, MarketKeys } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
@@ -43,7 +42,6 @@ const MarketsTable = () => {
     'marketsTab',
     parseAsStringLiteral(tabs).withDefault('tokens')
   )
-  const { data: tokens } = useMarketTokens()
 
   const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery(
     activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
@@ -81,12 +79,10 @@ const MarketsTable = () => {
                 />
                 <div>
                   <p>{row.original.pair?.denom}</p>
-                  {row.original.protocols && ( // TODO
+                  {row.original.protocols && (
                     <ImagesStack
                       className="mt-1"
-                      images={row.original.protocols
-                        .filter((entry) => aggregatedPairs[row.original.pair?.denom || '']?.[entry])
-                        .map((entry) => MARKETS[entry].image)}
+                      images={row.original.protocols.map((entry) => MARKETS[entry].image)}
                     />
                   )}
                 </div>
@@ -100,16 +96,9 @@ const MarketsTable = () => {
                 />
                 <div>
                   <p>{MARKETS[row.original.protocols[0]].name}</p>
-                  <ImagesStack
-                    className="mt-1"
-                    images={selectedTokens
-                      .filter(
-                        (e) =>
-                          row.original.protocols?.[0] &&
-                          aggregatedPairs[e][row.original.protocols[0] as MarketKeys]
-                      )
-                      .map((entry) => tokens?.[entry].image || '')}
-                  />
+                  {row.original.pair && (
+                    <ImagesStack className="mt-1" images={[row.original.pair?.image]} />
+                  )}
                 </div>
               </>
             ) : (
@@ -191,7 +180,7 @@ const MarketsTable = () => {
     return isLoading
       ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
       : columns
-  }, [isLoading, activeTab, selectedTokens, tokens])
+  }, [isLoading, activeTab])
 
   const data = useMemo<MarketGlobalStats[]>(() => {
     if (isLoading) {
@@ -206,8 +195,8 @@ const MarketsTable = () => {
       return tableData
     }
 
+    //TODO
     return tableData?.filter(
-      //TODO
       (entry) =>
         entry.pair?.denom.toLowerCase().includes(inputValue.toLowerCase()) ||
         (entry.protocols?.[0] &&
