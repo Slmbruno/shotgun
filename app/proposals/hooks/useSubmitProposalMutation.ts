@@ -22,7 +22,7 @@ const useSubmitProposalMutation = () => {
   return useMutation<ApiResponse, any, Input>({
     mutationFn: async ({ title, category, description, url, address }) =>
       fetch(
-        `${apiBaseUrl}/proposals?category=${category}&wallet_address=${connectedWallet?.address}&chain=${connectedWallet?.chain}&title=${title}&description=${encodeURIComponent(
+        `${apiBaseUrl}/proposals?category=${category}&wallet_address=${connectedWallet?.address}&chain=${connectedWallet?.address}&title=${title}&description=${encodeURIComponent(
           description
         )}${url && `&url=${encodeURIComponent(url)}`}&address=${address}`,
         {
