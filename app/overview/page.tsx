@@ -99,7 +99,7 @@ function Overview() {
         <title>Overview</title>
       </Head>
 
-      <div className="flex h-full w-[70%] flex-col px-8 py-5">
+      <div className="flex h-full min-w-0 flex-1 flex-col px-8 py-5">
         <div className="flex items-center justify-between">
           <div className="mb-9 flex w-fit items-center gap-6">
             <h1 className="text-2xl">Overview</h1>
@@ -166,7 +166,7 @@ function Overview() {
         </div>
       </div>
 
-      <div className="flex h-full w-[30%] flex-col border-l border-border-background">
+      <div className="flex h-full w-[455px] flex-col border-l border-border-background">
         <Dropdown name="Your Positions">
           {wallet ? (
             <MyOrdersTable address={wallet.address} protocol={protocol} />

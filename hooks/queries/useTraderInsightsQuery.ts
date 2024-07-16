@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
+import handleApiResponse from '../../utils/api'
 import { apiBaseUrl } from '../useCurrenciesApi'
 import { queryKeys } from '../../constants/queryKeys'
 import { MarketKeys } from '../../constants/markets'
@@ -11,25 +12,22 @@ const useTraderInsightsQuery = (tier: Tier, protocols: MarketKeys[], filters: Fi
   return useQuery<TraderInsights>({
     queryKey: queryKeys.traderInsights(protocols, tier, filters),
     queryFn: async () => {
-      const res = await fetch(
-        `${apiBaseUrl}/traders/insights?tier=${tier}&open_trades_limit=${10}&activity_feed_limit=${10}${protocolsParam}`,
-        {
-          method: 'POST',
-          headers: {
-            accept: 'application/json',
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(filters),
-        }
-      ).then((res) => {
-        if (!res.ok) {
-          return null
-        }
+      const url = new URL(`${apiBaseUrl}/traders/insights`)
 
-        return res.json()
+      url.searchParams.append('tier', tier)
+      url.searchParams.append('open_trades_limit', '10')
+      url.searchParams.append('activity_feed_limit', '10')
+
+      const res = await fetch(`${url.toString()}${protocolsParam}`, {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(filters),
       })
 
-      return res
+      return handleApiResponse(res)
     },
   })
 }

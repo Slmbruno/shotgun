@@ -32,6 +32,7 @@ import { columns } from './columns'
 import { MarketKeys } from '../../../constants/markets'
 import useSettingsStore from '../../../stores/useSettingsStore'
 import { SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
+import useGetFavoritesList from '../Favorites/useGetFavoritesList'
 
 const sortByArray = [
   'first_open_trade',
@@ -60,17 +61,29 @@ const TradersTable = ({ protocols }: Props) => {
 
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
-
-  const [{ openOrders, tier, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
-    openOrders: parseAsBoolean.withDefault(false),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS), // ?? Also in traders/page
-    page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(100),
-    sortBy: parseAsStringLiteral(sortByArray).withDefault('pnl'),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-  })
+  const { data: favoritesList } = useGetFavoritesList()
+  const [{ openOrders, tier, page, pageSize, sortBy, sortDir, favorites }, setParams] =
+    useQueryStates({
+      favorites: parseAsBoolean,
+      openOrders: parseAsBoolean.withDefault(false),
+      tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS), // ?? Also in traders/page
+      page: parseAsInteger.withDefault(0),
+      pageSize: parseAsInteger.withDefault(100),
+      sortBy: parseAsStringLiteral(sortByArray).withDefault('pnl'),
+      sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+    })
 
   const router = useRouter()
+
+  const tradersAddresses = useMemo(() => {
+    const favoriteAddressesList = new Set<string>()
+
+    favoritesList?.forEach((list) =>
+      list.list_users.forEach((address) => favoriteAddressesList.add(address))
+    )
+
+    return Array.from(favoriteAddressesList)
+  }, [favoritesList])
 
   const { data: tableData, isLoading } = useTradersQuery(
     tier,
@@ -81,13 +94,17 @@ const TradersTable = ({ protocols }: Props) => {
     openOrders,
     protocols,
     Object.values(filters).filter((filter) => filter.isActive),
-    pagination
+    pagination,
+    tradersAddresses
   )
 
-  const data = useMemo(
-    () => (isLoading ? Array(pageSize).fill({}) : tableData?.response || []),
-    [isLoading, pageSize, tableData]
-  )
+  const data = useMemo(() => {
+    if (favorites) {
+      return isLoading ? Array(pageSize).fill({}) : tableData?.response || []
+    }
+
+    return isLoading ? Array(pageSize).fill({}) : tableData?.response || []
+  }, [favorites, isLoading, pageSize, tableData?.response])
 
   const columnsData = useMemo(
     () =>
@@ -177,8 +194,8 @@ const TradersTable = ({ protocols }: Props) => {
         ref={tableContainerRef}
         className="custom-scrollbar relative h-full overflow-auto border-y border-border-background"
       >
-        <table className="grid border-collapse">
-          <thead className="sticky top-0 z-10 grid border-b border-border-background">
+        <table className="size-full">
+          <thead className="sticky top-0 z-10 border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex">
                 {headerGroup.headers.map((header) => (
@@ -241,7 +258,6 @@ const TradersTable = ({ protocols }: Props) => {
           </thead>
 
           <tbody
-            className="relative grid"
             style={{ height: data.length === 0 ? '100%' : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
           >
             {table.getRowModel().rows?.length ? (

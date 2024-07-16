@@ -1,6 +1,6 @@
 import { toast } from 'sonner'
 
-interface ApiError {
+export interface ApiError {
   error: string
   error_type: string | null
 }
@@ -10,11 +10,12 @@ const handleApiResponse = async (res: Response) => {
     const errorData: ApiError = await res.json()
 
     toast.error(errorData.error)
-
+    console.log('errorData', errorData)
     throw new Error(errorData.error)
   }
-
-  return res.json()
+  const data = await res.json()
+  console.log('resData', data)
+  return data
 }
 
 export default handleApiResponse

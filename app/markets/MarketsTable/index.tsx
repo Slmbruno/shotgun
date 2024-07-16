@@ -93,11 +93,6 @@ const MarketsTable = () => {
               </>
             ) : row.original.protocols && row.original.protocols?.length > 0 ? (
               <>
-                {console.log(row.original.protocols)}
-                {console.log(row.original.protocols)}
-                {console.log(row.original.protocols[0])}
-                {console.log(MARKETS[row.original.protocols[0]])}
-                {console.log(MARKETS[row.original.protocols[0]].image)}
                 <Image
                   alt=""
                   src={MARKETS[row.original.protocols[0]].image}
@@ -359,6 +354,11 @@ const MarketsTable = () => {
                             transition={{ duration: 0.2 }}
                             className="w-full"
                           >
+                            {/* {console.log(row.original)}
+                            {console.log(
+                              'pairs',
+                              row.original.pair ? [row.original.pair.denom] : selectedTokens
+                            )} */}
                             <RowDetails
                               tokenView={activeTab === 'tokens'}
                               selectedTokens={

@@ -14,15 +14,10 @@ import ConnectButton from './ConnectButton'
 import { Button, Image, Input } from './ui'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/Popover'
 
-import { cn } from '../utils'
+import { cn, copyClipboard } from '../utils'
 import { HEADER_HEIGHT } from '../constants'
 import { useSettingsStore } from '../stores'
 import { formatAddress } from '../utils/format'
-
-interface NavigationRoute {
-  text: string
-  route: string
-}
 
 const navItems: NavigationRoute[] = [
   { text: 'Overview', route: '/overview' },
@@ -38,6 +33,32 @@ const navItems: NavigationRoute[] = [
   { text: 'Telegram Bot', route: '/tg-bot' },
 ]
 
+const NavItem = ({ nav }: { nav: NavigationRoute }) => {
+  const pathname = usePathname()
+
+  return (
+    <div className="flex h-full items-center p-2">
+      <Link
+        passHref
+        href={nav.route}
+        className={cn(
+          'cursor-pointer whitespace-nowrap px-3',
+          pathname === nav.route
+            ? 'font-semibold text-primary-light'
+            : 'text-text-muted hover:text-text-secondary'
+        )}
+      >
+        {nav.text}
+      </Link>
+    </div>
+  )
+}
+
+interface NavigationRoute {
+  text: string
+  route: string
+}
+
 const Divider = () => <div className="h-full w-px bg-border-secondary" />
 
 const Header = () => {
@@ -47,7 +68,6 @@ const Header = () => {
 
   const { mutate } = useTraderSearchMutation()
 
-  const pathname = usePathname()
   const [favorites] = useQueryState('favorites', parseAsBoolean)
 
   const wallet = useSettingsStore((s) => s.wallet)
@@ -62,24 +82,9 @@ const Header = () => {
         FARNELX
       </Link>
 
-      <div className="custom-scrollbar flex h-full items-center gap-4 overflow-auto p-2">
+      <div className="custom-scrollbar flex h-full items-center divide-x divide-border-background overflow-auto px-4 py-2">
         {navItems.map((item, idx) => (
-          <div key={idx} className="flex h-full items-center gap-4 p-2">
-            {idx > 0 && <Divider />}
-
-            <Link
-              passHref
-              href={item.route}
-              className={cn(
-                'cursor-pointer whitespace-nowrap px-3',
-                pathname === item.route
-                  ? 'font-semibold text-primary-light'
-                  : 'text-text-muted hover:text-text-secondary'
-              )}
-            >
-              {item.text}
-            </Link>
-          </div>
+          <NavItem key={idx} nav={item} />
         ))}
       </div>
 
@@ -139,8 +144,8 @@ const Header = () => {
                   </div>
                 </div>
 
-                <button className="group p-1">
-                  <Copy size={16} className="stroke-text-secondary group-hover:text-white" />
+                <button className="group p-1" onClick={() => copyClipboard(wallet.address)}>
+                  <Copy size={16} className="stroke-text-secondary group-hover:stroke-white" />
                 </button>
               </div>
 

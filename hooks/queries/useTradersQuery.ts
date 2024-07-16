@@ -25,9 +25,14 @@ const useTradersQuery = (
   hasOpenTrade: boolean,
   protocols: MarketKeys[],
   filters: Filter[],
-  pagination: Pagination
+  pagination: Pagination,
+  traderAddresses?: string[]
 ) => {
   const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
+  const traderAddressesParam =
+    traderAddresses && traderAddresses.length > 0
+      ? `&traders_address_list=${protocols.join(`&traders_address_list=`)}`
+      : ''
 
   return useQuery<ApiResponse>({
     queryKey: queryKeys.traders(
@@ -44,7 +49,7 @@ const useTradersQuery = (
       const res = await fetch(
         `${apiBaseUrl}/traders/tier_stats?tier=${tier}&has_open_trade=${hasOpenTrade}${
           sortBy ? `&sort_by=${sortBy}` : ''
-        }${sortDir ? `&sort_direction=${sortDir}` : ''}&limit=${limit}${protocolsParam}`,
+        }${sortDir ? `&sort_direction=${sortDir}` : ''}&limit=${limit}${protocolsParam}${traderAddressesParam}`,
         {
           method: 'POST',
           headers: {

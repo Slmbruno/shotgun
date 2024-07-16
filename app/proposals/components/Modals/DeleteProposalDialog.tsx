@@ -19,17 +19,16 @@ import { queryKeys } from '../../constants/queryKeys'
 
 interface Props {
   proposalId: string
-  authToken: string | string[]
 }
 
-const DeleteProposalDialog = ({ authToken, proposalId }: Props) => {
+const DeleteProposalDialog = ({ proposalId }: Props) => {
   const queryClient = useQueryClient()
 
   const { mutate: deleteProposalMutation } = useMutation({
     // TODO
     mutationKey: queryKeys.deleteProposal(proposalId),
     mutationFn: () =>
-      fetch(`${apiBaseUrl}/proposals/${proposalId}?auth_token=${authToken}`, {
+      fetch(`${apiBaseUrl}/proposals/${proposalId}?auth_token=qwerty12345`, {
         method: 'DELETE',
       })
         .then((res) => res.json())

@@ -1,14 +1,19 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
 import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
+import { Copy, Share2, Star } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
-import { ArrowLeft, Copy, Share2, Star } from 'react-feather'
 
+import useGetFavoritesList from '../Favorites/useGetFavoritesList'
+import useCreateUserMutation from '../Favorites/useCreateUserMutation'
 import { useTierStatsQuery, useTraderGeneralStatsQuery } from '../hooks'
+import useAddFavoritesListMutation from '../Favorites/useAddFavoritesListMutation'
+import useAddUserToFavoritesListMutation from '../Favorites/useAddUserToFavoritesListMutation'
+import useDeleteUserToFavoritesListMutation from '../Favorites/useDeleteUserToFavoritesListMutation'
 
 import {
   Select,
@@ -18,6 +23,14 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../../components/ui/Select'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../../../components/ui/Breadcrumb'
 import PolarChart from './PolarChart'
 import TraderStats from './TraderStats'
 import ActivityFeed from '../ActivityFeed'
@@ -28,10 +41,12 @@ import Dropdown from '../../../components/Dropdown'
 import { Image, Skeleton, TabSwitch } from '../../../components/ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
-import { copyClipboard } from '../../../utils'
+import { Tier } from '../../../types'
+import { useSettingsStore } from '../../../stores'
+import { cn, copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
-import { Tier } from '../../../types'
+import { toast } from 'sonner'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
@@ -65,6 +80,8 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
 const TraderPage = () => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
 
+  const wallet = useSettingsStore((s) => s.wallet)
+
   const { traderAddress } = useParams<{ traderAddress: string }>() //protocol???
 
   const [protocol, setProtocol] = useQueryState(
@@ -74,7 +91,57 @@ const TraderPage = () => {
 
   const aggregatedTierStats = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
   const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
-  console.log(aggregatedTierStats)
+
+  const { data: favoritesList } = useGetFavoritesList()
+
+  const { mutateAsync: ceateUserMutation } = useCreateUserMutation()
+  const { mutateAsync: createListMutation } = useAddFavoritesListMutation()
+  const { mutateAsync: addUserToFavoritesListMutation } = useAddUserToFavoritesListMutation()
+  const { mutateAsync: deleteUserToFavoritesListMutation } = useDeleteUserToFavoritesListMutation()
+
+  const { isFavorite, listId } = useMemo(() => {
+    if (!favoritesList) {
+      return {
+        listId: '',
+        isFavorite: false,
+      }
+    }
+
+    return {
+      listId: favoritesList[0].id,
+      isFavorite: favoritesList.some(({ list_users }) =>
+        list_users.some((address) => address === traderAddress)
+      ),
+    }
+  }, [favoritesList, traderAddress])
+
+  const handleFavoritesClick = async () => {
+    if (!wallet) {
+      toast('Connect a wallet to proceed!')
+      return
+    }
+
+    if (isFavorite) {
+      await deleteUserToFavoritesListMutation({
+        address: traderAddress,
+        list_id: listId,
+      })
+
+      return
+    }
+
+    if (!favoritesList) {
+      await ceateUserMutation()
+      await createListMutation({ name: 'New List', favWalletAddress: traderAddress })
+      return
+    }
+
+    await addUserToFavoritesListMutation({
+      address: traderAddress,
+      list_id: listId,
+    })
+  }
+
   return (
     <div className="flex size-full">
       <Head>
@@ -83,13 +150,27 @@ const TraderPage = () => {
 
       <div className="flex h-full w-[70%] flex-col px-8 py-5">
         <div className="mb-4 flex items-center justify-between">
-          <Link
+          {/* <Link
             href="/traders"
             className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
           >
             <ArrowLeft className="size-4" />
             <p className="text-sm font-medium">Explore Traders</p>
-          </Link>
+          </Link> */}
+
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link href="/traders">Traders</Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>{formatAddress(traderAddress)}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
 
           <TabSwitch
             activeTab={activeTab}
@@ -123,8 +204,17 @@ const TraderPage = () => {
 
             <Tooltip>
               <TooltipTrigger asChild>
-                <button className="group p-[10px]" onClick={() => {}}>
-                  <Star size={20} className="stroke-text-muted group-hover:stroke-text" />
+                <button
+                  className="group p-[10px]"
+                  disabled={!wallet}
+                  onClick={() => handleFavoritesClick()}
+                >
+                  <Star
+                    size={20}
+                    className={cn('stroke-text-muted group-hover:stroke-primary', {
+                      ['fill-primary-light stroke-primary-light']: isFavorite,
+                    })}
+                  />
                 </button>
               </TooltipTrigger>
 
