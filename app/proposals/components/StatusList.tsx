@@ -36,7 +36,7 @@ const StatusList = ({ filter, status, title }: Props) => {
   const router = useRouter()
 
   const walletQueryString = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.chain}`
+    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
     : ''
 
   const url = `${apiBaseUrl}/proposals?sort_type=date&proposal_status=${status}&limit=9999&${walletQueryString}`

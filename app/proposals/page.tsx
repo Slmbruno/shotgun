@@ -37,7 +37,7 @@ function Proposals() {
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
   const walletQueryString = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.chain}`
+    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
     : ''
 
   const walletInitialized = true
@@ -73,7 +73,7 @@ function Proposals() {
       <Layout title="Proposals" isRoot onSubmitSuccess={handleSubmitDone}>
         <section className="mb-10">
           <h2 className="mb-4 text-base font-semibold text-text-secondary">Categories</h2>
-          <div className="min-[600px]:grid-cols-2 grid grid-cols-1 items-start gap-4 sm:gap-6 xl:grid-cols-3">
+          <div className="grid grid-cols-1 items-start gap-4 min-[600px]:grid-cols-2 sm:gap-6 xl:grid-cols-3">
             {categories.map((cat) => (
               <div //CARD
                 key={cat.id}

@@ -9,7 +9,7 @@ const useProposalQuery = (id: string) => {
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
   const walletQueryParam = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.chain}`
+    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
     : ''
 
   return useQuery<Proposal>({

@@ -3,47 +3,20 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { useState } from 'react'
-import { Share } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
 
 import * as Select from '../../components/ui/Select'
 import InfoPanel from './InfoPanel'
+import SocialFeed from './SocialFeed'
 import FollowersTable from './FollowersTable'
 import MarketStatsTable from './MarketStatsTable'
 import TopOpenOrdersTable from './TopOpenOrdersTable'
 import { Image, TabSwitch } from '../../components/ui'
 
-import { formatAddress } from '../../utils/format'
 import { MARKETS, MarketKeys } from '../../constants/markets'
-
-const Thread = () => (
-  <div className="flex flex-col gap-3 px-4 py-3 text-loss-focus">
-    <div className="flex justify-between gap-2">
-      <div className="flex items-center gap-3">
-        <div className="relative">
-          <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />
-          <Image className="size-6 shrink-0 rounded-[4px] border border-border-background" alt="" />
-        </div>
-        <div>
-          <p>
-            Ansem <span>{formatAddress('0xds87yfdgff43803hd32h0dhd')}</span>
-          </p>
-          <p className="text-text-muted">09:12PM • Jun 19 2024</p>
-        </div>
-      </div>
-
-      <button className="p-1.5 hover:bg-[#222535]">
-        <Share size={12} className="shrink-0 stroke-text-muted" />
-      </button>
-    </div>
-    <p>
-      Our friends at @reflexivityres have published a comprehensive report about Real World Assets
-      on Solana.
-    </p>
-  </div>
-)
+import AddCommentDialog from './SocialFeed/AddCommentDialog'
 
 const Wrapper = ({
   route,
@@ -140,13 +113,15 @@ function Overview() {
           <Wrapper title="Market Stats" route="/markets">
             <MarketStatsTable />
           </Wrapper>
-          <Wrapper title="Social Feed" route="">
-            <div className="rounded-xl border border-border-background">
-              <Thread />
-              <Thread />
-              <Thread />
+
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between">
+              <h2 className="text-base">Social Feed</h2>
+              <AddCommentDialog />
             </div>
-          </Wrapper>
+
+            <SocialFeed />
+          </div>
         </div>
       </div>
 

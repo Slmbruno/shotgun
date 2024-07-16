@@ -39,7 +39,7 @@ function ProposalCategoryPage() {
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
   const walletQueryString = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.chain}`
+    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
     : ''
 
   const queryKey = queryKeys.filteredProposals(sortingMode, statusFilter || '', proposalCategory)

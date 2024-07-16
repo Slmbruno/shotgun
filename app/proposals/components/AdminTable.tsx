@@ -32,7 +32,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
   const walletQueryString = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.chain}`
+    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
     : ''
 
   const { data } = useQuery<Proposal[]>({
