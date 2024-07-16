@@ -4,7 +4,7 @@ import Head from 'next/head'
 import { useState } from 'react'
 import { Settings } from 'react-feather'
 
-import { useCurrencyFormat, useMarketTokens } from '../../hooks'
+import { useCurrencyFormat, useIsDesktop, useMarketTokens } from '../../hooks'
 
 import StockChart from './StockChart'
 import OrdersTable from '../orders/OrdersTable'
@@ -29,8 +29,9 @@ function Trade() {
   const [filterTab, setFilterTab] = useState<FilterTab>('Market')
   const [activeTableTab, setActiveTableTab] = useState<TableTab>('Portfolio')
 
-  const { data: tokens } = useMarketTokens()
+  const isDesktop = useIsDesktop()
 
+  const { data: tokens } = useMarketTokens()
   const { formatCurrency } = useCurrencyFormat()
 
   const wallet = useSettingsStore((s) => s.wallet)
@@ -118,69 +119,71 @@ function Trade() {
         </div>
       </div>
 
-      <div className="flex h-full w-[20%] flex-col border-l border-border-background">
-        <div className="flex justify-center gap-2 bg-background-surface p-3">
-          <Image alt="" className="size-4 rounded-full border border-border" />
-          <p className="font-semibold text-primary-light">Hyperliquid</p>
-        </div>
-
-        <div className="flex justify-center gap-2 px-4 py-3">
-          <button className="w-full rounded-full border border-primary px-3 py-2 font-semibold">
-            BUY/LONG
-          </button>
-          <button className="w-full rounded-full border border-border px-3 py-2 font-semibold">
-            SELL/SHORT
-          </button>
-        </div>
-
-        <UnderlineTab
-          activeTab={filterTab}
-          onChange={setFilterTab}
-          tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
-        />
-
-        <div className="flex flex-col gap-2 bg-background-surface p-3">
-          <div className="flex justify-between">
-            <p className="text-text-secondary">Available to trade</p>
-            <p>{formatCurrency(0)}</p>
+      {isDesktop && (
+        <div className="flex h-full w-[20%] flex-col border-l border-border-background">
+          <div className="flex justify-center gap-2 bg-background-surface p-3">
+            <Image alt="" className="size-4 rounded-full border border-border" />
+            <p className="font-semibold text-primary-light">Hyperliquid</p>
           </div>
-          <div className="flex justify-between">
-            <p className="text-text-secondary">Current Position</p>
-            <p>{formatAmount(0)} ETH</p>
+
+          <div className="flex justify-center gap-2 px-4 py-3">
+            <button className="w-full rounded-full border border-primary px-3 py-2 font-semibold">
+              BUY/LONG
+            </button>
+            <button className="w-full rounded-full border border-border px-3 py-2 font-semibold">
+              SELL/SHORT
+            </button>
           </div>
-        </div>
 
-        <div className="flex flex-col gap-3 px-4 py-3">
-          <p>Price</p>
-          <Input />
-        </div>
-        <div className="flex flex-col gap-3 px-4 py-3">
-          <p>Amount</p>
-          <Input />
-        </div>
-        <div className="flex flex-col gap-3 px-4 py-3">
-          <p>Order Size</p>
-          <Input />
-        </div>
-        <div className="flex flex-col gap-3 px-4 py-3">
-          <p>Leverage</p>
-          <div className="flex items-center gap-4">
-            <Input />
+          <UnderlineTab
+            activeTab={filterTab}
+            onChange={setFilterTab}
+            tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
+          />
 
-            <div className="w-full">
-              <Slider defaultValue={[33]} max={100} step={1} />
-
-              <div className="mt-1 flex justify-between">
-                <p className="text-xs text-text-muted">0x</p>
-                <p className="text-xs text-primary-light">50x</p>
-              </div>
+          <div className="flex flex-col gap-2 bg-background-surface p-3">
+            <div className="flex justify-between">
+              <p className="text-text-secondary">Available to trade</p>
+              <p>{formatCurrency(0)}</p>
+            </div>
+            <div className="flex justify-between">
+              <p className="text-text-secondary">Current Position</p>
+              <p>{formatAmount(0)} ETH</p>
             </div>
           </div>
-          <div className="border-t border-border-background p-4">
-            <Button className="w-full">Enter Amount</Button>
+
+          <div className="flex flex-col gap-3 px-4 py-3">
+            <p>Price</p>
+            <Input />
+          </div>
+          <div className="flex flex-col gap-3 px-4 py-3">
+            <p>Amount</p>
+            <Input />
+          </div>
+          <div className="flex flex-col gap-3 px-4 py-3">
+            <p>Order Size</p>
+            <Input />
+          </div>
+          <div className="flex flex-col gap-3 px-4 py-3">
+            <p>Leverage</p>
+            <div className="flex items-center gap-4">
+              <Input />
+
+              <div className="w-full">
+                <Slider defaultValue={[33]} max={100} step={1} />
+
+                <div className="mt-1 flex justify-between">
+                  <p className="text-xs text-text-muted">0x</p>
+                  <p className="text-xs text-primary-light">50x</p>
+                </div>
+              </div>
+            </div>
+            <div className="border-t border-border-background p-4">
+              <Button className="w-full">Enter Amount</Button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

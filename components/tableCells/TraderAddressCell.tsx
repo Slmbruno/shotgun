@@ -49,7 +49,7 @@ const TraderAddressCell = ({ row, image }: Props) => {
       </Tooltip>
 
       <p className="capitalize text-text-muted">
-        {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chain.toLowerCase()}`}
+        {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chainName.toLowerCase()}`}
       </p>
     </div>
   )

@@ -1,3 +1,4 @@
+export { default as useIsDesktop } from './useIsDesktop'
 export { default as useTimeFormat } from './useTimeFormat'
 export { default as useDateFormat } from './useDateFormat'
 export { default as useCurrenciesApi } from './useCurrenciesApi'

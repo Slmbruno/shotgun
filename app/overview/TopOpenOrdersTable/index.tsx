@@ -11,8 +11,8 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
-import { MarketKeys } from '../../../constants/markets'
 import { Skeleton } from '../../../components/ui'
+import { MarketKeys } from '../../../constants/markets'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]

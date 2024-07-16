@@ -16,7 +16,7 @@ export type ActivityFeed = {
   funding: number | null
   fee: number
   leverage: number
-  type: 'INCREASE'
+  type: 'INCREASE' | 'DECREASE' | 'LIQUIDATE' | 'MODIFY_COLLATERAL'
   block_number: number
   block_time: number
   protocol: MarketKeys

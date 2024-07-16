@@ -2,10 +2,10 @@ import { ChevronRight } from 'react-feather'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { Cell, EntryCell, TimeCell } from '../../../../components/tableCells'
+import LiquidationCell from '../../../../components/tableCells/LiquidationCell'
 
 import { Trade } from '../../../../types'
 import { MARKETS } from '../../../../constants/markets'
-import LiquidationCell from '../../../../components/tableCells/LiquidationCell'
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -19,7 +19,7 @@ export const columns = [
     header: 'Protocol',
     cell: ({ row }) => (
       <p className="capitalize text-text-secondary">
-        {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chain.toLowerCase()}`}
+        {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chainName.toLowerCase()}`}
       </p>
     ),
   }),

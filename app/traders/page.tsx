@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Head from 'next/head'
 import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
 
+import { useIsDesktop } from '../../hooks'
 import { useTraderInsightsQuery } from '../../hooks/queries'
 import useFavoritesTraderInsightsQuery from '../../hooks/queries/useFavoritesTraderInsightsQuery'
 
@@ -23,16 +24,17 @@ import useGetFavoritesList from './Favorites/useGetFavoritesList'
 const Traders = () => {
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
-  const wallet = useSettingsStore((s) => s.wallet)
-  const filters = useSettingsStore((s) => s.filters)
-
   const [{ tier, favorites }] = useQueryStates({
     favorites: parseAsBoolean,
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
   })
 
-  const { data: favoritesList } = useGetFavoritesList()
+  const isDesktop = useIsDesktop()
 
+  const wallet = useSettingsStore((s) => s.wallet)
+  const filters = useSettingsStore((s) => s.filters)
+
+  const { data: favoritesList } = useGetFavoritesList()
   const traderInsightsQuery = useTraderInsightsQuery(
     tier,
     selectedProtocols,
@@ -41,11 +43,8 @@ const Traders = () => {
 
   const listId = useMemo(() => {
     if (!favoritesList || favoritesList.length === 0) {
-      console.log('error')
-
       return null
     }
-    console.log('favoritesList', favoritesList)
 
     return favoritesList[0].id
   }, [favoritesList])
@@ -68,48 +67,50 @@ const Traders = () => {
           <TradersTable protocols={selectedProtocols} />
         </div>
 
-        <div className="flex h-full w-[455px] flex-col border-l border-border-background">
-          {favorites ? (
-            <Dropdown name="Favorites List">
-              {wallet ? (
-                <Favorites />
-              ) : (
-                <div className="grid h-full place-content-center border-t border-border-background">
-                  <ConnectButton />
-                </div>
-              )}
-            </Dropdown>
-          ) : (
-            <Dropdown name="Filters">
-              <Filters
-                filters={filters}
-                selectedProtocols={[selectedProtocols, setSelectedProtocols]}
+        {isDesktop && (
+          <div className="flex h-full w-[455px] flex-col border-l border-border-background">
+            {favorites ? (
+              <Dropdown name="Favorites List">
+                {wallet ? (
+                  <Favorites />
+                ) : (
+                  <div className="grid h-full place-content-center border-t border-border-background">
+                    <ConnectButton />
+                  </div>
+                )}
+              </Dropdown>
+            ) : (
+              <Dropdown name="Filters">
+                <Filters
+                  filters={filters}
+                  selectedProtocols={[selectedProtocols, setSelectedProtocols]}
+                />
+              </Dropdown>
+            )}
+
+            <Dropdown name="Trader Insights" sub="24h">
+              <TraderInsights
+                tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
+                isLoading={
+                  favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
+                }
               />
             </Dropdown>
-          )}
 
-          <Dropdown name="Trader Insights" sub="24h">
-            <TraderInsights
-              tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
-              isLoading={
-                favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
-              }
-            />
-          </Dropdown>
-
-          <Dropdown name="Activity Feed">
-            <ActivityFeed
-              data={
-                favorites
-                  ? favoritesTraderInsightsQuery.data?.activity_feed
-                  : traderInsightsQuery.data?.activity_feed
-              }
-              isLoading={
-                favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
-              }
-            />
-          </Dropdown>
-        </div>
+            <Dropdown name="Activity Feed">
+              <ActivityFeed
+                data={
+                  favorites
+                    ? favoritesTraderInsightsQuery.data?.activity_feed
+                    : traderInsightsQuery.data?.activity_feed
+                }
+                isLoading={
+                  favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
+                }
+              />
+            </Dropdown>
+          </div>
+        )}
       </div>
     </div>
   )
