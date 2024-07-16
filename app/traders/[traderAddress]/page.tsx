@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
+import { toast } from 'sonner'
 import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
 import { Copy, Share2, Star } from 'react-feather'
@@ -46,7 +47,6 @@ import { useSettingsStore } from '../../../stores'
 import { cn, copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
-import { toast } from 'sonner'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
