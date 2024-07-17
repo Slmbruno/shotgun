@@ -3,13 +3,12 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import {
   flexRender,
+  ExpandedState,
   useReactTable,
   getCoreRowModel,
-  createColumnHelper,
   getExpandedRowModel,
-  ExpandedState,
 } from '@tanstack/react-table'
-import { ChevronRight, Search } from 'react-feather'
+import { Search } from 'react-feather'
 import { AnimatePresence, motion } from 'framer-motion'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 
@@ -19,16 +18,12 @@ import RowDetails from './RowDetails'
 import FiltersDialog from './FiltersDialog'
 import FiltersSelection from './FiltersSelection'
 import TableFallback from '../../../components/TableFallback'
-import CurrencyCell from '../../../components/tableCells/OpenInterestCell'
-import { Image, ImagesStack, Input, Skeleton, TabSwitch } from '../../../components/ui'
+import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
+import { columns } from './columns'
 import { MarketGlobalStats } from '../../../types'
-import { Cell } from '../../../components/tableCells'
-import { formatPercentage } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
-
-const columnHelper = createColumnHelper<MarketGlobalStats>()
 
 const tabs = ['tokens', 'protocols'] as const
 
@@ -43,170 +38,48 @@ const MarketsTable = () => {
     parseAsStringLiteral(tabs).withDefault('tokens')
   )
 
-  const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery(
+  const { data, isLoading } = useGlobalStatsAggregatedQuery(
     activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
     selectedTokens,
     selectedProtocols
   )
 
-  const columns = useMemo(() => {
-    const columns = [
-      columnHelper.display({
-        id: 'expander',
-        cell: ({ row }) => (
-          <AnimatePresence>
-            <motion.div
-              initial={{ rotate: 0, transformOrigin: 'center' }}
-              animate={{ rotate: row.getIsExpanded() ? 90 : 0 }}
-              transition={{ duration: 0.2 }}
-              style={{ display: 'inline-block' }}
-            >
-              <ChevronRight size={16} />
-            </motion.div>
-          </AnimatePresence>
-        ),
-      }),
-      columnHelper.display({
-        header: 'Market',
-        cell: ({ row }) => (
-          <div className="flex items-center gap-3">
-            {activeTab === 'tokens' ? (
-              <>
-                <Image
-                  alt=""
-                  src={row.original.pair?.image || ''}
-                  className="size-6 rounded-full"
-                />
-                <div>
-                  <p>{row.original.pair?.denom}</p>
-                  {row.original.protocols && (
-                    <ImagesStack
-                      className="mt-1"
-                      images={row.original.protocols.map((entry) => MARKETS[entry].image)}
-                    />
-                  )}
-                </div>
-              </>
-            ) : row.original.protocols && row.original.protocols?.length > 0 ? (
-              <>
-                <Image
-                  alt=""
-                  src={MARKETS[row.original.protocols[0]].image}
-                  className="size-6 rounded-full"
-                />
-                <div>
-                  <p>{MARKETS[row.original.protocols[0]].name}</p>
-                  {row.original.pair && (
-                    <ImagesStack className="mt-1" images={[row.original.pair?.image]} />
-                  )}
-                </div>
-              </>
-            ) : (
-              <>N / A</>
-            )}
-          </div>
-        ),
-      }),
-      columnHelper.display({
-        header: 'Open Interest',
-        cell: ({ row }) => (
-          <CurrencyCell
-            vol={row.original.long_total_volume + row.original.short_total_volume}
-            orders={row.original.long_total_count + row.original.short_total_count}
-          />
-        ),
-      }),
-      columnHelper.display({
-        header: 'Long Volume',
-        cell: ({ row }) => (
-          <CurrencyCell
-            vol={row.original.long_total_volume}
-            orders={row.original.long_total_count}
-          />
-        ),
-      }),
-      columnHelper.display({
-        header: 'Short Volume',
-        cell: ({ row }) => (
-          <CurrencyCell
-            vol={row.original.short_total_volume}
-            orders={row.original.short_total_count}
-          />
-        ),
-      }),
-      columnHelper.display({
-        header: 'Avg. Funding Rate',
-        cell: ({}) => {
-          return (
-            <Cell
-              colorCoded={false}
-              value={55.53}
-              percentage
-              className="text-end text-loss-focus"
-            />
-          )
-        },
-      }),
-      columnHelper.display({
-        header: 'Sentiment',
-        cell: ({ row }) => {
-          const totalVolume = row.original.long_total_volume + row.original.short_total_volume
-
-          const longPercentage = (row.original.long_total_volume * 100) / totalVolume
-
-          return (
-            <div className="flex w-full flex-col gap-2">
-              {longPercentage > 50 ? (
-                <p className="text-text-secondary">
-                  Long <span className="text-text">{formatPercentage(longPercentage)}</span>
-                </p>
-              ) : (
-                <p className="text-text-secondary">
-                  Short <span className="text-text">{formatPercentage(100 - longPercentage)}</span>
-                </p>
-              )}
-              <div className="flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
-                <div
-                  className={cn('h-full rounded-3xl bg-[#539A67]')}
-                  style={{ width: `${longPercentage}%` }}
-                />
-              </div>
-            </div>
-          )
-        },
-      }),
-    ]
-
+  const columnsData = useMemo(() => {
     return isLoading
       ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
       : columns
-  }, [isLoading, activeTab])
+  }, [isLoading])
 
-  const data = useMemo<MarketGlobalStats[]>(() => {
+  const tableData = useMemo<MarketGlobalStats[]>(() => {
     if (isLoading) {
       return Array(20).fill({})
     }
 
-    if (!tableData) {
+    if (!data) {
       return []
     }
 
     if (!inputValue) {
-      return tableData
+      // TODO: is this necessary?
+      return data
     }
 
-    //TODO
-    return tableData?.filter(
-      (entry) =>
-        entry.pair?.denom.toLowerCase().includes(inputValue.toLowerCase()) ||
-        (entry.protocols?.[0] &&
-          MARKETS[entry.protocols?.[0]]?.name.toLowerCase().includes(inputValue.toLowerCase()))
-    )
-  }, [inputValue, isLoading, tableData])
+    const filteredData = data?.filter((entry) => {
+      if (entry.aggregated_by === 'TOKEN') {
+        return entry.pair.denom.toLowerCase().includes(inputValue.toLowerCase())
+      }
+
+      if (entry.aggregated_by === 'PROTOCOL') {
+        return MARKETS[entry.protocol].name.toLowerCase().includes(inputValue.toLowerCase())
+      }
+    })
+
+    return filteredData
+  }, [inputValue, isLoading, data])
 
   const table = useReactTable<MarketGlobalStats>({
-    data,
-    columns,
+    data: tableData,
+    columns: columnsData,
     state: {
       expanded: expandedState,
     },
@@ -343,18 +216,17 @@ const MarketsTable = () => {
                             transition={{ duration: 0.2 }}
                             className="w-full"
                           >
-                            {/* {console.log(row.original)}
-                            {console.log(
-                              'pairs',
-                              row.original.pair ? [row.original.pair.denom] : selectedTokens
-                            )} */}
                             <RowDetails
-                              tokenView={activeTab === 'tokens'}
+                              tokenView={row.original.aggregated_by === 'TOKEN'}
                               selectedTokens={
-                                row.original.pair ? [row.original.pair.denom] : selectedTokens
+                                row.original.aggregated_by === 'PROTOCOL'
+                                  ? row.original.pairs.map((pair) => pair.denom)
+                                  : selectedTokens
                               }
                               selectedProtocols={
-                                row.original.protocols ? row.original.protocols : selectedProtocols
+                                row.original.aggregated_by === 'TOKEN'
+                                  ? row.original.protocols
+                                  : selectedProtocols
                               }
                             />
                           </motion.div>

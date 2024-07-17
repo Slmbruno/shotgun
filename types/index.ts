@@ -77,6 +77,7 @@ export interface AvgTraderStats {
 }
 
 export type TraderStats = {
+  protocol: MarketKeys | null // TODO: check
   protocols: MarketKeys[]
   wallet_address: string
   tier: Tier
@@ -142,14 +143,7 @@ export enum TraderStatsFilter {
   LAST_CLOSED_TRADE = 'last_closed_trade',
 }
 
-export interface MarketGlobalStats {
-  protocols: MarketKeys[] | null
-  pair: {
-    id: string
-    name: string
-    denom: string
-    image: string
-  } | null
+type GlobalStatsBase = {
   long_total_count: number
   long_total_volume: number
   long_total_colateral: number
@@ -157,6 +151,27 @@ export interface MarketGlobalStats {
   short_total_volume: number
   short_total_colateral: number
 }
+
+type Pair = {
+  id: string
+  name: string
+  denom: string
+  image: string
+}
+
+type MarketGlobalTokenStats = {
+  aggregated_by: 'TOKEN'
+  pair: Pair
+  protocols: MarketKeys[]
+} & GlobalStatsBase
+
+type MarketGlobalProtocolStats = {
+  aggregated_by: 'PROTOCOL'
+  pairs: Pair[]
+  protocol: MarketKeys
+} & GlobalStatsBase
+
+export type MarketGlobalStats = MarketGlobalProtocolStats | MarketGlobalTokenStats
 
 export interface TierStats
   extends Omit<TraderStats, 'protocol' | 'wallet_address' | 'has_open_trade' | 'protocols'> {}

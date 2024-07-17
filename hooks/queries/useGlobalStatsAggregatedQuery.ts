@@ -5,11 +5,6 @@ import { queryKeys } from '../../constants/queryKeys'
 import { MarketKeys } from '../../constants/markets'
 import { AggregationType, MarketGlobalStats } from '../../types'
 
-// type ApiResponse = {
-//   aggreagte_by: string
-//   response: MarketGlobalStats[]
-// }
-
 const useGlobalStatsAggregatedQuery = (
   aggregatedBy: AggregationType,
   tokens: string[],
