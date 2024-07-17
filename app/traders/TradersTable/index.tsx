@@ -76,6 +76,8 @@ const TradersTable = ({ protocols }: Props) => {
   const router = useRouter()
 
   const tradersAddresses = useMemo(() => {
+    if (!favorites) return []
+
     const favoriteAddressesList = new Set<string>()
 
     favoritesList?.forEach((list) =>
@@ -83,7 +85,7 @@ const TradersTable = ({ protocols }: Props) => {
     )
 
     return Array.from(favoriteAddressesList)
-  }, [favoritesList])
+  }, [favorites, favoritesList])
 
   const { data: tableData, isLoading } = useTradersQuery(
     tier,
