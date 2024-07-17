@@ -20,11 +20,11 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'PnL',
-    cell: ({}) => <Cell value={7634} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
   columnHelper.display({
     header: 'ROI',
-    cell: ({}) => <Cell value={4542} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.roi} />,
   }),
   columnHelper.display({
     header: 'Win Rate',

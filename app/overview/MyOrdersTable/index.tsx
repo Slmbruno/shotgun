@@ -88,7 +88,13 @@ const MyOrdersTable = () => {
                   })}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className={cn('flex flex-1 truncate px-4 py-3 text-sm')}>
+                    <td
+                      key={cell.id}
+                      className={cn(
+                        'flex truncate px-4 py-3 text-sm',
+                        cell.column.id === 'Time' ? 'w-10' : 'flex-1'
+                      )}
+                    >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}

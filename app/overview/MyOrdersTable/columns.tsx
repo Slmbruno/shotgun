@@ -10,9 +10,8 @@ import { MARKETS } from '../../../constants/markets'
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
-  columnHelper.accessor('open_block_time', {
+  columnHelper.display({
     header: 'Time',
-    enableSorting: true,
     cell: ({ row }) => (
       <p className="text-text-muted">{getTimeDifference(row.original.open_block_time)}</p>
     ),
