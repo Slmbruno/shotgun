@@ -144,6 +144,7 @@ export enum TraderStatsFilter {
 }
 
 type GlobalStatsBase = {
+  aggregate_by: AggregationType
   long_total_count: number
   long_total_volume: number
   long_total_colateral: number

@@ -2,47 +2,36 @@
 
 import React, { useMemo } from 'react'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
-import { useTradesQuery } from '../../../hooks/queries'
+import { useTradersQuery } from '../../../hooks/queries'
 
+import { Skeleton } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import { SortDir, Trade } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
-import { Skeleton } from '../../../components/ui'
-
-const tradesSorting = ['open_block_time', 'size'] as const
-export type TradesSortType = (typeof tradesSorting)[number]
+import { SortDir, Tier, TraderStats } from '../../../types'
 
 interface Props {
   protocols: MarketKeys[]
 }
 
 const FollowersTable = ({ protocols }: Props) => {
-  const [{ isOpen, page, pageSize, sortBy, sortDir }] = useQueryStates({
-    isOpen: parseAsBoolean.withDefault(true),
-    page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(5),
-    sortBy: parseAsStringLiteral(tradesSorting).withDefault('size'),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-  })
-
-  const { data: tableData, isLoading } = useTradesQuery(
-    [],
+  const { data: tableData, isLoading } = useTradersQuery(
+    Tier.ALL_TIME,
+    'number_followers',
+    SortDir.DESC,
+    0,
+    1,
+    true,
     protocols,
-    isOpen,
-    sortBy,
-    sortDir,
-    pageSize,
-    pageSize * page
+    [],
+    []
   )
-
   const data = useMemo(
-    () => (isLoading ? Array(pageSize).fill({}) : tableData?.response || []),
-    [isLoading, pageSize, tableData]
+    () => (isLoading ? Array(10).fill({}) : tableData?.response || []),
+    [isLoading, tableData]
   )
 
   const columnsData = useMemo(
@@ -53,7 +42,7 @@ const FollowersTable = ({ protocols }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<Trade>({
+  const table = useReactTable<TraderStats>({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
@@ -62,9 +51,9 @@ const FollowersTable = ({ protocols }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background text-loss-focus">
+    <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background">
       <table className="size-full border-collapse">
-        <thead className="sticky top-0 z-10 grid border-b border-border-background">
+        <thead className="sticky top-0 z-10 border-b border-border-background">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="flex">
               {headerGroup.headers.map((header) => (
@@ -72,7 +61,8 @@ const FollowersTable = ({ protocols }: Props) => {
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn(
-                    'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                    'flex truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                    header.id === '#' ? 'w-10' : 'flex-1',
                     {
                       ['justify-end']:
                         header.id === 'Followers' ||
@@ -107,14 +97,18 @@ const FollowersTable = ({ protocols }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className={cn('flex flex-1 items-center truncate px-4 py-3', {
-                      ['justify-end']:
-                        cell.column.id === 'Followers' ||
-                        cell.column.id === 'PnL' ||
-                        cell.column.id === 'ROI' ||
-                        cell.column.id === 'Win Rate',
-                      ['border-t border-border-background']: index > 0,
-                    })}
+                    className={cn(
+                      'flex items-center truncate px-4 py-3',
+                      cell.column.id === '#' ? 'w-10' : 'flex-1',
+                      {
+                        ['justify-end']:
+                          cell.column.id === 'Followers' ||
+                          cell.column.id === 'PnL' ||
+                          cell.column.id === 'ROI' ||
+                          cell.column.id === 'Win Rate',
+                        ['border-t border-border-background']: index > 0,
+                      }
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>

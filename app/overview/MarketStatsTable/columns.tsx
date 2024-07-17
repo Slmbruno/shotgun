@@ -14,8 +14,12 @@ export const columns = [
     header: 'Tokens',
     cell: ({ row }) => (
       <div className="flex items-center gap-3 truncate">
-        <Image alt="" src={row.original.pair?.image || ''} className="size-6 rounded-full" />
-        <p className="truncate">{row.original.pair?.denom}</p>
+        {row.original.aggregate_by === 'TOKEN' && (
+          <>
+            <Image alt="" src={row.original.pair.image || ''} className="size-6 rounded-full" />
+            <p className="truncate">{row.original.pair.denom}</p>
+          </>
+        )}
       </div>
     ),
   }),

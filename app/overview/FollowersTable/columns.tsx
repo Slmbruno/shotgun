@@ -1,9 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Trade } from '../../../types'
+import { TraderStats } from '../../../types'
 import { Cell, TraderCell } from '../../../components/tableCells'
 
-const columnHelper = createColumnHelper<Trade>()
+const columnHelper = createColumnHelper<TraderStats>()
 
 export const columns = [
   columnHelper.display({
@@ -12,11 +12,11 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Trader',
-    cell: ({ row }) => <TraderCell data={row.original} />,
+    cell: ({ row }) => <TraderCell address={row.original.wallet_address} />,
   }),
   columnHelper.display({
     header: 'Followers',
-    cell: ({}) => <p>50.1</p>,
+    cell: ({ row }) => <p>{row.original.number_followers}</p>,
   }),
   columnHelper.display({
     header: 'PnL',
@@ -28,6 +28,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Win Rate',
-    cell: ({}) => <p>50.1</p>,
+    cell: ({ row }) => <p>{row.original.number_followers}</p>,
   }),
 ]

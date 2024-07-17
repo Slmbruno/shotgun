@@ -37,16 +37,16 @@ export const columns = [
       <div className="flex items-center gap-3">
         {row.original.aggregate_by === 'TOKEN' ? (
           <>
-            <Image alt="" src={row.original.pair?.image || ''} className="size-6 rounded-full" />
+            <Image alt="" src={row.original.pair.image || ''} className="size-6 rounded-full" />
             <div>
-              <p>{row.original.pair?.denom}</p>
+              <p>{row.original.pair.denom}</p>
               <ImagesStack
                 className="mt-1"
                 images={row.original.protocols.map((entry) => MARKETS[entry].image)}
               />
             </div>
           </>
-        ) : row.original.aggregate_by === 'PROTOCOL' ? (
+        ) : (
           <>
             <Image
               alt=""
@@ -58,8 +58,6 @@ export const columns = [
               <ImagesStack className="mt-1" images={row.original.pairs.map((pair) => pair.image)} />
             </div>
           </>
-        ) : (
-          <>N / A</>
         )}
       </div>
     ),

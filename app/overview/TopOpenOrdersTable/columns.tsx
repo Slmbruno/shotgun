@@ -9,7 +9,7 @@ const columnHelper = createColumnHelper<Trade>()
 export const columns = [
   columnHelper.display({
     header: 'Trader',
-    cell: ({ row }) => <TraderCell data={row.original} />,
+    cell: ({ row }) => <TraderCell address={row.original.wallet_address} />,
   }),
   columnHelper.display({
     header: 'Entry',
