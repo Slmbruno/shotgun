@@ -33,6 +33,7 @@ const MarketStatsTable = () => {
 
   const data = useMemo(() => {
     if (isLoading) return Array(5).fill({})
+    console.log(tableData)
 
     return (tableData || [])
       .sort((a, b) => {
