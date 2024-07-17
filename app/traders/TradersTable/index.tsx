@@ -93,10 +93,10 @@ const TradersTable = ({ protocols }: Props) => {
     sortDir,
     pageSize * page,
     pageSize,
-    openOrders,
     protocols,
     Object.values(filters).filter((filter) => filter.isActive),
     pagination,
+    openOrders,
     tradersAddresses
   )
 

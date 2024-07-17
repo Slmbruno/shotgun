@@ -45,7 +45,7 @@ function Overview() {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [protocol, setProtocol] = useQueryState(
     'protocol',
-    parseAsStringEnum(Object.values(MarketKeys)).withDefault(MarketKeys.GMX)
+    parseAsStringEnum(Object.values(MarketKeys))
   )
 
   const isDesktop = useIsDesktop()
@@ -61,22 +61,28 @@ function Overview() {
           <div className="mb-9 flex w-fit items-center gap-6">
             <h1 className="text-2xl">Overview</h1>
 
-            <Select.Select value={protocol} onValueChange={(val: MarketKeys) => setProtocol(val)}>
-              <Select.SelectTrigger size="sm">
+            <Select.Select
+              value={protocol ?? 'All'}
+              onValueChange={(val: MarketKeys | 'All') => setProtocol(val === 'All' ? null : val)}
+            >
+              <Select.SelectTrigger size="sm" className="w-28">
                 <div className="flex items-center gap-2">
-                  <Image
-                    alt=""
-                    src={MARKETS[protocol].image}
-                    width={16}
-                    height={16}
-                    className="rounded-full"
-                  />
+                  {protocol && (
+                    <Image
+                      alt=""
+                      src={MARKETS[protocol].image}
+                      width={16}
+                      height={16}
+                      className="rounded-full"
+                    />
+                  )}
                   <Select.SelectValue />
                 </div>
               </Select.SelectTrigger>
               <Select.SelectContent>
                 <Select.SelectGroup>
-                  {Object.values(MarketKeys)?.map((entry, idx) => (
+                  <Select.SelectItem value="All">All</Select.SelectItem>
+                  {Object.values(MarketKeys).map((entry, idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <Image
                         alt=""
@@ -105,10 +111,10 @@ function Overview() {
         </div>
         <div className="grid grid-cols-1 gap-x-7 gap-y-9 xl:grid-cols-2">
           <Wrapper title="Most Followed Traders" route="/traders">
-            <FollowersTable protocols={[protocol]} />
+            <FollowersTable />
           </Wrapper>
           <Wrapper title="Top Open Orders" route="/orders">
-            <TopOpenOrdersTable protocols={[protocol]} />
+            <TopOpenOrdersTable protocols={protocol ? [protocol] : []} />
           </Wrapper>
           <Wrapper title="Market Stats" route="/markets">
             <MarketStatsTable />
@@ -125,7 +131,7 @@ function Overview() {
         </div>
       </div>
 
-      {isDesktop && <InfoPanel protocol={protocol} />}
+      {isDesktop && <InfoPanel />}
     </div>
   )
 }

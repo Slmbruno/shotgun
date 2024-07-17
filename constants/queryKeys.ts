@@ -30,10 +30,10 @@ export const queryKeys = {
     sortDir: SortDir,
     offset: number,
     limit: number,
-    hasOpenTrade: boolean | null,
     selectedProtocols: MarketKeys[],
     filters: Filter[],
-    traderAddressesParam: string
+    traderAddresses?: string[],
+    hasOpenTrade?: boolean
   ) => [
     'traders',
     tier,
@@ -44,7 +44,7 @@ export const queryKeys = {
     hasOpenTrade,
     selectedProtocols,
     filters,
-    traderAddressesParam,
+    traderAddresses,
   ],
   traderTierStats: (traderAddress: string, tier: Tier, market: MarketKeys | null) => [
     'traderTierStats',

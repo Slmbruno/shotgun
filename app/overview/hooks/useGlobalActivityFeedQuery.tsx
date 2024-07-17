@@ -2,9 +2,11 @@ import { useQuery } from '@tanstack/react-query'
 
 import { queryKeys } from '../queryKeys'
 import { MarketToken } from '../../../types'
+import handleApiResponse from '../../../utils/api'
 import { MarketKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
+//TODO
 export type ActivityFeed = {
   wallet_address: string
   index_token: MarketToken
@@ -31,14 +33,11 @@ export type ActivityFeed = {
 const useGlobalActivityFeedQuery = (limit: number) => {
   return useQuery<ActivityFeed[]>({
     queryKey: queryKeys.globalActivityFeed(limit),
-    queryFn: async () =>
-      await fetch(`${apiBaseUrl}/global-activity-feed?limit=${limit}`).then((res) => {
-        if (!res.ok) {
-          throw new Error()
-        }
+    queryFn: async () => {
+      const res = await fetch(`${apiBaseUrl}/global-activity-feed?limit=${limit}`)
 
-        return res.json()
-      }),
+      return handleApiResponse(res)
+    },
   })
 }
 

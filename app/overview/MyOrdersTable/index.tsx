@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useMemo } from 'react'
-import { parseAsStringLiteral, useQueryState } from 'nuqs'
+import { parseAsStringEnum, parseAsStringLiteral, useQueryState } from 'nuqs'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
 import { useTraderTradesQuery } from '../../../hooks/queries'
@@ -12,16 +12,17 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { Trade } from '../../../types'
+import { useSettingsStore } from '../../../stores'
 import { MarketKeys } from '../../../constants/markets'
 
-interface Props {
-  address: string
-  protocol: MarketKeys
-}
 const tabs = ['Open', 'Closed'] as const
 
-const MyOrdersTable = ({ address, protocol }: Props) => {
-  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
+const MyOrdersTable = () => {
+  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys)))
+
+  const wallet = useSettingsStore((s) => s.wallet)
+
+  const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || '', protocol)
 
   const [activeTab, setActiveTab] = useQueryState(
     'orders',

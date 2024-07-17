@@ -12,13 +12,8 @@ import ConnectButton from '../../components/ConnectButton'
 
 import { useCurrencyFormat } from '../../hooks'
 import { useSettingsStore } from '../../stores'
-import { MarketKeys } from '../../constants/markets'
 
-type Props = {
-  protocol: MarketKeys
-}
-
-const InfoPanel = ({ protocol }: Props) => {
+const InfoPanel = () => {
   const activityFeedQuery = useGlobalActivityFeedQuery(10)
 
   const { formatCurrency } = useCurrencyFormat()
@@ -29,7 +24,7 @@ const InfoPanel = ({ protocol }: Props) => {
     <div className="flex h-full w-[455px] flex-col border-l border-border-background">
       <Dropdown name="Your Positions">
         {wallet ? (
-          <MyOrdersTable address={wallet.address} protocol={protocol} />
+          <MyOrdersTable />
         ) : (
           <div className="flex h-full flex-col items-center justify-center">
             <p className="mb-6 text-center">CHECK YOUR CURRENT POSITIONS</p>

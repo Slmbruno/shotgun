@@ -10,12 +10,11 @@ const handleApiResponse = async (res: Response) => {
     const errorData: ApiError = await res.json()
 
     toast.error(errorData.error)
-    console.log('errorData', errorData)
+
     throw new Error(errorData.error)
   }
-  const data = await res.json()
-  console.log('resData', data)
-  return data
+
+  return await res.json()
 }
 
 export default handleApiResponse

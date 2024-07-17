@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { apiBaseUrl } from './../useCurrenciesApi'
 import { MarketKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
+import handleApiResponse from '../../utils/api'
 import { Filter, SortDir, StatsKeys, Tier, TraderStats } from '../../types'
 
 interface ApiResponse {
@@ -10,6 +11,7 @@ interface ApiResponse {
   total: number
 }
 
+//TODO
 export type Pagination = {
   protocol: MarketKeys
   current_offset: number
@@ -22,18 +24,12 @@ const useTradersQuery = (
   sortDir: SortDir,
   offset: number,
   limit: number,
-  hasOpenTrade: boolean,
   protocols: MarketKeys[],
   filters: Filter[],
   pagination: Pagination,
+  hasOpenTrade?: boolean,
   traderAddresses?: string[]
 ) => {
-  const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
-  const traderAddressesParam =
-    traderAddresses && traderAddresses.length > 0
-      ? `&traders_address_list=${traderAddresses.join(`&traders_address_list=`)}`
-      : ''
-
   return useQuery<ApiResponse>({
     queryKey: queryKeys.traders(
       tier,
@@ -41,33 +37,35 @@ const useTradersQuery = (
       sortDir,
       offset,
       limit,
-      hasOpenTrade,
       protocols,
       filters,
-      traderAddressesParam
+      traderAddresses,
+      hasOpenTrade
     ),
     queryFn: async () => {
-      const res = await fetch(
-        `${apiBaseUrl}/traders/tier_stats?tier=${tier}&has_open_trade=${hasOpenTrade}${
-          sortBy ? `&sort_by=${sortBy}` : ''
-        }${sortDir ? `&sort_direction=${sortDir}` : ''}&limit=${limit}${protocolsParam}${traderAddressesParam}`,
-        {
-          method: 'POST',
-          headers: {
-            accept: 'application/json',
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ stats_filters: filters, pagination }),
-        }
-      ).then((res) => {
-        if (!res.ok) {
-          return { response: [], total: 0 }
-        }
+      const url = new URL(`${apiBaseUrl}/traders/tier_stats`)
 
-        return res.json()
+      url.searchParams.append('tier', tier)
+      url.searchParams.append('sort_direction', sortDir)
+      url.searchParams.append('limit', limit.toString())
+      if (protocols.length > 0) {
+        protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
+      }
+      if (traderAddresses && traderAddresses.length > 0) {
+        traderAddresses.forEach((address) =>
+          url.searchParams.append('traders_address_list', address)
+        )
+      }
+      if (hasOpenTrade) url.searchParams.append('has_open_trade', hasOpenTrade.toString())
+      if (sortBy) url.searchParams.append('sort_by', sortBy)
+
+      const res = await fetch(`${url.toString()}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stats_filters: filters, pagination }),
       })
 
-      return res
+      return handleApiResponse(res)
     },
   })
 }
