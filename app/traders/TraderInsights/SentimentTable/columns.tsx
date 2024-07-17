@@ -17,16 +17,16 @@ export const columns = [
         <Image
           alt=""
           className="size-[14px] rounded-full border border-background-surface2"
-          src={row.original.pair?.image}
+          src={row.original.aggregate_by === 'TOKEN' ? row.original.pair.image : ''}
         />
-        <p>{row.original.pair?.denom}</p>
+        <p>{row.original.aggregate_by === 'TOKEN' ? row.original.pair.denom : ''}</p>
       </div>
     ),
   }),
   columnHelper.display({
     header: 'Markets',
     cell: ({ row }) =>
-      row.original.protocols ? (
+      row.original.aggregate_by === 'TOKEN' ? (
         <ImagesStack images={row.original.protocols.map((e) => MARKETS[e].image)} />
       ) : (
         <>N / A</>

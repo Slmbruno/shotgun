@@ -23,7 +23,7 @@ const FollowersTable = ({ protocols }: Props) => {
     'number_followers',
     SortDir.DESC,
     0,
-    1,
+    10,
     true,
     protocols,
     [],
