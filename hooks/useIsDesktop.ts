@@ -1,21 +1,29 @@
 import { useEffect, useState } from 'react'
 
 const useIsDesktop = () => {
-  const [width, setWidth] = useState<number>(window.innerWidth)
+  const [width, setWidth] = useState<number | null>(null)
 
-  useEffect(() => {
-    function handleWindowSizeChange() {
+  // Define the function outside of the useEffect hook
+  const handleWindowSizeChange = () => {
+    if (typeof window !== 'undefined') {
       setWidth(window.innerWidth)
     }
+  }
 
-    window.addEventListener('resize', handleWindowSizeChange)
+  useEffect(() => {
+    // Check if window is defined (i.e., the code is running on the client side)
+    if (typeof window !== 'undefined') {
+      setWidth(window.innerWidth)
 
-    return () => {
-      window.removeEventListener('resize', handleWindowSizeChange)
+      window.addEventListener('resize', handleWindowSizeChange)
+
+      return () => {
+        window.removeEventListener('resize', handleWindowSizeChange)
+      }
     }
   }, [])
 
-  const isDesktop = width > 1024 // tailwind lg: def
+  const isDesktop = width !== null ? width > 1024 : false // tailwind lg: def
 
   return isDesktop
 }
