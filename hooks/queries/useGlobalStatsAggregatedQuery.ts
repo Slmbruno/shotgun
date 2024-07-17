@@ -18,15 +18,13 @@ const useGlobalStatsAggregatedQuery = (
     queryFn: async () =>
       await fetch(
         `${apiBaseUrl}/markets/global_stats_aggregated?aggregate_by=${aggregatedBy}${protocolsParam}${pairsParam}`
-      )
-        .then((res) => {
-          if (!res.ok) {
-            throw new Error('Network response was not ok')
-          }
+      ).then((res) => {
+        if (!res.ok) {
+          throw new Error('Network response was not ok')
+        }
 
-          return res.json()
-        })
-        .then((data) => data.response as MarketGlobalStats[]),
+        return res.json()
+      }),
   })
 }
 

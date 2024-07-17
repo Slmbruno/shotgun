@@ -35,7 +35,7 @@ export const columns = [
     header: 'Market',
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
-        {row.original.aggregated_by === 'TOKEN' ? (
+        {row.original.aggregate_by === 'TOKEN' ? (
           <>
             <Image alt="" src={row.original.pair?.image || ''} className="size-6 rounded-full" />
             <div>
@@ -46,7 +46,7 @@ export const columns = [
               />
             </div>
           </>
-        ) : row.original.aggregated_by === 'PROTOCOL' ? (
+        ) : row.original.aggregate_by === 'PROTOCOL' ? (
           <>
             <Image
               alt=""

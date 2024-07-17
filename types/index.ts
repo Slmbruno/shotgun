@@ -160,13 +160,13 @@ type Pair = {
 }
 
 type MarketGlobalTokenStats = {
-  aggregated_by: 'TOKEN'
+  aggregate_by: 'TOKEN'
   pair: Pair
   protocols: MarketKeys[]
 } & GlobalStatsBase
 
 type MarketGlobalProtocolStats = {
-  aggregated_by: 'PROTOCOL'
+  aggregate_by: 'PROTOCOL'
   pairs: Pair[]
   protocol: MarketKeys
 } & GlobalStatsBase

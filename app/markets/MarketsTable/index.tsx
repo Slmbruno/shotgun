@@ -65,11 +65,11 @@ const MarketsTable = () => {
     }
 
     const filteredData = data?.filter((entry) => {
-      if (entry.aggregated_by === 'TOKEN') {
+      if (entry.aggregate_by === 'TOKEN') {
         return entry.pair.denom.toLowerCase().includes(inputValue.toLowerCase())
       }
 
-      if (entry.aggregated_by === 'PROTOCOL') {
+      if (entry.aggregate_by === 'PROTOCOL') {
         return MARKETS[entry.protocol].name.toLowerCase().includes(inputValue.toLowerCase())
       }
     })
@@ -217,14 +217,14 @@ const MarketsTable = () => {
                             className="w-full"
                           >
                             <RowDetails
-                              tokenView={row.original.aggregated_by === 'TOKEN'}
+                              tokenView={row.original.aggregate_by === 'TOKEN'}
                               selectedTokens={
-                                row.original.aggregated_by === 'PROTOCOL'
+                                row.original.aggregate_by === 'PROTOCOL'
                                   ? row.original.pairs.map((pair) => pair.denom)
                                   : selectedTokens
                               }
                               selectedProtocols={
-                                row.original.aggregated_by === 'TOKEN'
+                                row.original.aggregate_by === 'TOKEN'
                                   ? row.original.protocols
                                   : selectedProtocols
                               }
