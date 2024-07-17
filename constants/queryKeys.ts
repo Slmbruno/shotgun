@@ -32,8 +32,20 @@ export const queryKeys = {
     limit: number,
     hasOpenTrade: boolean | null,
     selectedProtocols: MarketKeys[],
-    filters: Filter[]
-  ) => ['traders', tier, sortBy, sortDir, offset, limit, hasOpenTrade, selectedProtocols, filters],
+    filters: Filter[],
+    traderAddressesParam: string
+  ) => [
+    'traders',
+    tier,
+    sortBy,
+    sortDir,
+    offset,
+    limit,
+    hasOpenTrade,
+    selectedProtocols,
+    filters,
+    traderAddressesParam,
+  ],
   traderTierStats: (traderAddress: string, tier: Tier, market: MarketKeys | null) => [
     'traderTierStats',
     traderAddress,

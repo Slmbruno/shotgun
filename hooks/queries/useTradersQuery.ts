@@ -43,7 +43,8 @@ const useTradersQuery = (
       limit,
       hasOpenTrade,
       protocols,
-      filters
+      filters,
+      traderAddressesParam
     ),
     queryFn: async () => {
       const res = await fetch(
