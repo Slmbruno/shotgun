@@ -12,9 +12,12 @@ import ConnectButton from '../../components/ConnectButton'
 
 import { useCurrencyFormat } from '../../hooks'
 import { useSettingsStore } from '../../stores'
+import { parseAsStringEnum, useQueryState } from 'nuqs'
+import { MarketKeys } from '../../constants/markets'
 
 const InfoPanel = () => {
-  const activityFeedQuery = useGlobalActivityFeedQuery(10)
+  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys))) // Is it better this way or pass dow through props
+  const activityFeedQuery = useGlobalActivityFeedQuery(10, protocol)
 
   const { formatCurrency } = useCurrencyFormat()
 

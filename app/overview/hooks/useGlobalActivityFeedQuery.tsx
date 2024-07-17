@@ -30,11 +30,16 @@ export type ActivityFeed = {
   realised_pnl: number | null
 }
 
-const useGlobalActivityFeedQuery = (limit: number) => {
+const useGlobalActivityFeedQuery = (limit: number, protocol: MarketKeys | null) => {
   return useQuery<ActivityFeed[]>({
-    queryKey: queryKeys.globalActivityFeed(limit),
+    queryKey: queryKeys.globalActivityFeed(limit, protocol),
     queryFn: async () => {
-      const res = await fetch(`${apiBaseUrl}/global-activity-feed?limit=${limit}`)
+      const url = new URL(`${apiBaseUrl}/global-activity-feed`)
+
+      url.searchParams.append('limit', limit.toString())
+      protocol && url.searchParams.append('protocol', protocol)
+
+      const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
