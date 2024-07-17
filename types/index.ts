@@ -77,7 +77,6 @@ export interface AvgTraderStats {
 }
 
 export type TraderStats = {
-  protocol: MarketKeys | null
   protocols: MarketKeys[]
   wallet_address: string
   tier: Tier
@@ -92,6 +91,7 @@ export type TraderStats = {
   wins: number
   losses: number
   win_rate: number
+  number_followers: number
   profit_rate: number
   win_loss_ratio: number
   pnl_ratio: number
@@ -215,6 +215,7 @@ export const statsKeysLabelMap: { [key in TierStatsKeys]: string } = {
   avg_leverage: 'Avg. Lev',
   min_leverage: 'Min. Lev',
   max_leverage: 'Max. Lev',
+  number_followers: '',
 }
 
 export enum TradeStatus {

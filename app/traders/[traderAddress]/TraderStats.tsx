@@ -106,7 +106,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
       <div className="h-full w-px bg-border-secondary" />
 
       <Wrapper label="Followers" isLoading={tierStatsQuery.isLoading}>
-        <p className="text-text-muted">N / A</p>
+        <p>{tierStatsQuery.data?.number_followers}</p>
       </Wrapper>
     </div>
   )

@@ -47,7 +47,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
 
   return (
     <Dialog>
-      <DialogTrigger>
+      <DialogTrigger asChild>
         <Button
           variant="clear"
           onClick={() => setShowFiltersModal(!showFiltersModal)}
