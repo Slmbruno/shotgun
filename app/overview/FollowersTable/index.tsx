@@ -13,6 +13,8 @@ import { columns } from './columns'
 import { MarketKeys } from '../../../constants/markets'
 import { SortDir, Tier, TraderStats } from '../../../types'
 
+const PAGE_SIZE = 5
+
 interface Props {
   protocols: MarketKeys[]
 }
@@ -21,16 +23,16 @@ const FollowersTable = ({ protocols }: Props) => {
   const { data: tableData, isLoading } = useTradersQuery(
     Tier.ALL_TIME,
     'number_followers',
-    SortDir.DESC,
+    SortDir.ASC,
     0,
-    10,
+    PAGE_SIZE,
     true,
     protocols,
     [],
     []
   )
   const data = useMemo(
-    () => (isLoading ? Array(10).fill({}) : tableData?.response || []),
+    () => (isLoading ? Array(PAGE_SIZE).fill({}) : tableData?.response || []),
     [isLoading, tableData]
   )
 

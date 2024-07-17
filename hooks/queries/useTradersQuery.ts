@@ -31,7 +31,7 @@ const useTradersQuery = (
   const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
   const traderAddressesParam =
     traderAddresses && traderAddresses.length > 0
-      ? `&traders_address_list=${protocols.join(`&traders_address_list=`)}`
+      ? `&traders_address_list=${traderAddresses.join(`&traders_address_list=`)}`
       : ''
 
   return useQuery<ApiResponse>({
