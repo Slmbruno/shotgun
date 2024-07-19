@@ -95,7 +95,7 @@ const useCurrencyFormat = () => {
       let sign = ''
       let formattedValue = ''
 
-      if (options?.allowNegatives && numberValue < 0) {
+      if (numberValue < 0) {
         sign = '-'
 
         return `${sign} ${prefix}${Math.abs(numberValue)
@@ -103,10 +103,7 @@ const useCurrencyFormat = () => {
           .replace(/\d(?=(\d{3})+\.)/g, '$&,')}${sufix}`
       }
 
-      if (numberValue < 0.01 && numberValue !== 0) {
-        formattedValue = '0.01'
-        sign = '<'
-      } else if (options?.shortenLongNumbers && numberValue >= 1000) {
+      if (options?.shortenLongNumbers && numberValue >= 1000) {
         formattedValue = abbreviateNumber(numberValue)
       } else {
         formattedValue = numberValue.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')

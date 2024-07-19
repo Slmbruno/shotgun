@@ -154,11 +154,10 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                     </td>
                   ))}
 
-                  {showTradeModal && (
+                  {row.original.id && showTradeModal?.id === row.original.id && (
                     <TradeDialog
-                      trade={showTradeModal}
-                      open={showTradeModal !== null}
-                      onClose={() => setShowTradeModal(null)}
+                      trade={row.original}
+                      isOpen={showTradeModal?.id === row.original.id}
                     />
                   )}
                 </tr>

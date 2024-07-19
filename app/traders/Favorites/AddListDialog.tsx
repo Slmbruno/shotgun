@@ -42,7 +42,7 @@ const AddListDialog = () => {
 
   return (
     <Dialog>
-      <DialogTrigger className="w-full">
+      <DialogTrigger className="w-full" disabled>
         <div className="flex w-full items-center gap-2 border-y border-border-background px-3 py-4 text-primary-dark hover:bg-hover">
           <Plus size={20} />
           <p>Add List</p>

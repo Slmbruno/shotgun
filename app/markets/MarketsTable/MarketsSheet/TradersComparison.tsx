@@ -9,6 +9,7 @@ import { cn } from '../../../../utils'
 import { MarketKeys } from '../../../../constants/markets'
 import { AggregationType, AvgTraderStats } from '../../../../types'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
+import BullBearsChart from './BullBearsChart'
 
 export type AvgTraderStatsKeys = keyof AvgTraderStats
 
@@ -145,6 +146,32 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
 
   return (
     <div className="flex h-full flex-col">
+      <p className="p-2 text-center text-text-muted">
+        Compare All Time Stats of Current Traders with Open Orders
+      </p>
+
+      {longStats && shortStats && (
+        <BullBearsChart
+          data={[
+            { value: longStats[0].avg_win_rate, label: 'Win Rate' },
+            { value: longStats[0].avg_volume, label: 'Volume' },
+            { value: longStats[0].avg_leverage, label: 'Lev.' },
+            { value: longStats[0].avg_trade_count, label: 'Trades' },
+            { value: longStats[0].avg_pnl, label: 'PnL' },
+            { value: longStats[0].avg_roi, label: 'ROI' },
+            { value: longStats[0].avg_profit_rate, label: 'Profit Rate' },
+          ]}
+          data2={[
+            { value: shortStats[0].avg_win_rate, label: 'Win Rate' },
+            { value: shortStats[0].avg_volume, label: 'Volume' },
+            { value: shortStats[0].avg_leverage, label: 'Lev.' },
+            { value: shortStats[0].avg_trade_count, label: 'Trades' },
+            { value: shortStats[0].avg_pnl, label: 'PnL' },
+            { value: shortStats[0].avg_roi, label: 'ROI' },
+            { value: shortStats[0].avg_profit_rate, label: 'Profit Rate' },
+          ]}
+        />
+      )}
       <p className="border-y border-border-background py-2 text-center text-text-muted">
         Long Traders vs Short Traders
       </p>

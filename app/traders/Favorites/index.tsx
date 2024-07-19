@@ -7,10 +7,10 @@ import useGetFavoritesList from './useGetFavoritesList'
 import useDeleteFavoritesListMutation from './useDeleteFavoritesListMutation'
 
 import AddListDialog from './AddListDialog'
+import EditListDialog from './EditListDialog'
 import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/Popover'
 
 import { cn } from '../../../utils'
-import EditListDialog from './EditListDialog'
 
 const Indicator = () => (
   <div className="absolute left-0 top-1/2 h-9 w-1 -translate-y-1/2 rounded-r-md bg-primary" />

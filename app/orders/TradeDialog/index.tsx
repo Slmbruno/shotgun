@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import Identicon from 'react-identicons'
-import { Copy, Star } from 'react-feather'
+import { Copy } from 'react-feather'
 
 import { useCurrencyFormat } from '../../../hooks'
 import { useTradeTimeSeries } from '../../../hooks/queries'
@@ -12,10 +12,11 @@ import { Image } from '../../../components/ui'
 import Loading from '../../../components/Loading'
 import TradeActionsTable from './TradeActionsTable'
 import LineChart from '../../../components/LineChart'
+import FavoritesButton from '../../traders/Favorites/FavoritesButton'
 import { Dialog, DialogTitle, DialogHeader, DialogContent } from '../../../components/ui/Dialog'
 
 import { Trade } from '../../../types'
-import { copyClipboard } from '../../../utils'
+import { cn, copyClipboard } from '../../../utils'
 import { MARKETS } from '../../../constants/markets'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { formatAddress, formatPercentage } from '../../../utils/format'
@@ -34,11 +35,12 @@ const mapSeriesData = (
 
 interface Props {
   trade: Trade
-  open: boolean
-  onClose: () => void
+  isOpen: boolean
 }
 
-const TradeDialog = ({ open, onClose, trade }: Props) => {
+const TradeDialog = ({ trade, isOpen }: Props) => {
+  const [open, setOpen] = useState(isOpen)
+
   const { id, wallet_address, protocol } = trade
 
   const { data, isLoading } = useTradeTimeSeries(id)
@@ -56,13 +58,16 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
 
     const datapoints = timeSeriesData[0].data
 
-    const lastPoint = datapoints[datapoints.length]
+    const lastPoint = datapoints[datapoints.length - 1]
+    console.log(datapoints)
+    console.log(datapoints.length)
+    console.log('lastPoint', lastPoint)
 
     return { totalValue: lastPoint?.y || null, roi: lastPoint?.value || null } //TODO:
   }, [isLoading, timeSeriesData])
 
   return (
-    <Dialog open={open} onOpenChange={() => onClose()}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="!max-w-[1000px]">
         <DialogHeader>
           <DialogTitle>Trade Details</DialogTitle>
@@ -82,9 +87,7 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
               <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={16} />
             </button>
 
-            <button className="p-2">
-              <Star className="stroke-primary" size={16} />
-            </button>
+            <FavoritesButton traderAddress={wallet_address} size={16} />
           </div>
 
           <div className="flex items-center gap-1 text-xs">
@@ -100,14 +103,18 @@ const TradeDialog = ({ open, onClose, trade }: Props) => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex h-[700px] flex-col gap-4">
           <TradeTable tradeId={id} />
 
           <div className="px-4 py-2">
             <p>Trade PnL</p>
             <p className="text-3xl font-semibold">
               {formatCurrency(totalValue, { allowNegatives: true })}{' '}
-              <span className="text-xl">({formatPercentage(roi)})</span>
+              <span
+                className={cn('text-xl', Number(roi) > 0 ? 'text-profit-light' : 'text-loss-light')}
+              >
+                ({formatPercentage(roi)})
+              </span>
             </p>
 
             <div className="grid h-60">

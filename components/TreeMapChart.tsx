@@ -108,7 +108,6 @@ const TreeMapChart = ({ data }: Props) => {
             borderColor: 'background-surface-1',
           },
         },
-        // gapSize: 10,
       },
     },
   }

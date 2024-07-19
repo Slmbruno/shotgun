@@ -1,7 +1,6 @@
 import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
-import { formatPercentage } from '../../../../utils/format'
 
 const FundingRateChart = () => {
   const options: Highcharts.Options = {
@@ -25,34 +24,44 @@ const FundingRateChart = () => {
       gridLineColor: '#2D3247',
       labels: { style: { color: '#606B83' } },
     },
+    tooltip: {
+      padding: 8,
+      borderRadius: 6,
+      shared: true,
+      shadow: false,
+      enabled: true,
+      backgroundColor: '#25293D',
+      style: { color: '#ffffff' },
+    },
     legend: {
-      padding: 100,
-      itemMarginBottom: 16,
-      layout: 'vertical',
-      align: 'right',
-      verticalAlign: 'middle',
-      itemStyle: {
-        color: 'white',
-        opacity: 0.6,
-      },
-      itemHoverStyle: {
-        color: 'white',
-        opacity: 1,
-      },
-      labelFormatter: function () {
-        const series = this as Highcharts.Series
-        const lastDataPoint = series.data[series.data.length - 1]?.y
-        const color = lastDataPoint ? (lastDataPoint > 0 ? '#7FC292' : '#F9627B') : ''
+      enabled: false,
+      // padding: 100,
+      // itemMarginBottom: 16,
+      // layout: 'vertical',
+      // align: 'right',
+      // verticalAlign: 'middle',
+      // itemStyle: {
+      //   color: 'white',
+      //   opacity: 0.6,
+      // },
+      // itemHoverStyle: {
+      //   color: 'white',
+      //   opacity: 1,
+      // },
+      // labelFormatter: function () {
+      //   const series = this as Highcharts.Series
+      //   const lastDataPoint = series.data[series.data.length - 1]?.y
+      //   const color = lastDataPoint ? (lastDataPoint > 0 ? '#7FC292' : '#F9627B') : ''
 
-        return `<p>${series.name} <span style="color: ${color}">${formatPercentage(lastDataPoint)}</span></p>`
-      },
+      //   return `<p>${series.name} <span style="color: ${color}">${formatPercentage(lastDataPoint)}</span></p>`
+      // },
     },
 
     series: [
       {
         name: 'GMX',
         type: 'line',
-        color: 'red',
+        // color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           -Math.floor(Math.random() * 100),
@@ -83,7 +92,7 @@ const FundingRateChart = () => {
       {
         name: 'Hyperfluid',
         type: 'line',
-        color: 'red',
+        // color: 'red',
         data: [
           -Math.floor(Math.random() * 100),
           Math.floor(Math.random() * 100),
@@ -98,7 +107,7 @@ const FundingRateChart = () => {
       {
         name: 'Kwenta',
         type: 'line',
-        color: 'red',
+        // color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           -Math.floor(Math.random() * 100),
@@ -113,7 +122,7 @@ const FundingRateChart = () => {
       {
         name: 'Drift',
         type: 'line',
-        color: 'red',
+        // color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           -Math.floor(Math.random() * 100),
@@ -128,7 +137,7 @@ const FundingRateChart = () => {
       {
         name: 'dYdX',
         type: 'line',
-        color: 'red',
+        // color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           -Math.floor(Math.random() * 100),
@@ -143,7 +152,7 @@ const FundingRateChart = () => {
       {
         name: 'GMX v2',
         type: 'line',
-        color: 'red',
+        // color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           Math.floor(Math.random() * 100),
@@ -158,7 +167,7 @@ const FundingRateChart = () => {
       {
         name: 'Vertex',
         type: 'line',
-        color: 'red',
+        // color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           Math.floor(Math.random() * 100),
@@ -173,7 +182,7 @@ const FundingRateChart = () => {
       {
         name: 'Polynomial',
         type: 'line',
-        color: 'red',
+        // color: 'red',
         data: [
           Math.floor(Math.random() * 100),
           Math.floor(Math.random() * 100),
@@ -192,7 +201,7 @@ const FundingRateChart = () => {
     <HighchartsReact
       highcharts={Highcharts}
       options={options}
-      containerProps={{ style: { width: '100%', height: '100%', padding: 48 } }}
+      containerProps={{ style: { width: '100%', height: '100%', padding: 16 } }}
     />
   )
 }

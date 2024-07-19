@@ -79,6 +79,15 @@ const LineChart = ({
       type: 'areaspline',
       id: String((line as any).identifier),
       data: line.data,
+      zones: [
+        {
+          value: 0,
+          color: '#FA4D56', // Red color for negative values
+        },
+        {
+          color: '#4DFA8C', // Green color for positive values
+        },
+      ],
       yAxis: index,
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       //@ts-expect-error
@@ -176,7 +185,9 @@ const LineChart = ({
       useHTML: true,
       enabled: displayTooltip,
       backgroundColor: '#25293D',
-
+      style: {
+        zIndex: 9999, // Set a high z-index value
+      },
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         let pointsContent = ''
 

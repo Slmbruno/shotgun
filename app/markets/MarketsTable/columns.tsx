@@ -1,8 +1,6 @@
 'use client'
 
-import { ChevronRight } from 'lucide-react'
 import { createColumnHelper } from '@tanstack/react-table'
-import { AnimatePresence, motion } from 'framer-motion'
 
 import { Cell } from '../../../components/tableCells'
 import { Image, ImagesStack } from '../../../components/ui'
@@ -17,27 +15,16 @@ const columnHelper = createColumnHelper<MarketGlobalStats>()
 
 export const columns = [
   columnHelper.display({
-    id: 'expander',
-    cell: ({ row }) => (
-      <AnimatePresence>
-        <motion.div
-          initial={{ rotate: 0, transformOrigin: 'center' }}
-          animate={{ rotate: row.getIsExpanded() ? 90 : 0 }}
-          transition={{ duration: 0.2 }}
-          style={{ display: 'inline-block' }}
-        >
-          <ChevronRight size={16} />
-        </motion.div>
-      </AnimatePresence>
-    ),
-  }),
-  columnHelper.display({
     header: 'Market',
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         {row.original.aggregate_by === 'TOKEN' ? (
           <>
-            <Image alt="" src={row.original.pair.image || ''} className="size-6 rounded-full" />
+            <Image
+              alt=""
+              src={row.original.pair.image || ''}
+              className="size-6 shrink-0 rounded-full border border-border-secondary"
+            />
             <div>
               <p>{row.original.pair.denom}</p>
               <ImagesStack

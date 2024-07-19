@@ -1,40 +1,49 @@
 'use client'
 
 import React, { useEffect, useMemo, useState } from 'react'
-import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 import { Search } from 'react-feather'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
 import { useTradesQuery } from '../../../hooks/queries'
 
 import TradeDialog from '../TradeDialog'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
+import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
+import FiltersSelection from '../../markets/MarketsTable/FiltersSelection'
 import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
-import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
-import FiltersSelection from '../../markets/MarketsTable/FiltersSelection'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
   pairs?: string[]
-  isCompactTable?: boolean
   protocols?: MarketKeys[]
+  isCompactTable?: boolean
 }
 
 const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [inputValue, setInputValue] = useState('')
-  const [selectedTokens, setSelectedTokens] = useState(pairs)
-  const [selectedProtocols, setSelectedProtocols] = useState(protocols)
+  const [selectedTokens, setSelectedTokens] = useState<string[]>([])
+  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
   const [showTradeModal, setShowTradeModal] = useState<Trade | null>(null)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+
+  //TODO
+  useEffect(() => {
+    setSelectedTokens(pairs)
+  }, [pairs])
+
+  useEffect(() => {
+    setSelectedProtocols(protocols)
+  }, [protocols])
 
   const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
@@ -119,11 +128,13 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
                 onChange={(e) => setInputValue(e.target.value)}
               />
             </div>
+
             <FiltersDialog
               tokensState={[selectedTokens, setSelectedTokens]}
               protocolsState={[selectedProtocols, setSelectedProtocols]}
             />
           </div>
+
           <FiltersSelection
             tokensState={[selectedTokens, setSelectedTokens]}
             protocolsState={[selectedProtocols, setSelectedProtocols]}

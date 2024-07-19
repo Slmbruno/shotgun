@@ -12,6 +12,7 @@ interface Props {
   protocolsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
 }
 
+//TODO: check for better option other than passing through props
 const FiltersSelection = ({ tokensState, protocolsState }: Props) => {
   const [tokens, setTokens] = tokensState
   const [protocols, setProtocols] = protocolsState

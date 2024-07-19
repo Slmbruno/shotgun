@@ -9,12 +9,11 @@ import {
   getExpandedRowModel,
 } from '@tanstack/react-table'
 import { Search } from 'react-feather'
-import { AnimatePresence, motion } from 'framer-motion'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 
 import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
-import RowDetails from './RowDetails'
+import MarketsSheet from './MarketsSheet'
 import FiltersDialog from './FiltersDialog'
 import FiltersSelection from './FiltersSelection'
 import TableFallback from '../../../components/TableFallback'
@@ -150,8 +149,7 @@ const MarketsTable = () => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
-                      header.id === 'expander' ? 'w-12' : 'flex-1',
+                      'flex flex-1 items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
                       {
                         ['justify-end']:
                           header.id === 'Open Interest' ||
@@ -180,60 +178,23 @@ const MarketsTable = () => {
                     {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
-                        className={cn(
-                          'flex items-center px-4 py-3 text-sm',
-                          cell.column.id === 'expander' ? 'w-12' : 'flex-1',
-                          {
-                            ['justify-end']:
-                              cell.column.id === 'Open Interest' ||
-                              cell.column.id === 'Long Volume' ||
-                              cell.column.id === 'Avg. Funding Rate' ||
-                              cell.column.id === 'Short Volume',
-                            ['border-t border-border-background']: index > 0,
-                          }
-                        )}
+                        className={cn('flex flex-1 items-center px-4 py-3 text-sm', {
+                          ['justify-end']:
+                            cell.column.id === 'Open Interest' ||
+                            cell.column.id === 'Long Volume' ||
+                            cell.column.id === 'Avg. Funding Rate' ||
+                            cell.column.id === 'Short Volume',
+                          ['border-t border-border-background']: index > 0,
+                        })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>
                     ))}
                   </tr>
 
-                  <AnimatePresence>
-                    {row.getIsExpanded() && (
-                      <tr className="flex w-full">
-                        <td
-                          className="flex w-full items-center"
-                          colSpan={row.getVisibleCells().length}
-                        >
-                          <motion.div
-                            initial="collapsed"
-                            animate="open"
-                            exit="collapsed"
-                            variants={{
-                              open: { height: 'auto', opacity: 1 },
-                              collapsed: { height: 0, opacity: 0 },
-                            }}
-                            transition={{ duration: 0.2 }}
-                            className="w-full"
-                          >
-                            <RowDetails
-                              tokenView={row.original.aggregate_by === 'TOKEN'}
-                              selectedTokens={
-                                row.original.aggregate_by === 'PROTOCOL'
-                                  ? row.original.pairs.map((pair) => pair.denom)
-                                  : selectedTokens
-                              }
-                              selectedProtocols={
-                                row.original.aggregate_by === 'TOKEN'
-                                  ? row.original.protocols
-                                  : selectedProtocols
-                              }
-                            />
-                          </motion.div>
-                        </td>
-                      </tr>
-                    )}
-                  </AnimatePresence>
+                  {row.getIsExpanded() && (
+                    <MarketsSheet data={row.original} onChange={() => row.toggleExpanded()} />
+                  )}
                 </Fragment>
               ))
             ) : (

@@ -44,7 +44,7 @@ const TabSwitch = <T extends string>({
           onClick={() => onChange(tab.value)}
           className={cn(
             'relative grid w-full place-content-center whitespace-nowrap rounded-lg transition',
-            activeTab === tab.value ? 'text-white' : 'text-text-secondary',
+            activeTab === tab.value ? 'text-primary' : 'text-text-secondary',
             {
               'hover:bg-hover': variant === 'default' && activeTab !== tab.value,
               'hover:bg-hover-secondary': variant === 'secondary' && activeTab !== tab.value,

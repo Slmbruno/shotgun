@@ -42,8 +42,6 @@ const EditListDialog = ({ listId, name }: Props) => {
   const { mutateAsync } = useUpdateFavoritesListMutation()
 
   const onSubmit = async (data: Form) => {
-    console.log('onSubmit')
-    console.log('data')
     await mutateAsync({ listId: listId, name: data.name })
   }
 
