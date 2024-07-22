@@ -3,7 +3,9 @@ import { MarketKeys } from '../../../constants/markets'
 export type TableData = {
   image: string
   denom: string
-  stats: { [key in MarketKeys]: { value: number; percentage: number } }
+  stats: {
+    [key in MarketKeys]: { value: number; percentage: number }
+  }
 }
 
 type ApiResponse = {

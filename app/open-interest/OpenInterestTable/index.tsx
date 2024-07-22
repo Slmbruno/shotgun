@@ -24,6 +24,8 @@ const OpenInterestTable = () => {
     pageSize: parseAsInteger.withDefault(20),
   })
 
+  // const { data: openInterestData, isLoading } = useOpenInterestQuery()
+
   const data = useMemo(() => (isLoading ? Array(10).fill({}) : mockData.data || []), [])
 
   const columnsData = useMemo(
