@@ -13,6 +13,7 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
     chart: {
       polar: true,
       backgroundColor: 'transparent',
+      margin: 0,
     },
     xAxis: {
       min: 0,
@@ -87,8 +88,8 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
 
   return (
     <HighchartsReact
-      highcharts={Highcharts}
       options={options}
+      highcharts={Highcharts}
       containerProps={{ style: { width: '100%', height: '100%' } }}
     />
   )

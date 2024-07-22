@@ -28,20 +28,18 @@ const Dropdown = ({
         </p>
 
         <div className="grid content-center p-1">
-          <AnimatePresence>
-            <motion.div
-              initial={{ rotate: 0, transformOrigin: 'center' }}
-              animate={{ rotate: showDropdown ? 0 : 180 }}
-              transition={{ duration: 0.2 }}
-              style={{ display: 'inline-block' }}
-            >
-              <ChevronUp size={16} className="stroke-text-secondary" />
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            initial={{ rotate: 0, transformOrigin: 'center' }}
+            animate={{ rotate: showDropdown ? 0 : 180 }}
+            transition={{ duration: 0.2 }}
+            style={{ display: 'inline-block' }}
+          >
+            <ChevronUp size={16} className="stroke-text-secondary" />
+          </motion.div>
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {showDropdown && (
           <motion.div
             initial="collapsed"
@@ -51,7 +49,7 @@ const Dropdown = ({
               open: { height: 'auto', opacity: 1 },
               collapsed: { height: 0, opacity: 0 },
             }}
-            transition={{ duration: 0.2 }}
+            transition={{ height: { duration: 0.2 }, opacity: { duration: 0.2 } }}
             className="custom-scrollbar min-h-0 flex-1 overflow-auto"
           >
             {children}

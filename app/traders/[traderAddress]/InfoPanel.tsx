@@ -93,45 +93,43 @@ const InfoPanel = () => {
           />
         </div>
 
-        <div className="relative grid size-96 w-full flex-1 place-content-center">
-          {generalStatsQuery.data ? (
-            <>
-              <div className="absolute left-1/2 top-1/2 size-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(110,_122,_173,_0.3)_0%,_rgba(19,_21,_32,_0)_100%)]" />
+        {generalStatsQuery.data ? (
+          <div className="relative grid size-full place-content-center">
+            <div className="absolute left-1/2 top-1/2 size-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(110,_122,_173,_0.3)_0%,_rgba(19,_21,_32,_0)_100%)]" />
 
-              <PolarChart
-                data={[
-                  {
-                    //TODO
-                    value:
-                      100 -
-                      (generalStatsQuery.data.trader_comparisons.pnl /
-                        generalStatsQuery.data.trader_comparisons.total_traders) *
-                        100,
-                    label: 'PNL',
-                  },
-                  {
-                    value:
-                      100 -
-                      (generalStatsQuery.data.trader_comparisons.roi /
-                        generalStatsQuery.data.trader_comparisons.total_traders) *
-                        100,
-                    label: 'ROI',
-                  },
-                  {
-                    value:
-                      100 -
-                      (generalStatsQuery.data.trader_comparisons.win_rate /
-                        generalStatsQuery.data.trader_comparisons.total_traders) *
-                        100,
-                    label: 'Win Rate',
-                  },
-                ]}
-              />
-            </>
-          ) : (
-            <Loading />
-          )}
-        </div>
+            <PolarChart
+              data={[
+                {
+                  //TODO
+                  value:
+                    100 -
+                    (generalStatsQuery.data.trader_comparisons.pnl /
+                      generalStatsQuery.data.trader_comparisons.total_traders) *
+                      100,
+                  label: 'PNL',
+                },
+                {
+                  value:
+                    100 -
+                    (generalStatsQuery.data.trader_comparisons.roi /
+                      generalStatsQuery.data.trader_comparisons.total_traders) *
+                      100,
+                  label: 'ROI',
+                },
+                {
+                  value:
+                    100 -
+                    (generalStatsQuery.data.trader_comparisons.win_rate /
+                      generalStatsQuery.data.trader_comparisons.total_traders) *
+                      100,
+                  label: 'Win Rate',
+                },
+              ]}
+            />
+          </div>
+        ) : (
+          <Loading />
+        )}
       </Dropdown>
 
       <Dropdown name="Activity Feed">

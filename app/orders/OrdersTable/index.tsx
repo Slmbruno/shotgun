@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Search } from 'react-feather'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
@@ -77,13 +77,13 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
     manualPagination: true,
   })
 
-  // useEffect(() => {
-  //   if (isOpen) {
-  //     setColumnVisibility({ PnL: false, 'Liq. Price': true })
-  //   } else {
-  //     setColumnVisibility({ PnL: true, 'Liq. Price': false })
-  //   }
-  // }, [isOpen, table])
+  useEffect(() => {
+    if (isOpen) {
+      setColumnVisibility({ PnL: false, 'Liq. Price': true })
+    } else {
+      setColumnVisibility({ PnL: true, 'Liq. Price': false })
+    }
+  }, [isOpen, table])
 
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
