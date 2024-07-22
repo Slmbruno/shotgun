@@ -21,6 +21,8 @@ import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { MarketKeys, MARKETS } from '../../constants/markets'
 import { formatPercentage } from '../../utils/format'
+import { useIsDesktop } from '../../hooks'
+import { Settings } from 'lucide-react'
 
 type Props = {
   active: boolean
@@ -77,11 +79,15 @@ function OpenInterest() {
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
-
   const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
 
+  const isDesktop = useIsDesktop()
+
   return (
-    <div className="mx-auto flex w-full flex-col py-10 text-loss-focus" style={{ maxWidth: 1330 }}>
+    <div
+      className="mx-auto flex w-full flex-col px-4 py-10 text-loss-focus lg:px-0"
+      style={{ maxWidth: 1330 }}
+    >
       <Head>
         <title>Open Interest</title>
       </Head>
@@ -98,25 +104,39 @@ function OpenInterest() {
         </div>
 
         <div className="flex items-center gap-4">
-          <Input prefix={<Search size={16} />} placeholder="Search for a token" />
+          {isDesktop ? (
+            <>
+              <Input prefix={<Search size={16} />} placeholder="Search for a token" />
 
-          <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
-            <SelectTrigger className="w-[150px]">
-              <SelectValue placeholder="Sort By" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Current Time">Current Time</SelectItem>
-            </SelectContent>
-          </Select>
+              <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
+                <SelectTrigger className="w-[150px]">
+                  <SelectValue placeholder="Sort By" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Current Time">Current Time</SelectItem>
+                </SelectContent>
+              </Select>
 
-          <ExchangesDialog
-            items={Object.values(MARKETS)}
-            itemsState={[selectedProtocols, setSelectedProtocols]}
-          />
+              <ExchangesDialog
+                items={Object.values(MARKETS)}
+                itemsState={[selectedProtocols, setSelectedProtocols]}
+              />
 
-          <Button variant="clear" className="grid place-content-center !p-[10px]">
-            <Share2 size={16} />
-          </Button>
+              <Button variant="clear" className="grid place-content-center !p-[10px]">
+                <Share2 size={16} />
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="clear" className="grid place-content-center !p-[10px]">
+                <Search size={16} />
+              </Button>
+
+              <Button variant="clear" className="grid place-content-center !p-[10px]">
+                <Settings size={16} />
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
@@ -137,10 +157,16 @@ function OpenInterest() {
           ))}
         </div>
 
-        <Input prefix={<Search size={16} />} placeholder="Search for a token" />
+        {isDesktop ? (
+          <Input prefix={<Search size={16} />} placeholder="Search for a token" />
+        ) : (
+          <button className="rounded-lg border border-border p-2">
+            <Search size={16} />
+          </button>
+        )}
       </div>
 
-      <div className="flex gap-6">
+      <div className="flex flex-wrap gap-6">
         <StatsCard title="Highest OI" />
         <StatsCard title="Lowest OI" />
         <StatsCard title="Highest OI 24h change" />

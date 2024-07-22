@@ -46,7 +46,7 @@ const OpenInterestTable = () => {
 
   return (
     <>
-      <div className="custom-scrollbar relative rounded-t-[10px] border border-border-background">
+      <div className="custom-scrollbar relative overflow-auto rounded-t-[10px] border border-border-background">
         <table className="size-full border-collapse">
           <thead className="border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
