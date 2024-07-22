@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Search } from 'react-feather'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
@@ -31,20 +31,11 @@ interface Props {
 const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [inputValue, setInputValue] = useState('')
-  const [selectedTokens, setSelectedTokens] = useState<string[]>([])
+  const [selectedTokens, setSelectedTokens] = useState<string[]>(pairs)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
-  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
+  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(protocols)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
-
-  //TODO
-  useEffect(() => {
-    setSelectedTokens(pairs)
-  }, [pairs])
-
-  useEffect(() => {
-    setSelectedProtocols(protocols)
-  }, [protocols])
 
   const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
