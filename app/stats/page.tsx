@@ -40,15 +40,18 @@ function Referral() {
   )
 
   return (
-    <div className="mx-auto flex w-full flex-col py-10 text-loss-focus" style={{ maxWidth: 1330 }}>
+    <div
+      className="mx-auto flex w-full flex-col px-4 py-10 text-loss-focus lg:px-0"
+      style={{ maxWidth: 1330 }}
+    >
       <Head>
         <title>Platform Stats</title>
       </Head>
 
-      <div className="mb-8 flex justify-between gap-6">
+      <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row">
         <h1 className="text-2xl font-semibold">Platform Stats</h1>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center justify-between gap-6">
           <TabSwitch
             activeTab={activeTab}
             tabs={[
