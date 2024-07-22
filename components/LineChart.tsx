@@ -79,6 +79,7 @@ const LineChart = ({
       type: 'areaspline',
       id: String((line as any).identifier),
       data: line.data,
+      threshold: 0, // INVERTED APPEARENCE
       zones: [
         {
           value: 0,
@@ -174,6 +175,18 @@ const LineChart = ({
         animation: { duration: 1000 },
         threshold: null,
         states: { select: { color: '#A9B0D1' } },
+        color: {
+          linearGradient: {
+            x1: 0,
+            x2: 0,
+            y1: 0,
+            y2: 1,
+          },
+          stops: [
+            [0, '#ff0000'],
+            [1, '#0000ff'],
+          ],
+        },
       },
     },
     tooltip: {
