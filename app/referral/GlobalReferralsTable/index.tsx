@@ -62,9 +62,9 @@ const GlobalReferralsTable = () => {
 
   return (
     <>
-      <div className="custom-scrollbar relative rounded-t-[10px] border border-border-background">
+      <div className="custom-scrollbar relative overflow-auto rounded-t-[10px] border border-border-background">
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 z-10 grid border-b border-border-background">
+          <thead className="sticky top-0 z-10 border-b border-border-background">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex">
                 {headerGroup.headers.map((header) => (

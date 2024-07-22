@@ -55,12 +55,15 @@ function Referral() {
   )
 
   return (
-    <div className="mx-auto flex w-full flex-col py-10 text-loss-focus" style={{ maxWidth: 1330 }}>
+    <div
+      className="mx-auto flex w-full flex-col px-4 py-10 text-loss-focus lg:px-0"
+      style={{ maxWidth: 1330 }}
+    >
       <Head>
         <title>Traders</title>
       </Head>
 
-      <div className="mb-12 flex justify-between gap-6">
+      <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row">
         <div className="flex-1">
           <h1 className="mb-3 text-2xl font-semibold">Referral Center</h1>
           <p className="text-text-secondary">
@@ -96,14 +99,14 @@ function Referral() {
         </Select>
       </div>
 
-      <div className="mb-6 flex gap-6">
+      <div className="mb-6 flex flex-wrap gap-6">
         <StatsCard title="Users Registered" value={14} />
         <StatsCard title="Total Orders" value={34} />
         <StatsCard title="Total Volume" value={323223.324} />
         <StatsCard title="Total earning/points" value={2.6} />
       </div>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <GraphCard
           title="Users Registered"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
