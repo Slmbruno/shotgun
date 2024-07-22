@@ -25,15 +25,16 @@ export type TradesSortType = (typeof tradesSorting)[number]
 interface Props {
   pairs?: string[]
   protocols?: MarketKeys[]
-  isCompactTable?: boolean
+  withFilters?: boolean
 }
 
-const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Props) => {
+const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [inputValue, setInputValue] = useState('')
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
-  const [showTradeModal, setShowTradeModal] = useState<Trade | null>(null)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
   //TODO
@@ -48,9 +49,9 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
   const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(isCompactTable ? 10 : 20),
+    pageSize: parseAsInteger.withDefault(withFilters ? 20 : 10),
     sortBy: parseAsStringLiteral(tradesSorting).withDefault(
-      isCompactTable ? 'size' : 'open_block_time'
+      withFilters ? 'open_block_time' : 'size'
     ),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
@@ -85,18 +86,27 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
     manualPagination: true,
   })
 
-  useEffect(() => {
-    if (isOpen) {
-      setColumnVisibility({ PnL: false, 'Liq. Price': true })
-    } else {
-      setColumnVisibility({ PnL: true, 'Liq. Price': false })
-    }
-  }, [isOpen, table])
+  // useEffect(() => {
+  //   if (isOpen) {
+  //     setColumnVisibility({ PnL: false, 'Liq. Price': true })
+  //   } else {
+  //     setColumnVisibility({ PnL: true, 'Liq. Price': false })
+  //   }
+  // }, [isOpen, table])
+
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+    e.stopPropagation()
+
+    if (isLoading) return
+
+    setSelectedTrade(trade)
+    setIsDialogOpen(true)
+  }
 
   return (
     <>
-      {!isCompactTable && (
-        <>
+      {withFilters && (
+        <div>
           <div className="flex justify-between px-4 py-[10px]">
             <div className="flex items-center gap-6">
               <TabSwitch
@@ -139,13 +149,13 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
             tokensState={[selectedTokens, setSelectedTokens]}
             protocolsState={[selectedProtocols, setSelectedProtocols]}
           />
-        </>
+        </div>
       )}
 
       <div
         className={cn(
           'custom-scrollbar relative h-full overflow-auto border border-border-background',
-          isCompactTable ? '' : 'rounded-t-[10px]'
+          { 'rounded-t-[10px]': withFilters }
         )}
       >
         <table className="grid border-collapse">
@@ -161,12 +171,12 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
                       header.id === 'expander' ? 'w-12' : 'flex-1',
                       {
                         ['justify-end']:
-                          header.id === 'Leverage' ||
-                          header.id === 'Paid Fees' ||
                           header.id === 'PnL' ||
                           header.id === 'size' ||
+                          header.id === 'Leverage' ||
+                          header.id === 'Paid Fees' ||
                           header.id === 'Liq. Price',
-                        ['bg-background']: !isCompactTable,
+                        ['bg-background']: withFilters,
                       }
                     )}
                   >
@@ -224,10 +234,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
               table.getRowModel().rows.map((row, index) => (
                 <tr
                   key={row.id}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    !isLoading && setShowTradeModal(row.original)
-                  }}
+                  onClick={(e) => handleRowClick(e, row.original)}
                   className="flex w-full cursor-pointer hover:bg-hover"
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -238,10 +245,10 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
                         cell.column.id === 'expander' ? 'w-12' : 'flex-1',
                         {
                           ['justify-end']:
-                            cell.column.id === 'Leverage' ||
-                            cell.column.id === 'Paid Fees' ||
                             cell.column.id === 'PnL' ||
                             cell.column.id === 'size' ||
+                            cell.column.id === 'Leverage' ||
+                            cell.column.id === 'Paid Fees' ||
                             cell.column.id === 'Liq. Price',
                           ['border-t border-border-background']: index > 0,
                         }
@@ -259,7 +266,7 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
         </table>
       </div>
 
-      {!isCompactTable && (
+      {withFilters && (
         <TableFooter
           page={page}
           pageSize={pageSize}
@@ -270,11 +277,11 @@ const OrdersTable = ({ isCompactTable = false, protocols = [], pairs = [] }: Pro
         />
       )}
 
-      {showTradeModal && (
+      {selectedTrade && (
         <TradeDialog
-          trade={showTradeModal}
-          open={showTradeModal !== null}
-          onClose={() => setShowTradeModal(null)}
+          trade={selectedTrade}
+          isOpen={isDialogOpen}
+          onClose={() => setIsDialogOpen(false)}
         />
       )}
     </>

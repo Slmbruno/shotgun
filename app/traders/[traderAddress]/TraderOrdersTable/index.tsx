@@ -21,7 +21,8 @@ interface Props {
 }
 
 const TraderOrdersTable = ({ address, protocol }: Props) => {
-  const [showTradeModal, setShowTradeModal] = useState<Trade | null>(null)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
   const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
@@ -77,6 +78,15 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
     }
   }, [activeTab, table])
 
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+    e.stopPropagation()
+
+    if (isLoading) return
+
+    setSelectedTrade(trade)
+    setIsDialogOpen(true)
+  }
+
   return (
     <div>
       <TabSwitch
@@ -126,10 +136,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
               table.getRowModel().rows.map((row, index) => (
                 <tr
                   key={row.id}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    !isLoading && setShowTradeModal(row.original)
-                  }}
+                  onClick={(e) => handleRowClick(e, row.original)}
                   className={cn('flex w-full cursor-pointer items-center hover:bg-hover', {
                     'border-t border-border-background': index > 0,
                   })}
@@ -153,13 +160,6 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}
-
-                  {row.original.id && showTradeModal?.id === row.original.id && (
-                    <TradeDialog
-                      trade={row.original}
-                      isOpen={showTradeModal?.id === row.original.id}
-                    />
-                  )}
                 </tr>
               ))
             ) : (
@@ -168,6 +168,14 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
           </tbody>
         </table>
       </div>
+
+      {selectedTrade && (
+        <TradeDialog
+          trade={selectedTrade}
+          isOpen={isDialogOpen}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
     </div>
   )
 }

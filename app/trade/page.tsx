@@ -110,7 +110,7 @@ function Trade() {
           </div>
 
           {wallet ? (
-            <OrdersTable isCompactTable />
+            <OrdersTable withFilters={false} />
           ) : (
             <div className="grid h-full place-content-center border-t border-border-background">
               <ConnectButton />

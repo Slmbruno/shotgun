@@ -1,13 +1,7 @@
 'use client'
 
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import {
-  flexRender,
-  ExpandedState,
-  useReactTable,
-  getCoreRowModel,
-  getExpandedRowModel,
-} from '@tanstack/react-table'
+import { flexRender, ExpandedState, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 import { Search } from 'react-feather'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 
@@ -27,6 +21,9 @@ import { MARKETS, MarketKeys } from '../../../constants/markets'
 const tabs = ['tokens', 'protocols'] as const
 
 const MarketsTable = () => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedRow, setSelectedRow] = useState<MarketGlobalStats | null>(null)
+
   const [inputValue, setInputValue] = useState('')
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
   const [expandedState, setExpandedState] = useState<ExpandedState>({})
@@ -82,10 +79,7 @@ const MarketsTable = () => {
     state: {
       expanded: expandedState,
     },
-    getRowCanExpand: () => true,
     getCoreRowModel: getCoreRowModel(),
-    getExpandedRowModel: getExpandedRowModel(),
-    onExpandedChange: setExpandedState,
     debugTable: true,
     manualPagination: true,
   })
@@ -93,6 +87,13 @@ const MarketsTable = () => {
   useEffect(() => {
     setExpandedState({})
   }, [activeTab])
+
+  const handleRowClick = (data: MarketGlobalStats) => {
+    if (isLoading) return
+
+    setSelectedRow(data)
+    setIsDialogOpen(true)
+  }
 
   return (
     <>
@@ -172,7 +173,7 @@ const MarketsTable = () => {
               table.getRowModel().rows.map((row, index) => (
                 <Fragment key={row.id}>
                   <tr
-                    onClick={() => !isLoading && row.toggleExpanded()}
+                    onClick={() => handleRowClick(row.original)}
                     className="flex w-full cursor-pointer hover:bg-hover"
                   >
                     {row.getVisibleCells().map((cell) => (
@@ -191,10 +192,6 @@ const MarketsTable = () => {
                       </td>
                     ))}
                   </tr>
-
-                  {row.getIsExpanded() && (
-                    <MarketsSheet data={row.original} onChange={() => row.toggleExpanded()} />
-                  )}
                 </Fragment>
               ))
             ) : (
@@ -202,6 +199,14 @@ const MarketsTable = () => {
             )}
           </tbody>
         </table>
+
+        {selectedRow && (
+          <MarketsSheet
+            data={selectedRow}
+            isOpen={isDialogOpen}
+            onClose={() => setIsDialogOpen(false)}
+          />
+        )}
       </div>
     </>
   )

@@ -28,11 +28,11 @@ type Tab = (typeof tabs)[number]
 
 interface Props {
   data: MarketGlobalStats
-  onChange: () => void
+  isOpen: boolean
+  onClose: () => void
 }
 
-const MarketsSheet = ({ data, onChange }: Props) => {
-  const [open, setOpen] = useState(true)
+const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
   const [selectedTab, setSelectedTab] = useState<Tab>('Top Open Orders')
 
   const { pairs, protocols } = useMemo(() => {
@@ -49,14 +49,7 @@ const MarketsSheet = ({ data, onChange }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
   return (
-    <Sheet
-      open={open}
-      onOpenChange={() => {
-        //TODO: fucks up the animation
-        onChange()
-        setOpen(!open)
-      }}
-    >
+    <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
         <div className="flex items-center gap-3 px-6 py-4">
           <Image
@@ -119,7 +112,7 @@ const MarketsSheet = ({ data, onChange }: Props) => {
               selectedProtocols={protocols}
             />
           ) : selectedTab === 'Top Open Orders' ? (
-            <OrdersTable isCompactTable pairs={pairs} protocols={protocols} />
+            <OrdersTable withFilters={false} pairs={pairs} protocols={protocols} />
           ) : selectedTab === 'Funding Rate' ? (
             <FundingRates />
           ) : selectedTab === 'Open Interest' ? (

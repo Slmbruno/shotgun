@@ -10,7 +10,6 @@ import {
   DialogHeader,
   DialogTrigger,
   DialogContent,
-  DialogDescription,
 } from '../../../components/ui/Dialog'
 import { Button, Image } from '../../../components/ui'
 import FilterRow from '../../markets/MarketsTable/FiltersRow'
@@ -47,7 +46,6 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Select Protocol</DialogTitle>
-          <DialogDescription></DialogDescription>
         </DialogHeader>
 
         <FilterRow

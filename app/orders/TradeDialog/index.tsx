@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
-import Identicon from 'react-identicons'
+import React, { useMemo } from 'react'
 import { Copy } from 'react-feather'
+import Identicon from 'react-identicons'
 
 import { useCurrencyFormat } from '../../../hooks'
 import { useTradeTimeSeries } from '../../../hooks/queries'
@@ -36,11 +36,10 @@ const mapSeriesData = (
 interface Props {
   trade: Trade
   isOpen: boolean
+  onClose: () => void
 }
 
-const TradeDialog = ({ trade, isOpen }: Props) => {
-  const [open, setOpen] = useState(isOpen)
-
+const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
   const { id, wallet_address, protocol } = trade
 
   const { data, isLoading } = useTradeTimeSeries(id)
@@ -59,15 +58,12 @@ const TradeDialog = ({ trade, isOpen }: Props) => {
     const datapoints = timeSeriesData[0].data
 
     const lastPoint = datapoints[datapoints.length - 1]
-    console.log(datapoints)
-    console.log(datapoints.length)
-    console.log('lastPoint', lastPoint)
 
     return { totalValue: lastPoint?.y || null, roi: lastPoint?.value || null } //TODO:
   }, [isLoading, timeSeriesData])
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="!max-w-[1000px]">
         <DialogHeader>
           <DialogTitle>Trade Details</DialogTitle>
