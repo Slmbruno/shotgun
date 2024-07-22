@@ -8,6 +8,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontSize: {
+        xs: ['11px', '16px'],
+        sm: ['13px', '20px'],
+      },
       fontFamily: {
         mono: ['"IBM Plex Mono"', 'monospace'],
       },
