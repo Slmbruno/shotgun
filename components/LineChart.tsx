@@ -1,14 +1,27 @@
 import React, { useMemo } from 'react'
-import Highcharts from 'highcharts'
+import Highcharts, { AnnotationsOptions } from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
+
+import AnnotationsFactory from 'highcharts/modules/annotations'
+
+// init the module
+if (typeof Highcharts === 'object') {
+  AnnotationsFactory(Highcharts)
+}
 
 import { useCurrencyFormat } from '../hooks'
 
 import { TimeSeriesMap } from '../utils/timeSeries'
 import { formatPercentage } from '../utils/format'
+import { TimeSeriesEvent } from '../types/timeSeries'
 
 interface Props {
   data: TimeSeriesMap
+  eventsData?: {
+    x: string
+    y: number
+    stats: TimeSeriesEvent
+  }[]
   axes?: boolean
   tooltipLabel?: boolean
   displayTooltip?: boolean
@@ -17,12 +30,17 @@ interface Props {
 
 const LineChart = ({
   data,
+  eventsData,
   axes = true,
   tooltipLabel = false,
   displayTooltip = true,
   tooltipFormatter,
 }: Props) => {
   const { formatTokenPrice } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormat()
+
+  console.log('data', data)
+  console.log('eventsData', eventsData)
 
   const { maxValue, minValue, defaultColor } = useMemo(() => {
     let isNegative = false
@@ -64,6 +82,49 @@ const LineChart = ({
 
     return { maxValue, minValue, defaultColor: isNegative ? '#FA4D56' : '#4DFA8C' }
   }, [data])
+
+  const annotations: AnnotationsOptions[] = [
+    {
+      draggable: '',
+      labelOptions: {
+        shape: '',
+        backgroundColor: 'transparent',
+        borderColor: 'transparent',
+        verticalAlign: 'bottom',
+        allowOverlap: false,
+        overflow: 'justify',
+        crop: true,
+        style: {
+          color: '#606B83',
+          fontSize: '12px',
+        },
+        y: -20,
+      },
+      labels: Object.entries(eventsData || {}).map(([, entry]) => ({
+        point: {
+          xAxis: 0,
+          yAxis: 0,
+          x: Number(entry.x) * 1000,
+          y: entry.y,
+        },
+        useHTML: true,
+        format: `
+             <div style="display: flex; flex-direction: column; align-items: center; color: white; font-size: 12px; gap: 2px;">
+                  <p style="color: #606B83; font-size: 0.875rem;">${formatCurrency(entry.stats.event_data.size_delta)}</p>
+                  <div style="width: 16px; height: 16px">${
+                    entry.stats.event_key === 'INCREASE'
+                      ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 19V5M5 12l7-7 7 7"/>
+                          </svg>`
+                      : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12l7 7 7-7"/>
+                          </svg>`
+                  }</div>
+              </div>
+            `,
+      })),
+    },
+  ]
 
   const yAxisOptions = {
     title: { text: '' },
@@ -107,27 +168,6 @@ const LineChart = ({
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       //@ts-expect-error
       color: line?.color || defaultColor,
-      // fillColor: {
-      //   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-      //   stops: [
-      //     [
-      //       0,
-      //       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //       //@ts-expect-error
-      //       Highcharts.color(line?.color || defaultColor)
-      //         .setOpacity(0.1)
-      //         .get(),
-      //     ],
-      //     [
-      //       1,
-      //       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //       //@ts-expect-error
-      //       Highcharts.color(line?.color || defaultColor)
-      //         .setOpacity(0)
-      //         .get(),
-      //     ],
-      //   ],
-      // },
       animation: { defer: index * 1000 }, // animation delay
     })),
     chart: {
@@ -178,7 +218,24 @@ const LineChart = ({
       },
       margin: 0,
     },
-    yAxis: [yAxisOptions, { ...yAxisOptions, opposite: true }],
+    yAxis: [
+      {
+        ...yAxisOptions,
+        plotLines: [
+          {
+            value: 0, // Position of the line at Y = 0
+            width: 1, // Width of the line
+            color: '#21263D', // Color of the line
+            //  zIndex: 5, To ensure the line is above other elements
+          },
+        ],
+      },
+      {
+        ...yAxisOptions,
+        opposite: true, // y axis displayed on the opposite side
+      },
+    ],
+    annotations: annotations,
     plotOptions: {
       areaspline: {
         marker: { radius: 4, lineColor: '#666666', lineWidth: 1 },
@@ -243,6 +300,9 @@ const LineChart = ({
                               ? tooltipFormatter(Number(point.y))
                               : formatTokenPrice(Number(point.y), true)
                           }
+                            (X = ${Number(point.x)})
+                            (Y = ${Number(point.y)})
+
                         </div>
                       `
                       : `
@@ -252,6 +312,8 @@ const LineChart = ({
                             <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
                               <div style="color: ${point.series.color};">&#9679;</div>
                               <p style="color: #A9B0D1; font-size: 0.875rem;">${point.series.name}</p>
+                            (X = ${Number(point.x)})
+
                             </div>
                             `
                           : ''
@@ -298,6 +360,7 @@ const LineChart = ({
                   //@ts-expect-error
                   data[1].name
                 }</p>
+                
               </div>
               `
                 : ''

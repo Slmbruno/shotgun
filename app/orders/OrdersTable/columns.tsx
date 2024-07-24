@@ -20,7 +20,7 @@ export const columns = [
   columnHelper.display({
     header: 'Entry',
     cell: ({ row }) => (
-      <div className="flex">
+      <div className="flex items-center gap-3">
         <EntryCell row={row} />
         {row.original.status === TradeStatus.LIQUIDATED && (
           <p className="border border-[#E57070] px-2 py-1 text-[#E57070]">LIQUIDATED</p>

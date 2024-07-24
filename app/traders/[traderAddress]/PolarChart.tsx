@@ -6,7 +6,10 @@ import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsReact from 'highcharts-react-official'
 import { formatPercentage } from '../../../utils/format'
 
-HighchartsMore(Highcharts)
+// init the module
+if (typeof Highcharts === 'object') {
+  HighchartsMore(Highcharts)
+}
 
 const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
   const options: Highcharts.Options = {

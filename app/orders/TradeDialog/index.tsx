@@ -8,7 +8,7 @@ import { useCurrencyFormat } from '../../../hooks'
 import { useTradeTimeSeries } from '../../../hooks/queries'
 
 import TradeTable from './TradeTable'
-import { Image } from '../../../components/ui'
+import { Image, Skeleton } from '../../../components/ui'
 import Loading from '../../../components/Loading'
 import TradeActionsTable from './TradeActionsTable'
 import LineChart from '../../../components/LineChart'
@@ -46,15 +46,27 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
 
   const { formatCurrency } = useCurrencyFormat()
 
-  const timeSeriesData = useMemo(() => {
-    if (!data || isLoading) return []
+  const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
+    if (!data || isLoading)
+      return {
+        timeSeriesData: [],
+        timeSeriesEvents: [],
+      }
 
-    return mapSeriesData(Object.entries(data.timeseries))
+    return {
+      timeSeriesData: mapSeriesData(Object.entries(data.timeseries)),
+      timeSeriesEvents: Object.entries(data.events).map(([timestamp, entry]) => ({
+        x: timestamp,
+        y: data.timeseries[timestamp].pnl,
+        stats: entry,
+      })),
+    }
   }, [data, isLoading])
 
   const { totalValue, roi } = useMemo(() => {
     if (isLoading) return { totalValue: null, roi: null }
 
+    console.log(timeSeriesData)
     const datapoints = timeSeriesData[0].data
 
     const lastPoint = datapoints[datapoints.length - 1]
@@ -62,6 +74,7 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
     return { totalValue: lastPoint?.y || null, roi: lastPoint?.value || null } //TODO:
   }, [isLoading, timeSeriesData])
 
+  console.log('timeSeriesData', data?.timeseries)
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="!max-w-[1000px]">
@@ -104,14 +117,21 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
 
           <div className="px-4 py-2">
             <p>Trade PnL</p>
-            <p className="text-3xl font-semibold">
-              {formatCurrency(totalValue, { allowNegatives: true })}{' '}
-              <span
-                className={cn('text-xl', Number(roi) > 0 ? 'text-profit-light' : 'text-loss-light')}
-              >
-                ({formatPercentage(roi)})
-              </span>
-            </p>
+            {isLoading ? (
+              <Skeleton className="flex h-9 w-40" />
+            ) : (
+              <p className="text-3xl font-semibold">
+                {formatCurrency(totalValue, { allowNegatives: true })}{' '}
+                <span
+                  className={cn(
+                    'text-xl',
+                    Number(roi) > 0 ? 'text-profit-light' : 'text-loss-light'
+                  )}
+                >
+                  ({formatPercentage(roi)})
+                </span>
+              </p>
+            )}
 
             <div className="grid h-60">
               {isLoading ? (
@@ -119,7 +139,7 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
                   <Loading />
                 </div>
               ) : (
-                <LineChart data={timeSeriesData} />
+                <LineChart data={timeSeriesData} eventsData={timeSeriesEvents} />
               )}
             </div>
           </div>

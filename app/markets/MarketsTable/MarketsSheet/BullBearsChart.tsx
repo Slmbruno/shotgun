@@ -6,7 +6,11 @@ import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsReact from 'highcharts-react-official'
 import { formatPercentage } from '../../../../utils/format'
 
-HighchartsMore(Highcharts)
+// init the module
+if (typeof Highcharts === 'object') {
+  HighchartsMore(Highcharts)
+}
+
 type Data = { value: number; label: string }[]
 const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
   const options: Highcharts.Options = {

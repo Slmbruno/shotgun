@@ -98,7 +98,7 @@ const useCurrencyFormat = () => {
       if (numberValue < 0) {
         sign = '-'
 
-        return `${sign} ${prefix}${Math.abs(numberValue)
+        return `${sign}${prefix}${Math.abs(numberValue)
           .toFixed(2)
           .replace(/\d(?=(\d{3})+\.)/g, '$&,')}${sufix}`
       }
@@ -119,7 +119,7 @@ const useCurrencyFormat = () => {
           return `${prefix}${numberValue.toFixed(9)}${sufix}`
 
         //when the number is below 9 decimal display <
-        if (numberValue < 0.000000001) return `${sign} ${prefix}${numberValue.toFixed(8)}1${sufix}`
+        if (numberValue < 0.000000001) return `${sign}${prefix}${numberValue.toFixed(8)}1${sufix}`
 
         //default display number with 3 decimals precision
         return `${prefix}${numberValue.toPrecision(3)}${sufix}`

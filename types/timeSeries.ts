@@ -23,9 +23,13 @@ export const timeseriesLabelMap = {
   [TimeSeriesMode.YEAR]: '1Y',
 }
 
-type TimeSeriesEvent = {
-  event_key: string
-  event_data: any
+export type TimeSeriesEvent = {
+  event_key: 'INCREASE' | 'DECREASE'
+  event_data: {
+    price: number
+    size_delta: number
+    collateral_delta: number
+  }
 }
 
 export type TimeSeriesEvents = { [key in string]: TimeSeriesEvent }
