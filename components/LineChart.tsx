@@ -111,15 +111,17 @@ const LineChart = ({
         format: `
              <div style="display: flex; flex-direction: column; align-items: center; color: white; font-size: 12px; gap: 2px;">
                   <p style="color: #606B83; font-size: 0.875rem;">${formatCurrency(entry.stats.event_data.size_delta)}</p>
-                  <div style="width: 16px; height: 16px">${
-                    entry.stats.event_key === 'INCREASE'
-                      ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 19V5M5 12l7-7 7 7"/>
-                          </svg>`
-                      : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 5v14M5 12l7 7 7-7"/>
-                          </svg>`
-                  }</div>
+                  <div style="width: 16px; height: 16px">
+                    ${
+                      entry.stats.event_key === 'INCREASE'
+                        ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M8 13V3M3 8l5-5 5 5"/>
+                                  </svg>`
+                        : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M8 3v10M3 8l5 5 5-5"/>
+                                  </svg>`
+                    }
+                  </div>
               </div>
             `,
       })),
