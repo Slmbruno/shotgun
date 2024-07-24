@@ -19,6 +19,7 @@ import { cn, copyClipboard } from '../utils'
 import { HEADER_HEIGHT } from '../constants'
 import { useSettingsStore } from '../stores'
 import { formatAddress } from '../utils/format'
+import NotificationsDialog from './NotificationsDialog'
 
 const navItems: NavigationRoute[] = [
   { text: 'Overview', route: '/overview' },
@@ -120,9 +121,7 @@ const Header = () => {
 
             <Divider />
 
-            <div className="px-2">
-              <NotificationsIcon size={16} />
-            </div>
+            <NotificationsDialog />
           </div>
 
           {wallet ? (
