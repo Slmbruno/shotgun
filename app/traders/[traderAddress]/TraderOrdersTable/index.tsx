@@ -88,21 +88,25 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   }
 
   return (
-    <div>
-      <TabSwitch
-        role="orders"
-        activeTab={activeTab}
-        onChange={setActiveTab}
-        className="mb-4 w-fit"
-        tabs={[
-          { value: TradeStatus.OPEN, label: 'Open' },
-          { value: TradeStatus.CLOSE, label: 'Closed' },
-        ]}
-      />
+    <div className="mb-8">
+      <div className="mb-4 flex items-center justify-between lg:flex-col lg:items-start">
+        <h2 className="text-base font-semibold">Orders</h2>
+
+        <TabSwitch
+          role="orders"
+          activeTab={activeTab}
+          onChange={setActiveTab}
+          className="mb-4 w-fit"
+          tabs={[
+            { value: TradeStatus.OPEN, label: 'Open' },
+            { value: TradeStatus.CLOSE, label: 'Closed' },
+          ]}
+        />
+      </div>
 
       <div className="custom-scrollbar relative h-[610px] overflow-auto rounded-[10px] border border-border-background">
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 z-10 border-b border-border-background">
+          <thead className="sticky top-0 z-10 border-b border-border-background bg-background">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex">
                 {headerGroup.headers.map((header) => (

@@ -37,7 +37,7 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
 
   if (data?.length === 0) {
     return (
-      <div className="grid h-full place-content-center">
+      <div className="grid size-full place-content-center">
         <p className="text-base text-text-muted">No Activity Found</p>
       </div>
     )

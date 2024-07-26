@@ -77,7 +77,7 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
   console.log('timeSeriesData', data?.timeseries)
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="!max-w-[1000px]">
+      <DialogContent className="lg:!max-w-[1000px]">
         <DialogHeader>
           <DialogTitle>Trade Details</DialogTitle>
         </DialogHeader>

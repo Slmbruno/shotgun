@@ -7,6 +7,7 @@ import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
 import { Copy, Share2 } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
+import { Crosshair, LucideProps, Radio, ChartNoAxesColumn } from 'lucide-react'
 
 import { useTierStatsQuery } from '../hooks'
 
@@ -26,7 +27,10 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../../../components/ui/Breadcrumb'
+import RankStats from './RankStats'
 import TraderStats from './TraderStats'
+import ActivityFeed from '../ActivityFeed'
+import Dropdown from '../../../components/Dropdown'
 import TraderStatsTable from './TraderStatsTable'
 import TraderOrdersTable from './TraderOrdersTable'
 import FavoritesButton from '../Favorites/FavoritesButton'
@@ -38,10 +42,6 @@ import { cn, copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 import { useIsDesktop } from '../../../hooks'
-import { Crosshair, LucideProps, Radio, ChartNoAxesColumn } from 'lucide-react'
-import ActivityFeed from '../ActivityFeed'
-import Dropdown from '../../../components/Dropdown'
-import RankStats from './RankStats'
 
 type NavigationRoute = {
   text: string
@@ -194,15 +194,9 @@ const TraderPage = () => {
 
             <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
-            <div className="mb-8">
-              <h2 className="mb-4 text-base font-semibold">Orders</h2>
-              <TraderOrdersTable address={traderAddress} protocol={protocol} />
-            </div>
+            <TraderOrdersTable address={traderAddress} protocol={protocol} />
 
-            <div>
-              <h2 className="mb-4 text-base font-semibold">Global Statistics</h2>
-              <TraderStatsTable />
-            </div>
+            <TraderStatsTable />
           </div>
 
           <div className="flex h-full w-[455px] flex-col border-l border-border-background">
@@ -229,15 +223,9 @@ const TraderPage = () => {
           <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden p-4 lg:px-8 lg:py-5">
             <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
-            <div className="mb-8">
-              <h2 className="mb-4 text-base font-semibold">Orders</h2>
-              <TraderOrdersTable address={traderAddress} protocol={protocol} />
-            </div>
+            <TraderOrdersTable address={traderAddress} protocol={protocol} />
 
-            <div>
-              <h2 className="mb-4 text-base font-semibold">Global Statistics</h2>
-              <TraderStatsTable />
-            </div>
+            <TraderStatsTable />
           </div>
         ) : selected === 'Rank' ? (
           <RankStats />
