@@ -27,6 +27,7 @@ const categories: CategoryLabel[] = [
   { id: ProposalCategory.CHAIN, label: 'Chain Requests' },
   { id: ProposalCategory.FEATURE, label: 'Features' },
   { id: ProposalCategory.BUG_FIX, label: 'Reported Bugs' },
+  { id: ProposalCategory.MY_PROPOSALS, label: 'My Proposals' },
 ]
 
 function Proposals() {

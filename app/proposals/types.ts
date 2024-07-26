@@ -4,6 +4,7 @@ export enum ProposalCategory {
   FEATURE = 'FEATURE',
   BUG_FIX = 'BUG_FIX',
   PROTOCOL = 'PROTOCOL',
+  MY_PROPOSALS = 'MY_PROPOSALS',
 }
 
 export enum ProposalStatus {
