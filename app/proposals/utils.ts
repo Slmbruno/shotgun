@@ -32,6 +32,7 @@ export const categoryLabelMap: { [key in ProposalCategory]: string } = {
   CHAIN: 'Requested Chains',
   FEATURE: 'Requested Features',
   PROTOCOL: 'Requested Protocols',
+  MY_PROPOSALS: 'My Proposals',
 }
 
 // those values could be infered from previous object by lower casing and str replace space for -
@@ -41,4 +42,5 @@ export const categoryURLPathMap: { [key in ProposalCategory]: string } = {
   CHAIN: 'requested-chains',
   FEATURE: 'requested-features',
   PROTOCOL: 'requested-protocols',
+  MY_PROPOSALS: 'my-proposals',
 }
