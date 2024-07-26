@@ -1,5 +1,5 @@
 export const HEADER_HEIGHT = 68
-export const MOBILE_HEADER_HEIGHT = 50
+export const MOBILE_HEADER_HEIGHT = 48
 
 export const SIDEBAR_WIDTH = 212
 export const CONTENT_WIDTH = 1228

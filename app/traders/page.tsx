@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Head from 'next/head'
+import { Crosshair, LucideProps, Radio, User } from 'lucide-react'
 import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
@@ -20,9 +21,24 @@ import { Tier } from '../../types'
 import { MarketKeys } from '../../constants/markets'
 import useSettingsStore from '../../stores/useSettingsStore'
 import useGetFavoritesList from './Favorites/useGetFavoritesList'
+import { cn } from '../../utils'
+
+type NavigationRoute = {
+  text: string
+  Icon: React.ForwardRefExoticComponent<
+    Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>
+  >
+}
+
+const navItems: NavigationRoute[] = [
+  { text: 'Traders', Icon: User },
+  { text: 'Insights', Icon: Crosshair },
+  { text: 'Feed', Icon: Radio },
+]
 
 const Traders = () => {
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
+  const [selected, setSelected] = useState('Traders')
 
   const [{ tier, favorites }] = useQueryStates({
     favorites: parseAsBoolean,
@@ -56,18 +72,18 @@ const Traders = () => {
     listId
   )
 
-  return (
-    <div className="flex size-full flex-col">
-      <Head>
-        <title>Traders</title>
-      </Head>
+  if (isDesktop) {
+    return (
+      <div className="flex size-full flex-col">
+        <Head>
+          <title>Traders</title>
+        </Head>
 
-      <div className="flex h-full">
-        <div className="flex h-full min-w-0 flex-1">
-          <TradersTable protocols={selectedProtocols} />
-        </div>
+        <div className="flex h-full">
+          <div className="flex h-full min-w-0 flex-1">
+            <TradersTable protocols={selectedProtocols} />
+          </div>
 
-        {isDesktop && (
           <div className="flex h-full w-[455px] flex-col border-l border-border-background">
             {favorites ? (
               <Dropdown name="Favorites List">
@@ -110,7 +126,54 @@ const Traders = () => {
               />
             </Dropdown>
           </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex size-full flex-col">
+      <Head>
+        <title>Traders</title>
+      </Head>
+
+      <div className="flex min-h-0 flex-1">
+        {selected === 'Traders' ? (
+          <TradersTable protocols={selectedProtocols} />
+        ) : selected === 'Insights' ? (
+          <TraderInsights
+            tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
+            isLoading={
+              favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
+            }
+          />
+        ) : (
+          <ActivityFeed
+            data={
+              favorites
+                ? favoritesTraderInsightsQuery.data?.activity_feed
+                : traderInsightsQuery.data?.activity_feed
+            }
+            isLoading={
+              favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
+            }
+          />
         )}
+      </div>
+
+      <div className="flex h-12 w-full shrink-0 border-t border-border-secondary bg-background">
+        {navItems.map((entry) => (
+          <button
+            key={entry.text}
+            onClick={() => setSelected(entry.text)}
+            className="flex flex-1 flex-col items-center justify-center gap-0.5 px-2 pb-2 pt-1.5"
+          >
+            <entry.Icon size={16} className={cn(selected === entry.text ? 'stroke-primary' : '')} />
+            <p className={cn('text-[9px]', selected === entry.text ? 'text-primary' : '')}>
+              {entry.text}
+            </p>
+          </button>
+        ))}
       </div>
     </div>
   )

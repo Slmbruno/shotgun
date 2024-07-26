@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Wallet } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { parseAsBoolean, useQueryState } from 'nuqs'
-import { ChevronDown, Copy, Bell as NotificationsIcon, Search } from 'react-feather'
+import { User, Bell, Copy, ChevronDown, Search, Menu } from 'lucide-react'
 
 import { useTraderSearchMutation } from '../hooks/queries'
 import { useCurrencyFormat, useIsDesktop } from '../hooks'
@@ -16,7 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui/Popover'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './ui/Sheet'
 
 import { cn, copyClipboard } from '../utils'
-import { HEADER_HEIGHT } from '../constants'
+import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from '../constants'
 import { useSettingsStore } from '../stores'
 import { formatAddress } from '../utils/format'
 import NotificationsDialog from './NotificationsDialog'
@@ -127,8 +127,8 @@ const Header = () => {
           {wallet ? (
             <Popover>
               <PopoverTrigger>
-                <div className="flex items-center gap-3 hover:bg-hover">
-                  <Image alt="" className="size-7 rounded-[10px] bg-purple-300" />
+                <div className="flex items-center gap-3 rounded-[10px] bg-[#1E2034] p-1">
+                  <User size={28} />
                   <p>{formatCurrency(wallet.balance)}</p>
 
                   <div className="p-1">
@@ -180,11 +180,13 @@ const Header = () => {
 
   return (
     <div
-      style={{ height: HEADER_HEIGHT }}
+      style={{ height: MOBILE_HEADER_HEIGHT }}
       className="fixed top-0 z-20 mx-auto flex w-full items-center justify-between border-b border-border-background bg-background px-4 py-3"
     >
       <Sheet>
-        <SheetTrigger className="text-lg font-semibold text-primary">FARNELX</SheetTrigger>
+        <SheetTrigger className="text-lg font-semibold text-primary">
+          <Menu />
+        </SheetTrigger>
         <SheetContent side="left" className="!w-80">
           <SheetHeader>
             <SheetTitle className="text-lg font-semibold text-primary">FARNELX</SheetTitle>
@@ -198,35 +200,20 @@ const Header = () => {
         </SheetContent>
       </Sheet>
 
-      <div className="flex items-center gap-6">
-        <div className="flex h-full items-center">
-          <Link
-            href={`/traders?favorites=${!favorites}`}
-            className={cn(
-              'cursor-pointer whitespace-nowrap px-3 text-text-muted',
-              favorites ? 'text-primary' : ''
-            )}
-          >
-            Favorites
-          </Link>
+      <div className="flex items-center gap-3">
+        <div className="px-2">
+          <Search size={16} />
+        </div>
 
-          <Divider />
-
-          <div className="px-2">
-            <NotificationsIcon size={16} />
-          </div>
+        <div className="px-2">
+          <Bell size={16} />
         </div>
 
         {wallet ? (
           <Popover>
             <PopoverTrigger>
-              <div className="flex items-center gap-3 hover:bg-hover">
-                <Image alt="" className="size-7 rounded-[10px] bg-purple-300" />
-                <p>{formatCurrency(wallet.balance)}</p>
-
-                <div className="p-1">
-                  <ChevronDown size={16} className="stroke-text-muted" />
-                </div>
+              <div className="rounded-[10px] bg-[#1E2034] p-2">
+                <User size={12} />
               </div>
             </PopoverTrigger>
             <PopoverContent align="end">

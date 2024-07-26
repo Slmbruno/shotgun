@@ -9,10 +9,13 @@ import {
   parseAsStringLiteral,
 } from 'nuqs'
 import { useRouter } from 'next/navigation'
+import { Filter, Settings } from 'lucide-react'
 import { ChevronDown, ChevronUp } from 'react-feather'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
+import { useIsDesktop } from '../../../hooks'
+import useGetFavoritesList from '../Favorites/useGetFavoritesList'
 import useTradersQuery, { Pagination } from '../../../hooks/queries/useTradersQuery'
 
 import {
@@ -32,7 +35,6 @@ import { columns } from './columns'
 import { MarketKeys } from '../../../constants/markets'
 import useSettingsStore from '../../../stores/useSettingsStore'
 import { SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
-import useGetFavoritesList from '../Favorites/useGetFavoritesList'
 
 const sortByArray = [
   'first_open_trade',
@@ -57,8 +59,9 @@ const TradersTable = ({ protocols }: Props) => {
 
   const [pagination] = useState<Pagination>([])
 
-  const filters = useSettingsStore((s) => s.filters)
+  const isDesktop = useIsDesktop()
 
+  const filters = useSettingsStore((s) => s.filters)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
   const { data: favoritesList } = useGetFavoritesList()
@@ -66,7 +69,7 @@ const TradersTable = ({ protocols }: Props) => {
     useQueryStates({
       favorites: parseAsBoolean,
       openOrders: parseAsBoolean.withDefault(false),
-      tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS), // ?? Also in traders/page
+      tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME), // ?? Also in traders/page
       page: parseAsInteger.withDefault(0),
       pageSize: parseAsInteger.withDefault(100),
       sortBy: parseAsStringLiteral(sortByArray).withDefault('pnl'),
@@ -158,27 +161,44 @@ const TradersTable = ({ protocols }: Props) => {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex items-center justify-between px-5 py-[10px]">
-        <TabSwitch
-          activeTab={activeTab}
-          tabs={[
-            { value: 'Perps', label: 'Perps' },
-            { value: 'Spot', label: 'Spot' },
-          ]}
-          onChange={setActiveTab}
-        />
+      {isDesktop ? (
+        <div className="flex items-center justify-between px-5 py-[10px]">
+          <TabSwitch
+            activeTab={activeTab}
+            tabs={[
+              { value: 'Perps', label: 'Perps' },
+              { value: 'Spot', label: 'Spot' },
+            ]}
+            onChange={setActiveTab}
+          />
 
-        <div className="flex justify-end gap-4">
-          <div className="flex items-center gap-3">
-            <p className="text-text-secondary">Open Orders</p>
-            <Switch
-              checked={openOrders}
-              onCheckedChange={() => setParams({ openOrders: !openOrders })}
-            />
+          <div className="flex justify-end gap-4">
+            <div className="flex items-center gap-3">
+              <p className="text-text-secondary">Open Orders</p>
+              <Switch
+                checked={openOrders}
+                onCheckedChange={() => setParams({ openOrders: !openOrders })}
+              />
+            </div>
+
+            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+              <SelectTrigger className="w-[150px]">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Tier).map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
-
+        </div>
+      ) : (
+        <div className="flex items-center justify-between px-3 py-[10px]">
           <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-fit">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -189,12 +209,21 @@ const TradersTable = ({ protocols }: Props) => {
               ))}
             </SelectContent>
           </Select>
+
+          <div className="flex gap-3">
+            <button className="p-2">
+              <Settings size={16} className="stroke-text-secondary" />
+            </button>
+            <button className="p-2">
+              <Filter size={16} className="stroke-text-secondary" />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       <div
         ref={tableContainerRef}
-        className="custom-scrollbar relative h-full overflow-auto border-y border-border-background"
+        className="custom-scrollbar relative h-full w-full overflow-auto border-y border-border-background"
       >
         <table className="size-full">
           <thead className="sticky top-0 z-10 border-b border-border-background">
@@ -260,6 +289,7 @@ const TradersTable = ({ protocols }: Props) => {
           </thead>
 
           <tbody
+            className="relative"
             style={{ height: data.length === 0 ? '100%' : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
           >
             {table.getRowModel().rows?.length ? (
@@ -304,14 +334,16 @@ const TradersTable = ({ protocols }: Props) => {
         </table>
       </div>
 
-      <TableFooter
-        page={page}
-        pageSize={pageSize}
-        isLoading={isLoading}
-        total={tableData?.total}
-        hasData={Boolean(tableData)}
-        setParams={setParams}
-      />
+      {isDesktop && (
+        <TableFooter
+          page={page}
+          pageSize={pageSize}
+          isLoading={isLoading}
+          total={tableData?.total}
+          hasData={Boolean(tableData)}
+          setParams={setParams}
+        />
+      )}
     </div>
   )
 }

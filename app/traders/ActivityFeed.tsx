@@ -42,6 +42,7 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
       </div>
     )
   }
+
   return (
     <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-scroll text-loss-focus">
       {data?.map((entry, index) => (
@@ -52,7 +53,7 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
           })}
         >
           <p className="w-8 text-text-muted">{getTimeDifference(entry.block_time)}</p>
-          <p className="text-text-secondary">
+          <p className="text-wrap text-text-secondary">
             {formatAddress(entry.wallet_address)} {entry.type.toLowerCase()}{' '}
             {formatCurrency(entry.size_delta, { shortenLongNumbers: true })}{' '}
             {entry.index_token.denom} {entry.is_long ? 'LONG' : 'SHORT'} on {entry.protocol}
