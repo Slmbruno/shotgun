@@ -94,9 +94,10 @@ const Filter = ({ filter, activeFiltersState }: FilterProps) => {
 type Props = {
   filters: TradersFilters
   selectedProtocols: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
+  onSubmit?: () => void
 }
 
-const Filters = ({ filters, selectedProtocols }: Props) => {
+const Filters = ({ filters, selectedProtocols, onSubmit }: Props) => {
   // const [activeTab, setActiveTab] = useState<Tab>('Custom')
 
   const [activeFilters, setActiveFilters] = useState(filters)
@@ -142,11 +143,24 @@ const Filters = ({ filters, selectedProtocols }: Props) => {
       </div>
 
       <div className="flex gap-6 border-t border-border-background px-4 py-3">
-        <Button variant="clear" onClick={resetFilters} className="flex-1">
+        <Button
+          variant="clear"
+          onClick={() => {
+            resetFilters()
+            onSubmit && onSubmit()
+          }}
+          className="flex-1"
+        >
           Reset
         </Button>
 
-        <Button onClick={() => setFilters(activeFilters)} className="flex-1">
+        <Button
+          onClick={() => {
+            setFilters(activeFilters)
+            onSubmit && onSubmit()
+          }}
+          className="flex-1"
+        >
           Save
         </Button>
       </div>

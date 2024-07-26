@@ -9,7 +9,6 @@ import {
   parseAsStringLiteral,
 } from 'nuqs'
 import { useRouter } from 'next/navigation'
-import { Filter, Settings } from 'lucide-react'
 import { ChevronDown, ChevronUp } from 'react-feather'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
@@ -25,6 +24,7 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../../components/ui/Select'
+import ProtocolsDialog from './ProtocolsDialog'
 import Switch from '../../../components/ui/Switch'
 import TableFooter from '../../../components/TableFooter'
 import { Skeleton, TabSwitch } from '../../../components/ui'
@@ -56,8 +56,8 @@ type Props = {
 
 const TradersTable = ({ protocols }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
-
   const [pagination] = useState<Pagination>([])
+  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
   const isDesktop = useIsDesktop()
 
@@ -211,12 +211,7 @@ const TradersTable = ({ protocols }: Props) => {
           </Select>
 
           <div className="flex gap-3">
-            <button className="p-2">
-              <Settings size={16} className="stroke-text-secondary" />
-            </button>
-            <button className="p-2">
-              <Filter size={16} className="stroke-text-secondary" />
-            </button>
+            <ProtocolsDialog itemsState={[selectedProtocols, setSelectedProtocols]} />
           </div>
         </div>
       )}

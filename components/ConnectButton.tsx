@@ -9,6 +9,7 @@ const ConnectButton = () => {
   const { connect } = useSettingsStore((s) => s.actions)
 
   const isDesktop = useIsDesktop()
+
   return (
     <Button
       size={isDesktop ? 'medium' : 'small'}
