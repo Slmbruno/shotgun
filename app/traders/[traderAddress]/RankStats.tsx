@@ -4,8 +4,8 @@ import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useTraderGeneralStatsQuery } from '../hooks'
 
-import PolarChart from './PolarChart'
 import Loading from '../../loading'
+import PolarChart from './PolarChart'
 import { Image, Skeleton } from '../../../components/ui'
 
 import { MarketKeys, MARKETS } from '../../../constants/markets'
@@ -24,7 +24,7 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
   }
 
   if (isLoading) {
-    return <Skeleton />
+    return <Skeleton className="h-full w-20" />
   }
 
   if (!value) {

@@ -224,7 +224,7 @@ const TraderPage = () => {
 
           <p className="ml-2 mr-3">{formatAddress(traderAddress)}</p>
           <button>
-            <EllipsisVertical size={16} />
+            <EllipsisVertical size={16} className="stroke-text-secondary" />
           </button>
         </div>
 

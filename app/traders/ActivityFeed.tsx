@@ -18,7 +18,7 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
 
   if (isLoading)
     return (
-      <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-scroll text-loss-focus">
+      <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-scroll">
         {Array(10)
           .fill({})
           .map((_, index) => (
@@ -44,7 +44,7 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
   }
 
   return (
-    <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-scroll text-loss-focus">
+    <div className="custom-scrollbar flex h-full flex-col overflow-auto">
       {data?.map((entry, index) => (
         <div
           key={index}

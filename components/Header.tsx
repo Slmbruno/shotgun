@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Wallet } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { parseAsBoolean, useQueryState } from 'nuqs'
-import { User, Bell, Copy, ChevronDown, Search, Menu } from 'lucide-react'
+import { User, Copy, ChevronDown, Search, Menu } from 'lucide-react'
 
 import { useTraderSearchMutation } from '../hooks/queries'
 import { useCurrencyFormat, useIsDesktop } from '../hooks'
@@ -68,6 +68,7 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [inputValue, setInputValue] = useState('')
 
+  const pathname = usePathname()
   const { formatCurrency } = useCurrencyFormat()
 
   const isDesktop = useIsDesktop()
@@ -179,7 +180,7 @@ const Header = () => {
       </div>
     )
   }
-
+  console.log(pathname)
   return (
     <div
       style={{ height: MOBILE_HEADER_HEIGHT }}
@@ -202,13 +203,13 @@ const Header = () => {
         </SheetContent>
       </Sheet>
 
+      <p className="absolute left-1/2 -translate-x-1/2 text-base font-semibold">
+        {pathname.split('/')[1].toUpperCase()}
+      </p>
+
       <div className="flex items-center gap-3">
         <div className="px-2">
           <Search size={16} />
-        </div>
-
-        <div className="px-2">
-          <Bell size={16} />
         </div>
 
         {wallet ? (

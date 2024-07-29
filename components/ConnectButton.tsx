@@ -16,7 +16,7 @@ const ConnectButton = () => {
       className="whitespace-nowrap"
       onClick={() => connect('0x1501cf2e9afd2624a485e675427609a1932772ec')}
     >
-      Connect Wallet
+      {isDesktop ? 'Connect Wallet' : 'Connect'}
     </Button>
   )
 }

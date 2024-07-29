@@ -17,7 +17,7 @@ import Dropdown from '../../components/Dropdown'
 
 const InfoPanel = () => {
   const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys))) // Is it better this way or pass dow through props
-  const activityFeedQuery = useGlobalActivityFeedQuery(10, protocol)
+  const activityFeedQuery = useGlobalActivityFeedQuery(20, protocol)
 
   const { formatCurrency } = useCurrencyFormat()
 
