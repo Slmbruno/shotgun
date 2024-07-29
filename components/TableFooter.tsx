@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from 'react-feather'
 import { Skeleton } from './ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select'
 import { cn } from '../utils'
+import { useIsDesktop } from '../hooks'
 
 type Props = {
   pageSize: number
@@ -25,17 +26,19 @@ const TableFooter = ({
   showTotal = true,
   setParams,
 }: Props) => {
+  const isDesktop = useIsDesktop()
+
   return (
     <div
       className={cn(
-        'flex items-center border-x border-b border-border-background px-4 py-2',
+        'flex items-center whitespace-nowrap border-x border-b border-border-background py-1 pl-3 text-xs lg:px-4 lg:py-2',
         showTotal ? 'justify-between' : 'justify-end'
       )}
     >
-      {showTotal && <p className="text-text-secondary">{total} Traders found.</p>}
+      {showTotal && <p>{total} Traders found</p>}
 
       <div className="flex items-center gap-2">
-        <p className="mr-4 text-xs text-text-secondary">Results Per Page</p>
+        <p className="mr-4 text-text-secondary">{isDesktop ? 'Results Per Page' : 'Per Page'}</p>
 
         <Select
           defaultValue={String(pageSize)}
@@ -65,12 +68,14 @@ const TableFooter = ({
 
         {isLoading ? (
           <div className="flex gap-2">
-            <Skeleton className="h-[14px] w-2" /> / <Skeleton className="h-[14px] w-2" />
+            <Skeleton className="h-[14px] w-2" />/<Skeleton className="h-[14px] w-2" />
           </div>
         ) : (
           <>
-            <p className="text-xs">{page + 1}</p>
-            <p className="text-xs text-text-secondary">/ {Math.ceil((total || 0) / pageSize)}</p>
+            <p>
+              {page + 1}
+              <span className="text-text-secondary">/{Math.ceil((total || 0) / pageSize)}</span>
+            </p>
           </>
         )}
 

@@ -43,7 +43,6 @@ const TradeActionsTable = ({ tradeId }: Props) => {
   })
 
   return (
-    // <div className="flex h-full max-h-full min-h-0 flex-col overflow-auto">
     <div className="custom-scrollbar relative w-full overflow-auto">
       <table className="size-full border-collapse">
         <thead className="sticky top-0 z-20 grid bg-[#1E2034]">

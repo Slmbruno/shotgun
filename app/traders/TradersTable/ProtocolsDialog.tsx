@@ -10,10 +10,10 @@ import {
   DialogTrigger,
   DialogContent,
 } from '../../../components/ui/Dialog'
-
-import { MarketKeys } from '../../../constants/markets'
 import Filters from '../Filters'
+
 import { useSettingsStore } from '../../../stores'
+import { MarketKeys } from '../../../constants/markets'
 
 type Props = {
   itemsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
@@ -34,24 +34,13 @@ const ProtocolsDialog = ({ itemsState }: Props) => {
         <DialogHeader>
           <DialogTitle>Filters</DialogTitle>
         </DialogHeader>
-
-        <Filters
-          filters={filters}
-          selectedProtocols={itemsState}
-          onSubmit={() => setIsOpen(false)}
-        />
-
-        {/* <DialogFooter>
-          <DialogClose asChild>
-            <Button
-              className="w-full"
-              disabled={selectedItems.length === 0}
-              onClick={() => setActiveItems(selectedItems)}
-            >
-              Save
-            </Button>
-          </DialogClose>
-        </DialogFooter> */}
+        <div className="flex size-full flex-col">
+          <Filters
+            filters={filters}
+            selectedProtocols={itemsState}
+            onSubmit={() => setIsOpen(false)}
+          />
+        </div>
       </DialogContent>
     </Dialog>
   )

@@ -2,8 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Head from 'next/head'
-import { motion } from 'framer-motion'
-import { Crosshair, LucideProps, Radio, User } from 'lucide-react'
+import { Crosshair, Radio, User } from 'lucide-react'
 import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
@@ -17,21 +16,14 @@ import TradersTable from './TradersTable'
 import TraderInsights from './TraderInsights'
 import Dropdown from '../../components/Dropdown'
 import ConnectButton from '../../components/ConnectButton'
+import BottomMenu, { BottomMenuRoute } from '../../components/BottomMenu'
 
 import { Tier } from '../../types'
 import { MarketKeys } from '../../constants/markets'
 import useSettingsStore from '../../stores/useSettingsStore'
 import useGetFavoritesList from './Favorites/useGetFavoritesList'
 
-import { cn } from '../../utils'
-type NavigationRoute = {
-  text: string
-  Icon: React.ForwardRefExoticComponent<
-    Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>
-  >
-}
-
-const navItems: NavigationRoute[] = [
+const navItems: BottomMenuRoute[] = [
   { text: 'Traders', Icon: User },
   { text: 'Insights', Icon: Crosshair },
   { text: 'Feed', Icon: Radio },
@@ -162,30 +154,7 @@ const Traders = () => {
         )}
       </div>
 
-      <div className="flex h-12 w-full shrink-0 border-t border-border-secondary bg-background">
-        {navItems.map((entry) => (
-          <button
-            key={entry.text}
-            onClick={() => setSelected(entry.text)}
-            className={cn(
-              'text-xxs relative flex flex-1 cursor-pointer flex-col items-center justify-center whitespace-nowrap px-2 pb-2 pt-1.5 transition',
-              selected === entry.text ? 'font-semibold text-primary' : 'text-text-secondary'
-            )}
-          >
-            <entry.Icon size={16} className="shrink-0" />
-
-            <p>{entry.text.toUpperCase()}</p>
-
-            {selected === entry.text && (
-              <motion.span
-                layoutId="underline-tab"
-                transition={{ duration: 0.3 }}
-                className={cn('absolute inset-x-0 top-0 z-10 h-0.5 bg-primary')}
-              />
-            )}
-          </button>
-        ))}
-      </div>
+      <BottomMenu navItems={navItems} initialState={[selected, setSelected]} />
     </div>
   )
 }

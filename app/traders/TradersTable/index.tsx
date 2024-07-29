@@ -210,9 +210,7 @@ const TradersTable = ({ protocols }: Props) => {
             </SelectContent>
           </Select>
 
-          <div className="flex gap-3">
-            <ProtocolsDialog itemsState={[selectedProtocols, setSelectedProtocols]} />
-          </div>
+          <ProtocolsDialog itemsState={[selectedProtocols, setSelectedProtocols]} />
         </div>
       )}
 
@@ -329,16 +327,14 @@ const TradersTable = ({ protocols }: Props) => {
         </table>
       </div>
 
-      {isDesktop && (
-        <TableFooter
-          page={page}
-          pageSize={pageSize}
-          isLoading={isLoading}
-          total={tableData?.total}
-          hasData={Boolean(tableData)}
-          setParams={setParams}
-        />
-      )}
+      <TableFooter
+        page={page}
+        pageSize={pageSize}
+        isLoading={isLoading}
+        total={tableData?.total}
+        hasData={Boolean(tableData)}
+        setParams={setParams}
+      />
     </div>
   )
 }

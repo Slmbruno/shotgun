@@ -74,15 +74,14 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
     return { totalValue: lastPoint?.y || null, roi: lastPoint?.value || null } //TODO:
   }, [isLoading, timeSeriesData])
 
-  console.log('timeSeriesData', data?.timeseries)
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="lg:!max-w-[1000px]">
+      <DialogContent className="max-w-sm lg:!max-w-[1000px]">
         <DialogHeader>
           <DialogTitle>Trade Details</DialogTitle>
         </DialogHeader>
 
-        <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex size-full items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
             <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
               <Identicon string={wallet_address} size={24} />
@@ -112,7 +111,7 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
           </div>
         </div>
 
-        <div className="flex h-[700px] flex-col gap-4">
+        <div className="flex h-[700px] flex-col gap-4 overflow-scroll">
           <TradeTable tradeId={id} />
 
           <div className="px-4 py-2">

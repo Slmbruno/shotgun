@@ -3,12 +3,11 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
-import { motion } from 'framer-motion'
 import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
 import { Copy, Share2 } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
-import { Crosshair, LucideProps, Radio, ChartNoAxesColumn } from 'lucide-react'
+import { Crosshair, Radio, ChartNoAxesColumn, EllipsisVertical } from 'lucide-react'
 
 import { useTierStatsQuery } from '../hooks'
 import { useIsDesktop } from '../../../hooks'
@@ -37,21 +36,15 @@ import TraderStatsTable from './TraderStatsTable'
 import TraderOrdersTable from './TraderOrdersTable'
 import FavoritesButton from '../Favorites/FavoritesButton'
 import { Image, TabSwitch } from '../../../components/ui'
+import BottomMenu, { BottomMenuRoute } from '../../../components/BottomMenu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 import { Tier } from '../../../types'
-import { cn, copyClipboard } from '../../../utils'
+import { copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
 
-type NavigationRoute = {
-  text: string
-  Icon: React.ForwardRefExoticComponent<
-    Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>
-  >
-}
-
-const navItems: NavigationRoute[] = [
+const navItems: BottomMenuRoute[] = [
   { text: 'Stats', Icon: ChartNoAxesColumn },
   { text: 'Rank', Icon: Crosshair },
   { text: 'Feed', Icon: Radio },
@@ -70,6 +63,50 @@ const TraderPage = () => {
   )
 
   const aggregatedTierStats = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
+
+  const ProtocolsSelect = () => (
+    <Select
+      value={protocol ?? 'All'}
+      onValueChange={(val: MarketKeys | 'All') => setProtocol(val === 'All' ? null : val)}
+    >
+      <SelectTrigger size="sm" className="w-28">
+        <div className="flex items-center gap-2">
+          {protocol && (
+            <Image
+              alt=""
+              src={MARKETS[protocol].image}
+              width={16}
+              height={16}
+              className="rounded-full"
+            />
+          )}
+          <SelectValue />
+        </div>
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          <SelectItem value="All">All</SelectItem>
+          {Object.values(MarketKeys)?.map((entry, idx) => (
+            <div key={idx} className="flex items-center gap-2">
+              <Image
+                alt=""
+                src={MARKETS[entry].image}
+                width={16}
+                height={16}
+                className="rounded-full"
+              />
+              <SelectItem
+                disabled={!aggregatedTierStats.data?.protocols.includes(entry)}
+                value={entry}
+              >
+                {entry}
+              </SelectItem>
+            </div>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  )
 
   if (isDesktop)
     return (
@@ -147,49 +184,7 @@ const TraderPage = () => {
                   </TooltipContent>
                 </Tooltip>
 
-                <Select
-                  value={protocol ?? 'All'}
-                  onValueChange={(val: MarketKeys | 'All') =>
-                    setProtocol(val === 'All' ? null : val)
-                  }
-                >
-                  <SelectTrigger size="sm" className="w-28">
-                    <div className="flex items-center gap-2">
-                      {protocol && (
-                        <Image
-                          alt=""
-                          src={MARKETS[protocol].image}
-                          width={16}
-                          height={16}
-                          className="rounded-full"
-                        />
-                      )}
-                      <SelectValue />
-                    </div>
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem value="All">All</SelectItem>
-                      {Object.values(MarketKeys)?.map((entry, idx) => (
-                        <div key={idx} className="flex items-center gap-2">
-                          <Image
-                            alt=""
-                            src={MARKETS[entry].image}
-                            width={16}
-                            height={16}
-                            className="rounded-full"
-                          />
-                          <SelectItem
-                            disabled={!aggregatedTierStats.data?.protocols.includes(entry)}
-                            value={entry}
-                          >
-                            {entry}
-                          </SelectItem>
-                        </div>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                <ProtocolsSelect />
               </div>
             </div>
 
@@ -219,6 +214,23 @@ const TraderPage = () => {
         <title>{formatAddress(traderAddress)}</title>
       </Head>
 
+      <div className="flex justify-between border-b border-border-background py-2 pl-3 pr-1.5">
+        <div className="flex items-center">
+          <Identicon
+            size={24}
+            string={traderAddress}
+            className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
+          />
+
+          <p className="ml-2 mr-3">{formatAddress(traderAddress)}</p>
+          <button>
+            <EllipsisVertical size={16} />
+          </button>
+        </div>
+
+        <ProtocolsSelect />
+      </div>
+
       <div className="flex min-h-0 flex-1">
         {selected === 'Stats' ? (
           <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden p-4 lg:px-8 lg:py-5">
@@ -235,30 +247,7 @@ const TraderPage = () => {
         )}
       </div>
 
-      <div className="flex h-12 w-full shrink-0 border-t border-border-secondary bg-background">
-        {navItems.map((entry) => (
-          <button
-            key={entry.text}
-            onClick={() => setSelected(entry.text)}
-            className={cn(
-              'text-xxs relative flex flex-1 cursor-pointer flex-col items-center justify-center whitespace-nowrap px-2 pb-2 pt-1.5 transition',
-              selected === entry.text ? 'font-semibold text-primary' : 'text-text-secondary'
-            )}
-          >
-            <entry.Icon size={16} className="shrink-0" />
-
-            <p>{entry.text.toUpperCase()}</p>
-
-            {selected === entry.text && (
-              <motion.span
-                layoutId="underline-tab"
-                transition={{ duration: 0.3 }}
-                className={cn('absolute inset-x-0 top-0 z-10 h-0.5 bg-primary')}
-              />
-            )}
-          </button>
-        ))}
-      </div>
+      <BottomMenu navItems={navItems} initialState={[selected, setSelected]} />
     </div>
   )
 }

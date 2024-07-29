@@ -36,7 +36,7 @@ const TradeTable = ({ tradeId }: Props) => {
   })
 
   return (
-    <div className="relative border-b border-border-secondary">
+    <div className="custom-scrollbar relative overflow-x-scroll border-b border-border-secondary">
       <table className="size-full border-collapse">
         <thead className="bg-[#1E2034]">
           {table.getHeaderGroups().map((headerGroup) => (
