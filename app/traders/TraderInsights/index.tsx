@@ -12,6 +12,7 @@ import { TabButton, TabSwitch } from '../../../components/ui'
 import { formatPercentage } from '../../../utils/format'
 import { TraderInsights as TraderInsightsType } from '../../../types'
 import { cn } from '../../../utils'
+import { useIsDesktop } from '../../../hooks'
 
 const tabs = ['Open Orders', 'Sentiment', 'Breakdown'] as const
 type Tab = (typeof tabs)[number]
@@ -24,6 +25,8 @@ type Props = {
 const TraderInsights = ({ tableData, isLoading }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>('Open Orders')
   const [activeLayout, setActiveLayout] = useState<'table' | 'treemap'>('table')
+
+  const isDesktop = useIsDesktop()
 
   const { bullSentiment, shortSentiment } = useMemo(() => {
     let shortVolume = 0
@@ -41,7 +44,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
   }, [tableData?.global_stats])
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex size-full flex-col">
       <div className="flex h-14 items-center justify-between px-3">
         <div className="flex gap-2">
           {tabs.map((tab) => (
@@ -51,7 +54,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
           ))}
         </div>
 
-        {activeTab === 'Open Orders' && (
+        {activeTab === 'Open Orders' && isDesktop && (
           <TabSwitch
             role="trader_insights_table"
             activeTab={activeLayout}

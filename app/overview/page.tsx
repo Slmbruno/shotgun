@@ -57,8 +57,8 @@ function Overview() {
       </Head>
 
       <div className="flex h-full min-w-0 flex-1 flex-col p-4 lg:px-8 lg:py-5">
-        <div className="flex items-center justify-between">
-          <div className="mb-9 flex w-fit items-center gap-6">
+        <div className="mb-9 flex items-center justify-between">
+          <div className="flex w-fit items-center gap-6">
             <h1 className="text-2xl">Overview</h1>
 
             <Select.Select
@@ -109,6 +109,7 @@ function Overview() {
             onChange={setActiveTab}
           />
         </div>
+
         <div className="grid grid-cols-1 gap-x-7 gap-y-9 xl:grid-cols-2">
           <Wrapper title="Most Followed Traders" route="/traders">
             <FollowersTable />

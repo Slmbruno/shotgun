@@ -35,7 +35,7 @@ const navItems: NavigationRoute[] = [
   { text: 'Telegram Bot', route: '/tg-bot' },
 ]
 
-const NavItem = ({ nav }: { nav: NavigationRoute }) => {
+const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void }) => {
   const pathname = usePathname()
 
   return (
@@ -43,6 +43,7 @@ const NavItem = ({ nav }: { nav: NavigationRoute }) => {
       <Link
         passHref
         href={nav.route}
+        onClick={onClick}
         className={cn(
           'cursor-pointer whitespace-nowrap px-3',
           pathname === nav.route
@@ -64,6 +65,7 @@ interface NavigationRoute {
 const Divider = () => <div className="h-full w-px bg-border-secondary" />
 
 const Header = () => {
+  const [isOpen, setIsOpen] = useState(false)
   const [inputValue, setInputValue] = useState('')
 
   const { formatCurrency } = useCurrencyFormat()
@@ -183,7 +185,7 @@ const Header = () => {
       style={{ height: MOBILE_HEADER_HEIGHT }}
       className="fixed top-0 z-20 mx-auto flex w-full items-center justify-between border-b border-border-background bg-background px-4 py-3"
     >
-      <Sheet>
+      <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger className="text-lg font-semibold text-primary">
           <Menu />
         </SheetTrigger>
@@ -194,7 +196,7 @@ const Header = () => {
 
           <div className="custom-scrollbar flex flex-col overflow-auto">
             {navItems.map((item, idx) => (
-              <NavItem key={idx} nav={item} />
+              <NavItem key={idx} nav={item} onClick={() => setIsOpen(false)} />
             ))}
           </div>
         </SheetContent>

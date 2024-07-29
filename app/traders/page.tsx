@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Head from 'next/head'
+import { motion } from 'framer-motion'
 import { Crosshair, LucideProps, Radio, User } from 'lucide-react'
 import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
 
@@ -21,8 +22,8 @@ import { Tier } from '../../types'
 import { MarketKeys } from '../../constants/markets'
 import useSettingsStore from '../../stores/useSettingsStore'
 import useGetFavoritesList from './Favorites/useGetFavoritesList'
-import { cn } from '../../utils'
 
+import { cn } from '../../utils'
 type NavigationRoute = {
   text: string
   Icon: React.ForwardRefExoticComponent<
@@ -166,12 +167,22 @@ const Traders = () => {
           <button
             key={entry.text}
             onClick={() => setSelected(entry.text)}
-            className="flex flex-1 flex-col items-center justify-center gap-0.5 px-2 pb-2 pt-1.5"
+            className={cn(
+              'text-xxs relative flex flex-1 cursor-pointer flex-col items-center justify-center whitespace-nowrap px-2 pb-2 pt-1.5 transition',
+              selected === entry.text ? 'font-semibold text-primary' : 'text-text-secondary'
+            )}
           >
-            <entry.Icon size={16} className={cn(selected === entry.text ? 'stroke-primary' : '')} />
-            <p className={cn('text-[9px]', selected === entry.text ? 'text-primary' : '')}>
-              {entry.text}
-            </p>
+            <entry.Icon size={16} className="shrink-0" />
+
+            <p>{entry.text.toUpperCase()}</p>
+
+            {selected === entry.text && (
+              <motion.span
+                layoutId="underline-tab"
+                transition={{ duration: 0.3 }}
+                className={cn('absolute inset-x-0 top-0 z-10 h-0.5 bg-primary')}
+              />
+            )}
           </button>
         ))}
       </div>

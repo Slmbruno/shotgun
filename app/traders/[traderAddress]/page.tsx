@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
+import { motion } from 'framer-motion'
 import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
 import { Copy, Share2 } from 'react-feather'
@@ -10,6 +11,7 @@ import { parseAsStringEnum, useQueryState } from 'nuqs'
 import { Crosshair, LucideProps, Radio, ChartNoAxesColumn } from 'lucide-react'
 
 import { useTierStatsQuery } from '../hooks'
+import { useIsDesktop } from '../../../hooks'
 
 import {
   Select,
@@ -41,7 +43,6 @@ import { Tier } from '../../../types'
 import { cn, copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
-import { useIsDesktop } from '../../../hooks'
 
 type NavigationRoute = {
   text: string
@@ -239,12 +240,22 @@ const TraderPage = () => {
           <button
             key={entry.text}
             onClick={() => setSelected(entry.text)}
-            className="flex flex-1 flex-col items-center justify-center gap-0.5 px-2 pb-2 pt-1.5"
+            className={cn(
+              'text-xxs relative flex flex-1 cursor-pointer flex-col items-center justify-center whitespace-nowrap px-2 pb-2 pt-1.5 transition',
+              selected === entry.text ? 'font-semibold text-primary' : 'text-text-secondary'
+            )}
           >
-            <entry.Icon size={16} className={cn(selected === entry.text ? 'stroke-primary' : '')} />
-            <p className={cn('text-[9px]', selected === entry.text ? 'text-primary' : '')}>
-              {entry.text}
-            </p>
+            <entry.Icon size={16} className="shrink-0" />
+
+            <p>{entry.text.toUpperCase()}</p>
+
+            {selected === entry.text && (
+              <motion.span
+                layoutId="underline-tab"
+                transition={{ duration: 0.3 }}
+                className={cn('absolute inset-x-0 top-0 z-10 h-0.5 bg-primary')}
+              />
+            )}
           </button>
         ))}
       </div>

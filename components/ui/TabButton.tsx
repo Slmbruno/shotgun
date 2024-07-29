@@ -13,10 +13,10 @@ const TabButton = ({ active, children, ...props }: Props) => {
     <button
       {...props}
       className={cn(
-        'whitespace-nowrap rounded-full bg-primary px-3 py-1',
+        'h-7 whitespace-nowrap rounded-full px-3 text-xs',
         active
-          ? 'bg-primary text-background'
-          : 'bg-background-surface1 text-text-secondary hover:bg-[#34384E]'
+          ? 'bg-background-surface3 font-semibold text-primary'
+          : 'border border-border hover:bg-[#34384E]'
       )}
     >
       {children}
