@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Check, Plus } from 'react-feather'
+import { Check } from 'react-feather'
 
 import {
   Dialog,
@@ -13,7 +13,6 @@ import {
   DialogContent,
 } from '../../../components/ui/Dialog'
 import { Button } from '../../../components/ui'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
 
 import { TraderStatsFilter, statsKeysLabelMap } from '../../../types'
 import { FILTER_DEFAULTS, TradersFilters } from '../../../constants/filters'
@@ -56,22 +55,12 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
     <Dialog onOpenChange={() => setSelectedFilters([])}>
       <DialogTrigger
         className="w-full"
+        asChild
         disabled={Object.values(activeFilters).length === Object.values(availableFilters).length}
       >
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <div className="flex w-full items-center gap-2 border-y border-border-background px-3 py-4 text-primary-dark hover:bg-hover">
-              <Plus size={20} />
-              <p>Add Filter</p>
-            </div>
-          </TooltipTrigger>
-
-          {Object.values(activeFilters).length === Object.values(availableFilters).length && (
-            <TooltipContent>
-              <p>All Filters Selected</p>
-            </TooltipContent>
-          )}
-        </Tooltip>
+        <Button variant="clear" className="flex-1">
+          Add Filters
+        </Button>
       </DialogTrigger>
 
       <DialogContent>

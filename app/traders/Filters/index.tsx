@@ -52,6 +52,7 @@ const Filter = ({ filter, activeFiltersState }: FilterProps) => {
           className="w-full"
           inputClassname="text-right"
           value={inputValue}
+          sufix={filter.symbol}
           onChange={(e) => {
             setInputValue(e.target.value)
             setActiveFilters((prev) =>
@@ -102,7 +103,7 @@ const Filters = ({ filters, selectedProtocols, onSubmit }: Props) => {
 
   const [activeFilters, setActiveFilters] = useState(filters)
 
-  const { setFilters, resetFilters } = useSettingsStore((s) => s.actions)
+  const { setFilters } = useSettingsStore((s) => s.actions)
 
   useEffect(() => {
     setActiveFilters(filters)
@@ -118,8 +119,6 @@ const Filters = ({ filters, selectedProtocols, onSubmit }: Props) => {
             </TabButton>
           ))}
         </div> */}
-
-        <AddFilterDialog activeFiltersState={[activeFilters, setActiveFilters]} />
 
         <div className="custom-scrollbar">
           <div className="flex w-full gap-4 border-b border-border-background px-3 py-2">
@@ -143,16 +142,7 @@ const Filters = ({ filters, selectedProtocols, onSubmit }: Props) => {
       </div>
 
       <div className="flex gap-6 border-t border-border-background px-4 py-3">
-        <Button
-          variant="clear"
-          onClick={() => {
-            resetFilters()
-            onSubmit && onSubmit()
-          }}
-          className="flex-1"
-        >
-          Reset
-        </Button>
+        <AddFilterDialog activeFiltersState={[activeFilters, setActiveFilters]} />
 
         <Button
           onClick={() => {

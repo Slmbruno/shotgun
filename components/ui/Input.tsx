@@ -26,6 +26,7 @@ const Wrapper = ({ error, children, className, size }: WrapperProps) => (
 interface Props extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> {
   error?: boolean
   prefix?: string | JSX.Element
+  sufix?: string | JSX.Element
   button?: boolean
   inputClassname?: string
   inputSize?: 'small' | 'medium' | 'large'
@@ -39,12 +40,13 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
     inputClassname = '',
     inputSize = 'medium',
     prefix,
+    sufix,
     ...otherProps
   } = props
 
   return (
     <Wrapper className={className} error={error} size={inputSize}>
-      {prefix && <span className="ml-3 stroke-text-secondary">{prefix}</span>}
+      {prefix && <span className="ml-3 text-text-secondary">{prefix}</span>}
 
       <input
         ref={ref}
@@ -55,6 +57,8 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
         placeholder={placeholder}
         {...otherProps}
       />
+
+      {sufix && <span className="mr-3 text-text-secondary">{sufix}</span>}
     </Wrapper>
   )
 })

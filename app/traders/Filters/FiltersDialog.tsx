@@ -25,6 +25,8 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
   const [activeItems, setActiveItems] = itemsState
   const [selectedItems, setSelectedItems] = useState(activeItems)
 
+  const iconsToDisplay = activeItems.length === 0 ? items.map((e) => e.key) : activeItems
+
   return (
     <Dialog>
       <DialogTrigger asChild className="w-full">
@@ -32,7 +34,7 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
           variant="clear"
           className="flex h-10 w-full items-center justify-end rounded-[10px] border border-border px-2"
         >
-          {activeItems.map((protocol, idx) => (
+          {iconsToDisplay.map((protocol, idx) => (
             <Image
               alt=""
               key={idx}

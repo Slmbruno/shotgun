@@ -7,7 +7,14 @@ import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
 import { Copy, Share2 } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
-import { Crosshair, Radio, ChartNoAxesColumn, EllipsisVertical } from 'lucide-react'
+import {
+  Crosshair,
+  Radio,
+  ChartNoAxesColumn,
+  EllipsisVertical,
+  Share2Icon,
+  Star,
+} from 'lucide-react'
 
 import { useTierStatsQuery } from '../hooks'
 import { useIsDesktop } from '../../../hooks'
@@ -43,6 +50,7 @@ import { Tier } from '../../../types'
 import { copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { MARKETS, MarketKeys } from '../../../constants/markets'
+import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/Popover'
 
 const navItems: BottomMenuRoute[] = [
   { text: 'Stats', Icon: ChartNoAxesColumn },
@@ -218,9 +226,32 @@ const TraderPage = () => {
           />
 
           <p className="ml-2 mr-3">{formatAddress(traderAddress)}</p>
-          <button>
-            <EllipsisVertical size={16} className="stroke-text-secondary" />
-          </button>
+
+          <Popover>
+            <PopoverTrigger>
+              <EllipsisVertical size={16} className="stroke-text-secondary" />
+            </PopoverTrigger>
+            <PopoverContent align="end" className="!w-32">
+              <div className="flex flex-col gap-1 rounded-[10px] p-1 text-xs font-semibold">
+                <p className="px-2 py-1 text-text-secondary">Actions:</p>
+
+                <button onClick={() => {}} className="flex items-center gap-1.5 px-2 py-1">
+                  <Copy size={12} className="stroke-text-secondary" />
+                  <p>Copy Address</p>
+                </button>
+
+                <button onClick={() => {}} className="flex items-center gap-1.5 px-2 py-1">
+                  <Star size={12} className="stroke-text-secondary" />
+                  <p>Favorite</p>
+                </button>
+
+                <button onClick={() => {}} className="flex items-center gap-1.5 px-2 py-1">
+                  <Share2Icon size={12} className="stroke-text-secondary" />
+                  <p>Share</p>
+                </button>
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
 
         <ProtocolsSelect />
