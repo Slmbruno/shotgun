@@ -1,36 +1,41 @@
 import React from 'react'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
 import { useCurrencyFormat } from '../../../../hooks'
+import { MarketGlobalStats } from '../../../../types'
 
 type Props = {
-  long: number
-  short: number
-  token?: number
+  data: MarketGlobalStats
 }
-const BullsVSBearsCard = ({ long, short }: Props) => {
+
+const BullsVSBearsCard = ({ data }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
+  const longPercentage =
+    (data.long_total_volume * 100) / (data.long_total_volume + data.short_total_volume)
+
   return (
-    <div className="border-y border-border-secondary px-6 py-4 text-loss-dark">
+    <div className="border-y border-border-secondary px-6 py-4">
       <div className="flex w-full items-center justify-between">
         <p className="whitespace-nowrap">
-          Bulls <span className="text-text">{formatPercentage(long)}</span>
+          Bulls <span className="text-text">{formatPercentage(longPercentage)}</span>
         </p>
         <p className="whitespace-nowrap">
-          <span className="text-text">{formatPercentage(short)}</span> Bears
+          <span className="text-text">{formatPercentage(100 - longPercentage)}</span> Bears
         </p>
       </div>
 
       <div className="mb-2 mt-1 flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
-        <div className="h-full rounded-3xl bg-[#539A67]" style={{ width: `${long}%` }} />
+        <div className="h-full rounded-3xl bg-[#539A67]" style={{ width: `${longPercentage}%` }} />
       </div>
 
       <div className="mb-1 flex w-full items-center justify-between">
         <p className="whitespace-nowrap">
-          {formatCurrency(42312)} <span className="text-text">{formatAmount(10)} Orders</span>
+          {formatCurrency(data.long_total_volume)}{' '}
+          <span className="text-text-muted"> {formatAmount(data.long_total_count)} Orders</span>
         </p>
         <p className="whitespace-nowrap">
-          <span className="text-text">{formatAmount(30)} Orders</span> {formatCurrency(42312)}
+          <span className="text-text-muted">{formatAmount(data.short_total_count)} Orders </span>{' '}
+          {formatCurrency(data.short_total_volume)}
         </p>
       </div>
     </div>

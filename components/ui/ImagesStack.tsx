@@ -6,7 +6,7 @@ import Image from './Image'
 
 import { cn } from '../../utils'
 
-const MAX_THRESHOLD = 10
+const MAX_THRESHOLD = 5
 
 const ImageIcon = ({ src, index }: { src: string; index: number }) => (
   <Image

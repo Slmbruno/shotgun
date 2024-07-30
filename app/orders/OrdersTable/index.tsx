@@ -11,7 +11,6 @@ import TradeDialog from '../TradeDialog'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
-import FiltersSelection from '../../markets/MarketsTable/FiltersSelection'
 import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
@@ -79,11 +78,17 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
 
   useEffect(() => {
     if (isOpen) {
-      setColumnVisibility({ PnL: false, 'Liq. Price': true })
+      setColumnVisibility((prev) => ({ ...prev, PnL: false, 'Liq. Price': true }))
     } else {
-      setColumnVisibility({ PnL: true, 'Liq. Price': false })
+      setColumnVisibility((prev) => ({ ...prev, PnL: true, 'Liq. Price': false }))
     }
-  }, [isOpen, table])
+
+    if (withFilters) {
+      setColumnVisibility((prev) => ({ ...prev, Protocol: true }))
+    } else {
+      setColumnVisibility((prev) => ({ ...prev, Protocol: false }))
+    }
+  }, [isOpen, table, withFilters])
 
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
@@ -135,11 +140,6 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
               protocolsState={[selectedProtocols, setSelectedProtocols]}
             />
           </div>
-
-          <FiltersSelection
-            tokensState={[selectedTokens, setSelectedTokens]}
-            protocolsState={[selectedProtocols, setSelectedProtocols]}
-          />
         </div>
       )}
 
@@ -149,17 +149,16 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
           { 'rounded-t-[10px]': withFilters }
         )}
       >
-        <table className="grid border-collapse">
-          <thead className="sticky top-0 z-10 grid border-b border-border-background">
+        <table className="size-full border-collapse">
+          <thead className="sticky top-0 bg-background">
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex">
+              <tr key={headerGroup.id} className="flex border-b border-border-background">
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex truncate px-4 py-3 font-normal leading-none text-text-secondary',
-                      header.id === 'expander' ? 'w-12' : 'flex-1',
+                      'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
                       {
                         ['justify-end']:
                           header.id === 'PnL' ||
@@ -220,7 +219,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
             ))}
           </thead>
 
-          <tbody className="relative grid h-full">
+          <tbody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <tr
@@ -231,19 +230,15 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn(
-                        'flex items-center truncate px-4 py-3',
-                        cell.column.id === 'expander' ? 'w-12' : 'flex-1',
-                        {
-                          ['justify-end']:
-                            cell.column.id === 'PnL' ||
-                            cell.column.id === 'size' ||
-                            cell.column.id === 'Leverage' ||
-                            cell.column.id === 'Paid Fees' ||
-                            cell.column.id === 'Liq. Price',
-                          ['border-t border-border-background']: index > 0,
-                        }
-                      )}
+                      className={cn('flex flex-1 items-center truncate px-4 py-3', {
+                        ['justify-end']:
+                          cell.column.id === 'PnL' ||
+                          cell.column.id === 'size' ||
+                          cell.column.id === 'Leverage' ||
+                          cell.column.id === 'Paid Fees' ||
+                          cell.column.id === 'Liq. Price',
+                        ['border-t border-border-background']: index > 0,
+                      })}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>

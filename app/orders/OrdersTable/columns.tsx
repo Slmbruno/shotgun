@@ -1,4 +1,3 @@
-import { ChevronRight } from 'react-feather'
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { Trade, TradeStatus } from '../../../types'
@@ -47,10 +46,5 @@ export const columns = [
   columnHelper.display({
     header: 'PnL',
     cell: ({ row }) => <Cell value={row.original.realised_pnl} className="text-end" />,
-  }),
-  columnHelper.display({
-    id: 'expander',
-    header: () => null,
-    cell: () => <ChevronRight className="stroke-text-muted" size={16} />,
   }),
 ]

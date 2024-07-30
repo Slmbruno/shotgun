@@ -37,7 +37,7 @@ const Cell = ({ value, colorCoded = true, percentage = false, className = '' }: 
       >
         {percentage
           ? formatPercentage(numberValue)
-          : formatCurrency(numberValue, { allowNegatives: true })}
+          : formatCurrency(numberValue, { allowNegatives: true, decimalPlaces: 0 })}
       </p>
     )
 
@@ -45,7 +45,7 @@ const Cell = ({ value, colorCoded = true, percentage = false, className = '' }: 
     <p className={className}>
       {percentage
         ? formatPercentage(numberValue)
-        : formatCurrency(numberValue, { allowNegatives: true })}
+        : formatCurrency(numberValue, { allowNegatives: true, decimalPlaces: 0 })}
     </p>
   )
 }

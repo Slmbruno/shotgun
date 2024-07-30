@@ -9,7 +9,6 @@ import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
 import MarketsSheet from './MarketsSheet'
 import FiltersDialog from './FiltersDialog'
-import FiltersSelection from './FiltersSelection'
 import TableFallback from '../../../components/TableFallback'
 import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 
@@ -134,11 +133,6 @@ const MarketsTable = () => {
           protocolsState={[selectedProtocols, setSelectedProtocols]}
         />
       </div>
-
-      <FiltersSelection
-        tokensState={[selectedTokens, setSelectedTokens]}
-        protocolsState={[selectedProtocols, setSelectedProtocols]}
-      />
 
       <div className="custom-scrollbar relative h-full overflow-auto border border-border-background">
         <table className="size-full border-collapse">

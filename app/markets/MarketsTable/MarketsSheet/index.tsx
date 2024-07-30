@@ -73,27 +73,19 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
 
         <div className="flex items-center gap-5 px-6 py-4 text-loss-hover">
           <div>
-            <p className="text-lg">
-              {formatCurrency(233214122)}
-              <span className="text-xs text-text-secondary"> Orders</span>
-            </p>
-
+            <p className="text-lg">{formatCurrency(233214122, { decimalPlaces: 0 })}</p>
             <p className="text-text-secondary">Open Interest</p>
           </div>
 
           <Separator orientation="vertical" className="h-7" />
 
           <div>
-            <p className="text-lg">
-              {formatCurrency(233214122)}
-              <span className="text-xs text-text-secondary"> Orders</span>
-            </p>
-
+            <p className="text-lg">{formatCurrency(233214122, { decimalPlaces: 0 })}</p>
             <p className="text-text-secondary">Average Funding Rate</p>
           </div>
         </div>
 
-        <BullsVSBearsCard long={15} short={85} />
+        <BullsVSBearsCard data={data} />
 
         <div className="flex gap-2 p-4">
           {tabs.map((tab) => (
@@ -116,10 +108,10 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
             <FundingRates />
           ) : selectedTab === 'Open Interest' ? (
             <>
-              <BullsVSBearsCard long={15} short={85} />
-              <BullsVSBearsCard long={15} short={85} />
-              <BullsVSBearsCard long={15} short={85} />
-              <BullsVSBearsCard long={15} short={85} />
+              <BullsVSBearsCard data={data} />
+              <BullsVSBearsCard data={data} />
+              <BullsVSBearsCard data={data} />
+              <BullsVSBearsCard data={data} />
             </>
           ) : (
             <TreeMapChart data={tradesData?.response} />
