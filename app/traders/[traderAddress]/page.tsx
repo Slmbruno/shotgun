@@ -66,42 +66,37 @@ const TraderPage = () => {
 
   const ProtocolsSelect = () => (
     <Select
-      value={protocol ?? 'All'}
-      onValueChange={(val: MarketKeys | 'All') => setProtocol(val === 'All' ? null : val)}
+      value={protocol ?? 'All Protocols'}
+      onValueChange={(val: MarketKeys | 'All Protocols') =>
+        setProtocol(val === 'All Protocols' ? null : val)
+      }
     >
-      <SelectTrigger size="sm" className="w-28">
-        <div className="flex items-center gap-2">
-          {protocol && (
-            <Image
-              alt=""
-              src={MARKETS[protocol].image}
-              width={16}
-              height={16}
-              className="rounded-full"
-            />
-          )}
-          <SelectValue />
-        </div>
+      <SelectTrigger size="sm" className="w-36">
+        <SelectValue />
       </SelectTrigger>
+
       <SelectContent>
         <SelectGroup>
-          <SelectItem value="All">All</SelectItem>
+          <SelectItem value="All Protocols">All Protocols</SelectItem>
+
           {Object.values(MarketKeys)?.map((entry, idx) => (
-            <div key={idx} className="flex items-center gap-2">
-              <Image
-                alt=""
-                src={MARKETS[entry].image}
-                width={16}
-                height={16}
-                className="rounded-full"
-              />
-              <SelectItem
-                disabled={!aggregatedTierStats.data?.protocols.includes(entry)}
-                value={entry}
-              >
+            <SelectItem
+              key={idx}
+              disabled={!aggregatedTierStats.data?.protocols.includes(entry)}
+              value={entry}
+            >
+              <div className="flex items-center gap-2">
+                <Image
+                  alt=""
+                  src={MARKETS[entry].image}
+                  width={16}
+                  height={16}
+                  className="rounded-full"
+                />
+
                 {entry}
-              </SelectItem>
-            </div>
+              </div>
+            </SelectItem>
           ))}
         </SelectGroup>
       </SelectContent>
