@@ -21,7 +21,6 @@ const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
   avg_pnl: 'PnL',
   avg_roi: 'ROI',
   avg_profit_rate: 'Profit Rate',
-  avg_max_drawdown: 'MDD',
 }
 
 interface Props {
@@ -102,12 +101,14 @@ const TradersComparison = ({ data, isLoading }: Props) => {
             />
           </div>
 
-          <p className={`w-24 shrink-0 px-2 ${long > short ? 'text-text' : 'text-text-muted'}`}>
+          <p
+            className={`w-24 shrink-0 truncate px-2 ${long > short ? 'text-text' : 'text-text-muted'}`}
+          >
             {percentage
               ? formatPercentage(long)
               : currency
-                ? formatCurrency(long, { allowNegatives: true })
-                : formatAmount(long, { shortenLongNumbers: true, allowNegatives: true })}
+                ? formatCurrency(long, { allowNegatives: true, shortenLongNumbers: true })
+                : formatAmount(long, { allowNegatives: true, shortenLongNumbers: true })}
             {leverage ? 'x' : ''}
           </p>
         </div>
@@ -117,12 +118,14 @@ const TradersComparison = ({ data, isLoading }: Props) => {
         </p>
 
         <div className="flex size-full items-center">
-          <p className={`w-24 shrink-0 px-2 ${short > long ? 'text-text' : 'text-text-muted'}`}>
+          <p
+            className={`w-24 shrink-0 truncate px-2 ${short > long ? 'text-text' : 'text-text-muted'}`}
+          >
             {percentage
               ? formatPercentage(short)
               : currency
-                ? formatCurrency(short, { allowNegatives: true })
-                : formatAmount(short, { shortenLongNumbers: true, allowNegatives: true })}
+                ? formatCurrency(short, { allowNegatives: true, shortenLongNumbers: true })
+                : formatAmount(short, { allowNegatives: true, shortenLongNumbers: true })}
             {leverage ? 'x' : ''}
           </p>
           <div className="flex w-full">
@@ -145,7 +148,6 @@ const TradersComparison = ({ data, isLoading }: Props) => {
       <Row name="avg_pnl" />
       <Row name="avg_roi" percentage />
       <Row name="avg_profit_rate" percentage />
-      <Row name="avg_max_drawdown" percentage />
     </div>
   )
 }

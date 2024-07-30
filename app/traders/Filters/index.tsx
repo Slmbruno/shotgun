@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { X } from 'react-feather'
 
 import FiltersDialog from './FiltersDialog'
@@ -100,51 +100,76 @@ type Props = {
 
 const Filters = ({ filters, selectedProtocols, onSubmit }: Props) => {
   // const [activeTab, setActiveTab] = useState<Tab>('Custom')
-
   const [activeFilters, setActiveFilters] = useState(filters)
+
+  const hasChanged = useMemo(() => {
+    console.log('WTF')
+    console.log(Object.keys(filters).length !== Object.keys(activeFilters).length)
+    console.log(Object.keys(activeFilters).every((e) => Object.keys(filters).includes(e)))
+
+    if (
+      Object.keys(filters).length !== Object.keys(activeFilters).length ||
+      !Object.keys(activeFilters).every((e) => Object.keys(filters).includes(e))
+    )
+      return true
+
+    // TODO
+    // return Object.entries(filters).forEach(([key, entry]) => {
+    //   const filter = key as keyof TradersFilters
+
+    //   if (activeFilters[filter]) {
+    //     // Check if all properties of `entry` are equal to the corresponding properties in `activeFilters[filter]`
+    //     const entryMatches = Object.keys(entry).every(
+    //       (property) => entry[property] === activeFilters[filter][property]
+    //     )
+
+    //     if (entryMatches) {
+    //       return true
+    //     }
+    //   }
+
+    //   return false
+    // })
+
+    return false
+  }, [activeFilters, filters])
 
   const { setFilters } = useSettingsStore((s) => s.actions)
 
   useEffect(() => {
-    setActiveFilters(filters)
+    setActiveFilters(filters) //TODO
   }, [filters])
 
+  console.log(Object.keys(activeFilters))
+  console.log(Object.keys(filters))
+
   return (
-    <div className="relative flex h-full flex-col justify-between">
-      <div>
-        {/* <div className="flex gap-2 p-3">
-          {tabs.map((tab) => (
-            <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
-              {tab}
-            </TabButton>
-          ))}
-        </div> */}
-
-        <div className="custom-scrollbar">
-          <div className="flex w-full gap-4 border-b border-border-background px-3 py-2">
-            <div className="flex flex-1 items-center gap-3">
-              <p>Protocols</p>
-            </div>
-
-            <div className="flex flex-[2] items-center">
-              <FiltersDialog items={Object.values(MARKETS)} itemsState={selectedProtocols} />
-            </div>
+    <div className="relative flex h-full flex-col">
+      <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
+        <div className="flex w-full gap-4 border-b border-border-background px-3 py-2">
+          <div className="flex flex-1 items-center gap-3">
+            <p>Protocols</p>
           </div>
 
-          {Object.values(activeFilters).map((entry) => (
-            <Filter
-              key={entry.filter}
-              filter={entry}
-              activeFiltersState={[activeFilters, setActiveFilters]}
-            />
-          ))}
+          <div className="flex flex-[2] items-center">
+            <FiltersDialog items={Object.values(MARKETS)} itemsState={selectedProtocols} />
+          </div>
         </div>
+
+        {Object.values(activeFilters).map((entry) => (
+          <Filter
+            key={entry.filter}
+            filter={entry}
+            activeFiltersState={[activeFilters, setActiveFilters]}
+          />
+        ))}
       </div>
 
-      <div className="flex gap-6 border-t border-border-background px-4 py-3">
+      <div className="bottom-0 flex gap-6 border-t border-border-background px-4 py-3">
         <AddFilterDialog activeFiltersState={[activeFilters, setActiveFilters]} />
 
         <Button
+          disabled={!hasChanged}
           onClick={() => {
             setFilters(activeFilters)
             onSubmit && onSubmit()

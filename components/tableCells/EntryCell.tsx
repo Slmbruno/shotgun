@@ -29,9 +29,11 @@ const EntryCell = ({ row }: Props) => {
         className="size-[14px] shrink-0 rounded-full border border-border"
       />
 
+      <p className="ml-1">{row.original.index_token.denom}</p>
+
       <div className="mx-1.5 h-3 w-px bg-background-surface3" />
 
-      <p>{formatCurrency(row.original.average_price)}</p>
+      <p>{formatCurrency(row.original.average_price, { shortenLongNumbers: true })}</p>
     </div>
   )
 }

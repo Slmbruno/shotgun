@@ -110,7 +110,7 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
           </div>
         </div>
 
-        <div className="flex h-[700px] flex-col gap-4 overflow-scroll">
+        <div className="custom-scrollbar flex max-h-[700px] flex-col gap-4 overflow-auto">
           <TradeTable tradeId={id} />
 
           <div className="px-4 py-2">

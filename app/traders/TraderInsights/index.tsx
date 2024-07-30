@@ -14,7 +14,7 @@ import { TraderInsights as TraderInsightsType } from '../../../types'
 import { cn } from '../../../utils'
 import { useIsDesktop } from '../../../hooks'
 
-const tabs = ['Open Orders', 'Sentiment', 'Breakdown'] as const
+const tabs = ['Top Open Orders', 'Sentiment', 'Breakdown'] as const
 type Tab = (typeof tabs)[number]
 
 type Props = {
@@ -23,7 +23,7 @@ type Props = {
 }
 
 const TraderInsights = ({ tableData, isLoading }: Props) => {
-  const [activeTab, setActiveTab] = useState<Tab>('Open Orders')
+  const [activeTab, setActiveTab] = useState<Tab>('Top Open Orders')
   const [activeLayout, setActiveLayout] = useState<'table' | 'treemap'>('table')
 
   const isDesktop = useIsDesktop()
@@ -54,7 +54,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
           ))}
         </div>
 
-        {activeTab === 'Open Orders' && isDesktop && (
+        {activeTab === 'Top Open Orders' && isDesktop && (
           <TabSwitch
             role="trader_insights_table"
             activeTab={activeLayout}
@@ -67,7 +67,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         )}
       </div>
 
-      {activeTab !== 'Open Orders' && (
+      {activeTab !== 'Top Open Orders' && (
         <div className="flex items-center justify-between border-y border-border-background px-3 py-2">
           {activeTab === 'Sentiment' ? (
             <div className="flex w-full items-center gap-3">
@@ -92,7 +92,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         </div>
       )}
 
-      {activeTab === 'Open Orders' ? (
+      {activeTab === 'Top Open Orders' ? (
         <div
           className={cn(
             'h-full border-t border-border-background',

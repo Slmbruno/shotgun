@@ -72,6 +72,10 @@ const TraderPage = () => {
 
   const aggregatedTierStats = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
 
+  const availableProtocols = Object.values(MarketKeys).filter((entry) =>
+    aggregatedTierStats.data?.protocols.includes(entry)
+  )
+
   const ProtocolsSelect = () => (
     <Select
       value={protocol ?? 'All Protocols'}
@@ -88,11 +92,7 @@ const TraderPage = () => {
           <SelectItem value="All Protocols">All Protocols</SelectItem>
 
           {Object.values(MarketKeys)?.map((entry, idx) => (
-            <SelectItem
-              key={idx}
-              disabled={!aggregatedTierStats.data?.protocols.includes(entry)}
-              value={entry}
-            >
+            <SelectItem key={idx} disabled={!availableProtocols.includes(entry)} value={entry}>
               <div className="flex items-center gap-2">
                 <Image
                   alt=""
@@ -200,7 +200,7 @@ const TraderPage = () => {
 
           <div className="flex h-full w-[455px] flex-col border-l border-border-background">
             <Dropdown name="Rank">
-              <RankStats />
+              <RankStats availableProtocols={availableProtocols} />
             </Dropdown>
 
             <Dropdown name="Activity Feed">
@@ -267,7 +267,7 @@ const TraderPage = () => {
             <TraderStatsTable />
           </div>
         ) : selected === 'Rank' ? (
-          <RankStats />
+          <RankStats availableProtocols={availableProtocols} />
         ) : (
           <ActivityFeed data={[]} isLoading={false} />
         )}

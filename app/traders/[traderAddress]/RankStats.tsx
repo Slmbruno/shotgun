@@ -6,7 +6,7 @@ import { useTraderGeneralStatsQuery } from '../hooks'
 
 import Loading from '../../loading'
 import PolarChart from './PolarChart'
-import { Image, Skeleton } from '../../../components/ui'
+import { Image, ImagesStack, Skeleton } from '../../../components/ui'
 
 import { MarketKeys, MARKETS } from '../../../constants/markets'
 
@@ -39,7 +39,11 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
   )
 }
 
-const RankStats = () => {
+type Props = {
+  availableProtocols: MarketKeys[]
+}
+
+const RankStats = ({ availableProtocols }: Props) => {
   const { traderAddress } = useParams<{ traderAddress: string }>() //TODO: duplicated on page???
   const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys)))
 
@@ -51,7 +55,7 @@ const RankStats = () => {
         <div className="flex flex-1 justify-between border-r border-border-background px-4 py-3">
           <p className="text-text-secondary">Platform</p>
           <div className="flex items-center gap-1">
-            {protocol && (
+            {protocol ? (
               <>
                 <Image
                   className="size-4 shrink-0 rounded-full"
@@ -59,6 +63,11 @@ const RankStats = () => {
                   alt=""
                 />
                 <p>{MARKETS[protocol].name}</p>
+              </>
+            ) : (
+              <>
+                <ImagesStack images={availableProtocols.map((entry) => MARKETS[entry].image)} />
+                {availableProtocols.length === 1 && <p>{MARKETS[availableProtocols[0]].name}</p>}
               </>
             )}
           </div>

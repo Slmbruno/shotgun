@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
 import { Skeleton } from '../../../../components/ui'
@@ -9,6 +9,7 @@ import TableFallback from '../../../../components/TableFallback'
 import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { Trade } from '../../../../types'
+import TradeDialog from '../../../orders/TradeDialog'
 
 type Props = {
   tableData?: Trade[]
@@ -16,6 +17,9 @@ type Props = {
 }
 
 const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
+
   const data = useMemo(
     () => (isLoading ? Array(10).fill({}) : tableData || []),
     [isLoading, tableData]
@@ -37,13 +41,26 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
     manualPagination: true,
   })
 
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+    e.stopPropagation()
+
+    if (isLoading) return
+
+    setSelectedTrade(trade)
+    setIsDialogOpen(true)
+  }
+
   return (
     <div className="custom-scrollbar relative h-full overflow-auto">
       <table className="size-full border-collapse">
         <tbody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex">
+              <tr
+                key={row.id}
+                onClick={(e) => handleRowClick(e, row.original)}
+                className="flex w-full cursor-pointer hover:bg-hover"
+              >
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
@@ -61,6 +78,14 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
           )}
         </tbody>
       </table>
+
+      {selectedTrade && (
+        <TradeDialog
+          trade={selectedTrade}
+          isOpen={isDialogOpen}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
     </div>
   )
 }

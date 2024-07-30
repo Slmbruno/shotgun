@@ -109,8 +109,8 @@ const TraderStatsTable = () => {
         )}
       </div>
 
-      <div className="rounded-[10px] border border-border-background">
-        <table className="w-full border-collapse">
+      <div className="custom-scrollbar overflow-auto rounded-[10px] border border-border-background">
+        <table className="size-full border-collapse">
           <thead className="border-b border-border-background">
             <tr>
               <th

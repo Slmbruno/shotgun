@@ -34,6 +34,7 @@ const ProtocolsDialog = ({ itemsState }: Props) => {
         <DialogHeader>
           <DialogTitle>Filters</DialogTitle>
         </DialogHeader>
+
         <div className="flex size-full flex-col">
           <Filters
             filters={filters}
