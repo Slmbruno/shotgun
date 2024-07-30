@@ -20,6 +20,7 @@ import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from '../constants'
 import { useSettingsStore } from '../stores'
 import { formatAddress } from '../utils/format'
 import NotificationsDialog from './NotificationsDialog'
+import SearchDialog from './SearchDialog'
 
 const navItems: NavigationRoute[] = [
   { text: 'Overview', route: '/overview' },
@@ -208,9 +209,7 @@ const Header = () => {
       </p>
 
       <div className="flex items-center gap-3">
-        <div className="px-2">
-          <Search size={16} />
-        </div>
+        <SearchDialog />
 
         {wallet ? (
           <Popover>

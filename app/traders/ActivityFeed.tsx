@@ -44,11 +44,11 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
   }
 
   return (
-    <div className="custom-scrollbar flex h-full flex-col overflow-auto">
+    <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-scroll">
       {data?.map((entry, index) => (
         <div
           key={index}
-          className={cn('flex items-center gap-4 truncate p-2', {
+          className={cn('flex shrink-0 items-center gap-4 truncate p-2', {
             'bg-background-surface': index % 2 !== 0,
           })}
         >

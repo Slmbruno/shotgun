@@ -1,40 +1,26 @@
 'use client'
 
-import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 import { useMutation } from '@tanstack/react-query'
 
 import { apiBaseUrl } from '../useCurrenciesApi'
-import { MarketKeys } from '../../constants/markets'
-
-type ApiResponse = {
-  protocol: MarketKeys
-  wallet_address: string
-}
+import handleApiResponse from '../../utils/api'
 
 const useTraderSearchMutation = () => {
   const router = useRouter()
 
-  return useMutation<ApiResponse[], unknown, { address: string }>({
-    mutationFn: async (address) =>
-      await fetch(`${apiBaseUrl}/search-traders?address=${address}`).then((res) => {
-        if (!res.ok) {
-          throw new Error('Address is not valid!')
-        }
+  return useMutation<string[], unknown, { address: string }>({
+    mutationFn: async ({ address }) => {
+      const url = new URL(`${apiBaseUrl}/traders/search-traders`)
 
-        return res.json()
-      }),
-    onSuccess: (data) => {
-      if (data.length === 0) {
-        toast('Address is not valid!')
-        return
-      }
+      url.searchParams.append('address', address.toString())
 
-      toast('SUCCESS')
-      router.push(`/traders/${data[0].wallet_address}?protocol=${data[0].protocol}`)
+      const res = await fetch(url.toString())
+
+      return handleApiResponse(res)
     },
-    onError: () => {
-      toast('Address is not valid!')
+    onSuccess: (data) => {
+      router.push(`/traders/${data[0]}`)
     },
   })
 }
