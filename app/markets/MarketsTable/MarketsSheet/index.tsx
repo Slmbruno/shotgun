@@ -36,7 +36,6 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
   const [selectedTab, setSelectedTab] = useState<Tab>('Top Open Orders')
 
   const { pairs, protocols } = useMemo(() => {
-    console.log(data)
     return {
       pairs:
         data.aggregate_by === 'TOKEN' ? [data.pair.denom] : data.pairs.map((pair) => pair.denom),

@@ -181,7 +181,7 @@ const Header = () => {
       </div>
     )
   }
-  console.log(pathname)
+
   return (
     <div
       style={{ height: MOBILE_HEADER_HEIGHT }}

@@ -39,9 +39,6 @@ const LineChart = ({
   const { formatTokenPrice } = useCurrencyFormat()
   const { formatCurrency } = useCurrencyFormat()
 
-  console.log('data', data)
-  console.log('eventsData', eventsData)
-
   const { maxValue, minValue, defaultColor } = useMemo(() => {
     let isNegative = false
     let maxValue = 0
@@ -302,9 +299,6 @@ const LineChart = ({
                               ? tooltipFormatter(Number(point.y))
                               : formatTokenPrice(Number(point.y), true)
                           }
-                            (X = ${Number(point.x)})
-                            (Y = ${Number(point.y)})
-
                         </div>
                       `
                       : `
@@ -314,8 +308,6 @@ const LineChart = ({
                             <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
                               <div style="color: ${point.series.color};">&#9679;</div>
                               <p style="color: #A9B0D1; font-size: 0.875rem;">${point.series.name}</p>
-                            (X = ${Number(point.x)})
-
                             </div>
                             `
                           : ''
@@ -362,7 +354,6 @@ const LineChart = ({
                   //@ts-expect-error
                   data[1].name
                 }</p>
-                
               </div>
               `
                 : ''

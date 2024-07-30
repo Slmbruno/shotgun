@@ -66,7 +66,6 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
   const { totalValue, roi } = useMemo(() => {
     if (isLoading) return { totalValue: null, roi: null }
 
-    console.log(timeSeriesData)
     const datapoints = timeSeriesData[0].data
 
     const lastPoint = datapoints[datapoints.length - 1]
