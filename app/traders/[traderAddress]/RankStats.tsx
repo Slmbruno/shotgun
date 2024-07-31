@@ -51,56 +51,58 @@ const RankStats = ({ availableProtocols }: Props) => {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex border-b border-border-background">
-        <div className="flex flex-1 justify-between border-r border-border-background px-4 py-3">
-          <p className="text-text-secondary">Platform</p>
-          <div className="flex items-center gap-1">
-            {protocol ? (
-              <>
-                <Image
-                  className="size-4 shrink-0 rounded-full"
-                  src={MARKETS[protocol].image}
-                  alt=""
-                />
-                <p>{MARKETS[protocol].name}</p>
-              </>
-            ) : (
-              <>
-                <ImagesStack images={availableProtocols.map((entry) => MARKETS[entry].image)} />
-                {availableProtocols.length === 1 && <p>{MARKETS[availableProtocols[0]].name}</p>}
-              </>
-            )}
+      <div>
+        <div className="flex border-b border-border-background">
+          <div className="flex flex-1 justify-between border-r border-border-background px-4 py-3">
+            <p className="text-text-secondary">Platform</p>
+            <div className="flex items-center gap-1">
+              {protocol ? (
+                <>
+                  <Image
+                    className="size-4 shrink-0 rounded-full"
+                    src={MARKETS[protocol].image}
+                    alt=""
+                  />
+                  <p>{MARKETS[protocol].name}</p>
+                </>
+              ) : (
+                <>
+                  <ImagesStack images={availableProtocols.map((entry) => MARKETS[entry].image)} />
+                  {availableProtocols.length === 1 && <p>{MARKETS[availableProtocols[0]].name}</p>}
+                </>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-1 justify-between px-4 py-3">
+            <p className="text-text-secondary">Total Traders</p>
+            <p>{generalStatsQuery.data?.trader_comparisons.total_traders || 'N / A'}</p>
           </div>
         </div>
-        <div className="flex flex-1 justify-between px-4 py-3">
-          <p className="text-text-secondary">Total Traders</p>
-          <p>{generalStatsQuery.data?.trader_comparisons.total_traders || 'N / A'}</p>
+        <div className="flex justify-between border-b border-border-background px-4 py-3">
+          <p className="text-text-secondary">PnL</p>
+          <RankingTag
+            isLoading={generalStatsQuery.isLoading}
+            value={generalStatsQuery.data?.trader_comparisons.pnl}
+          />
         </div>
-      </div>
-      <div className="flex justify-between border-b border-border-background px-4 py-3">
-        <p className="text-text-secondary">PnL</p>
-        <RankingTag
-          isLoading={generalStatsQuery.isLoading}
-          value={generalStatsQuery.data?.trader_comparisons.pnl}
-        />
-      </div>
-      <div className="flex justify-between border-b border-border-background px-4 py-3">
-        <p className="text-text-secondary">ROI</p>
-        <RankingTag
-          isLoading={generalStatsQuery.isLoading}
-          value={generalStatsQuery.data?.trader_comparisons.roi}
-        />
-      </div>
-      <div className="flex justify-between border-b border-border-background px-4 py-3">
-        <p className="text-text-secondary">Win Rate</p>
-        <RankingTag
-          isLoading={generalStatsQuery.isLoading}
-          value={generalStatsQuery.data?.trader_comparisons.win_rate}
-        />
+        <div className="flex justify-between border-b border-border-background px-4 py-3">
+          <p className="text-text-secondary">ROI</p>
+          <RankingTag
+            isLoading={generalStatsQuery.isLoading}
+            value={generalStatsQuery.data?.trader_comparisons.roi}
+          />
+        </div>
+        <div className="flex justify-between border-b border-border-background px-4 py-3">
+          <p className="text-text-secondary">Win Rate</p>
+          <RankingTag
+            isLoading={generalStatsQuery.isLoading}
+            value={generalStatsQuery.data?.trader_comparisons.win_rate}
+          />
+        </div>
       </div>
 
       {generalStatsQuery.data ? (
-        <div className="relative grid size-full place-content-center">
+        <div className="relative min-h-0 flex-1">
           <div className="absolute left-1/2 top-1/2 size-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(110,_122,_173,_0.3)_0%,_rgba(19,_21,_32,_0)_100%)]" />
 
           <PolarChart
@@ -134,7 +136,9 @@ const RankStats = ({ availableProtocols }: Props) => {
           />
         </div>
       ) : (
-        <Loading />
+        <div className="size-full">
+          <Loading />
+        </div>
       )}
     </div>
   )

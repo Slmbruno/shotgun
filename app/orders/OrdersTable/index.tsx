@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
 import { Search } from 'react-feather'
+import { useEffect, useMemo, useState } from 'react'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 

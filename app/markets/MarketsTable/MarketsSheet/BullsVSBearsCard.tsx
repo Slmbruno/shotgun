@@ -1,7 +1,9 @@
 import React from 'react'
-import { formatAmount, formatPercentage } from '../../../../utils/format'
+
 import { useCurrencyFormat } from '../../../../hooks'
+
 import { MarketGlobalStats } from '../../../../types'
+import { formatAmount, formatPercentage } from '../../../../utils/format'
 
 type Props = {
   data: MarketGlobalStats
@@ -17,10 +19,10 @@ const BullsVSBearsCard = ({ data }: Props) => {
     <div className="border-y border-border-secondary px-6 py-4">
       <div className="flex w-full items-center justify-between">
         <p className="whitespace-nowrap">
-          Bulls <span className="text-text">{formatPercentage(longPercentage)}</span>
+          BULLS <span className="text-text">{formatPercentage(longPercentage)}</span>
         </p>
         <p className="whitespace-nowrap">
-          <span className="text-text">{formatPercentage(100 - longPercentage)}</span> Bears
+          <span className="text-text">{formatPercentage(100 - longPercentage)}</span> BEARS
         </p>
       </div>
 

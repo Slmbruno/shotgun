@@ -267,7 +267,9 @@ const TraderPage = () => {
             <TraderStatsTable />
           </div>
         ) : selected === 'Rank' ? (
-          <RankStats availableProtocols={availableProtocols} />
+          <div className="grid size-full">
+            <RankStats availableProtocols={availableProtocols} />
+          </div>
         ) : (
           <ActivityFeed data={[]} isLoading={false} />
         )}

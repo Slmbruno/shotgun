@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react'
 
+import { useCurrencyFormat } from '../../../../hooks'
 import { useTradesQuery } from '../../../../hooks/queries'
 
 import FundingRates from './FundingRates'
@@ -9,18 +10,16 @@ import BullsVSBearsCard from './BullsVSBearsCard'
 import TradersComparison from './TradersComparison'
 import OrdersTable from '../../../orders/OrdersTable'
 import { Separator } from '../../../../components/ui'
+import { MARKETS } from '../../../../constants/markets'
 import TreeMapChart from '../../../../components/TreeMapChart'
 import { Sheet, SheetContent } from '../../../../components/ui/Sheet'
 import { Image, ImagesStack, TabButton } from '../../../../components/ui'
-
-import { useCurrencyFormat } from '../../../../hooks'
-import { MARKETS } from '../../../../constants/markets'
 import { MarketGlobalStats, SortDir } from '../../../../types'
 
 const tabs = [
   'Top Open Orders',
   'Treemap',
-  'Bulls vs Bears',
+  'Bulls VS Bears',
   'Open Interest',
   'Funding Rate',
 ] as const
@@ -96,7 +95,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
         </div>
 
         <div className="h-[688px] p-4">
-          {selectedTab === 'Bulls vs Bears' ? (
+          {selectedTab === 'Bulls VS Bears' ? (
             <TradersComparison
               aggregationType={data.aggregate_by}
               selectedTokens={pairs}
@@ -107,12 +106,12 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
           ) : selectedTab === 'Funding Rate' ? (
             <FundingRates />
           ) : selectedTab === 'Open Interest' ? (
-            <>
+            <div className="flex flex-col text-red-600">
               <BullsVSBearsCard data={data} />
               <BullsVSBearsCard data={data} />
               <BullsVSBearsCard data={data} />
               <BullsVSBearsCard data={data} />
-            </>
+            </div>
           ) : (
             <TreeMapChart data={tradesData?.response} />
           )}

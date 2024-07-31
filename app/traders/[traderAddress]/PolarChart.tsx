@@ -4,9 +4,9 @@ import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsReact from 'highcharts-react-official'
+
 import { formatPercentage } from '../../../utils/format'
 
-// init the module
 if (typeof Highcharts === 'object') {
   HighchartsMore(Highcharts)
 }
@@ -16,7 +16,7 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
     chart: {
       polar: true,
       backgroundColor: 'transparent',
-      margin: 0,
+      margin: [30, 30, 0, 30], // Adjust margins as needed
     },
     xAxis: {
       min: 0,

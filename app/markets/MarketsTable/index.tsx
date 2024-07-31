@@ -1,9 +1,9 @@
 'use client'
 
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import { flexRender, ExpandedState, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 import { Search } from 'react-feather'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
+import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
 import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
@@ -25,13 +25,16 @@ const MarketsTable = () => {
 
   const [inputValue, setInputValue] = useState('')
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
-  const [expandedState, setExpandedState] = useState<ExpandedState>({})
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
   const [activeTab, setActiveTab] = useQueryState(
     'marketsTab',
     parseAsStringLiteral(tabs).withDefault('tokens')
   )
+
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
+    'Avg. Funding Rate': activeTab === 'tokens',
+  })
 
   const { data, isLoading } = useGlobalStatsAggregatedQuery(
     activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
@@ -72,20 +75,23 @@ const MarketsTable = () => {
     return filteredData
   }, [inputValue, isLoading, data])
 
+  useEffect(() => {
+    if (activeTab === 'tokens') {
+      setColumnVisibility({ 'Avg. Funding Rate': true })
+    } else {
+      setColumnVisibility({ 'Avg. Funding Rate': false })
+    }
+  }, [activeTab])
+
   const table = useReactTable<MarketGlobalStats>({
     data: tableData,
     columns: columnsData,
-    state: {
-      expanded: expandedState,
-    },
+    state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
     debugTable: true,
     manualPagination: true,
   })
-
-  useEffect(() => {
-    setExpandedState({})
-  }, [activeTab])
 
   const handleRowClick = (data: MarketGlobalStats) => {
     if (isLoading) return
