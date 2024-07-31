@@ -5,7 +5,7 @@ import EntryCell from '../../../../components/tableCells/EntryCell'
 import { Trade, TradeStatus } from '../../../../types'
 import { Cell, DebtCell, TimeCell } from '../../../../components/tableCells'
 
-const columnHelper = createColumnHelper<Trade>()
+const columnHelper = createColumnHelper<Trade & { unrealised_pnl: number | null }>()
 
 export const columns = [
   columnHelper.display({
@@ -44,6 +44,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'PnL',
-    cell: ({ row }) => <Cell value={row.original.realised_pnl} className="text-end" />,
+    cell: ({ row }) => <Cell value={row.original.unrealised_pnl} className="text-end" />,
   }),
 ]

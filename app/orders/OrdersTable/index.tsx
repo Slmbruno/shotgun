@@ -1,6 +1,5 @@
 'use client'
 
-import { Search } from 'react-feather'
 import { useEffect, useMemo, useState } from 'react'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
@@ -11,7 +10,7 @@ import TradeDialog from '../TradeDialog'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
-import { Input, Skeleton, TabSwitch } from '../../../components/ui'
+import { Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
@@ -29,12 +28,10 @@ interface Props {
 
 const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
-  const [inputValue, setInputValue] = useState('')
   const [selectedTokens, setSelectedTokens] = useState<string[]>(pairs)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(protocols)
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
   const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
@@ -44,6 +41,12 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
       withFilters ? 'open_block_time' : 'size'
     ),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+  })
+
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
+    PnL: !isOpen,
+    'Liq. Price': isOpen,
+    Protocol: withFilters,
   })
 
   const { data: tableData, isLoading } = useTradesQuery(
@@ -62,7 +65,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
   )
 
   const columnsData = useMemo(
-    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-40" /> }))
+        : columns,
     [isLoading]
   )
 
@@ -123,15 +129,6 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
                   { value: 'true', label: 'Open' },
                   { value: 'false', label: 'Closed' },
                 ]}
-              />
-
-              <Input
-                prefix={<Search size={16} className="stroke-text-secondary" />}
-                value={inputValue}
-                className="w-[300px] bg-transparent"
-                inputClassname="!placeholder:text-text-muted"
-                placeholder="Search for a trader address"
-                onChange={(e) => setInputValue(e.target.value)}
               />
             </div>
 

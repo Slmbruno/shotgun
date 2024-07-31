@@ -63,14 +63,14 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
     }
   }, [data, isLoading])
 
-  const { totalValue, roi } = useMemo(() => {
-    if (isLoading) return { totalValue: null, roi: null }
+  const { unrealisedPnL, roi } = useMemo(() => {
+    if (isLoading) return { unrealisedPnL: null, roi: null }
 
     const datapoints = timeSeriesData[0].data
 
     const lastPoint = datapoints[datapoints.length - 1]
 
-    return { totalValue: lastPoint?.y || null, roi: lastPoint?.value || null } //TODO:
+    return { unrealisedPnL: lastPoint?.y || null, roi: lastPoint?.value || null } //TODO:
   }, [isLoading, timeSeriesData])
 
   return (
@@ -111,7 +111,7 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
         </div>
 
         <div className="custom-scrollbar flex max-h-[700px] flex-col gap-4 overflow-auto">
-          <TradeTable tradeId={id} />
+          <TradeTable tradeId={id} unrealisedPnL={unrealisedPnL} />
 
           <div className="px-4 py-2">
             <p>Trade PnL</p>
@@ -119,7 +119,7 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
               <Skeleton className="flex h-9 w-40" />
             ) : (
               <p className="text-3xl font-semibold">
-                {formatCurrency(totalValue, { allowNegatives: true })}{' '}
+                {formatCurrency(unrealisedPnL, { allowNegatives: true })}{' '}
                 <span
                   className={cn(
                     'text-xl',

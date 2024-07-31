@@ -60,12 +60,6 @@ const useCurrencyFormat = () => {
         decimalPlaces = 4
       }
 
-      //when the number is below 4 decimal display <
-      if (numberValue < 0.0001)
-        return `<${prefix}${numberValue
-          .toFixed(decimalPlaces - 1)
-          .replace(/\d(?=(\d{3})+\.)/g, '$&,')}1${sufix}`
-
       return `${prefix}${numberValue
         .toFixed(decimalPlaces)
         .replace(/\d(?=(\d{3})+\.)/g, '$&,')}${sufix}`

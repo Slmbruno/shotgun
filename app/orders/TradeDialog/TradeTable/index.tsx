@@ -12,14 +12,20 @@ import { Trade } from '../../../../types'
 
 interface Props {
   tradeId: string
+  unrealisedPnL: number | null
 }
 
-const TradeTable = ({ tradeId }: Props) => {
+const TradeTable = ({ tradeId, unrealisedPnL }: Props) => {
   const { data: tableData, isLoading } = useTradeQuery(tradeId)
 
   const data = useMemo(
-    () => (isLoading ? Array(1).fill({}) : tableData ? [tableData] : []),
-    [isLoading, tableData]
+    () =>
+      isLoading
+        ? Array(1).fill({})
+        : tableData
+          ? [{ ...tableData, unrealised_pnl: unrealisedPnL }]
+          : [],
+    [isLoading, tableData, unrealisedPnL]
   )
 
   const columnsData = useMemo(
@@ -27,7 +33,7 @@ const TradeTable = ({ tradeId }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<Trade>({
+  const table = useReactTable<Trade & { unrealised_pnl: number | null }>({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
@@ -46,12 +52,8 @@ const TradeTable = ({ tradeId }: Props) => {
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn('flex flex-1 truncate px-3 py-2 font-normal text-text-secondary', {
-                    ['text-end']: header.id === 'PnL' || header.id === 'Fees',
-                    ['text-start']:
-                      header.id === 'Size' ||
-                      header.id === 'Entry' ||
-                      header.id === 'Time' ||
-                      header.id === 'State',
+                    ['justify-end']: header.id === 'PnL' || header.id === 'Paid Fees',
+                    ['flex-[2]']: header.id === 'Size',
                   })}
                 >
                   {header.isPlaceholder ? null : (
@@ -68,7 +70,13 @@ const TradeTable = ({ tradeId }: Props) => {
             table.getRowModel().rows.map((row) => (
               <tr key={row.id} className="flex">
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="flex flex-1 items-center truncate px-3 py-4">
+                  <td
+                    key={cell.id}
+                    className={cn('flex flex-1 items-center truncate px-3 py-4', {
+                      ['justify-end']: cell.column.id === 'PnL' || cell.column.id === 'Paid Fees',
+                      ['flex-[2]']: cell.column.id === 'Size',
+                    })}
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
