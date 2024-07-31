@@ -23,7 +23,7 @@ const TradeTable = ({ tradeId, unrealisedPnL }: Props) => {
       isLoading
         ? Array(1).fill({})
         : tableData
-          ? [{ ...tableData, unrealised_pnl: unrealisedPnL }]
+          ? [{ ...tableData, realised_pnl: unrealisedPnL }]
           : [],
     [isLoading, tableData, unrealisedPnL]
   )
@@ -33,7 +33,7 @@ const TradeTable = ({ tradeId, unrealisedPnL }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<Trade & { unrealised_pnl: number | null }>({
+  const table = useReactTable<Trade>({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
