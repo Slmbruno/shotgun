@@ -5,13 +5,12 @@ import Link from 'next/link'
 import { Wallet } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { parseAsBoolean, useQueryState } from 'nuqs'
-import { User, Copy, ChevronDown, Search, Menu } from 'lucide-react'
+import { User, Copy, ChevronDown, Menu } from 'lucide-react'
 
-import { useTraderSearchMutation } from '../hooks/queries'
 import { useCurrencyFormat, useIsDesktop } from '../hooks'
 
 import ConnectButton from './ConnectButton'
-import { Button, Image, Input } from './ui'
+import { Button, Image } from './ui'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/Popover'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './ui/Sheet'
 
@@ -21,6 +20,7 @@ import { useSettingsStore } from '../stores'
 import { formatAddress } from '../utils/format'
 import NotificationsDialog from './NotificationsDialog'
 import SearchDialog from './SearchDialog'
+import SearchBar from './SearchBar'
 
 const navItems: NavigationRoute[] = [
   { text: 'Overview', route: '/overview' },
@@ -67,13 +67,11 @@ const Divider = () => <div className="h-full w-px bg-border-secondary" />
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const [inputValue, setInputValue] = useState('')
 
   const pathname = usePathname()
   const { formatCurrency } = useCurrencyFormat()
 
   const isDesktop = useIsDesktop()
-  const { mutate } = useTraderSearchMutation()
 
   const [favorites] = useQueryState('favorites', parseAsBoolean)
 
@@ -97,20 +95,7 @@ const Header = () => {
         </div>
 
         <div className="flex items-center gap-6">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              mutate({ address: inputValue })
-            }}
-          >
-            <Input
-              prefix={<Search size={16} className="stroke-text-secondary" />}
-              value={inputValue}
-              className="w-[230px] bg-[#1E2034]"
-              placeholder="Search Address"
-              onChange={(e) => setInputValue(e.target.value)}
-            />
-          </form>
+          <SearchBar />
 
           <div className="flex h-full items-center">
             <Link
