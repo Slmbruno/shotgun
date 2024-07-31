@@ -297,7 +297,7 @@ const LineChart = ({
                           ${
                             tooltipFormatter
                               ? tooltipFormatter(Number(point.y))
-                              : formatTokenPrice(Number(point.y), true)
+                              : formatTokenPrice(Number(point.y))
                           }
                         </div>
                       `
