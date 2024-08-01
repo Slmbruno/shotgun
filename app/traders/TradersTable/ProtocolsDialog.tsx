@@ -10,7 +10,7 @@ import {
   DialogTrigger,
   DialogContent,
 } from '../../../components/ui/Dialog'
-import Filters from '../Filters'
+import FiltersMenu from '../FiltersMenu'
 
 import { useSettingsStore } from '../../../stores'
 import { MarketKeys } from '../../../constants/markets'
@@ -36,7 +36,7 @@ const ProtocolsDialog = ({ itemsState }: Props) => {
         </DialogHeader>
 
         <div className="flex size-full flex-col">
-          <Filters
+          <FiltersMenu
             filters={filters}
             selectedProtocols={itemsState}
             onSubmit={() => setIsOpen(false)}

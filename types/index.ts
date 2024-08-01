@@ -16,8 +16,8 @@ export const filterTypeLabelMap = {
   [FilterType.LOWER_THAN]: '<',
 }
 
-export type Filter = {
-  filter: TraderStatsFilter
+export type TraderStatsFilter = {
+  filter: FilterKey
   type: FilterType
   value: number
 }
@@ -111,7 +111,7 @@ export type TraderStats = {
   has_open_trade: boolean
 }
 
-export enum TraderStatsFilter {
+export enum FilterKey {
   // trader & tier specific
   PNL = 'pnl',
   TOTAL_GAIN = 'total_gain',

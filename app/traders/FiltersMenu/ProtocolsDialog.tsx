@@ -21,7 +21,7 @@ type Props = {
   itemsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
 }
 
-const FiltersDialog = ({ items, itemsState }: Props) => {
+const ProtocolsDialog = ({ items, itemsState }: Props) => {
   const [activeItems, setActiveItems] = itemsState
   const [selectedItems, setSelectedItems] = useState(activeItems)
 
@@ -73,4 +73,4 @@ const FiltersDialog = ({ items, itemsState }: Props) => {
   )
 }
 
-export default FiltersDialog
+export default ProtocolsDialog

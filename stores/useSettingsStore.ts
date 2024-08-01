@@ -4,8 +4,8 @@ import { devtools } from 'zustand/middleware'
 import { VisibilityState } from '@tanstack/react-table'
 
 import { CurrencyKeys } from '../types/currencies'
-import { FILTER_DEFAULTS, TradersFilters } from '../constants/filters'
-import { TraderStatsFilter } from '../types'
+import { FILTER_DEFAULTS, Filters } from '../constants/filters'
+import { FilterKey } from '../types'
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
@@ -68,7 +68,7 @@ export enum DateFormat {
 
 interface Actions {
   formatDate: (format: DateFormat) => void
-  setFilters: (filters: TradersFilters) => void
+  setFilters: (filters: Filters) => void
   connect: (newAddress: string) => void
   disconnect: () => void
   resetFilters: () => void
@@ -82,7 +82,7 @@ export interface SettingsState {
     address: string
     balance: number
   } | null
-  filters: TradersFilters
+  filters: Filters
   dateFormat: DateFormat
   currency: CurrencyInfo
   globalColumnVisibility: VisibilityState
@@ -92,9 +92,9 @@ export interface SettingsState {
 
 const initialFiltersState = {
   // TODO
-  [TraderStatsFilter.FIRST_OPEN_TRADE]: FILTER_DEFAULTS[TraderStatsFilter.FIRST_OPEN_TRADE],
-  [TraderStatsFilter.AVG_VOLUME]: FILTER_DEFAULTS[TraderStatsFilter.AVG_VOLUME],
-  [TraderStatsFilter.TRADE_COUNT]: FILTER_DEFAULTS[TraderStatsFilter.TRADE_COUNT],
+  [FilterKey.FIRST_OPEN_TRADE]: FILTER_DEFAULTS[FilterKey.FIRST_OPEN_TRADE],
+  [FilterKey.AVG_VOLUME]: FILTER_DEFAULTS[FilterKey.AVG_VOLUME],
+  [FilterKey.TRADE_COUNT]: FILTER_DEFAULTS[FilterKey.TRADE_COUNT],
 }
 
 const useSettingsStore = create<SettingsState>()(

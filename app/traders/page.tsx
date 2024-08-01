@@ -9,7 +9,7 @@ import { useIsDesktop } from '../../hooks'
 import { useTraderInsightsQuery } from '../../hooks/queries'
 import useFavoritesTraderInsightsQuery from '../../hooks/queries/useFavoritesTraderInsightsQuery'
 
-import Filters from './Filters'
+import FiltersMenu from './FiltersMenu'
 import Favorites from './Favorites'
 import ActivityFeed from './ActivityFeed'
 import TradersTable from './TradersTable'
@@ -90,7 +90,7 @@ const Traders = () => {
               </Dropdown>
             ) : (
               <Dropdown name="Filters">
-                <Filters
+                <FiltersMenu
                   filters={filters}
                   selectedProtocols={[selectedProtocols, setSelectedProtocols]}
                 />

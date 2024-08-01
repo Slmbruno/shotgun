@@ -14,21 +14,21 @@ import {
 } from '../../../components/ui/Dialog'
 import { Button } from '../../../components/ui'
 
-import { TraderStatsFilter, statsKeysLabelMap } from '../../../types'
-import { FILTER_DEFAULTS, TradersFilters } from '../../../constants/filters'
+import { FilterKey, statsKeysLabelMap } from '../../../types'
+import { Filter, FILTER_DEFAULTS } from '../../../constants/filters'
 
 type Props = {
-  activeFiltersState: [TradersFilters, React.Dispatch<React.SetStateAction<TradersFilters>>]
+  activeFiltersState: [Filter[], React.Dispatch<React.SetStateAction<Filter[]>>]
 }
 
-const availableFilters = Object.keys(FILTER_DEFAULTS) as TraderStatsFilter[]
+const availableFilters = Object.keys(FILTER_DEFAULTS) as FilterKey[]
 
 const AddFilterDialog = ({ activeFiltersState }: Props) => {
   const [activeFilters, setActiveFilters] = activeFiltersState
 
-  const [selectedFilters, setSelectedFilters] = useState<TraderStatsFilter[]>([])
+  const [selectedFilters, setSelectedFilters] = useState<FilterKey[]>([])
 
-  const handleItemToggle = (key: TraderStatsFilter) => {
+  const handleItemToggle = (key: FilterKey) => {
     setSelectedFilters((prev) => {
       if (prev.includes(key)) {
         return prev.filter((entry) => entry !== key)
@@ -39,16 +39,11 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
   }
 
   const onSubmit = () => {
-    setActiveFilters((prev) => {
-      return {
-        ...prev,
-        ...selectedFilters.reduce((acc, filter) => {
-          acc[filter] = FILTER_DEFAULTS[filter]
+    const newFilters = selectedFilters
+      .map((filter) => FILTER_DEFAULTS[filter])
+      .filter((e) => e !== undefined)
 
-          return acc
-        }, {} as TradersFilters),
-      }
-    })
+    setActiveFilters((prev) => [...prev, ...newFilters])
   }
 
   return (
@@ -70,7 +65,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
 
         <div className="custom-scrollbar flex max-h-96 flex-col overflow-y-scroll">
           {availableFilters
-            .filter((entry) => !activeFilters[entry])
+            .filter((entry) => !activeFilters.some((e) => e.filter === entry))
             .map((entry, idx) => (
               <button
                 key={idx}
