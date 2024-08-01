@@ -4,7 +4,8 @@ import handleApiResponse from '../../utils/api'
 import { apiBaseUrl } from '../useCurrenciesApi'
 import { MarketKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
-import { Filter, Tier, TraderInsights } from '../../types'
+import { Tier, TraderInsights } from '../../types'
+import { Filter } from '../../constants/filters'
 
 const useFavoritesTraderInsightsQuery = (
   tier: Tier,

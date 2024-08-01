@@ -4,7 +4,8 @@ import handleApiResponse from '../../utils/api'
 import { apiBaseUrl } from '../useCurrenciesApi'
 import { queryKeys } from '../../constants/queryKeys'
 import { MarketKeys } from '../../constants/markets'
-import { Filter, Tier, TraderInsights } from '../../types'
+import { Tier, TraderInsights } from '../../types'
+import { Filter } from '../../constants/filters'
 
 const useTraderInsightsQuery = (tier: Tier, protocols: MarketKeys[], filters: Filter[]) => {
   const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
