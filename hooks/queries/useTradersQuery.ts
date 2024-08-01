@@ -4,7 +4,8 @@ import { apiBaseUrl } from './../useCurrenciesApi'
 import { MarketKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
 import handleApiResponse from '../../utils/api'
-import { Filter, SortDir, StatsKeys, Tier, TraderStats } from '../../types'
+import { SortDir, StatsKeys, Tier, TraderStats } from '../../types'
+import { Filter } from '../../constants/filters'
 
 interface ApiResponse {
   response: TraderStats[]

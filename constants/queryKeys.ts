@@ -1,7 +1,8 @@
 import { MarketKeys } from './markets'
 
 import { TradesSortType } from '../app/orders/OrdersTable'
-import { AggregationType, Filter, SortDir, StatsKeys, Tier } from '../types'
+import { AggregationType, SortDir, StatsKeys, Tier } from '../types'
+import { Filter } from './filters'
 
 export const queryKeys = {
   getAllCurrencies: ['getAllCurrencies'],
