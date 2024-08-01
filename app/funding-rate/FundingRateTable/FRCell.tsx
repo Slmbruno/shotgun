@@ -1,17 +1,29 @@
 import React from 'react'
 
-import { TableData } from './data'
-
 import { cn } from '../../../utils'
 import { MarketKeys } from '../../../constants/markets'
 import { formatPercentage } from '../../../utils/format'
 
-const OICell = ({ data, market }: { data: TableData; market: MarketKeys }) => {
-  const { percentage } = data.stats[market]
+import { FREntry } from '../useFRQuery'
+
+type Props = {
+  data: FREntry
+  market: MarketKeys
+}
+
+const FRCell = ({ data, market }: Props) => {
+  const percentage = data.stats[market]
+
+  if (!percentage)
+    return (
+      <div className={cn('w-full px-4 py-3 text-end')}>
+        <p className="text-text-muted">--/--</p>
+      </div>
+    )
 
   return (
     <div
-      className={cn('w-full px-4 py-3', {
+      className={cn('w-full px-4 py-3 text-end', {
         'text-text-muted': !percentage,
         'bg-[#336D4A] bg-opacity-25': Number(percentage) > 0,
         'bg-[#58DB88] bg-opacity-30': Number(percentage) > 10,
@@ -26,4 +38,4 @@ const OICell = ({ data, market }: { data: TableData; market: MarketKeys }) => {
   )
 }
 
-export default OICell
+export default FRCell

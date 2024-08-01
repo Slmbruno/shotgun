@@ -4,10 +4,10 @@ import { createColumnHelper } from '@tanstack/react-table'
 import OICell from './OICell'
 import { Image } from '../../../components/ui'
 
-import { TableData } from './data'
 import { MARKETS } from '../../../constants/markets'
+import { OIEntry } from '../useOIQuery'
 
-const columnHelper = createColumnHelper<TableData>()
+const columnHelper = createColumnHelper<OIEntry>()
 
 export const columns = [
   columnHelper.display({
@@ -17,10 +17,10 @@ export const columns = [
         <Star className="mr-1 stroke-text-muted" size={16} />
         <Image
           alt=""
-          src={row.original.image}
+          src={row.original.token.image || ''}
           className="size-4 rounded-full border border-border"
         />
-        <p>{row.original.denom}</p>
+        <p>{row.original.token.denom}</p>
       </div>
     ),
   }),

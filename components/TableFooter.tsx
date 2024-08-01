@@ -9,6 +9,7 @@ import { useIsDesktop } from '../hooks'
 
 type Props = {
   pageSize: number
+  showPageSize?: boolean
   total?: number
   page: number
   hasData: boolean
@@ -24,6 +25,7 @@ const TableFooter = ({
   hasData,
   isLoading,
   showTotal = true,
+  showPageSize = true,
   setParams,
 }: Props) => {
   const isDesktop = useIsDesktop()
@@ -38,25 +40,31 @@ const TableFooter = ({
       {showTotal && <p>{total} Traders found</p>}
 
       <div className="flex items-center gap-2">
-        <p className="mr-4 text-text-secondary">{isDesktop ? 'Results Per Page' : 'Per Page'}</p>
+        {showPageSize && (
+          <>
+            <p className="mr-4 text-text-secondary">
+              {isDesktop ? 'Results Per Page' : 'Per Page'}
+            </p>
 
-        <Select
-          defaultValue={String(pageSize)}
-          onValueChange={(val) => setParams({ pageSize: Number(val) })}
-        >
-          <SelectTrigger size="sm" className="w-[70px]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {['20', '50', '100'].map((entry) => (
-              <SelectItem key={entry} value={entry}>
-                {entry}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+            <Select
+              defaultValue={String(pageSize)}
+              onValueChange={(val) => setParams({ pageSize: Number(val) })}
+            >
+              <SelectTrigger size="sm" className="w-[70px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {['20', '50', '100'].map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {entry}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
-        <div className="h-full w-px bg-border" />
+            <div className="h-full w-px bg-border" />
+          </>
+        )}
 
         <button
           onClick={() => setParams({ page: page - 1 })}

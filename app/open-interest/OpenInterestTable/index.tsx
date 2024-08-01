@@ -10,33 +10,44 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import { TableData, mockData } from './data'
+import useOIQuery, { OIEntry } from '../useOIQuery'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
-const tableData = mockData
-const isLoading = false
+const PAGE_SIZE = 10
 
 const OpenInterestTable = () => {
-  const [{ page, pageSize }, setParams] = useQueryStates({
+  const [{ page }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
   })
 
-  // const { data: openInterestData, isLoading } = useOpenInterestQuery()
+  const { data: tableData, isLoading } = useOIQuery({
+    offset: PAGE_SIZE * page,
+    limit: PAGE_SIZE,
+  })
 
-  const data = useMemo(() => (isLoading ? Array(10).fill({}) : mockData.data || []), [])
+  const data = useMemo(
+    () => (isLoading ? Array(10).fill({}) : tableData?.data || []),
+    [tableData, isLoading]
+  )
 
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+        ? columns.map((col) => ({
+            ...col,
+            cell: () => (
+              <div className="flex size-full px-4 py-3">
+                <Skeleton className="h-9 w-full" />
+              </div>
+            ),
+          }))
         : columns,
-    []
+    [isLoading]
   )
 
-  const table = useReactTable<TableData>({
+  const table = useReactTable<OIEntry>({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
@@ -58,11 +69,7 @@ const OpenInterestTable = () => {
                     className={cn(
                       'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
                       {
-                        ['justify-end']:
-                          header.id === 'Users Registered' ||
-                          header.id === 'Total Orders' ||
-                          header.id === 'Total Volume' ||
-                          header.id === 'Total Earnings',
+                        ['justify-end']: header.id !== 'Token',
                       }
                     )}
                   >
@@ -109,12 +116,13 @@ const OpenInterestTable = () => {
 
       <TableFooter
         page={page}
-        pageSize={pageSize}
+        pageSize={PAGE_SIZE}
         isLoading={isLoading}
         total={tableData?.total}
         hasData={Boolean(tableData)}
         setParams={setParams}
         showTotal={false}
+        showPageSize={false}
       />
     </>
   )

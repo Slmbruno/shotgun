@@ -4,36 +4,45 @@ import React from 'react'
 
 import { useCurrencyFormat } from '../../../hooks'
 
-import { TableData } from './data'
-
 import { cn } from '../../../utils'
+import { OIEntry } from '../useOIQuery'
 import { MarketKeys } from '../../../constants/markets'
 import { formatPercentage } from '../../../utils/format'
 
-const OICell = ({ data, market }: { data: TableData; market: MarketKeys }) => {
+const OICell = ({ data, market }: { data: OIEntry; market: MarketKeys }) => {
   const { formatCurrency } = useCurrencyFormat()
 
-  const { percentage, value } = data.stats[market]
+  const openInterest = data.stats[market]
+
+  if (!openInterest)
+    return (
+      <div className={cn('w-full px-4 py-3 text-end')}>
+        <p className="text-text-muted">--/--</p>
+      </div>
+    )
+
+  const { change_24h, value } = openInterest
 
   return (
     <div
-      className={cn('w-full px-4 py-3', {
-        'bg-[#336D4A] bg-opacity-25': percentage > 0,
-        'bg-[#58DB88] bg-opacity-30': percentage > 10,
-        'bg-[#56FC93] bg-opacity-35': percentage > 20,
-        'bg-[#7B2A2A] bg-opacity-25': percentage < 0,
-        'bg-[#AB3434] bg-opacity-30': percentage < -10,
-        'bg-[#F44747] bg-opacity-35': percentage < -20,
+      className={cn('w-full px-4 py-3 text-end', {
+        'bg-[#336D4A] bg-opacity-25': change_24h > 0,
+        'bg-[#58DB88] bg-opacity-30': change_24h > 10,
+        'bg-[#56FC93] bg-opacity-35': change_24h > 20,
+        'bg-[#7B2A2A] bg-opacity-25': change_24h < 0,
+        'bg-[#AB3434] bg-opacity-30': change_24h < -10,
+        'bg-[#F44747] bg-opacity-35': change_24h < -20,
       })}
     >
       <p className="">{formatCurrency(value, { shortenLongNumbers: true })}</p>
       <p
-        className={cn(
-          'text-xs font-semibold',
-          percentage > 0 ? 'text-[#80C69A]' : 'text-[#E57070]'
-        )}
+        className={cn('text-xs font-semibold', {
+          'text-[#80C69A]': change_24h > 0,
+          'text-[#E57070]': change_24h < 0,
+          'text-text-muted': change_24h === 0,
+        })}
       >
-        {formatPercentage(percentage)}
+        {formatPercentage(change_24h)}
       </p>
     </div>
   )

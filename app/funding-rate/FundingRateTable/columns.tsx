@@ -1,13 +1,13 @@
 import { Star } from 'react-feather'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import OICell from './OICell'
+import FRCell from './FRCell'
 import { Image } from '../../../components/ui'
 
-import { TableData } from './data'
+import { FREntry } from '../useFRQuery'
 import { MARKETS } from '../../../constants/markets'
 
-const columnHelper = createColumnHelper<TableData>()
+const columnHelper = createColumnHelper<FREntry>()
 
 export const columns = [
   columnHelper.display({
@@ -17,10 +17,10 @@ export const columns = [
         <Star className="mr-1 stroke-text-muted" size={16} />
         <Image
           alt=""
-          src={row.original.image}
+          src={row.original.token.image || ''}
           className="size-4 rounded-full border border-border"
         />
-        <p>{row.original.denom}</p>
+        <p>{row.original.token.denom}</p>
       </div>
     ),
   }),
@@ -33,7 +33,7 @@ export const columns = [
           <p>{market.name}</p>
         </div>
       ),
-      cell: ({ row }) => <OICell data={row.original} market={market.key} />,
+      cell: ({ row }) => <FRCell data={row.original} market={market.key} />,
     })
   ),
 ]

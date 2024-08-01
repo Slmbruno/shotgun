@@ -2,8 +2,11 @@
 
 import { useState } from 'react'
 import Head from 'next/head'
+import { Settings } from 'lucide-react'
 import { Search, Share2 } from 'react-feather'
 import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
+
+import { useIsDesktop } from '../../hooks'
 
 import {
   Select,
@@ -12,21 +15,24 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../components/ui/Select'
-import Chart from '../referral/Chart'
 import OpenInterestTable from './OpenInterestTable'
 import ExchangesDialog from '../funding-rate/ExchangesDialog'
 import { Button, Image, Input } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
-import { MarketKeys, MARKETS } from '../../constants/markets'
 import { formatPercentage } from '../../utils/format'
-import { useIsDesktop } from '../../hooks'
-import { Settings } from 'lucide-react'
+import { MarketKeys, MARKETS } from '../../constants/markets'
+import OIChart from './OIChart'
+
+// import useOITimeSeriesQuery from './useOITimeseriesQuery'
+// import { MarketKeys } from '../../constants/markets'
+// import { Tier } from '../../types'
 
 type Props = {
   active: boolean
 } & React.ButtonHTMLAttributes<HTMLButtonElement>
+
 //TODO: DUPLICATED
 const TabButton = ({ active, children, ...props }: Props) => {
   return (
@@ -48,7 +54,7 @@ const StatsEntry = ({ value, market }: { value: number; market: string }) => (
   <div className="flex items-center justify-between">
     <div className="flex items-center gap-2">
       <Image alt="" src="" className="size-4 rounded-full border" />
-      <p className="text-text-secondary">{market}</p>
+      <p className="text-loss-focus">{market}</p>
     </div>
 
     <p className={cn(value > 0 ? 'text-[#80C69A]' : 'text-[#E57070]')}>{formatPercentage(value)}</p>
@@ -83,11 +89,10 @@ function OpenInterest() {
 
   const isDesktop = useIsDesktop()
 
+  // const data = useOITimeSeriesQuery({ market: MarketKeys.GMX, token: '', tier })
+
   return (
-    <div
-      className="mx-auto flex w-full flex-col px-4 py-10 text-loss-focus lg:px-0"
-      style={{ maxWidth: 1330 }}
-    >
+    <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
       <Head>
         <title>Open Interest</title>
       </Head>
@@ -142,7 +147,7 @@ function OpenInterest() {
 
       <OpenInterestTable />
 
-      <h1 className="mb-8 mt-10 text-2xl font-semibold">Open Interest Stats</h1>
+      <h1 className="mb-8 mt-10 text-2xl font-semibold text-loss-focus">Open Interest Stats</h1>
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -166,14 +171,14 @@ function OpenInterest() {
         )}
       </div>
 
-      <div className="flex flex-wrap gap-6">
+      <div className="flex flex-wrap gap-6 text-loss-focus">
         <StatsCard title="Highest OI" />
         <StatsCard title="Lowest OI" />
         <StatsCard title="Highest OI 24h change" />
         <StatsCard title="Lowest OI 24h change" />
       </div>
 
-      <div className="mt-8 rounded-2xl border border-border-background p-4">
+      <div className="mt-8 rounded-2xl border border-border-background p-4 text-loss-focus">
         <div className="flex items-center justify-between">
           <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
@@ -190,7 +195,7 @@ function OpenInterest() {
           </Select>
         </div>
 
-        <Chart />
+        <OIChart />
       </div>
     </div>
   )

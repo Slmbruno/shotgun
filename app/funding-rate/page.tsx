@@ -46,7 +46,7 @@ const StatsEntry = ({ value, market, image }: { value: number; market: string; i
   <div className="flex items-center justify-between">
     <div className="flex items-center gap-2">
       <Image alt="" src={image} className="size-4 rounded-full border" />
-      <p className="text-text-secondary">{market}</p>
+      <p className="text-loss-focus">{market}</p>
     </div>
 
     <p className={cn(value > 0 ? 'text-[#80C69A]' : 'text-[#E57070]')}>{formatPercentage(value)}</p>
@@ -83,7 +83,7 @@ function OpenInterest() {
   )
 
   return (
-    <div className="mx-auto flex w-full flex-col py-10 text-loss-focus" style={{ maxWidth: 1330 }}>
+    <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
       <Head>
         <title>Funding Rate</title>
       </Head>
@@ -124,7 +124,7 @@ function OpenInterest() {
 
       <FundingRateTable />
 
-      <h1 className="mb-8 mt-10 text-2xl font-semibold">Funding Rate Stats</h1>
+      <h1 className="mb-8 mt-10 text-2xl font-semibold text-loss-focus">Funding Rate Stats</h1>
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -148,7 +148,7 @@ function OpenInterest() {
           <StatsCard title="Lowest Funding Rate" />
         </div>
 
-        <div className="h-full w-[80%] rounded-2xl border border-border-background p-4">
+        <div className="h-full w-[80%] rounded-2xl border border-border-background p-4 text-loss-focus">
           <div className="flex items-center justify-between">
             <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
