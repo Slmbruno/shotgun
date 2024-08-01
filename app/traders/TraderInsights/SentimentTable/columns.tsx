@@ -35,7 +35,7 @@ export const columns = [
   columnHelper.display({
     header: 'Volume',
     cell: ({ row }) => (
-      <p className="text-loss-focus">
+      <p>
         {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
           shortenLongNumbers: true,
         })}
