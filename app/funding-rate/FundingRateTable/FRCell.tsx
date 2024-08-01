@@ -25,15 +25,15 @@ const FRCell = ({ data, market }: Props) => {
     <div
       className={cn('w-full px-4 py-3 text-end', {
         'text-text-muted': !percentage,
-        'bg-[#336D4A] bg-opacity-25': Number(percentage) > 0,
-        'bg-[#58DB88] bg-opacity-30': Number(percentage) > 10,
-        'bg-[#56FC93] bg-opacity-35': Number(percentage) > 20,
-        'bg-[#7B2A2A] bg-opacity-25': Number(percentage) < 0,
-        'bg-[#AB3434] bg-opacity-30': Number(percentage) < -10,
-        'bg-[#F44747] bg-opacity-35': Number(percentage) < -20,
+        'bg-[#56FC93] bg-opacity-35': Number(percentage) < 0,
+        'bg-[#58DB88] bg-opacity-30': Number(percentage) < -0.01,
+        'bg-[#336D4A] bg-opacity-25': Number(percentage) < -0.05,
+        'bg-[#7B2A2A] bg-opacity-25': Number(percentage) > 0,
+        'bg-[#AB3434] bg-opacity-30': Number(percentage) > 0.01,
+        'bg-[#F44747] bg-opacity-35': Number(percentage) > 0.05,
       })}
     >
-      <p>{formatPercentage(percentage)}</p>
+      <p>{formatPercentage(percentage, undefined, 4)}</p>
     </div>
   )
 }

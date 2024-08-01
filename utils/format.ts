@@ -18,11 +18,18 @@ export const formatAddress = (address: string, addressCap?: number) => {
   return formattedAddress
 }
 
+interface FormatOptions {
+  shortenLongNumbers?: boolean
+  allowNegatives?: boolean
+}
+
 export const formatPercentage = (
   number?: number | string | null,
   absolute?: boolean,
-  noDecimals?: boolean
+  decimals?: number
 ) => {
+  const decimalPlaces = decimals || 2
+
   if (number === undefined || number === null) {
     return 'N / A'
   }
@@ -33,7 +40,7 @@ export const formatPercentage = (
     percentage = Math.abs(percentage)
   }
 
-  percentage = percentage.toFixed(noDecimals ? 0 : 2)
+  percentage = percentage.toFixed(decimalPlaces)
 
   return `${percentage}%`
 }
