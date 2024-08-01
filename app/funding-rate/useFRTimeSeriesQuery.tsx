@@ -24,8 +24,8 @@ type ApiResponse = {
 }
 
 export type FRTimeSeriesArgs = {
-  market: MarketKeys
-  token: string
+  protocol: MarketKeys
+  pair: string
   tier: Tier
 }
 
@@ -35,10 +35,9 @@ const useFRTimeSeriesQuery = (args: FRTimeSeriesArgs) => {
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/open-interest/timeseries`)
 
-      url.searchParams.append('market', args.market.toString())
-      url.searchParams.append('token', args.token.toString())
+      url.searchParams.append('protocol', args.protocol.toString())
+      url.searchParams.append('pair', args.pair.toString())
       url.searchParams.append('tier', args.tier.toString())
-      // url.searchParams.append('side', 'SHORT')
 
       const res = await fetch(url.toString())
 
