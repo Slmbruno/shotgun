@@ -61,7 +61,7 @@ export const columns = [
             {formatPercentage(
               (biggestPercentage * 100) / (short_total_volume + long_total_volume),
               undefined,
-              true
+              0
             )}
           </p>
 

@@ -30,8 +30,9 @@ const categories: CategoryLabel[] = [
   { id: ProposalCategory.MY_PROPOSALS, label: 'My Proposals' },
 ]
 
-function Proposals() {
+const Proposals = () => {
   const [inputValue, setInputValue] = useState<string | null>(null)
+
   const router = useRouter()
   const queryClient = useQueryClient()
 
