@@ -9,7 +9,6 @@ import { cn } from '../../../../utils'
 import { MarketKeys } from '../../../../constants/markets'
 import { AggregationType, AvgTraderStats } from '../../../../types'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
-import BullBearsChart from './BullBearsChart'
 
 export type AvgTraderStatsKeys = keyof AvgTraderStats
 
@@ -146,7 +145,7 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
 
   return (
     <div className="flex h-full flex-col">
-      <p className="p-2 text-center text-text-muted">
+      {/* <p className="p-2 text-center text-text-muted">
         Compare All Time Stats of Current Traders with Open Orders
       </p>
 
@@ -171,7 +170,7 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
             { value: shortStats[0].avg_profit_rate, label: 'Profit Rate' },
           ]}
         />
-      )}
+      )} */}
       <p className="border-y border-border-background py-2 text-center text-text-muted">
         Long Traders vs Short Traders
       </p>
