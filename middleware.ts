@@ -1,15 +1,15 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import areCredentialsValid from './app/auth/logins'
+import areCredentialsValid from './api/auth/logins'
 
 // by default auth is not required unless explicitly set to "true"
 const requireAuth = process.env.REQUIRE_AUTH === 'true'
 
-export function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
 
   const response = NextResponse.next()
 
-  if (!requireAuth || /\.(svg|ico|png)$/.test(pathname)) {
+  if (!requireAuth || process.env.NODE_ENV == 'development' || /\.(svg|ico|png)$/.test(pathname)) {
     return response
   }
 
@@ -19,6 +19,8 @@ export function middleware(req: NextRequest) {
   if (areCredentialsValid(basicAuth)) {
     return response
   }
+
+  url.pathname = '/api/auth-page'
 
   const authURL = new URL(url, req.url)
 
