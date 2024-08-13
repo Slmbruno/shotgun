@@ -9,7 +9,7 @@ export function middleware(req: NextRequest) {
 
   const response = NextResponse.next()
 
-  if (!requireAuth || process.env.NODE_ENV === 'development' || /\.(svg|ico|png)$/.test(pathname)) {
+  if (!requireAuth || /\.(svg|ico|png)$/.test(pathname)) {
     return response
   }
 
