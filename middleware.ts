@@ -5,19 +5,18 @@ import areCredentialsValid from './app/auth/logins'
 const requireAuth = process.env.REQUIRE_AUTH === 'true'
 
 export function middleware(req: NextRequest) {
-  const { pathname, origin } = req.nextUrl
+  const { pathname } = req.nextUrl
 
   const response = NextResponse.next()
 
-  if (!requireAuth || process.env.NODE_ENV == 'development' || /\.(svg|ico|png)$/.test(pathname)) {
+  if (!requireAuth || process.env.NODE_ENV === 'development' || /\.(svg|ico|png)$/.test(pathname)) {
     return response
   }
 
   const url = req.nextUrl
   const basicAuth = req.headers.get('authorization')
-  const isAlphaServer = origin.includes('alpha.pulsar.finance')
 
-  if (areCredentialsValid(basicAuth, isAlphaServer)) {
+  if (areCredentialsValid(basicAuth)) {
     return response
   }
 
