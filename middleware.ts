@@ -5,11 +5,9 @@ import areCredentialsValid from './api/auth/logins'
 const requireAuth = process.env.REQUIRE_AUTH === 'true'
 
 export async function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl
-
   const response = NextResponse.next()
 
-  if (!requireAuth || process.env.NODE_ENV == 'development' || /\.(svg|ico|png)$/.test(pathname)) {
+  if (!requireAuth) {
     return response
   }
 
@@ -19,8 +17,6 @@ export async function middleware(req: NextRequest) {
   if (areCredentialsValid(basicAuth)) {
     return response
   }
-
-  url.pathname = '/api/auth-page'
 
   const authURL = new URL(url, req.url)
 
