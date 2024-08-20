@@ -4,17 +4,16 @@ import React, { useState } from 'react'
 import Head from 'next/head'
 import { Search } from 'react-feather'
 import { useRouter } from 'next/navigation'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 
-import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
+import { useProposalsGlobalStatsQuery } from './hooks'
 
 import { Layout, StatusList } from './components'
 import { Input, Skeleton } from '../../components/ui'
 
-import { useSettingsStore } from '../../stores'
 import { queryKeys } from './constants/queryKeys'
 import { categoryURLPathMap, statusLabel } from './utils'
-import { ProposalCategory, ProposalStatus, ProposalsGlobalStats } from './types'
+import { ProposalCategory, ProposalsGlobalStats, ProposalStatus } from './types'
 
 interface CategoryLabel {
   id: ProposalCategory
@@ -30,36 +29,37 @@ const categories: CategoryLabel[] = [
   { id: ProposalCategory.MY_PROPOSALS, label: 'My Proposals' },
 ]
 
+const CategoryCard = ({
+  data,
+  isLoading,
+  onClick,
+  category,
+}: {
+  data?: ProposalsGlobalStats
+  category: CategoryLabel
+  isLoading: boolean
+  onClick: () => void
+}) => (
+  <div
+    className="cursor-pointer rounded-xl border border-background-surface1 bg-background-surface p-3 hover:bg-hover-surface1 sm:p-4"
+    onClick={onClick}
+  >
+    <div className="flex flex-1 items-center justify-between">
+      <p className="text-base font-medium">{category.label}</p>
+      <div className="text-base text-text-secondary">
+        {isLoading ? <Skeleton className="w-4" /> : data?.category[category.id]}
+      </div>
+    </div>
+  </div>
+)
+
 const Proposals = () => {
   const [inputValue, setInputValue] = useState<string | null>(null)
 
   const router = useRouter()
   const queryClient = useQueryClient()
 
-  const connectedWallet = useSettingsStore((s) => s.wallet)
-
-  const walletQueryString = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
-    : ''
-
-  const walletInitialized = true
-
-  const globalStatsURL = walletInitialized
-    ? `${apiBaseUrl}/proposals-global-stats?${walletQueryString}`
-    : ''
-
-  const { data } = useQuery<ProposalsGlobalStats>({
-    //TODO
-    queryKey: queryKeys.proposalGlobalStats,
-    queryFn: () =>
-      fetch(globalStatsURL).then((res) => {
-        if (!res.ok) {
-          throw new Error('There was an error fetching proposals-global-stats')
-        }
-
-        return res.json()
-      }),
-  })
+  const { data, isLoading } = useProposalsGlobalStatsQuery()
 
   const handleSubmitDone = () => {
     queryClient.invalidateQueries({ queryKey: queryKeys.proposalGlobalStats })
@@ -75,24 +75,16 @@ const Proposals = () => {
       <Layout title="Proposals" isRoot onSubmitSuccess={handleSubmitDone}>
         <section className="mb-10">
           <h2 className="mb-4 text-base font-semibold text-text-secondary">Categories</h2>
-          <div className="grid grid-cols-1 items-start gap-4 min-[600px]:grid-cols-2 sm:gap-6 xl:grid-cols-3">
-            {categories.map((cat) => (
-              <div //CARD
-                key={cat.id}
-                className="cursor-pointer rounded-xl border border-background-surface1 bg-background-surface p-3 hover:bg-hover-surface1 sm:p-4"
-                onClick={() => {
-                  const categoryPathValue = categoryURLPathMap[cat.id]
 
-                  router.push(`/proposals/category/${categoryPathValue}`)
-                }}
-              >
-                <div className="flex flex-1 items-center justify-between">
-                  <p className="text-base font-medium">{cat.label}</p>
-                  <div className="text-base text-text-secondary">
-                    {data ? data?.category[cat.id] || 0 : <Skeleton className="w-4" />}
-                  </div>
-                </div>
-              </div>
+          <div className="grid grid-cols-1 items-start gap-4 min-[600px]:grid-cols-2 sm:gap-6 xl:grid-cols-3">
+            {categories.map((entry) => (
+              <CategoryCard
+                key={entry.id}
+                data={data}
+                isLoading={isLoading}
+                category={entry}
+                onClick={() => router.push(`/proposals/category/${categoryURLPathMap[entry.id]}`)}
+              />
             ))}
           </div>
         </section>

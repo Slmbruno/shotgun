@@ -18,14 +18,12 @@ import { Proposal, ProposalCategory, ProposalStatus } from '../types'
 
 interface Props {
   proposal: Proposal
-  isLoading?: boolean
   isAdmin: boolean
-  authToken?: string | string[]
+  authToken?: string
   onThreadClick?: () => void
-  onVote?: () => void
 }
 
-function ThreadSummary({ proposal, authToken, isLoading, isAdmin, onThreadClick, onVote }: Props) {
+function ThreadSummary({ proposal, authToken, isAdmin, onThreadClick }: Props) {
   const router = useRouter()
 
   const { mutate: updateProposal } = useUpdateProposalMutation(proposal.id, authToken)
@@ -37,14 +35,8 @@ function ThreadSummary({ proposal, authToken, isLoading, isAdmin, onThreadClick,
       onClick={() => isAdmin && router.push(`/proposals/${proposal.id}`)}
       className="flex gap-4 rounded-2xl border border-background-surface1 bg-background-surface p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] hover:!bg-hover-surface1"
     >
-      <VotingIndicator
-        small
-        hasVoted={proposal.stats.has_voted}
-        totalVotes={proposal.vote_count}
-        onClick={onVote}
-        isLoading={isLoading}
-        isAdmin={isAdmin}
-      />
+      <VotingIndicator proposal={proposal} small />
+
       <div
         className="flex-1 cursor-pointer overflow-x-hidden text-ellipsis"
         onClick={onThreadClick}

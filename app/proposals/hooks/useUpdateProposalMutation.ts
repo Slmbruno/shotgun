@@ -4,14 +4,19 @@ import { toast } from 'sonner'
 import { Proposal } from '../types'
 import { queryKeys } from '../constants/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import handleApiResponse from '../../../utils/api'
 
-const useUpdateProposalMutation = (proposalId: string, authToken?: string | string[]) => {
+const useUpdateProposalMutation = (proposalId: string, authToken?: string) => {
   const queryClient = useQueryClient()
 
   return useMutation({
     mutationKey: queryKeys.updateProposal(proposalId),
-    mutationFn: async (proposal: Proposal) =>
-      fetch(`${apiBaseUrl}/proposals/${proposal.id}?auth_token=${authToken}`, {
+    mutationFn: async (proposal: Proposal) => {
+      const url = new URL(`${apiBaseUrl}/proposals/${proposal.id}`)
+
+      authToken && url.searchParams.append('auth_token', authToken)
+
+      const res = await fetch(url.toString(), {
         method: 'PUT',
         headers: {
           accept: 'application/json',
@@ -19,10 +24,10 @@ const useUpdateProposalMutation = (proposalId: string, authToken?: string | stri
         },
         body: JSON.stringify(proposal),
       })
-        .then((response) => response.json())
-        .then((data) => {
-          return data
-        }),
+
+      return handleApiResponse(res)
+    },
+
     onError: () => toast('There was an error updating this proposal'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.proposalsAdmin })

@@ -9,6 +9,7 @@ export const queryKeys = {
   deleteProposal: (proposalId: string) => ['deleteProposal', proposalId],
   addProposal: (proposalId: string) => ['addProposal', proposalId],
   submitProposal: (title: string) => ['submitProposal', title],
+  proposalsAdminSorted: (title: string) => ['submitProposal', title],
   filteredProposals: (sortBy: string, status: string, category: string) => [
     'filteredProposals',
     sortBy,
@@ -16,8 +17,8 @@ export const queryKeys = {
     category,
   ],
   proposalsAdmin: ['proposalsAdmin'],
-  proposalsAdminSorted: (status: ProposalStatus, sortBy: ProposalSorting) => [
-    'proposalsAdmin',
+  adminProposalsSorted: (status: ProposalStatus, sortBy: ProposalSorting) => [
+    'adminProposalsSorted',
     status,
     sortBy,
   ],

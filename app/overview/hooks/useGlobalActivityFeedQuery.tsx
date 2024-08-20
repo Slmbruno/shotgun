@@ -30,7 +30,11 @@ export type ActivityFeed = {
   realised_pnl: number | null
 }
 
-const useGlobalActivityFeedQuery = (limit: number, protocol: MarketKeys | null) => {
+const useGlobalActivityFeedQuery = (
+  limit: number,
+  protocol: MarketKeys | null,
+  isOpen?: boolean
+) => {
   return useQuery<ActivityFeed[]>({
     queryKey: queryKeys.globalActivityFeed(limit, protocol),
     queryFn: async () => {
@@ -43,6 +47,7 @@ const useGlobalActivityFeedQuery = (limit: number, protocol: MarketKeys | null) 
 
       return handleApiResponse(res)
     },
+    enabled: isOpen,
   })
 }
 

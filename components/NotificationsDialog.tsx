@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { Bell } from 'lucide-react'
 
 import {
@@ -23,10 +23,13 @@ import ActivityFeed from '../app/traders/ActivityFeed'
 import ManageNotificationsDialog from './ManageNotificationsDialog'
 
 const NotificationsDialog = () => {
+  const [isOpen, setIsOpen] = useState(false)
+
   const wallet = useSettingsStore((s) => s.wallet)
 
   const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys))) // Is it better this way or pass dow through props
-  const activityFeedQuery = useGlobalActivityFeedQuery(10, protocol)
+
+  const activityFeedQuery = useGlobalActivityFeedQuery(10, protocol, isOpen)
 
   if (wallet) {
     return (
@@ -55,7 +58,7 @@ const NotificationsDialog = () => {
   }
 
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <button className="grid place-content-center p-[10px]">
           <Bell size={16} />

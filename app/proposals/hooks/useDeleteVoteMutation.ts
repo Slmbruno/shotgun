@@ -4,27 +4,30 @@ import { Proposal } from '../types'
 import { useSettingsStore } from '../../../stores'
 import { queryKeys } from '../constants/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import handleApiResponse from '../../../utils/api'
+
+type InputArgs = {
+  proposalId: string
+  queryKey?: QueryKey
+}
 
 function useDeleteVoteMutation() {
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
   const queryClient = useQueryClient()
 
-  return useMutation<
-    Proposal,
-    unknown,
-    { proposalId: string; queryKey?: QueryKey },
-    Proposal | Proposal[]
-  >({
-    mutationFn: async ({ proposalId }) =>
-      fetch(
-        `${apiBaseUrl}/proposals/${proposalId}/vote?wallet_address=${connectedWallet?.address}&chain=${connectedWallet?.address}`,
-        {
-          method: 'DELETE',
-        }
-      )
-        .then((res) => res.json())
-        .then((data) => data),
+  return useMutation<Proposal, unknown, InputArgs, Proposal | Proposal[]>({
+    mutationFn: async ({ proposalId }) => {
+      const url = new URL(`${apiBaseUrl}/proposals/${proposalId}/vote`)
+
+      if (connectedWallet) {
+        url.searchParams.append('wallet_address', connectedWallet.address.toString())
+      }
+
+      const res = await fetch(url.toString(), { method: 'DELETE' })
+
+      return handleApiResponse(res)
+    },
     onMutate: async ({ proposalId, queryKey }) => {
       if (queryKey) {
         // Get a snapshot of current data
@@ -71,7 +74,7 @@ function useDeleteVoteMutation() {
 
       return previousProposal
     },
-    onError: (error, { queryKey }, context) => {
+    onError: (_, { queryKey }, context) => {
       if (queryKey) {
         // Rollback the changes using the snapshot
         queryClient.setQueryData(queryKey, context)

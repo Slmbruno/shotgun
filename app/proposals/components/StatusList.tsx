@@ -1,18 +1,14 @@
 import React, { useMemo } from 'react'
-import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
-import { useQuery } from '@tanstack/react-query'
 
-import { useAddVoteMutation, useDeleteVoteMutation } from '../hooks'
+import { useProposalsQuery } from '../hooks'
 
 import ThreadSummary from './ThreadSummary'
 
 import { statusColor } from '../utils'
 import { Skeleton } from '../../../components/ui'
-import { queryKeys } from '../constants/queryKeys'
 import { useSettingsStore } from '../../../stores'
-import { Proposal, ProposalStatus } from '../types'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { ProposalSorting, ProposalStatus } from '../types'
 
 const SkeletonSummaryThread = () => (
   <div className="flex h-20 rounded-[10px] bg-background-surface p-4">
@@ -31,32 +27,9 @@ interface Props {
 }
 
 const StatusList = ({ filter, status, title }: Props) => {
-  const connectedWallet = useSettingsStore((s) => s.wallet)
-
   const router = useRouter()
 
-  const walletQueryString = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
-    : ''
-
-  const url = `${apiBaseUrl}/proposals?sort_type=date&proposal_status=${status}&limit=9999&${walletQueryString}`
-
-  const queryKey = queryKeys.proposalsByStatus(status)
-
-  const { data, isLoading } = useQuery<Proposal[]>({
-    queryKey,
-    queryFn: () =>
-      fetch(url).then((res) => {
-        if (!res.ok) {
-          throw new Error('There was an error fetching proposals')
-        }
-
-        return res.json()
-      }),
-  })
-
-  const { mutate: addVoteMutation, isPending: isAddLoading } = useAddVoteMutation()
-  const { mutate: deleteVoteMutation, isPending: isDeleteLoading } = useDeleteVoteMutation()
+  const { data, isLoading } = useProposalsQuery({ sortingMode: ProposalSorting.RECENT, status })
 
   const filteredData = useMemo(() => {
     return (
@@ -68,18 +41,6 @@ const StatusList = ({ filter, status, title }: Props) => {
     )
   }, [data, filter])
 
-  const handleVoteClick = async (id: string, hasVoted: boolean) => {
-    if (!connectedWallet) {
-      toast('You need to connect a wallet to vote on proposals')
-      return
-    }
-
-    if (hasVoted) {
-      deleteVoteMutation({ proposalId: id, queryKey: queryKey })
-    } else {
-      addVoteMutation({ proposalId: id, queryKey: queryKey })
-    }
-  }
   return (
     <div className="flex h-[630px] flex-1 flex-col gap-4 rounded-[20px] border border-border-background px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)]">
       <div className="flex items-center justify-between px-4">
@@ -113,9 +74,7 @@ const StatusList = ({ filter, status, title }: Props) => {
                   <ThreadSummary
                     key={index}
                     proposal={entry}
-                    isLoading={isAddLoading || isDeleteLoading}
                     onThreadClick={() => router.push(`/proposals/${entry.id}`)}
-                    onVote={() => handleVoteClick(entry.id, entry.stats.has_voted)}
                     isAdmin={false}
                   />
                 ))}

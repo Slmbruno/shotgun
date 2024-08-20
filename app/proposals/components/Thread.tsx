@@ -1,12 +1,11 @@
 import React from 'react'
-import { toast } from 'sonner'
 import { Copy, Share2 } from 'react-feather'
 
 import VotingIndicator from './VotingIndicator'
 
 import { Proposal } from '../types'
-import { copyClipboard, getTimeDifference } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
+import { copyClipboard, getTimeDifference } from '../../../utils'
 import { categoryLabelMap, statusColor, statusLabel } from '../utils'
 
 interface Props {
@@ -17,15 +16,9 @@ interface Props {
   onVote: () => void
 }
 
-function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
+const Thread = ({ data, detailed, isLoading, onThreadClick }: Props) => {
   const { category, creator, description, address, date, stats, title, status, vote_count, id } =
     data
-
-  const handleShareClick = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    copyClipboard(window.location.host + '/proposals/' + id)
-    toast('Url copied to your clipboard!')
-  }
 
   return (
     <div
@@ -35,15 +28,7 @@ function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
       onClick={onThreadClick}
     >
       <div className="flex">
-        <VotingIndicator
-          hasVoted={stats.has_voted}
-          totalVotes={vote_count}
-          onClick={(e: React.MouseEvent) => {
-            e.stopPropagation()
-            onVote()
-          }}
-          isLoading={isLoading}
-        />
+        <VotingIndicator proposal={data} />
 
         <div className="ml-6 flex-1">
           <p className="mb-3 text-sm font-semibold" style={{ color: statusColor[status] }}>
@@ -59,7 +44,12 @@ function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
           <div className="flex items-center gap-8 text-text-muted">
             {/* <Tooltip title="Share"> */}
             <button className="hover:text-text">
-              <Share2 onClick={(e) => handleShareClick(e)} />
+              <Share2
+                onClick={(e) => {
+                  e.stopPropagation()
+                  copyClipboard(window.location.host + '/proposals/' + id)
+                }}
+              />
             </button>
             {/* </Tooltip> */}
 
@@ -108,9 +98,9 @@ function Thread({ data, detailed, isLoading, onThreadClick, onVote }: Props) {
 
             <div
               className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border"
-              onClick={() => copyClipboard(creator.address)}
+              onClick={() => copyClipboard(creator)}
             >
-              <p className="text-xs text-text-secondary">{formatAddress(creator.address)}</p>
+              <p className="text-xs text-text-secondary">{formatAddress(creator)}</p>
               <Copy className="h-[14px] w-[14px] shrink-0" />
             </div>
           </div>

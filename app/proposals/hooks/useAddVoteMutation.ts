@@ -4,6 +4,7 @@ import { Proposal } from '../types'
 import { queryKeys } from '../constants/queryKeys'
 import { useSettingsStore } from '../../../stores'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import handleApiResponse from '../../../utils/api'
 
 function useAddVoteMutation() {
   const connectedWallet = useSettingsStore((s) => s.wallet)
@@ -16,19 +17,23 @@ function useAddVoteMutation() {
     { proposalId: string; queryKey?: QueryKey },
     Proposal | Proposal[]
   >({
-    mutationFn: async ({ proposalId }) =>
-      fetch(
-        `${apiBaseUrl}/proposals/${proposalId}/vote?wallet_address=${connectedWallet?.address}&chain=${connectedWallet?.address}`,
-        {
-          method: 'POST',
-          headers: {
-            accept: 'application/json',
-            'Content-Type': 'application/json',
-          },
-        }
-      )
-        .then((res) => res.json())
-        .then((data) => data),
+    mutationFn: async ({ proposalId }) => {
+      const url = new URL(`${apiBaseUrl}/proposals/${proposalId}/vote`)
+
+      if (connectedWallet) {
+        url.searchParams.append('wallet_address', connectedWallet.address.toString())
+      }
+
+      const res = await fetch(url.toString(), {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+      })
+
+      return handleApiResponse(res)
+    },
     onMutate: async ({ proposalId, queryKey }) => {
       if (queryKey) {
         // Get a snapshot of current data
@@ -75,7 +80,7 @@ function useAddVoteMutation() {
 
       return previousProposal
     },
-    onError: (error, { queryKey }, context) => {
+    onError: (_, { queryKey }, context) => {
       if (queryKey) {
         // Rollback the changes using the snapshot
         queryClient.setQueryData(queryKey, context)

@@ -1,21 +1,19 @@
 import React, { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { useParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
+
+import { useProposalsQuery } from '../hooks'
 
 import {
   Select,
-  SelectContent,
   SelectItem,
-  SelectTrigger,
   SelectValue,
+  SelectContent,
+  SelectTrigger,
 } from '../../../components/ui/Select'
 import ThreadSummary from './ThreadSummary'
 
 import { statusColor } from '../utils'
-import { useSettingsStore } from '../../../stores'
-import { queryKeys } from '../constants/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { Proposal, ProposalSorting, ProposalStatus } from '../types'
+import { ProposalSorting, ProposalStatus } from '../types'
 
 interface Props {
   status: ProposalStatus
@@ -24,25 +22,11 @@ interface Props {
 }
 
 const AdminTable = ({ status, title, filter }: Props) => {
-  const [sortingMode, setSortingMode] = useState<ProposalSorting>(ProposalSorting.TOPVOTED)
+  const [sortingMode, setSortingMode] = useState(ProposalSorting.TOPVOTED)
 
-  const params = useParams()
-  const authToken = params.a as string
+  const authToken = useSearchParams().get('a')
 
-  const connectedWallet = useSettingsStore((s) => s.wallet)
-
-  const walletQueryString = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
-    : ''
-
-  const { data } = useQuery<Proposal[]>({
-    //TODO
-    queryKey: queryKeys.proposalsAdminSorted(status, sortingMode),
-    queryFn: () =>
-      fetch(
-        `${apiBaseUrl}/proposals?sort_type=${sortingMode}&proposal_status=${status}&limit=9999&${walletQueryString}`
-      ).then((res) => res.json()),
-  })
+  const { data } = useProposalsQuery({ status, sortingMode })
 
   return (
     <div className="flex h-[450px] flex-1 flex-col gap-4 rounded-xl border-border bg-background-surface px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:rounded-[20px]">
@@ -71,7 +55,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
 
       <div className="mx-4 h-px bg-border-secondary" />
 
-      {data?.length !== 0 ? (
+      {data?.length !== 0 && authToken ? (
         <div className="custom-scrollbar mr-1 flex flex-col gap-3 overflow-y-scroll pl-4 pr-1">
           {data
             ?.filter((entry) => {

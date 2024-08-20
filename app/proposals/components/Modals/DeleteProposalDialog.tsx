@@ -1,9 +1,5 @@
 import React from 'react'
-import { toast } from 'sonner'
-import { DialogTrigger } from '@radix-ui/react-dialog'
-import { useQueryClient, useMutation } from '@tanstack/react-query'
-
-import { apiBaseUrl } from '../../../../hooks/useCurrenciesApi'
+import { DialogDescription, DialogTrigger } from '@radix-ui/react-dialog'
 
 import {
   Dialog,
@@ -15,34 +11,15 @@ import {
 } from '../../../../components/ui/Dialog'
 import { Button } from '../../../../components/ui'
 
-import { queryKeys } from '../../constants/queryKeys'
+import useDeleteProposalMutation from '../../hooks/useDeleteProposalMutation'
 
 interface Props {
   proposalId: string
-  authToken: string | string[]
+  authToken: string
 }
 
 const DeleteProposalDialog = ({ authToken, proposalId }: Props) => {
-  const queryClient = useQueryClient()
-
-  const { mutate: deleteProposalMutation } = useMutation({
-    // TODO
-    mutationKey: queryKeys.deleteProposal(proposalId),
-    mutationFn: () =>
-      fetch(`${apiBaseUrl}/proposals/${proposalId}?auth_token=${authToken}`, {
-        method: 'DELETE',
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          return data
-        }),
-    onError: () => toast('There was an error deleting this proposal'),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.proposalsAdmin })
-      toast('Proposal successfully deleted')
-      // onClose()
-    },
-  })
+  const { mutate: deleteProposalMutation } = useDeleteProposalMutation()
 
   return (
     <Dialog>
@@ -54,8 +31,12 @@ const DeleteProposalDialog = ({ authToken, proposalId }: Props) => {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Filter</DialogTitle>
+          <DialogTitle>Delete Proposal</DialogTitle>
         </DialogHeader>
+
+        <DialogDescription className="p-4">
+          Are you sure you want to delete this proposal?
+        </DialogDescription>
 
         <DialogFooter className="flex w-full gap-6">
           <DialogClose asChild>
@@ -65,8 +46,11 @@ const DeleteProposalDialog = ({ authToken, proposalId }: Props) => {
           </DialogClose>
 
           <DialogClose asChild>
-            <Button className="w-full" onClick={() => deleteProposalMutation()}>
-              Save
+            <Button
+              className="w-full"
+              onClick={() => deleteProposalMutation({ authToken, proposalId })}
+            >
+              Delete
             </Button>
           </DialogClose>
         </DialogFooter>

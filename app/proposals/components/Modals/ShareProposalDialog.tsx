@@ -21,24 +21,19 @@ interface Props {
 }
 
 const ShareProposalDialog = ({ id, open, onClose }: Props) => {
-  const handleShareClick = () => {
-    copyClipboard(window.location.host + '/proposals/' + id)
-    toast('Url copied to your clipboard!')
-  }
-
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="!max-w-[1000px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Share Your Proposal</DialogTitle>
         </DialogHeader>
 
-        <p className="mb-4 text-center text-text-secondary">
+        <p className="py-4 text-center text-text-secondary">
           Get more votes by sharing this request with your friends. The more votes you get, the
           higher the chance of getting noticed by the team!
         </p>
 
-        <div className="mt-7 flex flex-col items-center justify-center gap-6 lg:flex-row">
+        <DialogFooter className="flex flex-col items-center justify-center gap-6 text-red-800 lg:flex-row">
           {/* <TwitterShareButton
           url={window.location.host + '/proposals/' + id}
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
@@ -49,14 +44,15 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
             Share on Twitter
           </div>
           {/* </TwitterShareButton> */}
-        </div>
 
-        <DialogFooter className="flex w-full gap-6">
           <DialogClose asChild>
             <Button
               variant="secondary"
               className="flex w-full items-center justify-center gap-2 hover:text-text"
-              onClick={handleShareClick}
+              onClick={() => {
+                copyClipboard(window.location.host + '/proposals/' + id)
+                onClose()
+              }}
             >
               <Share2 size={16} />
               Share Link

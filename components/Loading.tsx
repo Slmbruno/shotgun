@@ -31,7 +31,7 @@ interface Props {
   className?: string
 }
 
-const Loader = ({ content, size, className = '' }: Props) => {
+const Loader = ({ content = false, size, className = '' }: Props) => {
   if (content) {
     return (
       <div id="loader" className="grid size-full place-content-center">
@@ -41,7 +41,7 @@ const Loader = ({ content, size, className = '' }: Props) => {
   }
 
   return (
-    <div id="loader" className={className}>
+    <div id="loader" className={className} style={{ width: size, height: size }}>
       <Spinner size={size} />
     </div>
   )

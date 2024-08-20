@@ -36,7 +36,7 @@ interface WalletProposalStats extends ProposalStats {
 
 export interface Proposal {
   category: ProposalCategory
-  creator: SimpleWallet
+  creator: string
   title: string
   description: string
   id: string

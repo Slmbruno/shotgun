@@ -4,24 +4,24 @@ import { Proposal } from '../types'
 import { queryKeys } from '../constants/queryKeys'
 import { useSettingsStore } from '../../../stores'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import handleApiResponse from '../../../utils/api'
 
 const useProposalQuery = (id: string) => {
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
-  const walletQueryParam = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
-    : ''
-
   return useQuery<Proposal>({
     queryKey: queryKeys.proposal(id),
-    queryFn: () =>
-      fetch(`${apiBaseUrl}/proposals/${id}?${walletQueryParam}`).then((res) => {
-        if (!res.ok) {
-          return null
-        }
+    queryFn: async () => {
+      const url = new URL(`${apiBaseUrl}/proposals/${id}`)
 
-        return res.json()
-      }),
+      if (connectedWallet) {
+        url.searchParams.append('wallet_address', connectedWallet.address.toString())
+      }
+
+      const res = await fetch(url.toString())
+
+      return handleApiResponse(res)
+    },
   })
 }
 

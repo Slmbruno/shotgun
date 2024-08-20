@@ -7,21 +7,20 @@ import { useSubmitProposalMutation } from '../../hooks'
 
 import {
   Select,
-  SelectContent,
   SelectItem,
-  SelectTrigger,
   SelectValue,
+  SelectTrigger,
+  SelectContent,
 } from '../../../../components/ui/Select'
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '../../../../components/ui/Dialog'
-import Loading from '../../../../components/Loading'
-import ShareProposalModal from './ShareProposalDialog'
+import Loader from '../../../../components/Loading'
+import ShareProposalDialog from './ShareProposalDialog'
 import { Button, Input, TextArea } from '../../../../components/ui'
 
 import { categoryLabelMap } from '../../utils'
@@ -39,8 +38,9 @@ interface Props {
 }
 
 const CreateProposalDialog = ({ onSuccess }: Props) => {
+  const [isOpen, setIsOpen] = useState(false)
   const [createdProposalId, setCreatedProposalId] = useState<string | null>(null)
-  const [showShareProposalModal, setShowShareProposalModal] = useState(false)
+  const [shareProposalDialog, setShareProposalDialog] = useState(false)
 
   const [category, setCategory] = useState<ProposalCategory | null>(null)
   const [categoryRequired, setCategoryRequired] = useState(false)
@@ -57,7 +57,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
   // const isDesktop = useIsDesktop()
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
-  const { mutate: mutateProposal, isPending: isLoading } = useSubmitProposalMutation()
+  const { mutateAsync: mutateProposal, isPending: isLoading } = useSubmitProposalMutation()
 
   const checkURLRequired = (value: ProposalCategory | null) => {
     return (
@@ -108,7 +108,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
     }
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!category) {
       setCategoryRequired(true)
       return
@@ -119,40 +119,41 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
       return
     }
 
-    mutateProposal(
-      { category, address, description, title, url },
+    await mutateProposal(
+      { category, address, description, title, urlText: url },
       {
         onSuccess: (data) => {
           toast('Proposal successfully created.')
           setCreatedProposalId(data.id)
 
           if (category !== ProposalCategory.BUG_FIX) {
-            setShowShareProposalModal(true)
+            setShareProposalDialog(true)
           } else {
             onSuccess && onSuccess()
           }
 
-          return data
+          setIsOpen(false)
         },
         onError: () => toast('There was an issue creating your proposal. Try again later.'),
       }
     )
   }
 
-  if (showShareProposalModal && createdProposalId)
+  if (shareProposalDialog && createdProposalId)
     return (
-      <ShareProposalModal
+      <ShareProposalDialog
         id={createdProposalId}
-        open={showShareProposalModal}
+        open={shareProposalDialog}
         onClose={() => {
           onSuccess && onSuccess()
+          setShareProposalDialog(false)
         }}
       />
     )
 
   // TODO: react hook form
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild disabled={!connectedWallet}>
         <Button className="flex-1" style={{ maxWidth: WALLET_MENU_WIDTH }}>
           Create Proposal
@@ -287,16 +288,14 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
         </form>
 
         <DialogFooter className="flex w-full gap-6">
-          <DialogClose asChild>
-            <Button
-              type="submit"
-              className="w-full"
-              onClick={handleSubmit}
-              disabled={isButtonDisabled || isLoading}
-            >
-              {isLoading ? <Loading className="flex justify-center" size={24} /> : <p>Create</p>}
-            </Button>
-          </DialogClose>
+          <Button
+            type="submit"
+            className="flex w-full justify-center"
+            onClick={handleSubmit}
+            disabled={isButtonDisabled || isLoading}
+          >
+            {isLoading ? <Loader className="flex items-center" size={24} /> : <p>Create</p>}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
