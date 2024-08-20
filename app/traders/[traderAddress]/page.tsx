@@ -16,7 +16,7 @@ import {
   Star,
 } from 'lucide-react'
 
-import { useTierStatsQuery } from '../hooks'
+import { useTierStatsQuery, useTraderActivityFeedQuery } from '../hooks'
 import { useIsDesktop } from '../../../hooks'
 
 import {
@@ -75,6 +75,8 @@ const TraderPage = () => {
   const availableProtocols = Object.values(MarketKeys).filter((entry) =>
     aggregatedTierStats.data?.protocols.includes(entry)
   )
+
+  const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
 
   const ProtocolsSelect = () => (
     <Select
@@ -204,7 +206,7 @@ const TraderPage = () => {
             </Dropdown>
 
             <Dropdown name="Activity Feed">
-              <ActivityFeed data={[]} isLoading={false} />
+              <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
             </Dropdown>
           </div>
         </div>
@@ -271,7 +273,7 @@ const TraderPage = () => {
             <RankStats availableProtocols={availableProtocols} />
           </div>
         ) : (
-          <ActivityFeed data={[]} isLoading={false} />
+          <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
         )}
       </div>
 

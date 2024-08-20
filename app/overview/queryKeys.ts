@@ -10,6 +10,11 @@ export const queryKeys = {
     limit,
     protocol,
   ],
+  traderActivityFeed: (limit: number, protocol: MarketKeys | null) => [
+    'traderActivityFeed',
+    limit,
+    protocol,
+  ],
 
   // Favorites
   favoritesList: (wallet_address: string) => ['favoritesList', wallet_address],
