@@ -18,7 +18,7 @@ import { cn, copyClipboard } from '../utils'
 import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from '../constants'
 import { useSettingsStore } from '../stores'
 import { formatAddress } from '../utils/format'
-import NotificationsDialog from './NotificationsDialog'
+import NotificationsDialog from '../app/notifications-settings/NotificationsDialog'
 import SearchDialog from './SearchDialog'
 import SearchBar from './SearchBar'
 

@@ -71,7 +71,7 @@ export function abbreviateNumber(num: number, voting?: boolean) {
   return (num / si[index].v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, '$1') + si[index].s
 }
 
-export const formatAmount = (value: number | string | null, options?: FormatOptions): string => {
+export const formatAmount = (value?: number | string | null, options?: FormatOptions): string => {
   if (value === undefined || value === null) return 'N / A'
 
   const numberValue = Number(value)

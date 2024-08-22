@@ -1,9 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Trade } from '../../../types'
-import { Cell, DateCell, TraderCell } from '../../../components/tableCells'
+import { Cell, TraderCell } from '../../../components/tableCells'
+import { ReferralStats } from '../hooks/useReferralStatsQuery'
 
-const columnHelper = createColumnHelper<Trade>()
+const columnHelper = createColumnHelper<ReferralStats>()
 
 export const columns = [
   columnHelper.display({
@@ -13,29 +13,35 @@ export const columns = [
   columnHelper.display({
     header: 'Tier',
     cell: ({}) => (
-      <div className="grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 text-primary">
+      <div className="text-los grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 text-loss-focus">
         Tier 1
       </div>
     ),
   }),
   columnHelper.display({
     header: 'Date Registered',
-    cell: ({ row }) => <DateCell row={row} />,
+    cell: ({ row }) => (
+      <p className="text-loss-focus">
+        TODO
+        {/* <DateCell row={row} /> */}
+      </p>
+    ),
   }),
   columnHelper.display({
     header: 'Total Users',
-    cell: ({}) => <p>2</p>,
+    cell: ({ row }) => <p>{row.original.total_users}</p>,
   }),
+
   columnHelper.display({
     header: 'Total Orders',
-    cell: ({}) => <p>34</p>,
+    cell: ({ row }) => <p>{row.original.total_orders}</p>,
   }),
   columnHelper.display({
     header: 'Total Volume',
-    cell: ({}) => <Cell value={100.62} />,
+    cell: ({ row }) => <Cell value={row.original.total_volume} />,
   }),
   columnHelper.display({
     header: 'Total Points',
-    cell: ({}) => <p>241</p>,
+    cell: ({ row }) => <Cell value={row.original.total_points} />,
   }),
 ]

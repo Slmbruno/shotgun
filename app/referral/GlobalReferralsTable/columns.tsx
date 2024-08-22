@@ -1,9 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Trade } from '../../../types'
+import { ReferralStats } from '../hooks/useReferralStatsQuery'
 import { Cell, TraderCell } from '../../../components/tableCells'
 
-const columnHelper = createColumnHelper<Trade>()
+const columnHelper = createColumnHelper<ReferralStats>()
 
 export const columns = [
   columnHelper.display({
@@ -16,18 +16,18 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Users Registered',
-    cell: ({}) => <p>124</p>,
+    cell: ({ row }) => <p>{row.original.total_users}</p>,
   }),
   columnHelper.display({
     header: 'Total Orders',
-    cell: ({}) => <p>124</p>,
+    cell: ({ row }) => <p>{row.original.total_orders}</p>,
   }),
   columnHelper.display({
     header: 'Total Volume',
-    cell: ({}) => <Cell value={10.62} />,
+    cell: ({ row }) => <Cell value={row.original.total_volume} />,
   }),
   columnHelper.display({
     header: 'Total Earnings / Points',
-    cell: ({}) => <Cell value={212} />,
+    cell: ({ row }) => <Cell value={row.original.total_points} />,
   }),
 ]

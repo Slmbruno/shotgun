@@ -3,6 +3,8 @@ import { FRArgs } from '../funding-rate/useFRQuery'
 import { OIArgs } from '../open-interest/useOIQuery'
 import { FRTimeSeriesArgs } from '../funding-rate/useFRTimeSeriesQuery'
 import { OITimeSeriesArgs } from '../open-interest/useOITimeSeriesQuery'
+import { SortDir } from '../../types'
+import { ReferralsSorting } from '../referral/GlobalReferralsTable'
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: MarketKeys | null) => [
@@ -18,6 +20,23 @@ export const queryKeys = {
 
   // Favorites
   favoritesList: (wallet_address: string) => ['favoritesList', wallet_address],
+
+  // Referrals
+  referralStats: (wallet_address: string) => ['referralStats', wallet_address],
+  referralTimeSeries: (wallet_address: string) => ['referralStats', wallet_address],
+  globalLeaderboard: (
+    sortBy: ReferralsSorting,
+    sortDir: SortDir,
+    offset: number,
+    limit: number
+  ) => [sortBy, sortDir, offset, limit],
+  userLeaderboard: (
+    user_address: string,
+    sortBy: ReferralsSorting,
+    sortDir: SortDir,
+    offset: number,
+    limit: number
+  ) => [user_address, sortBy, sortDir, offset, limit],
 
   // Open Interest
   openInterest: (args: OIArgs) => ['open-interest', args],

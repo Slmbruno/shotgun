@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
-import { useTradesQuery } from '../../../hooks/queries'
+import useGlobalLeaderboardQuery from '../hooks/useGlobalLeaderboardQuery'
 
 import { Skeleton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
@@ -12,35 +12,32 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import { SortDir, Trade } from '../../../types'
+import { SortDir } from '../../../types'
+import { ReferralStats } from '../hooks/useReferralStatsQuery'
+import { useSettingsStore } from '../../../stores'
 
-const tradesSorting = ['open_block_time', 'size'] as const
-export type TradesSortType = (typeof tradesSorting)[number]
+const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
+export type ReferralsSorting = (typeof sorting)[number]
 
 const GlobalReferralsTable = () => {
-  const [selectedTokens] = useState([])
-  const [selectedProtocols] = useState([])
+  const wallet = useSettingsStore((s) => s.wallet)
 
-  const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
-    isOpen: parseAsBoolean.withDefault(true),
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(tradesSorting).withDefault('open_block_time'),
+    sortBy: parseAsStringLiteral(sorting).withDefault('total_orders'),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const { data: tableData, isLoading } = useTradesQuery(
-    selectedTokens,
-    selectedProtocols,
-    isOpen,
+  const { data: tableData, isLoading } = useGlobalLeaderboardQuery(
     sortBy,
     sortDir,
-    pageSize,
-    pageSize * page
+    pageSize * page,
+    pageSize
   )
 
   const data = useMemo(
-    () => (isLoading ? Array(10).fill({}) : tableData?.response || []),
+    () => (isLoading ? Array(20).fill({}) : tableData?.results || []),
     [isLoading, tableData]
   )
 
@@ -52,7 +49,7 @@ const GlobalReferralsTable = () => {
     [isLoading]
   )
 
-  const table = useReactTable<Trade>({
+  const table = useReactTable<ReferralStats>({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
@@ -103,7 +100,13 @@ const GlobalReferralsTable = () => {
           <tbody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
-                <tr key={row.id} className="flex cursor-pointer hover:bg-hover">
+                <tr
+                  key={row.id}
+                  className={cn('flex cursor-pointer hover:bg-hover', {
+                    ['bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]']:
+                      row.original.wallet_address === wallet?.address,
+                  })}
+                >
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
@@ -112,7 +115,7 @@ const GlobalReferralsTable = () => {
                           cell.column.id === 'Users Registered' ||
                           cell.column.id === 'Total Orders' ||
                           cell.column.id === 'Total Volume' ||
-                          cell.column.id === 'Total Earnings',
+                          cell.column.id === 'Total Earnings / Points',
                         ['border-t border-border-background']: index > 0,
                       })}
                     >

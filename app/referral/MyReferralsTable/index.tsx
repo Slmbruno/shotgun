@@ -1,9 +1,7 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
-
-import { useTradesQuery } from '../../../hooks/queries'
 
 import { Skeleton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
@@ -12,35 +10,28 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import useUserLeaderboardQuery from '../hooks/useUserLeaderboardQuery'
 
-const tradesSorting = ['open_block_time', 'size'] as const
-export type TradesSortType = (typeof tradesSorting)[number]
+const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
 
 const MyReferralsTable = () => {
-  const [selectedTokens] = useState([])
-  const [selectedProtocols] = useState([])
-
-  const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
-    isOpen: parseAsBoolean.withDefault(true),
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(tradesSorting).withDefault('open_block_time'),
+    sortBy: parseAsStringLiteral(sorting).withDefault('total_orders'),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const { data: tableData, isLoading } = useTradesQuery(
-    selectedTokens,
-    selectedProtocols,
-    isOpen,
+  const { data: tableData, isLoading } = useUserLeaderboardQuery(
     sortBy,
     sortDir,
-    pageSize,
-    pageSize * page
+    pageSize * page,
+    pageSize
   )
 
   const data = useMemo(
-    () => (isLoading ? Array(10).fill({}) : tableData?.response || []),
+    () => (isLoading ? Array(20).fill({}) : tableData?.results || []),
     [isLoading, tableData]
   )
 

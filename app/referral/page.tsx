@@ -13,12 +13,14 @@ import {
   SelectContent,
 } from '../../components/ui/Select'
 import Chart from './Chart'
-import { TabButton } from '../../components/ui'
+import { Skeleton, TabButton } from '../../components/ui'
 import MyReferralsTable from './MyReferralsTable'
 import GlobalReferralsTable from './GlobalReferralsTable'
 
 import { Tier, tierLabelMap } from '../../types'
 import { formatAmount } from '../../utils/format'
+import useReferralStatsQuery from './hooks/useReferralStatsQuery'
+import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
 
 const GraphCard = ({
   title,
@@ -36,17 +38,29 @@ const GraphCard = ({
   </div>
 )
 
-const StatsCard = ({ title, value }: { title: string; value: number }) => (
+const StatsCard = ({
+  title,
+  value,
+  isLoading,
+}: {
+  title: string
+  isLoading: boolean
+  value?: number
+}) => (
   <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
     <p className="text-base">{title}</p>
-    <p className="text-2xl font-semibold text-primary-light">{formatAmount(value)}</p>
+    {isLoading ? (
+      <Skeleton className="w-full" />
+    ) : (
+      <p className="text-2xl font-semibold text-primary-light">{formatAmount(value)}</p>
+    )}
   </div>
 )
 
 const tabs = ['Global Referral System', 'My Referrals'] as const
 type Tab = (typeof tabs)[number]
 
-function Referral() {
+const Referral = () => {
   const [activeTab, setActiveTab] = useState<Tab>('Global Referral System')
 
   const [tier, setTier] = useQueryState(
@@ -54,11 +68,14 @@ function Referral() {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
 
+  const { data: referralStats, isLoading } = useReferralStatsQuery()
+
+  const userAccountQuery = useGetUserAccount()
+
+  console.log(referralStats)
+
   return (
-    <div
-      className="mx-auto flex w-full flex-col px-4 py-10 text-loss-focus lg:px-0"
-      style={{ maxWidth: 1330 }}
-    >
+    <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
       <Head>
         <title>Traders</title>
       </Head>
@@ -76,15 +93,35 @@ function Referral() {
             <p className="mb-3 text-base">Share your referral link:</p>
 
             <div className="flex items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-[10px]">
-              <p className="text-base">https://farnelx/?fo2f1of1r183</p>
+              {userAccountQuery.isLoading ? (
+                <Skeleton className="h-6 w-60" />
+              ) : (
+                <p className="text-base">{userAccountQuery.data?.referral_link}</p>
+              )}
               <Copy size={24} className="shrink-0 stroke-primary" />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="mb-4 flex justify-between">
-        <h3 className="text-base font-semibold text-text-secondary">Total Stats</h3>
+      <h3 className="mb-4 text-base font-semibold text-text-secondary">Total Stats</h3>
+
+      <div className="mb-6 flex flex-wrap gap-6">
+        <StatsCard
+          title="Users Registered"
+          value={referralStats?.total_users}
+          isLoading={isLoading}
+        />
+        <StatsCard title="Total Orders" value={referralStats?.total_orders} isLoading={isLoading} />
+        <StatsCard title="Total Volume" value={referralStats?.total_volume} isLoading={isLoading} />
+        <StatsCard
+          title="Total earning/points"
+          value={referralStats?.total_points}
+          isLoading={isLoading}
+        />
+      </div>
+
+      <div className="mb-4 flex justify-end">
         <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
           <SelectTrigger className="w-[150px]">
             <SelectValue placeholder="Sort By" />
@@ -99,14 +136,7 @@ function Referral() {
         </Select>
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-6">
-        <StatsCard title="Users Registered" value={14} />
-        <StatsCard title="Total Orders" value={34} />
-        <StatsCard title="Total Volume" value={323223.324} />
-        <StatsCard title="Total earning/points" value={2.6} />
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 text-loss-focus lg:grid-cols-2">
         <GraphCard
           title="Users Registered"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}

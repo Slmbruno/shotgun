@@ -1,7 +1,11 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Bell } from 'lucide-react'
+import Link from 'next/link'
+import { Bell, Settings } from 'lucide-react'
+import { parseAsStringEnum, useQueryState } from 'nuqs'
+
+import useGlobalActivityFeedQuery from '../overview/hooks/useGlobalActivityFeedQuery'
 
 import {
   Dialog,
@@ -11,16 +15,13 @@ import {
   DialogHeader,
   DialogTrigger,
   DialogContent,
-} from './ui/Dialog'
-import { Button } from './ui'
-import { useSettingsStore } from '../stores'
-import { Popover, PopoverContent, PopoverTrigger } from './ui/Popover'
+} from '../../components/ui/Dialog'
+import { Button } from '../../components/ui'
+import ActivityFeed from '../traders/ActivityFeed'
+import { Popover, PopoverContent, PopoverTrigger } from '../../components/ui/Popover'
 
-import { parseAsStringEnum, useQueryState } from 'nuqs'
-import { MarketKeys } from '../constants/markets'
-import useGlobalActivityFeedQuery from '../app/overview/hooks/useGlobalActivityFeedQuery'
-import ActivityFeed from '../app/traders/ActivityFeed'
-import ManageNotificationsDialog from './ManageNotificationsDialog'
+import { useSettingsStore } from '../../stores'
+import { MarketKeys } from '../../constants/markets'
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -33,7 +34,7 @@ const NotificationsDialog = () => {
 
   if (wallet) {
     return (
-      <Popover>
+      <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger onClick={(e) => e.stopPropagation()}>
           <button className="grid place-content-center p-[10px]">
             <Bell size={16} />
@@ -41,17 +42,19 @@ const NotificationsDialog = () => {
         </PopoverTrigger>
 
         <PopoverContent align="end" className="!w-96 text-loss-focus">
-          <header className="flex items-center gap-3 border-b border-border-background px-4 py-3">
-            <Bell size={16} className="stroke-primary" />
+          <header className="flex items-center justify-between gap-3 border-b border-border-background px-4 py-3">
+            <div className="flex gap-3">
+              <Bell size={16} className="stroke-primary" />
 
-            <p>Notifications</p>
+              <p>Notifications</p>
+            </div>
+
+            <Link href="/notifications-settings" onClick={() => setIsOpen(false)}>
+              <Settings size={16} />
+            </Link>
           </header>
 
           <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
-
-          <div className="p-3">
-            <ManageNotificationsDialog />
-          </div>
         </PopoverContent>
       </Popover>
     )

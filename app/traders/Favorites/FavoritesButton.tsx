@@ -33,7 +33,7 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
   const { mutateAsync: deleteUserToFavoritesListMutation } = useDeleteUserToFavoritesListMutation()
 
   const { isFavorite, listId } = useMemo(() => {
-    if (!favoritesList) {
+    if (!favoritesList || favoritesList.length === 0) {
       return {
         listId: '',
         isFavorite: false,
