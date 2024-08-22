@@ -51,8 +51,6 @@ const VotingIndicator = ({ proposal, small }: Props) => {
 
     const queryKey = queryKeys.proposalsByStatus(proposal.status)
 
-    console.log(proposal.stats)
-
     if (proposal.stats.has_voted) {
       deleteVoteMutation({ proposalId: proposal.id, queryKey })
     } else {

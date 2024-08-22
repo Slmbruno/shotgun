@@ -68,11 +68,9 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
 
-  const { data: referralStats, isLoading } = useReferralStatsQuery()
-
   const userAccountQuery = useGetUserAccount()
 
-  console.log(referralStats)
+  const { data: referralStats, isLoading } = useReferralStatsQuery()
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>

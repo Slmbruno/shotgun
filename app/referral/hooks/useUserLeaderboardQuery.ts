@@ -24,7 +24,7 @@ const useUserLeaderboardQuery = (
   return useQuery<ApiResponse>({
     queryKey: queryKeys.userLeaderboard(wallet?.address || '', sortBy, sortDir, offset, limit),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/global-leaderboard`)
+      const url = new URL(`${apiBaseUrl}/traders/user-leaderboard`)
 
       url.searchParams.append('user_address', wallet?.address || '')
       url.searchParams.append('sort_by', sortBy)

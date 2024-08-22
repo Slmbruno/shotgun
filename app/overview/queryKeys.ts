@@ -23,20 +23,20 @@ export const queryKeys = {
 
   // Referrals
   referralStats: (wallet_address: string) => ['referralStats', wallet_address],
-  referralTimeSeries: (wallet_address: string) => ['referralStats', wallet_address],
+  referralTimeSeries: (wallet_address: string) => ['referralTimeSeries', wallet_address],
   globalLeaderboard: (
     sortBy: ReferralsSorting,
     sortDir: SortDir,
     offset: number,
     limit: number
-  ) => [sortBy, sortDir, offset, limit],
+  ) => ['globalLeaderboard', sortBy, sortDir, offset, limit],
   userLeaderboard: (
     user_address: string,
     sortBy: ReferralsSorting,
     sortDir: SortDir,
     offset: number,
     limit: number
-  ) => [user_address, sortBy, sortDir, offset, limit],
+  ) => ['userLeaderboard', user_address, sortBy, sortDir, offset, limit],
 
   // Open Interest
   openInterest: (args: OIArgs) => ['open-interest', args],
