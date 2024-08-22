@@ -1,31 +1,26 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Cell, TraderCell } from '../../../components/tableCells'
-import { ReferralStats } from '../hooks/useReferralStatsQuery'
+import { Cell, DateCell, TraderCell } from '../../../components/tableCells'
+import { UserReferralStats } from '../hooks/useUserLeaderboardQuery'
 
-const columnHelper = createColumnHelper<ReferralStats>()
+const columnHelper = createColumnHelper<UserReferralStats>()
 
 export const columns = [
   columnHelper.display({
     header: 'Address',
-    cell: ({ row }) => <TraderCell address={row.original.wallet_address} />,
+    cell: ({ row }) => <TraderCell address={row.original.child_address} />, //?? child vs parent??
   }),
   columnHelper.display({
     header: 'Tier',
-    cell: ({}) => (
+    cell: ({ row }) => (
       <div className="text-los grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 text-loss-focus">
-        Tier 1
+        {row.original.tier}
       </div>
     ),
   }),
   columnHelper.display({
     header: 'Date Registered',
-    cell: ({ row }) => (
-      <p className="text-loss-focus">
-        TODO
-        {/* <DateCell row={row} /> */}
-      </p>
-    ),
+    cell: ({ row }) => <DateCell timestamp={Number(row.original.date_registered)} />,
   }),
   columnHelper.display({
     header: 'Total Users',

@@ -6,12 +6,12 @@ import { useDateFormat } from '../../hooks'
 import { Trade } from '../../types'
 
 interface Props {
-  row: Row<Trade>
+  timestamp: number
 }
-const DateCell = ({ row }: Props) => {
+const DateCell = ({ timestamp }: Props) => {
   const formatDate = useDateFormat()
 
-  return <p className="text-text-secondary">{formatDate(row.original.open_block_time)}</p>
+  return <p className="text-text-secondary">{formatDate(timestamp)}</p>
 }
 
 export default DateCell

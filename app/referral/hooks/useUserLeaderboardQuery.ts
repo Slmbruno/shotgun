@@ -4,12 +4,22 @@ import { SortDir } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { useSettingsStore } from '../../../stores'
 import { queryKeys } from '../../overview/queryKeys'
-import { ReferralStats } from './useReferralStatsQuery'
 import { ReferralsSorting } from '../GlobalReferralsTable'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
+export type UserReferralStats = {
+  parent_address: string
+  child_address: string
+  tier: string
+  date_registered: string
+  total_users: number
+  total_orders: number
+  total_volume: number
+  total_points: number
+}
+
 type ApiResponse = {
-  results: ReferralStats[]
+  results: UserReferralStats[]
   total: number
 }
 

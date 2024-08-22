@@ -1,7 +1,10 @@
 'use client'
 
 import React, { useMemo } from 'react'
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
+
+import useUserLeaderboardQuery, { UserReferralStats } from '../hooks/useUserLeaderboardQuery'
 
 import { Skeleton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
@@ -9,9 +12,7 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import { SortDir, Trade } from '../../../types'
-import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
-import useUserLeaderboardQuery from '../hooks/useUserLeaderboardQuery'
+import { SortDir } from '../../../types'
 
 const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
 
@@ -43,7 +44,7 @@ const MyReferralsTable = () => {
     [isLoading]
   )
 
-  const table = useReactTable<Trade>({
+  const table = useReactTable<UserReferralStats>({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
