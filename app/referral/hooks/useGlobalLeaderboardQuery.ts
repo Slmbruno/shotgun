@@ -22,7 +22,7 @@ const useGlobalLeaderboardQuery = (
   return useQuery<ApiResponse>({
     queryKey: queryKeys.globalLeaderboard(sortBy, sortDir, offset, limit),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/global-leaderboard`)
+      const url = new URL(`${apiBaseUrl}/referrals/global_leaderboard`)
 
       url.searchParams.append('sort_by', sortBy)
       url.searchParams.append('sort_direction', sortDir)

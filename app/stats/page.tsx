@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../components/ui/Select'
-import Chart from '../referral/Chart'
+import Chart from '../referral/ReferralsChart'
 import { TabSwitch } from '../../components/ui'
 
 import { Tier, tierLabelMap } from '../../types'

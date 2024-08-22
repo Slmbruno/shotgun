@@ -59,11 +59,7 @@ const ProtocolsDialog = ({ items, itemsState }: Props) => {
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button
-              className="w-full"
-              disabled={selectedItems.length === 0}
-              onClick={() => setActiveItems(selectedItems)}
-            >
+            <Button className="w-full" onClick={() => setActiveItems(selectedItems)}>
               Save
             </Button>
           </DialogClose>

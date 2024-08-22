@@ -64,7 +64,11 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
   }, [data, isLoading])
 
   const { unrealisedPnL, roi } = useMemo(() => {
-    if (isLoading) return { unrealisedPnL: null, roi: null }
+    if (isLoading || timeSeriesData.length > 0)
+      return {
+        unrealisedPnL: null,
+        roi: null,
+      }
 
     const datapoints = timeSeriesData[0].data
 

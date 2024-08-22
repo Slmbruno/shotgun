@@ -1,9 +1,13 @@
 'use client'
 
 import Head from 'next/head'
-import { useState } from 'react'
 import { Copy } from 'react-feather'
+import { useMemo, useState } from 'react'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
+
+import useReferralStatsQuery from './hooks/useReferralStatsQuery'
+import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
+import useReferralTimeSeriesQuery from './hooks/useReferralTimeSeriesQuery'
 
 import {
   Select,
@@ -12,15 +16,13 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../components/ui/Select'
-import Chart from './Chart'
-import { Skeleton, TabButton } from '../../components/ui'
+import ReferralsChart from './ReferralsChart'
 import MyReferralsTable from './MyReferralsTable'
 import GlobalReferralsTable from './GlobalReferralsTable'
+import { Skeleton, TabButton } from '../../components/ui'
 
 import { Tier, tierLabelMap } from '../../types'
 import { formatAmount } from '../../utils/format'
-import useReferralStatsQuery from './hooks/useReferralStatsQuery'
-import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
 
 const GraphCard = ({
   title,
@@ -60,6 +62,13 @@ const StatsCard = ({
 const tabs = ['Global Referral System', 'My Referrals'] as const
 type Tab = (typeof tabs)[number]
 
+export type ReferralSeriesData = {
+  date: number
+  tier1: number
+  tier2: number
+  total: number
+}
+
 const Referral = () => {
   const [activeTab, setActiveTab] = useState<Tab>('Global Referral System')
 
@@ -71,6 +80,48 @@ const Referral = () => {
   const userAccountQuery = useGetUserAccount()
 
   const { data: referralStats, isLoading } = useReferralStatsQuery()
+  const { data: timeSeriesData } = useReferralTimeSeriesQuery()
+
+  const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
+    const usersTimeSeries: ReferralSeriesData[] = []
+    const ordersTimeSeries: ReferralSeriesData[] = []
+    const volumeTimeSeries: ReferralSeriesData[] = []
+    const pointsTimeSeries: ReferralSeriesData[] = []
+
+    timeSeriesData?.forEach((entry) => {
+      usersTimeSeries.push({
+        date: entry.date,
+        tier1: entry.t1_daily_users,
+        tier2: entry.t2_daily_users,
+        total: entry.t1_total_users + entry.t2_total_users,
+      })
+
+      ordersTimeSeries.push({
+        date: entry.date,
+        tier1: entry.t1_daily_orders,
+        tier2: entry.t2_daily_orders,
+        total: entry.t1_total_orders + entry.t2_total_orders,
+      })
+
+      volumeTimeSeries.push({
+        date: entry.date,
+        tier1: entry.t1_daily_volume,
+        tier2: entry.t2_daily_volume,
+        total: entry.t1_total_volume + entry.t2_total_volume,
+      })
+
+      pointsTimeSeries.push({
+        date: entry.date,
+        tier1: entry.t1_daily_points,
+        tier2: entry.t2_daily_points,
+        total: entry.t1_total_points + entry.t2_total_points,
+      })
+    })
+
+    return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
+  }, [timeSeriesData])
+
+  console.log({ usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries })
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
@@ -139,25 +190,28 @@ const Referral = () => {
           title="Users Registered"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
-          <Chart />
+          <ReferralsChart data={usersTimeSeries} />
         </GraphCard>
+
         <GraphCard
           title="Total Orders"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
-          <Chart />
+          <ReferralsChart data={ordersTimeSeries} />
         </GraphCard>
+
         <GraphCard
           title="Total Volume"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
-          <Chart />
+          <ReferralsChart data={volumeTimeSeries} />
         </GraphCard>
+
         <GraphCard
           title="Total Earnings/Points"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
-          <Chart />
+          <ReferralsChart data={pointsTimeSeries} />
         </GraphCard>
       </div>
 

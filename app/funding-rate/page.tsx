@@ -12,7 +12,7 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../components/ui/Select'
-import Chart from '../referral/Chart'
+import Chart from '../referral/ReferralsChart'
 import ExchangesDialog from './ExchangesDialog'
 import FundingRateTable from './FundingRateTable'
 import { Button, Image, Input } from '../../components/ui'

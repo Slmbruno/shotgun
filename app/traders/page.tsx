@@ -106,7 +106,7 @@ const Traders = () => {
               />
             </Dropdown>
 
-            {/* <Dropdown name="Activity Feed">
+            <Dropdown name="Activity Feed">
               <ActivityFeed
                 data={
                   favorites
@@ -117,7 +117,7 @@ const Traders = () => {
                   favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
                 }
               />
-            </Dropdown> */}
+            </Dropdown>
           </div>
         </div>
       </div>

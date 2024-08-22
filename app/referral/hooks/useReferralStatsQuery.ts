@@ -20,7 +20,7 @@ const useReferralStatsQuery = () => {
   return useQuery<ReferralStats>({
     queryKey: queryKeys.referralStats(wallet?.address || ''),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/user-daily_referral_stats`)
+      const url = new URL(`${apiBaseUrl}/referrals/user_total_referral_stats`)
 
       url.searchParams.append('user_address', wallet?.address || '')
 

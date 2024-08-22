@@ -6,25 +6,24 @@ import { queryKeys } from '../../overview/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 type ReferralTimeSeries = {
+  date: number
   wallet_address: string
-  id: string
-  date: string
-  t1_total_users: number
-  t2_total_users: number
-  t1_total_orders: number
-  t2_total_orders: number
-  t1_total_points: number
-  t2_total_points: number
-  t1_total_volume: number
-  t2_total_volume: number
   t1_daily_users: number
   t2_daily_users: number
-  t1_daily_volume: number
-  t2_daily_volume: number
+  t1_total_users: number
+  t2_total_users: number
   t1_daily_orders: number
   t2_daily_orders: number
+  t1_total_orders: number
+  t2_total_orders: number
+  t1_daily_volume: number
+  t2_daily_volume: number
+  t1_total_volume: number
+  t2_total_volume: number
   t1_daily_points: number
   t2_daily_points: number
+  t1_total_points: number
+  t2_total_points: number
 }
 
 const useReferralTimeSeriesQuery = () => {
@@ -33,9 +32,10 @@ const useReferralTimeSeriesQuery = () => {
   return useQuery<ReferralTimeSeries[]>({
     queryKey: queryKeys.referralTimeSeries(wallet?.address || ''),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/user_referral_stats_timeseries`)
+      const url = new URL(`${apiBaseUrl}/referrals/user_referral_stats_timeseries`)
 
       url.searchParams.append('user_address', wallet?.address || '')
+      url.searchParams.append('tier', '7d')
 
       const res = await fetch(url.toString())
 

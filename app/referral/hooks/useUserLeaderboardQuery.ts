@@ -8,9 +8,8 @@ import { ReferralsSorting } from '../GlobalReferralsTable'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 export type UserReferralStats = {
-  parent_address: string
-  child_address: string
   tier: string
+  wallet_address: string
   date_registered: string
   total_users: number
   total_orders: number
@@ -34,7 +33,7 @@ const useUserLeaderboardQuery = (
   return useQuery<ApiResponse>({
     queryKey: queryKeys.userLeaderboard(wallet?.address || '', sortBy, sortDir, offset, limit),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/user-leaderboard`)
+      const url = new URL(`${apiBaseUrl}/referrals/user_leaderboard`)
 
       url.searchParams.append('user_address', wallet?.address || '')
       url.searchParams.append('sort_by', sortBy)
