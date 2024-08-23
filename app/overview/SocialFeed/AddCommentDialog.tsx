@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { z } from 'zod'
+import { toast } from 'sonner'
 import { Plus } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -19,7 +20,6 @@ import {
 import { Button, TextArea } from '../../../components/ui'
 
 import { useSettingsStore } from '../../../stores'
-import { toast } from 'sonner'
 
 const FormSchema = z.object({
   comment: z.string().min(1, { message: 'Required' }),
@@ -60,12 +60,12 @@ const AddCommentDialog = () => {
         className="flex items-center gap-2 text-primary-dark"
       >
         <Plus size={16} />
-        <p>New Comment</p>
+        <p>New Thread</p>
       </button>
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>New Comment</DialogTitle>
+          <DialogTitle>New Thread</DialogTitle>
         </DialogHeader>
 
         <form

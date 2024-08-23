@@ -8,6 +8,7 @@ import handleApiResponse, { ApiError } from '../../../utils/api'
 
 type InputArgs = {
   comment: string
+  parentComment?: string
 }
 
 // TODO => optimistic update
@@ -17,11 +18,12 @@ const useAddCommentListMutation = () => {
   const wallet = useSettingsStore((s) => s.wallet)
 
   return useMutation<unknown, ApiError, InputArgs>({
-    mutationFn: async ({ comment }) => {
+    mutationFn: async ({ comment, parentComment }) => {
       const url = new URL(`${apiBaseUrl}/user_account/new_comment`)
 
       url.searchParams.append('wallet_address', wallet?.address || '')
       url.searchParams.append('comment', comment)
+      if (parentComment) url.searchParams.append('parent_comment', parentComment)
 
       const res = await fetch(url.toString(), {
         method: 'POST',
