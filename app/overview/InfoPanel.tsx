@@ -14,6 +14,9 @@ import { parseAsStringEnum, useQueryState } from 'nuqs'
 import { MarketKeys } from '../../constants/markets'
 // import * as Accordion from '../../components/ui/Accordion'
 import Dropdown from '../../components/Dropdown'
+import useReferralStatsQuery from '../referral/hooks/useReferralStatsQuery'
+import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
+import { copyClipboard } from '../../utils'
 
 const InfoPanel = () => {
   const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys))) // Is it better this way or pass dow through props
@@ -22,6 +25,9 @@ const InfoPanel = () => {
   const { formatCurrency } = useCurrencyFormat()
 
   const wallet = useSettingsStore((s) => s.wallet)
+
+  const referralQuery = useReferralStatsQuery()
+  const userQuery = useGetUserAccount()
 
   return (
     // <Accordion.Accordion
@@ -130,13 +136,13 @@ const InfoPanel = () => {
 
       <Dropdown name="Your Referral Stats">
         {wallet ? (
-          <div className="flex h-full flex-col text-loss-focus">
+          <div className="flex h-full flex-col">
             <div className="flex items-center justify-between border-b border-border-background px-4 py-3">
               <div className="flex gap-5">
                 <div>
                   <p className="mb-1 text-text-secondary">Referral Points</p>
                   <p className="font-semibold">
-                    123.42 <span className="text-text-muted">/180</span>
+                    {referralQuery.data?.total_points} <span className="text-loss-focus">/180</span>
                   </p>
                 </div>
               </div>
@@ -150,8 +156,11 @@ const InfoPanel = () => {
               <p className="text-text-secondary">Referral Code</p>
 
               <div className="flex items-center gap-2 rounded-xl border border-border py-1.5 pl-3 pr-1.5">
-                <p className="truncate">af345432r5sdr3425egfreg34wf25t1</p>
-                <button className="rounded-md bg-[#25293D] px-2 py-1 font-semibold text-primary">
+                <p className="truncate">{userQuery.data?.referral_link}</p>
+                <button
+                  onClick={() => copyClipboard(userQuery.data?.referral_link || '')}
+                  className="rounded-md bg-[#25293D] px-2 py-1 font-semibold text-primary"
+                >
                   Copy
                 </button>
               </div>
@@ -161,24 +170,24 @@ const InfoPanel = () => {
 
             <div className="flex justify-between border-b border-border-background p-3">
               <p className="text-text-secondary">Total Volume</p>
-              <p>{formatCurrency(113214.65)}</p>
+              <p>{formatCurrency(referralQuery.data?.total_volume || '')}</p>
             </div>
-            <div className="flex justify-between border-b border-border-background p-3">
-              <p className="text-text-secondary">Volume Per Trade</p>
+            <div className="flex justify-between border-b border-border-background p-3 text-loss-focus">
+              <p>Volume Per Trade</p>
               <p>{formatCurrency(2600.23)}</p>
             </div>
             <div className="flex border-b border-border-background">
               <div className="flex flex-1 justify-between border-r border-border-background p-3">
                 <p className="text-text-secondary">Users</p>
-                <p>12</p>
+                <p>{referralQuery.data?.total_users}</p>
               </div>
               <div className="flex flex-1 justify-between border-r border-border-background p-3">
                 <p className="text-text-secondary">Trades</p>
-                <p>34</p>
+                <p>{referralQuery.data?.total_orders}</p>
               </div>
-              <div className="flex flex-1 justify-between p-3">
-                <p className="text-text-secondary">Sign Ups</p>
-                <p>11</p>
+              <div className="flex flex-1 justify-between p-3 text-loss-focus">
+                <p>Sign Ups</p>
+                <p>{11}</p>
               </div>
             </div>
           </div>

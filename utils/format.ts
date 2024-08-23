@@ -1,6 +1,7 @@
 interface FormatOptions {
   shortenLongNumbers?: boolean
   allowNegatives?: boolean
+  decimals?: number
 }
 
 export const formatAddress = (address: string, addressCap?: number) => {
@@ -76,7 +77,7 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
 
   const numberValue = Number(value)
 
-  const decimalPlaces = 2
+  const decimalPlaces = options?.decimals ?? 2
 
   if (numberValue < 0.01 && numberValue !== 0) {
     if (options?.shortenLongNumbers && Math.abs(numberValue) >= 1000) {

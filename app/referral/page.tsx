@@ -23,6 +23,8 @@ import { Skeleton, TabButton } from '../../components/ui'
 
 import { Tier, tierLabelMap } from '../../types'
 import { formatAmount } from '../../utils/format'
+import { copyClipboard } from '../../utils'
+import { useSettingsStore } from '../../stores'
 
 const GraphCard = ({
   title,
@@ -44,17 +46,21 @@ const StatsCard = ({
   title,
   value,
   isLoading,
+  format,
 }: {
   title: string
   isLoading: boolean
   value?: number
+  format?: boolean
 }) => (
   <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
     <p className="text-base">{title}</p>
     {isLoading ? (
-      <Skeleton className="w-full" />
+      <Skeleton className="flex h-8 w-20" />
     ) : (
-      <p className="text-2xl font-semibold text-primary-light">{formatAmount(value)}</p>
+      <p className="text-2xl font-semibold text-primary-light">
+        {formatAmount(value, { decimals: format ? 2 : 0 })}
+      </p>
     )}
   </div>
 )
@@ -77,10 +83,12 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
 
+  const wallet = useSettingsStore((s) => s.wallet)
+
   const userAccountQuery = useGetUserAccount()
 
   const { data: referralStats, isLoading } = useReferralStatsQuery()
-  const { data: timeSeriesData } = useReferralTimeSeriesQuery()
+  const { data: timeSeriesData } = useReferralTimeSeriesQuery(tier)
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []
@@ -125,6 +133,9 @@ const Referral = () => {
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
+      <script src="https://code.highcharts.com/highcharts.js"></script>
+      <script src="https://code.highcharts.com/modules/no-data-to-display.js"></script>
+
       <Head>
         <title>Traders</title>
       </Head>
@@ -141,14 +152,17 @@ const Referral = () => {
           <div className="w-full max-w-[500px]">
             <p className="mb-3 text-base">Share your referral link:</p>
 
-            <div className="flex items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-[10px]">
+            <button
+              onClick={() => copyClipboard(userAccountQuery.data?.referral_link || '')}
+              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-[10px]"
+            >
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
                 <p className="text-base">{userAccountQuery.data?.referral_link}</p>
               )}
               <Copy size={24} className="shrink-0 stroke-primary" />
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -162,8 +176,14 @@ const Referral = () => {
           isLoading={isLoading}
         />
         <StatsCard title="Total Orders" value={referralStats?.total_orders} isLoading={isLoading} />
-        <StatsCard title="Total Volume" value={referralStats?.total_volume} isLoading={isLoading} />
         <StatsCard
+          format
+          title="Total Volume"
+          value={referralStats?.total_volume}
+          isLoading={isLoading}
+        />
+        <StatsCard
+          format
           title="Total earning/points"
           value={referralStats?.total_points}
           isLoading={isLoading}

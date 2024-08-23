@@ -165,7 +165,7 @@ function OpenInterest() {
             </Select>
           </div>
 
-          <Chart />
+          {/* <Chart /> */}
         </div>
       </div>
     </div>

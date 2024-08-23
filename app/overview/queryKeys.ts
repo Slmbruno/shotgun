@@ -3,7 +3,7 @@ import { FRArgs } from '../funding-rate/useFRQuery'
 import { OIArgs } from '../open-interest/useOIQuery'
 import { FRTimeSeriesArgs } from '../funding-rate/useFRTimeSeriesQuery'
 import { OITimeSeriesArgs } from '../open-interest/useOITimeSeriesQuery'
-import { SortDir } from '../../types'
+import { SortDir, Tier } from '../../types'
 import { ReferralsSorting } from '../referral/GlobalReferralsTable'
 
 export const queryKeys = {
@@ -23,7 +23,11 @@ export const queryKeys = {
 
   // Referrals
   referralStats: (wallet_address: string) => ['referralStats', wallet_address],
-  referralTimeSeries: (wallet_address: string) => ['referralTimeSeries', wallet_address],
+  referralTimeSeries: (wallet_address: string, tier: Tier) => [
+    'referralTimeSeries',
+    wallet_address,
+    tier,
+  ],
   globalLeaderboard: (
     sortBy: ReferralsSorting,
     sortDir: SortDir,

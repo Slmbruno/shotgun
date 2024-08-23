@@ -11,7 +11,6 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../components/ui/Select'
-import Chart from '../referral/ReferralsChart'
 import { TabSwitch } from '../../components/ui'
 
 import { Tier, tierLabelMap } from '../../types'
@@ -82,25 +81,25 @@ function Referral() {
           title="Trading Volume"
           subtitle="The daily vs cumulative trading volume on Vertex."
         >
-          <Chart />
+          {/* <Chart /> */}
         </GraphCard>
 
         <GraphCard
           title="Number of Perp Trades"
           subtitle="The daily vs cumulative trading volume on Vertex."
         >
-          <Chart />
+          {/* <Chart /> */}
         </GraphCard>
 
         <GraphCard title="Users" subtitle="The daily vs cumulative trading volume on Vertex.">
-          <Chart />
+          {/* <Chart /> */}
         </GraphCard>
 
         <GraphCard
           title="Average Trade Size"
           subtitle="The daily vs cumulative trading volume on Vertex."
         >
-          <Chart />
+          {/* <Chart /> */}
         </GraphCard>
       </div>
     </div>
