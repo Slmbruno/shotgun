@@ -31,7 +31,7 @@ export type FRTimeSeriesArgs = {
 
 const useFRTimeSeriesQuery = (args: FRTimeSeriesArgs) => {
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.openInterestTimeSeries(args),
+    queryKey: queryKeys.fundingRateTimeSeries(args),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/open-interest/timeseries`)
 
