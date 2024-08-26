@@ -1,36 +1,26 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { MarketToken, Tier } from '../../types'
+import { Tier } from '../../types'
 import handleApiResponse from '../../utils/api'
-import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
-import { MarketKeys } from '../../constants/markets'
 import { queryKeys } from '../overview/queryKeys'
+import { MarketKeys } from '../../constants/markets'
+import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
+import { TimeSeriesEvent, TimeSeriesResponse } from '../../types/timeSeries'
 
-export type OIStats = {
-  [key in MarketKeys]?: {
-    value: number
-    change_24h: number
-  }
-}
-
-export type OIEntry = {
-  token: MarketToken
-  stats: OIStats
-}
-
-type ApiResponse = {
-  data: OIEntry[]
-  total: number
+export type OITimeSeries = {
+  timeseries: TimeSeriesResponse
+  events: TimeSeriesEvent
 }
 
 export type OITimeSeriesArgs = {
   protocol: MarketKeys
   pair: string
+  side: 'SHORT' | 'LONG' | 'BOTH'
   tier: Tier
 }
 
 const useOITimeSeriesQuery = (args: OITimeSeriesArgs) => {
-  return useQuery<ApiResponse>({
+  return useQuery<OITimeSeries>({
     queryKey: queryKeys.openInterestTimeSeries(args),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/open-interest/timeseries`)
@@ -38,6 +28,7 @@ const useOITimeSeriesQuery = (args: OITimeSeriesArgs) => {
       url.searchParams.append('protocol', args.protocol.toString())
       url.searchParams.append('pair', args.pair.toString())
       url.searchParams.append('tier', args.tier.toString())
+      url.searchParams.append('side', args.side)
 
       const res = await fetch(url.toString())
 

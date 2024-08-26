@@ -1,12 +1,10 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { z } from 'zod'
 import { Edit } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-
-import useUpdateFavoritesListMutation from './useUpdateFavoritesListMutation'
 
 import {
   Dialog,
@@ -18,6 +16,7 @@ import {
   DialogContent,
 } from '../../../components/ui/Dialog'
 import { Button, Input } from '../../../components/ui'
+import useUpdateFavoritesListMutation from './useUpdateFavoritesListMutation'
 
 const FormSchema = z.object({
   name: z.string().min(1, { message: 'Required' }),
@@ -30,6 +29,7 @@ type Props = {
 }
 
 const EditListDialog = ({ listId, name }: Props) => {
+  const [isOpen, setIsOpen] = useState(false)
   const {
     register,
     handleSubmit,
@@ -42,11 +42,18 @@ const EditListDialog = ({ listId, name }: Props) => {
   const { mutateAsync } = useUpdateFavoritesListMutation()
 
   const onSubmit = async (data: Form) => {
-    await mutateAsync({ listId: listId, name: data.name })
+    await mutateAsync(
+      { listId: listId, name: data.name },
+      {
+        onSuccess: () => {
+          setIsOpen(false)
+        },
+      }
+    )
   }
 
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger className="w-full">
         <button className="flex items-center gap-2 p-3 text-text-secondary hover:text-white">
           <Edit size={16} />
@@ -82,7 +89,7 @@ const EditListDialog = ({ listId, name }: Props) => {
               </Button>
             </DialogClose>
 
-            <Button className="w-full" disabled={isSubmitting}>
+            <Button type="submit" className="w-full" disabled={isSubmitting}>
               Save
             </Button>
           </DialogFooter>

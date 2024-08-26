@@ -1,22 +1,24 @@
 'use client'
 
 import Identicon from 'react-identicons'
-import { Copy } from 'lucide-react'
+import { Check, Copy, PersonStanding, User } from 'lucide-react'
 
 import { Image, ImagesStack } from '../ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 import FavoritesButton from '../../app/traders/Favorites/FavoritesButton'
 
 import { TraderStats } from '../../types'
-import { copyClipboard } from '../../utils'
+import { cn, copyClipboard } from '../../utils'
 import { MARKETS } from '../../constants/markets'
 import { formatAddress } from '../../utils/format'
+import { useSettingsStore } from '../../stores'
 
 type Props = {
   data: TraderStats
 }
 
 const AccountCell = ({ data }: Props) => {
+  const wallet = useSettingsStore((s) => s.wallet)
   // const [inputValue, setInputValue] = useState('')
 
   return (
@@ -72,12 +74,27 @@ const AccountCell = ({ data }: Props) => {
           </PopoverContent> 
         </Popover>*/}
 
-      <FavoritesButton traderAddress={data.wallet_address} size={16} />
+      {wallet?.address === data.wallet_address ? (
+        <div className="grid size-3 place-content-center rounded-full bg-primary">
+          <Check size={8} className="stroke-background" />
+        </div>
+      ) : (
+        <FavoritesButton traderAddress={data.wallet_address} size={16} />
+      )}
 
       <div className="relative grid size-8">
-        <div className="size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3">
-          <Identicon string={data.wallet_address} size={32} />
-          {data.has_open_trade && (
+        <div
+          className={cn(
+            'grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3',
+            { 'bg-primary': wallet?.address === data.wallet_address }
+          )}
+        >
+          {wallet?.address === data.wallet_address ? (
+            <User size={16} className="stroke-background" />
+          ) : (
+            <Identicon string={data.wallet_address} size={32} />
+          )}
+          {data.has_open_trade && wallet?.address === data.wallet_address && (
             <div className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light" />
           )}
         </div>

@@ -13,7 +13,10 @@ const SettingsToggle = ({ label }: { label: string }) => (
 
 const NotificationsSettings = () => {
   return (
-    <div className="mx-auto flex size-full flex-col py-10" style={{ maxWidth: 1330 }}>
+    <div
+      className="mx-auto flex size-full flex-col py-10 text-loss-focus"
+      style={{ maxWidth: 1330 }}
+    >
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Price Movements</p>

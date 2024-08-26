@@ -1,13 +1,13 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 
-import { Image, OverflowTooltip, Switch } from '../../../components/ui'
+import { Image, Input, OverflowTooltip, Switch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { MarketKeys } from '../../../constants/markets'
 
 type Item<T> = {
   key: T
-  name: string | null
+  name: string
   image: string | null
 }
 
@@ -20,6 +20,7 @@ interface Props<T extends MarketKeys | string> {
 }
 
 const FilterRow = <T extends MarketKeys | string>({ items, title, selectedState }: Props<T>) => {
+  const [inputValue, setInputValue] = useState('')
   const [selectedItems, setSelectedItems] = selectedState
 
   const isAllSelected = useMemo(() => {
@@ -47,7 +48,7 @@ const FilterRow = <T extends MarketKeys | string>({ items, title, selectedState 
   }
 
   return (
-    <>
+    <div>
       <div className="flex items-center justify-between bg-background-surface px-4 py-2">
         <div className="flex items-center gap-2">
           <p>{title}</p>
@@ -55,35 +56,45 @@ const FilterRow = <T extends MarketKeys | string>({ items, title, selectedState 
           <div className="grid size-4 place-content-center rounded-full bg-primary-light text-xs font-bold text-background">
             {selectedItems.length}
           </div>
+
+          <Input
+            inputSize="small"
+            placeholder="Search"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+          />
         </div>
 
         <Switch checked={isAllSelected} onCheckedChange={handleSelectSection} />
       </div>
 
       <div className="grid h-full grid-cols-2 gap-4 p-4 sm:grid-cols-3">
-        {items.map((entry, idx) => (
-          <button
-            key={idx}
-            onClick={() => handleItemToggle(entry.key)}
-            className={cn(
-              'flex h-10 cursor-pointer items-center justify-start gap-2 rounded-[10px] border px-3 py-2 hover:bg-border-secondary',
-              !!selectedItems.includes(entry.key)
-                ? 'border-primary bg-background'
-                : 'border-border bg-inherit'
-            )}
-          >
-            <Image
-              src={entry.image || ''}
-              alt="chain"
-              height={16}
-              width={16}
-              className="rounded-full"
-            />
-            <OverflowTooltip content={entry.name || ''} className="text-sm" />
-          </button>
-        ))}
+        {items
+          .filter((e) => e.name?.toLowerCase()?.includes(inputValue.toLowerCase()))
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((entry, idx) => (
+            <button
+              key={idx}
+              onClick={() => handleItemToggle(entry.key)}
+              className={cn(
+                'flex h-10 cursor-pointer items-center justify-start gap-2 rounded-[10px] border px-3 py-2 hover:bg-border-secondary',
+                !!selectedItems.includes(entry.key)
+                  ? 'border-primary bg-background'
+                  : 'border-border bg-inherit'
+              )}
+            >
+              <Image
+                src={entry.image || ''}
+                alt="chain"
+                height={16}
+                width={16}
+                className="rounded-full"
+              />
+              <OverflowTooltip content={entry.name || ''} className="text-sm" />
+            </button>
+          ))}
       </div>
-    </>
+    </div>
   )
 }
 

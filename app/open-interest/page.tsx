@@ -1,12 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Head from 'next/head'
 import { Settings } from 'lucide-react'
 import { Search, Share2 } from 'react-feather'
 import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
 
-import { useIsDesktop } from '../../hooks'
+import { useIsDesktop, useMarketTokens } from '../../hooks'
 
 import {
   Select,
@@ -24,10 +24,9 @@ import { Tier, tierLabelMap } from '../../types'
 import { formatPercentage } from '../../utils/format'
 import { MarketKeys, MARKETS } from '../../constants/markets'
 import OIChart from './OIChart'
-
-// import useOITimeSeriesQuery from './useOITimeseriesQuery'
-// import { MarketKeys } from '../../constants/markets'
-// import { Tier } from '../../types'
+import useOITimeSeriesQuery from './useOITimeSeriesQuery'
+import { mapTimeSeriesData } from '../../utils/timeSeries'
+import Loading from '../loading'
 
 type Props = {
   active: boolean
@@ -85,11 +84,27 @@ function OpenInterest() {
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
+
+  const { data: tokensData } = useMarketTokens()
+
   const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
 
   const isDesktop = useIsDesktop()
 
-  // const data = useOITimeSeriesQuery({ market: MarketKeys.GMX, token: '', tier })
+  const { data, isLoading } = useOITimeSeriesQuery({
+    protocol: MarketKeys.GMX,
+    pair: 'ARBITRUM_address_0x82af49447d8a07e3bd95bd0d56f35241523fbab1',
+    side: 'BOTH',
+    tier,
+  })
+
+  const { timeSeriesData } = useMemo(() => {
+    if (!data || isLoading) return { timeSeriesData: [] }
+
+    return {
+      timeSeriesData: mapTimeSeriesData(Object.entries(data.timeseries)),
+    }
+  }, [data, isLoading])
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
@@ -178,7 +193,7 @@ function OpenInterest() {
         <StatsCard title="Lowest OI 24h change" />
       </div>
 
-      <div className="mt-8 rounded-2xl border border-border-background p-4 text-loss-focus">
+      <div className="mt-8 rounded-2xl border border-border-background p-4">
         <div className="flex items-center justify-between">
           <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
@@ -195,7 +210,15 @@ function OpenInterest() {
           </Select>
         </div>
 
-        <OIChart />
+        <div className="grid h-80">
+          {isLoading ? (
+            <div className="grid place-content-center">
+              <Loading />
+            </div>
+          ) : (
+            <OIChart data={timeSeriesData} />
+          )}
+        </div>
       </div>
     </div>
   )

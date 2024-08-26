@@ -59,10 +59,13 @@ const TradersTable = ({ protocols }: Props) => {
   const [pagination] = useState<Pagination>([])
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
+  const router = useRouter()
   const isDesktop = useIsDesktop()
 
+  const wallet = useSettingsStore((s) => s.wallet)
   const filters = useSettingsStore((s) => s.filters)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
+
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
   const { data: favoritesList } = useGetFavoritesList()
   const [{ openOrders, tier, page, pageSize, sortBy, sortDir, favorites }, setParams] =
@@ -75,8 +78,6 @@ const TradersTable = ({ protocols }: Props) => {
       sortBy: parseAsStringLiteral(sortByArray).withDefault('pnl'),
       sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
     })
-
-  const router = useRouter()
 
   const tradersAddresses = useMemo(() => {
     if (!favorites) return []
@@ -300,7 +301,10 @@ const TradersTable = ({ protocols }: Props) => {
                         `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ''}`
                       )
                     }
-                    className="absolute flex w-full cursor-pointer hover:bg-hover"
+                    className={cn('absolute flex w-full cursor-pointer hover:bg-hover', {
+                      'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]':
+                        row.original.wallet_address === wallet?.address,
+                    })}
                     style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
                   >
                     {row.getVisibleCells().map((cell) => (
@@ -310,8 +314,10 @@ const TradersTable = ({ protocols }: Props) => {
                         className={cn(
                           'flex items-center truncate px-4 py-3',
                           index > 0 && 'border-t border-border-background',
-                          { 'flex-1 justify-end': cell.column.id !== 'Account' },
-                          { 'flex-[2]': cell.column.id === 'Account' }
+                          {
+                            'flex-1 justify-end': cell.column.id !== 'Account',
+                            'flex-[2]': cell.column.id === 'Account',
+                          }
                         )}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

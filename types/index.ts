@@ -42,7 +42,7 @@ export interface MarketToken {
   denom: string
   id: string
   image: string | null
-  name: string | null
+  name: string
   price: number | null
 }
 

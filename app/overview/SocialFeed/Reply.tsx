@@ -23,7 +23,6 @@ const Reply = ({ reply }: Props) => {
 
   const formatDate = useDateFormat()
 
-  console.log('reply', reply)
   return (
     <div key={reply.id}>
       <div className="flex items-center gap-3">

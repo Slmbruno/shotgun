@@ -34,7 +34,7 @@ const useUpdateFavoritesListMutation = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || '') })
-      toast('List created successfully')
+      toast('List updated successfully')
     },
   })
 }

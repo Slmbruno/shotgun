@@ -129,8 +129,6 @@ const Referral = () => {
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
   }, [timeSeriesData])
 
-  console.log({ usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries })
-
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
       <script src="https://code.highcharts.com/highcharts.js"></script>
