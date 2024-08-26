@@ -31,6 +31,8 @@ const Chart = ({ data }: Props) => {
     return { tier1Series, tier2Series, cummulativeSeries }
   }, [data])
 
+  console.log('chart', { tier1Series, tier2Series, cummulativeSeries })
+
   const options: Highcharts.Options = {
     chart: {
       type: 'column',

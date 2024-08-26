@@ -1,10 +1,10 @@
-import { MarketKeys } from '../../constants/markets'
+import { SortDir, Tier } from '../../types'
 import { FRArgs } from '../funding-rate/useFRQuery'
 import { OIArgs } from '../open-interest/useOIQuery'
+import { MarketKeys } from '../../constants/markets'
+import { ReferralsSorting } from '../referral/GlobalReferralsTable'
 import { FRTimeSeriesArgs } from '../funding-rate/useFRTimeSeriesQuery'
 import { OITimeSeriesArgs } from '../open-interest/useOITimeSeriesQuery'
-import { SortDir, Tier } from '../../types'
-import { ReferralsSorting } from '../referral/GlobalReferralsTable'
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: MarketKeys | null) => [

@@ -83,8 +83,6 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
 
-  const wallet = useSettingsStore((s) => s.wallet)
-
   const userAccountQuery = useGetUserAccount()
 
   const { data: referralStats, isLoading } = useReferralStatsQuery()
@@ -128,6 +126,8 @@ const Referral = () => {
 
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
   }, [timeSeriesData])
+
+  console.log({ usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries })
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>

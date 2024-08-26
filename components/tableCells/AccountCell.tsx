@@ -75,8 +75,10 @@ const AccountCell = ({ data }: Props) => {
         </Popover>*/}
 
       {wallet?.address === data.wallet_address ? (
-        <div className="grid size-3 place-content-center rounded-full bg-primary">
-          <Check size={8} className="stroke-background" />
+        <div className="grid size-9 place-content-center">
+          <div className="grid size-3 place-content-center rounded-full bg-primary">
+            <Check size={8} className="stroke-background" />
+          </div>
         </div>
       ) : (
         <FavoritesButton traderAddress={data.wallet_address} size={16} />
@@ -94,7 +96,7 @@ const AccountCell = ({ data }: Props) => {
           ) : (
             <Identicon string={data.wallet_address} size={32} />
           )}
-          {data.has_open_trade && wallet?.address === data.wallet_address && (
+          {data.has_open_trade && (
             <div className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light" />
           )}
         </div>
