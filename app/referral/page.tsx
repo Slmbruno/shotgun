@@ -16,6 +16,7 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../components/ui/Select'
+import Loading from '../loading'
 import ReferralsChart from './ReferralsChart'
 import MyReferralsTable from './MyReferralsTable'
 import GlobalReferralsTable from './GlobalReferralsTable'
@@ -28,16 +29,21 @@ import { formatAmount } from '../../utils/format'
 const GraphCard = ({
   title,
   subtitle,
+  isLoading,
   children,
 }: {
   title: string
+  isLoading: boolean
   subtitle: string
   children?: React.ReactNode
 }) => (
-  <div className="rounded-2xl border border-border-background p-4">
+  <div className="flex flex-col rounded-2xl border border-border-background p-4">
     <h2 className="mb-2 text-base">{title}</h2>
     <p className="mb-6 text-text-secondary">{subtitle}</p>
-    {children}
+
+    <div className="grid h-[400px] place-content-center">
+      {isLoading ? <Loading /> : <>{children}</>}
+    </div>
   </div>
 )
 
@@ -54,6 +60,7 @@ const StatsCard = ({
 }) => (
   <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
     <p className="text-base">{title}</p>
+
     {isLoading ? (
       <Skeleton className="flex h-8 w-20" />
     ) : (
@@ -85,7 +92,7 @@ const Referral = () => {
   const userAccountQuery = useGetUserAccount()
 
   const { data: referralStats, isLoading } = useReferralStatsQuery()
-  const { data: timeSeriesData } = useReferralTimeSeriesQuery(tier)
+  const { data: timeSeriesData, isLoading: isTimeSeriesLoading } = useReferralTimeSeriesQuery(tier)
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []
@@ -128,9 +135,6 @@ const Referral = () => {
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
-      <script src="https://code.highcharts.com/highcharts.js"></script>
-      <script src="https://code.highcharts.com/modules/no-data-to-display.js"></script>
-
       <Head>
         <title>Traders</title>
       </Head>
@@ -203,6 +207,7 @@ const Referral = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <GraphCard
           title="Users Registered"
+          isLoading={isTimeSeriesLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={usersTimeSeries} />
@@ -210,6 +215,7 @@ const Referral = () => {
 
         <GraphCard
           title="Total Orders"
+          isLoading={isTimeSeriesLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={ordersTimeSeries} />
@@ -217,6 +223,7 @@ const Referral = () => {
 
         <GraphCard
           title="Total Volume"
+          isLoading={isTimeSeriesLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={volumeTimeSeries} />
@@ -224,6 +231,7 @@ const Referral = () => {
 
         <GraphCard
           title="Total Earnings/Points"
+          isLoading={isTimeSeriesLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={pointsTimeSeries} />

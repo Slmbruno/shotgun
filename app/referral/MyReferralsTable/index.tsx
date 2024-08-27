@@ -68,9 +68,10 @@ const MyReferralsTable = () => {
                       {
                         ['justify-end']:
                           header.id === 'Users Registered' ||
+                          header.id === 'Total Users' ||
                           header.id === 'Total Orders' ||
                           header.id === 'Total Volume' ||
-                          header.id === 'Total Earnings',
+                          header.id === 'Total Points',
                       }
                     )}
                   >
@@ -102,9 +103,10 @@ const MyReferralsTable = () => {
                       className={cn('flex flex-1 items-center truncate px-4 py-3', {
                         ['justify-end']:
                           cell.column.id === 'Users Registered' ||
+                          cell.column.id === 'Total Users' ||
                           cell.column.id === 'Total Orders' ||
                           cell.column.id === 'Total Volume' ||
-                          cell.column.id === 'Total Earnings',
+                          cell.column.id === 'Total Points',
                         'border-t border-border-background': index > 0,
                       })}
                     >

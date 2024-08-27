@@ -1,20 +1,29 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Cell, DateCell, TraderCell } from '../../../components/tableCells'
+import { cn } from '../../../utils'
+import { formatAmount } from '../../../utils/format'
 import { UserReferralStats } from '../hooks/useUserLeaderboardQuery'
+import { Cell, DateCell, TraderCell } from '../../../components/tableCells'
 
 const columnHelper = createColumnHelper<UserReferralStats>()
 
 export const columns = [
   columnHelper.display({
     header: 'Address',
-    cell: ({ row }) => <TraderCell address={row.original.parent_address} />, //?? child vs parent??
+    cell: ({ row }) => <TraderCell address={row.original.parent_address} />,
   }),
   columnHelper.display({
     header: 'Tier',
     cell: ({ row }) => (
-      <div className="text-los grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 text-loss-focus">
-        {row.original.tier}
+      <div
+        className={cn(
+          'text-los grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 capitalize',
+          row.original.tier.includes('1')
+            ? 'bg-primary bg-opacity-5 text-primary'
+            : 'bg-yellow-400 bg-opacity-5 text-yellow-500'
+        )}
+      >
+        {row.original.tier.replace('_', ' ')}
       </div>
     ),
   }),
@@ -37,6 +46,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Total Points',
-    cell: ({ row }) => <Cell value={row.original.total_points} />,
+    cell: ({ row }) => <p>{formatAmount(row.original.total_points, { decimals: 0 })}</p>,
   }),
 ]
