@@ -151,9 +151,9 @@ const Header = () => {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <Button variant="clear">Change Wallet</Button>
-                  <Button variant="clear"> Profile</Button>
-                  <Button variant="error" onClick={() => disconnect()}>
+                  <Button variant="outline">Change Wallet</Button>
+                  <Button variant="outline"> Profile</Button>
+                  <Button variant="destructive" onClick={() => disconnect()}>
                     Disconnect
                   </Button>
                 </div>
@@ -230,9 +230,9 @@ const Header = () => {
               </div>
 
               <div className="flex flex-col gap-2">
-                <Button variant="clear">Change Wallet</Button>
-                <Button variant="clear">Profile</Button>
-                <Button variant="error" onClick={() => disconnect()}>
+                <Button variant="outline">Change Wallet</Button>
+                <Button variant="outline">Profile</Button>
+                <Button variant="destructive" onClick={() => disconnect()}>
                   Disconnect
                 </Button>
               </div>

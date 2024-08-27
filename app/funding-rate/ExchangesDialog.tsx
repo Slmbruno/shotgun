@@ -29,7 +29,7 @@ const ExchangesDialog = ({ items, itemsState }: Props) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="clear" className="grid place-content-center !p-[10px]">
+        <Button variant="outline" className="grid place-content-center !p-[10px]">
           <Settings size={16} />
         </Button>
       </DialogTrigger>

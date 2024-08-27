@@ -39,7 +39,7 @@ const ConnectWalletDialog = ({ onClose }: Props) => {
           <div className="grid grid-cols-2 gap-4">
             {/* {Object.values(walletProviders).map((provider, index) => (
               <Button
-                variant="clear"
+                variant="outline"
                 key={index}
                 className="flex items-center justify-center gap-2 rounded-xl border border-border px-4 py-3 hover:bg-hover-secondary"
                 onClick={() => handleConnect(provider)}

@@ -27,6 +27,8 @@ import OIChart from './OIChart'
 import useOITimeSeriesQuery from './useOITimeSeriesQuery'
 import { mapTimeSeriesData } from '../../utils/timeSeries'
 import Loading from '../loading'
+import { ComboboxDemo } from './Combobox'
+import OIStats from './OIStats'
 
 type Props = {
   active: boolean
@@ -49,29 +51,6 @@ const TabButton = ({ active, children, ...props }: Props) => {
   )
 }
 
-const StatsEntry = ({ value, market }: { value: number; market: string }) => (
-  <div className="flex items-center justify-between">
-    <div className="flex items-center gap-2">
-      <Image alt="" src="" className="size-4 rounded-full border" />
-      <p className="text-loss-focus">{market}</p>
-    </div>
-
-    <p className={cn(value > 0 ? 'text-[#80C69A]' : 'text-[#E57070]')}>{formatPercentage(value)}</p>
-  </div>
-)
-
-const StatsCard = ({ title }: { title: string }) => (
-  <div className="flex-1 rounded-lg border border-border-background p-4">
-    <h2 className="mb-4 whitespace-nowrap">{title}</h2>
-    <div className="flex flex-col gap-3">
-      <StatsEntry value={-0.123} market="Binance" />
-      <StatsEntry value={0.123} market="Binance" />
-      <StatsEntry value={-0.123} market="Binance" />
-      <StatsEntry value={-0.123} market="Binance" />
-    </div>
-  </div>
-)
-
 const tabs = ['All', 'DEXes', 'CEXes'] as const
 type Tab = (typeof tabs)[number]
 
@@ -80,20 +59,18 @@ function OpenInterest() {
   const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
   const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
+  const isDesktop = useIsDesktop()
+
   const [tier, setTier] = useQueryState(
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
-
-  const { data: tokensData } = useMarketTokens()
-
+  const [denom] = useQueryState('token', parseAsString.withDefault('BTC')) //TODO : repeated
   const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
-
-  const isDesktop = useIsDesktop()
 
   const { data, isLoading } = useOITimeSeriesQuery({
     protocol: MarketKeys.GMX,
-    pair: 'ARBITRUM_address_0x82af49447d8a07e3bd95bd0d56f35241523fbab1',
+    token: denom,
     side: 'BOTH',
     tier,
   })
@@ -142,17 +119,17 @@ function OpenInterest() {
                 itemsState={[selectedProtocols, setSelectedProtocols]}
               />
 
-              <Button variant="clear" className="grid place-content-center !p-[10px]">
+              <Button variant="outline" className="grid place-content-center !p-[10px]">
                 <Share2 size={16} />
               </Button>
             </>
           ) : (
             <>
-              <Button variant="clear" className="grid place-content-center !p-[10px]">
+              <Button variant="outline" className="grid place-content-center !p-[10px]">
                 <Search size={16} />
               </Button>
 
-              <Button variant="clear" className="grid place-content-center !p-[10px]">
+              <Button variant="outline" className="grid place-content-center !p-[10px]">
                 <Settings size={16} />
               </Button>
             </>
@@ -162,7 +139,7 @@ function OpenInterest() {
 
       <OpenInterestTable />
 
-      <h1 className="mb-8 mt-10 text-2xl font-semibold text-loss-focus">Open Interest Stats</h1>
+      <h1 className="mb-8 mt-10 text-2xl font-semibold">Open Interest Stats</h1>
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -178,7 +155,7 @@ function OpenInterest() {
         </div>
 
         {isDesktop ? (
-          <Input prefix={<Search size={16} />} placeholder="Search for a token" />
+          <ComboboxDemo />
         ) : (
           <button className="rounded-lg border border-border p-2">
             <Search size={16} />
@@ -186,12 +163,7 @@ function OpenInterest() {
         )}
       </div>
 
-      <div className="flex flex-wrap gap-6 text-loss-focus">
-        <StatsCard title="Highest OI" />
-        <StatsCard title="Lowest OI" />
-        <StatsCard title="Highest OI 24h change" />
-        <StatsCard title="Lowest OI 24h change" />
-      </div>
+      <OIStats denom={denom} />
 
       <div className="mt-8 rounded-2xl border border-border-background p-4">
         <div className="flex items-center justify-between">

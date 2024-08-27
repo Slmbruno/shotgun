@@ -24,7 +24,7 @@ const DeleteProposalDialog = ({ authToken, proposalId }: Props) => {
   return (
     <Dialog>
       <DialogTrigger>
-        <Button variant="error" className="whitespace-nowrap">
+        <Button variant="destructive" className="whitespace-nowrap">
           Delete Proposal
         </Button>
       </DialogTrigger>
@@ -40,7 +40,7 @@ const DeleteProposalDialog = ({ authToken, proposalId }: Props) => {
 
         <DialogFooter className="flex w-full gap-6">
           <DialogClose asChild>
-            <Button variant="clear" className="w-full">
+            <Button variant="outline" className="w-full">
               Cancel
             </Button>
           </DialogClose>

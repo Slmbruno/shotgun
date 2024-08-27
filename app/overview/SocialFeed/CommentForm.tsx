@@ -53,7 +53,7 @@ const CommentForm = ({ comment, onClose }: Props) => {
       </div>
 
       <div className="flex items-center justify-end gap-4">
-        <Button onClick={onClose} variant="clear">
+        <Button onClick={onClose} variant="outline">
           Cancel
         </Button>
         <Button>Comment</Button>

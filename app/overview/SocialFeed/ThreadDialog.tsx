@@ -108,7 +108,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
               </div>
 
               <div className="flex items-center justify-end gap-4">
-                <Button onClick={() => setCommentAreaVisible(false)} variant="clear">
+                <Button onClick={() => setCommentAreaVisible(false)} variant="outline">
                   Cancel
                 </Button>
                 <Button>Comment</Button>

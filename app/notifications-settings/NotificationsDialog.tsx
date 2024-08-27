@@ -83,7 +83,7 @@ const NotificationsDialog = () => {
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="clear" className="w-full">
+            <Button variant="outline" className="w-full">
               Cancel
             </Button>
           </DialogClose>

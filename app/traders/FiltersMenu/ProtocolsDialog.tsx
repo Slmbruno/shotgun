@@ -31,7 +31,7 @@ const ProtocolsDialog = ({ items, itemsState }: Props) => {
     <Dialog>
       <DialogTrigger asChild className="w-full">
         <Button
-          variant="clear"
+          variant="outline"
           className="flex h-10 w-full items-center justify-end rounded-[10px] border border-border px-2"
         >
           {iconsToDisplay.map((protocol, idx) => (

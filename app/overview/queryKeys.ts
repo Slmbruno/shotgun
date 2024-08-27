@@ -5,6 +5,7 @@ import { MarketKeys } from '../../constants/markets'
 import { ReferralsSorting } from '../referral/GlobalReferralsTable'
 import { FRTimeSeriesArgs } from '../funding-rate/useFRTimeSeriesQuery'
 import { OITimeSeriesArgs } from '../open-interest/useOITimeSeriesQuery'
+import { OIRankingArgs } from '../open-interest/useOIRRankingQuery'
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: MarketKeys | null) => [
@@ -44,6 +45,7 @@ export const queryKeys = {
 
   // Open Interest
   openInterest: (args: OIArgs) => ['open-interest', args],
+  openInterestRanking: (args: OIRankingArgs) => ['open-interest-ranking', args],
   openInterestTimeSeries: (args: OITimeSeriesArgs) => ['open-interest-timeseries', args],
 
   // Funding Rate

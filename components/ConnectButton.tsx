@@ -29,7 +29,7 @@ const ConnectButton = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size={isDesktop ? 'medium' : 'small'} className="whitespace-nowrap">
+        <Button size={isDesktop ? 'default' : 'sm'} className="whitespace-nowrap">
           {isDesktop ? 'Connect Wallet' : 'Connect'}
         </Button>
       </DialogTrigger>
@@ -69,7 +69,7 @@ const ConnectButton = () => {
 
         <DialogFooter className="flex w-full gap-6">
           <DialogClose asChild>
-            <Button variant="clear" className="w-full">
+            <Button variant="outline" className="w-full">
               Cancel
             </Button>
           </DialogClose>

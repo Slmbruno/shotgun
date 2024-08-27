@@ -14,7 +14,7 @@ export type OITimeSeries = {
 
 export type OITimeSeriesArgs = {
   protocol: MarketKeys
-  pair: string
+  token: string
   side: 'SHORT' | 'LONG' | 'BOTH'
   tier: Tier
 }
@@ -26,7 +26,7 @@ const useOITimeSeriesQuery = (args: OITimeSeriesArgs) => {
       const url = new URL(`${apiBaseUrl}/open-interest/timeseries`)
 
       url.searchParams.append('protocol', args.protocol.toString())
-      url.searchParams.append('pair', args.pair.toString())
+      url.searchParams.append('token', args.token.toString())
       url.searchParams.append('tier', args.tier.toString())
       url.searchParams.append('side', args.side)
 

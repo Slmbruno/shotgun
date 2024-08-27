@@ -49,7 +49,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
     <Dialog>
       <DialogTrigger asChild>
         <Button
-          variant="clear"
+          variant="outline"
           onClick={() => setShowFiltersModal(!showFiltersModal)}
           className="flex items-center justify-center gap-2 !rounded-[10px]"
         >
@@ -93,7 +93,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
 
         <DialogFooter className="flex w-full gap-6">
           <DialogClose asChild>
-            <Button variant="clear" className="w-full">
+            <Button variant="outline" className="w-full">
               Cancel
             </Button>
           </DialogClose>

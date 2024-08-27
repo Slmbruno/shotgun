@@ -131,7 +131,7 @@ function OpenInterest() {
             itemsState={[selectedProtocols, setSelectedProtocols]}
           />
 
-          <Button variant="clear" className="grid place-content-center !p-[10px]">
+          <Button variant="outline" className="grid place-content-center !p-[10px]">
             <Share2 size={16} />
           </Button>
         </div>

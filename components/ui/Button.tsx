@@ -1,51 +1,54 @@
+'use client'
+
 import React from 'react'
 import { Slot } from '@radix-ui/react-slot'
+import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../../utils'
 
-type ButtonSizes = 'small' | 'medium' | 'large'
-type ButtonVariant = 'primary' | 'secondary' | 'clear' | 'error' | 'custom'
+// ['bg-loss hover:bg-loss-hover disabled:bg-loss-dark']: variant === 'error',
 
-type Props = {
-  className?: string
-  size?: ButtonSizes
+const buttonVariants = cva(
+  'inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  {
+    variants: {
+      variant: {
+        default: 'bg-primary text-background hover:bg-primary-hover disabled:bg-primary-dark',
+        secondary: 'bg-secondary hover:bg-secondary-hover disabled:bg-secondary-dark',
+        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+        outline: 'border border-border bg-transparent hover:bg-hover-secondary',
+        ghost: 'hover:bg-accent hover:text-accent-foreground',
+        link: 'text-primary underline-offset-4 hover:underline',
+      },
+      size: {
+        default: 'h-9 px-4 py-2 text-sm',
+        sm: 'h-8 rounded-[10px] px-3 text-xs',
+        lg: 'h-12 rounded-md px-8 text-base',
+        icon: 'size-10',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+      size: 'default',
+    },
+  }
+)
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
   asChild?: boolean
-  variant?: ButtonVariant
-} & React.ButtonHTMLAttributes<HTMLButtonElement>
-
-const Button = ({
-  asChild = false,
-  className = '',
-  size = 'medium',
-  variant = 'primary',
-  ...restProps
-}: Props) => {
-  const Comp = asChild ? Slot : 'button'
-
-  return (
-    <Comp
-      {...restProps}
-      className={cn(
-        'cursor-pointer px-4 py-2 disabled:pointer-events-none disabled:opacity-60',
-        className,
-        {
-          ['h-8 rounded-[10px] text-xs']: size === 'small',
-          ['h-9 rounded-[10px] text-sm']: size === 'medium',
-          ['h-12 rounded-md text-base']: size === 'large',
-        },
-        {
-          ['bg-primary text-background hover:bg-primary-hover disabled:bg-primary-dark']:
-            variant === 'primary',
-          ['bg-secondary text-text hover:bg-secondary-hover disabled:bg-secondary-dark']:
-            variant === 'secondary',
-          ['border border-border bg-transparent text-text hover:bg-hover-secondary']:
-            variant === 'clear',
-          ['bg-loss hover:bg-loss-hover disabled:bg-loss-dark']: variant === 'error',
-          ['border border-[#282D42] bg-[#25283F] hover:bg-hover-surface1']: variant === 'custom',
-        }
-      )}
-    />
-  )
 }
 
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : 'button'
+    return (
+      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+    )
+  }
+)
+Button.displayName = 'Button'
+
 export default Button
+export { buttonVariants }

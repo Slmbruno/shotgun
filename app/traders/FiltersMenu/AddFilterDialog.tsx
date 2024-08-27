@@ -53,7 +53,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
         asChild
         disabled={Object.values(activeFilters).length === Object.values(availableFilters).length}
       >
-        <Button variant="clear" className="flex-1">
+        <Button variant="outline" className="flex-1">
           Add Filters
         </Button>
       </DialogTrigger>
