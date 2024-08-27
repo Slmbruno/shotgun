@@ -21,10 +21,9 @@ import MyReferralsTable from './MyReferralsTable'
 import GlobalReferralsTable from './GlobalReferralsTable'
 import { Skeleton, TabButton } from '../../components/ui'
 
+import { copyClipboard } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatAmount } from '../../utils/format'
-import { copyClipboard } from '../../utils'
-import { useSettingsStore } from '../../stores'
 
 const GraphCard = ({
   title,
@@ -127,8 +126,6 @@ const Referral = () => {
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
   }, [timeSeriesData])
 
-  console.log({ usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries })
-
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
       <script src="https://code.highcharts.com/highcharts.js"></script>
@@ -203,7 +200,7 @@ const Referral = () => {
         </Select>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 text-loss-focus lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <GraphCard
           title="Users Registered"
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}

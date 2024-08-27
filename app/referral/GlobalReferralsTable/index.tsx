@@ -37,7 +37,7 @@ const GlobalReferralsTable = () => {
   )
 
   const data = useMemo(
-    () => (isLoading ? Array(20).fill({}) : tableData?.results || []),
+    () => (isLoading ? Array(20).fill({}) : tableData?.response || []),
     [isLoading, tableData]
   )
 

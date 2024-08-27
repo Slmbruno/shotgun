@@ -21,7 +21,9 @@ const VoteButtons = ({ comment }: Props) => {
   return (
     <div className="flex items-center gap-1">
       <button
-        onClick={() => {
+        onClick={(e) => {
+          e.stopPropagation()
+
           if (!wallet) {
             toast('Connect wallet to proceed!')
             return
@@ -36,7 +38,9 @@ const VoteButtons = ({ comment }: Props) => {
       <p>{comment.up_votes}</p>
 
       <button
-        onClick={() => {
+        onClick={(e) => {
+          e.stopPropagation()
+
           if (!wallet) {
             toast('Connect wallet to proceed!')
             return

@@ -2,6 +2,7 @@ import { createColumnHelper } from '@tanstack/react-table'
 
 import { ReferralStats } from '../hooks/useReferralStatsQuery'
 import { Cell, TraderCell } from '../../../components/tableCells'
+import { formatAmount } from '../../../utils/format'
 
 const columnHelper = createColumnHelper<ReferralStats>()
 
@@ -28,6 +29,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Total Earnings / Points',
-    cell: ({ row }) => <Cell value={row.original.total_points} />,
+    cell: ({ row }) => <p>{formatAmount(row.original.total_points, { decimals: 0 })}</p>,
   }),
 ]

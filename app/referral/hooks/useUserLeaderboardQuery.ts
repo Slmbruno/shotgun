@@ -9,7 +9,8 @@ import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 export type UserReferralStats = {
   tier: string
-  wallet_address: string
+  child_address: string
+  parent_address: string
   date_registered: string
   total_users: number
   total_orders: number
@@ -18,7 +19,7 @@ export type UserReferralStats = {
 }
 
 type ApiResponse = {
-  results: UserReferralStats[]
+  response: UserReferralStats[]
   total: number
 }
 

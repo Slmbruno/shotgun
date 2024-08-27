@@ -1,15 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 
-import handleApiResponse from '../../../utils/api'
-import { useSettingsStore } from '../../../stores'
-import { queryKeys } from '../../overview/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { SortDir } from '../../../types'
+import handleApiResponse from '../../../utils/api'
+import { queryKeys } from '../../overview/queryKeys'
 import { ReferralStats } from './useReferralStatsQuery'
 import { ReferralsSorting } from '../GlobalReferralsTable'
+import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 type ApiResponse = {
-  results: ReferralStats[]
+  response: ReferralStats[]
   total: number
 }
 

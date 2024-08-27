@@ -5,7 +5,8 @@ import { useSettingsStore } from '../../../stores'
 import { queryKeys } from '../../overview/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
-//TODO
+// TODO
+
 export type ReferralStats = {
   wallet_address: string
   total_users: number

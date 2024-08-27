@@ -29,10 +29,11 @@ type Form = z.infer<typeof FormSchema>
 
 type Props = {
   comment: Comment
+  isOpen: boolean
+  setIsOpen: () => void
 }
 
-const ThreadDialog = ({ comment }: Props) => {
-  const [open, setOpen] = useState(false)
+const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
   const [commentAreaVisible, setCommentAreaVisible] = useState(false)
 
   const wallet = useSettingsStore((s) => s.wallet)
@@ -43,6 +44,7 @@ const ThreadDialog = ({ comment }: Props) => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    reset,
   } = useForm<Form>({
     resolver: zodResolver(FormSchema),
     defaultValues: { comment: '' },
@@ -52,23 +54,24 @@ const ThreadDialog = ({ comment }: Props) => {
 
   const onSubmit = async (data: Form) => {
     await mutateAsync(
-      { comment: data.comment, parentComment: comment.id }
-      // { onSuccess: () => setOpen(false) }
+      { comment: data.comment, parentComment: comment.id },
+      {
+        onSuccess: () => {
+          setCommentAreaVisible(false)
+          reset()
+        },
+      }
     )
   }
 
   const onClose = () => {
-    setOpen(!open)
+    setIsOpen()
     setCommentAreaVisible(false)
   }
 
   return (
-    <Dialog open={open} onOpenChange={onClose}>
-      <DialogTrigger>
-        <MessageSquare size={20} className="stroke-text-secondary hover:stroke-white" />
-      </DialogTrigger>
-
-      <DialogContent>
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-3xl">
         <DialogHeader>
           <div className="flex items-center gap-3 p-4">
             <div className="relative">
@@ -132,7 +135,7 @@ const ThreadDialog = ({ comment }: Props) => {
         </div>
 
         {comment.replies.length > 0 && (
-          <div className="flex flex-col p-4">
+          <div className="flex flex-col gap-5 p-4">
             {comment.replies.map((reply) => (
               <Reply reply={reply} />
             ))}
