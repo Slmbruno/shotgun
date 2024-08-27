@@ -24,7 +24,7 @@ export const columns = [
       </div>
     ),
   }),
-  envEnabledProtocols.map((key) =>
+  ...envEnabledProtocols.map((key) =>
     columnHelper.display({
       id: MARKETS[key].name,
       header: () => (
