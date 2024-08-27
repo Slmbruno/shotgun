@@ -14,9 +14,9 @@ import FollowersTable from './FollowersTable'
 import MarketStatsTable from './MarketStatsTable'
 import TopOpenOrdersTable from './TopOpenOrdersTable'
 import { Image, TabSwitch } from '../../components/ui'
-
-import { MARKETS, MarketKeys } from '../../constants/markets'
 import AddCommentDialog from './SocialFeed/AddCommentDialog'
+
+import { MARKETS, MarketKeys, envEnabledProtocols } from '../../constants/markets'
 
 const Wrapper = ({
   route,
@@ -43,10 +43,7 @@ const Wrapper = ({
 
 function Overview() {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
-  const [protocol, setProtocol] = useQueryState(
-    'protocol',
-    parseAsStringEnum(Object.values(MarketKeys))
-  )
+  const [protocol, setProtocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
 
   const isDesktop = useIsDesktop()
 
@@ -82,7 +79,7 @@ function Overview() {
               <Select.SelectContent>
                 <Select.SelectGroup>
                   <Select.SelectItem value="All">All</Select.SelectItem>
-                  {Object.values(MarketKeys).map((entry, idx) => (
+                  {envEnabledProtocols.map((entry, idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <Image
                         alt=""

@@ -2,22 +2,22 @@ import React, { useState } from 'react'
 import { useParams } from 'next/navigation'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 
+import { useIsDesktop } from '../../../../hooks'
 import { useTierStatsQueries } from '../../hooks'
 
+import {
+  Select,
+  SelectItem,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+} from '../../../../components/ui/Select'
 import { Skeleton } from '../../../../components/ui'
 import { Cell, DurationCell } from '../../../../components/tableCells'
 
 import { formatAmount } from '../../../../utils/format'
-import { MarketKeys } from '../../../../constants/markets'
+import { envEnabledProtocols } from '../../../../constants/markets'
 import { Tier, TierStatsKeys, statsKeysLabelMap, tierLabelMap } from '../../../../types'
-import { useIsDesktop } from '../../../../hooks'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../../../components/ui/Select'
 
 const tiers = Object.values(Tier)
 
@@ -37,7 +37,7 @@ const TraderStatsTable = () => {
 
   const isDesktop = useIsDesktop()
 
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys)))
+  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
   const { data, isLoading } = useTierStatsQueries(traderAddress, protocol)
 
   const TableRow = ({

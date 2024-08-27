@@ -11,7 +11,7 @@ import ConnectButton from '../../components/ConnectButton'
 import { useCurrencyFormat } from '../../hooks'
 import { useSettingsStore } from '../../stores'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
-import { MarketKeys } from '../../constants/markets'
+import { envEnabledProtocols } from '../../constants/markets'
 // import * as Accordion from '../../components/ui/Accordion'
 import Dropdown from '../../components/Dropdown'
 import useReferralStatsQuery from '../referral/hooks/useReferralStatsQuery'
@@ -19,7 +19,7 @@ import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
 import { copyClipboard } from '../../utils'
 
 const InfoPanel = () => {
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys))) // Is it better this way or pass dow through props
+  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols)) // Is it better this way or pass dow through props
   const activityFeedQuery = useGlobalActivityFeedQuery(20, protocol)
 
   const { formatCurrency } = useCurrencyFormat()

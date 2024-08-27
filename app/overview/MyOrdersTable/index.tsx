@@ -13,12 +13,12 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { Trade } from '../../../types'
 import { useSettingsStore } from '../../../stores'
-import { MarketKeys } from '../../../constants/markets'
+import { envEnabledProtocols } from '../../../constants/markets'
 
 const tabs = ['Open', 'Closed'] as const
 
 const MyOrdersTable = () => {
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys)))
+  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
 
   const wallet = useSettingsStore((s) => s.wallet)
 

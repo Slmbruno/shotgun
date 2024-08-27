@@ -11,13 +11,13 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import { MarketKeys } from '../../../constants/markets'
 import { SortDir, Tier, TraderStats } from '../../../types'
+import { envEnabledProtocols } from '../../../constants/markets'
 
 const PAGE_SIZE = 5
 
 const FollowersTable = () => {
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys)))
+  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
 
   const { data: tableData, isLoading } = useTradersQuery(
     Tier.ALL_TIME,

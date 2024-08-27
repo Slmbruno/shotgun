@@ -31,3 +31,7 @@ export const MARKETS: Record<MarketKeys, MarketInfo> = {
     image: '/markets/Kwenta-logo.png',
   },
 }
+
+export const envEnabledProtocols = process.env.NEXT_PUBLIC_ENABLED_PROTOCOLS.split(
+  ','
+) as MarketKeys[]

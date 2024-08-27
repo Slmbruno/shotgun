@@ -15,7 +15,7 @@ import { Skeleton, TabSwitch } from '../../../components/ui'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
-import { MarketKeys } from '../../../constants/markets'
+import { envEnabledProtocols, MarketKeys } from '../../../constants/markets'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -51,7 +51,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
 
   const { data: tableData, isLoading } = useTradesQuery(
     selectedTokens,
-    selectedProtocols.length === 0 ? Object.values(MarketKeys) : selectedProtocols,
+    selectedProtocols.length === 0 ? envEnabledProtocols : selectedProtocols,
     isOpen,
     sortBy,
     sortDir,

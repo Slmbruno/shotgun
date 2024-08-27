@@ -49,7 +49,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/
 import { Tier } from '../../../types'
 import { copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
-import { MARKETS, MarketKeys } from '../../../constants/markets'
+import { MARKETS, MarketKeys, envEnabledProtocols } from '../../../constants/markets'
 import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/Popover'
 
 const navItems: BottomMenuRoute[] = [
@@ -64,15 +64,12 @@ const TraderPage = () => {
 
   const isDesktop = useIsDesktop()
 
-  const { traderAddress } = useParams<{ traderAddress: string }>() //protocol???
-  const [protocol, setProtocol] = useQueryState(
-    'protocol',
-    parseAsStringEnum(Object.values(MarketKeys))
-  )
+  const { traderAddress } = useParams<{ traderAddress: string }>() //TODO protocol???
+  const [protocol, setProtocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
 
   const aggregatedTierStats = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
 
-  const availableProtocols = Object.values(MarketKeys).filter((entry) =>
+  const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStats.data?.protocols.includes(entry)
   )
 
@@ -93,7 +90,7 @@ const TraderPage = () => {
         <SelectGroup>
           <SelectItem value="All Protocols">All Protocols</SelectItem>
 
-          {Object.values(MarketKeys)?.map((entry, idx) => (
+          {envEnabledProtocols.map((entry, idx) => (
             <SelectItem key={idx} disabled={!availableProtocols.includes(entry)} value={entry}>
               <div className="flex items-center gap-2">
                 <Image

@@ -8,7 +8,7 @@ import Loading from '../../loading'
 import PolarChart from './PolarChart'
 import { Image, ImagesStack, Skeleton } from '../../../components/ui'
 
-import { MarketKeys, MARKETS } from '../../../constants/markets'
+import { envEnabledProtocols, MarketKeys, MARKETS } from '../../../constants/markets'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
@@ -45,7 +45,7 @@ type Props = {
 
 const RankStats = ({ availableProtocols }: Props) => {
   const { traderAddress } = useParams<{ traderAddress: string }>() //TODO: duplicated on page???
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys)))
+  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
 
   const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
 

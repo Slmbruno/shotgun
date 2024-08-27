@@ -21,14 +21,14 @@ import ActivityFeed from '../traders/ActivityFeed'
 import { Popover, PopoverContent, PopoverTrigger } from '../../components/ui/Popover'
 
 import { useSettingsStore } from '../../stores'
-import { MarketKeys } from '../../constants/markets'
+import { envEnabledProtocols } from '../../constants/markets'
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   const wallet = useSettingsStore((s) => s.wallet)
 
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(Object.values(MarketKeys))) // Is it better this way or pass dow through props
+  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols)) // Is it better this way or pass dow through props
 
   const activityFeedQuery = useGlobalActivityFeedQuery(10, protocol, isOpen)
 
