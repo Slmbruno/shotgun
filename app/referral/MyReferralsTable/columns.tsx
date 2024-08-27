@@ -10,7 +10,7 @@ const columnHelper = createColumnHelper<UserReferralStats>()
 export const columns = [
   columnHelper.display({
     header: 'Address',
-    cell: ({ row }) => <TraderCell address={row.original.parent_address} />,
+    cell: ({ row }) => <TraderCell address={row.original.wallet_address} />,
   }),
   columnHelper.display({
     header: 'Tier',
