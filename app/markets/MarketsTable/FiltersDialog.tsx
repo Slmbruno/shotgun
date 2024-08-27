@@ -16,7 +16,7 @@ import FilterRow from './FiltersRow'
 import { Button } from '../../../components/ui'
 
 import { cn } from '../../../utils'
-import { MARKETS, MarketKeys } from '../../../constants/markets'
+import { MARKETS, MarketKeys, envEnabledProtocols } from '../../../constants/markets'
 
 interface Props {
   protocolsOnly?: boolean
@@ -79,7 +79,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
           <FilterRow
             title="Protocols"
             className="border-none"
-            items={Object.values(MARKETS)}
+            items={envEnabledProtocols.map((key) => MARKETS[key])}
             selectedState={[selectedProtocols, setSelectedProtocols]}
           />
 

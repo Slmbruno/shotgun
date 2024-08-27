@@ -5,7 +5,7 @@ import FRCell from './FRCell'
 import { Image } from '../../../components/ui'
 
 import { FREntry } from '../useFRQuery'
-import { MARKETS } from '../../../constants/markets'
+import { envEnabledProtocols, MARKETS } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<FREntry>()
 
@@ -24,16 +24,20 @@ export const columns = [
       </div>
     ),
   }),
-  ...Object.values(MARKETS).map((market) =>
+  envEnabledProtocols.map((key) =>
     columnHelper.display({
-      id: market.name,
+      id: MARKETS[key].name,
       header: () => (
         <div className="flex w-full items-center gap-2">
-          <Image alt="" src={market.image} className="size-4 rounded-full border border-border" />
-          <p>{market.name}</p>
+          <Image
+            alt=""
+            src={MARKETS[key].image}
+            className="size-4 rounded-full border border-border"
+          />
+          <p>{MARKETS[key].name}</p>
         </div>
       ),
-      cell: ({ row }) => <FRCell data={row.original} market={market.key} />,
+      cell: ({ row }) => <FRCell data={row.original} market={MARKETS[key].key} />,
     })
   ),
 ]

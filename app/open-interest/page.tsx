@@ -22,7 +22,7 @@ import { Button, Image, Input } from '../../components/ui'
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatPercentage } from '../../utils/format'
-import { MarketKeys, MARKETS } from '../../constants/markets'
+import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
 import OIChart from './OIChart'
 import useOITimeSeriesQuery from './useOITimeSeriesQuery'
 import { mapTimeSeriesData } from '../../utils/timeSeries'
@@ -138,7 +138,7 @@ function OpenInterest() {
               </Select>
 
               <ExchangesDialog
-                items={Object.values(MARKETS)}
+                items={envEnabledProtocols.map((key) => MARKETS[key])}
                 itemsState={[selectedProtocols, setSelectedProtocols]}
               />
 

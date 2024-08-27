@@ -12,19 +12,18 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../components/ui/Select'
-import Chart from '../referral/ReferralsChart'
+import Loading from '../loading'
 import ExchangesDialog from './ExchangesDialog'
 import FundingRateTable from './FundingRateTable'
 import { Button, Image, Input } from '../../components/ui'
+import FundingRateChart from '../markets/MarketsTable/MarketsSheet/FundingRateChart'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatPercentage } from '../../utils/format'
-import { MarketKeys, MARKETS } from '../../constants/markets'
+import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
 import useFRTimeSeriesQuery from './useFRTimeSeriesQuery'
 import { mapTimeSeriesData } from '../../utils/timeSeries'
-import FundingRateChart from '../markets/MarketsTable/MarketsSheet/FundingRateChart'
-import Loading from '../loading'
 
 type Props = {
   active: boolean
@@ -76,9 +75,7 @@ type Tab = (typeof tabs)[number]
 function OpenInterest() {
   const [primaryTab, setPrimaryTab] = useState<Tab>('All')
   const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
-  const [selectedProtocols, setSelectedProtocols] = useState(
-    Object.values(MARKETS).map((e) => e.key)
-  )
+  const [selectedProtocols, setSelectedProtocols] = useState(envEnabledProtocols)
 
   const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
   const [tier, setTier] = useQueryState(
@@ -130,7 +127,7 @@ function OpenInterest() {
           </Select>
 
           <ExchangesDialog
-            items={Object.values(MARKETS)}
+            items={envEnabledProtocols.map((key) => MARKETS[key])}
             itemsState={[selectedProtocols, setSelectedProtocols]}
           />
 
