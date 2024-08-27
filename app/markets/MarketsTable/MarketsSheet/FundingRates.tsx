@@ -95,7 +95,7 @@ const FundingRates = () => {
           </SelectContent>
         </Select>
       </div>
-      <FundingRateChart />
+      {/* <FundingRateChart /> */}
     </div>
   )
 }

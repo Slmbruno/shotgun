@@ -87,7 +87,7 @@ function OpenInterest() {
   )
 
   const { data, isLoading } = useFRTimeSeriesQuery({
-    protocol: MarketKeys.GMX,
+    protocol: MarketKeys.GMX_V2,
     pair: 'ARBITRUM_address_0x82af49447d8a07e3bd95bd0d56f35241523fbab1',
     tier,
   })
