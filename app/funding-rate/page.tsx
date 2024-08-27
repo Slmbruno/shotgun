@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import Head from 'next/head'
 import { Search, Share2 } from 'react-feather'
 import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
@@ -20,7 +20,11 @@ import { Button, Image, Input } from '../../components/ui'
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatPercentage } from '../../utils/format'
-import { MARKETS } from '../../constants/markets'
+import { MarketKeys, MARKETS } from '../../constants/markets'
+import useFRTimeSeriesQuery from './useFRTimeSeriesQuery'
+import { mapTimeSeriesData } from '../../utils/timeSeries'
+import FundingRateChart from '../markets/MarketsTable/MarketsSheet/FundingRateChart'
+import Loading from '../loading'
 
 type Props = {
   active: boolean
@@ -81,6 +85,20 @@ function OpenInterest() {
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
+
+  const { data, isLoading } = useFRTimeSeriesQuery({
+    protocol: MarketKeys.GMX,
+    pair: 'ARBITRUM_address_0x82af49447d8a07e3bd95bd0d56f35241523fbab1',
+    tier,
+  })
+
+  const { timeSeriesData } = useMemo(() => {
+    if (!data || isLoading) return { timeSeriesData: [] }
+
+    return {
+      timeSeriesData: mapTimeSeriesData(Object.entries(data.timeseries)),
+    }
+  }, [data, isLoading])
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
@@ -148,7 +166,7 @@ function OpenInterest() {
           <StatsCard title="Lowest Funding Rate" />
         </div>
 
-        <div className="h-full w-[80%] rounded-2xl border border-border-background p-4 text-loss-focus">
+        <div className="h-full w-[80%] rounded-2xl border border-border-background p-4">
           <div className="flex items-center justify-between">
             <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
@@ -165,7 +183,15 @@ function OpenInterest() {
             </Select>
           </div>
 
-          {/* <Chart /> */}
+          <div className="grid h-80">
+            {isLoading ? (
+              <div className="grid place-content-center">
+                <Loading />
+              </div>
+            ) : (
+              <FundingRateChart data={timeSeriesData} />
+            )}
+          </div>
         </div>
       </div>
     </div>

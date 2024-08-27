@@ -1,26 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { MarketToken, Tier } from '../../types'
+import { Tier } from '../../types'
 import handleApiResponse from '../../utils/api'
-import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
-import { MarketKeys } from '../../constants/markets'
 import { queryKeys } from '../overview/queryKeys'
+import { MarketKeys } from '../../constants/markets'
+import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
+import { TimeSeriesEvent, TimeSeriesResponse } from '../../types/timeSeries'
 
-export type FRStats = {
-  [key in MarketKeys]?: {
-    value: number
-    change_24h: number
-  }
-}
-
-export type FREntry = {
-  token: MarketToken
-  stats: FRStats
-}
-
-type ApiResponse = {
-  data: FREntry[]
-  total: number
+export type FRTimeSeries = {
+  timeseries: TimeSeriesResponse
+  events: TimeSeriesEvent
 }
 
 export type FRTimeSeriesArgs = {
@@ -30,10 +19,10 @@ export type FRTimeSeriesArgs = {
 }
 
 const useFRTimeSeriesQuery = (args: FRTimeSeriesArgs) => {
-  return useQuery<ApiResponse>({
+  return useQuery<FRTimeSeries>({
     queryKey: queryKeys.fundingRateTimeSeries(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/open-interest/timeseries`)
+      const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)
 
       url.searchParams.append('protocol', args.protocol.toString())
       url.searchParams.append('pair', args.pair.toString())
