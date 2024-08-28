@@ -6,7 +6,7 @@ interface Props {
 
 const DurationCell = ({ value }: Props) => {
   if (value === null) {
-    return <p className="text-text-muted">N / A</p>
+    return <p className="text-text-muted">--/--</p>
   }
 
   const numberValue = Number(value)

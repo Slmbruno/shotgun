@@ -83,7 +83,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.data?.trade_count ? (
             tierStatsQuery.data.trade_count
           ) : (
-            <p className="text-text-muted">N / A</p>
+            <p className="text-text-muted">--/--</p>
           )}
         </Wrapper>
 
@@ -93,7 +93,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.data?.first_open_trade ? (
             getTimeDifference(tierStatsQuery.data?.first_open_trade)
           ) : (
-            <p className="text-text-muted">N / A</p>
+            <p className="text-text-muted">--/--</p>
           )}
         </Wrapper>
 
@@ -103,7 +103,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.data?.first_open_trade ? (
             getTimeDifference(tierStatsQuery.data?.last_closed_trade)
           ) : (
-            <p className="text-text-muted">N / A</p>
+            <p className="text-text-muted">--/--</p>
           )}
         </Wrapper>
 
@@ -152,7 +152,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.data?.trade_count ? (
             tierStatsQuery.data.trade_count
           ) : (
-            <p className="text-text-muted">N / A</p>
+            <p className="text-text-muted">--/--</p>
           )}
         </Wrapper>
 
@@ -160,7 +160,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.data?.first_open_trade ? (
             getTimeDifference(tierStatsQuery.data?.first_open_trade)
           ) : (
-            <p className="text-text-muted">N / A</p>
+            <p className="text-text-muted">--/--</p>
           )}
         </Wrapper>
 
@@ -168,7 +168,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.data?.first_open_trade ? (
             getTimeDifference(tierStatsQuery.data?.last_closed_trade)
           ) : (
-            <p className="text-text-muted">N / A</p>
+            <p className="text-text-muted">--/--</p>
           )}
         </Wrapper>
 

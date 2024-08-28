@@ -39,7 +39,7 @@ const OICell = ({ data, market }: { data: OIEntry; market: MarketKeys }) => {
         className={cn('text-xs font-semibold', {
           'text-[#80C69A]': change_24h > 0,
           'text-[#E57070]': change_24h < 0,
-          'text-text-muted': change_24h === 0,
+          'text-text-muted': !change_24h,
         })}
       >
         {formatPercentage(change_24h)}

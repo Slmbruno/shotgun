@@ -18,7 +18,7 @@ const Cell = ({ value, colorCoded = true, percentage = false, className = '' }: 
   const { formatCurrency } = useCurrencyFormat()
 
   if (!value && value !== 0) {
-    return <p className={cn('text-text-muted', className)}>N / A</p>
+    return <p className={cn('text-text-muted', className)}>--/--</p>
   }
 
   const numberValue = Number(value)

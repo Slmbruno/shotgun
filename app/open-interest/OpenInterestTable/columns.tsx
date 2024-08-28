@@ -14,7 +14,7 @@ export const columns = [
     header: 'Token',
     cell: ({ row }) => (
       <div className="flex items-center gap-2 px-4 py-3">
-        <Star className="mr-1 stroke-text-muted" size={16} />
+        <Star className="mr-1 stroke-loss-focus" size={16} />
         <Image
           alt=""
           src={row.original.token.image || ''}

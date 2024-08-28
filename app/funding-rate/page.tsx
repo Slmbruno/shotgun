@@ -5,6 +5,8 @@ import Head from 'next/head'
 import { Search, Share2 } from 'react-feather'
 import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
 
+import useFRTimeSeriesQuery from './useFRTimeSeriesQuery'
+
 import {
   Select,
   SelectItem,
@@ -12,18 +14,18 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../components/ui/Select'
+import FRStats from './FRStats'
 import Loading from '../loading'
 import ExchangesDialog from './ExchangesDialog'
 import FundingRateTable from './FundingRateTable'
-import { Button, Image, Input } from '../../components/ui'
+import { Button, Input } from '../../components/ui'
 import FundingRateChart from '../markets/MarketsTable/MarketsSheet/FundingRateChart'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
-import { formatPercentage } from '../../utils/format'
-import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
-import useFRTimeSeriesQuery from './useFRTimeSeriesQuery'
+import { ComboboxDemo } from '../open-interest/Combobox'
 import { mapTimeSeriesData } from '../../utils/timeSeries'
+import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
 
 type Props = {
   active: boolean
@@ -44,30 +46,6 @@ const TabButton = ({ active, children, ...props }: Props) => {
     </button>
   )
 }
-//TODO: DUPLICATED
-const StatsEntry = ({ value, market, image }: { value: number; market: string; image: string }) => (
-  <div className="flex items-center justify-between">
-    <div className="flex items-center gap-2">
-      <Image alt="" src={image} className="size-4 rounded-full border" />
-      <p className="text-loss-focus">{market}</p>
-    </div>
-
-    <p className={cn(value > 0 ? 'text-[#80C69A]' : 'text-[#E57070]')}>{formatPercentage(value)}</p>
-  </div>
-)
-
-const StatsCard = ({ title }: { title: string }) => (
-  <div className="flex-1 rounded-lg border border-border-background p-4">
-    <h2 className="mb-4 whitespace-nowrap">{title}</h2>
-    <div className="flex flex-col gap-3">
-      <StatsEntry value={-0.123} market="Binance" image="" />
-      <StatsEntry value={0.123} market="Binance" image="" />
-      <StatsEntry value={-0.123} market="Binance" image="" />
-      <StatsEntry value={0.123} market="Binance" image="" />
-      <StatsEntry value={0.123} market="Binance" image="" />
-    </div>
-  </div>
-)
 
 const tabs = ['All', 'DEXes', 'CEXes'] as const
 type Tab = (typeof tabs)[number]
@@ -77,6 +55,7 @@ function OpenInterest() {
   const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
   const [selectedProtocols, setSelectedProtocols] = useState(envEnabledProtocols)
 
+  const [denom] = useQueryState('token', parseAsString.withDefault('BTC')) //TODO : repeated
   const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
   const [tier, setTier] = useQueryState(
     'tier',
@@ -84,8 +63,8 @@ function OpenInterest() {
   )
 
   const { data, isLoading } = useFRTimeSeriesQuery({
-    protocol: MarketKeys.GMX_V2,
-    pair: 'ARBITRUM_address_0x82af49447d8a07e3bd95bd0d56f35241523fbab1',
+    protocol: MarketKeys.KWENTA,
+    token: denom,
     tier,
   })
 
@@ -118,7 +97,7 @@ function OpenInterest() {
           <Input prefix={<Search size={16} />} placeholder="Search for a token" />
 
           <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-[150px] text-loss-focus">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -132,14 +111,14 @@ function OpenInterest() {
           />
 
           <Button variant="outline" className="grid place-content-center !p-[10px]">
-            <Share2 size={16} />
+            <Share2 size={16} className="stroke-loss-focus" />
           </Button>
         </div>
       </div>
 
       <FundingRateTable />
 
-      <h1 className="mb-8 mt-10 text-2xl font-semibold text-loss-focus">Funding Rate Stats</h1>
+      <h1 className="mb-8 mt-10 text-2xl font-semibold">Funding Rate Stats</h1>
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -154,14 +133,11 @@ function OpenInterest() {
           ))}
         </div>
 
-        <Input prefix={<Search size={16} />} placeholder="Search for a token" />
+        <ComboboxDemo />
       </div>
 
       <div className="flex gap-6">
-        <div className="flex w-[20%] flex-col gap-6">
-          <StatsCard title="Highest Funding Rate" />
-          <StatsCard title="Lowest Funding Rate" />
-        </div>
+        <FRStats denom={denom} />
 
         <div className="h-full w-[80%] rounded-2xl border border-border-background p-4">
           <div className="flex items-center justify-between">

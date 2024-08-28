@@ -2,10 +2,11 @@ import { SortDir, Tier } from '../../types'
 import { FRArgs } from '../funding-rate/useFRQuery'
 import { OIArgs } from '../open-interest/useOIQuery'
 import { MarketKeys } from '../../constants/markets'
+import { FRRankingArgs } from '../funding-rate/useFRRankingQuery'
+import { OIRankingArgs } from '../open-interest/useOIRRankingQuery'
 import { ReferralsSorting } from '../referral/GlobalReferralsTable'
 import { FRTimeSeriesArgs } from '../funding-rate/useFRTimeSeriesQuery'
 import { OITimeSeriesArgs } from '../open-interest/useOITimeSeriesQuery'
-import { OIRankingArgs } from '../open-interest/useOIRRankingQuery'
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: MarketKeys | null) => [
@@ -50,6 +51,7 @@ export const queryKeys = {
 
   // Funding Rate
   fundingRate: (args: FRArgs) => ['funding-rate', args],
+  fundingRateRanking: (args: FRRankingArgs) => ['funding-rate-ranking', args],
   fundingRateTimeSeries: (args: FRTimeSeriesArgs) => ['funding-rate-timeseries', args],
 
   // User

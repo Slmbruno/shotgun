@@ -66,7 +66,7 @@ const TraderStatsTable = () => {
                 {isLoading ? (
                   <Skeleton />
                 ) : !hasData ? (
-                  <p className="text-text-muted">N / A</p>
+                  <p className="text-text-muted">--/--</p>
                 ) : standard ? (
                   <>
                     {duration ? (

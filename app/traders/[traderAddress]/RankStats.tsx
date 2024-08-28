@@ -28,7 +28,7 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
   }
 
   if (!value) {
-    return <p className="text-text-muted">N / A</p>
+    return <p className="text-text-muted">--/--</p>
   }
 
   return (
@@ -75,7 +75,7 @@ const RankStats = ({ availableProtocols }: Props) => {
           </div>
           <div className="flex flex-1 justify-between px-4 py-3">
             <p className="text-text-secondary">Total Traders</p>
-            <p>{generalStatsQuery.data?.trader_comparisons.total_traders || 'N / A'}</p>
+            <p>{generalStatsQuery.data?.trader_comparisons.total_traders || '--/--'}</p>
           </div>
         </div>
         <div className="flex justify-between border-b border-border-background px-4 py-3">

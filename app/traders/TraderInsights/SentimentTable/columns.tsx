@@ -29,7 +29,7 @@ export const columns = [
       row.original.aggregate_by === 'TOKEN' ? (
         <ImagesStack images={row.original.protocols.map((e) => MARKETS[e].image)} />
       ) : (
-        <>N / A</>
+        <>--/--</>
       ),
   }),
   columnHelper.display({

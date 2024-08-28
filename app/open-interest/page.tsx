@@ -15,20 +15,19 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../components/ui/Select'
+import OIChart from './OIChart'
+import OIStats from './OIStats'
+import Loading from '../loading'
 import OpenInterestTable from './OpenInterestTable'
 import ExchangesDialog from '../funding-rate/ExchangesDialog'
 import { Button, Image, Input } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
-import { formatPercentage } from '../../utils/format'
 import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
-import OIChart from './OIChart'
 import useOITimeSeriesQuery from './useOITimeSeriesQuery'
 import { mapTimeSeriesData } from '../../utils/timeSeries'
-import Loading from '../loading'
 import { ComboboxDemo } from './Combobox'
-import OIStats from './OIStats'
 
 type Props = {
   active: boolean
@@ -106,7 +105,7 @@ function OpenInterest() {
               <Input prefix={<Search size={16} />} placeholder="Search for a token" />
 
               <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
-                <SelectTrigger className="w-[150px]">
+                <SelectTrigger className="w-[150px] text-loss-focus">
                   <SelectValue placeholder="Sort By" />
                 </SelectTrigger>
                 <SelectContent>
@@ -120,7 +119,7 @@ function OpenInterest() {
               />
 
               <Button variant="outline" className="grid place-content-center !p-[10px]">
-                <Share2 size={16} />
+                <Share2 size={16} className="stroke-loss-focus" />
               </Button>
             </>
           ) : (
@@ -139,7 +138,7 @@ function OpenInterest() {
 
       <OpenInterestTable />
 
-      <h1 className="mb-8 mt-10 text-2xl font-semibold">Open Interest Stats</h1>
+      <h1 className="mb-8 mt-10 text-2xl font-semibold">Stats</h1>
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">

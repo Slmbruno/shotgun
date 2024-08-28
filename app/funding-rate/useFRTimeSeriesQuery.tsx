@@ -14,7 +14,7 @@ export type FRTimeSeries = {
 
 export type FRTimeSeriesArgs = {
   protocol: MarketKeys
-  pair: string
+  token: string
   tier: Tier
 }
 
@@ -25,7 +25,7 @@ const useFRTimeSeriesQuery = (args: FRTimeSeriesArgs) => {
       const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)
 
       url.searchParams.append('protocol', args.protocol.toString())
-      url.searchParams.append('pair', args.pair.toString())
+      url.searchParams.append('token', args.token.toString())
       url.searchParams.append('tier', args.tier.toString())
 
       const res = await fetch(url.toString())

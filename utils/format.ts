@@ -32,7 +32,7 @@ export const formatPercentage = (
   const decimalPlaces = decimals || 2
 
   if (number === undefined || number === null) {
-    return 'N / A'
+    return '--/--'
   }
 
   let percentage: number | string = Number(number)
@@ -73,7 +73,7 @@ export function abbreviateNumber(num: number, voting?: boolean) {
 }
 
 export const formatAmount = (value?: number | string | null, options?: FormatOptions): string => {
-  if (value === undefined || value === null) return 'N / A'
+  if (value === undefined || value === null) return '--/--'
 
   const numberValue = Number(value)
 
