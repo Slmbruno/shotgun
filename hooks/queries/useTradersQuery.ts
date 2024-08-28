@@ -1,23 +1,16 @@
 import { useQuery } from '@tanstack/react-query'
 
+import handleApiResponse from '../../utils/api'
+import { Filter } from '../../constants/filters'
 import { apiBaseUrl } from './../useCurrenciesApi'
 import { MarketKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
-import handleApiResponse from '../../utils/api'
-import { SortDir, StatsKeys, Tier, TraderStats } from '../../types'
-import { Filter } from '../../constants/filters'
+import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from '../../types'
 
 interface ApiResponse {
   response: TraderStats[]
   total: number
 }
-
-//TODO
-export type Pagination = {
-  protocol: MarketKeys
-  current_offset: number
-  total_stats: number
-}[]
 
 const useTradersQuery = (
   tier: Tier,

@@ -1,6 +1,12 @@
 import { ActivityFeed } from '../app/overview/hooks/useGlobalActivityFeedQuery'
 import { MarketKeys } from '../constants/markets'
 
+export type Pagination = {
+  protocol: MarketKeys
+  current_offset: number
+  total_stats: number
+}[]
+
 export enum SortDir {
   ASC = 'asc',
   DESC = 'desc',
@@ -77,7 +83,7 @@ export interface AvgTraderStats {
 }
 
 export type TraderStats = {
-  protocol: MarketKeys | null // TODO: check
+  protocol: MarketKeys
   protocols: MarketKeys[]
   wallet_address: string
   tier: Tier
@@ -296,9 +302,3 @@ export interface TraderInsights {
   avg_stats: AvgTraderStats[]
   activity_feed: ActivityFeed[]
 }
-
-export type Pagination = {
-  protocol: MarketKeys
-  current_offset: number
-  total_stats: number
-}[]

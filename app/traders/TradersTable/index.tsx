@@ -15,7 +15,7 @@ import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@ta
 
 import { useIsDesktop } from '../../../hooks'
 import useGetFavoritesList from '../Favorites/useGetFavoritesList'
-import useTradersQuery, { Pagination } from '../../../hooks/queries/useTradersQuery'
+import useTradersQuery from '../../../hooks/queries/useTradersQuery'
 
 import {
   Select,
@@ -34,7 +34,7 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { MarketKeys } from '../../../constants/markets'
 import useSettingsStore from '../../../stores/useSettingsStore'
-import { SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
+import { Pagination, SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
 
 const sortByArray = [
   'first_open_trade',

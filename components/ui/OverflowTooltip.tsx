@@ -3,13 +3,13 @@
 import React, { useRef, useEffect, useState } from 'react'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from './Tooltip'
+import { cn } from '../../utils'
 
 interface Props {
   content: string | number
   className?: string
 }
 
-// TODO
 const OverflowTooltip = ({ content, className = '' }: Props) => {
   const [isOverflowing, setIsOverflowing] = useState(false)
 
@@ -26,7 +26,7 @@ const OverflowTooltip = ({ content, className = '' }: Props) => {
   }, [content])
 
   return (
-    <div ref={containerRef} className={`relative h-full truncate ${className}`}>
+    <div ref={containerRef} className={cn('relative h-full truncate', className)}>
       <p ref={contentRef} className="truncate">
         {content}
       </p>
@@ -34,7 +34,7 @@ const OverflowTooltip = ({ content, className = '' }: Props) => {
       {isOverflowing && (
         <Tooltip>
           <TooltipTrigger>
-            <div className="absolute inset-0 h-full w-full" />
+            <div className="absolute inset-0 size-full" />
           </TooltipTrigger>
 
           <TooltipContent>
