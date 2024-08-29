@@ -4,16 +4,23 @@ import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 
-import { TimeSeriesMap } from '../../utils/timeSeries'
+import { SeriesMap } from '../../utils/timeSeries'
+import { MarketKeys } from '../../constants/markets'
 
 type Props = {
-  data: TimeSeriesMap
+  data: {
+    series: SeriesMap
+    name: MarketKeys | undefined
+  }[]
 }
+
+const colors = ['#B3DAF6', '#F6B3DA', '#DAF6B3', '#B3F6DA', '#DAF6B3']
 
 const OIChart = ({ data }: Props) => {
   const options: Highcharts.Options = {
     chart: {
       backgroundColor: 'transparent',
+      type: 'column',
     },
     title: { text: '' },
     credits: { enabled: false },
@@ -36,17 +43,18 @@ const OIChart = ({ data }: Props) => {
     },
     tooltip: { shared: true },
     legend: { itemStyle: { color: '#A9B0D1' } },
-    series: [
-      {
-        type: 'line',
-        color: '#B3DAF6',
-        marker: { enabled: false },
-        data: data.length > 0 ? data[0].data : [],
-      },
-    ],
+    series: data.map((entry, index) => ({
+      type: 'column',
+      color: colors[index % colors.length],
+      stack: index,
+      marker: { enabled: false },
+      data: entry.series,
+      name: entry.name,
+    })),
     plotOptions: {
       column: {
         stacking: 'normal',
+        borderWidth: 0,
       },
     },
   }

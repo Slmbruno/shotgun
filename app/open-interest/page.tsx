@@ -4,9 +4,10 @@ import { useMemo, useState } from 'react'
 import Head from 'next/head'
 import { Settings } from 'lucide-react'
 import { Search, Share2 } from 'react-feather'
-import { parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
+import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
 
-import { useIsDesktop, useMarketTokens } from '../../hooks'
+import { useIsDesktop } from '../../hooks'
+import useOITimeSeriesQueries from './useOITimeSeriesQueries'
 
 import {
   Select,
@@ -18,16 +19,15 @@ import {
 import OIChart from './OIChart'
 import OIStats from './OIStats'
 import Loading from '../loading'
+import { ComboboxDemo } from './Combobox'
+import { Button, Input } from '../../components/ui'
 import OpenInterestTable from './OpenInterestTable'
 import ExchangesDialog from '../funding-rate/ExchangesDialog'
-import { Button, Image, Input } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
-import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
-import useOITimeSeriesQuery from './useOITimeSeriesQuery'
-import { mapTimeSeriesData } from '../../utils/timeSeries'
-import { ComboboxDemo } from './Combobox'
+import { mapSeriesData } from '../../utils/timeSeries'
+import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
 
 type Props = {
   active: boolean
@@ -42,7 +42,7 @@ const TabButton = ({ active, children, ...props }: Props) => {
         'rounded-full border border-background-surface1 px-4 py-2',
         active
           ? 'bg-background-surface1 text-white'
-          : 'bg-background-surface text-text-secondary hover:bg-[#34384E]'
+          : 'bg-background-surface text-loss-focus hover:bg-[#34384E]'
       )}
     >
       {children}
@@ -56,7 +56,6 @@ type Tab = (typeof tabs)[number]
 function OpenInterest() {
   const [primaryTab, setPrimaryTab] = useState<Tab>('All')
   const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
-  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
 
   const isDesktop = useIsDesktop()
 
@@ -64,23 +63,30 @@ function OpenInterest() {
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
-  const [denom] = useQueryState('token', parseAsString.withDefault('BTC')) //TODO : repeated
-  const [setting, setSetting] = useQueryState('setting', parseAsString.withDefault('Current Time'))
+  const [protocols] = useQueryState(
+    'protocols',
+    parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(envEnabledProtocols)
+  )
 
-  const { data, isLoading } = useOITimeSeriesQuery({
-    protocol: MarketKeys.GMX,
+  const [denom] = useQueryState('token', parseAsString.withDefault('BTC')) //TODO : repeated
+
+  const { data, isLoading } = useOITimeSeriesQueries({
+    protocols,
     token: denom,
     side: 'BOTH',
     tier,
   })
 
-  const { timeSeriesData } = useMemo(() => {
-    if (!data || isLoading) return { timeSeriesData: [] }
+  const { data: seriesData } = useMemo(() => {
+    if (!data) return { data: [] }
 
     return {
-      timeSeriesData: mapTimeSeriesData(Object.entries(data.timeseries)),
+      data: data.map((entry) => ({
+        series: mapSeriesData(Object.entries(entry?.data?.timeseries || {})),
+        name: entry?.protocol,
+      })),
     }
-  }, [data, isLoading])
+  }, [data])
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
@@ -102,21 +108,13 @@ function OpenInterest() {
         <div className="flex items-center gap-4">
           {isDesktop ? (
             <>
-              <Input prefix={<Search size={16} />} placeholder="Search for a token" />
-
-              <Select defaultValue={setting} onValueChange={(val) => setSetting(val)}>
-                <SelectTrigger className="w-[150px] text-loss-focus">
-                  <SelectValue placeholder="Sort By" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Current Time">Current Time</SelectItem>
-                </SelectContent>
-              </Select>
-
-              <ExchangesDialog
-                items={envEnabledProtocols.map((key) => MARKETS[key])}
-                itemsState={[selectedProtocols, setSelectedProtocols]}
+              <Input
+                prefix={<Search size={16} />}
+                placeholder="Search for a token"
+                inputClassname="placeholder:text-loss-focus"
               />
+
+              <ExchangesDialog />
 
               <Button variant="outline" className="grid place-content-center !p-[10px]">
                 <Share2 size={16} className="stroke-loss-focus" />
@@ -187,7 +185,7 @@ function OpenInterest() {
               <Loading />
             </div>
           ) : (
-            <OIChart data={timeSeriesData} />
+            <OIChart data={seriesData} />
           )}
         </div>
       </div>

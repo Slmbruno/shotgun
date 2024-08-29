@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { Settings } from 'react-feather'
+import { parseAsArrayOf, parseAsStringEnum, useQueryState } from 'nuqs'
 
 import {
   Dialog,
@@ -15,16 +16,14 @@ import {
 import { Button } from '../../components/ui'
 import FilterRow from '../markets/MarketsTable/FiltersRow'
 
-import { MarketInfo, MarketKeys } from '../../constants/markets'
+import { envEnabledProtocols, MarketInfo, MarketKeys, MARKETS } from '../../constants/markets'
 
-type Props = {
-  items: MarketInfo[]
-  itemsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
-}
-
-const ExchangesDialog = ({ items, itemsState }: Props) => {
-  const [activeItems, setActiveItems] = itemsState
-  const [selectedItems, setSelectedItems] = useState(activeItems)
+const ExchangesDialog = () => {
+  const [activeItems, setActiveItems] = useState<MarketKeys[]>([])
+  const [, setProtocols] = useQueryState(
+    'protocols',
+    parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(envEnabledProtocols)
+  ) //TODO: check with waraka
 
   return (
     <Dialog>
@@ -42,16 +41,16 @@ const ExchangesDialog = ({ items, itemsState }: Props) => {
         <FilterRow
           title="Exchanges"
           className="border-none"
-          items={items}
-          selectedState={[selectedItems, setSelectedItems]}
+          items={envEnabledProtocols.map((key) => MARKETS[key])}
+          selectedState={[activeItems, setActiveItems]}
         />
 
         <DialogFooter>
           <DialogClose asChild>
             <Button
               className="w-full"
-              disabled={selectedItems.length === 0}
-              onClick={() => setActiveItems(selectedItems)}
+              disabled={activeItems.length === 0}
+              onClick={() => setProtocols(activeItems)}
             >
               Save
             </Button>

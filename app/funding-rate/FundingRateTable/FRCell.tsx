@@ -33,7 +33,7 @@ const FRCell = ({ data, market }: Props) => {
         'bg-[#F44747] bg-opacity-35': Number(percentage) > 0.05,
       })}
     >
-      <p>{formatPercentage(percentage, undefined, 4)}</p>
+      <p>{formatPercentage(percentage, { decimals: 4 })}</p>
     </div>
   )
 }

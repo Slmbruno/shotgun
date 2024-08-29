@@ -6,7 +6,7 @@ import { FRRankingArgs } from '../funding-rate/useFRRankingQuery'
 import { OIRankingArgs } from '../open-interest/useOIRRankingQuery'
 import { ReferralsSorting } from '../referral/GlobalReferralsTable'
 import { FRTimeSeriesArgs } from '../funding-rate/useFRTimeSeriesQuery'
-import { OITimeSeriesArgs } from '../open-interest/useOITimeSeriesQuery'
+import { OITimeSeriesArgs } from '../open-interest/useOITimeSeriesQueries'
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: MarketKeys | null) => [

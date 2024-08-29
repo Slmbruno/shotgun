@@ -7,15 +7,12 @@ import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
 
 export type FRRankingArgs = {
   denom: string | null
+  limit: number
   ranking: 'HIGHEST' | 'LOWEST'
-  side: 'SHORT' | 'LONG' | 'BOTH'
 }
 
 export type FRRanking = {
-  [key in MarketKeys]: {
-    value: number
-    change_24h: number | null
-  }
+  [key in MarketKeys]: number | null
 }
 
 const useFRRankingQuery = (args: FRRankingArgs) => {
@@ -24,9 +21,9 @@ const useFRRankingQuery = (args: FRRankingArgs) => {
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/funding-rate/ranking`)
 
-      url.searchParams.append('token', args.denom?.toString() || '')
-      url.searchParams.append('ranking', args.ranking.toString())
-      url.searchParams.append('side', args.side)
+      url.searchParams.append('token', args.denom || '')
+      url.searchParams.append('limit', args.limit.toString())
+      url.searchParams.append('ranking', args.ranking)
 
       const res = await fetch(url.toString())
 

@@ -16,3 +16,14 @@ export const mapTimeSeriesData = (data: TimeSeriesEntry[]): TimeSeriesMap => {
 
   return [{ data: timeSeriesData }]
 }
+
+export type SeriesMap = TimeSeriesPoint[]
+
+export const mapSeriesData = (data: TimeSeriesEntry[]): SeriesMap => {
+  const seriesData = data.map((entry) => ({
+    x: new Date(Number(entry[0]) * 1000).getTime(),
+    y: entry[1],
+  }))
+
+  return seriesData
+}

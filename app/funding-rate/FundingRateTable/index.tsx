@@ -1,17 +1,26 @@
 'use client'
 
 import React, { useMemo } from 'react'
-import { parseAsInteger, useQueryStates } from 'nuqs'
-import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
+import {
+  flexRender,
+  useReactTable,
+  getCoreRowModel,
+  createColumnHelper,
+} from '@tanstack/react-table'
+import { Star } from 'lucide-react'
+import { parseAsArrayOf, parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import useFRQuery, { FREntry } from '../useFRQuery'
 
-import { Skeleton } from '../../../components/ui'
+import FRCell from './FRCell'
+import { Image, Skeleton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
-import { columns } from './columns'
+import { envEnabledProtocols, MarketKeys, MARKETS } from '../../../constants/markets'
+
+const columnHelper = createColumnHelper<FREntry>()
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -19,8 +28,11 @@ export type TradesSortType = (typeof tradesSorting)[number]
 const PAGE_SIZE = 10
 
 const FundingRateTable = () => {
-  const [{ page }, setParams] = useQueryStates({
+  const [{ page, protocols }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
+    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
+      envEnabledProtocols
+    ),
   })
 
   const { data: tableData, isLoading } = useFRQuery({
@@ -31,6 +43,42 @@ const FundingRateTable = () => {
   const data = useMemo(
     () => (isLoading ? Array(10).fill({}) : tableData?.data || []),
     [isLoading, tableData]
+  )
+
+  const columns = useMemo(
+    () => [
+      columnHelper.display({
+        header: 'Token',
+        cell: ({ row }) => (
+          <div className="flex items-center gap-2 px-4 py-3">
+            <Star className="mr-1 stroke-loss-focus" size={16} />
+            <Image
+              alt=""
+              src={row.original.token.image || ''}
+              className="size-4 rounded-full border border-border"
+            />
+            <p>{row.original.token.denom}</p>
+          </div>
+        ),
+      }),
+      ...protocols.map((key) =>
+        columnHelper.display({
+          id: MARKETS[key].name,
+          header: () => (
+            <div className="flex w-full items-center gap-2">
+              <Image
+                alt=""
+                src={MARKETS[key].image}
+                className="size-4 rounded-full border border-border"
+              />
+              <p>{MARKETS[key].name}</p>
+            </div>
+          ),
+          cell: ({ row }) => <FRCell data={row.original} market={MARKETS[key].key} />,
+        })
+      ),
+    ],
+    [protocols]
   )
 
   const columnsData = useMemo(
@@ -45,7 +93,7 @@ const FundingRateTable = () => {
             ),
           }))
         : columns,
-    [isLoading]
+    [isLoading, columns]
   )
 
   const table = useReactTable<FREntry>({

@@ -1,6 +1,7 @@
 interface FormatOptions {
   shortenLongNumbers?: boolean
   allowNegatives?: boolean
+  absolute?: boolean
   decimals?: number
 }
 
@@ -24,12 +25,8 @@ interface FormatOptions {
   allowNegatives?: boolean
 }
 
-export const formatPercentage = (
-  number?: number | string | null,
-  absolute?: boolean,
-  decimals?: number
-) => {
-  const decimalPlaces = decimals || 2
+export const formatPercentage = (number?: number | string | null, options?: FormatOptions) => {
+  const decimalPlaces = options?.decimals || 2
 
   if (number === undefined || number === null) {
     return '--/--'
@@ -37,7 +34,7 @@ export const formatPercentage = (
 
   let percentage: number | string = Number(number)
 
-  if (absolute) {
+  if (options?.absolute) {
     percentage = Math.abs(percentage)
   }
 

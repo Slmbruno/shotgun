@@ -11,11 +11,9 @@ import useFRRankingQuery, { FRRanking } from './useFRRankingQuery'
 const StatsCard = ({
   title,
   query,
-  percentage = false,
 }: {
   title: string
   query: UseQueryResult<FRRanking, Error>
-  percentage?: boolean
   isLoading?: boolean
 }) => {
   return (
@@ -36,32 +34,28 @@ const StatsCard = ({
                   <Skeleton className="h-5 w-20" />
                 </div>
               ))
-          : Object.entries(query.data || {}).map(([protocol, entry]) => {
-              const value = percentage ? entry.change_24h : entry.value
-
-              return (
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Image
-                      alt=""
-                      src={MARKETS[protocol as MarketKeys].image}
-                      className="size-4 rounded-full border border-border-secondary"
-                    />
-                    <p className="text-text-secondary">{protocol}</p>
-                  </div>
-
-                  <p
-                    className={cn({
-                      'text-text-muted': value === null,
-                      'text-[#80C69A]': value && value > 0,
-                      'text-[#E57070]': value && value < 0,
-                    })}
-                  >
-                    {percentage ? formatPercentage(value) : formatAmount(value)}
-                  </p>
+          : Object.entries(query.data || {}).map(([protocol, value]) => (
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Image
+                    alt=""
+                    src={MARKETS[protocol as MarketKeys].image}
+                    className="size-4 rounded-full border border-border-secondary"
+                  />
+                  <p className="text-text-secondary">{protocol}</p>
                 </div>
-              )
-            })}
+
+                <p
+                  className={cn({
+                    'text-text-muted': value === null,
+                    'text-[#80C69A]': value && value > 0,
+                    'text-[#E57070]': value && value < 0,
+                  })}
+                >
+                  {formatPercentage(value, { decimals: 4 })}
+                </p>
+              </div>
+            ))}
       </div>
     </div>
   )
@@ -75,19 +69,19 @@ const FRStats = ({ denom }: Props) => {
   const highestFRQuery = useFRRankingQuery({
     denom,
     ranking: 'HIGHEST',
-    side: 'BOTH',
+    limit: 5,
   })
 
-  const lowestOIQuery = useFRRankingQuery({
+  const lowestFRQuery = useFRRankingQuery({
     denom,
     ranking: 'LOWEST',
-    side: 'BOTH',
+    limit: 5,
   })
 
   return (
     <div className="flex w-[20%] flex-col gap-6">
       <StatsCard title="Highest Funding Rate" query={highestFRQuery} />
-      <StatsCard title="Lowest Funding Rate" query={lowestOIQuery} />
+      <StatsCard title="Lowest Funding Rate" query={lowestFRQuery} />
     </div>
   )
 }
