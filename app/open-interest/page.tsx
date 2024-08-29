@@ -26,8 +26,9 @@ import ExchangesDialog from '../funding-rate/ExchangesDialog'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
-import { mapSeriesData } from '../../utils/timeSeries'
 import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
+import { TimeSeriesEntry } from '../../types/timeSeries'
+import { SeriesMap, TimeSeriesPoint } from '../../utils/timeSeries'
 
 type Props = {
   active: boolean
@@ -77,14 +78,43 @@ function OpenInterest() {
     tier,
   })
 
-  const { data: seriesData } = useMemo(() => {
-    if (!data) return { data: [] }
+  const { data: seriesData, cummulativeData } = useMemo(() => {
+    // TODO: improve
+    if (!data) return { data: [], cummulativeData: [] }
 
-    return {
-      data: data.map((entry) => ({
+    const seriesData: {
+      series: SeriesMap
+      name: MarketKeys | undefined
+    }[] = []
+
+    let cummulativeData: SeriesMap = []
+
+    const mapSeriesData = (data: TimeSeriesEntry[]): SeriesMap => {
+      const seriesData = data.map((entry, index) => {
+        cummulativeData[index] = {
+          x: new Date(Number(entry[0]) * 1000).getTime(),
+          y: Number(cummulativeData[index] ? cummulativeData[index].y : 0) + Number(entry[1]),
+        }
+
+        return {
+          x: new Date(Number(entry[0]) * 1000).getTime(),
+          y: entry[1],
+        }
+      })
+
+      return seriesData
+    }
+
+    data.forEach((entry) => {
+      seriesData.push({
         series: mapSeriesData(Object.entries(entry?.data?.timeseries || {})),
         name: entry?.protocol,
-      })),
+      })
+    })
+
+    return {
+      cummulativeData,
+      data: seriesData,
     }
   }, [data])
 
@@ -185,7 +215,7 @@ function OpenInterest() {
               <Loading />
             </div>
           ) : (
-            <OIChart data={seriesData} />
+            <OIChart data={seriesData} cummulativeData={cummulativeData} />
           )}
         </div>
       </div>

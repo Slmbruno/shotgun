@@ -12,11 +12,12 @@ type Props = {
     series: SeriesMap
     name: MarketKeys | undefined
   }[]
+  cummulativeData: SeriesMap
 }
 
 const colors = ['#B3DAF6', '#F6B3DA', '#DAF6B3', '#B3F6DA', '#DAF6B3']
 
-const OIChart = ({ data }: Props) => {
+const OIChart = ({ data, cummulativeData }: Props) => {
   const options: Highcharts.Options = {
     chart: {
       backgroundColor: 'transparent',
@@ -43,14 +44,24 @@ const OIChart = ({ data }: Props) => {
     },
     tooltip: { shared: true },
     legend: { itemStyle: { color: '#A9B0D1' } },
-    series: data.map((entry, index) => ({
-      type: 'column',
-      color: colors[index % colors.length],
-      stack: index,
-      marker: { enabled: false },
-      data: entry.series,
-      name: entry.name,
-    })),
+    series: [
+      ...data.map((entry, index) => ({
+        type: 'column' as const,
+        color: colors[index % colors.length],
+        stack: index,
+        marker: { enabled: false },
+        data: entry.series,
+        name: entry.name,
+      })),
+      {
+        type: 'line' as const,
+        name: 'Cumulative',
+        data: cummulativeData,
+        color: '#ADD8E6',
+        marker: { enabled: false },
+        tooltip: { valueSuffix: ' units' },
+      },
+    ],
     plotOptions: {
       column: {
         stacking: 'normal',
