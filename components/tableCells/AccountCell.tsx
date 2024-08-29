@@ -1,7 +1,7 @@
 'use client'
 
 import Identicon from 'react-identicons'
-import { Check, Copy, PersonStanding, User } from 'lucide-react'
+import { Check, Copy, User } from 'lucide-react'
 
 import { Image, ImagesStack } from '../ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'

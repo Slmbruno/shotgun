@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { Favorites } from './useGetFavoritesList'
+import { Favorites } from './types'
 import handleApiResponse from '../../../utils/api'
 import { useSettingsStore } from '../../../stores'
 import { queryKeys } from '../../overview/queryKeys'

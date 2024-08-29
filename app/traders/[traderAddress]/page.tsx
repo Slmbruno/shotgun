@@ -8,12 +8,12 @@ import { useParams } from 'next/navigation'
 import { Copy, Share2 } from 'react-feather'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 import {
-  Crosshair,
-  Radio,
-  ChartNoAxesColumn,
-  EllipsisVertical,
-  Share2Icon,
   Star,
+  Radio,
+  Crosshair,
+  Share2Icon,
+  EllipsisVertical,
+  ChartNoAxesColumn,
 } from 'lucide-react'
 
 import { useTierStatsQuery, useTraderActivityFeedQuery } from '../hooks'

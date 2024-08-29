@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
+import { Favorites } from './types'
 import handleApiResponse from '../../../utils/api'
 import { useSettingsStore } from '../../../stores'
 import { queryKeys } from '../../overview/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { Favorites } from './types'
 
 type InputArgs = {
   list_id: string
