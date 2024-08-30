@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, Square, X } from 'react-feather'
 
 import { TradeAction } from '../../../../types'
 import { Cell, TimeCell } from '../../../../components/tableCells'
+import { RefreshCcw } from 'lucide-react'
 
 const columnHelper = createColumnHelper<TradeAction>()
 
@@ -22,6 +23,12 @@ export const columns = [
             {row.original.type === 'LIQUIDATE' ? (
               <>
                 <Square size={16} className="stroke-text-muted" />
+
+                <p className="capitalize">{row.original.type.toLowerCase()}</p>
+              </>
+            ) : row.original.type === 'MODIFY_COLLATERAL' ? (
+              <>
+                <RefreshCcw size={16} className="stroke-text-muted" />
 
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
               </>

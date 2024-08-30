@@ -20,6 +20,7 @@ import { cn, copyClipboard } from '../../../utils'
 import { MARKETS } from '../../../constants/markets'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { formatAddress, formatPercentage } from '../../../utils/format'
+import { Sheet, SheetContent } from '../../../components/ui/Sheet'
 
 const mapSeriesData = (
   data: [string, { pnl: number | null; roi: number | null }][]
@@ -78,13 +79,13 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
   }, [isLoading, timeSeriesData])
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-sm lg:!max-w-[1000px]">
-        <DialogHeader>
-          <DialogTitle>Trade Details</DialogTitle>
-        </DialogHeader>
+    <Sheet open={isOpen} onOpenChange={onClose}>
+      <SheetContent>
+        <div className="flex items-center gap-3 px-6 py-4">
+          <h1 className="text-lg">Trade Details</h1>
+        </div>
 
-        <div className="flex size-full items-center justify-between px-4 py-3">
+        <div className="flex items-center justify-between border-y border-border-background px-4 py-3">
           <div className="flex items-center gap-2">
             <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
               <Identicon string={wallet_address} size={24} />
@@ -114,11 +115,10 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
           </div>
         </div>
 
-        <div className="custom-scrollbar flex max-h-[700px] flex-col gap-4 overflow-auto">
-          <TradeTable tradeId={id} unrealisedPnL={unrealisedPnL} />
-
-          <div className="px-4 py-2">
+        <div className="custom-scrollbar flex max-h-[700px] flex-col overflow-auto">
+          <div className="px-4 py-4">
             <p>Trade PnL</p>
+
             {isLoading ? (
               <Skeleton className="flex h-9 w-40" />
             ) : (
@@ -146,10 +146,12 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
             </div>
           </div>
 
+          <TradeTable tradeId={id} unrealisedPnL={unrealisedPnL} />
+
           <TradeActionsTable tradeId={id} />
         </div>
-      </DialogContent>
-    </Dialog>
+      </SheetContent>
+    </Sheet>
   )
 }
 

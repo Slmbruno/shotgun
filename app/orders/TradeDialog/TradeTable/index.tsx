@@ -42,9 +42,9 @@ const TradeTable = ({ tradeId, unrealisedPnL }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar relative shrink-0 overflow-x-scroll border-b border-border-secondary">
+    <div className="custom-scrollbar relative shrink-0 overflow-x-scroll bg-[#1C2031]">
       <table className="size-full border-collapse">
-        <thead className="bg-[#1E2034]">
+        <thead className="border-b border-border-secondary">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="flex">
               {headerGroup.headers.map((header) => (

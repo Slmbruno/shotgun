@@ -45,7 +45,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
   return (
     <div className="custom-scrollbar relative w-full overflow-auto">
       <table className="size-full border-collapse">
-        <thead className="sticky top-0 z-20 grid bg-[#1E2034]">
+        <thead className="sticky top-0 z-20 border-b border-border-secondary">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="flex">
               {headerGroup.headers.map((header) => (
@@ -58,7 +58,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                       ['justify-end']:
                         header.id === 'Size Delta' ||
                         header.id === 'Market Price' ||
-                        header.id === 'Collateral Delta',
+                        header.id === 'Coll. Delta',
                     }
                   )}
                 >
@@ -85,7 +85,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                       ['justify-end']:
                         cell.column.id === 'Size Delta' ||
                         cell.column.id === 'Market Price' ||
-                        cell.column.id === 'Collateral Delta',
+                        cell.column.id === 'Coll. Delta',
                       ['border-t border-border-background']: index > 0,
                     })}
                   >
