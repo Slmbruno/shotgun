@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import Head from 'next/head'
 import { Search, Share2 } from 'react-feather'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
@@ -22,10 +22,10 @@ import FundingRateChart from './FundingRateChart'
 import { Button, Input } from '../../components/ui'
 
 import { cn } from '../../utils'
-import { Tier, tierLabelMap } from '../../types'
 import { mapSeriesData } from '../../utils/timeSeries'
 import { ComboboxDemo } from '../open-interest/Combobox'
 import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
+import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
 
 type Props = {
   active: boolean
@@ -38,9 +38,7 @@ const TabButton = ({ active, children, ...props }: Props) => {
       {...props}
       className={cn(
         'rounded-full border border-background-surface1 px-4 py-2',
-        active
-          ? 'bg-background-surface1 text-white'
-          : 'bg-background-surface text-loss-focus hover:bg-[#34384E]'
+        active ? 'bg-background-surface1 text-white' : 'bg-background-surface hover:bg-[#34384E]'
       )}
     >
       {children}
@@ -48,15 +46,11 @@ const TabButton = ({ active, children, ...props }: Props) => {
   )
 }
 
-const tabs = ['All', 'DEXes', 'CEXes'] as const
-type Tab = (typeof tabs)[number]
-
 function OpenInterest() {
-  const [primaryTab, setPrimaryTab] = useState<Tab>('All')
-  const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
-
-  const [{ token: denom, tier, protocols }, serParams] = useQueryStates({
+  const [{ token, tier, protocols, primaryTab, secondaryTab }, setParams] = useQueryStates({
     token: parseAsString.withDefault('BTC'),
+    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
       envEnabledProtocols
@@ -65,7 +59,7 @@ function OpenInterest() {
 
   const { data, isLoading } = useFRTimeSeriesQuery({
     protocols,
-    token: denom,
+    token,
     tier,
   })
 
@@ -90,9 +84,13 @@ function OpenInterest() {
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {tabs.map((tab, index) => (
-            <TabButton key={index} active={primaryTab === tab} onClick={() => setPrimaryTab(tab)}>
-              {tab}
+          {Object.values(ExchangeType).map((tab, index) => (
+            <TabButton
+              key={index}
+              active={primaryTab === tab}
+              onClick={() => setParams({ primaryTab: tab })}
+            >
+              {exchangeTypeLabelMap[tab]}
             </TabButton>
           ))}
         </div>
@@ -118,13 +116,13 @@ function OpenInterest() {
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {tabs.map((tab, index) => (
+          {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
               key={index}
               active={secondaryTab === tab}
-              onClick={() => setSecondaryTab(tab)}
+              onClick={() => setParams({ secondaryTab: tab })}
             >
-              {tab}
+              {exchangeTypeLabelMap[tab]}
             </TabButton>
           ))}
         </div>
@@ -133,12 +131,12 @@ function OpenInterest() {
       </div>
 
       <div className="flex gap-6">
-        <FRStats denom={denom} />
+        <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />
 
         <div className="h-full w-[80%] rounded-2xl border border-border-background p-4">
           <div className="flex items-center justify-between">
             <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
-            <Select defaultValue={tier} onValueChange={(val) => serParams({ tier: val as Tier })}>
+            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
               <SelectTrigger className="w-[150px]">
                 <SelectValue placeholder="Sort By" />
               </SelectTrigger>

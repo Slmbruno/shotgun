@@ -19,6 +19,7 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { OIEntry } from '../types'
+import { ExchangeType } from '../../../types'
 import { envEnabledProtocols, MarketKeys, MARKETS } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<OIEntry>()
@@ -28,14 +29,19 @@ export type TradesSortType = (typeof tradesSorting)[number]
 const PAGE_SIZE = 10
 
 const OpenInterestTable = () => {
-  const [{ page, protocols }, setParams] = useQueryStates({
+  const [{ page, protocols, primaryTab, secondaryTab }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
+    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
       envEnabledProtocols
     ),
   })
 
   const { data: tableData, isLoading } = useOIQuery({
+    exchange: primaryTab,
+    protocols,
+    side: 'BOTH',
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,
   })

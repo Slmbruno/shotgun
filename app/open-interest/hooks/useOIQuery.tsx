@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { OIEntry } from '../types'
+import { OIEntry, Side } from '../types'
+import { ExchangeType } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
+import { MarketKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 type ApiResponse = {
@@ -13,6 +15,9 @@ type ApiResponse = {
 export type OIArgs = {
   offset: number
   limit: number
+  side: Side
+  exchange: ExchangeType
+  protocols: MarketKeys[]
 }
 
 const useOIQuery = (args: OIArgs) => {
@@ -23,8 +28,17 @@ const useOIQuery = (args: OIArgs) => {
 
       url.searchParams.append('offset', args.offset.toString())
       url.searchParams.append('limit', args.limit.toString())
+      url.searchParams.append('side', args.side.toString())
+      url.searchParams.append('exchange', args.exchange.toString())
 
-      const res = await fetch(url.toString())
+      const res = await fetch(url.toString(), {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ protocols: args.protocols }),
+      })
 
       return handleApiResponse(res)
     },

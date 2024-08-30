@@ -19,6 +19,7 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { envEnabledProtocols, MarketKeys, MARKETS } from '../../../constants/markets'
+import { ExchangeType } from '../../../types'
 
 const columnHelper = createColumnHelper<FREntry>()
 
@@ -28,16 +29,19 @@ export type TradesSortType = (typeof tradesSorting)[number]
 const PAGE_SIZE = 10
 
 const FundingRateTable = () => {
-  const [{ page, protocols }, setParams] = useQueryStates({
+  const [{ page, protocols, primaryTab }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
+    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
       envEnabledProtocols
     ),
   })
 
   const { data: tableData, isLoading } = useFRQuery({
+    exchange: primaryTab,
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,
+    protocols,
   })
 
   const data = useMemo(

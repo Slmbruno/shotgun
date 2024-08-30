@@ -7,6 +7,7 @@ import { cn } from '../../utils'
 import { formatPercentage } from '../../utils/format'
 import { MarketKeys, MARKETS } from '../../constants/markets'
 import useFRRankingQuery, { FRRanking } from './hooks/useFRRankingQuery'
+import { ExchangeType } from '../../types'
 
 const StatsCard = ({
   title,
@@ -63,16 +64,22 @@ const StatsCard = ({
 
 type Props = {
   denom: string
+  exchange: ExchangeType
+  protocols: MarketKeys[]
 }
 
-const FRStats = ({ denom }: Props) => {
+const FRStats = ({ denom, exchange, protocols }: Props) => {
   const highestFRQuery = useFRRankingQuery({
+    protocols,
+    exchange,
     denom,
     ranking: 'HIGHEST',
     limit: 5,
   })
 
   const lowestFRQuery = useFRRankingQuery({
+    protocols,
+    exchange,
     denom,
     ranking: 'LOWEST',
     limit: 5,

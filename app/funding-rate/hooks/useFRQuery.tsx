@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { MarketToken } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
 import { MarketKeys } from '../../../constants/markets'
+import { ExchangeType, MarketToken } from '../../../types'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 export type FREntry = {
@@ -14,6 +14,8 @@ export type FREntry = {
 export type FRArgs = {
   offset: number
   limit: number
+  exchange: ExchangeType
+  protocols: MarketKeys[]
 }
 
 type ApiResponse = {
@@ -29,8 +31,16 @@ const useFRQuery = (args: FRArgs) => {
 
       url.searchParams.append('offset', args.offset.toString())
       url.searchParams.append('limit', args.limit.toString())
+      url.searchParams.append('exchange', args.exchange.toString())
 
-      const res = await fetch(url.toString())
+      const res = await fetch(url.toString(), {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ protocols: args.protocols }),
+      })
 
       return handleApiResponse(res)
     },

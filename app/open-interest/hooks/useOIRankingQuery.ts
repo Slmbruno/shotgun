@@ -1,16 +1,19 @@
 import { useQuery } from '@tanstack/react-query'
 
+import { Side } from '../types'
+import { ExchangeType } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
 import { MarketKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { Side } from '../types'
 
 export type OIRankingArgs = {
   denom: string | null
   ranking: 'HIGHEST' | 'LOWEST'
   side: Side
   by_24h: boolean
+  exchange: ExchangeType
+  protocols: MarketKeys[]
 }
 
 export type OIRanking = {
@@ -30,8 +33,16 @@ const useOIRankingQuery = (args: OIRankingArgs) => {
       url.searchParams.append('ranking', args.ranking.toString())
       url.searchParams.append('side', args.side)
       url.searchParams.append('by_24h', args.by_24h.toString())
+      url.searchParams.append('exchange', args.exchange.toString())
 
-      const res = await fetch(url.toString())
+      const res = await fetch(url.toString(), {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ protocols: args.protocols }),
+      })
 
       return handleApiResponse(res)
     },

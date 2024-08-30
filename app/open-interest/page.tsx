@@ -4,7 +4,14 @@ import { useMemo, useState } from 'react'
 import Head from 'next/head'
 import { Settings } from 'lucide-react'
 import { Search, Share2 } from 'react-feather'
-import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
+import {
+  parseAsArrayOf,
+  parseAsString,
+  parseAsStringEnum,
+  parseAsStringLiteral,
+  useQueryState,
+  useQueryStates,
+} from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
 import { useOITimeSeriesQueries } from './hooks'
@@ -25,10 +32,10 @@ import OpenInterestTable from './OpenInterestTable'
 import ExchangesDialog from '../funding-rate/ExchangesDialog'
 
 import { cn } from '../../utils'
-import { Tier, tierLabelMap } from '../../types'
 import { SeriesMap } from '../../utils/timeSeries'
 import { TimeSeriesEntry } from '../../types/timeSeries'
 import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
+import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
 
 type Props = {
   active: boolean
@@ -41,9 +48,7 @@ const TabButton = ({ active, children, ...props }: Props) => {
       {...props}
       className={cn(
         'rounded-full border border-background-surface1 px-4 py-2',
-        active
-          ? 'bg-background-surface1 text-white'
-          : 'bg-background-surface text-loss-focus hover:bg-[#34384E]'
+        active ? 'bg-background-surface1 text-white' : 'bg-background-surface hover:bg-[#34384E]'
       )}
     >
       {children}
@@ -51,29 +56,22 @@ const TabButton = ({ active, children, ...props }: Props) => {
   )
 }
 
-const tabs = ['All', 'DEXes', 'CEXes'] as const
-type Tab = (typeof tabs)[number]
-
 function OpenInterest() {
-  const [primaryTab, setPrimaryTab] = useState<Tab>('All')
-  const [secondaryTab, setSecondaryTab] = useState<Tab>('All')
-
   const isDesktop = useIsDesktop()
 
-  const [tier, setTier] = useQueryState(
-    'tier',
-    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
-  )
-  const [protocols] = useQueryState(
-    'protocols',
-    parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(envEnabledProtocols)
-  )
-
-  const [denom] = useQueryState('token', parseAsString.withDefault('BTC')) //TODO : repeated
+  const [{ tier, protocols, primaryTab, secondaryTab, token }, setParams] = useQueryStates({
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
+    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
+      envEnabledProtocols
+    ),
+    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+    token: parseAsString.withDefault('BTC'), //TODO : repeated
+  })
 
   const { data, isLoading } = useOITimeSeriesQueries({
     protocols,
-    token: denom,
+    token,
     side: 'BOTH',
     tier,
   })
@@ -128,9 +126,13 @@ function OpenInterest() {
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {tabs.map((tab, index) => (
-            <TabButton key={index} active={primaryTab === tab} onClick={() => setPrimaryTab(tab)}>
-              {tab}
+          {Object.values(ExchangeType).map((tab, index) => (
+            <TabButton
+              key={index}
+              active={primaryTab === tab}
+              onClick={() => setParams({ primaryTab: tab })}
+            >
+              {exchangeTypeLabelMap[tab]}
             </TabButton>
           ))}
         </div>
@@ -170,13 +172,13 @@ function OpenInterest() {
 
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {tabs.map((tab, index) => (
+          {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
               key={index}
               active={secondaryTab === tab}
-              onClick={() => setSecondaryTab(tab)}
+              onClick={() => setParams({ secondaryTab: tab })}
             >
-              {tab}
+              {exchangeTypeLabelMap[tab]}
             </TabButton>
           ))}
         </div>
@@ -190,12 +192,12 @@ function OpenInterest() {
         )}
       </div>
 
-      <OIStats denom={denom} />
+      <OIStats denom={token} />
 
       <div className="mt-8 rounded-2xl border border-border-background p-4">
         <div className="flex items-center justify-between">
           <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
-          <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
             <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>

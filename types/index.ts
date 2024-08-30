@@ -1,6 +1,18 @@
 import { ActivityFeed } from '../app/overview/hooks/useGlobalActivityFeedQuery'
 import { MarketKeys } from '../constants/markets'
 
+export enum ExchangeType {
+  BOTH = 'BOTH',
+  DEX = 'DEX',
+  CEX = 'CEX',
+}
+
+export const exchangeTypeLabelMap = {
+  [ExchangeType.BOTH]: 'All',
+  [ExchangeType.DEX]: 'DEXes',
+  [ExchangeType.CEX]: 'CEXes',
+}
+
 export type Pagination = {
   protocol: MarketKeys
   current_offset: number
