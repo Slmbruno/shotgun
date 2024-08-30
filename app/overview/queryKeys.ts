@@ -1,12 +1,12 @@
 import { SortDir, Tier } from '../../types'
-import { FRArgs } from '../funding-rate/useFRQuery'
-import { OIArgs } from '../open-interest/useOIQuery'
 import { MarketKeys } from '../../constants/markets'
-import { FRRankingArgs } from '../funding-rate/useFRRankingQuery'
-import { OIRankingArgs } from '../open-interest/useOIRRankingQuery'
+import { FRArgs } from '../funding-rate/hooks/useFRQuery'
+import { OIArgs } from '../open-interest/hooks/useOIQuery'
 import { ReferralsSorting } from '../referral/GlobalReferralsTable'
-import { FRTimeSeriesArgs } from '../funding-rate/useFRTimeSeriesQuery'
-import { OITimeSeriesArgs } from '../open-interest/useOITimeSeriesQueries'
+import { FRRankingArgs } from '../funding-rate/hooks/useFRRankingQuery'
+import { OIRankingArgs } from '../open-interest/hooks/useOIRankingQuery'
+import { FRTimeSeriesArgs } from '../funding-rate/hooks/useFRTimeSeriesQuery'
+import { OITimeSeriesArgs } from '../open-interest/hooks/useOITimeSeriesQueries'
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: MarketKeys | null) => [
