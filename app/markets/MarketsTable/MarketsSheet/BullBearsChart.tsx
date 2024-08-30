@@ -4,6 +4,7 @@ import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsReact from 'highcharts-react-official'
+
 import { formatPercentage } from '../../../../utils/format'
 
 // init the module

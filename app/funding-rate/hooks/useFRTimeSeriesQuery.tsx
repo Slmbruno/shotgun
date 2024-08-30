@@ -1,11 +1,11 @@
 import { useQueries, useQuery } from '@tanstack/react-query'
 
-import { Tier } from '../../types'
-import handleApiResponse from '../../utils/api'
-import { queryKeys } from '../overview/queryKeys'
-import { MarketKeys } from '../../constants/markets'
-import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
-import { TimeSeriesEvent, TimeSeriesResponse } from '../../types/timeSeries'
+import { Tier } from '../../../types'
+import handleApiResponse from '../../../utils/api'
+import { queryKeys } from '../../overview/queryKeys'
+import { MarketKeys } from '../../../constants/markets'
+import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { TimeSeriesEvent, TimeSeriesResponse } from '../../../types/timeSeries'
 
 export type FRTimeSeries = {
   timeseries: TimeSeriesResponse
@@ -31,7 +31,7 @@ const useFRTimeSeriesQuery = (args: FRTimeSeriesArgs) => {
 
         const res = await fetch(url.toString())
 
-        return { data: await handleApiResponse(res), protocol } // Return both data and protocol
+        return { data: await handleApiResponse(res), protocol }
       },
     })),
     combine: (res) => ({
@@ -41,7 +41,7 @@ const useFRTimeSeriesQuery = (args: FRTimeSeriesArgs) => {
       ) as {
         data: FRTimeSeries | undefined
         protocol: MarketKeys | undefined
-      }[],
+      }[], // TODO
     }),
   })
 }

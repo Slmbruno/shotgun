@@ -4,8 +4,8 @@ import React from 'react'
 
 import { useCurrencyFormat } from '../../../hooks'
 
+import { OIEntry } from '../types'
 import { cn } from '../../../utils'
-import { OIEntry } from '../useOIQuery'
 import { MarketKeys } from '../../../constants/markets'
 import { formatPercentage } from '../../../utils/format'
 

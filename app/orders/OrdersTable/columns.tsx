@@ -1,8 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Trade, TradeStatus } from '../../../types'
 import LiquidationCell from '../../../components/tableCells/LiquidationCell'
 import { Cell, TimeCell, EntryCell, TraderAddressCell } from '../../../components/tableCells'
+
+import { Trade, TradeStatus } from '../../../types'
 
 const columnHelper = createColumnHelper<Trade>()
 

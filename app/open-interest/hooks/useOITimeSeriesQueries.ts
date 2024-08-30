@@ -1,11 +1,12 @@
-import { useQueries, useQuery } from '@tanstack/react-query'
+import { useQueries } from '@tanstack/react-query'
 
-import { Tier } from '../../types'
-import handleApiResponse from '../../utils/api'
-import { queryKeys } from '../overview/queryKeys'
-import { MarketKeys } from '../../constants/markets'
-import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
-import { TimeSeriesEvent, TimeSeriesResponse } from '../../types/timeSeries'
+import { Side } from '../types'
+import { Tier } from '../../../types'
+import handleApiResponse from '../../../utils/api'
+import { queryKeys } from '../../overview/queryKeys'
+import { MarketKeys } from '../../../constants/markets'
+import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { TimeSeriesEvent, TimeSeriesResponse } from '../../../types/timeSeries'
 
 export type OITimeSeries = {
   timeseries: TimeSeriesResponse
@@ -15,7 +16,7 @@ export type OITimeSeries = {
 export type OITimeSeriesArgs = {
   protocols: MarketKeys[]
   token: string
-  side: 'SHORT' | 'LONG' | 'BOTH'
+  side: Side
   tier: Tier
 }
 
@@ -33,7 +34,7 @@ const useOITimeSeriesQueries = (args: OITimeSeriesArgs) => {
 
         const res = await fetch(url.toString())
 
-        return { data: await handleApiResponse(res), protocol } // Return both data and protocol
+        return { data: await handleApiResponse(res), protocol }
       },
     })),
     combine: (res) => ({
@@ -43,7 +44,7 @@ const useOITimeSeriesQueries = (args: OITimeSeriesArgs) => {
       ) as {
         data: OITimeSeries | undefined
         protocol: MarketKeys | undefined
-      }[],
+      }[], // TODO
     }),
   })
 }

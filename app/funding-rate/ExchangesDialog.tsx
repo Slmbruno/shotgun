@@ -16,7 +16,7 @@ import {
 import { Button } from '../../components/ui'
 import FilterRow from '../markets/MarketsTable/FiltersRow'
 
-import { envEnabledProtocols, MarketInfo, MarketKeys, MARKETS } from '../../constants/markets'
+import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
 
 const ExchangesDialog = () => {
   const [activeItems, setActiveItems] = useState<MarketKeys[]>([])

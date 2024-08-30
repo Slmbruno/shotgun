@@ -4,7 +4,7 @@ import OrdersTable from './OrdersTable'
 
 function Orders() {
   return (
-    <div className="flex h-full flex-col">
+    <div className="mx-auto flex size-full flex-col" style={{ maxWidth: 1330 }}>
       <Head>
         <title>Orders</title>
       </Head>

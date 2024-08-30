@@ -2,10 +2,13 @@ import React from 'react'
 import { SetValues } from 'nuqs'
 import { ChevronLeft, ChevronRight } from 'react-feather'
 
+import { useIsDesktop } from '../hooks'
+
 import { Skeleton } from './ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select'
+
 import { cn } from '../utils'
-import { useIsDesktop } from '../hooks'
+import { formatAmount } from '../utils/format'
 
 type Props = {
   pageSize: number
@@ -33,11 +36,11 @@ const TableFooter = ({
   return (
     <div
       className={cn(
-        'flex items-center whitespace-nowrap border-x border-b border-border-background py-1 pl-3 text-xs lg:px-4 lg:py-2',
+        'flex items-center whitespace-nowrap border-t border-border-secondary py-1 pl-3 text-xs lg:px-4 lg:py-2',
         showTotal ? 'justify-between' : 'justify-end'
       )}
     >
-      {showTotal && <p>{total} Traders found</p>}
+      {showTotal && <p>{formatAmount(total, { decimals: 0 })} Traders found</p>}
 
       <div className="flex items-center gap-2">
         {showPageSize && (

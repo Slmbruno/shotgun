@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import handleApiResponse from '../../utils/api'
-import { queryKeys } from '../overview/queryKeys'
-import { MarketKeys } from '../../constants/markets'
-import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
+import handleApiResponse from '../../../utils/api'
+import { queryKeys } from '../../overview/queryKeys'
+import { MarketKeys } from '../../../constants/markets'
+import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 export type FRRankingArgs = {
   denom: string | null

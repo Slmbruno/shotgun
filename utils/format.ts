@@ -29,7 +29,7 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
     return prefix + abbreviateNumber(absValue)
   }
 
-  return prefix + formatValue(absValue, options?.decimals || 2)
+  return prefix + formatValue(absValue, options?.decimals ?? 2)
 }
 
 export const formatPercentage = (number?: number | string | null, options?: FormatOptions) => {

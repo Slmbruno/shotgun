@@ -32,7 +32,7 @@ const config: Config = {
           focus: '#2E4060',
         },
         background: {
-          DEFAULT: '#131520',
+          DEFAULT: '#0F1018',
           surface: '#181A27',
           surface1: '#25293D',
           surface2: '#2D3247',

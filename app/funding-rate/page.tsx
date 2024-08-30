@@ -5,7 +5,7 @@ import Head from 'next/head'
 import { Search, Share2 } from 'react-feather'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
 
-import useFRTimeSeriesQuery from './useFRTimeSeriesQuery'
+import { useFRTimeSeriesQuery } from './hooks'
 
 import {
   Select,
@@ -18,19 +18,20 @@ import FRStats from './FRStats'
 import Loading from '../loading'
 import ExchangesDialog from './ExchangesDialog'
 import FundingRateTable from './FundingRateTable'
-import { Button, Input } from '../../components/ui'
 import FundingRateChart from './FundingRateChart'
+import { Button, Input } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
-import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
+import { mapSeriesData } from '../../utils/timeSeries'
 import { ComboboxDemo } from '../open-interest/Combobox'
-import { mapSeriesData, mapTimeSeriesData } from '../../utils/timeSeries'
+import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
 
 type Props = {
   active: boolean
 } & React.ButtonHTMLAttributes<HTMLButtonElement>
 
+// TODO
 const TabButton = ({ active, children, ...props }: Props) => {
   return (
     <button

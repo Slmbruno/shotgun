@@ -7,7 +7,7 @@ import { Search, Share2 } from 'react-feather'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
-import useOITimeSeriesQueries from './useOITimeSeriesQueries'
+import { useOITimeSeriesQueries } from './hooks'
 
 import {
   Select,
@@ -26,9 +26,9 @@ import ExchangesDialog from '../funding-rate/ExchangesDialog'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
-import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
+import { SeriesMap } from '../../utils/timeSeries'
 import { TimeSeriesEntry } from '../../types/timeSeries'
-import { SeriesMap, TimeSeriesPoint } from '../../utils/timeSeries'
+import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
 
 type Props = {
   active: boolean

@@ -8,9 +8,9 @@ import { useTradesQuery } from '../../../hooks/queries'
 
 import TradeDialog from '../TradeDialog'
 import TableFooter from '../../../components/TableFooter'
+import { Skeleton, TabSwitch } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
-import { Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
@@ -109,7 +109,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
     <>
       {withFilters && (
         <div>
-          <div className="flex justify-between px-4 py-[10px]">
+          <div className="flex justify-between py-[10px]">
             <div className="flex items-center gap-6">
               <TabSwitch
                 activeTab={activeTab}
@@ -141,15 +141,14 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
       )}
 
       <div
-        className={cn(
-          'custom-scrollbar relative h-full overflow-auto border border-border-background',
-          { 'rounded-t-[10px]': withFilters }
-        )}
+        className={cn('custom-scrollbar relative h-full overflow-auto', {
+          // 'rounded-t-[10px]': withFilters,
+        })}
       >
         <table className="size-full border-collapse">
           <thead className="sticky top-0 bg-background">
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex border-b border-border-background">
+              <tr key={headerGroup.id} className="flex border-y border-border-secondary">
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
@@ -222,7 +221,9 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
                 <tr
                   key={row.id}
                   onClick={(e) => handleRowClick(e, row.original)}
-                  className="flex w-full cursor-pointer hover:bg-hover"
+                  className={cn('flex w-full cursor-pointer hover:bg-hover', {
+                    'bg-[#171822]': index % 2 === 0,
+                  })}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td
@@ -234,7 +235,6 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
                           cell.column.id === 'Leverage' ||
                           cell.column.id === 'Paid Fees' ||
                           cell.column.id === 'Liq. Price',
-                        ['border-t border-border-background']: index > 0,
                       })}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

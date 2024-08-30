@@ -1,14 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
 
-import handleApiResponse from '../../utils/api'
-import { queryKeys } from '../overview/queryKeys'
-import { MarketKeys } from '../../constants/markets'
-import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
+import handleApiResponse from '../../../utils/api'
+import { queryKeys } from '../../overview/queryKeys'
+import { MarketKeys } from '../../../constants/markets'
+import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { Side } from '../types'
 
 export type OIRankingArgs = {
   denom: string | null
   ranking: 'HIGHEST' | 'LOWEST'
-  side: 'SHORT' | 'LONG' | 'BOTH'
+  side: Side
   by_24h: boolean
 }
 

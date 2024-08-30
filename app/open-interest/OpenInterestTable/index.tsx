@@ -10,13 +10,15 @@ import {
 import { Star } from 'lucide-react'
 import { parseAsArrayOf, parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
 
+import { useOIQuery } from '../hooks'
+
 import OICell from './OICell'
 import { Image, Skeleton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
-import useOIQuery, { OIEntry } from '../useOIQuery'
+import { OIEntry } from '../types'
 import { envEnabledProtocols, MarketKeys, MARKETS } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<OIEntry>()

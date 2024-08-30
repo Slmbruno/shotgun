@@ -4,9 +4,9 @@ import { UseQueryResult } from '@tanstack/react-query'
 import { Image, Skeleton } from '../../components/ui'
 
 import { cn } from '../../utils'
+import { formatPercentage } from '../../utils/format'
 import { MarketKeys, MARKETS } from '../../constants/markets'
-import { formatAmount, formatPercentage } from '../../utils/format'
-import useFRRankingQuery, { FRRanking } from './useFRRankingQuery'
+import useFRRankingQuery, { FRRanking } from './hooks/useFRRankingQuery'
 
 const StatsCard = ({
   title,

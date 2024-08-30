@@ -1,7 +1,7 @@
 import React from 'react'
 import { UseQueryResult } from '@tanstack/react-query'
 
-import useOIRankingQuery, { OIRanking } from './useOIRRankingQuery'
+import useOIRankingQuery, { OIRanking } from './hooks/useOIRankingQuery'
 
 import { Image, Skeleton } from '../../components/ui'
 

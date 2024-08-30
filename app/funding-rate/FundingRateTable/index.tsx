@@ -10,7 +10,7 @@ import {
 import { Star } from 'lucide-react'
 import { parseAsArrayOf, parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
 
-import useFRQuery, { FREntry } from '../useFRQuery'
+import useFRQuery, { FREntry } from '../hooks/useFRQuery'
 
 import FRCell from './FRCell'
 import { Image, Skeleton } from '../../../components/ui'

@@ -1,10 +1,9 @@
 import React from 'react'
 
 import { cn } from '../../../utils'
+import { FREntry } from '../hooks/useFRQuery'
 import { MarketKeys } from '../../../constants/markets'
 import { formatPercentage } from '../../../utils/format'
-
-import { FREntry } from '../useFRQuery'
 
 type Props = {
   data: FREntry

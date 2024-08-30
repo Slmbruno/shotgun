@@ -1,22 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { MarketToken } from '../../types'
-import handleApiResponse from '../../utils/api'
-import { apiBaseUrl } from '../../hooks/useCurrenciesApi'
-import { MarketKeys } from '../../constants/markets'
-import { queryKeys } from '../overview/queryKeys'
-
-export type OIStats = {
-  [key in MarketKeys]?: {
-    value: number
-    change_24h: number
-  }
-}
-
-export type OIEntry = {
-  token: MarketToken
-  stats: OIStats
-}
+import { OIEntry } from '../types'
+import handleApiResponse from '../../../utils/api'
+import { queryKeys } from '../../overview/queryKeys'
+import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 type ApiResponse = {
   data: OIEntry[]
@@ -36,7 +23,6 @@ const useOIQuery = (args: OIArgs) => {
 
       url.searchParams.append('offset', args.offset.toString())
       url.searchParams.append('limit', args.limit.toString())
-      // url.searchParams.append('side', 'SHORT')
 
       const res = await fetch(url.toString())
 
