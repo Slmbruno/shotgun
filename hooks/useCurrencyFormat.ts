@@ -7,8 +7,7 @@ import { abbreviateNumber } from '../utils/format'
 
 interface FormatCurrencyOptions {
   withCode?: boolean
-  allowNegatives?: boolean
-  shortenLongNumbers?: boolean
+  abbreviate?: boolean
   decimalPlaces?: number
 }
 
@@ -90,7 +89,7 @@ const useCurrencyFormat = () => {
           .replace(/\d(?=(\d{3})+(?!\d))/g, '$&,')}${sufix}`
       }
 
-      if (options?.shortenLongNumbers && numberValue >= 1000) {
+      if (options?.abbreviate && numberValue >= 1000) {
         formattedValue = abbreviateNumber(numberValue)
       } else {
         formattedValue = numberValue.toFixed(decimalPlaces).replace(/\d(?=(\d{3})+(?!\d))/g, '$&,')

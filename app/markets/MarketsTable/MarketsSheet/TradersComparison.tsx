@@ -113,8 +113,8 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
             {percentage
               ? formatPercentage(long)
               : currency
-                ? formatCurrency(long, { allowNegatives: true })
-                : formatAmount(long, { shortenLongNumbers: true, allowNegatives: true })}
+                ? formatCurrency(long)
+                : formatAmount(long, { abbreviate: true })}
             {leverage ? 'x' : ''}
           </p>
         </div>
@@ -128,8 +128,8 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
             {percentage
               ? formatPercentage(short)
               : currency
-                ? formatCurrency(short, { allowNegatives: true })
-                : formatAmount(short, { shortenLongNumbers: true, allowNegatives: true })}
+                ? formatCurrency(short)
+                : formatAmount(short, { abbreviate: true })}
             {leverage ? 'x' : ''}
           </p>
           <div className="flex w-full">

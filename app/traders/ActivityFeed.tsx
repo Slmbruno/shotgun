@@ -55,8 +55,8 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
           <p className="w-8 text-text-muted">{getTimeDifference(entry.block_time)}</p>
           <p className="text-wrap text-text-secondary">
             {formatAddress(entry.wallet_address)} {entry.type.toLowerCase()}{' '}
-            {formatCurrency(entry.size_delta, { shortenLongNumbers: true })}{' '}
-            {entry.index_token.denom} {entry.is_long ? 'LONG' : 'SHORT'} on {entry.protocol}
+            {formatCurrency(entry.size_delta, { abbreviate: true })} {entry.index_token.denom}{' '}
+            {entry.is_long ? 'LONG' : 'SHORT'} on {entry.protocol}
           </p>
         </div>
       ))}

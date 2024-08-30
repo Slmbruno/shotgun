@@ -33,7 +33,7 @@ const EntryCell = ({ row }: Props) => {
 
       <div className="mx-1.5 h-3 w-px bg-background-surface3" />
 
-      <p>{formatCurrency(row.original.average_price, { shortenLongNumbers: true })}</p>
+      <p>{formatCurrency(row.original.average_price, { abbreviate: true })}</p>
     </div>
   )
 }

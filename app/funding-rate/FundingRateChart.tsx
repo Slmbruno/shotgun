@@ -17,23 +17,22 @@ type Props = {
 const colors = ['#B3DAF6', '#F6B3DA', '#DAF6B3', '#B3F6DA', '#DAF6B3']
 
 const FundingRateChart = ({ data }: Props) => {
-  console.log(data)
   const options: Highcharts.Options = {
+    credits: { enabled: false },
+    exporting: { enabled: false },
+    accessibility: { enabled: true },
     chart: {
       backgroundColor: 'transparent',
     },
     title: { text: '' },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
-
+    tooltip: { shared: true },
+    legend: { itemStyle: { color: '#A9B0D1' } },
     xAxis: {
       labels: { style: { color: '#2D3247' } },
       crosshair: true,
       type: 'datetime',
       dateTimeLabelFormats: { day: '%d %b' },
     },
-
     yAxis: {
       allowDecimals: true,
       title: { text: '' },
@@ -42,9 +41,6 @@ const FundingRateChart = ({ data }: Props) => {
         style: { color: '#2D3247' },
       },
     },
-
-    tooltip: { shared: true },
-    legend: { itemStyle: { color: '#A9B0D1' } },
     series: data.map((entry, index) => ({
       type: 'line',
       color: colors[index % colors.length],
@@ -55,7 +51,13 @@ const FundingRateChart = ({ data }: Props) => {
     })),
   }
 
-  return <HighchartsReact highcharts={Highcharts} options={options} />
+  return (
+    <HighchartsReact
+      options={options}
+      highcharts={Highcharts}
+      containerProps={{ style: { width: '100%', height: '100%' } }}
+    />
+  )
 }
 
 export default FundingRateChart

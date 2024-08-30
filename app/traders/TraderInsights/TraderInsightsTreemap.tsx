@@ -37,7 +37,7 @@ const TraderInsightsTreemap = ({ data }: Props) => {
             type: 'treemap',
             address: formatAddress(entry.wallet_address),
             value: Number(entry.size.toFixed(0)),
-            amount: formatAmount(entry.size.toFixed(0), { shortenLongNumbers: true }),
+            amount: formatAmount(entry.size.toFixed(0), { abbreviate: true }),
             leverage: `${entry.leverage.toFixed(1)}x`,
             denom: entry.index_token.denom,
             color: {

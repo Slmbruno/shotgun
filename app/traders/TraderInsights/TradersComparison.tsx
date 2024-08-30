@@ -107,8 +107,8 @@ const TradersComparison = ({ data, isLoading }: Props) => {
             {percentage
               ? formatPercentage(long)
               : currency
-                ? formatCurrency(long, { allowNegatives: true, shortenLongNumbers: true })
-                : formatAmount(long, { allowNegatives: true, shortenLongNumbers: true })}
+                ? formatCurrency(long, { abbreviate: true })
+                : formatAmount(long, { abbreviate: true })}
             {leverage ? 'x' : ''}
           </p>
         </div>
@@ -124,8 +124,8 @@ const TradersComparison = ({ data, isLoading }: Props) => {
             {percentage
               ? formatPercentage(short)
               : currency
-                ? formatCurrency(short, { allowNegatives: true, shortenLongNumbers: true })
-                : formatAmount(short, { allowNegatives: true, shortenLongNumbers: true })}
+                ? formatCurrency(short, { abbreviate: true })
+                : formatAmount(short, { abbreviate: true })}
             {leverage ? 'x' : ''}
           </p>
           <div className="flex w-full">

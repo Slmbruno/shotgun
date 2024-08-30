@@ -123,7 +123,7 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
               <Skeleton className="flex h-9 w-40" />
             ) : (
               <p className="text-3xl font-semibold">
-                {formatCurrency(unrealisedPnL, { allowNegatives: true })}{' '}
+                {formatCurrency(unrealisedPnL)}{' '}
                 <span
                   className={cn(
                     'text-xl',

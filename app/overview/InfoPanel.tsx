@@ -17,6 +17,7 @@ import Dropdown from '../../components/Dropdown'
 import useReferralStatsQuery from '../referral/hooks/useReferralStatsQuery'
 import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
 import { copyClipboard } from '../../utils'
+import { formatAmount } from '../../utils/format'
 
 const InfoPanel = () => {
   const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols)) // Is it better this way or pass dow through props
@@ -142,7 +143,7 @@ const InfoPanel = () => {
                 <div>
                   <p className="mb-1 text-text-secondary">Referral Points</p>
                   <p className="font-semibold">
-                    {referralQuery.data?.total_points} <span className="text-loss-focus">/180</span>
+                    {formatAmount(referralQuery.data?.total_points, { decimals: 0 })}
                   </p>
                 </div>
               </div>
@@ -172,10 +173,7 @@ const InfoPanel = () => {
               <p className="text-text-secondary">Total Volume</p>
               <p>{formatCurrency(referralQuery.data?.total_volume || '')}</p>
             </div>
-            <div className="flex justify-between border-b border-border-background p-3 text-loss-focus">
-              <p>Volume Per Trade</p>
-              <p>{formatCurrency(2600.23)}</p>
-            </div>
+
             <div className="flex border-b border-border-background">
               <div className="flex flex-1 justify-between border-r border-border-background p-3">
                 <p className="text-text-secondary">Users</p>
@@ -184,10 +182,6 @@ const InfoPanel = () => {
               <div className="flex flex-1 justify-between border-r border-border-background p-3">
                 <p className="text-text-secondary">Trades</p>
                 <p>{referralQuery.data?.total_orders}</p>
-              </div>
-              <div className="flex flex-1 justify-between p-3 text-loss-focus">
-                <p>Sign Ups</p>
-                <p>{11}</p>
               </div>
             </div>
           </div>

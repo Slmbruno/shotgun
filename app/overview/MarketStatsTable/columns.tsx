@@ -28,7 +28,7 @@ export const columns = [
     cell: ({ row }) => (
       <p>
         {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
-          shortenLongNumbers: true,
+          abbreviate: true,
         })}
       </p>
     ),

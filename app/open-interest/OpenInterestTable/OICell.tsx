@@ -34,7 +34,7 @@ const OICell = ({ data, market }: { data: OIEntry; market: MarketKeys }) => {
         'bg-[#F44747] bg-opacity-35': change_24h < -20,
       })}
     >
-      <p className="">{formatCurrency(value, { shortenLongNumbers: true })}</p>
+      <p className="">{formatCurrency(value, { abbreviate: true })}</p>
       <p
         className={cn('text-xs font-semibold', {
           'text-[#80C69A]': change_24h > 0,

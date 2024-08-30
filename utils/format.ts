@@ -1,10 +1,3 @@
-interface FormatOptions {
-  shortenLongNumbers?: boolean
-  allowNegatives?: boolean
-  absolute?: boolean
-  decimals?: number
-}
-
 export const formatAddress = (address: string, addressCap?: number) => {
   const cap = addressCap ?? 4
 
@@ -21,29 +14,49 @@ export const formatAddress = (address: string, addressCap?: number) => {
 }
 
 interface FormatOptions {
-  shortenLongNumbers?: boolean
-  allowNegatives?: boolean
+  decimals?: number
+  abbreviate?: boolean
+}
+
+export const formatAmount = (value?: number | string | null, options?: FormatOptions): string => {
+  if (value === undefined || value === null) return '--/--'
+
+  const numberValue = Number(value)
+  const absValue = Math.abs(numberValue)
+  const prefix = numberValue < 0 ? '-' : ''
+
+  if (options?.abbreviate && absValue >= 1000) {
+    return prefix + abbreviateNumber(absValue)
+  }
+
+  return prefix + formatValue(absValue, options?.decimals || 2)
 }
 
 export const formatPercentage = (number?: number | string | null, options?: FormatOptions) => {
+  if (number === undefined || number === null) return '--/--'
+
   const decimalPlaces = options?.decimals || 2
 
-  if (number === undefined || number === null) {
-    return '--/--'
-  }
+  let percentage = Number(number)
 
-  let percentage: number | string = Number(number)
+  const absValue = Math.abs(percentage)
+  const prefix = percentage < 0 ? '-' : ''
 
-  if (options?.absolute) {
-    percentage = Math.abs(percentage)
-  }
-
-  percentage = percentage.toFixed(decimalPlaces)
-
-  return `${percentage}%`
+  return prefix + percentage.toFixed(decimalPlaces)
 }
 
-// Shorten long numbers to K M B
+function formatValue(value: number, decimalPlaces: number) {
+  // Format the number with commas and appropriate decimal places
+  let formattedValue = value.toFixed(decimalPlaces).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+
+  if (decimalPlaces === 0) {
+    formattedValue = formattedValue.replace(/\.00$/, '') // remove the decimal point and any decimals
+  }
+
+  return formattedValue
+}
+
+// Shorten long numbers to K, M, B ...
 export function abbreviateNumber(num: number, voting?: boolean) {
   const si = [
     { v: 1e3, s: 'k' },
@@ -67,31 +80,4 @@ export function abbreviateNumber(num: number, voting?: boolean) {
   }
 
   return (num / si[index].v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, '$1') + si[index].s
-}
-
-export const formatAmount = (value?: number | string | null, options?: FormatOptions): string => {
-  if (value === undefined || value === null) return '--/--'
-
-  const numberValue = Number(value)
-
-  const decimalPlaces = options?.decimals ?? 2
-
-  if (numberValue < 0.01 && numberValue !== 0) {
-    if (options?.shortenLongNumbers && Math.abs(numberValue) >= 1000) {
-      return '-' + abbreviateNumber(Math.abs(numberValue))
-    }
-
-    return (
-      '-' +
-      Math.abs(numberValue)
-        .toFixed(decimalPlaces)
-        .replace(/\d(?=(\d{3})+\.)/g, '$&,')
-    )
-  }
-
-  if (options?.shortenLongNumbers && numberValue >= 1000) {
-    return abbreviateNumber(numberValue)
-  }
-
-  return numberValue.toFixed(decimalPlaces).replace(/\d(?=(\d{3})+\.)/g, '$&,')
 }
