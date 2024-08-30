@@ -6,7 +6,7 @@ import { VisibilityState, flexRender, getCoreRowModel, useReactTable } from '@ta
 
 import { useTraderTradesQuery } from '../../../../hooks/queries'
 
-import TradeDialog from '../../../orders/TradeDialog'
+import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
 import TableFallback from '../../../../components/TableFallback'
 import { Skeleton, TabSwitch } from '../../../../components/ui'
 
@@ -169,7 +169,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
       </div>
 
       {selectedTrade && (
-        <TradeDialog
+        <TradeDetailsSheet
           trade={selectedTrade}
           isOpen={isDialogOpen}
           onClose={() => setIsDialogOpen(false)}

@@ -40,7 +40,7 @@ interface Props {
   onClose: () => void
 }
 
-const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
+const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const { id, wallet_address, protocol } = trade
 
   const { data, isLoading } = useTradeTimeSeries(id)
@@ -81,41 +81,41 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
-        <div className="flex items-center gap-3 px-6 py-4">
-          <h1 className="text-lg">Trade Details</h1>
-        </div>
+        <div className="flex size-full flex-col">
+          <div className="flex items-center gap-3 px-6 py-4">
+            <h1 className="text-lg">Trade Details</h1>
+          </div>
 
-        <div className="flex items-center justify-between border-y border-border-background px-4 py-3">
-          <div className="flex items-center gap-2">
-            <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-              <Identicon string={wallet_address} size={24} />
+          <div className="flex items-center justify-between border-y border-border-background px-4 py-3">
+            <div className="flex items-center gap-2">
+              <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
+                <Identicon string={wallet_address} size={24} />
+              </div>
+
+              <button
+                onClick={() => copyClipboard(wallet_address)}
+                className="group flex items-center gap-2 text-base hover:underline"
+              >
+                <p>{formatAddress(wallet_address)}</p>
+                <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={16} />
+              </button>
+
+              <FavoritesButton traderAddress={wallet_address} size={16} />
             </div>
 
-            <button
-              onClick={() => copyClipboard(wallet_address)}
-              className="group flex items-center gap-2 text-base hover:underline"
-            >
-              <p>{formatAddress(wallet_address)}</p>
-              <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={16} />
-            </button>
-
-            <FavoritesButton traderAddress={wallet_address} size={16} />
+            <div className="flex items-center gap-1 text-xs">
+              <Image
+                alt=""
+                src={MARKETS[protocol].image}
+                width={12}
+                height={12}
+                className="rounded-full"
+              />
+              <p className="text-text-secondary">{MARKETS[protocol].name}</p>
+              <p className="leading-none text-text-muted">{[MARKETS[protocol].chainName]}</p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-1 text-xs">
-            <Image
-              alt=""
-              src={MARKETS[protocol].image}
-              width={12}
-              height={12}
-              className="rounded-full"
-            />
-            <p className="text-text-secondary">{MARKETS[protocol].name}</p>
-            <p className="leading-none text-text-muted">{[MARKETS[protocol].chainName]}</p>
-          </div>
-        </div>
-
-        <div className="custom-scrollbar flex max-h-[700px] flex-col overflow-auto">
           <div className="px-4 py-4">
             <p>Trade PnL</p>
 
@@ -155,4 +155,4 @@ const TradeDialog = ({ trade, isOpen, onClose }: Props) => {
   )
 }
 
-export default TradeDialog
+export default TradeDetailsSheet

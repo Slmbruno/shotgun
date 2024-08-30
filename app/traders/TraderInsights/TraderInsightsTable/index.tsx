@@ -9,7 +9,7 @@ import TableFallback from '../../../../components/TableFallback'
 import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { Trade } from '../../../../types'
-import TradeDialog from '../../../orders/TradeDialog'
+import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
 
 type Props = {
   tableData?: Trade[]
@@ -80,7 +80,7 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
       </table>
 
       {selectedTrade && (
-        <TradeDialog
+        <TradeDetailsSheet
           trade={selectedTrade}
           isOpen={isDialogOpen}
           onClose={() => setIsDialogOpen(false)}
