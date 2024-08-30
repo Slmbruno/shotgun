@@ -25,6 +25,7 @@ import { Skeleton, TabButton } from '../../components/ui'
 import { copyClipboard } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatAmount } from '../../utils/format'
+import { usePathname, useRouter } from 'next/navigation'
 
 const GraphCard = ({
   title,
@@ -93,7 +94,8 @@ const Referral = () => {
 
   const { data: referralStats, isLoading } = useReferralStatsQuery()
   const { data: timeSeriesData, isLoading: isTimeSeriesLoading } = useReferralTimeSeriesQuery(tier)
-
+  const router = useRouter()
+  const pathname = usePathname()
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []
     const ordersTimeSeries: ReferralSeriesData[] = []
@@ -133,6 +135,8 @@ const Referral = () => {
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
   }, [timeSeriesData])
 
+  const referralLink = `${window.origin}/overview?referral=${userAccountQuery.data?.referral_link || ''}`
+
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
       <Head>
@@ -152,13 +156,13 @@ const Referral = () => {
             <p className="mb-3 text-base">Share your referral link:</p>
 
             <button
-              onClick={() => copyClipboard(userAccountQuery.data?.referral_link || '')}
+              onClick={() => copyClipboard(referralLink)}
               className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-[10px]"
             >
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <p className="text-base">{userAccountQuery.data?.referral_link}</p>
+                <p className="truncate text-base">{referralLink}</p>
               )}
               <Copy size={24} className="shrink-0 stroke-primary" />
             </button>
