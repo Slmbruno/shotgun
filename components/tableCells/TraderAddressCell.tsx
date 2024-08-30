@@ -2,13 +2,13 @@ import React from 'react'
 import { Copy } from 'react-feather'
 import { Row } from '@tanstack/react-table'
 
+import { Image } from '../ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 
 import { Trade } from '../../types'
 import { copyClipboard } from '../../utils'
 import { MARKETS } from '../../constants/markets'
 import { formatAddress } from '../../utils/format'
-import { Image } from '../ui'
 
 interface Props {
   row: Row<Trade>
@@ -35,7 +35,7 @@ const TraderAddressCell = ({ row, image }: Props) => {
               />
             )}
 
-            <p className="text-text-secondary group-hover:text-text group-hover:underline">
+            <p className="text-[#5689D6] group-hover:underline">
               {formatAddress(row.original.wallet_address)}
             </p>
 
@@ -48,9 +48,9 @@ const TraderAddressCell = ({ row, image }: Props) => {
         </TooltipContent>
       </Tooltip>
 
-      <p className="capitalize text-text-muted">
+      {/* <p className="capitalize text-text-muted">
         {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chainName.toLowerCase()}`}
-      </p>
+      </p> */}
     </div>
   )
 }

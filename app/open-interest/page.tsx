@@ -192,7 +192,7 @@ function OpenInterest() {
         )}
       </div>
 
-      <OIStats denom={token} />
+      <OIStats denom={token} exchange={secondaryTab} protocols={protocols} />
 
       <div className="mt-8 rounded-2xl border border-border-background p-4">
         <div className="flex items-center justify-between">

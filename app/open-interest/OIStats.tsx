@@ -8,6 +8,7 @@ import { Image, Skeleton } from '../../components/ui'
 import { cn } from '../../utils'
 import { MarketKeys, MARKETS } from '../../constants/markets'
 import { formatAmount, formatPercentage } from '../../utils/format'
+import { ExchangeType } from '../../types'
 
 const StatsCard = ({
   title,
@@ -70,10 +71,14 @@ const StatsCard = ({
 
 type Props = {
   denom: string
+  exchange: ExchangeType
+  protocols: MarketKeys[]
 }
 
-const OIStats = ({ denom }: Props) => {
+const OIStats = ({ denom, exchange, protocols }: Props) => {
   const highestOIQuery = useOIRankingQuery({
+    exchange,
+    protocols,
     denom,
     by_24h: false,
     ranking: 'HIGHEST',
@@ -81,6 +86,8 @@ const OIStats = ({ denom }: Props) => {
   })
 
   const lowestOIQuery = useOIRankingQuery({
+    exchange,
+    protocols,
     denom,
     by_24h: false,
     ranking: 'LOWEST',
@@ -88,6 +95,8 @@ const OIStats = ({ denom }: Props) => {
   })
 
   const highestOI24hQuery = useOIRankingQuery({
+    exchange,
+    protocols,
     denom,
     by_24h: true,
     ranking: 'HIGHEST',
@@ -95,6 +104,8 @@ const OIStats = ({ denom }: Props) => {
   })
 
   const lowestOI24hQuery = useOIRankingQuery({
+    exchange,
+    protocols,
     denom,
     by_24h: true,
     ranking: 'LOWEST',

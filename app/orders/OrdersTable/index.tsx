@@ -154,7 +154,8 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                      'flex truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                      header.id === 'open_block_time' ? 'w-12' : 'flex-1',
                       {
                         ['justify-end']:
                           header.id === 'PnL' ||
@@ -228,14 +229,18 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn('flex flex-1 items-center truncate px-4 py-3', {
-                        ['justify-end']:
-                          cell.column.id === 'PnL' ||
-                          cell.column.id === 'size' ||
-                          cell.column.id === 'Leverage' ||
-                          cell.column.id === 'Paid Fees' ||
-                          cell.column.id === 'Liq. Price',
-                      })}
+                      className={cn(
+                        'flex items-center truncate px-4 py-3',
+                        {
+                          ['justify-end']:
+                            cell.column.id === 'PnL' ||
+                            cell.column.id === 'size' ||
+                            cell.column.id === 'Leverage' ||
+                            cell.column.id === 'Paid Fees' ||
+                            cell.column.id === 'Liq. Price',
+                        },
+                        cell.column.id === 'open_block_time' ? 'w-12' : 'flex-1'
+                      )}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>

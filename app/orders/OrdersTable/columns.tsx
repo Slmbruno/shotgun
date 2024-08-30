@@ -1,21 +1,26 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
 import LiquidationCell from '../../../components/tableCells/LiquidationCell'
-import { Cell, TimeCell, EntryCell, TraderAddressCell } from '../../../components/tableCells'
+import { Cell, EntryCell, TraderAddressCell } from '../../../components/tableCells'
 
+import { getTimeDifference } from '../../../utils'
 import { Trade, TradeStatus } from '../../../types'
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor('open_block_time', {
-    header: 'Time',
+    header: '',
     enableSorting: true,
-    cell: ({ row }) => <TimeCell timestamp={row.original.open_block_time} />,
+    cell: ({ row }) => (
+      <p className="text-xs text-text-secondary">
+        {getTimeDifference(row.original.open_block_time)}
+      </p>
+    ),
   }),
   columnHelper.display({
     header: 'Protocol',
-    cell: ({ row }) => <TraderAddressCell row={row} />,
+    cell: ({ row }) => <TraderAddressCell row={row} image />,
   }),
   columnHelper.display({
     header: 'Entry',
