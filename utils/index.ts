@@ -24,7 +24,7 @@ export const copyClipboard = (text: string) => {
     document.body.removeChild(textarea)
   }
 
-  toast('Copied to your clipboard!')
+  toast.success('Copied to your clipboard!')
 }
 
 export function getTimeDifference(timestamp: number): string {

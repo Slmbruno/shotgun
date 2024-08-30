@@ -14,7 +14,21 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
         <TooltipProvider>
           <Layout>{children}</Layout>
         </TooltipProvider>
-        <Toaster />
+        <Toaster
+          richColors
+          toastOptions={
+            {
+              // TODO : remove richcolors
+              // unstyled: true,
+              // classNames: {
+              //   error: 'bg-red-400',
+              //   success: 'text-green-400',
+              //   warning: 'text-yellow-400',
+              //   info: 'bg-blue-400',
+              // },
+            }
+          }
+        />
       </Suspense>
     </TanstackQueryClientProvider>
   )
