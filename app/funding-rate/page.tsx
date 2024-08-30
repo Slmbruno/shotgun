@@ -19,7 +19,7 @@ import Loading from '../loading'
 import ExchangesDialog from './ExchangesDialog'
 import FundingRateTable from './FundingRateTable'
 import { Button, Input } from '../../components/ui'
-import FundingRateChart from '../markets/MarketsTable/MarketsSheet/FundingRateChart'
+import FundingRateChart from './FundingRateChart'
 
 import { cn } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'

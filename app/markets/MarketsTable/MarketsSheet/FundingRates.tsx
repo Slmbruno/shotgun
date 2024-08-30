@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../../components/ui/Select'
-import FundingRateChart from './FundingRateChart'
+import FundingRateChart from '../../../funding-rate/FundingRateChart'
 import { Image } from '../../../../components/ui'
 
 import { Tier, tierLabelMap } from '../../../../types'

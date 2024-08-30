@@ -4,8 +4,8 @@ import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 
-import { SeriesMap } from '../../../../utils/timeSeries'
-import { MarketKeys } from '../../../../constants/markets'
+import { SeriesMap } from '../../utils/timeSeries'
+import { MarketKeys } from '../../constants/markets'
 
 type Props = {
   data: {
@@ -17,6 +17,7 @@ type Props = {
 const colors = ['#B3DAF6', '#F6B3DA', '#DAF6B3', '#B3F6DA', '#DAF6B3']
 
 const FundingRateChart = ({ data }: Props) => {
+  console.log(data)
   const options: Highcharts.Options = {
     chart: {
       backgroundColor: 'transparent',
@@ -34,12 +35,14 @@ const FundingRateChart = ({ data }: Props) => {
     },
 
     yAxis: {
-      min: 0,
-      allowDecimals: false,
+      allowDecimals: true,
       title: { text: '' },
       gridLineColor: '#2D3247',
-      labels: { style: { color: '#2D3247' } },
+      labels: {
+        style: { color: '#2D3247' },
+      },
     },
+
     tooltip: { shared: true },
     legend: { itemStyle: { color: '#A9B0D1' } },
     series: data.map((entry, index) => ({
