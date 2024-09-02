@@ -25,7 +25,6 @@ import { Skeleton, TabButton } from '../../components/ui'
 import { copyClipboard } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatAmount } from '../../utils/format'
-import { usePathname, useRouter } from 'next/navigation'
 
 const GraphCard = ({
   title,
@@ -94,8 +93,7 @@ const Referral = () => {
 
   const { data: referralStats, isLoading } = useReferralStatsQuery()
   const { data: timeSeriesData, isLoading: isTimeSeriesLoading } = useReferralTimeSeriesQuery(tier)
-  const router = useRouter()
-  const pathname = usePathname()
+
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []
     const ordersTimeSeries: ReferralSeriesData[] = []
@@ -135,7 +133,9 @@ const Referral = () => {
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
   }, [timeSeriesData])
 
-  const referralLink = `${window.origin}/overview?referral=${userAccountQuery.data?.referral_link || ''}`
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
+
+  const referralLink = `${baseUrl}/overview?referral=${userAccountQuery.data?.referral_link || ''}`
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>

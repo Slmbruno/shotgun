@@ -25,9 +25,7 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
   const wallet = useSettingsStore((s) => s.wallet)
 
   const { data: favoritesList } = useGetFavoritesList()
-  const { data: userAccountData } = useGetUserAccount()
 
-  const { mutateAsync: ceateUserMutation } = useCreateUserMutation()
   const { mutateAsync: createListMutation } = useAddFavoritesListMutation()
   const { mutateAsync: addUserToFavoritesListMutation } = useAddUserToFavoritesListMutation()
   const { mutateAsync: deleteUserToFavoritesListMutation } = useDeleteUserToFavoritesListMutation()
@@ -63,10 +61,6 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
     }
 
     if (!favoritesList || favoritesList?.length === 0) {
-      if (!userAccountData) {
-        await ceateUserMutation()
-      }
-
       await createListMutation({ name: 'New List', favWalletAddress: traderAddress })
       return
     }

@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 
 import { useIsDesktop } from '../hooks'
+import useGetUserAccount from '../app/traders/Favorites/useGetUserAccount'
+import useCreateUserMutation from '../app/traders/Favorites/useCreateUserMutation'
 
 import {
   Dialog,
@@ -21,8 +23,23 @@ const ConnectButton = () => {
   const { connect } = useSettingsStore((s) => s.actions)
 
   const isDesktop = useIsDesktop()
+  const { data: userAccountData } = useGetUserAccount(address)
+  const { mutateAsync: ceateUserMutation } = useCreateUserMutation()
 
-  const onSubmit = () => {
+  const onSubmit = async () => {
+    if (!userAccountData) {
+      await ceateUserMutation(
+        { address },
+        {
+          onSuccess: () => {
+            connect(address)
+          },
+        }
+      )
+
+      return
+    }
+
     connect(address)
   }
 
