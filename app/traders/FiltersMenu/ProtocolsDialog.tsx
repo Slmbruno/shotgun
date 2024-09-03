@@ -14,11 +14,11 @@ import {
 import { Button, Image } from '../../../components/ui'
 import FilterRow from '../../markets/MarketsTable/FiltersRow'
 
-import { MARKETS, MarketInfo, MarketKeys } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolInfo, ProtocolKeys } from '../../../constants/markets'
 
 type Props = {
-  items: MarketInfo[]
-  itemsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
+  items: ProtocolInfo[]
+  itemsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
 }
 
 const ProtocolsDialog = ({ items, itemsState }: Props) => {
@@ -38,7 +38,7 @@ const ProtocolsDialog = ({ items, itemsState }: Props) => {
             <Image
               alt=""
               key={idx}
-              src={MARKETS[protocol].image}
+              src={PROTOCOLS[protocol].image}
               className="size-4 rounded-full border border-border"
             />
           ))}

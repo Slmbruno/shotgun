@@ -13,13 +13,13 @@ import ActivityFeed from '../traders/ActivityFeed'
 import ConnectButton from '../../components/ConnectButton'
 
 import { useSettingsStore } from '../../stores'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 
 import { copyClipboard } from '../../utils'
 import { formatAmount } from '../../utils/format'
 
 type Props = {
-  protocol: MarketKeys | null
+  protocol: ProtocolKeys | null
 }
 
 const InfoPanel = ({ protocol }: Props) => {

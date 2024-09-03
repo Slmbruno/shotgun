@@ -1,14 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { apiBaseUrl } from '../useCurrenciesApi'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
 import { AggregationType, AvgTraderStats } from '../../types'
 
 const useAvgTraderStatsAggregatedQuery = (
   aggregatedBy: AggregationType,
   tokens: string[],
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 ) => {
   const pairsParam = tokens.length > 0 ? `&pairs=${tokens.join(`&pairs=`)}` : ''
   const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''

@@ -11,10 +11,10 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { MarketGlobalStats } from '../../../types'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 
 type Props = {
-  protocol: MarketKeys | null
+  protocol: ProtocolKeys | null
 }
 
 const MarketStatsTable = ({ protocol }: Props) => {

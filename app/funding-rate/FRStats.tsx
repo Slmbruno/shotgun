@@ -5,7 +5,7 @@ import { Image, Skeleton } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { formatPercentage } from '../../utils/format'
-import { MarketKeys, MARKETS } from '../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../constants/markets'
 import useFRRankingQuery, { FRRanking } from './hooks/useFRRankingQuery'
 import { ExchangeType } from '../../types'
 
@@ -40,7 +40,7 @@ const StatsCard = ({
                 <div className="flex items-center gap-2">
                   <Image
                     alt=""
-                    src={MARKETS[protocol as MarketKeys].image}
+                    src={PROTOCOLS[protocol as ProtocolKeys].image}
                     className="size-4 rounded-full border border-border-secondary"
                   />
                   <p className="text-text-secondary">{protocol}</p>
@@ -65,7 +65,7 @@ const StatsCard = ({
 type Props = {
   denom: string
   exchange: ExchangeType
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 const FRStats = ({ denom, exchange, protocols }: Props) => {

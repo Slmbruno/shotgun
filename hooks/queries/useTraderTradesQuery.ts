@@ -3,10 +3,10 @@ import { useQuery } from '@tanstack/react-query'
 import { Trade } from '../../types'
 import handleApiResponse from '../../utils/api'
 import { apiBaseUrl } from './../useCurrenciesApi'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
 
-const useTraderTradesQuery = (traderAddress: string, protocol: MarketKeys | null) => {
+const useTraderTradesQuery = (traderAddress: string, protocol: ProtocolKeys | null) => {
   return useQuery<Trade[]>({
     queryKey: queryKeys.traderTrades(traderAddress, protocol),
     queryFn: async () => {

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { ExchangeType } from '../../../types'
 
@@ -11,11 +11,11 @@ export type FRRankingArgs = {
   limit: number
   ranking: 'HIGHEST' | 'LOWEST'
   exchange: ExchangeType
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 export type FRRanking = {
-  [key in MarketKeys]: number | null
+  [key in ProtocolKeys]: number | null
 }
 
 const useFRRankingQuery = (args: FRRankingArgs) => {

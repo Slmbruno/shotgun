@@ -9,7 +9,7 @@ import FavoritesButton from '../../app/traders/Favorites/FavoritesButton'
 
 import { TraderStats } from '../../types'
 import { cn, copyClipboard } from '../../utils'
-import { MARKETS } from '../../constants/markets'
+import { PROTOCOLS } from '../../constants/markets'
 import { formatAddress } from '../../utils/format'
 import { useSettingsStore } from '../../stores'
 
@@ -127,11 +127,11 @@ const AccountCell = ({ data }: Props) => {
         {data.protocol ? (
           <Image
             alt=""
-            src={MARKETS[data.protocol]?.image}
+            src={PROTOCOLS[data.protocol]?.image}
             className="size-[14px] rounded-full border border-border-secondary"
           />
         ) : (
-          <ImagesStack images={data.protocols.map((protocol) => MARKETS[protocol].image)} />
+          <ImagesStack images={data.protocols.map((protocol) => PROTOCOLS[protocol].image)} />
         )}
       </div>
     </div>

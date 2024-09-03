@@ -13,11 +13,11 @@ import { Skeleton, TabSwitch } from '../../../../components/ui'
 import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { Trade, TradeStatus } from '../../../../types'
-import { MarketKeys } from '../../../../constants/markets'
+import { ProtocolKeys } from '../../../../constants/markets'
 
 interface Props {
   address: string
-  protocol: MarketKeys | null
+  protocol: ProtocolKeys | null
 }
 
 const TraderOrdersTable = ({ address, protocol }: Props) => {

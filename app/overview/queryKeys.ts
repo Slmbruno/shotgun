@@ -1,5 +1,5 @@
 import { SortDir, Tier } from '../../types'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 import { FRArgs } from '../funding-rate/hooks/useFRQuery'
 import { OIArgs } from '../open-interest/hooks/useOIQuery'
 import { ReferralsSorting } from '../referral/GlobalReferralsTable'
@@ -9,12 +9,12 @@ import { FRTimeSeriesArgs } from '../funding-rate/hooks/useFRTimeSeriesQuery'
 import { OITimeSeriesArgs } from '../open-interest/hooks/useOITimeSeriesQueries'
 
 export const queryKeys = {
-  globalActivityFeed: (limit: number, protocol: MarketKeys | null) => [
+  globalActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
     'globalActivityFeed',
     limit,
     protocol,
   ],
-  traderActivityFeed: (limit: number, protocol: MarketKeys | null) => [
+  traderActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
     'traderActivityFeed',
     limit,
     protocol,

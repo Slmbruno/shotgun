@@ -21,12 +21,12 @@ type Tab = (typeof tabs)[number]
 const tableTabs = ['Portfolio', 'Current Orders', 'Pending Orders', 'History'] as const
 type TableTab = (typeof tableTabs)[number]
 
-const filterTabs = ['Market', 'Limit', 'Stop Market'] as const
+const filterTabs = ['Protocol', 'Limit', 'Stop Market'] as const
 type FilterTab = (typeof filterTabs)[number]
 
 function Trade() {
   const [activeTab, setActiveTab] = useState<Tab>('Routes')
-  const [filterTab, setFilterTab] = useState<FilterTab>('Market')
+  const [filterTab, setFilterTab] = useState<FilterTab>('Protocol')
   const [activeTableTab, setActiveTableTab] = useState<TableTab>('Portfolio')
 
   const isDesktop = useIsDesktop()
@@ -72,7 +72,7 @@ function Trade() {
               <span className="text-loss-light">{formatPercentage(-12.42)}</span>
             </p>
             <p>
-              <span className="text-text-secondary">Market: </span>Hyperliquid
+              <span className="text-text-secondary">Protocol: </span>Hyperliquid
             </p>
           </div>
 

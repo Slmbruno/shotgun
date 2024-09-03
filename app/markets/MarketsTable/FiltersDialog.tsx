@@ -16,12 +16,12 @@ import FilterRow from './FiltersRow'
 import { Button } from '../../../components/ui'
 
 import { cn } from '../../../utils'
-import { MARKETS, MarketKeys, envEnabledProtocols } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/markets'
 
 interface Props {
   protocolsOnly?: boolean
   tokensState: [string[], React.Dispatch<React.SetStateAction<string[]>>]
-  protocolsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
+  protocolsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
 }
 
 // TODO: duplicated name file
@@ -79,7 +79,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
           <FilterRow
             title="Protocols"
             className="border-none"
-            items={envEnabledProtocols.map((key) => MARKETS[key])}
+            items={envEnabledProtocols.map((key) => PROTOCOLS[key])}
             selectedState={[selectedProtocols, setSelectedProtocols]}
           />
 

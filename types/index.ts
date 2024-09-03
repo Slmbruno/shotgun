@@ -1,5 +1,5 @@
 import { ActivityFeed } from '../app/overview/hooks/useGlobalActivityFeedQuery'
-import { MarketKeys } from '../constants/markets'
+import { ProtocolKeys } from '../constants/markets'
 
 export enum ExchangeType {
   BOTH = 'BOTH',
@@ -14,7 +14,7 @@ export const exchangeTypeLabelMap = {
 }
 
 export type Pagination = {
-  protocol: MarketKeys
+  protocol: ProtocolKeys
   current_offset: number
   total_stats: number
 }[]
@@ -65,7 +65,7 @@ export interface MarketToken {
 }
 
 export interface AvgTraderStats {
-  protocol: MarketKeys | null
+  protocol: ProtocolKeys | null
   pair: string
   is_long: boolean
   avg_pnl: number
@@ -95,8 +95,8 @@ export interface AvgTraderStats {
 }
 
 export type TraderStats = {
-  protocol: MarketKeys
-  protocols: MarketKeys[]
+  protocol: ProtocolKeys
+  protocols: ProtocolKeys[]
   wallet_address: string
   tier: Tier
   pnl: number
@@ -181,13 +181,13 @@ type Pair = {
 type MarketGlobalTokenStats = {
   aggregate_by: 'TOKEN'
   pair: Pair
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 } & GlobalStatsBase
 
 type MarketGlobalProtocolStats = {
   aggregate_by: 'PROTOCOL'
   pairs: Pair[]
-  protocol: MarketKeys
+  protocol: ProtocolKeys
 } & GlobalStatsBase
 
 export type MarketGlobalStats = MarketGlobalProtocolStats | MarketGlobalTokenStats
@@ -216,7 +216,7 @@ interface TraderComparisons {
 }
 
 export interface TraderGeneralStats {
-  protocol: MarketKeys
+  protocol: ProtocolKeys
   wallet_address: string
   trader_comparisons: TraderComparisons
 }
@@ -281,7 +281,7 @@ export interface Trade {
   order_count: number
   order_increase_count: number
   order_decrease_count: number
-  protocol: MarketKeys
+  protocol: ProtocolKeys
   realised_pnl: number
   roi: number
   size: number

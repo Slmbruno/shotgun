@@ -6,13 +6,18 @@ import { useCurrencyFormat } from '../../../hooks'
 
 import { OIEntry } from '../types'
 import { cn } from '../../../utils'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { formatPercentage } from '../../../utils/format'
 
-const OICell = ({ data, market }: { data: OIEntry; market: MarketKeys }) => {
+type Props = {
+  data: OIEntry
+  protocol: ProtocolKeys
+}
+
+const OICell = ({ data, protocol }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
-  const openInterest = data.stats[market]
+  const openInterest = data.stats[protocol]
 
   if (!openInterest)
     return (

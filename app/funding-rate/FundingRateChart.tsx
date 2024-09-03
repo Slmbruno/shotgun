@@ -5,12 +5,12 @@ import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 
 import { SeriesMap } from '../../utils/timeSeries'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 
 type Props = {
   data: {
     series: SeriesMap
-    name: MarketKeys | undefined
+    name: ProtocolKeys | undefined
   }[]
 }
 

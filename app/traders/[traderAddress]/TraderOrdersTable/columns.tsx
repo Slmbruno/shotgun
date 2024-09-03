@@ -4,7 +4,7 @@ import { Cell, EntryCell, TimeCell } from '../../../../components/tableCells'
 import LiquidationCell from '../../../../components/tableCells/LiquidationCell'
 
 import { Trade } from '../../../../types'
-import { MARKETS } from '../../../../constants/markets'
+import { PROTOCOLS } from '../../../../constants/markets'
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -18,7 +18,7 @@ export const columns = [
     header: 'Protocol',
     cell: ({ row }) => (
       <p className="capitalize text-text-secondary">
-        {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chainName.toLowerCase()}`}
+        {`${PROTOCOLS[row.original.protocol].name} • ${PROTOCOLS[row.original.protocol].chainName.toLowerCase()}`}
       </p>
     ),
   }),

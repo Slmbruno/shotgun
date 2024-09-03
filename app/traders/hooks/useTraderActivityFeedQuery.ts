@@ -2,14 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { ActivityFeed } from '../../overview/hooks/useGlobalActivityFeedQuery'
 
 const useTraderActivityFeedQuery = (
   walletAddress: string,
   limit: number,
-  protocol: MarketKeys | null,
+  protocol: ProtocolKeys | null,
   isOpen?: boolean
 ) => {
   return useQuery<ActivityFeed[]>({

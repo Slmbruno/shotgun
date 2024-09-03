@@ -4,7 +4,7 @@ import { Side } from '../types'
 import { Tier } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { TimeSeriesEvent, TimeSeriesResponse } from '../../../types/timeSeries'
 
@@ -14,7 +14,7 @@ export type OITimeSeries = {
 }
 
 export type OITimeSeriesArgs = {
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
   token: string
   side: Side
   tier: Tier
@@ -43,7 +43,7 @@ const useOITimeSeriesQueries = (args: OITimeSeriesArgs) => {
         query.data ? { ...query.data, protocol: query.data.protocol } : undefined
       ) as {
         data: OITimeSeries | undefined
-        protocol: MarketKeys | undefined
+        protocol: ProtocolKeys | undefined
       }[], // TODO
     }),
   })

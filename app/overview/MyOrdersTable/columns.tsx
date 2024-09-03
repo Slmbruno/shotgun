@@ -5,7 +5,7 @@ import { EntryCell, SizeCell } from '../../../components/tableCells'
 
 import { Trade } from '../../../types'
 import { getTimeDifference } from '../../../utils'
-import { MARKETS } from '../../../constants/markets'
+import { PROTOCOLS } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -22,12 +22,12 @@ export const columns = [
       <div className="flex gap-2">
         <Image
           alt=""
-          src={MARKETS[row.original.protocol].image}
+          src={PROTOCOLS[row.original.protocol].image}
           width={16}
           height={16}
           className="rounded-full"
         />
-        <p className="capitalize">{`${MARKETS[row.original.protocol].name}`}</p>
+        <p className="capitalize">{`${PROTOCOLS[row.original.protocol].name}`}</p>
       </div>
     ),
   }),

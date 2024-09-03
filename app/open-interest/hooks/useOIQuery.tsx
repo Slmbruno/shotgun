@@ -4,7 +4,7 @@ import { OIEntry, Side } from '../types'
 import { ExchangeType } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 type ApiResponse = {
@@ -17,7 +17,7 @@ export type OIArgs = {
   limit: number
   side: Side
   exchange: ExchangeType
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 const useOIQuery = (args: OIArgs) => {

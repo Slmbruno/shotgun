@@ -16,7 +16,7 @@ import TopOpenOrdersTable from './TopOpenOrdersTable'
 import { Image, TabSwitch } from '../../components/ui'
 import AddCommentDialog from './SocialFeed/AddCommentDialog'
 
-import { MARKETS, MarketKeys, envEnabledProtocols } from '../../constants/markets'
+import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../constants/markets'
 
 const Wrapper = ({
   route,
@@ -60,14 +60,14 @@ function Overview() {
 
             <Select.Select
               value={protocol ?? 'All'}
-              onValueChange={(val: MarketKeys | 'All') => setProtocol(val === 'All' ? null : val)}
+              onValueChange={(val: ProtocolKeys | 'All') => setProtocol(val === 'All' ? null : val)}
             >
               <Select.SelectTrigger size="sm" className="w-28">
                 <div className="flex items-center gap-2">
                   {protocol && (
                     <Image
                       alt=""
-                      src={MARKETS[protocol].image}
+                      src={PROTOCOLS[protocol].image}
                       width={16}
                       height={16}
                       className="rounded-full"
@@ -84,7 +84,7 @@ function Overview() {
                     <div key={idx} className="flex items-center gap-2">
                       <Image
                         alt=""
-                        src={MARKETS[entry].image}
+                        src={PROTOCOLS[entry].image}
                         width={16}
                         height={16}
                         className="rounded-full"

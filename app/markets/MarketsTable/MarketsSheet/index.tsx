@@ -10,7 +10,7 @@ import BullsVSBearsCard from './BullsVSBearsCard'
 import TradersComparison from './TradersComparison'
 import OrdersTable from '../../../orders/OrdersTable'
 import { Separator } from '../../../../components/ui'
-import { MARKETS } from '../../../../constants/markets'
+import { PROTOCOLS } from '../../../../constants/markets'
 import TreeMapChart from '../../../../components/TreeMapChart'
 import { Sheet, SheetContent } from '../../../../components/ui/Sheet'
 import { Image, ImagesStack, TabButton } from '../../../../components/ui'
@@ -53,17 +53,17 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
           <Image
             alt=""
             src={
-              data.aggregate_by === 'TOKEN' ? data.pair.image || '' : MARKETS[data.protocol].image
+              data.aggregate_by === 'TOKEN' ? data.pair.image || '' : PROTOCOLS[data.protocol].image
             }
             className="size-14 shrink-0 rounded-full border border-border-secondary"
           />
           <div className="text-lg">
-            <p>{data.aggregate_by === 'TOKEN' ? data.pair.denom : MARKETS[data.protocol].name}</p>
+            <p>{data.aggregate_by === 'TOKEN' ? data.pair.denom : PROTOCOLS[data.protocol].name}</p>
             <ImagesStack
               className="mt-1"
               images={
                 data.aggregate_by === 'TOKEN'
-                  ? data.protocols.map((entry) => MARKETS[entry].image)
+                  ? data.protocols.map((entry) => PROTOCOLS[entry].image)
                   : data.pairs.map((pair) => pair.image)
               }
             />

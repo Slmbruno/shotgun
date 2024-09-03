@@ -8,14 +8,14 @@ import CurrencyCell from '../../../components/tableCells/CurrencyCell'
 
 import { cn } from '../../../utils'
 import { MarketGlobalStats } from '../../../types'
-import { MARKETS } from '../../../constants/markets'
+import { PROTOCOLS } from '../../../constants/markets'
 import { formatPercentage } from '../../../utils/format'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
 export const columns = [
   columnHelper.display({
-    header: 'Market',
+    header: 'Protocol',
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         {row.original.aggregate_by === 'TOKEN' ? (
@@ -29,7 +29,7 @@ export const columns = [
               <p>{row.original.pair.denom}</p>
               <ImagesStack
                 className="mt-1"
-                images={row.original.protocols.map((entry) => MARKETS[entry].image)}
+                images={row.original.protocols.map((entry) => PROTOCOLS[entry].image)}
               />
             </div>
           </>
@@ -37,11 +37,11 @@ export const columns = [
           <>
             <Image
               alt=""
-              src={MARKETS[row.original.protocol].image}
+              src={PROTOCOLS[row.original.protocol].image}
               className="size-6 rounded-full"
             />
             <div>
-              <p>{MARKETS[row.original.protocol].name}</p>
+              <p>{PROTOCOLS[row.original.protocol].name}</p>
               <ImagesStack className="mt-1" images={row.original.pairs.map((pair) => pair.image)} />
             </div>
           </>

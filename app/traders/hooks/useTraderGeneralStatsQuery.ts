@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { TraderGeneralStats } from '../../../types'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { queryKeys } from '../../../constants/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
-const useTraderGeneralStatsQuery = (traderAddress: string, protocol: MarketKeys | null) =>
+const useTraderGeneralStatsQuery = (traderAddress: string, protocol: ProtocolKeys | null) =>
   useQuery<TraderGeneralStats>({
     queryKey: queryKeys.traderGeneralStats(traderAddress, protocol),
     queryFn: async () => {

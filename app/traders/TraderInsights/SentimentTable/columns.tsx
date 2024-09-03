@@ -4,7 +4,7 @@ import { Image, ImagesStack } from '../../../../components/ui'
 
 import { cn } from '../../../../utils'
 import { MarketGlobalStats } from '../../../../types'
-import { MARKETS } from '../../../../constants/markets'
+import { PROTOCOLS } from '../../../../constants/markets'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
@@ -27,7 +27,7 @@ export const columns = [
     header: 'Markets',
     cell: ({ row }) =>
       row.original.aggregate_by === 'TOKEN' ? (
-        <ImagesStack images={row.original.protocols.map((e) => MARKETS[e].image)} />
+        <ImagesStack images={row.original.protocols.map((e) => PROTOCOLS[e].image)} />
       ) : (
         <>--/--</>
       ),

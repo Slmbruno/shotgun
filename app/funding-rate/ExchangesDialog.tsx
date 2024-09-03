@@ -15,14 +15,14 @@ import {
 import { Button } from '../../components/ui'
 import FilterRow from '../markets/MarketsTable/FiltersRow'
 
-import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from '../../constants/markets'
 
 type Props = {
-  setProtocols: (protocols: MarketKeys[]) => void
+  setProtocols: (protocols: ProtocolKeys[]) => void
 }
 
 const ExchangesDialog = ({ setProtocols }: Props) => {
-  const [activeItems, setActiveItems] = useState<MarketKeys[]>([])
+  const [activeItems, setActiveItems] = useState<ProtocolKeys[]>([])
 
   return (
     <Dialog>
@@ -40,7 +40,7 @@ const ExchangesDialog = ({ setProtocols }: Props) => {
         <FilterRow
           title="Exchanges"
           className="border-none"
-          items={envEnabledProtocols.map((key) => MARKETS[key])}
+          items={envEnabledProtocols.map((key) => PROTOCOLS[key])}
           selectedState={[activeItems, setActiveItems]}
         />
 

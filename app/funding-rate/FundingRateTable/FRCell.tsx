@@ -2,16 +2,16 @@ import React from 'react'
 
 import { cn } from '../../../utils'
 import { FREntry } from '../hooks/useFRQuery'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { formatPercentage } from '../../../utils/format'
 
 type Props = {
   data: FREntry
-  market: MarketKeys
+  protocol: ProtocolKeys
 }
 
-const FRCell = ({ data, market }: Props) => {
-  const percentage = data.stats[market]
+const FRCell = ({ data, protocol }: Props) => {
+  const percentage = data.stats[protocol]
 
   if (!percentage)
     return (

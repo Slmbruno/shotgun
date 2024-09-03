@@ -6,7 +6,7 @@ import useOIRankingQuery, { OIRanking } from './hooks/useOIRankingQuery'
 import { Image, Skeleton } from '../../components/ui'
 
 import { cn } from '../../utils'
-import { MarketKeys, MARKETS } from '../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../constants/markets'
 import { formatAmount, formatPercentage } from '../../utils/format'
 import { ExchangeType } from '../../types'
 
@@ -46,7 +46,7 @@ const StatsCard = ({
                   <div className="flex items-center gap-2">
                     <Image
                       alt=""
-                      src={MARKETS[protocol as MarketKeys].image}
+                      src={PROTOCOLS[protocol as ProtocolKeys].image}
                       className="size-4 rounded-full border border-border-secondary"
                     />
                     <p className="text-text-secondary">{protocol}</p>
@@ -72,7 +72,7 @@ const StatsCard = ({
 type Props = {
   denom: string
   exchange: ExchangeType
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 const OIStats = ({ denom, exchange, protocols }: Props) => {

@@ -6,7 +6,7 @@ import { useAvgTraderStatsAggregatedQuery } from '../../../../hooks/queries'
 import { Skeleton } from '../../../../components/ui'
 
 import { cn } from '../../../../utils'
-import { MarketKeys } from '../../../../constants/markets'
+import { ProtocolKeys } from '../../../../constants/markets'
 import { AggregationType, AvgTraderStats } from '../../../../types'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
 
@@ -26,7 +26,7 @@ const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
 
 interface Props {
   selectedTokens: string[]
-  selectedProtocols: MarketKeys[]
+  selectedProtocols: ProtocolKeys[]
   aggregationType: AggregationType
 }
 

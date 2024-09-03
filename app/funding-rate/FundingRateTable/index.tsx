@@ -19,7 +19,7 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { ExchangeType } from '../../../types'
-import { MarketKeys, MARKETS } from '../../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<FREntry>()
 
@@ -30,7 +30,7 @@ const PAGE_SIZE = 10
 
 type Props = {
   primaryTab: ExchangeType
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 const FundingRateTable = ({ primaryTab, protocols }: Props) => {
@@ -66,18 +66,18 @@ const FundingRateTable = ({ primaryTab, protocols }: Props) => {
       }),
       ...protocols.map((key) =>
         columnHelper.display({
-          id: MARKETS[key].name,
+          id: PROTOCOLS[key].name,
           header: () => (
             <div className="flex w-full items-center gap-2">
               <Image
                 alt=""
-                src={MARKETS[key].image}
+                src={PROTOCOLS[key].image}
                 className="size-4 rounded-full border border-border"
               />
-              <p>{MARKETS[key].name}</p>
+              <p>{PROTOCOLS[key].name}</p>
             </div>
           ),
-          cell: ({ row }) => <FRCell data={row.original} market={MARKETS[key].key} />,
+          cell: ({ row }) => <FRCell data={row.original} protocol={PROTOCOLS[key].key} />,
         })
       ),
     ],

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { SortDir, Trade } from '../../types'
 import { apiBaseUrl } from './../useCurrenciesApi'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
 import { TradesSortType } from '../../app/orders/OrdersTable'
 
@@ -13,7 +13,7 @@ interface ApiResponse {
 
 const useTradesQuery = (
   tokens: string[],
-  protocols: MarketKeys[],
+  protocols: ProtocolKeys[],
   isOpen: boolean,
   sortBy: TradesSortType,
   sortDir: SortDir,

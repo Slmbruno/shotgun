@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { queryKeys } from '../queryKeys'
 import { MarketToken } from '../../../types'
 import handleApiResponse from '../../../utils/api'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 //TODO
@@ -21,7 +21,7 @@ export type ActivityFeed = {
   type: 'INCREASE' | 'DECREASE' | 'LIQUIDATE' | 'MODIFY_COLLATERAL'
   block_number: number
   block_time: number
-  protocol: MarketKeys
+  protocol: ProtocolKeys
   is_long: boolean
   is_open: boolean
   is_close: boolean
@@ -32,7 +32,7 @@ export type ActivityFeed = {
 
 const useGlobalActivityFeedQuery = (
   limit: number,
-  protocol: MarketKeys | null,
+  protocol: ProtocolKeys | null,
   isOpen?: boolean
 ) => {
   return useQuery<ActivityFeed[]>({

@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { Tier } from '../../../types'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { queryKeys } from '../../../constants/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { TimeSeriesEvents, TimeSeriesResponse } from '../../../types/timeSeries'
 
-const useTraderTimeSeries = (traderAddress: string, protocol: MarketKeys | null, tier: Tier) =>
+const useTraderTimeSeries = (traderAddress: string, protocol: ProtocolKeys | null, tier: Tier) =>
   useQuery<{ timeseries: TimeSeriesResponse; events: TimeSeriesEvents }>({
     queryKey: queryKeys.traderTimeSeries(traderAddress, protocol, tier),
 

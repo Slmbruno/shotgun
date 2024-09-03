@@ -8,7 +8,7 @@ import { Cell } from '../../../components/tableCells'
 
 import { Tier } from '../../../types'
 import { getTimeDifference } from '../../../utils'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { mapTimeSeriesData } from '../../../utils/timeSeries'
 import { useIsDesktop } from '../../../hooks'
 
@@ -27,7 +27,7 @@ const Wrapper = ({ isLoading, children, label }: WrapperProps) => (
 
 interface Props {
   traderAddress: string
-  protocol: MarketKeys | null
+  protocol: ProtocolKeys | null
 }
 
 const TraderStats = ({ traderAddress, protocol }: Props) => {

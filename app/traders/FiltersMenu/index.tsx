@@ -7,13 +7,13 @@ import ProtocolsDialog from './ProtocolsDialog'
 import { Button } from '../../../components/ui'
 
 import { useSettingsStore } from '../../../stores'
-import { MARKETS, MarketKeys, envEnabledProtocols } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/markets'
 import AddFilterDialog from './AddFilterDialog'
 import { Filter, Filters } from '../../../constants/filters'
 
 type Props = {
   filters: Filters
-  selectedProtocols: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
+  selectedProtocols: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
   onSubmit?: () => void
 }
 
@@ -65,7 +65,7 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
 
           <div className="flex flex-[2] items-center">
             <ProtocolsDialog
-              items={envEnabledProtocols.map((key) => MARKETS[key])}
+              items={envEnabledProtocols.map((key) => PROTOCOLS[key])}
               itemsState={selectedProtocols}
             />
           </div>

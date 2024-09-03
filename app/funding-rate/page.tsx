@@ -24,7 +24,7 @@ import { Button, Input } from '../../components/ui'
 import { cn } from '../../utils'
 import { mapSeriesData } from '../../utils/timeSeries'
 import { ComboboxDemo } from '../open-interest/Combobox'
-import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
+import { envEnabledProtocols, ProtocolKeys } from '../../constants/markets'
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
 
 type Props = {
@@ -52,7 +52,7 @@ function FundingRate() {
     primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
+    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       envEnabledProtocols
     ),
   })

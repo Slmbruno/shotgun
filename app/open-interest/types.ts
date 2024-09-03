@@ -1,8 +1,8 @@
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 import { MarketToken } from '../../types'
 
 type OIStats = {
-  [key in MarketKeys]?: {
+  [key in ProtocolKeys]?: {
     value: number
     change_24h: number
   }

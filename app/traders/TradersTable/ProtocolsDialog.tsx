@@ -13,10 +13,10 @@ import {
 import FiltersMenu from '../FiltersMenu'
 
 import { useSettingsStore } from '../../../stores'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 
 type Props = {
-  itemsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
+  itemsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
 }
 
 const ProtocolsDialog = ({ itemsState }: Props) => {

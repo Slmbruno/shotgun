@@ -8,7 +8,7 @@ import Loading from '../../loading'
 import PolarChart from './PolarChart'
 import { Image, ImagesStack, Skeleton } from '../../../components/ui'
 
-import { envEnabledProtocols, MarketKeys, MARKETS } from '../../../constants/markets'
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from '../../../constants/markets'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''
@@ -40,7 +40,7 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
 }
 
 type Props = {
-  availableProtocols: MarketKeys[]
+  availableProtocols: ProtocolKeys[]
 }
 
 const RankStats = ({ availableProtocols }: Props) => {
@@ -60,15 +60,17 @@ const RankStats = ({ availableProtocols }: Props) => {
                 <>
                   <Image
                     className="size-4 shrink-0 rounded-full"
-                    src={MARKETS[protocol].image}
+                    src={PROTOCOLS[protocol].image}
                     alt=""
                   />
-                  <p>{MARKETS[protocol].name}</p>
+                  <p>{PROTOCOLS[protocol].name}</p>
                 </>
               ) : (
                 <>
-                  <ImagesStack images={availableProtocols.map((entry) => MARKETS[entry].image)} />
-                  {availableProtocols.length === 1 && <p>{MARKETS[availableProtocols[0]].name}</p>}
+                  <ImagesStack images={availableProtocols.map((entry) => PROTOCOLS[entry].image)} />
+                  {availableProtocols.length === 1 && (
+                    <p>{PROTOCOLS[availableProtocols[0]].name}</p>
+                  )}
                 </>
               )}
             </div>

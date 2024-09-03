@@ -2,14 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 
 import handleApiResponse from '../../utils/api'
 import { apiBaseUrl } from '../useCurrenciesApi'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
 import { Tier, TraderInsights } from '../../types'
 import { Filter } from '../../constants/filters'
 
 const useFavoritesTraderInsightsQuery = (
   tier: Tier,
-  protocols: MarketKeys[],
+  protocols: ProtocolKeys[],
   filters: Filter[],
   listId: string | null
 ) => {

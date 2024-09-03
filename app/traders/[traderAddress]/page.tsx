@@ -49,7 +49,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/
 import { Tier } from '../../../types'
 import { copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
-import { MARKETS, MarketKeys, envEnabledProtocols } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/markets'
 import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/Popover'
 
 const navItems: BottomMenuRoute[] = [
@@ -78,7 +78,7 @@ const TraderPage = () => {
   const ProtocolsSelect = () => (
     <Select
       value={protocol ?? 'All Protocols'}
-      onValueChange={(val: MarketKeys | 'All Protocols') =>
+      onValueChange={(val: ProtocolKeys | 'All Protocols') =>
         setProtocol(val === 'All Protocols' ? null : val)
       }
     >
@@ -95,7 +95,7 @@ const TraderPage = () => {
               <div className="flex items-center gap-2">
                 <Image
                   alt=""
-                  src={MARKETS[entry].image}
+                  src={PROTOCOLS[entry].image}
                   width={16}
                   height={16}
                   className="rounded-full"

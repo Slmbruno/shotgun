@@ -12,13 +12,13 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { Skeleton } from '../../../components/ui'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 const TopOpenOrdersTable = ({ protocols }: Props) => {

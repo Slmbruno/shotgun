@@ -5,11 +5,11 @@ import { useMarketTokens } from '../../../hooks'
 
 import { Image } from '../../../components/ui'
 
-import { MARKETS, MarketKeys } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys } from '../../../constants/markets'
 
 interface Props {
   tokensState: [string[], React.Dispatch<React.SetStateAction<string[]>>]
-  protocolsState: [MarketKeys[], React.Dispatch<React.SetStateAction<MarketKeys[]>>]
+  protocolsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
 }
 
 //TODO: check for better option other than passing through props DEPRECATED
@@ -43,10 +43,10 @@ const FiltersSelection = ({ tokensState, protocolsState }: Props) => {
           <div className="flex items-center gap-1">
             <Image
               alt=""
-              src={MARKETS[protocol].image}
+              src={PROTOCOLS[protocol].image}
               className="size-3 shrink-0 rounded-full border border-secondary"
             />
-            <p className="whitespace-nowrap">{MARKETS[protocol].name}</p>
+            <p className="whitespace-nowrap">{PROTOCOLS[protocol].name}</p>
           </div>
           <X size={12} className="shrink-0" />
         </button>

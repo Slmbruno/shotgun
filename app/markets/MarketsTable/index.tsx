@@ -15,32 +15,30 @@ import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { MarketGlobalStats } from '../../../types'
-import { MARKETS, MarketKeys } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys } from '../../../constants/markets'
 
 const tabs = ['tokens', 'protocols'] as const
 
 const MarketsTable = () => {
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedRow, setSelectedRow] = useState<MarketGlobalStats | null>(null)
-
   const [inputValue, setInputValue] = useState('')
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
-  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
+  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
+  const [selectedRow, setSelectedRow] = useState<MarketGlobalStats | null>(null)
 
   const [activeTab, setActiveTab] = useQueryState(
     'marketsTab',
     parseAsStringLiteral(tabs).withDefault('tokens')
   )
-
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     'Avg. Funding Rate': activeTab === 'tokens',
   })
 
-  const { data, isLoading } = useGlobalStatsAggregatedQuery(
-    activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
-    selectedTokens,
-    selectedProtocols
-  )
+  const { data, isLoading } = useGlobalStatsAggregatedQuery({
+    tokens: selectedTokens,
+    protocols: selectedProtocols,
+    aggregatedBy: activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
+  })
 
   const columnsData = useMemo(() => {
     return isLoading
@@ -68,7 +66,7 @@ const MarketsTable = () => {
       }
 
       if (entry.aggregate_by === 'PROTOCOL') {
-        return MARKETS[entry.protocol].name.toLowerCase().includes(inputValue.toLowerCase())
+        return PROTOCOLS[entry.protocol].name.toLowerCase().includes(inputValue.toLowerCase())
       }
     })
 

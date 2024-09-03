@@ -4,7 +4,7 @@ import { Side } from '../types'
 import { ExchangeType } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 export type OIRankingArgs = {
@@ -13,11 +13,11 @@ export type OIRankingArgs = {
   side: Side
   by_24h: boolean
   exchange: ExchangeType
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 export type OIRanking = {
-  [key in MarketKeys]: {
+  [key in ProtocolKeys]: {
     value: number
     change_24h: number | null
   }

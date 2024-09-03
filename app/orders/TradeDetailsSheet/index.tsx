@@ -16,7 +16,7 @@ import FavoritesButton from '../../traders/Favorites/FavoritesButton'
 
 import { Trade } from '../../../types'
 import { cn, copyClipboard } from '../../../utils'
-import { MARKETS } from '../../../constants/markets'
+import { PROTOCOLS } from '../../../constants/markets'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { Sheet, SheetContent } from '../../../components/ui/Sheet'
 import { formatAddress, formatPercentage } from '../../../utils/format'
@@ -105,13 +105,13 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <div className="flex items-center gap-1 text-xs">
               <Image
                 alt=""
-                src={MARKETS[protocol].image}
+                src={PROTOCOLS[protocol].image}
                 width={12}
                 height={12}
                 className="rounded-full"
               />
-              <p className="text-text-secondary">{MARKETS[protocol].name}</p>
-              <p className="leading-none text-text-muted">{[MARKETS[protocol].chainName]}</p>
+              <p className="text-text-secondary">{PROTOCOLS[protocol].name}</p>
+              <p className="leading-none text-text-muted">{[PROTOCOLS[protocol].chainName]}</p>
             </div>
           </div>
 

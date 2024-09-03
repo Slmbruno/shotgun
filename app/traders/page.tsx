@@ -19,7 +19,7 @@ import ConnectButton from '../../components/ConnectButton'
 import BottomMenu, { BottomMenuRoute } from '../../components/BottomMenu'
 
 import { Tier } from '../../types'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 import useSettingsStore from '../../stores/useSettingsStore'
 import useGetFavoritesList from './Favorites/useGetFavoritesList'
 
@@ -30,7 +30,7 @@ const navItems: BottomMenuRoute[] = [
 ]
 
 const Traders = () => {
-  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
+  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
   const [selected, setSelected] = useState('Traders')
 
   const [{ tier, favorites }] = useQueryStates({

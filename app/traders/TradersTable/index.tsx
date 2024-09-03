@@ -32,7 +32,7 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import useSettingsStore from '../../../stores/useSettingsStore'
 import { Pagination, SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
 
@@ -51,13 +51,13 @@ const sortByArray = [
 type SortType = (typeof sortByArray)[number]
 
 type Props = {
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 const TradersTable = ({ protocols }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [pagination] = useState<Pagination>([])
-  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>([])
+  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
 
   const router = useRouter()
   const isDesktop = useIsDesktop()

@@ -1,37 +1,37 @@
-export enum MarketKeys {
+export enum ProtocolKeys {
   GMX = 'GMX',
   GMX_V2 = 'GMX_V2',
   KWENTA = 'KWENTA',
 }
 
-export interface MarketInfo {
-  key: MarketKeys
+export interface ProtocolInfo {
+  key: ProtocolKeys
   name: string
   chainName: string
   image: string
 }
 
-export const MARKETS: Record<MarketKeys, MarketInfo> = {
-  [MarketKeys.GMX]: {
-    key: MarketKeys.GMX,
+export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
+  [ProtocolKeys.GMX]: {
+    key: ProtocolKeys.GMX,
     name: 'Gmx',
     chainName: 'Arbitrum',
-    image: '/markets/GMX-logo.png',
+    image: '/protocols/GMX-logo.png',
   },
-  [MarketKeys.GMX_V2]: {
-    key: MarketKeys.GMX_V2,
+  [ProtocolKeys.GMX_V2]: {
+    key: ProtocolKeys.GMX_V2,
     name: 'Gmx v2',
     chainName: 'Arbitrum',
-    image: '/markets/GMX_V2-logo.png',
+    image: '/protocols/GMX_V2-logo.png',
   },
-  [MarketKeys.KWENTA]: {
-    key: MarketKeys.KWENTA,
+  [ProtocolKeys.KWENTA]: {
+    key: ProtocolKeys.KWENTA,
     name: 'Kwenta',
     chainName: 'Optimism',
-    image: '/markets/Kwenta-logo.png',
+    image: '/protocols/Kwenta-logo.png',
   },
 }
 
 export const envEnabledProtocols = process.env.NEXT_PUBLIC_ENABLED_PROTOCOLS.split(
   ','
-) as MarketKeys[]
+) as ProtocolKeys[]

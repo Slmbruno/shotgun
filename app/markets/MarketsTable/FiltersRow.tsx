@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { Image, Input, OverflowTooltip, Switch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 
 type Item<T> = {
   key: T
@@ -11,7 +11,7 @@ type Item<T> = {
   image: string | null
 }
 
-interface Props<T extends MarketKeys | string> {
+interface Props<T extends ProtocolKeys | string> {
   className?: string
   disabled?: boolean
   title: string
@@ -19,7 +19,7 @@ interface Props<T extends MarketKeys | string> {
   selectedState: [T[], React.Dispatch<React.SetStateAction<T[]>>]
 }
 
-const FilterRow = <T extends MarketKeys | string>({ items, title, selectedState }: Props<T>) => {
+const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedState }: Props<T>) => {
   const [inputValue, setInputValue] = useState('')
   const [selectedItems, setSelectedItems] = selectedState
 

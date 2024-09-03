@@ -3,11 +3,11 @@ import { useQuery } from '@tanstack/react-query'
 import handleApiResponse from '../../utils/api'
 import { apiBaseUrl } from '../useCurrenciesApi'
 import { queryKeys } from '../../constants/queryKeys'
-import { MarketKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 import { Tier, TraderInsights } from '../../types'
 import { Filter } from '../../constants/filters'
 
-const useTraderInsightsQuery = (tier: Tier, protocols: MarketKeys[], filters: Filter[]) => {
+const useTraderInsightsQuery = (tier: Tier, protocols: ProtocolKeys[], filters: Filter[]) => {
   const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
 
   return useQuery<TraderInsights>({

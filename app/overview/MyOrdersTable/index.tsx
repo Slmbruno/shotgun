@@ -13,12 +13,12 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { Trade } from '../../../types'
 import { useSettingsStore } from '../../../stores'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 
 const tabs = ['Open', 'Closed'] as const
 
 type Props = {
-  protocol: MarketKeys | null
+  protocol: ProtocolKeys | null
 }
 
 const MyOrdersTable = ({ protocol }: Props) => {

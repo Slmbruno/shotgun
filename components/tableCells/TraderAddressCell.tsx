@@ -7,7 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 
 import { Trade } from '../../types'
 import { copyClipboard } from '../../utils'
-import { MARKETS } from '../../constants/markets'
+import { PROTOCOLS } from '../../constants/markets'
 import { formatAddress } from '../../utils/format'
 
 interface Props {
@@ -30,7 +30,7 @@ const TraderAddressCell = ({ row, image }: Props) => {
             {image && (
               <Image
                 alt=""
-                src={MARKETS[row.original.protocol].image}
+                src={PROTOCOLS[row.original.protocol].image}
                 className="size-[14px] shrink-0 rounded-full border border-background-surface2"
               />
             )}
@@ -49,7 +49,7 @@ const TraderAddressCell = ({ row, image }: Props) => {
       </Tooltip>
 
       {/* <p className="capitalize text-text-muted">
-        {`${MARKETS[row.original.protocol].name} • ${MARKETS[row.original.protocol].chainName.toLowerCase()}`}
+        {`${PROTOCOLS[row.original.protocol].name} • ${PROTOCOLS[row.original.protocol].chainName.toLowerCase()}`}
       </p> */}
     </div>
   )

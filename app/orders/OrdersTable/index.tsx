@@ -15,14 +15,14 @@ import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
-import { envEnabledProtocols, MarketKeys } from '../../../constants/markets'
+import { envEnabledProtocols, ProtocolKeys } from '../../../constants/markets'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
   pairs?: string[]
-  protocols?: MarketKeys[]
+  protocols?: ProtocolKeys[]
   withFilters?: boolean
 }
 
@@ -31,7 +31,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
   const [selectedTokens, setSelectedTokens] = useState<string[]>(pairs)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
-  const [selectedProtocols, setSelectedProtocols] = useState<MarketKeys[]>(protocols)
+  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
 
   const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),

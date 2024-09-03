@@ -27,7 +27,7 @@ import ExchangesDialog from '../funding-rate/ExchangesDialog'
 import { cn } from '../../utils'
 import { SeriesMap } from '../../utils/timeSeries'
 import { TimeSeriesEntry } from '../../types/timeSeries'
-import { envEnabledProtocols, MarketKeys } from '../../constants/markets'
+import { envEnabledProtocols, ProtocolKeys } from '../../constants/markets'
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
 
 type Props = {
@@ -54,7 +54,7 @@ function OpenInterest() {
 
   const [{ tier, protocols, primaryTab, secondaryTab, token }, setParams] = useQueryStates({
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
+    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       envEnabledProtocols
     ),
     primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
@@ -75,7 +75,7 @@ function OpenInterest() {
 
     const seriesData: {
       series: SeriesMap
-      name: MarketKeys | undefined
+      name: ProtocolKeys | undefined
     }[] = []
 
     let cummulativeData: SeriesMap = []

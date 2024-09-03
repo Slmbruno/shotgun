@@ -3,7 +3,7 @@ import { useQueries, useQuery } from '@tanstack/react-query'
 import { Tier } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { TimeSeriesEvent, TimeSeriesResponse } from '../../../types/timeSeries'
 
@@ -13,7 +13,7 @@ export type FRTimeSeries = {
 }
 
 export type FRTimeSeriesArgs = {
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
   token: string
   tier: Tier
 }
@@ -40,7 +40,7 @@ const useFRTimeSeriesQuery = (args: FRTimeSeriesArgs) => {
         query.data ? { ...query.data, protocol: query.data.protocol } : undefined
       ) as {
         data: FRTimeSeries | undefined
-        protocol: MarketKeys | undefined
+        protocol: ProtocolKeys | undefined
       }[], // TODO
     }),
   })

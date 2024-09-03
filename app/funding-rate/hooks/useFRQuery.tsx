@@ -2,20 +2,20 @@ import { useQuery } from '@tanstack/react-query'
 
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { MarketKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 import { ExchangeType, MarketToken } from '../../../types'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 export type FREntry = {
   token: MarketToken
-  stats: { [key in MarketKeys]?: number }
+  stats: { [key in ProtocolKeys]?: number }
 }
 
 export type FRArgs = {
   offset: number
   limit: number
   exchange: ExchangeType
-  protocols: MarketKeys[]
+  protocols: ProtocolKeys[]
 }
 
 type ApiResponse = {
