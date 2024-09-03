@@ -8,7 +8,7 @@ import {
   createColumnHelper,
 } from '@tanstack/react-table'
 import { Star } from 'lucide-react'
-import { parseAsArrayOf, parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
+import { parseAsInteger, useQueryStates } from 'nuqs'
 
 import useFRQuery, { FREntry } from '../hooks/useFRQuery'
 
@@ -18,8 +18,8 @@ import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
-import { envEnabledProtocols, MarketKeys, MARKETS } from '../../../constants/markets'
 import { ExchangeType } from '../../../types'
+import { MarketKeys, MARKETS } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<FREntry>()
 
@@ -28,14 +28,13 @@ export type TradesSortType = (typeof tradesSorting)[number]
 
 const PAGE_SIZE = 10
 
-const FundingRateTable = () => {
-  const [{ page, protocols, primaryTab }, setParams] = useQueryStates({
-    page: parseAsInteger.withDefault(0),
-    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
-      envEnabledProtocols
-    ),
-  })
+type Props = {
+  primaryTab: ExchangeType
+  protocols: MarketKeys[]
+}
+
+const FundingRateTable = ({ primaryTab, protocols }: Props) => {
+  const [{ page }, setParams] = useQueryStates({ page: parseAsInteger.withDefault(0) })
 
   const { data: tableData, isLoading } = useFRQuery({
     exchange: primaryTab,

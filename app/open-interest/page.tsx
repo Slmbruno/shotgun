@@ -1,17 +1,10 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import Head from 'next/head'
 import { Settings } from 'lucide-react'
 import { Search, Share2 } from 'react-feather'
-import {
-  parseAsArrayOf,
-  parseAsString,
-  parseAsStringEnum,
-  parseAsStringLiteral,
-  useQueryState,
-  useQueryStates,
-} from 'nuqs'
+import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
 import { useOITimeSeriesQueries } from './hooks'
@@ -146,7 +139,7 @@ function OpenInterest() {
                 inputClassname="placeholder:text-loss-focus"
               />
 
-              <ExchangesDialog />
+              <ExchangesDialog setProtocols={(protocols) => setParams({ protocols })} />
 
               <Button variant="outline" className="grid place-content-center !p-[10px]">
                 <Share2 size={16} className="stroke-loss-focus" />
@@ -166,7 +159,7 @@ function OpenInterest() {
         </div>
       </div>
 
-      <OpenInterestTable />
+      <OpenInterestTable primaryTab={primaryTab} protocols={protocols} />
 
       <h1 className="mb-8 mt-10 text-2xl font-semibold">Stats</h1>
 

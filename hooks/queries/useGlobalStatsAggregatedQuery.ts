@@ -5,19 +5,22 @@ import { queryKeys } from '../../constants/queryKeys'
 import { MarketKeys } from '../../constants/markets'
 import { AggregationType, MarketGlobalStats } from '../../types'
 
-const useGlobalStatsAggregatedQuery = (
-  aggregatedBy: AggregationType,
-  tokens: string[],
+export type GlobalStatsQueryArgs = {
+  aggregatedBy: AggregationType
+  tokens: string[]
   protocols: MarketKeys[]
-) => {
-  const pairsParam = tokens.length > 0 ? `&pairs=${tokens.join(`&pairs=`)}` : ''
-  const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
+}
+
+const useGlobalStatsAggregatedQuery = (args: GlobalStatsQueryArgs) => {
+  const pairsParam = args.tokens.length > 0 ? `&pairs=${args.tokens.join(`&pairs=`)}` : ''
+  const protocolsParam =
+    args.protocols.length > 0 ? `&protocols=${args.protocols.join(`&protocols=`)}` : ''
 
   return useQuery<MarketGlobalStats[]>({
-    queryKey: queryKeys.globalStatsAggregated(aggregatedBy, protocols, tokens),
+    queryKey: queryKeys.globalStatsAggregated(args),
     queryFn: async () =>
       await fetch(
-        `${apiBaseUrl}/markets/global_stats_aggregated?aggregate_by=${aggregatedBy}${protocolsParam}${pairsParam}`
+        `${apiBaseUrl}/markets/global_stats_aggregated?aggregate_by=${args.aggregatedBy}${protocolsParam}${pairsParam}`
       ).then((res) => {
         if (!res.ok) {
           throw new Error('Network response was not ok')

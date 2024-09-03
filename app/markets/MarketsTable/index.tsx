@@ -140,12 +140,12 @@ const MarketsTable = () => {
         />
       </div>
 
-      <div className="custom-scrollbar relative h-full overflow-auto border border-border-background">
+      <div className="custom-scrollbar relative h-full overflow-auto">
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 z-20 border-b border-border-background">
-            {table.getHeaderGroups().map(({ headers, id }) => (
-              <tr key={id} className="flex w-full">
-                {headers.map((header) => (
+          <thead className="sticky top-0 bg-background">
+            {table.getHeaderGroups().map((headerGroup) => (
+              <tr key={headerGroup.id} className="flex border-y border-border-secondary">
+                {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
                     colSpan={header.colSpan}
@@ -174,7 +174,9 @@ const MarketsTable = () => {
                 <Fragment key={row.id}>
                   <tr
                     onClick={() => handleRowClick(row.original)}
-                    className="flex w-full cursor-pointer hover:bg-hover"
+                    className={cn('flex w-full cursor-pointer hover:bg-hover', {
+                      'bg-[#171822]': index % 2 === 0,
+                    })}
                   >
                     {row.getVisibleCells().map((cell) => (
                       <td
@@ -185,7 +187,6 @@ const MarketsTable = () => {
                             cell.column.id === 'Long Volume' ||
                             cell.column.id === 'Avg. Funding Rate' ||
                             cell.column.id === 'Short Volume',
-                          ['border-t border-border-background']: index > 0,
                         })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

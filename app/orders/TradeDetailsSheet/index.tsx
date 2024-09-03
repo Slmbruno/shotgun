@@ -8,19 +8,18 @@ import { useCurrencyFormat } from '../../../hooks'
 import { useTradeTimeSeries } from '../../../hooks/queries'
 
 import TradeTable from './TradeTable'
-import { Image, Skeleton } from '../../../components/ui'
 import Loading from '../../../components/Loading'
 import TradeActionsTable from './TradeActionsTable'
 import LineChart from '../../../components/LineChart'
+import { Image, Skeleton } from '../../../components/ui'
 import FavoritesButton from '../../traders/Favorites/FavoritesButton'
-import { Dialog, DialogTitle, DialogHeader, DialogContent } from '../../../components/ui/Dialog'
 
 import { Trade } from '../../../types'
 import { cn, copyClipboard } from '../../../utils'
 import { MARKETS } from '../../../constants/markets'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
-import { formatAddress, formatPercentage } from '../../../utils/format'
 import { Sheet, SheetContent } from '../../../components/ui/Sheet'
+import { formatAddress, formatPercentage } from '../../../utils/format'
 
 const mapSeriesData = (
   data: [string, { pnl: number | null; roi: number | null }][]

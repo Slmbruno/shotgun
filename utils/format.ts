@@ -42,7 +42,7 @@ export const formatPercentage = (number?: number | string | null, options?: Form
   const absValue = Math.abs(percentage)
   const prefix = percentage < 0 ? '-' : ''
 
-  return prefix + percentage.toFixed(decimalPlaces)
+  return prefix + absValue.toFixed(decimalPlaces) + '%'
 }
 
 function formatValue(value: number, decimalPlaces: number) {

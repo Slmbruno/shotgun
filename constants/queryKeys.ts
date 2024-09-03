@@ -3,6 +3,7 @@ import { MarketKeys } from './markets'
 import { TradesSortType } from '../app/orders/OrdersTable'
 import { AggregationType, SortDir, StatsKeys, Tier } from '../types'
 import { Filter } from './filters'
+import { GlobalStatsQueryArgs } from '../hooks/queries/useGlobalStatsAggregatedQuery'
 
 export const queryKeys = {
   getAllCurrencies: ['getAllCurrencies'],
@@ -75,11 +76,7 @@ export const queryKeys = {
     protocols: MarketKeys[],
     pairs: string[]
   ) => ['avgTraderStatsAggregated', aggregatedBy, protocols, pairs],
-  globalStatsAggregated: (
-    aggregatedBy: AggregationType,
-    protocols: MarketKeys[],
-    pairs: string[]
-  ) => ['globalStatsAggregated', aggregatedBy, protocols, pairs],
+  globalStatsAggregated: (args: GlobalStatsQueryArgs) => ['globalStatsAggregated', args],
   traderTimeSeries: (traderAddress: string, protocol: MarketKeys | null, tier: Tier) => [
     'traderTimeseries',
     traderAddress,

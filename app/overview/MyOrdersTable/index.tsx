@@ -13,13 +13,15 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { Trade } from '../../../types'
 import { useSettingsStore } from '../../../stores'
-import { envEnabledProtocols } from '../../../constants/markets'
+import { MarketKeys } from '../../../constants/markets'
 
 const tabs = ['Open', 'Closed'] as const
 
-const MyOrdersTable = () => {
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
+type Props = {
+  protocol: MarketKeys | null
+}
 
+const MyOrdersTable = ({ protocol }: Props) => {
   const wallet = useSettingsStore((s) => s.wallet)
 
   const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || '', protocol)

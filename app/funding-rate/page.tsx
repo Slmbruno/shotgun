@@ -46,7 +46,7 @@ const TabButton = ({ active, children, ...props }: Props) => {
   )
 }
 
-function OpenInterest() {
+function FundingRate() {
   const [{ token, tier, protocols, primaryTab, secondaryTab }, setParams] = useQueryStates({
     token: parseAsString.withDefault('BTC'),
     primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
@@ -55,7 +55,7 @@ function OpenInterest() {
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
       envEnabledProtocols
     ),
-  }) //TODO : repeated
+  })
 
   const { data, isLoading } = useFRTimeSeriesQuery({
     protocols,
@@ -102,7 +102,7 @@ function OpenInterest() {
             inputClassname="placeholder:text-loss-focus"
           />
 
-          <ExchangesDialog />
+          <ExchangesDialog setProtocols={(protocols) => setParams({ protocols })} />
 
           <Button variant="outline" className="grid place-content-center !p-[10px]">
             <Share2 size={16} className="stroke-loss-focus" />
@@ -110,7 +110,7 @@ function OpenInterest() {
         </div>
       </div>
 
-      <FundingRateTable />
+      <FundingRateTable primaryTab={primaryTab} protocols={protocols} />
 
       <h1 className="mb-8 mt-10 text-2xl font-semibold">Funding Rate Stats</h1>
 
@@ -165,4 +165,4 @@ function OpenInterest() {
   )
 }
 
-export default OpenInterest
+export default FundingRate

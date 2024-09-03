@@ -8,7 +8,7 @@ import {
   createColumnHelper,
 } from '@tanstack/react-table'
 import { Star } from 'lucide-react'
-import { parseAsArrayOf, parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
+import { parseAsInteger, useQueryStates } from 'nuqs'
 
 import { useOIQuery } from '../hooks'
 
@@ -20,23 +20,22 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { OIEntry } from '../types'
 import { ExchangeType } from '../../../types'
-import { envEnabledProtocols, MarketKeys, MARKETS } from '../../../constants/markets'
+import { MarketKeys, MARKETS } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<OIEntry>()
 
 const tradesSorting = ['open_block_time', 'size'] as const
+
 export type TradesSortType = (typeof tradesSorting)[number]
 const PAGE_SIZE = 10
 
-const OpenInterestTable = () => {
-  const [{ page, protocols, primaryTab, secondaryTab }, setParams] = useQueryStates({
-    page: parseAsInteger.withDefault(0),
-    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
-    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(
-      envEnabledProtocols
-    ),
-  })
+type Props = {
+  primaryTab: ExchangeType
+  protocols: MarketKeys[]
+}
+
+const OpenInterestTable = ({ primaryTab, protocols }: Props) => {
+  const [{ page }, setParams] = useQueryStates({ page: parseAsInteger.withDefault(0) })
 
   const { data: tableData, isLoading } = useOIQuery({
     exchange: primaryTab,

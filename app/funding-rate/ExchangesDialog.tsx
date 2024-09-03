@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react'
 import { Settings } from 'react-feather'
-import { parseAsArrayOf, parseAsStringEnum, useQueryState } from 'nuqs'
 
 import {
   Dialog,
@@ -18,12 +17,12 @@ import FilterRow from '../markets/MarketsTable/FiltersRow'
 
 import { envEnabledProtocols, MarketKeys, MARKETS } from '../../constants/markets'
 
-const ExchangesDialog = () => {
+type Props = {
+  setProtocols: (protocols: MarketKeys[]) => void
+}
+
+const ExchangesDialog = ({ setProtocols }: Props) => {
   const [activeItems, setActiveItems] = useState<MarketKeys[]>([])
-  const [, setProtocols] = useQueryState(
-    'protocols',
-    parseAsArrayOf(parseAsStringEnum(Object.values(MarketKeys))).withDefault(envEnabledProtocols)
-  ) //TODO: check with waraka
 
   return (
     <Dialog>

@@ -79,6 +79,7 @@ function Overview() {
               <Select.SelectContent>
                 <Select.SelectGroup>
                   <Select.SelectItem value="All">All</Select.SelectItem>
+
                   {envEnabledProtocols.map((entry, idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <Image
@@ -115,7 +116,7 @@ function Overview() {
             <TopOpenOrdersTable protocols={protocol ? [protocol] : []} />
           </Wrapper>
           <Wrapper title="Market Stats" route="/markets">
-            <MarketStatsTable />
+            <MarketStatsTable protocol={protocol} />
           </Wrapper>
 
           <div className="flex flex-col gap-4">
@@ -129,7 +130,7 @@ function Overview() {
         </div>
       </div>
 
-      {isDesktop && <InfoPanel />}
+      {isDesktop && <InfoPanel protocol={protocol} />}
     </div>
   )
 }

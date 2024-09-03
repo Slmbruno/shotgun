@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 
 import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
@@ -13,15 +13,16 @@ import { columns } from './columns'
 import { MarketGlobalStats } from '../../../types'
 import { MarketKeys } from '../../../constants/markets'
 
-const MarketStatsTable = () => {
-  const [selectedTokens] = useState<string[]>([])
-  const [selectedProtocols] = useState<MarketKeys[]>([])
+type Props = {
+  protocol: MarketKeys | null
+}
 
-  const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery(
-    'TOKEN',
-    selectedTokens,
-    selectedProtocols
-  )
+const MarketStatsTable = ({ protocol }: Props) => {
+  const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery({
+    aggregatedBy: 'TOKEN',
+    tokens: [],
+    protocols: protocol ? [] : [],
+  })
 
   const columnsData = useMemo(
     () =>
@@ -41,7 +42,7 @@ const MarketStatsTable = () => {
 
         return openInterestB - openInterestA
       })
-      .slice(0, 5)
+      .slice(0, 20)
   }, [isLoading, tableData])
 
   const table = useReactTable<MarketGlobalStats>({
@@ -53,59 +54,64 @@ const MarketStatsTable = () => {
   })
 
   return (
-    <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background">
-      <table className="size-full border-collapse">
-        <thead className="sticky top-0 z-20 border-b border-border-background">
-          {table.getHeaderGroups().map(({ headers, id }) => (
-            <tr key={id} className="flex w-full">
-              {headers.map((header) => (
-                <th
-                  key={header.id}
-                  colSpan={header.colSpan}
-                  className={cn(
-                    'flex flex-1 items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
-                    {
-                      ['justify-end']:
-                        header.id === 'OI' || header.id === 'Funding' || header.id === 'Sentiment',
-                    }
-                  )}
-                >
-                  {!header.isPlaceholder &&
-                    flexRender(header.column.columnDef.header, header.getContext())}
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-        <tbody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex w-full">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
+    <div className="custom-scrollbar relative size-full overflow-auto rounded-xl border border-border-background">
+      <div className="overflow-hidden">
+        <table className="size-full border-collapse">
+          <thead className="sticky top-0 z-20 border-b border-border-background">
+            {table.getHeaderGroups().map(({ headers, id }) => (
+              <tr key={id} className="flex w-full">
+                {headers.map((header) => (
+                  <th
+                    key={header.id}
+                    colSpan={header.colSpan}
                     className={cn(
-                      'flex flex-1 items-center truncate px-4 py-3 text-sm',
-
+                      'flex flex-1 items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
                       {
+                        ['justify-end']:
+                          header.id === 'OI' ||
+                          header.id === 'Funding' ||
+                          header.id === 'Sentiment',
+                      }
+                    )}
+                  >
+                    {!header.isPlaceholder &&
+                      flexRender(header.column.columnDef.header, header.getContext())}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+        </table>
+      </div>
+
+      <div className="max-h-full overflow-auto">
+        <table className="min-w-full">
+          <tbody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row, index) => (
+                <tr key={row.id} className="flex w-full">
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className={cn('flex flex-1 items-center truncate px-4 py-3 text-sm', {
                         ['justify-end']:
                           cell.column.id === 'OI' ||
                           cell.column.id === 'Funding' ||
                           cell.column.id === 'Sentiment',
                         ['border-t border-border-background']: index > 0,
-                      }
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </tbody>
-      </table>
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            ) : (
+              <TableFallback colSpan={columns.length} />
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

@@ -2,33 +2,35 @@
 
 import React from 'react'
 
+import { useCurrencyFormat } from '../../hooks'
+import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
 import useGlobalActivityFeedQuery from './hooks/useGlobalActivityFeedQuery'
+import useReferralStatsQuery from '../referral/hooks/useReferralStatsQuery'
 
 import MyOrdersTable from './MyOrdersTable'
+import Dropdown from '../../components/Dropdown'
 import ActivityFeed from '../traders/ActivityFeed'
 import ConnectButton from '../../components/ConnectButton'
 
-import { useCurrencyFormat } from '../../hooks'
 import { useSettingsStore } from '../../stores'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
-import { envEnabledProtocols } from '../../constants/markets'
-// import * as Accordion from '../../components/ui/Accordion'
-import Dropdown from '../../components/Dropdown'
-import useReferralStatsQuery from '../referral/hooks/useReferralStatsQuery'
-import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
+import { MarketKeys } from '../../constants/markets'
+
 import { copyClipboard } from '../../utils'
 import { formatAmount } from '../../utils/format'
 
-const InfoPanel = () => {
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols)) // Is it better this way or pass dow through props
+type Props = {
+  protocol: MarketKeys | null
+}
+
+const InfoPanel = ({ protocol }: Props) => {
   const activityFeedQuery = useGlobalActivityFeedQuery(20, protocol)
+
+  const userQuery = useGetUserAccount()
+  const referralQuery = useReferralStatsQuery()
 
   const { formatCurrency } = useCurrencyFormat()
 
   const wallet = useSettingsStore((s) => s.wallet)
-
-  const referralQuery = useReferralStatsQuery()
-  const userQuery = useGetUserAccount()
 
   return (
     // <Accordion.Accordion
@@ -126,7 +128,7 @@ const InfoPanel = () => {
     <div className="flex h-full w-[455px] flex-col border-l border-border-background">
       <Dropdown name="Your Positions">
         {wallet ? (
-          <MyOrdersTable />
+          <MyOrdersTable protocol={protocol} />
         ) : (
           <div className="flex h-full flex-col items-center justify-center">
             <p className="mb-6 text-center">CHECK YOUR CURRENT POSITIONS</p>

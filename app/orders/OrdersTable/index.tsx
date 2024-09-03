@@ -142,7 +142,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
 
       <div
         className={cn('custom-scrollbar relative h-full overflow-auto', {
-          // 'rounded-t-[10px]': withFilters,
+          //TODO:CHECk 'rounded-t-[10px]': withFilters,
         })}
       >
         <table className="size-full border-collapse">
