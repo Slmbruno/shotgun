@@ -7,6 +7,7 @@ import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
 import { useTraderInsightsQuery } from '../../hooks/queries'
+import useGetFavoritesList from './Favorites/useGetFavoritesList'
 import useFavoritesTraderInsightsQuery from '../../hooks/queries/useFavoritesTraderInsightsQuery'
 
 import FiltersMenu from './FiltersMenu'
@@ -21,7 +22,6 @@ import BottomMenu, { BottomMenuRoute } from '../../components/BottomMenu'
 import { Tier } from '../../types'
 import { ProtocolKeys } from '../../constants/markets'
 import useSettingsStore from '../../stores/useSettingsStore'
-import useGetFavoritesList from './Favorites/useGetFavoritesList'
 
 const navItems: BottomMenuRoute[] = [
   { text: 'Traders', Icon: User },
@@ -33,9 +33,9 @@ const Traders = () => {
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
   const [selected, setSelected] = useState('Traders')
 
-  const [{ tier, favorites }] = useQueryStates({
+  const [{ tier, favorites }, setParams] = useQueryStates({
     favorites: parseAsBoolean,
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
   })
 
   const isDesktop = useIsDesktop()
@@ -74,7 +74,11 @@ const Traders = () => {
 
         <div className="flex h-full">
           <div className="flex h-full min-w-0 flex-1">
-            <TradersTable protocols={selectedProtocols} />
+            <TradersTable
+              tier={tier}
+              protocols={selectedProtocols}
+              setTier={(tier) => setParams({ tier })}
+            />
           </div>
 
           <div className="flex h-full w-[455px] flex-col border-l border-border-background">
@@ -132,7 +136,11 @@ const Traders = () => {
 
       <div className="flex min-h-0 flex-1">
         {selected === 'Traders' ? (
-          <TradersTable protocols={selectedProtocols} />
+          <TradersTable
+            protocols={selectedProtocols}
+            tier={tier}
+            setTier={(tier) => setParams({ tier })}
+          />
         ) : selected === 'Insights' ? (
           <TraderInsights
             tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}

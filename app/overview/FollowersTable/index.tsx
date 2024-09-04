@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useMemo } from 'react'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 
 import { useTradersQuery } from '../../../hooks/queries'
@@ -12,13 +11,15 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Tier, TraderStats } from '../../../types'
-import { envEnabledProtocols } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/markets'
 
 const PAGE_SIZE = 5
 
-const FollowersTable = () => {
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
+type Props = {
+  protocol: ProtocolKeys | null
+}
 
+const FollowersTable = ({ protocol }: Props) => {
   const { data: tableData, isLoading } = useTradersQuery(
     Tier.ALL_TIME,
     'number_followers',

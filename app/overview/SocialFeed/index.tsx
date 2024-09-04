@@ -2,7 +2,6 @@
 
 import React from 'react'
 
-import { useDateFormat } from '../../../hooks'
 import useGetRecentCommentsQuery from './useGetRecentCommentsQuery'
 
 import Thread from './Thread'

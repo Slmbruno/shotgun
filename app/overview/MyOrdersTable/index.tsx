@@ -22,14 +22,14 @@ type Props = {
 }
 
 const MyOrdersTable = ({ protocol }: Props) => {
-  const wallet = useSettingsStore((s) => s.wallet)
-
-  const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || '', protocol)
-
   const [activeTab, setActiveTab] = useQueryState(
     'orders',
     parseAsStringLiteral(tabs).withDefault('Open')
   )
+
+  const wallet = useSettingsStore((s) => s.wallet)
+
+  const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || '', protocol)
 
   const { openingPositions, closedPositions } = useMemo(() => {
     const openingPositions: Trade[] = []

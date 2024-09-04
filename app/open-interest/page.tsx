@@ -54,12 +54,12 @@ function OpenInterest() {
 
   const [{ tier, protocols, primaryTab, secondaryTab, token }, setParams] = useQueryStates({
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
+    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+    token: parseAsString.withDefault('BTC'),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       envEnabledProtocols
     ),
-    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
-    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
-    token: parseAsString.withDefault('BTC'), //TODO : repeated
   })
 
   const { data, isLoading } = useOITimeSeriesQueries({

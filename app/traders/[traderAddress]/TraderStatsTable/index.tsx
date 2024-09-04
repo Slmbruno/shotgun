@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { useParams } from 'next/navigation'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useIsDesktop } from '../../../../hooks'
 import { useTierStatsQueries } from '../../hooks'
@@ -16,7 +15,7 @@ import { Skeleton } from '../../../../components/ui'
 import { Cell, DurationCell } from '../../../../components/tableCells'
 
 import { formatAmount } from '../../../../utils/format'
-import { envEnabledProtocols } from '../../../../constants/markets'
+import { ProtocolKeys } from '../../../../constants/markets'
 import { Tier, TierStatsKeys, statsKeysLabelMap, tierLabelMap } from '../../../../types'
 
 const tiers = Object.values(Tier)
@@ -31,13 +30,17 @@ interface TableRowProps {
   colorCoded?: boolean
 }
 
-const TraderStatsTable = () => {
+type Props = {
+  protocol: ProtocolKeys | null
+}
+
+const TraderStatsTable = ({ protocol }: Props) => {
   const [selectedTier, setTier] = useState(Tier.TWO_MONTHS)
+
   const { traderAddress } = useParams<{ traderAddress: string }>()
 
   const isDesktop = useIsDesktop()
 
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
   const { data, isLoading } = useTierStatsQueries(traderAddress, protocol)
 
   const TableRow = ({

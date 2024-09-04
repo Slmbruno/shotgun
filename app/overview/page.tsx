@@ -110,10 +110,10 @@ function Overview() {
 
         <div className="grid grid-cols-1 gap-x-7 gap-y-9 xl:grid-cols-2">
           <Wrapper title="Most Followed Traders" route="/traders">
-            <FollowersTable />
+            <FollowersTable protocol={protocol} />
           </Wrapper>
           <Wrapper title="Top Open Orders" route="/orders">
-            <TopOpenOrdersTable protocols={protocol ? [protocol] : []} />
+            <TopOpenOrdersTable protocol={protocol} />
           </Wrapper>
           <Wrapper title="Market Stats" route="/markets">
             <MarketStatsTable protocol={protocol} />

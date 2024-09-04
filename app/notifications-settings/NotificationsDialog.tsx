@@ -3,7 +3,6 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { Bell, Settings } from 'lucide-react'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import useGlobalActivityFeedQuery from '../overview/hooks/useGlobalActivityFeedQuery'
 
@@ -21,16 +20,14 @@ import ActivityFeed from '../traders/ActivityFeed'
 import { Popover, PopoverContent, PopoverTrigger } from '../../components/ui/Popover'
 
 import { useSettingsStore } from '../../stores'
-import { envEnabledProtocols } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/markets'
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   const wallet = useSettingsStore((s) => s.wallet)
 
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols)) // Is it better this way or pass dow through props
-
-  const activityFeedQuery = useGlobalActivityFeedQuery(10, protocol, isOpen)
+  const activityFeedQuery = useGlobalActivityFeedQuery(10, ProtocolKeys.GMX, isOpen)
 
   if (wallet) {
     return (

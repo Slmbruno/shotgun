@@ -146,7 +146,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
         })}
       >
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 bg-background">
+          <thead className="sticky top-0 z-10">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex border-y border-border-secondary">
                 {headerGroup.headers.map((header) => (

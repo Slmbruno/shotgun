@@ -1,12 +1,6 @@
 'use client'
 
 import React, { useState } from 'react'
-import Link from 'next/link'
-import Head from 'next/head'
-import Identicon from 'react-identicons'
-import { useParams } from 'next/navigation'
-import { Copy, Share2 } from 'react-feather'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
 import {
   Star,
   Radio,
@@ -15,9 +9,15 @@ import {
   EllipsisVertical,
   ChartNoAxesColumn,
 } from 'lucide-react'
+import Link from 'next/link'
+import Head from 'next/head'
+import Identicon from 'react-identicons'
+import { useParams } from 'next/navigation'
+import { Copy, Share2 } from 'react-feather'
+import { parseAsStringEnum, useQueryState } from 'nuqs'
 
-import { useTierStatsQuery, useTraderActivityFeedQuery } from '../hooks'
 import { useIsDesktop } from '../../../hooks'
+import { useTierStatsQuery, useTraderActivityFeedQuery } from '../hooks'
 
 import {
   Select,
@@ -38,19 +38,19 @@ import {
 import RankStats from './RankStats'
 import TraderStats from './TraderStats'
 import ActivityFeed from '../ActivityFeed'
-import Dropdown from '../../../components/Dropdown'
 import TraderStatsTable from './TraderStatsTable'
+import Dropdown from '../../../components/Dropdown'
 import TraderOrdersTable from './TraderOrdersTable'
-import FavoritesButton from '../Favorites/FavoritesButton'
 import { Image, TabSwitch } from '../../../components/ui'
+import FavoritesButton from '../Favorites/FavoritesButton'
 import BottomMenu, { BottomMenuRoute } from '../../../components/BottomMenu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
+import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/Popover'
 
 import { Tier } from '../../../types'
 import { copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
 import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/markets'
-import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/Popover'
 
 const navItems: BottomMenuRoute[] = [
   { text: 'Stats', Icon: ChartNoAxesColumn },
@@ -62,18 +62,18 @@ const TraderPage = () => {
   const [selected, setSelected] = useState('Stats')
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
 
+  const [protocol, setProtocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
+
   const isDesktop = useIsDesktop()
 
   const { traderAddress } = useParams<{ traderAddress: string }>() //TODO protocol???
-  const [protocol, setProtocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
 
+  const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
   const aggregatedTierStats = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
 
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStats.data?.protocols.includes(entry)
   )
-
-  const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
 
   const ProtocolsSelect = () => (
     <Select
@@ -194,12 +194,12 @@ const TraderPage = () => {
 
             <TraderOrdersTable address={traderAddress} protocol={protocol} />
 
-            <TraderStatsTable />
+            <TraderStatsTable protocol={protocol} />
           </div>
 
           <div className="flex h-full w-[455px] flex-col border-l border-border-background">
             <Dropdown name="Rank">
-              <RankStats availableProtocols={availableProtocols} />
+              <RankStats availableProtocols={availableProtocols} protocol={protocol} />
             </Dropdown>
 
             <Dropdown name="Activity Feed">
@@ -263,11 +263,11 @@ const TraderPage = () => {
 
             <TraderOrdersTable address={traderAddress} protocol={protocol} />
 
-            <TraderStatsTable />
+            <TraderStatsTable protocol={protocol} />
           </div>
         ) : selected === 'Rank' ? (
           <div className="grid size-full">
-            <RankStats availableProtocols={availableProtocols} />
+            <RankStats availableProtocols={availableProtocols} protocol={protocol} />
           </div>
         ) : (
           <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />

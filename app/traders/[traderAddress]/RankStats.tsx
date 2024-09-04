@@ -41,11 +41,11 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
 
 type Props = {
   availableProtocols: ProtocolKeys[]
+  protocol: ProtocolKeys | null
 }
 
-const RankStats = ({ availableProtocols }: Props) => {
+const RankStats = ({ availableProtocols, protocol }: Props) => {
   const { traderAddress } = useParams<{ traderAddress: string }>() //TODO: duplicated on page???
-  const [protocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
 
   const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
 

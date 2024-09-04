@@ -90,9 +90,8 @@ const Referral = () => {
   )
 
   const userAccountQuery = useGetUserAccount()
-
-  const { data: referralStats, isLoading } = useReferralStatsQuery()
-  const { data: timeSeriesData, isLoading: isTimeSeriesLoading } = useReferralTimeSeriesQuery(tier)
+  const referralStatsQuery = useReferralStatsQuery()
+  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(tier)
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []
@@ -100,7 +99,7 @@ const Referral = () => {
     const volumeTimeSeries: ReferralSeriesData[] = []
     const pointsTimeSeries: ReferralSeriesData[] = []
 
-    timeSeriesData?.forEach((entry) => {
+    referralTimeSeriesQuery.data?.forEach((entry) => {
       usersTimeSeries.push({
         date: entry.date,
         tier1: entry.t1_daily_users,
@@ -131,7 +130,7 @@ const Referral = () => {
     })
 
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
-  }, [timeSeriesData])
+  }, [referralTimeSeriesQuery.data])
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
 
@@ -175,21 +174,25 @@ const Referral = () => {
       <div className="mb-6 flex flex-wrap gap-6">
         <StatsCard
           title="Users Registered"
-          value={referralStats?.total_users}
-          isLoading={isLoading}
+          value={referralStatsQuery.data?.total_users}
+          isLoading={referralStatsQuery.isLoading}
         />
-        <StatsCard title="Total Orders" value={referralStats?.total_orders} isLoading={isLoading} />
+        <StatsCard
+          title="Total Orders"
+          value={referralStatsQuery.data?.total_orders}
+          isLoading={referralStatsQuery.isLoading}
+        />
         <StatsCard
           format
           title="Total Volume"
-          value={referralStats?.total_volume}
-          isLoading={isLoading}
+          value={referralStatsQuery.data?.total_volume}
+          isLoading={referralStatsQuery.isLoading}
         />
         <StatsCard
           format
           title="Total earning/points"
-          value={referralStats?.total_points}
-          isLoading={isLoading}
+          value={referralStatsQuery.data?.total_points}
+          isLoading={referralStatsQuery.isLoading}
         />
       </div>
 
@@ -211,7 +214,7 @@ const Referral = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <GraphCard
           title="Users Registered"
-          isLoading={isTimeSeriesLoading}
+          isLoading={referralTimeSeriesQuery.isLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={usersTimeSeries} />
@@ -219,7 +222,7 @@ const Referral = () => {
 
         <GraphCard
           title="Total Orders"
-          isLoading={isTimeSeriesLoading}
+          isLoading={referralTimeSeriesQuery.isLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={ordersTimeSeries} />
@@ -227,7 +230,7 @@ const Referral = () => {
 
         <GraphCard
           title="Total Volume"
-          isLoading={isTimeSeriesLoading}
+          isLoading={referralTimeSeriesQuery.isLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={volumeTimeSeries} />
@@ -235,7 +238,7 @@ const Referral = () => {
 
         <GraphCard
           title="Total Earnings/Points"
-          isLoading={isTimeSeriesLoading}
+          isLoading={referralTimeSeriesQuery.isLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={pointsTimeSeries} />

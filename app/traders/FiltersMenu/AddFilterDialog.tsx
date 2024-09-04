@@ -25,7 +25,6 @@ const availableFilters = Object.keys(FILTER_DEFAULTS) as FilterKey[]
 
 const AddFilterDialog = ({ activeFiltersState }: Props) => {
   const [activeFilters, setActiveFilters] = activeFiltersState
-
   const [selectedFilters, setSelectedFilters] = useState<FilterKey[]>([])
 
   const handleItemToggle = (key: FilterKey) => {

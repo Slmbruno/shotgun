@@ -18,10 +18,10 @@ const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
-  protocols: ProtocolKeys[]
+  protocol: ProtocolKeys | null
 }
 
-const TopOpenOrdersTable = ({ protocols }: Props) => {
+const TopOpenOrdersTable = ({ protocol }: Props) => {
   const [{ isOpen, page, pageSize, sortBy, sortDir }] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
@@ -32,7 +32,7 @@ const TopOpenOrdersTable = ({ protocols }: Props) => {
 
   const { data: tableData, isLoading } = useTradesQuery(
     [],
-    protocols,
+    protocol ? [protocol] : [],
     isOpen,
     sortBy,
     sortDir,

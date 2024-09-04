@@ -52,11 +52,13 @@ type SortType = (typeof sortByArray)[number]
 
 type Props = {
   protocols: ProtocolKeys[]
+  tier: Tier
+  setTier: (tier: Tier) => void
 }
 
-const TradersTable = ({ protocols }: Props) => {
+const TradersTable = ({ protocols, tier, setTier }: Props) => {
+  const [pagination] = useState<Pagination>([]) // TODO
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
-  const [pagination] = useState<Pagination>([])
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
 
   const router = useRouter()
@@ -66,18 +68,17 @@ const TradersTable = ({ protocols }: Props) => {
   const filters = useSettingsStore((s) => s.filters)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
 
+  const [{ openOrders, page, pageSize, sortBy, sortDir, favorites }, setParams] = useQueryStates({
+    favorites: parseAsBoolean,
+    openOrders: parseAsBoolean.withDefault(false),
+    page: parseAsInteger.withDefault(0),
+    pageSize: parseAsInteger.withDefault(100),
+    sortBy: parseAsStringLiteral(sortByArray).withDefault('pnl'),
+    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+  })
+
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
   const { data: favoritesList } = useGetFavoritesList()
-  const [{ openOrders, tier, page, pageSize, sortBy, sortDir, favorites }, setParams] =
-    useQueryStates({
-      favorites: parseAsBoolean,
-      openOrders: parseAsBoolean.withDefault(false),
-      tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME), // ?? Also in traders/page
-      page: parseAsInteger.withDefault(0),
-      pageSize: parseAsInteger.withDefault(100),
-      sortBy: parseAsStringLiteral(sortByArray).withDefault('pnl'),
-      sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-    })
 
   const tradersAddresses = useMemo(() => {
     if (!favorites) return []
@@ -182,7 +183,7 @@ const TradersTable = ({ protocols }: Props) => {
               />
             </div>
 
-            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+            <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
               <SelectTrigger className="w-[150px]">
                 <SelectValue placeholder="Sort By" />
               </SelectTrigger>
@@ -198,7 +199,7 @@ const TradersTable = ({ protocols }: Props) => {
         </div>
       ) : (
         <div className="flex items-center justify-between px-3 py-[10px]">
-          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+          <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
             <SelectTrigger className="w-fit">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>

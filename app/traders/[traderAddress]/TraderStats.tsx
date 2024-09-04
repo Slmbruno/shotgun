@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 
+import { useIsDesktop } from '../../../hooks'
 import { useTierStatsQuery, useTraderTimeSeries } from '../hooks'
 
 import { Skeleton } from '../../../components/ui'
@@ -10,7 +11,6 @@ import { Tier } from '../../../types'
 import { getTimeDifference } from '../../../utils'
 import { ProtocolKeys } from '../../../constants/markets'
 import { mapTimeSeriesData } from '../../../utils/timeSeries'
-import { useIsDesktop } from '../../../hooks'
 
 interface WrapperProps {
   label: string
