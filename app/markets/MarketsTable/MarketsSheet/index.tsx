@@ -4,7 +4,6 @@ import React, { useMemo, useState } from 'react'
 
 import { useCurrencyFormat } from '../../../../hooks'
 import { useTradesQuery } from '../../../../hooks/queries'
-import { useOpenInterestByProtocolAndTokens, useOpenInterestByTokenAndProtocols } from '../../hooks'
 
 import FundingRates from './FundingRates'
 import OIStatsCards from './OIStatsCards'
@@ -20,6 +19,7 @@ import { cn } from '../../../../utils'
 import { PROTOCOLS } from '../../../../constants/markets'
 import { formatPercentage } from '../../../../utils/format'
 import { MarketGlobalStats, SortDir } from '../../../../types'
+import { useOpenInterestByTokensAndProtocols } from '../../hooks'
 
 const tabs = [
   'Top Open Orders',
@@ -32,31 +32,28 @@ type Tab = (typeof tabs)[number]
 
 interface Props {
   data: MarketGlobalStats
-  tab: 'protocols' | 'tokens'
   isOpen: boolean
   onClose: () => void
 }
 
-const MarketsSheet = ({ data, tab, isOpen, onClose }: Props) => {
+const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
   const [selectedTab, setSelectedTab] = useState<Tab>('Top Open Orders')
 
   const { formatCurrency } = useCurrencyFormat()
 
-  const { pairs, protocols } = useMemo(() => {
-    return {
+  const { pairs, protocols } = useMemo(
+    () => ({
       pairs:
         data.aggregate_by === 'TOKEN' ? [data.pair.denom] : data.pairs.map((pair) => pair.denom),
       protocols: data.aggregate_by === 'PROTOCOL' ? [data.protocol] : data.protocols,
-    }
-  }, [data])
+    }),
+    [data]
+  )
 
-  const { data: oiByTokenAndProtocols } = useOpenInterestByTokenAndProtocols({
-    protocols: data.aggregate_by === 'TOKEN' ? data.protocols : null,
-    token: data.aggregate_by === 'TOKEN' ? data.pair.denom : null,
-  })
-  const { data: oiByProtocolAndTokens } = useOpenInterestByProtocolAndTokens({
-    protocol: data.aggregate_by === 'PROTOCOL' ? data.protocol : null,
-    tokens: data.aggregate_by === 'PROTOCOL' ? data.pairs.map((e) => e.denom) : null,
+  const { data: oiByTokensAndProtocols } = useOpenInterestByTokensAndProtocols({
+    tokens: pairs,
+    protocols,
+    aggregateBy: data.aggregate_by,
   })
 
   const { data: tradesData } = useTradesQuery(pairs, protocols, true, 'size', SortDir.DESC, 10, 0)
@@ -64,67 +61,71 @@ const MarketsSheet = ({ data, tab, isOpen, onClose }: Props) => {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
-        <div className="flex items-center gap-3 px-6 py-4">
-          <Image
-            alt=""
-            src={
-              data.aggregate_by === 'TOKEN' ? data.pair.image || '' : PROTOCOLS[data.protocol].image
-            }
-            className="size-14 shrink-0 rounded-full border border-border-secondary"
-          />
-          <div className="text-lg">
-            <p>{data.aggregate_by === 'TOKEN' ? data.pair.denom : PROTOCOLS[data.protocol].name}</p>
-            <ImagesStack
-              className="mt-1"
-              images={
+        <div className="flex size-full flex-col">
+          <div className="flex items-center gap-3 px-6 py-4">
+            <Image
+              alt=""
+              src={
                 data.aggregate_by === 'TOKEN'
-                  ? data.protocols.map((entry) => PROTOCOLS[entry].image)
-                  : data.pairs.map((pair) => pair.image)
+                  ? data.pair.image || ''
+                  : PROTOCOLS[data.protocol].image
               }
+              className="size-14 shrink-0 rounded-full border border-border-secondary"
             />
+            <div className="text-lg">
+              <p>
+                {data.aggregate_by === 'TOKEN' ? data.pair.denom : PROTOCOLS[data.protocol].name}
+              </p>
+              <ImagesStack
+                className="mt-1"
+                images={
+                  data.aggregate_by === 'TOKEN'
+                    ? data.protocols.map((entry) => PROTOCOLS[entry].image)
+                    : data.pairs.map((pair) => pair.image)
+                }
+              />
+            </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-5 px-6 py-4">
-          <div>
-            <p className="text-lg">
-              {formatCurrency(data.long_total_volume + data.short_total_volume, {
-                decimalPlaces: 0,
-              })}
-            </p>
-            <p className="text-text-secondary">Open Interest</p>
+          <div className="flex items-center gap-5 px-6 py-4">
+            <div>
+              <p className="text-lg">
+                {formatCurrency(data.long_total_volume + data.short_total_volume, {
+                  decimalPlaces: 0,
+                })}
+              </p>
+              <p className="text-text-secondary">Open Interest</p>
+            </div>
+
+            {data.aggregate_by === 'TOKEN' && (
+              <>
+                <Separator orientation="vertical" className="h-7" />
+
+                <div>
+                  <p
+                    className={cn('text-lg', {
+                      'text-loss-light': data.avg_funding_rate < 0,
+                      'text-primary': data.avg_funding_rate > 0,
+                    })}
+                  >
+                    {formatPercentage(data.avg_funding_rate, { decimals: 4 })}
+                  </p>
+                  <p className="text-text-secondary">Average Funding Rate</p>
+                </div>
+              </>
+            )}
           </div>
 
-          {data.aggregate_by === 'TOKEN' && (
-            <>
-              <Separator orientation="vertical" className="h-7" />
+          <BullsVSBearsCard data={data} />
 
-              <div>
-                <p
-                  className={cn('text-lg', {
-                    'text-loss-light': data.avg_funding_rate < 0,
-                    'text-primary': data.avg_funding_rate > 0,
-                  })}
-                >
-                  {formatPercentage(data.avg_funding_rate, { decimals: 4 })}
-                </p>
-                <p className="text-text-secondary">Average Funding Rate</p>
-              </div>
-            </>
-          )}
-        </div>
+          <div className="flex gap-2 p-4">
+            {tabs.map((tab) => (
+              <TabButton key={tab} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
+                {tab}
+              </TabButton>
+            ))}
+          </div>
 
-        <BullsVSBearsCard data={data} />
-
-        <div className="flex gap-2 p-4">
-          {tabs.map((tab) => (
-            <TabButton key={tab} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
-              {tab}
-            </TabButton>
-          ))}
-        </div>
-
-        <div className="h-full">
           {selectedTab === 'Bulls VS Bears' ? (
             <TradersComparison
               aggregationType={data.aggregate_by}
@@ -134,15 +135,10 @@ const MarketsSheet = ({ data, tab, isOpen, onClose }: Props) => {
           ) : selectedTab === 'Top Open Orders' ? (
             <OrdersTable withFilters={false} pairs={pairs} protocols={protocols} />
           ) : selectedTab === 'Funding Rate' ? (
-            <FundingRates
-              protocols={protocols}
-              token={data.aggregate_by === 'TOKEN' ? data.pair.denom : ''}
-            />
+            <FundingRates aggregateBy={data.aggregate_by} protocols={protocols} tokens={pairs} />
           ) : selectedTab === 'Open Interest' ? (
             <div className="flex flex-col gap-2">
-              {/* tab === 'protocols' ? oiByProtocolAndTokens : */ oiByTokenAndProtocols?.map(
-                (entry) => <OIStatsCards data={entry} />
-              )}
+              {oiByTokensAndProtocols?.map((entry) => <OIStatsCards data={entry} />)}
             </div>
           ) : (
             <TreeMapChart data={tradesData?.response} />

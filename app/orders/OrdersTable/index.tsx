@@ -36,7 +36,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
   const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(withFilters ? 20 : 10),
+    pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(tradesSorting).withDefault(
       withFilters ? 'open_block_time' : 'size'
     ),
@@ -140,11 +140,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
         </div>
       )}
 
-      <div
-        className={cn('custom-scrollbar relative h-full overflow-auto', {
-          //TODO:CHECk 'rounded-t-[10px]': withFilters,
-        })}
-      >
+      <div className="custom-scrollbar relative h-full overflow-auto">
         <table className="size-full border-collapse">
           <thead className="sticky top-0 z-10">
             {table.getHeaderGroups().map((headerGroup) => (

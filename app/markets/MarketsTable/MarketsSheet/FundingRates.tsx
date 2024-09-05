@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react'
 
 import { useFRTimeSeriesQuery } from '../../../funding-rate/hooks'
-import { useFundingRateByTokenAndProtocols } from '../../hooks'
+import { useFundingRateByTokensAndProtocols } from '../../hooks'
 
 import {
   Select,
@@ -16,27 +16,29 @@ import { Image } from '../../../../components/ui'
 import FundingRateChart from '../../../funding-rate/FundingRateChart'
 
 import { cn } from '../../../../utils'
-import { Tier, tierLabelMap } from '../../../../types'
+import { AggregationType, Tier, tierLabelMap } from '../../../../types'
 import { mapSeriesData } from '../../../../utils/timeSeries'
 import { formatPercentage } from '../../../../utils/format'
 import { ProtocolKeys, PROTOCOLS } from '../../../../constants/markets'
 
 type Props = {
+  aggregateBy: AggregationType
+  tokens: string[]
   protocols: ProtocolKeys[]
-  token: string
 }
 
-const FundingRates = ({ protocols, token }: Props) => {
+const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   const [tier, setTier] = useState(Tier.WEEK)
 
-  const { data } = useFundingRateByTokenAndProtocols({
+  const { data } = useFundingRateByTokensAndProtocols({
     protocols,
-    token,
+    tokens,
+    aggregateBy,
   })
 
   const frTimeSeriesQuery = useFRTimeSeriesQuery({
     protocols,
-    token,
+    token: aggregateBy === 'TOKEN' ? tokens[0] : null,
     tier,
   })
 
@@ -62,12 +64,25 @@ const FundingRates = ({ protocols, token }: Props) => {
           {data?.map((entry) => (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Image
-                  alt=""
-                  src={PROTOCOLS[entry.protocol].image}
-                  className="size-4 shrink-0 rounded-full border border-border-secondary"
-                />
-                <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
+                {entry.aggregate_by === 'TOKEN' ? (
+                  <>
+                    <Image
+                      alt=""
+                      src={PROTOCOLS[entry.protocol].image}
+                      className="size-4 shrink-0 rounded-full border border-border-secondary"
+                    />
+                    <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
+                  </>
+                ) : (
+                  <>
+                    <Image
+                      alt=""
+                      src={entry.token.image}
+                      className="size-4 shrink-0 rounded-full border border-border-secondary"
+                    />
+                    <p className="text-text-secondary">{entry.token.denom}</p>
+                  </>
+                )}
               </div>
 
               <p

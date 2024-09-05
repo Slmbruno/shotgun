@@ -7,10 +7,8 @@ import { FRRankingArgs } from '../funding-rate/hooks/useFRRankingQuery'
 import { OIRankingArgs } from '../open-interest/hooks/useOIRankingQuery'
 import { FRTimeSeriesArgs } from '../funding-rate/hooks/useFRTimeSeriesQuery'
 import { OITimeSeriesArgs } from '../open-interest/hooks/useOITimeSeriesQueries'
-import { OIByTokenAndProtocolsArgs } from '../markets/hooks/useOpenInterestByTokenAndProtocols'
-import { FRByTokenAndProtocolsArgs } from '../markets/hooks/useFundingRateByTokenAndProtocols'
-import { OIByProtocolAndTokensArgs } from '../markets/hooks/useOpenInterestByProtocolAndTokens'
-import { FRByProtocolAndTokensArgs } from '../markets/hooks/useFundingRateByProtocolAndTokens'
+import { OIByTokensAndProtocolsArgs } from '../markets/hooks/useOpenInterestByTokensAndProtocols'
+import { FRByTokensAndProtocolsArgs } from '../markets/hooks/useFundingRateByTokensAndProtocols'
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
@@ -58,11 +56,9 @@ export const queryKeys = {
   fundingRateRanking: (args: FRRankingArgs) => ['funding-rate-ranking', args],
   fundingRateTimeSeries: (args: FRTimeSeriesArgs) => ['funding-rate-timeseries', args],
 
-  oiByTokenAndProtocols: (args: OIByTokenAndProtocolsArgs) => ['oiByTokenAndProtocols', args],
-  oiByProtocolAndTokens: (args: OIByProtocolAndTokensArgs) => ['oiByProtocolAndTokens', args],
+  oiByTokensAndProtocols: (args: OIByTokensAndProtocolsArgs) => ['oiByTokensAndProtocols', args],
 
-  frByTokenAndProtocols: (args: FRByTokenAndProtocolsArgs) => ['frByTokenAndProtocols', args],
-  frByProtocolAndTokens: (args: FRByProtocolAndTokensArgs) => ['frByProtocolAndTokens', args],
+  frByTokensAndProtocols: (args: FRByTokensAndProtocolsArgs) => ['frByTokensAndProtocols', args],
 
   // User
   userAccount: (wallet_address: string) => ['userAccount', wallet_address],

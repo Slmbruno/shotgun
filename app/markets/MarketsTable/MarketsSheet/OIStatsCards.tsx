@@ -6,18 +6,17 @@ import { Image } from '../../../../components/ui'
 
 import { PROTOCOLS } from '../../../../constants/markets'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
-import { OIByTokenAndProtocols } from '../../hooks/useOpenInterestByTokenAndProtocols'
+import { OIByTokensAndProtocols } from '../../hooks/useOpenInterestByTokensAndProtocols'
 
 type Props = {
-  data: OIByTokenAndProtocols
+  data: OIByTokensAndProtocols
 }
 
 const OIStatsCards = ({ data }: Props) => {
-  const { long_volume, long_orders, protocol, short_orders, short_volume } = data
+  const { long_volume, long_orders, short_orders, short_volume, aggregate_by } = data
 
   const { formatCurrency } = useCurrencyFormat()
 
-  const protocolInfo = PROTOCOLS[protocol]
   const longPercentage = (long_volume * 100) / (long_volume + short_volume)
 
   return (
@@ -29,13 +28,26 @@ const OIStatsCards = ({ data }: Props) => {
         </p>
 
         <div className="flex items-center gap-1.5">
-          <Image
-            src={protocolInfo.image}
-            alt=""
-            className="size-4 rounded-full border border-border"
-          />
-          <p>{protocolInfo.name}</p>
-          <p className="text-text-secondary"> • {protocolInfo.chainName}</p>
+          {aggregate_by === 'TOKEN' ? (
+            <>
+              <Image
+                src={PROTOCOLS[data.protocol].image}
+                alt=""
+                className="size-4 rounded-full border border-border"
+              />
+              <p>{PROTOCOLS[data.protocol].name}</p>
+              <p className="text-text-secondary"> • {PROTOCOLS[data.protocol].chainName}</p>
+            </>
+          ) : (
+            <>
+              <Image
+                src={data.token.image}
+                alt=""
+                className="size-4 rounded-full border border-border"
+              />
+              <p>{data.token.denom}</p>
+            </>
+          )}
         </div>
 
         <p className="whitespace-nowrap">
