@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react'
 
 import { useCurrencyFormat } from '../../../../hooks'
 import { useTradesQuery } from '../../../../hooks/queries'
-import useOpenInterestByTokenAndProtocols from '../../hooks/useOpenInterestByTokenAndProtocols'
+import { useOpenInterestByProtocolAndTokens, useOpenInterestByTokenAndProtocols } from '../../hooks'
 
 import FundingRates from './FundingRates'
 import OIStatsCards from './OIStatsCards'
@@ -20,7 +20,6 @@ import { cn } from '../../../../utils'
 import { PROTOCOLS } from '../../../../constants/markets'
 import { formatPercentage } from '../../../../utils/format'
 import { MarketGlobalStats, SortDir } from '../../../../types'
-import useOpenInterestByProtocolsAndTokens from '../../hooks/useOpenInterestByProtocolAndTokens'
 
 const tabs = [
   'Top Open Orders',
@@ -55,7 +54,7 @@ const MarketsSheet = ({ data, tab, isOpen, onClose }: Props) => {
     protocols: data.aggregate_by === 'TOKEN' ? data.protocols : null,
     token: data.aggregate_by === 'TOKEN' ? data.pair.denom : null,
   })
-  const { data: oiByProtocolAndTokens } = useOpenInterestByProtocolsAndTokens({
+  const { data: oiByProtocolAndTokens } = useOpenInterestByProtocolAndTokens({
     protocol: data.aggregate_by === 'PROTOCOL' ? data.protocol : null,
     tokens: data.aggregate_by === 'PROTOCOL' ? data.pairs.map((e) => e.denom) : null,
   })

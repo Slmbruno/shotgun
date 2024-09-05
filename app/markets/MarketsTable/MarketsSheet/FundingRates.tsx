@@ -2,9 +2,8 @@
 
 import React, { useMemo, useState } from 'react'
 
-import { useCurrencyFormat } from '../../../../hooks'
 import { useFRTimeSeriesQuery } from '../../../funding-rate/hooks'
-import useFundingRateByTokenAndProtocols from '../../hooks/useFundingRateByTokenAndProtocols'
+import { useFundingRateByTokenAndProtocols } from '../../hooks'
 
 import {
   Select,

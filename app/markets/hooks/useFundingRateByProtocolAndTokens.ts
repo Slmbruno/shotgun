@@ -19,7 +19,7 @@ export type FRByProtocolAndTokens = {
   value: number
 }
 
-const useFundingRateProtocolAndTokens = (args: FRByProtocolAndTokensArgs) => {
+const useFundingRateByProtocolAndTokens = (args: FRByProtocolAndTokensArgs) => {
   return useQuery<FRByProtocolAndTokens[]>({
     queryKey: queryKeys.frByProtocolAndTokens(args),
     queryFn: async () => {
@@ -42,4 +42,4 @@ const useFundingRateProtocolAndTokens = (args: FRByProtocolAndTokensArgs) => {
   })
 }
 
-export default useFundingRateProtocolAndTokens
+export default useFundingRateByProtocolAndTokens

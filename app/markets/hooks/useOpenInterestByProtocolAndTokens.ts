@@ -22,7 +22,7 @@ export type OIByProtocolAndTokens = {
   short_orders: number
 }
 
-const useOpenInterestByProtocolsAndTokens = (args: OIByProtocolAndTokensArgs) => {
+const useOpenInterestByProtocolAndTokens = (args: OIByProtocolAndTokensArgs) => {
   return useQuery<OIByProtocolAndTokens[]>({
     queryKey: queryKeys.oiByProtocolAndTokens(args),
     queryFn: async () => {
@@ -45,4 +45,4 @@ const useOpenInterestByProtocolsAndTokens = (args: OIByProtocolAndTokensArgs) =>
   })
 }
 
-export default useOpenInterestByProtocolsAndTokens
+export default useOpenInterestByProtocolAndTokens

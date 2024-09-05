@@ -42,7 +42,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
 
         return openInterestB - openInterestA
       })
-      .slice(0, 20)
+      .slice(0, 5)
   }, [isLoading, tableData])
 
   const table = useReactTable<MarketGlobalStats>({
