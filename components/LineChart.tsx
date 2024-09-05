@@ -36,7 +36,6 @@ const LineChart = ({
   displayTooltip = true,
   tooltipFormatter,
 }: Props) => {
-  const { formatTokenPrice } = useCurrencyFormat()
   const { formatCurrency } = useCurrencyFormat()
 
   const { maxValue, minValue, defaultColor } = useMemo(() => {
@@ -294,11 +293,7 @@ const LineChart = ({
                       }
 
                         <div style="color: #ECEFF6; font-size: 0.875rem;">
-                          ${
-                            tooltipFormatter
-                              ? tooltipFormatter(Number(point.y))
-                              : formatTokenPrice(Number(point.y))
-                          }
+                          ${tooltipFormatter ? tooltipFormatter(Number(point.y)) : Number(point.y)}
                         </div>
                       `
                       : `
@@ -322,7 +317,7 @@ const LineChart = ({
                                   tooltipFormatter(Number(point.point.value))
                                 : // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                                   //@ts-expect-error
-                                  formatTokenPrice(Number(point.point.value), true)
+                                  (Number(point.point.value), true)
                             }
                           </p>
 
