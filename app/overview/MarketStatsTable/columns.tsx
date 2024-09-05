@@ -35,11 +35,14 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Funding',
-    cell: ({}) => {
-      return (
-        <Cell colorCoded={false} value={55.53} percentage className="text-end text-loss-focus" />
-      )
-    },
+    cell: ({ row }) =>
+      row.original.aggregate_by === 'TOKEN' ? (
+        <p className="text-end">
+          {formatPercentage(row.original.avg_funding_rate, { decimals: 4 })}
+        </p>
+      ) : (
+        <>--/--</>
+      ),
   }),
   columnHelper.display({
     header: 'Sentiment',
