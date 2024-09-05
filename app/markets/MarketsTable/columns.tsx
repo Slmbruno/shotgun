@@ -2,7 +2,6 @@
 
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Cell } from '../../../components/tableCells'
 import { Image, ImagesStack } from '../../../components/ui'
 import CurrencyCell from '../../../components/tableCells/CurrencyCell'
 
@@ -72,9 +71,11 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Avg. Funding Rate',
-    cell: ({}) => {
-      return (
-        <Cell colorCoded={false} value={55.53} percentage className="text-end text-loss-focus" />
+    cell: ({ row }) => {
+      return row.original.aggregate_by === 'TOKEN' && row.original.avg_funding_rate ? (
+        <p>{formatPercentage(row.original.avg_funding_rate, { decimals: 4 })}</p>
+      ) : (
+        <>--/--</>
       )
     },
   }),

@@ -27,7 +27,7 @@ export const columns = [
           height={16}
           className="rounded-full"
         />
-        <p className="capitalize">{`${PROTOCOLS[row.original.protocol].name}`}</p>
+        <p className="capitalize">{PROTOCOLS[row.original.protocol].name}</p>
       </div>
     ),
   }),

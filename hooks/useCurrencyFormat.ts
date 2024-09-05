@@ -42,39 +42,35 @@ const useCurrencyFormat = () => {
     [currencyId, currencyMultiplier]
   )
 
-  const formatTokenPrice = useCallback(
-    (value: number | null) => {
-      if (value === null) return 'No price'
+  // const formatTokenPrice = useCallback(
+  //   (value: number | null) => {
+  //     if (value === null) return 'No price'
 
-      const numberValue = switchCurrencies(value)
+  //     const numberValue = switchCurrencies(value)
 
-      let decimalPlaces = 2
+  //     let decimalPlaces = 2
 
-      if (numberValue === 0) {
-        return `${prefix}${numberValue.toFixed(2)}${sufix}`
-      }
+  //     if (numberValue === 0) {
+  //       return `${prefix}${numberValue.toFixed(2)}${sufix}`
+  //     }
 
-      // breakpoint on 1.2 to offset stablecoins
-      if (numberValue < 1.2) {
-        decimalPlaces = 4
-      }
+  //     // breakpoint on 1.2 to offset stablecoins
+  //     if (numberValue < 1.2) {
+  //       decimalPlaces = 4
+  //     }
 
-      return `${prefix}${numberValue
-        .toFixed(decimalPlaces)
-        .replace(/\d(?=(\d{3})+\.)/g, '$&,')}${sufix}`
-    },
-    [prefix, sufix, switchCurrencies]
-  )
+  //     return `${prefix}${numberValue
+  //       .toFixed(decimalPlaces)
+  //       .replace(/\d(?=(\d{3})+\.)/g, '$&,')}${sufix}`
+  //   },
+  //   [prefix, sufix, switchCurrencies]
+  // )
 
   const formatCurrency = useCallback(
     (value: number | string | null, options?: FormatCurrencyOptions) => {
       if (value === null) return 'No price'
 
-      let decimalPlaces = 2
-
-      if (options?.decimalPlaces !== undefined) {
-        decimalPlaces = options.decimalPlaces
-      }
+      let decimalPlaces = options?.decimalPlaces ?? 2
 
       const numberValue = switchCurrencies(value)
 
@@ -95,17 +91,13 @@ const useCurrencyFormat = () => {
         formattedValue = numberValue.toFixed(decimalPlaces).replace(/\d(?=(\d{3})+(?!\d))/g, '$&,')
       }
 
-      if (options?.withCode) {
-        return `${sign}${formattedValue} ${key}`
-      }
-
       return `${sign}${prefix}${formattedValue}${sufix}`
     },
     [key, prefix, sufix, switchCurrencies]
   )
 
   return {
-    formatTokenPrice,
+    // formatTokenPrice,
     formatCurrency,
     switchCurrencies,
   }

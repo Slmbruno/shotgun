@@ -201,6 +201,7 @@ const MarketsTable = () => {
 
         {selectedRow && (
           <MarketsSheet
+            tab={activeTab}
             data={selectedRow}
             isOpen={isDialogOpen}
             onClose={() => setIsDialogOpen(false)}

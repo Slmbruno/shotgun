@@ -182,6 +182,7 @@ type MarketGlobalTokenStats = {
   aggregate_by: 'TOKEN'
   pair: Pair
   protocols: ProtocolKeys[]
+  avg_funding_rate: number
 } & GlobalStatsBase
 
 type MarketGlobalProtocolStats = {
