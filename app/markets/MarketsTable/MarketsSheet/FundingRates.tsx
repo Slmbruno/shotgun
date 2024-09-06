@@ -58,8 +58,8 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
         series: mapSeriesData(Object.entries(entry?.data?.timeseries || {})),
         name:
           aggregateBy === 'PROTOCOL'
-            ? (entry as { protocol: ProtocolKeys }).protocol
-            : (entry as { token: string }).token,
+            ? (entry as { protocol?: ProtocolKeys })?.protocol
+            : (entry as { token?: string })?.token,
       })),
     }
   }, [data])
