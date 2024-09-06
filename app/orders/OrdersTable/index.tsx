@@ -67,7 +67,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) 
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-40" /> }))
+        ? columns.map((col) => ({
+            ...col,
+            cell: () => <Skeleton className="flex h-8 flex-1" />,
+          }))
         : columns,
     [isLoading]
   )

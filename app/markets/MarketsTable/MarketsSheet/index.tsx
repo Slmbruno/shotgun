@@ -141,11 +141,13 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
               tokens={pairs}
             />
           ) : selectedTab === 'Open Interest' ? (
-            <div className="flex flex-col gap-2">
+            <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto">
               {oiByTokensAndProtocols?.map((entry) => <OIStatsCards data={entry} />)}
             </div>
           ) : (
-            <TreeMapChart data={tradesData?.response} />
+            <div className="relative grid h-full">
+              <TreeMapChart data={tradesData?.response} />
+            </div>
           )}
         </div>
       </SheetContent>

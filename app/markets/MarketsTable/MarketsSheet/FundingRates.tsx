@@ -12,7 +12,7 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../../../components/ui/Select'
-import { Image } from '../../../../components/ui'
+import { Image, Skeleton } from '../../../../components/ui'
 import FundingRateChart from '../../../funding-rate/FundingRateChart'
 
 import { cn } from '../../../../utils'
@@ -22,6 +22,7 @@ import { formatPercentage } from '../../../../utils/format'
 import { ProtocolKeys, PROTOCOLS } from '../../../../constants/markets'
 import useFRTimeSeriesByProtocolQuery from '../../../funding-rate/hooks/useFRTimeSeriesByProtocolQuery'
 import useFRTimeSeriesByTokenQuery from '../../../funding-rate/hooks/useFRTimeSeriesByTokenQuery'
+import Loading from '../../../loading'
 
 type Props = {
   aggregateBy: AggregationType
@@ -31,7 +32,7 @@ type Props = {
 const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   const [tier, setTier] = useState(Tier.WEEK)
 
-  const { data } = useFundingRateByTokensAndProtocols({
+  const { data, isLoading } = useFundingRateByTokensAndProtocols({
     protocols,
     tokens,
     aggregateBy,
@@ -48,7 +49,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     tier,
   })
 
-  const { data: seriesData } = useMemo(() => {
+  const { data: seriesData, isSeriesLoading } = useMemo(() => {
     const dataSelected =
       aggregateBy === 'PROTOCOL' ? frTimeSeriesByProtocolQuery : frTimeSeriesByTokenQuery
     if (!dataSelected.data) return { data: [] }
@@ -61,6 +62,10 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
             ? (entry as { protocol?: ProtocolKeys })?.protocol //TODO
             : (entry as { token?: string })?.token, //TODO
       })),
+      isSeriesLoading:
+        aggregateBy === 'PROTOCOL'
+          ? frTimeSeriesByProtocolQuery.isLoading
+          : frTimeSeriesByTokenQuery.isLoading,
     }
   }, [data])
 
@@ -71,41 +76,54 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           <p className="text-text-secondary">Current Funding Rates:</p>
         </div>
 
-        <div className="grid grid-cols-4 grid-rows-3 gap-2 gap-x-5 p-2">
-          {data?.map((entry) => (
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                {entry.aggregate_by === 'TOKEN' ? (
-                  <>
-                    <Image
-                      alt=""
-                      src={entry.token.image}
-                      className="size-4 shrink-0 rounded-full border border-border-secondary"
-                    />
-                    <p className="text-text-secondary">{entry.token.denom}</p>
-                  </>
-                ) : (
-                  <>
-                    <Image
-                      alt=""
-                      src={PROTOCOLS[entry.protocol].image}
-                      className="size-4 shrink-0 rounded-full border border-border-secondary"
-                    />
-                    <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
-                  </>
-                )}
-              </div>
+        <div className="grid grid-cols-4 grid-rows-3 gap-x-6 gap-y-2 p-2">
+          {isLoading
+            ? Array(20)
+                .fill({})
+                .map(() => (
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Skeleton className="size-4 shrink-0 rounded-full border border-border-secondary" />
+                      <Skeleton className="h-5 w-8" />
+                    </div>
 
-              <p
-                className={cn({
-                  'text-loss-light': entry.value < 0,
-                  'text-primary-light': entry.value > 0,
-                })}
-              >
-                {formatPercentage(entry.value, { decimals: 4 })}
-              </p>
-            </div>
-          ))}
+                    <Skeleton className="h-5 w-16" />
+                  </div>
+                ))
+            : data?.map((entry) => (
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {entry.aggregate_by === 'TOKEN' ? (
+                      <>
+                        <Image
+                          alt=""
+                          src={entry.token.image}
+                          className="size-4 shrink-0 rounded-full border border-border-secondary"
+                        />
+                        <p className="text-text-secondary">{entry.token.denom}</p>
+                      </>
+                    ) : (
+                      <>
+                        <Image
+                          alt=""
+                          src={PROTOCOLS[entry.protocol].image}
+                          className="size-4 shrink-0 rounded-full border border-border-secondary"
+                        />
+                        <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
+                      </>
+                    )}
+                  </div>
+
+                  <p
+                    className={cn({
+                      'text-[#E57070]': entry.value < 0,
+                      'text-[#80C69A]': entry.value > 0,
+                    })}
+                  >
+                    {formatPercentage(entry.value, { decimals: 4 })}
+                  </p>
+                </div>
+              ))}
         </div>
       </div>
 
@@ -127,8 +145,14 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           </Select>
         </div>
 
-        <div className="p-4">
-          <FundingRateChart data={seriesData} />
+        <div className="grid h-[410px] p-4">
+          {isSeriesLoading ? (
+            <div className="grid place-content-center">
+              <Loading />
+            </div>
+          ) : (
+            <FundingRateChart data={seriesData} />
+          )}
         </div>
       </div>
     </div>

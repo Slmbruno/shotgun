@@ -25,11 +25,16 @@ const TreeMapChart = ({ data }: Props) => {
       margin: 0,
       backgroundColor: 'transparent',
     },
+    title: { text: '' },
+    subtitle: { text: '' },
+    legend: { enabled: false },
+    credits: { enabled: false },
+    exporting: { enabled: false },
+    accessibility: { enabled: true },
     tooltip: { enabled: false },
     series: [
       {
         type: 'treemap',
-        layoutAlgorithm: 'squarified',
         data:
           data?.map((entry) => ({
             type: 'treemap',
@@ -59,10 +64,6 @@ const TreeMapChart = ({ data }: Props) => {
         ],
       },
     ],
-    title: { text: '' },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
     plotOptions: {
       treemap: {
         dataLabels: {
@@ -113,13 +114,7 @@ const TreeMapChart = ({ data }: Props) => {
     },
   }
 
-  return (
-    <HighchartsReact
-      options={options}
-      highcharts={Highcharts}
-      containerProps={{ style: { width: '100%', height: '100%' } }}
-    />
-  )
+  return <HighchartsReact options={options} highcharts={Highcharts} />
 }
 
 export default TreeMapChart

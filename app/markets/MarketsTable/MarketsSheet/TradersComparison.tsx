@@ -61,30 +61,6 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
   }) => {
     const { formatCurrency } = useCurrencyFormat()
 
-    if (isLoading)
-      return (
-        <div className="flex w-full flex-1 items-center">
-          <div className="flex size-full items-center border-b border-t border-border-background">
-            <div className="flex w-full justify-end">
-              <Skeleton className="h-4 w-[400px]" />
-            </div>
-
-            <Skeleton className="mx-2 w-24 shrink-0" />
-          </div>
-
-          <p className="grid h-full w-[125px] shrink-0 place-content-center border border-border-background capitalize text-text-secondary">
-            {comparisonLabelMap[name]}
-          </p>
-
-          <div className="flex size-full items-center border-b border-t border-border-background">
-            <Skeleton className="mx-2 w-24 shrink-0" />
-            <div className="flex w-full">
-              <Skeleton className={`h-4 w-[400px]`} />
-            </div>
-          </div>
-        </div>
-      )
-
     if (!longStats || !shortStats) return null
 
     const long = Number(longStats[0][name])
@@ -94,6 +70,41 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
 
     const longPercentage = (long * 100) / totalValue || 0
     const shortPercentage = (short * 100) / totalValue || 0
+
+    if (isLoading)
+      return (
+        <div
+          className={cn('flex w-full items-center', {
+            'border-b border-border-background': name !== 'avg_max_drawdown',
+          })}
+        >
+          <div className="flex w-full items-center">
+            <div className="flex w-full justify-end">
+              <div className="h-4 w-full">
+                <Skeleton className="flex size-full" />
+              </div>
+            </div>
+
+            <p className="h-5 w-24 shrink-0 px-2">
+              <Skeleton className="flex size-full" />
+            </p>
+          </div>
+
+          <p className="my-auto grid w-[125px] shrink-0 place-content-center border-x border-border-background py-3 capitalize text-text-secondary">
+            {comparisonLabelMap[name]}
+          </p>
+
+          <div className="flex w-full items-center">
+            <p className="h-5 w-24 shrink-0 px-2">
+              <Skeleton className="flex size-full" />
+            </p>
+
+            <div className="h-4 w-full">
+              <Skeleton className="flex size-full" />
+            </div>
+          </div>
+        </div>
+      )
 
     return (
       <div
@@ -175,7 +186,7 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
         Long Traders vs Short Traders
       </p>
 
-      <div className="flex h-full flex-col">
+      <div className="flex flex-col">
         <Row name="avg_win_rate" percentage />
         <Row name="avg_volume" currency />
         <Row name="avg_leverage" leverage />
