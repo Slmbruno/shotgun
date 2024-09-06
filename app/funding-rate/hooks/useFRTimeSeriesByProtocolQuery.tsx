@@ -20,7 +20,7 @@ export type FRTimeSeriesByProtocolArgs = {
 
 const useFRTimeSeriesByProtocolQuery = (args: FRTimeSeriesByProtocolArgs) => {
   return useQueries({
-    queries: args.protocols.map((protocol) => ({
+    queries: args.protocols.slice(0, 10).map((protocol) => ({
       queryKey: queryKeys.fundingRateTimeSeriesByProtocol({ ...args, protocols: [protocol] }),
       queryFn: async () => {
         const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)

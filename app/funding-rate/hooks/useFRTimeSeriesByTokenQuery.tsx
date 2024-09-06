@@ -20,7 +20,7 @@ export type FRTimeSeriesByTokenArgs = {
 
 const useFRTimeSeriesByTokenQuery = (args: FRTimeSeriesByTokenArgs) => {
   return useQueries({
-    queries: args.tokens.map((token) => ({
+    queries: args.tokens.slice(0, 10).map((token) => ({
       queryKey: queryKeys.fundingRateTimeSeriesByToken({ ...args, tokens: [token] }),
       queryFn: async () => {
         const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)
