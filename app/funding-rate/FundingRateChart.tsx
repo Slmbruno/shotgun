@@ -10,7 +10,7 @@ import { ProtocolKeys } from '../../constants/markets'
 type Props = {
   data: {
     series: SeriesMap
-    name: ProtocolKeys | undefined
+    name: string | undefined
   }[]
 }
 

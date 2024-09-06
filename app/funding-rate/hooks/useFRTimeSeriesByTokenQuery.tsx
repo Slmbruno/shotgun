@@ -1,4 +1,4 @@
-import { useQueries, useQuery } from '@tanstack/react-query'
+import { useQueries } from '@tanstack/react-query'
 
 import { Tier } from '../../../types'
 import handleApiResponse from '../../../utils/api'
@@ -12,38 +12,38 @@ export type FRTimeSeries = {
   events: TimeSeriesEvent
 }
 
-export type FRTimeSeriesArgs = {
-  protocols: ProtocolKeys[]
-  token: string | null
+export type FRTimeSeriesByTokenArgs = {
+  protocol: ProtocolKeys
+  tokens: string[]
   tier: Tier
 }
 
-const useFRTimeSeriesQuery = (args: FRTimeSeriesArgs) => {
+const useFRTimeSeriesByTokenQuery = (args: FRTimeSeriesByTokenArgs) => {
   return useQueries({
-    queries: args.protocols.map((protocol) => ({
-      queryKey: queryKeys.fundingRateTimeSeries({ ...args, protocols: [protocol] }),
+    queries: args.tokens.map((token) => ({
+      queryKey: queryKeys.fundingRateTimeSeriesByToken({ ...args, tokens: [token] }),
       queryFn: async () => {
         const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)
 
-        url.searchParams.append('protocol', protocol.toString())
+        url.searchParams.append('token', token.toString())
         url.searchParams.append('tier', args.tier.toString())
-        args.token && url.searchParams.append('token', args.token.toString())
+        args.protocol && url.searchParams.append('protocol', args.protocol.toString())
 
         const res = await fetch(url.toString())
 
-        return { data: await handleApiResponse(res), protocol }
+        return { data: await handleApiResponse(res), token }
       },
-      enabled: args.token !== null,
+      enabled: args.protocol !== null,
     })),
     combine: (res) => ({
       isLoading: res.some((query) => query.isLoading),
       data: res.map((query) =>
-        query.data ? { ...query.data, protocol: query.data.protocol } : undefined
+        query.data ? { ...query.data, token: query.data.token } : undefined
       ) as {
         data: FRTimeSeries | undefined
-        protocol: ProtocolKeys | undefined
+        token: string | undefined
       }[], // TODO
     }),
   })
 }
-export default useFRTimeSeriesQuery
+export default useFRTimeSeriesByTokenQuery

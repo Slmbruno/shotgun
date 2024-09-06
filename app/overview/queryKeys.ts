@@ -5,10 +5,11 @@ import { OIArgs } from '../open-interest/hooks/useOIQuery'
 import { ReferralsSorting } from '../referral/GlobalReferralsTable'
 import { FRRankingArgs } from '../funding-rate/hooks/useFRRankingQuery'
 import { OIRankingArgs } from '../open-interest/hooks/useOIRankingQuery'
-import { FRTimeSeriesArgs } from '../funding-rate/hooks/useFRTimeSeriesQuery'
+import { FRTimeSeriesByProtocolArgs } from '../funding-rate/hooks/useFRTimeSeriesByProtocolQuery'
 import { OITimeSeriesArgs } from '../open-interest/hooks/useOITimeSeriesQueries'
 import { OIByTokensAndProtocolsArgs } from '../markets/hooks/useOpenInterestByTokensAndProtocols'
 import { FRByTokensAndProtocolsArgs } from '../markets/hooks/useFundingRateByTokensAndProtocols'
+import { FRTimeSeriesByTokenArgs } from '../funding-rate/hooks/useFRTimeSeriesByTokenQuery'
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
@@ -54,7 +55,14 @@ export const queryKeys = {
   // Funding Rate
   fundingRate: (args: FRArgs) => ['funding-rate', args],
   fundingRateRanking: (args: FRRankingArgs) => ['funding-rate-ranking', args],
-  fundingRateTimeSeries: (args: FRTimeSeriesArgs) => ['funding-rate-timeseries', args],
+  fundingRateTimeSeriesByProtocol: (args: FRTimeSeriesByProtocolArgs) => [
+    'funding-rate-timeseries-by-protocol',
+    args,
+  ],
+  fundingRateTimeSeriesByToken: (args: FRTimeSeriesByTokenArgs) => [
+    'funding-rate-timeseries-by-token',
+    args,
+  ],
 
   oiByTokensAndProtocols: (args: OIByTokensAndProtocolsArgs) => ['oiByTokensAndProtocols', args],
 
