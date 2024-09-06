@@ -18,13 +18,13 @@ type Pair = {
   image: string
 }
 
-type FRByTokens = {
-  aggregate_by: 'TOKEN'
+type FRByProtocols = {
+  aggregate_by: 'PROTOCOL'
   protocol: ProtocolKeys
 } & FRByTokensAndProtocolsBase
 
-type FRByProtocols = {
-  aggregate_by: 'PROTOCOL'
+type FRByTokens = {
+  aggregate_by: 'TOKEN'
   token: Pair
 } & FRByTokensAndProtocolsBase
 

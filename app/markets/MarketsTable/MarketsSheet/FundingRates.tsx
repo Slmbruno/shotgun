@@ -57,10 +57,10 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     <div>
       <div className="px-4 py-3">
         <div className="flex items-center justify-between p-2">
-          <p className="text-text-secondary">Current Funding Rates (1h):</p>
+          <p className="text-text-secondary">Current Funding Rates:</p>
         </div>
 
-        <div className="flex w-56 flex-col gap-2 p-2">
+        <div className="grid grid-cols-4 grid-rows-3 gap-2 gap-x-5 p-2">
           {data?.map((entry) => (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -68,19 +68,19 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                   <>
                     <Image
                       alt=""
-                      src={PROTOCOLS[entry.protocol].image}
+                      src={entry.token.image}
                       className="size-4 shrink-0 rounded-full border border-border-secondary"
                     />
-                    <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
+                    <p className="text-text-secondary">{entry.token.denom}</p>
                   </>
                 ) : (
                   <>
                     <Image
                       alt=""
-                      src={entry.token.image}
+                      src={PROTOCOLS[entry.protocol].image}
                       className="size-4 shrink-0 rounded-full border border-border-secondary"
                     />
-                    <p className="text-text-secondary">{entry.token.denom}</p>
+                    <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
                   </>
                 )}
               </div>

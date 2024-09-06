@@ -53,7 +53,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
   const { data: oiByTokensAndProtocols } = useOpenInterestByTokensAndProtocols({
     tokens: pairs,
     protocols,
-    aggregateBy: data.aggregate_by,
+    aggregateBy: data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL',
   })
 
   const { data: tradesData } = useTradesQuery(pairs, protocols, true, 'size', SortDir.DESC, 10, 0)
@@ -135,7 +135,11 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
           ) : selectedTab === 'Top Open Orders' ? (
             <OrdersTable withFilters={false} pairs={pairs} protocols={protocols} />
           ) : selectedTab === 'Funding Rate' ? (
-            <FundingRates aggregateBy={data.aggregate_by} protocols={protocols} tokens={pairs} />
+            <FundingRates
+              aggregateBy={data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL'}
+              protocols={protocols}
+              tokens={pairs}
+            />
           ) : selectedTab === 'Open Interest' ? (
             <div className="flex flex-col gap-2">
               {oiByTokensAndProtocols?.map((entry) => <OIStatsCards data={entry} />)}

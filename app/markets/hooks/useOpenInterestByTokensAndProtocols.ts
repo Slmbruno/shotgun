@@ -21,13 +21,13 @@ type Pair = {
   image: string
 }
 
-type OIByTokens = {
-  aggregate_by: 'TOKEN'
+type OIByProtocols = {
+  aggregate_by: 'PROTOCOL'
   protocol: ProtocolKeys
 } & OIByTokensAndProtocolsBase
 
-type OIByProtocols = {
-  aggregate_by: 'PROTOCOL'
+type OIByTokens = {
+  aggregate_by: 'TOKEN'
   token: Pair
 } & OIByTokensAndProtocolsBase
 

@@ -28,7 +28,7 @@ const OIStatsCards = ({ data }: Props) => {
         </p>
 
         <div className="flex items-center gap-1.5">
-          {aggregate_by === 'TOKEN' ? (
+          {aggregate_by === 'PROTOCOL' ? (
             <>
               <Image
                 src={PROTOCOLS[data.protocol].image}
