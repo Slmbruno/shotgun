@@ -45,7 +45,7 @@ const useOpenInterestByTokensAndProtocols = (args: OIByTokensAndProtocolsArgs) =
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/open-interest/by-tokens-and-protocols`)
 
-      url.searchParams.append('aggregateBy', args.aggregateBy.toString() || '')
+      url.searchParams.append('aggregate_by', args.aggregateBy.toString() || '')
 
       args.tokens?.forEach((token) => url.searchParams.append('tokens', token))
       args.protocols?.forEach((protocol) => url.searchParams.append('protocols', protocol))
