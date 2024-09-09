@@ -135,7 +135,7 @@ function FundingRate() {
 
         <div className="h-full w-[80%] rounded-2xl border border-border-background p-4">
           <div className="flex items-center justify-between">
-            <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
+            <h2 className="mb-6 text-base">Funding Rate History</h2>
             <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
               <SelectTrigger className="w-[150px]">
                 <SelectValue placeholder="Sort By" />
