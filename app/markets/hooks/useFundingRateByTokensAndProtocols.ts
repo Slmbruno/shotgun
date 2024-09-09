@@ -47,13 +47,7 @@ const useFundingRateByTokensAndProtocols = (args: FRByTokensAndProtocolsArgs) =>
       args.tokens?.forEach((token) => url.searchParams.append('tokens', token))
       args.protocols?.forEach((protocol) => url.searchParams.append('protocols', protocol))
 
-      const res = await fetch(url.toString(), {
-        method: 'POST',
-        headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-      })
+      const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
