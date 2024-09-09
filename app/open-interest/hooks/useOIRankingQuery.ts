@@ -34,15 +34,9 @@ const useOIRankingQuery = (args: OIRankingArgs) => {
       url.searchParams.append('side', args.side)
       url.searchParams.append('by_24h', args.by_24h.toString())
       url.searchParams.append('exchange', args.exchange.toString())
+      args.protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
 
-      const res = await fetch(url.toString(), {
-        method: 'POST',
-        headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ protocols: args.protocols }),
-      })
+      const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },

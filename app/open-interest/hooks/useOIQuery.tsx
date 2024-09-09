@@ -30,15 +30,9 @@ const useOIQuery = (args: OIArgs) => {
       url.searchParams.append('limit', args.limit.toString())
       url.searchParams.append('side', args.side.toString())
       url.searchParams.append('exchange', args.exchange.toString())
+      args.protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
 
-      const res = await fetch(url.toString(), {
-        method: 'POST',
-        headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ protocols: args.protocols }),
-      })
+      const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
