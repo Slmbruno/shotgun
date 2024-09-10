@@ -16,9 +16,8 @@ interface Props {
   onVote: () => void
 }
 
-const Thread = ({ data, detailed, isLoading, onThreadClick }: Props) => {
-  const { category, creator, description, address, date, stats, title, status, vote_count, id } =
-    data
+const Thread = ({ data, detailed, onThreadClick }: Props) => {
+  const { category, creator, description, address, date, title, status, id } = data
 
   return (
     <div

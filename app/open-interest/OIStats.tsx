@@ -28,8 +28,8 @@ const StatsCard = ({
         {query.isLoading
           ? Array(4)
               .fill({})
-              .map(() => (
-                <div className="flex items-center justify-between">
+              .map((_, index) => (
+                <div key={index} className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Skeleton className="size-4 rounded-full border border-border-secondary" />
                     <Skeleton className="h-5 w-20" />
@@ -42,7 +42,7 @@ const StatsCard = ({
               const value = percentage ? entry.change_24h : entry.value
 
               return (
-                <div className="flex items-center justify-between">
+                <div key={protocol} className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Image
                       alt=""

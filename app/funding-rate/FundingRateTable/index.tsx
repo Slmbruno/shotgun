@@ -23,9 +23,6 @@ import { ProtocolKeys, PROTOCOLS } from '../../../constants/markets'
 
 const columnHelper = createColumnHelper<FREntry>()
 
-const tradesSorting = ['open_block_time', 'size'] as const
-export type TradesSortType = (typeof tradesSorting)[number]
-
 const PAGE_SIZE = 10
 
 type Props = {

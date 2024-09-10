@@ -1,7 +1,6 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
 import { Image } from '../../../components/ui'
-import { Cell } from '../../../components/tableCells'
 
 import { cn } from '../../../utils'
 import { MarketGlobalStats } from '../../../types'

@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useMemo } from 'react'
-import { parseAsStringEnum, parseAsStringLiteral, useQueryState } from 'nuqs'
+import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
 import { useTraderTradesQuery } from '../../../hooks/queries'

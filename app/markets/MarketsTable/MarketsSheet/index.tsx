@@ -142,7 +142,9 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
             />
           ) : selectedTab === 'Open Interest' ? (
             <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto">
-              {oiByTokensAndProtocols?.map((entry) => <OIStatsCards data={entry} />)}
+              {oiByTokensAndProtocols?.map((entry, index) => (
+                <OIStatsCards key={index} data={entry} />
+              ))}
             </div>
           ) : (
             <div className="relative grid h-full">

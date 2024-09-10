@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState } from 'react'
 
-import { useFRTimeSeriesQuery } from '../../../funding-rate/hooks'
 import { useFundingRateByTokensAndProtocols } from '../../hooks'
 
 import {
@@ -12,6 +11,7 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../../../components/ui/Select'
+import Loading from '../../../loading'
 import { Image, Skeleton } from '../../../../components/ui'
 import FundingRateChart from '../../../funding-rate/FundingRateChart'
 
@@ -22,7 +22,6 @@ import { formatPercentage } from '../../../../utils/format'
 import { ProtocolKeys, PROTOCOLS } from '../../../../constants/markets'
 import useFRTimeSeriesByProtocolQuery from '../../../funding-rate/hooks/useFRTimeSeriesByProtocolQuery'
 import useFRTimeSeriesByTokenQuery from '../../../funding-rate/hooks/useFRTimeSeriesByTokenQuery'
-import Loading from '../../../loading'
 
 type Props = {
   aggregateBy: AggregationType
@@ -80,8 +79,8 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           {isLoading
             ? Array(20)
                 .fill({})
-                .map(() => (
-                  <div className="flex items-center justify-between">
+                .map((_, index) => (
+                  <div key={index} className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Skeleton className="size-4 shrink-0 rounded-full border border-border-secondary" />
                       <Skeleton className="h-5 w-8" />
@@ -90,8 +89,8 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                     <Skeleton className="h-5 w-16" />
                   </div>
                 ))
-            : data?.map((entry) => (
-                <div className="flex items-center justify-between">
+            : data?.map((entry, index) => (
+                <div key={index} className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {entry.aggregate_by === 'TOKEN' ? (
                       <>

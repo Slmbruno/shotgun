@@ -1,5 +1,4 @@
 import React from 'react'
-import { toast } from 'sonner'
 import { Share2, Twitter } from 'react-feather'
 
 import {

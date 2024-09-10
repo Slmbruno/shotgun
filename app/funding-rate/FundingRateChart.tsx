@@ -4,10 +4,7 @@ import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 
-import { useDateFormat } from '../../hooks'
-
 import { SeriesMap } from '../../utils/timeSeries'
-import { formatPercentage } from '../../utils/format'
 
 type Props = {
   data: {
@@ -29,8 +26,6 @@ const colors = [
 ]
 
 const FundingRateChart = ({ data }: Props) => {
-  const formatDate = useDateFormat()
-
   const options: Highcharts.Options = {
     credits: { enabled: false },
     exporting: { enabled: false },

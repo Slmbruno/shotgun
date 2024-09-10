@@ -78,7 +78,7 @@ function OpenInterest() {
       name: ProtocolKeys | undefined
     }[] = []
 
-    let cummulativeData: SeriesMap = []
+    const cummulativeData: SeriesMap = []
 
     const mapSeriesData = (data: TimeSeriesEntry[]): SeriesMap => {
       const seriesData = data.map((entry, index) => {

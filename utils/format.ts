@@ -37,7 +37,7 @@ export const formatPercentage = (number?: number | string | null, options?: Form
 
   const decimalPlaces = options?.decimals || 2
 
-  let percentage = Number(number)
+  const percentage = Number(number)
 
   const absValue = Math.abs(percentage)
   const prefix = percentage < 0 ? '-' : ''

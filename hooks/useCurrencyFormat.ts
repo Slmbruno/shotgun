@@ -70,7 +70,7 @@ const useCurrencyFormat = () => {
     (value: number | string | null, options?: FormatCurrencyOptions) => {
       if (value === null) return 'No price'
 
-      let decimalPlaces = options?.decimalPlaces ?? 2
+      const decimalPlaces = options?.decimalPlaces ?? 2
 
       const numberValue = switchCurrencies(value)
 

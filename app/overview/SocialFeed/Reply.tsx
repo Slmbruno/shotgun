@@ -63,7 +63,7 @@ const Reply = ({ reply }: Props) => {
       {reply.replies.length > 0 && (
         <div className="flex flex-col p-4">
           {reply.replies.map((entry) => (
-            <Reply reply={entry} />
+            <Reply key={entry.id} reply={entry} />
           ))}
         </div>
       )}

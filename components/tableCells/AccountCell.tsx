@@ -1,8 +1,8 @@
 'use client'
 
+import React from 'react'
 import Identicon from 'react-identicons'
 import { Check, Copy, User } from 'lucide-react'
-
 import { Image, ImagesStack } from '../ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 import FavoritesButton from '../../app/traders/Favorites/FavoritesButton'

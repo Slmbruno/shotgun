@@ -4,8 +4,6 @@ import React, { useMemo } from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 
-import { useCurrencyFormat } from '../../../hooks'
-
 import { formatPercentage } from '../../../utils/format'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { TimeSeriesMode } from '../../../types/timeSeries'

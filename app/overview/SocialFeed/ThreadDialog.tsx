@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { toast } from 'sonner'
 import Identicon from 'react-identicons'
 import { useForm } from 'react-hook-form'
-import { MessageSquare, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { useDateFormat } from '../../../hooks'
@@ -14,7 +14,7 @@ import useAddCommentListMutation from './useAddCommentMutation'
 import Reply from './Reply'
 import VoteButtons from './VoteButtons'
 import { Button, TextArea } from '../../../components/ui'
-import { Dialog, DialogHeader, DialogContent, DialogTrigger } from '../../../components/ui/Dialog'
+import { Dialog, DialogHeader, DialogContent } from '../../../components/ui/Dialog'
 
 import { cn } from '../../../utils'
 import { Comment } from './useGetRecentCommentsQuery'
@@ -40,12 +40,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
 
   const formatDate = useDateFormat()
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<Form>({
+  const { register, handleSubmit, reset } = useForm<Form>({
     resolver: zodResolver(FormSchema),
     defaultValues: { comment: '' },
   })
@@ -137,7 +132,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
         {comment.replies.length > 0 && (
           <div className="flex flex-col gap-5 p-4">
             {comment.replies.map((reply) => (
-              <Reply reply={reply} />
+              <Reply key={reply.id} reply={reply} />
             ))}
           </div>
         )}

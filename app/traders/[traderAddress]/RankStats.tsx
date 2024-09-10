@@ -1,6 +1,5 @@
 import React from 'react'
 import { useParams } from 'next/navigation'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useTraderGeneralStatsQuery } from '../hooks'
 
@@ -8,7 +7,7 @@ import Loading from '../../loading'
 import PolarChart from './PolarChart'
 import { Image, ImagesStack, Skeleton } from '../../../components/ui'
 
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from '../../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../../constants/markets'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''

@@ -18,11 +18,7 @@ type Props = {
 }
 
 const CommentForm = ({ comment, onClose }: Props) => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<Form>({
+  const { register, handleSubmit } = useForm<Form>({
     resolver: zodResolver(FormSchema),
     defaultValues: { comment: '' },
   })

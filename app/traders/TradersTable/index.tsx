@@ -1,13 +1,7 @@
 'use client'
 
 import React, { useState, useMemo, useRef } from 'react'
-import {
-  parseAsInteger,
-  parseAsBoolean,
-  useQueryStates,
-  parseAsStringEnum,
-  parseAsStringLiteral,
-} from 'nuqs'
+import { parseAsInteger, parseAsBoolean, useQueryStates, parseAsStringLiteral } from 'nuqs'
 import { useRouter } from 'next/navigation'
 import { ChevronDown, ChevronUp } from 'react-feather'
 import { useVirtualizer } from '@tanstack/react-virtual'

@@ -7,7 +7,6 @@ import ThreadSummary from './ThreadSummary'
 
 import { statusColor } from '../utils'
 import { Skeleton } from '../../../components/ui'
-import { useSettingsStore } from '../../../stores'
 import { ProposalSorting, ProposalStatus } from '../types'
 
 const SkeletonSummaryThread = () => (

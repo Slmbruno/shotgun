@@ -73,7 +73,7 @@ const NotificationsSettings = () => {
 
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
-          <p className="text-base font-semibold">Traders I'm Copying Movements</p>
+          <p className="text-base font-semibold">{`Traders I'm Copying Movements`}</p>
           <button className="text-primary-light">Activate All</button>
         </div>
 

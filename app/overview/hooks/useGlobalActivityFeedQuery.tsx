@@ -41,7 +41,7 @@ const useGlobalActivityFeedQuery = (
       const url = new URL(`${apiBaseUrl}/global-activity-feed`)
 
       url.searchParams.append('limit', limit.toString())
-      protocol && url.searchParams.append('protocol', protocol)
+      if (protocol) url.searchParams.append('protocol', protocol)
 
       const res = await fetch(url.toString())
 

@@ -18,9 +18,9 @@ type Props = {
 
 const Chart = ({ data }: Props) => {
   const { tier1Series, tier2Series, cummulativeSeries } = useMemo(() => {
-    let tier1Series: TimeSeriesPoint[] = []
-    let tier2Series: TimeSeriesPoint[] = []
-    let cummulativeSeries: TimeSeriesPoint[] = []
+    const tier1Series: TimeSeriesPoint[] = []
+    const tier2Series: TimeSeriesPoint[] = []
+    const cummulativeSeries: TimeSeriesPoint[] = []
 
     data.forEach((e) => {
       tier1Series.push({ x: e.date, y: e.tier1 })
