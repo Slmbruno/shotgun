@@ -25,12 +25,12 @@ type Props = {
 const InfoPanel = ({ protocol }: Props) => {
   const activityFeedQuery = useGlobalActivityFeedQuery(20, protocol)
 
-  const userQuery = useGetUserAccount()
+  const wallet = useSettingsStore((s) => s.wallet)
+
+  const userQuery = useGetUserAccount(wallet?.address)
   const referralQuery = useReferralStatsQuery()
 
   const { formatCurrency } = useCurrencyFormat()
-
-  const wallet = useSettingsStore((s) => s.wallet)
 
   return (
     // <Accordion.Accordion

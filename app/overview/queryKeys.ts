@@ -69,6 +69,6 @@ export const queryKeys = {
   frByTokensAndProtocols: (args: FRByTokensAndProtocolsArgs) => ['frByTokensAndProtocols', args],
 
   // User
-  userAccount: (wallet_address: string) => ['userAccount', wallet_address],
+  userAccount: (wallet_address?: string) => ['userAccount', wallet_address],
   recentComments: ['recentComments'],
 }

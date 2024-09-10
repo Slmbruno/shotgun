@@ -4,6 +4,7 @@ import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../constants/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { Proposal, ProposalSorting, ProposalStatus } from '../types'
+import { useSettingsStore } from '../../../stores'
 
 type Args = {
   status: ProposalStatus
@@ -11,10 +12,14 @@ type Args = {
 }
 
 const useProposalsQuery = (args: Args) => {
+  const wallet = useSettingsStore((s) => s.wallet)
+
   return useQuery<Proposal[]>({
     queryKey: queryKeys.adminProposalsSorted(args.status, args.sortingMode),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/proposals`)
+
+      wallet && url.searchParams.append('wallet_address', wallet.address)
 
       url.searchParams.append('sort_type', args.sortingMode)
       url.searchParams.append('proposal_status', args.status)

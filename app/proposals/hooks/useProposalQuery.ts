@@ -7,16 +7,14 @@ import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import handleApiResponse from '../../../utils/api'
 
 const useProposalQuery = (id: string) => {
-  const connectedWallet = useSettingsStore((s) => s.wallet)
+  const wallet = useSettingsStore((s) => s.wallet)
 
   return useQuery<Proposal>({
     queryKey: queryKeys.proposal(id),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/proposals/${id}`)
 
-      if (connectedWallet) {
-        url.searchParams.append('wallet_address', connectedWallet.address.toString())
-      }
+      if (wallet) url.searchParams.append('wallet_address', wallet.address.toString())
 
       const res = await fetch(url.toString())
 

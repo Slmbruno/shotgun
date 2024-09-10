@@ -25,6 +25,7 @@ import { Skeleton, TabButton } from '../../components/ui'
 import { copyClipboard } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatAmount } from '../../utils/format'
+import { useSettingsStore } from '../../stores'
 
 const GraphCard = ({
   title,
@@ -89,7 +90,9 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
 
-  const userAccountQuery = useGetUserAccount()
+  const wallet = useSettingsStore((s) => s.wallet)
+
+  const userAccountQuery = useGetUserAccount(wallet?.address)
   const referralStatsQuery = useReferralStatsQuery()
   const referralTimeSeriesQuery = useReferralTimeSeriesQuery(tier)
 

@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
 import handleApiResponse from '../../../utils/api'
-import { useSettingsStore } from '../../../stores'
 import { queryKeys } from '../../overview/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
@@ -12,20 +11,18 @@ type ApiResponse = {
 }
 
 const useGetUserAccount = (address?: string) => {
-  const wallet = useSettingsStore((s) => s.wallet)
-
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.userAccount(address ?? (wallet?.address || '')),
+    queryKey: queryKeys.userAccount(address),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/user_account/get_account_by_wallet_address`)
 
-      url.searchParams.append('wallet_address', wallet?.address || '')
+      address && url.searchParams.append('wallet_address', address) //TODO
 
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(wallet),
+    enabled: Boolean(address),
   })
 }
 

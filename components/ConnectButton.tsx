@@ -23,6 +23,7 @@ const ConnectButton = () => {
   const { connect } = useSettingsStore((s) => s.actions)
 
   const isDesktop = useIsDesktop()
+
   const { data: userAccountData } = useGetUserAccount(address)
   const { mutateAsync: ceateUserMutation } = useCreateUserMutation()
 
