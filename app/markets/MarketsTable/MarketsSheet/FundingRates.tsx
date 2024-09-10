@@ -66,7 +66,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           ? frTimeSeriesByProtocolQuery.isLoading
           : frTimeSeriesByTokenQuery.isLoading,
     }
-  }, [data])
+  }, [aggregateBy, frTimeSeriesByProtocolQuery, frTimeSeriesByTokenQuery])
 
   return (
     <div>

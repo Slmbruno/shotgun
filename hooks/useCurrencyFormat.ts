@@ -93,7 +93,7 @@ const useCurrencyFormat = () => {
 
       return `${sign}${prefix}${formattedValue}${sufix}`
     },
-    [key, prefix, sufix, switchCurrencies]
+    [prefix, sufix, switchCurrencies]
   )
 
   return {
