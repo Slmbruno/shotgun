@@ -37,7 +37,7 @@ const MarketsTable = () => {
   const { data, isLoading } = useGlobalStatsAggregatedQuery({
     tokens: selectedTokens,
     protocols: selectedProtocols,
-    aggregatedBy: activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
+    aggregateBy: activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
   })
 
   const columnsData = useMemo(() => {

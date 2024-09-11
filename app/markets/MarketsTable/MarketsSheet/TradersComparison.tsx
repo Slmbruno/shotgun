@@ -32,9 +32,9 @@ interface Props {
 
 const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens }: Props) => {
   const { data, isLoading } = useAvgTraderStatsAggregatedQuery(
-    aggregationType,
     selectedTokens,
-    selectedProtocols
+    selectedProtocols,
+    aggregationType
   )
 
   const { longStats, shortStats } = useMemo(() => {

@@ -5,7 +5,7 @@ import { ArrowBigDown, ArrowBigUp } from 'lucide-react'
 import useAddUpVoteMutation from './useAddUpVoteMutation'
 import useDeleteUpVoteMutation from './useDeleteUpVoteMutation'
 
-import { Comment } from './useGetRecentCommentsQuery'
+import { Comment } from './types'
 import { useSettingsStore } from '../../../stores'
 
 type Props = {

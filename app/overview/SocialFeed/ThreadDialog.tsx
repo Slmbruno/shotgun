@@ -16,8 +16,8 @@ import VoteButtons from './VoteButtons'
 import { Button, TextArea } from '../../../components/ui'
 import { Dialog, DialogHeader, DialogContent } from '../../../components/ui/Dialog'
 
+import { Comment } from './types'
 import { cn } from '../../../utils'
-import { Comment } from './useGetRecentCommentsQuery'
 import { formatAddress } from '../../../utils/format'
 import { useSettingsStore } from '../../../stores'
 

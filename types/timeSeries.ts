@@ -4,6 +4,11 @@ export type TimeSeriesEntry = [timestamp: string, value: number | null]
 
 export type TimeSeries = TimeSeriesEntry[]
 
+export type EventsTimeSeries = {
+  timeseries: TimeSeriesResponse
+  events: TimeSeriesEvent
+}
+
 export interface TieredTimeSeries {
   tier: TimeSeriesMode
   timeseries: TimeSeriesResponse

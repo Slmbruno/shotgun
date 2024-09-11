@@ -1,10 +1,13 @@
-import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
 import React from 'react'
 import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+
 import useAddCommentListMutation from './useAddCommentMutation'
+
 import { Button, TextArea } from '../../../components/ui'
-import { z } from 'zod'
-import { Comment } from './useGetRecentCommentsQuery'
+
+import { Comment } from './types'
 
 const FormSchema = z.object({
   comment: z.string().min(1, { message: 'Required' }),

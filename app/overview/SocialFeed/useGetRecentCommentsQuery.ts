@@ -1,19 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
+import { Comment } from './types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-
-//TODO: pass to different file
-export type Comment = {
-  id: string
-  wallet_address: string
-  comment: string
-  timestamp: number
-  up_votes: number
-  parent_comment: null
-  replies: Comment[]
-}
 
 const useGetRecentCommentsQuery = () => {
   return useQuery<Comment[]>({

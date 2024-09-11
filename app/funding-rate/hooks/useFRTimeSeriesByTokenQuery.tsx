@@ -5,12 +5,7 @@ import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
 import { ProtocolKeys } from '../../../constants/markets'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { TimeSeriesEvent, TimeSeriesResponse } from '../../../types/timeSeries'
-
-export type FRTimeSeries = {
-  timeseries: TimeSeriesResponse
-  events: TimeSeriesEvent
-}
+import { EventsTimeSeries } from '../../../types/timeSeries'
 
 export type FRTimeSeriesByTokenArgs = {
   protocol: ProtocolKeys
@@ -31,19 +26,31 @@ const useFRTimeSeriesByTokenQuery = (args: FRTimeSeriesByTokenArgs) => {
 
         const res = await fetch(url.toString())
 
-        return { data: await handleApiResponse(res), token }
+        return {
+          data: await handleApiResponse(res),
+          token,
+        } as {
+          data: EventsTimeSeries | undefined
+          token: string
+        }
       },
       enabled: args.protocol !== null,
     })),
-    combine: (res) => ({
-      isLoading: res.some((query) => query.isLoading),
-      data: res.map((query) =>
-        query.data ? { ...query.data, token: query.data.token } : undefined
-      ) as {
-        data: FRTimeSeries | undefined
-        token: string | undefined
-      }[], // TODO
-    }),
+    combine: (res) => {
+      const combinedData = res.map((query) => {
+        if (!query.data) return undefined
+
+        return {
+          data: query.data,
+          token: query.data.token,
+        }
+      })
+
+      return {
+        isLoading: res.some((query) => query.isLoading),
+        data: combinedData,
+      }
+    },
   })
 }
 export default useFRTimeSeriesByTokenQuery

@@ -42,9 +42,8 @@ const useTradersQuery = (
       url.searchParams.append('tier', tier)
       url.searchParams.append('sort_direction', sortDir)
       url.searchParams.append('limit', limit.toString())
-      if (protocols.length > 0) {
-        protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
-      }
+      protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
+
       if (traderAddresses && traderAddresses.length > 0) {
         traderAddresses.forEach((address) =>
           url.searchParams.append('traders_address_list', address)

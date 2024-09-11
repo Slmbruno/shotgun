@@ -9,8 +9,8 @@ import { useDateFormat } from '../../../hooks'
 import VoteButtons from './VoteButtons'
 import ThreadDialog from './ThreadDialog'
 
+import { Comment } from './types'
 import { cn } from '../../../utils'
-import { Comment } from './useGetRecentCommentsQuery'
 import { formatAddress } from '../../../utils/format'
 
 type Props = {

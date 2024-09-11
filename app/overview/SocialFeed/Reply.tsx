@@ -8,8 +8,8 @@ import { useDateFormat } from '../../../hooks'
 import CommentForm from './CommentForm'
 import VoteButtons from './VoteButtons'
 
+import { Comment } from './types'
 import { useSettingsStore } from '../../../stores'
-import { Comment } from './useGetRecentCommentsQuery'
 import { formatAddress } from '../../../utils/format'
 
 type Props = {

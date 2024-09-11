@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { SortDir, Trade } from '../../types'
+import handleApiResponse from '../../utils/api'
 import { apiBaseUrl } from './../useCurrenciesApi'
 import { ProtocolKeys } from '../../constants/markets'
 import { queryKeys } from '../../constants/queryKeys'
@@ -20,23 +21,22 @@ const useTradesQuery = (
   limit: number,
   offset: number
 ) => {
-  const pairsParam = tokens.length > 0 ? `&pairs=${tokens.join(`&pairs=`)}` : ''
-  const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
-
   return useQuery<ApiResponse>({
     queryKey: queryKeys.trades(protocols, isOpen, sortBy, sortDir, limit, offset, tokens),
     queryFn: async () => {
-      const res = await fetch(
-        `${apiBaseUrl}/trades?is_open=${isOpen}&offset=${offset}&limit=${limit}&sort_by=${sortBy}&sort_direction=${sortDir}${protocolsParam}${pairsParam}`
-      ).then((res) => {
-        if (!res.ok) {
-          return { response: [], total: 0 }
-        }
+      const url = new URL(`${apiBaseUrl}/trades`)
 
-        return res.json()
-      })
+      url.searchParams.append('is_open', isOpen.toString())
+      url.searchParams.append('sort_by', sortBy)
+      url.searchParams.append('sort_direction', sortDir)
+      url.searchParams.append('offset', offset.toString())
+      url.searchParams.append('limit', limit.toString())
+      tokens.forEach((protocol) => url.searchParams.append('pairs', protocol))
+      protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
 
-      return res
+      const res = await fetch(url.toString())
+
+      return handleApiResponse(res)
     },
   })
 }

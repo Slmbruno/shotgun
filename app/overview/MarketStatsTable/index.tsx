@@ -19,9 +19,9 @@ type Props = {
 
 const MarketStatsTable = ({ protocol }: Props) => {
   const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery({
-    aggregatedBy: 'TOKEN',
     tokens: [],
     protocols: protocol ? [] : [],
+    aggregateBy: 'TOKEN',
   })
 
   const columnsData = useMemo(

@@ -8,8 +8,6 @@ import { Tier, TraderInsights } from '../../types'
 import { Filter } from '../../constants/filters'
 
 const useTraderInsightsQuery = (tier: Tier, protocols: ProtocolKeys[], filters: Filter[]) => {
-  const protocolsParam = protocols.length > 0 ? `&protocols=${protocols.join(`&protocols=`)}` : ''
-
   return useQuery<TraderInsights>({
     queryKey: queryKeys.traderInsights(protocols, tier, filters),
     queryFn: async () => {
@@ -18,8 +16,9 @@ const useTraderInsightsQuery = (tier: Tier, protocols: ProtocolKeys[], filters: 
       url.searchParams.append('tier', tier)
       url.searchParams.append('open_trades_limit', '10')
       url.searchParams.append('activity_feed_limit', '10')
+      protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
 
-      const res = await fetch(`${url.toString()}${protocolsParam}`, {
+      const res = await fetch(url.toString(), {
         method: 'POST',
         headers: {
           accept: 'application/json',
