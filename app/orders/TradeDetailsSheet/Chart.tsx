@@ -3,10 +3,16 @@
 import React, { useMemo } from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
+import noData from 'highcharts/modules/no-data-to-display'
 
 import { formatPercentage } from '../../../utils/format'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { TimeSeriesMode } from '../../../types/timeSeries'
+import { defaultChartOptions, zoomingOptions } from '../../../utils/charts'
+
+if (typeof Highcharts === 'object') {
+  noData(Highcharts)
+}
 
 interface Props {
   data: TimeSeriesMap
@@ -75,6 +81,13 @@ const Chart = ({
   }
 
   const options = {
+    ...defaultChartOptions,
+    chart: {
+      ...defaultChartOptions.chart,
+      type: 'areaspline',
+      marginBottom: axes ? 20 : 0,
+      zooming: zoomingOptions,
+    },
     series: data.map((line, index) => ({
       ...line,
       type: 'areaspline',
@@ -99,37 +112,6 @@ const Chart = ({
 
       animation: { defer: index * 1000 }, // animation delay
     })),
-    chart: {
-      type: 'areaspline',
-      marginLeft: 0,
-      marginRight: 0,
-      marginBottom: axes ? 20 : 0,
-      backgroundColor: 'transparent',
-      zooming: {
-        type: 'x',
-        resetButton: {
-          theme: {
-            r: 6,
-            fill: '#1B1F30',
-            stroke: '#3C435D',
-            style: { color: '#A9B0D1' },
-            states: {
-              hover: {
-                fill: '#1F2437',
-                style: { color: 'white' },
-              },
-            },
-          },
-          position: { x: -2, y: -10 },
-        },
-      },
-    },
-    title: { text: '' },
-    subtitle: { text: '' },
-    credits: { enabled: false },
-    legend: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
     xAxis: {
       visible: axes,
       type: 'datetime',
@@ -163,15 +145,8 @@ const Chart = ({
       },
     },
     tooltip: {
-      padding: 8,
-      outside: true,
-      borderRadius: 6,
-      shared: true,
-      shadow: false,
-      zIndex: 99999,
-      useHTML: true,
+      ...defaultChartOptions.tooltip,
       enabled: displayTooltip,
-      backgroundColor: '#25293D',
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         let pointsContent = ''
 

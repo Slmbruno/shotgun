@@ -4,11 +4,14 @@ import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsTreemap from 'highcharts/modules/treemap'
 import HighchartsExporting from 'highcharts/modules/exporting'
 import HighchartsAccessibility from 'highcharts/modules/accessibility'
+import noData from 'highcharts/modules/no-data-to-display'
 
 import { Trade } from '../types'
 import { formatAddress, formatAmount } from '../utils/format'
+import { defaultChartOptions } from '../utils/charts'
 
 if (typeof Highcharts === 'object') {
+  noData(Highcharts)
   HighchartsMore(Highcharts)
   HighchartsTreemap(Highcharts)
   HighchartsExporting(Highcharts)
@@ -21,16 +24,7 @@ interface Props {
 
 const TreeMapChart = ({ data }: Props) => {
   const options: Highcharts.Options = {
-    chart: {
-      margin: 0,
-      backgroundColor: 'transparent',
-    },
-    title: { text: '' },
-    subtitle: { text: '' },
-    legend: { enabled: false },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
+    ...defaultChartOptions,
     tooltip: { enabled: false },
     series: [
       {

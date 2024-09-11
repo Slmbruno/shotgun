@@ -16,7 +16,7 @@ const useGlobalStatsAggregatedQuery = (args: GlobalStatsQueryArgs) => {
   return useQuery<MarketGlobalStats[]>({
     queryKey: queryKeys.globalStatsAggregated(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/markets/avg_trader_stats_aggregated`)
+      const url = new URL(`${apiBaseUrl}/markets/global_stats_aggregated`)
 
       url.searchParams.append('aggregate_by', args.aggregateBy.toString() || '')
       args.tokens.forEach((protocol) => url.searchParams.append('pairs', protocol))

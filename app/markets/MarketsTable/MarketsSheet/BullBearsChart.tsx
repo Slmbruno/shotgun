@@ -4,20 +4,23 @@ import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsReact from 'highcharts-react-official'
+import noData from 'highcharts/modules/no-data-to-display'
 
 import { formatPercentage } from '../../../../utils/format'
+import { defaultChartOptions } from '../../../../utils/charts'
 
-// init the module
 if (typeof Highcharts === 'object') {
+  noData(Highcharts)
   HighchartsMore(Highcharts)
 }
 
 type Data = { value: number; label: string }[]
 const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
   const options: Highcharts.Options = {
+    ...defaultChartOptions,
     chart: {
+      ...defaultChartOptions.chart,
       polar: true,
-      backgroundColor: 'transparent',
     },
     xAxis: {
       min: 0,
@@ -45,11 +48,7 @@ const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
       showFirstLabel: false,
     },
     tooltip: {
-      padding: 8,
-      outside: true,
-      borderRadius: 6,
-      shadow: false,
-      useHTML: true,
+      ...defaultChartOptions.tooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         return `
                 <div>
@@ -73,12 +72,6 @@ const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
         groupPadding: 0,
       },
     },
-    title: { text: '' },
-    subtitle: { text: '' },
-    legend: { enabled: false },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
     series: [
       {
         data: data.map((item) => item.value),

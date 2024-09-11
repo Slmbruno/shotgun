@@ -41,7 +41,7 @@ const useFRTimeSeriesByProtocolQuery = (args: FRTimeSeriesByProtocolArgs) => {
         if (!query.data) return undefined
 
         return {
-          data: query.data,
+          data: query.data.data,
           token: query.data.protocol,
         }
       })

@@ -5,12 +5,13 @@ import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 import noData from 'highcharts/modules/no-data-to-display'
 
-if (typeof Highcharts === 'object') {
-  noData(Highcharts) // Initialize no data module
-}
-
 import { ReferralSeriesData } from './page'
 import { TimeSeriesPoint } from '../../utils/timeSeries'
+import { defaultChartOptions } from '../../utils/charts'
+
+if (typeof Highcharts === 'object') {
+  noData(Highcharts)
+}
 
 type Props = {
   data: ReferralSeriesData[]
@@ -32,41 +33,15 @@ const Chart = ({ data }: Props) => {
   }, [data])
 
   const options: Highcharts.Options = {
+    ...defaultChartOptions,
     chart: {
+      ...defaultChartOptions.chart,
       type: 'column',
-      backgroundColor: 'transparent',
     },
-    lang: {
-      noData: 'No data to display',
-    },
-    noData: {
-      style: {
-        fontWeight: 'bold',
-        fontSize: '13px',
-        color: '#606B83',
-      },
-    },
-    title: { text: '' },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
+    legend: { itemStyle: { color: '#A9B0D1' } },
     xAxis: [
       {
         labels: { style: { color: '#2D3247' } },
-        // categories: [
-        //   'Jan',
-        //   'Feb',
-        //   'Mar',
-        //   'Apr',
-        //   'May',
-        //   'Jun',
-        //   'Jul',
-        //   'Aug',
-        //   'Sep',
-        //   'Oct',
-        //   'Nov',
-        //   'Dec',
-        // ],
         crosshair: true,
       },
     ],
@@ -77,8 +52,6 @@ const Chart = ({ data }: Props) => {
       gridLineColor: '#2D3247',
       labels: { style: { color: '#2D3247' } },
     },
-    tooltip: { shared: true },
-    legend: { itemStyle: { color: '#A9B0D1' } },
     series: [
       {
         name: 'Tier 1 - Daily',

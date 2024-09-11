@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from 'react'
 
 import { useFundingRateByTokensAndProtocols } from '../../hooks'
+import useFRTimeSeriesByTokenQuery from '../../../funding-rate/hooks/useFRTimeSeriesByTokenQuery'
+import useFRTimeSeriesByProtocolQuery from '../../../funding-rate/hooks/useFRTimeSeriesByProtocolQuery'
 
 import {
   Select,
@@ -16,12 +18,10 @@ import { Image, Skeleton } from '../../../../components/ui'
 import FundingRateChart from '../../../funding-rate/FundingRateChart'
 
 import { cn } from '../../../../utils'
-import { AggregationType, Tier, tierLabelMap } from '../../../../types'
 import { mapSeriesData } from '../../../../utils/timeSeries'
 import { formatPercentage } from '../../../../utils/format'
+import { AggregationType, Tier, tierLabelMap } from '../../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../../constants/markets'
-import useFRTimeSeriesByProtocolQuery from '../../../funding-rate/hooks/useFRTimeSeriesByProtocolQuery'
-import useFRTimeSeriesByTokenQuery from '../../../funding-rate/hooks/useFRTimeSeriesByTokenQuery'
 
 type Props = {
   aggregateBy: AggregationType
@@ -51,15 +51,15 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   const { data: seriesData, isSeriesLoading } = useMemo(() => {
     const dataSelected =
       aggregateBy === 'PROTOCOL' ? frTimeSeriesByProtocolQuery : frTimeSeriesByTokenQuery
-    if (!dataSelected.data) return { data: [] }
+    if (!dataSelected.data)
+      return {
+        data: [],
+      }
 
     return {
       data: dataSelected.data.map((entry) => ({
         series: mapSeriesData(Object.entries(entry?.data?.timeseries || {})),
-        name:
-          aggregateBy === 'PROTOCOL'
-            ? (entry as { protocol?: ProtocolKeys })?.protocol //TODO
-            : (entry as { token?: string })?.token, //TODO
+        name: aggregateBy === 'PROTOCOL' ? entry?.token : entry?.protocol, //TODO
       })),
       isSeriesLoading:
         aggregateBy === 'PROTOCOL'

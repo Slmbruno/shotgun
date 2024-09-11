@@ -6,15 +6,18 @@ import HighchartsMore from 'highcharts/highcharts-more'
 import HighchartsTreemap from 'highcharts/modules/treemap'
 import HighchartsExporting from 'highcharts/modules/exporting'
 import HighchartsAccessibility from 'highcharts/modules/accessibility'
+import noData from 'highcharts/modules/no-data-to-display'
 
 import { Trade } from '../../../types'
 import { formatAddress, formatAmount } from '../../../utils/format'
+import { defaultChartOptions } from '../../../utils/charts'
 
 if (typeof Highcharts === 'object') {
   HighchartsMore(Highcharts)
   HighchartsTreemap(Highcharts)
   HighchartsExporting(Highcharts)
   HighchartsAccessibility(Highcharts)
+  noData(Highcharts)
 }
 
 interface Props {
@@ -23,10 +26,8 @@ interface Props {
 
 const TraderInsightsTreemap = ({ data }: Props) => {
   const options: Highcharts.Options = {
-    chart: {
-      margin: 0,
-      backgroundColor: 'transparent',
-    },
+    ...defaultChartOptions,
+
     tooltip: { enabled: false },
     series: [
       {
@@ -61,10 +62,6 @@ const TraderInsightsTreemap = ({ data }: Props) => {
         ],
       },
     ],
-    title: { text: '' },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
     plotOptions: {
       treemap: {
         dataLabels: {

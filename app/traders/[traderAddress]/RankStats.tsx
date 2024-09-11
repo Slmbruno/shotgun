@@ -103,7 +103,7 @@ const RankStats = ({ availableProtocols, protocol }: Props) => {
       </div>
 
       {generalStatsQuery.data ? (
-        <div className="relative min-h-0 flex-1">
+        <div className="relative grid size-full">
           <div className="absolute left-1/2 top-1/2 size-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(110,_122,_173,_0.3)_0%,_rgba(19,_21,_32,_0)_100%)]" />
 
           <PolarChart

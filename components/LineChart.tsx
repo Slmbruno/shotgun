@@ -1,12 +1,13 @@
 import React, { useMemo } from 'react'
 import Highcharts, { AnnotationsOptions } from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
+import noData from 'highcharts/modules/no-data-to-display'
 
 import AnnotationsFactory from 'highcharts/modules/annotations'
 
-// init the module
 if (typeof Highcharts === 'object') {
   AnnotationsFactory(Highcharts)
+  noData(Highcharts)
 }
 
 import { useCurrencyFormat } from '../hooks'
@@ -14,6 +15,7 @@ import { useCurrencyFormat } from '../hooks'
 import { TimeSeriesMap } from '../utils/timeSeries'
 import { formatPercentage } from '../utils/format'
 import { TimeSeriesEvent } from '../types/timeSeries'
+import { defaultChartOptions, zoomingOptions } from '../utils/charts'
 
 interface Props {
   data: TimeSeriesMap
@@ -34,7 +36,6 @@ const LineChart = ({
   axes = true,
   tooltipLabel = false,
   displayTooltip = true,
-  tooltipFormatter,
 }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
@@ -132,7 +133,16 @@ const LineChart = ({
     labels: { enabled: false },
   }
 
-  const options = {
+  const options: Highcharts.Options = {
+    ...defaultChartOptions,
+    chart: {
+      ...defaultChartOptions.chart,
+      type: 'areaspline',
+      marginLeft: 0,
+      marginRight: 0,
+      marginBottom: axes ? 20 : 0,
+      zooming: zoomingOptions,
+    },
     series: data.map((line, index) => ({
       ...line,
       type: 'areaspline',
@@ -168,37 +178,6 @@ const LineChart = ({
       color: line?.color || defaultColor,
       animation: { defer: index * 1000 }, // animation delay
     })),
-    chart: {
-      type: 'areaspline',
-      marginLeft: 0,
-      marginRight: 0,
-      marginBottom: axes ? 20 : 0,
-      backgroundColor: 'transparent',
-      zooming: {
-        type: 'x',
-        resetButton: {
-          theme: {
-            r: 6,
-            fill: '#1B1F30',
-            stroke: '#3C435D',
-            style: { color: '#A9B0D1' },
-            states: {
-              hover: {
-                fill: '#1F2437',
-                style: { color: 'white' },
-              },
-            },
-          },
-          position: { x: -2, y: -10 },
-        },
-      },
-    },
-    title: { text: '' },
-    subtitle: { text: '' },
-    legend: { enabled: false },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
     xAxis: {
       visible: axes,
       type: 'datetime',
@@ -259,17 +238,8 @@ const LineChart = ({
       },
     },
     tooltip: {
-      padding: 8,
-      outside: true,
-      borderRadius: 6,
-      shared: true,
-      shadow: false,
-      useHTML: true,
+      ...defaultChartOptions.tooltip,
       enabled: displayTooltip,
-      backgroundColor: '#25293D',
-      style: {
-        zIndex: 9999, // Set a high z-index value
-      },
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         let pointsContent = ''
 
@@ -293,7 +263,7 @@ const LineChart = ({
                       }
 
                         <div style="color: #ECEFF6; font-size: 0.875rem;">
-                          ${tooltipFormatter ? tooltipFormatter(Number(point.y)) : Number(point.y)}
+                          ${formatCurrency(Number(point.y))}
                         </div>
                       `
                       : `
@@ -311,13 +281,9 @@ const LineChart = ({
                         <div style="display: flex; align-items: end; gap: 4px">
                           <p style="color: #ECEFF6; font-size: 0.875rem;">
                             ${
-                              tooltipFormatter
-                                ? // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                                  //@ts-expect-error
-                                  tooltipFormatter(Number(point.point.value))
-                                : // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                                  //@ts-expect-error
-                                  (Number(point.point.value), true)
+                              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                              //@ts-expect-error
+                              formatCurrency(Number(point.point.value), true)
                             }
                           </p>
 
@@ -378,13 +344,7 @@ const LineChart = ({
     },
   }
 
-  return (
-    <HighchartsReact
-      highcharts={Highcharts}
-      options={options}
-      containerProps={{ style: { width: '100%', height: '100%' } }}
-    />
-  )
+  return <HighchartsReact highcharts={Highcharts} options={options} />
 }
 
 export default LineChart

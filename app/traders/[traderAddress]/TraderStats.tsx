@@ -11,6 +11,7 @@ import { Tier } from '../../../types'
 import { getTimeDifference } from '../../../utils'
 import { ProtocolKeys } from '../../../constants/markets'
 import { mapTimeSeriesData } from '../../../utils/timeSeries'
+import Loading from '../../loading'
 
 interface WrapperProps {
   label: string
@@ -53,7 +54,11 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           </Wrapper>
 
           <div className="grid h-12 w-28 place-content-center">
-            <LineChart data={timeSeriesData} axes={false} />
+            {timeSeriesQuery.isLoading ? (
+              <Loading />
+            ) : (
+              <LineChart data={timeSeriesData} axes={false} />
+            )}
           </div>
         </div>
 
@@ -127,7 +132,11 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
         </Wrapper>
 
         <div className="grid h-12 w-28 place-content-center">
-          <LineChart data={timeSeriesData} axes={false} />
+          {timeSeriesQuery.isLoading ? (
+            <Loading />
+          ) : (
+            <LineChart data={timeSeriesData} axes={false} />
+          )}
         </div>
       </div>
 

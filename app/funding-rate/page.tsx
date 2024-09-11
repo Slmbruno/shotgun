@@ -6,7 +6,6 @@ import { Search, Share2 } from 'react-feather'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useFRTimeSeriesQuery } from './hooks'
-
 import {
   Select,
   SelectItem,
@@ -64,12 +63,15 @@ function FundingRate() {
   })
 
   const { data: seriesData } = useMemo(() => {
-    if (!data) return { data: [] }
+    if (!data)
+      return {
+        data: [],
+      }
 
     return {
       data: data.map((entry) => ({
-        series: mapSeriesData(Object.entries(entry?.data?.timeseries || {})),
-        name: entry?.protocol,
+        series: mapSeriesData(Object.entries(entry?.data?.data?.timeseries || {})),
+        name: entry?.data.protocol,
       })),
     }
   }, [data])

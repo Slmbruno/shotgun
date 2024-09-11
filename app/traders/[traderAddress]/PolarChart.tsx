@@ -3,20 +3,24 @@
 import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsMore from 'highcharts/highcharts-more'
+import noData from 'highcharts/modules/no-data-to-display'
 import HighchartsReact from 'highcharts-react-official'
 
 import { formatPercentage } from '../../../utils/format'
+import { defaultChartOptions } from '../../../utils/charts'
 
 if (typeof Highcharts === 'object') {
   HighchartsMore(Highcharts)
+  noData(Highcharts)
 }
 
 const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
   const options: Highcharts.Options = {
+    ...defaultChartOptions,
     chart: {
+      ...defaultChartOptions.chart,
       polar: true,
-      backgroundColor: 'transparent',
-      margin: [30, 30, 0, 30], // Adjust margins as needed
+      margin: [30, 30, 0, 30],
     },
     xAxis: {
       min: 0,
@@ -44,11 +48,7 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
       showFirstLabel: false,
     },
     tooltip: {
-      padding: 8,
-      outside: true,
-      borderRadius: 6,
-      shadow: false,
-      useHTML: true,
+      ...defaultChartOptions.tooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         return `
                 <div>
@@ -72,12 +72,6 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
         groupPadding: 0,
       },
     },
-    title: { text: '' },
-    subtitle: { text: '' },
-    legend: { enabled: false },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
     series: [
       {
         data: data.map((item) => item.value),
@@ -89,13 +83,7 @@ const PolarChart = ({ data }: { data: { value: number; label: string }[] }) => {
     ],
   }
 
-  return (
-    <HighchartsReact
-      options={options}
-      highcharts={Highcharts}
-      containerProps={{ style: { width: '100%', height: '100%' } }}
-    />
-  )
+  return <HighchartsReact options={options} highcharts={Highcharts} />
 }
 
 export default PolarChart

@@ -98,8 +98,8 @@ function OpenInterest() {
 
     data.forEach((entry) => {
       seriesData.push({
-        series: mapSeriesData(Object.entries(entry?.data?.timeseries || {})),
-        name: entry?.protocol,
+        series: mapSeriesData(Object.entries(entry?.data?.data?.timeseries || {})),
+        name: entry?.data.protocol,
       })
     })
 

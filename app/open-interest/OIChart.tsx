@@ -3,9 +3,15 @@
 import React from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
+import noData from 'highcharts/modules/no-data-to-display'
 
 import { SeriesMap } from '../../utils/timeSeries'
 import { ProtocolKeys } from '../../constants/markets'
+import { CHART_COLORS, defaultChartOptions } from '../../utils/charts'
+
+if (typeof Highcharts === 'object') {
+  noData(Highcharts)
+}
 
 type Props = {
   data: {
@@ -15,20 +21,17 @@ type Props = {
   cummulativeData: SeriesMap
 }
 
-const colors = ['#B3DAF6', '#F6B3DA', '#DAF6B3', '#B3F6DA', '#DAF6B3']
-
 const OIChart = ({ data, cummulativeData }: Props) => {
   const options: Highcharts.Options = {
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
+    ...defaultChartOptions,
     chart: {
-      backgroundColor: 'transparent',
+      ...defaultChartOptions.chart,
       type: 'column',
     },
-    title: { text: '' },
-    tooltip: { shared: true },
-    legend: { itemStyle: { color: '#A9B0D1' } },
+    legend: {
+      enabled: true,
+      itemStyle: { color: '#A9B0D1' },
+    },
     xAxis: {
       labels: { style: { color: '#2D3247' } },
       crosshair: true,
@@ -45,7 +48,7 @@ const OIChart = ({ data, cummulativeData }: Props) => {
     series: [
       ...data.map((entry, index) => ({
         type: 'column' as const,
-        color: colors[index % colors.length],
+        color: CHART_COLORS[index % CHART_COLORS.length],
         stack: index,
         marker: { enabled: false },
         data: entry.series,
@@ -57,7 +60,6 @@ const OIChart = ({ data, cummulativeData }: Props) => {
         data: cummulativeData,
         color: '#ADD8E6',
         marker: { enabled: false },
-        tooltip: { valueSuffix: ' units' },
       },
     ],
     plotOptions: {
