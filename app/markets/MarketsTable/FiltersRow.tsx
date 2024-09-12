@@ -9,6 +9,7 @@ type Item<T> = {
   key: T
   name: string
   image: string | null
+  denom?: string
 }
 
 interface Props<T extends ProtocolKeys | string> {
@@ -70,7 +71,11 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedStat
 
       <div className="grid h-full grid-cols-2 gap-4 p-4 sm:grid-cols-3">
         {items
-          .filter((e) => e.name?.toLowerCase()?.includes(inputValue.toLowerCase()))
+          .filter(
+            (e) =>
+              e.name?.toLowerCase()?.includes(inputValue.toLowerCase()) ||
+              e.denom?.toLowerCase()?.includes(inputValue.toLowerCase())
+          )
           .sort((a, b) => a.name.localeCompare(b.name))
           .map((entry, idx) => (
             <button
@@ -90,7 +95,7 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedStat
                 width={16}
                 className="rounded-full"
               />
-              <OverflowTooltip content={entry.name || ''} className="text-sm" />
+              <OverflowTooltip content={entry.denom ?? (entry.name || '')} className="text-sm" />
             </button>
           ))}
       </div>
