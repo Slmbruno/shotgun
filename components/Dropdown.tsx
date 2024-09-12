@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronUp } from 'react-feather'
+import { ChevronUp } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import { cn } from '../utils'

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Identicon from 'react-identicons'
-import { MessageSquare } from 'react-feather'
+import { MessageSquare } from 'lucide-react'
 
 import { useDateFormat } from '../../../hooks'
 

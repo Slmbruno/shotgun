@@ -1,5 +1,5 @@
 import React from 'react'
-import { Copy, Share2 } from 'react-feather'
+import { Copy, Share2 } from 'lucide-react'
 
 import VotingIndicator from './VotingIndicator'
 

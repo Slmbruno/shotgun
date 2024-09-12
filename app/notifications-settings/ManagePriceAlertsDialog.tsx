@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ChevronRight } from 'react-feather'
+import { ChevronRight } from 'lucide-react'
 
 import {
   Dialog,

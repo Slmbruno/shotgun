@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { ChevronUp } from 'react-feather'
+import { ChevronUp } from 'lucide-react'
 import { VisibilityState, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
 import { useTradeQuery } from '../../../../hooks/queries'

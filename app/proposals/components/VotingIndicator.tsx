@@ -1,5 +1,5 @@
 import { toast } from 'sonner'
-import { ArrowUp } from 'react-feather'
+import { ArrowUp } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { useAddVoteMutation, useDeleteVoteMutation } from '../hooks'

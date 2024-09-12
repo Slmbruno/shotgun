@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { toast } from 'sonner'
-import { Copy } from 'react-feather'
+import { Copy } from 'lucide-react'
 import { DialogTrigger } from '@radix-ui/react-dialog'
 
 import { useSubmitProposalMutation } from '../../hooks'

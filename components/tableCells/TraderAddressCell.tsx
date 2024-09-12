@@ -1,5 +1,5 @@
 import React from 'react'
-import { Copy } from 'react-feather'
+import { Copy } from 'lucide-react'
 import { Row } from '@tanstack/react-table'
 
 import { Image } from '../ui'

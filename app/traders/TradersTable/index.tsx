@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useRef } from 'react'
 import { parseAsInteger, parseAsBoolean, useQueryStates, parseAsStringLiteral } from 'nuqs'
 import { useRouter } from 'next/navigation'
-import { ChevronDown, ChevronUp } from 'react-feather'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 

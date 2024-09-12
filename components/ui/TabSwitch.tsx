@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from 'react-feather'
+import { Icon } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 import { cn } from '../../utils'

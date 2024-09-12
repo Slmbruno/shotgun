@@ -13,7 +13,7 @@ import Link from 'next/link'
 import Head from 'next/head'
 import Identicon from 'react-identicons'
 import { useParams } from 'next/navigation'
-import { Copy, Share2 } from 'react-feather'
+import { Copy, Share2 } from 'lucide-react'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { useIsDesktop } from '../../../hooks'

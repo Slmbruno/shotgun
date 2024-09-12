@@ -2,7 +2,7 @@
 
 import Head from 'next/head'
 import { useState } from 'react'
-import { Settings } from 'react-feather'
+import { Settings } from 'lucide-react'
 
 import { useCurrencyFormat, useIsDesktop, useMarketTokens } from '../../hooks'
 

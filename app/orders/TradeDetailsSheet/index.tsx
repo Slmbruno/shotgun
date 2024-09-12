@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useMemo } from 'react'
-import { Copy } from 'react-feather'
+import { Copy } from 'lucide-react'
 import Identicon from 'react-identicons'
 
 import { useCurrencyFormat } from '../../../hooks'

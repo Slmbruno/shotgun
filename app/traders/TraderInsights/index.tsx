@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
-import { Layout, Table } from 'react-feather'
+import { Layout, Table } from 'lucide-react'
 
 import SentimentTable from './SentimentTable'
 import TradersComparison from './TradersComparison'

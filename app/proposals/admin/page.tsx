@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Head from 'next/head'
-import { Search } from 'react-feather'
+import { Search } from 'lucide-react'
 // import { GetServerSideProps } from 'next'
 
 import { AdminTable } from '../components'

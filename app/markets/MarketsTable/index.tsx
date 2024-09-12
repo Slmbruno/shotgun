@@ -1,7 +1,7 @@
 'use client'
 
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import { Search } from 'react-feather'
+import { Search } from 'lucide-react'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 

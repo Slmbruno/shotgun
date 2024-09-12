@@ -1,7 +1,7 @@
 'use client'
 
 import Head from 'next/head'
-import { Copy } from 'react-feather'
+import { Copy } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 

@@ -3,7 +3,7 @@
 import React from 'react'
 import Head from 'next/head'
 import { toast } from 'sonner'
-import { File } from 'react-feather'
+import { File } from 'lucide-react'
 import { useParams } from 'next/navigation'
 
 import { useAddVoteMutation, useDeleteVoteMutation, useProposalQuery } from '../hooks'

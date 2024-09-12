@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Settings } from 'react-feather'
+import { Settings } from 'lucide-react'
 
 import {
   Dialog,

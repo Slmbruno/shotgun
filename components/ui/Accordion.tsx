@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { ChevronDown } from 'react-feather'
+import { ChevronDown } from 'lucide-react'
 import * as AccordionPrimitive from '@radix-ui/react-accordion'
 
 import { cn } from '../../utils'

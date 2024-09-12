@@ -2,7 +2,7 @@
 
 import { createColumnHelper } from '@tanstack/react-table'
 import { RefreshCcw } from 'lucide-react'
-import { ArrowDown, ArrowUp, Square, X } from 'react-feather'
+import { ArrowDown, ArrowUp, Square, X } from 'lucide-react'
 
 import { TradeAction } from '../../../../types'
 import { Cell, TimeCell } from '../../../../components/tableCells'

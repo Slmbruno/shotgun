@@ -1,6 +1,6 @@
 import React from 'react'
 import { SetValues } from 'nuqs'
-import { ChevronLeft, ChevronRight } from 'react-feather'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 import { useIsDesktop } from '../hooks'
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Filter } from 'react-feather'
+import { Filter } from 'lucide-react'
 
 import { useMarketTokens } from '../../../hooks'
 

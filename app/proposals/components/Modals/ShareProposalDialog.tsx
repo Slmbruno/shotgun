@@ -1,5 +1,5 @@
 import React from 'react'
-import { Share2, Twitter } from 'react-feather'
+import { Share2, Twitter } from 'lucide-react'
 
 import {
   Dialog,
