@@ -1,4 +1,4 @@
-import { ProtocolKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/protocols'
 import { MarketToken } from '../../types'
 
 type OIStats = {

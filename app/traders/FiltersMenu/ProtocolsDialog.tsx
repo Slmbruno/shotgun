@@ -14,7 +14,7 @@ import {
 import { Button, Image } from '../../../components/ui'
 import FilterRow from '../../markets/MarketsTable/FiltersRow'
 
-import { PROTOCOLS, ProtocolInfo, ProtocolKeys } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolInfo, ProtocolKeys } from '../../../constants/protocols'
 
 type Props = {
   items: ProtocolInfo[]

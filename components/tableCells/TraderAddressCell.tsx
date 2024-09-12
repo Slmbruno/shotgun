@@ -7,7 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 
 import { Trade } from '../../types'
 import { copyClipboard } from '../../utils'
-import { PROTOCOLS } from '../../constants/markets'
+import { PROTOCOLS } from '../../constants/protocols'
 import { formatAddress } from '../../utils/format'
 
 interface Props {

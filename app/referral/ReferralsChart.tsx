@@ -8,6 +8,7 @@ import noData from 'highcharts/modules/no-data-to-display'
 import { ReferralSeriesData } from './page'
 import { TimeSeriesPoint } from '../../utils/timeSeries'
 import { defaultChartOptions } from '../../utils/charts'
+import { formatAmount } from '../../utils/format'
 
 if (typeof Highcharts === 'object') {
   noData(Highcharts)
@@ -38,13 +39,7 @@ const Chart = ({ data }: Props) => {
       ...defaultChartOptions.chart,
       type: 'column',
     },
-    legend: { itemStyle: { color: '#A9B0D1' } },
-    xAxis: [
-      {
-        labels: { style: { color: '#2D3247' } },
-        crosshair: true,
-      },
-    ],
+    xAxis: [{ labels: { style: { color: '#2D3247' } } }],
     yAxis: {
       min: 0,
       allowDecimals: false,
@@ -79,9 +74,43 @@ const Chart = ({ data }: Props) => {
         data: cummulativeSeries,
       },
     ],
-    plotOptions: {
-      column: {
-        stacking: 'normal',
+    plotOptions: { column: { stacking: 'normal' } },
+    tooltip: {
+      ...defaultChartOptions.tooltip,
+      formatter: function (this: Highcharts.TooltipFormatterContextObject) {
+        let pointsContent = ''
+
+        if (!this.points) return ''
+
+        this.points.forEach((point) => {
+          pointsContent += `
+            <div style="display: flex; align-items: center; gap: 16px; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 4px; justify-content: space-between;">
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 2px; background-color: ${point.series.color};"></span>
+
+                <p style="color: #ECEFF6; font-size: 0.875rem;">
+                  ${point.series.name}:
+                </p>
+              </div>
+
+              <p style="font-size: 0.75rem;">
+               ${formatAmount(Number(point.y), { decimals: 0 })}
+              </p>
+            </div>
+        `
+        })
+
+        return `
+            <div>
+              <p style="color: #606B83; margin-bottom: 4px;">
+                ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+              </p>
+              
+              <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">
+                ${pointsContent}
+              </div>
+            </div>
+        `
       },
     },
   }

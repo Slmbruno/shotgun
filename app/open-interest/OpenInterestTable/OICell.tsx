@@ -6,7 +6,7 @@ import { useCurrencyFormat } from '../../../hooks'
 
 import { OIEntry } from '../types'
 import { cn } from '../../../utils'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 import { formatPercentage } from '../../../utils/format'
 
 type Props = {

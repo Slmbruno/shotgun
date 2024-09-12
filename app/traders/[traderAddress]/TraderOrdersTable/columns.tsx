@@ -4,7 +4,7 @@ import { Cell, EntryCell, TimeCell } from '../../../../components/tableCells'
 import LiquidationCell from '../../../../components/tableCells/LiquidationCell'
 
 import { Trade } from '../../../../types'
-import { PROTOCOLS } from '../../../../constants/markets'
+import { PROTOCOLS } from '../../../../constants/protocols'
 
 const columnHelper = createColumnHelper<Trade>()
 

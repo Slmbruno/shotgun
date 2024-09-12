@@ -1,5 +1,5 @@
 import { SortDir, Tier } from '../../types'
-import { ProtocolKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/protocols'
 import { FRArgs } from '../funding-rate/hooks/useFRQuery'
 import { OIArgs } from '../open-interest/hooks/useOIQuery'
 import { ReferralsSorting } from '../referral/GlobalReferralsTable'

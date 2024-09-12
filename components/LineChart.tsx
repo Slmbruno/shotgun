@@ -25,18 +25,11 @@ interface Props {
     stats: TimeSeriesEvent
   }[]
   axes?: boolean
-  tooltipLabel?: boolean
   displayTooltip?: boolean
   tooltipFormatter?: (val: number) => void
 }
 
-const LineChart = ({
-  data,
-  eventsData,
-  axes = true,
-  tooltipLabel = false,
-  displayTooltip = true,
-}: Props) => {
+const LineChart = ({ data, eventsData, axes = true, displayTooltip = true }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
   const { maxValue, minValue, defaultColor } = useMemo(() => {
@@ -251,33 +244,11 @@ const LineChart = ({
                   ${
                     data.length === 1
                       ? `
-                      ${
-                        tooltipLabel
-                          ? `
-                          <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
-                            <div style="color: ${point.series.color};">&#9679;</div>
-                            <p style="color: #A9B0D1; font-size: 0.875rem;">${point.series.name}</p>
-                          </div>
-                        `
-                          : ''
-                      }
-
                         <div style="color: #ECEFF6; font-size: 0.875rem;">
                           ${formatCurrency(Number(point.y))}
                         </div>
                       `
                       : `
-                      ${
-                        tooltipLabel
-                          ? `
-                            <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
-                              <div style="color: ${point.series.color};">&#9679;</div>
-                              <p style="color: #A9B0D1; font-size: 0.875rem;">${point.series.name}</p>
-                            </div>
-                            `
-                          : ''
-                      }
-
                         <div style="display: flex; align-items: end; gap: 4px">
                           <p style="color: #ECEFF6; font-size: 0.875rem;">
                             ${
@@ -301,25 +272,6 @@ const LineChart = ({
         if (data.length > 1 && data[1].data.length === 0) {
           pointsContent += `
             <div>
-            ${
-              tooltipLabel
-                ? `
-              <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
-                <div style="color: ${
-                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  //@ts-expect-error
-                  data[1].color
-                };">&#9679;</div>
-                <p style="color: #A9B0D1; font-size: 0.875rem;">${
-                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  //@ts-expect-error
-                  data[1].name
-                }</p>
-              </div>
-              `
-                : ''
-            }
-           
               <div style="display: flex; align-items: center; gap: 4px">
                 <p style="color: #606B83; font-size: 0.875rem;">
                   (Not Found)
@@ -334,7 +286,6 @@ const LineChart = ({
                   <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">
                     ${pointsContent}
                   </div>
-
                   <p style="color: #606B83; margin-top: 4px;">
                     ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
                   </p>

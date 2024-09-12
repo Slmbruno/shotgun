@@ -6,7 +6,7 @@ import { useAvgTraderStatsAggregatedQuery } from '../../../../hooks/queries'
 import { Skeleton } from '../../../../components/ui'
 
 import { cn } from '../../../../utils'
-import { ProtocolKeys } from '../../../../constants/markets'
+import { ProtocolKeys } from '../../../../constants/protocols'
 import { AggregationType, AvgTraderStats } from '../../../../types'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
 

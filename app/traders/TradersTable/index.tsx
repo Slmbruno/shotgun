@@ -26,7 +26,7 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 import useSettingsStore from '../../../stores/useSettingsStore'
 import { Pagination, SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
 

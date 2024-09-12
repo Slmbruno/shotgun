@@ -50,7 +50,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/
 import { Tier } from '../../../types'
 import { copyClipboard } from '../../../utils'
 import { formatAddress } from '../../../utils/format'
-import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/protocols'
 
 const navItems: BottomMenuRoute[] = [
   { text: 'Stats', Icon: ChartNoAxesColumn },

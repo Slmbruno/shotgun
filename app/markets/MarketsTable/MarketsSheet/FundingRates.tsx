@@ -21,31 +21,32 @@ import { cn } from '../../../../utils'
 import { mapSeriesData } from '../../../../utils/timeSeries'
 import { formatPercentage } from '../../../../utils/format'
 import { AggregationType, Tier, tierLabelMap } from '../../../../types'
-import { ProtocolKeys, PROTOCOLS } from '../../../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../../../constants/protocols'
 
 type Props = {
-  aggregateBy: AggregationType
   tokens: string[]
   protocols: ProtocolKeys[]
+  aggregateBy: AggregationType
 }
+
 const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   const [tier, setTier] = useState(Tier.WEEK)
 
   const { data, isLoading } = useFundingRateByTokensAndProtocols({
-    protocols,
     tokens,
+    protocols,
     aggregateBy,
   })
 
   const frTimeSeriesByProtocolQuery = useFRTimeSeriesByProtocolQuery({
+    tier,
     protocols,
     token: tokens[0],
-    tier,
   })
   const frTimeSeriesByTokenQuery = useFRTimeSeriesByTokenQuery({
-    protocol: protocols[0],
-    tokens,
     tier,
+    tokens,
+    protocol: protocols[0],
   })
 
   const { data: seriesData, isSeriesLoading } = useMemo(() => {
@@ -58,8 +59,8 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
     return {
       data: dataSelected.data.map((entry) => ({
+        name: entry.name,
         series: mapSeriesData(Object.entries(entry?.data?.timeseries || {})),
-        name: aggregateBy === 'PROTOCOL' ? entry?.token : entry?.protocol, //TODO
       })),
       isSeriesLoading:
         aggregateBy === 'PROTOCOL'

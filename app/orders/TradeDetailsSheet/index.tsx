@@ -16,7 +16,7 @@ import FavoritesButton from '../../traders/Favorites/FavoritesButton'
 
 import { Trade } from '../../../types'
 import { cn, copyClipboard } from '../../../utils'
-import { PROTOCOLS } from '../../../constants/markets'
+import { PROTOCOLS } from '../../../constants/protocols'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { Sheet, SheetContent } from '../../../components/ui/Sheet'
 import { formatAddress, formatPercentage } from '../../../utils/format'

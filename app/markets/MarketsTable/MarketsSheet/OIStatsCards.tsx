@@ -4,7 +4,7 @@ import { useCurrencyFormat } from '../../../../hooks'
 
 import { Image } from '../../../../components/ui'
 
-import { PROTOCOLS } from '../../../../constants/markets'
+import { PROTOCOLS } from '../../../../constants/protocols'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
 import { OIByTokensAndProtocols } from '../../hooks/useOpenInterestByTokensAndProtocols'
 

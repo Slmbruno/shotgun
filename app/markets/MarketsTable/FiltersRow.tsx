@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { Image, Input, OverflowTooltip, Switch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 
 type Item<T> = {
   key: T

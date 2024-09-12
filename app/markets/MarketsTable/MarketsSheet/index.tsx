@@ -16,7 +16,7 @@ import { Sheet, SheetContent } from '../../../../components/ui/Sheet'
 import { Image, ImagesStack, TabButton } from '../../../../components/ui'
 
 import { cn } from '../../../../utils'
-import { PROTOCOLS } from '../../../../constants/markets'
+import { PROTOCOLS } from '../../../../constants/protocols'
 import { formatPercentage } from '../../../../utils/format'
 import { MarketGlobalStats, SortDir } from '../../../../types'
 import { useOpenInterestByTokensAndProtocols } from '../../hooks'

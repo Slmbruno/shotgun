@@ -13,7 +13,7 @@ import {
 import FiltersMenu from '../FiltersMenu'
 
 import { useSettingsStore } from '../../../stores'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 
 type Props = {
   itemsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]

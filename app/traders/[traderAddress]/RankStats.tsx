@@ -7,7 +7,7 @@ import Loading from '../../loading'
 import PolarChart from './PolarChart'
 import { Image, ImagesStack, Skeleton } from '../../../components/ui'
 
-import { ProtocolKeys, PROTOCOLS } from '../../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
   let placement = ''

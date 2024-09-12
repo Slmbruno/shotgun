@@ -1,5 +1,5 @@
 import { ActivityFeed } from '../app/overview/hooks/useGlobalActivityFeedQuery'
-import { ProtocolKeys } from '../constants/markets'
+import { ProtocolKeys } from '../constants/protocols'
 
 export enum ExchangeType {
   BOTH = 'BOTH',

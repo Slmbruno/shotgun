@@ -9,7 +9,7 @@ import FavoritesButton from '../../app/traders/Favorites/FavoritesButton'
 
 import { TraderStats } from '../../types'
 import { cn, copyClipboard } from '../../utils'
-import { PROTOCOLS } from '../../constants/markets'
+import { PROTOCOLS } from '../../constants/protocols'
 import { formatAddress } from '../../utils/format'
 import { useSettingsStore } from '../../stores'
 

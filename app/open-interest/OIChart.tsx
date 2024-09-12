@@ -6,7 +6,7 @@ import HighchartsReact from 'highcharts-react-official'
 import noData from 'highcharts/modules/no-data-to-display'
 
 import { SeriesMap } from '../../utils/timeSeries'
-import { ProtocolKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/protocols'
 import { CHART_COLORS, defaultChartOptions } from '../../utils/charts'
 
 if (typeof Highcharts === 'object') {
@@ -27,10 +27,6 @@ const OIChart = ({ data, cummulativeData }: Props) => {
     chart: {
       ...defaultChartOptions.chart,
       type: 'column',
-    },
-    legend: {
-      enabled: true,
-      itemStyle: { color: '#A9B0D1' },
     },
     xAxis: {
       labels: { style: { color: '#2D3247' } },
@@ -70,13 +66,7 @@ const OIChart = ({ data, cummulativeData }: Props) => {
     },
   }
 
-  return (
-    <HighchartsReact
-      options={options}
-      highcharts={Highcharts}
-      containerProps={{ style: { width: '100%', height: '100%' } }}
-    />
-  )
+  return <HighchartsReact options={options} highcharts={Highcharts} />
 }
 
 export default OIChart

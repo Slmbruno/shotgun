@@ -3,14 +3,14 @@ import { useQueries } from '@tanstack/react-query'
 import { Tier } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { EventsTimeSeries } from '../../../types/timeSeries'
 
 export type FRTimeSeriesByTokenArgs = {
-  protocol: ProtocolKeys
-  tokens: string[]
   tier: Tier
+  tokens: string[]
+  protocol: ProtocolKeys
 }
 
 const useFRTimeSeriesByTokenQuery = (args: FRTimeSeriesByTokenArgs) => {
@@ -20,37 +20,23 @@ const useFRTimeSeriesByTokenQuery = (args: FRTimeSeriesByTokenArgs) => {
       queryFn: async () => {
         const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)
 
-        url.searchParams.append('token', token.toString())
-        url.searchParams.append('tier', args.tier.toString())
-        args.protocol && url.searchParams.append('protocol', args.protocol.toString())
+        url.searchParams.append('token', token)
+        url.searchParams.append('tier', args.tier)
+        args.protocol && url.searchParams.append('protocol', args.protocol)
 
         const res = await fetch(url.toString())
 
         return {
-          data: await handleApiResponse(res),
-          token,
-        } as {
-          data: EventsTimeSeries | undefined
-          token: string
+          data: (await handleApiResponse(res)) as EventsTimeSeries | undefined,
+          name: token,
         }
       },
-      enabled: args.protocol !== null,
+      enabled: Boolean(args.protocol),
     })),
-    combine: (res) => {
-      const combinedData = res.map((query) => {
-        if (!query.data) return undefined
-
-        return {
-          data: query.data.data,
-          token: query.data.token,
-        }
-      })
-
-      return {
-        isLoading: res.some((query) => query.isLoading),
-        data: combinedData,
-      }
-    },
+    combine: (res) => ({
+      isLoading: res.some((query) => query.isLoading),
+      data: res.map((query) => ({ ...query.data })),
+    }),
   })
 }
 export default useFRTimeSeriesByTokenQuery

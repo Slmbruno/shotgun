@@ -9,7 +9,7 @@ import { Cell } from '../../../components/tableCells'
 
 import { Tier } from '../../../types'
 import { getTimeDifference } from '../../../utils'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 import { mapTimeSeriesData } from '../../../utils/timeSeries'
 import Loading from '../../loading'
 

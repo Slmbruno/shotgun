@@ -4,7 +4,7 @@ import { Side } from '../types'
 import { Tier } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { EventsTimeSeries } from '../../../types/timeSeries'
 

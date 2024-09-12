@@ -6,7 +6,7 @@ import useOIRankingQuery, { OIRanking } from './hooks/useOIRankingQuery'
 import { Image, Skeleton } from '../../components/ui'
 
 import { cn } from '../../utils'
-import { ProtocolKeys, PROTOCOLS } from '../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
 import { formatAmount, formatPercentage } from '../../utils/format'
 import { ExchangeType } from '../../types'
 

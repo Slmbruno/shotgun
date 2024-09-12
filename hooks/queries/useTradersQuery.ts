@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import handleApiResponse from '../../utils/api'
 import { Filter } from '../../constants/filters'
 import { apiBaseUrl } from './../useCurrenciesApi'
-import { ProtocolKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/protocols'
 import { queryKeys } from '../../constants/queryKeys'
 import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from '../../types'
 

@@ -16,7 +16,7 @@ import FilterRow from './FiltersRow'
 import { Button } from '../../../components/ui'
 
 import { cn } from '../../../utils'
-import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/protocols'
 
 interface Props {
   protocolsOnly?: boolean

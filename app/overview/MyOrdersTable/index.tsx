@@ -13,7 +13,7 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { Trade } from '../../../types'
 import { useSettingsStore } from '../../../stores'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 
 const tabs = ['Open', 'Closed'] as const
 

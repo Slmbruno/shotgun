@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { queryKeys } from '../queryKeys'
 import { MarketToken } from '../../../types'
 import handleApiResponse from '../../../utils/api'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 //TODO

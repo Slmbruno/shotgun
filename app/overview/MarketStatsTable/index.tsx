@@ -11,7 +11,7 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { MarketGlobalStats } from '../../../types'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 
 type Props = {
   protocol: ProtocolKeys | null

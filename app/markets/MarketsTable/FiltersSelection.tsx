@@ -5,7 +5,7 @@ import { useMarketTokens } from '../../../hooks'
 
 import { Image } from '../../../components/ui'
 
-import { PROTOCOLS, ProtocolKeys } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys } from '../../../constants/protocols'
 
 interface Props {
   tokensState: [string[], React.Dispatch<React.SetStateAction<string[]>>]

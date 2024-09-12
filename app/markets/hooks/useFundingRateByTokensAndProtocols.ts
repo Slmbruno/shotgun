@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { AggregationType } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 type FRByTokensAndProtocolsBase = {

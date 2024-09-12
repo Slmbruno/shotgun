@@ -5,7 +5,7 @@ import { EntryCell, SizeCell } from '../../../components/tableCells'
 
 import { Trade } from '../../../types'
 import { getTimeDifference } from '../../../utils'
-import { PROTOCOLS } from '../../../constants/markets'
+import { PROTOCOLS } from '../../../constants/protocols'
 
 const columnHelper = createColumnHelper<Trade>()
 

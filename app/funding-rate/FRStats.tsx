@@ -6,7 +6,7 @@ import { Image, Skeleton } from '../../components/ui'
 import { cn } from '../../utils'
 import { ExchangeType } from '../../types'
 import { formatPercentage } from '../../utils/format'
-import { ProtocolKeys, PROTOCOLS } from '../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
 import useFRRankingQuery, { FRRanking } from './hooks/useFRRankingQuery'
 
 const StatsCard = ({

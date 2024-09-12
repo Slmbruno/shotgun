@@ -6,6 +6,7 @@ import HighchartsReact from 'highcharts-react-official'
 import noData from 'highcharts/modules/no-data-to-display'
 
 import { SeriesMap } from '../../utils/timeSeries'
+import { formatPercentage } from '../../utils/format'
 import { CHART_COLORS, defaultChartOptions } from '../../utils/charts'
 
 if (typeof Highcharts === 'object') {
@@ -20,14 +21,16 @@ type Props = {
 }
 
 const FundingRateChart = ({ data }: Props) => {
-  console.log(data)
   const options: Highcharts.Options = {
     ...defaultChartOptions,
-    legend: { itemStyle: { color: '#A9B0D1' } },
+    legend: {
+      ...defaultChartOptions.legend,
+      enabled: true,
+    },
     xAxis: {
-      labels: { style: { color: '#2D3247' } },
       crosshair: true,
       type: 'datetime',
+      labels: { style: { color: '#2D3247' } },
       dateTimeLabelFormats: { day: '%d %b' },
     },
     yAxis: {
@@ -35,6 +38,7 @@ const FundingRateChart = ({ data }: Props) => {
       title: { text: '' },
       gridLineColor: '#2D3247',
       labels: {
+        format: '{value}%',
         style: { color: '#2D3247' },
       },
     },
@@ -46,15 +50,47 @@ const FundingRateChart = ({ data }: Props) => {
       data: entry.series,
       name: entry.name,
     })),
+    tooltip: {
+      ...defaultChartOptions.tooltip,
+      formatter: function (this: Highcharts.TooltipFormatterContextObject) {
+        let pointsContent = ''
+
+        if (!this.points) return ''
+
+        this.points.forEach((point) => {
+          pointsContent += `
+            <div style="display: flex; align-items: center; gap: 16px; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 4px; justify-content: space-between;">
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 2px; background-color: ${point.series.color};"></span>
+
+                <p style="color: #ECEFF6; font-size: 0.875rem;">
+                  ${point.series.name}:
+                </p>
+              </div>
+
+              <p style="font-size: 0.75rem;">
+               ${formatPercentage(Number(point.y), { decimals: 4 })}
+              </p>
+            </div>
+        `
+        })
+
+        return `
+            <div>
+              <p style="color: #606B83; margin-bottom: 4px;">
+                ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+              </p>
+              
+              <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">
+                ${pointsContent}
+              </div>
+            </div>
+        `
+      },
+    },
   }
 
-  return (
-    <HighchartsReact
-      options={options}
-      highcharts={Highcharts}
-      containerProps={{ style: { width: '100%', height: '100%' } }}
-    />
-  )
+  return <HighchartsReact options={options} highcharts={Highcharts} />
 }
 
 export default FundingRateChart

@@ -7,7 +7,7 @@ import CurrencyCell from '../../../components/tableCells/CurrencyCell'
 
 import { cn } from '../../../utils'
 import { MarketGlobalStats } from '../../../types'
-import { PROTOCOLS } from '../../../constants/markets'
+import { PROTOCOLS } from '../../../constants/protocols'
 import { formatPercentage } from '../../../utils/format'
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()

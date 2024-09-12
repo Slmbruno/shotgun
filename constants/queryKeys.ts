@@ -1,4 +1,4 @@
-import { ProtocolKeys } from './markets'
+import { ProtocolKeys } from './protocols'
 
 import { TradesSortType } from '../app/orders/OrdersTable'
 import { AggregationType, SortDir, StatsKeys, Tier } from '../types'

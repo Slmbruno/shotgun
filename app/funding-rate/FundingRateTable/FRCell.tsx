@@ -2,7 +2,7 @@ import React from 'react'
 
 import { cn } from '../../../utils'
 import { FREntry } from '../hooks/useFRQuery'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 import { formatPercentage } from '../../../utils/format'
 
 type Props = {

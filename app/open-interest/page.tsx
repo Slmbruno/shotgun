@@ -27,7 +27,7 @@ import ExchangesDialog from '../funding-rate/ExchangesDialog'
 import { cn } from '../../utils'
 import { SeriesMap } from '../../utils/timeSeries'
 import { TimeSeriesEntry } from '../../types/timeSeries'
-import { envEnabledProtocols, ProtocolKeys } from '../../constants/markets'
+import { envEnabledProtocols, ProtocolKeys } from '../../constants/protocols'
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
 
 type Props = {

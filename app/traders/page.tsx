@@ -20,7 +20,7 @@ import ConnectButton from '../../components/ConnectButton'
 import BottomMenu, { BottomMenuRoute } from '../../components/BottomMenu'
 
 import { Tier } from '../../types'
-import { ProtocolKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/protocols'
 import useSettingsStore from '../../stores/useSettingsStore'
 
 const navItems: BottomMenuRoute[] = [

@@ -16,7 +16,7 @@ import TopOpenOrdersTable from './TopOpenOrdersTable'
 import { Image, TabSwitch } from '../../components/ui'
 import AddCommentDialog from './SocialFeed/AddCommentDialog'
 
-import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../constants/markets'
+import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../constants/protocols'
 
 const Wrapper = ({
   route,

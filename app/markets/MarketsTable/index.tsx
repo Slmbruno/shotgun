@@ -15,7 +15,7 @@ import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { MarketGlobalStats } from '../../../types'
-import { PROTOCOLS, ProtocolKeys } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys } from '../../../constants/protocols'
 
 const tabs = ['tokens', 'protocols'] as const
 

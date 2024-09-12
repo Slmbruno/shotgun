@@ -13,7 +13,7 @@ import ActivityFeed from '../traders/ActivityFeed'
 import ConnectButton from '../../components/ConnectButton'
 
 import { useSettingsStore } from '../../stores'
-import { ProtocolKeys } from '../../constants/markets'
+import { ProtocolKeys } from '../../constants/protocols'
 
 import { copyClipboard } from '../../utils'
 import { formatAmount } from '../../utils/format'

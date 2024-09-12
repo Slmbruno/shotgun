@@ -9,7 +9,7 @@ import { Button } from '../../../components/ui'
 import { Filter, Filters } from '../../../constants/filters'
 
 import { useSettingsStore } from '../../../stores'
-import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/markets'
+import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/protocols'
 
 type Props = {
   filters: Filters

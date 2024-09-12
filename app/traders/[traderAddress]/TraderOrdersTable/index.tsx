@@ -13,7 +13,7 @@ import { Skeleton, TabSwitch } from '../../../../components/ui'
 import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { Trade, TradeStatus } from '../../../../types'
-import { ProtocolKeys } from '../../../../constants/markets'
+import { ProtocolKeys } from '../../../../constants/protocols'
 
 interface Props {
   address: string

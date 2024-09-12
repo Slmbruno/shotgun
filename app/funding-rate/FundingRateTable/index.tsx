@@ -19,7 +19,7 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { ExchangeType } from '../../../types'
-import { ProtocolKeys, PROTOCOLS } from '../../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
 
 const columnHelper = createColumnHelper<FREntry>()
 

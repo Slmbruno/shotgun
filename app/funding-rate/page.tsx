@@ -5,7 +5,8 @@ import Head from 'next/head'
 import { Search, Share2 } from 'react-feather'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
 
-import { useFRTimeSeriesQuery } from './hooks'
+import { useFRTimeSeriesByProtocolQuery } from './hooks'
+
 import {
   Select,
   SelectItem,
@@ -23,7 +24,7 @@ import { Button, Input } from '../../components/ui'
 import { cn } from '../../utils'
 import { mapSeriesData } from '../../utils/timeSeries'
 import { ComboboxDemo } from '../open-interest/Combobox'
-import { envEnabledProtocols, ProtocolKeys } from '../../constants/markets'
+import { envEnabledProtocols, ProtocolKeys } from '../../constants/protocols'
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
 
 type Props = {
@@ -56,25 +57,21 @@ function FundingRate() {
     ),
   })
 
-  const { data, isLoading } = useFRTimeSeriesQuery({
-    protocols,
-    token,
+  const { data, isLoading } = useFRTimeSeriesByProtocolQuery({
     tier,
+    token,
+    protocols,
   })
 
-  const { data: seriesData } = useMemo(() => {
-    if (!data)
-      return {
-        data: [],
-      }
-
-    return {
+  const { data: seriesData } = useMemo(
+    () => ({
       data: data.map((entry) => ({
-        series: mapSeriesData(Object.entries(entry?.data?.data?.timeseries || {})),
-        name: entry?.data.protocol,
+        name: entry.name,
+        series: mapSeriesData(Object.entries(entry.data?.timeseries || {})),
       })),
-    }
-  }, [data])
+    }),
+    [data]
+  )
 
   return (
     <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>

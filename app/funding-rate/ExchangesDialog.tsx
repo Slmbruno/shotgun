@@ -15,7 +15,7 @@ import {
 import { Button } from '../../components/ui'
 import FilterRow from '../markets/MarketsTable/FiltersRow'
 
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from '../../constants/markets'
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
 
 type Props = {
   setProtocols: (protocols: ProtocolKeys[]) => void

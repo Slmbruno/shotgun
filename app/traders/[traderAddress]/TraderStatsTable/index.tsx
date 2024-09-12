@@ -15,7 +15,7 @@ import { Skeleton } from '../../../../components/ui'
 import { Cell, DurationCell } from '../../../../components/tableCells'
 
 import { formatAmount } from '../../../../utils/format'
-import { ProtocolKeys } from '../../../../constants/markets'
+import { ProtocolKeys } from '../../../../constants/protocols'
 import { Tier, TierStatsKeys, statsKeysLabelMap, tierLabelMap } from '../../../../types'
 
 const tiers = Object.values(Tier)

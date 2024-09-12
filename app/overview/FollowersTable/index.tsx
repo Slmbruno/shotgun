@@ -11,7 +11,7 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Tier, TraderStats } from '../../../types'
-import { ProtocolKeys } from '../../../constants/markets'
+import { ProtocolKeys } from '../../../constants/protocols'
 
 const PAGE_SIZE = 5
 

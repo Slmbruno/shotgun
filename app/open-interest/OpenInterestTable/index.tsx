@@ -20,7 +20,7 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { OIEntry } from '../types'
 import { ExchangeType } from '../../../types'
-import { ProtocolKeys, PROTOCOLS } from '../../../constants/markets'
+import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
 
 const columnHelper = createColumnHelper<OIEntry>()
 
