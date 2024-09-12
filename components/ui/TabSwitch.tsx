@@ -1,12 +1,17 @@
 'use client'
 
-import { Icon } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 import { cn } from '../../utils'
+import { LucideProps } from 'lucide-react'
+import { ForwardRefExoticComponent, RefAttributes } from 'react'
 
 interface Props<T> {
-  tabs: { value: T; label: string; Icon?: Icon }[]
+  tabs: {
+    value: T
+    label: string
+    Icon?: ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>
+  }[]
   activeTab: T
   size?: 'small' | 'medium' | 'large'
   variant?: 'default' | 'secondary'
