@@ -1,38 +1,50 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import {
   flexRender,
   useReactTable,
   getCoreRowModel,
   createColumnHelper,
 } from '@tanstack/react-table'
-import { Star } from 'lucide-react'
-import { parseAsInteger, useQueryStates } from 'nuqs'
+import { Search, Settings, Share2, Star } from 'lucide-react'
+import { parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useOIQuery } from '../hooks'
 
 import OICell from './OICell'
-import { Image, Skeleton } from '../../../components/ui'
+import { Button, Image, Input, Skeleton, TabButton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { OIEntry } from '../types'
-import { ExchangeType } from '../../../types'
+import { ExchangeType, exchangeTypeLabelMap } from '../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
+import ExchangesDialog from '../../funding-rate/ExchangesDialog'
+import { useIsDesktop } from '../../../hooks'
+import useDebounce from '../../../hooks/useDebounce'
 
 const columnHelper = createColumnHelper<OIEntry>()
 
 const PAGE_SIZE = 10
 
 type Props = {
-  primaryTab: ExchangeType
   protocols: ProtocolKeys[]
+  setProtocols: (protocols: ProtocolKeys[]) => void
 }
 
-const OpenInterestTable = ({ primaryTab, protocols }: Props) => {
-  const [{ page }, setParams] = useQueryStates({ page: parseAsInteger.withDefault(0) })
+const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
+  const [{ page, primaryTab }, setParams] = useQueryStates({
+    page: parseAsInteger.withDefault(0),
+    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+  })
+
+  const [inputValue, setInputValue] = useState('')
+
+  const debouncedInput = useDebounce(inputValue, 500)
+
+  const isDesktop = useIsDesktop()
 
   const { data: tableData, isLoading } = useOIQuery({
     exchange: primaryTab,
@@ -40,6 +52,7 @@ const OpenInterestTable = ({ primaryTab, protocols }: Props) => {
     side: 'BOTH',
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,
+    tokenFilter: debouncedInput,
   })
 
   const data = useMemo(
@@ -108,6 +121,49 @@ const OpenInterestTable = ({ primaryTab, protocols }: Props) => {
 
   return (
     <>
+      <div className="mb-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {Object.values(ExchangeType).map((tab, index) => (
+            <TabButton
+              key={index}
+              active={primaryTab === tab}
+              onClick={() => setParams({ primaryTab: tab })}
+            >
+              {exchangeTypeLabelMap[tab]}
+            </TabButton>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-4">
+          {isDesktop ? (
+            <>
+              <Input
+                value={inputValue}
+                prefix={<Search size={16} />}
+                placeholder="Search for a token"
+                onChange={(e) => setInputValue(e.target.value)}
+              />
+
+              <ExchangesDialog setProtocols={(protocols) => setProtocols(protocols)} />
+
+              <Button variant="outline" className="grid place-content-center !p-[10px]">
+                <Share2 size={16} className="stroke-loss-focus" />
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="outline" className="grid place-content-center !p-[10px]">
+                <Search size={16} />
+              </Button>
+
+              <Button variant="outline" className="grid place-content-center !p-[10px]">
+                <Settings size={16} />
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+
       <div className="custom-scrollbar relative overflow-auto rounded-t-[10px] border border-border-background">
         <table className="size-full border-collapse">
           <thead className="border-b border-border-background">
@@ -119,9 +175,7 @@ const OpenInterestTable = ({ primaryTab, protocols }: Props) => {
                     colSpan={header.colSpan}
                     className={cn(
                       'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
-                      {
-                        ['justify-end']: header.id !== 'Token',
-                      }
+                      { ['justify-end']: header.id !== 'Token' }
                     )}
                   >
                     {!header.isPlaceholder && (

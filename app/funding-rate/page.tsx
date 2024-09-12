@@ -2,7 +2,6 @@
 
 import { useMemo } from 'react'
 import Head from 'next/head'
-import { Search, Share2 } from 'react-feather'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useFRTimeSeriesByProtocolQuery } from './hooks'
@@ -16,10 +15,8 @@ import {
 } from '../../components/ui/Select'
 import FRStats from './FRStats'
 import Loading from '../loading'
-import ExchangesDialog from './ExchangesDialog'
 import FundingRateTable from './FundingRateTable'
 import FundingRateChart from './FundingRateChart'
-import { Button, Input } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { mapSeriesData } from '../../utils/timeSeries'
@@ -47,9 +44,8 @@ const TabButton = ({ active, children, ...props }: Props) => {
 }
 
 function FundingRate() {
-  const [{ token, tier, protocols, primaryTab, secondaryTab }, setParams] = useQueryStates({
+  const [{ token, tier, protocols, secondaryTab }, setParams] = useQueryStates({
     token: parseAsString.withDefault('BTC'),
-    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
@@ -81,35 +77,10 @@ function FundingRate() {
 
       <h1 className="mb-8 text-2xl font-semibold">Funding Rate</h1>
 
-      <div className="mb-6 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          {Object.values(ExchangeType).map((tab, index) => (
-            <TabButton
-              key={index}
-              active={primaryTab === tab}
-              onClick={() => setParams({ primaryTab: tab })}
-            >
-              {exchangeTypeLabelMap[tab]}
-            </TabButton>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-4">
-          <Input
-            prefix={<Search size={16} />}
-            placeholder="Search for a token"
-            inputClassname="placeholder:text-loss-focus"
-          />
-
-          <ExchangesDialog setProtocols={(protocols) => setParams({ protocols })} />
-
-          <Button variant="outline" className="grid place-content-center !p-[10px]">
-            <Share2 size={16} className="stroke-loss-focus" />
-          </Button>
-        </div>
-      </div>
-
-      <FundingRateTable primaryTab={primaryTab} protocols={protocols} />
+      <FundingRateTable
+        protocols={protocols}
+        setProtocols={(protocols) => setParams({ protocols })}
+      />
 
       <h1 className="mb-8 mt-10 text-2xl font-semibold">Funding Rate Stats</h1>
 

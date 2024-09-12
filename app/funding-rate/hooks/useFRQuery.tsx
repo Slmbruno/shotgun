@@ -16,6 +16,7 @@ export type FRArgs = {
   limit: number
   exchange: ExchangeType
   protocols: ProtocolKeys[]
+  tokenFilter?: string
 }
 
 type ApiResponse = {
@@ -33,6 +34,8 @@ const useFRQuery = (args: FRArgs) => {
       url.searchParams.append('limit', args.limit.toString())
       url.searchParams.append('exchange', args.exchange.toString())
       args.protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
+
+      args.tokenFilter && url.searchParams.append('token_filter', args.tokenFilter.toString())
 
       const res = await fetch(url.toString())
 

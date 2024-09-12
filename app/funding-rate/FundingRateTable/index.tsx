@@ -1,43 +1,53 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import {
   flexRender,
   useReactTable,
   getCoreRowModel,
   createColumnHelper,
 } from '@tanstack/react-table'
-import { Star } from 'lucide-react'
-import { parseAsInteger, useQueryStates } from 'nuqs'
+import { Search, Share2, Star } from 'lucide-react'
+import { parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import useFRQuery, { FREntry } from '../hooks/useFRQuery'
 
 import FRCell from './FRCell'
-import { Image, Skeleton } from '../../../components/ui'
+import { Button, Image, Input, Skeleton, TabButton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
-import { ExchangeType } from '../../../types'
+import { ExchangeType, exchangeTypeLabelMap } from '../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
+import ExchangesDialog from '../ExchangesDialog'
+import useDebounce from '../../../hooks/useDebounce'
 
 const columnHelper = createColumnHelper<FREntry>()
 
 const PAGE_SIZE = 10
 
 type Props = {
-  primaryTab: ExchangeType
   protocols: ProtocolKeys[]
+  setProtocols: (protocols: ProtocolKeys[]) => void
 }
 
-const FundingRateTable = ({ primaryTab, protocols }: Props) => {
-  const [{ page }, setParams] = useQueryStates({ page: parseAsInteger.withDefault(0) })
+const FundingRateTable = ({ protocols, setProtocols }: Props) => {
+  const [{ page, primaryTab }, setParams] = useQueryStates({
+    page: parseAsInteger.withDefault(0),
+    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+  })
+
+  const [inputValue, setInputValue] = useState('')
+
+  const debouncedInput = useDebounce(inputValue, 500)
 
   const { data: tableData, isLoading } = useFRQuery({
     exchange: primaryTab,
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,
     protocols,
+    tokenFilter: debouncedInput,
   })
 
   const data = useMemo(
@@ -106,6 +116,35 @@ const FundingRateTable = ({ primaryTab, protocols }: Props) => {
 
   return (
     <>
+      <div className="mb-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {Object.values(ExchangeType).map((tab, index) => (
+            <TabButton
+              key={index}
+              active={primaryTab === tab}
+              onClick={() => setParams({ primaryTab: tab })}
+            >
+              {exchangeTypeLabelMap[tab]}
+            </TabButton>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-4">
+          <Input
+            value={inputValue}
+            prefix={<Search size={16} />}
+            placeholder="Search for a token"
+            onChange={(e) => setInputValue(e.target.value)}
+          />
+
+          <ExchangesDialog setProtocols={setProtocols} />
+
+          <Button variant="outline" className="grid place-content-center !p-[10px]">
+            <Share2 size={16} className="stroke-loss-focus" />
+          </Button>
+        </div>
+      </div>
+
       <div className="custom-scrollbar relative overflow-auto rounded-t-[10px] border border-border-background">
         <table className="size-full border-collapse">
           <thead className="border-b border-border-background">

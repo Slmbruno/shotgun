@@ -15,6 +15,7 @@ type ApiResponse = {
 export type OIArgs = {
   offset: number
   limit: number
+  tokenFilter: string
   side: Side
   exchange: ExchangeType
   protocols: ProtocolKeys[]
@@ -31,6 +32,8 @@ const useOIQuery = (args: OIArgs) => {
       url.searchParams.append('side', args.side.toString())
       url.searchParams.append('exchange', args.exchange.toString())
       args.protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
+
+      args.tokenFilter && url.searchParams.append('token_filter', args.tokenFilter.toString())
 
       const res = await fetch(url.toString())
 

@@ -2,8 +2,7 @@
 
 import { useMemo } from 'react'
 import Head from 'next/head'
-import { Settings } from 'lucide-react'
-import { Search, Share2 } from 'react-feather'
+import { Search } from 'react-feather'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
@@ -20,9 +19,7 @@ import OIChart from './OIChart'
 import OIStats from './OIStats'
 import Loading from '../loading'
 import { ComboboxDemo } from './Combobox'
-import { Button, Input } from '../../components/ui'
 import OpenInterestTable from './OpenInterestTable'
-import ExchangesDialog from '../funding-rate/ExchangesDialog'
 
 import { cn } from '../../utils'
 import { SeriesMap } from '../../utils/timeSeries'
@@ -52,9 +49,8 @@ const TabButton = ({ active, children, ...props }: Props) => {
 function OpenInterest() {
   const isDesktop = useIsDesktop()
 
-  const [{ tier, protocols, primaryTab, secondaryTab, token }, setParams] = useQueryStates({
+  const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
-    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     token: parseAsString.withDefault('BTC'),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
@@ -117,49 +113,10 @@ function OpenInterest() {
 
       <h1 className="mb-8 text-2xl font-semibold">Open Interest</h1>
 
-      <div className="mb-6 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          {Object.values(ExchangeType).map((tab, index) => (
-            <TabButton
-              key={index}
-              active={primaryTab === tab}
-              onClick={() => setParams({ primaryTab: tab })}
-            >
-              {exchangeTypeLabelMap[tab]}
-            </TabButton>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-4">
-          {isDesktop ? (
-            <>
-              <Input
-                prefix={<Search size={16} />}
-                placeholder="Search for a token"
-                inputClassname="placeholder:text-loss-focus"
-              />
-
-              <ExchangesDialog setProtocols={(protocols) => setParams({ protocols })} />
-
-              <Button variant="outline" className="grid place-content-center !p-[10px]">
-                <Share2 size={16} className="stroke-loss-focus" />
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button variant="outline" className="grid place-content-center !p-[10px]">
-                <Search size={16} />
-              </Button>
-
-              <Button variant="outline" className="grid place-content-center !p-[10px]">
-                <Settings size={16} />
-              </Button>
-            </>
-          )}
-        </div>
-      </div>
-
-      <OpenInterestTable primaryTab={primaryTab} protocols={protocols} />
+      <OpenInterestTable
+        protocols={protocols}
+        setProtocols={(protocols) => setParams({ protocols })}
+      />
 
       <h1 className="mb-8 mt-10 text-2xl font-semibold">Stats</h1>
 
