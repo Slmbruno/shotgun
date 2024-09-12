@@ -19,7 +19,7 @@ const useGlobalStatsAggregatedQuery = (args: GlobalStatsQueryArgs) => {
       const url = new URL(`${apiBaseUrl}/markets/global_stats_aggregated`)
 
       url.searchParams.append('aggregate_by', args.aggregateBy.toString() || '')
-      args.tokens.forEach((protocol) => url.searchParams.append('pairs', protocol))
+      args.tokens.forEach((protocol) => url.searchParams.append('tokens', protocol))
       args.protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
 
       const res = await fetch(url.toString())

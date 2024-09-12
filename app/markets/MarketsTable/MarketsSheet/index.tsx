@@ -41,22 +41,24 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
 
   const { formatCurrency } = useCurrencyFormat()
 
-  const { pairs, protocols } = useMemo(
+  const { tokens, protocols } = useMemo(
     () => ({
-      pairs:
-        data.aggregate_by === 'TOKEN' ? [data.pair.denom] : data.pairs.map((pair) => pair.denom),
+      tokens:
+        data.aggregate_by === 'TOKEN'
+          ? [data.token.denom]
+          : data.tokens.map((token) => token.denom),
       protocols: data.aggregate_by === 'PROTOCOL' ? [data.protocol] : data.protocols,
     }),
     [data]
   )
 
   const { data: oiByTokensAndProtocols } = useOpenInterestByTokensAndProtocols({
-    tokens: pairs,
+    tokens,
     protocols,
     aggregateBy: data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL',
   })
 
-  const { data: tradesData } = useTradesQuery(pairs, protocols, true, 'size', SortDir.DESC, 10, 0)
+  const { data: tradesData } = useTradesQuery(tokens, protocols, true, 'size', SortDir.DESC, 10, 0)
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
@@ -67,21 +69,21 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
               alt=""
               src={
                 data.aggregate_by === 'TOKEN'
-                  ? data.pair.image || ''
+                  ? data.token.image || ''
                   : PROTOCOLS[data.protocol].image
               }
               className="size-14 shrink-0 rounded-full border border-border-secondary"
             />
             <div className="text-lg">
               <p>
-                {data.aggregate_by === 'TOKEN' ? data.pair.denom : PROTOCOLS[data.protocol].name}
+                {data.aggregate_by === 'TOKEN' ? data.token.denom : PROTOCOLS[data.protocol].name}
               </p>
               <ImagesStack
                 className="mt-1"
                 images={
                   data.aggregate_by === 'TOKEN'
                     ? data.protocols.map((entry) => PROTOCOLS[entry].image)
-                    : data.pairs.map((pair) => pair.image)
+                    : data.tokens.map((token) => token.image)
                 }
               />
             </div>
@@ -129,16 +131,16 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
           {selectedTab === 'Bulls VS Bears' ? (
             <TradersComparison
               aggregationType={data.aggregate_by}
-              selectedTokens={pairs}
+              selectedTokens={tokens}
               selectedProtocols={protocols}
             />
           ) : selectedTab === 'Top Open Orders' ? (
-            <OrdersTable withFilters={false} pairs={pairs} protocols={protocols} />
+            <OrdersTable withFilters={false} tokens={tokens} protocols={protocols} />
           ) : selectedTab === 'Funding Rate' ? (
             <FundingRates
               aggregateBy={data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL'}
               protocols={protocols}
-              tokens={pairs}
+              tokens={tokens}
             />
           ) : selectedTab === 'Open Interest' ? (
             <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto">

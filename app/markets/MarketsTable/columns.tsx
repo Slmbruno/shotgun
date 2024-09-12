@@ -21,11 +21,11 @@ export const columns = [
           <>
             <Image
               alt=""
-              src={row.original.pair.image || ''}
+              src={row.original.token.image || ''}
               className="size-6 shrink-0 rounded-full border border-border-secondary"
             />
             <div>
-              <p>{row.original.pair.denom}</p>
+              <p>{row.original.token.denom}</p>
               <ImagesStack
                 className="mt-1"
                 images={row.original.protocols.map((entry) => PROTOCOLS[entry].image)}
@@ -41,7 +41,10 @@ export const columns = [
             />
             <div>
               <p>{PROTOCOLS[row.original.protocol].name}</p>
-              <ImagesStack className="mt-1" images={row.original.pairs.map((pair) => pair.image)} />
+              <ImagesStack
+                className="mt-1"
+                images={row.original.tokens.map((token) => token.image)}
+              />
             </div>
           </>
         )}

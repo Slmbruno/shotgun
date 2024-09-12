@@ -21,14 +21,14 @@ const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
-  pairs?: string[]
+  tokens?: string[]
   protocols?: ProtocolKeys[]
   withFilters?: boolean
 }
 
-const OrdersTable = ({ withFilters = true, protocols = [], pairs = [] }: Props) => {
+const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props) => {
   const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
-  const [selectedTokens, setSelectedTokens] = useState<string[]>(pairs)
+  const [selectedTokens, setSelectedTokens] = useState<string[]>(tokens)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)

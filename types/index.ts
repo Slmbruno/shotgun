@@ -66,7 +66,7 @@ export interface MarketToken {
 
 export interface AvgTraderStats {
   protocol: ProtocolKeys | null
-  pair: string
+  token: string
   is_long: boolean
   avg_pnl: number
   avg_total_gain: number
@@ -171,8 +171,7 @@ type GlobalStatsBase = {
   short_total_colateral: number
 }
 
-type Pair = {
-  id: string
+export type Token = {
   name: string
   denom: string
   image: string
@@ -180,14 +179,14 @@ type Pair = {
 
 type MarketGlobalTokenStats = {
   aggregate_by: 'TOKEN'
-  pair: Pair
+  token: Token
   protocols: ProtocolKeys[]
   avg_funding_rate: number
 } & GlobalStatsBase
 
 type MarketGlobalProtocolStats = {
   aggregate_by: 'PROTOCOL'
-  pairs: Pair[]
+  tokens: Token[]
   protocol: ProtocolKeys
 } & GlobalStatsBase
 

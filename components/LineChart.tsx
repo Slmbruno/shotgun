@@ -25,10 +25,17 @@ interface Props {
     stats: TimeSeriesEvent
   }[]
   axes?: boolean
+  zoom?: boolean
   displayTooltip?: boolean
 }
 
-const LineChart = ({ data, eventsData, axes = true, displayTooltip = true }: Props) => {
+const LineChart = ({
+  data,
+  eventsData,
+  axes = true,
+  zoom = true,
+  displayTooltip = true,
+}: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
   const { maxValue, minValue, defaultColor } = useMemo(() => {
@@ -133,7 +140,7 @@ const LineChart = ({ data, eventsData, axes = true, displayTooltip = true }: Pro
       marginLeft: 0,
       marginRight: 0,
       marginBottom: axes ? 20 : 0,
-      zooming: zoomingOptions,
+      zooming: { ...zoomingOptions, type: zoom ? 'x' : undefined },
     },
     series: data.map((line, index) => ({
       ...line,

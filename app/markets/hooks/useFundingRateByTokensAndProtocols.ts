@@ -1,21 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { AggregationType } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
+import { AggregationType, Token } from '../../../types'
 import { ProtocolKeys } from '../../../constants/protocols'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
 type FRByTokensAndProtocolsBase = {
   aggregate_by: AggregationType
   value: number
-}
-
-type Pair = {
-  id: string
-  name: string
-  denom: string
-  image: string
 }
 
 type FRByProtocols = {
@@ -25,7 +18,7 @@ type FRByProtocols = {
 
 type FRByTokens = {
   aggregate_by: 'TOKEN'
-  token: Pair
+  token: Token
 } & FRByTokensAndProtocolsBase
 
 export type FRByTokensAndProtocols = FRByTokens | FRByProtocols

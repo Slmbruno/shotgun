@@ -62,7 +62,7 @@ const MarketsTable = () => {
 
     const filteredData = data?.filter((entry) => {
       if (entry.aggregate_by === 'TOKEN') {
-        return entry.pair.denom.toLowerCase().includes(inputValue.toLowerCase())
+        return entry.token.denom.toLowerCase().includes(inputValue.toLowerCase())
       }
 
       if (entry.aggregate_by === 'PROTOCOL') {
@@ -73,6 +73,7 @@ const MarketsTable = () => {
     return filteredData
   }, [inputValue, isLoading, data])
 
+  console.log(tableData)
   useEffect(() => {
     if (activeTab === 'tokens') {
       setColumnVisibility({ 'Avg. Funding Rate': true })

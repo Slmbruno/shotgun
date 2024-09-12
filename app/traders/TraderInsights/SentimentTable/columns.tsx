@@ -17,9 +17,9 @@ export const columns = [
         <Image
           alt=""
           className="size-[14px] rounded-full border border-background-surface2"
-          src={row.original.aggregate_by === 'TOKEN' ? row.original.pair.image : ''}
+          src={row.original.aggregate_by === 'TOKEN' ? row.original.token.image : ''}
         />
-        <p>{row.original.aggregate_by === 'TOKEN' ? row.original.pair.denom : ''}</p>
+        <p>{row.original.aggregate_by === 'TOKEN' ? row.original.token.denom : ''}</p>
       </div>
     ),
   }),

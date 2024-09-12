@@ -19,8 +19,8 @@ export const queryKeys = {
     sortDir: SortDir,
     limit: number,
     offset: number,
-    pairs: string[]
-  ) => ['trades', selectedProtocols, isOpen, sortBy, sortDir, limit, offset, pairs],
+    tokens: string[]
+  ) => ['trades', selectedProtocols, isOpen, sortBy, sortDir, limit, offset, tokens],
   traderTrades: (traderAddress: string, protocol: ProtocolKeys | null) => [
     'traderTrades',
     traderAddress,
@@ -74,8 +74,8 @@ export const queryKeys = {
   avgTraderStatsAggregated: (
     aggregatedBy: AggregationType,
     protocols: ProtocolKeys[],
-    pairs: string[]
-  ) => ['avgTraderStatsAggregated', aggregatedBy, protocols, pairs],
+    tokens: string[]
+  ) => ['avgTraderStatsAggregated', aggregatedBy, protocols, tokens],
   globalStatsAggregated: (args: GlobalStatsQueryArgs) => ['globalStatsAggregated', args],
   traderTimeSeries: (traderAddress: string, protocol: ProtocolKeys | null, tier: Tier) => [
     'traderTimeseries',

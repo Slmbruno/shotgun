@@ -31,7 +31,7 @@ const useTradesQuery = (
       url.searchParams.append('sort_direction', sortDir)
       url.searchParams.append('offset', offset.toString())
       url.searchParams.append('limit', limit.toString())
-      tokens.forEach((protocol) => url.searchParams.append('pairs', protocol))
+      tokens.forEach((protocol) => url.searchParams.append('tokens', protocol))
       protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
 
       const res = await fetch(url.toString())

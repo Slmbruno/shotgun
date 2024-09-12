@@ -57,7 +57,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
             {timeSeriesQuery.isLoading ? (
               <Loading />
             ) : (
-              <LineChart data={timeSeriesData} axes={false} />
+              <LineChart data={timeSeriesData} axes={false} zoom={false} />
             )}
           </div>
         </div>

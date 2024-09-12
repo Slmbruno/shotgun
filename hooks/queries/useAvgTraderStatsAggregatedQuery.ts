@@ -17,7 +17,7 @@ const useAvgTraderStatsAggregatedQuery = (
       const url = new URL(`${apiBaseUrl}/markets/avg_trader_stats_aggregated`)
 
       url.searchParams.append('aggregate_by', aggregateBy.toString() || '')
-      tokens.forEach((protocol) => url.searchParams.append('pairs', protocol))
+      tokens.forEach((protocol) => url.searchParams.append('tokens', protocol))
       protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
 
       const res = await fetch(url.toString())

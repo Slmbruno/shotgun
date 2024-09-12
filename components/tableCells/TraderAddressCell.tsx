@@ -7,8 +7,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 
 import { Trade } from '../../types'
 import { copyClipboard } from '../../utils'
-import { PROTOCOLS } from '../../constants/protocols'
 import { formatAddress } from '../../utils/format'
+import { PROTOCOLS } from '../../constants/protocols'
 
 interface Props {
   row: Row<Trade>
@@ -47,10 +47,6 @@ const TraderAddressCell = ({ row, image }: Props) => {
           <p>Copy</p>
         </TooltipContent>
       </Tooltip>
-
-      {/* <p className="capitalize text-text-muted">
-        {`${PROTOCOLS[row.original.protocol].name} • ${PROTOCOLS[row.original.protocol].chainName.toLowerCase()}`}
-      </p> */}
     </div>
   )
 }

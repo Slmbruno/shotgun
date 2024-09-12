@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 
 import handleApiResponse from '../../../utils/api'
-import { AggregationType } from '../../../types'
 import { queryKeys } from '../../overview/queryKeys'
+import { AggregationType, Token } from '../../../types'
 import { ProtocolKeys } from '../../../constants/protocols'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 
@@ -14,13 +14,6 @@ type OIByTokensAndProtocolsBase = {
   short_orders: number
 }
 
-type Pair = {
-  id: string
-  name: string
-  denom: string
-  image: string
-}
-
 type OIByProtocols = {
   aggregate_by: 'PROTOCOL'
   protocol: ProtocolKeys
@@ -28,7 +21,7 @@ type OIByProtocols = {
 
 type OIByTokens = {
   aggregate_by: 'TOKEN'
-  token: Pair
+  token: Token
 } & OIByTokensAndProtocolsBase
 
 export type OIByTokensAndProtocols = OIByTokens | OIByProtocols
