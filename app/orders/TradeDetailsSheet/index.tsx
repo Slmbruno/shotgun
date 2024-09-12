@@ -14,11 +14,11 @@ import LineChart from '../../../components/LineChart'
 import { Image, Skeleton } from '../../../components/ui'
 import FavoritesButton from '../../traders/Favorites/FavoritesButton'
 
-import { Trade } from '../../../types'
+import { Trade, TradeStatus } from '../../../types'
 import { cn, copyClipboard } from '../../../utils'
 import { PROTOCOLS } from '../../../constants/protocols'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
-import { Sheet, SheetContent } from '../../../components/ui/Sheet'
+import { Sheet, SheetContent, SheetTitle } from '../../../components/ui/Sheet'
 import { formatAddress, formatPercentage } from '../../../utils/format'
 
 const mapSeriesData = (
@@ -64,27 +64,27 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   }, [data, isLoading])
 
   const { unrealisedPnL, roi } = useMemo(() => {
-    if (isLoading || timeSeriesData.length > 0)
+    if (isLoading || timeSeriesData.length === 0)
       return {
         unrealisedPnL: null,
         roi: null,
       }
 
     const datapoints = timeSeriesData[0].data
-
     const lastPoint = datapoints[datapoints.length - 1]
 
-    return { unrealisedPnL: lastPoint?.y || null, roi: lastPoint?.value || null } //TODO:
+    return {
+      unrealisedPnL: lastPoint?.y || null,
+      roi: lastPoint?.value || null,
+    } // TODO
   }, [isLoading, timeSeriesData])
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
-        <div className="flex size-full flex-col">
-          <div className="flex items-center gap-3 px-6 py-4">
-            <h1 className="text-lg">Trade Details</h1>
-          </div>
+        <SheetTitle className="px-6 py-4 text-lg">Trade Details</SheetTitle>
 
+        <div className="flex size-full flex-col">
           <div className="flex items-center justify-between border-y border-border-background px-4 py-3">
             <div className="flex items-center gap-2">
               <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
@@ -102,7 +102,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <FavoritesButton traderAddress={wallet_address} size={16} />
             </div>
 
-            <div className="flex items-center gap-1 text-xs">
+            <div className="flex items-center gap-1">
               <Image
                 alt=""
                 src={PROTOCOLS[protocol].image}
@@ -116,23 +116,43 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
           </div>
 
           <div className="px-4 py-4">
-            <p>Trade PnL</p>
+            <div className="flex items-center justify-between">
+              <div>
+                <p>Trade PnL</p>
+                {isLoading ? (
+                  <Skeleton className="flex h-9 w-40" />
+                ) : (
+                  <p className="text-3xl font-semibold">
+                    {formatCurrency(unrealisedPnL)}{' '}
+                    <span
+                      className={cn(
+                        'text-xl',
+                        Number(roi) > 0 ? 'text-profit-light' : 'text-loss-light'
+                      )}
+                    >
+                      ({formatPercentage(roi)})
+                    </span>
+                  </p>
+                )}
+              </div>
 
-            {isLoading ? (
-              <Skeleton className="flex h-9 w-40" />
-            ) : (
-              <p className="text-3xl font-semibold">
-                {formatCurrency(unrealisedPnL)}{' '}
-                <span
+              <div className="flex items-center gap-2">
+                <div
                   className={cn(
-                    'text-xl',
-                    Number(roi) > 0 ? 'text-profit-light' : 'text-loss-light'
+                    'size-3 shrink-0 rounded-full',
+                    trade.status === TradeStatus.OPEN ? 'bg-[#80C69A]' : 'bg-red-800'
+                  )}
+                />
+                <p
+                  className={cn(
+                    'text-base',
+                    trade.status === TradeStatus.OPEN ? 'text-[#80C69A]' : 'bg-red-800'
                   )}
                 >
-                  ({formatPercentage(roi)})
-                </span>
-              </p>
-            )}
+                  {trade.status}
+                </p>
+              </div>
+            </div>
 
             <div className="grid h-60">
               {isLoading ? (

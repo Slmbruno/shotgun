@@ -14,7 +14,7 @@ import useAddCommentListMutation from './useAddCommentMutation'
 import Reply from './Reply'
 import VoteButtons from './VoteButtons'
 import { Button, TextArea } from '../../../components/ui'
-import { Dialog, DialogHeader, DialogContent } from '../../../components/ui/Dialog'
+import { Dialog, DialogHeader, DialogContent, DialogTitle } from '../../../components/ui/Dialog'
 
 import { Comment } from './types'
 import { cn } from '../../../utils'
@@ -68,17 +68,19 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-3xl">
         <DialogHeader>
-          <div className="flex items-center gap-3 p-4">
-            <div className="relative">
-              <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />
-              <Identicon string={comment.wallet_address} size={24} />
-            </div>
+          <DialogTitle>
+            <div className="flex items-center gap-3 p-4">
+              <div className="relative">
+                <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />
+                <Identicon string={comment.wallet_address} size={24} />
+              </div>
 
-            <div>
-              <p>{formatAddress(comment.wallet_address)}</p>
-              <p className="text-text-muted">{formatDate(Number(comment.timestamp))}</p>
+              <div>
+                <p>{formatAddress(comment.wallet_address)}</p>
+                <p className="text-text-muted">{formatDate(Number(comment.timestamp))}</p>
+              </div>
             </div>
-          </div>
+          </DialogTitle>
         </DialogHeader>
 
         <div className="p-4">

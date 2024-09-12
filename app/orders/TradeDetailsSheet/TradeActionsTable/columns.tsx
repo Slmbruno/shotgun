@@ -1,11 +1,11 @@
 'use client'
 
 import { createColumnHelper } from '@tanstack/react-table'
+import { RefreshCcw } from 'lucide-react'
 import { ArrowDown, ArrowUp, Square, X } from 'react-feather'
 
 import { TradeAction } from '../../../../types'
 import { Cell, TimeCell } from '../../../../components/tableCells'
-import { RefreshCcw } from 'lucide-react'
 
 const columnHelper = createColumnHelper<TradeAction>()
 
@@ -57,10 +57,10 @@ export const columns = [
           ) : row.original.type === 'INCREASE' ? (
             <ArrowUp size={16} className="stroke-text-muted" />
           ) : (
-            <X size={16} className="stroke-text-muted" />
+            <RefreshCcw size={16} className="stroke-text-muted" />
           )}
 
-          <p className="capitalize">{row.original.type.toLowerCase()}</p>
+          <p className="capitalize">{row.original.type.replaceAll('_', ' ').toLowerCase()}</p>
         </div>
       )
     },

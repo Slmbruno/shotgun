@@ -58,7 +58,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                       ['justify-end']:
                         header.id === 'Size Delta' ||
                         header.id === 'Market Price' ||
-                        header.id === 'Coll. Delta',
+                        header.id === 'Collateral Delta',
                     }
                   )}
                 >
@@ -85,7 +85,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                       ['justify-end']:
                         cell.column.id === 'Size Delta' ||
                         cell.column.id === 'Market Price' ||
-                        cell.column.id === 'Coll. Delta',
+                        cell.column.id === 'Collateral Delta',
                       ['border-t border-border-background']: index > 0,
                     })}
                   >

@@ -18,19 +18,10 @@ interface Props {
   data: TimeSeriesMap
   mode: TimeSeriesMode
   axes?: boolean
-  tooltipLabel?: boolean
   displayTooltip?: boolean
-  tooltipFormatter?: (val: number) => void
 }
 
-const Chart = ({
-  data,
-  mode,
-  axes = true,
-  tooltipLabel = false,
-  displayTooltip = true,
-  tooltipFormatter,
-}: Props) => {
+const Chart = ({ data, mode, axes = true, displayTooltip = true }: Props) => {
   const { maxValue, minValue, defaultColor } = useMemo(() => {
     let isNegative = false
     let maxValue = 0
@@ -155,90 +146,32 @@ const Chart = ({
         this.points.forEach((point) => {
           pointsContent += `
               <div>
-                  ${
-                    data.length === 1
-                      ? `
-                      ${
-                        tooltipLabel
-                          ? `
-                          <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
-                            <div style="color: ${point.series.color};">&#9679;</div>
-                            <p style="color: #A9B0D1; font-size: 0.875rem;">${point.series.name}</p>
-                          </div>
-                        `
-                          : ''
-                      }
+                ${
+                  data.length === 1
+                    ? `
+                      <div style="color: #ECEFF6; font-size: 0.875rem;">
+                        ${Number(point.y)}
+                      </div>
+                    `
+                    : `
+                      <div style="display: flex; align-items: end; gap: 4px">
+                        <p style="color: #ECEFF6; font-size: 0.875rem;">
+                          ${
+                            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                            //@ts-expect-error
+                            (Number(point.point.value), true)
+                          }
+                        </p>
 
-                        <div style="color: #ECEFF6; font-size: 0.875rem;">
-                          ${tooltipFormatter ? tooltipFormatter(Number(point.y)) : Number(point.y)}
-                        </div>
-                      `
-                      : `
-                      ${
-                        tooltipLabel
-                          ? `
-                            <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
-                              <div style="color: ${point.series.color};">&#9679;</div>
-                              <p style="color: #A9B0D1; font-size: 0.875rem;">${point.series.name}</p>
-                            </div>
-                            `
-                          : ''
-                      }
-
-                        <div style="display: flex; align-items: end; gap: 4px">
-                          <p style="color: #ECEFF6; font-size: 0.875rem;">
-                            ${
-                              tooltipFormatter
-                                ? // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                                  //@ts-expect-error
-                                  tooltipFormatter(Number(point.point.value))
-                                : // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                                  //@ts-expect-error
-                                  (Number(point.point.value), true)
-                            }
-                          </p>
-
-                          <p style="color: ${Number(point.y) < 0 ? '#FA4D56' : '#4DFA8C'}; font-size: 0.75rem; ">
-                            (${Number(point.y) > 0 ? '+' : ''}${formatPercentage(Number(point.y))})
-                          </p>
-                        </div>
-                      `
-                  }
+                        <p style="color: ${Number(point.y) < 0 ? '#FA4D56' : '#4DFA8C'}; font-size: 0.75rem; ">
+                          (${Number(point.y) > 0 ? '+' : ''}${formatPercentage(Number(point.y))})
+                        </p>
+                      </div>
+                    `
+                }
               </div>
           `
         })
-
-        // Fallback
-        if (data.length > 1 && data[1].data.length === 0) {
-          pointsContent += `
-            <div>
-            ${
-              tooltipLabel
-                ? `
-              <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
-                <div style="color: ${
-                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  //@ts-expect-error
-                  data[1].color
-                };">&#9679;</div>
-                <p style="color: #A9B0D1; font-size: 0.875rem;">${
-                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  //@ts-expect-error
-                  data[1].name
-                }</p>
-              </div>
-              `
-                : ''
-            }
-           
-              <div style="display: flex; align-items: center; gap: 4px">
-                <p style="color: #606B83; font-size: 0.875rem;">
-                  (Not Found)
-                </p>
-              </div>
-            </div>
-          `
-        }
 
         return `
                 <div>

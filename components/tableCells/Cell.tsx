@@ -12,9 +12,16 @@ interface Props {
   percentage?: boolean
   className?: string
   colorCoded?: boolean
+  decimals?: number
 }
 
-const Cell = ({ value, colorCoded = true, percentage = false, className = '' }: Props) => {
+const Cell = ({
+  value,
+  colorCoded = true,
+  percentage = false,
+  className = '',
+  decimals = 0,
+}: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
   if (!value && value !== 0) {
@@ -37,7 +44,7 @@ const Cell = ({ value, colorCoded = true, percentage = false, className = '' }: 
       >
         {percentage
           ? formatPercentage(numberValue)
-          : formatCurrency(numberValue, { decimalPlaces: 0 })}
+          : formatCurrency(numberValue, { decimalPlaces: decimals })}
       </p>
     )
 
@@ -45,7 +52,7 @@ const Cell = ({ value, colorCoded = true, percentage = false, className = '' }: 
     <p className={className}>
       {percentage
         ? formatPercentage(numberValue)
-        : formatCurrency(numberValue, { decimalPlaces: 0 })}
+        : formatCurrency(numberValue, { decimalPlaces: decimals })}
     </p>
   )
 }

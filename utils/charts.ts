@@ -16,7 +16,7 @@ export const defaultChartOptions: Highcharts.Options = {
   legend: { enabled: false, itemStyle: { color: '#A9B0D1' } },
   credits: { enabled: false },
   exporting: { enabled: false },
-  accessibility: { enabled: true },
+  accessibility: { enabled: false },
   chart: {
     backgroundColor: 'transparent',
   },
