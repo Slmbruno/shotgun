@@ -37,7 +37,7 @@ function Trade() {
   const wallet = useSettingsStore((s) => s.wallet)
 
   return (
-    <div className="flex size-full text-loss-focus">
+    <div className="text-destructive-focus flex size-full">
       <Head>
         <title>Trade</title>
       </Head>
@@ -69,7 +69,7 @@ function Trade() {
             </p>
             <p>
               <span className="text-text-secondary">Funding Rate: </span>
-              <span className="text-loss-light">{formatPercentage(-12.42)}</span>
+              <span className="text-destructive-light">{formatPercentage(-12.42)}</span>
             </p>
             <p>
               <span className="text-text-secondary">Protocol: </span>Hyperliquid

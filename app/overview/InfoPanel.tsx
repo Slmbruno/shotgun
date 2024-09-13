@@ -56,7 +56,7 @@ const InfoPanel = ({ protocol }: Props) => {
     //     <Accordion.AccordionTrigger>Your Referral Stats</Accordion.AccordionTrigger>
     //     <Accordion.AccordionContent>
     //       {wallet ? (
-    //         <div className="flex h-full flex-col text-loss-focus">
+    //         <div className="flex h-full flex-col text-destructive-focus">
     //           <div className="flex items-center justify-between border-b border-border-background px-4 py-3">
     //             <div className="flex gap-5">
     //               <div>

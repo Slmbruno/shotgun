@@ -14,7 +14,7 @@ const SettingsToggle = ({ label }: { label: string }) => (
 const NotificationsSettings = () => {
   return (
     <div
-      className="mx-auto flex size-full flex-col py-10 text-loss-focus"
+      className="text-destructive-focus mx-auto flex size-full flex-col py-10"
       style={{ maxWidth: 1330 }}
     >
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
@@ -127,7 +127,7 @@ const NotificationsSettings = () => {
           By unlinking FarnelX to your telegram account you’ll stop receiving notifications through
           telegram.
         </p>
-        <button className="rounded-[10px] border border-loss-light px-4 py-2 text-loss-light">
+        <button className="border-destructive-light text-destructive-light rounded-[10px] border px-4 py-2">
           Unlink
         </button>
       </section>

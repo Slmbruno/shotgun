@@ -65,7 +65,7 @@ export const columns = [
           </p>
 
           <div className="h-full w-px bg-border" />
-          <p className={cn(isShort ? 'text-loss-light' : 'text-profit-light')}>
+          <p className={cn(isShort ? 'text-destructive-light' : 'text-profit-light')}>
             {isShort ? 'Short' : 'Long'}
           </p>
         </div>

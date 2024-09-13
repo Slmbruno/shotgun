@@ -17,7 +17,7 @@ const EntryCell = ({ row }: Props) => {
 
   return (
     <div className="flex shrink-0 items-center">
-      <p className={`${row.original.is_long ? 'text-profit-light' : 'text-loss-light'}`}>
+      <p className={`${row.original.is_long ? 'text-profit-light' : 'text-destructive-light'}`}>
         {row.original.is_long ? 'L' : 'S'}
       </p>
 

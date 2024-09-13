@@ -16,7 +16,9 @@ const Wrapper = ({ error, children, className, size }: WrapperProps) => (
     className={`${
       size === 'large' ? 'h-12' : size === 'small' ? 'h-8' : 'h-9'
     } flex items-center rounded-xl border text-base font-medium hover:bg-hover-surface1 lg:text-sm ${
-      error ? 'border-loss focus-within:border-loss' : 'border-border focus-within:border-text'
+      error
+        ? 'border-destructive focus-within:border-destructive'
+        : 'border-border focus-within:border-text'
     } ${className}`}
   >
     {children}

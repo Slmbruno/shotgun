@@ -31,7 +31,7 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
   }
 
   return (
-    <p className="text-loss-focus">
+    <p className="text-destructive-focus">
       {value}
       <sup>{placement}</sup>
     </p>

@@ -40,7 +40,7 @@ function Referral() {
 
   return (
     <div
-      className="mx-auto flex w-full flex-col px-4 py-10 text-loss-focus lg:px-0"
+      className="text-destructive-focus mx-auto flex w-full flex-col px-4 py-10 lg:px-0"
       style={{ maxWidth: 1330 }}
     >
       <Head>

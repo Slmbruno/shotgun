@@ -43,7 +43,7 @@ const Favorites = () => {
 
           <div>
             <p>
-              {entry.name} <span className="text-loss-focus">Perps</span>
+              {entry.name} <span className="text-destructive-focus">Perps</span>
             </p>
             <p className="text-text-secondary">{entry.list_users.length} Traders</p>
           </div>

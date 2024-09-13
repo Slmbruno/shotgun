@@ -66,7 +66,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
         header: 'Token',
         cell: ({ row }) => (
           <div className="flex items-center gap-2 px-4 py-3">
-            <Star className="mr-1 stroke-loss-focus" size={16} />
+            <Star className="stroke-destructive-focus mr-1" size={16} />
             <Image
               alt=""
               src={row.original.token.image || ''}
@@ -147,7 +147,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
               <ExchangesDialog setProtocols={(protocols) => setProtocols(protocols)} />
 
               <Button variant="outline" className="grid place-content-center !p-[10px]">
-                <Share2 size={16} className="stroke-loss-focus" />
+                <Share2 size={16} className="stroke-destructive-focus" />
               </Button>
             </>
           ) : (

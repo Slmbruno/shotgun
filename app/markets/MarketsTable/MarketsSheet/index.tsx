@@ -106,7 +106,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
                 <div>
                   <p
                     className={cn('text-lg', {
-                      'text-loss-light': data.avg_funding_rate < 0,
+                      'text-destructive-light': data.avg_funding_rate < 0,
                       'text-primary': data.avg_funding_rate > 0,
                     })}
                   >

@@ -56,28 +56,16 @@ const config: Config = {
         },
         profit: {
           light: '#9FF5BE',
-          DEFAULT: '#4DFA8C',
-          dark: '#203A29',
         },
-        loss: {
+        destructive: {
           light: '#F98E93',
           DEFAULT: '#FA4D56',
           dark: '#7D262B',
           hover: '#F73B45',
           focus: '#E32730',
         },
-        yellow: {
-          DEFAULT: '#F9A150',
-          secondary: '#C2956C',
-        },
         progress: {
           DEFAULT: '#FA954D',
-          secondary: '#1E1C24',
-          dark: '#4D3728',
-        },
-        planned: {
-          DEFAULT: '#48F4FF',
-          dark: '#2B5E61',
         },
       },
       keyframes: {
@@ -98,4 +86,5 @@ const config: Config = {
   },
   plugins: [require('tailwindcss-animate')],
 }
+
 export default config

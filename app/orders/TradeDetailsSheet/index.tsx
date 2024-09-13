@@ -127,7 +127,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                     <span
                       className={cn(
                         'text-xl',
-                        Number(roi) > 0 ? 'text-profit-light' : 'text-loss-light'
+                        Number(roi) > 0 ? 'text-profit-light' : 'text-destructive-light'
                       )}
                     >
                       ({formatPercentage(roi)})

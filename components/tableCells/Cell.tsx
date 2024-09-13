@@ -35,7 +35,7 @@ const Cell = ({
       <p
         className={cn(
           {
-            ['text-loss-light']: numberValue < 0,
+            ['text-destructive-light']: numberValue < 0,
             ['text-text-muted']: numberValue === 0,
             ['text-profit-light']: numberValue > 0,
           },

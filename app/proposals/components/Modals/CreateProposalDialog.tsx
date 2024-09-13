@@ -189,7 +189,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
               </Select>
 
               {categoryRequired && (
-                <p className="ml-1 text-loss">
+                <p className="text-destructive ml-1">
                   Please select a category that matches your proposal to proceed.
                 </p>
               )}
@@ -212,7 +212,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
               />
 
               {!isTitleValid && (
-                <p className="text-loss">{`You've reached the title character limit, max ${titleCharLimit} characters.`}</p>
+                <p className="text-destructive">{`You've reached the title character limit, max ${titleCharLimit} characters.`}</p>
               )}
             </div>
           </div>
@@ -231,7 +231,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
             />
 
             {!isDescriptionValid && (
-              <p className="text-loss">{`You've reached the title character limit, max ${descriptionCharLimit} characters.`}</p>
+              <p className="text-destructive">{`You've reached the title character limit, max ${descriptionCharLimit} characters.`}</p>
             )}
           </div>
 
@@ -268,7 +268,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
                   setAddress(e.currentTarget.value.trim())
                 }}
               />
-              {!isAddressValid && <p className="text-loss">Required</p>}
+              {!isAddressValid && <p className="text-destructive">Required</p>}
             </div>
           )}
 
