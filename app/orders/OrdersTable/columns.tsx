@@ -1,7 +1,7 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
 import LiquidationCell from '../../../components/tableCells/LiquidationCell'
-import { Cell, EntryCell, TraderAddressCell } from '../../../components/tableCells'
+import { Cell, EntryCell, SizeCell, TraderAddressCell } from '../../../components/tableCells'
 
 import { getTimeDifference } from '../../../utils'
 import { Trade, TradeStatus } from '../../../types'
@@ -35,7 +35,7 @@ export const columns = [
   }),
   columnHelper.accessor('size', {
     header: 'Size',
-    cell: ({ row }) => <Cell value={row.original.size} colorCoded={false} className="text-end" />,
+    cell: ({ row }) => <SizeCell data={row.original} />,
   }),
   columnHelper.display({
     header: 'Leverage',

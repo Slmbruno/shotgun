@@ -80,7 +80,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
 
       <div className="custom-scrollbar relative h-full overflow-auto">
         <table className="size-full border-collapse">
-          <tbody>
+          <tbody className="text-xs lg:text-sm">
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, idx) => (
                 <tr
@@ -93,7 +93,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
                     <td
                       key={cell.id}
                       className={cn(
-                        'flex truncate px-4 py-3 text-sm',
+                        'flex truncate px-3 py-2 lg:px-4 lg:py-3',
                         cell.column.id === 'Time' ? 'w-10' : 'flex-1'
                       )}
                     >

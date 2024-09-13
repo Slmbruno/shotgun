@@ -3,7 +3,7 @@
 import React from 'react'
 import { Row } from '@tanstack/react-table'
 
-import { useCurrencyFormat } from '../../hooks'
+import { useCurrencyFormat, useIsDesktop } from '../../hooks'
 
 import { Image } from '../ui'
 import { Trade } from '../../types'
@@ -13,25 +13,47 @@ interface Props {
 }
 
 const EntryCell = ({ row }: Props) => {
+  const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormat()
 
+  if (isDesktop)
+    return (
+      <div className="flex shrink-0 items-center">
+        <p className={`${row.original.is_long ? 'text-profit-light' : 'text-destructive-light'}`}>
+          {row.original.is_long ? 'L' : 'S'}
+        </p>
+
+        <div className="mx-1.5 h-3 w-px bg-background-surface3" />
+
+        <Image
+          alt=""
+          src={row.original.index_token.image || ''}
+          className="size-[14px] shrink-0 rounded-full border border-border"
+        />
+
+        <p className="ml-1">{row.original.index_token.denom}</p>
+
+        <div className="mx-1.5 h-3 w-px bg-background-surface3" />
+
+        <p>{formatCurrency(row.original.average_price, { abbreviate: true })}</p>
+      </div>
+    )
+
   return (
-    <div className="flex shrink-0 items-center">
-      <p className={`${row.original.is_long ? 'text-profit-light' : 'text-destructive-light'}`}>
-        {row.original.is_long ? 'L' : 'S'}
-      </p>
+    <div className="flex flex-col gap-0.5">
+      <div className="flex shrink-0 items-center gap-1.5">
+        <p className={`${row.original.is_long ? 'text-profit-light' : 'text-destructive-light'}`}>
+          {row.original.is_long ? 'L' : 'S'}
+        </p>
 
-      <div className="mx-1.5 h-3 w-px bg-background-surface3" />
+        <div className="h-3 w-px bg-background-surface3" />
 
-      <Image
-        alt=""
-        src={row.original.index_token.image || ''}
-        className="size-[14px] shrink-0 rounded-full border border-border"
-      />
-
-      <p className="ml-1">{row.original.index_token.denom}</p>
-
-      <div className="mx-1.5 h-3 w-px bg-background-surface3" />
+        <Image
+          alt=""
+          src={row.original.index_token.image || ''}
+          className="size-[14px] shrink-0 rounded-full border border-border"
+        />
+      </div>
 
       <p>{formatCurrency(row.original.average_price, { abbreviate: true })}</p>
     </div>

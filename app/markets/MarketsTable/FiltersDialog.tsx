@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Filter } from 'lucide-react'
 
-import { useMarketTokens } from '../../../hooks'
+import { useIsDesktop, useMarketTokens } from '../../../hooks'
 
 import {
   Dialog,
@@ -30,6 +30,8 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
 
   const totalFilters = tokensState[0].length + protocolsState[0].length
 
+  const isDesktop = useIsDesktop()
+
   const [activeTokens, setActiveTokens] = tokensState
   const [activeProtocols, setActiveProtocols] = protocolsState
 
@@ -48,22 +50,28 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button
-          variant="outline"
-          onClick={() => setShowFiltersModal(!showFiltersModal)}
-          className="flex items-center justify-center gap-2 !rounded-[10px]"
-        >
-          <Filter size={16} className="stroke-text-secondary" />
-          Filters
-          <div
-            className={cn(
-              'grid size-5 content-center rounded-full bg-primary text-background',
-              totalFilters === 0 ? 'hidden' : 'block'
-            )}
+        {isDesktop ? (
+          <Button
+            variant="outline"
+            onClick={() => setShowFiltersModal(!showFiltersModal)}
+            className="flex items-center justify-center gap-2 !rounded-[10px]"
           >
-            {totalFilters}
+            <Filter size={16} className="stroke-text-secondary" />
+            <p>Filters</p>
+            <div
+              className={cn(
+                'grid size-5 content-center rounded-full bg-primary text-background',
+                totalFilters === 0 ? 'hidden' : 'block'
+              )}
+            >
+              {totalFilters}
+            </div>
+          </Button>
+        ) : (
+          <div className="grid size-7 place-content-center rounded-md border border-border">
+            <Filter size={12} className="stroke-text-secondary" />
           </div>
-        </Button>
+        )}
       </DialogTrigger>
 
       <DialogContent>

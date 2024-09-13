@@ -57,7 +57,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
     <div className="custom-scrollbar relative size-full overflow-auto rounded-xl border border-border-background">
       <div className="overflow-hidden">
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 z-20 border-b border-border-background">
+          <thead className="sticky top-0 z-20 border-b border-border-background text-xxs lg:text-sm">
             {table.getHeaderGroups().map(({ headers, id }) => (
               <tr key={id} className="flex w-full">
                 {headers.map((header) => (
@@ -65,7 +65,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex flex-1 items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
+                      'flex flex-1 items-center truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
                       {
                         ['justify-end']:
                           header.id === 'OI' ||
@@ -86,14 +86,14 @@ const MarketStatsTable = ({ protocol }: Props) => {
 
       <div className="max-h-full overflow-auto">
         <table className="min-w-full">
-          <tbody>
+          <tbody className="text-xs lg:text-sm">
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <tr key={row.id} className="flex w-full">
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn('flex flex-1 items-center truncate px-4 py-3 text-sm', {
+                      className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
                         ['justify-end']:
                           cell.column.id === 'OI' ||
                           cell.column.id === 'Funding' ||

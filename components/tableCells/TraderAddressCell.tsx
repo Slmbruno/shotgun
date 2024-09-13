@@ -9,6 +9,7 @@ import { Trade } from '../../types'
 import { copyClipboard } from '../../utils'
 import { formatAddress } from '../../utils/format'
 import { PROTOCOLS } from '../../constants/protocols'
+import { useIsDesktop } from '../../hooks'
 
 interface Props {
   row: Row<Trade>
@@ -16,8 +17,10 @@ interface Props {
 }
 
 const TraderAddressCell = ({ row, image }: Props) => {
-  return (
-    <div>
+  const isDesktop = useIsDesktop()
+
+  if (isDesktop)
+    return (
       <Tooltip>
         <TooltipTrigger asChild>
           <button
@@ -47,7 +50,30 @@ const TraderAddressCell = ({ row, image }: Props) => {
           <p>Copy</p>
         </TooltipContent>
       </Tooltip>
-    </div>
+    )
+
+  return (
+    <button
+      className="group flex flex-col gap-0.5"
+      onClick={(e) => {
+        e.stopPropagation()
+        copyClipboard(row.original.wallet_address)
+      }}
+    >
+      <p className="text-[#5689D6] group-hover:underline">
+        {formatAddress(row.original.wallet_address)}
+      </p>
+      <div className="flex items-center gap-1">
+        {image && (
+          <Image
+            alt=""
+            src={PROTOCOLS[row.original.protocol].image}
+            className="size-[14px] shrink-0 rounded-full border border-background-surface2"
+          />
+        )}
+        <p className="text-text-secondary">{PROTOCOLS[row.original.protocol].name}</p>
+      </div>
+    </button>
   )
 }
 

@@ -141,7 +141,7 @@ const MarketsTable = () => {
 
       <div className="custom-scrollbar relative h-full overflow-auto">
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 bg-background">
+          <thead className="sticky top-0 bg-background text-xxs lg:text-sm">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex border-y border-border-secondary">
                 {headerGroup.headers.map((header) => (
@@ -149,7 +149,7 @@ const MarketsTable = () => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex flex-1 items-center truncate bg-background px-4 py-3 text-sm font-normal leading-none text-text-secondary',
+                      'flex flex-1 items-center truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
                       {
                         ['justify-end']:
                           header.id === 'Open Interest' ||
@@ -167,7 +167,7 @@ const MarketsTable = () => {
             ))}
           </thead>
 
-          <tbody>
+          <tbody className="text-xs lg:text-sm">
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <Fragment key={row.id}>
@@ -180,13 +180,16 @@ const MarketsTable = () => {
                     {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
-                        className={cn('flex flex-1 items-center px-4 py-3 text-sm', {
-                          ['justify-end']:
-                            cell.column.id === 'Open Interest' ||
-                            cell.column.id === 'Long Volume' ||
-                            cell.column.id === 'Avg. Funding Rate' ||
-                            cell.column.id === 'Short Volume',
-                        })}
+                        className={cn(
+                          'flex flex-1 items-center px-3 py-2 text-sm lg:px-4 lg:py-3',
+                          {
+                            ['justify-end']:
+                              cell.column.id === 'Open Interest' ||
+                              cell.column.id === 'Long Volume' ||
+                              cell.column.id === 'Avg. Funding Rate' ||
+                              cell.column.id === 'Short Volume',
+                          }
+                        )}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>

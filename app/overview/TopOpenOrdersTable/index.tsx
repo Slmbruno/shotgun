@@ -64,7 +64,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
   return (
     <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background">
       <table className="size-full border-collapse">
-        <thead className="sticky top-0 z-10 grid border-b border-border-background">
+        <thead className="sticky top-0 z-10 grid border-b border-border-background text-xxs lg:text-sm">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="flex">
               {headerGroup.headers.map((header) => (
@@ -72,7 +72,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn(
-                    'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary'
+                    'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none'
                   )}
                 >
                   {!header.isPlaceholder && (
@@ -93,14 +93,14 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
           ))}
         </thead>
 
-        <tbody>
+        <tbody className="text-xs lg:text-sm">
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
               <tr key={row.id} className="flex w-full">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className={cn('flex flex-1 items-center truncate px-4 py-3', {
+                    className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
                       'border-t border-border-background': index > 0,
                     })}
                   >

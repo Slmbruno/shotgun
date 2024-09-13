@@ -19,6 +19,7 @@ type Props = {
   isLoading: boolean
   setParams: SetValues<any>
   showTotal?: boolean
+  label?: string
 }
 
 const TableFooter = ({
@@ -26,6 +27,7 @@ const TableFooter = ({
   pageSize,
   page,
   hasData,
+  label = 'Traders found',
   isLoading,
   showTotal = true,
   showPageSize = true,
@@ -40,14 +42,16 @@ const TableFooter = ({
         showTotal ? 'justify-between' : 'justify-end'
       )}
     >
-      {showTotal && <p>{formatAmount(total, { decimals: 0 })} Traders found</p>}
+      {showTotal && (
+        <p>
+          {formatAmount(total, { decimals: 0 })} {label}
+        </p>
+      )}
 
       <div className="flex items-center gap-2">
         {showPageSize && (
           <>
-            <p className="mr-4 text-text-secondary">
-              {isDesktop ? 'Results Per Page' : 'Per Page'}
-            </p>
+            {isDesktop && <p className="mr-4 text-text-secondary">Results Per Page</p>}
 
             <Select
               defaultValue={String(pageSize)}

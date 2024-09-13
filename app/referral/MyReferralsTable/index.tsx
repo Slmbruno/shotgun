@@ -56,7 +56,7 @@ const MyReferralsTable = () => {
     <>
       <div className="custom-scrollbar overflow-auto rounded-t-[10px] border border-border-background">
         <table className="relative size-full border-collapse">
-          <thead className="sticky top-0 z-10 border-b border-border-background">
+          <thead className="sticky top-0 z-10 border-b border-border-background text-xxs lg:text-sm">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex">
                 {headerGroup.headers.map((header) => (
@@ -64,7 +64,7 @@ const MyReferralsTable = () => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                      'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
                       {
                         ['justify-end']:
                           header.id === 'Users Registered' ||
@@ -93,14 +93,14 @@ const MyReferralsTable = () => {
             ))}
           </thead>
 
-          <tbody>
+          <tbody className="text-xs lg:text-sm">
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <tr key={row.id} className="flex cursor-pointer hover:bg-hover">
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn('flex flex-1 items-center truncate px-4 py-3', {
+                      className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
                         ['justify-end']:
                           cell.column.id === 'Users Registered' ||
                           cell.column.id === 'Total Users' ||

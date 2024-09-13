@@ -16,6 +16,7 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { envEnabledProtocols, ProtocolKeys } from '../../../constants/protocols'
+import { useIsDesktop } from '../../../hooks'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -33,6 +34,8 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
 
+  const isDesktop = useIsDesktop()
+
   const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
@@ -45,8 +48,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     PnL: !isOpen,
-    'Liq. Price': isOpen,
+    'Liq. Price': isOpen && isDesktop,
     Protocol: withFilters,
+    Leverage: isDesktop,
+    'Paid Fees': isDesktop,
   })
 
   const { data: tableData, isLoading } = useTradesQuery(
@@ -67,10 +72,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({
-            ...col,
-            cell: () => <Skeleton className="flex h-8 flex-1" />,
-          }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="flex h-8 flex-1" /> }))
         : columns,
     [isLoading]
   )
@@ -86,18 +88,15 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
   })
 
   useEffect(() => {
-    if (isOpen) {
-      setColumnVisibility((prev) => ({ ...prev, PnL: false, 'Liq. Price': true }))
-    } else {
-      setColumnVisibility((prev) => ({ ...prev, PnL: true, 'Liq. Price': false }))
-    }
-
-    if (withFilters) {
-      setColumnVisibility((prev) => ({ ...prev, Protocol: true }))
-    } else {
-      setColumnVisibility((prev) => ({ ...prev, Protocol: false }))
-    }
-  }, [isOpen, table, withFilters])
+    setColumnVisibility((prev) => ({
+      ...prev,
+      PnL: !isOpen,
+      'Liq. Price': isOpen && isDesktop,
+      Protocol: withFilters,
+      Leverage: isDesktop,
+      'Paid Fees': isDesktop,
+    }))
+  }, [isDesktop, isOpen, withFilters])
 
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
@@ -111,41 +110,41 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
   return (
     <>
       {withFilters && (
-        <div>
-          <div className="flex justify-between py-[10px]">
-            <div className="flex items-center gap-6">
-              <TabSwitch
-                activeTab={activeTab}
-                tabs={[
-                  { value: 'Perps', label: 'Perps' },
-                  { value: 'Spot', label: 'Spot' },
-                ]}
-                role="perps"
-                onChange={setActiveTab}
-              />
+        <div className="flex justify-between px-4 py-3 lg:px-0">
+          <div className="flex items-center gap-6">
+            <TabSwitch
+              activeTab={activeTab}
+              tabs={[
+                { value: 'Perps', label: 'Perps' },
+                { value: 'Spot', label: 'Spot' },
+              ]}
+              role="perps"
+              size={isDesktop ? 'medium' : 'small'}
+              onChange={setActiveTab}
+            />
 
-              <TabSwitch
-                activeTab={String(isOpen)}
-                onChange={(val) => setParams({ isOpen: val === 'true' })}
-                role="trades_status"
-                tabs={[
-                  { value: 'true', label: 'Open' },
-                  { value: 'false', label: 'Closed' },
-                ]}
-              />
-            </div>
-
-            <FiltersDialog
-              tokensState={[selectedTokens, setSelectedTokens]}
-              protocolsState={[selectedProtocols, setSelectedProtocols]}
+            <TabSwitch
+              activeTab={String(isOpen)}
+              onChange={(val) => setParams({ isOpen: val === 'true' })}
+              role="trades_status"
+              tabs={[
+                { value: 'true', label: 'Open' },
+                { value: 'false', label: 'Closed' },
+              ]}
+              size={isDesktop ? 'medium' : 'small'}
             />
           </div>
+
+          <FiltersDialog
+            tokensState={[selectedTokens, setSelectedTokens]}
+            protocolsState={[selectedProtocols, setSelectedProtocols]}
+          />
         </div>
       )}
 
       <div className="custom-scrollbar relative h-full overflow-auto">
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 z-10">
+          <thead className="sticky top-0 z-10 text-xxs lg:text-sm">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex border-y border-border-secondary">
                 {headerGroup.headers.map((header) => (
@@ -153,7 +152,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                      'flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
                       header.id === 'open_block_time' ? 'w-12' : 'flex-1',
                       {
                         ['justify-end']:
@@ -189,24 +188,6 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                         )}
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
-
-                        {header.column.getCanSort() && (
-                          <>
-                            {sortBy === header.id ? (
-                              <>
-                                {/* {sortDir === 'asc' ? (
-                                  <SortingDown size={12} />
-                                ) : sortDir === 'desc' ? (
-                                  <SortingUp size={12} />
-                                ) : (
-                                  <SortingDefault size={12} />
-                                )} */}
-                              </>
-                            ) : (
-                              <></> // <SortingDefault size={12} />
-                            )}
-                          </>
-                        )}
                       </div>
                     )}
                   </th>
@@ -215,7 +196,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
             ))}
           </thead>
 
-          <tbody>
+          <tbody className="text-xs lg:text-sm">
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <tr
@@ -229,7 +210,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     <td
                       key={cell.id}
                       className={cn(
-                        'flex items-center truncate px-4 py-3',
+                        'flex items-center truncate px-3 py-2 lg:px-4 lg:py-3',
                         {
                           ['justify-end']:
                             cell.column.id === 'PnL' ||
@@ -261,6 +242,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
           total={tableData?.total}
           hasData={Boolean(tableData)}
           setParams={setParams}
+          label="Orders"
         />
       )}
 

@@ -114,7 +114,7 @@ const TraderStatsTable = ({ protocol }: Props) => {
 
       <div className="custom-scrollbar overflow-auto rounded-[10px] border border-border-background">
         <table className="size-full border-collapse">
-          <thead className="border-b border-border-background">
+          <thead className="border-b border-border-background text-xxs lg:text-sm">
             <tr>
               <th
                 scope="col"
@@ -137,7 +137,7 @@ const TraderStatsTable = ({ protocol }: Props) => {
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-border-background">
+          <tbody className="divide-y divide-border-background text-xs lg:text-sm">
             <TableRow stat="pnl" />
             <TableRow stat="total_gain" />
             <TableRow stat="total_loss" />

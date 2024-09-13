@@ -4,7 +4,7 @@ import React, { useMemo } from 'react'
 import { Copy } from 'lucide-react'
 import Identicon from 'react-identicons'
 
-import { useCurrencyFormat } from '../../../hooks'
+import { useCurrencyFormat, useIsDesktop } from '../../../hooks'
 import { useTradeTimeSeries } from '../../../hooks/queries'
 
 import TradeTable from './TradeTable'
@@ -42,9 +42,10 @@ interface Props {
 const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const { id, wallet_address, protocol } = trade
 
-  const { data, isLoading } = useTradeTimeSeries(id)
-
+  const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormat()
+
+  const { data, isLoading } = useTradeTimeSeries(id)
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
     if (!data || isLoading)
@@ -79,54 +80,121 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     } // TODO
   }, [isLoading, timeSeriesData])
 
-  return (
-    <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent>
-        <SheetTitle className="px-6 py-4 text-lg">Trade Details</SheetTitle>
+  if (isDesktop)
+    return (
+      <Sheet open={isOpen} onOpenChange={onClose}>
+        <SheetContent>
+          <SheetTitle>Trade Details</SheetTitle>
 
-        <div className="flex size-full flex-col">
-          <div className="flex items-center justify-between border-y border-border-background px-4 py-3">
-            <div className="flex items-center gap-2">
-              <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-                <Identicon string={wallet_address} size={24} />
+          <div className="flex size-full flex-col">
+            <div className="flex items-center justify-between border-y border-border-background px-4 py-3">
+              <div className="flex items-center gap-2">
+                <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
+                  <Identicon string={wallet_address} size={24} />
+                </div>
+
+                <button
+                  onClick={() => copyClipboard(wallet_address)}
+                  className="group flex items-center gap-2 text-base hover:underline"
+                >
+                  <p>{formatAddress(wallet_address)}</p>
+                  <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={16} />
+                </button>
+
+                <FavoritesButton traderAddress={wallet_address} size={16} />
               </div>
 
-              <button
-                onClick={() => copyClipboard(wallet_address)}
-                className="group flex items-center gap-2 text-base hover:underline"
-              >
-                <p>{formatAddress(wallet_address)}</p>
-                <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={16} />
-              </button>
-
-              <FavoritesButton traderAddress={wallet_address} size={16} />
+              <div className="flex items-center gap-1">
+                <Image
+                  alt=""
+                  src={PROTOCOLS[protocol].image}
+                  width={12}
+                  height={12}
+                  className="rounded-full"
+                />
+                <p className="text-text-secondary">{PROTOCOLS[protocol].name}</p>
+                <p className="leading-none text-text-muted">{[PROTOCOLS[protocol].chainName]}</p>
+              </div>
             </div>
 
-            <div className="flex items-center gap-1">
-              <Image
-                alt=""
-                src={PROTOCOLS[protocol].image}
-                width={12}
-                height={12}
-                className="rounded-full"
-              />
-              <p className="text-text-secondary">{PROTOCOLS[protocol].name}</p>
-              <p className="leading-none text-text-muted">{[PROTOCOLS[protocol].chainName]}</p>
+            <div className="px-4 py-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p>Trade PnL</p>
+                  {isLoading ? (
+                    <Skeleton className="flex h-9 w-40" />
+                  ) : (
+                    <p className="text-3xl font-semibold">
+                      {formatCurrency(unrealisedPnL)}{' '}
+                      <span
+                        className={cn(
+                          'text-xl',
+                          Number(roi) > 0 ? 'text-profit-light' : 'text-destructive-light'
+                        )}
+                      >
+                        ({formatPercentage(roi)})
+                      </span>
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div
+                    className={cn(
+                      'size-3 shrink-0 rounded-full',
+                      trade.status === TradeStatus.OPEN ? 'bg-[#80C69A]' : 'bg-red-800'
+                    )}
+                  />
+                  <p
+                    className={cn(
+                      'text-base',
+                      trade.status === TradeStatus.OPEN ? 'text-[#80C69A]' : 'bg-red-800'
+                    )}
+                  >
+                    {trade.status}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid h-60">
+                {isLoading ? (
+                  <div className="grid place-content-center">
+                    <Loading />
+                  </div>
+                ) : (
+                  <LineChart data={timeSeriesData} eventsData={timeSeriesEvents} />
+                )}
+              </div>
             </div>
+
+            <TradeTable tradeId={id} unrealisedPnL={unrealisedPnL} />
+
+            <TradeActionsTable tradeId={id} />
           </div>
+        </SheetContent>
+      </Sheet>
+    )
 
-          <div className="px-4 py-4">
+  return (
+    <Sheet open={isOpen} onOpenChange={onClose}>
+      <SheetContent side="bottom">
+        <SheetTitle>Trade Details</SheetTitle>
+
+        <div className="flex size-full flex-col">
+          <TradeTable tradeId={id} unrealisedPnL={unrealisedPnL} />
+
+          <div className="border-y border-border-background px-4 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <p>Trade PnL</p>
+                <p className="text-xs lg:text-sm">Trade PnL</p>
                 {isLoading ? (
                   <Skeleton className="flex h-9 w-40" />
                 ) : (
-                  <p className="text-3xl font-semibold">
+                  <p className="text-lg lg:text-3xl">
                     {formatCurrency(unrealisedPnL)}{' '}
                     <span
                       className={cn(
-                        'text-xl',
+                        'text-sm lg:text-xl',
                         Number(roi) > 0 ? 'text-profit-light' : 'text-destructive-light'
                       )}
                     >
@@ -154,7 +222,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               </div>
             </div>
 
-            <div className="grid h-60">
+            <div className="grid h-36">
               {isLoading ? (
                 <div className="grid place-content-center">
                   <Loading />
@@ -164,8 +232,6 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               )}
             </div>
           </div>
-
-          <TradeTable tradeId={id} unrealisedPnL={unrealisedPnL} />
 
           <TradeActionsTable tradeId={id} />
         </div>

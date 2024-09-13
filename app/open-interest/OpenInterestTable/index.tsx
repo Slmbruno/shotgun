@@ -65,8 +65,8 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
       columnHelper.display({
         header: 'Token',
         cell: ({ row }) => (
-          <div className="flex items-center gap-2 px-4 py-3">
-            <Star className="stroke-destructive-focus mr-1" size={16} />
+          <div className="flex items-center gap-2">
+            <Star className="mr-1 stroke-destructive-focus" size={16} />
             <Image
               alt=""
               src={row.original.token.image || ''}
@@ -99,14 +99,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({
-            ...col,
-            cell: () => (
-              <div className="flex size-full px-4 py-3">
-                <Skeleton className="h-9 w-full" />
-              </div>
-            ),
-          }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
         : columns,
     [isLoading, columns]
   )
@@ -166,7 +159,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
       <div className="custom-scrollbar relative overflow-auto rounded-t-[10px] border border-border-background">
         <table className="size-full border-collapse">
-          <thead className="border-b border-border-background">
+          <thead className="border-b border-border-background text-xxs lg:text-sm">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex">
                 {headerGroup.headers.map((header) => (
@@ -174,7 +167,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex flex-1 truncate px-4 py-3 font-normal leading-none text-text-secondary',
+                      'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
                       { ['justify-end']: header.id !== 'Token' }
                     )}
                   >
@@ -196,14 +189,14 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
             ))}
           </thead>
 
-          <tbody>
+          <tbody className="text-xs lg:text-sm">
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <tr key={row.id} className="flex w-full">
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn('flex flex-1 items-center truncate', {
+                      className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
                         'border-t border-border-background': index > 0,
                       })}
                     >

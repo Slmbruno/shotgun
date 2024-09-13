@@ -29,6 +29,7 @@ const navItems: NavigationRoute[] = [
   { text: 'Orders', route: '/orders' },
   { text: 'Markets', route: '/markets' },
   { text: 'Referral', route: '/referral' },
+  { text: 'Liquidations', route: '/liquidations' },
   { text: 'Stats', route: '/stats' },
   { text: 'OI', route: '/open-interest' },
   { text: 'Funding Rate', route: '/funding-rate' },
@@ -189,7 +190,7 @@ const Header = () => {
         </SheetContent>
       </Sheet>
 
-      <p className="absolute left-1/2 -translate-x-1/2 text-base font-semibold">
+      <p className="absolute left-1/2 -translate-x-1/2 text-base">
         {pathname.split('/')[1].toUpperCase()}
       </p>
 

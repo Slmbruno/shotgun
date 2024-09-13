@@ -42,19 +42,22 @@ const TradeTable = ({ tradeId, unrealisedPnL }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar relative shrink-0 overflow-x-scroll bg-[#1C2031]">
+    <div className="custom-scrollbar relative shrink-0 bg-[#1C2031]">
       <table className="size-full border-collapse">
-        <thead className="border-b border-border-secondary">
+        <thead className="border-b border-border-secondary text-xxs lg:text-sm">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="flex">
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn('flex flex-1 truncate px-3 py-2 font-normal text-text-secondary', {
-                    ['justify-end']: header.id === 'Unrealized PnL' || header.id === 'Paid Fees',
-                    ['flex-[2]']: header.id === 'Size',
-                  })}
+                  className={cn(
+                    'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+                    {
+                      ['justify-end']: header.id === 'Unrealized PnL' || header.id === 'Paid Fees',
+                      ['flex-[2]']: header.id === 'Size',
+                    }
+                  )}
                 >
                   {header.isPlaceholder ? null : (
                     <>{flexRender(header.column.columnDef.header, header.getContext())}</>
@@ -65,14 +68,14 @@ const TradeTable = ({ tradeId, unrealisedPnL }: Props) => {
           ))}
         </thead>
 
-        <tbody>
+        <tbody className="text-xs lg:text-sm">
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
               <tr key={row.id} className="flex">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className={cn('flex flex-1 items-center truncate px-3 py-4', {
+                    className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
                       ['justify-end']:
                         cell.column.id === 'Unrealized PnL' || cell.column.id === 'Paid Fees',
                       ['flex-[2]']: cell.column.id === 'Size',

@@ -34,11 +34,11 @@ const TabSwitch = <T extends string>({
   return (
     <div
       className={cn(
-        'relative flex gap-1 rounded-[10px] border border-border-secondary bg-background p-0.5 text-center',
+        'relative flex gap-1 border border-border-secondary bg-background p-0.5 text-center',
         {
-          'h-7': size === 'small',
-          'h-9': size === 'medium',
-          'h-10': size === 'large',
+          'h-7 rounded-md': size === 'small',
+          'h-9 rounded-[10px]': size === 'medium',
+          'h-10 rounded-[10px]': size === 'large',
         },
         className
       )}
@@ -48,7 +48,7 @@ const TabSwitch = <T extends string>({
           key={index}
           onClick={() => onChange(tab.value)}
           className={cn(
-            'relative grid w-full place-content-center whitespace-nowrap rounded-lg transition',
+            'relative grid w-full place-content-center whitespace-nowrap transition',
             activeTab === tab.value ? 'text-primary' : 'text-text-secondary',
             {
               'hover:bg-hover': variant === 'default' && activeTab !== tab.value,
@@ -68,7 +68,7 @@ const TabSwitch = <T extends string>({
               layoutId={`pill-tab-${role}`}
               transition={{ type: 'spring', duration: 0.3 }}
               className={cn(
-                'absolute inset-0 z-0 rounded-lg text-text',
+                'absolute inset-0 z-0 rounded-[4px] text-text',
                 {
                   'border border-[#282D42] bg-[#25283F]': variant === 'default',
                   'bg-background': variant === 'secondary',
