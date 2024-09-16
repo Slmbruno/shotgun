@@ -61,21 +61,17 @@ const OIStatsCards = ({ data }: Props) => {
       </div>
 
       <div className="mb-1 flex w-full items-center justify-between">
-        <p className="whitespace-nowrap">
-          {formatCurrency(long_volume, { decimalPlaces: 0 })}{' '}
-          <span className="text-text-muted">
-            {formatAmount(long_orders, { decimals: 0 })} Orders
-          </span>
-        </p>
+        <div className="whitespace-nowrap">
+          <p>{formatCurrency(long_volume, { decimalPlaces: 0 })}</p>
+          <p className="text-text-muted">{formatAmount(long_orders, { decimals: 0 })} Orders </p>
+        </div>
 
         <p>{formatCurrency(long_volume + short_volume, { decimalPlaces: 0 })} </p>
 
-        <p className="whitespace-nowrap">
-          <span className="text-text-muted">
-            {formatAmount(short_orders, { decimals: 0 })} Orders{' '}
-          </span>
-          {formatCurrency(short_volume, { decimalPlaces: 0 })}
-        </p>
+        <div className="whitespace-nowrap text-end">
+          <p>{formatCurrency(short_volume, { decimalPlaces: 0 })}</p>
+          <p className="text-text-muted">{formatAmount(short_orders, { decimals: 0 })} Orders </p>
+        </div>
       </div>
     </div>
   )

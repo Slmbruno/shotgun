@@ -35,7 +35,7 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
 export const formatPercentage = (number?: number | string | null, options?: FormatOptions) => {
   if (number === undefined || number === null) return '--/--'
 
-  const decimalPlaces = options?.decimals || 2
+  const decimalPlaces = options?.decimals ?? 2
 
   const percentage = Number(number)
 

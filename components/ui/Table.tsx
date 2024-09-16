@@ -1,11 +1,15 @@
 import * as React from 'react'
+
 import { cn } from '../../utils'
 
-// TODO
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-auto">
-      <table ref={ref} className={cn('w-full caption-bottom text-sm', className)} {...props} />
+    <div className="custom-scrollbar relative w-full overflow-auto">
+      <table
+        ref={ref}
+        className={cn('size-full caption-bottom border-collapse text-sm', className)}
+        {...props}
+      />
     </div>
   )
 )
@@ -15,15 +19,27 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn('[&_tr]:border-b', className)} {...props} />
+  <thead
+    ref={ref}
+    className={cn(
+      'sticky top-0 bg-background text-left align-middle text-xxs lg:text-sm [&_tr]:border-b',
+      className
+    )}
+    {...props}
+  />
 ))
+
 TableHeader.displayName = 'TableHeader'
 
 const TableBody = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <tbody ref={ref} className={cn('[&_tr:last-child]:border-0', className)} {...props} />
+  <tbody
+    ref={ref}
+    className={cn('text-xs lg:text-sm [&_tr:last-child]:border-0', className)}
+    {...props}
+  />
 ))
 TableBody.displayName = 'TableBody'
 
@@ -60,7 +76,8 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      'text-muted-foreground h-12 px-3 py-1.5 text-left align-middle font-medium lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0',
+      'flex items-center truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+      '[&:has([role=checkbox])]:pr-0',
       className
     )}
     {...props}
@@ -75,7 +92,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      'px-3 py-2 align-middle lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0',
+      'flex items-center truncate px-3 py-2 align-middle lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0',
       className
     )}
     {...props}

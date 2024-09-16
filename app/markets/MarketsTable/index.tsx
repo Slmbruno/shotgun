@@ -16,6 +16,9 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { MarketGlobalStats } from '../../../types'
 import { PROTOCOLS, ProtocolKeys } from '../../../constants/protocols'
+import { mobileColumns } from './mobileColumns'
+import { useIsDesktop } from '../../../hooks'
+import { Table, TableBody, TableCell, TableHead, TableHeader } from '../../../components/ui/Table'
 
 const tabs = ['tokens', 'protocols'] as const
 
@@ -25,6 +28,8 @@ const MarketsTable = () => {
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
   const [selectedRow, setSelectedRow] = useState<MarketGlobalStats | null>(null)
+
+  const isDesktop = useIsDesktop()
 
   const [activeTab, setActiveTab] = useQueryState(
     'marketsTab',
@@ -41,10 +46,15 @@ const MarketsTable = () => {
   })
 
   const columnsData = useMemo(() => {
+    if (isDesktop) {
+      return isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
+        : columns
+    }
     return isLoading
-      ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
-      : columns
-  }, [isLoading])
+      ? mobileColumns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
+      : mobileColumns
+  }, [isDesktop, isLoading])
 
   const tableData = useMemo<MarketGlobalStats[]>(() => {
     if (isLoading) {
@@ -73,13 +83,8 @@ const MarketsTable = () => {
     return filteredData
   }, [inputValue, isLoading, data])
 
-  console.log(tableData)
   useEffect(() => {
-    if (activeTab === 'tokens') {
-      setColumnVisibility({ 'Avg. Funding Rate': true })
-    } else {
-      setColumnVisibility({ 'Avg. Funding Rate': false })
-    }
+    setColumnVisibility({ 'Avg. Funding Rate': activeTab === 'tokens' })
   }, [activeTab])
 
   const table = useReactTable<MarketGlobalStats>({
@@ -104,6 +109,7 @@ const MarketsTable = () => {
       <div className="flex justify-between px-4 py-[10px]">
         <div className="flex items-center gap-6">
           <TabSwitch
+            size={isDesktop ? 'medium' : 'small'}
             activeTab={activeTab}
             tabs={[
               { value: 'Perps', label: 'Perps' },
@@ -115,6 +121,7 @@ const MarketsTable = () => {
 
           <TabSwitch
             role="market_type"
+            size={isDesktop ? 'medium' : 'small'}
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={[
@@ -123,14 +130,17 @@ const MarketsTable = () => {
             ]}
           />
 
-          <Input
-            prefix={<Search size={16} className="stroke-text-secondary" />}
-            value={inputValue}
-            className="w-[300px] bg-transparent"
-            inputClassname="!placeholder:text-text-muted"
-            placeholder={`Search for ${activeTab === 'tokens' ? 'token' : 'protocol'}`}
-            onChange={(e) => setInputValue(e.target.value)}
-          />
+          {isDesktop && (
+            <Input
+              prefix={<Search size={16} className="stroke-text-secondary" />}
+              value={inputValue}
+              inputSize={isDesktop ? 'medium' : 'small'}
+              className="w-[300px] bg-transparent"
+              inputClassname="!placeholder:text-text-muted"
+              placeholder={`Search for ${activeTab === 'tokens' ? 'token' : 'protocol'}`}
+              onChange={(e) => setInputValue(e.target.value)}
+            />
+          )}
         </div>
 
         <FiltersDialog
@@ -139,78 +149,70 @@ const MarketsTable = () => {
         />
       </div>
 
-      <div className="custom-scrollbar relative h-full overflow-auto">
-        <table className="size-full border-collapse">
-          <thead className="sticky top-0 bg-background text-xxs lg:text-sm">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex border-y border-border-secondary">
-                {headerGroup.headers.map((header) => (
-                  <th
-                    key={header.id}
-                    colSpan={header.colSpan}
-                    className={cn(
-                      'flex flex-1 items-center truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                      {
+      <Table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  colSpan={header.colSpan}
+                  className={cn('flex-1', {
+                    ['justify-end']:
+                      header.id === 'Long Volume' ||
+                      header.id === 'Short Volume' ||
+                      header.id === 'Open Interest' ||
+                      header.id === 'Avg. Funding Rate',
+                  })}
+                >
+                  {!header.isPlaceholder &&
+                    flexRender(header.column.columnDef.header, header.getContext())}
+                </TableHead>
+              ))}
+            </tr>
+          ))}
+        </TableHeader>
+
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row, index) => (
+              <Fragment key={row.id}>
+                <tr
+                  onClick={() => handleRowClick(row.original)}
+                  className={cn('flex w-full cursor-pointer hover:bg-hover', {
+                    'bg-[#171822]': index % 2 === 0,
+                  })}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn('flex-1', {
                         ['justify-end']:
-                          header.id === 'Open Interest' ||
-                          header.id === 'Long Volume' ||
-                          header.id === 'Avg. Funding Rate' ||
-                          header.id === 'Short Volume',
-                      }
-                    )}
-                  >
-                    {!header.isPlaceholder &&
-                      flexRender(header.column.columnDef.header, header.getContext())}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
+                          cell.column.id === 'Long Volume' ||
+                          cell.column.id === 'Short Volume' ||
+                          cell.column.id === 'Open Interest' ||
+                          cell.column.id === 'Avg. Funding Rate',
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </tr>
+              </Fragment>
+            ))
+          ) : (
+            <TableFallback colSpan={columns.length} />
+          )}
+        </TableBody>
+      </Table>
 
-          <tbody className="text-xs lg:text-sm">
-            {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row, index) => (
-                <Fragment key={row.id}>
-                  <tr
-                    onClick={() => handleRowClick(row.original)}
-                    className={cn('flex w-full cursor-pointer hover:bg-hover', {
-                      'bg-[#171822]': index % 2 === 0,
-                    })}
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <td
-                        key={cell.id}
-                        className={cn(
-                          'flex flex-1 items-center px-3 py-2 text-sm lg:px-4 lg:py-3',
-                          {
-                            ['justify-end']:
-                              cell.column.id === 'Open Interest' ||
-                              cell.column.id === 'Long Volume' ||
-                              cell.column.id === 'Avg. Funding Rate' ||
-                              cell.column.id === 'Short Volume',
-                          }
-                        )}
-                      >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </td>
-                    ))}
-                  </tr>
-                </Fragment>
-              ))
-            ) : (
-              <TableFallback colSpan={columns.length} />
-            )}
-          </tbody>
-        </table>
-
-        {selectedRow && (
-          <MarketsSheet
-            data={selectedRow}
-            isOpen={isDialogOpen}
-            onClose={() => setIsDialogOpen(false)}
-          />
-        )}
-      </div>
+      {selectedRow && (
+        <MarketsSheet
+          data={selectedRow}
+          isOpen={isDialogOpen}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
     </>
   )
 }

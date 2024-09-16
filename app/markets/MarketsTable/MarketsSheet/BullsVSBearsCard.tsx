@@ -16,34 +16,41 @@ const BullsVSBearsCard = ({ data }: Props) => {
     (data.long_total_volume * 100) / (data.long_total_volume + data.short_total_volume)
 
   return (
-    <div className="border-y border-border-secondary px-6 py-4">
+    <div className="border-y border-border-secondary px-4 py-3 lg:py-4">
       <div className="flex w-full items-center justify-between">
-        <p className="whitespace-nowrap">
+        <p className="whitespace-nowrap text-[#539A67]">
           BULLS <span className="text-text">{formatPercentage(longPercentage)}</span>
         </p>
-        <p className="whitespace-nowrap">
+        <p className="whitespace-nowrap text-[#C46363]">
           <span className="text-text">{formatPercentage(100 - longPercentage)}</span> BEARS
         </p>
       </div>
 
-      <div className="mb-2 mt-1 flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
-        <div className="h-full rounded-3xl bg-[#539A67]" style={{ width: `${longPercentage}%` }} />
+      <div className="mb-2 mt-1 flex h-1 w-full gap-1 rounded-3xl bg-[#C46363] lg:h-2">
+        <div
+          className="h-full rounded-3xl bg-[rgb(83,154,103)]"
+          style={{ width: `${longPercentage}%` }}
+        />
       </div>
 
       <div className="mb-1 flex w-full items-center justify-between">
-        <p className="whitespace-nowrap">
-          {formatCurrency(data.long_total_volume, { decimalPlaces: 0 })}{' '}
-          <span className="text-text-muted">
-            {' '}
+        <div className="flex items-start gap-1 whitespace-nowrap lg:items-center lg:gap-2">
+          <p className="text-text-secondary">
+            {formatCurrency(data.long_total_volume, { decimalPlaces: 0 })}
+          </p>
+          <p className="text-text-muted">
             {formatAmount(data.long_total_count, { decimals: 0 })} Orders
-          </span>
-        </p>
-        <p className="whitespace-nowrap">
-          <span className="text-text-muted">
-            {formatAmount(data.short_total_count, { decimals: 0 })} Orders{' '}
-          </span>{' '}
-          {formatCurrency(data.short_total_volume, { decimalPlaces: 0 })}
-        </p>
+          </p>
+        </div>
+
+        <div className="flex flex-row-reverse items-end gap-1 whitespace-nowrap lg:items-end lg:gap-2">
+          <p className="text-text-secondary">
+            {formatCurrency(data.short_total_volume, { decimalPlaces: 0 })}
+          </p>
+          <p className="text-text-muted">
+            {formatAmount(data.short_total_count, { decimals: 0 })} Orders
+          </p>
+        </div>
       </div>
     </div>
   )

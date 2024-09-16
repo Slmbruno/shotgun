@@ -22,6 +22,7 @@ import { mapSeriesData } from '../../../../utils/timeSeries'
 import { formatPercentage } from '../../../../utils/format'
 import { AggregationType, Tier, tierLabelMap } from '../../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../../constants/protocols'
+import { useIsDesktop } from '../../../../hooks'
 
 type Props = {
   tokens: string[]
@@ -31,6 +32,8 @@ type Props = {
 
 const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   const [tier, setTier] = useState(Tier.WEEK)
+
+  const isDesktop = useIsDesktop()
 
   const { data, isLoading } = useFundingRateByTokensAndProtocols({
     tokens,
@@ -71,12 +74,12 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
   return (
     <div>
-      <div className="px-4 py-3">
-        <div className="flex items-center justify-between p-2">
+      <div className="flex flex-col gap-3 px-4 py-3">
+        <div className="flex items-center justify-between">
           <p className="text-text-secondary">Current Funding Rates:</p>
         </div>
 
-        <div className="grid grid-cols-4 grid-rows-3 gap-x-6 gap-y-2 p-2">
+        <div className="grid grid-cols-2 grid-rows-3 gap-x-6 gap-y-2 lg:grid-cols-4">
           {isLoading
             ? Array(20)
                 .fill({})
@@ -90,7 +93,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                     <Skeleton className="h-5 w-16" />
                   </div>
                 ))
-            : data?.map((entry, index) => (
+            : data?.slice(0, 10).map((entry, index) => (
                 <div key={index} className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {entry.aggregate_by === 'TOKEN' ? (
@@ -128,11 +131,11 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
       </div>
 
       <div className="flex flex-col gap-6 p-4">
-        <div className="flex items-center justify-between p-2">
+        <div className="flex items-center justify-between">
           <p className="text-text-secondary">Funding Rates History (USD):</p>
 
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger size={isDesktop ? 'default' : 'sm'} className="w-20 lg:w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -145,7 +148,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           </Select>
         </div>
 
-        <div className="grid h-[410px] p-4">
+        <div className="grid h-[410px]">
           {isSeriesLoading ? (
             <div className="grid place-content-center">
               <Loading />

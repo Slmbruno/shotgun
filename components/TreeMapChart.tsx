@@ -25,6 +25,10 @@ interface Props {
 const TreeMapChart = ({ data }: Props) => {
   const options: Highcharts.Options = {
     ...defaultChartOptions,
+    chart: {
+      ...defaultChartOptions.chart,
+      margin: 2,
+    },
     tooltip: { enabled: false },
     series: [
       {

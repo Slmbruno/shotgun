@@ -1,0 +1,66 @@
+'use client'
+
+import { createColumnHelper } from '@tanstack/react-table'
+
+import { Image, ImagesStack } from '../../../components/ui'
+
+import { MarketGlobalStats } from '../../../types'
+import { PROTOCOLS } from '../../../constants/protocols'
+import { formatAmount } from '../../../utils/format'
+import SentimentCell from '../../../components/tableCells/SentimentCell'
+
+const columnHelper = createColumnHelper<MarketGlobalStats>()
+
+export const mobileColumns = [
+  columnHelper.display({
+    header: 'Token',
+    cell: ({ row }) => (
+      <div className="flex items-center gap-1">
+        {row.original.aggregate_by === 'TOKEN' ? (
+          <>
+            <Image
+              alt=""
+              src={row.original.token.image || ''}
+              className="size-4 shrink-0 rounded-full border border-border-secondary"
+            />
+            <p>{row.original.token.denom}</p>
+          </>
+        ) : (
+          <>
+            <Image
+              alt=""
+              src={PROTOCOLS[row.original.protocol].image}
+              className="size-4 rounded-full"
+            />
+            <p>{PROTOCOLS[row.original.protocol].name}</p>
+          </>
+        )}
+      </div>
+    ),
+  }),
+  columnHelper.display({
+    header: 'Markets',
+    cell: ({ row }) => (
+      <div className="flex items-center gap-3">
+        {row.original.aggregate_by === 'TOKEN' ? (
+          <ImagesStack
+            className="mt-1"
+            images={row.original.protocols.map((entry) => PROTOCOLS[entry].image)}
+          />
+        ) : (
+          <ImagesStack className="mt-1" images={row.original.tokens.map((token) => token.image)} />
+        )}
+      </div>
+    ),
+  }),
+  columnHelper.display({
+    header: 'Size',
+    cell: ({ row }) => (
+      <p>{formatAmount(row.original.long_total_volume + row.original.short_total_volume)}</p>
+    ),
+  }),
+  columnHelper.display({
+    header: 'Sentiment',
+    cell: ({ row }) => <SentimentCell data={row.original} />,
+  }),
+]

@@ -6,8 +6,6 @@ import Image from './Image'
 
 import { cn } from '../../utils'
 
-const MAX_THRESHOLD = 5
-
 const ImageIcon = ({ src, index }: { src: string; index: number }) => (
   <Image
     alt="icon"
@@ -19,12 +17,13 @@ const ImageIcon = ({ src, index }: { src: string; index: number }) => (
 )
 
 interface Props {
-  className?: string
   images: string[]
+  threshold?: number
+  className?: string
 }
 
-const ImagesStack = ({ className = '', images }: Props) => {
-  if (images.length <= MAX_THRESHOLD) {
+const ImagesStack = ({ className = '', threshold = 5, images }: Props) => {
+  if (images.length <= threshold) {
     return (
       <div className={cn('flex items-center', className)}>
         {images.map((img, index) => (
@@ -34,9 +33,9 @@ const ImagesStack = ({ className = '', images }: Props) => {
     )
   }
 
-  const lastIndexToShow = MAX_THRESHOLD - 1
+  const lastIndexToShow = threshold - 1
+  const additionalImagesCount = images.length - threshold
   const firstImagesToShow = images.filter((_, index) => index <= lastIndexToShow)
-  const additionalImagesCount = images.length - MAX_THRESHOLD
 
   return (
     <div className={cn('flex items-center', className)}>

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react'
 
-import { useCurrencyFormat } from '../../../../hooks'
+import { useCurrencyFormat, useIsDesktop } from '../../../../hooks'
 import { useTradesQuery } from '../../../../hooks/queries'
 
 import FundingRates from './FundingRates'
@@ -39,6 +39,7 @@ interface Props {
 const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
   const [selectedTab, setSelectedTab] = useState<Tab>('Top Open Orders')
 
+  const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormat()
 
   const { tokens, protocols } = useMemo(
@@ -58,11 +59,19 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
     aggregateBy: data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL',
   })
 
-  const { data: tradesData } = useTradesQuery(tokens, protocols, true, 'size', SortDir.DESC, 10, 0)
+  const { data: tradesData } = useTradesQuery(
+    tokens,
+    protocols,
+    true,
+    'size',
+    SortDir.DESC,
+    isDesktop ? 10 : 5,
+    0
+  )
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent>
+      <SheetContent side={isDesktop ? 'right' : 'bottom'} className="h-[95%]">
         <div className="flex size-full flex-col">
           <div className="flex items-center gap-3 px-6 py-4">
             <Image
@@ -89,14 +98,14 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-5 px-6 py-4">
+          <div className="flex items-center gap-5 px-6 py-2 lg:py-4">
             <div>
-              <p className="text-lg">
+              <p className="lg:text-lg">
                 {formatCurrency(data.long_total_volume + data.short_total_volume, {
                   decimalPlaces: 0,
                 })}
               </p>
-              <p className="text-text-secondary">Open Interest</p>
+              <p className="text-xs text-text-secondary lg:text-sm">Open Interest</p>
             </div>
 
             {data.aggregate_by === 'TOKEN' && (
@@ -120,7 +129,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
 
           <BullsVSBearsCard data={data} />
 
-          <div className="flex gap-2 p-4">
+          <div className="custom-scrollbar flex shrink-0 gap-2 overflow-x-auto px-4 py-3 lg:py-4">
             {tabs.map((tab) => (
               <TabButton key={tab} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
                 {tab}

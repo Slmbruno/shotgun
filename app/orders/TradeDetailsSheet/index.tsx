@@ -177,7 +177,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent side="bottom">
+      <SheetContent side="bottom" className="h-[75%]">
         <SheetTitle>Trade Details</SheetTitle>
 
         <div className="flex size-full flex-col">
