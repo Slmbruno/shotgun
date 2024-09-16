@@ -1,14 +1,27 @@
 import React from 'react'
 
-import { useDateFormat, useTimeFormat } from '../../hooks'
+import { useDateFormat, useIsDesktop, useTimeFormat } from '../../hooks'
+import { Separator } from '../ui'
 
 const TimeCell = ({ timestamp }: { timestamp: number }) => {
+  const isDesktop = useIsDesktop()
+
   const formatDate = useDateFormat()
   const formatTime = useTimeFormat()
+  if (isDesktop)
+    return (
+      <div>
+        <p className="mb-0.5 text-text-secondary">{formatDate(timestamp)}</p>
+        <p className="text-xs text-text-muted">{formatTime(timestamp)}</p>
+      </div>
+    )
 
   return (
-    <div>
-      <p className="mb-0.5 text-text-secondary">{formatDate(timestamp)}</p>
+    <div className="flex items-center gap-2">
+      <p className="text-text-secondary">{formatDate(timestamp)}</p>
+
+      <Separator orientation="vertical" className="h-3" />
+
       <p className="text-xs text-text-muted">{formatTime(timestamp)}</p>
     </div>
   )

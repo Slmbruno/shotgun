@@ -55,7 +55,7 @@ const LiquidationBar = ({ data }: Props) => {
   )
 
   return (
-    <div className="h-1 w-full rounded-full bg-[#21263D]">
+    <div className="h-0.5 w-full rounded-full bg-[#21263D] lg:h-1">
       <div
         style={{ width: `${healthPercentage}%` }}
         className={cn(

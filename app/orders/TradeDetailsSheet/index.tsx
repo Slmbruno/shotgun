@@ -204,17 +204,17 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <div
                   className={cn(
-                    'size-3 shrink-0 rounded-full',
-                    trade.status === TradeStatus.OPEN ? 'bg-[#80C69A]' : 'bg-red-800'
+                    'size-2 shrink-0 rounded-full',
+                    trade.status === TradeStatus.OPEN ? 'bg-[#80C69A]' : 'bg-text-muted'
                   )}
                 />
                 <p
                   className={cn(
-                    'text-base',
-                    trade.status === TradeStatus.OPEN ? 'text-[#80C69A]' : 'bg-red-800'
+                    'text-xs',
+                    trade.status === TradeStatus.OPEN ? 'text-[#80C69A]' : 'text-text-muted'
                   )}
                 >
                   {trade.status}

@@ -152,8 +152,8 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                      header.id === 'open_block_time' ? 'w-12' : 'flex-1',
+                      'flex truncate p-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+                      header.id === 'open_block_time' ? 'w-8 !pr-0' : 'flex-1',
                       {
                         ['justify-end']:
                           header.id === 'PnL' ||
@@ -210,7 +210,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     <td
                       key={cell.id}
                       className={cn(
-                        'flex items-center truncate px-3 py-2 lg:px-4 lg:py-3',
+                        'flex items-center truncate px-1.5 py-2 lg:px-4 lg:py-3',
                         {
                           ['justify-end']:
                             cell.column.id === 'PnL' ||
@@ -219,7 +219,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                             cell.column.id === 'Paid Fees' ||
                             cell.column.id === 'Liq. Price',
                         },
-                        cell.column.id === 'open_block_time' ? 'w-12' : 'flex-1'
+                        cell.column.id === 'open_block_time' ? 'w-8 !pr-0' : 'flex-1'
                       )}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

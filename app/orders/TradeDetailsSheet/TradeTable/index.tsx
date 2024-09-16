@@ -54,7 +54,7 @@ const TradeTable = ({ tradeId, unrealisedPnL }: Props) => {
                   className={cn(
                     'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
                     {
-                      ['justify-end']: header.id === 'Unrealized PnL' || header.id === 'Paid Fees',
+                      ['justify-end']: header.id === 'Unr. PnL' || header.id === 'Paid Fees',
                       ['flex-[2]']: header.id === 'Size',
                     }
                   )}
@@ -77,7 +77,7 @@ const TradeTable = ({ tradeId, unrealisedPnL }: Props) => {
                     key={cell.id}
                     className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
                       ['justify-end']:
-                        cell.column.id === 'Unrealized PnL' || cell.column.id === 'Paid Fees',
+                        cell.column.id === 'Unr. PnL' || cell.column.id === 'Paid Fees',
                       ['flex-[2]']: cell.column.id === 'Size',
                     })}
                   >

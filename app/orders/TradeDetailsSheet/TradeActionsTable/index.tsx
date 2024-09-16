@@ -53,7 +53,8 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn(
-                    'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+                    'flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+                    header.id === 'Time' ? 'flex-[2.5]' : 'flex-1',
                     {
                       ['justify-end']:
                         header.id === 'Size Delta' ||
@@ -81,13 +82,17 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
-                      ['justify-end']:
-                        cell.column.id === 'Size Delta' ||
-                        cell.column.id === 'Market Price' ||
-                        cell.column.id === 'Collateral Delta',
-                      ['border-t border-border-background']: index > 0,
-                    })}
+                    className={cn(
+                      'flex items-center truncate px-3 py-2 lg:px-4 lg:py-3',
+                      cell.column.id === 'Time' ? 'flex-[2.5]' : 'flex-1',
+                      {
+                        ['justify-end']:
+                          cell.column.id === 'Size Delta' ||
+                          cell.column.id === 'Market Price' ||
+                          cell.column.id === 'Collateral Delta',
+                        ['border-t border-border-background']: index > 0,
+                      }
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>

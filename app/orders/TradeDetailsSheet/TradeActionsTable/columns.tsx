@@ -1,7 +1,7 @@
 'use client'
 
 import { createColumnHelper } from '@tanstack/react-table'
-import { RefreshCcw } from 'lucide-react'
+import { Circle, RefreshCcw } from 'lucide-react'
 import { ArrowDown, ArrowUp, Square, X } from 'lucide-react'
 
 import { TradeAction } from '../../../../types'
@@ -22,19 +22,19 @@ export const columns = [
           <div className="flex items-center gap-2">
             {row.original.type === 'LIQUIDATE' ? (
               <>
-                <Square size={16} className="stroke-text-muted" />
+                <Square size={12} className="stroke-text-muted" />
 
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
               </>
             ) : row.original.type === 'MODIFY_COLLATERAL' ? (
               <>
-                <RefreshCcw size={16} className="stroke-text-muted" />
+                <RefreshCcw size={12} className="stroke-text-muted" />
 
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
               </>
             ) : (
               <>
-                <X size={16} className="stroke-text-muted" />
+                <X size={12} className="stroke-text-muted" />
                 <p className="capitalize">Close</p>
               </>
             )}
@@ -45,7 +45,7 @@ export const columns = [
       if (row.original.is_open)
         return (
           <div className="flex items-center gap-2">
-            <ArrowUp size={16} className="stroke-text-muted" />
+            <Circle size={12} className="stroke-text-muted" />
             <p className="capitalize">Open</p>
           </div>
         )
@@ -53,11 +53,11 @@ export const columns = [
       return (
         <div className="flex items-center gap-2">
           {row.original.type === 'DECREASE' ? (
-            <ArrowDown size={16} className="stroke-text-muted" />
+            <ArrowDown size={12} className="stroke-[#E57070]" />
           ) : row.original.type === 'INCREASE' ? (
-            <ArrowUp size={16} className="stroke-text-muted" />
+            <ArrowUp size={12} className="stroke-[#80C69A]" />
           ) : (
-            <RefreshCcw size={16} className="stroke-text-muted" />
+            <RefreshCcw size={12} className="stroke-text-muted" />
           )}
 
           <p className="capitalize">{row.original.type.replaceAll('_', ' ').toLowerCase()}</p>

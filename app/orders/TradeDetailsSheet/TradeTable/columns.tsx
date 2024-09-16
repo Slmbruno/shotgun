@@ -23,7 +23,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Unrealized PnL',
+    header: 'Unr. PnL',
     cell: ({ row }) => <Cell value={row.original.realised_pnl} className="text-end" decimals={2} />,
   }),
 ]
