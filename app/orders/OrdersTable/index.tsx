@@ -17,6 +17,7 @@ import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { envEnabledProtocols, ProtocolKeys } from '../../../constants/protocols'
 import { useIsDesktop } from '../../../hooks'
+import { TableHeader } from '../../../components/ui/Table'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -144,7 +145,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
 
       <div className="custom-scrollbar relative h-full overflow-auto">
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 z-10 text-xxs lg:text-sm">
+          <TableHeader className="bg-[#1C1D28]">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="flex border-y border-border-secondary">
                 {headerGroup.headers.map((header) => (
@@ -194,7 +195,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                 ))}
               </tr>
             ))}
-          </thead>
+          </TableHeader>
 
           <tbody className="text-xs lg:text-sm">
             {table.getRowModel().rows?.length ? (

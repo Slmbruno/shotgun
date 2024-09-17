@@ -2,8 +2,8 @@
 
 import React, { useMemo, useState } from 'react'
 
-import { useCurrencyFormat, useIsDesktop } from '../../../../hooks'
 import { useTradesQuery } from '../../../../hooks/queries'
+import { useCurrencyFormat, useIsDesktop } from '../../../../hooks'
 
 import FundingRates from './FundingRates'
 import OIStatsCards from './OIStatsCards'
@@ -129,7 +129,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
 
           <BullsVSBearsCard data={data} />
 
-          <div className="custom-scrollbar flex shrink-0 gap-2 overflow-x-auto px-4 py-3 lg:py-4">
+          <div className="scrollbar-hide flex shrink-0 gap-2 overflow-x-auto px-4 py-3 lg:py-4">
             {tabs.map((tab) => (
               <TabButton key={tab} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
                 {tab}
@@ -137,30 +137,36 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
             ))}
           </div>
 
-          {selectedTab === 'Bulls VS Bears' ? (
+          {selectedTab === 'Top Open Orders' ? (
+            <OrdersTable withFilters={false} tokens={tokens} protocols={protocols} />
+          ) : selectedTab === 'Treemap' ? (
+            <div className="relative grid h-full">
+              <TreeMapChart data={tradesData?.response} />
+            </div>
+          ) : selectedTab === 'Bulls VS Bears' ? (
             <TradersComparison
               aggregationType={data.aggregate_by}
               selectedTokens={tokens}
               selectedProtocols={protocols}
             />
-          ) : selectedTab === 'Top Open Orders' ? (
-            <OrdersTable withFilters={false} tokens={tokens} protocols={protocols} />
           ) : selectedTab === 'Funding Rate' ? (
             <FundingRates
               aggregateBy={data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL'}
               protocols={protocols}
               tokens={tokens}
             />
-          ) : selectedTab === 'Open Interest' ? (
-            <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto">
-              {oiByTokensAndProtocols?.map((entry, index) => (
-                <OIStatsCards key={index} data={entry} />
-              ))}
-            </div>
           ) : (
-            <div className="relative grid h-full">
-              <TreeMapChart data={tradesData?.response} />
-            </div>
+            selectedTab === 'Open Interest' && (
+              <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto">
+                {oiByTokensAndProtocols?.map((entry, index) => (
+                  <OIStatsCards
+                    key={index}
+                    data={entry}
+                    className={index % 2 === 0 ? 'bg-[#22232F]' : ''}
+                  />
+                ))}
+              </div>
+            )
           )}
         </div>
       </SheetContent>

@@ -4,15 +4,17 @@ import { useCurrencyFormat } from '../../../../hooks'
 
 import { Image } from '../../../../components/ui'
 
+import { cn } from '../../../../utils'
 import { PROTOCOLS } from '../../../../constants/protocols'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
 import { OIByTokensAndProtocols } from '../../hooks/useOpenInterestByTokensAndProtocols'
 
 type Props = {
   data: OIByTokensAndProtocols
+  className?: string
 }
 
-const OIStatsCards = ({ data }: Props) => {
+const OIStatsCards = ({ data, className }: Props) => {
   const { long_volume, long_orders, short_orders, short_volume, aggregate_by } = data
 
   const { formatCurrency } = useCurrencyFormat()
@@ -20,7 +22,7 @@ const OIStatsCards = ({ data }: Props) => {
   const longPercentage = (long_volume * 100) / (long_volume + short_volume)
 
   return (
-    <div className="px-6 py-3">
+    <div className={cn(className, 'px-6 py-3')}>
       <div className="flex w-full items-center justify-between">
         <p className="whitespace-nowrap">
           <span className="text-text-secondary">BULLS </span>
@@ -31,12 +33,12 @@ const OIStatsCards = ({ data }: Props) => {
           {aggregate_by === 'PROTOCOL' ? (
             <>
               <Image
-                src={PROTOCOLS[data.protocol].image}
                 alt=""
+                src={PROTOCOLS[data.protocol].image}
                 className="size-4 rounded-full border border-border"
               />
               <p>{PROTOCOLS[data.protocol].name}</p>
-              <p className="text-text-secondary"> • {PROTOCOLS[data.protocol].chainName}</p>
+              {/* <p className="text-text-secondary"> • {PROTOCOLS[data.protocol].chainName}</p> */}
             </>
           ) : (
             <>
