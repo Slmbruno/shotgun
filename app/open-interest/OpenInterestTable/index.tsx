@@ -114,7 +114,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
   return (
     <>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="flex items-center justify-between p-3 lg:mb-6 lg:p-0">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -157,7 +157,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
         </div>
       </div>
 
-      <div className="custom-scrollbar relative overflow-auto rounded-t-[10px] border border-border-background">
+      <div className="custom-scrollbar relative overflow-auto border border-border-background lg:rounded-t-[10px]">
         <table className="size-full border-collapse">
           <thead className="border-b border-border-background text-xxs lg:text-sm">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -196,7 +196,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
+                      className={cn('flex flex-1 items-center truncate', {
                         'border-t border-border-background': index > 0,
                       })}
                     >

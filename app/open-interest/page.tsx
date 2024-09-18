@@ -2,10 +2,8 @@
 
 import { useMemo } from 'react'
 import Head from 'next/head'
-import { Search } from 'lucide-react'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
 
-import { useIsDesktop } from '../../hooks'
 import { useOITimeSeriesQueries } from './hooks'
 
 import {
@@ -37,7 +35,7 @@ const TabButton = ({ active, children, ...props }: Props) => {
     <button
       {...props}
       className={cn(
-        'rounded-full border border-background-surface1 px-4 py-2',
+        'rounded-full border border-background-surface1 px-3 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm',
         active ? 'bg-background-surface1 text-white' : 'bg-background-surface hover:bg-[#34384E]'
       )}
     >
@@ -47,8 +45,6 @@ const TabButton = ({ active, children, ...props }: Props) => {
 }
 
 function OpenInterest() {
-  const isDesktop = useIsDesktop()
-
   const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
@@ -106,21 +102,21 @@ function OpenInterest() {
   }, [data])
 
   return (
-    <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
+    <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
       <Head>
         <title>Open Interest</title>
       </Head>
 
-      <h1 className="mb-8 text-2xl font-semibold">Open Interest</h1>
+      <h1 className="p-4 text-lg font-semibold lg:text-2xl">Open Interest</h1>
 
       <OpenInterestTable
         protocols={protocols}
         setProtocols={(protocols) => setParams({ protocols })}
       />
 
-      <h1 className="mb-8 mt-10 text-2xl font-semibold">Stats</h1>
+      <h1 className="mb-3 mt-5 px-4 text-2xl font-semibold lg:mb-8 lg:mt-10 lg:px-0">Stats</h1>
 
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex items-center justify-between p-4">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -133,18 +129,12 @@ function OpenInterest() {
           ))}
         </div>
 
-        {isDesktop ? (
-          <ComboboxDemo />
-        ) : (
-          <button className="rounded-lg border border-border p-2">
-            <Search size={16} />
-          </button>
-        )}
+        <ComboboxDemo />
       </div>
 
       <OIStats denom={token} exchange={secondaryTab} protocols={protocols} />
 
-      <div className="mt-8 rounded-2xl border border-border-background p-4">
+      <div className="rounded-2xl border-border-background p-4 lg:mt-8 lg:border">
         <div className="flex items-center justify-between">
           <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
           <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>

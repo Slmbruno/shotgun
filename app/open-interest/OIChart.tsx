@@ -28,6 +28,10 @@ const OIChart = ({ data, cummulativeData }: Props) => {
       ...defaultChartOptions.chart,
       type: 'column',
     },
+    legend: {
+      ...defaultChartOptions.legend,
+      enabled: true,
+    },
     xAxis: {
       labels: { style: { color: '#2D3247' } },
       crosshair: true,

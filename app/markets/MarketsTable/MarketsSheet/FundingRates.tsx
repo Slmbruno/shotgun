@@ -22,7 +22,7 @@ import {
   CarouselPrevious,
 } from '../../../../components/ui/Carousel'
 import Loading from '../../../loading'
-import { Image, Skeleton } from '../../../../components/ui'
+import { Image } from '../../../../components/ui'
 import FundingRateChart from '../../../funding-rate/FundingRateChart'
 
 import { cn } from '../../../../utils'
@@ -45,7 +45,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
   const isDesktop = useIsDesktop()
 
-  const { data, isLoading } = useFundingRateByTokensAndProtocols({
+  const { data } = useFundingRateByTokensAndProtocols({
     tokens,
     protocols,
     aggregateBy,

@@ -129,7 +129,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
 
           <BullsVSBearsCard data={data} />
 
-          <div className="scrollbar-hide flex shrink-0 gap-2 overflow-x-auto px-4 py-3 lg:py-4">
+          <div className="scrollbar-hide flex shrink-0 gap-2 overflow-x-scroll px-4 py-3 lg:py-4">
             {tabs.map((tab) => (
               <TabButton key={tab} active={selectedTab === tab} onClick={() => setSelectedTab(tab)}>
                 {tab}

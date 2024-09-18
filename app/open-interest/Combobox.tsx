@@ -34,7 +34,7 @@ export const ComboboxDemo = () => {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between"
+          className="w-28 justify-between lg:w-[200px]"
         >
           {selectedToken ? (
             <div className="flex items-center gap-2">

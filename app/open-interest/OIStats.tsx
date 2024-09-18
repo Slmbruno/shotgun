@@ -7,8 +7,16 @@ import { Image, Skeleton } from '../../components/ui'
 
 import { cn } from '../../utils'
 import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
-import { formatAmount, formatPercentage } from '../../utils/format'
+import { formatPercentage } from '../../utils/format'
 import { ExchangeType } from '../../types'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '../../components/ui/Carousel'
+import { useCurrencyFormat } from '../../hooks'
 
 const StatsCard = ({
   title,
@@ -20,8 +28,10 @@ const StatsCard = ({
   percentage?: boolean
   isLoading?: boolean
 }) => {
+  const { formatCurrency } = useCurrencyFormat()
+
   return (
-    <div className="flex-1 rounded-lg border border-border-background p-4">
+    <div className="flex-1 rounded-lg border-border-background lg:border lg:p-4">
       <h2 className="mb-4 whitespace-nowrap">{title}</h2>
 
       <div className="flex h-[116px] flex-col gap-3">
@@ -49,7 +59,9 @@ const StatsCard = ({
                       src={PROTOCOLS[protocol as ProtocolKeys].image}
                       className="size-4 rounded-full border border-border-secondary"
                     />
-                    <p className="text-text-secondary">{protocol}</p>
+                    <p className="text-text-secondary">
+                      {PROTOCOLS[protocol as ProtocolKeys].name}
+                    </p>
                   </div>
 
                   <p
@@ -59,7 +71,9 @@ const StatsCard = ({
                       'text-[#E57070]': value && value < 0,
                     })}
                   >
-                    {percentage ? formatPercentage(value) : formatAmount(value)}
+                    {percentage
+                      ? formatPercentage(value)
+                      : formatCurrency(value, { abbreviate: true })}
                   </p>
                 </div>
               )
@@ -113,12 +127,28 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
   })
 
   return (
-    <div className="flex flex-wrap gap-6">
-      <StatsCard title="Highest OI" query={highestOIQuery} />
-      <StatsCard title="Lowest OI" query={lowestOIQuery} />
-      <StatsCard title="Highest OI 24h change" query={highestOI24hQuery} percentage />
-      <StatsCard title="Lowest OI 24h change" query={lowestOI24hQuery} percentage />
-    </div>
+    <Carousel className="mx-14 max-w-screen-sm">
+      <CarouselContent>
+        <CarouselItem className="basis-1/2 lg:basis-1/4">
+          <StatsCard title="Highest OI" query={highestOIQuery} />
+        </CarouselItem>
+        <CarouselItem className="basis-1/2 lg:basis-1/4">
+          <StatsCard title="Lowest OI" query={lowestOIQuery} />
+        </CarouselItem>
+        <CarouselItem className="basis-1/2 lg:basis-1/4">
+          <StatsCard title="Highest OI 24h change" query={highestOI24hQuery} percentage />
+        </CarouselItem>
+        <CarouselItem className="basis-1/2 lg:basis-1/4">
+          <StatsCard title="Lowest OI 24h change" query={lowestOI24hQuery} percentage />
+        </CarouselItem>
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+
+    // <div className="flex flex-wrap gap-6">
+
+    // </div>
   )
 }
 
