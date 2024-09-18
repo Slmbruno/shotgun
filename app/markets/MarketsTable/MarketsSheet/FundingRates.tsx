@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
+import { chunk } from 'lodash' // Lodash for chunking arrays
 
 import { useFundingRateByTokensAndProtocols } from '../../hooks'
 import useFRTimeSeriesByTokenQuery from '../../../funding-rate/hooks/useFRTimeSeriesByTokenQuery'
@@ -13,6 +14,13 @@ import {
   SelectContent,
   SelectTrigger,
 } from '../../../../components/ui/Select'
+import {
+  Carousel,
+  CarouselItem,
+  CarouselNext,
+  CarouselContent,
+  CarouselPrevious,
+} from '../../../../components/ui/Carousel'
 import Loading from '../../../loading'
 import { Image, Skeleton } from '../../../../components/ui'
 import FundingRateChart from '../../../funding-rate/FundingRateChart'
@@ -23,6 +31,8 @@ import { formatPercentage } from '../../../../utils/format'
 import { AggregationType, Tier, tierLabelMap } from '../../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../../constants/protocols'
 import { useIsDesktop } from '../../../../hooks'
+
+const ITEMS_PER_SLIDE = 5
 
 type Props = {
   tokens: string[]
@@ -73,14 +83,59 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   }, [aggregateBy, frTimeSeriesByProtocolQuery, frTimeSeriesByTokenQuery])
 
   return (
-    <div>
+    <>
       <div className="flex flex-col gap-3 px-4 py-3">
         <div className="flex items-center justify-between">
           <p className="text-text-secondary">Current Funding Rates:</p>
         </div>
+        <Carousel className="mx-auto w-full max-w-screen-md">
+          <CarouselContent>
+            {chunk(data || [], ITEMS_PER_SLIDE).map((chunkedData, chunkIndex) => (
+              <CarouselItem key={chunkIndex} className="md:basis-1/2 lg:basis-1/3">
+                <div className="flex flex-col gap-4">
+                  {chunkedData.map((entry, index) => (
+                    <div key={index} className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        {entry.aggregate_by === 'TOKEN' ? (
+                          <>
+                            <Image
+                              alt=""
+                              src={entry.token.image}
+                              className="size-4 shrink-0 rounded-full border border-border-secondary"
+                            />
+                            <p className="text-text-secondary">{entry.token.denom}</p>
+                          </>
+                        ) : (
+                          <>
+                            <Image
+                              alt=""
+                              src={PROTOCOLS[entry.protocol].image}
+                              className="size-4 shrink-0 rounded-full border border-border-secondary"
+                            />
+                            <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
+                          </>
+                        )}
+                      </div>
 
+                      <p
+                        className={cn({
+                          'text-[#E57070]': entry.value < 0,
+                          'text-[#80C69A]': entry.value > 0,
+                        })}
+                      >
+                        {formatPercentage(entry.value, { decimals: 4 })}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
         <div className="grid grid-cols-2 grid-rows-3 gap-x-6 gap-y-2 lg:grid-cols-4">
-          {isLoading
+          {/* {isLoading
             ? Array(20)
                 .fill({})
                 .map((_, index) => (
@@ -94,43 +149,12 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                   </div>
                 ))
             : data?.slice(0, 10).map((entry, index) => (
-                <div key={index} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    {entry.aggregate_by === 'TOKEN' ? (
-                      <>
-                        <Image
-                          alt=""
-                          src={entry.token.image}
-                          className="size-4 shrink-0 rounded-full border border-border-secondary"
-                        />
-                        <p className="text-text-secondary">{entry.token.denom}</p>
-                      </>
-                    ) : (
-                      <>
-                        <Image
-                          alt=""
-                          src={PROTOCOLS[entry.protocol].image}
-                          className="size-4 shrink-0 rounded-full border border-border-secondary"
-                        />
-                        <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
-                      </>
-                    )}
-                  </div>
-
-                  <p
-                    className={cn({
-                      'text-[#E57070]': entry.value < 0,
-                      'text-[#80C69A]': entry.value > 0,
-                    })}
-                  >
-                    {formatPercentage(entry.value, { decimals: 4 })}
-                  </p>
-                </div>
-              ))}
+                
+              ))} */}
         </div>
       </div>
 
-      <div className="flex flex-col gap-6 p-4">
+      <div className="h-full gap-6 p-4">
         <div className="flex items-center justify-between">
           <p className="text-text-secondary">Funding Rates History (USD):</p>
 
@@ -148,17 +172,15 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           </Select>
         </div>
 
-        <div className="grid h-[410px]">
-          {isSeriesLoading ? (
-            <div className="grid place-content-center">
-              <Loading />
-            </div>
-          ) : (
-            <FundingRateChart data={seriesData} />
-          )}
-        </div>
+        {isSeriesLoading ? (
+          <div className="grid place-content-center">
+            <Loading />
+          </div>
+        ) : (
+          <FundingRateChart data={seriesData} />
+        )}
       </div>
-    </div>
+    </>
   )
 }
 

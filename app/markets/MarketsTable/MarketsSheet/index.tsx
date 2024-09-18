@@ -71,7 +71,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent side={isDesktop ? 'right' : 'bottom'} className="h-[95%]">
+      <SheetContent side={isDesktop ? 'right' : 'bottom'} className={isDesktop ? '' : 'h-[95%]'}>
         <div className="flex size-full flex-col">
           <div className="flex items-center gap-3 px-6 py-4">
             <Image
