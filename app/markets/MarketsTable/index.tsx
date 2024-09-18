@@ -175,13 +175,11 @@ const MarketsTable = () => {
 
         <TableBody>
           {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row, index) => (
+            table.getRowModel().rows.map((row) => (
               <Fragment key={row.id}>
                 <tr
                   onClick={() => handleRowClick(row.original)}
-                  className={cn('flex w-full cursor-pointer hover:bg-hover', {
-                    'bg-[#171822]': index % 2 === 0,
-                  })}
+                  className={cn('flex w-full cursor-pointer odd:bg-[#171822] hover:bg-hover')}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell

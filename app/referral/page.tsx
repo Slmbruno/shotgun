@@ -20,7 +20,7 @@ import Loading from '../loading'
 import ReferralsChart from './ReferralsChart'
 import MyReferralsTable from './MyReferralsTable'
 import GlobalReferralsTable from './GlobalReferralsTable'
-import { Skeleton, TabButton } from '../../components/ui'
+import { Separator, Skeleton, TabButton } from '../../components/ui'
 
 import { copyClipboard } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
@@ -38,9 +38,9 @@ const GraphCard = ({
   subtitle: string
   children?: React.ReactNode
 }) => (
-  <div className="flex flex-col rounded-2xl border border-border-background p-4">
-    <h2 className="mb-2 text-base">{title}</h2>
-    <p className="mb-6 text-text-secondary">{subtitle}</p>
+  <div className="flex flex-col rounded-2xl border-border-background p-4 lg:border">
+    <h2 className="mb-2 lg:text-base">{title}</h2>
+    <p className="mb-4 text-xs text-text-secondary lg:mb-6 lg:text-sm">{subtitle}</p>
 
     <div className="grid h-[400px] place-content-center">
       {isLoading ? <Loading /> : <>{children}</>}
@@ -60,12 +60,12 @@ const StatsCard = ({
   format?: boolean
 }) => (
   <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
-    <p className="text-base">{title}</p>
+    <p className="text-xs lg:text-base">{title}</p>
 
     {isLoading ? (
       <Skeleton className="flex h-8 w-20" />
     ) : (
-      <p className="text-2xl font-semibold text-primary-light">
+      <p className="text-sm font-semibold text-primary lg:text-2xl">
         {formatAmount(value, { decimals: format ? 2 : 0 })}
       </p>
     )}
@@ -137,25 +137,25 @@ const Referral = () => {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
 
-  const referralLink = `${baseUrl}/overview?referral=${userAccountQuery.data?.referral_link || ''}`
+  const referralLink = `${baseUrl}?referral=${userAccountQuery.data?.referral_link || ''}`
 
   return (
-    <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
+    <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
       <Head>
         <title>Traders</title>
       </Head>
 
-      <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row">
-        <div className="flex-1">
-          <h1 className="mb-3 text-2xl font-semibold">Referral Center</h1>
-          <p className="text-text-secondary">
+      <div className="lg_gap-6 flex flex-col justify-between lg:mb-12 lg:flex-row">
+        <div className="flex-1 p-4 lg:p-0">
+          <h1 className="mb-3 text-lg font-semibold lg:text-2xl">Referral Center</h1>
+          <p className="text-xs text-text-secondary lg:text-sm">
             {`You will receive 10% of referred users taker fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.`}
           </p>
         </div>
 
-        <div className="flex flex-1 justify-end">
+        <div className="flex flex-1 p-4 lg:justify-end lg:p-0">
           <div className="w-full max-w-[500px]">
-            <p className="mb-3 text-base">Share your referral link:</p>
+            <p className="mb-3 text-xs lg:text-base">Share your referral link:</p>
 
             <button
               onClick={() => copyClipboard(referralLink)}
@@ -164,42 +164,44 @@ const Referral = () => {
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <p className="truncate text-base">{referralLink}</p>
+                <p className="truncate text-xs text-text-secondary lg:text-base">{referralLink}</p>
               )}
-              <Copy size={24} className="shrink-0 stroke-primary" />
+              <Copy className="size-4 shrink-0 stroke-primary lg:size-6" />
             </button>
           </div>
         </div>
       </div>
 
-      <h3 className="mb-4 text-base font-semibold text-text-secondary">Total Stats</h3>
+      <div className="p-4 lg:p-0">
+        <h3 className="mb-4 font-semibold text-text-secondary lg:text-base">Total Stats</h3>
 
-      <div className="mb-6 flex flex-wrap gap-6">
-        <StatsCard
-          title="Users Registered"
-          value={referralStatsQuery.data?.total_users}
-          isLoading={referralStatsQuery.isLoading}
-        />
-        <StatsCard
-          title="Total Orders"
-          value={referralStatsQuery.data?.total_orders}
-          isLoading={referralStatsQuery.isLoading}
-        />
-        <StatsCard
-          format
-          title="Total Volume"
-          value={referralStatsQuery.data?.total_volume}
-          isLoading={referralStatsQuery.isLoading}
-        />
-        <StatsCard
-          format
-          title="Total earning/points"
-          value={referralStatsQuery.data?.total_points}
-          isLoading={referralStatsQuery.isLoading}
-        />
+        <div className="grid grid-cols-2 gap-6 lg:mb-6 lg:grid-cols-4">
+          <StatsCard
+            title="Users Registered"
+            value={referralStatsQuery.data?.total_users}
+            isLoading={referralStatsQuery.isLoading}
+          />
+          <StatsCard
+            title="Total Orders"
+            value={referralStatsQuery.data?.total_orders}
+            isLoading={referralStatsQuery.isLoading}
+          />
+          <StatsCard
+            format
+            title="Total Volume"
+            value={referralStatsQuery.data?.total_volume}
+            isLoading={referralStatsQuery.isLoading}
+          />
+          <StatsCard
+            format
+            title="Total earning/points"
+            value={referralStatsQuery.data?.total_points}
+            isLoading={referralStatsQuery.isLoading}
+          />
+        </div>
       </div>
 
-      <div className="mb-4 flex justify-end">
+      <div className="flex justify-end p-4 lg:p-0">
         <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
           <SelectTrigger className="w-[150px]">
             <SelectValue placeholder="Sort By" />
@@ -214,7 +216,7 @@ const Referral = () => {
         </Select>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-6">
         <GraphCard
           title="Users Registered"
           isLoading={referralTimeSeriesQuery.isLoading}
@@ -248,9 +250,10 @@ const Referral = () => {
         </GraphCard>
       </div>
 
-      <div className="my-10 h-px w-full flex-1 bg-border-background" />
+      <Separator className="lg:my-10" />
+      {/* <div className="h-px w-full flex-1 bg-border-background lg:my-10" /> */}
 
-      <div className="mb-5 flex gap-2">
+      <div className="flex gap-2 p-4 lg:mb-5 lg:p-0">
         {tabs.map((tab) => (
           <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
             {tab}
