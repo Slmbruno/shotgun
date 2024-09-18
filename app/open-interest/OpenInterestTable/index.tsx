@@ -11,19 +11,19 @@ import { Search, Settings, Share2, Star } from 'lucide-react'
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useOIQuery } from '../hooks'
+import { useIsDesktop } from '../../../hooks'
+import useDebounce from '../../../hooks/useDebounce'
 
 import OICell from './OICell'
-import { Button, Image, Input, Skeleton, TabButton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
+import ExchangesDialog from '../../funding-rate/ExchangesDialog'
+import { Button, Image, Input, Skeleton, TabButton } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { OIEntry } from '../types'
 import { ExchangeType, exchangeTypeLabelMap } from '../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
-import ExchangesDialog from '../../funding-rate/ExchangesDialog'
-import { useIsDesktop } from '../../../hooks'
-import useDebounce from '../../../hooks/useDebounce'
 
 const columnHelper = createColumnHelper<OIEntry>()
 

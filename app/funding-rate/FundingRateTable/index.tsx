@@ -10,18 +10,19 @@ import {
 import { Search, Share2, Star } from 'lucide-react'
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
 
+import useDebounce from '../../../hooks/useDebounce'
 import useFRQuery, { FREntry } from '../hooks/useFRQuery'
 
 import FRCell from './FRCell'
-import { Button, Image, Input, Skeleton, TabButton } from '../../../components/ui'
+import ExchangesDialog from '../ExchangesDialog'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
+import { Button, Image, Input, Skeleton, TabButton } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { ExchangeType, exchangeTypeLabelMap } from '../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
-import ExchangesDialog from '../ExchangesDialog'
-import useDebounce from '../../../hooks/useDebounce'
+import { useIsDesktop } from '../../../hooks'
 
 const columnHelper = createColumnHelper<FREntry>()
 
@@ -107,9 +108,11 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
     manualPagination: true,
   })
 
+  const isDesktop = useIsDesktop()
+
   return (
     <>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="flex items-center justify-between p-3 lg:mb-6 lg:p-0">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -123,22 +126,35 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
         </div>
 
         <div className="flex items-center gap-4">
-          <Input
-            value={inputValue}
-            prefix={<Search size={16} />}
-            placeholder="Search for a token"
-            onChange={(e) => setInputValue(e.target.value)}
-          />
-
+          {isDesktop && (
+            <Input
+              value={inputValue}
+              prefix={<Search size={16} />}
+              placeholder="Search for a token"
+              onChange={(e) => setInputValue(e.target.value)}
+            />
+          )}
           <ExchangesDialog setProtocols={setProtocols} />
 
-          <Button variant="outline" className="grid place-content-center !p-[10px]">
-            <Share2 size={16} className="stroke-destructive-focus" />
+          <Button variant="outline" size="icon">
+            <Share2 className="size-3 stroke-destructive-focus lg:size-4" />
           </Button>
         </div>
       </div>
 
-      <div className="custom-scrollbar relative overflow-auto rounded-t-[10px] border border-border-background">
+      {!isDesktop && (
+        <div className="px-3 pb-4">
+          <Input
+            value={inputValue}
+            prefix={<Search size={16} />}
+            placeholder="Search for a token"
+            className="!bg-transparent"
+            onChange={(e) => setInputValue(e.target.value)}
+          />
+        </div>
+      )}
+
+      <div className="custom-scrollbar relative overflow-auto border border-border-background lg:rounded-t-[10px]">
         <table className="size-full border-collapse">
           <thead className="border-b border-border-background text-xxs lg:text-sm">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -179,7 +195,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
+                      className={cn('flex flex-1 items-center truncate', {
                         'border-t border-border-background': index > 0,
                       })}
                     >

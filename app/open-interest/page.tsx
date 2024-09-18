@@ -114,7 +114,9 @@ function OpenInterest() {
         setProtocols={(protocols) => setParams({ protocols })}
       />
 
-      <h1 className="mb-3 mt-5 px-4 text-2xl font-semibold lg:mb-8 lg:mt-10 lg:px-0">Stats</h1>
+      <h1 className="mb-3 mt-5 px-4 text-lg font-semibold lg:mb-8 lg:mt-10 lg:px-0 lg:text-2xl">
+        Stats
+      </h1>
 
       <div className="mb-6 flex items-center justify-between p-4">
         <div className="flex items-center gap-3">

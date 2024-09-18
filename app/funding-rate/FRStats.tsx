@@ -18,7 +18,7 @@ const StatsCard = ({
   isLoading?: boolean
 }) => {
   return (
-    <div className="flex-1 rounded-lg border border-border-background p-4">
+    <div className="flex-1 rounded-lg border-border-background p-4 lg:border">
       <h2 className="mb-4 whitespace-nowrap">{title}</h2>
 
       <div className="flex h-[116px] flex-col gap-3">
@@ -86,7 +86,7 @@ const FRStats = ({ denom, exchange, protocols }: Props) => {
   })
 
   return (
-    <div className="flex w-[20%] flex-col gap-6">
+    <div className="flex w-[20%] gap-6 lg:flex-col">
       <StatsCard title="Highest Funding Rate" query={highestFRQuery} />
       <StatsCard title="Lowest Funding Rate" query={lowestFRQuery} />
     </div>

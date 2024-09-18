@@ -27,8 +27,8 @@ const ExchangesDialog = ({ setProtocols }: Props) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" className="grid place-content-center !p-[10px]">
-          <Settings size={16} />
+        <Button variant="outline" size="icon" className="grid place-content-center">
+          <Settings className="size-3 lg:size-4" />
         </Button>
       </DialogTrigger>
 

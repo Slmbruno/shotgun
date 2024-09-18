@@ -28,13 +28,13 @@ type Props = {
   active: boolean
 } & React.ButtonHTMLAttributes<HTMLButtonElement>
 
-// TODO
+//TODO: DUPLICATED
 const TabButton = ({ active, children, ...props }: Props) => {
   return (
     <button
       {...props}
       className={cn(
-        'rounded-full border border-background-surface1 px-4 py-2',
+        'rounded-full border border-background-surface1 px-3 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm',
         active ? 'bg-background-surface1 text-white' : 'bg-background-surface hover:bg-[#34384E]'
       )}
     >
@@ -70,21 +70,23 @@ function FundingRate() {
   )
 
   return (
-    <div className="mx-auto flex w-full flex-col px-4 py-10 lg:px-0" style={{ maxWidth: 1330 }}>
+    <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
       <Head>
         <title>Funding Rate</title>
       </Head>
 
-      <h1 className="mb-8 text-2xl font-semibold">Funding Rate</h1>
+      <h1 className="p-4 text-lg font-semibold lg:text-2xl">Funding Rate</h1>
 
       <FundingRateTable
         protocols={protocols}
         setProtocols={(protocols) => setParams({ protocols })}
       />
 
-      <h1 className="mb-8 mt-10 text-2xl font-semibold">Funding Rate Stats</h1>
+      <h1 className="mb-3 mt-5 px-4 text-lg font-semibold lg:mb-8 lg:mt-10 lg:px-0 lg:text-2xl">
+        Funding Rate Stats
+      </h1>
 
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex items-center justify-between p-4">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -100,35 +102,32 @@ function FundingRate() {
         <ComboboxDemo />
       </div>
 
-      <div className="flex gap-6">
-        <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />
+      <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />
+      <div className="rounded-2xl border-border-background p-4 lg:mt-8 lg:border">
+        <div className="flex items-center justify-between">
+          <h2 className="mb-6 text-base">Funding Rate History</h2>
+          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+            <SelectTrigger className="w-[80px] lg:w-[150px]">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.values(Tier).map((entry) => (
+                <SelectItem key={entry} value={entry}>
+                  {tierLabelMap[entry]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-        <div className="h-full w-[80%] rounded-2xl border border-border-background p-4">
-          <div className="flex items-center justify-between">
-            <h2 className="mb-6 text-base">Funding Rate History</h2>
-            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-              <SelectTrigger className="w-[150px]">
-                <SelectValue placeholder="Sort By" />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.values(Tier).map((entry) => (
-                  <SelectItem key={entry} value={entry}>
-                    {tierLabelMap[entry]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="grid h-80">
-            {isLoading ? (
-              <div className="grid place-content-center">
-                <Loading />
-              </div>
-            ) : (
-              <FundingRateChart data={seriesData} />
-            )}
-          </div>
+        <div className="grid h-80">
+          {isLoading ? (
+            <div className="grid place-content-center">
+              <Loading />
+            </div>
+          ) : (
+            <FundingRateChart data={seriesData} />
+          )}
         </div>
       </div>
     </div>
