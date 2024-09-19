@@ -6,7 +6,7 @@ import { Skeleton } from '../../components/ui'
 
 import { formatAddress } from '../../utils/format'
 import { cn, getTimeDifference } from '../../utils'
-import { ActivityFeed as ActivityFeedI } from '../overview/hooks/useGlobalActivityFeedQuery'
+import { ActivityFeed as ActivityFeedI } from '../../types'
 
 type Props = {
   data?: ActivityFeedI[]

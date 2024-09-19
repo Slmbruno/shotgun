@@ -1,8 +1,8 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { ReferralStats } from '../hooks/useReferralStatsQuery'
-import { Cell, TraderCell } from '../../../components/tableCells'
+import { ReferralStats } from '../../../types'
 import { formatAmount } from '../../../utils/format'
+import { Cell, TraderCell } from '../../../components/tableCells'
 
 const columnHelper = createColumnHelper<ReferralStats>()
 

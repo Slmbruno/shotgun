@@ -93,14 +93,7 @@ const TraderPage = () => {
           {envEnabledProtocols.map((entry, idx) => (
             <SelectItem key={idx} disabled={!availableProtocols.includes(entry)} value={entry}>
               <div className="flex items-center gap-2">
-                <Image
-                  alt=""
-                  src={PROTOCOLS[entry].image}
-                  width={16}
-                  height={16}
-                  className="rounded-full"
-                />
-
+                <Image alt="" src={PROTOCOLS[entry].image} className="size-4 rounded-full" />
                 {entry}
               </div>
             </SelectItem>
@@ -199,7 +192,11 @@ const TraderPage = () => {
 
           <div className="flex h-full w-[455px] flex-col border-l border-border-background">
             <Dropdown name="Rank">
-              <RankStats availableProtocols={availableProtocols} protocol={protocol} />
+              <RankStats
+                availableProtocols={availableProtocols}
+                protocol={protocol}
+                traderAddress={traderAddress}
+              />
             </Dropdown>
 
             <Dropdown name="Activity Feed">
@@ -267,7 +264,11 @@ const TraderPage = () => {
           </div>
         ) : selected === 'Rank' ? (
           <div className="grid size-full">
-            <RankStats availableProtocols={availableProtocols} protocol={protocol} />
+            <RankStats
+              availableProtocols={availableProtocols}
+              protocol={protocol}
+              traderAddress={traderAddress}
+            />
           </div>
         ) : (
           <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />

@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { SortDir } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
-import { ReferralStats } from './useReferralStatsQuery'
+import { ReferralStats, SortDir } from '../../../types'
 import { ReferralsSorting } from '../GlobalReferralsTable'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 

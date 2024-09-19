@@ -1,19 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 
+import { ReferralStats } from '../../../types'
 import handleApiResponse from '../../../utils/api'
 import { useSettingsStore } from '../../../stores'
 import { queryKeys } from '../../overview/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-
-// TODO
-
-export type ReferralStats = {
-  wallet_address: string
-  total_users: number
-  total_orders: number
-  total_volume: number
-  total_points: number
-}
 
 const useReferralStatsQuery = () => {
   const wallet = useSettingsStore((s) => s.wallet)

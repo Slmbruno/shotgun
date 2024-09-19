@@ -1,5 +1,4 @@
-import React from 'react'
-import { useParams } from 'next/navigation'
+import React, { useMemo } from 'react'
 
 import { useTraderGeneralStatsQuery } from '../hooks'
 
@@ -41,12 +40,32 @@ const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }
 type Props = {
   availableProtocols: ProtocolKeys[]
   protocol: ProtocolKeys | null
+  traderAddress: string
 }
 
-const RankStats = ({ availableProtocols, protocol }: Props) => {
-  const { traderAddress } = useParams<{ traderAddress: string }>() //TODO: duplicated on page???
-
+const RankStats = ({ availableProtocols, protocol, traderAddress }: Props) => {
   const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
+
+  const chartData = useMemo(() => {
+    if (!generalStatsQuery.data) return []
+
+    const { pnl, roi, win_rate, total_traders } = generalStatsQuery.data.trader_comparisons
+
+    return [
+      {
+        value: 100 - (pnl / total_traders) * 100,
+        label: 'PNL',
+      },
+      {
+        value: 100 - (roi / total_traders) * 100,
+        label: 'ROI',
+      },
+      {
+        value: 100 - (win_rate / total_traders) * 100,
+        label: 'Win Rate',
+      },
+    ]
+  }, [generalStatsQuery.data])
 
   return (
     <div className="flex size-full flex-col">
@@ -106,35 +125,7 @@ const RankStats = ({ availableProtocols, protocol }: Props) => {
         <div className="relative grid size-full">
           <div className="absolute left-1/2 top-1/2 size-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(110,_122,_173,_0.3)_0%,_rgba(19,_21,_32,_0)_100%)]" />
 
-          <PolarChart
-            data={[
-              {
-                //TODO
-                value:
-                  100 -
-                  (generalStatsQuery.data.trader_comparisons.pnl /
-                    generalStatsQuery.data.trader_comparisons.total_traders) *
-                    100,
-                label: 'PNL',
-              },
-              {
-                value:
-                  100 -
-                  (generalStatsQuery.data.trader_comparisons.roi /
-                    generalStatsQuery.data.trader_comparisons.total_traders) *
-                    100,
-                label: 'ROI',
-              },
-              {
-                value:
-                  100 -
-                  (generalStatsQuery.data.trader_comparisons.win_rate /
-                    generalStatsQuery.data.trader_comparisons.total_traders) *
-                    100,
-                label: 'Win Rate',
-              },
-            ]}
-          />
+          <PolarChart data={chartData} />
         </div>
       ) : (
         <div className="size-full">

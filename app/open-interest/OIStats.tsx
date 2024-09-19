@@ -1,22 +1,22 @@
 import React from 'react'
 import { UseQueryResult } from '@tanstack/react-query'
 
+import { useCurrencyFormat, useIsDesktop } from '../../hooks'
 import useOIRankingQuery, { OIRanking } from './hooks/useOIRankingQuery'
 
+import {
+  Carousel,
+  CarouselItem,
+  CarouselNext,
+  CarouselContent,
+  CarouselPrevious,
+} from '../../components/ui/Carousel'
 import { Image, Skeleton } from '../../components/ui'
 
 import { cn } from '../../utils'
-import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
-import { formatPercentage } from '../../utils/format'
 import { ExchangeType } from '../../types'
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '../../components/ui/Carousel'
-import { useCurrencyFormat, useIsDesktop } from '../../hooks'
+import { formatPercentage } from '../../utils/format'
+import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
 
 const StatsCard = ({
   title,
@@ -148,10 +148,10 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
           <StatsCard title="Lowest OI" query={lowestOIQuery} />
         </CarouselItem>
         <CarouselItem className="basis-1/2 lg:basis-1/4">
-          <StatsCard title="Highest OI 24h change" query={highestOI24hQuery} percentage />
+          <StatsCard title="Highest OI 24h %" query={highestOI24hQuery} percentage />
         </CarouselItem>
         <CarouselItem className="basis-1/2 lg:basis-1/4">
-          <StatsCard title="Lowest OI 24h change" query={lowestOI24hQuery} percentage />
+          <StatsCard title="Lowest OI 24h %" query={lowestOI24hQuery} percentage />
         </CarouselItem>
       </CarouselContent>
       <CarouselPrevious />

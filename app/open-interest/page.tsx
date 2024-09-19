@@ -101,6 +101,9 @@ function OpenInterest() {
     }
   }, [data])
 
+  console.log('seriesData', seriesData)
+  console.log('commulativeData', cummulativeData)
+
   return (
     <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
       <Head>
@@ -152,7 +155,6 @@ function OpenInterest() {
             </SelectContent>
           </Select>
         </div>
-
         <div className="grid h-80">
           {isLoading ? (
             <div className="grid place-content-center">

@@ -12,10 +12,9 @@ import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
-import { SortDir } from '../../../types'
-import { ReferralStats } from '../hooks/useReferralStatsQuery'
 import { useSettingsStore } from '../../../stores'
 import { Table } from '../../../components/ui/Table'
+import { ReferralStats, SortDir } from '../../../types'
 
 const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
 export type ReferralsSorting = (typeof sorting)[number]

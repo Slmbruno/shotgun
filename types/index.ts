@@ -1,5 +1,35 @@
-import { ActivityFeed } from '../app/overview/hooks/useGlobalActivityFeedQuery'
 import { ProtocolKeys } from '../constants/protocols'
+
+export type ActivityFeed = {
+  wallet_address: string
+  index_token: MarketToken
+  collateral_token: string
+  tx_hash: string
+  size_delta: number
+  collateral_delta: number
+  price: number
+  funding: number | null
+  fee: number
+  leverage: number
+  type: 'INCREASE' | 'DECREASE' | 'LIQUIDATE' | 'MODIFY_COLLATERAL'
+  block_number: number
+  block_time: number
+  protocol: ProtocolKeys
+  is_long: boolean
+  is_open: boolean
+  is_close: boolean
+  is_limit_order: boolean
+  average_price: number
+  realised_pnl: number | null
+}
+
+export type ReferralStats = {
+  wallet_address: string
+  total_users: number
+  total_orders: number
+  total_volume: number
+  total_points: number
+}
 
 export enum ExchangeType {
   BOTH = 'BOTH',
