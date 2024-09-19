@@ -16,7 +16,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '../../components/ui/Carousel'
-import { useCurrencyFormat } from '../../hooks'
+import { useCurrencyFormat, useIsDesktop } from '../../hooks'
 
 const StatsCard = ({
   title,
@@ -126,6 +126,18 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
     side: 'BOTH',
   })
 
+  const isDesktop = useIsDesktop()
+
+  if (isDesktop)
+    return (
+      <div className="flex flex-wrap gap-6">
+        <StatsCard title="Highest OI" query={highestOIQuery} />
+        <StatsCard title="Lowest OI" query={lowestOIQuery} />
+        <StatsCard title="Highest OI 24h change" query={highestOI24hQuery} percentage />
+        <StatsCard title="Lowest OI 24h change" query={lowestOI24hQuery} percentage />
+      </div>
+    )
+
   return (
     <Carousel className="mx-14 max-w-screen-sm">
       <CarouselContent>
@@ -145,10 +157,6 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
       <CarouselPrevious />
       <CarouselNext />
     </Carousel>
-
-    // <div className="flex flex-wrap gap-6">
-
-    // </div>
   )
 }
 

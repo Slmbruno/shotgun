@@ -23,6 +23,7 @@ import { mapSeriesData } from '../../utils/timeSeries'
 import { ComboboxDemo } from '../open-interest/Combobox'
 import { envEnabledProtocols, ProtocolKeys } from '../../constants/protocols'
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
+import { useIsDesktop } from '../../hooks'
 
 type Props = {
   active: boolean
@@ -69,6 +70,8 @@ function FundingRate() {
     [data]
   )
 
+  const isDesktop = useIsDesktop()
+
   return (
     <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
       <Head>
@@ -102,32 +105,37 @@ function FundingRate() {
         <ComboboxDemo />
       </div>
 
-      <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />
-      <div className="rounded-2xl border-border-background p-4 lg:mt-8 lg:border">
-        <div className="flex items-center justify-between">
-          <h2 className="mb-6 text-base">Funding Rate History</h2>
-          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger className="w-[80px] lg:w-[150px]">
-              <SelectValue placeholder="Sort By" />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.values(Tier).map((entry) => (
-                <SelectItem key={entry} value={entry}>
-                  {tierLabelMap[entry]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+      {!isDesktop && <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />}
 
-        <div className="grid h-80">
-          {isLoading ? (
-            <div className="grid place-content-center">
-              <Loading />
-            </div>
-          ) : (
-            <FundingRateChart data={seriesData} />
-          )}
+      <div className="flex gap-6">
+        {isDesktop && <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />}
+
+        <div className="h-full rounded-2xl border-border-background p-4 lg:w-[80%] lg:border">
+          <div className="flex items-center justify-between">
+            <h2 className="mb-6 text-base">Funding Rate History</h2>
+            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+              <SelectTrigger className="w-[80px] lg:w-[150px]">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Tier).map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="grid h-80">
+            {isLoading ? (
+              <div className="grid place-content-center">
+                <Loading />
+              </div>
+            ) : (
+              <FundingRateChart data={seriesData} />
+            )}
+          </div>
         </div>
       </div>
     </div>
