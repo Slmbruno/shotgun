@@ -2,11 +2,9 @@ import React, { useMemo } from 'react'
 import { Crown } from 'lucide-react'
 
 import { useCurrencyFormat } from '../../../../hooks'
-import { useAvgTraderStatsAggregatedQuery } from '../../../../hooks/queries'
 
 import { cn } from '../../../../utils'
-import { ProtocolKeys } from '../../../../constants/protocols'
-import { AggregationType, AvgTraderStats } from '../../../../types'
+import { AvgTraderStats } from '../../../../types'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
 
 export type AvgTraderStatsKeys = keyof AvgTraderStats
@@ -24,18 +22,10 @@ const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
 }
 
 interface Props {
-  selectedTokens: string[]
-  selectedProtocols: ProtocolKeys[]
-  aggregationType: AggregationType
+  data: AvgTraderStats[] | undefined
 }
 
-const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens }: Props) => {
-  const { data } = useAvgTraderStatsAggregatedQuery(
-    selectedTokens,
-    selectedProtocols,
-    aggregationType
-  )
-
+const TradersComparison = ({ data }: Props) => {
   const { longStats, shortStats } = useMemo(() => {
     const longStats: AvgTraderStats[] = []
     const shortStats: AvgTraderStats[] = []
@@ -111,7 +101,7 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
 
   return (
     <div className="flex h-full flex-col">
-      <p className="border-y border-border-background py-[10px] text-center text-text-secondary">
+      <p className="border-y border-border-background px-2 py-[10px] text-center text-text-secondary">
         Compare All Time Stats of Current Traders with Open Orders
       </p>
 
@@ -122,13 +112,13 @@ const TradersComparison = ({ aggregationType, selectedProtocols, selectedTokens 
       </div>
 
       <div className="flex flex-col">
-        <Row name="avg_win_rate" percentage className="bg-[#22232F]" />
+        <Row name="avg_win_rate" percentage className="bg-[#13141D]" />
         <Row name="avg_volume" currency />
-        <Row name="avg_leverage" leverage className="bg-[#22232F]" />
+        <Row name="avg_leverage" leverage className="bg-[#13141D]" />
         <Row name="avg_trade_count" />
-        <Row name="avg_pnl" className="bg-[#22232F]" />
+        <Row name="avg_pnl" className="bg-[#13141D]" />
         <Row name="avg_roi" percentage />
-        <Row name="avg_profit_rate" percentage className="bg-[#22232F]" />
+        <Row name="avg_profit_rate" percentage className="bg-[#13141D]" />
       </div>
     </div>
   )

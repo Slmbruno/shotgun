@@ -203,7 +203,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                 <tr
                   key={row.id}
                   onClick={(e) => handleRowClick(e, row.original)}
-                  className={cn('flex w-full cursor-pointer odd:bg-[#171822] hover:bg-hover')}
+                  className="flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td

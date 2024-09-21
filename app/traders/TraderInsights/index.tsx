@@ -4,7 +4,6 @@ import React, { useMemo, useState } from 'react'
 import { Layout, Table } from 'lucide-react'
 
 import SentimentTable from './SentimentTable'
-import TradersComparison from './TradersComparison'
 import TraderInsightsTable from './TraderInsightsTable'
 import TraderInsightsTreemap from './TraderInsightsTreemap'
 import { TabButton, TabSwitch } from '../../../components/ui'
@@ -13,6 +12,7 @@ import { formatPercentage } from '../../../utils/format'
 import { TraderInsights as TraderInsightsType } from '../../../types'
 import { cn } from '../../../utils'
 import { useIsDesktop } from '../../../hooks'
+import TradersComparison from '../../markets/MarketsTable/MarketsSheet/TradersComparison'
 
 const tabs = ['Top Open Orders', 'Sentiment', 'Breakdown'] as const
 type Tab = (typeof tabs)[number]
@@ -45,7 +45,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex h-14 items-center justify-between px-3">
+      <div className="flex h-14 items-center justify-between px-3 py-3 lg:py-0">
         <div className="flex gap-2">
           {tabs.map((tab) => (
             <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
@@ -67,28 +67,24 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         )}
       </div>
 
-      {activeTab !== 'Top Open Orders' && (
+      {activeTab !== 'Top Open Orders' && activeTab === 'Sentiment' && (
         <div className="flex items-center justify-between border-y border-border-background px-3 py-2">
-          {activeTab === 'Sentiment' ? (
-            <div className="flex w-full items-center gap-3">
-              <p className="whitespace-nowrap text-text-secondary">
-                Bulls <span className="text-text">{formatPercentage(bullSentiment)}</span>
-              </p>
+          <div className="flex w-full items-center gap-3">
+            <p className="whitespace-nowrap text-text-secondary">
+              Bulls <span className="text-text">{formatPercentage(bullSentiment)}</span>
+            </p>
 
-              <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
-                <div
-                  className="h-full rounded-3xl bg-[#539A67]"
-                  style={{ width: `${bullSentiment}%` }}
-                />
-              </div>
-
-              <p className="whitespace-nowrap text-text-secondary">
-                <span className="text-text">{formatPercentage(shortSentiment)}</span> Bears
-              </p>
+            <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
+              <div
+                className="h-full rounded-3xl bg-[#539A67]"
+                style={{ width: `${bullSentiment}%` }}
+              />
             </div>
-          ) : (
-            <p className="w-full text-center text-text-muted">Long Traders vs Short Traders</p>
-          )}
+
+            <p className="whitespace-nowrap text-text-secondary">
+              <span className="text-text">{formatPercentage(shortSentiment)}</span> Bears
+            </p>
+          </div>
         </div>
       )}
 
@@ -108,7 +104,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
       ) : activeTab === 'Sentiment' ? (
         <SentimentTable tableData={tableData?.global_stats} isLoading={isLoading} />
       ) : (
-        <TradersComparison data={tableData?.avg_stats} isLoading={isLoading} />
+        <TradersComparison data={tableData?.avg_stats} />
       )}
     </div>
   )

@@ -2,13 +2,12 @@
 
 import React, { useMemo, useState } from 'react'
 
-import { useTradesQuery } from '../../../../hooks/queries'
+import { useAvgTraderStatsAggregatedQuery, useTradesQuery } from '../../../../hooks/queries'
 import { useCurrencyFormat, useIsDesktop } from '../../../../hooks'
 
 import FundingRates from './FundingRates'
 import OIStatsCards from './OIStatsCards'
 import BullsVSBearsCard from './BullsVSBearsCard'
-import TradersComparison from './TradersComparison'
 import { Separator } from '../../../../components/ui'
 import OrdersTable from '../../../orders/OrdersTable'
 import TreeMapChart from '../../../../components/TreeMapChart'
@@ -20,6 +19,7 @@ import { PROTOCOLS } from '../../../../constants/protocols'
 import { formatPercentage } from '../../../../utils/format'
 import { MarketGlobalStats, SortDir } from '../../../../types'
 import { useOpenInterestByTokensAndProtocols } from '../../hooks'
+import TradersComparison from './TradersComparison'
 
 const tabs = [
   'Top Open Orders',
@@ -67,6 +67,12 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
     SortDir.DESC,
     isDesktop ? 10 : 5,
     0
+  )
+
+  const { data: traderComparisonData } = useAvgTraderStatsAggregatedQuery(
+    tokens,
+    protocols,
+    data.aggregate_by
   )
 
   return (
@@ -144,11 +150,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
               <TreeMapChart data={tradesData?.response} />
             </div>
           ) : selectedTab === 'Bulls VS Bears' ? (
-            <TradersComparison
-              aggregationType={data.aggregate_by}
-              selectedTokens={tokens}
-              selectedProtocols={protocols}
-            />
+            <TradersComparison data={traderComparisonData} />
           ) : selectedTab === 'Funding Rate' ? (
             <FundingRates
               aggregateBy={data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL'}

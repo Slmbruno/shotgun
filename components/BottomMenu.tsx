@@ -28,19 +28,19 @@ const BottomMenu = ({ navItems, initialState }: Props) => {
           key={entry.text}
           onClick={() => setSelected(entry.text)}
           className={cn(
-            'text-xxs relative flex flex-1 cursor-pointer flex-col items-center justify-center whitespace-nowrap px-2 pb-2 pt-1.5 transition',
+            'relative flex flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 whitespace-nowrap px-2 pb-2 pt-1.5 transition',
             selected === entry.text ? 'font-semibold text-primary' : 'text-text-secondary'
           )}
         >
           <entry.Icon size={16} className="shrink-0" />
 
-          <p>{entry.text.toUpperCase()}</p>
+          <p className="text-xxs">{entry.text.toUpperCase()}</p>
 
           {selected === entry.text && (
             <motion.span
               layoutId="underline-tab"
               transition={{ duration: 0.3 }}
-              className={cn('absolute inset-x-0 top-0 z-10 h-0.5 bg-primary')}
+              className={cn('absolute inset-x-0 top-0 z-10 h-px bg-primary')}
             />
           )}
         </button>

@@ -12,6 +12,7 @@ import { getTimeDifference } from '../../../utils'
 import { ProtocolKeys } from '../../../constants/protocols'
 import { mapTimeSeriesData } from '../../../utils/timeSeries'
 import Loading from '../../loading'
+import { formatPercentage } from '../../../utils/format'
 
 interface WrapperProps {
   label: string
@@ -21,8 +22,8 @@ interface WrapperProps {
 
 const Wrapper = ({ isLoading, children, label }: WrapperProps) => (
   <div>
-    <div className="text-lg">{isLoading ? <Skeleton /> : children}</div>
-    <p className="text-sm text-text-secondary">{label}</p>
+    <div className="lg:text-lg">{isLoading ? <Skeleton /> : children}</div>
+    <p className="text-xs text-text-secondary lg:text-sm">{label}</p>
   </div>
 )
 
@@ -127,7 +128,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
       <div className="mb-3 flex items-center justify-between">
         <Wrapper label="PnL" isLoading={tierStatsQuery.isLoading}>
           <div className="flex items-center gap-3">
-            <Cell className="text-lg" value={tierStatsQuery.data?.pnl} />
+            <Cell className="lg:text-lg" value={tierStatsQuery.data?.pnl} />
           </div>
         </Wrapper>
 
@@ -142,19 +143,17 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
 
       <div className="grid grid-cols-3">
         <Wrapper label="ROI" isLoading={tierStatsQuery.isLoading}>
-          <Cell percentage className="text-lg" value={tierStatsQuery.data?.roi} />
+          <p>{formatPercentage(tierStatsQuery.data?.roi)}</p>
         </Wrapper>
 
         <Wrapper label="Win Rate" isLoading={tierStatsQuery.isLoading}>
-          <Cell
-            percentage
-            className="text-lg"
-            value={
+          <p>
+            {formatPercentage(
               tierStatsQuery.data?.wins && tierStatsQuery.data?.trade_count
                 ? (tierStatsQuery.data?.wins / tierStatsQuery.data?.trade_count) * 100
                 : null
-            }
-          />
+            )}
+          </p>
         </Wrapper>
 
         <Wrapper label="Total Orders" isLoading={tierStatsQuery.isLoading}>

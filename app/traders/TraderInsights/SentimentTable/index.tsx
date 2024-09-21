@@ -7,6 +7,7 @@ import TableFallback from '../../../../components/TableFallback'
 import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { MarketGlobalStats } from '../../../../types'
+import { Table, TableBody } from '../../../../components/ui/Table'
 
 type Props = {
   tableData?: MarketGlobalStats[]
@@ -36,52 +37,52 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar relative h-full overflow-auto">
-      <table className="size-full border-collapse">
-        <thead className="sticky top-0 z-10 grid border-b border-border-background bg-background text-xxs lg:text-sm">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex">
-              {headerGroup.headers.map((header) => (
-                <th
-                  key={header.id}
-                  colSpan={header.colSpan}
-                  className={cn(
-                    'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                    { ['justify-end']: header.id === 'Traders' || header.id === 'Volume' }
-                  )}
+    <Table>
+      <thead className="sticky top-0 z-10 border-b border-border-background bg-background text-xxs lg:text-sm">
+        {table.getHeaderGroups().map((headerGroup) => (
+          <tr key={headerGroup.id} className="flex">
+            {headerGroup.headers.map((header) => (
+              <th
+                key={header.id}
+                colSpan={header.colSpan}
+                className={cn(
+                  'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+                  { ['justify-end']: header.id === 'Traders' || header.id === 'Volume' }
+                )}
+              >
+                {header.isPlaceholder ? null : (
+                  <>{flexRender(header.column.columnDef.header, header.getContext())}</>
+                )}
+              </th>
+            ))}
+          </tr>
+        ))}
+      </thead>
+
+      <TableBody>
+        {table.getRowModel().rows?.length ? (
+          table.getRowModel().rows.map((row) => (
+            <tr
+              key={row.id}
+              className="flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover"
+            >
+              {row.getVisibleCells().map((cell) => (
+                <td
+                  key={cell.id}
+                  className={cn('flex flex-1 truncate px-3 py-2 lg:px-4 lg:py-3', {
+                    ['justify-end']: cell.column.id === 'Traders' || cell.column.id === 'Volume',
+                  })}
                 >
-                  {header.isPlaceholder ? null : (
-                    <>{flexRender(header.column.columnDef.header, header.getContext())}</>
-                  )}
-                </th>
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </td>
               ))}
             </tr>
-          ))}
-        </thead>
-
-        <tbody className="text-xs lg:text-sm">
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className={cn('flex flex-1 truncate px-3 py-2 lg:px-4 lg:py-3', {
-                      ['border-t border-border-background']: index > 0,
-                      ['justify-end']: cell.column.id === 'Traders' || cell.column.id === 'Volume',
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </tbody>
-      </table>
-    </div>
+          ))
+        ) : (
+          <TableFallback colSpan={columnsData.length} />
+        )}
+      </TableBody>
+    </Table>
   )
 }
 

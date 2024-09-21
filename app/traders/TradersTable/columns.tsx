@@ -8,10 +8,15 @@ import { getTimeDifference } from '../../../utils'
 import { formatAmount } from '../../../utils/format'
 import { TraderStats, statsKeysLabelMap } from '../../../types'
 import AccountCell from '../../../components/tableCells/AccountCell'
+import FavoritesCell from '../../../components/tableCells/FavoritesCell'
 
 const columnHelper = createColumnHelper<TraderStats>()
 
 export const columns = [
+  columnHelper.display({
+    id: 'Favorites',
+    cell: ({ row }) => <FavoritesCell data={row.original} />,
+  }),
   columnHelper.display({
     header: 'Account',
     cell: ({ row }) => <AccountCell data={row.original} />,

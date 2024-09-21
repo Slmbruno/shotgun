@@ -104,7 +104,7 @@ const GlobalReferralsTable = () => {
             table.getRowModel().rows.map((row) => (
               <tr
                 key={row.id}
-                className={cn('flex cursor-pointer odd:bg-[#171822] hover:bg-hover', {
+                className={cn('flex cursor-pointer even:bg-[#13141D] hover:bg-hover', {
                   ['bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]']:
                     row.original.wallet_address === wallet?.address,
                 })}

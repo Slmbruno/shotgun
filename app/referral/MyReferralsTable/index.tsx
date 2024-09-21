@@ -96,7 +96,7 @@ const MyReferralsTable = () => {
         <tbody className="text-xs lg:text-sm">
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="flex cursor-pointer odd:bg-[#171822] hover:bg-hover">
+              <tr key={row.id} className="flex cursor-pointer even:bg-[#13141D] hover:bg-hover">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}

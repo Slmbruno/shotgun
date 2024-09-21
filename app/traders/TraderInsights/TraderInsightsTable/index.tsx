@@ -10,6 +10,7 @@ import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { Trade } from '../../../../types'
 import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
+import { Table, TableBody } from '../../../../components/ui/Table'
 
 type Props = {
   tableData?: Trade[]
@@ -51,22 +52,20 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
   }
 
   return (
-    <div className="custom-scrollbar relative h-full overflow-auto">
-      <table className="size-full border-collapse">
-        <tbody className="text-xs lg:text-sm">
+    <>
+      <Table>
+        <TableBody>
           {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row, index) => (
+            table.getRowModel().rows.map((row) => (
               <tr
                 key={row.id}
                 onClick={(e) => handleRowClick(e, row.original)}
-                className="flex w-full cursor-pointer hover:bg-hover"
+                className="flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover"
               >
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className={cn('flex flex-1 truncate px-3 py-2 lg:px-4 lg:py-3', {
-                      'border-t border-border-background': index > 0,
-                    })}
+                    className={cn('flex flex-1 truncate px-3 py-2 lg:px-4 lg:py-3')}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
@@ -76,8 +75,8 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
           ) : (
             <TableFallback colSpan={columnsData.length} />
           )}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
 
       {selectedTrade && (
         <TradeDetailsSheet
@@ -86,7 +85,7 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
           onClose={() => setIsDialogOpen(false)}
         />
       )}
-    </div>
+    </>
   )
 }
 

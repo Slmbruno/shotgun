@@ -2,10 +2,9 @@
 
 import React from 'react'
 import Identicon from 'react-identicons'
-import { Check, Copy, User } from 'lucide-react'
+import { Copy, User } from 'lucide-react'
 import { Image, ImagesStack } from '../ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
-import FavoritesButton from '../../app/traders/Favorites/FavoritesButton'
 
 import { TraderStats } from '../../types'
 import { cn, copyClipboard } from '../../utils'
@@ -73,16 +72,6 @@ const AccountCell = ({ data }: Props) => {
             </div>
           </PopoverContent> 
         </Popover>*/}
-
-      {wallet?.address === data.wallet_address ? (
-        <div className="grid size-9 place-content-center">
-          <div className="grid size-3 place-content-center rounded-full bg-primary">
-            <Check size={8} className="stroke-background" />
-          </div>
-        </div>
-      ) : (
-        <FavoritesButton traderAddress={data.wallet_address} size={16} />
-      )}
 
       <div className="relative grid size-8">
         <div

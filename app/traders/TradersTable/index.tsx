@@ -193,40 +193,57 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
         </div>
       ) : (
         <div className="flex items-center justify-between px-3 py-[10px]">
-          <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-            <SelectTrigger className="w-fit">
+          <Select
+            defaultValue={tier}
+            onValueChange={(val) => setParams({ openOrders: val === 'true' ? true : false })}
+          >
+            <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
-              {Object.values(Tier).map((entry) => (
-                <SelectItem key={entry} value={entry}>
-                  {tierLabelMap[entry]}
-                </SelectItem>
-              ))}
+              <SelectItem value="false">All Traders</SelectItem>
+              <SelectItem value="true">Open Orders</SelectItem>
             </SelectContent>
           </Select>
 
-          <ProtocolsDialog itemsState={[selectedProtocols, setSelectedProtocols]} />
+          <div className="flex items-center gap-3">
+            <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+              <SelectTrigger className="w-fit">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Tier).map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            <ProtocolsDialog itemsState={[selectedProtocols, setSelectedProtocols]} />
+          </div>
         </div>
       )}
 
       <div
         ref={tableContainerRef}
-        className="custom-scrollbar relative h-full w-full overflow-auto border-y border-border-background"
+        className="custom-scrollbar relative h-full w-full overflow-auto"
       >
-        <table className="size-full">
-          <thead className="sticky top-0 z-10 border-b border-border-background text-xxs lg:text-sm">
+        <table className="size-full border-collapse">
+          <thead className="sticky top-0 z-10 text-xs lg:text-sm">
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex">
+              <tr key={headerGroup.id} className="flex border-y border-border-secondary">
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
                     className={cn(
-                      'flex flex-1 truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                      { 'flex-1 justify-end': header.id !== 'Account' },
-                      { 'flex-[2]': header.id === 'Account' }
+                      'flex truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+                      {
+                        'flex-[2]': header.id === 'Account',
+                        'w-12 !pr-0': header.id === 'Favorites',
+                        'flex-1 justify-end': header.id !== 'Account' && header.id !== 'Favorites',
+                      }
                     )}
-                    style={{ width: header.getSize() }}
                   >
                     {!header.isPlaceholder && (
                       <div
@@ -278,11 +295,11 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
           </thead>
 
           <tbody
-            className="relative"
+            className="relative text-xxs lg:text-sm"
             style={{ height: data.length === 0 ? '100%' : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
           >
             {table.getRowModel().rows?.length ? (
-              rowVirtualizer.getVirtualItems().map((virtualRow, index) => {
+              rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index]
 
                 return (
@@ -296,24 +313,24 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                         `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ''}`
                       )
                     }
-                    className={cn('absolute flex w-full cursor-pointer hover:bg-hover', {
-                      'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]':
-                        row.original.wallet_address === wallet?.address,
-                    })}
+                    className={cn(
+                      'absolute flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover',
+                      {
+                        'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]':
+                          row.original.wallet_address === wallet?.address,
+                      }
+                    )}
                     style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
                   >
                     {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
-                        style={{ width: cell.column.getSize() }}
-                        className={cn(
-                          'flex items-center truncate px-3 py-2 lg:px-4 lg:py-3',
-                          index > 0 && 'border-t border-border-background',
-                          {
-                            'flex-1 justify-end': cell.column.id !== 'Account',
-                            'flex-[2]': cell.column.id === 'Account',
-                          }
-                        )}
+                        className={cn('flex items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
+                          'w-12 !pr-0': cell.column.id === 'Favorites',
+                          'flex-[2]': cell.column.id === 'Account',
+                          'flex-1 justify-end':
+                            cell.column.id !== 'Account' && cell.column.id !== 'Favorites',
+                        })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>

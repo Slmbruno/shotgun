@@ -7,7 +7,7 @@ const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableE
     <div className="custom-scrollbar relative w-full overflow-auto">
       <table
         ref={ref}
-        className={cn('size-full caption-bottom border-collapse text-sm', className)}
+        className={cn('size-full caption-bottom border-collapse', className)}
         {...props}
       />
     </div>
@@ -21,7 +21,7 @@ const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn('sticky top-0 text-xxs lg:text-sm [&_tr]:border-b', className)}
+    className={cn('sticky top-0 text-xs lg:text-sm [&_tr]:border-b', className)}
     {...props}
   />
 ))
