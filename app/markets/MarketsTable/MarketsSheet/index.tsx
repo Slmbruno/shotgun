@@ -8,6 +8,7 @@ import { useCurrencyFormat, useIsDesktop } from '../../../../hooks'
 import FundingRates from './FundingRates'
 import OIStatsCards from './OIStatsCards'
 import BullsVSBearsCard from './BullsVSBearsCard'
+import TradersComparison from './TradersComparison'
 import { Separator } from '../../../../components/ui'
 import OrdersTable from '../../../orders/OrdersTable'
 import TreeMapChart from '../../../../components/TreeMapChart'
@@ -19,7 +20,6 @@ import { PROTOCOLS } from '../../../../constants/protocols'
 import { formatPercentage } from '../../../../utils/format'
 import { MarketGlobalStats, SortDir } from '../../../../types'
 import { useOpenInterestByTokensAndProtocols } from '../../hooks'
-import TradersComparison from './TradersComparison'
 
 const tabs = [
   'Top Open Orders',
@@ -120,14 +120,14 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
 
                 <div>
                   <p
-                    className={cn('text-lg', {
+                    className={cn('lg:text-lg', {
                       'text-destructive-light': data.avg_funding_rate < 0,
                       'text-primary': data.avg_funding_rate > 0,
                     })}
                   >
                     {formatPercentage(data.avg_funding_rate, { decimals: 4 })}
                   </p>
-                  <p className="text-text-secondary">Average Funding Rate</p>
+                  <p className="text-xs text-text-secondary lg:text-sm">Average Funding Rate</p>
                 </div>
               </>
             )}

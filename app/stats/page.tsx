@@ -40,7 +40,7 @@ function Referral() {
 
   return (
     <div
-      className="text-destructive-focus mx-auto flex w-full flex-col px-4 py-10 lg:px-0"
+      className="mx-auto flex w-full flex-col px-4 py-10 text-destructive-focus lg:px-0"
       style={{ maxWidth: 1330 }}
     >
       <Head>
@@ -62,7 +62,7 @@ function Referral() {
           />
 
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="lg:w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>

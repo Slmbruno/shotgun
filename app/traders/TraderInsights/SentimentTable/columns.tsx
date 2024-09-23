@@ -1,6 +1,6 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Image, ImagesStack } from '../../../../components/ui'
+import { Image, ImagesStack, Separator } from '../../../../components/ui'
 
 import { cn } from '../../../../utils'
 import { MarketGlobalStats } from '../../../../types'
@@ -31,6 +31,21 @@ export const columns = [
       ) : (
         <>--/--</>
       ),
+  }),
+  columnHelper.display({
+    header: 'Size',
+    cell: ({ row }) => (
+      <div>
+        <p>
+          {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
+            abbreviate: true,
+          })}
+        </p>
+        <p className="text-text-secondary">
+          {row.original.long_total_count + row.original.short_total_count} Traders
+        </p>
+      </div>
+    ),
   }),
   columnHelper.display({
     header: 'Volume',
@@ -64,8 +79,9 @@ export const columns = [
             )}
           </p>
 
-          <div className="h-full w-px bg-border" />
-          <p className={cn(isShort ? 'text-destructive-light' : 'text-profit-light')}>
+          <Separator orientation="vertical" className="h-3" />
+
+          <p className={cn(isShort ? 'text-[#C46363]' : 'text-[#539A67]')}>
             {isShort ? 'Short' : 'Long'}
           </p>
         </div>

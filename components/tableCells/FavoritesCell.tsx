@@ -1,6 +1,8 @@
-import { Check } from 'lucide-react'
 import React from 'react'
+import { Check } from 'lucide-react'
+
 import FavoritesButton from '../../app/traders/Favorites/FavoritesButton'
+
 import { TraderStats } from '../../types'
 import { useSettingsStore } from '../../stores'
 
@@ -15,7 +17,7 @@ const FavoritesCell = ({ data }: Props) => {
     return (
       <div className="grid size-9 place-content-center">
         <div className="grid size-3 place-content-center rounded-full bg-primary">
-          <Check size={8} className="stroke-background" />
+          <Check className="size-4 stroke-background" />
         </div>
       </div>
     )

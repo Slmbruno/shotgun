@@ -24,6 +24,8 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Unr. PnL',
-    cell: ({ row }) => <Cell value={row.original.realised_pnl} className="text-end" decimals={2} />,
+    cell: ({ row }) => (
+      <Cell value={row.original.unrealised_pnl} className="text-end" decimals={2} />
+    ),
   }),
 ]

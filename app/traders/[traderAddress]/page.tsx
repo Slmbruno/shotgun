@@ -82,7 +82,7 @@ const TraderPage = () => {
         setProtocol(val === 'All Protocols' ? null : val)
       }
     >
-      <SelectTrigger size="sm" className="w-36">
+      <SelectTrigger size="sm" className="lg:w-36">
         <SelectValue />
       </SelectTrigger>
 
@@ -255,7 +255,7 @@ const TraderPage = () => {
 
       <div className="flex min-h-0 flex-1">
         {selected === 'Stats' ? (
-          <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden p-4 lg:px-8 lg:py-5">
+          <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden lg:px-8 lg:py-5">
             <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
             <TraderOrdersTable address={traderAddress} protocol={protocol} />

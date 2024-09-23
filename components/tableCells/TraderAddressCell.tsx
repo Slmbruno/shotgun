@@ -60,9 +60,7 @@ const TraderAddressCell = ({ row, image }: Props) => {
         copyClipboard(row.original.wallet_address)
       }}
     >
-      <p className="text-[#5689D6] group-hover:underline">
-        {formatAddress(row.original.wallet_address)}
-      </p>
+      <p className="text-[#5689D6] underline">{formatAddress(row.original.wallet_address)}</p>
       <div className="flex items-center gap-1">
         {image && (
           <Image

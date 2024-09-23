@@ -1,6 +1,6 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Cell, EntryCell, TimeCell } from '../../../../components/tableCells'
+import { Cell, EntryCell, SizeCell, TimeCell } from '../../../../components/tableCells'
 import LiquidationCell from '../../../../components/tableCells/LiquidationCell'
 
 import { Trade } from '../../../../types'
@@ -9,9 +9,8 @@ import { PROTOCOLS } from '../../../../constants/protocols'
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
-  columnHelper.accessor('open_block_time', {
+  columnHelper.display({
     header: 'Time',
-    enableSorting: true,
     cell: ({ row }) => <TimeCell timestamp={row.original.open_block_time} />,
   }),
   columnHelper.display({
@@ -28,11 +27,11 @@ export const columns = [
   }),
   columnHelper.accessor('size', {
     header: 'Size',
-    cell: ({ row }) => <Cell value={row.original.size} colorCoded={false} className="text-end" />,
+    cell: ({ row }) => <SizeCell data={row.original} />,
   }),
   columnHelper.display({
     header: 'Leverage',
-    cell: ({ row }) => <p className="text-end">{row.original.leverage.toFixed(1)}x</p>,
+    cell: ({ row }) => <p>{row.original.leverage.toFixed(1)}x</p>,
   }),
   columnHelper.display({
     header: 'Liq. Price',
@@ -40,10 +39,10 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Paid Fees',
-    cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} className="text-end" />,
+    cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: 'PnL',
-    cell: ({ row }) => <Cell value={row.original.realised_pnl} className="text-end" />,
+    header: 'Unr. PnL',
+    cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
   }),
 ]

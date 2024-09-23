@@ -57,7 +57,7 @@ const TableFooter = ({
               defaultValue={String(pageSize)}
               onValueChange={(val) => setParams({ pageSize: Number(val) })}
             >
-              <SelectTrigger size="sm" className="w-[70px]">
+              <SelectTrigger size="sm" className="lg:w-[70px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

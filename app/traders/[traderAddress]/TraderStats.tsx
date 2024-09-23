@@ -122,7 +122,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
     )
 
   return (
-    <div className="mb-8 flex flex-col">
+    <div className="mb-4 flex flex-col p-4">
       <p className="mb-4">All Time Statistics</p>
 
       <div className="mb-3 flex items-center justify-between">

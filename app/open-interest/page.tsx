@@ -143,7 +143,7 @@ function OpenInterest() {
         <div className="flex items-center justify-between">
           <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
           <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="lg:w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>

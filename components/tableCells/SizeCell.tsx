@@ -18,6 +18,7 @@ const SizeCell = ({ data }: Props) => {
   const isDesktop = useIsDesktop()
 
   const { formatCurrency } = useCurrencyFormat()
+
   if (isDesktop)
     return (
       <div className="flex w-full flex-col items-start gap-0.5">

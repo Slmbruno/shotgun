@@ -23,7 +23,7 @@ const OIStatsCards = ({ data, className }: Props) => {
 
   return (
     <div className={cn(className, 'px-6 py-3')}>
-      <div className="flex w-full items-center justify-between">
+      <div className="flex w-full items-center justify-between text-xs lg:text-sm">
         <p className="whitespace-nowrap">
           <span className="text-text-secondary">BULLS </span>
           {formatPercentage(longPercentage)}
@@ -62,17 +62,19 @@ const OIStatsCards = ({ data, className }: Props) => {
         <div className="h-full rounded-3xl bg-[#539A67]" style={{ width: `${longPercentage}%` }} />
       </div>
 
-      <div className="mb-1 flex w-full items-center justify-between">
+      <div className="mb-1 flex w-full items-center justify-between text-xxs lg:text-sm">
         <div className="whitespace-nowrap">
           <p>{formatCurrency(long_volume, { decimalPlaces: 0 })}</p>
-          <p className="text-text-muted">{formatAmount(long_orders, { decimals: 0 })} Orders </p>
+          <p className="text-xxs text-text-muted">
+            ({formatAmount(long_orders, { decimals: 0 })} Orders)
+          </p>
         </div>
 
         <p>{formatCurrency(long_volume + short_volume, { decimalPlaces: 0 })} </p>
 
         <div className="whitespace-nowrap text-end">
           <p>{formatCurrency(short_volume, { decimalPlaces: 0 })}</p>
-          <p className="text-text-muted">{formatAmount(short_orders, { decimals: 0 })} Orders </p>
+          <p className="text-text-muted">({formatAmount(short_orders, { decimals: 0 })} Orders)</p>
         </div>
       </div>
     </div>

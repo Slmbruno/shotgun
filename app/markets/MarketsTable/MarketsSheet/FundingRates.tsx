@@ -159,7 +159,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           <p className="text-text-secondary">Funding Rates History (USD):</p>
 
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-            <SelectTrigger size={isDesktop ? 'default' : 'sm'} className="w-20 lg:w-[150px]">
+            <SelectTrigger size={isDesktop ? 'default' : 'sm'} className="lg:w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>

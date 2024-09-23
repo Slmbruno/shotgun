@@ -70,8 +70,8 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
       {activeTab !== 'Top Open Orders' && activeTab === 'Sentiment' && (
         <div className="flex items-center justify-between border-y border-border-background px-3 py-2">
           <div className="flex w-full items-center gap-3">
-            <p className="whitespace-nowrap text-text-secondary">
-              Bulls <span className="text-text">{formatPercentage(bullSentiment)}</span>
+            <p className="whitespace-nowrap text-[#539A67]">
+              BULLS <span className="text-text">{formatPercentage(bullSentiment)}</span>
             </p>
 
             <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
@@ -81,8 +81,8 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
               />
             </div>
 
-            <p className="whitespace-nowrap text-text-secondary">
-              <span className="text-text">{formatPercentage(shortSentiment)}</span> Bears
+            <p className="whitespace-nowrap text-[#C46363]">
+              <span className="text-text">{formatPercentage(shortSentiment)}</span> BEARS
             </p>
           </div>
         </div>

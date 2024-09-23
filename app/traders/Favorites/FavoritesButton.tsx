@@ -69,7 +69,7 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button className={'group p-[10px]'} onClick={(e) => handleFavoritesClick(e)}>
+        <button className={'group lg:p-[10px]'} onClick={(e) => handleFavoritesClick(e)}>
           <Star
             size={size}
             className={cn('stroke-text-muted group-hover:stroke-primary', {

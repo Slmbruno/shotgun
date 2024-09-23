@@ -8,7 +8,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../utils'
 
 const selectVariants = cva(
-  'flex w-full items-center justify-between whitespace-nowrap border border-border bg-transparent text-text-secondary ring-offset-background placeholder:text-text-muted hover:bg-hover-secondary focus:outline-none focus:ring-0 focus:ring-transparent focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180',
+  'flex items-center justify-between gap-1 whitespace-nowrap lg:border border-border bg-transparent lg:text-text-secondary ring-offset-background placeholder:text-text-muted hover:bg-hover-secondary focus:outline-none focus:ring-0 focus:ring-transparent focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180',
   {
     variants: {
       size: {

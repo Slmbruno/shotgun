@@ -10,7 +10,7 @@ const ImageIcon = ({ src, index }: { src: string; index: number }) => (
   <Image
     alt="icon"
     src={src}
-    className={cn('size-3.5 shrink-0 rounded-full border border-background-surface3', {
+    className={cn('size-3 shrink-0 rounded-full border border-background-surface3', {
       '-ml-[6px]': index > 0,
     })}
   />

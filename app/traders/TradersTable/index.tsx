@@ -178,7 +178,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
             </div>
 
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-fit">
                 <SelectValue placeholder="Sort By" />
               </SelectTrigger>
               <SelectContent>
@@ -194,21 +194,21 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
       ) : (
         <div className="flex items-center justify-between px-3 py-[10px]">
           <Select
-            defaultValue={tier}
+            defaultValue={openOrders.toString()}
             onValueChange={(val) => setParams({ openOrders: val === 'true' ? true : false })}
           >
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger size="sm" className="border-none">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="false">All Traders</SelectItem>
-              <SelectItem value="true">Open Orders</SelectItem>
+              <SelectItem value="Open">Open Orders</SelectItem>
             </SelectContent>
           </Select>
 
           <div className="flex items-center gap-3">
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-              <SelectTrigger className="w-fit">
+              <SelectTrigger size="sm" className="border-none">
                 <SelectValue placeholder="Sort By" />
               </SelectTrigger>
               <SelectContent>
@@ -240,7 +240,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                       'flex truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
                       {
                         'flex-[2]': header.id === 'Account',
-                        'w-12 !pr-0': header.id === 'Favorites',
+                        'w-8 !pr-0': header.id === 'Favorites',
                         'flex-1 justify-end': header.id !== 'Account' && header.id !== 'Favorites',
                       }
                     )}
@@ -326,7 +326,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                       <td
                         key={cell.id}
                         className={cn('flex items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
-                          'w-12 !pr-0': cell.column.id === 'Favorites',
+                          'w-8 !pr-0': cell.column.id === 'Favorites',
                           'flex-[2]': cell.column.id === 'Account',
                           'flex-1 justify-end':
                             cell.column.id !== 'Account' && cell.column.id !== 'Favorites',

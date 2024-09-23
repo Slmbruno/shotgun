@@ -35,20 +35,20 @@ const BullsVSBearsCard = ({ data }: Props) => {
 
       <div className="mb-1 flex w-full items-center justify-between">
         <div className="flex items-start gap-1 whitespace-nowrap lg:items-center lg:gap-2">
-          <p className="text-text-secondary">
+          <p className="text-xs text-text-secondary">
             {formatCurrency(data.long_total_volume, { decimalPlaces: 0 })}
           </p>
-          <p className="text-text-muted">
-            {formatAmount(data.long_total_count, { decimals: 0 })} Orders
+          <p className="text-xxs text-text-muted">
+            ({formatAmount(data.long_total_count, { decimals: 0 })} Orders)
           </p>
         </div>
 
         <div className="flex flex-row-reverse items-end gap-1 whitespace-nowrap lg:items-end lg:gap-2">
-          <p className="text-text-secondary">
+          <p className="text-xs text-text-secondary">
             {formatCurrency(data.short_total_volume, { decimalPlaces: 0 })}
           </p>
-          <p className="text-text-muted">
-            {formatAmount(data.short_total_count, { decimals: 0 })} Orders
+          <p className="text-xxs text-text-muted">
+            ({formatAmount(data.short_total_count, { decimals: 0 })} Orders)
           </p>
         </div>
       </div>

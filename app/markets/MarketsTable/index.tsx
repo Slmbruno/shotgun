@@ -14,10 +14,10 @@ import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
+import { useIsDesktop } from '../../../hooks'
+import { mobileColumns } from './mobileColumns'
 import { MarketGlobalStats } from '../../../types'
 import { PROTOCOLS, ProtocolKeys } from '../../../constants/protocols'
-import { mobileColumns } from './mobileColumns'
-import { useIsDesktop } from '../../../hooks'
 import { Table, TableBody, TableCell, TableHead, TableHeader } from '../../../components/ui/Table'
 
 const tabs = ['tokens', 'protocols'] as const
@@ -26,6 +26,7 @@ const MarketsTable = () => {
   const [inputValue, setInputValue] = useState('')
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
+  const [perpsTab, setPerpsTab] = useState<'Perps' | 'Spot'>('Perps')
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
   const [selectedRow, setSelectedRow] = useState<MarketGlobalStats | null>(null)
 
@@ -106,17 +107,17 @@ const MarketsTable = () => {
 
   return (
     <>
-      <div className="flex justify-between px-4 py-[10px]">
-        <div className="flex items-center gap-6">
+      <div className="flex justify-between gap-3 px-4 py-3 lg:px-0">
+        <div className="flex w-full items-center justify-between gap-6 lg:justify-start">
           <TabSwitch
+            role="perps"
+            activeTab={perpsTab}
             size={isDesktop ? 'medium' : 'small'}
-            activeTab={activeTab}
+            onChange={setPerpsTab}
             tabs={[
               { value: 'Perps', label: 'Perps' },
               { value: 'Spot', label: 'Spot' },
             ]}
-            role="perps"
-            onChange={() => {}}
           />
 
           <TabSwitch

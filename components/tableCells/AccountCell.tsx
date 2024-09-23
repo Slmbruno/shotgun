@@ -3,20 +3,25 @@
 import React from 'react'
 import Identicon from 'react-identicons'
 import { Copy, User } from 'lucide-react'
+
+import { useIsDesktop } from '../../hooks'
+
 import { Image, ImagesStack } from '../ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 
 import { TraderStats } from '../../types'
-import { cn, copyClipboard } from '../../utils'
-import { PROTOCOLS } from '../../constants/protocols'
-import { formatAddress } from '../../utils/format'
 import { useSettingsStore } from '../../stores'
+import { cn, copyClipboard } from '../../utils'
+import { formatAddress } from '../../utils/format'
+import { PROTOCOLS } from '../../constants/protocols'
 
 type Props = {
   data: TraderStats
 }
 
 const AccountCell = ({ data }: Props) => {
+  const isDesktop = useIsDesktop()
+
   const wallet = useSettingsStore((s) => s.wallet)
   // const [inputValue, setInputValue] = useState('')
 
@@ -73,38 +78,44 @@ const AccountCell = ({ data }: Props) => {
           </PopoverContent> 
         </Popover>*/}
 
-      <div className="relative grid size-8">
-        <div
-          className={cn(
-            'grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3',
-            { 'bg-primary': wallet?.address === data.wallet_address }
-          )}
-        >
-          {wallet?.address === data.wallet_address ? (
-            <User size={16} className="stroke-background" />
-          ) : (
-            <Identicon string={data.wallet_address} size={32} />
-          )}
-          {data.has_open_trade && (
-            <div className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light" />
-          )}
+      {isDesktop && (
+        <div className="relative grid size-8">
+          <div
+            className={cn(
+              'grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3',
+              { 'bg-primary': wallet?.address === data.wallet_address }
+            )}
+          >
+            {wallet?.address === data.wallet_address ? (
+              <User size={16} className="stroke-background" />
+            ) : (
+              <Identicon string={data.wallet_address} size={32} />
+            )}
+            {data.has_open_trade && (
+              <div className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light" />
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="flex flex-col gap-1">
         <Tooltip>
           <TooltipTrigger asChild>
             <button
-              className="group flex items-center gap-2"
+              className="group flex items-center gap-1 lg:gap-2"
               onClick={(e) => {
                 e.stopPropagation()
                 copyClipboard(data.wallet_address)
               }}
             >
-              <p className="text-text group-hover:text-text group-hover:underline">
-                {formatAddress(data.wallet_address)}
-              </p>
-              <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={12} />
+              <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
+              {isDesktop ? (
+                <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={12} />
+              ) : (
+                data.has_open_trade && (
+                  <div className="size-2 rounded-full border border-border bg-profit-light" />
+                )
+              )}
             </button>
           </TooltipTrigger>
 

@@ -203,7 +203,7 @@ const Referral = () => {
 
       <div className="flex justify-end p-4 lg:p-0">
         <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-          <SelectTrigger className="w-[150px]">
+          <SelectTrigger className="lg:w-[150px]">
             <SelectValue placeholder="Sort By" />
           </SelectTrigger>
           <SelectContent>

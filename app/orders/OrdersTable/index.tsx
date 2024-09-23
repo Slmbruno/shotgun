@@ -17,7 +17,7 @@ import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { envEnabledProtocols, ProtocolKeys } from '../../../constants/protocols'
 import { useIsDesktop } from '../../../hooks'
-import { TableHeader } from '../../../components/ui/Table'
+import { Table, TableBody, TableCell, TableHead, TableHeader } from '../../../components/ui/Table'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -111,8 +111,8 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
   return (
     <>
       {withFilters && (
-        <div className="flex justify-between px-4 py-3 lg:px-0">
-          <div className="flex items-center gap-6">
+        <div className="flex justify-between gap-3 px-4 py-3 lg:px-0">
+          <div className="flex w-full items-center justify-between gap-6 lg:justify-start">
             <TabSwitch
               activeTab={activeTab}
               tabs={[
@@ -125,9 +125,9 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
             />
 
             <TabSwitch
+              role="trades_status"
               activeTab={String(isOpen)}
               onChange={(val) => setParams({ isOpen: val === 'true' })}
-              role="trades_status"
               tabs={[
                 { value: 'true', label: 'Open' },
                 { value: 'false', label: 'Closed' },
@@ -143,95 +143,95 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         </div>
       )}
 
-      <div className="custom-scrollbar relative h-full overflow-auto">
-        <table className="size-full border-collapse">
-          <TableHeader className="bg-[#1C1D28]">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex border-y border-border-secondary">
-                {headerGroup.headers.map((header) => (
-                  <th
-                    key={header.id}
-                    colSpan={header.colSpan}
-                    className={cn(
-                      'flex truncate p-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                      header.id === 'open_block_time' ? 'w-8 !pr-0' : 'flex-1',
-                      {
-                        ['justify-end']:
-                          header.id === 'PnL' ||
-                          header.id === 'size' ||
-                          header.id === 'Leverage' ||
-                          header.id === 'Paid Fees' ||
-                          header.id === 'Liq. Price',
-                        ['bg-background']: withFilters,
-                      }
-                    )}
-                  >
-                    {!header.isPlaceholder && (
-                      <div
-                        onClick={() => {
-                          setParams({
-                            sortBy: header.id as TradesSortType,
-                            sortDir:
-                              sortBy === header.id
-                                ? sortDir === SortDir.ASC
-                                  ? SortDir.DESC
-                                  : sortDir === SortDir.DESC
-                                    ? SortDir.ASC
-                                    : SortDir.DESC
-                                : SortDir.DESC,
-                          })
-                        }}
-                        className={cn(
-                          'flex items-center gap-1 truncate',
-                          header.column.getCanSort()
-                            ? 'cursor-pointer select-none hover:text-text'
-                            : 'pointer-events-none'
-                        )}
-                      >
-                        {flexRender(header.column.columnDef.header, header.getContext())}
-                      </div>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </TableHeader>
-
-          <tbody className="text-xs lg:text-sm">
-            {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row) => (
-                <tr
-                  key={row.id}
-                  onClick={(e) => handleRowClick(e, row.original)}
-                  className="flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover"
+      <Table>
+        <TableHeader className="bg-[#1C1D28]">
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  colSpan={header.colSpan}
+                  className={cn(
+                    '!p-1.5',
+                    header.id === 'open_block_time' ? 'w-8 !pr-0' : 'flex-1',
+                    {
+                      ['justify-end']:
+                        header.id === 'size' ||
+                        header.id === 'Leverage' ||
+                        header.id === 'Unr. PnL' ||
+                        header.id === 'Paid Fees' ||
+                        header.id === 'Liq. Price' ||
+                        header.id === 'open_block_time',
+                      ['bg-background']: withFilters,
+                    }
+                  )}
                 >
-                  {row.getVisibleCells().map((cell) => (
-                    <td
-                      key={cell.id}
+                  {!header.isPlaceholder && (
+                    <div
+                      onClick={() => {
+                        setParams({
+                          sortBy: header.id as TradesSortType,
+                          sortDir:
+                            sortBy === header.id
+                              ? sortDir === SortDir.ASC
+                                ? SortDir.DESC
+                                : sortDir === SortDir.DESC
+                                  ? SortDir.ASC
+                                  : SortDir.DESC
+                              : SortDir.DESC,
+                        })
+                      }}
                       className={cn(
-                        'flex items-center truncate px-1.5 py-2 lg:px-4 lg:py-3',
-                        {
-                          ['justify-end']:
-                            cell.column.id === 'PnL' ||
-                            cell.column.id === 'size' ||
-                            cell.column.id === 'Leverage' ||
-                            cell.column.id === 'Paid Fees' ||
-                            cell.column.id === 'Liq. Price',
-                        },
-                        cell.column.id === 'open_block_time' ? 'w-8 !pr-0' : 'flex-1'
+                        'flex items-center gap-1 truncate',
+                        header.column.getCanSort()
+                          ? 'cursor-pointer select-none hover:text-text'
+                          : 'pointer-events-none'
                       )}
                     >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : (
-              <TableFallback colSpan={columnsData.length} />
-            )}
-          </tbody>
-        </table>
-      </div>
+                      {flexRender(header.column.columnDef.header, header.getContext())}
+                    </div>
+                  )}
+                </TableHead>
+              ))}
+            </tr>
+          ))}
+        </TableHeader>
+
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <tr
+                key={row.id}
+                onClick={(e) => handleRowClick(e, row.original)}
+                className="flex w-full cursor-pointer even:bg-[#13141D]"
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn(
+                      '!p-1.5',
+                      {
+                        ['justify-end']:
+                          cell.column.id === 'size' ||
+                          cell.column.id === 'Leverage' ||
+                          cell.column.id === 'Unr. PnL' ||
+                          cell.column.id === 'Paid Fees' ||
+                          cell.column.id === 'Liq. Price' ||
+                          cell.column.id === 'open_block_time',
+                      },
+                      cell.column.id === 'open_block_time' ? 'w-8 !pr-0' : 'flex-1'
+                    )}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </tr>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </Table>
 
       {withFilters && (
         <TableFooter

@@ -42,7 +42,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
             defaultValue={sortingMode}
             onValueChange={(val) => setSortingMode(val as ProposalSorting)}
           >
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger className="lg:w-[130px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>

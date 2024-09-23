@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react'
-import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
+import React, { useEffect, useMemo, useState } from 'react'
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from '@tanstack/react-table'
 
 import { Skeleton } from '../../../../components/ui'
 import TableFallback from '../../../../components/TableFallback'
@@ -8,6 +8,7 @@ import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { MarketGlobalStats } from '../../../../types'
 import { Table, TableBody } from '../../../../components/ui/Table'
+import { useIsDesktop } from '../../../../hooks'
 
 type Props = {
   tableData?: MarketGlobalStats[]
@@ -15,6 +16,14 @@ type Props = {
 }
 
 const SentimentTable = ({ tableData, isLoading }: Props) => {
+  const isDesktop = useIsDesktop()
+
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
+    Size: !isDesktop,
+    Traders: isDesktop,
+    Volume: isDesktop,
+  })
+
   const data = useMemo(
     () => (isLoading ? Array(10).fill({}) : tableData || []),
     [isLoading, tableData]
@@ -31,10 +40,22 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
   const table = useReactTable<MarketGlobalStats>({
     data,
     columns: columnsData,
+    state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
     debugTable: true,
     manualPagination: true,
   })
+
+  useEffect(
+    () =>
+      setColumnVisibility({
+        Size: !isDesktop,
+        Traders: isDesktop,
+        Volume: isDesktop,
+      }),
+    [isDesktop]
+  )
 
   return (
     <Table>
@@ -62,10 +83,7 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
       <TableBody>
         {table.getRowModel().rows?.length ? (
           table.getRowModel().rows.map((row) => (
-            <tr
-              key={row.id}
-              className="flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover"
-            >
+            <tr key={row.id} className="flex w-full cursor-pointer even:bg-[#13141D]">
               {row.getVisibleCells().map((cell) => (
                 <td
                   key={cell.id}

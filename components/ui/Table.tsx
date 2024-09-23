@@ -19,11 +19,7 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead
-    ref={ref}
-    className={cn('sticky top-0 text-xs lg:text-sm [&_tr]:border-b', className)}
-    {...props}
-  />
+  <thead ref={ref} className={cn('sticky top-0 text-xxs lg:text-sm', className)} {...props} />
 ))
 
 TableHeader.displayName = 'TableHeader'
@@ -32,11 +28,7 @@ const TableBody = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <tbody
-    ref={ref}
-    className={cn('text-xs lg:text-sm [&_tr:last-child]:border-0', className)}
-    {...props}
-  />
+  <tbody ref={ref} className={cn('text-xs lg:text-sm', className)} {...props} />
 ))
 TableBody.displayName = 'TableBody'
 
@@ -89,7 +81,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      'flex items-center truncate px-3 py-2 align-middle lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0',
+      'flex items-center truncate px-3 py-2 lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0',
       className
     )}
     {...props}

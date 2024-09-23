@@ -313,6 +313,7 @@ export interface Trade {
   order_decrease_count: number
   protocol: ProtocolKeys
   realised_pnl: number
+  unrealised_pnl: number
   roi: number
   size: number
   status: TradeStatus

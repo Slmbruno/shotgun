@@ -39,7 +39,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Leverage',
-    cell: ({ row }) => <p className="text-end">{row.original.leverage.toFixed(1)}x</p>,
+    cell: ({ row }) => <p>{row.original.leverage.toFixed(1)}x</p>,
   }),
   columnHelper.display({
     header: 'Liq. Price',
@@ -47,10 +47,10 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Paid Fees',
-    cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} className="text-end" />,
+    cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: 'PnL',
-    cell: ({ row }) => <Cell value={row.original.realised_pnl} className="text-end" />,
+    header: 'Unr. PnL',
+    cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
   }),
 ]
