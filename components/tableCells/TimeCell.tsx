@@ -1,13 +1,19 @@
 import React from 'react'
 
 import { useDateFormat, useIsDesktop, useTimeFormat } from '../../hooks'
+
 import { Separator } from '../ui'
 
-const TimeCell = ({ timestamp }: { timestamp: number }) => {
+type Props = {
+  timestamp: number
+}
+
+const TimeCell = ({ timestamp }: Props) => {
   const isDesktop = useIsDesktop()
 
   const formatDate = useDateFormat()
   const formatTime = useTimeFormat()
+
   if (isDesktop)
     return (
       <div>

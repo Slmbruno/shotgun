@@ -20,6 +20,7 @@ import { PROTOCOLS } from '../../../constants/protocols'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { Sheet, SheetContent, SheetTitle } from '../../../components/ui/Sheet'
 import { formatAddress, formatPercentage } from '../../../utils/format'
+import TradeSecondaryTable from './TradeSecondaryTable'
 
 const mapSeriesData = (
   data: [string, { pnl: number | null; roi: number | null }][]
@@ -178,13 +179,20 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
       <SheetContent side="bottom" className="h-[75%]">
         <SheetTitle>Trade Details</SheetTitle>
 
-        <div className="flex flex-col">
-          <TradeTable tradeId={id} />
+        <div className="flex size-full flex-col">
+          <div>
+            <TradeTable tradeId={id} />
+          </div>
+          <div>
+            <TradeSecondaryTable tradeId={id} />
+          </div>
 
-          <div className="border-y border-border-background px-4 py-4">
+          <div className="border-t border-border-background px-4 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs lg:text-sm">Trade Unrealized PnL</p>
+                <p className="text-xs lg:text-sm">
+                  Trade {trade.status === TradeStatus.OPEN ? 'Unrealized' : ''} PnL
+                </p>
                 {isLoading ? (
                   <Skeleton className="flex h-9 w-40" />
                 ) : (
@@ -212,7 +220,11 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <p
                   className={cn(
                     'text-xs',
-                    trade.status === TradeStatus.OPEN ? 'text-[#80C69A]' : 'text-text-muted'
+                    trade.status === TradeStatus.OPEN
+                      ? 'text-[#80C69A]'
+                      : trade.status === TradeStatus.LIQUIDATED
+                        ? 'text-red-400'
+                        : 'text-text-muted'
                   )}
                 >
                   {trade.status}

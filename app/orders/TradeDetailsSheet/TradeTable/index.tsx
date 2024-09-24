@@ -1,22 +1,24 @@
+'use client'
+
 import { useMemo, useState } from 'react'
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from '@tanstack/react-table'
 
+import { useIsDesktop } from '../../../../hooks'
 import { useTradeQuery } from '../../../../hooks/queries'
 
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../../components/ui/Table'
 import { Skeleton } from '../../../../components/ui'
 import TableFallback from '../../../../components/TableFallback'
 
 import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { Trade } from '../../../../types'
-import {
-  HeaderTableRow,
-  Table,
-  TableBody,
-  TableHead,
-  TableHeader,
-} from '../../../../components/ui/Table'
-import { useIsDesktop } from '../../../../hooks'
 
 interface Props {
   tradeId: string
@@ -62,7 +64,8 @@ const TradeTable = ({ tradeId }: Props) => {
               <TableHead
                 key={header.id}
                 colSpan={header.colSpan}
-                className={cn(header.id === 'Size' ? 'flex-1 lg:flex-[2]' : 'flex-1', {
+                className={cn('flex-1', {
+                  ['lg:flex-[2]']: header.id === 'Size',
                   ['justify-end']:
                     header.id === 'Size' ||
                     header.id === 'Entry' ||
@@ -86,12 +89,12 @@ const TradeTable = ({ tradeId }: Props) => {
                 <td
                   key={cell.id}
                   className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
+                    ['lg:flex-[2]']: cell.column.id === 'Size',
                     ['justify-end']:
                       cell.column.id === 'Size' ||
                       cell.column.id === 'Entry' ||
                       cell.column.id === 'Unr. PnL' ||
                       cell.column.id === 'Paid Fees',
-                    ['flex-1 lg:flex-[2]']: cell.column.id === 'Size',
                   })}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

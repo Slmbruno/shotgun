@@ -5,14 +5,15 @@ import { Circle, RefreshCcw } from 'lucide-react'
 import { ArrowDown, ArrowUp, Square, X } from 'lucide-react'
 
 import { TradeAction } from '../../../../types'
-import { Cell, TimeCell } from '../../../../components/tableCells'
+import { Cell } from '../../../../components/tableCells'
+import TransactionCell from '../../../../components/tableCells/TransactionCell'
 
 const columnHelper = createColumnHelper<TradeAction>()
 
 export const columns = [
   columnHelper.display({
     header: 'Time',
-    cell: ({ row }) => <TimeCell timestamp={row.original.block_time} />,
+    cell: ({ row }) => <TransactionCell action={row.original} />,
   }),
   columnHelper.display({
     header: 'Action',

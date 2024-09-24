@@ -1,17 +1,32 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Cell, EntryCell, SizeCell, TimeCell } from '../../../../components/tableCells'
+import { Cell, EntryCell, SizeCell } from '../../../../components/tableCells'
 import LiquidationCell from '../../../../components/tableCells/LiquidationCell'
 
 import { Trade } from '../../../../types'
 import { PROTOCOLS } from '../../../../constants/protocols'
+import { getTimeDifference } from '../../../../utils'
+import { Image } from '../../../../components/ui'
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
     header: 'Time',
-    cell: ({ row }) => <TimeCell timestamp={row.original.open_block_time} />,
+    cell: ({ row }) => (
+      <div>
+        {getTimeDifference(row.original.open_block_time)}
+
+        <div className="flex items-center gap-1">
+          <Image
+            alt=""
+            src={PROTOCOLS[row.original.protocol].image}
+            className="size-3 shrink-0 rounded-full border border-border"
+          />
+          <p className="text-text-secondary">{PROTOCOLS[row.original.protocol].name}</p>
+        </div>
+      </div>
+    ),
   }),
   columnHelper.display({
     header: 'Protocol',

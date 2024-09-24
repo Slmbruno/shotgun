@@ -6,19 +6,19 @@ import { VisibilityState, flexRender, getCoreRowModel, useReactTable } from '@ta
 
 import { useTradeQuery } from '../../../../hooks/queries'
 
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../../components/ui/Table'
 import { Skeleton } from '../../../../components/ui'
 import TableFallback from '../../../../components/TableFallback'
 
 import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { TradeAction } from '../../../../types'
-import {
-  HeaderTableRow,
-  Table,
-  TableBody,
-  TableHead,
-  TableHeader,
-} from '../../../../components/ui/Table'
 
 interface Props {
   tradeId: string
@@ -58,8 +58,9 @@ const TradeActionsTable = ({ tradeId }: Props) => {
               <TableHead
                 key={header.id}
                 colSpan={header.colSpan}
-                className={cn(header.id === 'Time' ? 'flex-[2.5]' : 'flex-1', {
+                className={cn(header.id === 'Time' ? 'flex-[4]' : 'flex-[2]', {
                   ['justify-end']:
+                    header.id === 'Action' ||
                     header.id === 'Size Delta' ||
                     header.id === 'Market Price' ||
                     header.id === 'Collateral Delta',
@@ -79,20 +80,20 @@ const TradeActionsTable = ({ tradeId }: Props) => {
 
       <TableBody>
         {table.getRowModel().rows?.length ? (
-          table.getRowModel().rows.map((row, index) => (
-            <tr key={row.id} className="flex">
+          table.getRowModel().rows.map((row) => (
+            <tr key={row.id} className="flex even:bg-[#222330]">
               {row.getVisibleCells().map((cell) => (
                 <td
                   key={cell.id}
                   className={cn(
                     'flex items-center truncate px-3 py-2 lg:px-4 lg:py-3',
-                    cell.column.id === 'Time' ? 'flex-[2.5]' : 'flex-1',
+                    cell.column.id === 'Time' ? 'flex-[4]' : 'flex-[2]',
                     {
                       ['justify-end']:
+                        cell.column.id === 'Action' ||
                         cell.column.id === 'Size Delta' ||
                         cell.column.id === 'Market Price' ||
                         cell.column.id === 'Collateral Delta',
-                      ['border-t border-border-background']: index > 0,
                     }
                   )}
                 >
