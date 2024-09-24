@@ -40,7 +40,7 @@ interface Props {
 }
 
 const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
-  const { id, wallet_address, protocol } = trade
+  const { id, wallet_address, protocol, unrealised_pnl } = trade
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormat()
@@ -64,10 +64,9 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     }
   }, [data, isLoading])
 
-  const { unrealisedPnL, roi } = useMemo(() => {
+  const { roi } = useMemo(() => {
     if (isLoading || timeSeriesData.length === 0)
       return {
-        unrealisedPnL: null,
         roi: null,
       }
 
@@ -75,7 +74,6 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     const lastPoint = datapoints[datapoints.length - 1]
 
     return {
-      unrealisedPnL: lastPoint?.y || null,
       roi: lastPoint?.value || null,
     } // TODO
   }, [isLoading, timeSeriesData])
@@ -125,7 +123,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                     <Skeleton className="flex h-9 w-40" />
                   ) : (
                     <p className="text-3xl font-semibold">
-                      {formatCurrency(unrealisedPnL)}{' '}
+                      {formatCurrency(unrealised_pnl)}{' '}
                       <span
                         className={cn(
                           'text-xl',
@@ -167,7 +165,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               </div>
             </div>
 
-            <TradeTable tradeId={id} unrealisedPnL={unrealisedPnL} />
+            <TradeTable tradeId={id} />
 
             <TradeActionsTable tradeId={id} />
           </div>
@@ -180,18 +178,18 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
       <SheetContent side="bottom" className="h-[75%]">
         <SheetTitle>Trade Details</SheetTitle>
 
-        <div className="flex size-full flex-col">
-          <TradeTable tradeId={id} unrealisedPnL={unrealisedPnL} />
+        <div className="flex flex-col">
+          <TradeTable tradeId={id} />
 
           <div className="border-y border-border-background px-4 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs lg:text-sm">Trade PnL</p>
+                <p className="text-xs lg:text-sm">Trade Unrealized PnL</p>
                 {isLoading ? (
                   <Skeleton className="flex h-9 w-40" />
                 ) : (
                   <p className="text-lg lg:text-3xl">
-                    {formatCurrency(unrealisedPnL)}{' '}
+                    {formatCurrency(unrealised_pnl)}{' '}
                     <span
                       className={cn(
                         'text-sm lg:text-xl',

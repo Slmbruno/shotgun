@@ -62,7 +62,7 @@ function Overview() {
               value={protocol ?? 'All'}
               onValueChange={(val: ProtocolKeys | 'All') => setProtocol(val === 'All' ? null : val)}
             >
-              <Select.SelectTrigger size="sm" className="w-28">
+              <Select.SelectTrigger size="sm" className="lg:w-28">
                 <div className="flex items-center gap-2">
                   {protocol && (
                     <Image

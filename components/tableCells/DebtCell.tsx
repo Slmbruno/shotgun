@@ -1,7 +1,7 @@
 import React from 'react'
 import { Row } from '@tanstack/react-table'
 
-import { useCurrencyFormat } from '../../hooks'
+import { useCurrencyFormat, useIsDesktop } from '../../hooks'
 
 import { DebtIcon } from '../Icons'
 
@@ -14,14 +14,25 @@ interface Props {
 const DebtCell = ({ row }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
+  const isDesktop = useIsDesktop()
+
+  if (isDesktop) {
+    return (
+      <div className="flex items-center gap-x-1 divide-x divide-border">
+        <p>{formatCurrency(row.original.size)}</p>
+        <p className="pl-1">{row.original.leverage.toFixed(1)}x</p>
+        <div className="flex items-center gap-1 pl-1">
+          <DebtIcon className="shrink-0" />
+          <p>{formatCurrency(row.original.collateral)}</p>
+        </div>
+      </div>
+    )
+  }
+
   return (
-    <div className="flex items-center gap-x-1 divide-x divide-border">
+    <div className="flex flex-col items-end">
       <p>{formatCurrency(row.original.size)}</p>
       <p className="pl-1">{row.original.leverage.toFixed(1)}x</p>
-      <div className="flex items-center gap-1 pl-1">
-        <DebtIcon className="shrink-0" />
-        <p>{formatCurrency(row.original.collateral)}</p>
-      </div>
     </div>
   )
 }

@@ -12,6 +12,7 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { MarketGlobalStats } from '../../../types'
 import { ProtocolKeys } from '../../../constants/protocols'
+import { TableBody } from '../../../components/ui/Table'
 
 type Props = {
   protocol: ProtocolKeys | null
@@ -86,7 +87,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
 
       <div className="max-h-full overflow-auto">
         <table className="min-w-full">
-          <tbody className="text-xs lg:text-sm">
+          <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <tr key={row.id} className="flex w-full">
@@ -109,7 +110,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
             ) : (
               <TableFallback colSpan={columns.length} />
             )}
-          </tbody>
+          </TableBody>
         </table>
       </div>
     </div>

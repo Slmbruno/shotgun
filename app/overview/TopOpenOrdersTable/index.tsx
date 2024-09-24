@@ -13,6 +13,7 @@ import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { Skeleton } from '../../../components/ui'
 import { ProtocolKeys } from '../../../constants/protocols'
+import { TableBody } from '../../../components/ui/Table'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -93,7 +94,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
           ))}
         </thead>
 
-        <tbody className="text-xs lg:text-sm">
+        <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
               <tr key={row.id} className="flex w-full">
@@ -112,7 +113,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
           ) : (
             <TableFallback colSpan={columnsData.length} />
           )}
-        </tbody>
+        </TableBody>
       </table>
     </div>
   )

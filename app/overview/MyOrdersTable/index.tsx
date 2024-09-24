@@ -6,8 +6,9 @@ import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-tabl
 
 import { useTraderTradesQuery } from '../../../hooks/queries'
 
-import { Skeleton, TabButton } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
+import { Skeleton, TabButton } from '../../../components/ui'
+import { Table, TableBody } from '../../../components/ui/Table'
 
 import { cn } from '../../../utils'
 import { columns } from './columns'
@@ -78,36 +79,34 @@ const MyOrdersTable = ({ protocol }: Props) => {
         ))}
       </div>
 
-      <div className="custom-scrollbar relative h-full overflow-auto">
-        <table className="size-full border-collapse">
-          <tbody className="text-xs lg:text-sm">
-            {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row, idx) => (
-                <tr
-                  key={row.id}
-                  className={cn('flex w-full cursor-pointer items-center hover:bg-hover', {
-                    'border-t border-border-background': idx > 0,
-                  })}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <td
-                      key={cell.id}
-                      className={cn(
-                        'flex truncate px-3 py-2 lg:px-4 lg:py-3',
-                        cell.column.id === 'Time' ? 'w-10' : 'flex-1'
-                      )}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : (
-              <TableFallback colSpan={columnsData.length} />
-            )}
-          </tbody>
-        </table>
-      </div>
+      <Table>
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row, idx) => (
+              <tr
+                key={row.id}
+                className={cn('flex w-full cursor-pointer items-center hover:bg-hover', {
+                  'border-t border-border-background': idx > 0,
+                })}
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <td
+                    key={cell.id}
+                    className={cn(
+                      'flex truncate px-3 py-2 lg:px-4 lg:py-3',
+                      cell.column.id === 'Time' ? 'w-10' : 'flex-1'
+                    )}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </Table>
     </div>
   )
 }

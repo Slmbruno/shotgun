@@ -13,7 +13,7 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { useSettingsStore } from '../../../stores'
-import { Table } from '../../../components/ui/Table'
+import { Table, TableBody } from '../../../components/ui/Table'
 import { ReferralStats, SortDir } from '../../../types'
 
 const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
@@ -99,7 +99,7 @@ const GlobalReferralsTable = () => {
           ))}
         </thead>
 
-        <tbody className="text-xs lg:text-sm">
+        <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
               <tr
@@ -133,7 +133,7 @@ const GlobalReferralsTable = () => {
           ) : (
             <TableFallback colSpan={columnsData.length} />
           )}
-        </tbody>
+        </TableBody>
       </Table>
 
       <TableFooter

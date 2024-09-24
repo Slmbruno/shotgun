@@ -63,6 +63,7 @@ const Traders = () => {
     selectedProtocols,
     Object.values(filters).filter((filter) => filter.isActive),
     listId
+    //TODO :enabled only when isFavorites
   )
 
   if (isDesktop) {

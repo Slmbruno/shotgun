@@ -57,7 +57,7 @@ const FollowersTable = ({ protocol }: Props) => {
       <table className="size-full border-collapse">
         <thead className="sticky top-0 z-10 border-b border-border-background text-xxs lg:text-sm">
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex">
+            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}

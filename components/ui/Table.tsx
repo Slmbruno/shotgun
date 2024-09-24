@@ -4,7 +4,7 @@ import { cn } from '../../utils'
 
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <div className="custom-scrollbar relative w-full overflow-auto">
+    <div className="custom-scrollbar relative size-full overflow-auto">
       <table
         ref={ref}
         className={cn('size-full caption-bottom border-collapse', className)}
@@ -23,6 +23,22 @@ const TableHeader = React.forwardRef<
 ))
 
 TableHeader.displayName = 'TableHeader'
+
+const TableHead = React.forwardRef<
+  HTMLTableCellElement,
+  React.ThHTMLAttributes<HTMLTableCellElement>
+>(({ className, ...props }, ref) => (
+  <th
+    ref={ref}
+    className={cn(
+      'flex items-center truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+      '[&:has([role=checkbox])]:pr-0',
+      className
+    )}
+    {...props}
+  />
+))
+TableHead.displayName = 'TableHead'
 
 const TableBody = React.forwardRef<
   HTMLTableSectionElement,
@@ -58,21 +74,13 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
 )
 TableRow.displayName = 'TableRow'
 
-const TableHead = React.forwardRef<
-  HTMLTableCellElement,
-  React.ThHTMLAttributes<HTMLTableCellElement>
+const HeaderTableRow = React.forwardRef<
+  HTMLTableRowElement,
+  React.HTMLAttributes<HTMLTableRowElement>
 >(({ className, ...props }, ref) => (
-  <th
-    ref={ref}
-    className={cn(
-      'flex items-center truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-      '[&:has([role=checkbox])]:pr-0',
-      className
-    )}
-    {...props}
-  />
+  <tr ref={ref} className={cn('flex border-y border-border-secondary', className)} {...props} />
 ))
-TableHead.displayName = 'TableHead'
+HeaderTableRow.displayName = 'HeaderTableRow'
 
 const TableCell = React.forwardRef<
   HTMLTableCellElement,
@@ -97,4 +105,14 @@ const TableCaption = React.forwardRef<
 ))
 TableCaption.displayName = 'TableCaption'
 
-export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption }
+export {
+  Table,
+  TableHeader,
+  HeaderTableRow,
+  TableBody,
+  TableFooter,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableCaption,
+}

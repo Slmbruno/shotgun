@@ -23,6 +23,7 @@ import { cn } from '../../../utils'
 import { ExchangeType, exchangeTypeLabelMap } from '../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
 import { useIsDesktop } from '../../../hooks'
+import { TableBody } from '../../../components/ui/Table'
 
 const columnHelper = createColumnHelper<FREntry>()
 
@@ -188,7 +189,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
             ))}
           </thead>
 
-          <tbody className="text-xs lg:text-sm">
+          <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <tr key={row.id} className="flex w-full">
@@ -207,7 +208,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
             ) : (
               <TableFallback colSpan={columnsData.length} />
             )}
-          </tbody>
+          </TableBody>
         </table>
       </div>
 

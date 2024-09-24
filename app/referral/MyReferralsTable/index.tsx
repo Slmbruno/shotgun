@@ -13,7 +13,7 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir } from '../../../types'
-import { Table } from '../../../components/ui/Table'
+import { Table, TableBody } from '../../../components/ui/Table'
 
 const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
 
@@ -58,7 +58,7 @@ const MyReferralsTable = () => {
       <Table>
         <thead className="sticky top-0 z-10 border-b border-border-background text-xxs lg:text-sm">
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex">
+            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}
@@ -93,7 +93,7 @@ const MyReferralsTable = () => {
           ))}
         </thead>
 
-        <tbody className="text-xs lg:text-sm">
+        <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
               <tr key={row.id} className="flex cursor-pointer even:bg-[#13141D]">
@@ -117,7 +117,7 @@ const MyReferralsTable = () => {
           ) : (
             <TableFallback colSpan={columnsData.length} />
           )}
-        </tbody>
+        </TableBody>
       </Table>
 
       <TableFooter
