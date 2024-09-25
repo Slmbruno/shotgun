@@ -1,35 +1,23 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { Image } from '../../../components/ui'
-import { EntryCell, SizeCell } from '../../../components/tableCells'
+import { Cell, EntryCell, SizeCell, TraderAddressCell } from '../../../components/tableCells'
 
 import { Trade } from '../../../types'
 import { getTimeDifference } from '../../../utils'
-import { PROTOCOLS } from '../../../constants/protocols'
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    header: 'Time',
+    header: '',
+    id: 'time',
     cell: ({ row }) => (
       <p className="text-text-muted">{getTimeDifference(row.original.open_block_time)}</p>
     ),
   }),
   columnHelper.display({
-    header: 'Protocol',
-    cell: ({ row }) => (
-      <div className="flex gap-2">
-        <Image
-          alt=""
-          src={PROTOCOLS[row.original.protocol].image}
-          width={16}
-          height={16}
-          className="rounded-full"
-        />
-        <p className="capitalize">{PROTOCOLS[row.original.protocol].name}</p>
-      </div>
-    ),
+    header: 'Trader',
+    cell: ({ row }) => <TraderAddressCell data={row.original} image />,
   }),
   columnHelper.display({
     header: 'Entry',
@@ -38,5 +26,13 @@ export const columns = [
   columnHelper.accessor('size', {
     header: 'Size',
     cell: ({ row }) => <SizeCell data={row.original} />,
+  }),
+  columnHelper.display({
+    header: 'Unr. PnL',
+    cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
+  }),
+  columnHelper.display({
+    header: 'PnL',
+    cell: ({ row }) => <Cell value={row.original.realised_pnl} />,
   }),
 ]

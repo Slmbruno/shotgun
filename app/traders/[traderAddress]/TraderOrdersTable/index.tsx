@@ -7,6 +7,15 @@ import { VisibilityState, flexRender, getCoreRowModel, useReactTable } from '@ta
 import { useIsDesktop } from '../../../../hooks'
 import { useTraderTradesQuery } from '../../../../hooks/queries'
 
+import {
+  Table,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../../components/ui/Table'
 import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
 import TableFallback from '../../../../components/TableFallback'
 import { Skeleton, TabSwitch } from '../../../../components/ui'
@@ -15,7 +24,6 @@ import { columns } from './columns'
 import { cn } from '../../../../utils'
 import { Trade, TradeStatus } from '../../../../types'
 import { ProtocolKeys } from '../../../../constants/protocols'
-import { Table, TableBody, TableHead, TableHeader } from '../../../../components/ui/Table'
 
 interface Props {
   address: string
@@ -106,10 +114,10 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
 
         <TabSwitch
           role="orders"
-          size={isDesktop ? 'medium' : 'small'}
+          className="w-fit"
           activeTab={activeTab}
           onChange={setActiveTab}
-          className="w-fit"
+          size={isDesktop ? 'medium' : 'small'}
           tabs={[
             { value: TradeStatus.OPEN, label: 'Open' },
             { value: TradeStatus.CLOSE, label: 'Closed' },
@@ -120,7 +128,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
       <Table className="h-[354px]">
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
+            <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
@@ -139,22 +147,18 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                   )}
                 </TableHead>
               ))}
-            </tr>
+            </HeaderTableRow>
           ))}
         </TableHeader>
 
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                onClick={(e) => handleRowClick(e, row.original)}
-                className="flex w-full cursor-pointer items-center even:bg-[#13141D]"
-              >
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (
-                  <td
+                  <TableCell
                     key={cell.id}
-                    className={cn('flex flex-1 truncate px-3 py-2 lg:px-4 lg:py-3', {
+                    className={cn('flex-1', {
                       ['justify-end']:
                         cell.column.id === 'size' ||
                         cell.column.id === 'Leverage' ||
@@ -164,9 +168,9 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
             ))
           ) : (
             <TableFallback colSpan={columnsData.length} />

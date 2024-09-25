@@ -7,10 +7,9 @@ import { Skeleton } from '../../../../components/ui'
 import TableFallback from '../../../../components/TableFallback'
 
 import { columns } from './columns'
-import { cn } from '../../../../utils'
 import { Trade } from '../../../../types'
 import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
-import { Table, TableBody } from '../../../../components/ui/Table'
+import { Table, TableBody, TableCell, TableRow } from '../../../../components/ui/Table'
 
 type Props = {
   tableData?: Trade[]
@@ -57,20 +56,13 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                onClick={(e) => handleRowClick(e, row.original)}
-                className="flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover"
-              >
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className={cn('flex flex-1 truncate px-3 py-2 lg:px-4 lg:py-3')}
-                  >
+                  <TableCell key={cell.id} className="flex-1">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
             ))
           ) : (
             <TableFallback colSpan={columnsData.length} />

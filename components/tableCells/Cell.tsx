@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-import { useCurrencyFormat } from '../../hooks'
+import { useCurrencyFormat, useIsDesktop } from '../../hooks'
 
 import { cn } from '../../utils'
 import { formatPercentage } from '../../utils/format'
@@ -22,6 +22,8 @@ const Cell = ({
   className = '',
   decimals = 0,
 }: Props) => {
+  const isDesktop = useIsDesktop()
+
   const { formatCurrency } = useCurrencyFormat()
 
   if (!value && value !== 0) {
@@ -44,7 +46,7 @@ const Cell = ({
       >
         {percentage
           ? formatPercentage(numberValue)
-          : formatCurrency(numberValue, { decimalPlaces: decimals })}
+          : formatCurrency(numberValue, { decimalPlaces: decimals, abbreviate: !isDesktop })}
       </p>
     )
 
@@ -52,7 +54,7 @@ const Cell = ({
     <p className={className}>
       {percentage
         ? formatPercentage(numberValue)
-        : formatCurrency(numberValue, { decimalPlaces: decimals })}
+        : formatCurrency(numberValue, { decimalPlaces: decimals, abbreviate: !isDesktop })}
     </p>
   )
 }

@@ -1,7 +1,6 @@
 'use client'
 
 import Head from 'next/head'
-import { useState } from 'react'
 import { parseAsStringEnum, useQueryState } from 'nuqs'
 
 import {
@@ -11,9 +10,9 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../components/ui/Select'
-import { TabSwitch } from '../../components/ui'
 
 import { Tier, tierLabelMap } from '../../types'
+import PerpsSwitch from '../../components/PerpsSwitch'
 
 const GraphCard = ({
   title,
@@ -32,7 +31,6 @@ const GraphCard = ({
 )
 
 function Referral() {
-  const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [tier, setTier] = useQueryState(
     'tier',
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
@@ -51,15 +49,7 @@ function Referral() {
         <h1 className="text-2xl font-semibold">Platform Stats</h1>
 
         <div className="flex items-center justify-between gap-6">
-          <TabSwitch
-            activeTab={activeTab}
-            tabs={[
-              { value: 'Perps', label: 'Perps' },
-              { value: 'Spot', label: 'Spot' },
-            ]}
-            role="perps"
-            onChange={setActiveTab}
-          />
+          <PerpsSwitch />
 
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
             <SelectTrigger className="lg:w-[150px]">

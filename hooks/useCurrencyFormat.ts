@@ -2,8 +2,8 @@ import { useCallback } from 'react'
 
 import useCurrenciesApi from './useCurrenciesApi'
 
+import { formatAmount } from '../utils/format'
 import { CurrencyKeys } from '../types/currencies'
-import { abbreviateNumber } from '../utils/format'
 
 interface FormatCurrencyOptions {
   withCode?: boolean
@@ -42,56 +42,21 @@ const useCurrencyFormat = () => {
     [currencyId, currencyMultiplier]
   )
 
-  // const formatTokenPrice = useCallback(
-  //   (value: number | null) => {
-  //     if (value === null) return 'No price'
-
-  //     const numberValue = switchCurrencies(value)
-
-  //     let decimalPlaces = 2
-
-  //     if (numberValue === 0) {
-  //       return `${prefix}${numberValue.toFixed(2)}${sufix}`
-  //     }
-
-  //     // breakpoint on 1.2 to offset stablecoins
-  //     if (numberValue < 1.2) {
-  //       decimalPlaces = 4
-  //     }
-
-  //     return `${prefix}${numberValue
-  //       .toFixed(decimalPlaces)
-  //       .replace(/\d(?=(\d{3})+\.)/g, '$&,')}${sufix}`
-  //   },
-  //   [prefix, sufix, switchCurrencies]
-  // )
-
   const formatCurrency = useCallback(
     (value: number | string | null, options?: FormatCurrencyOptions) => {
       if (value === null) return 'No price'
 
-      const decimalPlaces = options?.decimalPlaces ?? 2
-
       const numberValue = switchCurrencies(value)
 
-      let sign = ''
-      let formattedValue = ''
+      const sign = numberValue < 0 ? '-' : ''
 
-      if (numberValue < 0) {
-        sign = '-'
+      const formattedValue = formatAmount(numberValue, {
+        decimals: options?.decimalPlaces,
+        abbreviate: options?.abbreviate,
+        absolute: true,
+      })
 
-        return `${sign}${prefix}${Math.abs(numberValue)
-          .toFixed(decimalPlaces)
-          .replace(/\d(?=(\d{3})+(?!\d))/g, '$&,')}${sufix}`
-      }
-
-      if (options?.abbreviate && numberValue >= 1000) {
-        formattedValue = abbreviateNumber(numberValue)
-      } else {
-        formattedValue = numberValue.toFixed(decimalPlaces).replace(/\d(?=(\d{3})+(?!\d))/g, '$&,')
-      }
-
-      return `${sign}${prefix}${formattedValue}${sufix}`
+      return sign + prefix + formattedValue + sufix
     },
     [prefix, sufix, switchCurrencies]
   )

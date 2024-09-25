@@ -18,7 +18,16 @@ import { useIsDesktop } from '../../../hooks'
 import { mobileColumns } from './mobileColumns'
 import { MarketGlobalStats } from '../../../types'
 import { PROTOCOLS, ProtocolKeys } from '../../../constants/protocols'
-import { Table, TableBody, TableCell, TableHead, TableHeader } from '../../../components/ui/Table'
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../../../components/ui/Table'
+import PerpsSwitch from '../../../components/PerpsSwitch'
 
 const tabs = ['tokens', 'protocols'] as const
 
@@ -26,7 +35,6 @@ const MarketsTable = () => {
   const [inputValue, setInputValue] = useState('')
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
-  const [perpsTab, setPerpsTab] = useState<'Perps' | 'Spot'>('Perps')
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
   const [selectedRow, setSelectedRow] = useState<MarketGlobalStats | null>(null)
 
@@ -109,16 +117,7 @@ const MarketsTable = () => {
     <>
       <div className="flex justify-between gap-3 px-4 py-3 lg:px-0">
         <div className="flex w-full items-center justify-between gap-6 lg:justify-start">
-          <TabSwitch
-            role="perps"
-            activeTab={perpsTab}
-            size={isDesktop ? 'medium' : 'small'}
-            onChange={setPerpsTab}
-            tabs={[
-              { value: 'Perps', label: 'Perps' },
-              { value: 'Spot', label: 'Spot' },
-            ]}
-          />
+          <PerpsSwitch />
 
           <TabSwitch
             role="market_type"
@@ -153,7 +152,7 @@ const MarketsTable = () => {
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
+            <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
@@ -170,7 +169,7 @@ const MarketsTable = () => {
                     flexRender(header.column.columnDef.header, header.getContext())}
                 </TableHead>
               ))}
-            </tr>
+            </HeaderTableRow>
           ))}
         </TableHeader>
 
@@ -178,10 +177,7 @@ const MarketsTable = () => {
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
               <Fragment key={row.id}>
-                <tr
-                  onClick={() => handleRowClick(row.original)}
-                  className={cn('flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover')}
-                >
+                <TableRow onClick={() => handleRowClick(row.original)}>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
@@ -196,7 +192,7 @@ const MarketsTable = () => {
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
-                </tr>
+                </TableRow>
               </Fragment>
             ))
           ) : (

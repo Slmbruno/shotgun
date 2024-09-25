@@ -54,7 +54,7 @@ const TraderStatsTable = ({ protocol }: Props) => {
     percentage = false,
   }: TableRowProps) => {
     return (
-      <tr className="flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover">
+      <tr className="flex w-full cursor-pointer odd:bg-[#171821] hover:bg-hover">
         <td className="flex flex-1 items-center truncate px-1.5 py-2 lg:px-4 lg:py-3">
           {statsKeysLabelMap[stat]}
         </td>

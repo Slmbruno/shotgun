@@ -22,7 +22,7 @@ import OpenInterestTable from './OpenInterestTable'
 import { cn } from '../../utils'
 import { SeriesMap } from '../../utils/timeSeries'
 import { TimeSeriesEntry } from '../../types/timeSeries'
-import { envEnabledProtocols, ProtocolKeys } from '../../constants/protocols'
+import { allProtocols, ProtocolKeys } from '../../constants/protocols'
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
 
 type Props = {
@@ -50,10 +50,10 @@ function OpenInterest() {
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     token: parseAsString.withDefault('BTC'),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
-      envEnabledProtocols
+      allProtocols
     ),
   })
-
+  console.log('allProtocols', allProtocols)
   const { data, isLoading } = useOITimeSeriesQueries({
     protocols,
     token,
@@ -100,9 +100,6 @@ function OpenInterest() {
       data: seriesData,
     }
   }, [data])
-
-  console.log('seriesData', seriesData)
-  console.log('commulativeData', cummulativeData)
 
   return (
     <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>

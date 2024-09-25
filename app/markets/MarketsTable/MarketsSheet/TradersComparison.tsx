@@ -112,13 +112,13 @@ const TradersComparison = ({ data }: Props) => {
       </div>
 
       <div className="flex flex-col">
-        <Row name="avg_win_rate" percentage className="bg-[#13141D]" />
+        <Row name="avg_win_rate" percentage className="bg-[#171821]" />
         <Row name="avg_volume" currency />
-        <Row name="avg_leverage" leverage className="bg-[#13141D]" />
+        <Row name="avg_leverage" leverage className="bg-[#171821]" />
         <Row name="avg_trade_count" />
-        <Row name="avg_pnl" className="bg-[#13141D]" />
+        <Row name="avg_pnl" className="bg-[#171821]" />
         <Row name="avg_roi" percentage />
-        <Row name="avg_profit_rate" percentage className="bg-[#13141D]" />
+        <Row name="avg_profit_rate" percentage className="bg-[#171821]" />
       </div>
     </div>
   )

@@ -4,10 +4,21 @@ import { useEffect, useMemo, useState } from 'react'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
+import { useIsDesktop } from '../../../hooks'
 import { useTradesQuery } from '../../../hooks/queries'
 
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../components/ui/Table'
 import TradeDetailsSheet from '../TradeDetailsSheet'
 import TableFooter from '../../../components/TableFooter'
+import PerpsSwitch from '../../../components/PerpsSwitch'
 import { Skeleton, TabSwitch } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
@@ -16,8 +27,6 @@ import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { envEnabledProtocols, ProtocolKeys } from '../../../constants/protocols'
-import { useIsDesktop } from '../../../hooks'
-import { Table, TableBody, TableCell, TableHead, TableHeader } from '../../../components/ui/Table'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -29,7 +38,6 @@ interface Props {
 }
 
 const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props) => {
-  const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [selectedTokens, setSelectedTokens] = useState<string[]>(tokens)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
@@ -113,16 +121,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
       {withFilters && (
         <div className="flex justify-between gap-3 px-4 py-3 lg:px-0">
           <div className="flex w-full items-center justify-between gap-6 lg:justify-start">
-            <TabSwitch
-              activeTab={activeTab}
-              tabs={[
-                { value: 'Perps', label: 'Perps' },
-                { value: 'Spot', label: 'Spot' },
-              ]}
-              role="perps"
-              size={isDesktop ? 'medium' : 'small'}
-              onChange={setActiveTab}
-            />
+            <PerpsSwitch />
 
             <TabSwitch
               role="trades_status"
@@ -146,25 +145,21 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
       <Table>
         <TableHeader className="bg-[#1C1D28]">
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
+            <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn(
-                    '!p-1.5',
-                    header.id === 'open_block_time' ? 'w-8 !pr-0' : 'flex-1',
-                    {
-                      ['justify-end']:
-                        header.id === 'size' ||
-                        header.id === 'Leverage' ||
-                        header.id === 'Unr. PnL' ||
-                        header.id === 'Paid Fees' ||
-                        header.id === 'Liq. Price' ||
-                        header.id === 'open_block_time',
-                      ['bg-background']: withFilters,
-                    }
-                  )}
+                  className={cn(header.id === 'open_block_time' ? 'w-8' : 'flex-1', {
+                    ['justify-end']:
+                      header.id === 'size' ||
+                      header.id === 'Leverage' ||
+                      header.id === 'Unr. PnL' ||
+                      header.id === 'Paid Fees' ||
+                      header.id === 'Liq. Price' ||
+                      header.id === 'open_block_time',
+                    ['bg-background']: withFilters,
+                  })}
                 >
                   {!header.isPlaceholder && (
                     <div
@@ -193,39 +188,31 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                   )}
                 </TableHead>
               ))}
-            </tr>
+            </HeaderTableRow>
           ))}
         </TableHeader>
 
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                onClick={(e) => handleRowClick(e, row.original)}
-                className="flex w-full cursor-pointer even:bg-[#13141D]"
-              >
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(
-                      '!p-1.5',
-                      {
-                        ['justify-end']:
-                          cell.column.id === 'size' ||
-                          cell.column.id === 'Leverage' ||
-                          cell.column.id === 'Unr. PnL' ||
-                          cell.column.id === 'Paid Fees' ||
-                          cell.column.id === 'Liq. Price' ||
-                          cell.column.id === 'open_block_time',
-                      },
-                      cell.column.id === 'open_block_time' ? 'w-8 !pr-0' : 'flex-1'
-                    )}
+                    className={cn(cell.column.id === 'open_block_time' ? 'w-8' : 'flex-1', {
+                      ['justify-end']:
+                        cell.column.id === 'size' ||
+                        cell.column.id === 'Leverage' ||
+                        cell.column.id === 'Unr. PnL' ||
+                        cell.column.id === 'Paid Fees' ||
+                        cell.column.id === 'Liq. Price' ||
+                        cell.column.id === 'open_block_time',
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}
-              </tr>
+              </TableRow>
             ))
           ) : (
             <TableFallback colSpan={columnsData.length} />

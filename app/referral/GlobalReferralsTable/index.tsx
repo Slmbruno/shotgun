@@ -13,7 +13,15 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { useSettingsStore } from '../../../stores'
-import { Table, TableBody } from '../../../components/ui/Table'
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../../../components/ui/Table'
 import { ReferralStats, SortDir } from '../../../types'
 
 const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
@@ -60,15 +68,14 @@ const GlobalReferralsTable = () => {
   return (
     <>
       <Table>
-        <thead className="sticky top-0 z-10 border-b border-border-background text-xxs lg:text-sm">
+        <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex">
+            <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <th
+                <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
                   className={cn(
-                    'flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
                     {
                       ['justify-end']:
                         header.id === '#' ||
@@ -78,7 +85,7 @@ const GlobalReferralsTable = () => {
                         header.id === 'Users Registered' ||
                         header.column.id === 'Total Earnings / Points',
                     },
-                    header.id === '#' ? 'w-8 !pr-0' : 'flex-1'
+                    header.id === '#' ? 'w-8' : 'flex-1'
                   )}
                 >
                   {!header.isPlaceholder && (
@@ -93,27 +100,26 @@ const GlobalReferralsTable = () => {
                       {flexRender(header.column.columnDef.header, header.getContext())}
                     </div>
                   )}
-                </th>
+                </TableHead>
               ))}
-            </tr>
+            </HeaderTableRow>
           ))}
-        </thead>
+        </TableHeader>
 
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <tr
+              <TableRow
                 key={row.id}
-                className={cn('flex cursor-pointer even:bg-[#13141D]', {
+                className={cn({
                   ['bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]']:
                     row.original.wallet_address === wallet?.address,
                 })}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <td
+                  <TableCell
                     key={cell.id}
                     className={cn(
-                      'flex items-center truncate px-3 py-2 lg:px-4 lg:py-3',
                       {
                         ['justify-end']:
                           cell.column.id === '#' ||
@@ -122,13 +128,13 @@ const GlobalReferralsTable = () => {
                           cell.column.id === 'Users Registered' ||
                           cell.column.id === 'Total Earnings / Points',
                       },
-                      cell.column.id === '#' ? 'w-8 !pr-0' : 'flex-1'
+                      cell.column.id === '#' ? 'w-8' : 'flex-1'
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
             ))
           ) : (
             <TableFallback colSpan={columnsData.length} />

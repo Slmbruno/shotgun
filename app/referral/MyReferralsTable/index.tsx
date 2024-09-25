@@ -13,7 +13,15 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { SortDir } from '../../../types'
-import { Table, TableBody } from '../../../components/ui/Table'
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../../../components/ui/Table'
 
 const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
 
@@ -56,24 +64,21 @@ const MyReferralsTable = () => {
   return (
     <>
       <Table>
-        <thead className="sticky top-0 z-10 border-b border-border-background text-xxs lg:text-sm">
+        <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
+            <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <th
+                <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn(
-                    'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                    {
-                      ['justify-end']:
-                        header.id === 'Users Registered' ||
-                        header.id === 'Total Users' ||
-                        header.id === 'Total Orders' ||
-                        header.id === 'Total Volume' ||
-                        header.id === 'Total Points',
-                    }
-                  )}
+                  className={cn('flex-1', {
+                    ['justify-end']:
+                      header.id === 'Total Users' ||
+                      header.id === 'Total Orders' ||
+                      header.id === 'Total Volume' ||
+                      header.id === 'Total Points' ||
+                      header.id === 'Users Registered',
+                  })}
                 >
                   {!header.isPlaceholder && (
                     <div
@@ -87,32 +92,32 @@ const MyReferralsTable = () => {
                       {flexRender(header.column.columnDef.header, header.getContext())}
                     </div>
                   )}
-                </th>
+                </TableHead>
               ))}
-            </tr>
+            </HeaderTableRow>
           ))}
-        </thead>
+        </TableHeader>
 
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="flex cursor-pointer even:bg-[#13141D]">
+              <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
-                  <td
+                  <TableCell
                     key={cell.id}
-                    className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
+                    className={cn('flex-1', {
                       ['justify-end']:
-                        cell.column.id === 'Users Registered' ||
                         cell.column.id === 'Total Users' ||
                         cell.column.id === 'Total Orders' ||
                         cell.column.id === 'Total Volume' ||
-                        cell.column.id === 'Total Points',
+                        cell.column.id === 'Total Points' ||
+                        cell.column.id === 'Users Registered',
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
             ))
           ) : (
             <TableFallback colSpan={columnsData.length} />

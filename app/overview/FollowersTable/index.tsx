@@ -5,6 +5,15 @@ import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-tabl
 
 import { useTradersQuery } from '../../../hooks/queries'
 
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+  TableRow,
+  TableCell,
+} from '../../../components/ui/Table'
 import { Skeleton } from '../../../components/ui'
 import TableFallback from '../../../components/TableFallback'
 
@@ -53,76 +62,57 @@ const FollowersTable = ({ protocol }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background">
-      <table className="size-full border-collapse">
-        <thead className="sticky top-0 z-10 border-b border-border-background text-xxs lg:text-sm">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex border-y border-border-secondary">
-              {headerGroup.headers.map((header) => (
-                <th
-                  key={header.id}
-                  colSpan={header.colSpan}
-                  className={cn(
-                    'flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                    header.id === '#' ? 'w-10' : 'flex-1',
-                    {
-                      ['justify-end']:
-                        header.id === 'Followers' ||
-                        header.id === 'PnL' ||
-                        header.id === 'ROI' ||
-                        header.id === 'Win Rate',
-                    }
-                  )}
-                >
-                  {!header.isPlaceholder && (
-                    <div
-                      className={cn(
-                        'flex items-center gap-1 truncate',
-                        header.column.getCanSort()
-                          ? 'cursor-pointer select-none hover:text-text'
-                          : 'pointer-events-none'
-                      )}
-                    >
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-                    </div>
-                  )}
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-
-        <tbody className="text-xs lg:text-sm">
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex w-full">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <HeaderTableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                colSpan={header.colSpan}
+                className={cn(header.id === '#' ? '' : 'flex-1', {
+                  'justify-end': header.id !== 'Trader',
+                })}
+              >
+                {!header.isPlaceholder && (
+                  <div
                     className={cn(
-                      'flex items-center truncate px-3 py-2 lg:px-4 lg:py-3',
-                      cell.column.id === '#' ? 'w-10' : 'flex-1',
-                      {
-                        ['justify-end']:
-                          cell.column.id === 'Followers' ||
-                          cell.column.id === 'PnL' ||
-                          cell.column.id === 'ROI' ||
-                          cell.column.id === 'Win Rate',
-                        ['border-t border-border-background']: index > 0,
-                      }
+                      'flex items-center gap-1 truncate',
+                      header.column.getCanSort()
+                        ? 'cursor-pointer select-none hover:text-text'
+                        : 'pointer-events-none'
                     )}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </tbody>
-      </table>
-    </div>
+                    {flexRender(header.column.columnDef.header, header.getContext())}
+                  </div>
+                )}
+              </TableHead>
+            ))}
+          </HeaderTableRow>
+        ))}
+      </TableHeader>
+
+      <TableBody>
+        {table.getRowModel().rows?.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow key={row.id}>
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  className={cn(cell.column.id === '#' ? '' : 'flex-1', {
+                    'justify-end': cell.column.id !== 'Trader',
+                  })}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback colSpan={columnsData.length} />
+        )}
+      </TableBody>
+    </Table>
   )
 }
 

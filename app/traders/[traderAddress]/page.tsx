@@ -38,10 +38,11 @@ import {
 import RankStats from './RankStats'
 import TraderStats from './TraderStats'
 import ActivityFeed from '../ActivityFeed'
+import { Image } from '../../../components/ui'
 import TraderStatsTable from './TraderStatsTable'
 import Dropdown from '../../../components/Dropdown'
 import TraderOrdersTable from './TraderOrdersTable'
-import { Image, TabSwitch } from '../../../components/ui'
+import PerpsSwitch from '../../../components/PerpsSwitch'
 import FavoritesButton from '../Favorites/FavoritesButton'
 import BottomMenu, { BottomMenuRoute } from '../../../components/BottomMenu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
@@ -60,7 +61,6 @@ const navItems: BottomMenuRoute[] = [
 
 const TraderPage = () => {
   const [selected, setSelected] = useState('Stats')
-  const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
 
   const [protocol, setProtocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
 
@@ -135,15 +135,7 @@ const TraderPage = () => {
                 </BreadcrumbList>
               </Breadcrumb>
 
-              <TabSwitch
-                activeTab={activeTab}
-                tabs={[
-                  { value: 'Perps', label: 'Perps' },
-                  { value: 'Spot', label: 'Spot' },
-                ]}
-                role="perps"
-                onChange={setActiveTab}
-              />
+              <PerpsSwitch />
             </div>
 
             <div className="mb-4 flex items-center gap-4">

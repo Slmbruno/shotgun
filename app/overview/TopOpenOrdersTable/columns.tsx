@@ -1,6 +1,6 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { TraderCell, SizeCell, EntryCell } from '../../../components/tableCells'
+import { SizeCell, EntryCell, TraderAddressCell, Cell } from '../../../components/tableCells'
 
 import { Trade } from '../../../types'
 
@@ -9,7 +9,7 @@ const columnHelper = createColumnHelper<Trade>()
 export const columns = [
   columnHelper.display({
     header: 'Trader',
-    cell: ({ row }) => <TraderCell address={row.original.wallet_address} />,
+    cell: ({ row }) => <TraderAddressCell data={row.original} image />,
   }),
   columnHelper.display({
     header: 'Entry',
@@ -18,5 +18,9 @@ export const columns = [
   columnHelper.accessor('size', {
     header: 'Size',
     cell: ({ row }) => <SizeCell data={row.original} />,
+  }),
+  columnHelper.display({
+    header: 'Unr. PnL',
+    cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
   }),
 ]

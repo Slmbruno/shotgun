@@ -12,7 +12,7 @@ export const columns = [
   columnHelper.display({
     id: 'Trader',
     header: () => null,
-    cell: ({ row }) => <TraderAddressCell row={row} />,
+    cell: ({ row }) => <TraderAddressCell data={row.original} />,
   }),
   columnHelper.display({
     id: 'Entry',

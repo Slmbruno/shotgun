@@ -6,6 +6,15 @@ import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } 
 
 import { useTradesQuery } from '../../../hooks/queries'
 
+import {
+  Table,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../components/ui/Table'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
@@ -13,7 +22,6 @@ import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { Skeleton } from '../../../components/ui'
 import { ProtocolKeys } from '../../../constants/protocols'
-import { TableBody } from '../../../components/ui/Table'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -63,59 +71,57 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar relative h-full overflow-auto rounded-xl border border-border-background">
-      <table className="size-full border-collapse">
-        <thead className="sticky top-0 z-10 grid border-b border-border-background text-xxs lg:text-sm">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="flex">
-              {headerGroup.headers.map((header) => (
-                <th
-                  key={header.id}
-                  colSpan={header.colSpan}
-                  className={cn(
-                    'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none'
-                  )}
-                >
-                  {!header.isPlaceholder && (
-                    <div
-                      className={cn(
-                        'flex items-center gap-1 truncate',
-                        header.column.getCanSort()
-                          ? 'cursor-pointer select-none hover:text-text'
-                          : 'pointer-events-none'
-                      )}
-                    >
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-                    </div>
-                  )}
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-
-        <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row, index) => (
-              <tr key={row.id} className="flex w-full">
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
-                      'border-t border-border-background': index > 0,
-                    })}
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <HeaderTableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                colSpan={header.colSpan}
+                className={cn('flex-1', {
+                  'justify-end': header.id === 'size' || header.id === 'Unr. PnL',
+                })}
+              >
+                {!header.isPlaceholder && (
+                  <div
+                    className={cn(
+                      'flex items-center gap-1 truncate',
+                      header.column.getCanSort()
+                        ? 'cursor-pointer select-none hover:text-text'
+                        : 'pointer-events-none'
+                    )}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </table>
-    </div>
+                    {flexRender(header.column.columnDef.header, header.getContext())}
+                  </div>
+                )}
+              </TableHead>
+            ))}
+          </HeaderTableRow>
+        ))}
+      </TableHeader>
+
+      <TableBody>
+        {table.getRowModel().rows?.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow key={row.id}>
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  className={cn('flex-1', {
+                    'justify-end': cell.column.id === 'size' || cell.column.id === 'Unr. PnL',
+                  })}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback colSpan={columnsData.length} />
+        )}
+      </TableBody>
+    </Table>
   )
 }
 

@@ -12,6 +12,8 @@ import {
   TableHead,
   TableHeader,
   HeaderTableRow,
+  TableRow,
+  TableCell,
 } from '../../../../components/ui/Table'
 import { Skeleton } from '../../../../components/ui'
 import TableFallback from '../../../../components/TableFallback'
@@ -84,11 +86,11 @@ const TradeTable = ({ tradeId }: Props) => {
       <TableBody>
         {table.getRowModel().rows?.length ? (
           table.getRowModel().rows.map((row) => (
-            <tr key={row.id} className="flex">
+            <TableRow key={row.id}>
               {row.getVisibleCells().map((cell) => (
-                <td
+                <TableCell
                   key={cell.id}
-                  className={cn('flex flex-1 items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
+                  className={cn('flex-1', {
                     ['lg:flex-[2]']: cell.column.id === 'Size',
                     ['justify-end']:
                       cell.column.id === 'Size' ||
@@ -98,9 +100,9 @@ const TradeTable = ({ tradeId }: Props) => {
                   })}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
+                </TableCell>
               ))}
-            </tr>
+            </TableRow>
           ))
         ) : (
           <TableFallback colSpan={columnsData.length} />

@@ -18,10 +18,19 @@ import {
   SelectTrigger,
   SelectContent,
 } from '../../../components/ui/Select'
+import {
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../components/ui/Table'
 import ProtocolsDialog from './ProtocolsDialog'
+import { Skeleton } from '../../../components/ui'
 import Switch from '../../../components/ui/Switch'
 import TableFooter from '../../../components/TableFooter'
-import { Skeleton, TabSwitch } from '../../../components/ui'
+import PerpsSwitch from '../../../components/PerpsSwitch'
 import TableFallback from '../../../components/TableFallback'
 
 import { cn } from '../../../utils'
@@ -52,7 +61,6 @@ type Props = {
 
 const TradersTable = ({ protocols, tier, setTier }: Props) => {
   const [pagination] = useState<Pagination>([]) // TODO
-  const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
 
   const router = useRouter()
@@ -159,14 +167,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
     <div className="flex size-full flex-col">
       {isDesktop ? (
         <div className="flex items-center justify-between px-5 py-[10px]">
-          <TabSwitch
-            activeTab={activeTab}
-            tabs={[
-              { value: 'Perps', label: 'Perps' },
-              { value: 'Spot', label: 'Spot' },
-            ]}
-            onChange={setActiveTab}
-          />
+          <PerpsSwitch />
 
           <div className="flex justify-end gap-4">
             <div className="flex items-center gap-3">
@@ -230,20 +231,17 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
         className="custom-scrollbar relative h-full w-full overflow-auto"
       >
         <table className="size-full border-collapse">
-          <thead className="sticky top-0 z-10 text-xs lg:text-sm">
+          <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex border-y border-border-secondary">
+              <HeaderTableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <th
+                  <TableHead
                     key={header.id}
-                    className={cn(
-                      'flex truncate bg-background px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                      {
-                        'flex-[2]': header.id === 'Account',
-                        'w-8 !pr-0': header.id === 'Favorites',
-                        'flex-1 justify-end': header.id !== 'Account' && header.id !== 'Favorites',
-                      }
-                    )}
+                    className={cn({
+                      'flex-[2]': header.id === 'Account',
+                      'w-8 !pr-0': header.id === 'Favorites',
+                      'flex-1 justify-end': header.id !== 'Account' && header.id !== 'Favorites',
+                    })}
                   >
                     {!header.isPlaceholder && (
                       <div
@@ -288,14 +286,13 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                         )}
                       </div>
                     )}
-                  </th>
+                  </TableHead>
                 ))}
-              </tr>
+              </HeaderTableRow>
             ))}
-          </thead>
+          </TableHeader>
 
-          <tbody
-            className="relative text-xxs lg:text-sm"
+          <TableBody
             style={{ height: data.length === 0 ? '100%' : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
           >
             {table.getRowModel().rows?.length ? (
@@ -303,7 +300,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                 const row = rows[virtualRow.index]
 
                 return (
-                  <tr
+                  <TableRow
                     data-index={virtualRow.index} //needed for dynamic row height measurement
                     ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
                     key={row.id}
@@ -313,35 +310,32 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                         `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ''}`
                       )
                     }
-                    className={cn(
-                      'absolute flex w-full cursor-pointer even:bg-[#13141D] hover:bg-hover',
-                      {
-                        'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]':
-                          row.original.wallet_address === wallet?.address,
-                      }
-                    )}
+                    className={cn('absolute', {
+                      'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]':
+                        row.original.wallet_address === wallet?.address,
+                    })}
                     style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <td
+                      <TableCell
                         key={cell.id}
-                        className={cn('flex items-center truncate px-3 py-2 lg:px-4 lg:py-3', {
-                          'w-8 !pr-0': cell.column.id === 'Favorites',
+                        className={cn({
+                          'w-8': cell.column.id === 'Favorites',
                           'flex-[2]': cell.column.id === 'Account',
                           'flex-1 justify-end':
                             cell.column.id !== 'Account' && cell.column.id !== 'Favorites',
                         })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </td>
+                      </TableCell>
                     ))}
-                  </tr>
+                  </TableRow>
                 )
               })
             ) : (
               <TableFallback colSpan={columnsData.length} />
             )}
-          </tbody>
+          </TableBody>
         </table>
       </div>
 
