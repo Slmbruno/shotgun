@@ -45,7 +45,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
     Protocol: isDesktop,
     Leverage: isDesktop,
     'Paid Fees': isDesktop,
-    PnL: activeTab !== TradeStatus.OPEN,
+    PnL: activeTab === TradeStatus.CLOSE,
     'Unr. PnL': activeTab === TradeStatus.OPEN,
     'Liq. Price': activeTab === TradeStatus.OPEN && isDesktop,
   })
@@ -92,7 +92,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
       Protocol: isDesktop,
       Leverage: isDesktop,
       'Paid Fees': isDesktop,
-      PnL: activeTab !== TradeStatus.OPEN,
+      PnL: activeTab === TradeStatus.CLOSE,
       'Unr. PnL': activeTab === TradeStatus.OPEN,
       'Liq. Price': activeTab === TradeStatus.OPEN && isDesktop,
     })
@@ -135,7 +135,8 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                   colSpan={header.colSpan}
                   className={cn('flex-1', {
                     ['justify-end']:
-                      header.id === 'size' ||
+                      header.id === 'PnL' ||
+                      header.id === 'Size' ||
                       header.id === 'Leverage' ||
                       header.id === 'Unr. PnL' ||
                       header.id === 'Paid Fees' ||
@@ -160,7 +161,8 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                     key={cell.id}
                     className={cn('flex-1', {
                       ['justify-end']:
-                        cell.column.id === 'size' ||
+                        cell.column.id === 'PnL' ||
+                        cell.column.id === 'Size' ||
                         cell.column.id === 'Leverage' ||
                         cell.column.id === 'Unr. PnL' ||
                         cell.column.id === 'Paid Fees' ||

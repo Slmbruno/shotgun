@@ -27,9 +27,9 @@ const LiquidationCell = ({ row }: Props) => {
           {isLiquidated && <Skull size={12} className="stroke-[#E57070]" />}
           <p>{formatCurrency(row.original.liquidation_price)}</p>
         </div>
-        <p className="text-text-secondary">
+        {/* <p className="text-text-secondary">
           Market≈{formatCurrency(row.original.index_token.price)}
-        </p>
+        </p> */}
       </div>
       {isLiquidated ? (
         <div className="flex h-0.5 w-full gap-0.5 rounded-full bg-[#21263D] lg:h-1">

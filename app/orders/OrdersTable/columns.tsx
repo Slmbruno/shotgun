@@ -53,4 +53,8 @@ export const columns = [
     header: 'Unr. PnL',
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
   }),
+  columnHelper.display({
+    header: 'PnL',
+    cell: ({ row }) => <Cell value={row.original.realised_pnl} />,
+  }),
 ]

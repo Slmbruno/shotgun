@@ -77,11 +77,11 @@ export const queryKeys = {
     tokens: string[]
   ) => ['avgTraderStatsAggregated', aggregatedBy, protocols, tokens],
   globalStatsAggregated: (args: GlobalStatsQueryArgs) => ['globalStatsAggregated', args],
-  traderTimeSeries: (traderAddress: string, protocol: ProtocolKeys | null, tier: Tier) => [
-    'traderTimeseries',
-    traderAddress,
-    protocol,
-    tier,
-  ],
+  traderTimeSeries: (
+    traderAddress: string,
+    protocol: ProtocolKeys | null,
+    tier: Tier,
+    max_datapoints: number
+  ) => ['traderTimeseries', traderAddress, protocol, tier, max_datapoints],
   tradeTimeseries: (tradeId: string) => ['tradeTimeseries', tradeId],
 }

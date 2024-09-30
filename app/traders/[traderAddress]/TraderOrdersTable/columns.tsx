@@ -40,7 +40,7 @@ export const columns = [
     header: 'Entry',
     cell: ({ row }) => <EntryCell row={row} />,
   }),
-  columnHelper.accessor('size', {
+  columnHelper.display({
     header: 'Size',
     cell: ({ row }) => <SizeCell data={row.original} />,
   }),
@@ -59,5 +59,9 @@ export const columns = [
   columnHelper.display({
     header: 'Unr. PnL',
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
+  }),
+  columnHelper.display({
+    header: 'PnL',
+    cell: ({ row }) => <Cell value={row.original.realised_pnl} />,
   }),
 ]

@@ -34,7 +34,7 @@ interface Props {
 
 const TraderStats = ({ traderAddress, protocol }: Props) => {
   const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, Tier.ALL_TIME)
-  const timeSeriesQuery = useTraderTimeSeries(traderAddress, protocol, Tier.ALL_TIME)
+  const timeSeriesQuery = useTraderTimeSeries(traderAddress, protocol, Tier.ALL_TIME, 7)
 
   const isDesktop = useIsDesktop()
 

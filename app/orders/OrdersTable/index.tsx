@@ -57,6 +57,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     PnL: !isOpen,
+    'Unr. PnL': isOpen,
     'Liq. Price': isOpen && isDesktop,
     Protocol: withFilters,
     Leverage: isDesktop,
@@ -100,6 +101,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     setColumnVisibility((prev) => ({
       ...prev,
       PnL: !isOpen,
+      'Unr. PnL': isOpen,
       'Liq. Price': isOpen && isDesktop,
       Protocol: withFilters,
       Leverage: isDesktop,
@@ -152,6 +154,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                   colSpan={header.colSpan}
                   className={cn(header.id === 'open_block_time' ? 'w-8' : 'flex-1', {
                     ['justify-end']:
+                      header.id === 'PnL' ||
                       header.id === 'size' ||
                       header.id === 'Leverage' ||
                       header.id === 'Unr. PnL' ||
@@ -201,6 +204,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     key={cell.id}
                     className={cn(cell.column.id === 'open_block_time' ? 'w-8' : 'flex-1', {
                       ['justify-end']:
+                        cell.column.id === 'PnL' ||
                         cell.column.id === 'size' ||
                         cell.column.id === 'Leverage' ||
                         cell.column.id === 'Unr. PnL' ||
