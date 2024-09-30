@@ -189,7 +189,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
               </Select>
 
               {categoryRequired && (
-                <p className="text-destructive ml-1">
+                <p className="ml-1 text-destructive">
                   Please select a category that matches your proposal to proceed.
                 </p>
               )}
@@ -282,7 +282,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
               <p className="text-xs text-text-secondary">
                 {formatAddress(connectedWallet?.address || '')}
               </p>
-              <Copy className="h-[14px] w-[14px] shrink-0" />
+              <Copy className="size-[14px] shrink-0" />
             </div>
           </div>
         </form>

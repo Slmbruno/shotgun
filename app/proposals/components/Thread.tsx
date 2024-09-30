@@ -81,7 +81,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
             onClick={() => copyClipboard(address)}
           >
             <p className="text-xs text-text-secondary">{formatAddress(address)}</p>
-            <Copy className="h-[14px] w-[14px] shrink-0" />
+            <Copy className="size-[14px] shrink-0" />
           </div>
         </div>
       )}
@@ -100,7 +100,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
               onClick={() => copyClipboard(creator)}
             >
               <p className="text-xs text-text-secondary">{formatAddress(creator)}</p>
-              <Copy className="h-[14px] w-[14px] shrink-0" />
+              <Copy className="size-[14px] shrink-0" />
             </div>
           </div>
         )}

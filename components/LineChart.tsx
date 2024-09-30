@@ -76,7 +76,7 @@ const LineChart = ({
       }
     })
 
-    return { maxValue, minValue, defaultColor: isNegative ? '#FA4D56' : '#4DFA8C' }
+    return { maxValue, minValue, defaultColor: isNegative ? '#E57070' : '#80C69A' }
   }, [data])
 
   const annotations: AnnotationsOptions[] = [
@@ -147,35 +147,84 @@ const LineChart = ({
       type: 'areaspline',
       id: String((line as any).identifier),
       data: line.data,
-      threshold: 0, // INVERTED APPEARENCE
-      zones: [
-        {
-          value: 0,
-          color: '#FA4D56', // Red color for negative values
-          fillColor: {
-            linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-            stops: [
-              [0, 'transparent'],
-              [1, 'rgba(250,77,86,0.1)'], //red
-            ],
-          },
-        },
-        {
-          color: '#4DFA8C', // Green color for positive values
-          fillColor: {
-            linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-            stops: [
-              [0, 'rgba(77,250,140,0.1)'],
-              [1, 'transparent'],
-            ],
-          },
-        },
-      ],
-      yAxis: index,
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       //@ts-expect-error
       color: line?.color || defaultColor,
       animation: { defer: index * 1000 }, // animation delay
+      // fillColor: {
+      //   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+      //   stops: [
+      //     [
+      //       0,
+      //       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      //       //@ts-expect-error
+      //       Highcharts.color(line?.color || defaultColor)
+      //         .setOpacity(0.1)
+      //         .get(),
+      //     ],
+      //     [
+      //       1,
+      //       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      //       //@ts-expect-error
+      //       Highcharts.color(line?.color || defaultColor)
+      //         .setOpacity(0)
+      //         .get(),
+      //     ],
+      //   ],
+      // },
+      yAxis: index,
+      threshold: 0, // INVERTED APPEARENCE
+      zones: [
+        {
+          value: 0,
+          // color: '#E57070', // Red color for negative values
+          fillColor: {
+            linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+            stops: [
+              [
+                0,
+                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                //@ts-expect-error
+                Highcharts.color(line?.color || defaultColor)
+                  .setOpacity(0)
+                  .get(),
+              ],
+              [
+                1,
+                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                //@ts-expect-error
+                Highcharts.color(line?.color || defaultColor)
+                  .setOpacity(0.1)
+                  .get(),
+              ],
+            ],
+          },
+        },
+        {
+          // color: '#80C69A', // Green color for positive values
+          fillColor: {
+            linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+            stops: [
+              [
+                0,
+                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                //@ts-expect-error
+                Highcharts.color(line?.color || defaultColor)
+                  .setOpacity(0.1)
+                  .get(),
+              ],
+              [
+                1,
+                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                //@ts-expect-error
+                Highcharts.color(line?.color || defaultColor)
+                  .setOpacity(0)
+                  .get(),
+              ],
+            ],
+          },
+        },
+      ],
     })),
     xAxis: {
       visible: axes,
@@ -222,18 +271,6 @@ const LineChart = ({
         animation: { duration: 1000 },
         threshold: null,
         states: { select: { color: '#A9B0D1' } },
-        color: {
-          linearGradient: {
-            x1: 0,
-            x2: 0,
-            y1: 0,
-            y2: 1,
-          },
-          stops: [
-            [0, '#ff0000'],
-            [1, '#0000ff'],
-          ],
-        },
       },
     },
     tooltip: {

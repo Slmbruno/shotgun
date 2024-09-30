@@ -128,7 +128,7 @@ const AccountCell = ({ data }: Props) => {
           <Image
             alt=""
             src={PROTOCOLS[data.protocol]?.image}
-            className="size-[14px] rounded-full border border-border-secondary"
+            className="size-3 rounded-full border border-border-secondary"
           />
         ) : (
           <ImagesStack images={data.protocols.map((protocol) => PROTOCOLS[protocol].image)} />

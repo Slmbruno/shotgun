@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
@@ -22,6 +22,7 @@ import { columns } from './columns'
 import { SortDir, Trade } from '../../../types'
 import { Skeleton } from '../../../components/ui'
 import { ProtocolKeys } from '../../../constants/protocols'
+import TradeDetailsSheet from '../../orders/TradeDetailsSheet'
 
 const tradesSorting = ['open_block_time', 'size'] as const
 export type TradesSortType = (typeof tradesSorting)[number]
@@ -31,6 +32,9 @@ interface Props {
 }
 
 const TopOpenOrdersTable = ({ protocol }: Props) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
+
   const [{ isOpen, page, pageSize, sortBy, sortDir }] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
@@ -57,7 +61,10 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-6 w-full" /> }))
+        ? columns.map((col) => ({
+            ...col,
+            cell: () => <Skeleton className="h-[34px] w-full lg:h-6" />,
+          }))
         : columns,
     [isLoading]
   )
@@ -70,58 +77,77 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
     manualPagination: true,
   })
 
-  return (
-    <Table>
-      <TableHeader>
-        {table.getHeaderGroups().map((headerGroup) => (
-          <HeaderTableRow key={headerGroup.id}>
-            {headerGroup.headers.map((header) => (
-              <TableHead
-                key={header.id}
-                colSpan={header.colSpan}
-                className={cn('flex-1', {
-                  'justify-end': header.id === 'size' || header.id === 'Unr. PnL',
-                })}
-              >
-                {!header.isPlaceholder && (
-                  <div
-                    className={cn(
-                      'flex items-center gap-1 truncate',
-                      header.column.getCanSort()
-                        ? 'cursor-pointer select-none hover:text-text'
-                        : 'pointer-events-none'
-                    )}
-                  >
-                    {flexRender(header.column.columnDef.header, header.getContext())}
-                  </div>
-                )}
-              </TableHead>
-            ))}
-          </HeaderTableRow>
-        ))}
-      </TableHeader>
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+    e.stopPropagation()
 
-      <TableBody>
-        {table.getRowModel().rows?.length ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id}>
-              {row.getVisibleCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
+    if (isLoading) return
+
+    setSelectedTrade(trade)
+    setIsDialogOpen(true)
+  }
+
+  return (
+    <>
+      <Table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  colSpan={header.colSpan}
                   className={cn('flex-1', {
-                    'justify-end': cell.column.id === 'size' || cell.column.id === 'Unr. PnL',
+                    'justify-end': header.id === 'size' || header.id === 'Unr. PnL',
                   })}
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
+                  {!header.isPlaceholder && (
+                    <div
+                      className={cn(
+                        'flex items-center gap-1 truncate',
+                        header.column.getCanSort()
+                          ? 'cursor-pointer select-none hover:text-text'
+                          : 'pointer-events-none'
+                      )}
+                    >
+                      {flexRender(header.column.columnDef.header, header.getContext())}
+                    </div>
+                  )}
+                </TableHead>
               ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback colSpan={columnsData.length} />
-        )}
-      </TableBody>
-    </Table>
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn('flex-1', {
+                      'justify-end': cell.column.id === 'size' || cell.column.id === 'Unr. PnL',
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </Table>
+
+      {selectedTrade && (
+        <TradeDetailsSheet
+          trade={selectedTrade}
+          isOpen={isDialogOpen}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
+    </>
   )
 }
 

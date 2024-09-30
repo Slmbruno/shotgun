@@ -176,24 +176,22 @@ const MarketsTable = () => {
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <Fragment key={row.id}>
-                <TableRow onClick={() => handleRowClick(row.original)}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      className={cn('flex-1', {
-                        ['justify-end']:
-                          cell.column.id === 'Long Volume' ||
-                          cell.column.id === 'Short Volume' ||
-                          cell.column.id === 'Open Interest' ||
-                          cell.column.id === 'Avg. Funding Rate',
-                      })}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              </Fragment>
+              <TableRow key={row.id} onClick={() => handleRowClick(row.original)}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn('flex-1', {
+                      ['justify-end']:
+                        cell.column.id === 'Long Volume' ||
+                        cell.column.id === 'Short Volume' ||
+                        cell.column.id === 'Open Interest' ||
+                        cell.column.id === 'Avg. Funding Rate',
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
             ))
           ) : (
             <TableFallback colSpan={columns.length} />

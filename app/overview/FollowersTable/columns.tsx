@@ -1,9 +1,11 @@
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { TraderStats } from '../../../types'
 import { Cell } from '../../../components/tableCells'
-import { formatAddress } from '../../../utils/format'
 import { ImagesStack } from '../../../components/ui'
+
+import { TraderStats } from '../../../types'
+import { copyClipboard } from '../../../utils'
+import { formatAddress } from '../../../utils/format'
 import { PROTOCOLS } from '../../../constants/protocols'
 
 const columnHelper = createColumnHelper<TraderStats>()
@@ -16,7 +18,13 @@ export const columns = [
   columnHelper.display({
     header: 'Trader',
     cell: ({ row }) => (
-      <div className="flex flex-col gap-0.5">
+      <button
+        className="flex flex-col gap-0.5"
+        onClick={(e) => {
+          e.stopPropagation()
+          copyClipboard(row.original.wallet_address)
+        }}
+      >
         <div className="flex items-center gap-2">
           <p className="text-[#5689D6] underline">
             {formatAddress(row.original.wallet_address, 2)}
@@ -27,7 +35,7 @@ export const columns = [
         </div>
 
         <ImagesStack images={row.original.protocols.map((protocol) => PROTOCOLS[protocol].image)} />
-      </div>
+      </button>
     ),
   }),
   columnHelper.display({

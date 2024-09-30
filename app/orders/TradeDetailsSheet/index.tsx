@@ -11,6 +11,7 @@ import TradeTable from './TradeTable'
 import Loading from '../../../components/Loading'
 import TradeActionsTable from './TradeActionsTable'
 import LineChart from '../../../components/LineChart'
+import TradeSecondaryTable from './TradeSecondaryTable'
 import { Image, Skeleton } from '../../../components/ui'
 import FavoritesButton from '../../traders/Favorites/FavoritesButton'
 
@@ -18,11 +19,11 @@ import { Trade, TradeStatus } from '../../../types'
 import { cn, copyClipboard } from '../../../utils'
 import { PROTOCOLS } from '../../../constants/protocols'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
-import { Sheet, SheetContent, SheetTitle } from '../../../components/ui/Sheet'
 import { formatAddress, formatPercentage } from '../../../utils/format'
-import TradeSecondaryTable from './TradeSecondaryTable'
+import { Sheet, SheetContent, SheetTitle } from '../../../components/ui/Sheet'
 
 const mapSeriesData = (
+  //TODO
   data: [string, { pnl: number | null; roi: number | null }][]
 ): TimeSeriesMap => {
   const timeSeriesData = data.map((entry) => ({
@@ -66,17 +67,14 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   }, [data, isLoading])
 
   const { roi } = useMemo(() => {
-    if (isLoading || timeSeriesData.length === 0)
-      return {
-        roi: null,
-      }
+    if (isLoading || timeSeriesData.length === 0) {
+      return { roi: null }
+    }
 
     const datapoints = timeSeriesData[0].data
     const lastPoint = datapoints[datapoints.length - 1]
 
-    return {
-      roi: lastPoint?.value || null,
-    } // TODO
+    return { roi: lastPoint?.value || null }
   }, [isLoading, timeSeriesData])
 
   if (isDesktop)
@@ -107,9 +105,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <Image
                   alt=""
                   src={PROTOCOLS[protocol].image}
-                  width={12}
-                  height={12}
-                  className="rounded-full"
+                  className="size-3 shrink-0 rounded-full border border-border"
                 />
                 <p className="text-text-secondary">{PROTOCOLS[protocol].name}</p>
                 <p className="leading-none text-text-muted">{[PROTOCOLS[protocol].chainName]}</p>

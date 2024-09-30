@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useMemo } from 'react'
+import { useRouter } from 'next/navigation'
 import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
 
 import { useTradersQuery } from '../../../hooks/queries'
@@ -29,6 +30,8 @@ type Props = {
 }
 
 const FollowersTable = ({ protocol }: Props) => {
+  const router = useRouter()
+
   const { data: tableData, isLoading } = useTradersQuery(
     Tier.ALL_TIME,
     'number_followers',
@@ -48,7 +51,10 @@ const FollowersTable = ({ protocol }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-6 w-full" /> }))
+        ? columns.map((col) => ({
+            ...col,
+            cell: () => <Skeleton className="h-[30px] w-full lg:h-6" />,
+          }))
         : columns,
     [isLoading]
   )
@@ -70,7 +76,7 @@ const FollowersTable = ({ protocol }: Props) => {
               <TableHead
                 key={header.id}
                 colSpan={header.colSpan}
-                className={cn(header.id === '#' ? 'w-10' : 'flex-1', {
+                className={cn(header.id === '#' ? 'w-7' : 'flex-1', {
                   'justify-end': header.id !== 'Trader',
                 })}
               >
@@ -95,11 +101,19 @@ const FollowersTable = ({ protocol }: Props) => {
       <TableBody>
         {table.getRowModel().rows?.length ? (
           table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id}>
+            <TableRow
+              key={row.id}
+              onClick={() =>
+                !isLoading &&
+                router.push(
+                  `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ''}`
+                )
+              }
+            >
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id}
-                  className={cn(cell.column.id === '#' ? 'w-10' : 'flex-1', {
+                  className={cn(cell.column.id === '#' ? 'w-7' : 'flex-1', {
                     'justify-end': cell.column.id !== 'Trader',
                   })}
                 >
