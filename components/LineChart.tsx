@@ -142,90 +142,51 @@ const LineChart = ({
       marginBottom: axes ? 20 : 0,
       zooming: { ...zoomingOptions, type: zoom ? 'x' : undefined },
     },
-    series: data.map((line, index) => ({
-      ...line,
-      type: 'areaspline',
-      id: String((line as any).identifier),
-      data: line.data,
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //@ts-expect-error
-      color: line?.color || defaultColor,
-      animation: { defer: index * 1000 }, // animation delay
-      // fillColor: {
-      //   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-      //   stops: [
-      //     [
-      //       0,
-      //       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //       //@ts-expect-error
-      //       Highcharts.color(line?.color || defaultColor)
-      //         .setOpacity(0.1)
-      //         .get(),
-      //     ],
-      //     [
-      //       1,
-      //       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //       //@ts-expect-error
-      //       Highcharts.color(line?.color || defaultColor)
-      //         .setOpacity(0)
-      //         .get(),
-      //     ],
-      //   ],
-      // },
-      yAxis: index,
-      threshold: 0, // INVERTED APPEARENCE
-      zones: [
-        {
-          value: 0,
-          // color: '#E57070', // Red color for negative values
-          fillColor: {
-            linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-            stops: [
-              [
-                0,
-                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                //@ts-expect-error
-                Highcharts.color(line?.color || defaultColor)
-                  .setOpacity(0)
-                  .get(),
+    series: data.map((line, index) => {
+      const color = line.color || defaultColor
+
+      const fillColorStart = Highcharts.color(color).setOpacity(0.1).get().toString()
+      // const fillColorEnd = Highcharts.color(color).setOpacity(0).get().toString()
+
+      return {
+        ...line,
+        type: 'areaspline',
+        id: String((line as any).identifier),
+        data: line.data,
+        color,
+        animation: { defer: index * 1000 }, // animation delay
+        // fillColor: {
+        //   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+        //   stops: [
+        //     [0, fillColorStart],
+        //     [1, fillColorEnd],
+        //   ],
+        // },
+        yAxis: index,
+        threshold: 0, // INVERTED APPEARENCE
+        zones: [
+          {
+            value: 0,
+            fillColor: {
+              linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+              stops: [
+                [0, 'transparent'],
+                [1, fillColorStart],
               ],
-              [
-                1,
-                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                //@ts-expect-error
-                Highcharts.color(line?.color || defaultColor)
-                  .setOpacity(0.1)
-                  .get(),
-              ],
-            ],
+            },
           },
-        },
-        {
-          // color: '#80C69A', // Green color for positive values
-          fillColor: {
-            linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-            stops: [
-              [
-                0,
-                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                //@ts-expect-error
-                Highcharts.color(line?.color || defaultColor)
-                  .setOpacity(0.1)
-                  .get(),
+          {
+            fillColor: {
+              linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+              stops: [
+                [0, fillColorStart],
+                [1, 'transparent'],
               ],
-              [
-                1,
-                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                //@ts-expect-error
-                Highcharts.color(line?.color || defaultColor)
-                  .setOpacity(0)
-                  .get(),
-              ],
-            ],
+            },
           },
-        },
-      ],
-    })),
+        ],
+      }
+    }),
     xAxis: {
       visible: axes,
       type: 'datetime',

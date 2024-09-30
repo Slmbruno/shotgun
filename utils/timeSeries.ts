@@ -4,9 +4,13 @@ export type TimeSeriesPoint = {
   x: number
   y: number | null
   value?: number | null
+  color?: string
 }
 
-export type TimeSeriesMap = { data: TimeSeriesPoint[] }[]
+export type TimeSeriesMap = {
+  data: TimeSeriesPoint[]
+  color?: string
+}[]
 
 export const mapTimeSeriesData = (data: TimeSeriesEntry[]): TimeSeriesMap => {
   const timeSeriesData = data.map((entry) => ({
