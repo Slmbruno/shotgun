@@ -24,12 +24,12 @@ const InfoPanel = ({ protocol }: Props) => {
 
   return (
     <div className="flex h-full w-[455px] flex-col border-l border-border-background">
-      <Dropdown name="Your Positions">
+      <Dropdown name="My Positions">
         {wallet ? (
           <MyOrdersTable protocol={protocol} />
         ) : (
           <div className="flex h-full flex-col items-center justify-center">
-            <p className="mb-6 text-center">CHECK YOUR CURRENT POSITIONS</p>
+            <p className="mb-6 text-center">CHECK MY CURRENT POSITIONS</p>
             <ConnectButton />
           </div>
         )}

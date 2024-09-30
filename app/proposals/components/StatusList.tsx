@@ -55,7 +55,7 @@ const StatusList = ({ filter, status, title }: Props) => {
 
       <div className="mx-4 h-px bg-border-background" />
 
-      <div className="custom-scrollbar justify-center-center mr-[6px] flex h-full flex-col gap-3 overflow-y-scroll pl-4 pr-[6px]">
+      <div className="custom-scrollbar justify-center-center mr-[6px] flex h-full flex-col gap-3 overflow-y-auto pl-4 pr-[6px]">
         {isLoading ? (
           <>
             <SkeletonSummaryThread />

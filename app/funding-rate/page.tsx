@@ -21,7 +21,7 @@ import FundingRateChart from './FundingRateChart'
 import { cn } from '../../utils'
 import { mapSeriesData } from '../../utils/timeSeries'
 import { ComboboxDemo } from '../open-interest/Combobox'
-import { envEnabledProtocols, ProtocolKeys } from '../../constants/protocols'
+import { allProtocols, ProtocolKeys } from '../../constants/protocols'
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
 import { useIsDesktop } from '../../hooks'
 
@@ -50,7 +50,7 @@ function FundingRate() {
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
-      envEnabledProtocols
+      allProtocols
     ),
   })
 

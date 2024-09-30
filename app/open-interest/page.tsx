@@ -53,7 +53,7 @@ function OpenInterest() {
       allProtocols
     ),
   })
-  console.log('allProtocols', allProtocols)
+
   const { data, isLoading } = useOITimeSeriesQueries({
     protocols,
     token,

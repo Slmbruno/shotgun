@@ -56,7 +56,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
       <div className="mx-4 h-px bg-border-secondary" />
 
       {data?.length !== 0 && authToken ? (
-        <div className="custom-scrollbar mr-1 flex flex-col gap-3 overflow-y-scroll pl-4 pr-1">
+        <div className="custom-scrollbar mr-1 flex flex-col gap-3 overflow-y-auto pl-4 pr-1">
           {data
             ?.filter((entry) => {
               if (!filter) return entry

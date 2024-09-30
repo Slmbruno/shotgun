@@ -141,6 +141,41 @@ const LineChart = ({
       marginRight: 0,
       marginBottom: axes ? 20 : 0,
       zooming: { ...zoomingOptions, type: zoom ? 'x' : undefined },
+      events: {
+        load: function () {
+          // eslint-disable-next-line @typescript-eslint/no-this-alias
+          const chart = this
+          const label = chart.renderer
+            .label('Y Value: ', 10, 10) // Fixed position at the top left
+            .css({
+              color: 'white',
+              fontSize: '14px',
+              background: 'white',
+              border: '1px solid black',
+              padding: '5px',
+            })
+            .add()
+
+          // Update label value on mouse move
+          Highcharts.addEvent(
+            chart.container,
+            'mousemove',
+            function (event: Highcharts.PointerEventObject) {
+              const points = chart.series[0].searchPoint(event, true)
+              if (points) {
+                label.attr({
+                  text: 'Y Value: ' + points.y,
+                })
+              }
+            }
+          )
+
+          // Reset label when mouse leaves the chart area
+          Highcharts.addEvent(chart.container, 'mouseleave', function () {
+            label.attr({ text: 'Y Value: ' })
+          })
+        },
+      },
     },
     series: data.map((line, index) => {
       const color = line.color || defaultColor

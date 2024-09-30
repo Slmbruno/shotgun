@@ -166,7 +166,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
         </DialogHeader>
 
         <form
-          className="custom-scrollbar flex h-full flex-col overflow-y-scroll p-4"
+          className="custom-scrollbar flex h-full flex-col overflow-y-auto p-4"
           onSubmit={(e) => e.preventDefault()}
         >
           <div className="flex flex-col gap-6">

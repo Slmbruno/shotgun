@@ -56,7 +56,7 @@ const AddListDialog = () => {
 
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="custom-scrollbar flex flex-col overflow-y-scroll"
+          className="custom-scrollbar flex flex-col overflow-y-auto"
         >
           <div className="p-4">
             <div className="mb-3 text-sm">

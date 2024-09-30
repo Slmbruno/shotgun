@@ -89,7 +89,7 @@ const SearchBar = () => {
             <p>Previous Searches:</p>
           </div>
 
-          <ul className="custom-scrollbar relative -mr-1 flex max-h-[342px] flex-col gap-[6px] overflow-y-scroll pr-1">
+          <ul className="custom-scrollbar relative -mr-1 flex max-h-[342px] flex-col gap-[6px] overflow-y-auto pr-1">
             {history.map((address, index) => (
               <li
                 key={index}

@@ -48,36 +48,38 @@ const StatsCard = ({
                   <Skeleton className="h-5 w-20" />
                 </div>
               ))
-          : Object.entries(query.data || {}).map(([protocol, entry]) => {
-              const value = percentage ? entry.change_24h : entry.value
+          : Object.entries(query.data || {})
+              .slice(0, 4)
+              .map(([protocol, entry]) => {
+                const value = percentage ? entry.change_24h : entry.value
 
-              return (
-                <div key={protocol} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Image
-                      alt=""
-                      src={PROTOCOLS[protocol as ProtocolKeys].image}
-                      className="size-4 rounded-full border border-border-secondary"
-                    />
-                    <p className="text-text-secondary">
-                      {PROTOCOLS[protocol as ProtocolKeys].name}
+                return (
+                  <div key={protocol} className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Image
+                        alt=""
+                        src={PROTOCOLS[protocol as ProtocolKeys].image}
+                        className="size-4 rounded-full border border-border-secondary"
+                      />
+                      <p className="text-text-secondary">
+                        {PROTOCOLS[protocol as ProtocolKeys].name}
+                      </p>
+                    </div>
+
+                    <p
+                      className={cn({
+                        'text-text-muted': value === null,
+                        'text-[#80C69A]': value && value > 0,
+                        'text-[#E57070]': value && value < 0,
+                      })}
+                    >
+                      {percentage
+                        ? formatPercentage(value)
+                        : formatCurrency(value, { abbreviate: true })}
                     </p>
                   </div>
-
-                  <p
-                    className={cn({
-                      'text-text-muted': value === null,
-                      'text-[#80C69A]': value && value > 0,
-                      'text-[#E57070]': value && value < 0,
-                    })}
-                  >
-                    {percentage
-                      ? formatPercentage(value)
-                      : formatCurrency(value, { abbreviate: true })}
-                  </p>
-                </div>
-              )
-            })}
+                )
+              })}
       </div>
     </div>
   )

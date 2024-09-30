@@ -153,7 +153,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 63, //estimate row height for accurate scrollbar dragging
+    estimateSize: () => 48, //estimate row height for accurate scrollbar dragging
     getScrollElement: () => tableContainerRef.current,
     //measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
@@ -310,10 +310,14 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                         `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ''}`
                       )
                     }
-                    className={cn('absolute', {
-                      'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]':
-                        row.original.wallet_address === wallet?.address,
-                    })}
+                    className={cn(
+                      'absolute',
+                      virtualRow.index % 2 === 0 ? '!bg-[#171821]' : '!bg-transparent', // Necessary to override the odd row background color in pandem with table virtualization
+                      {
+                        'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]':
+                          row.original.wallet_address === wallet?.address,
+                      }
+                    )}
                     style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
                   >
                     {row.getVisibleCells().map((cell) => (
@@ -338,7 +342,6 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
           </TableBody>
         </table>
       </div>
-
       <TableFooter
         page={page}
         pageSize={pageSize}

@@ -62,7 +62,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
           <DialogTitle>Add Filter</DialogTitle>
         </DialogHeader>
 
-        <div className="custom-scrollbar flex max-h-96 flex-col overflow-y-scroll">
+        <div className="custom-scrollbar flex max-h-96 flex-col overflow-y-auto">
           {availableFilters
             .filter((entry) => !activeFilters.some((e) => e.filter === entry))
             .map((entry, idx) => (

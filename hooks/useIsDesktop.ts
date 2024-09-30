@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 
+// TODO: find a better way to detect desktop vs mobile
 const useIsDesktop = () => {
   const [width, setWidth] = useState<number | null>(null)
 

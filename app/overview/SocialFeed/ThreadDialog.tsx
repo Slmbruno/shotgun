@@ -93,7 +93,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
           {commentAreaVisible ? (
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="custom-scrollbar flex flex-col gap-3 overflow-y-scroll p-1"
+              className="custom-scrollbar flex flex-col gap-3 overflow-y-auto p-1"
             >
               <div>
                 <TextArea

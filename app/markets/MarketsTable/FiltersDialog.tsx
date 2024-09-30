@@ -81,7 +81,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
 
         <div
           className={cn(
-            'custom-scrollbar flex h-[400px] max-h-full flex-col gap-2 overflow-y-scroll'
+            'custom-scrollbar flex h-[400px] max-h-full flex-col gap-2 overflow-y-auto'
           )}
         >
           <FilterRow

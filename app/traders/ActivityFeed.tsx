@@ -18,7 +18,7 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
 
   if (isLoading)
     return (
-      <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-scroll">
+      <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-auto">
         {Array(10)
           .fill({})
           .map((_, index) => (
@@ -44,7 +44,7 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
   }
 
   return (
-    <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-scroll text-xs lg:text-sm">
+    <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-auto text-xs lg:text-sm">
       {data?.map((entry, index) => (
         <div key={index} className="flex shrink-0 items-center gap-4 truncate p-2 odd:bg-[#171821]">
           <p className="w-8 text-text-muted">{getTimeDifference(entry.block_time)}</p>

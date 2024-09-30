@@ -92,7 +92,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         <div
           className={cn(
             'h-full border-t border-border-background',
-            activeLayout === 'table' ? 'custom-scrollbar overflow-y-scroll' : ''
+            activeLayout === 'table' ? 'custom-scrollbar overflow-hidden' : ''
           )}
         >
           {activeLayout === 'table' ? (
