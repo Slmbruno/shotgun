@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import Highcharts, { AnnotationsOptions } from 'highcharts'
+import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 import noData from 'highcharts/modules/no-data-to-display'
 
@@ -29,13 +29,7 @@ interface Props {
   displayTooltip?: boolean
 }
 
-const LineChart = ({
-  data,
-  eventsData,
-  axes = true,
-  zoom = true,
-  displayTooltip = true,
-}: Props) => {
+const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Props) => {
   const { formatCurrency } = useCurrencyFormat()
 
   const { maxValue, minValue, defaultColor } = useMemo(() => {

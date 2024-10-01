@@ -298,9 +298,9 @@ const TradeChart = ({
         if (!this.points) return ''
 
         return `
-                  <p style="color: #606B83;">
-                    ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
-                  </p>
+                <p style="color: #606B83;">
+                  ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+                </p>
               `
       },
     },
