@@ -4,24 +4,22 @@ import React, { useMemo } from 'react'
 import { Copy } from 'lucide-react'
 import Identicon from 'react-identicons'
 
-import { useCurrencyFormat, useIsDesktop } from '../../../hooks'
+import { useIsDesktop } from '../../../hooks'
 import { useTradeTimeSeries } from '../../../hooks/queries'
 
 import TradeTable from './TradeTable'
-import Loading from '../../../components/Loading'
+import TradeChart from './TradeChart'
+import { Image } from '../../../components/ui'
 import TradeActionsTable from './TradeActionsTable'
-import LineChart from '../../../components/LineChart'
 import TradeSecondaryTable from './TradeSecondaryTable'
-import { Image, Skeleton } from '../../../components/ui'
 import FavoritesButton from '../../traders/Favorites/FavoritesButton'
 
-import { Trade, TradeStatus } from '../../../types'
-import { cn, copyClipboard } from '../../../utils'
+import { Trade } from '../../../types'
+import { copyClipboard } from '../../../utils'
 import { PROTOCOLS } from '../../../constants/protocols'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
-import { formatAddress, formatPercentage } from '../../../utils/format'
+import { formatAddress } from '../../../utils/format'
 import { Sheet, SheetContent, SheetTitle } from '../../../components/ui/Sheet'
-import TradeChart from './TradeChart'
 
 const mapSeriesData = (
   //TODO
@@ -43,10 +41,9 @@ interface Props {
 }
 
 const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
-  const { id, wallet_address, protocol, unrealised_pnl } = trade
+  const { id, wallet_address, protocol } = trade
 
   const isDesktop = useIsDesktop()
-  const { formatCurrency } = useCurrencyFormat()
 
   const { data, isLoading } = useTradeTimeSeries(id)
 
