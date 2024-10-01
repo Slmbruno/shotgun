@@ -21,6 +21,7 @@ import { PROTOCOLS } from '../../../constants/protocols'
 import { TimeSeriesMap } from '../../../utils/timeSeries'
 import { formatAddress, formatPercentage } from '../../../utils/format'
 import { Sheet, SheetContent, SheetTitle } from '../../../components/ui/Sheet'
+import TradeChart from './TradeChart'
 
 const mapSeriesData = (
   //TODO
@@ -66,17 +67,6 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     }
   }, [data, isLoading])
 
-  const { roi } = useMemo(() => {
-    if (isLoading || timeSeriesData.length === 0) {
-      return { roi: null }
-    }
-
-    const datapoints = timeSeriesData[0].data
-    const lastPoint = datapoints[datapoints.length - 1]
-
-    return { roi: lastPoint?.value || null }
-  }, [isLoading, timeSeriesData])
-
   if (isDesktop)
     return (
       <Sheet open={isOpen} onOpenChange={onClose}>
@@ -112,57 +102,16 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               </div>
             </div>
 
-            <div className="px-4 py-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p>Trade PnL</p>
-                  {isLoading ? (
-                    <Skeleton className="flex h-9 w-40" />
-                  ) : (
-                    <p className="text-3xl font-semibold">
-                      {formatCurrency(unrealised_pnl)}{' '}
-                      <span
-                        className={cn(
-                          'text-xl',
-                          Number(roi) > 0 ? 'text-profit-light' : 'text-destructive-light'
-                        )}
-                      >
-                        ({formatPercentage(roi)})
-                      </span>
-                    </p>
-                  )}
-                </div>
+            <TradeChart
+              isLoading={isLoading}
+              data={timeSeriesData}
+              tradeStatus={trade.status}
+              eventsData={timeSeriesEvents}
+            />
 
-                <div className="flex items-center gap-2">
-                  <div
-                    className={cn(
-                      'size-3 shrink-0 rounded-full',
-                      trade.status === TradeStatus.OPEN ? 'bg-[#80C69A]' : 'bg-red-800'
-                    )}
-                  />
-                  <p
-                    className={cn(
-                      'text-base',
-                      trade.status === TradeStatus.OPEN ? 'text-[#80C69A]' : 'bg-red-800'
-                    )}
-                  >
-                    {trade.status}
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid h-60">
-                {isLoading ? (
-                  <div className="grid place-content-center">
-                    <Loading />
-                  </div>
-                ) : (
-                  <LineChart data={timeSeriesData} eventsData={timeSeriesEvents} />
-                )}
-              </div>
+            <div>
+              <TradeTable tradeId={id} />
             </div>
-
-            <TradeTable tradeId={id} />
 
             <TradeActionsTable tradeId={id} />
           </div>
@@ -183,61 +132,19 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <TradeSecondaryTable tradeId={id} />
           </div>
 
-          <div className="border-t border-border-background px-4 py-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs lg:text-sm">
-                  Trade {trade.status === TradeStatus.OPEN ? 'Unrealized' : ''} PnL
-                </p>
-                {isLoading ? (
-                  <Skeleton className="flex h-9 w-40" />
-                ) : (
-                  <p className="text-lg lg:text-3xl">
-                    {formatCurrency(unrealised_pnl)}{' '}
-                    <span
-                      className={cn(
-                        'text-sm lg:text-xl',
-                        Number(roi) > 0 ? 'text-profit-light' : 'text-destructive-light'
-                      )}
-                    >
-                      ({formatPercentage(roi)})
-                    </span>
-                  </p>
-                )}
-              </div>
+          <TradeChart
+            data={timeSeriesData}
+            isLoading={isLoading}
+            tradeStatus={trade.status}
+            eventsData={timeSeriesEvents}
+          />
 
-              <div className="flex items-center gap-1.5">
-                <div
-                  className={cn(
-                    'size-2 shrink-0 rounded-full',
-                    trade.status === TradeStatus.OPEN ? 'bg-[#80C69A]' : 'bg-text-muted'
-                  )}
-                />
-                <p
-                  className={cn(
-                    'text-xs',
-                    trade.status === TradeStatus.OPEN
-                      ? 'text-[#80C69A]'
-                      : trade.status === TradeStatus.LIQUIDATED
-                        ? 'text-red-400'
-                        : 'text-text-muted'
-                  )}
-                >
-                  {trade.status}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid h-36">
-              {isLoading ? (
-                <div className="grid place-content-center">
-                  <Loading />
-                </div>
-              ) : (
-                <LineChart data={timeSeriesData} eventsData={timeSeriesEvents} />
-              )}
-            </div>
-          </div>
+          <TradeChart
+            isLoading={isLoading}
+            data={timeSeriesData}
+            tradeStatus={trade.status}
+            eventsData={timeSeriesEvents}
+          />
 
           <TradeActionsTable tradeId={id} />
         </div>

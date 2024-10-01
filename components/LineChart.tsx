@@ -79,51 +79,6 @@ const LineChart = ({
     return { maxValue, minValue, defaultColor: isNegative ? '#E57070' : '#80C69A' }
   }, [data])
 
-  const annotations: AnnotationsOptions[] = [
-    {
-      draggable: '',
-      labelOptions: {
-        shape: '',
-        backgroundColor: 'transparent',
-        borderColor: 'transparent',
-        verticalAlign: 'bottom',
-        allowOverlap: false,
-        overflow: 'justify',
-        crop: true,
-        style: {
-          color: '#606B83',
-          fontSize: '12px',
-        },
-        y: -20,
-      },
-      labels: Object.entries(eventsData || {}).map(([, entry]) => ({
-        point: {
-          xAxis: 0,
-          yAxis: 0,
-          x: Number(entry.x) * 1000,
-          y: entry.y,
-        },
-        useHTML: true,
-        // format: `
-        //      <div style="display: flex; flex-direction: column; align-items: center; color: white; font-size: 12px; gap: 2px;">
-        //           <p style="color: #606B83; font-size: 0.875rem;">${formatCurrency(entry.stats.event_data.size_delta)}</p>
-        //           <div style="width: 16px; height: 16px">
-        //             ${
-        //               entry.stats.event_key === 'INCREASE'
-        //                 ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        //                             <path d="M8 13V3M3 8l5-5 5 5"/>
-        //                           </svg>`
-        //                 : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        //                             <path d="M8 3v10M3 8l5 5 5-5"/>
-        //                           </svg>`
-        //             }
-        //           </div>
-        //       </div>
-        //     `,
-      })),
-    },
-  ]
-
   const yAxisOptions = {
     title: { text: '' },
     min: minValue,
@@ -141,41 +96,6 @@ const LineChart = ({
       marginRight: 0,
       marginBottom: axes ? 20 : 0,
       zooming: { ...zoomingOptions, type: zoom ? 'x' : undefined },
-      events: {
-        load: function () {
-          // eslint-disable-next-line @typescript-eslint/no-this-alias
-          const chart = this
-          const label = chart.renderer
-            .label('Y Value: ', 10, 10) // Fixed position at the top left
-            .css({
-              color: 'white',
-              fontSize: '14px',
-              background: 'white',
-              border: '1px solid black',
-              padding: '5px',
-            })
-            .add()
-
-          // Update label value on mouse move
-          Highcharts.addEvent(
-            chart.container,
-            'mousemove',
-            function (event: Highcharts.PointerEventObject) {
-              const points = chart.series[0].searchPoint(event, true)
-              if (points) {
-                label.attr({
-                  text: 'Y Value: ' + points.y,
-                })
-              }
-            }
-          )
-
-          // Reset label when mouse leaves the chart area
-          Highcharts.addEvent(chart.container, 'mouseleave', function () {
-            label.attr({ text: 'Y Value: ' })
-          })
-        },
-      },
     },
     series: data.map((line, index) => {
       const color = line.color || defaultColor
@@ -190,13 +110,6 @@ const LineChart = ({
         data: line.data,
         color,
         animation: { defer: index * 1000 }, // animation delay
-        // fillColor: {
-        //   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-        //   stops: [
-        //     [0, fillColorStart],
-        //     [1, fillColorEnd],
-        //   ],
-        // },
         yAxis: index,
         threshold: 0, // INVERTED APPEARENCE
         zones: [
@@ -242,21 +155,13 @@ const LineChart = ({
     yAxis: [
       {
         ...yAxisOptions,
-        plotLines: [
-          {
-            value: 0, // Position of the line at Y = 0
-            width: 1, // Width of the line
-            color: '#21263D', // Color of the line
-            //  zIndex: 5, To ensure the line is above other elements
-          },
-        ],
+        plotLines: [{ value: 0, width: 1, color: '#21263D' }],
       },
       {
         ...yAxisOptions,
         opposite: true, // y axis displayed on the opposite side
       },
     ],
-    annotations: annotations,
     plotOptions: {
       areaspline: {
         marker: { radius: 4, lineColor: '#666666', lineWidth: 1 },

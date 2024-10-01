@@ -118,21 +118,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col, index) => ({
-            ...col,
-            cell: () =>
-              index === 0 ? (
-                <div className="flex h-[38px] items-center gap-3">
-                  <Skeleton className="size-8 rounded-full" />
-                  <div>
-                    <Skeleton className="w-full min-w-[100px] flex-1" />
-                    <Skeleton className="h-3 w-full min-w-[100px] flex-1" />
-                  </div>
-                </div>
-              ) : (
-                <Skeleton className="w-full min-w-[50px] flex-1" />
-              ),
-          }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-8 w-full lg:h-9" /> }))
         : columns,
     [isLoading]
   )
@@ -152,15 +138,15 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
   const { rows } = table.getRowModel()
 
   const rowVirtualizer = useVirtualizer({
+    overscan: 5,
     count: rows.length,
-    estimateSize: () => 48, //estimate row height for accurate scrollbar dragging
+    estimateSize: () => (isDesktop ? 60 : 48),
     getScrollElement: () => tableContainerRef.current,
-    //measure dynamic row height, except in firefox because it measures table border height incorrectly
+    // measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
       typeof window !== 'undefined' && navigator.userAgent.indexOf('Firefox') === -1
         ? (element) => element?.getBoundingClientRect().height
         : undefined,
-    overscan: 5,
   })
 
   return (

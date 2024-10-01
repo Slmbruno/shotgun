@@ -45,7 +45,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex h-14 items-center justify-between px-3 py-3 lg:py-0">
+      <div className="flex items-center justify-between p-3">
         <div className="flex gap-2">
           {tabs.map((tab) => (
             <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
@@ -56,6 +56,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
 
         {activeTab === 'Top Open Orders' && isDesktop && (
           <TabSwitch
+            size="small"
             role="trader_insights_table"
             activeTab={activeLayout}
             onChange={setActiveLayout}
@@ -68,7 +69,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
       </div>
 
       {activeTab !== 'Top Open Orders' && activeTab === 'Sentiment' && (
-        <div className="flex items-center justify-between border-y border-border-background px-3 py-2">
+        <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
           <div className="flex w-full items-center gap-3">
             <p className="whitespace-nowrap text-[#539A67]">
               BULLS <span className="text-text">{formatPercentage(bullSentiment)}</span>
