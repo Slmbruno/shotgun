@@ -79,11 +79,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
           <DialogTitle>Add Filter</DialogTitle>
         </DialogHeader>
 
-        <div
-          className={cn(
-            'custom-scrollbar flex h-[400px] max-h-full flex-col gap-2 overflow-y-auto'
-          )}
-        >
+        <div className={cn('custom-scrollbar flex h-[400px] max-h-full flex-col overflow-y-auto')}>
           <FilterRow
             title="Protocols"
             className="border-none"
@@ -100,12 +96,6 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
         </div>
 
         <DialogFooter className="flex w-full gap-6">
-          <DialogClose asChild>
-            <Button variant="outline" className="w-full">
-              Cancel
-            </Button>
-          </DialogClose>
-
           <DialogClose asChild>
             <Button className="w-full" onClick={onSubmit}>
               Save

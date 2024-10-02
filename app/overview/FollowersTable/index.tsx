@@ -76,7 +76,7 @@ const FollowersTable = ({ protocol }: Props) => {
               <TableHead
                 key={header.id}
                 colSpan={header.colSpan}
-                className={cn(header.id === '#' ? 'w-7' : 'flex-1', {
+                className={cn(header.id === '#' ? 'w-8' : 'flex-1', {
                   'justify-end': header.id !== 'Trader',
                 })}
               >
@@ -113,7 +113,7 @@ const FollowersTable = ({ protocol }: Props) => {
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id}
-                  className={cn(cell.column.id === '#' ? 'w-7' : 'flex-1', {
+                  className={cn(cell.column.id === '#' ? 'w-8' : 'flex-1', {
                     'justify-end': cell.column.id !== 'Trader',
                   })}
                 >

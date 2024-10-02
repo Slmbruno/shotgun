@@ -56,7 +56,11 @@ export const mobileColumns = [
   columnHelper.display({
     header: 'Size',
     cell: ({ row }) => (
-      <p>{formatAmount(row.original.long_total_volume + row.original.short_total_volume)}</p>
+      <p>
+        {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
+          abbreviate: true,
+        })}
+      </p>
     ),
   }),
   columnHelper.display({

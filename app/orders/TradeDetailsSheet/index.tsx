@@ -136,13 +136,6 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             eventsData={timeSeriesEvents}
           />
 
-          <TradeChart
-            isLoading={isLoading}
-            data={timeSeriesData}
-            tradeStatus={trade.status}
-            eventsData={timeSeriesEvents}
-          />
-
           <TradeActionsTable tradeId={id} />
         </div>
       </SheetContent>

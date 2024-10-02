@@ -52,7 +52,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
 
   return (
     <Table>
-      <TableHeader>
+      <TableHeader className="!bg-transparent">
         {table.getHeaderGroups().map((headerGroup) => (
           <HeaderTableRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => (

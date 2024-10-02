@@ -61,7 +61,7 @@ const TraderAddressCell = ({ data, image }: Props) => {
         copyClipboard(data.wallet_address)
       }}
     >
-      <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
+      <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address, 3)}</p>
       <div className="flex items-center gap-1">
         {image && (
           <Image

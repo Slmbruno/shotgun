@@ -25,12 +25,16 @@ import { columns } from './columns'
 import { useSettingsStore } from '../../../stores'
 import { Trade, TradeStatus } from '../../../types'
 import { ProtocolKeys } from '../../../constants/protocols'
+import TradeDetailsSheet from '../../orders/TradeDetailsSheet'
 
 type Props = {
   protocol: ProtocolKeys | null
 }
 
 const MyOrdersTable = ({ protocol }: Props) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
+
   const [activeTab, setActiveTab] = useQueryState(
     'orders',
     parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN)
@@ -93,6 +97,15 @@ const MyOrdersTable = ({ protocol }: Props) => {
     [activeTab]
   )
 
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+    e.stopPropagation()
+
+    if (isLoading) return
+
+    setSelectedTrade(trade)
+    setIsDialogOpen(true)
+  }
+
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-4 py-3">
@@ -118,7 +131,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
         ))}
       </div> */}
 
-      <Table>
+      <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
@@ -148,11 +161,12 @@ const MyOrdersTable = ({ protocol }: Props) => {
             </HeaderTableRow>
           ))}
         </TableHeader>
-
+      </table>
+      <Table>
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
@@ -173,6 +187,14 @@ const MyOrdersTable = ({ protocol }: Props) => {
           )}
         </TableBody>
       </Table>
+
+      {selectedTrade && (
+        <TradeDetailsSheet
+          trade={selectedTrade}
+          isOpen={isDialogOpen}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
     </div>
   )
 }

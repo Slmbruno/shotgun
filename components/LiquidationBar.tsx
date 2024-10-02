@@ -54,6 +54,21 @@ const LiquidationBar = ({ data }: Props) => {
     index_token.price
   )
 
+  if (data.status === 'LIQUIDATED') {
+    return (
+      <div className="flex h-0.5 w-full gap-0.5 rounded-full bg-[#21263D] lg:h-1">
+        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+      </div>
+    )
+  }
+
   return (
     <div className="h-0.5 w-full rounded-full bg-[#21263D] lg:h-1">
       <div

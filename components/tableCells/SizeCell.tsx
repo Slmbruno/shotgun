@@ -39,17 +39,7 @@ const SizeCell = ({ data }: Props) => {
         <p>{formatCurrency(data.size, { abbreviate: true })}</p>
       </div>
 
-      {data.status === TradeStatus.LIQUIDATED ? (
-        <div className="flex h-0.5 w-full gap-0.5 rounded-full bg-[#21263D] lg:h-1">
-          <div style={{ width: `${20}%` }} className={cn('h-full rounded-full', 'bg-[#E57070]')} />
-          <div style={{ width: `${20}%` }} className={cn('h-full rounded-full', 'bg-[#E57070]')} />
-          <div style={{ width: `${20}%` }} className={cn('h-full rounded-full', 'bg-[#E57070]')} />
-          <div style={{ width: `${20}%` }} className={cn('h-full rounded-full', 'bg-[#E57070]')} />
-          <div style={{ width: `${20}%` }} className={cn('h-full rounded-full', 'bg-[#E57070]')} />
-        </div>
-      ) : (
-        <LiquidationBar data={data} />
-      )}
+      <LiquidationBar data={data} />
 
       <p className="pl-1">{data.leverage.toFixed(1)}x</p>
     </div>

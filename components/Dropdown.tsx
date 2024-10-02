@@ -10,12 +10,14 @@ const Dropdown = ({
   children,
   name,
   sub = '',
+  show = true,
 }: {
   children: React.ReactNode
   name: string
   sub?: string
+  show?: boolean
 }) => {
-  const [showDropdown, setShowDropdown] = useState(true)
+  const [showDropdown, setShowDropdown] = useState(show)
 
   return (
     <div className={cn('relative flex flex-col', showDropdown ? 'min-h-0 flex-1' : '')}>

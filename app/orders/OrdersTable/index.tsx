@@ -144,7 +144,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         </div>
       )}
 
-      <Table>
+      <table>
         <TableHeader className="bg-[#1C1D28]">
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
@@ -152,10 +152,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn(header.id === 'open_block_time' ? 'w-8' : 'flex-1', {
+                  className={cn(header.id === 'open_block_time' ? 'w-[34px]' : 'flex-1', {
                     ['justify-end']:
                       header.id === 'PnL' ||
-                      header.id === 'size' ||
+                      header.id === 'Size' ||
                       header.id === 'Leverage' ||
                       header.id === 'Unr. PnL' ||
                       header.id === 'Paid Fees' ||
@@ -194,7 +194,9 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
             </HeaderTableRow>
           ))}
         </TableHeader>
+      </table>
 
+      <Table>
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
@@ -202,10 +204,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === 'open_block_time' ? 'w-8' : 'flex-1', {
+                    className={cn(cell.column.id === 'open_block_time' ? 'w-[34px]' : 'flex-1', {
                       ['justify-end']:
                         cell.column.id === 'PnL' ||
-                        cell.column.id === 'size' ||
+                        cell.column.id === 'Size' ||
                         cell.column.id === 'Leverage' ||
                         cell.column.id === 'Unr. PnL' ||
                         cell.column.id === 'Paid Fees' ||

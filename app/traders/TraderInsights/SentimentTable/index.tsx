@@ -66,48 +66,52 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
   )
 
   return (
-    <Table>
-      <TableHeader>
-        {table.getHeaderGroups().map((headerGroup) => (
-          <HeaderTableRow key={headerGroup.id}>
-            {headerGroup.headers.map((header) => (
-              <TableHead
-                key={header.id}
-                colSpan={header.colSpan}
-                className={cn('flex-1', {
-                  ['justify-end']: header.id === 'Traders' || header.id === 'Volume',
-                })}
-              >
-                {header.isPlaceholder ? null : (
-                  <>{flexRender(header.column.columnDef.header, header.getContext())}</>
-                )}
-              </TableHead>
-            ))}
-          </HeaderTableRow>
-        ))}
-      </TableHeader>
-
-      <TableBody>
-        {table.getRowModel().rows?.length ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id}>
-              {row.getVisibleCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
+    <>
+      <table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  colSpan={header.colSpan}
                   className={cn('flex-1', {
-                    ['justify-end']: cell.column.id === 'Traders' || cell.column.id === 'Volume',
+                    ['justify-end']: header.id === 'Traders' || header.id === 'Volume',
                   })}
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
+                  {header.isPlaceholder ? null : (
+                    <>{flexRender(header.column.columnDef.header, header.getContext())}</>
+                  )}
+                </TableHead>
               ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback colSpan={columnsData.length} />
-        )}
-      </TableBody>
-    </Table>
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
+
+      <Table>
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn('flex-1', {
+                      ['justify-end']: cell.column.id === 'Traders' || cell.column.id === 'Volume',
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </Table>
+    </>
   )
 }
 

@@ -84,6 +84,7 @@ const TradeChart = ({
     return { maxValue, minValue, defaultColor: isNegative ? '#E57070' : '#80C69A' }
   }, [data])
 
+  console.log(minValue)
   const annotations: AnnotationsOptions[] = [
     {
       draggable: '',
@@ -142,6 +143,8 @@ const TradeChart = ({
     min: minValue,
     max: maxValue,
     gridLineWidth: 0,
+    minRange: 5000, // Set minimum range to cover the full data span
+
     labels: { enabled: false },
   }
 
@@ -156,7 +159,11 @@ const TradeChart = ({
     label2.innerText = '(' + formatPercentage(percentage) + ')'
     label2.className = cn(
       'text-sm lg:text-xl',
-      percentage > 0 ? 'text-profit-light' : 'text-destructive-light'
+      percentage > 0 ? 'text-[#80C69A]' : 'text-[#E57070]'
+    )
+    label1.className = cn(
+      'text-lg lg:text-3xl',
+      percentage > 0 ? 'text-[#80C69A]' : 'text-[#E57070]'
     )
   }
 
@@ -209,6 +216,13 @@ const TradeChart = ({
               }
             }
           )
+
+          // Mouseleave event to reset labels
+          Highcharts.addEvent(chart.container, 'mouseleave', function () {
+            if (label1 && label2 && lastPoint) {
+              setLabels(label1, label2, lastPoint)
+            }
+          })
         },
       },
     },
@@ -270,7 +284,41 @@ const TradeChart = ({
     yAxis: [
       {
         ...yAxisOptions,
-        plotLines: [{ value: 0, width: 1, color: '#21263D' }],
+        plotLines: [
+          {
+            value: 0,
+            width: 1,
+            color: '#2D3247',
+            dashStyle: 'LongDash',
+            label: {
+              text: '0',
+              align: 'right',
+              style: { color: '#606B83' },
+            },
+          },
+          {
+            value: maxValue,
+            color: '#21263D',
+            width: 1,
+            dashStyle: 'LongDash',
+            label: {
+              text: formatCurrency(maxValue),
+              align: 'right',
+              style: { color: '#606B83' },
+            },
+          },
+          {
+            value: minValue,
+            color: '#21263D',
+            width: 1,
+            dashStyle: 'LongDash',
+            label: {
+              text: formatCurrency(minValue),
+              align: 'right',
+              style: { color: '#606B83' },
+            },
+          },
+        ],
       },
       {
         ...yAxisOptions,
@@ -310,10 +358,10 @@ const TradeChart = ({
     <div className="relative flex flex-col border-t border-border-background p-4 lg:border-none">
       <div className="flex items-center justify-between">
         <div>
-          <p>Trade PnL</p>
+          <p>Trade {tradeStatus === TradeStatus.OPEN ? 'Unrealised PnL' : 'PnL'}</p>
 
           <div className="flex items-end gap-2 font-semibold">
-            <p id="label1" className="text-lg lg:text-3xl"></p>
+            <p id="label1"></p>
             <p id="label2"></p>
           </div>
         </div>
@@ -325,7 +373,7 @@ const TradeChart = ({
               tradeStatus === TradeStatus.OPEN
                 ? 'bg-[#80C69A]'
                 : tradeStatus === TradeStatus.LIQUIDATED
-                  ? 'bg-red-400'
+                  ? 'bg-[#E57070]'
                   : 'bg-text-muted'
             )}
           />
@@ -335,7 +383,7 @@ const TradeChart = ({
               tradeStatus === TradeStatus.OPEN
                 ? 'text-[#80C69A]'
                 : tradeStatus === TradeStatus.LIQUIDATED
-                  ? 'text-red-400'
+                  ? 'text-[#E57070]'
                   : 'text-text-muted'
             )}
           >

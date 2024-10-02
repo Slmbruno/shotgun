@@ -50,11 +50,11 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedStat
 
   return (
     <div>
-      <div className="flex items-center justify-between bg-background-surface px-4 py-2">
+      <div className="flex items-center justify-between gap-8 bg-background-surface px-4 py-2">
         <div className="flex items-center gap-2">
           <p>{title}</p>
 
-          <div className="grid size-4 place-content-center rounded-full bg-primary-light text-xs font-bold text-background">
+          <div className="grid size-4 shrink-0 place-content-center rounded-full bg-primary-light text-xs font-bold text-background">
             {selectedItems.length}
           </div>
 
@@ -69,7 +69,7 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedStat
         <Switch checked={isAllSelected} onCheckedChange={handleSelectSection} />
       </div>
 
-      <div className="grid h-full grid-cols-2 gap-4 p-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4 p-4 sm:grid-cols-3">
         {items
           .filter(
             (e) =>

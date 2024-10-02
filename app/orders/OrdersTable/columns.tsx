@@ -3,8 +3,8 @@ import { createColumnHelper } from '@tanstack/react-table'
 import LiquidationCell from '../../../components/tableCells/LiquidationCell'
 import { Cell, EntryCell, SizeCell, TraderAddressCell } from '../../../components/tableCells'
 
+import { Trade } from '../../../types'
 import { getTimeDifference } from '../../../utils'
-import { Trade, TradeStatus } from '../../../types'
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -24,16 +24,9 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Entry',
-    cell: ({ row }) => (
-      <div className="flex items-center gap-3">
-        <EntryCell row={row} />
-        {row.original.status === TradeStatus.LIQUIDATED && (
-          <p className="invisible border border-[#E57070] px-2 py-1 text-[#E57070]">LIQUIDATED</p>
-        )}
-      </div>
-    ),
+    cell: ({ row }) => <EntryCell row={row} />,
   }),
-  columnHelper.accessor('size', {
+  columnHelper.display({
     header: 'Size',
     cell: ({ row }) => <SizeCell data={row.original} />,
   }),

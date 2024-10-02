@@ -111,7 +111,7 @@ const Traders = () => {
               />
             </Dropdown>
 
-            <Dropdown name="Activity Feed">
+            <Dropdown name="Activity Feed" show={false}>
               <ActivityFeed
                 data={
                   favorites

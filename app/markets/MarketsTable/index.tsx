@@ -7,8 +7,18 @@ import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@ta
 
 import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
 
+import {
+  Table,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../components/ui/Table'
 import MarketsSheet from './MarketsSheet'
 import FiltersDialog from './FiltersDialog'
+import PerpsSwitch from '../../../components/PerpsSwitch'
 import TableFallback from '../../../components/TableFallback'
 import { Input, Skeleton, TabSwitch } from '../../../components/ui'
 
@@ -18,16 +28,6 @@ import { useIsDesktop } from '../../../hooks'
 import { mobileColumns } from './mobileColumns'
 import { MarketGlobalStats } from '../../../types'
 import { PROTOCOLS, ProtocolKeys } from '../../../constants/protocols'
-import {
-  HeaderTableRow,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '../../../components/ui/Table'
-import PerpsSwitch from '../../../components/PerpsSwitch'
 
 const tabs = ['tokens', 'protocols'] as const
 
@@ -55,14 +55,14 @@ const MarketsTable = () => {
   })
 
   const columnsData = useMemo(() => {
-    if (isDesktop) {
-      return isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
-        : columns
-    }
+    const columnsToDisplay = isDesktop ? columns : mobileColumns
+
     return isLoading
-      ? mobileColumns.map((col) => ({ ...col, cell: () => <Skeleton className="h-12 w-full" /> }))
-      : mobileColumns
+      ? columnsToDisplay.map((col) => ({
+          ...col,
+          cell: () => <Skeleton className="h-[50px] w-full lg:h-10" />,
+        }))
+      : columnsToDisplay
   }, [isDesktop, isLoading])
 
   const tableData = useMemo<MarketGlobalStats[]>(() => {
@@ -149,7 +149,7 @@ const MarketsTable = () => {
         />
       </div>
 
-      <Table>
+      <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
@@ -172,7 +172,9 @@ const MarketsTable = () => {
             </HeaderTableRow>
           ))}
         </TableHeader>
+      </table>
 
+      <Table>
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (

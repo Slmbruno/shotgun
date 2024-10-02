@@ -61,9 +61,9 @@ const TradersComparison = ({ data }: Props) => {
       <div className={cn(className, 'flex w-full flex-1 items-center')}>
         <div className="flex size-full items-center text-right">
           {long > short && (
-            <div className="px-4">
+            <span className="pl-4">
               <Crown size={12} className="shrink-0 stroke-yellow-400" />
-            </div>
+            </span>
           )}
 
           <p className="w-full px-2">
@@ -90,9 +90,9 @@ const TradersComparison = ({ data }: Props) => {
             {leverage ? 'x' : ''}
           </p>
           {short > long && (
-            <div className="px-4">
+            <span className="pr-4">
               <Crown size={12} className="shrink-0 stroke-yellow-400" />
-            </div>
+            </span>
           )}
         </div>
       </div>

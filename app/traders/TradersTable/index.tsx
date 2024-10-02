@@ -212,10 +212,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
         </div>
       )}
 
-      <div
-        ref={tableContainerRef}
-        className="custom-scrollbar relative h-full w-full overflow-auto"
-      >
+      <div ref={tableContainerRef} className="custom-scrollbar relative size-full overflow-auto">
         <table className="size-full border-collapse">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -224,8 +221,8 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                   <TableHead
                     key={header.id}
                     className={cn({
+                      'w-10 lg:w-12': header.id === 'Favorites',
                       'flex-[2]': header.id === 'Account',
-                      'w-8 !pr-0': header.id === 'Favorites',
                       'flex-1 justify-end': header.id !== 'Account' && header.id !== 'Favorites',
                     })}
                   >
@@ -287,9 +284,10 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
 
                 return (
                   <TableRow
+                    key={row.id}
                     data-index={virtualRow.index} //needed for dynamic row height measurement
                     ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                    key={row.id}
+                    style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
                     onClick={() =>
                       !isLoading &&
                       router.push(
@@ -304,13 +302,12 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                           row.original.wallet_address === wallet?.address,
                       }
                     )}
-                    style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
                         className={cn({
-                          'w-8': cell.column.id === 'Favorites',
+                          'w-10 lg:w-12': cell.column.id === 'Favorites',
                           'flex-[2]': cell.column.id === 'Account',
                           'flex-1 justify-end':
                             cell.column.id !== 'Account' && cell.column.id !== 'Favorites',
@@ -328,6 +325,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
           </TableBody>
         </table>
       </div>
+
       <TableFooter
         page={page}
         pageSize={pageSize}
