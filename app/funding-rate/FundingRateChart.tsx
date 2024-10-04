@@ -49,8 +49,15 @@ const FundingRateChart = ({ data }: Props) => {
         padding: '8px',
       },
       labelFormatter: function () {
+        if (!Object.keys(PROTOCOLS).includes(this.name)) {
+          return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                      <p style="margin: 0px;">${this.name}</p>
+                    </div>`
+        }
+
         const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
 
+        console.log(this.name)
         return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
                     <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
                     <p style="margin: 0px;">${protocolInfo.name}</p>
@@ -93,6 +100,12 @@ const FundingRateChart = ({ data }: Props) => {
                   </p>`
 
         this.points.forEach((point) => {
+          if (!Object.keys(PROTOCOLS).includes(point.series.name)) {
+            return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                        <p style="margin: 0px;">${point.series.name}</p>
+                      </div>`
+          }
+
           const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
 
           s += `
