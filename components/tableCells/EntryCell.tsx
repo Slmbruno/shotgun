@@ -3,7 +3,7 @@
 import React from 'react'
 import { Row } from '@tanstack/react-table'
 
-import { useCurrencyFormat, useIsDesktop } from '../../hooks'
+import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
 
 import { Image } from '../ui'
 import { Trade } from '../../types'
@@ -14,7 +14,7 @@ interface Props {
 
 const EntryCell = ({ row }: Props) => {
   const isDesktop = useIsDesktop()
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   if (isDesktop)
     return (

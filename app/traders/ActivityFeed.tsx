@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { useCurrencyFormat } from '../../hooks'
+import { useCurrencyFormatter } from '../../hooks'
 
 import { Skeleton } from '../../components/ui'
 
@@ -14,7 +14,7 @@ type Props = {
 }
 
 const ActivityFeed = ({ data, isLoading }: Props) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   if (isLoading)
     return (

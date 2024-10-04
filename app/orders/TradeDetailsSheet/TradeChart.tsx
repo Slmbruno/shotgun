@@ -8,7 +8,7 @@ import Loading from '../../loading'
 
 import { cn } from '../../../utils'
 import { TradeStatus } from '../../../types'
-import { useCurrencyFormat } from '../../../hooks'
+import { useCurrencyFormatter } from '../../../hooks'
 import { formatPercentage } from '../../../utils/format'
 import { TimeSeriesMap, TimeSeriesPoint } from '../../../utils/timeSeries'
 import { TimeSeriesEvent } from '../../../types/timeSeries'
@@ -42,7 +42,7 @@ const TradeChart = ({
   zoom = true,
   displayTooltip = true,
 }: Props) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
   const { maxValue, minValue, defaultColor } = useMemo(() => {
     let isNegative = false
     let maxValue = 0

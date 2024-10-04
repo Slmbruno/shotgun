@@ -3,7 +3,7 @@ import { toast } from 'sonner'
 import Identicon from 'react-identicons'
 import { MessageSquare } from 'lucide-react'
 
-import { useDateFormat } from '../../../hooks'
+import { useDateFormatter } from '../../../hooks'
 
 import CommentForm from './CommentForm'
 import VoteButtons from './VoteButtons'
@@ -21,7 +21,7 @@ const Reply = ({ reply }: Props) => {
 
   const wallet = useSettingsStore((s) => s.wallet)
 
-  const formatDate = useDateFormat()
+  const formatDate = useDateFormatter()
 
   return (
     <div key={reply.id}>

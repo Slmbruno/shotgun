@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { useCurrencyFormat } from '../../../../hooks'
+import { useCurrencyFormatter } from '../../../../hooks'
 
 import { Image } from '../../../../components/ui'
 
@@ -17,7 +17,7 @@ type Props = {
 const OIStatsCards = ({ data, className }: Props) => {
   const { long_volume, long_orders, short_orders, short_volume, aggregate_by } = data
 
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const longPercentage = (long_volume * 100) / (long_volume + short_volume)
 

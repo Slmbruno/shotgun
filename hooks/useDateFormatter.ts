@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 
 import useSettingsStore from '../stores/useSettingsStore'
 
-const useDateFormat = () => {
+const useDateFormatter = () => {
   const dateFormat = useSettingsStore((s) => s.dateFormat)
 
   return useCallback(
@@ -12,4 +12,4 @@ const useDateFormat = () => {
   )
 }
 
-export default useDateFormat
+export default useDateFormatter

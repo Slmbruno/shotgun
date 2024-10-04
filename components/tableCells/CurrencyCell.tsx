@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-import { useCurrencyFormat } from '../../hooks'
+import { useCurrencyFormatter } from '../../hooks'
 
 interface Props {
   vol: number
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const CurrencyCell = ({ vol, orders }: Props) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   return (
     <div className="flex flex-col items-end">

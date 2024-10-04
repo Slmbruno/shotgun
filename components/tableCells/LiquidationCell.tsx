@@ -4,7 +4,7 @@ import React from 'react'
 import { Skull } from 'lucide-react'
 import { Row } from '@tanstack/react-table'
 
-import { useCurrencyFormat } from '../../hooks'
+import { useCurrencyFormatter } from '../../hooks'
 
 import LiquidationBar from '../LiquidationBar'
 
@@ -15,7 +15,7 @@ interface Props {
 }
 
 const LiquidationCell = ({ row }: Props) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const isLiquidated = row.original.status === TradeStatus.LIQUIDATED
 

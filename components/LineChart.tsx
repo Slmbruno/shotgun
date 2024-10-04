@@ -10,7 +10,7 @@ if (typeof Highcharts === 'object') {
   noData(Highcharts)
 }
 
-import { useCurrencyFormat } from '../hooks'
+import { useCurrencyFormatter } from '../hooks'
 
 import { TimeSeriesMap } from '../utils/timeSeries'
 import { formatPercentage } from '../utils/format'
@@ -30,7 +30,7 @@ interface Props {
 }
 
 const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Props) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const { maxValue, minValue, defaultColor } = useMemo(() => {
     let isNegative = false

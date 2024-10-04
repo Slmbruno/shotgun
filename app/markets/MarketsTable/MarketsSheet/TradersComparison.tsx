@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
 import { Crown } from 'lucide-react'
 
-import { useCurrencyFormat } from '../../../../hooks'
+import { useCurrencyFormatter } from '../../../../hooks'
 
 import { cn } from '../../../../utils'
 import { AvgTraderStats } from '../../../../types'
@@ -50,7 +50,7 @@ const TradersComparison = ({ data }: Props) => {
     currency?: boolean
     className?: string
   }) => {
-    const { formatCurrency } = useCurrencyFormat()
+    const { formatCurrency } = useCurrencyFormatter()
 
     if (!longStats || !shortStats) return null
 

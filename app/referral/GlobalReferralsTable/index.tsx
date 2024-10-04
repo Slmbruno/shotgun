@@ -1,11 +1,20 @@
 'use client'
 
-import React, { useMemo } from 'react'
-import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
+import React, { useEffect, useMemo, useState } from 'react'
+import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
 
 import useGlobalLeaderboardQuery from '../hooks/useGlobalLeaderboardQuery'
 
+import {
+  Table,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../components/ui/Table'
 import { Skeleton } from '../../../components/ui'
 import TableFooter from '../../../components/TableFooter'
 import TableFallback from '../../../components/TableFallback'
@@ -13,23 +22,21 @@ import TableFallback from '../../../components/TableFallback'
 import { cn } from '../../../utils'
 import { columns } from './columns'
 import { useSettingsStore } from '../../../stores'
-import {
-  HeaderTableRow,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '../../../components/ui/Table'
 import { ReferralStats, SortDir } from '../../../types'
+import { useIsDesktop } from '../../../hooks'
 
 const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
 export type ReferralsSorting = (typeof sorting)[number]
 
 const GlobalReferralsTable = () => {
   const wallet = useSettingsStore((s) => s.wallet)
+  const isDesktop = useIsDesktop()
 
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
+    Tier: isDesktop,
+    Orders: isDesktop,
+    'Total Orders': isDesktop,
+  })
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
@@ -60,10 +67,20 @@ const GlobalReferralsTable = () => {
   const table = useReactTable<ReferralStats>({
     data,
     columns: columnsData,
+    state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
     debugTable: true,
     manualPagination: true,
   })
+
+  useEffect(() => {
+    setColumnVisibility({
+      Tier: isDesktop,
+      Orders: isDesktop,
+      'Total Orders': isDesktop,
+    })
+  }, [isDesktop])
 
   return (
     <>
@@ -79,11 +96,10 @@ const GlobalReferralsTable = () => {
                     {
                       ['justify-end']:
                         header.id === '#' ||
+                        header.id === 'Volume' ||
                         header.id === 'Total Orders' ||
-                        header.id === 'Total Volume' ||
-                        header.id === 'Total Earnings' ||
                         header.id === 'Users Registered' ||
-                        header.column.id === 'Total Earnings / Points',
+                        header.column.id === 'Earnings',
                     },
                     header.id === '#' ? 'w-8' : 'flex-1'
                   )}
@@ -124,9 +140,9 @@ const GlobalReferralsTable = () => {
                         ['justify-end']:
                           cell.column.id === '#' ||
                           cell.column.id === 'Total Orders' ||
-                          cell.column.id === 'Total Volume' ||
+                          cell.column.id === 'Volume' ||
                           cell.column.id === 'Users Registered' ||
-                          cell.column.id === 'Total Earnings / Points',
+                          cell.column.id === 'Earnings',
                       },
                       cell.column.id === '#' ? 'w-8' : 'flex-1'
                     )}

@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form'
 import { Plus } from 'lucide-react'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { useDateFormat } from '../../../hooks'
+import { useDateFormatter } from '../../../hooks'
 import useAddCommentListMutation from './useAddCommentMutation'
 
 import Reply from './Reply'
@@ -38,7 +38,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
 
   const wallet = useSettingsStore((s) => s.wallet)
 
-  const formatDate = useDateFormat()
+  const formatDate = useDateFormatter()
 
   const { register, handleSubmit, reset } = useForm<Form>({
     resolver: zodResolver(FormSchema),

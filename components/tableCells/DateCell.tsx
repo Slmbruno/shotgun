@@ -1,12 +1,12 @@
 import React from 'react'
 
-import { useDateFormat } from '../../hooks'
+import { useDateFormatter } from '../../hooks'
 
 interface Props {
   timestamp: number
 }
 const DateCell = ({ timestamp }: Props) => {
-  const formatDate = useDateFormat()
+  const formatDate = useDateFormatter()
 
   return <p className="text-text-secondary">{formatDate(timestamp)}</p>
 }

@@ -26,6 +26,7 @@ import { copyClipboard } from '../../utils'
 import { Tier, tierLabelMap } from '../../types'
 import { formatAmount } from '../../utils/format'
 import { useSettingsStore } from '../../stores'
+import { useIsDesktop } from '../../hooks'
 
 const GraphCard = ({
   title,
@@ -87,13 +88,14 @@ const Referral = () => {
 
   const [tier, setTier] = useQueryState(
     'tier',
-    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
+    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
+  const isDesktop = useIsDesktop()
 
   const wallet = useSettingsStore((s) => s.wallet)
 
-  const userAccountQuery = useGetUserAccount(wallet?.address)
   const referralStatsQuery = useReferralStatsQuery()
+  const userAccountQuery = useGetUserAccount(wallet?.address)
   const referralTimeSeriesQuery = useReferralTimeSeriesQuery(tier)
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
@@ -147,7 +149,7 @@ const Referral = () => {
 
       <div className="lg_gap-6 flex flex-col justify-between lg:mb-12 lg:flex-row">
         <div className="flex-1 p-4 lg:p-0">
-          <h1 className="mb-3 text-lg font-semibold lg:text-2xl">Referral Center</h1>
+          {isDesktop && <h1 className="mb-3 text-lg font-semibold lg:text-2xl">Referral Center</h1>}
           <p className="text-xs text-text-secondary lg:text-sm">
             {`You will receive 10% of referred users taker fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.`}
           </p>
@@ -194,7 +196,7 @@ const Referral = () => {
           />
           <StatsCard
             format
-            title="Total earning/points"
+            title="Total Earnings"
             value={referralStatsQuery.data?.total_points}
             isLoading={referralStatsQuery.isLoading}
           />

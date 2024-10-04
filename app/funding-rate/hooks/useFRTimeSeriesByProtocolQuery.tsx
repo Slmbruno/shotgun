@@ -5,7 +5,7 @@ import handleApiResponse from '../../../utils/api'
 import { queryKeys } from '../../overview/queryKeys'
 import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
 import { EventsTimeSeries } from '../../../types/timeSeries'
-import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
+import { ProtocolKeys } from '../../../constants/protocols'
 
 export type FRTimeSeriesByProtocolArgs = {
   tier: Tier
@@ -28,7 +28,7 @@ const useFRTimeSeriesByProtocolQuery = (args: FRTimeSeriesByProtocolArgs) => {
 
         return {
           data: (await handleApiResponse(res)) as EventsTimeSeries | undefined,
-          name: PROTOCOLS[protocol].name,
+          name: protocol,
         }
       },
       enabled: Boolean(args.token),

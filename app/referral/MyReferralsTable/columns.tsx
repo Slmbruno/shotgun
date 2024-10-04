@@ -3,14 +3,15 @@ import { createColumnHelper } from '@tanstack/react-table'
 import { cn } from '../../../utils'
 import { formatAmount } from '../../../utils/format'
 import { UserReferralStats } from '../hooks/useUserLeaderboardQuery'
-import { Cell, DateCell, TraderCell } from '../../../components/tableCells'
+import { DateCell, TraderCell } from '../../../components/tableCells'
+import VolumeCell from '../../../components/tableCells/VolumeCell'
 
 const columnHelper = createColumnHelper<UserReferralStats>()
 
 export const columns = [
   columnHelper.display({
     header: 'Address',
-    cell: ({ row }) => <TraderCell address={row.original.wallet_address} />,
+    cell: ({ row }) => <TraderCell data={row.original} />,
   }),
   columnHelper.display({
     header: 'Tier',
@@ -32,20 +33,22 @@ export const columns = [
     cell: ({ row }) => <DateCell timestamp={Number(row.original.date_registered)} />,
   }),
   columnHelper.display({
-    header: 'Total Users',
+    header: 'Users',
     cell: ({ row }) => <p>{row.original.total_users}</p>,
   }),
 
   columnHelper.display({
-    header: 'Total Orders',
+    header: 'Orders',
     cell: ({ row }) => <p>{row.original.total_orders}</p>,
   }),
   columnHelper.display({
-    header: 'Total Volume',
-    cell: ({ row }) => <Cell value={row.original.total_volume} />,
+    header: 'Volume',
+    cell: ({ row }) => <VolumeCell data={row.original} />,
   }),
   columnHelper.display({
-    header: 'Total Points',
-    cell: ({ row }) => <p>{formatAmount(row.original.total_points, { decimals: 0 })}</p>,
+    header: 'Points',
+    cell: ({ row }) => (
+      <p>{formatAmount(row.original.total_points, { decimals: 0, abbreviate: true })}</p>
+    ),
   }),
 ]

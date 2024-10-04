@@ -2,7 +2,7 @@ import React from 'react'
 import { Copy } from 'lucide-react'
 import { Separator, Skeleton } from '../../components/ui'
 
-import { useCurrencyFormat } from '../../hooks'
+import { useCurrencyFormatter } from '../../hooks'
 import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
 import useReferralStatsQuery from '../referral/hooks/useReferralStatsQuery'
 
@@ -17,7 +17,7 @@ const Referrals = () => {
   const referralQuery = useReferralStatsQuery()
   const userAccountQuery = useGetUserAccount(wallet?.address)
 
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   return (
     <>

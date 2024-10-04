@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-import { useCurrencyFormat, useIsDesktop } from '../../hooks'
+import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
 
 import { cn } from '../../utils'
 import { formatPercentage } from '../../utils/format'
@@ -24,7 +24,7 @@ const Cell = ({
 }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   if (!value && value !== 0) {
     return <p className={cn('text-text-muted', className)}>--/--</p>

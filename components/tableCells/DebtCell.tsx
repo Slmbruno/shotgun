@@ -1,7 +1,7 @@
 import React from 'react'
 import { Row } from '@tanstack/react-table'
 
-import { useCurrencyFormat, useIsDesktop } from '../../hooks'
+import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
 
 import { DebtIcon } from '../Icons'
 
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const DebtCell = ({ row }: Props) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const isDesktop = useIsDesktop()
 

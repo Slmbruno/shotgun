@@ -8,7 +8,7 @@ import { cn } from '../../../utils'
 import { Proposal } from '../types'
 import { queryKeys } from '../constants/queryKeys'
 import { useSettingsStore } from '../../../stores'
-import { abbreviateNumber } from '../../../utils/format'
+import { abbreviate } from '../../../utils/format'
 
 interface WrapperProps {
   children: React.ReactNode
@@ -34,7 +34,7 @@ interface Props {
 
 const VotingIndicator = ({ proposal, small }: Props) => {
   const displayVotes =
-    proposal.vote_count > 1000 ? abbreviateNumber(proposal.vote_count, true) : proposal.vote_count
+    proposal.vote_count > 1000 ? abbreviate(proposal.vote_count, true) : proposal.vote_count
 
   const queryClient = useQueryClient()
 

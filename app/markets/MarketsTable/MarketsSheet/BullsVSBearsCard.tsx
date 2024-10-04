@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { useCurrencyFormat } from '../../../../hooks'
+import { useCurrencyFormatter } from '../../../../hooks'
 
 import { MarketGlobalStats } from '../../../../types'
 import { formatAmount, formatPercentage } from '../../../../utils/format'
@@ -10,7 +10,7 @@ type Props = {
 }
 
 const BullsVSBearsCard = ({ data }: Props) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const longPercentage =
     (data.long_total_volume * 100) / (data.long_total_volume + data.short_total_volume)

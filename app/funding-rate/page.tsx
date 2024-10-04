@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import Head from 'next/head'
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
 
+import { useIsDesktop } from '../../hooks'
 import { useFRTimeSeriesByProtocolQuery } from './hooks'
 
 import {
@@ -23,7 +24,6 @@ import { mapSeriesData } from '../../utils/timeSeries'
 import { ComboboxDemo } from '../open-interest/Combobox'
 import { allProtocols, ProtocolKeys } from '../../constants/protocols'
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
-import { useIsDesktop } from '../../hooks'
 
 type Props = {
   active: boolean
@@ -47,8 +47,8 @@ const TabButton = ({ active, children, ...props }: Props) => {
 function FundingRate() {
   const [{ token, tier, protocols, secondaryTab }, setParams] = useQueryStates({
     token: parseAsString.withDefault('BTC'),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH),
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       allProtocols
     ),
@@ -110,7 +110,7 @@ function FundingRate() {
       <div className="flex gap-6">
         {isDesktop && <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />}
 
-        <div className="h-full rounded-2xl border-border-background p-4 lg:w-[80%] lg:border">
+        <div className="h-full w-full rounded-2xl border-border-background p-4 lg:w-[80%] lg:border">
           <div className="flex items-center justify-between">
             <h2 className="mb-6 text-base">Funding Rate History</h2>
             <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>

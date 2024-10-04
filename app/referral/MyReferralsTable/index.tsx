@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
-import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
+import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
 
 import useUserLeaderboardQuery, { UserReferralStats } from '../hooks/useUserLeaderboardQuery'
 
@@ -22,6 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from '../../../components/ui/Table'
+import { useIsDesktop } from '../../../hooks'
 
 const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
 
@@ -31,6 +32,14 @@ const MyReferralsTable = () => {
     pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(sorting).withDefault('total_orders'),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+  })
+
+  const isDesktop = useIsDesktop()
+
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
+    Tier: isDesktop,
+    Orders: isDesktop,
+    'Date Registered': isDesktop,
   })
 
   const { data: tableData, isLoading } = useUserLeaderboardQuery(
@@ -56,10 +65,20 @@ const MyReferralsTable = () => {
   const table = useReactTable<UserReferralStats>({
     data,
     columns: columnsData,
+    state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
     debugTable: true,
     manualPagination: true,
   })
+
+  useEffect(() => {
+    setColumnVisibility({
+      Tier: isDesktop,
+      Orders: isDesktop,
+      'Date Registered': isDesktop,
+    })
+  }, [isDesktop])
 
   return (
     <>
@@ -73,10 +92,10 @@ const MyReferralsTable = () => {
                   colSpan={header.colSpan}
                   className={cn('flex-1', {
                     ['justify-end']:
-                      header.id === 'Total Users' ||
-                      header.id === 'Total Orders' ||
-                      header.id === 'Total Volume' ||
-                      header.id === 'Total Points' ||
+                      header.id === 'Users' ||
+                      header.id === 'Orders' ||
+                      header.id === 'Volume' ||
+                      header.id === 'Points' ||
                       header.id === 'Users Registered',
                   })}
                 >
@@ -107,10 +126,10 @@ const MyReferralsTable = () => {
                     key={cell.id}
                     className={cn('flex-1', {
                       ['justify-end']:
-                        cell.column.id === 'Total Users' ||
-                        cell.column.id === 'Total Orders' ||
-                        cell.column.id === 'Total Volume' ||
-                        cell.column.id === 'Total Points' ||
+                        cell.column.id === 'Users' ||
+                        cell.column.id === 'Orders' ||
+                        cell.column.id === 'Volume' ||
+                        cell.column.id === 'Points' ||
                         cell.column.id === 'Users Registered',
                     })}
                   >

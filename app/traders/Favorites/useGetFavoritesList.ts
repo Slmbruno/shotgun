@@ -20,7 +20,6 @@ const useGetFavoritesList = () => {
 
       return handleApiResponse(res)
     },
-
     enabled: Boolean(wallet),
   })
 }

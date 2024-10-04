@@ -1,7 +1,7 @@
 import React from 'react'
 import { UseQueryResult } from '@tanstack/react-query'
 
-import { useCurrencyFormat, useIsDesktop } from '../../hooks'
+import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
 import useOIRankingQuery, { OIRanking } from './hooks/useOIRankingQuery'
 
 import {
@@ -28,7 +28,7 @@ const StatsCard = ({
   percentage?: boolean
   isLoading?: boolean
 }) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   return (
     <div className="flex-1 rounded-lg border-border-background lg:border lg:p-4">

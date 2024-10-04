@@ -7,10 +7,18 @@ import noData from 'highcharts/modules/no-data-to-display'
 
 import { SeriesMap } from '../../utils/timeSeries'
 import { formatPercentage } from '../../utils/format'
-import { CHART_COLORS, defaultChartOptions } from '../../utils/charts'
+import { defaultChartOptions } from '../../utils/charts'
+import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
 
 if (typeof Highcharts === 'object') {
   noData(Highcharts)
+}
+
+const yAxisOptions = {
+  allowDecimals: true,
+  title: { text: '' },
+  gridLineColor: '#2D3247',
+  labels: { format: '{value}%', style: { color: '#2D3247' } },
 }
 
 type Props = {
@@ -23,69 +31,82 @@ type Props = {
 const FundingRateChart = ({ data }: Props) => {
   const options: Highcharts.Options = {
     ...defaultChartOptions,
-    legend: {
-      ...defaultChartOptions.legend,
-      enabled: true,
-    },
     xAxis: {
       crosshair: true,
       type: 'datetime',
       labels: { style: { color: '#2D3247' } },
       dateTimeLabelFormats: { day: '%d %b' },
     },
-    yAxis: {
-      allowDecimals: true,
-      title: { text: '' },
-      gridLineColor: '#2D3247',
-      labels: {
-        format: '{value}%',
-        style: { color: '#2D3247' },
+    legend: {
+      ...defaultChartOptions.legend,
+      enabled: true,
+      useHTML: true,
+      symbolHeight: 0,
+      symbolWidth: 0,
+      padding: 10,
+      itemStyle: {
+        ...defaultChartOptions.legend?.itemStyle,
+        padding: '8px',
+      },
+      labelFormatter: function () {
+        const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
+
+        return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                    <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
+                    <p style="margin: 0px;">${protocolInfo.name}</p>
+                  </div>`
       },
     },
-    series: data.map((entry, index) => ({
-      type: 'line',
-      color: CHART_COLORS[index % CHART_COLORS.length],
-      stack: index,
+    yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
+    series: data.map((entry) => ({
+      stack: 0,
+      type: 'column' as const,
       marker: { enabled: false },
       data: entry.series,
       name: entry.name,
+      zones: [
+        {
+          value: 0,
+          color: '#E57070',
+          borderColor: '#E57070',
+        },
+        {
+          color: '#99B78E',
+          borderColor: '#99B78E',
+        },
+      ],
     })),
+    plotOptions: {
+      column: {
+        stacking: 'normal',
+        borderWidth: 0,
+        borderRadius: 0,
+      },
+    },
     tooltip: {
       ...defaultChartOptions.tooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
-        let pointsContent = ''
-
         if (!this.points) return ''
 
+        let s = ` <p style="color: #606B83; margin-bottom: 4px;">
+                    ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+                  </p>`
+
         this.points.forEach((point) => {
-          pointsContent += `
-            <div style="display: flex; align-items: center; gap: 16px; justify-content: space-between;">
-              <div style="display: flex; align-items: center; gap: 4px; justify-content: space-between;">
-                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 2px; background-color: ${point.series.color};"></span>
+          const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
 
-                <p style="color: #ECEFF6; font-size: 0.875rem;">
-                  ${point.series.name}:
-                </p>
-              </div>
+          s += `
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${point.series.name}_image"/>
+                    <p>${protocolInfo.name}</p>
+                </div>
 
-              <p style="font-size: 0.75rem;">
-               ${formatPercentage(Number(point.y), { decimals: 4 })}
-              </p>
-            </div>
-        `
+                <p>${formatPercentage(Number(point.y), { decimals: 4 })}</p>
+            </div>`
         })
 
-        return `
-            <div>
-              <p style="color: #606B83; margin-bottom: 4px;">
-                ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
-              </p>
-              
-              <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">
-                ${pointsContent}
-              </div>
-            </div>
-        `
+        return s
       },
     },
   }

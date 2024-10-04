@@ -13,7 +13,11 @@ export const CHART_COLORS = [
 export const defaultChartOptions: Highcharts.Options = {
   title: { text: '' },
   subtitle: { text: '' },
-  legend: { enabled: false, itemStyle: { color: '#A9B0D1' } },
+  legend: {
+    enabled: false,
+    itemStyle: { color: '#A9B0D1' },
+    itemHoverStyle: { color: 'white' },
+  },
   credits: { enabled: false },
   exporting: { enabled: false },
   accessibility: { enabled: false },

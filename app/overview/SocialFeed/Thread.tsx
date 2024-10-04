@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import Identicon from 'react-identicons'
 import { MessageSquare } from 'lucide-react'
 
-import { useDateFormat } from '../../../hooks'
+import { useDateFormatter } from '../../../hooks'
 
 import VoteButtons from './VoteButtons'
 import ThreadDialog from './ThreadDialog'
@@ -21,7 +21,7 @@ type Props = {
 const Thread = ({ comment }: Props) => {
   const [showThread, setShowThread] = useState(false)
 
-  const formatDate = useDateFormat()
+  const formatDate = useDateFormatter()
 
   return (
     <TableRow onClick={() => setShowThread(true)}>

@@ -10,7 +10,7 @@ import TanstackQueryClientProvider from '../context/TanstackQueryClientProvider'
 const AppProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <TanstackQueryClientProvider>
-      <Suspense>
+      <Suspense fallback={<div>Loading...</div>}>
         <TooltipProvider>
           <Layout>{children}</Layout>
         </TooltipProvider>

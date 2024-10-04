@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-import { useCurrencyFormat } from '../../../hooks'
+import { useCurrencyFormatter } from '../../../hooks'
 
 import { OIEntry } from '../types'
 import { cn } from '../../../utils'
@@ -15,13 +15,13 @@ type Props = {
 }
 
 const OICell = ({ data, protocol }: Props) => {
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const openInterest = data.stats[protocol]
 
   if (!openInterest)
     return (
-      <div className={cn('w-full px-4 py-3 text-end')}>
+      <div className={cn('flex size-full items-center justify-end px-4 py-3')}>
         <p className="text-text-muted">--/--</p>
       </div>
     )

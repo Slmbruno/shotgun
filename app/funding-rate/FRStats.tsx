@@ -86,7 +86,7 @@ const FRStats = ({ denom, exchange, protocols }: Props) => {
   })
 
   return (
-    <div className="flex w-[20%] gap-6 lg:flex-col">
+    <div className="flex gap-6 lg:w-[20%] lg:flex-col">
       <StatsCard title="Highest Funding Rate" query={highestFRQuery} />
       <StatsCard title="Lowest Funding Rate" query={lowestFRQuery} />
     </div>

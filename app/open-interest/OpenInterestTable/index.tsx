@@ -24,6 +24,7 @@ import { cn } from '../../../utils'
 import { OIEntry } from '../types'
 import { ExchangeType, exchangeTypeLabelMap } from '../../../types'
 import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
+import { TableBody } from '../../../components/ui/Table'
 
 const columnHelper = createColumnHelper<OIEntry>()
 
@@ -63,10 +64,14 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const columns = useMemo(
     () => [
       columnHelper.display({
+        header: '',
+        id: 'favorites',
+        cell: ({}) => <Star className="stroke-destructive-focus" size={16} />,
+      }),
+      columnHelper.display({
         header: 'Token',
         cell: ({ row }) => (
-          <div className="flex items-center gap-2">
-            <Star className="mr-1 stroke-destructive-focus" size={16} />
+          <div className="flex items-center gap-2 px-4 py-3">
             <Image
               alt=""
               src={row.original.token.image || ''}
@@ -99,7 +104,10 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
+        ? columns.map((col) => ({
+            ...col,
+            cell: () => <Skeleton className="h-14 w-full lg:h-[60px]" />,
+          }))
         : columns,
     [isLoading, columns]
   )
@@ -157,7 +165,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
         </div>
       </div>
 
-      <div className="custom-scrollbar relative overflow-auto border border-border-background lg:rounded-t-[10px]">
+      <div className="custom-scrollbar relative size-full overflow-auto border border-border-background">
         <table className="size-full border-collapse">
           <thead className="border-b border-border-background text-xxs lg:text-sm">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -167,8 +175,11 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                      { ['justify-end']: header.id !== 'Token' }
+                      'flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+                      header.id === 'favorites' ? 'w-8' : 'flex-1',
+                      {
+                        ['justify-end']: header.id !== 'Token',
+                      }
                     )}
                   >
                     {!header.isPlaceholder && (
@@ -189,16 +200,21 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
             ))}
           </thead>
 
-          <tbody className="text-xs lg:text-sm">
+          <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, index) => (
                 <tr key={row.id} className="flex w-full">
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className={cn('flex flex-1 items-center truncate', {
-                        'border-t border-border-background': index > 0,
-                      })}
+                      className={cn(
+                        'flex items-center truncate',
+                        cell.column.id === 'favorites' ? 'w-8' : 'flex-1',
+                        {
+                          ['justify-end']: cell.column.id !== 'Token',
+                          'border-t border-border-background': index > 0,
+                        }
+                      )}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
@@ -208,7 +224,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
             ) : (
               <TableFallback colSpan={columnsData.length} />
             )}
-          </tbody>
+          </TableBody>
         </table>
       </div>
 

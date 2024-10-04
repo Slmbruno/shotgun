@@ -4,7 +4,7 @@ import Head from 'next/head'
 import { useState } from 'react'
 import { Settings } from 'lucide-react'
 
-import { useCurrencyFormat, useIsDesktop, useMarketTokens } from '../../hooks'
+import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from '../../hooks'
 
 import StockChart from './StockChart'
 import OrdersTable from '../orders/OrdersTable'
@@ -32,12 +32,12 @@ function Trade() {
   const isDesktop = useIsDesktop()
 
   const { data: tokens } = useMarketTokens()
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const wallet = useSettingsStore((s) => s.wallet)
 
   return (
-    <div className="text-destructive-focus flex size-full">
+    <div className="flex size-full text-destructive-focus">
       <Head>
         <title>Trade</title>
       </Head>

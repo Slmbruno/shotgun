@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import { parseAsBoolean, useQueryState } from 'nuqs'
 import { User, Copy, ChevronDown, Menu } from 'lucide-react'
 
-import { useCurrencyFormat, useIsDesktop } from '../hooks'
+import { useCurrencyFormatter, useIsDesktop } from '../hooks'
 
 import ConnectButton from './ConnectButton'
 import { Button, Image } from './ui'
@@ -70,7 +70,7 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   const pathname = usePathname()
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const isDesktop = useIsDesktop()
 

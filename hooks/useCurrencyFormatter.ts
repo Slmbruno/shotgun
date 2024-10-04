@@ -11,7 +11,7 @@ interface FormatCurrencyOptions {
   decimalPlaces?: number
 }
 
-const useCurrencyFormat = () => {
+const useCurrencyFormatter = () => {
   const {
     id: currencyId,
     symbol,
@@ -68,4 +68,4 @@ const useCurrencyFormat = () => {
   }
 }
 
-export default useCurrencyFormat
+export default useCurrencyFormatter

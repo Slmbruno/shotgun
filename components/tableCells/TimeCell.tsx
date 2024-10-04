@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { useDateFormat, useIsDesktop, useTimeFormat } from '../../hooks'
+import { useDateFormatter, useIsDesktop, useTimeFormat } from '../../hooks'
 
 import { Separator } from '../ui'
 
@@ -11,7 +11,7 @@ type Props = {
 const TimeCell = ({ timestamp }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const formatDate = useDateFormat()
+  const formatDate = useDateFormatter()
   const formatTime = useTimeFormat()
 
   if (isDesktop)

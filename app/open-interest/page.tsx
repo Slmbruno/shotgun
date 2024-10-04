@@ -46,9 +46,9 @@ const TabButton = ({ active, children, ...props }: Props) => {
 
 function OpenInterest() {
   const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS),
-    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     token: parseAsString.withDefault('BTC'),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH),
+    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       allProtocols
     ),
@@ -72,6 +72,7 @@ function OpenInterest() {
 
     const cummulativeData: SeriesMap = []
 
+    console.log(data)
     const mapSeriesData = (data: TimeSeriesEntry[]): SeriesMap => {
       const seriesData = data.map((entry, index) => {
         cummulativeData[index] = {
@@ -89,6 +90,9 @@ function OpenInterest() {
     }
 
     data.forEach((entry) => {
+      // filter out empty data
+      if (Object.keys(entry?.data.data?.timeseries || {}).length === 0) return
+
       seriesData.push({
         series: mapSeriesData(Object.entries(entry?.data?.data?.timeseries || {})),
         name: entry?.data.protocol,

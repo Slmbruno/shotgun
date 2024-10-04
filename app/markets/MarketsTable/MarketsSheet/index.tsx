@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react'
 
 import { useAvgTraderStatsAggregatedQuery, useTradesQuery } from '../../../../hooks/queries'
-import { useCurrencyFormat, useIsDesktop } from '../../../../hooks'
+import { useCurrencyFormatter, useIsDesktop } from '../../../../hooks'
 
 import FundingRates from './FundingRates'
 import OIStatsCards from './OIStatsCards'
@@ -40,7 +40,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
   const [selectedTab, setSelectedTab] = useState<Tab>('Top Open Orders')
 
   const isDesktop = useIsDesktop()
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const { tokens, protocols } = useMemo(
     () => ({

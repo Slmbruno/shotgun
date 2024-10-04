@@ -3,7 +3,7 @@
 import React from 'react'
 import { Skull } from 'lucide-react'
 
-import { useCurrencyFormat, useIsDesktop } from '../../hooks'
+import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
 
 import LiquidationBar from '../LiquidationBar'
 
@@ -17,7 +17,7 @@ interface Props {
 const SizeCell = ({ data }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const { formatCurrency } = useCurrencyFormat()
+  const { formatCurrency } = useCurrencyFormatter()
 
   if (isDesktop)
     return (

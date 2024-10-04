@@ -1,7 +1,7 @@
 import React from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
-import { useDateFormat, useTimeFormat } from '../../hooks'
+import { useDateFormatter, useTimeFormat } from '../../hooks'
 
 import { Separator } from '../ui'
 import { TradeAction } from '../../types'
@@ -12,7 +12,7 @@ type Props = {
 }
 
 const TransactionCell = ({ action }: Props) => {
-  const formatDate = useDateFormat()
+  const formatDate = useDateFormatter()
   const formatTime = useTimeFormat()
 
   return (

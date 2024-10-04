@@ -25,10 +25,10 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
   const numberValue = Number(value)
   const absValue = Math.abs(numberValue)
 
-  const prefix = numberValue > 0 || options?.absolute ? '' : '-'
+  const prefix = numberValue < 0 && !options?.absolute ? '-' : ''
 
   if (options?.abbreviate && absValue >= 1000) {
-    return prefix + abbreviateNumber(absValue)
+    return prefix + abbreviate(absValue)
   }
 
   return prefix + formatValue(absValue, options?.decimals ?? 2)
@@ -59,7 +59,7 @@ function formatValue(value: number, decimalPlaces: number) {
 }
 
 // Shorten long numbers to K, M, B ...
-export function abbreviateNumber(num: number, voting?: boolean) {
+export function abbreviate(num: number, voting?: boolean) {
   const si = [
     { v: 1e3, s: 'k' },
     { v: 1e6, s: 'M' },
