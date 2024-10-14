@@ -155,7 +155,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                   className={cn(header.id === 'open_block_time' ? 'w-[34px]' : 'flex-1', {
                     ['justify-end']:
                       header.id === 'PnL' ||
-                      header.id === 'Size' ||
+                      header.id === 'size' ||
                       header.id === 'Leverage' ||
                       header.id === 'Unr. PnL' ||
                       header.id === 'Paid Fees' ||
@@ -207,7 +207,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     className={cn(cell.column.id === 'open_block_time' ? 'w-[34px]' : 'flex-1', {
                       ['justify-end']:
                         cell.column.id === 'PnL' ||
-                        cell.column.id === 'Size' ||
+                        cell.column.id === 'size' ||
                         cell.column.id === 'Leverage' ||
                         cell.column.id === 'Unr. PnL' ||
                         cell.column.id === 'Paid Fees' ||

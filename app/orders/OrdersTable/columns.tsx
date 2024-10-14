@@ -26,7 +26,7 @@ export const columns = [
     header: 'Entry',
     cell: ({ row }) => <EntryCell row={row} />,
   }),
-  columnHelper.display({
+  columnHelper.accessor('size', {
     header: 'Size',
     cell: ({ row }) => <SizeCell data={row.original} />,
   }),

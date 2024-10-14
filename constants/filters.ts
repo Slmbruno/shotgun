@@ -30,6 +30,13 @@ export const FILTER_DEFAULTS: Filters = {
     value: 100,
     symbol: '$',
   },
+  [FilterKey.LAST_CLOSED_TRADE]: {
+    filter: FilterKey.LAST_CLOSED_TRADE,
+    type: FilterType.LOWER_THAN,
+    isActive: true,
+    value: 3,
+    symbol: 'd',
+  },
   [FilterKey.ROI]: {
     filter: FilterKey.ROI,
     type: FilterType.GREATER_THAN,
