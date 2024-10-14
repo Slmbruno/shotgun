@@ -156,7 +156,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     ['justify-end']:
                       header.id === 'PnL' ||
                       header.id === 'size' ||
-                      header.id === 'Leverage' ||
+                      header.id === 'leverage' ||
                       header.id === 'Unr. PnL' ||
                       header.id === 'Paid Fees' ||
                       header.id === 'Liq. Price' ||
@@ -208,7 +208,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                       ['justify-end']:
                         cell.column.id === 'PnL' ||
                         cell.column.id === 'size' ||
-                        cell.column.id === 'Leverage' ||
+                        cell.column.id === 'leverage' ||
                         cell.column.id === 'Unr. PnL' ||
                         cell.column.id === 'Paid Fees' ||
                         cell.column.id === 'Liq. Price' ||

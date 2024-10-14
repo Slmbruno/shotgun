@@ -30,7 +30,7 @@ export const columns = [
     header: 'Size',
     cell: ({ row }) => <SizeCell data={row.original} />,
   }),
-  columnHelper.display({
+  columnHelper.accessor('leverage', {
     header: 'Leverage',
     cell: ({ row }) => <p>{row.original.leverage.toFixed(1)}x</p>,
   }),
