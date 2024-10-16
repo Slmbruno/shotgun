@@ -7,7 +7,7 @@ import noData from 'highcharts/modules/no-data-to-display'
 
 import { ReferralSeriesData } from './page'
 import { TimeSeriesPoint } from '../../utils/timeSeries'
-import { defaultChartOptions } from '../../utils/charts'
+import { defaultChartOptions } from '../../constants/charts'
 import { formatAmount } from '../../utils/format'
 
 if (typeof Highcharts === 'object') {

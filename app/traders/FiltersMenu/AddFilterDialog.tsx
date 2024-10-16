@@ -16,6 +16,13 @@ import { Button } from '../../../components/ui'
 
 import { FilterKey, statsKeysLabelMap } from '../../../types'
 import { Filter, FILTER_DEFAULTS } from '../../../constants/filters'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../../components/ui/Select'
 
 type Props = {
   activeFiltersState: [Filter[], React.Dispatch<React.SetStateAction<Filter[]>>]
@@ -24,6 +31,7 @@ type Props = {
 const availableFilters = Object.keys(FILTER_DEFAULTS) as FilterKey[]
 
 const AddFilterDialog = ({ activeFiltersState }: Props) => {
+  const [sortBy, setSortBy] = useState('Alphabetically')
   const [activeFilters, setActiveFilters] = activeFiltersState
   const [selectedFilters, setSelectedFilters] = useState<FilterKey[]>([])
 
@@ -62,16 +70,50 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
           <DialogTitle>Add Filter</DialogTitle>
         </DialogHeader>
 
+        <div className="flex items-center justify-between border-b border-border-secondary px-4 py-3">
+          <p>Sort By:</p>
+          <Select defaultValue="Most Common" onValueChange={(val) => setSortBy(val)}>
+            <SelectTrigger className="w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Alphabetically">Alphabetically</SelectItem>
+              <SelectItem value="Most Common">Most Common</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
         <div className="custom-scrollbar flex max-h-96 flex-col overflow-y-auto">
           {availableFilters
             .filter((entry) => !activeFilters.some((e) => e.filter === entry))
+            .sort((a, b) => {
+              if (sortBy === 'Alphabetically') {
+                return a.localeCompare(b)
+              }
+
+              const isACommon = FILTER_DEFAULTS[a]?.common
+              const isBCommon = FILTER_DEFAULTS[b]?.common
+
+              if (isACommon && !isBCommon) {
+                return -1
+              } else if (!isACommon && isBCommon) {
+                return 1
+              }
+
+              return 0
+            })
             .map((entry, idx) => (
               <button
                 key={idx}
                 onClick={() => handleItemToggle(entry)}
                 className="flex items-center justify-between px-4 py-[10px] hover:bg-hover"
               >
-                <p>{statsKeysLabelMap[entry]}</p>
+                <div className="flex items-center gap-3">
+                  <p>{statsKeysLabelMap[entry]}</p>
+                  {FILTER_DEFAULTS[entry]?.common && (
+                    <p className="text-text-muted">(Most Common)</p>
+                  )}
+                </div>
 
                 {!!selectedFilters.includes(entry) && (
                   <Check className="stroke-primary" size={20} />
@@ -79,7 +121,6 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
               </button>
             ))}
         </div>
-
         <DialogFooter>
           <DialogClose asChild>
             <Button className="w-full" onClick={onSubmit}>

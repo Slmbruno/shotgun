@@ -9,7 +9,7 @@ import { useCurrencyFormatter } from '../../hooks'
 
 import { SeriesMap } from '../../utils/timeSeries'
 import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
-import { CHART_COLORS, defaultChartOptions } from '../../utils/charts'
+import { CHART_COLORS, defaultChartOptions } from '../../constants/charts'
 
 if (typeof Highcharts === 'object') {
   noData(Highcharts)

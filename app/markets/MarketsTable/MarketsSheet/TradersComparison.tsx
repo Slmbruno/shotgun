@@ -102,7 +102,7 @@ const TradersComparison = ({ data }: Props) => {
   return (
     <div className="flex h-full flex-col">
       <p className="border-y border-border-background px-2 py-[10px] text-center text-text-secondary">
-        Compare All Time Stats of Current Traders with Open Orders
+        Compare Stats of Current Traders with Open Orders
       </p>
 
       <div className="flex w-full items-center font-semibold">

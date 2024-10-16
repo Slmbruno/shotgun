@@ -7,7 +7,7 @@ import noData from 'highcharts/modules/no-data-to-display'
 
 import { SeriesMap } from '../../utils/timeSeries'
 import { formatPercentage } from '../../utils/format'
-import { defaultChartOptions } from '../../utils/charts'
+import { defaultChartOptions } from '../../constants/charts'
 import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
 
 if (typeof Highcharts === 'object') {

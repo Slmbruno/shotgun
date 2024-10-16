@@ -3,6 +3,7 @@ import { FilterType, FilterKey, TraderStatsFilter } from '../types'
 export type Filter = TraderStatsFilter & {
   isActive: boolean
   symbol?: '%' | 'd' | '$' | 'h' | 'x'
+  common?: boolean
 }
 
 export type Filters = {
@@ -22,6 +23,7 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 2,
+    common: true,
   },
   [FilterKey.AVG_VOLUME]: {
     filter: FilterKey.AVG_VOLUME,
@@ -29,13 +31,15 @@ export const FILTER_DEFAULTS: Filters = {
     isActive: true,
     value: 100,
     symbol: '$',
+    common: true,
   },
   [FilterKey.LAST_CLOSED_TRADE]: {
     filter: FilterKey.LAST_CLOSED_TRADE,
     type: FilterType.LOWER_THAN,
     isActive: true,
-    value: 3,
+    value: 30,
     symbol: 'd',
+    common: true,
   },
   [FilterKey.ROI]: {
     filter: FilterKey.ROI,
@@ -43,6 +47,7 @@ export const FILTER_DEFAULTS: Filters = {
     isActive: true,
     value: 20,
     symbol: '%',
+    common: true,
   },
   [FilterKey.MIN_ROI]: {
     filter: FilterKey.MIN_ROI,
@@ -83,6 +88,7 @@ export const FILTER_DEFAULTS: Filters = {
     isActive: true,
     value: 50,
     symbol: '%',
+    common: true,
   },
   [FilterKey.ORDER_POS_RATIO]: {
     filter: FilterKey.ORDER_POS_RATIO,

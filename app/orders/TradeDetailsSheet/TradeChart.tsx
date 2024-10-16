@@ -12,7 +12,7 @@ import { useCurrencyFormatter } from '../../../hooks'
 import { formatPercentage } from '../../../utils/format'
 import { TimeSeriesMap, TimeSeriesPoint } from '../../../utils/timeSeries'
 import { TimeSeriesEvent } from '../../../types/timeSeries'
-import { defaultChartOptions, zoomingOptions } from '../../../utils/charts'
+import { defaultChartOptions, zoomingOptions } from '../../../constants/charts'
 
 if (typeof Highcharts === 'object') {
   AnnotationsFactory(Highcharts)
@@ -42,6 +42,7 @@ const TradeChart = ({
   zoom = true,
   displayTooltip = true,
 }: Props) => {
+  console.log(data)
   const { formatCurrency } = useCurrencyFormatter()
   const { maxValue, minValue, defaultColor } = useMemo(() => {
     let isNegative = false
@@ -84,7 +85,6 @@ const TradeChart = ({
     return { maxValue, minValue, defaultColor: isNegative ? '#E57070' : '#80C69A' }
   }, [data])
 
-  console.log(minValue)
   const annotations: AnnotationsOptions[] = [
     {
       draggable: '',

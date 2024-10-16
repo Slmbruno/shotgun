@@ -6,14 +6,12 @@ import { Copy, User } from 'lucide-react'
 
 import { useIsDesktop } from '../../hooks'
 
-import { Image, ImagesStack } from '../ui'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
 
 import { TraderStats } from '../../types'
 import { useSettingsStore } from '../../stores'
 import { cn, copyClipboard } from '../../utils'
 import { formatAddress } from '../../utils/format'
-import { PROTOCOLS } from '../../constants/protocols'
 
 type Props = {
   data: TraderStats
@@ -124,7 +122,7 @@ const AccountCell = ({ data }: Props) => {
           </TooltipContent>
         </Tooltip>
 
-        {data.protocol ? (
+        {/* {data.protocol ? (
           <Image
             alt=""
             src={PROTOCOLS[data.protocol]?.image}
@@ -132,7 +130,7 @@ const AccountCell = ({ data }: Props) => {
           />
         ) : (
           <ImagesStack images={data.protocols.map((protocol) => PROTOCOLS[protocol].image)} />
-        )}
+        )} */}
       </div>
     </div>
   )

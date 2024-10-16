@@ -10,18 +10,15 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    id: 'Trader',
-    header: () => null,
+    header: 'Trader',
     cell: ({ row }) => <TraderAddressCell data={row.original} />,
   }),
   columnHelper.display({
-    id: 'Entry',
-    header: () => null,
+    header: 'Entry',
     cell: ({ row }) => <EntryCell row={row} />,
   }),
   columnHelper.display({
-    id: 'Size',
-    header: () => null,
+    header: 'Size',
     cell: ({ row }) => <SizeCell data={row.original} />,
   }),
 ]

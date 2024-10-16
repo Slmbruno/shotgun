@@ -10,7 +10,7 @@ import noData from 'highcharts/modules/no-data-to-display'
 
 import { Trade } from '../../../types'
 import { formatAddress, formatAmount } from '../../../utils/format'
-import { defaultChartOptions } from '../../../utils/charts'
+import { defaultChartOptions } from '../../../constants/charts'
 
 if (typeof Highcharts === 'object') {
   HighchartsMore(Highcharts)
@@ -34,26 +34,28 @@ const TraderInsightsTreemap = ({ data }: Props) => {
         type: 'treemap',
         layoutAlgorithm: 'squarified',
         data:
-          data?.map((entry) => ({
-            type: 'treemap',
-            address: formatAddress(entry.wallet_address),
-            value: Number(entry.size.toFixed(0)),
-            amount: formatAmount(entry.size.toFixed(0), { abbreviate: true }),
-            leverage: `${entry.leverage.toFixed(1)}x`,
-            denom: entry.index_token.denom,
-            color: {
-              linearGradient: { x1: 0, x2: 0.5, y1: 0, y2: 0.5 },
-              stops: entry.is_long
-                ? [
-                    [0, 'rgba(218, 95, 95, 0.6)'],
-                    [1, 'rgba(218, 95, 95, 1)'],
-                  ]
-                : [
-                    [0, 'rgba(83, 154, 103, 0.6)'],
-                    [1, 'rgba(83, 154, 103, 1)'],
-                  ],
-            },
-          })) || [],
+          data?.map((entry) => {
+            return {
+              type: 'treemap',
+              address: formatAddress(entry.wallet_address),
+              value: Number(entry.size.toFixed(0)),
+              amount: formatAmount(entry.size.toFixed(0), { abbreviate: true }),
+              leverage: `${entry.leverage.toFixed(1)}x`,
+              denom: entry.index_token.denom,
+              color: {
+                linearGradient: { x1: 0, x2: 0.5, y1: 0, y2: 0.5 },
+                stops: entry.is_long
+                  ? [
+                      [0, 'rgba(83, 154, 103, 0.6)'],
+                      [1, 'rgba(83, 154, 103, 1)'],
+                    ]
+                  : [
+                      [0, 'rgba(218, 95, 95, 0.6)'],
+                      [1, 'rgba(218, 95, 95, 1)'],
+                    ],
+              },
+            }
+          }) || [],
         levels: [
           {
             level: 1,

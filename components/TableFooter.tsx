@@ -54,6 +54,7 @@ const TableFooter = ({
             {isDesktop && <p className="mr-4 text-text-secondary">Results Per Page</p>}
 
             <Select
+              disabled={!hasData || total === 0}
               defaultValue={String(pageSize)}
               onValueChange={(val) => setParams({ pageSize: Number(val) })}
             >
@@ -75,7 +76,7 @@ const TableFooter = ({
 
         <button
           onClick={() => setParams({ page: page - 1 })}
-          disabled={page + 1 === 1 || !hasData}
+          disabled={page + 1 === 1 || !hasData || total === 0}
           className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
         >
           <ChevronLeft size={20} />
@@ -86,17 +87,15 @@ const TableFooter = ({
             <Skeleton className="h-[14px] w-2" />/<Skeleton className="h-[14px] w-2" />
           </div>
         ) : (
-          <>
-            <p>
-              {page + 1}
-              <span className="text-text-secondary">/{Math.ceil((total || 0) / pageSize)}</span>
-            </p>
-          </>
+          <p>
+            {total === 0 ? 0 : page + 1}
+            <span className="text-text-secondary">/{Math.ceil((total || 0) / pageSize)}</span>
+          </p>
         )}
 
         <button
           onClick={() => setParams({ page: page + 1 })}
-          disabled={!hasData || page + 1 === Math.ceil(Number(total) / pageSize)}
+          disabled={!hasData || page + 1 === Math.ceil(Number(total) / pageSize) || total === 0}
           className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
         >
           <ChevronRight size={20} />

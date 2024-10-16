@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Head from 'next/head'
-import { Crosshair, Radio, User } from 'lucide-react'
+import { Crosshair, User } from 'lucide-react'
 import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
 
 import { useIsDesktop } from '../../hooks'
@@ -12,7 +12,6 @@ import useFavoritesTraderInsightsQuery from '../../hooks/queries/useFavoritesTra
 
 import Favorites from './Favorites'
 import FiltersMenu from './FiltersMenu'
-import ActivityFeed from './ActivityFeed'
 import TradersTable from './TradersTable'
 import TraderInsights from './TraderInsights'
 import Dropdown from '../../components/Dropdown'
@@ -26,7 +25,7 @@ import useSettingsStore from '../../stores/useSettingsStore'
 const navItems: BottomMenuRoute[] = [
   { text: 'Traders', Icon: User },
   { text: 'Insights', Icon: Crosshair },
-  { text: 'Feed', Icon: Radio },
+  // { text: 'Feed', Icon: Radio },
 ]
 
 const Traders = () => {
@@ -111,7 +110,7 @@ const Traders = () => {
               />
             </Dropdown>
 
-            <Dropdown name="Activity Feed" show={false}>
+            {/* <Dropdown name="Activity Feed" show={false}>
               <ActivityFeed
                 data={
                   favorites
@@ -122,7 +121,7 @@ const Traders = () => {
                   favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
                 }
               />
-            </Dropdown>
+            </Dropdown> */}
           </div>
         </div>
       </div>
@@ -136,31 +135,34 @@ const Traders = () => {
       </Head>
 
       <div className="flex min-h-0 flex-1">
-        {selected === 'Traders' ? (
-          <TradersTable
-            protocols={selectedProtocols}
-            tier={tier}
-            setTier={(tier) => setParams({ tier })}
-          />
-        ) : selected === 'Insights' ? (
-          <TraderInsights
-            tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
-            isLoading={
-              favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
-            }
-          />
-        ) : (
-          <ActivityFeed
-            data={
-              favorites
-                ? favoritesTraderInsightsQuery.data?.activity_feed
-                : traderInsightsQuery.data?.activity_feed
-            }
-            isLoading={
-              favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
-            }
-          />
-        )}
+        {
+          selected === 'Traders' ? (
+            <TradersTable
+              protocols={selectedProtocols}
+              tier={tier}
+              setTier={(tier) => setParams({ tier })}
+            />
+          ) : (
+            <TraderInsights
+              tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
+              isLoading={
+                favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
+              }
+            />
+          )
+          // : (
+          //   <ActivityFeed
+          //     data={
+          //       favorites
+          //         ? favoritesTraderInsightsQuery.data?.activity_feed
+          //         : traderInsightsQuery.data?.activity_feed
+          //     }
+          //     isLoading={
+          //       favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
+          //     }
+          //   />
+          // )
+        }
       </div>
 
       <BottomMenu navItems={navItems} initialState={[selected, setSelected]} />

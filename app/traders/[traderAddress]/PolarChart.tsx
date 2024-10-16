@@ -7,7 +7,7 @@ import noData from 'highcharts/modules/no-data-to-display'
 import HighchartsReact from 'highcharts-react-official'
 
 import { formatPercentage } from '../../../utils/format'
-import { defaultChartOptions } from '../../../utils/charts'
+import { defaultChartOptions } from '../../../constants/charts'
 
 if (typeof Highcharts === 'object') {
   HighchartsMore(Highcharts)

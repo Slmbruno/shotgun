@@ -5,11 +5,12 @@ import React, { useEffect, useMemo, useState } from 'react'
 import FilterItem from './FilterItem'
 import ProtocolsDialog from './ProtocolsDialog'
 import AddFilterDialog from './AddFilterDialog'
-import { Button } from '../../../components/ui'
+import { Button, Switch } from '../../../components/ui'
 import { Filter, Filters } from '../../../constants/filters'
 
 import { useSettingsStore } from '../../../stores'
 import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/protocols'
+import { parseAsBoolean, useQueryStates } from 'nuqs'
 
 type Props = {
   filters: Filters
@@ -18,6 +19,10 @@ type Props = {
 }
 
 const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
+  const [{ openOrders }, setParams] = useQueryStates({
+    openOrders: parseAsBoolean.withDefault(false),
+  })
+
   const [activeFilters, setActiveFilters] = useState(Object.values(filters))
 
   const { setFilters } = useSettingsStore((s) => s.actions)
@@ -58,10 +63,19 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
   return (
     <div className="relative flex h-full flex-col">
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        <div className="flex w-full gap-4 border-b border-border-background px-3 py-2">
-          <div className="flex flex-1 items-center gap-3">
-            <p>Protocols</p>
+        <div className="flex w-full items-center justify-between gap-4 border-b border-border-background px-3 py-2">
+          <p>Open Orders</p>
+
+          <div className="grid h-10 place-content-center">
+            <Switch
+              checked={openOrders}
+              onCheckedChange={() => setParams({ openOrders: !openOrders })}
+            />
           </div>
+        </div>
+
+        <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
+          <p className="flex-1">Protocols</p>
 
           <div className="flex flex-[2] items-center">
             <ProtocolsDialog

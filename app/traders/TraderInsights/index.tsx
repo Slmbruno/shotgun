@@ -3,16 +3,16 @@
 import React, { useMemo, useState } from 'react'
 import { Layout, Table } from 'lucide-react'
 
+import { useIsDesktop } from '../../../hooks'
+
 import SentimentTable from './SentimentTable'
 import TraderInsightsTable from './TraderInsightsTable'
 import TraderInsightsTreemap from './TraderInsightsTreemap'
 import { TabButton, TabSwitch } from '../../../components/ui'
+import TradersComparison from '../../markets/MarketsTable/MarketsSheet/TradersComparison'
 
 import { formatPercentage } from '../../../utils/format'
 import { TraderInsights as TraderInsightsType } from '../../../types'
-import { cn } from '../../../utils'
-import { useIsDesktop } from '../../../hooks'
-import TradersComparison from '../../markets/MarketsTable/MarketsSheet/TradersComparison'
 
 const tabs = ['Top Open Orders', 'Sentiment', 'Breakdown'] as const
 type Tab = (typeof tabs)[number]
@@ -90,18 +90,13 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
       )}
 
       {activeTab === 'Top Open Orders' ? (
-        <div
-          className={cn(
-            'h-full border-t border-border-background',
-            activeLayout === 'table' ? 'custom-scrollbar overflow-hidden' : ''
-          )}
-        >
+        <>
           {activeLayout === 'table' ? (
             <TraderInsightsTable tableData={tableData?.open_trades} isLoading={isLoading} />
           ) : (
             <TraderInsightsTreemap data={tableData?.open_trades} />
           )}
-        </div>
+        </>
       ) : activeTab === 'Sentiment' ? (
         <SentimentTable tableData={tableData?.global_stats} isLoading={isLoading} />
       ) : (

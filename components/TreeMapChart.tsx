@@ -8,7 +8,7 @@ import noData from 'highcharts/modules/no-data-to-display'
 
 import { Trade } from '../types'
 import { formatAddress, formatAmount } from '../utils/format'
-import { defaultChartOptions } from '../utils/charts'
+import { defaultChartOptions } from '../constants/charts'
 
 if (typeof Highcharts === 'object') {
   noData(Highcharts)

@@ -15,7 +15,7 @@ import { useCurrencyFormatter } from '../hooks'
 import { TimeSeriesMap } from '../utils/timeSeries'
 import { formatPercentage } from '../utils/format'
 import { TimeSeriesEvent } from '../types/timeSeries'
-import { defaultChartOptions, zoomingOptions } from '../utils/charts'
+import { defaultChartOptions, zoomingOptions } from '../constants/charts'
 
 interface Props {
   data: TimeSeriesMap

@@ -2,13 +2,13 @@
 
 import { createColumnHelper } from '@tanstack/react-table'
 
+import AccountCell from '../../../components/tableCells/AccountCell'
+import FavoritesCell from '../../../components/tableCells/FavoritesCell'
 import { Cell, DurationCell } from '../../../components/tableCells'
 
 import { getTimeDifference } from '../../../utils'
 import { formatAmount } from '../../../utils/format'
 import { TraderStats, statsKeysLabelMap } from '../../../types'
-import AccountCell from '../../../components/tableCells/AccountCell'
-import FavoritesCell from '../../../components/tableCells/FavoritesCell'
 
 const columnHelper = createColumnHelper<TraderStats>()
 

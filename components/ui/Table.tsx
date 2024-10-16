@@ -31,6 +31,31 @@ const TableHeader = React.forwardRef<
 
 TableHeader.displayName = 'TableHeader'
 
+// TODO
+// type TableHeadProps<T> = {
+//   header: Header<T, unknown>
+// } & React.ThHTMLAttributes<HTMLTableCellElement>
+
+// const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
+//   ({ className, header, ...props }, ref) => (
+//     <th
+//       ref={ref}
+//       colSpan={header.colSpan}
+//       className={cn(
+//         'flex w-full items-center truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
+//         '[&:has([role=checkbox])]:pr-0',
+//         className
+//       )}
+//       {...props}
+//     >
+//       {header.isPlaceholder ? null : (
+//         <>{flexRender(header.column.columnDef.header, header.getContext())}</>
+//       )}
+//     </th>
+//   )
+// )
+// TableHead.displayName = 'TableHead'
+
 const TableHead = React.forwardRef<
   HTMLTableCellElement,
   React.ThHTMLAttributes<HTMLTableCellElement>

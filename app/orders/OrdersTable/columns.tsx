@@ -40,11 +40,11 @@ export const columns = [
   }),
   columnHelper.display({
     header: 'Paid Fees',
-    cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} decimals={2} />,
   }),
   columnHelper.display({
     header: 'Unr. PnL',
-    cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
+    cell: ({ row }) => <Cell value={row.original.unrealised_pnl} decimals={2} />,
   }),
   columnHelper.display({
     header: 'PnL',

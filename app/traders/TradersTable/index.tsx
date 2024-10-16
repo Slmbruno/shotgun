@@ -28,7 +28,6 @@ import {
 } from '../../../components/ui/Table'
 import ProtocolsDialog from './ProtocolsDialog'
 import { Skeleton } from '../../../components/ui'
-import Switch from '../../../components/ui/Switch'
 import TableFooter from '../../../components/TableFooter'
 import PerpsSwitch from '../../../components/PerpsSwitch'
 import TableFallback from '../../../components/TableFallback'
@@ -156,14 +155,6 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
           <PerpsSwitch />
 
           <div className="flex justify-end gap-4">
-            <div className="flex items-center gap-3">
-              <p className="text-text-secondary">Open Orders</p>
-              <Switch
-                checked={openOrders}
-                onCheckedChange={() => setParams({ openOrders: !openOrders })}
-              />
-            </div>
-
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
               <SelectTrigger className="w-fit">
                 <SelectValue placeholder="Sort By" />

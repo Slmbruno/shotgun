@@ -3,13 +3,21 @@
 import React, { useMemo, useState } from 'react'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 
+import {
+  Table,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  HeaderTableRow,
+} from '../../../../components/ui/Table'
 import { Skeleton } from '../../../../components/ui'
 import TableFallback from '../../../../components/TableFallback'
+import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
 
 import { columns } from './columns'
 import { Trade } from '../../../../types'
-import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
-import { Table, TableBody, TableCell, TableRow } from '../../../../components/ui/Table'
 
 type Props = {
   tableData?: Trade[]
@@ -52,6 +60,21 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
 
   return (
     <>
+      <table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead key={header.id} className="flex-1">
+                  {!header.isPlaceholder &&
+                    flexRender(header.column.columnDef.header, header.getContext())}
+                </TableHead>
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
+
       <Table>
         <TableBody>
           {table.getRowModel().rows?.length ? (
