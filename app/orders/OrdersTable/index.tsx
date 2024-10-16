@@ -1,34 +1,32 @@
-'use client'
+"use client"
 
-import { useEffect, useMemo, useState } from 'react'
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
-import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
+import { useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useIsDesktop } from '../../../hooks'
-import { useTradesQuery } from '../../../hooks/queries'
-
+import PerpsSwitch from "../../../components/PerpsSwitch"
+import TableFallback from "../../../components/TableFallback"
+import TableFooter from "../../../components/TableFooter"
+import { Skeleton, TabSwitch } from "../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
   TableBody,
   TableCell,
   TableHead,
-  TableRow,
   TableHeader,
-  HeaderTableRow,
-} from '../../../components/ui/Table'
-import TradeDetailsSheet from '../TradeDetailsSheet'
-import TableFooter from '../../../components/TableFooter'
-import PerpsSwitch from '../../../components/PerpsSwitch'
-import { Skeleton, TabSwitch } from '../../../components/ui'
-import TableFallback from '../../../components/TableFallback'
-import FiltersDialog from '../../markets/MarketsTable/FiltersDialog'
+  TableRow,
+} from "../../../components/ui/Table"
+import { envEnabledProtocols, ProtocolKeys } from "../../../constants/protocols"
+import { useIsDesktop } from "../../../hooks"
+import { useTradesQuery } from "../../../hooks/queries"
+import { SortDir, Trade } from "../../../types"
+import { cn } from "../../../utils"
+import FiltersDialog from "../../markets/MarketsTable/FiltersDialog"
+import TradeDetailsSheet from "../TradeDetailsSheet"
+import { columns } from "./columns"
 
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { SortDir, Trade } from '../../../types'
-import { envEnabledProtocols, ProtocolKeys } from '../../../constants/protocols'
-
-const tradesSorting = ['open_block_time', 'size'] as const
+const tradesSorting = ["open_block_time", "size"] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
@@ -50,18 +48,18 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(tradesSorting).withDefault(
-      withFilters ? 'open_block_time' : 'size'
+      withFilters ? "open_block_time" : "size"
     ),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     PnL: !isOpen,
-    'Unr. PnL': isOpen,
-    'Liq. Price': isOpen && isDesktop,
+    "Unr. PnL": isOpen,
+    "Liq. Price": isOpen && isDesktop,
     Protocol: withFilters,
     Leverage: isDesktop,
-    'Paid Fees': isDesktop,
+    "Paid Fees": isDesktop,
   })
 
   const { data: tableData, isLoading } = useTradesQuery(
@@ -101,11 +99,11 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     setColumnVisibility((prev) => ({
       ...prev,
       PnL: !isOpen,
-      'Unr. PnL': isOpen,
-      'Liq. Price': isOpen && isDesktop,
+      "Unr. PnL": isOpen,
+      "Liq. Price": isOpen && isDesktop,
       Protocol: withFilters,
       Leverage: isDesktop,
-      'Paid Fees': isDesktop,
+      "Paid Fees": isDesktop,
     }))
   }, [isDesktop, isOpen, withFilters])
 
@@ -128,12 +126,12 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
             <TabSwitch
               role="trades_status"
               activeTab={String(isOpen)}
-              onChange={(val) => setParams({ isOpen: val === 'true' })}
+              onChange={(val) => setParams({ isOpen: val === "true" })}
               tabs={[
-                { value: 'true', label: 'Open' },
-                { value: 'false', label: 'Closed' },
+                { value: "true", label: "Open" },
+                { value: "false", label: "Closed" },
               ]}
-              size={isDesktop ? 'medium' : 'small'}
+              size={isDesktop ? "medium" : "small"}
             />
           </div>
 
@@ -152,16 +150,16 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn(header.id === 'open_block_time' ? 'w-[34px]' : 'flex-1', {
-                    ['justify-end']:
-                      header.id === 'PnL' ||
-                      header.id === 'size' ||
-                      header.id === 'leverage' ||
-                      header.id === 'Unr. PnL' ||
-                      header.id === 'Paid Fees' ||
-                      header.id === 'Liq. Price' ||
-                      header.id === 'open_block_time',
-                    ['bg-background']: withFilters,
+                  className={cn(header.id === "open_block_time" ? "w-[34px]" : "flex-1", {
+                    ["justify-end"]:
+                      header.id === "PnL" ||
+                      header.id === "size" ||
+                      header.id === "leverage" ||
+                      header.id === "Unr. PnL" ||
+                      header.id === "Paid Fees" ||
+                      header.id === "Liq. Price" ||
+                      header.id === "open_block_time",
+                    ["bg-background"]: withFilters,
                   })}
                 >
                   {!header.isPlaceholder && (
@@ -180,10 +178,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                         })
                       }}
                       className={cn(
-                        'flex items-center gap-1 truncate',
+                        "flex items-center gap-1 truncate",
                         header.column.getCanSort()
-                          ? 'cursor-pointer select-none hover:text-text'
-                          : 'pointer-events-none'
+                          ? "cursor-pointer select-none hover:text-text"
+                          : "pointer-events-none"
                       )}
                     >
                       {flexRender(header.column.columnDef.header, header.getContext())}
@@ -204,15 +202,15 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === 'open_block_time' ? 'w-[34px]' : 'flex-1', {
-                      ['justify-end']:
-                        cell.column.id === 'PnL' ||
-                        cell.column.id === 'size' ||
-                        cell.column.id === 'leverage' ||
-                        cell.column.id === 'Unr. PnL' ||
-                        cell.column.id === 'Paid Fees' ||
-                        cell.column.id === 'Liq. Price' ||
-                        cell.column.id === 'open_block_time',
+                    className={cn(cell.column.id === "open_block_time" ? "w-[34px]" : "flex-1", {
+                      ["justify-end"]:
+                        cell.column.id === "PnL" ||
+                        cell.column.id === "size" ||
+                        cell.column.id === "leverage" ||
+                        cell.column.id === "Unr. PnL" ||
+                        cell.column.id === "Paid Fees" ||
+                        cell.column.id === "Liq. Price" ||
+                        cell.column.id === "open_block_time",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

@@ -1,13 +1,13 @@
-import React from 'react'
+import React from "react"
 
+import ConnectButton from "../../../../components/ConnectButton"
 import {
   Dialog,
-  DialogTitle,
-  DialogHeader,
   DialogContent,
+  DialogHeader,
+  DialogTitle,
   DialogTrigger,
-} from '../../../../components/ui/Dialog'
-import ConnectButton from '../../../../components/ConnectButton'
+} from "../../../../components/ui/Dialog"
 
 interface Props {
   onClose: () => void

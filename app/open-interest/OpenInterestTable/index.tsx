@@ -1,30 +1,28 @@
-'use client'
+"use client"
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState } from "react"
 import {
-  flexRender,
-  useReactTable,
-  getCoreRowModel,
   createColumnHelper,
-} from '@tanstack/react-table'
-import { Search, Settings, Share2, Star } from 'lucide-react'
-import { parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+} from "@tanstack/react-table"
+import { Search, Settings, Share2, Star } from "lucide-react"
+import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useOIQuery } from '../hooks'
-import { useIsDesktop } from '../../../hooks'
-import useDebounce from '../../../hooks/useDebounce'
-
-import OICell from './OICell'
-import TableFooter from '../../../components/TableFooter'
-import TableFallback from '../../../components/TableFallback'
-import ExchangesDialog from '../../funding-rate/ExchangesDialog'
-import { Button, Image, Input, Skeleton, TabButton } from '../../../components/ui'
-
-import { cn } from '../../../utils'
-import { OIEntry } from '../types'
-import { ExchangeType, exchangeTypeLabelMap } from '../../../types'
-import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
-import { TableBody } from '../../../components/ui/Table'
+import TableFallback from "../../../components/TableFallback"
+import TableFooter from "../../../components/TableFooter"
+import { Button, Image, Input, Skeleton, TabButton } from "../../../components/ui"
+import { TableBody } from "../../../components/ui/Table"
+import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { useIsDesktop } from "../../../hooks"
+import useDebounce from "../../../hooks/useDebounce"
+import { ExchangeType, exchangeTypeLabelMap } from "../../../types"
+import { cn } from "../../../utils"
+import ExchangesDialog from "../../funding-rate/components/ExchangesDialog"
+import { useOIQuery } from "../hooks"
+import { OIEntry } from "../types"
+import OICell from "./OICell"
 
 const columnHelper = createColumnHelper<OIEntry>()
 
@@ -41,7 +39,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
     primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
   })
 
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState("")
 
   const debouncedInput = useDebounce(inputValue, 500)
 
@@ -50,7 +48,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const { data: tableData, isLoading } = useOIQuery({
     exchange: primaryTab,
     protocols,
-    side: 'BOTH',
+    side: "BOTH",
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,
     tokenFilter: debouncedInput,
@@ -64,17 +62,17 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const columns = useMemo(
     () => [
       columnHelper.display({
-        header: '',
-        id: 'favorites',
+        header: "",
+        id: "favorites",
         cell: ({}) => <Star className="stroke-destructive-focus" size={16} />,
       }),
       columnHelper.display({
-        header: 'Token',
+        header: "Token",
         cell: ({ row }) => (
           <div className="flex items-center gap-2 px-4 py-3">
             <Image
               alt=""
-              src={row.original.token.image || ''}
+              src={row.original.token.image || ""}
               className="size-4 rounded-full border border-border"
             />
             <p>{row.original.token.denom}</p>
@@ -175,20 +173,20 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                      header.id === 'favorites' ? 'w-8' : 'flex-1',
+                      "flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none",
+                      header.id === "favorites" ? "w-8" : "flex-1",
                       {
-                        ['justify-end']: header.id !== 'Token',
+                        ["justify-end"]: header.id !== "Token",
                       }
                     )}
                   >
                     {!header.isPlaceholder && (
                       <div
                         className={cn(
-                          'flex items-center gap-1 truncate',
+                          "flex items-center gap-1 truncate",
                           header.column.getCanSort()
-                            ? 'cursor-pointer select-none hover:text-text'
-                            : 'pointer-events-none'
+                            ? "cursor-pointer select-none hover:text-text"
+                            : "pointer-events-none"
                         )}
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
@@ -208,11 +206,11 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                     <td
                       key={cell.id}
                       className={cn(
-                        'flex items-center truncate',
-                        cell.column.id === 'favorites' ? 'w-8' : 'flex-1',
+                        "flex items-center truncate",
+                        cell.column.id === "favorites" ? "w-8" : "flex-1",
                         {
-                          ['justify-end']: cell.column.id !== 'Token',
-                          'border-t border-border-background': index > 0,
+                          ["justify-end"]: cell.column.id !== "Token",
+                          "border-t border-border-background": index > 0,
                         }
                       )}
                     >

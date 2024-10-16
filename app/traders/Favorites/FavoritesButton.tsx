@@ -1,18 +1,16 @@
-'useClient'
+"useClient"
 
-import React, { MouseEvent, useMemo } from 'react'
-import { toast } from 'sonner'
-import { Star } from 'lucide-react'
+import React, { MouseEvent, useMemo } from "react"
+import { Star } from "lucide-react"
+import { toast } from "sonner"
 
-import useGetFavoritesList from './useGetFavoritesList'
-import useAddFavoritesListMutation from './useAddFavoritesListMutation'
-import useAddUserToFavoritesListMutation from './useAddUserToFavoritesListMutation'
-import useDeleteUserToFavoritesListMutation from './useDeleteUserToFavoritesListMutation'
-
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
-
-import { cn } from '../../../utils'
-import { useSettingsStore } from '../../../stores'
+import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
+import { useSettingsStore } from "../../../stores"
+import { cn } from "../../../utils"
+import useAddFavoritesListMutation from "./useAddFavoritesListMutation"
+import useAddUserToFavoritesListMutation from "./useAddUserToFavoritesListMutation"
+import useDeleteUserToFavoritesListMutation from "./useDeleteUserToFavoritesListMutation"
+import useGetFavoritesList from "./useGetFavoritesList"
 
 type Props = {
   traderAddress: string
@@ -31,7 +29,7 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
   const { isFavorite, listId } = useMemo(() => {
     if (!favoritesList || favoritesList.length === 0) {
       return {
-        listId: '',
+        listId: "",
         isFavorite: false,
       }
     }
@@ -48,7 +46,7 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
     e.stopPropagation()
 
     if (!wallet) {
-      toast('Connect a wallet to proceed!')
+      toast("Connect a wallet to proceed!")
       return
     }
 
@@ -59,7 +57,7 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
     }
 
     if (!favoritesList || favoritesList?.length === 0) {
-      await createListMutation({ name: 'New List', favWalletAddress: traderAddress })
+      await createListMutation({ name: "New List", favWalletAddress: traderAddress })
       return
     }
 
@@ -69,18 +67,18 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button className={'group'} onClick={(e) => handleFavoritesClick(e)}>
+        <button className={"group"} onClick={(e) => handleFavoritesClick(e)}>
           <Star
             size={size}
-            className={cn('stroke-text-muted group-hover:stroke-primary', {
-              ['fill-primary-light stroke-primary-light']: isFavorite,
+            className={cn("stroke-text-muted group-hover:stroke-primary", {
+              ["fill-primary-light stroke-primary-light"]: isFavorite,
             })}
           />
         </button>
       </TooltipTrigger>
 
       <TooltipContent>
-        <p>{isFavorite ? 'Remove' : 'Add'} Favorite</p>
+        <p>{isFavorite ? "Remove" : "Add"} Favorite</p>
       </TooltipContent>
     </Tooltip>
   )

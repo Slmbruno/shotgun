@@ -1,16 +1,15 @@
-'use client'
+"use client"
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from "react"
+import { parseAsBoolean, useQueryStates } from "nuqs"
 
-import FilterItem from './FilterItem'
-import ProtocolsDialog from './ProtocolsDialog'
-import AddFilterDialog from './AddFilterDialog'
-import { Button, Switch } from '../../../components/ui'
-import { Filter, Filters } from '../../../constants/filters'
-
-import { useSettingsStore } from '../../../stores'
-import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/protocols'
-import { parseAsBoolean, useQueryStates } from 'nuqs'
+import { Button, Switch } from "../../../components/ui"
+import { Filter, Filters } from "../../../constants/filters"
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { useSettingsStore } from "../../../stores"
+import AddFilterDialog from "./AddFilterDialog"
+import FilterItem from "./FilterItem"
+import ProtocolsDialog from "./ProtocolsDialog"
 
 type Props = {
   filters: Filters

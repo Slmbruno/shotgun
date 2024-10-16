@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { Tier } from '../../../types'
-import { ProtocolKeys } from '../../../constants/protocols'
-import { queryKeys } from '../../../constants/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { TimeSeriesEvents, TimeSeriesResponse } from '../../../types/timeSeries'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { queryKeys } from "../../../constants/queryKeys"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { Tier } from "../../../types"
+import { TimeSeriesEvents, TimeSeriesResponse } from "../../../types/timeSeries"
 
 const useTraderTimeSeries = (
   traderAddress: string,
@@ -19,13 +19,13 @@ const useTraderTimeSeries = (
       const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/timeseries`)
 
       if (protocol) {
-        url.searchParams.append('protocol', protocol)
+        url.searchParams.append("protocol", protocol)
       }
       if (max_datapoints) {
-        url.searchParams.append('max_datapoints', max_datapoints.toString())
+        url.searchParams.append("max_datapoints", max_datapoints.toString())
       }
 
-      url.searchParams.append('tier', tier)
+      url.searchParams.append("tier", tier)
 
       const res = await fetch(url.toString())
 

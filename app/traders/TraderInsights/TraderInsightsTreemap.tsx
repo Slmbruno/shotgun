@@ -1,18 +1,18 @@
-'use client'
+"use client"
 
-import Highcharts from 'highcharts'
-import HighchartsReact from 'highcharts-react-official'
-import HighchartsMore from 'highcharts/highcharts-more'
-import HighchartsTreemap from 'highcharts/modules/treemap'
-import HighchartsExporting from 'highcharts/modules/exporting'
-import HighchartsAccessibility from 'highcharts/modules/accessibility'
-import noData from 'highcharts/modules/no-data-to-display'
+import Highcharts from "highcharts"
+import HighchartsReact from "highcharts-react-official"
+import HighchartsMore from "highcharts/highcharts-more"
+import HighchartsAccessibility from "highcharts/modules/accessibility"
+import HighchartsExporting from "highcharts/modules/exporting"
+import noData from "highcharts/modules/no-data-to-display"
+import HighchartsTreemap from "highcharts/modules/treemap"
 
-import { Trade } from '../../../types'
-import { formatAddress, formatAmount } from '../../../utils/format'
-import { defaultChartOptions } from '../../../constants/charts'
+import { defaultChartOptions } from "../../../constants/charts"
+import { Trade } from "../../../types"
+import { formatAddress, formatAmount } from "../../../utils/format"
 
-if (typeof Highcharts === 'object') {
+if (typeof Highcharts === "object") {
   HighchartsMore(Highcharts)
   HighchartsTreemap(Highcharts)
   HighchartsExporting(Highcharts)
@@ -31,12 +31,12 @@ const TraderInsightsTreemap = ({ data }: Props) => {
     tooltip: { enabled: false },
     series: [
       {
-        type: 'treemap',
-        layoutAlgorithm: 'squarified',
+        type: "treemap",
+        layoutAlgorithm: "squarified",
         data:
           data?.map((entry) => {
             return {
-              type: 'treemap',
+              type: "treemap",
               address: formatAddress(entry.wallet_address),
               value: Number(entry.size.toFixed(0)),
               amount: formatAmount(entry.size.toFixed(0), { abbreviate: true }),
@@ -46,12 +46,12 @@ const TraderInsightsTreemap = ({ data }: Props) => {
                 linearGradient: { x1: 0, x2: 0.5, y1: 0, y2: 0.5 },
                 stops: entry.is_long
                   ? [
-                      [0, 'rgba(83, 154, 103, 0.6)'],
-                      [1, 'rgba(83, 154, 103, 1)'],
+                      [0, "rgba(83, 154, 103, 0.6)"],
+                      [1, "rgba(83, 154, 103, 1)"],
                     ]
                   : [
-                      [0, 'rgba(218, 95, 95, 0.6)'],
-                      [1, 'rgba(218, 95, 95, 1)'],
+                      [0, "rgba(218, 95, 95, 0.6)"],
+                      [1, "rgba(218, 95, 95, 1)"],
                     ],
               },
             }
@@ -59,7 +59,7 @@ const TraderInsightsTreemap = ({ data }: Props) => {
         levels: [
           {
             level: 1,
-            borderColor: '#2D3247',
+            borderColor: "#2D3247",
           },
         ],
       },
@@ -68,12 +68,12 @@ const TraderInsightsTreemap = ({ data }: Props) => {
       treemap: {
         dataLabels: {
           enabled: true,
-          className: 'text-center',
+          className: "text-center",
           style: {
-            color: 'white',
-            fontSize: '15px',
-            textAlign: 'center',
-            textOutline: 'none',
+            color: "white",
+            fontSize: "15px",
+            textAlign: "center",
+            textOutline: "none",
           },
           formatter: function () {
             return (
@@ -81,33 +81,33 @@ const TraderInsightsTreemap = ({ data }: Props) => {
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               //@ts-expect-error
               this.point.denom +
-              '</span> ' +
-              '<br>' +
-              '<p>' +
+              "</span> " +
+              "<br>" +
+              "<p>" +
               '<span class="text-base font-normal">' +
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               //@ts-expect-error
               this.point.amount +
-              '</span>' +
+              "</span>" +
               '<span class="text-base font-extralight"> | </span>' +
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               //@ts-expect-error
               this.point.leverage +
-              '</span>' +
-              '<br>' +
+              "</span>" +
+              "<br>" +
               '<span class="text-xs opacity-40">' +
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               //@ts-expect-error
               this.point.address +
-              '</span>'
+              "</span>"
             )
           },
         },
         colorByPoint: true,
-        colors: ['#539A67', '#FFD700'],
+        colors: ["#539A67", "#FFD700"],
         states: {
           hover: {
-            borderColor: 'background-surface-1',
+            borderColor: "background-surface-1",
           },
         },
         // gapSize: 10,
@@ -119,7 +119,7 @@ const TraderInsightsTreemap = ({ data }: Props) => {
     <HighchartsReact
       highcharts={Highcharts}
       options={options}
-      containerProps={{ style: { width: '100%', height: '100%' } }}
+      containerProps={{ style: { width: "100%", height: "100%" } }}
     />
   )
 }

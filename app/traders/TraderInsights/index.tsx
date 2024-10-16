@@ -1,20 +1,18 @@
-'use client'
+"use client"
 
-import React, { useMemo, useState } from 'react'
-import { Layout, Table } from 'lucide-react'
+import React, { useMemo, useState } from "react"
+import { Layout, Table } from "lucide-react"
 
-import { useIsDesktop } from '../../../hooks'
+import { TabButton, TabSwitch } from "../../../components/ui"
+import { useIsDesktop } from "../../../hooks"
+import { TraderInsights as TraderInsightsType } from "../../../types"
+import { formatPercentage } from "../../../utils/format"
+import TradersComparison from "../../markets/MarketsTable/MarketsSheet/TradersComparison"
+import SentimentTable from "./SentimentTable"
+import TraderInsightsTable from "./TraderInsightsTable"
+import TraderInsightsTreemap from "./TraderInsightsTreemap"
 
-import SentimentTable from './SentimentTable'
-import TraderInsightsTable from './TraderInsightsTable'
-import TraderInsightsTreemap from './TraderInsightsTreemap'
-import { TabButton, TabSwitch } from '../../../components/ui'
-import TradersComparison from '../../markets/MarketsTable/MarketsSheet/TradersComparison'
-
-import { formatPercentage } from '../../../utils/format'
-import { TraderInsights as TraderInsightsType } from '../../../types'
-
-const tabs = ['Top Open Orders', 'Sentiment', 'Breakdown'] as const
+const tabs = ["Top Open Orders", "Sentiment", "Breakdown"] as const
 type Tab = (typeof tabs)[number]
 
 type Props = {
@@ -23,8 +21,8 @@ type Props = {
 }
 
 const TraderInsights = ({ tableData, isLoading }: Props) => {
-  const [activeTab, setActiveTab] = useState<Tab>('Top Open Orders')
-  const [activeLayout, setActiveLayout] = useState<'table' | 'treemap'>('table')
+  const [activeTab, setActiveTab] = useState<Tab>("Top Open Orders")
+  const [activeLayout, setActiveLayout] = useState<"table" | "treemap">("table")
 
   const isDesktop = useIsDesktop()
 
@@ -54,21 +52,21 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
           ))}
         </div>
 
-        {activeTab === 'Top Open Orders' && isDesktop && (
+        {activeTab === "Top Open Orders" && isDesktop && (
           <TabSwitch
             size="small"
             role="trader_insights_table"
             activeTab={activeLayout}
             onChange={setActiveLayout}
             tabs={[
-              { label: '', value: 'table', Icon: Table },
-              { label: '', value: 'treemap', Icon: Layout },
+              { label: "", value: "table", Icon: Table },
+              { label: "", value: "treemap", Icon: Layout },
             ]}
           />
         )}
       </div>
 
-      {activeTab !== 'Top Open Orders' && activeTab === 'Sentiment' && (
+      {activeTab !== "Top Open Orders" && activeTab === "Sentiment" && (
         <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
           <div className="flex w-full items-center gap-3">
             <p className="whitespace-nowrap text-[#539A67]">
@@ -89,15 +87,15 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         </div>
       )}
 
-      {activeTab === 'Top Open Orders' ? (
+      {activeTab === "Top Open Orders" ? (
         <>
-          {activeLayout === 'table' ? (
+          {activeLayout === "table" ? (
             <TraderInsightsTable tableData={tableData?.open_trades} isLoading={isLoading} />
           ) : (
             <TraderInsightsTreemap data={tableData?.open_trades} />
           )}
         </>
-      ) : activeTab === 'Sentiment' ? (
+      ) : activeTab === "Sentiment" ? (
         <SentimentTable tableData={tableData?.global_stats} isLoading={isLoading} />
       ) : (
         <TradersComparison data={tableData?.avg_stats} />

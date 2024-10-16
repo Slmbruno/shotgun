@@ -1,19 +1,17 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import Head from 'next/head'
-import { Search } from 'lucide-react'
-import { useRouter } from 'next/navigation'
-import { useQueryClient } from '@tanstack/react-query'
+import React, { useState } from "react"
+import Head from "next/head"
+import { useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
+import { Search } from "lucide-react"
 
-import { useProposalsGlobalStatsQuery } from './hooks'
-
-import { Layout, StatusList } from './components'
-import { Input, Skeleton } from '../../components/ui'
-
-import { queryKeys } from './constants/queryKeys'
-import { categoryURLPathMap, statusLabel } from './utils'
-import { ProposalCategory, ProposalsGlobalStats, ProposalStatus } from './types'
+import { Input, Skeleton } from "../../components/ui"
+import { Layout, StatusList } from "./components"
+import { queryKeys } from "./constants/queryKeys"
+import { useProposalsGlobalStatsQuery } from "./hooks"
+import { ProposalCategory, ProposalsGlobalStats, ProposalStatus } from "./types"
+import { categoryURLPathMap, statusLabel } from "./utils"
 
 interface CategoryLabel {
   id: ProposalCategory
@@ -21,12 +19,12 @@ interface CategoryLabel {
 }
 
 const categories: CategoryLabel[] = [
-  { id: ProposalCategory.PROTOCOL, label: 'Protocol Requests' },
-  { id: ProposalCategory.TOKEN, label: 'Token Requests' },
-  { id: ProposalCategory.CHAIN, label: 'Chain Requests' },
-  { id: ProposalCategory.FEATURE, label: 'Features' },
-  { id: ProposalCategory.BUG_FIX, label: 'Reported Bugs' },
-  { id: ProposalCategory.MY_PROPOSALS, label: 'My Proposals' },
+  { id: ProposalCategory.PROTOCOL, label: "Protocol Requests" },
+  { id: ProposalCategory.TOKEN, label: "Token Requests" },
+  { id: ProposalCategory.CHAIN, label: "Chain Requests" },
+  { id: ProposalCategory.FEATURE, label: "Features" },
+  { id: ProposalCategory.BUG_FIX, label: "Reported Bugs" },
+  { id: ProposalCategory.MY_PROPOSALS, label: "My Proposals" },
 ]
 
 const CategoryCard = ({
@@ -96,7 +94,7 @@ const Proposals = () => {
             <Input
               prefix={<Search className="size-4 stroke-text-secondary" />}
               placeholder="Seach for a proposal"
-              value={inputValue || ''}
+              value={inputValue || ""}
               onChange={(e: React.FormEvent<HTMLInputElement>) =>
                 setInputValue(e.currentTarget.value.trim())
               }

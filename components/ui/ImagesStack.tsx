@@ -1,17 +1,16 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
-import Image from './Image'
-
-import { cn } from '../../utils'
+import { cn } from "../../utils"
+import Image from "./Image"
 
 const ImageIcon = ({ src, index }: { src: string; index: number }) => (
   <Image
     alt="icon"
     src={src}
-    className={cn('size-3 shrink-0 rounded-full border border-background-surface3', {
-      '-ml-[6px]': index > 0,
+    className={cn("size-3 shrink-0 rounded-full border border-background-surface3", {
+      "-ml-[6px]": index > 0,
     })}
   />
 )
@@ -22,10 +21,10 @@ interface Props {
   className?: string
 }
 
-const ImagesStack = ({ className = '', threshold = 5, images }: Props) => {
+const ImagesStack = ({ className = "", threshold = 5, images }: Props) => {
   if (images.length <= threshold) {
     return (
-      <div className={cn('flex items-center', className)}>
+      <div className={cn("flex items-center", className)}>
         {images.map((img, index) => (
           <ImageIcon key={index} src={img} index={index} />
         ))}
@@ -38,7 +37,7 @@ const ImagesStack = ({ className = '', threshold = 5, images }: Props) => {
   const firstImagesToShow = images.filter((_, index) => index <= lastIndexToShow)
 
   return (
-    <div className={cn('flex items-center', className)}>
+    <div className={cn("flex items-center", className)}>
       {firstImagesToShow.map((img, index) => (
         <ImageIcon key={index} src={img} index={index} />
       ))}

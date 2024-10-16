@@ -1,18 +1,17 @@
-'use client'
+"use client"
 
-import Head from 'next/head'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
+import Head from "next/head"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
+import PerpsSwitch from "../../components/PerpsSwitch"
 import {
   Select,
-  SelectItem,
-  SelectValue,
-  SelectTrigger,
   SelectContent,
-} from '../../components/ui/Select'
-
-import { Tier, tierLabelMap } from '../../types'
-import PerpsSwitch from '../../components/PerpsSwitch'
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/ui/Select"
+import { Tier, tierLabelMap } from "../../types"
 
 const GraphCard = ({
   title,
@@ -32,7 +31,7 @@ const GraphCard = ({
 
 function Referral() {
   const [tier, setTier] = useQueryState(
-    'tier',
+    "tier",
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_MONTHS)
   )
 

@@ -1,29 +1,27 @@
-'use client'
+"use client"
 
-import React, { useEffect, useMemo, useState } from 'react'
-import { parseAsStringLiteral, useQueryState } from 'nuqs'
-import { VisibilityState, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
+import React, { useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { parseAsStringLiteral, useQueryState } from "nuqs"
 
-import { useIsDesktop } from '../../../../hooks'
-import { useTraderTradesQuery } from '../../../../hooks/queries'
-
+import TableFallback from "../../../../components/TableFallback"
+import { Skeleton, TabSwitch } from "../../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
-  TableRow,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
-} from '../../../../components/ui/Table'
-import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
-import TableFallback from '../../../../components/TableFallback'
-import { Skeleton, TabSwitch } from '../../../../components/ui'
-
-import { columns } from './columns'
-import { cn } from '../../../../utils'
-import { Trade, TradeStatus } from '../../../../types'
-import { ProtocolKeys } from '../../../../constants/protocols'
+  TableRow,
+} from "../../../../components/ui/Table"
+import { ProtocolKeys } from "../../../../constants/protocols"
+import { useIsDesktop } from "../../../../hooks"
+import { useTraderTradesQuery } from "../../../../hooks/queries"
+import { Trade, TradeStatus } from "../../../../types"
+import { cn } from "../../../../utils"
+import TradeDetailsSheet from "../../../orders/TradeDetailsSheet"
+import { columns } from "./columns"
 
 interface Props {
   address: string
@@ -35,7 +33,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
   const [activeTab, setActiveTab] = useQueryState(
-    'orders',
+    "orders",
     parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN)
   )
 
@@ -44,10 +42,10 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     Protocol: isDesktop,
     Leverage: isDesktop,
-    'Paid Fees': isDesktop,
+    "Paid Fees": isDesktop,
     PnL: activeTab === TradeStatus.CLOSE,
-    'Unr. PnL': activeTab === TradeStatus.OPEN,
-    'Liq. Price': activeTab === TradeStatus.OPEN && isDesktop,
+    "Unr. PnL": activeTab === TradeStatus.OPEN,
+    "Liq. Price": activeTab === TradeStatus.OPEN && isDesktop,
   })
 
   const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
@@ -57,7 +55,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
     const closedPositions: Trade[] = []
 
     tableData?.filter((e) =>
-      e.status === 'OPEN' ? openingPositions.push(e) : closedPositions.push(e)
+      e.status === "OPEN" ? openingPositions.push(e) : closedPositions.push(e)
     )
 
     if (openingPositions.length === 0 && closedPositions.length > 0) {
@@ -91,10 +89,10 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
     setColumnVisibility({
       Protocol: isDesktop,
       Leverage: isDesktop,
-      'Paid Fees': isDesktop,
+      "Paid Fees": isDesktop,
       PnL: activeTab === TradeStatus.CLOSE,
-      'Unr. PnL': activeTab === TradeStatus.OPEN,
-      'Liq. Price': activeTab === TradeStatus.OPEN && isDesktop,
+      "Unr. PnL": activeTab === TradeStatus.OPEN,
+      "Liq. Price": activeTab === TradeStatus.OPEN && isDesktop,
     })
   }, [activeTab, isDesktop])
 
@@ -117,10 +115,10 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
           className="w-fit"
           activeTab={activeTab}
           onChange={setActiveTab}
-          size={isDesktop ? 'medium' : 'small'}
+          size={isDesktop ? "medium" : "small"}
           tabs={[
-            { value: TradeStatus.OPEN, label: 'Open' },
-            { value: TradeStatus.CLOSE, label: 'Closed' },
+            { value: TradeStatus.OPEN, label: "Open" },
+            { value: TradeStatus.CLOSE, label: "Closed" },
           ]}
         />
       </div>
@@ -133,14 +131,14 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn('flex-1', {
-                    ['justify-end']:
-                      header.id === 'PnL' ||
-                      header.id === 'Size' ||
-                      header.id === 'Leverage' ||
-                      header.id === 'Unr. PnL' ||
-                      header.id === 'Paid Fees' ||
-                      header.id === 'Liq. Price',
+                  className={cn("flex-1", {
+                    ["justify-end"]:
+                      header.id === "PnL" ||
+                      header.id === "Size" ||
+                      header.id === "Leverage" ||
+                      header.id === "Unr. PnL" ||
+                      header.id === "Paid Fees" ||
+                      header.id === "Liq. Price",
                   })}
                 >
                   {header.isPlaceholder ? null : (
@@ -159,14 +157,14 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn('flex-1', {
-                      ['justify-end']:
-                        cell.column.id === 'PnL' ||
-                        cell.column.id === 'Size' ||
-                        cell.column.id === 'Leverage' ||
-                        cell.column.id === 'Unr. PnL' ||
-                        cell.column.id === 'Paid Fees' ||
-                        cell.column.id === 'Liq. Price',
+                    className={cn("flex-1", {
+                      ["justify-end"]:
+                        cell.column.id === "PnL" ||
+                        cell.column.id === "Size" ||
+                        cell.column.id === "Leverage" ||
+                        cell.column.id === "Unr. PnL" ||
+                        cell.column.id === "Paid Fees" ||
+                        cell.column.id === "Liq. Price",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

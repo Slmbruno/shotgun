@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { Trade } from '../../types'
-import { apiBaseUrl } from '../useCurrenciesApi'
-import { queryKeys } from '../../constants/queryKeys'
+import { queryKeys } from "../../constants/queryKeys"
+import { Trade } from "../../types"
+import { apiBaseUrl } from "../useCurrenciesApi"
 
 const useTradeQuery = (id: string) => {
   return useQuery<Trade>({
@@ -10,7 +10,7 @@ const useTradeQuery = (id: string) => {
     queryFn: async () =>
       await fetch(`${apiBaseUrl}/trades/${id}`).then((res) => {
         if (!res.ok) {
-          throw new Error('Network response was not ok')
+          throw new Error("Network response was not ok")
         }
 
         return res.json()

@@ -1,9 +1,8 @@
-import React from 'react'
+import React from "react"
 
-import { useCurrencyFormatter } from '../../../../hooks'
-
-import { MarketGlobalStats } from '../../../../types'
-import { formatAmount, formatPercentage } from '../../../../utils/format'
+import { useCurrencyFormatter } from "../../../../hooks"
+import { MarketGlobalStats } from "../../../../types"
+import { formatAmount, formatPercentage } from "../../../../utils/format"
 
 type Props = {
   data: MarketGlobalStats

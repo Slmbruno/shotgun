@@ -1,13 +1,12 @@
-import React from 'react'
-import { UseQueryResult } from '@tanstack/react-query'
+import React from "react"
+import { UseQueryResult } from "@tanstack/react-query"
 
-import { Image, Skeleton } from '../../components/ui'
-
-import { cn } from '../../utils'
-import { ExchangeType } from '../../types'
-import { formatPercentage } from '../../utils/format'
-import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
-import useFRRankingQuery, { FRRanking } from './hooks/useFRRankingQuery'
+import { Image, Skeleton } from "../../../components/ui"
+import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { ExchangeType } from "../../../types"
+import { cn } from "../../../utils"
+import { formatPercentage } from "../../../utils/format"
+import useFRRankingQuery, { FRRanking } from "../hooks/useFRRankingQuery"
 
 const StatsCard = ({
   title,
@@ -48,9 +47,9 @@ const StatsCard = ({
 
                 <p
                   className={cn({
-                    'text-text-muted': value === null,
-                    'text-[#80C69A]': value && value > 0,
-                    'text-[#E57070]': value && value < 0,
+                    "text-text-muted": value === null,
+                    "text-[#80C69A]": value && value > 0,
+                    "text-[#E57070]": value && value < 0,
                   })}
                 >
                   {formatPercentage(value, { decimals: 4 })}
@@ -73,7 +72,7 @@ const FRStats = ({ denom, exchange, protocols }: Props) => {
     protocols,
     exchange,
     denom,
-    ranking: 'HIGHEST',
+    ranking: "HIGHEST",
     limit: 5,
   })
 
@@ -81,7 +80,7 @@ const FRStats = ({ denom, exchange, protocols }: Props) => {
     protocols,
     exchange,
     denom,
-    ranking: 'LOWEST',
+    ranking: "LOWEST",
     limit: 5,
   })
 

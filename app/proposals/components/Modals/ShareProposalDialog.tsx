@@ -1,6 +1,7 @@
-import React from 'react'
-import { Share2, Twitter } from 'lucide-react'
+import React from "react"
+import { Share2, Twitter } from "lucide-react"
 
+import { Button } from "../../../../components/ui"
 import {
   Dialog,
   DialogClose,
@@ -8,10 +9,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../../../../components/ui/Dialog'
-import { Button } from '../../../../components/ui'
-
-import { copyClipboard } from '../../../../utils'
+} from "../../../../components/ui/Dialog"
+import { copyClipboard } from "../../../../utils"
 
 interface Props {
   id: string
@@ -49,7 +48,7 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
               variant="secondary"
               className="flex w-full items-center justify-center gap-2 hover:text-text"
               onClick={() => {
-                copyClipboard(window.location.host + '/proposals/' + id)
+                copyClipboard(window.location.host + "/proposals/" + id)
                 onClose()
               }}
             >

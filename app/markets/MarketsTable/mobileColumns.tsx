@@ -1,26 +1,25 @@
-'use client'
+"use client"
 
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import { Image, ImagesStack } from '../../../components/ui'
-
-import { MarketGlobalStats } from '../../../types'
-import { PROTOCOLS } from '../../../constants/protocols'
-import { formatAmount } from '../../../utils/format'
-import SentimentCell from '../../../components/tableCells/SentimentCell'
+import SentimentCell from "../../../components/tableCells/SentimentCell"
+import { Image, ImagesStack } from "../../../components/ui"
+import { PROTOCOLS } from "../../../constants/protocols"
+import { MarketGlobalStats } from "../../../types"
+import { formatAmount } from "../../../utils/format"
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
 export const mobileColumns = [
   columnHelper.display({
-    header: 'Token',
+    header: "Token",
     cell: ({ row }) => (
       <div className="flex items-center gap-1">
-        {row.original.aggregate_by === 'TOKEN' ? (
+        {row.original.aggregate_by === "TOKEN" ? (
           <>
             <Image
               alt=""
-              src={row.original.token.image || ''}
+              src={row.original.token.image || ""}
               className="size-4 shrink-0 rounded-full border border-border-secondary"
             />
             <p>{row.original.token.denom}</p>
@@ -39,10 +38,10 @@ export const mobileColumns = [
     ),
   }),
   columnHelper.display({
-    header: 'Markets',
+    header: "Markets",
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
-        {row.original.aggregate_by === 'TOKEN' ? (
+        {row.original.aggregate_by === "TOKEN" ? (
           <ImagesStack
             className="mt-1"
             images={row.original.protocols.map((entry) => PROTOCOLS[entry].image)}
@@ -54,7 +53,7 @@ export const mobileColumns = [
     ),
   }),
   columnHelper.display({
-    header: 'Size',
+    header: "Size",
     cell: ({ row }) => (
       <p>
         {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
@@ -64,7 +63,7 @@ export const mobileColumns = [
     ),
   }),
   columnHelper.display({
-    header: 'Sentiment',
+    header: "Sentiment",
     cell: ({ row }) => <SentimentCell data={row.original} />,
   }),
 ]

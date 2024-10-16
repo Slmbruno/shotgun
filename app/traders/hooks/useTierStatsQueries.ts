@@ -1,9 +1,9 @@
-import { useQueries } from '@tanstack/react-query'
+import { useQueries } from "@tanstack/react-query"
 
-import { Tier, TierStats } from '../../../types'
-import { ProtocolKeys } from '../../../constants/protocols'
-import { queryKeys } from '../../../constants/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { queryKeys } from "../../../constants/queryKeys"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { Tier, TierStats } from "../../../types"
 
 const useTierStatsQueries = (traderAddress: string, protocol: ProtocolKeys | null) => {
   return useQueries({
@@ -13,10 +13,10 @@ const useTierStatsQueries = (traderAddress: string, protocol: ProtocolKeys | nul
         const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/tier_stats`)
 
         if (protocol) {
-          url.searchParams.append('protocol', protocol)
+          url.searchParams.append("protocol", protocol)
         }
 
-        url.searchParams.append('tier', tier)
+        url.searchParams.append("tier", tier)
 
         const res = await fetch(url.toString()).then(async (res) => {
           if (!res.ok) {

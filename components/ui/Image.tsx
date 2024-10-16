@@ -1,12 +1,12 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
 interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallback?: string
 }
 
-const Image = ({ fallback = '/', src, ...restProps }: ImageProps) => {
+const Image = ({ fallback = "/", src, ...restProps }: ImageProps) => {
   return (
     <img
       {...restProps}

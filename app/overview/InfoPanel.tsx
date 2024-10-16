@@ -1,17 +1,15 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
-import useGlobalActivityFeedQuery from './hooks/useGlobalActivityFeedQuery'
-
-import MyOrdersTable from './MyOrdersTable'
-import Dropdown from '../../components/Dropdown'
-import ActivityFeed from '../traders/ActivityFeed'
-import ConnectButton from '../../components/ConnectButton'
-
-import { useSettingsStore } from '../../stores'
-import { ProtocolKeys } from '../../constants/protocols'
-import Referrals from './Referrals'
+import ConnectButton from "../../components/ConnectButton"
+import Dropdown from "../../components/Dropdown"
+import { ProtocolKeys } from "../../constants/protocols"
+import { useSettingsStore } from "../../stores"
+import ActivityFeed from "../traders/ActivityFeed"
+import useGlobalActivityFeedQuery from "./hooks/useGlobalActivityFeedQuery"
+import MyOrdersTable from "./MyOrdersTable"
+import Referrals from "./Referrals"
 
 type Props = {
   protocol: ProtocolKeys | null

@@ -1,14 +1,12 @@
-import React from 'react'
-import { SetValues } from 'nuqs'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import React from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { SetValues } from "nuqs"
 
-import { useIsDesktop } from '../hooks'
-
-import { Skeleton } from './ui'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select'
-
-import { cn } from '../utils'
-import { formatAmount } from '../utils/format'
+import { useIsDesktop } from "../hooks"
+import { cn } from "../utils"
+import { formatAmount } from "../utils/format"
+import { Skeleton } from "./ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/Select"
 
 type Props = {
   pageSize: number
@@ -27,7 +25,7 @@ const TableFooter = ({
   pageSize,
   page,
   hasData,
-  label = 'Traders found',
+  label = "Traders found",
   isLoading,
   showTotal = true,
   showPageSize = true,
@@ -35,11 +33,13 @@ const TableFooter = ({
 }: Props) => {
   const isDesktop = useIsDesktop()
 
+  const pageNumberIs0 = !hasData || total === 0
+
   return (
     <div
       className={cn(
-        'flex items-center whitespace-nowrap border-t border-border-secondary py-1 pl-3 text-xs lg:px-4 lg:py-2',
-        showTotal ? 'justify-between' : 'justify-end'
+        "flex items-center whitespace-nowrap border-t border-border-secondary py-1 pl-3 text-xs lg:px-4 lg:py-2",
+        showTotal ? "justify-between" : "justify-end"
       )}
     >
       {showTotal && (
@@ -54,7 +54,7 @@ const TableFooter = ({
             {isDesktop && <p className="mr-4 text-text-secondary">Results Per Page</p>}
 
             <Select
-              disabled={!hasData || total === 0}
+              disabled={pageNumberIs0}
               defaultValue={String(pageSize)}
               onValueChange={(val) => setParams({ pageSize: Number(val) })}
             >
@@ -62,7 +62,7 @@ const TableFooter = ({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {['20', '50', '100'].map((entry) => (
+                {["20", "50", "100"].map((entry) => (
                   <SelectItem key={entry} value={entry}>
                     {entry}
                   </SelectItem>
@@ -76,7 +76,7 @@ const TableFooter = ({
 
         <button
           onClick={() => setParams({ page: page - 1 })}
-          disabled={page + 1 === 1 || !hasData || total === 0}
+          disabled={page + 1 === 1 || pageNumberIs0}
           className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
         >
           <ChevronLeft size={20} />
@@ -88,14 +88,14 @@ const TableFooter = ({
           </div>
         ) : (
           <p>
-            {total === 0 ? 0 : page + 1}
+            {pageNumberIs0 ? 0 : page + 1}
             <span className="text-text-secondary">/{Math.ceil((total || 0) / pageSize)}</span>
           </p>
         )}
 
         <button
           onClick={() => setParams({ page: page + 1 })}
-          disabled={!hasData || page + 1 === Math.ceil(Number(total) / pageSize) || total === 0}
+          disabled={pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize)}
           className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
         >
           <ChevronRight size={20} />

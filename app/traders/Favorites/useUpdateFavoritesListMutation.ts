@@ -1,10 +1,10 @@
-import { toast } from 'sonner'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
-import { useSettingsStore } from '../../../stores'
-import { queryKeys } from '../../overview/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import handleApiResponse, { ApiError } from '../../../utils/api'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { useSettingsStore } from "../../../stores"
+import handleApiResponse, { ApiError } from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
 
 type InputArgs = {
   listId: string
@@ -22,10 +22,10 @@ const useUpdateFavoritesListMutation = () => {
       const res = await fetch(
         `${apiBaseUrl}/favorites/update_list?list_id=${listId}&name=${name}`,
         {
-          method: 'PUT',
+          method: "PUT",
           headers: {
-            accept: 'application/json',
-            'Content-Type': 'application/json',
+            accept: "application/json",
+            "Content-Type": "application/json",
           },
         }
       )
@@ -33,8 +33,8 @@ const useUpdateFavoritesListMutation = () => {
       return handleApiResponse(res)
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || '') })
-      toast('List updated successfully')
+      queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || "") })
+      toast("List updated successfully")
     },
   })
 }

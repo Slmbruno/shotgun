@@ -1,26 +1,25 @@
-'use client'
+"use client"
 
-import React from 'react'
-import Highcharts from 'highcharts'
-import HighchartsReact from 'highcharts-react-official'
-import noData from 'highcharts/modules/no-data-to-display'
+import React from "react"
+import Highcharts from "highcharts"
+import HighchartsReact from "highcharts-react-official"
+import noData from "highcharts/modules/no-data-to-display"
 
-import { useCurrencyFormatter } from '../../hooks'
+import { CHART_COLORS, defaultChartOptions } from "../../constants/charts"
+import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
+import { useCurrencyFormatter } from "../../hooks"
+import { SeriesMap } from "../../utils/timeSeries"
 
-import { SeriesMap } from '../../utils/timeSeries'
-import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
-import { CHART_COLORS, defaultChartOptions } from '../../constants/charts'
-
-if (typeof Highcharts === 'object') {
+if (typeof Highcharts === "object") {
   noData(Highcharts)
 }
 
 const yAxisOptions = {
   min: 0,
   allowDecimals: false,
-  title: { text: '' },
-  gridLineColor: '#2D3247',
-  labels: { style: { color: '#2D3247' } },
+  title: { text: "" },
+  gridLineColor: "#2D3247",
+  labels: { style: { color: "#2D3247" } },
 }
 
 type Props = {
@@ -38,7 +37,7 @@ const OIChart = ({ data }: Props) => {
     ...defaultChartOptions,
     chart: {
       ...defaultChartOptions.chart,
-      type: 'column',
+      type: "column",
     },
     legend: {
       ...defaultChartOptions.legend,
@@ -49,7 +48,7 @@ const OIChart = ({ data }: Props) => {
       padding: 10,
       itemStyle: {
         ...defaultChartOptions.legend?.itemStyle,
-        padding: '8px',
+        padding: "8px",
       },
       labelFormatter: function () {
         const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
@@ -61,16 +60,16 @@ const OIChart = ({ data }: Props) => {
       },
     },
     xAxis: {
-      type: 'datetime',
+      type: "datetime",
       crosshair: true,
-      labels: { style: { color: '#2D3247' } },
-      dateTimeLabelFormats: { day: '%d %b' },
+      labels: { style: { color: "#2D3247" } },
+      dateTimeLabelFormats: { day: "%d %b" },
     },
     yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
     series: [
       ...data.map((entry, index) => ({
-        type: 'column' as const,
-        color: '#99B78E',
+        type: "column" as const,
+        color: "#99B78E",
         stack: 0,
         marker: { enabled: false },
         data: entry.series,
@@ -88,10 +87,10 @@ const OIChart = ({ data }: Props) => {
     tooltip: {
       ...defaultChartOptions.tooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
-        if (!this.points) return ''
+        if (!this.points) return ""
 
         let s = ` <p style="color: #606B83; margin-bottom: 4px;">
-                    ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+                    ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
                   </p>`
 
         this.points.forEach((point) => {
@@ -113,9 +112,9 @@ const OIChart = ({ data }: Props) => {
     },
     plotOptions: {
       column: {
-        stacking: 'normal',
+        stacking: "normal",
         borderRadius: 0,
-        borderColor: '#99B78E',
+        borderColor: "#99B78E",
       },
     },
   }

@@ -1,12 +1,11 @@
-'use client'
+"use client"
 
-import React from 'react'
-import { Row } from '@tanstack/react-table'
+import React from "react"
+import { Row } from "@tanstack/react-table"
 
-import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
-
-import { Image } from '../ui'
-import { Trade } from '../../types'
+import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
+import { Trade } from "../../types"
+import { Image } from "../ui"
 
 interface Props {
   row: Row<Trade>
@@ -19,15 +18,15 @@ const EntryCell = ({ row }: Props) => {
   if (isDesktop)
     return (
       <div className="flex shrink-0 items-center">
-        <p className={`${row.original.is_long ? 'text-profit-light' : 'text-destructive-light'}`}>
-          {row.original.is_long ? 'L' : 'S'}
+        <p className={`${row.original.is_long ? "text-profit-light" : "text-destructive-light"}`}>
+          {row.original.is_long ? "L" : "S"}
         </p>
 
         <div className="mx-1.5 h-3 w-px bg-background-surface3" />
 
         <Image
           alt=""
-          src={row.original.index_token.image || ''}
+          src={row.original.index_token.image || ""}
           className="size-3 shrink-0 rounded-full border border-border"
         />
 
@@ -42,15 +41,15 @@ const EntryCell = ({ row }: Props) => {
   return (
     <div className="flex flex-col gap-0.5">
       <div className="flex shrink-0 items-center gap-1.5">
-        <p className={`${row.original.is_long ? 'text-profit-light' : 'text-destructive-light'}`}>
-          {row.original.is_long ? 'L' : 'S'}
+        <p className={`${row.original.is_long ? "text-profit-light" : "text-destructive-light"}`}>
+          {row.original.is_long ? "L" : "S"}
         </p>
 
         <div className="h-3 w-px bg-background-surface3" />
 
         <Image
           alt=""
-          src={row.original.index_token.image || ''}
+          src={row.original.index_token.image || ""}
           className="size-3 shrink-0 rounded-full border border-border"
         />
       </div>

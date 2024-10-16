@@ -1,4 +1,4 @@
-import { Skeleton } from '../../../components/ui'
+import { Skeleton } from "../../../components/ui"
 
 const SkeletonThread = () => (
   <div className="flex flex-col gap-5 rounded-3xl bg-background-surface p-4 lg:gap-6">

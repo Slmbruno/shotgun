@@ -1,29 +1,27 @@
-'use client'
+"use client"
 
-import Head from 'next/head'
-import Link from 'next/link'
-import { useState } from 'react'
-import { Book, Radio, User } from 'lucide-react'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
+import { useState } from "react"
+import Head from "next/head"
+import Link from "next/link"
+import { Book, Radio, User } from "lucide-react"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useIsDesktop } from '../../hooks'
-
-import InfoPanel from './InfoPanel'
-import SocialFeed from './SocialFeed'
-import { Image } from '../../components/ui'
-import MyOrdersTable from './MyOrdersTable'
-import FollowersTable from './FollowersTable'
-import MarketStatsTable from './MarketStatsTable'
-import * as Select from '../../components/ui/Select'
-import TopOpenOrdersTable from './TopOpenOrdersTable'
-import PerpsSwitch from '../../components/PerpsSwitch'
-import AddCommentDialog from './SocialFeed/AddCommentDialog'
-import BottomMenu, { BottomMenuRoute } from '../../components/BottomMenu'
-
-import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../constants/protocols'
-import Referrals from './Referrals'
-import ActivityFeed from '../traders/ActivityFeed'
-import useGlobalActivityFeedQuery from './hooks/useGlobalActivityFeedQuery'
+import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
+import PerpsSwitch from "../../components/PerpsSwitch"
+import { Image } from "../../components/ui"
+import * as Select from "../../components/ui/Select"
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
+import { useIsDesktop } from "../../hooks"
+import ActivityFeed from "../traders/ActivityFeed"
+import FollowersTable from "./FollowersTable"
+import useGlobalActivityFeedQuery from "./hooks/useGlobalActivityFeedQuery"
+import InfoPanel from "./InfoPanel"
+import MarketStatsTable from "./MarketStatsTable"
+import MyOrdersTable from "./MyOrdersTable"
+import Referrals from "./Referrals"
+import SocialFeed from "./SocialFeed"
+import AddCommentDialog from "./SocialFeed/AddCommentDialog"
+import TopOpenOrdersTable from "./TopOpenOrdersTable"
 
 const Wrapper = ({
   route,
@@ -49,15 +47,15 @@ const Wrapper = ({
 )
 
 const navItems: BottomMenuRoute[] = [
-  { text: 'Overview', Icon: User },
-  { text: 'My Orders', Icon: Book },
-  { text: 'Referrals', Icon: Radio },
-  { text: 'Feed', Icon: Radio },
+  { text: "Overview", Icon: User },
+  { text: "My Orders", Icon: Book },
+  { text: "Referrals", Icon: Radio },
+  { text: "Feed", Icon: Radio },
 ]
 
 function Overview() {
-  const [selected, setSelected] = useState('Overview')
-  const [protocol, setProtocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
+  const [selected, setSelected] = useState("Overview")
+  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
   const isDesktop = useIsDesktop()
 
@@ -76,9 +74,9 @@ function Overview() {
               <h1 className="text-2xl">Overview</h1>
 
               <Select.Select
-                value={protocol ?? 'All'}
-                onValueChange={(val: ProtocolKeys | 'All') =>
-                  setProtocol(val === 'All' ? null : val)
+                value={protocol ?? "All"}
+                onValueChange={(val: ProtocolKeys | "All") =>
+                  setProtocol(val === "All" ? null : val)
                 }
               >
                 <Select.SelectTrigger size="sm" className="lg:w-28">
@@ -153,15 +151,15 @@ function Overview() {
       </Head>
 
       <div className="custom-scrollbar flex min-h-0 flex-1 flex-col overflow-auto">
-        {selected === 'Overview' ? (
+        {selected === "Overview" ? (
           <>
             <div className="mb-4 flex items-center justify-between px-4 py-3">
               <PerpsSwitch />
 
               <Select.Select
-                value={protocol ?? 'All'}
-                onValueChange={(val: ProtocolKeys | 'All') =>
-                  setProtocol(val === 'All' ? null : val)
+                value={protocol ?? "All"}
+                onValueChange={(val: ProtocolKeys | "All") =>
+                  setProtocol(val === "All" ? null : val)
                 }
               >
                 <Select.SelectTrigger size="sm" className="lg:w-28">
@@ -216,9 +214,9 @@ function Overview() {
               </div>
             </div>
           </>
-        ) : selected === 'My Orders' ? (
+        ) : selected === "My Orders" ? (
           <MyOrdersTable protocol={protocol} />
-        ) : selected === 'Referrals' ? (
+        ) : selected === "Referrals" ? (
           <Referrals />
         ) : (
           <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />

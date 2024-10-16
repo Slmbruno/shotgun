@@ -1,7 +1,8 @@
-export { default as useIsDesktop } from './useIsDesktop'
-export { default as useTimeFormat } from './useTimeFormat'
-export { default as useDateFormatter } from './useDateFormatter'
-export { default as useMarketTokens } from './useMarketTokens'
-export { default as useClickOutside } from './useClickOutside'
-export { default as useCurrenciesApi } from './useCurrenciesApi'
-export { default as useCurrencyFormatter } from './useCurrencyFormatter'
+export { default as useDebounce } from "./useDebounce"
+export { default as useIsDesktop } from "./useIsDesktop"
+export { default as useTimeFormat } from "./useTimeFormat"
+export { default as useDateFormatter } from "./useDateFormatter"
+export { default as useMarketTokens } from "./useMarketTokens"
+export { default as useClickOutside } from "./useClickOutside"
+export { default as useCurrenciesApi } from "./useCurrenciesApi"
+export { default as useCurrencyFormatter } from "./useCurrencyFormatter"

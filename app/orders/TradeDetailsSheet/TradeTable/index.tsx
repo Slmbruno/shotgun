@@ -1,26 +1,24 @@
-'use client'
+"use client"
 
-import { useMemo, useState } from 'react'
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from '@tanstack/react-table'
+import { useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 
-import { useIsDesktop } from '../../../../hooks'
-import { useTradeQuery } from '../../../../hooks/queries'
-
+import TableFallback from "../../../../components/TableFallback"
+import { Skeleton } from "../../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
   TableBody,
+  TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
   TableRow,
-  TableCell,
-} from '../../../../components/ui/Table'
-import { Skeleton } from '../../../../components/ui'
-import TableFallback from '../../../../components/TableFallback'
-
-import { columns } from './columns'
-import { cn } from '../../../../utils'
-import { Trade } from '../../../../types'
+} from "../../../../components/ui/Table"
+import { useIsDesktop } from "../../../../hooks"
+import { useTradeQuery } from "../../../../hooks/queries"
+import { Trade } from "../../../../types"
+import { cn } from "../../../../utils"
+import { columns } from "./columns"
 
 interface Props {
   tradeId: string
@@ -33,8 +31,8 @@ const TradeTable = ({ tradeId }: Props) => {
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     Trader: !isDesktop,
-    'Paid Fees': isDesktop,
-    'Unr. PnL': isDesktop,
+    "Paid Fees": isDesktop,
+    "Unr. PnL": isDesktop,
   })
 
   const data = useMemo(
@@ -66,13 +64,13 @@ const TradeTable = ({ tradeId }: Props) => {
               <TableHead
                 key={header.id}
                 colSpan={header.colSpan}
-                className={cn('flex-1', {
-                  ['lg:flex-[2]']: header.id === 'Size',
-                  ['justify-end']:
-                    header.id === 'Size' ||
-                    header.id === 'Entry' ||
-                    header.id === 'Unr. PnL' ||
-                    header.id === 'Paid Fees',
+                className={cn("flex-1", {
+                  ["lg:flex-[2]"]: header.id === "Size",
+                  ["justify-end"]:
+                    header.id === "Size" ||
+                    header.id === "Entry" ||
+                    header.id === "Unr. PnL" ||
+                    header.id === "Paid Fees",
                 })}
               >
                 {!header.isPlaceholder &&
@@ -90,13 +88,13 @@ const TradeTable = ({ tradeId }: Props) => {
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id}
-                  className={cn('flex-1', {
-                    ['lg:flex-[2]']: cell.column.id === 'Size',
-                    ['justify-end']:
-                      cell.column.id === 'Size' ||
-                      cell.column.id === 'Entry' ||
-                      cell.column.id === 'Unr. PnL' ||
-                      cell.column.id === 'Paid Fees',
+                  className={cn("flex-1", {
+                    ["lg:flex-[2]"]: cell.column.id === "Size",
+                    ["justify-end"]:
+                      cell.column.id === "Size" ||
+                      cell.column.id === "Entry" ||
+                      cell.column.id === "Unr. PnL" ||
+                      cell.column.id === "Paid Fees",
                   })}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

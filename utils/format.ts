@@ -8,7 +8,7 @@ export const formatAddress = (address: string, addressCap?: number) => {
   // last cap characters
   const finalSubstring = address.substring(address.length - cap)
 
-  const formattedAddress = initialSubstring + '...' + finalSubstring
+  const formattedAddress = initialSubstring + "..." + finalSubstring
 
   return formattedAddress
 }
@@ -20,12 +20,12 @@ interface FormatOptions {
 }
 
 export const formatAmount = (value?: number | string | null, options?: FormatOptions): string => {
-  if (value === undefined || value === null) return '--/--'
+  if (value === undefined || value === null) return "--/--"
 
   const numberValue = Number(value)
   const absValue = Math.abs(numberValue)
 
-  const prefix = numberValue < 0 && !options?.absolute ? '-' : ''
+  const prefix = numberValue < 0 && !options?.absolute ? "-" : ""
 
   if (options?.abbreviate && absValue >= 1000) {
     return prefix + abbreviate(absValue)
@@ -35,24 +35,24 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
 }
 
 export const formatPercentage = (number?: number | string | null, options?: FormatOptions) => {
-  if (number === undefined || number === null) return '--/--'
+  if (number === undefined || number === null) return "--/--"
 
   const decimalPlaces = options?.decimals ?? 2
 
   const percentage = Number(number)
 
   const absValue = Math.abs(percentage)
-  const prefix = percentage < 0 ? '-' : ''
+  const prefix = percentage < 0 ? "-" : ""
 
-  return prefix + absValue.toFixed(decimalPlaces) + '%'
+  return prefix + absValue.toFixed(decimalPlaces) + "%"
 }
 
 function formatValue(value: number, decimalPlaces: number) {
   // Format the number with commas and appropriate decimal places
-  let formattedValue = value.toFixed(decimalPlaces).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  let formattedValue = value.toFixed(decimalPlaces).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 
   if (decimalPlaces === 0) {
-    formattedValue = formattedValue.replace(/\.00$/, '') // remove the decimal point and any decimals
+    formattedValue = formattedValue.replace(/\.00$/, "") // remove the decimal point and any decimals
   }
 
   return formattedValue
@@ -61,12 +61,12 @@ function formatValue(value: number, decimalPlaces: number) {
 // Shorten long numbers to K, M, B ...
 export function abbreviate(num: number, voting?: boolean) {
   const si = [
-    { v: 1e3, s: 'k' },
-    { v: 1e6, s: 'M' },
-    { v: 1e9, s: 'B' },
-    { v: 1e12, s: 'T' },
-    { v: 1e15, s: 'P' },
-    { v: 1e18, s: 'E' },
+    { v: 1e3, s: "k" },
+    { v: 1e6, s: "M" },
+    { v: 1e9, s: "B" },
+    { v: 1e12, s: "T" },
+    { v: 1e15, s: "P" },
+    { v: 1e18, s: "E" },
   ]
 
   let index
@@ -81,5 +81,5 @@ export function abbreviate(num: number, voting?: boolean) {
     return Math.trunc(num / si[index].v) + si[index].s
   }
 
-  return (num / si[index].v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, '$1') + si[index].s
+  return (num / si[index].v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1") + si[index].s
 }

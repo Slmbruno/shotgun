@@ -1,30 +1,28 @@
-'use client'
+"use client"
 
-import React, { useMemo, useState } from 'react'
-import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import React, { useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useTradesQuery } from '../../../hooks/queries'
-
+import TableFallback from "../../../components/TableFallback"
+import { Skeleton } from "../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
-  TableRow,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
-} from '../../../components/ui/Table'
-import TableFallback from '../../../components/TableFallback'
+  TableRow,
+} from "../../../components/ui/Table"
+import { ProtocolKeys } from "../../../constants/protocols"
+import { useTradesQuery } from "../../../hooks/queries"
+import { SortDir, Trade } from "../../../types"
+import { cn } from "../../../utils"
+import TradeDetailsSheet from "../../orders/TradeDetailsSheet"
+import { columns } from "./columns"
 
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { SortDir, Trade } from '../../../types'
-import { Skeleton } from '../../../components/ui'
-import { ProtocolKeys } from '../../../constants/protocols'
-import TradeDetailsSheet from '../../orders/TradeDetailsSheet'
-
-const tradesSorting = ['open_block_time', 'size'] as const
+const tradesSorting = ["open_block_time", "size"] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
@@ -39,7 +37,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(5),
-    sortBy: parseAsStringLiteral(tradesSorting).withDefault('size'),
+    sortBy: parseAsStringLiteral(tradesSorting).withDefault("size"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
@@ -96,17 +94,17 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn('flex-1', {
-                    'justify-end': header.id === 'size' || header.id === 'Unr. PnL',
+                  className={cn("flex-1", {
+                    "justify-end": header.id === "size" || header.id === "Unr. PnL",
                   })}
                 >
                   {!header.isPlaceholder && (
                     <div
                       className={cn(
-                        'flex items-center gap-1 truncate',
+                        "flex items-center gap-1 truncate",
                         header.column.getCanSort()
-                          ? 'cursor-pointer select-none hover:text-text'
-                          : 'pointer-events-none'
+                          ? "cursor-pointer select-none hover:text-text"
+                          : "pointer-events-none"
                       )}
                     >
                       {flexRender(header.column.columnDef.header, header.getContext())}
@@ -125,8 +123,8 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn('flex-1', {
-                      'justify-end': cell.column.id === 'size' || cell.column.id === 'Unr. PnL',
+                    className={cn("flex-1", {
+                      "justify-end": cell.column.id === "size" || cell.column.id === "Unr. PnL",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

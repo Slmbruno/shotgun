@@ -1,24 +1,22 @@
-import React, { useMemo } from 'react'
+import React, { useMemo } from "react"
 
-import { useTraderGeneralStatsQuery } from '../hooks'
-
-import Loading from '../../loading'
-import PolarChart from './PolarChart'
-import { Image, ImagesStack, Skeleton } from '../../../components/ui'
-
-import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
+import { Image, ImagesStack, Skeleton } from "../../../components/ui"
+import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import Loading from "../../loading"
+import { useTraderGeneralStatsQuery } from "../hooks"
+import PolarChart from "./PolarChart"
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
-  let placement = ''
+  let placement = ""
 
   if (value === 1) {
-    placement = 'st'
+    placement = "st"
   } else if (value === 2) {
-    placement = 'nd'
+    placement = "nd"
   } else if (value === 3) {
-    placement = 'rd'
+    placement = "rd"
   } else {
-    placement = 'th'
+    placement = "th"
   }
 
   if (isLoading) {
@@ -54,15 +52,15 @@ const RankStats = ({ availableProtocols, protocol, traderAddress }: Props) => {
     return [
       {
         value: 100 - (pnl / total_traders) * 100,
-        label: 'PNL',
+        label: "PNL",
       },
       {
         value: 100 - (roi / total_traders) * 100,
-        label: 'ROI',
+        label: "ROI",
       },
       {
         value: 100 - (win_rate / total_traders) * 100,
-        label: 'Win Rate',
+        label: "Win Rate",
       },
     ]
   }, [generalStatsQuery.data])
@@ -95,7 +93,7 @@ const RankStats = ({ availableProtocols, protocol, traderAddress }: Props) => {
           </div>
           <div className="flex flex-1 justify-between px-4 py-3">
             <p className="text-text-secondary">Total Traders</p>
-            <p>{generalStatsQuery.data?.trader_comparisons.total_traders || '--/--'}</p>
+            <p>{generalStatsQuery.data?.trader_comparisons.total_traders || "--/--"}</p>
           </div>
         </div>
         <div className="flex justify-between border-b border-border-background px-4 py-3">

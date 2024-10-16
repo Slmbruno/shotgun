@@ -1,21 +1,21 @@
 export enum ProposalCategory {
-  TOKEN = 'TOKEN',
-  CHAIN = 'CHAIN',
-  FEATURE = 'FEATURE',
-  BUG_FIX = 'BUG_FIX',
-  PROTOCOL = 'PROTOCOL',
-  MY_PROPOSALS = 'MY_PROPOSALS',
+  TOKEN = "TOKEN",
+  CHAIN = "CHAIN",
+  FEATURE = "FEATURE",
+  BUG_FIX = "BUG_FIX",
+  PROTOCOL = "PROTOCOL",
+  MY_PROPOSALS = "MY_PROPOSALS",
 }
 
 export enum ProposalStatus {
-  DONE = 'DONE',
-  PLANNED = 'PLANNED',
-  IN_PROGRESS = 'IN_PROGRESS',
+  DONE = "DONE",
+  PLANNED = "PLANNED",
+  IN_PROGRESS = "IN_PROGRESS",
 }
 
 export enum ProposalSorting {
-  RECENT = 'date',
-  TOPVOTED = 'vote_count',
+  RECENT = "date",
+  TOPVOTED = "vote_count",
 }
 
 interface ProposalStats {

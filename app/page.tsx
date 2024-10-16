@@ -1,8 +1,8 @@
-'use client'
+"use client"
 
-import Head from 'next/head'
+import Head from "next/head"
 
-import { HEADER_HEIGHT } from '../constants'
+import { HEADER_HEIGHT } from "../constants"
 
 function FarnelX() {
   return (

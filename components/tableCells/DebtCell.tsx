@@ -1,11 +1,9 @@
-import React from 'react'
-import { Row } from '@tanstack/react-table'
+import React from "react"
+import { Row } from "@tanstack/react-table"
 
-import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
-
-import { DebtIcon } from '../Icons'
-
-import { Trade } from '../../types'
+import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
+import { Trade } from "../../types"
+import { DebtIcon } from "../Icons"
 
 interface Props {
   row: Row<Trade>

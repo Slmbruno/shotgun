@@ -1,18 +1,17 @@
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import { Cell, EntryCell, SizeCell } from '../../../../components/tableCells'
-import LiquidationCell from '../../../../components/tableCells/LiquidationCell'
-
-import { Trade } from '../../../../types'
-import { PROTOCOLS } from '../../../../constants/protocols'
-import { getTimeDifference } from '../../../../utils'
-import { Image } from '../../../../components/ui'
+import { Cell, EntryCell, SizeCell } from "../../../../components/tableCells"
+import LiquidationCell from "../../../../components/tableCells/LiquidationCell"
+import { Image } from "../../../../components/ui"
+import { PROTOCOLS } from "../../../../constants/protocols"
+import { Trade } from "../../../../types"
+import { getTimeDifference } from "../../../../utils"
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    header: 'Time',
+    header: "Time",
     cell: ({ row }) => (
       <div>
         {getTimeDifference(row.original.open_block_time)}
@@ -29,7 +28,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Protocol',
+    header: "Protocol",
     cell: ({ row }) => (
       <p className="capitalize text-text-secondary">
         {`${PROTOCOLS[row.original.protocol].name} • ${PROTOCOLS[row.original.protocol].chainName.toLowerCase()}`}
@@ -37,31 +36,31 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Entry',
+    header: "Entry",
     cell: ({ row }) => <EntryCell row={row} />,
   }),
   columnHelper.display({
-    header: 'Size',
+    header: "Size",
     cell: ({ row }) => <SizeCell data={row.original} />,
   }),
   columnHelper.display({
-    header: 'Leverage',
+    header: "Leverage",
     cell: ({ row }) => <p>{row.original.leverage.toFixed(1)}x</p>,
   }),
   columnHelper.display({
-    header: 'Liq. Price',
+    header: "Liq. Price",
     cell: ({ row }) => <LiquidationCell row={row} />,
   }),
   columnHelper.display({
-    header: 'Paid Fees',
+    header: "Paid Fees",
     cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: 'Unr. PnL',
+    header: "Unr. PnL",
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
   }),
   columnHelper.display({
-    header: 'PnL',
+    header: "PnL",
     cell: ({ row }) => <Cell value={row.original.realised_pnl} />,
   }),
 ]

@@ -1,32 +1,30 @@
-'use client'
+"use client"
 
-import Head from 'next/head'
-import { Copy } from 'lucide-react'
-import { useMemo, useState } from 'react'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
+import { useMemo, useState } from "react"
+import Head from "next/head"
+import { Copy } from "lucide-react"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import useReferralStatsQuery from './hooks/useReferralStatsQuery'
-import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
-import useReferralTimeSeriesQuery from './hooks/useReferralTimeSeriesQuery'
-
+import { Separator, Skeleton, TabButton } from "../../components/ui"
 import {
   Select,
-  SelectItem,
-  SelectValue,
-  SelectTrigger,
   SelectContent,
-} from '../../components/ui/Select'
-import Loading from '../loading'
-import ReferralsChart from './ReferralsChart'
-import MyReferralsTable from './MyReferralsTable'
-import GlobalReferralsTable from './GlobalReferralsTable'
-import { Separator, Skeleton, TabButton } from '../../components/ui'
-
-import { copyClipboard } from '../../utils'
-import { Tier, tierLabelMap } from '../../types'
-import { formatAmount } from '../../utils/format'
-import { useSettingsStore } from '../../stores'
-import { useIsDesktop } from '../../hooks'
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/ui/Select"
+import { useIsDesktop } from "../../hooks"
+import { useSettingsStore } from "../../stores"
+import { Tier, tierLabelMap } from "../../types"
+import { copyClipboard } from "../../utils"
+import { formatAmount } from "../../utils/format"
+import Loading from "../loading"
+import useGetUserAccount from "../traders/Favorites/useGetUserAccount"
+import GlobalReferralsTable from "./GlobalReferralsTable"
+import useReferralStatsQuery from "./hooks/useReferralStatsQuery"
+import useReferralTimeSeriesQuery from "./hooks/useReferralTimeSeriesQuery"
+import MyReferralsTable from "./MyReferralsTable"
+import ReferralsChart from "./ReferralsChart"
 
 const GraphCard = ({
   title,
@@ -73,7 +71,7 @@ const StatsCard = ({
   </div>
 )
 
-const tabs = ['Global Referral System', 'My Referrals'] as const
+const tabs = ["Global Referral System", "My Referrals"] as const
 type Tab = (typeof tabs)[number]
 
 export type ReferralSeriesData = {
@@ -84,10 +82,10 @@ export type ReferralSeriesData = {
 }
 
 const Referral = () => {
-  const [activeTab, setActiveTab] = useState<Tab>('Global Referral System')
+  const [activeTab, setActiveTab] = useState<Tab>("Global Referral System")
 
   const [tier, setTier] = useQueryState(
-    'tier',
+    "tier",
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
   const isDesktop = useIsDesktop()
@@ -139,7 +137,7 @@ const Referral = () => {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
 
-  const referralLink = `${baseUrl}?referral=${userAccountQuery.data?.referral_link || ''}`
+  const referralLink = `${baseUrl}?referral=${userAccountQuery.data?.referral_link || ""}`
 
   return (
     <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
@@ -263,7 +261,7 @@ const Referral = () => {
         ))}
       </div>
 
-      {activeTab === 'Global Referral System' ? <GlobalReferralsTable /> : <MyReferralsTable />}
+      {activeTab === "Global Referral System" ? <GlobalReferralsTable /> : <MyReferralsTable />}
     </div>
   )
 }

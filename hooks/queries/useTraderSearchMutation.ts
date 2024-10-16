@@ -1,10 +1,10 @@
-'use client'
+"use client"
 
-import { useRouter } from 'next/navigation'
-import { useMutation } from '@tanstack/react-query'
+import { useRouter } from "next/navigation"
+import { useMutation } from "@tanstack/react-query"
 
-import { apiBaseUrl } from '../useCurrenciesApi'
-import handleApiResponse from '../../utils/api'
+import handleApiResponse from "../../utils/api"
+import { apiBaseUrl } from "../useCurrenciesApi"
 
 const useTraderSearchMutation = () => {
   const router = useRouter()
@@ -13,7 +13,7 @@ const useTraderSearchMutation = () => {
     mutationFn: async ({ address }) => {
       const url = new URL(`${apiBaseUrl}/traders/search-traders`)
 
-      url.searchParams.append('address', address.toString())
+      url.searchParams.append("address", address.toString())
 
       const res = await fetch(url.toString())
 

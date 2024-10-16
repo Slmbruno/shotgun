@@ -1,23 +1,21 @@
-import React, { useState } from 'react'
-import { useParams } from 'next/navigation'
+import React, { useState } from "react"
+import { useParams } from "next/navigation"
 
-import { useIsDesktop } from '../../../../hooks'
-import { useTierStatsQueries } from '../../hooks'
-
+import { Cell, DurationCell } from "../../../../components/tableCells"
+import { Skeleton } from "../../../../components/ui"
 import {
   Select,
-  SelectItem,
-  SelectValue,
-  SelectTrigger,
   SelectContent,
-} from '../../../../components/ui/Select'
-import { Skeleton } from '../../../../components/ui'
-import { Cell, DurationCell } from '../../../../components/tableCells'
-
-import { formatAmount } from '../../../../utils/format'
-import { ProtocolKeys } from '../../../../constants/protocols'
-import { Tier, TierStatsKeys, statsKeysLabelMap, tierLabelMap } from '../../../../types'
-import { Table, TableBody, TableHead, TableHeader } from '../../../../components/ui/Table'
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../../../components/ui/Select"
+import { Table, TableBody, TableHead, TableHeader } from "../../../../components/ui/Table"
+import { ProtocolKeys } from "../../../../constants/protocols"
+import { useIsDesktop } from "../../../../hooks"
+import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "../../../../types"
+import { formatAmount } from "../../../../utils/format"
+import { useTierStatsQueries } from "../../hooks"
 
 const tiers = Object.values(Tier)
 
@@ -83,7 +81,7 @@ const TraderStatsTable = ({ protocol }: Props) => {
                     ) : (
                       tierData[stat]
                     )}
-                    {leverage && tierData[stat] && 'x'}
+                    {leverage && tierData[stat] && "x"}
                   </>
                 ) : (
                   <Cell percentage={percentage} colorCoded={colorCoded} value={tierData[stat]} />

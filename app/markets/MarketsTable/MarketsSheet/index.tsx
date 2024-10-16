@@ -1,32 +1,29 @@
-'use client'
+"use client"
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState } from "react"
 
-import { useAvgTraderStatsAggregatedQuery, useTradesQuery } from '../../../../hooks/queries'
-import { useCurrencyFormatter, useIsDesktop } from '../../../../hooks'
-
-import FundingRates from './FundingRates'
-import OIStatsCards from './OIStatsCards'
-import BullsVSBearsCard from './BullsVSBearsCard'
-import TradersComparison from './TradersComparison'
-import { Separator } from '../../../../components/ui'
-import OrdersTable from '../../../orders/OrdersTable'
-import TreeMapChart from '../../../../components/TreeMapChart'
-import { Sheet, SheetContent } from '../../../../components/ui/Sheet'
-import { Image, ImagesStack, TabButton } from '../../../../components/ui'
-
-import { cn } from '../../../../utils'
-import { PROTOCOLS } from '../../../../constants/protocols'
-import { formatPercentage } from '../../../../utils/format'
-import { MarketGlobalStats, SortDir } from '../../../../types'
-import { useOpenInterestByTokensAndProtocols } from '../../hooks'
+import TreeMapChart from "../../../../components/TreeMapChart"
+import { Image, ImagesStack, Separator, TabButton } from "../../../../components/ui"
+import { Sheet, SheetContent } from "../../../../components/ui/Sheet"
+import { PROTOCOLS } from "../../../../constants/protocols"
+import { useCurrencyFormatter, useIsDesktop } from "../../../../hooks"
+import { useAvgTraderStatsAggregatedQuery, useTradesQuery } from "../../../../hooks/queries"
+import { MarketGlobalStats, SortDir } from "../../../../types"
+import { cn } from "../../../../utils"
+import { formatPercentage } from "../../../../utils/format"
+import OrdersTable from "../../../orders/OrdersTable"
+import { useOpenInterestByTokensAndProtocols } from "../../hooks"
+import BullsVSBearsCard from "./BullsVSBearsCard"
+import FundingRates from "./FundingRates"
+import OIStatsCards from "./OIStatsCards"
+import TradersComparison from "./TradersComparison"
 
 const tabs = [
-  'Top Open Orders',
-  'Treemap',
-  'Bulls VS Bears',
-  'Open Interest',
-  'Funding Rate',
+  "Top Open Orders",
+  "Treemap",
+  "Bulls VS Bears",
+  "Open Interest",
+  "Funding Rate",
 ] as const
 type Tab = (typeof tabs)[number]
 
@@ -37,7 +34,7 @@ interface Props {
 }
 
 const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
-  const [selectedTab, setSelectedTab] = useState<Tab>('Top Open Orders')
+  const [selectedTab, setSelectedTab] = useState<Tab>("Top Open Orders")
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
@@ -45,10 +42,10 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
   const { tokens, protocols } = useMemo(
     () => ({
       tokens:
-        data.aggregate_by === 'TOKEN'
+        data.aggregate_by === "TOKEN"
           ? [data.token.denom]
           : data.tokens.map((token) => token.denom),
-      protocols: data.aggregate_by === 'PROTOCOL' ? [data.protocol] : data.protocols,
+      protocols: data.aggregate_by === "PROTOCOL" ? [data.protocol] : data.protocols,
     }),
     [data]
   )
@@ -56,14 +53,14 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
   const { data: oiByTokensAndProtocols } = useOpenInterestByTokensAndProtocols({
     tokens,
     protocols,
-    aggregateBy: data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL',
+    aggregateBy: data.aggregate_by === "PROTOCOL" ? "TOKEN" : "PROTOCOL",
   })
 
   const { data: tradesData } = useTradesQuery(
     tokens,
     protocols,
     true,
-    'size',
+    "size",
     SortDir.DESC,
     isDesktop ? 10 : 5,
     0
@@ -77,26 +74,26 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent side={isDesktop ? 'right' : 'bottom'} className={isDesktop ? '' : 'h-[95%]'}>
+      <SheetContent side={isDesktop ? "right" : "bottom"} className={isDesktop ? "" : "h-[95%]"}>
         <div className="flex size-full flex-col">
           <div className="flex items-center gap-3 px-6 py-4">
             <Image
               alt=""
               src={
-                data.aggregate_by === 'TOKEN'
-                  ? data.token.image || ''
+                data.aggregate_by === "TOKEN"
+                  ? data.token.image || ""
                   : PROTOCOLS[data.protocol].image
               }
               className="size-14 shrink-0 rounded-full border border-border-secondary"
             />
             <div className="text-lg">
               <p>
-                {data.aggregate_by === 'TOKEN' ? data.token.denom : PROTOCOLS[data.protocol].name}
+                {data.aggregate_by === "TOKEN" ? data.token.denom : PROTOCOLS[data.protocol].name}
               </p>
               <ImagesStack
                 className="mt-1"
                 images={
-                  data.aggregate_by === 'TOKEN'
+                  data.aggregate_by === "TOKEN"
                     ? data.protocols.map((entry) => PROTOCOLS[entry].image)
                     : data.tokens.map((token) => token.image)
                 }
@@ -114,15 +111,15 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
               <p className="text-xs text-text-secondary lg:text-sm">Open Interest</p>
             </div>
 
-            {data.aggregate_by === 'TOKEN' && (
+            {data.aggregate_by === "TOKEN" && (
               <>
                 <Separator orientation="vertical" className="h-7" />
 
                 <div>
                   <p
-                    className={cn('lg:text-lg', {
-                      'text-destructive-light': data.avg_funding_rate < 0,
-                      'text-primary': data.avg_funding_rate > 0,
+                    className={cn("lg:text-lg", {
+                      "text-destructive-light": data.avg_funding_rate < 0,
+                      "text-primary": data.avg_funding_rate > 0,
                     })}
                   >
                     {formatPercentage(data.avg_funding_rate, { decimals: 4 })}
@@ -143,28 +140,28 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
             ))}
           </div>
 
-          {selectedTab === 'Top Open Orders' ? (
+          {selectedTab === "Top Open Orders" ? (
             <OrdersTable withFilters={false} tokens={tokens} protocols={protocols} />
-          ) : selectedTab === 'Treemap' ? (
+          ) : selectedTab === "Treemap" ? (
             <div className="relative grid h-full">
               <TreeMapChart data={tradesData?.response} />
             </div>
-          ) : selectedTab === 'Bulls VS Bears' ? (
+          ) : selectedTab === "Bulls VS Bears" ? (
             <TradersComparison data={traderComparisonData} />
-          ) : selectedTab === 'Funding Rate' ? (
+          ) : selectedTab === "Funding Rate" ? (
             <FundingRates
-              aggregateBy={data.aggregate_by === 'PROTOCOL' ? 'TOKEN' : 'PROTOCOL'}
+              aggregateBy={data.aggregate_by === "PROTOCOL" ? "TOKEN" : "PROTOCOL"}
               protocols={protocols}
               tokens={tokens}
             />
           ) : (
-            selectedTab === 'Open Interest' && (
+            selectedTab === "Open Interest" && (
               <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto">
                 {oiByTokensAndProtocols?.map((entry, index) => (
                   <OIStatsCards
                     key={index}
                     data={entry}
-                    className={index % 2 === 0 ? 'bg-[#22232F]' : ''}
+                    className={index % 2 === 0 ? "bg-[#22232F]" : ""}
                   />
                 ))}
               </div>

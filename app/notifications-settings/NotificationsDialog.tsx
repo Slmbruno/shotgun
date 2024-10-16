@@ -1,26 +1,24 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import Link from 'next/link'
-import { Bell, Settings } from 'lucide-react'
+import React, { useState } from "react"
+import Link from "next/link"
+import { Bell, Settings } from "lucide-react"
 
-import useGlobalActivityFeedQuery from '../overview/hooks/useGlobalActivityFeedQuery'
-
+import { Button } from "../../components/ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
-  DialogContent,
-} from '../../components/ui/Dialog'
-import { Button } from '../../components/ui'
-import ActivityFeed from '../traders/ActivityFeed'
-import { Popover, PopoverContent, PopoverTrigger } from '../../components/ui/Popover'
-
-import { useSettingsStore } from '../../stores'
-import { ProtocolKeys } from '../../constants/protocols'
+} from "../../components/ui/Dialog"
+import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/Popover"
+import { ProtocolKeys } from "../../constants/protocols"
+import { useSettingsStore } from "../../stores"
+import useGlobalActivityFeedQuery from "../overview/hooks/useGlobalActivityFeedQuery"
+import ActivityFeed from "../traders/ActivityFeed"
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -39,7 +37,7 @@ const NotificationsDialog = () => {
           <Bell size={16} />
         </PopoverTrigger>
 
-        <PopoverContent align="end" className="text-destructive-focus !w-96">
+        <PopoverContent align="end" className="!w-96 text-destructive-focus">
           <header className="flex items-center justify-between gap-3 border-b border-border-background px-4 py-3">
             <div className="flex gap-3">
               <Bell size={16} className="stroke-primary" />
@@ -69,7 +67,7 @@ const NotificationsDialog = () => {
           <DialogTitle>Notifications</DialogTitle>
         </DialogHeader>
 
-        <div className="text-destructive-focus flex flex-col gap-2 px-4 py-5 text-center">
+        <div className="flex flex-col gap-2 px-4 py-5 text-center text-destructive-focus">
           <p className="font-semibold">Link your account to telegram to unlock this feature.</p>
 
           <p className="text-text-secondary">

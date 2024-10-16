@@ -1,13 +1,11 @@
-import React, { useMemo } from 'react'
-import { useRouter } from 'next/navigation'
+import React, { useMemo } from "react"
+import { useRouter } from "next/navigation"
 
-import { useProposalsQuery } from '../hooks'
-
-import ThreadSummary from './ThreadSummary'
-
-import { statusColor } from '../utils'
-import { Skeleton } from '../../../components/ui'
-import { ProposalSorting, ProposalStatus } from '../types'
+import { Skeleton } from "../../../components/ui"
+import { useProposalsQuery } from "../hooks"
+import { ProposalSorting, ProposalStatus } from "../types"
+import { statusColor } from "../utils"
+import ThreadSummary from "./ThreadSummary"
 
 const SkeletonSummaryThread = () => (
   <div className="flex h-20 rounded-[10px] bg-background-surface p-4">

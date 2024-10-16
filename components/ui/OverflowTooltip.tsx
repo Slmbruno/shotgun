@@ -1,16 +1,16 @@
-'use client'
+"use client"
 
-import React, { useRef, useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from "react"
 
-import { Tooltip, TooltipContent, TooltipTrigger } from './Tooltip'
-import { cn } from '../../utils'
+import { cn } from "../../utils"
+import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip"
 
 interface Props {
   content: string | number
   className?: string
 }
 
-const OverflowTooltip = ({ content, className = '' }: Props) => {
+const OverflowTooltip = ({ content, className = "" }: Props) => {
   const [isOverflowing, setIsOverflowing] = useState(false)
 
   const containerRef = useRef<HTMLDivElement>(null)
@@ -26,7 +26,7 @@ const OverflowTooltip = ({ content, className = '' }: Props) => {
   }, [content])
 
   return (
-    <div ref={containerRef} className={cn('relative h-full truncate', className)}>
+    <div ref={containerRef} className={cn("relative h-full truncate", className)}>
       <p ref={contentRef} className="truncate">
         {content}
       </p>

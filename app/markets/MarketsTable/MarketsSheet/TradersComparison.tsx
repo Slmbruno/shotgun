@@ -1,24 +1,23 @@
-import React, { useMemo } from 'react'
-import { Crown } from 'lucide-react'
+import React, { useMemo } from "react"
+import { Crown } from "lucide-react"
 
-import { useCurrencyFormatter } from '../../../../hooks'
-
-import { cn } from '../../../../utils'
-import { AvgTraderStats } from '../../../../types'
-import { formatAmount, formatPercentage } from '../../../../utils/format'
+import { useCurrencyFormatter } from "../../../../hooks"
+import { AvgTraderStats } from "../../../../types"
+import { cn } from "../../../../utils"
+import { formatAmount, formatPercentage } from "../../../../utils/format"
 
 export type AvgTraderStatsKeys = keyof AvgTraderStats
 
 const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
-  avg_win_rate: 'Win Rate',
-  avg_volume: 'Volume',
-  avg_leverage: 'Leverage',
-  avg_trade_count: 'Trades',
-  avg_losses: 'Losses',
-  avg_pnl: 'PnL',
-  avg_roi: 'ROI',
-  avg_profit_rate: 'Profit Rate',
-  avg_max_drawdown: 'MDD',
+  avg_win_rate: "Win Rate",
+  avg_volume: "Volume",
+  avg_leverage: "Leverage",
+  avg_trade_count: "Trades",
+  avg_losses: "Losses",
+  avg_pnl: "PnL",
+  avg_roi: "ROI",
+  avg_profit_rate: "Profit Rate",
+  avg_max_drawdown: "MDD",
 }
 
 interface Props {
@@ -58,7 +57,7 @@ const TradersComparison = ({ data }: Props) => {
     const short = Number(shortStats[0][name])
 
     return (
-      <div className={cn(className, 'flex w-full flex-1 items-center')}>
+      <div className={cn(className, "flex w-full flex-1 items-center")}>
         <div className="flex size-full items-center text-right">
           {long > short && (
             <span className="pl-4">
@@ -72,7 +71,7 @@ const TradersComparison = ({ data }: Props) => {
               : currency
                 ? formatCurrency(long)
                 : formatAmount(long, { abbreviate: true })}
-            {leverage ? 'x' : ''}
+            {leverage ? "x" : ""}
           </p>
         </div>
 
@@ -87,7 +86,7 @@ const TradersComparison = ({ data }: Props) => {
               : currency
                 ? formatCurrency(short)
                 : formatAmount(short, { abbreviate: true })}
-            {leverage ? 'x' : ''}
+            {leverage ? "x" : ""}
           </p>
           {short > long && (
             <span className="pr-4">

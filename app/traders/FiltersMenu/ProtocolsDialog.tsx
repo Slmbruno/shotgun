@@ -1,20 +1,19 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
+import React, { useState } from "react"
 
+import { Button, Image } from "../../../components/ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
-  DialogContent,
-} from '../../../components/ui/Dialog'
-import { Button, Image } from '../../../components/ui'
-import FilterRow from '../../markets/MarketsTable/FiltersRow'
-
-import { PROTOCOLS, ProtocolInfo, ProtocolKeys } from '../../../constants/protocols'
+} from "../../../components/ui/Dialog"
+import { ProtocolInfo, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import FilterRow from "../../markets/MarketsTable/FiltersRow"
 
 type Props = {
   items: ProtocolInfo[]

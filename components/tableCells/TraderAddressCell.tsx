@@ -1,13 +1,12 @@
-import React from 'react'
-import { Copy } from 'lucide-react'
+import React from "react"
+import { Copy } from "lucide-react"
 
-import { Image } from '../ui'
-import { useIsDesktop } from '../../hooks'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
-
-import { copyClipboard } from '../../utils'
-import { formatAddress } from '../../utils/format'
-import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
+import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
+import { useIsDesktop } from "../../hooks"
+import { copyClipboard } from "../../utils"
+import { formatAddress } from "../../utils/format"
+import { Image } from "../ui"
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 
 interface Props {
   data: {

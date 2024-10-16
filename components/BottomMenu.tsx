@@ -1,15 +1,15 @@
-'use client'
+"use client"
 
-import React, { Dispatch, SetStateAction } from 'react'
-import { motion } from 'framer-motion'
-import { LucideProps } from 'lucide-react'
+import React, { Dispatch, SetStateAction } from "react"
+import { motion } from "framer-motion"
+import { LucideProps } from "lucide-react"
 
-import { cn } from '../utils'
+import { cn } from "../utils"
 
 export type BottomMenuRoute = {
   text: string
   Icon: React.ForwardRefExoticComponent<
-    Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>
+    Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
   >
 }
 
@@ -28,8 +28,8 @@ const BottomMenu = ({ navItems, initialState }: Props) => {
           key={entry.text}
           onClick={() => setSelected(entry.text)}
           className={cn(
-            'relative flex flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 whitespace-nowrap px-2 pb-2 pt-1.5 transition',
-            selected === entry.text ? 'font-semibold text-primary' : 'text-text-secondary'
+            "relative flex flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 whitespace-nowrap px-2 pb-2 pt-1.5 transition",
+            selected === entry.text ? "font-semibold text-primary" : "text-text-secondary"
           )}
         >
           <entry.Icon size={16} className="shrink-0" />
@@ -40,7 +40,7 @@ const BottomMenu = ({ navItems, initialState }: Props) => {
             <motion.span
               layoutId="underline-tab"
               transition={{ duration: 0.3 }}
-              className={cn('absolute inset-x-0 top-0 z-10 h-px bg-primary')}
+              className={cn("absolute inset-x-0 top-0 z-10 h-px bg-primary")}
             />
           )}
         </button>

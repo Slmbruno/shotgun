@@ -1,38 +1,36 @@
-'use client'
+"use client"
 
-import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
-import { parseAsStringLiteral, useQueryState } from 'nuqs'
-import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
+import React, { Fragment, useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { Search } from "lucide-react"
+import { parseAsStringLiteral, useQueryState } from "nuqs"
 
-import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
-
+import PerpsSwitch from "../../../components/PerpsSwitch"
+import TableFallback from "../../../components/TableFallback"
+import { Input, Skeleton, TabSwitch } from "../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
-  TableRow,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
-} from '../../../components/ui/Table'
-import MarketsSheet from './MarketsSheet'
-import FiltersDialog from './FiltersDialog'
-import PerpsSwitch from '../../../components/PerpsSwitch'
-import TableFallback from '../../../components/TableFallback'
-import { Input, Skeleton, TabSwitch } from '../../../components/ui'
+  TableRow,
+} from "../../../components/ui/Table"
+import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { useIsDesktop } from "../../../hooks"
+import { useGlobalStatsAggregatedQuery } from "../../../hooks/queries"
+import { MarketGlobalStats } from "../../../types"
+import { cn } from "../../../utils"
+import { columns } from "./columns"
+import FiltersDialog from "./FiltersDialog"
+import MarketsSheet from "./MarketsSheet"
+import { mobileColumns } from "./mobileColumns"
 
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { useIsDesktop } from '../../../hooks'
-import { mobileColumns } from './mobileColumns'
-import { MarketGlobalStats } from '../../../types'
-import { PROTOCOLS, ProtocolKeys } from '../../../constants/protocols'
-
-const tabs = ['tokens', 'protocols'] as const
+const tabs = ["tokens", "protocols"] as const
 
 const MarketsTable = () => {
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState("")
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
@@ -41,17 +39,17 @@ const MarketsTable = () => {
   const isDesktop = useIsDesktop()
 
   const [activeTab, setActiveTab] = useQueryState(
-    'marketsTab',
-    parseAsStringLiteral(tabs).withDefault('tokens')
+    "marketsTab",
+    parseAsStringLiteral(tabs).withDefault("tokens")
   )
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    'Avg. Funding Rate': activeTab === 'tokens',
+    "Avg. Funding Rate": activeTab === "tokens",
   })
 
   const { data, isLoading } = useGlobalStatsAggregatedQuery({
     tokens: selectedTokens,
     protocols: selectedProtocols,
-    aggregateBy: activeTab === 'tokens' ? 'TOKEN' : 'PROTOCOL',
+    aggregateBy: activeTab === "tokens" ? "TOKEN" : "PROTOCOL",
   })
 
   const columnsData = useMemo(() => {
@@ -80,11 +78,11 @@ const MarketsTable = () => {
     }
 
     const filteredData = data?.filter((entry) => {
-      if (entry.aggregate_by === 'TOKEN') {
+      if (entry.aggregate_by === "TOKEN") {
         return entry.token.denom.toLowerCase().includes(inputValue.toLowerCase())
       }
 
-      if (entry.aggregate_by === 'PROTOCOL') {
+      if (entry.aggregate_by === "PROTOCOL") {
         return PROTOCOLS[entry.protocol].name.toLowerCase().includes(inputValue.toLowerCase())
       }
     })
@@ -93,7 +91,7 @@ const MarketsTable = () => {
   }, [inputValue, isLoading, data])
 
   useEffect(() => {
-    setColumnVisibility({ 'Avg. Funding Rate': activeTab === 'tokens' })
+    setColumnVisibility({ "Avg. Funding Rate": activeTab === "tokens" })
   }, [activeTab])
 
   const table = useReactTable<MarketGlobalStats>({
@@ -121,12 +119,12 @@ const MarketsTable = () => {
 
           <TabSwitch
             role="market_type"
-            size={isDesktop ? 'medium' : 'small'}
+            size={isDesktop ? "medium" : "small"}
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={[
-              { value: 'tokens', label: 'Tokens' },
-              { value: 'protocols', label: 'Protocols' },
+              { value: "tokens", label: "Tokens" },
+              { value: "protocols", label: "Protocols" },
             ]}
           />
 
@@ -134,10 +132,10 @@ const MarketsTable = () => {
             <Input
               prefix={<Search size={16} className="stroke-text-secondary" />}
               value={inputValue}
-              inputSize={isDesktop ? 'medium' : 'small'}
+              inputSize={isDesktop ? "medium" : "small"}
               className="w-[300px] bg-transparent"
               inputClassname="!placeholder:text-text-muted"
-              placeholder={`Search for ${activeTab === 'tokens' ? 'token' : 'protocol'}`}
+              placeholder={`Search for ${activeTab === "tokens" ? "token" : "protocol"}`}
               onChange={(e) => setInputValue(e.target.value)}
             />
           )}
@@ -157,12 +155,12 @@ const MarketsTable = () => {
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn('flex-1', {
-                    ['justify-end']:
-                      header.id === 'Long Volume' ||
-                      header.id === 'Short Volume' ||
-                      header.id === 'Open Interest' ||
-                      header.id === 'Avg. Funding Rate',
+                  className={cn("flex-1", {
+                    ["justify-end"]:
+                      header.id === "Long Volume" ||
+                      header.id === "Short Volume" ||
+                      header.id === "Open Interest" ||
+                      header.id === "Avg. Funding Rate",
                   })}
                 >
                   {!header.isPlaceholder &&
@@ -182,12 +180,12 @@ const MarketsTable = () => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn('flex-1', {
-                      ['justify-end']:
-                        cell.column.id === 'Long Volume' ||
-                        cell.column.id === 'Short Volume' ||
-                        cell.column.id === 'Open Interest' ||
-                        cell.column.id === 'Avg. Funding Rate',
+                    className={cn("flex-1", {
+                      ["justify-end"]:
+                        cell.column.id === "Long Volume" ||
+                        cell.column.id === "Short Volume" ||
+                        cell.column.id === "Open Interest" ||
+                        cell.column.id === "Avg. Funding Rate",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

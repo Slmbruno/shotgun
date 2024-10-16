@@ -1,38 +1,37 @@
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import { Cell, EntryCell, SizeCell, TraderAddressCell } from '../../../components/tableCells'
-
-import { Trade } from '../../../types'
-import { getTimeDifference } from '../../../utils'
+import { Cell, EntryCell, SizeCell, TraderAddressCell } from "../../../components/tableCells"
+import { Trade } from "../../../types"
+import { getTimeDifference } from "../../../utils"
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    header: '',
-    id: 'time',
+    header: "",
+    id: "time",
     cell: ({ row }) => (
       <p className="text-text-muted">{getTimeDifference(row.original.open_block_time)}</p>
     ),
   }),
   columnHelper.display({
-    header: 'Trader',
+    header: "Trader",
     cell: ({ row }) => <TraderAddressCell data={row.original} image />,
   }),
   columnHelper.display({
-    header: 'Entry',
+    header: "Entry",
     cell: ({ row }) => <EntryCell row={row} />,
   }),
-  columnHelper.accessor('size', {
-    header: 'Size',
+  columnHelper.accessor("size", {
+    header: "Size",
     cell: ({ row }) => <SizeCell data={row.original} />,
   }),
   columnHelper.display({
-    header: 'Unr. PnL',
+    header: "Unr. PnL",
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} />,
   }),
   columnHelper.display({
-    header: 'PnL',
+    header: "PnL",
     cell: ({ row }) => <Cell value={row.original.realised_pnl} />,
   }),
 ]

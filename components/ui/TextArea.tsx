@@ -1,6 +1,6 @@
-import React from 'react'
+import React from "react"
 
-import { cn } from '../../utils'
+import { cn } from "../../utils"
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
 
@@ -9,7 +9,7 @@ const TextArea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <textarea
         className={cn(
-          'flex min-h-[80px] w-full resize-none rounded-[10px] border border-border bg-background-surface1 px-4 py-2 text-sm placeholder:text-text-muted focus-visible:border-white focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50',
+          "flex min-h-[80px] w-full resize-none rounded-[10px] border border-border bg-background-surface1 px-4 py-2 text-sm placeholder:text-text-muted focus-visible:border-white focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
         ref={ref}
@@ -18,6 +18,6 @@ const TextArea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     )
   }
 )
-TextArea.displayName = 'TextArea'
+TextArea.displayName = "TextArea"
 
 export default TextArea

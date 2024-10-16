@@ -1,16 +1,15 @@
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import LiquidationCell from '../../../components/tableCells/LiquidationCell'
-import { Cell, EntryCell, SizeCell, TraderAddressCell } from '../../../components/tableCells'
-
-import { Trade } from '../../../types'
-import { getTimeDifference } from '../../../utils'
+import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "../../../components/tableCells"
+import { Trade } from "../../../types"
+import { getTimeDifference } from "../../../utils"
+import OrdersSizeCell from "./OrdersSizeCell"
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
-  columnHelper.accessor('open_block_time', {
-    header: '',
+  columnHelper.accessor("open_block_time", {
+    header: "",
     enableSorting: true,
     cell: ({ row }) => (
       <p className="text-xs text-text-secondary">
@@ -19,35 +18,35 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Protocol',
+    header: "Protocol",
     cell: ({ row }) => <TraderAddressCell data={row.original} image />,
   }),
   columnHelper.display({
-    header: 'Entry',
+    header: "Entry",
     cell: ({ row }) => <EntryCell row={row} />,
   }),
-  columnHelper.accessor('size', {
-    header: 'Size',
-    cell: ({ row }) => <SizeCell data={row.original} />,
+  columnHelper.accessor("size", {
+    header: "Size",
+    cell: ({ row }) => <OrdersSizeCell data={row.original} />,
   }),
-  columnHelper.accessor('leverage', {
-    header: 'Leverage',
+  columnHelper.accessor("leverage", {
+    header: "Leverage",
     cell: ({ row }) => <p>{row.original.leverage.toFixed(1)}x</p>,
   }),
   columnHelper.display({
-    header: 'Liq. Price',
+    header: "Liq. Price",
     cell: ({ row }) => <LiquidationCell row={row} />,
   }),
   columnHelper.display({
-    header: 'Paid Fees',
+    header: "Paid Fees",
     cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} decimals={2} />,
   }),
   columnHelper.display({
-    header: 'Unr. PnL',
+    header: "Unr. PnL",
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} decimals={2} />,
   }),
   columnHelper.display({
-    header: 'PnL',
+    header: "PnL",
     cell: ({ row }) => <Cell value={row.original.realised_pnl} />,
   }),
 ]

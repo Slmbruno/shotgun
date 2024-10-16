@@ -1,9 +1,9 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation } from "@tanstack/react-query"
 
-import { ProposalCategory } from '../types'
-import { useSettingsStore } from '../../../stores'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import handleApiResponse from '../../../utils/api'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { useSettingsStore } from "../../../stores"
+import handleApiResponse from "../../../utils/api"
+import { ProposalCategory } from "../types"
 
 interface Input {
   title: string
@@ -24,19 +24,19 @@ const useSubmitProposalMutation = () => {
     mutationFn: async ({ title, category, description, urlText, address }) => {
       const url = new URL(`${apiBaseUrl}/proposals`)
 
-      url.searchParams.append('category', category)
-      url.searchParams.append('title', title)
-      url.searchParams.append('description', encodeURIComponent(description))
+      url.searchParams.append("category", category)
+      url.searchParams.append("title", title)
+      url.searchParams.append("description", encodeURIComponent(description))
 
-      address && url.searchParams.append('address', address)
-      urlText && url.searchParams.append('urlText', encodeURIComponent(urlText))
-      wallet && url.searchParams.append('wallet_address', wallet.address.toString())
+      address && url.searchParams.append("address", address)
+      urlText && url.searchParams.append("urlText", encodeURIComponent(urlText))
+      wallet && url.searchParams.append("wallet_address", wallet.address.toString())
 
       const res = await fetch(url.toString(), {
-        method: 'POST',
+        method: "POST",
         headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
+          accept: "application/json",
+          "Content-Type": "application/json",
         },
       })
 

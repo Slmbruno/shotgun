@@ -15,21 +15,21 @@ export interface TieredTimeSeries {
 }
 
 export enum TimeSeriesMode {
-  DAY = '1d',
-  WEEK = '7d',
-  MONTH = '30d',
-  YEAR = '365d',
+  DAY = "1d",
+  WEEK = "7d",
+  MONTH = "30d",
+  YEAR = "365d",
 }
 
 export const timeseriesLabelMap = {
-  [TimeSeriesMode.DAY]: '1D',
-  [TimeSeriesMode.WEEK]: '1W',
-  [TimeSeriesMode.MONTH]: '1M',
-  [TimeSeriesMode.YEAR]: '1Y',
+  [TimeSeriesMode.DAY]: "1D",
+  [TimeSeriesMode.WEEK]: "1W",
+  [TimeSeriesMode.MONTH]: "1M",
+  [TimeSeriesMode.YEAR]: "1Y",
 }
 
 export type TimeSeriesEvent = {
-  event_key: 'INCREASE' | 'DECREASE'
+  event_key: "INCREASE" | "DECREASE"
   event_data: {
     price: number
     size_delta: number

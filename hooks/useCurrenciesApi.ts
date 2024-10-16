@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { queryKeys } from '../constants/queryKeys'
-import { CurrencyKeys } from '../types/currencies'
-import { DEFI_KEYS, FIAT_KEYS } from '../constants/currencies'
+import { DEFI_KEYS, FIAT_KEYS } from "../constants/currencies"
+import { queryKeys } from "../constants/queryKeys"
+import { CurrencyKeys } from "../types/currencies"
 
 export interface Currency {
   currency_id: string
@@ -16,7 +16,7 @@ export const apiBaseUrl = process.env.NEXT_PUBLIC_API_PATH
 
 export type CurrencyData = { [key in CurrencyKeys]: Currency }
 
-type CurrencyType = 'fiat_currencies' | 'defi_currencies'
+type CurrencyType = "fiat_currencies" | "defi_currencies"
 
 type APICurrencyModel = { [key in CurrencyType]: CurrencyData }
 
@@ -27,8 +27,8 @@ const useCurrenciesApi = () => {
       const res = await fetch(`${apiBaseUrl}/currency/all`)
       const currencies = (await res.json()) as APICurrencyModel
 
-      const fiatCurrencies = currencies['fiat_currencies']
-      const defiCurrencies = currencies['defi_currencies']
+      const fiatCurrencies = currencies["fiat_currencies"]
+      const defiCurrencies = currencies["defi_currencies"]
 
       const filteredFiatCurrencies = Object.keys(fiatCurrencies).reduce((acc, entry) => {
         const key = entry as CurrencyKeys

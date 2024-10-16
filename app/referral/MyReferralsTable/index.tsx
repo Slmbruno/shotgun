@@ -1,18 +1,12 @@
-'use client'
+"use client"
 
-import React, { useEffect, useMemo, useState } from 'react'
-import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
-import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
+import React, { useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import useUserLeaderboardQuery, { UserReferralStats } from '../hooks/useUserLeaderboardQuery'
-
-import { Skeleton } from '../../../components/ui'
-import TableFooter from '../../../components/TableFooter'
-import TableFallback from '../../../components/TableFallback'
-
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { SortDir } from '../../../types'
+import TableFallback from "../../../components/TableFallback"
+import TableFooter from "../../../components/TableFooter"
+import { Skeleton } from "../../../components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -21,16 +15,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../components/ui/Table'
-import { useIsDesktop } from '../../../hooks'
+} from "../../../components/ui/Table"
+import { useIsDesktop } from "../../../hooks"
+import { SortDir } from "../../../types"
+import { cn } from "../../../utils"
+import useUserLeaderboardQuery, { UserReferralStats } from "../hooks/useUserLeaderboardQuery"
+import { columns } from "./columns"
 
-const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
+const sorting = ["total_orders", "total_points", "total_users", "total_volume"] as const
 
 const MyReferralsTable = () => {
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(sorting).withDefault('total_orders'),
+    sortBy: parseAsStringLiteral(sorting).withDefault("total_orders"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
@@ -39,7 +37,7 @@ const MyReferralsTable = () => {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     Tier: isDesktop,
     Orders: isDesktop,
-    'Date Registered': isDesktop,
+    "Date Registered": isDesktop,
   })
 
   const { data: tableData, isLoading } = useUserLeaderboardQuery(
@@ -76,7 +74,7 @@ const MyReferralsTable = () => {
     setColumnVisibility({
       Tier: isDesktop,
       Orders: isDesktop,
-      'Date Registered': isDesktop,
+      "Date Registered": isDesktop,
     })
   }, [isDesktop])
 
@@ -90,22 +88,22 @@ const MyReferralsTable = () => {
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn('flex-1', {
-                    ['justify-end']:
-                      header.id === 'Users' ||
-                      header.id === 'Orders' ||
-                      header.id === 'Volume' ||
-                      header.id === 'Points' ||
-                      header.id === 'Users Registered',
+                  className={cn("flex-1", {
+                    ["justify-end"]:
+                      header.id === "Users" ||
+                      header.id === "Orders" ||
+                      header.id === "Volume" ||
+                      header.id === "Points" ||
+                      header.id === "Users Registered",
                   })}
                 >
                   {!header.isPlaceholder && (
                     <div
                       className={cn(
-                        'flex items-center gap-1 truncate',
+                        "flex items-center gap-1 truncate",
                         header.column.getCanSort()
-                          ? 'cursor-pointer select-none hover:text-text'
-                          : 'pointer-events-none'
+                          ? "cursor-pointer select-none hover:text-text"
+                          : "pointer-events-none"
                       )}
                     >
                       {flexRender(header.column.columnDef.header, header.getContext())}
@@ -124,13 +122,13 @@ const MyReferralsTable = () => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn('flex-1', {
-                      ['justify-end']:
-                        cell.column.id === 'Users' ||
-                        cell.column.id === 'Orders' ||
-                        cell.column.id === 'Volume' ||
-                        cell.column.id === 'Points' ||
-                        cell.column.id === 'Users Registered',
+                    className={cn("flex-1", {
+                      ["justify-end"]:
+                        cell.column.id === "Users" ||
+                        cell.column.id === "Orders" ||
+                        cell.column.id === "Volume" ||
+                        cell.column.id === "Points" ||
+                        cell.column.id === "Users Registered",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

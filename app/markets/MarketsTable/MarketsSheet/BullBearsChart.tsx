@@ -1,15 +1,15 @@
-'use client'
+"use client"
 
-import React from 'react'
-import Highcharts from 'highcharts'
-import HighchartsMore from 'highcharts/highcharts-more'
-import HighchartsReact from 'highcharts-react-official'
-import noData from 'highcharts/modules/no-data-to-display'
+import React from "react"
+import Highcharts from "highcharts"
+import HighchartsReact from "highcharts-react-official"
+import HighchartsMore from "highcharts/highcharts-more"
+import noData from "highcharts/modules/no-data-to-display"
 
-import { formatPercentage } from '../../../../utils/format'
-import { defaultChartOptions } from '../../../../constants/charts'
+import { defaultChartOptions } from "../../../../constants/charts"
+import { formatPercentage } from "../../../../utils/format"
 
-if (typeof Highcharts === 'object') {
+if (typeof Highcharts === "object") {
   noData(Highcharts)
   HighchartsMore(Highcharts)
 }
@@ -25,13 +25,13 @@ const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
     xAxis: {
       min: 0,
       max: 360,
-      lineColor: '#21263D',
+      lineColor: "#21263D",
       tickInterval: 360 / data.length,
-      gridLineColor: '#21263D',
+      gridLineColor: "#21263D",
       gridLineWidth: 1,
-      gridLineDashStyle: 'LongDash',
+      gridLineDashStyle: "LongDash",
       labels: {
-        style: { color: '#fff' },
+        style: { color: "#fff" },
         formatter: function () {
           const dataPoint = data[this.pos / (360 / data.length)]
           return dataPoint?.label
@@ -42,8 +42,8 @@ const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
       min: 0,
       max: 100,
       gridLineWidth: 1,
-      gridLineColor: '#21263D',
-      gridLineInterpolation: 'polygon',
+      gridLineColor: "#21263D",
+      gridLineInterpolation: "polygon",
       tickAmount: 1,
       showFirstLabel: false,
     },
@@ -75,15 +75,15 @@ const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
     series: [
       {
         data: data.map((item) => item.value),
-        type: 'line',
-        color: '#C4FFAF',
+        type: "line",
+        color: "#C4FFAF",
         lineWidth: 1,
         // fillColor: 'rgba(196, 255, 175, 0.1)',
       },
       {
         data: data2.map((item) => item.value),
-        type: 'line',
-        color: '#F98E93',
+        type: "line",
+        color: "#F98E93",
         lineWidth: 1,
         // fillColor: 'rgba(196, 255, 175, 0.1)',
       },
@@ -94,7 +94,7 @@ const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
     <HighchartsReact
       highcharts={Highcharts}
       options={options}
-      containerProps={{ style: { width: '100%', height: '100%' } }}
+      containerProps={{ style: { width: "100%", height: "100%" } }}
     />
   )
 }

@@ -1,1 +1,1 @@
-export { default as DebtIcon } from './Debt.svg'
+export { default as DebtIcon } from "./Debt.svg"

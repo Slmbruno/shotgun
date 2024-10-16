@@ -1,24 +1,23 @@
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import SizeCell from '../../../../components/tableCells/SizeCell'
-import EntryCell from '../../../../components/tableCells/EntryCell'
-
-import { Trade } from '../../../../types'
-import { TraderAddressCell } from '../../../../components/tableCells'
+import { TraderAddressCell } from "../../../../components/tableCells"
+import EntryCell from "../../../../components/tableCells/EntryCell"
+import SizeCell from "../../../../components/tableCells/SizeCell"
+import { Trade } from "../../../../types"
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    header: 'Trader',
+    header: "Trader",
     cell: ({ row }) => <TraderAddressCell data={row.original} />,
   }),
   columnHelper.display({
-    header: 'Entry',
+    header: "Entry",
     cell: ({ row }) => <EntryCell row={row} />,
   }),
   columnHelper.display({
-    header: 'Size',
+    header: "Size",
     cell: ({ row }) => <SizeCell data={row.original} />,
   }),
 ]

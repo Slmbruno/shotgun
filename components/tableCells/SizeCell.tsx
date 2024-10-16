@@ -1,14 +1,12 @@
-'use client'
+"use client"
 
-import React from 'react'
-import { Skull } from 'lucide-react'
+import React from "react"
+import { Skull } from "lucide-react"
 
-import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
-
-import LiquidationBar from '../LiquidationBar'
-
-import { cn } from '../../utils'
-import { Trade, TradeStatus } from '../../types'
+import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
+import { Trade, TradeStatus } from "../../types"
+import { cn } from "../../utils"
+import LiquidationBar from "../LiquidationBar"
 
 interface Props {
   data: Trade
@@ -26,7 +24,7 @@ const SizeCell = ({ data }: Props) => {
           <p>{formatCurrency(data.size, { abbreviate: true })}</p>
           <p className="pl-1">{data.leverage.toFixed(1)}x</p>
 
-          <div className={cn('h-px w-full bg-background-surface2', data.liquidation_price)} />
+          <div className={cn("h-px w-full bg-background-surface2", data.liquidation_price)} />
         </div>
         <LiquidationBar data={data} />
       </div>

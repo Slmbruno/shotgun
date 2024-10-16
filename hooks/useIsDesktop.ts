@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react"
 
 // TODO: find a better way to detect desktop vs mobile
 const useIsDesktop = () => {
@@ -6,20 +6,20 @@ const useIsDesktop = () => {
 
   // Define the function outside of the useEffect hook
   const handleWindowSizeChange = () => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       setWidth(window.innerWidth)
     }
   }
 
   useEffect(() => {
     // Check if window is defined (i.e., the code is running on the client side)
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       setWidth(window.innerWidth)
 
-      window.addEventListener('resize', handleWindowSizeChange)
+      window.addEventListener("resize", handleWindowSizeChange)
 
       return () => {
-        window.removeEventListener('resize', handleWindowSizeChange)
+        window.removeEventListener("resize", handleWindowSizeChange)
       }
     }
   }, [])

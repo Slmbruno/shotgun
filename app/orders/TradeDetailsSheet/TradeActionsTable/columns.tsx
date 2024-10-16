@@ -1,33 +1,32 @@
-'use client'
+"use client"
 
-import { createColumnHelper } from '@tanstack/react-table'
-import { Circle, RefreshCcw } from 'lucide-react'
-import { ArrowDown, ArrowUp, Square, X } from 'lucide-react'
+import { createColumnHelper } from "@tanstack/react-table"
+import { ArrowDown, ArrowUp, Circle, RefreshCcw, Square, X } from "lucide-react"
 
-import { TradeAction } from '../../../../types'
-import { Cell } from '../../../../components/tableCells'
-import TransactionCell from '../../../../components/tableCells/TransactionCell'
+import { Cell } from "../../../../components/tableCells"
+import TransactionCell from "../../../../components/tableCells/TransactionCell"
+import { TradeAction } from "../../../../types"
 
 const columnHelper = createColumnHelper<TradeAction>()
 
 export const columns = [
   columnHelper.display({
-    header: 'Time',
+    header: "Time",
     cell: ({ row }) => <TransactionCell action={row.original} />,
   }),
   columnHelper.display({
-    header: 'Action',
+    header: "Action",
     cell: ({ row }) => {
       if (row.original.is_close) {
         return (
           <div className="flex items-center gap-2">
-            {row.original.type === 'LIQUIDATE' ? (
+            {row.original.type === "LIQUIDATE" ? (
               <>
                 <Square size={12} className="stroke-text-muted" />
 
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
               </>
-            ) : row.original.type === 'MODIFY_COLLATERAL' ? (
+            ) : row.original.type === "MODIFY_COLLATERAL" ? (
               <>
                 <RefreshCcw size={12} className="stroke-text-muted" />
 
@@ -53,29 +52,29 @@ export const columns = [
 
       return (
         <div className="flex items-center gap-2">
-          {row.original.type === 'DECREASE' ? (
+          {row.original.type === "DECREASE" ? (
             <ArrowDown size={12} className="stroke-[#E57070]" />
-          ) : row.original.type === 'INCREASE' ? (
+          ) : row.original.type === "INCREASE" ? (
             <ArrowUp size={12} className="stroke-[#80C69A]" />
           ) : (
             <RefreshCcw size={12} className="stroke-text-muted" />
           )}
 
-          <p className="capitalize">{row.original.type.replaceAll('_', ' ').toLowerCase()}</p>
+          <p className="capitalize">{row.original.type.replaceAll("_", " ").toLowerCase()}</p>
         </div>
       )
     },
   }),
   columnHelper.display({
-    header: 'Collateral Delta',
+    header: "Collateral Delta",
     cell: ({ row }) => <Cell value={row.original.collateral_delta} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: 'Size Delta',
+    header: "Size Delta",
     cell: ({ row }) => <Cell value={row.original.size_delta} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: 'Market Price',
+    header: "Market Price",
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),
 ]

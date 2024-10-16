@@ -1,21 +1,20 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import { Settings } from 'lucide-react'
+import React, { useState } from "react"
+import { Settings } from "lucide-react"
 
+import { Button } from "../../../components/ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
-  DialogContent,
-} from '../../components/ui/Dialog'
-import { Button } from '../../components/ui'
-import FilterRow from '../markets/MarketsTable/FiltersRow'
-
-import { allProtocols, ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
+} from "../../../components/ui/Dialog"
+import { allProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import FilterRow from "../../markets/MarketsTable/FiltersRow"
 
 type Props = {
   setProtocols: (protocols: ProtocolKeys[]) => void

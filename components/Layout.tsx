@@ -1,9 +1,8 @@
-import React from 'react'
+import React from "react"
 
-import Header from './Header'
-
-import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from '../constants'
-import { useIsDesktop } from '../hooks'
+import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from "../constants"
+import { useIsDesktop } from "../hooks"
+import Header from "./Header"
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const isDesktop = useIsDesktop()

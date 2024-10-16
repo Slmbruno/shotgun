@@ -1,15 +1,15 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import Head from 'next/head'
-import { Search } from 'lucide-react'
+import React, { useState } from "react"
+import Head from "next/head"
+import { Search } from "lucide-react"
+
+import { Input } from "../../../components/ui"
 // import { GetServerSideProps } from 'next'
 
-import { AdminTable } from '../components'
-import { Input } from '../../../components/ui'
-
-import { statusLabel } from '../utils'
-import { ProposalStatus } from '../types'
+import { AdminTable } from "../components"
+import { ProposalStatus } from "../types"
+import { statusLabel } from "../utils"
 
 function ProposalsAdminPage() {
   const [inputValue, setInputValue] = useState<string | null>(null)
@@ -26,7 +26,7 @@ function ProposalsAdminPage() {
         <Input
           prefix={<Search />}
           placeholder="Search"
-          value={inputValue || ''}
+          value={inputValue || ""}
           onChange={(e: React.FormEvent<HTMLInputElement>) => setInputValue(e.currentTarget.value)}
         />
       </div>

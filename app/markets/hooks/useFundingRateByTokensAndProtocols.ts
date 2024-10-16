@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import handleApiResponse from '../../../utils/api'
-import { queryKeys } from '../../overview/queryKeys'
-import { AggregationType, Token } from '../../../types'
-import { ProtocolKeys } from '../../../constants/protocols'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { AggregationType, Token } from "../../../types"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
 
 type FRByTokensAndProtocolsBase = {
   aggregate_by: AggregationType
@@ -12,12 +12,12 @@ type FRByTokensAndProtocolsBase = {
 }
 
 type FRByProtocols = {
-  aggregate_by: 'PROTOCOL'
+  aggregate_by: "PROTOCOL"
   protocol: ProtocolKeys
 } & FRByTokensAndProtocolsBase
 
 type FRByTokens = {
-  aggregate_by: 'TOKEN'
+  aggregate_by: "TOKEN"
   token: Token
 } & FRByTokensAndProtocolsBase
 
@@ -35,10 +35,10 @@ const useFundingRateByTokensAndProtocols = (args: FRByTokensAndProtocolsArgs) =>
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/funding-rate/by-tokens-and-protocols`)
 
-      url.searchParams.append('aggregate_by', args.aggregateBy.toString() || '')
+      url.searchParams.append("aggregate_by", args.aggregateBy.toString() || "")
 
-      args.tokens?.forEach((token) => url.searchParams.append('tokens', token))
-      args.protocols?.forEach((protocol) => url.searchParams.append('protocols', protocol))
+      args.tokens?.forEach((token) => url.searchParams.append("tokens", token))
+      args.protocols?.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
       const res = await fetch(url.toString())
 

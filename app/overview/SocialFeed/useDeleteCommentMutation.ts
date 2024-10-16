@@ -1,9 +1,9 @@
-import { toast } from 'sonner'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
-import { queryKeys } from '../../overview/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import handleApiResponse, { ApiError } from '../../../utils/api'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import handleApiResponse, { ApiError } from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
 
 type InputArgs = {
   commentId: string
@@ -17,13 +17,13 @@ const useDeleteCommentListMutation = () => {
     mutationFn: async ({ commentId }) => {
       const url = new URL(`${apiBaseUrl}/user_account/delete_comment`)
 
-      url.searchParams.append('comment_id', commentId)
+      url.searchParams.append("comment_id", commentId)
 
       const res = await fetch(url.toString(), {
-        method: 'DELETE',
+        method: "DELETE",
         headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
+          accept: "application/json",
+          "Content-Type": "application/json",
         },
       })
 
@@ -31,7 +31,7 @@ const useDeleteCommentListMutation = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.recentComments })
-      toast('Comment deleted successfully')
+      toast("Comment deleted successfully")
     },
   })
 }

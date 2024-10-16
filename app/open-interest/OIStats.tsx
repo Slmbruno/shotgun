@@ -1,22 +1,20 @@
-import React from 'react'
-import { UseQueryResult } from '@tanstack/react-query'
+import React from "react"
+import { UseQueryResult } from "@tanstack/react-query"
 
-import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
-import useOIRankingQuery, { OIRanking } from './hooks/useOIRankingQuery'
-
+import { Image, Skeleton } from "../../components/ui"
 import {
   Carousel,
+  CarouselContent,
   CarouselItem,
   CarouselNext,
-  CarouselContent,
   CarouselPrevious,
-} from '../../components/ui/Carousel'
-import { Image, Skeleton } from '../../components/ui'
-
-import { cn } from '../../utils'
-import { ExchangeType } from '../../types'
-import { formatPercentage } from '../../utils/format'
-import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
+} from "../../components/ui/Carousel"
+import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
+import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
+import { ExchangeType } from "../../types"
+import { cn } from "../../utils"
+import { formatPercentage } from "../../utils/format"
+import useOIRankingQuery, { OIRanking } from "./hooks/useOIRankingQuery"
 
 const StatsCard = ({
   title,
@@ -68,9 +66,9 @@ const StatsCard = ({
 
                     <p
                       className={cn({
-                        'text-text-muted': value === null,
-                        'text-[#80C69A]': value && value > 0,
-                        'text-[#E57070]': value && value < 0,
+                        "text-text-muted": value === null,
+                        "text-[#80C69A]": value && value > 0,
+                        "text-[#E57070]": value && value < 0,
                       })}
                     >
                       {percentage
@@ -97,8 +95,8 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
     protocols,
     denom,
     by_24h: false,
-    ranking: 'HIGHEST',
-    side: 'BOTH',
+    ranking: "HIGHEST",
+    side: "BOTH",
   })
 
   const lowestOIQuery = useOIRankingQuery({
@@ -106,8 +104,8 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
     protocols,
     denom,
     by_24h: false,
-    ranking: 'LOWEST',
-    side: 'BOTH',
+    ranking: "LOWEST",
+    side: "BOTH",
   })
 
   const highestOI24hQuery = useOIRankingQuery({
@@ -115,8 +113,8 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
     protocols,
     denom,
     by_24h: true,
-    ranking: 'HIGHEST',
-    side: 'BOTH',
+    ranking: "HIGHEST",
+    side: "BOTH",
   })
 
   const lowestOI24hQuery = useOIRankingQuery({
@@ -124,8 +122,8 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
     protocols,
     denom,
     by_24h: true,
-    ranking: 'LOWEST',
-    side: 'BOTH',
+    ranking: "LOWEST",
+    side: "BOTH",
   })
 
   const isDesktop = useIsDesktop()

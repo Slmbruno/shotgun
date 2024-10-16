@@ -1,22 +1,20 @@
-import React, { useState } from 'react'
-import { Filter } from 'lucide-react'
+import React, { useState } from "react"
+import { Filter } from "lucide-react"
 
-import { useIsDesktop, useMarketTokens } from '../../../hooks'
-
+import { Button } from "../../../components/ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
-  DialogContent,
-} from '../../../components/ui/Dialog'
-import FilterRow from './FiltersRow'
-import { Button } from '../../../components/ui'
-
-import { cn } from '../../../utils'
-import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/protocols'
+} from "../../../components/ui/Dialog"
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { useIsDesktop, useMarketTokens } from "../../../hooks"
+import { cn } from "../../../utils"
+import FilterRow from "./FiltersRow"
 
 interface Props {
   protocolsOnly?: boolean
@@ -60,8 +58,8 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
             <p>Filters</p>
             <div
               className={cn(
-                'grid size-5 content-center rounded-full bg-primary text-background',
-                totalFilters === 0 ? 'hidden' : 'block'
+                "grid size-5 content-center rounded-full bg-primary text-background",
+                totalFilters === 0 ? "hidden" : "block"
               )}
             >
               {totalFilters}
@@ -79,7 +77,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
           <DialogTitle>Add Filter</DialogTitle>
         </DialogHeader>
 
-        <div className={cn('custom-scrollbar flex h-[400px] max-h-full flex-col overflow-y-auto')}>
+        <div className={cn("custom-scrollbar flex h-[400px] max-h-full flex-col overflow-y-auto")}>
           <FilterRow
             title="Protocols"
             className="border-none"

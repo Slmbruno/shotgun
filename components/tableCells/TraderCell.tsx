@@ -1,18 +1,17 @@
-'use client'
+"use client"
 
-import React from 'react'
-import Identicon from 'react-identicons'
+import React from "react"
+import Identicon from "react-identicons"
 
-import { useIsDesktop } from '../../hooks'
-
-import { formatAddress } from '../../utils/format'
-import { cn, copyClipboard } from '../../utils'
-import { UserReferralStats } from '../../app/referral/hooks/useUserLeaderboardQuery'
+import { UserReferralStats } from "../../app/referral/hooks/useUserLeaderboardQuery"
+import { useIsDesktop } from "../../hooks"
+import { cn, copyClipboard } from "../../utils"
+import { formatAddress } from "../../utils/format"
 
 type Props = {
   data: {
     wallet_address: string
-    tier?: UserReferralStats['tier']
+    tier?: UserReferralStats["tier"]
   }
 }
 
@@ -42,9 +41,9 @@ const TraderCell = ({ data }: Props) => {
 
       {data.tier && (
         <div
-          className={cn('capitalize', data.tier.includes('1') ? 'text-primary' : 'text-yellow-500')}
+          className={cn("capitalize", data.tier.includes("1") ? "text-primary" : "text-yellow-500")}
         >
-          {data.tier.replace('_', ' ')}
+          {data.tier.replace("_", " ")}
         </div>
       )}
     </button>

@@ -1,28 +1,26 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import { z } from 'zod'
-import { toast } from 'sonner'
-import Identicon from 'react-identicons'
-import { useForm } from 'react-hook-form'
-import { Plus } from 'lucide-react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import React, { useState } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Plus } from "lucide-react"
+import { useForm } from "react-hook-form"
+import Identicon from "react-identicons"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import { useDateFormatter } from '../../../hooks'
-import useAddCommentListMutation from './useAddCommentMutation'
-
-import Reply from './Reply'
-import VoteButtons from './VoteButtons'
-import { Button, TextArea } from '../../../components/ui'
-import { Dialog, DialogHeader, DialogContent, DialogTitle } from '../../../components/ui/Dialog'
-
-import { Comment } from './types'
-import { cn } from '../../../utils'
-import { formatAddress } from '../../../utils/format'
-import { useSettingsStore } from '../../../stores'
+import { Button, TextArea } from "../../../components/ui"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../../../components/ui/Dialog"
+import { useDateFormatter } from "../../../hooks"
+import { useSettingsStore } from "../../../stores"
+import { cn } from "../../../utils"
+import { formatAddress } from "../../../utils/format"
+import Reply from "./Reply"
+import { Comment } from "./types"
+import useAddCommentListMutation from "./useAddCommentMutation"
+import VoteButtons from "./VoteButtons"
 
 const FormSchema = z.object({
-  comment: z.string().min(1, { message: 'Required' }),
+  comment: z.string().min(1, { message: "Required" }),
 })
 
 type Form = z.infer<typeof FormSchema>
@@ -42,7 +40,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
 
   const { register, handleSubmit, reset } = useForm<Form>({
     resolver: zodResolver(FormSchema),
-    defaultValues: { comment: '' },
+    defaultValues: { comment: "" },
   })
 
   const { mutateAsync } = useAddCommentListMutation()
@@ -100,7 +98,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
                   id="description"
                   className="ml-1 flex-1"
                   placeholder="How can I eat farnel everyday for free?"
-                  {...register('comment')}
+                  {...register("comment")}
                 />
               </div>
 
@@ -115,14 +113,14 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
             <button
               onClick={() => {
                 if (!wallet) {
-                  toast('Connect a wallet to proceed!')
+                  toast("Connect a wallet to proceed!")
                   return
                 }
 
                 setCommentAreaVisible(true)
               }}
               className={cn(
-                'flex w-full cursor-pointer items-center justify-start gap-3 from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)] px-3 py-2 hover:bg-gradient-to-r'
+                "flex w-full cursor-pointer items-center justify-start gap-3 from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)] px-3 py-2 hover:bg-gradient-to-r"
               )}
             >
               <Plus className="stroke-primary-light" />

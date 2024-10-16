@@ -1,12 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from '@tanstack/react-table'
+import React, { useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 
-import { Skeleton } from '../../../../components/ui'
-import TableFallback from '../../../../components/TableFallback'
-
-import { columns } from './columns'
-import { cn } from '../../../../utils'
-import { MarketGlobalStats } from '../../../../types'
+import TableFallback from "../../../../components/TableFallback"
+import { Skeleton } from "../../../../components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -15,8 +11,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../../components/ui/Table'
-import { useIsDesktop } from '../../../../hooks'
+} from "../../../../components/ui/Table"
+import { useIsDesktop } from "../../../../hooks"
+import { MarketGlobalStats } from "../../../../types"
+import { cn } from "../../../../utils"
+import { columns } from "./columns"
 
 type Props = {
   tableData?: MarketGlobalStats[]
@@ -75,8 +74,8 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn('flex-1', {
-                    ['justify-end']: header.id === 'Traders' || header.id === 'Volume',
+                  className={cn("flex-1", {
+                    ["justify-end"]: header.id === "Traders" || header.id === "Volume",
                   })}
                 >
                   {header.isPlaceholder ? null : (
@@ -97,8 +96,8 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn('flex-1', {
-                      ['justify-end']: cell.column.id === 'Traders' || cell.column.id === 'Volume',
+                    className={cn("flex-1", {
+                      ["justify-end"]: cell.column.id === "Traders" || cell.column.id === "Volume",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

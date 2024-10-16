@@ -1,11 +1,10 @@
-import React from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import React from "react"
+import { ArrowUpRight } from "lucide-react"
 
-import { useDateFormatter, useTimeFormat } from '../../hooks'
-
-import { Separator } from '../ui'
-import { TradeAction } from '../../types'
-import { PROTOCOLS } from '../../constants/protocols'
+import { PROTOCOLS } from "../../constants/protocols"
+import { useDateFormatter, useTimeFormat } from "../../hooks"
+import { TradeAction } from "../../types"
+import { Separator } from "../ui"
 
 type Props = {
   action: TradeAction

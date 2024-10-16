@@ -1,90 +1,90 @@
-import type { Config } from 'tailwindcss'
+import type { Config } from "tailwindcss"
 
 const config: Config = {
   content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       fontSize: {
-        xxs: ['9px', '14px'],
-        xs: ['11px', '16px'],
-        sm: ['13px', '20px'],
+        xxs: ["9px", "14px"],
+        xs: ["11px", "16px"],
+        sm: ["13px", "20px"],
       },
       fontFamily: {
-        mono: ['"IBM Plex Mono"', 'monospace'],
+        mono: ['"IBM Plex Mono"', "monospace"],
       },
       colors: {
         primary: {
-          DEFAULT: '#C4FFAF',
-          light: '#D9FBCD',
-          dark: '#94C284',
-          hover: '#A6F48B',
-          focus: '#EA1A5F',
+          DEFAULT: "#C4FFAF",
+          light: "#D9FBCD",
+          dark: "#94C284",
+          hover: "#A6F48B",
+          focus: "#EA1A5F",
         },
         secondary: {
-          DEFAULT: '#455F90',
-          light: '#7DA4ED',
-          dark: '#233048',
-          hover: '#3A4F78',
-          focus: '#2E4060',
+          DEFAULT: "#455F90",
+          light: "#7DA4ED",
+          dark: "#233048",
+          hover: "#3A4F78",
+          focus: "#2E4060",
         },
         background: {
-          DEFAULT: '#0F1018',
-          surface: '#181A27',
-          surface1: '#25293D',
-          surface2: '#2D3247',
-          surface3: '#353B52',
+          DEFAULT: "#0F1018",
+          surface: "#181A27",
+          surface1: "#25293D",
+          surface2: "#2D3247",
+          surface3: "#353B52",
         },
         hover: {
-          DEFAULT: '#1A1E31',
-          secondary: '#1F2437',
-          surface1: '#2A2F46',
+          DEFAULT: "#1A1E31",
+          secondary: "#1F2437",
+          surface1: "#2A2F46",
         },
         border: {
-          DEFAULT: '#3C435D',
-          secondary: '#2D3247',
-          background: '#21263D',
+          DEFAULT: "#3C435D",
+          secondary: "#2D3247",
+          background: "#21263D",
         },
         text: {
-          DEFAULT: '#ECEFF6',
-          secondary: '#A9B0D1',
-          primary: '#FF7BA7',
-          muted: '#606B83',
+          DEFAULT: "#ECEFF6",
+          secondary: "#A9B0D1",
+          primary: "#FF7BA7",
+          muted: "#606B83",
         },
         profit: {
-          light: '#9FF5BE',
+          light: "#9FF5BE",
         },
         destructive: {
-          light: '#F98E93',
-          DEFAULT: '#FA4D56',
-          dark: '#7D262B',
-          hover: '#F73B45',
-          focus: '#E32730',
+          light: "#F98E93",
+          DEFAULT: "#FA4D56",
+          dark: "#7D262B",
+          hover: "#F73B45",
+          focus: "#E32730",
         },
         progress: {
-          DEFAULT: '#FA954D',
+          DEFAULT: "#FA954D",
         },
       },
       keyframes: {
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' },
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require("tailwindcss-animate")],
 }
 
 export default config

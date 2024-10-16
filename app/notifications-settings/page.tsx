@@ -1,8 +1,9 @@
-'use client'
+"use client"
 
-import React from 'react'
-import { Switch, TabSwitch } from '../../components/ui'
-import ManagePriceAlertsDialog from './ManagePriceAlertsDialog'
+import React from "react"
+
+import { Switch, TabSwitch } from "../../components/ui"
+import ManagePriceAlertsDialog from "./ManagePriceAlertsDialog"
 
 const SettingsToggle = ({ label }: { label: string }) => (
   <div className="flex justify-between">
@@ -14,7 +15,7 @@ const SettingsToggle = ({ label }: { label: string }) => (
 const NotificationsSettings = () => {
   return (
     <div
-      className="text-destructive-focus mx-auto flex size-full flex-col py-10"
+      className="mx-auto flex size-full flex-col py-10 text-destructive-focus"
       style={{ maxWidth: 1330 }}
     >
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
@@ -38,9 +39,9 @@ const NotificationsSettings = () => {
           activeTab="5%"
           onChange={() => {}}
           tabs={[
-            { label: '5%', value: '5%' },
-            { label: '8%', value: '8%' },
-            { label: '8%', value: '8%' },
+            { label: "5%", value: "5%" },
+            { label: "8%", value: "8%" },
+            { label: "8%", value: "8%" },
           ]}
         />
       </section>
@@ -63,9 +64,9 @@ const NotificationsSettings = () => {
             className="w-fit"
             onChange={() => {}}
             tabs={[
-              { label: '5%', value: '5%' },
-              { label: '8%', value: '8%' },
-              { label: '8%', value: '8%' },
+              { label: "5%", value: "5%" },
+              { label: "8%", value: "8%" },
+              { label: "8%", value: "8%" },
             ]}
           />
         </div>
@@ -89,9 +90,9 @@ const NotificationsSettings = () => {
             className="w-fit"
             onChange={() => {}}
             tabs={[
-              { label: '5%', value: '5%' },
-              { label: '8%', value: '8%' },
-              { label: '8%', value: '8%' },
+              { label: "5%", value: "5%" },
+              { label: "8%", value: "8%" },
+              { label: "8%", value: "8%" },
             ]}
           />
         </div>
@@ -127,7 +128,7 @@ const NotificationsSettings = () => {
           By unlinking FarnelX to your telegram account you’ll stop receiving notifications through
           telegram.
         </p>
-        <button className="border-destructive-light text-destructive-light rounded-[10px] border px-4 py-2">
+        <button className="rounded-[10px] border border-destructive-light px-4 py-2 text-destructive-light">
           Unlink
         </button>
       </section>

@@ -1,52 +1,31 @@
-'use client'
+"use client"
 
-import { useMemo } from 'react'
-import Head from 'next/head'
-import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
+import { useMemo } from "react"
+import Head from "next/head"
+import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useOITimeSeriesQueries } from './hooks'
-
+import { TabButton } from "../../components/ui"
 import {
   Select,
-  SelectItem,
-  SelectValue,
   SelectContent,
+  SelectItem,
   SelectTrigger,
-} from '../../components/ui/Select'
-import OIChart from './OIChart'
-import OIStats from './OIStats'
-import Loading from '../loading'
-import { ComboboxDemo } from './Combobox'
-import OpenInterestTable from './OpenInterestTable'
-
-import { cn } from '../../utils'
-import { SeriesMap } from '../../utils/timeSeries'
-import { TimeSeriesEntry } from '../../types/timeSeries'
-import { allProtocols, ProtocolKeys } from '../../constants/protocols'
-import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
-
-type Props = {
-  active: boolean
-} & React.ButtonHTMLAttributes<HTMLButtonElement>
-
-//TODO: DUPLICATED
-const TabButton = ({ active, children, ...props }: Props) => {
-  return (
-    <button
-      {...props}
-      className={cn(
-        'rounded-full border border-background-surface1 px-3 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm',
-        active ? 'bg-background-surface1 text-white' : 'bg-background-surface hover:bg-[#34384E]'
-      )}
-    >
-      {children}
-    </button>
-  )
-}
+  SelectValue,
+} from "../../components/ui/Select"
+import { allProtocols, ProtocolKeys } from "../../constants/protocols"
+import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
+import { TimeSeriesEntry } from "../../types/timeSeries"
+import { SeriesMap } from "../../utils/timeSeries"
+import Loading from "../loading"
+import { ComboboxDemo } from "./Combobox"
+import { useOITimeSeriesQueries } from "./hooks"
+import OIChart from "./OIChart"
+import OIStats from "./OIStats"
+import OpenInterestTable from "./OpenInterestTable"
 
 function OpenInterest() {
   const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
-    token: parseAsString.withDefault('BTC'),
+    token: parseAsString.withDefault("BTC"),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH),
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
@@ -57,7 +36,7 @@ function OpenInterest() {
   const { data, isLoading } = useOITimeSeriesQueries({
     protocols,
     token,
-    side: 'BOTH',
+    side: "BOTH",
     tier,
   })
 
@@ -106,7 +85,7 @@ function OpenInterest() {
   }, [data])
 
   return (
-    <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
+    <div className="relative flex h-full flex-col">
       <Head>
         <title>Open Interest</title>
       </Head>
@@ -126,6 +105,7 @@ function OpenInterest() {
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
+              secondary
               key={index}
               active={secondaryTab === tab}
               onClick={() => setParams({ secondaryTab: tab })}

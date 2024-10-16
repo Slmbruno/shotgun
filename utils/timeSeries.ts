@@ -1,4 +1,4 @@
-import { TimeSeriesEntry } from '../types/timeSeries'
+import { TimeSeriesEntry } from "../types/timeSeries"
 
 export type TimeSeriesPoint = {
   x: number

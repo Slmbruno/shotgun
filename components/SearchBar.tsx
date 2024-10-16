@@ -1,22 +1,20 @@
-import React, { useRef, useState } from 'react'
-import Identicon from 'react-identicons'
-import { Search, X } from 'lucide-react'
-import useLocalStorageState from 'use-local-storage-state'
+import React, { useRef, useState } from "react"
+import { Search, X } from "lucide-react"
+import Identicon from "react-identicons"
+import useLocalStorageState from "use-local-storage-state"
 
-import { useClickOutside } from '../hooks'
-import { useTraderSearchMutation } from '../hooks/queries'
-
-import { Input } from './ui'
-
-import { cn } from '../utils'
-import { formatAddress } from '../utils/format'
+import { useClickOutside } from "../hooks"
+import { useTraderSearchMutation } from "../hooks/queries"
+import { cn } from "../utils"
+import { formatAddress } from "../utils/format"
+import { Input } from "./ui"
 
 const SearchBar = () => {
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState("")
   const [isValid, setIsValid] = useState(true)
   const [isHistoryVisible, setIsHistoryVisible] = useState(false)
 
-  const [history, setHistory] = useLocalStorageState<string[]>('history', {
+  const [history, setHistory] = useLocalStorageState<string[]>("history", {
     defaultValue: [],
   })
 
@@ -26,7 +24,7 @@ const SearchBar = () => {
   const { mutateAsync } = useTraderSearchMutation()
 
   const onSubmit = async (query: string) => {
-    if (query === '') return
+    if (query === "") return
 
     await mutateAsync(
       { address: query },
@@ -36,7 +34,7 @@ const SearchBar = () => {
             setHistory((prev) => [query, ...prev])
           }
 
-          setQuery('')
+          setQuery("")
           setIsHistoryVisible(false)
         },
         onError: () => {
@@ -47,7 +45,7 @@ const SearchBar = () => {
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.currentTarget.value.trim() === '' && !isValid) {
+    if (e.currentTarget.value.trim() === "" && !isValid) {
       setIsValid(true)
     }
 
@@ -74,11 +72,11 @@ const SearchBar = () => {
           value={query}
           error={!isValid}
           onChange={(e) => handleChange(e)}
-          placeholder={'Search for an address'}
+          placeholder={"Search for an address"}
           onFocus={() => setIsHistoryVisible(true)}
           prefix={<Search size={16} className="stroke-text-secondary" />}
-          className={cn('w-[230px] bg-[#1E2034]', {
-            '!rounded-b-none': isHistoryVisible && history.length > 0,
+          className={cn("w-[230px] bg-[#1E2034]", {
+            "!rounded-b-none": isHistoryVisible && history.length > 0,
           })}
         />
       </form>

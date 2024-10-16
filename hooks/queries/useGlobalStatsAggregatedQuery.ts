@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from '../useCurrenciesApi'
-import handleApiResponse from '../../utils/api'
-import { queryKeys } from '../../constants/queryKeys'
-import { ProtocolKeys } from '../../constants/protocols'
-import { AggregationType, MarketGlobalStats } from '../../types'
+import { ProtocolKeys } from "../../constants/protocols"
+import { queryKeys } from "../../constants/queryKeys"
+import { AggregationType, MarketGlobalStats } from "../../types"
+import handleApiResponse from "../../utils/api"
+import { apiBaseUrl } from "../useCurrenciesApi"
 
 export type GlobalStatsQueryArgs = {
   tokens: string[]
@@ -18,9 +18,9 @@ const useGlobalStatsAggregatedQuery = (args: GlobalStatsQueryArgs) => {
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/markets/global_stats_aggregated`)
 
-      url.searchParams.append('aggregate_by', args.aggregateBy.toString() || '')
-      args.tokens.forEach((protocol) => url.searchParams.append('tokens', protocol))
-      args.protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
+      url.searchParams.append("aggregate_by", args.aggregateBy.toString() || "")
+      args.tokens.forEach((protocol) => url.searchParams.append("tokens", protocol))
+      args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
       const res = await fetch(url.toString())
 

@@ -1,8 +1,8 @@
-import { FilterType, FilterKey, TraderStatsFilter } from '../types'
+import { FilterKey, FilterType, TraderStatsFilter } from "../types"
 
 export type Filter = TraderStatsFilter & {
   isActive: boolean
-  symbol?: '%' | 'd' | '$' | 'h' | 'x'
+  symbol?: "%" | "d" | "$" | "h" | "x"
   common?: boolean
 }
 
@@ -16,7 +16,7 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 10,
-    symbol: 'd',
+    symbol: "d",
   },
   [FilterKey.TRADE_COUNT]: {
     filter: FilterKey.TRADE_COUNT,
@@ -30,7 +30,7 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 100,
-    symbol: '$',
+    symbol: "$",
     common: true,
   },
   [FilterKey.LAST_CLOSED_TRADE]: {
@@ -38,7 +38,7 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.LOWER_THAN,
     isActive: true,
     value: 30,
-    symbol: 'd',
+    symbol: "d",
     common: true,
   },
   [FilterKey.ROI]: {
@@ -46,7 +46,7 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 20,
-    symbol: '%',
+    symbol: "%",
     common: true,
   },
   [FilterKey.MIN_ROI]: {
@@ -54,14 +54,14 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 5,
-    symbol: '%',
+    symbol: "%",
   },
   [FilterKey.MAX_ROI]: {
     filter: FilterKey.MAX_ROI,
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 50,
-    symbol: '%',
+    symbol: "%",
   },
   [FilterKey.WINS]: {
     filter: FilterKey.WINS,
@@ -80,14 +80,14 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 100,
-    symbol: '%',
+    symbol: "%",
   },
   [FilterKey.WIN_RATE]: {
     filter: FilterKey.WIN_RATE,
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 50,
-    symbol: '%',
+    symbol: "%",
     common: true,
   },
   [FilterKey.ORDER_POS_RATIO]: {
@@ -113,55 +113,55 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.LOWER_THAN,
     isActive: true,
     value: 10,
-    symbol: 'h',
+    symbol: "h",
   },
   [FilterKey.MIN_DURATION]: {
     filter: FilterKey.MIN_DURATION,
     type: FilterType.LOWER_THAN,
     isActive: true,
     value: 1,
-    symbol: 'h',
+    symbol: "h",
   },
   [FilterKey.MAX_DURATION]: {
     filter: FilterKey.MAX_DURATION,
     type: FilterType.LOWER_THAN,
     isActive: true,
     value: 50,
-    symbol: 'h',
+    symbol: "h",
   },
   [FilterKey.AVG_LEVERAGE]: {
     filter: FilterKey.AVG_LEVERAGE,
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 20,
-    symbol: 'x',
+    symbol: "x",
   },
   [FilterKey.MIN_LEVERAGE]: {
     filter: FilterKey.MIN_LEVERAGE,
     type: FilterType.LOWER_THAN,
     isActive: true,
     value: 0,
-    symbol: 'x',
+    symbol: "x",
   },
   [FilterKey.MAX_LEVERAGE]: {
     filter: FilterKey.MAX_LEVERAGE,
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 30,
-    symbol: 'x',
+    symbol: "x",
   },
   [FilterKey.MAX_DRAWDOWN]: {
     filter: FilterKey.MAX_DRAWDOWN,
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: -30,
-    symbol: '%',
+    symbol: "%",
   },
   [FilterKey.MAX_DRAWDOWN_PNL]: {
     filter: FilterKey.MAX_DRAWDOWN_PNL,
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: -100,
-    symbol: '$',
+    symbol: "$",
   },
 }

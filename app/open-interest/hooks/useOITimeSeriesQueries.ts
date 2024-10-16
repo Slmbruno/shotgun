@@ -1,12 +1,12 @@
-import { useQueries } from '@tanstack/react-query'
+import { useQueries } from "@tanstack/react-query"
 
-import { Side } from '../types'
-import { Tier } from '../../../types'
-import handleApiResponse from '../../../utils/api'
-import { queryKeys } from '../../overview/queryKeys'
-import { ProtocolKeys } from '../../../constants/protocols'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { EventsTimeSeries } from '../../../types/timeSeries'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { Tier } from "../../../types"
+import { EventsTimeSeries } from "../../../types/timeSeries"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
+import { Side } from "../types"
 
 export type OITimeSeriesArgs = {
   protocols: ProtocolKeys[]
@@ -22,10 +22,10 @@ const useOITimeSeriesQueries = (args: OITimeSeriesArgs) => {
       queryFn: async () => {
         const url = new URL(`${apiBaseUrl}/open-interest/timeseries`)
 
-        url.searchParams.append('protocol', protocol.toString())
-        url.searchParams.append('token', args.token.toString())
-        url.searchParams.append('tier', args.tier.toString())
-        url.searchParams.append('side', args.side)
+        url.searchParams.append("protocol", protocol.toString())
+        url.searchParams.append("token", args.token.toString())
+        url.searchParams.append("tier", args.tier.toString())
+        url.searchParams.append("side", args.side)
 
         const res = await fetch(url.toString())
 

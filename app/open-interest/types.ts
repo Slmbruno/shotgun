@@ -1,5 +1,5 @@
-import { ProtocolKeys } from '../../constants/protocols'
-import { MarketToken } from '../../types'
+import { ProtocolKeys } from "../../constants/protocols"
+import { MarketToken } from "../../types"
 
 type OIStats = {
   [key in ProtocolKeys]?: {
@@ -13,4 +13,4 @@ export type OIEntry = {
   stats: OIStats
 }
 
-export type Side = 'SHORT' | 'LONG' | 'BOTH'
+export type Side = "SHORT" | "LONG" | "BOTH"

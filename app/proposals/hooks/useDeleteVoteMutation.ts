@@ -1,10 +1,10 @@
-import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query'
+import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query"
 
-import { Proposal } from '../types'
-import { useSettingsStore } from '../../../stores'
-import { queryKeys } from '../constants/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import handleApiResponse from '../../../utils/api'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { useSettingsStore } from "../../../stores"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../constants/queryKeys"
+import { Proposal } from "../types"
 
 type InputArgs = {
   proposalId: string
@@ -21,10 +21,10 @@ function useDeleteVoteMutation() {
       const url = new URL(`${apiBaseUrl}/proposals/${proposalId}/vote`)
 
       if (connectedWallet) {
-        url.searchParams.append('wallet_address', connectedWallet.address.toString())
+        url.searchParams.append("wallet_address", connectedWallet.address.toString())
       }
 
-      const res = await fetch(url.toString(), { method: 'DELETE' })
+      const res = await fetch(url.toString(), { method: "DELETE" })
 
       return handleApiResponse(res)
     },

@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from '../useCurrenciesApi'
-import { queryKeys } from '../../constants/queryKeys'
-import { TimeSeriesEvents } from '../../types/timeSeries'
+import { queryKeys } from "../../constants/queryKeys"
+import { TimeSeriesEvents } from "../../types/timeSeries"
+import { apiBaseUrl } from "../useCurrenciesApi"
 
 interface TradeTimeseries {
   timeseries: {
@@ -20,7 +20,7 @@ const useTradeTimeSeries = (tradeId: string) => {
     queryFn: async () =>
       await fetch(`${apiBaseUrl}/trades/${tradeId}/timeseries`).then((res) => {
         if (!res.ok) {
-          throw new Error('Network response was not ok')
+          throw new Error("Network response was not ok")
         }
 
         return res.json()

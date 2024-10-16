@@ -1,19 +1,18 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import { Filter } from 'lucide-react'
+import React, { useState } from "react"
+import { Filter } from "lucide-react"
 
 import {
   Dialog,
-  DialogTitle,
-  DialogHeader,
-  DialogTrigger,
   DialogContent,
-} from '../../../components/ui/Dialog'
-import FiltersMenu from '../FiltersMenu'
-
-import { useSettingsStore } from '../../../stores'
-import { ProtocolKeys } from '../../../constants/protocols'
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../../../components/ui/Dialog"
+import { ProtocolKeys } from "../../../constants/protocols"
+import { useSettingsStore } from "../../../stores"
+import FiltersMenu from "../FiltersMenu"
 
 type Props = {
   itemsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]

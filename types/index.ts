@@ -1,4 +1,4 @@
-import { ProtocolKeys } from '../constants/protocols'
+import { ProtocolKeys } from "../constants/protocols"
 
 export type ActivityFeed = {
   wallet_address: string
@@ -11,7 +11,7 @@ export type ActivityFeed = {
   funding: number | null
   fee: number
   leverage: number
-  type: 'INCREASE' | 'DECREASE' | 'LIQUIDATE' | 'MODIFY_COLLATERAL'
+  type: "INCREASE" | "DECREASE" | "LIQUIDATE" | "MODIFY_COLLATERAL"
   block_number: number
   block_time: number
   protocol: ProtocolKeys
@@ -32,15 +32,15 @@ export type ReferralStats = {
 }
 
 export enum ExchangeType {
-  BOTH = 'BOTH',
-  DEX = 'DEX',
-  CEX = 'CEX',
+  BOTH = "BOTH",
+  DEX = "DEX",
+  CEX = "CEX",
 }
 
 export const exchangeTypeLabelMap = {
-  [ExchangeType.BOTH]: 'All',
-  [ExchangeType.DEX]: 'DEXes',
-  [ExchangeType.CEX]: 'CEXes',
+  [ExchangeType.BOTH]: "All",
+  [ExchangeType.DEX]: "DEXes",
+  [ExchangeType.CEX]: "CEXes",
 }
 
 export type Pagination = {
@@ -50,18 +50,18 @@ export type Pagination = {
 }[]
 
 export enum SortDir {
-  ASC = 'asc',
-  DESC = 'desc',
+  ASC = "asc",
+  DESC = "desc",
 }
 
 export enum FilterType {
-  GREATER_THAN = 'GT',
-  LOWER_THAN = 'LT',
+  GREATER_THAN = "GT",
+  LOWER_THAN = "LT",
 }
 
 export const filterTypeLabelMap = {
   [FilterType.GREATER_THAN]: `>`,
-  [FilterType.LOWER_THAN]: '<',
+  [FilterType.LOWER_THAN]: "<",
 }
 
 export type TraderStatsFilter = {
@@ -71,19 +71,19 @@ export type TraderStatsFilter = {
 }
 
 export enum Tier {
-  WEEK = '7d',
-  TWO_WEEKS = '14d',
-  MONTH = '30d',
-  TWO_MONTHS = '60d',
-  ALL_TIME = 'ALL_TIME',
+  WEEK = "7d",
+  TWO_WEEKS = "14d",
+  MONTH = "30d",
+  TWO_MONTHS = "60d",
+  ALL_TIME = "ALL_TIME",
 }
 
 export const tierLabelMap = {
-  [Tier.WEEK]: '7 d',
-  [Tier.TWO_WEEKS]: '14 d',
-  [Tier.MONTH]: '30 d',
-  [Tier.TWO_MONTHS]: '60 d',
-  [Tier.ALL_TIME]: 'All Time',
+  [Tier.WEEK]: "7 d",
+  [Tier.TWO_WEEKS]: "14 d",
+  [Tier.MONTH]: "30 d",
+  [Tier.TWO_MONTHS]: "60 d",
+  [Tier.ALL_TIME]: "All Time",
 }
 
 export interface MarketToken {
@@ -161,34 +161,34 @@ export type TraderStats = {
 
 export enum FilterKey {
   // trader & tier specific
-  PNL = 'pnl',
-  TOTAL_GAIN = 'total_gain',
-  TOTAL_LOSS = 'total_loss',
-  AVG_VOLUME = 'avg_volume',
-  ROI = 'roi',
-  MIN_ROI = 'min_roi',
-  MAX_ROI = 'max_roi',
-  TRADE_COUNT = 'trade_count',
-  WINS = 'wins',
-  LOSSES = 'losses',
-  WIN_RATE = 'win_rate',
-  PROFIT_RATE = 'profit_rate',
-  WIN_LOSS_RATIO = 'win_loss_ratio',
-  ORDER_POS_RATIO = 'order_pos_ratio',
-  PNL_RATIO = 'pnl_ratio',
-  PROFIT_FACTOR = 'profit_factor',
-  AVG_LEVERAGE = 'avg_leverage',
-  MIN_LEVERAGE = 'min_leverage',
-  MAX_LEVERAGE = 'max_leverage',
-  AVG_DURATION = 'avg_duration',
-  MIN_DURATION = 'min_duration',
-  MAX_DURATION = 'max_duration',
-  MAX_DRAWDOWN = 'max_drawdown',
-  MAX_DRAWDOWN_PNL = 'max_drawdown_pnl',
+  PNL = "pnl",
+  TOTAL_GAIN = "total_gain",
+  TOTAL_LOSS = "total_loss",
+  AVG_VOLUME = "avg_volume",
+  ROI = "roi",
+  MIN_ROI = "min_roi",
+  MAX_ROI = "max_roi",
+  TRADE_COUNT = "trade_count",
+  WINS = "wins",
+  LOSSES = "losses",
+  WIN_RATE = "win_rate",
+  PROFIT_RATE = "profit_rate",
+  WIN_LOSS_RATIO = "win_loss_ratio",
+  ORDER_POS_RATIO = "order_pos_ratio",
+  PNL_RATIO = "pnl_ratio",
+  PROFIT_FACTOR = "profit_factor",
+  AVG_LEVERAGE = "avg_leverage",
+  MIN_LEVERAGE = "min_leverage",
+  MAX_LEVERAGE = "max_leverage",
+  AVG_DURATION = "avg_duration",
+  MIN_DURATION = "min_duration",
+  MAX_DURATION = "max_duration",
+  MAX_DRAWDOWN = "max_drawdown",
+  MAX_DRAWDOWN_PNL = "max_drawdown_pnl",
 
   // trader specific
-  FIRST_OPEN_TRADE = 'first_open_trade',
-  LAST_CLOSED_TRADE = 'last_closed_trade',
+  FIRST_OPEN_TRADE = "first_open_trade",
+  LAST_CLOSED_TRADE = "last_closed_trade",
 }
 
 type GlobalStatsBase = {
@@ -208,14 +208,14 @@ export type Token = {
 }
 
 type MarketGlobalTokenStats = {
-  aggregate_by: 'TOKEN'
+  aggregate_by: "TOKEN"
   token: Token
   protocols: ProtocolKeys[]
   avg_funding_rate: number
 } & GlobalStatsBase
 
 type MarketGlobalProtocolStats = {
-  aggregate_by: 'PROTOCOL'
+  aggregate_by: "PROTOCOL"
   tokens: Token[]
   protocol: ProtocolKeys
 } & GlobalStatsBase
@@ -223,7 +223,7 @@ type MarketGlobalProtocolStats = {
 export type MarketGlobalStats = MarketGlobalProtocolStats | MarketGlobalTokenStats
 
 export interface TierStats
-  extends Omit<TraderStats, 'protocol' | 'wallet_address' | 'has_open_trade' | 'protocols'> {}
+  extends Omit<TraderStats, "protocol" | "wallet_address" | "has_open_trade" | "protocols"> {}
 
 export type StatsKeys = keyof TraderStats
 export type TierStatsKeys = keyof TierStats
@@ -252,43 +252,43 @@ export interface TraderGeneralStats {
 }
 
 export const statsKeysLabelMap: { [key in TierStatsKeys]: string } = {
-  tier: '',
-  first_open_trade: 'Runtime',
-  last_closed_trade: 'Last Trade',
-  pnl: 'PnL',
-  pnl_ratio: 'PnL Ratio',
-  total_gain: 'Total Gain',
-  total_loss: 'Total Loss',
-  avg_volume: 'Avg. Vol',
-  roi: 'ROI',
-  min_roi: 'Min ROI',
-  max_roi: 'Max ROI',
-  trade_count: 'Trades',
-  wins: 'Wins',
-  losses: 'Losses',
-  win_rate: 'Win Rate',
-  win_loss_ratio: 'W / L Ratio',
-  avg_duration: 'Avg. Duration',
-  min_duration: 'Min Duration',
-  max_duration: 'Max Duration',
-  max_drawdown: 'MDD',
-  max_drawdown_pnl: 'MDD PnL',
-  profit_factor: 'Profit Factor',
-  profit_rate: 'Profit Rate',
-  order_pos_ratio: 'Order / Pos Ratio',
-  avg_leverage: 'Avg. Lev',
-  min_leverage: 'Min. Lev',
-  max_leverage: 'Max. Lev',
-  number_followers: '',
+  tier: "",
+  first_open_trade: "Runtime",
+  last_closed_trade: "Last Trade",
+  pnl: "PnL",
+  pnl_ratio: "PnL Ratio",
+  total_gain: "Total Gain",
+  total_loss: "Total Loss",
+  avg_volume: "Avg. Vol",
+  roi: "ROI",
+  min_roi: "Min ROI",
+  max_roi: "Max ROI",
+  trade_count: "Trades",
+  wins: "Wins",
+  losses: "Losses",
+  win_rate: "Win Rate",
+  win_loss_ratio: "W / L Ratio",
+  avg_duration: "Avg. Duration",
+  min_duration: "Min Duration",
+  max_duration: "Max Duration",
+  max_drawdown: "MDD",
+  max_drawdown_pnl: "MDD PnL",
+  profit_factor: "Profit Factor",
+  profit_rate: "Profit Rate",
+  order_pos_ratio: "Order / Pos Ratio",
+  avg_leverage: "Avg. Lev",
+  min_leverage: "Min. Lev",
+  max_leverage: "Max. Lev",
+  number_followers: "",
 }
 
 export enum TradeStatus {
-  OPEN = 'OPEN',
-  CLOSE = 'CLOSE',
-  LIQUIDATED = 'LIQUIDATED',
+  OPEN = "OPEN",
+  CLOSE = "CLOSE",
+  LIQUIDATED = "LIQUIDATED",
 }
 
-export type AggregationType = 'TOKEN' | 'PROTOCOL'
+export type AggregationType = "TOKEN" | "PROTOCOL"
 
 export interface Trade {
   actions: TradeAction[]
@@ -336,7 +336,7 @@ export interface TradeAction {
   realised_pnl: null
   size_delta: number
   tx_hash: string
-  type: 'INCREASE' | 'DECREASE' | 'LIQUIDATE' | 'MODIFY_COLLATERAL'
+  type: "INCREASE" | "DECREASE" | "LIQUIDATE" | "MODIFY_COLLATERAL"
 }
 
 export interface TraderInsights {

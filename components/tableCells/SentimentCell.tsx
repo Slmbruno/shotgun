@@ -1,12 +1,11 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
-import { useIsDesktop } from '../../hooks'
-
-import { cn } from '../../utils'
-import { MarketGlobalStats } from '../../types'
-import { formatPercentage } from '../../utils/format'
+import { useIsDesktop } from "../../hooks"
+import { MarketGlobalStats } from "../../types"
+import { cn } from "../../utils"
+import { formatPercentage } from "../../utils/format"
 
 interface Props {
   data: MarketGlobalStats
@@ -33,7 +32,7 @@ const SentimentCell = ({ data }: Props) => {
         )}
         <div className="flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
           <div
-            className={cn('h-full rounded-3xl bg-[#539A67]')}
+            className={cn("h-full rounded-3xl bg-[#539A67]")}
             style={{ width: `${longPercentage}%` }}
           />
         </div>
@@ -48,12 +47,12 @@ const SentimentCell = ({ data }: Props) => {
       </div>
       <div className="flex h-0.5 w-full gap-1 rounded-3xl bg-[#C46363]">
         <div
-          className={cn('h-full rounded-3xl bg-[#539A67]')}
+          className={cn("h-full rounded-3xl bg-[#539A67]")}
           style={{ width: `${longPercentage}%` }}
         />
       </div>
 
-      <p className="text-text-secondary">{longPercentage > 50 ? 'Long' : 'Short'}</p>
+      <p className="text-text-secondary">{longPercentage > 50 ? "Long" : "Short"}</p>
     </div>
   )
 }

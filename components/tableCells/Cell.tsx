@@ -1,11 +1,10 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
-import { useCurrencyFormatter, useIsDesktop } from '../../hooks'
-
-import { cn } from '../../utils'
-import { formatPercentage } from '../../utils/format'
+import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
+import { cn } from "../../utils"
+import { formatPercentage } from "../../utils/format"
 
 interface Props {
   value?: string | number | null
@@ -19,7 +18,7 @@ const Cell = ({
   value,
   colorCoded = true,
   percentage = false,
-  className = '',
+  className = "",
   decimals = 0,
 }: Props) => {
   const isDesktop = useIsDesktop()
@@ -27,7 +26,7 @@ const Cell = ({
   const { formatCurrency } = useCurrencyFormatter()
 
   if (!value && value !== 0) {
-    return <p className={cn('text-text-muted', className)}>--/--</p>
+    return <p className={cn("text-text-muted", className)}>--/--</p>
   }
 
   const numberValue = Number(value)
@@ -37,9 +36,9 @@ const Cell = ({
       <p
         className={cn(
           {
-            ['text-destructive-light']: numberValue < 0,
-            ['text-text-muted']: numberValue === 0,
-            ['text-profit-light']: numberValue > 0,
+            ["text-destructive-light"]: numberValue < 0,
+            ["text-text-muted"]: numberValue === 0,
+            ["text-profit-light"]: numberValue > 0,
           },
           className
         )}

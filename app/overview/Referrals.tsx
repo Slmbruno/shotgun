@@ -1,15 +1,13 @@
-import React from 'react'
-import { Copy } from 'lucide-react'
-import { Separator, Skeleton } from '../../components/ui'
+import React from "react"
+import { Copy } from "lucide-react"
 
-import { useCurrencyFormatter } from '../../hooks'
-import useGetUserAccount from '../traders/Favorites/useGetUserAccount'
-import useReferralStatsQuery from '../referral/hooks/useReferralStatsQuery'
-
-import ConnectButton from '../../components/ConnectButton'
-
-import { copyClipboard } from '../../utils'
-import { useSettingsStore } from '../../stores'
+import ConnectButton from "../../components/ConnectButton"
+import { Separator, Skeleton } from "../../components/ui"
+import { useCurrencyFormatter } from "../../hooks"
+import { useSettingsStore } from "../../stores"
+import { copyClipboard } from "../../utils"
+import useReferralStatsQuery from "../referral/hooks/useReferralStatsQuery"
+import useGetUserAccount from "../traders/Favorites/useGetUserAccount"
 
 const Referrals = () => {
   const wallet = useSettingsStore((s) => s.wallet)
@@ -28,7 +26,7 @@ const Referrals = () => {
 
             <button
               disabled={userAccountQuery.isLoading}
-              onClick={() => copyClipboard(userAccountQuery.data?.referral_link || '')}
+              onClick={() => copyClipboard(userAccountQuery.data?.referral_link || "")}
               className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-[10px]"
             >
               {userAccountQuery.isLoading ? (
@@ -46,7 +44,7 @@ const Referrals = () => {
 
           <div className="flex justify-between border-b border-border-background p-3">
             <p className="text-text-secondary">Total Volume</p>
-            <p>{formatCurrency(referralQuery.data?.total_volume || '')}</p>
+            <p>{formatCurrency(referralQuery.data?.total_volume || "")}</p>
           </div>
 
           <div className="flex border-b border-border-background">

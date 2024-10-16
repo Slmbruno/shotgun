@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import handleApiResponse from '../../utils/api'
-import { apiBaseUrl } from '../useCurrenciesApi'
-import { queryKeys } from '../../constants/queryKeys'
-import { ProtocolKeys } from '../../constants/protocols'
-import { Tier, TraderInsights } from '../../types'
-import { Filter } from '../../constants/filters'
+import { Filter } from "../../constants/filters"
+import { ProtocolKeys } from "../../constants/protocols"
+import { queryKeys } from "../../constants/queryKeys"
+import { Tier, TraderInsights } from "../../types"
+import handleApiResponse from "../../utils/api"
+import { apiBaseUrl } from "../useCurrenciesApi"
 
 const useTraderInsightsQuery = (tier: Tier, protocols: ProtocolKeys[], filters: Filter[]) => {
   return useQuery<TraderInsights>({
@@ -13,16 +13,16 @@ const useTraderInsightsQuery = (tier: Tier, protocols: ProtocolKeys[], filters: 
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/traders/insights`)
 
-      url.searchParams.append('tier', tier)
-      url.searchParams.append('open_trades_limit', '10')
-      url.searchParams.append('activity_feed_limit', '10')
-      protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
+      url.searchParams.append("tier", tier)
+      url.searchParams.append("open_trades_limit", "10")
+      url.searchParams.append("activity_feed_limit", "10")
+      protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
       const res = await fetch(url.toString(), {
-        method: 'POST',
+        method: "POST",
         headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
+          accept: "application/json",
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(filters),
       })

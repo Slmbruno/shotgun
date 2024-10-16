@@ -1,25 +1,25 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import { z } from 'zod'
-import { Edit } from 'lucide-react'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import React, { useState } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Edit } from "lucide-react"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
 
+import { Button, Input } from "../../../components/ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
-  DialogContent,
-} from '../../../components/ui/Dialog'
-import { Button, Input } from '../../../components/ui'
-import useUpdateFavoritesListMutation from './useUpdateFavoritesListMutation'
+} from "../../../components/ui/Dialog"
+import useUpdateFavoritesListMutation from "./useUpdateFavoritesListMutation"
 
 const FormSchema = z.object({
-  name: z.string().min(1, { message: 'Required' }),
+  name: z.string().min(1, { message: "Required" }),
 })
 type Form = z.infer<typeof FormSchema>
 
@@ -72,14 +72,14 @@ const EditListDialog = ({ listId, name }: Props) => {
         >
           <div className="p-4">
             <div className="mb-3 text-sm">
-              <label>Name</label>{' '}
+              <label>Name</label>{" "}
               <span
-                className={`mt-1 text-sm text-red-400 ${errors.name?.message ? '' : 'invisible'}`}
+                className={`mt-1 text-sm text-red-400 ${errors.name?.message ? "" : "invisible"}`}
               >
-                ({errors.name?.message || '\u00A0'})
+                ({errors.name?.message || "\u00A0"})
               </span>
             </div>
-            <Input error={!!errors.name?.message} {...register('name')} />
+            <Input error={!!errors.name?.message} {...register("name")} />
           </div>
 
           <DialogFooter>

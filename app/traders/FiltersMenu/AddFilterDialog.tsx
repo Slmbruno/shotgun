@@ -1,28 +1,27 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import { Check } from 'lucide-react'
+import React, { useState } from "react"
+import { Check } from "lucide-react"
 
+import { Button } from "../../../components/ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
-  DialogContent,
-} from '../../../components/ui/Dialog'
-import { Button } from '../../../components/ui'
-
-import { FilterKey, statsKeysLabelMap } from '../../../types'
-import { Filter, FILTER_DEFAULTS } from '../../../constants/filters'
+} from "../../../components/ui/Dialog"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../../../components/ui/Select'
+} from "../../../components/ui/Select"
+import { Filter, FILTER_DEFAULTS } from "../../../constants/filters"
+import { FilterKey, statsKeysLabelMap } from "../../../types"
 
 type Props = {
   activeFiltersState: [Filter[], React.Dispatch<React.SetStateAction<Filter[]>>]
@@ -31,7 +30,7 @@ type Props = {
 const availableFilters = Object.keys(FILTER_DEFAULTS) as FilterKey[]
 
 const AddFilterDialog = ({ activeFiltersState }: Props) => {
-  const [sortBy, setSortBy] = useState('Alphabetically')
+  const [sortBy, setSortBy] = useState("Alphabetically")
   const [activeFilters, setActiveFilters] = activeFiltersState
   const [selectedFilters, setSelectedFilters] = useState<FilterKey[]>([])
 
@@ -87,7 +86,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
           {availableFilters
             .filter((entry) => !activeFilters.some((e) => e.filter === entry))
             .sort((a, b) => {
-              if (sortBy === 'Alphabetically') {
+              if (sortBy === "Alphabetically") {
                 return a.localeCompare(b)
               }
 

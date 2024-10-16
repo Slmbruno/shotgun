@@ -1,12 +1,11 @@
-import React from 'react'
-import { Copy, Share2 } from 'lucide-react'
+import React from "react"
+import { Copy, Share2 } from "lucide-react"
 
-import VotingIndicator from './VotingIndicator'
-
-import { Proposal } from '../types'
-import { formatAddress } from '../../../utils/format'
-import { copyClipboard, getTimeDifference } from '../../../utils'
-import { categoryLabelMap, statusColor, statusLabel } from '../utils'
+import { copyClipboard, getTimeDifference } from "../../../utils"
+import { formatAddress } from "../../../utils/format"
+import { Proposal } from "../types"
+import { categoryLabelMap, statusColor, statusLabel } from "../utils"
+import VotingIndicator from "./VotingIndicator"
 
 interface Props {
   data: Proposal
@@ -22,7 +21,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
   return (
     <div
       className={`flex flex-col gap-5 rounded-2xl border border-background-surface1 border-transparent bg-background-surface p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] hover:border-border lg:gap-6 lg:rounded-[20px] ${
-        !detailed ? 'cursor-pointer hover:border-border' : ''
+        !detailed ? "cursor-pointer hover:border-border" : ""
       }`}
       onClick={onThreadClick}
     >
@@ -46,7 +45,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
               <Share2
                 onClick={(e) => {
                   e.stopPropagation()
-                  copyClipboard(window.location.host + '/proposals/' + id)
+                  copyClipboard(window.location.host + "/proposals/" + id)
                 }}
               />
             </button>
@@ -66,7 +65,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
 
       <p
         className={`whitespace-pre-wrap break-words text-sm text-text-secondary ${
-          detailed ? '' : 'line-clamp-3'
+          detailed ? "" : "line-clamp-3"
         }`}
       >
         {description}

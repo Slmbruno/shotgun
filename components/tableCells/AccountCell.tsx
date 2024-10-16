@@ -1,17 +1,15 @@
-'use client'
+"use client"
 
-import React from 'react'
-import Identicon from 'react-identicons'
-import { Copy, User } from 'lucide-react'
+import React from "react"
+import { Copy, User } from "lucide-react"
+import Identicon from "react-identicons"
 
-import { useIsDesktop } from '../../hooks'
-
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip'
-
-import { TraderStats } from '../../types'
-import { useSettingsStore } from '../../stores'
-import { cn, copyClipboard } from '../../utils'
-import { formatAddress } from '../../utils/format'
+import { useIsDesktop } from "../../hooks"
+import { useSettingsStore } from "../../stores"
+import { TraderStats } from "../../types"
+import { cn, copyClipboard } from "../../utils"
+import { formatAddress } from "../../utils/format"
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 
 type Props = {
   data: TraderStats
@@ -80,8 +78,8 @@ const AccountCell = ({ data }: Props) => {
         <div className="relative grid size-8">
           <div
             className={cn(
-              'grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3',
-              { 'bg-primary': wallet?.address === data.wallet_address }
+              "grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3",
+              { "bg-primary": wallet?.address === data.wallet_address }
             )}
           >
             {wallet?.address === data.wallet_address ? (

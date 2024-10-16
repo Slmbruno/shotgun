@@ -1,20 +1,18 @@
-import React from 'react'
-import { useRouter } from 'next/navigation'
-
-import { useUpdateProposalMutation } from '../hooks'
-
-import VotingIndicator from './VotingIndicator'
-import { DeleteProposalDialog } from './Modals'
+import React from "react"
+import { useRouter } from "next/navigation"
 
 import {
   Select,
-  SelectItem,
-  SelectValue,
   SelectContent,
+  SelectItem,
   SelectTrigger,
-} from '../../../components/ui/Select'
-import { categoryLabelMap } from '../utils'
-import { Proposal, ProposalCategory, ProposalStatus } from '../types'
+  SelectValue,
+} from "../../../components/ui/Select"
+import { useUpdateProposalMutation } from "../hooks"
+import { Proposal, ProposalCategory, ProposalStatus } from "../types"
+import { categoryLabelMap } from "../utils"
+import { DeleteProposalDialog } from "./Modals"
+import VotingIndicator from "./VotingIndicator"
 
 interface Props {
   proposal: Proposal

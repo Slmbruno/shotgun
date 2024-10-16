@@ -1,12 +1,12 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
+import React, { useState } from "react"
 
-import { TabSwitch } from './ui'
-import { useIsDesktop } from '../hooks'
+import { useIsDesktop } from "../hooks"
+import { TabSwitch } from "./ui"
 
 const PerpsSwitch = () => {
-  const [activeTab, setActiveTab] = useState<'Perps' | 'Spot'>('Perps')
+  const [activeTab, setActiveTab] = useState<"Perps" | "Spot">("Perps")
 
   const isDesktop = useIsDesktop()
 
@@ -14,11 +14,11 @@ const PerpsSwitch = () => {
     <TabSwitch
       role="perps"
       activeTab={activeTab}
-      size={isDesktop ? 'medium' : 'small'}
+      size={isDesktop ? "medium" : "small"}
       onChange={setActiveTab}
       tabs={[
-        { value: 'Perps', label: 'Perps' },
-        { value: 'Spot', label: 'Spot' },
+        { value: "Perps", label: "Perps" },
+        { value: "Spot", label: "Spot" },
       ]}
     />
   )

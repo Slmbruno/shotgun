@@ -1,31 +1,29 @@
-'use client'
+"use client"
 
-import React, { useEffect, useMemo, useState } from 'react'
-import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
-import { parseAsInteger, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import React, { useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import useGlobalLeaderboardQuery from '../hooks/useGlobalLeaderboardQuery'
-
+import TableFallback from "../../../components/TableFallback"
+import TableFooter from "../../../components/TableFooter"
+import { Skeleton } from "../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
-  TableRow,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
-} from '../../../components/ui/Table'
-import { Skeleton } from '../../../components/ui'
-import TableFooter from '../../../components/TableFooter'
-import TableFallback from '../../../components/TableFallback'
+  TableRow,
+} from "../../../components/ui/Table"
+import { useIsDesktop } from "../../../hooks"
+import { useSettingsStore } from "../../../stores"
+import { ReferralStats, SortDir } from "../../../types"
+import { cn } from "../../../utils"
+import useGlobalLeaderboardQuery from "../hooks/useGlobalLeaderboardQuery"
+import { columns } from "./columns"
 
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { useSettingsStore } from '../../../stores'
-import { ReferralStats, SortDir } from '../../../types'
-import { useIsDesktop } from '../../../hooks'
-
-const sorting = ['total_orders', 'total_points', 'total_users', 'total_volume'] as const
+const sorting = ["total_orders", "total_points", "total_users", "total_volume"] as const
 export type ReferralsSorting = (typeof sorting)[number]
 
 const GlobalReferralsTable = () => {
@@ -35,12 +33,12 @@ const GlobalReferralsTable = () => {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     Tier: isDesktop,
     Orders: isDesktop,
-    'Total Orders': isDesktop,
+    "Total Orders": isDesktop,
   })
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(sorting).withDefault('total_orders'),
+    sortBy: parseAsStringLiteral(sorting).withDefault("total_orders"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
@@ -78,7 +76,7 @@ const GlobalReferralsTable = () => {
     setColumnVisibility({
       Tier: isDesktop,
       Orders: isDesktop,
-      'Total Orders': isDesktop,
+      "Total Orders": isDesktop,
     })
   }, [isDesktop])
 
@@ -94,23 +92,23 @@ const GlobalReferralsTable = () => {
                   colSpan={header.colSpan}
                   className={cn(
                     {
-                      ['justify-end']:
-                        header.id === '#' ||
-                        header.id === 'Volume' ||
-                        header.id === 'Total Orders' ||
-                        header.id === 'Users Registered' ||
-                        header.column.id === 'Earnings',
+                      ["justify-end"]:
+                        header.id === "#" ||
+                        header.id === "Volume" ||
+                        header.id === "Total Orders" ||
+                        header.id === "Users Registered" ||
+                        header.column.id === "Earnings",
                     },
-                    header.id === '#' ? 'w-8' : 'flex-1'
+                    header.id === "#" ? "w-8" : "flex-1"
                   )}
                 >
                   {!header.isPlaceholder && (
                     <div
                       className={cn(
-                        'flex items-center gap-1 truncate',
+                        "flex items-center gap-1 truncate",
                         header.column.getCanSort()
-                          ? 'cursor-pointer select-none hover:text-text'
-                          : 'pointer-events-none'
+                          ? "cursor-pointer select-none hover:text-text"
+                          : "pointer-events-none"
                       )}
                     >
                       {flexRender(header.column.columnDef.header, header.getContext())}
@@ -128,7 +126,7 @@ const GlobalReferralsTable = () => {
               <TableRow
                 key={row.id}
                 className={cn({
-                  ['bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]']:
+                  ["bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]"]:
                     row.original.wallet_address === wallet?.address,
                 })}
               >
@@ -137,14 +135,14 @@ const GlobalReferralsTable = () => {
                     key={cell.id}
                     className={cn(
                       {
-                        ['justify-end']:
-                          cell.column.id === '#' ||
-                          cell.column.id === 'Total Orders' ||
-                          cell.column.id === 'Volume' ||
-                          cell.column.id === 'Users Registered' ||
-                          cell.column.id === 'Earnings',
+                        ["justify-end"]:
+                          cell.column.id === "#" ||
+                          cell.column.id === "Total Orders" ||
+                          cell.column.id === "Volume" ||
+                          cell.column.id === "Users Registered" ||
+                          cell.column.id === "Earnings",
                       },
-                      cell.column.id === '#' ? 'w-8' : 'flex-1'
+                      cell.column.id === "#" ? "w-8" : "flex-1"
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

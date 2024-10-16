@@ -1,13 +1,12 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
-import { useCurrencyFormatter } from '../../../hooks'
-
-import { OIEntry } from '../types'
-import { cn } from '../../../utils'
-import { ProtocolKeys } from '../../../constants/protocols'
-import { formatPercentage } from '../../../utils/format'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { useCurrencyFormatter } from "../../../hooks"
+import { cn } from "../../../utils"
+import { formatPercentage } from "../../../utils/format"
+import { OIEntry } from "../types"
 
 type Props = {
   data: OIEntry
@@ -21,7 +20,7 @@ const OICell = ({ data, protocol }: Props) => {
 
   if (!openInterest)
     return (
-      <div className={cn('flex size-full items-center justify-end px-4 py-3')}>
+      <div className={cn("flex size-full items-center justify-end px-4 py-3")}>
         <p className="text-text-muted">--/--</p>
       </div>
     )
@@ -30,21 +29,21 @@ const OICell = ({ data, protocol }: Props) => {
 
   return (
     <div
-      className={cn('w-full px-4 py-3 text-end', {
-        'bg-[#336D4A] bg-opacity-25': change_24h > 0,
-        'bg-[#58DB88] bg-opacity-30': change_24h > 10,
-        'bg-[#56FC93] bg-opacity-35': change_24h > 20,
-        'bg-[#7B2A2A] bg-opacity-25': change_24h < 0,
-        'bg-[#AB3434] bg-opacity-30': change_24h < -10,
-        'bg-[#F44747] bg-opacity-35': change_24h < -20,
+      className={cn("w-full px-4 py-3 text-end", {
+        "bg-[#336D4A] bg-opacity-25": change_24h > 0,
+        "bg-[#58DB88] bg-opacity-30": change_24h > 10,
+        "bg-[#56FC93] bg-opacity-35": change_24h > 20,
+        "bg-[#7B2A2A] bg-opacity-25": change_24h < 0,
+        "bg-[#AB3434] bg-opacity-30": change_24h < -10,
+        "bg-[#F44747] bg-opacity-35": change_24h < -20,
       })}
     >
       <p className="">{formatCurrency(value, { abbreviate: true })}</p>
       <p
-        className={cn('text-xs font-semibold', {
-          'text-[#80C69A]': change_24h > 0,
-          'text-[#E57070]': change_24h < 0,
-          'text-text-muted': !change_24h,
+        className={cn("text-xs font-semibold", {
+          "text-[#80C69A]": change_24h > 0,
+          "text-[#E57070]": change_24h < 0,
+          "text-text-muted": !change_24h,
         })}
       >
         {formatPercentage(change_24h)}

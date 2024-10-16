@@ -1,20 +1,19 @@
-import React, { useMemo } from 'react'
-import Highcharts, { AnnotationsOptions } from 'highcharts'
-import HighchartsReact from 'highcharts-react-official'
-import noData from 'highcharts/modules/no-data-to-display'
-import AnnotationsFactory from 'highcharts/modules/annotations'
+import React, { useMemo } from "react"
+import Highcharts, { AnnotationsOptions } from "highcharts"
+import HighchartsReact from "highcharts-react-official"
+import AnnotationsFactory from "highcharts/modules/annotations"
+import noData from "highcharts/modules/no-data-to-display"
 
-import Loading from '../../loading'
+import { defaultChartOptions, zoomingOptions } from "../../../constants/charts"
+import { useCurrencyFormatter } from "../../../hooks"
+import { TradeStatus } from "../../../types"
+import { TimeSeriesEvent } from "../../../types/timeSeries"
+import { cn } from "../../../utils"
+import { formatPercentage } from "../../../utils/format"
+import { TimeSeriesMap, TimeSeriesPoint } from "../../../utils/timeSeries"
+import Loading from "../../loading"
 
-import { cn } from '../../../utils'
-import { TradeStatus } from '../../../types'
-import { useCurrencyFormatter } from '../../../hooks'
-import { formatPercentage } from '../../../utils/format'
-import { TimeSeriesMap, TimeSeriesPoint } from '../../../utils/timeSeries'
-import { TimeSeriesEvent } from '../../../types/timeSeries'
-import { defaultChartOptions, zoomingOptions } from '../../../constants/charts'
-
-if (typeof Highcharts === 'object') {
+if (typeof Highcharts === "object") {
   AnnotationsFactory(Highcharts)
   noData(Highcharts)
 }
@@ -82,23 +81,23 @@ const TradeChart = ({
       }
     })
 
-    return { maxValue, minValue, defaultColor: isNegative ? '#E57070' : '#80C69A' }
+    return { maxValue, minValue, defaultColor: isNegative ? "#E57070" : "#80C69A" }
   }, [data])
 
   const annotations: AnnotationsOptions[] = [
     {
-      draggable: '',
+      draggable: "",
       labelOptions: {
-        shape: '',
-        backgroundColor: 'transparent',
-        borderColor: 'transparent',
-        verticalAlign: 'bottom',
+        shape: "",
+        backgroundColor: "transparent",
+        borderColor: "transparent",
+        verticalAlign: "bottom",
         allowOverlap: false,
-        overflow: 'justify',
+        overflow: "justify",
         crop: true,
         style: {
-          color: '#606B83',
-          fontSize: '12px',
+          color: "#606B83",
+          fontSize: "12px",
         },
         y: -20,
       },
@@ -128,9 +127,9 @@ const TradeChart = ({
         //     `,
         format: `
                 <div style="position: relative; display: grid; place-content: center;">
-                    <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${entry.stats.event_key === 'INCREASE' ? '#51B8774D' : '#E152524D'}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
+                    <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${entry.stats.event_key === "INCREASE" ? "#51B8774D" : "#E152524D"}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
                     <p style="color: white; font-size: 12px; zIndex: 1;">
-                        ${entry.stats.event_key === 'INCREASE' ? 'B' : 'S'}
+                        ${entry.stats.event_key === "INCREASE" ? "B" : "S"}
                     </p>
                 </div>
             `,
@@ -139,7 +138,7 @@ const TradeChart = ({
   ]
 
   const yAxisOptions = {
-    title: { text: '' },
+    title: { text: "" },
     min: minValue,
     max: maxValue,
     gridLineWidth: 0,
@@ -156,14 +155,14 @@ const TradeChart = ({
     const percentage = Number(point.value)
 
     label1.innerText = formatCurrency(Number(point.y))
-    label2.innerText = '(' + formatPercentage(percentage) + ')'
+    label2.innerText = "(" + formatPercentage(percentage) + ")"
     label2.className = cn(
-      'text-sm lg:text-xl',
-      percentage > 0 ? 'text-[#80C69A]' : 'text-[#E57070]'
+      "text-sm lg:text-xl",
+      percentage > 0 ? "text-[#80C69A]" : "text-[#E57070]"
     )
     label1.className = cn(
-      'text-lg lg:text-3xl',
-      percentage > 0 ? 'text-[#80C69A]' : 'text-[#E57070]'
+      "text-lg lg:text-3xl",
+      percentage > 0 ? "text-[#80C69A]" : "text-[#E57070]"
     )
   }
 
@@ -171,17 +170,17 @@ const TradeChart = ({
     ...defaultChartOptions,
     chart: {
       ...defaultChartOptions.chart,
-      type: 'areaspline',
+      type: "areaspline",
       marginLeft: 0,
       marginRight: 0,
       marginBottom: axes ? 20 : 0,
-      zooming: { ...zoomingOptions, type: zoom ? 'x' : undefined },
+      zooming: { ...zoomingOptions, type: zoom ? "x" : undefined },
       events: {
         load: function () {
           // eslint-disable-next-line @typescript-eslint/no-this-alias
           const chart = this
-          const label1 = document.getElementById('label1')
-          const label2 = document.getElementById('label2')
+          const label1 = document.getElementById("label1")
+          const label2 = document.getElementById("label2")
 
           const lastPoint = chart.series[0].data[
             chart.series[0].data.length - 1
@@ -193,7 +192,7 @@ const TradeChart = ({
 
           Highcharts.addEvent(
             chart.container,
-            'mousemove',
+            "mousemove",
             function (event: Highcharts.PointerEventObject) {
               const point = chart.series[0].searchPoint(event, true) as Highcharts.Point &
                 TimeSeriesPoint
@@ -206,7 +205,7 @@ const TradeChart = ({
 
           Highcharts.addEvent(
             chart.container,
-            'touchmove',
+            "touchmove",
             function (event: Highcharts.PointerEventObject) {
               const point = chart.series[0].searchPoint(event, true) as Highcharts.Point &
                 TimeSeriesPoint
@@ -218,7 +217,7 @@ const TradeChart = ({
           )
 
           // Mouseleave event to reset labels
-          Highcharts.addEvent(chart.container, 'mouseleave', function () {
+          Highcharts.addEvent(chart.container, "mouseleave", function () {
             if (label1 && label2 && lastPoint) {
               setLabels(label1, label2, lastPoint)
             }
@@ -234,7 +233,7 @@ const TradeChart = ({
 
       return {
         ...line,
-        type: 'areaspline',
+        type: "areaspline",
         id: String((line as any).identifier),
         data: line.data,
         color,
@@ -247,7 +246,7 @@ const TradeChart = ({
             fillColor: {
               linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
               stops: [
-                [0, 'transparent'],
+                [0, "transparent"],
                 [1, fillColorStart],
               ],
             },
@@ -257,7 +256,7 @@ const TradeChart = ({
               linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
               stops: [
                 [0, fillColorStart],
-                [1, 'transparent'],
+                [1, "transparent"],
               ],
             },
           },
@@ -268,17 +267,17 @@ const TradeChart = ({
       margin: 0,
       tickWidth: 0,
       visible: axes,
-      type: 'datetime',
-      lineColor: '#606B83',
-      dateTimeLabelFormats: { day: '%d %b' },
+      type: "datetime",
+      lineColor: "#606B83",
+      dateTimeLabelFormats: { day: "%d %b" },
       crosshair: {
-        dashStyle: 'Dash',
+        dashStyle: "Dash",
         color: defaultColor,
       },
       labels: {
         y: 16,
         padding: 0,
-        style: { fontSize: '12px', color: '#606B83' },
+        style: { fontSize: "12px", color: "#606B83" },
       },
     },
     yAxis: [
@@ -288,34 +287,34 @@ const TradeChart = ({
           {
             value: 0,
             width: 1,
-            color: '#2D3247',
-            dashStyle: 'LongDash',
+            color: "#2D3247",
+            dashStyle: "LongDash",
             label: {
-              text: '0',
-              align: 'right',
-              style: { color: '#606B83' },
+              text: "0",
+              align: "right",
+              style: { color: "#606B83" },
             },
           },
           {
             value: maxValue,
-            color: '#21263D',
+            color: "#21263D",
             width: 1,
-            dashStyle: 'LongDash',
+            dashStyle: "LongDash",
             label: {
               text: formatCurrency(maxValue),
-              align: 'right',
-              style: { color: '#606B83' },
+              align: "right",
+              style: { color: "#606B83" },
             },
           },
           {
             value: minValue,
-            color: '#21263D',
+            color: "#21263D",
             width: 1,
-            dashStyle: 'LongDash',
+            dashStyle: "LongDash",
             label: {
               text: formatCurrency(minValue),
-              align: 'right',
-              style: { color: '#606B83' },
+              align: "right",
+              style: { color: "#606B83" },
             },
           },
         ],
@@ -328,7 +327,7 @@ const TradeChart = ({
     annotations: annotations,
     plotOptions: {
       areaspline: {
-        marker: { radius: 4, lineColor: '#666666', lineWidth: 1 },
+        marker: { radius: 4, lineColor: "#666666", lineWidth: 1 },
       },
       //TODO CHECK IF NECESSARY
       series: {
@@ -336,18 +335,18 @@ const TradeChart = ({
         marker: { enabled: false },
         animation: { duration: 1000 },
         threshold: null,
-        states: { select: { color: '#A9B0D1' } },
+        states: { select: { color: "#A9B0D1" } },
       },
     },
     tooltip: {
       ...defaultChartOptions.tooltip,
       enabled: displayTooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
-        if (!this.points) return ''
+        if (!this.points) return ""
 
         return `
                 <p style="color: #606B83;">
-                  ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+                  ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
                 </p>
               `
       },
@@ -358,7 +357,7 @@ const TradeChart = ({
     <div className="relative flex flex-col border-t border-border-background p-4 lg:border-none">
       <div className="flex items-center justify-between">
         <div>
-          <p>Trade {tradeStatus === TradeStatus.OPEN ? 'Unrealised PnL' : 'PnL'}</p>
+          <p>Trade {tradeStatus === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
 
           <div className="flex items-end gap-2 font-semibold">
             <p id="label1"></p>
@@ -369,22 +368,22 @@ const TradeChart = ({
         <div className="flex items-center gap-1.5 lg:gap-2">
           <div
             className={cn(
-              'size-2 shrink-0 rounded-full lg:size-3',
+              "size-2 shrink-0 rounded-full lg:size-3",
               tradeStatus === TradeStatus.OPEN
-                ? 'bg-[#80C69A]'
+                ? "bg-[#80C69A]"
                 : tradeStatus === TradeStatus.LIQUIDATED
-                  ? 'bg-[#E57070]'
-                  : 'bg-text-muted'
+                  ? "bg-[#E57070]"
+                  : "bg-text-muted"
             )}
           />
           <p
             className={cn(
-              'text-xs lg:text-base',
+              "text-xs lg:text-base",
               tradeStatus === TradeStatus.OPEN
-                ? 'text-[#80C69A]'
+                ? "text-[#80C69A]"
                 : tradeStatus === TradeStatus.LIQUIDATED
-                  ? 'text-[#E57070]'
-                  : 'text-text-muted'
+                  ? "text-[#E57070]"
+                  : "text-text-muted"
             )}
           >
             {tradeStatus}

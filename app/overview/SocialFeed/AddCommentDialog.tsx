@@ -1,28 +1,26 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import { z } from 'zod'
-import { toast } from 'sonner'
-import { Plus } from 'lucide-react'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import React, { useState } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Plus } from "lucide-react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { z } from "zod"
 
-import useAddCommentListMutation from './useAddCommentMutation'
-
+import { Button, TextArea } from "../../../components/ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
-  DialogContent,
-} from '../../../components/ui/Dialog'
-import { Button, TextArea } from '../../../components/ui'
-
-import { useSettingsStore } from '../../../stores'
+  DialogTitle,
+} from "../../../components/ui/Dialog"
+import { useSettingsStore } from "../../../stores"
+import useAddCommentListMutation from "./useAddCommentMutation"
 
 const FormSchema = z.object({
-  comment: z.string().min(1, { message: 'Required' }),
+  comment: z.string().min(1, { message: "Required" }),
 })
 type Form = z.infer<typeof FormSchema>
 
@@ -37,7 +35,7 @@ const AddCommentDialog = () => {
     formState: { errors, isSubmitting },
   } = useForm<Form>({
     resolver: zodResolver(FormSchema),
-    defaultValues: { comment: '' },
+    defaultValues: { comment: "" },
   })
 
   const { mutateAsync } = useAddCommentListMutation()
@@ -51,7 +49,7 @@ const AddCommentDialog = () => {
       <button
         onClick={() => {
           if (!wallet) {
-            toast.error('Connect Wallet to Proceed!')
+            toast.error("Connect Wallet to Proceed!")
             return
           }
 
@@ -76,9 +74,9 @@ const AddCommentDialog = () => {
             <div className="mb-3 text-sm">
               <label>Comment</label>
               <span
-                className={`mt-1 text-sm text-red-400 ${errors.comment?.message ? '' : 'invisible'}`}
+                className={`mt-1 text-sm text-red-400 ${errors.comment?.message ? "" : "invisible"}`}
               >
-                ({errors.comment?.message || '\u00A0'})
+                ({errors.comment?.message || "\u00A0"})
               </span>
             </div>
 
@@ -86,7 +84,7 @@ const AddCommentDialog = () => {
               id="description"
               className="ml-1 flex-1"
               placeholder="How can I eat farnel everyday for free?"
-              {...register('comment')}
+              {...register("comment")}
             />
           </div>
 

@@ -1,6 +1,6 @@
-import Head from 'next/head'
+import Head from "next/head"
 
-import MarketsTable from './MarketsTable'
+import MarketsTable from "./MarketsTable"
 
 function Markets() {
   return (

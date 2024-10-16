@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import handleApiResponse from '../../../utils/api'
-import { queryKeys } from '../../overview/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
 
 type ApiResponse = {
   id: string
@@ -16,7 +16,7 @@ const useGetUserAccount = (address?: string) => {
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/user_account/get_account_by_wallet_address`)
 
-      address && url.searchParams.append('wallet_address', address) //TODO
+      address && url.searchParams.append("wallet_address", address) //TODO
 
       const res = await fetch(url.toString())
 

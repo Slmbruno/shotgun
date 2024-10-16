@@ -1,36 +1,34 @@
-'use client'
+"use client"
 
-import { useMemo, useState } from 'react'
-import Head from 'next/head'
-import { Crosshair, User } from 'lucide-react'
-import { parseAsBoolean, parseAsStringEnum, useQueryStates } from 'nuqs'
+import { useMemo, useState } from "react"
+import Head from "next/head"
+import { Crosshair, User } from "lucide-react"
+import { parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useIsDesktop } from '../../hooks'
-import { useTraderInsightsQuery } from '../../hooks/queries'
-import useGetFavoritesList from './Favorites/useGetFavoritesList'
-import useFavoritesTraderInsightsQuery from '../../hooks/queries/useFavoritesTraderInsightsQuery'
-
-import Favorites from './Favorites'
-import FiltersMenu from './FiltersMenu'
-import TradersTable from './TradersTable'
-import TraderInsights from './TraderInsights'
-import Dropdown from '../../components/Dropdown'
-import ConnectButton from '../../components/ConnectButton'
-import BottomMenu, { BottomMenuRoute } from '../../components/BottomMenu'
-
-import { Tier } from '../../types'
-import { ProtocolKeys } from '../../constants/protocols'
-import useSettingsStore from '../../stores/useSettingsStore'
+import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
+import ConnectButton from "../../components/ConnectButton"
+import Dropdown from "../../components/Dropdown"
+import { ProtocolKeys } from "../../constants/protocols"
+import { useIsDesktop } from "../../hooks"
+import { useTraderInsightsQuery } from "../../hooks/queries"
+import useFavoritesTraderInsightsQuery from "../../hooks/queries/useFavoritesTraderInsightsQuery"
+import useSettingsStore from "../../stores/useSettingsStore"
+import { Tier } from "../../types"
+import Favorites from "./Favorites"
+import useGetFavoritesList from "./Favorites/useGetFavoritesList"
+import FiltersMenu from "./FiltersMenu"
+import TraderInsights from "./TraderInsights"
+import TradersTable from "./TradersTable"
 
 const navItems: BottomMenuRoute[] = [
-  { text: 'Traders', Icon: User },
-  { text: 'Insights', Icon: Crosshair },
+  { text: "Traders", Icon: User },
+  { text: "Insights", Icon: Crosshair },
   // { text: 'Feed', Icon: Radio },
 ]
 
 const Traders = () => {
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
-  const [selected, setSelected] = useState('Traders')
+  const [selected, setSelected] = useState("Traders")
 
   const [{ tier, favorites }, setParams] = useQueryStates({
     favorites: parseAsBoolean,
@@ -136,7 +134,7 @@ const Traders = () => {
 
       <div className="flex min-h-0 flex-1">
         {
-          selected === 'Traders' ? (
+          selected === "Traders" ? (
             <TradersTable
               protocols={selectedProtocols}
               tier={tier}

@@ -1,27 +1,25 @@
-'use client'
+"use client"
 
-import React, { useMemo, useState } from 'react'
-import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
+import React, { useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useGlobalStatsAggregatedQuery } from '../../../hooks/queries'
-
+import TableFallback from "../../../components/TableFallback"
+import { Skeleton } from "../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
-  TableRow,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
-} from '../../../components/ui/Table'
-import { Skeleton } from '../../../components/ui'
-import TableFallback from '../../../components/TableFallback'
-import MarketsSheet from '../../markets/MarketsTable/MarketsSheet'
-
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { MarketGlobalStats } from '../../../types'
-import { ProtocolKeys } from '../../../constants/protocols'
+  TableRow,
+} from "../../../components/ui/Table"
+import { ProtocolKeys } from "../../../constants/protocols"
+import { useGlobalStatsAggregatedQuery } from "../../../hooks/queries"
+import { MarketGlobalStats } from "../../../types"
+import { cn } from "../../../utils"
+import MarketsSheet from "../../markets/MarketsTable/MarketsSheet"
+import { columns } from "./columns"
 
 type Props = {
   protocol: ProtocolKeys | null
@@ -34,7 +32,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
   const { data: tableData, isLoading } = useGlobalStatsAggregatedQuery({
     tokens: [],
     protocols: protocol ? [protocol] : [],
-    aggregateBy: 'TOKEN',
+    aggregateBy: "TOKEN",
   })
 
   const columnsData = useMemo(
@@ -83,9 +81,9 @@ const MarketStatsTable = ({ protocol }: Props) => {
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn('flex-1', {
-                    ['justify-end']:
-                      header.id === 'OI' || header.id === 'Funding' || header.id === 'Sentiment',
+                  className={cn("flex-1", {
+                    ["justify-end"]:
+                      header.id === "OI" || header.id === "Funding" || header.id === "Sentiment",
                   })}
                 >
                   {!header.isPlaceholder &&
@@ -103,11 +101,11 @@ const MarketStatsTable = ({ protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn('flex-1', {
-                      ['justify-end']:
-                        cell.column.id === 'OI' ||
-                        cell.column.id === 'Funding' ||
-                        cell.column.id === 'Sentiment',
+                    className={cn("flex-1", {
+                      ["justify-end"]:
+                        cell.column.id === "OI" ||
+                        cell.column.id === "Funding" ||
+                        cell.column.id === "Sentiment",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

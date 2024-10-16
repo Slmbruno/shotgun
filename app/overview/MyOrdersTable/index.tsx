@@ -1,15 +1,12 @@
-'use client'
+"use client"
 
-import React, { useEffect, useMemo, useState } from 'react'
-import { parseAsStringLiteral, useQueryState } from 'nuqs'
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from '@tanstack/react-table'
+import React, { useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { parseAsStringLiteral, useQueryState } from "nuqs"
 
-import { useIsDesktop } from '../../../hooks'
-import { useTraderTradesQuery } from '../../../hooks/queries'
-
-import PerpsSwitch from '../../../components/PerpsSwitch'
-import TableFallback from '../../../components/TableFallback'
-import { Skeleton, TabSwitch } from '../../../components/ui'
+import PerpsSwitch from "../../../components/PerpsSwitch"
+import TableFallback from "../../../components/TableFallback"
+import { Skeleton, TabSwitch } from "../../../components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -18,14 +15,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../components/ui/Table'
-
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { useSettingsStore } from '../../../stores'
-import { Trade, TradeStatus } from '../../../types'
-import { ProtocolKeys } from '../../../constants/protocols'
-import TradeDetailsSheet from '../../orders/TradeDetailsSheet'
+} from "../../../components/ui/Table"
+import { ProtocolKeys } from "../../../constants/protocols"
+import { useIsDesktop } from "../../../hooks"
+import { useTraderTradesQuery } from "../../../hooks/queries"
+import { useSettingsStore } from "../../../stores"
+import { Trade, TradeStatus } from "../../../types"
+import { cn } from "../../../utils"
+import TradeDetailsSheet from "../../orders/TradeDetailsSheet"
+import { columns } from "./columns"
 
 type Props = {
   protocol: ProtocolKeys | null
@@ -36,25 +34,25 @@ const MyOrdersTable = ({ protocol }: Props) => {
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
   const [activeTab, setActiveTab] = useQueryState(
-    'orders',
+    "orders",
     parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN)
   )
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     PnL: activeTab === TradeStatus.CLOSE,
-    'Unr. PnL': activeTab === TradeStatus.OPEN,
+    "Unr. PnL": activeTab === TradeStatus.OPEN,
   })
 
   const isDesktop = useIsDesktop()
   const wallet = useSettingsStore((s) => s.wallet)
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || '', protocol)
+  const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || "", protocol)
 
   const { openingPositions, closedPositions } = useMemo(() => {
     const openingPositions: Trade[] = []
     const closedPositions: Trade[] = []
 
     tableData?.filter((e) =>
-      e.status === 'OPEN' ? openingPositions.push(e) : closedPositions.push(e)
+      e.status === "OPEN" ? openingPositions.push(e) : closedPositions.push(e)
     )
 
     if (openingPositions.length === 0 && closedPositions.length > 0) {
@@ -92,7 +90,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
     () =>
       setColumnVisibility({
         PnL: activeTab === TradeStatus.CLOSE,
-        'Unr. PnL': activeTab === TradeStatus.OPEN,
+        "Unr. PnL": activeTab === TradeStatus.OPEN,
       }),
     [activeTab]
   )
@@ -116,10 +114,10 @@ const MyOrdersTable = ({ protocol }: Props) => {
           className="w-fit"
           activeTab={activeTab}
           onChange={setActiveTab}
-          size={isDesktop ? 'medium' : 'small'}
+          size={isDesktop ? "medium" : "small"}
           tabs={[
-            { value: TradeStatus.OPEN, label: 'Open' },
-            { value: TradeStatus.CLOSE, label: 'Closed' },
+            { value: TradeStatus.OPEN, label: "Open" },
+            { value: TradeStatus.CLOSE, label: "Closed" },
           ]}
         />
       </div>
@@ -139,18 +137,18 @@ const MyOrdersTable = ({ protocol }: Props) => {
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
-                  className={cn(header.id === 'time' ? 'w-12' : 'flex-1', {
-                    'justify-end':
-                      header.id === 'size' || header.id === 'Unr. PnL' || header.id === 'PnL',
+                  className={cn(header.id === "time" ? "w-12" : "flex-1", {
+                    "justify-end":
+                      header.id === "size" || header.id === "Unr. PnL" || header.id === "PnL",
                   })}
                 >
                   {!header.isPlaceholder && (
                     <div
                       className={cn(
-                        'flex items-center gap-1 truncate',
+                        "flex items-center gap-1 truncate",
                         header.column.getCanSort()
-                          ? 'cursor-pointer select-none hover:text-text'
-                          : 'pointer-events-none'
+                          ? "cursor-pointer select-none hover:text-text"
+                          : "pointer-events-none"
                       )}
                     >
                       {flexRender(header.column.columnDef.header, header.getContext())}
@@ -170,11 +168,11 @@ const MyOrdersTable = ({ protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === 'time' ? 'w-12' : 'flex-1', {
-                      'justify-end':
-                        cell.column.id === 'size' ||
-                        cell.column.id === 'Unr. PnL' ||
-                        cell.column.id === 'PnL',
+                    className={cn(cell.column.id === "time" ? "w-12" : "flex-1", {
+                      "justify-end":
+                        cell.column.id === "size" ||
+                        cell.column.id === "Unr. PnL" ||
+                        cell.column.id === "PnL",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

@@ -1,11 +1,10 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
-import useGetRecentCommentsQuery from './useGetRecentCommentsQuery'
-
-import Thread from './Thread'
-import { Table } from '../../../components/ui/Table'
+import { Table } from "../../../components/ui/Table"
+import Thread from "./Thread"
+import useGetRecentCommentsQuery from "./useGetRecentCommentsQuery"
 
 const SocialFeed = () => {
   const { data } = useGetRecentCommentsQuery()

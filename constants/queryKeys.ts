@@ -1,17 +1,16 @@
-import { ProtocolKeys } from './protocols'
-
-import { TradesSortType } from '../app/orders/OrdersTable'
-import { AggregationType, SortDir, StatsKeys, Tier } from '../types'
-import { Filter } from './filters'
-import { GlobalStatsQueryArgs } from '../hooks/queries/useGlobalStatsAggregatedQuery'
+import { TradesSortType } from "../app/orders/OrdersTable"
+import { GlobalStatsQueryArgs } from "../hooks/queries/useGlobalStatsAggregatedQuery"
+import { AggregationType, SortDir, StatsKeys, Tier } from "../types"
+import { Filter } from "./filters"
+import { ProtocolKeys } from "./protocols"
 
 export const queryKeys = {
-  getAllCurrencies: ['getAllCurrencies'],
+  getAllCurrencies: ["getAllCurrencies"],
 
-  marketTokens: ['marketTokens'],
-  recentTrades: (protocol: ProtocolKeys) => ['recentTrades', protocol],
-  trade: (id: string) => ['trade', id],
-  searchTrader: (address: string) => ['searchTrader', address],
+  marketTokens: ["marketTokens"],
+  recentTrades: (protocol: ProtocolKeys) => ["recentTrades", protocol],
+  trade: (id: string) => ["trade", id],
+  searchTrader: (address: string) => ["searchTrader", address],
   trades: (
     selectedProtocols: ProtocolKeys[],
     isOpen: boolean,
@@ -20,9 +19,9 @@ export const queryKeys = {
     limit: number,
     offset: number,
     tokens: string[]
-  ) => ['trades', selectedProtocols, isOpen, sortBy, sortDir, limit, offset, tokens],
+  ) => ["trades", selectedProtocols, isOpen, sortBy, sortDir, limit, offset, tokens],
   traderTrades: (traderAddress: string, protocol: ProtocolKeys | null) => [
-    'traderTrades',
+    "traderTrades",
     traderAddress,
     protocol,
   ],
@@ -37,7 +36,7 @@ export const queryKeys = {
     traderAddresses?: string[],
     hasOpenTrade?: boolean
   ) => [
-    'traders',
+    "traders",
     tier,
     sortBy,
     sortDir,
@@ -49,18 +48,18 @@ export const queryKeys = {
     traderAddresses,
   ],
   traderTierStats: (traderAddress: string, tier: Tier, protocol: ProtocolKeys | null) => [
-    'traderTierStats',
+    "traderTierStats",
     traderAddress,
     tier,
     protocol,
   ],
   traderGeneralStats: (traderAddress: string, protocol: ProtocolKeys | null) => [
-    'traderGeneralStats',
+    "traderGeneralStats",
     traderAddress,
     protocol,
   ],
   traderInsights: (protocols: ProtocolKeys[] | null, tier: Tier | null, filters: Filter[]) => [
-    'traderInsights',
+    "traderInsights",
     protocols,
     tier,
     filters,
@@ -70,18 +69,18 @@ export const queryKeys = {
     tier: Tier | null,
     filters: Filter[],
     listId: string | null
-  ) => ['favoritesTraderInsights', protocols, tier, filters, listId],
+  ) => ["favoritesTraderInsights", protocols, tier, filters, listId],
   avgTraderStatsAggregated: (
     aggregatedBy: AggregationType,
     protocols: ProtocolKeys[],
     tokens: string[]
-  ) => ['avgTraderStatsAggregated', aggregatedBy, protocols, tokens],
-  globalStatsAggregated: (args: GlobalStatsQueryArgs) => ['globalStatsAggregated', args],
+  ) => ["avgTraderStatsAggregated", aggregatedBy, protocols, tokens],
+  globalStatsAggregated: (args: GlobalStatsQueryArgs) => ["globalStatsAggregated", args],
   traderTimeSeries: (
     traderAddress: string,
     protocol: ProtocolKeys | null,
     tier: Tier,
     max_datapoints: number
-  ) => ['traderTimeseries', traderAddress, protocol, tier, max_datapoints],
-  tradeTimeseries: (tradeId: string) => ['tradeTimeseries', tradeId],
+  ) => ["traderTimeseries", traderAddress, protocol, tier, max_datapoints],
+  tradeTimeseries: (tradeId: string) => ["tradeTimeseries", tradeId],
 }

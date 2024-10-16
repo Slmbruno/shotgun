@@ -1,34 +1,32 @@
-import React, { useState } from 'react'
-import { toast } from 'sonner'
-import { Copy } from 'lucide-react'
-import { DialogTrigger } from '@radix-ui/react-dialog'
+import React, { useState } from "react"
+import { DialogTrigger } from "@radix-ui/react-dialog"
+import { Copy } from "lucide-react"
+import { toast } from "sonner"
 
-import { useSubmitProposalMutation } from '../../hooks'
-
-import {
-  Select,
-  SelectItem,
-  SelectValue,
-  SelectTrigger,
-  SelectContent,
-} from '../../../../components/ui/Select'
+import Loader from "../../../../components/Loading"
+import { Button, Input, TextArea } from "../../../../components/ui"
 import {
   Dialog,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../../../../components/ui/Dialog'
-import Loader from '../../../../components/Loading'
-import ShareProposalDialog from './ShareProposalDialog'
-import { Button, Input, TextArea } from '../../../../components/ui'
-
-import { categoryLabelMap } from '../../utils'
-import { ProposalCategory } from '../../types'
-import { copyClipboard } from '../../../../utils'
-import { useSettingsStore } from '../../../../stores'
-import { formatAddress } from '../../../../utils/format'
-import { WALLET_MENU_WIDTH } from '../../../../constants'
+} from "../../../../components/ui/Dialog"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../../../components/ui/Select"
+import { WALLET_MENU_WIDTH } from "../../../../constants"
+import { useSettingsStore } from "../../../../stores"
+import { copyClipboard } from "../../../../utils"
+import { formatAddress } from "../../../../utils/format"
+import { useSubmitProposalMutation } from "../../hooks"
+import { ProposalCategory } from "../../types"
+import { categoryLabelMap } from "../../utils"
+import ShareProposalDialog from "./ShareProposalDialog"
 
 const titleCharLimit = 62
 const descriptionCharLimit = 2500
@@ -48,10 +46,10 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
   const [isTitleValid, setIsTitleValid] = useState(true)
   const [isAddressValid, setIsAddressValid] = useState(true)
   const [isDescriptionValid, setIsDescriptionValid] = useState(true)
-  const [title, setTitle] = useState('')
-  const [address, setAddress] = useState('')
-  const [description, setDescription] = useState('')
-  const [url, setURL] = useState('')
+  const [title, setTitle] = useState("")
+  const [address, setAddress] = useState("")
+  const [description, setDescription] = useState("")
+  const [url, setURL] = useState("")
 
   // const inputRef = useAutoFocus()
   // const isDesktop = useIsDesktop()
@@ -72,14 +70,14 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
   const isButtonDisabled =
     !title || !description || (isURLRequired && !url) || !isTitleValid || !isDescriptionValid
 
-  const handleCategoryChange = (value: ProposalCategory | '') => {
-    if (value === '') {
+  const handleCategoryChange = (value: ProposalCategory | "") => {
+    if (value === "") {
       setCategory(null)
       return
     }
 
     if (!checkURLRequired(value)) {
-      setURL('')
+      setURL("")
     }
 
     setCategory(value)
@@ -123,7 +121,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
       { category, address, description, title, urlText: url },
       {
         onSuccess: (data) => {
-          toast('Proposal successfully created.')
+          toast("Proposal successfully created.")
           setCreatedProposalId(data.id)
 
           if (category !== ProposalCategory.BUG_FIX) {
@@ -134,7 +132,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
           setIsOpen(false)
         },
-        onError: () => toast('There was an issue creating your proposal. Try again later.'),
+        onError: () => toast("There was an issue creating your proposal. Try again later."),
       }
     )
   }
@@ -261,7 +259,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
                 value={address}
                 error={!isAddressValid}
                 onChange={(e: React.FormEvent<HTMLInputElement>) => {
-                  if (e.currentTarget.value.trim() === '' && !isAddressValid) {
+                  if (e.currentTarget.value.trim() === "" && !isAddressValid) {
                     setIsAddressValid(true)
                   }
 
@@ -277,10 +275,10 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
             <div
               className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border"
-              onClick={() => copyClipboard(connectedWallet?.address || '')}
+              onClick={() => copyClipboard(connectedWallet?.address || "")}
             >
               <p className="text-xs text-text-secondary">
-                {formatAddress(connectedWallet?.address || '')}
+                {formatAddress(connectedWallet?.address || "")}
               </p>
               <Copy className="size-[14px] shrink-0" />
             </div>

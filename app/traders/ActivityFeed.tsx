@@ -1,12 +1,10 @@
-import React from 'react'
+import React from "react"
 
-import { useCurrencyFormatter } from '../../hooks'
-
-import { Skeleton } from '../../components/ui'
-
-import { formatAddress } from '../../utils/format'
-import { cn, getTimeDifference } from '../../utils'
-import { ActivityFeed as ActivityFeedI } from '../../types'
+import { Skeleton } from "../../components/ui"
+import { useCurrencyFormatter } from "../../hooks"
+import { ActivityFeed as ActivityFeedI } from "../../types"
+import { cn, getTimeDifference } from "../../utils"
+import { formatAddress } from "../../utils/format"
 
 type Props = {
   data?: ActivityFeedI[]
@@ -24,8 +22,8 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
           .map((_, index) => (
             <div
               key={index}
-              className={cn('flex items-center gap-4 truncate p-2', {
-                'bg-background-surface': index % 2 !== 0,
+              className={cn("flex items-center gap-4 truncate p-2", {
+                "bg-background-surface": index % 2 !== 0,
               })}
             >
               <Skeleton className="h-5 w-8" />
@@ -49,9 +47,9 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
         <div key={index} className="flex shrink-0 items-center gap-4 truncate p-2 odd:bg-[#171821]">
           <p className="w-8 text-text-muted">{getTimeDifference(entry.block_time)}</p>
           <p className="text-wrap text-text-secondary">
-            {formatAddress(entry.wallet_address)} {entry.type.toLowerCase()}{' '}
-            {formatCurrency(entry.size_delta, { abbreviate: true })} {entry.index_token.denom}{' '}
-            {entry.is_long ? 'LONG' : 'SHORT'} on {entry.protocol}
+            {formatAddress(entry.wallet_address)} {entry.type.toLowerCase()}{" "}
+            {formatCurrency(entry.size_delta, { abbreviate: true })} {entry.index_token.denom}{" "}
+            {entry.is_long ? "LONG" : "SHORT"} on {entry.protocol}
           </p>
         </div>
       ))}

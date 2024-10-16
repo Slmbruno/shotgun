@@ -1,11 +1,11 @@
-import { create } from 'zustand'
-import { immer } from 'zustand/middleware/immer'
-import { devtools, persist } from 'zustand/middleware'
-import { VisibilityState } from '@tanstack/react-table'
+import { VisibilityState } from "@tanstack/react-table"
+import { create } from "zustand"
+import { devtools, persist } from "zustand/middleware"
+import { immer } from "zustand/middleware/immer"
 
-import { FilterKey } from '../types'
-import { CurrencyKeys } from '../types/currencies'
-import { FILTER_DEFAULTS, Filters } from '../constants/filters'
+import { FILTER_DEFAULTS, Filters } from "../constants/filters"
+import { FilterKey } from "../types"
+import { CurrencyKeys } from "../types/currencies"
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
@@ -61,9 +61,9 @@ interface CurrencyInfo {
 }
 
 export enum DateFormat {
-  EN_GB = 'en-GB',
-  EN_US = 'en-US',
-  EN_ZA = 'en-ZA',
+  EN_GB = "en-GB",
+  EN_US = "en-US",
+  EN_ZA = "en-ZA",
 }
 
 interface Actions {
@@ -106,7 +106,7 @@ const useSettingsStore = create<SettingsState>()(
         currency: {
           id: null,
           key: CurrencyKeys.USD,
-          symbol: '$',
+          symbol: "$",
         },
         devMode: false,
         globalColumnVisibility: initialGlobalColumnVisibility,
@@ -180,14 +180,14 @@ const useSettingsStore = create<SettingsState>()(
         },
       })),
       {
-        name: 'settings',
+        name: "settings",
         partialize: (state) =>
-          Object.fromEntries(Object.entries(state).filter(([key]) => !['actions'].includes(key))),
+          Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
       }
     ),
     {
-      name: 'Settings',
-      enabled: process.env.NODE_ENV === 'development',
+      name: "Settings",
+      enabled: process.env.NODE_ENV === "development",
       trace: true,
     }
   )

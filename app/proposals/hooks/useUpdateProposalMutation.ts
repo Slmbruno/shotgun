@@ -1,10 +1,10 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { toast } from 'sonner'
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
-import { Proposal } from '../types'
-import { queryKeys } from '../constants/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import handleApiResponse from '../../../utils/api'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../constants/queryKeys"
+import { Proposal } from "../types"
 
 const useUpdateProposalMutation = (proposalId: string, authToken?: string) => {
   const queryClient = useQueryClient()
@@ -14,13 +14,13 @@ const useUpdateProposalMutation = (proposalId: string, authToken?: string) => {
     mutationFn: async (proposal: Proposal) => {
       const url = new URL(`${apiBaseUrl}/proposals/${proposal.id}`)
 
-      authToken && url.searchParams.append('auth_token', authToken)
+      authToken && url.searchParams.append("auth_token", authToken)
 
       const res = await fetch(url.toString(), {
-        method: 'PUT',
+        method: "PUT",
         headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
+          accept: "application/json",
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(proposal),
       })
@@ -28,10 +28,10 @@ const useUpdateProposalMutation = (proposalId: string, authToken?: string) => {
       return handleApiResponse(res)
     },
 
-    onError: () => toast('There was an error updating this proposal'),
+    onError: () => toast("There was an error updating this proposal"),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.proposalsAdmin })
-      toast('Proposal successfully updated')
+      toast("Proposal successfully updated")
     },
   })
 }

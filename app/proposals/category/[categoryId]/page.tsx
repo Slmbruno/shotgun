@@ -1,12 +1,10 @@
-'use client'
+"use client"
 
-import React, { useEffect, useState } from 'react'
-import { toast } from 'sonner'
-import { File } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
-import { useParams, useRouter } from 'next/navigation'
-
-import { useAddVoteMutation, useDeleteVoteMutation } from '../../hooks'
+import React, { useEffect, useState } from "react"
+import { useParams, useRouter } from "next/navigation"
+import { useQuery } from "@tanstack/react-query"
+import { File } from "lucide-react"
+import { toast } from "sonner"
 
 import {
   Select,
@@ -14,15 +12,15 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../../../../components/ui/Select'
-import { Layout, SkeletonThread, Thread } from '../../components'
-
-import { cn } from '../../../../utils'
-import { useSettingsStore } from '../../../../stores'
-import { queryKeys } from '../../constants/queryKeys'
-import { apiBaseUrl } from '../../../../hooks/useCurrenciesApi'
-import { categoryPathLabelMap, categoryURLPathMap, statusLabel } from '../../utils'
-import { Proposal, ProposalSorting, ProposalStatus, ProposalCategory } from '../../types'
+} from "../../../../components/ui/Select"
+import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
+import { useSettingsStore } from "../../../../stores"
+import { cn } from "../../../../utils"
+import { Layout, SkeletonThread, Thread } from "../../components"
+import { queryKeys } from "../../constants/queryKeys"
+import { useAddVoteMutation, useDeleteVoteMutation } from "../../hooks"
+import { Proposal, ProposalCategory, ProposalSorting, ProposalStatus } from "../../types"
+import { categoryPathLabelMap, categoryURLPathMap, statusLabel } from "../../utils"
 
 function ProposalCategoryPage() {
   const [sortingMode, setSortingMode] = useState(ProposalSorting.TOPVOTED)
@@ -34,15 +32,15 @@ function ProposalCategoryPage() {
   const proposalCategory =
     Object.keys(categoryURLPathMap).find(
       (key) => categoryURLPathMap[key as ProposalCategory] === params.categoryId
-    ) || ''
+    ) || ""
 
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
   const walletQueryString = connectedWallet
     ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
-    : ''
+    : ""
 
-  const queryKey = queryKeys.filteredProposals(sortingMode, statusFilter || '', proposalCategory)
+  const queryKey = queryKeys.filteredProposals(sortingMode, statusFilter || "", proposalCategory)
 
   const { mutate: addVoteMutation, isPending: isAddLoading } = useAddVoteMutation()
   const { mutate: deleteVoteMutation, isPending: isDeleteLoading } = useDeleteVoteMutation()
@@ -53,9 +51,9 @@ function ProposalCategoryPage() {
       fetch(
         proposalCategory
           ? `${apiBaseUrl}/proposals?sort_type=${sortingMode}&proposal_category=${proposalCategory}&limit=9999&${walletQueryString}${
-              statusFilter ? `&proposal_status=${statusFilter}` : ''
+              statusFilter ? `&proposal_status=${statusFilter}` : ""
             }`
-          : ''
+          : ""
       ).then((res) => {
         if (!res.ok) {
           throw new Error()
@@ -67,13 +65,13 @@ function ProposalCategoryPage() {
 
   useEffect(() => {
     if (!Object.values(categoryURLPathMap).includes(params.categoryId as string)) {
-      router.push('/proposals')
+      router.push("/proposals")
     }
   }, [params.categoryId, router])
 
   const handleVoteClick = async (id: string, hasVoted: boolean) => {
     if (!connectedWallet) {
-      toast('You need to connect a wallet to vote on proposals')
+      toast("You need to connect a wallet to vote on proposals")
       return
     }
 
@@ -93,10 +91,10 @@ function ProposalCategoryPage() {
       <button
         {...props}
         className={cn(
-          'rounded-full border border-background-surface1 px-4 py-2',
+          "rounded-full border border-background-surface1 px-4 py-2",
           active
-            ? 'bg-background-surface1 text-white'
-            : 'bg-background-surface text-text-secondary hover:bg-[#34384E]'
+            ? "bg-background-surface1 text-white"
+            : "bg-background-surface text-text-secondary hover:bg-[#34384E]"
         )}
       >
         {children}

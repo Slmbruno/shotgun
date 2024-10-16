@@ -1,6 +1,6 @@
-import React from 'react'
+import React from "react"
 
-import { useCurrencyFormatter } from '../../hooks'
+import { useCurrencyFormatter } from "../../hooks"
 
 interface Props {
   vol: number
@@ -13,7 +13,7 @@ const OpenInterestCell = ({ vol, orders }: Props) => {
   return (
     <div className="flex flex-col items-end">
       <p>{formatCurrency(vol)}</p>
-      <p className="text-text-muted">{`${orders} Order${orders === 1 ? '' : 's'}`}</p>
+      <p className="text-text-muted">{`${orders} Order${orders === 1 ? "" : "s"}`}</p>
     </div>
   )
 }

@@ -1,27 +1,27 @@
-'use client'
+"use client"
 
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import { Image, ImagesStack } from '../../../components/ui'
-import CurrencyCell from '../../../components/tableCells/CurrencyCell'
+import CurrencyCell from "~/components/tableCells/CurrencyCell"
+import SentimentCell from "~/components/tableCells/SentimentCell"
+import { Image, ImagesStack } from "~/components/ui"
 
-import { MarketGlobalStats } from '../../../types'
-import { PROTOCOLS } from '../../../constants/protocols'
-import { formatPercentage } from '../../../utils/format'
-import SentimentCell from '../../../components/tableCells/SentimentCell'
+import { PROTOCOLS } from "~/constants/protocols"
+import { MarketGlobalStats } from "~/types"
+import { formatPercentage } from "~/utils/format"
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
 export const columns = [
   columnHelper.display({
-    header: 'Protocol',
+    header: "Protocol",
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
-        {row.original.aggregate_by === 'TOKEN' ? (
+        {row.original.aggregate_by === "TOKEN" ? (
           <>
             <Image
               alt=""
-              src={row.original.token.image || ''}
+              src={row.original.token.image || ""}
               className="size-6 shrink-0 rounded-full border border-border-secondary"
             />
             <div>
@@ -52,7 +52,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Open Interest',
+    header: "Open Interest",
     cell: ({ row }) => (
       <CurrencyCell
         vol={row.original.long_total_volume + row.original.short_total_volume}
@@ -61,21 +61,21 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Long Volume',
+    header: "Long Volume",
     cell: ({ row }) => (
       <CurrencyCell vol={row.original.long_total_volume} orders={row.original.long_total_count} />
     ),
   }),
   columnHelper.display({
-    header: 'Short Volume',
+    header: "Short Volume",
     cell: ({ row }) => (
       <CurrencyCell vol={row.original.short_total_volume} orders={row.original.short_total_count} />
     ),
   }),
   columnHelper.display({
-    header: 'Avg. Funding Rate',
+    header: "Avg. Funding Rate",
     cell: ({ row }) => {
-      return row.original.aggregate_by === 'TOKEN' && row.original.avg_funding_rate ? (
+      return row.original.aggregate_by === "TOKEN" && row.original.avg_funding_rate ? (
         <p>{formatPercentage(row.original.avg_funding_rate, { decimals: 4 })}</p>
       ) : (
         <>--/--</>
@@ -83,7 +83,7 @@ export const columns = [
     },
   }),
   columnHelper.display({
-    header: 'Sentiment',
+    header: "Sentiment",
     cell: ({ row }) => <SentimentCell data={row.original} />,
   }),
 ]

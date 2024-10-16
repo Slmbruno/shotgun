@@ -1,24 +1,24 @@
-'use client'
+"use client"
 
-import React from 'react'
-import Highcharts from 'highcharts'
-import HighchartsReact from 'highcharts-react-official'
-import noData from 'highcharts/modules/no-data-to-display'
+import React from "react"
+import Highcharts from "highcharts"
+import HighchartsReact from "highcharts-react-official"
+import noData from "highcharts/modules/no-data-to-display"
 
-import { SeriesMap } from '../../utils/timeSeries'
-import { formatPercentage } from '../../utils/format'
-import { defaultChartOptions } from '../../constants/charts'
-import { ProtocolKeys, PROTOCOLS } from '../../constants/protocols'
+import { defaultChartOptions } from "../../../constants/charts"
+import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { formatPercentage } from "../../../utils/format"
+import { SeriesMap } from "../../../utils/timeSeries"
 
-if (typeof Highcharts === 'object') {
+if (typeof Highcharts === "object") {
   noData(Highcharts)
 }
 
 const yAxisOptions = {
   allowDecimals: true,
-  title: { text: '' },
-  gridLineColor: '#2D3247',
-  labels: { format: '{value}%', style: { color: '#2D3247' } },
+  title: { text: "" },
+  gridLineColor: "#2D3247",
+  labels: { format: "{value}%", style: { color: "#2D3247" } },
 }
 
 type Props = {
@@ -33,9 +33,9 @@ const FundingRateChart = ({ data }: Props) => {
     ...defaultChartOptions,
     xAxis: {
       crosshair: true,
-      type: 'datetime',
-      labels: { style: { color: '#2D3247' } },
-      dateTimeLabelFormats: { day: '%d %b' },
+      type: "datetime",
+      labels: { style: { color: "#2D3247" } },
+      dateTimeLabelFormats: { day: "%d %b" },
     },
     legend: {
       ...defaultChartOptions.legend,
@@ -46,7 +46,7 @@ const FundingRateChart = ({ data }: Props) => {
       padding: 10,
       itemStyle: {
         ...defaultChartOptions.legend?.itemStyle,
-        padding: '8px',
+        padding: "8px",
       },
       labelFormatter: function () {
         if (!Object.keys(PROTOCOLS).includes(this.name)) {
@@ -67,25 +67,25 @@ const FundingRateChart = ({ data }: Props) => {
     yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
     series: data.map((entry) => ({
       stack: 0,
-      type: 'column' as const,
+      type: "column" as const,
       marker: { enabled: false },
       data: entry.series,
       name: entry.name,
       zones: [
         {
           value: 0,
-          color: '#E57070',
-          borderColor: '#E57070',
+          color: "#E57070",
+          borderColor: "#E57070",
         },
         {
-          color: '#99B78E',
-          borderColor: '#99B78E',
+          color: "#99B78E",
+          borderColor: "#99B78E",
         },
       ],
     })),
     plotOptions: {
       column: {
-        stacking: 'normal',
+        stacking: "normal",
         borderWidth: 0,
         borderRadius: 0,
       },
@@ -93,10 +93,10 @@ const FundingRateChart = ({ data }: Props) => {
     tooltip: {
       ...defaultChartOptions.tooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
-        if (!this.points) return ''
+        if (!this.points) return ""
 
         let s = ` <p style="color: #606B83; margin-bottom: 4px;">
-                    ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+                    ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
                   </p>`
 
         this.points.forEach((point) => {

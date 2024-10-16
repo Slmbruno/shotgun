@@ -1,52 +1,31 @@
-'use client'
+"use client"
 
-import { useMemo } from 'react'
-import Head from 'next/head'
-import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from 'nuqs'
+import { useMemo } from "react"
+import Head from "next/head"
+import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useIsDesktop } from '../../hooks'
-import { useFRTimeSeriesByProtocolQuery } from './hooks'
-
+import { TabButton } from "../../components/ui"
 import {
   Select,
-  SelectItem,
-  SelectValue,
   SelectContent,
+  SelectItem,
   SelectTrigger,
-} from '../../components/ui/Select'
-import FRStats from './FRStats'
-import Loading from '../loading'
-import FundingRateTable from './FundingRateTable'
-import FundingRateChart from './FundingRateChart'
-
-import { cn } from '../../utils'
-import { mapSeriesData } from '../../utils/timeSeries'
-import { ComboboxDemo } from '../open-interest/Combobox'
-import { allProtocols, ProtocolKeys } from '../../constants/protocols'
-import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from '../../types'
-
-type Props = {
-  active: boolean
-} & React.ButtonHTMLAttributes<HTMLButtonElement>
-
-//TODO: DUPLICATED
-const TabButton = ({ active, children, ...props }: Props) => {
-  return (
-    <button
-      {...props}
-      className={cn(
-        'rounded-full border border-background-surface1 px-3 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm',
-        active ? 'bg-background-surface1 text-white' : 'bg-background-surface hover:bg-[#34384E]'
-      )}
-    >
-      {children}
-    </button>
-  )
-}
+  SelectValue,
+} from "../../components/ui/Select"
+import { allProtocols, ProtocolKeys } from "../../constants/protocols"
+import { useIsDesktop } from "../../hooks"
+import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
+import { mapSeriesData } from "../../utils/timeSeries"
+import Loading from "../loading"
+import { ComboboxDemo } from "../open-interest/Combobox"
+import FRStats from "./components/FRStats"
+import FundingRateChart from "./components/FundingRateChart"
+import FundingRateTable from "./components/FundingRateTable"
+import { useFRTimeSeriesByProtocolQuery } from "./hooks"
 
 function FundingRate() {
   const [{ token, tier, protocols, secondaryTab }, setParams] = useQueryStates({
-    token: parseAsString.withDefault('BTC'),
+    token: parseAsString.withDefault("BTC"),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH),
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
@@ -73,7 +52,7 @@ function FundingRate() {
   const isDesktop = useIsDesktop()
 
   return (
-    <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
+    <div className="relative flex h-full flex-col">
       <Head>
         <title>Funding Rate</title>
       </Head>
@@ -93,6 +72,7 @@ function FundingRate() {
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
+              secondary
               key={index}
               active={secondaryTab === tab}
               onClick={() => setParams({ secondaryTab: tab })}
@@ -127,15 +107,13 @@ function FundingRate() {
             </Select>
           </div>
 
-          <div className="grid h-80">
-            {isLoading ? (
-              <div className="grid place-content-center">
-                <Loading />
-              </div>
-            ) : (
-              <FundingRateChart data={seriesData} />
-            )}
-          </div>
+          {isLoading ? (
+            <div className="grid place-content-center">
+              <Loading />
+            </div>
+          ) : (
+            <FundingRateChart data={seriesData} />
+          )}
         </div>
       </div>
     </div>

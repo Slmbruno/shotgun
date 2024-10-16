@@ -1,33 +1,31 @@
-'use client'
+"use client"
 
-import Head from 'next/head'
-import { useState } from 'react'
-import { Settings } from 'lucide-react'
+import { useState } from "react"
+import Head from "next/head"
+import { Settings } from "lucide-react"
 
-import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from '../../hooks'
+import ConnectButton from "../../components/ConnectButton"
+import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../components/ui"
+import UnderlineTab from "../../components/ui/UnderlineTab"
+import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from "../../hooks"
+import { useSettingsStore } from "../../stores"
+import { formatAmount, formatPercentage } from "../../utils/format"
+import OrdersTable from "../orders/OrdersTable"
+import StockChart from "./StockChart"
 
-import StockChart from './StockChart'
-import OrdersTable from '../orders/OrdersTable'
-import ConnectButton from '../../components/ConnectButton'
-import UnderlineTab from '../../components/ui/UnderlineTab'
-
-import { useSettingsStore } from '../../stores'
-import { formatAmount, formatPercentage } from '../../utils/format'
-import { Button, Image, Input, Slider, TabButton, TabSwitch } from '../../components/ui'
-
-const tabs = ['Routes', 'Order Book'] as const
+const tabs = ["Routes", "Order Book"] as const
 type Tab = (typeof tabs)[number]
 
-const tableTabs = ['Portfolio', 'Current Orders', 'Pending Orders', 'History'] as const
+const tableTabs = ["Portfolio", "Current Orders", "Pending Orders", "History"] as const
 type TableTab = (typeof tableTabs)[number]
 
-const filterTabs = ['Protocol', 'Limit', 'Stop Market'] as const
+const filterTabs = ["Protocol", "Limit", "Stop Market"] as const
 type FilterTab = (typeof filterTabs)[number]
 
 function Trade() {
-  const [activeTab, setActiveTab] = useState<Tab>('Routes')
-  const [filterTab, setFilterTab] = useState<FilterTab>('Protocol')
-  const [activeTableTab, setActiveTableTab] = useState<TableTab>('Portfolio')
+  const [activeTab, setActiveTab] = useState<Tab>("Routes")
+  const [filterTab, setFilterTab] = useState<FilterTab>("Protocol")
+  const [activeTableTab, setActiveTableTab] = useState<TableTab>("Portfolio")
 
   const isDesktop = useIsDesktop()
 

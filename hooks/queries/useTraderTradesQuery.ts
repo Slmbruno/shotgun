@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { Trade } from '../../types'
-import handleApiResponse from '../../utils/api'
-import { apiBaseUrl } from './../useCurrenciesApi'
-import { ProtocolKeys } from '../../constants/protocols'
-import { queryKeys } from '../../constants/queryKeys'
+import { ProtocolKeys } from "../../constants/protocols"
+import { queryKeys } from "../../constants/queryKeys"
+import { Trade } from "../../types"
+import handleApiResponse from "../../utils/api"
+import { apiBaseUrl } from "./../useCurrenciesApi"
 
 const useTraderTradesQuery = (traderAddress: string, protocol: ProtocolKeys | null) => {
   return useQuery<Trade[]>({
@@ -13,7 +13,7 @@ const useTraderTradesQuery = (traderAddress: string, protocol: ProtocolKeys | nu
       const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/trades`)
 
       if (protocol) {
-        url.searchParams.append('protocol', protocol)
+        url.searchParams.append("protocol", protocol)
       }
 
       const res = await fetch(url.toString())

@@ -1,17 +1,15 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import Identicon from 'react-identicons'
-import { MessageSquare } from 'lucide-react'
+import React, { useState } from "react"
+import { MessageSquare } from "lucide-react"
+import Identicon from "react-identicons"
 
-import { useDateFormatter } from '../../../hooks'
-
-import VoteButtons from './VoteButtons'
-import ThreadDialog from './ThreadDialog'
-
-import { Comment } from './types'
-import { formatAddress } from '../../../utils/format'
-import { TableCell, TableRow } from '../../../components/ui/Table'
+import { TableCell, TableRow } from "../../../components/ui/Table"
+import { useDateFormatter } from "../../../hooks"
+import { formatAddress } from "../../../utils/format"
+import ThreadDialog from "./ThreadDialog"
+import { Comment } from "./types"
+import VoteButtons from "./VoteButtons"
 
 type Props = {
   comment: Comment

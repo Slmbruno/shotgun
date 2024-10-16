@@ -1,7 +1,7 @@
-export { default as Thread } from './Thread'
-export { default as Layout } from './Layout'
-export { default as StatusList } from './StatusList'
-export { default as AdminTable } from './AdminTable'
-export { default as ThreadSummary } from './ThreadSummary'
-export { default as SkeletonThread } from './SkeletonThread'
-export { default as VotingIndicator } from './VotingIndicator'
+export { default as Thread } from "./Thread"
+export { default as Layout } from "./Layout"
+export { default as StatusList } from "./StatusList"
+export { default as AdminTable } from "./AdminTable"
+export { default as ThreadSummary } from "./ThreadSummary"
+export { default as SkeletonThread } from "./SkeletonThread"
+export { default as VotingIndicator } from "./VotingIndicator"

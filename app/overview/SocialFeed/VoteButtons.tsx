@@ -1,12 +1,11 @@
-import React from 'react'
-import { toast } from 'sonner'
-import { ArrowBigDown, ArrowBigUp } from 'lucide-react'
+import React from "react"
+import { ArrowBigDown, ArrowBigUp } from "lucide-react"
+import { toast } from "sonner"
 
-import useAddUpVoteMutation from './useAddUpVoteMutation'
-import useDeleteUpVoteMutation from './useDeleteUpVoteMutation'
-
-import { Comment } from './types'
-import { useSettingsStore } from '../../../stores'
+import { useSettingsStore } from "../../../stores"
+import { Comment } from "./types"
+import useAddUpVoteMutation from "./useAddUpVoteMutation"
+import useDeleteUpVoteMutation from "./useDeleteUpVoteMutation"
 
 type Props = {
   comment: Comment
@@ -25,7 +24,7 @@ const VoteButtons = ({ comment }: Props) => {
           e.stopPropagation()
 
           if (!wallet) {
-            toast('Connect wallet to proceed!')
+            toast("Connect wallet to proceed!")
             return
           }
 
@@ -42,7 +41,7 @@ const VoteButtons = ({ comment }: Props) => {
           e.stopPropagation()
 
           if (!wallet) {
-            toast('Connect wallet to proceed!')
+            toast("Connect wallet to proceed!")
             return
           }
 

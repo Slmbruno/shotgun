@@ -1,24 +1,22 @@
-import { useMemo, useState } from 'react'
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from '@tanstack/react-table'
+import { useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 
-import { useIsDesktop } from '../../../../hooks'
-import { useTradeQuery } from '../../../../hooks/queries'
-
+import TableFallback from "../../../../components/TableFallback"
+import { Skeleton } from "../../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
   TableBody,
+  TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
   TableRow,
-  TableCell,
-} from '../../../../components/ui/Table'
-import { Skeleton } from '../../../../components/ui'
-import TableFallback from '../../../../components/TableFallback'
-
-import { columns } from './columns'
-import { cn } from '../../../../utils'
-import { Trade } from '../../../../types'
+} from "../../../../components/ui/Table"
+import { useIsDesktop } from "../../../../hooks"
+import { useTradeQuery } from "../../../../hooks/queries"
+import { Trade } from "../../../../types"
+import { cn } from "../../../../utils"
+import { columns } from "./columns"
 
 interface Props {
   tradeId: string
@@ -31,8 +29,8 @@ const TradeSecondaryTable = ({ tradeId }: Props) => {
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     Trader: !isDesktop,
-    'Paid Fees': isDesktop,
-    'Unr. PnL': isDesktop,
+    "Paid Fees": isDesktop,
+    "Unr. PnL": isDesktop,
   })
 
   const data = useMemo(
@@ -64,8 +62,8 @@ const TradeSecondaryTable = ({ tradeId }: Props) => {
               <TableHead
                 key={header.id}
                 colSpan={header.colSpan}
-                className={cn(header.id === 'Liquidation' ? 'flex-[2]' : 'flex-1', {
-                  ['justify-end']: header.id === 'Fees' || header.id === 'Funding',
+                className={cn(header.id === "Liquidation" ? "flex-[2]" : "flex-1", {
+                  ["justify-end"]: header.id === "Fees" || header.id === "Funding",
                 })}
               >
                 {!header.isPlaceholder &&
@@ -83,8 +81,8 @@ const TradeSecondaryTable = ({ tradeId }: Props) => {
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id}
-                  className={cn(cell.column.id === 'Liquidation' ? 'flex-[2]' : 'flex-1', {
-                    ['justify-end']: cell.column.id === 'Fees' || cell.column.id === 'Funding',
+                  className={cn(cell.column.id === "Liquidation" ? "flex-[2]" : "flex-1", {
+                    ["justify-end"]: cell.column.id === "Fees" || cell.column.id === "Funding",
                   })}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

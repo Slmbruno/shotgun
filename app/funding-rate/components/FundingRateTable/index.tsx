@@ -1,29 +1,27 @@
-'use client'
+"use client"
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState } from "react"
 import {
-  flexRender,
-  useReactTable,
-  getCoreRowModel,
   createColumnHelper,
-} from '@tanstack/react-table'
-import { Search, Share2, Star } from 'lucide-react'
-import { parseAsInteger, parseAsStringEnum, useQueryStates } from 'nuqs'
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+} from "@tanstack/react-table"
+import { Search, Share2, Star } from "lucide-react"
+import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import useDebounce from '../../../hooks/useDebounce'
-import useFRQuery, { FREntry } from '../hooks/useFRQuery'
-
-import FRCell from './FRCell'
-import ExchangesDialog from '../ExchangesDialog'
-import TableFooter from '../../../components/TableFooter'
-import TableFallback from '../../../components/TableFallback'
-import { Button, Image, Input, Skeleton, TabButton } from '../../../components/ui'
-
-import { cn } from '../../../utils'
-import { ExchangeType, exchangeTypeLabelMap } from '../../../types'
-import { ProtocolKeys, PROTOCOLS } from '../../../constants/protocols'
-import { useIsDesktop } from '../../../hooks'
-import { TableBody } from '../../../components/ui/Table'
+import TableFallback from "../../../../components/TableFallback"
+import TableFooter from "../../../../components/TableFooter"
+import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
+import { TableBody } from "../../../../components/ui/Table"
+import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
+import { useDebounce, useIsDesktop } from "../../../../hooks"
+import { ExchangeType, exchangeTypeLabelMap } from "../../../../types"
+import { cn } from "../../../../utils"
+import { useFRQuery } from "../../hooks"
+import { FREntry } from "../../hooks/useFRQuery"
+import ExchangesDialog from "../ExchangesDialog"
+import FRCell from "./FRCell"
 
 const columnHelper = createColumnHelper<FREntry>()
 
@@ -40,7 +38,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
     primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
   })
 
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState("")
 
   const debouncedInput = useDebounce(inputValue, 500)
 
@@ -53,24 +51,24 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
   })
 
   const data = useMemo(
-    () => (isLoading ? Array(10).fill({}) : tableData?.data || []),
+    () => (isLoading ? Array(PAGE_SIZE).fill({}) : tableData?.data || []),
     [isLoading, tableData]
   )
 
   const columns = useMemo(
     () => [
       columnHelper.display({
-        header: '',
-        id: 'favorites',
+        header: "",
+        id: "favorites",
         cell: ({}) => <Star className="stroke-destructive-focus" size={16} />,
       }),
       columnHelper.display({
-        header: 'Token',
+        header: "Token",
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
             <Image
               alt=""
-              src={row.original.token.image || ''}
+              src={row.original.token.image || ""}
               className="size-4 rounded-full border border-border"
             />
             <p>{row.original.token.denom}</p>
@@ -100,7 +98,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-11 w-full" /> }))
         : columns,
     [isLoading, columns]
   )
@@ -139,6 +137,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
               onChange={(e) => setInputValue(e.target.value)}
             />
           )}
+
           <ExchangesDialog setProtocols={setProtocols} />
 
           <Button variant="outline" size="icon">
@@ -169,20 +168,20 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      'flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-                      header.id === 'favorites' ? 'w-8' : 'flex-1',
+                      "flex px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none",
+                      header.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
                       {
-                        ['justify-end']: header.id !== 'Token',
+                        ["justify-end"]: header.id !== "Token",
                       }
                     )}
                   >
                     {!header.isPlaceholder && (
                       <div
                         className={cn(
-                          'flex items-center gap-1 truncate',
+                          "flex items-center gap-1 truncate",
                           header.column.getCanSort()
-                            ? 'cursor-pointer select-none hover:text-text'
-                            : 'pointer-events-none'
+                            ? "cursor-pointer select-none hover:text-text"
+                            : "pointer-events-none"
                         )}
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
@@ -202,11 +201,9 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                     <td
                       key={cell.id}
                       className={cn(
-                        'flex items-center truncate',
-                        cell.column.id === 'favorites' ? 'w-8' : 'flex-1',
-                        {
-                          'border-t border-border-background': index > 0,
-                        }
+                        "flex items-center truncate",
+                        cell.column.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
+                        { "border-t border-border-background": index > 0 }
                       )}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

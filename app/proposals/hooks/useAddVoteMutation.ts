@@ -1,10 +1,10 @@
-import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query'
+import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query"
 
-import { Proposal } from '../types'
-import { queryKeys } from '../constants/queryKeys'
-import { useSettingsStore } from '../../../stores'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import handleApiResponse from '../../../utils/api'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { useSettingsStore } from "../../../stores"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../constants/queryKeys"
+import { Proposal } from "../types"
 
 function useAddVoteMutation() {
   const connectedWallet = useSettingsStore((s) => s.wallet)
@@ -21,14 +21,14 @@ function useAddVoteMutation() {
       const url = new URL(`${apiBaseUrl}/proposals/${proposalId}/vote`)
 
       if (connectedWallet) {
-        url.searchParams.append('wallet_address', connectedWallet.address.toString())
+        url.searchParams.append("wallet_address", connectedWallet.address.toString())
       }
 
       const res = await fetch(url.toString(), {
-        method: 'POST',
+        method: "POST",
         headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
+          accept: "application/json",
+          "Content-Type": "application/json",
         },
       })
 

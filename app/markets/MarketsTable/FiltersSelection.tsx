@@ -1,11 +1,9 @@
-import React from 'react'
-import { X } from 'lucide-react'
+import React from "react"
+import { X } from "lucide-react"
 
-import { useMarketTokens } from '../../../hooks'
-
-import { Image } from '../../../components/ui'
-
-import { PROTOCOLS, ProtocolKeys } from '../../../constants/protocols'
+import { Image } from "../../../components/ui"
+import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { useMarketTokens } from "../../../hooks"
 
 interface Props {
   tokensState: [string[], React.Dispatch<React.SetStateAction<string[]>>]
@@ -63,7 +61,7 @@ const FiltersSelection = ({ tokensState, protocolsState }: Props) => {
             <div className="flex flex-1 items-center gap-1">
               <Image
                 alt=""
-                src={data[token].image || ''}
+                src={data[token].image || ""}
                 className="size-3 shrink-0 rounded-full border border-secondary"
               />
               <p className="whitespace-nowrap">{data[token].denom}</p>

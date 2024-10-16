@@ -1,25 +1,23 @@
-'use client'
+"use client"
 
-import React, { useMemo } from 'react'
-import { Copy } from 'lucide-react'
-import Identicon from 'react-identicons'
+import React, { useMemo } from "react"
+import { Copy } from "lucide-react"
+import Identicon from "react-identicons"
 
-import { useIsDesktop } from '../../../hooks'
-import { useTradeTimeSeries } from '../../../hooks/queries'
-
-import TradeTable from './TradeTable'
-import TradeChart from './TradeChart'
-import { Image } from '../../../components/ui'
-import TradeActionsTable from './TradeActionsTable'
-import TradeSecondaryTable from './TradeSecondaryTable'
-import FavoritesButton from '../../traders/Favorites/FavoritesButton'
-
-import { Trade } from '../../../types'
-import { copyClipboard } from '../../../utils'
-import { PROTOCOLS } from '../../../constants/protocols'
-import { TimeSeriesMap } from '../../../utils/timeSeries'
-import { formatAddress } from '../../../utils/format'
-import { Sheet, SheetContent, SheetTitle } from '../../../components/ui/Sheet'
+import { Image } from "../../../components/ui"
+import { Sheet, SheetContent, SheetTitle } from "../../../components/ui/Sheet"
+import { PROTOCOLS } from "../../../constants/protocols"
+import { useIsDesktop } from "../../../hooks"
+import { useTradeTimeSeries } from "../../../hooks/queries"
+import { Trade } from "../../../types"
+import { copyClipboard } from "../../../utils"
+import { formatAddress } from "../../../utils/format"
+import { TimeSeriesMap } from "../../../utils/timeSeries"
+import FavoritesButton from "../../traders/Favorites/FavoritesButton"
+import TradeActionsTable from "./TradeActionsTable"
+import TradeChart from "./TradeChart"
+import TradeSecondaryTable from "./TradeSecondaryTable"
+import TradeTable from "./TradeTable"
 
 const mapSeriesData = (
   //TODO

@@ -1,20 +1,20 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
+import { ForwardRefExoticComponent, RefAttributes } from "react"
+import { motion } from "framer-motion"
+import { LucideProps } from "lucide-react"
 
-import { cn } from '../../utils'
-import { LucideProps } from 'lucide-react'
-import { ForwardRefExoticComponent, RefAttributes } from 'react'
+import { cn } from "../../utils"
 
 interface Props<T> {
   tabs: {
     value: T
     label: string
-    Icon?: ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>
+    Icon?: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>
   }[]
   activeTab: T
-  size?: 'small' | 'medium' | 'large'
-  variant?: 'default' | 'secondary'
+  size?: "small" | "medium" | "large"
+  variant?: "default" | "secondary"
   className?: string
   pillClassname?: string
   role?: string
@@ -25,20 +25,20 @@ const TabSwitch = <T extends string>({
   tabs,
   activeTab,
   onChange,
-  className = '',
-  pillClassname = '',
-  size = 'medium',
-  variant = 'default',
-  role = 'switch',
+  className = "",
+  pillClassname = "",
+  size = "medium",
+  variant = "default",
+  role = "switch",
 }: Props<T>) => {
   return (
     <div
       className={cn(
-        'relative flex gap-1 border border-border-secondary bg-background p-0.5 text-center',
+        "relative flex gap-1 border border-border-secondary bg-background p-0.5 text-center",
         {
-          'h-7 rounded-md': size === 'small',
-          'h-9 rounded-[10px]': size === 'medium',
-          'h-10 rounded-[10px]': size === 'large',
+          "h-7 rounded-md": size === "small",
+          "h-9 rounded-[10px]": size === "medium",
+          "h-10 rounded-[10px]": size === "large",
         },
         className
       )}
@@ -48,16 +48,16 @@ const TabSwitch = <T extends string>({
           key={index}
           onClick={() => onChange(tab.value)}
           className={cn(
-            'relative grid w-full place-content-center whitespace-nowrap transition',
-            activeTab === tab.value ? 'text-primary' : 'text-text-secondary',
+            "relative grid w-full place-content-center whitespace-nowrap transition",
+            activeTab === tab.value ? "text-primary" : "text-text-secondary",
             {
-              'hover:bg-hover': variant === 'default' && activeTab !== tab.value,
-              'hover:bg-hover-secondary': variant === 'secondary' && activeTab !== tab.value,
+              "hover:bg-hover": variant === "default" && activeTab !== tab.value,
+              "hover:bg-hover-secondary": variant === "secondary" && activeTab !== tab.value,
             },
             {
-              'px-1': size === 'small',
-              'px-2': size === 'medium',
-              'px-3': size === 'large',
+              "px-1": size === "small",
+              "px-2": size === "medium",
+              "px-3": size === "large",
             }
           )}
         >
@@ -66,12 +66,12 @@ const TabSwitch = <T extends string>({
           {activeTab === tab.value && (
             <motion.span
               layoutId={`pill-tab-${role}`}
-              transition={{ type: 'spring', duration: 0.3 }}
+              transition={{ type: "spring", duration: 0.3 }}
               className={cn(
-                'absolute inset-0 z-0 rounded-[4px] text-text',
+                "absolute inset-0 z-0 rounded-[4px] text-text",
                 {
-                  'border border-[#282D42] bg-[#25283F]': variant === 'default',
-                  'bg-background': variant === 'secondary',
+                  "border border-[#282D42] bg-[#25283F]": variant === "default",
+                  "bg-background": variant === "secondary",
                 },
                 pillClassname
               )}

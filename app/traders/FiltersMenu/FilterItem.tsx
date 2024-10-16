@@ -1,10 +1,9 @@
-import React, { useState } from 'react'
-import { X } from 'lucide-react'
+import React, { useState } from "react"
+import { X } from "lucide-react"
 
-import { Checkbox, Input } from '../../../components/ui'
-
-import { Filter } from '../../../constants/filters'
-import { filterTypeLabelMap, statsKeysLabelMap } from '../../../types'
+import { Checkbox, Input } from "../../../components/ui"
+import { Filter } from "../../../constants/filters"
+import { filterTypeLabelMap, statsKeysLabelMap } from "../../../types"
 
 type Props = {
   filter: Filter
@@ -22,7 +21,7 @@ const FilterItem = ({ filter, index, onUpdate, onRemove }: Props) => {
         <Checkbox
           checked={filter.isActive}
           className="p-2 hover:!bg-inherit"
-          onCheckedChange={() => onUpdate(index, 'isActive', !filter.isActive)}
+          onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
         <p>{statsKeysLabelMap[filter.filter]}</p>
       </div>
@@ -36,7 +35,7 @@ const FilterItem = ({ filter, index, onUpdate, onRemove }: Props) => {
           sufix={filter.symbol}
           onChange={(e) => {
             setInputValue(e.target.value)
-            onUpdate(index, 'value', Number(e.target.value))
+            onUpdate(index, "value", Number(e.target.value))
           }}
         />
 

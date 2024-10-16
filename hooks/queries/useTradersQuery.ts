@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import handleApiResponse from '../../utils/api'
-import { Filter } from '../../constants/filters'
-import { apiBaseUrl } from './../useCurrenciesApi'
-import { ProtocolKeys } from '../../constants/protocols'
-import { queryKeys } from '../../constants/queryKeys'
-import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from '../../types'
+import { Filter } from "../../constants/filters"
+import { ProtocolKeys } from "../../constants/protocols"
+import { queryKeys } from "../../constants/queryKeys"
+import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "../../types"
+import handleApiResponse from "../../utils/api"
+import { apiBaseUrl } from "./../useCurrenciesApi"
 
 interface ApiResponse {
   response: TraderStats[]
@@ -39,22 +39,22 @@ const useTradersQuery = (
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/traders/tier_stats`)
 
-      url.searchParams.append('tier', tier)
-      url.searchParams.append('sort_direction', sortDir)
-      url.searchParams.append('limit', limit.toString())
-      protocols.forEach((protocol) => url.searchParams.append('protocols', protocol))
+      url.searchParams.append("tier", tier)
+      url.searchParams.append("sort_direction", sortDir)
+      url.searchParams.append("limit", limit.toString())
+      protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
       if (traderAddresses && traderAddresses.length > 0) {
         traderAddresses.forEach((address) =>
-          url.searchParams.append('traders_address_list', address)
+          url.searchParams.append("traders_address_list", address)
         )
       }
-      if (hasOpenTrade) url.searchParams.append('has_open_trade', hasOpenTrade.toString())
-      if (sortBy) url.searchParams.append('sort_by', sortBy)
+      if (hasOpenTrade) url.searchParams.append("has_open_trade", hasOpenTrade.toString())
+      if (sortBy) url.searchParams.append("sort_by", sortBy)
 
       const res = await fetch(`${url.toString()}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ stats_filters: filters, pagination }),
       })
 

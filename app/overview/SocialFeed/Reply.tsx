@@ -1,16 +1,14 @@
-import React, { useState } from 'react'
-import { toast } from 'sonner'
-import Identicon from 'react-identicons'
-import { MessageSquare } from 'lucide-react'
+import React, { useState } from "react"
+import { MessageSquare } from "lucide-react"
+import Identicon from "react-identicons"
+import { toast } from "sonner"
 
-import { useDateFormatter } from '../../../hooks'
-
-import CommentForm from './CommentForm'
-import VoteButtons from './VoteButtons'
-
-import { Comment } from './types'
-import { useSettingsStore } from '../../../stores'
-import { formatAddress } from '../../../utils/format'
+import { useDateFormatter } from "../../../hooks"
+import { useSettingsStore } from "../../../stores"
+import { formatAddress } from "../../../utils/format"
+import CommentForm from "./CommentForm"
+import { Comment } from "./types"
+import VoteButtons from "./VoteButtons"
 
 type Props = {
   reply: Comment
@@ -45,7 +43,7 @@ const Reply = ({ reply }: Props) => {
         <button
           onClick={() => {
             if (!wallet) {
-              toast('Connect wallet to proceed!')
+              toast("Connect wallet to proceed!")
               return
             }
 

@@ -1,9 +1,9 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
-import { cn } from '../utils'
-import { Trade } from '../types'
+import { Trade } from "../types"
+import { cn } from "../utils"
 
 function calculateHealthPercentage(
   isLong: boolean,
@@ -54,17 +54,17 @@ const LiquidationBar = ({ data }: Props) => {
     index_token.price
   )
 
-  if (data.status === 'LIQUIDATED') {
+  if (data.status === "LIQUIDATED") {
     return (
       <div className="flex h-0.5 w-full gap-0.5 rounded-full bg-[#21263D] lg:h-1">
-        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
-        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
-        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
-        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
-        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
-        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
-        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
-        <div className={cn('size-full rounded-full', 'bg-[#E57070]')} />
+        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
       </div>
     )
   }
@@ -74,12 +74,12 @@ const LiquidationBar = ({ data }: Props) => {
       <div
         style={{ width: `${healthPercentage}%` }}
         className={cn(
-          'h-full rounded-full',
+          "h-full rounded-full",
           healthPercentage < 10
-            ? 'bg-[#E57070]'
+            ? "bg-[#E57070]"
             : healthPercentage < 30
-              ? 'bg-progress'
-              : 'bg-[#80C69A]'
+              ? "bg-progress"
+              : "bg-[#80C69A]"
         )}
       />
     </div>

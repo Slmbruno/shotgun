@@ -1,10 +1,9 @@
-import React from 'react'
-import { Check } from 'lucide-react'
+import React from "react"
+import { Check } from "lucide-react"
 
-import FavoritesButton from '../../app/traders/Favorites/FavoritesButton'
-
-import { TraderStats } from '../../types'
-import { useSettingsStore } from '../../stores'
+import FavoritesButton from "../../app/traders/Favorites/FavoritesButton"
+import { useSettingsStore } from "../../stores"
+import { TraderStats } from "../../types"
 
 type Props = {
   data: TraderStats

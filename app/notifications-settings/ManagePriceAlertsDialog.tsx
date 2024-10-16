@@ -1,18 +1,18 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import React, { useState } from "react"
+import { ChevronRight } from "lucide-react"
 
+import { Button, Image, Input } from "../../components/ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
-  DialogContent,
-} from '../../components/ui/Dialog'
-import { Button, Image, Input } from '../../components/ui'
+} from "../../components/ui/Dialog"
 
 const ManagePriceAlertsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -38,11 +38,11 @@ const ManagePriceAlertsDialog = () => {
           <p className="p-4">Watchlist</p>
           <div className="flex flex-col">
             <div className="flex items-center gap-2 px-4 py-2">
-              <Image alt="" src="" className="size-7 rounded-full border" /> <p>OP</p>{' '}
+              <Image alt="" src="" className="size-7 rounded-full border" /> <p>OP</p>{" "}
               <span>Optimism</span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2">
-              <Image alt="" src="" className="size-7 rounded-full border" /> <p>OP</p>{' '}
+              <Image alt="" src="" className="size-7 rounded-full border" /> <p>OP</p>{" "}
               <span>Optimism</span>
             </div>
           </div>
@@ -50,11 +50,11 @@ const ManagePriceAlertsDialog = () => {
           <p className="p-4">All Coins</p>
           <div className="flex flex-col">
             <div className="flex items-center gap-2 px-4 py-2">
-              <Image alt="" src="" className="size-7 rounded-full border" /> <p>OP</p>{' '}
+              <Image alt="" src="" className="size-7 rounded-full border" /> <p>OP</p>{" "}
               <span>Optimism</span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2">
-              <Image alt="" src="" className="size-7 rounded-full border" /> <p>OP</p>{' '}
+              <Image alt="" src="" className="size-7 rounded-full border" /> <p>OP</p>{" "}
               <span>Optimism</span>
             </div>
           </div>

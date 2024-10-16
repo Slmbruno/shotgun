@@ -1,16 +1,16 @@
-'use client'
+"use client"
 
-import React, { useMemo } from 'react'
-import Highcharts from 'highcharts'
-import HighchartsReact from 'highcharts-react-official'
-import noData from 'highcharts/modules/no-data-to-display'
+import React, { useMemo } from "react"
+import Highcharts from "highcharts"
+import HighchartsReact from "highcharts-react-official"
+import noData from "highcharts/modules/no-data-to-display"
 
-import { ReferralSeriesData } from './page'
-import { TimeSeriesPoint } from '../../utils/timeSeries'
-import { defaultChartOptions } from '../../constants/charts'
-import { formatAmount } from '../../utils/format'
+import { defaultChartOptions } from "../../constants/charts"
+import { formatAmount } from "../../utils/format"
+import { TimeSeriesPoint } from "../../utils/timeSeries"
+import { ReferralSeriesData } from "./page"
 
-if (typeof Highcharts === 'object') {
+if (typeof Highcharts === "object") {
   noData(Highcharts)
 }
 
@@ -34,30 +34,30 @@ const Chart = ({ data }: Props) => {
   }, [data])
 
   const yAxisOptions = {
-    title: { text: '' },
+    title: { text: "" },
     min: 0,
     allowDecimals: false,
-    gridLineColor: '#2D3247',
-    labels: { style: { color: '#2D3247' } },
+    gridLineColor: "#2D3247",
+    labels: { style: { color: "#2D3247" } },
   }
 
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     chart: {
       ...defaultChartOptions.chart,
-      type: 'column',
+      type: "column",
     },
     legend: {
       ...defaultChartOptions.legend,
       enabled: true,
     },
-    xAxis: [{ labels: { style: { color: '#2D3247' } } }],
+    xAxis: [{ labels: { style: { color: "#2D3247" } } }],
     yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
     series: [
       {
-        name: 'Tier 1 - Daily',
-        type: 'column',
-        color: '#99B78E',
+        name: "Tier 1 - Daily",
+        type: "column",
+        color: "#99B78E",
         stack: 0,
         borderWidth: 0,
         borderRadius: 0,
@@ -65,9 +65,9 @@ const Chart = ({ data }: Props) => {
         data: tier1Series,
       },
       {
-        name: 'Tier 2 - Daily',
-        type: 'column',
-        color: '#CDD2FB',
+        name: "Tier 2 - Daily",
+        type: "column",
+        color: "#CDD2FB",
         stack: 0,
         borderWidth: 0,
         borderRadius: 0,
@@ -75,21 +75,21 @@ const Chart = ({ data }: Props) => {
         data: tier2Series,
       },
       {
-        name: 'Cum. Users',
-        type: 'line',
+        name: "Cum. Users",
+        type: "line",
         yAxis: 1,
-        color: '#B3DAF6',
+        color: "#B3DAF6",
         marker: { enabled: false },
         data: cummulativeSeries,
       },
     ],
-    plotOptions: { column: { stacking: 'normal' } },
+    plotOptions: { column: { stacking: "normal" } },
     tooltip: {
       ...defaultChartOptions.tooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
-        let pointsContent = ''
+        let pointsContent = ""
 
-        if (!this.points) return ''
+        if (!this.points) return ""
 
         this.points.forEach((point) => {
           pointsContent += `
@@ -112,7 +112,7 @@ const Chart = ({ data }: Props) => {
         return `
             <div>
               <p style="color: #606B83; margin-bottom: 4px;">
-                ${Highcharts.dateFormat('%d %b %I:%M %p', Number(this.points[0].x))}
+                ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
               </p>
               
               <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">

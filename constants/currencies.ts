@@ -1,4 +1,4 @@
-import { CurrencyKeys } from '../types/currencies'
+import { CurrencyKeys } from "../types/currencies"
 
 interface CurrencyBaseInfo {
   key: CurrencyKeys
@@ -12,48 +12,48 @@ interface CurrencyFiatInfo extends CurrencyBaseInfo {
 export const FIAT_CURRENCIES: Partial<Record<CurrencyKeys, CurrencyFiatInfo>> = {
   [CurrencyKeys.AUD]: {
     key: CurrencyKeys.AUD,
-    symbol: '$',
+    symbol: "$",
     image: `/currencies/${CurrencyKeys.AUD}.png`,
   },
   [CurrencyKeys.BRL]: {
     key: CurrencyKeys.BRL,
-    symbol: 'R$',
+    symbol: "R$",
     image: `/currencies/${CurrencyKeys.BRL}.png`,
   },
   [CurrencyKeys.CAD]: {
     key: CurrencyKeys.CAD,
-    symbol: 'C$',
+    symbol: "C$",
     image: `/currencies/${CurrencyKeys.CAD}.png`,
   },
   [CurrencyKeys.CHF]: {
     key: CurrencyKeys.CHF,
-    symbol: '₣',
+    symbol: "₣",
     image: `/currencies/${CurrencyKeys.CHF}.png`,
   },
   [CurrencyKeys.CNY]: {
     key: CurrencyKeys.CNY,
-    symbol: '¥',
+    symbol: "¥",
     image: `/currencies/${CurrencyKeys.CNY}.png`,
   },
   [CurrencyKeys.EUR]: {
     key: CurrencyKeys.EUR,
-    symbol: '€',
+    symbol: "€",
     image: `/currencies/${CurrencyKeys.EUR}.png`,
   },
   [CurrencyKeys.GBP]: {
     key: CurrencyKeys.GBP,
-    symbol: '£',
+    symbol: "£",
     image: `/currencies/${CurrencyKeys.GBP}.png`,
   },
   [CurrencyKeys.HKD]: {
     key: CurrencyKeys.HKD,
-    symbol: 'HK$',
+    symbol: "HK$",
     image: `/currencies/${CurrencyKeys.HKD}.png`,
   },
   [CurrencyKeys.INR]: {
     key: CurrencyKeys.INR,
-    symbol: '₹',
-    image: '/currencies/INR.png',
+    symbol: "₹",
+    image: "/currencies/INR.png",
   },
   // [CurrencyKeys.JPY]: {
   //   key: CurrencyKeys.JPY,
@@ -67,37 +67,37 @@ export const FIAT_CURRENCIES: Partial<Record<CurrencyKeys, CurrencyFiatInfo>> = 
   // },
   [CurrencyKeys.MXN]: {
     key: CurrencyKeys.MXN,
-    symbol: '$',
+    symbol: "$",
     image: `/currencies/${CurrencyKeys.MXN}.png`,
   },
   [CurrencyKeys.NOK]: {
     key: CurrencyKeys.NOK,
-    symbol: 'kr$',
+    symbol: "kr$",
     image: `/currencies/${CurrencyKeys.NOK}.png`,
   },
   [CurrencyKeys.RUB]: {
     key: CurrencyKeys.RUB,
-    symbol: '₽',
+    symbol: "₽",
     image: `/currencies/${CurrencyKeys.RUB}.png`,
   },
   [CurrencyKeys.SEK]: {
     key: CurrencyKeys.SEK,
-    symbol: 'kr',
+    symbol: "kr",
     image: `/currencies/${CurrencyKeys.SEK}.png`,
   },
   [CurrencyKeys.SGD]: {
     key: CurrencyKeys.SGD,
-    symbol: 'S$',
+    symbol: "S$",
     image: `/currencies/${CurrencyKeys.SGD}.png`,
   },
   [CurrencyKeys.TRY]: {
     key: CurrencyKeys.TRY,
-    symbol: '₺',
+    symbol: "₺",
     image: `/currencies/${CurrencyKeys.TRY}.png`,
   },
   [CurrencyKeys.USD]: {
     key: CurrencyKeys.USD,
-    symbol: '$',
+    symbol: "$",
     image: `/currencies/${CurrencyKeys.USD}.png`,
   },
 }

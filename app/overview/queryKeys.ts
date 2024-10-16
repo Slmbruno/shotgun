@@ -1,35 +1,35 @@
-import { SortDir, Tier } from '../../types'
-import { ProtocolKeys } from '../../constants/protocols'
-import { FRArgs } from '../funding-rate/hooks/useFRQuery'
-import { OIArgs } from '../open-interest/hooks/useOIQuery'
-import { ReferralsSorting } from '../referral/GlobalReferralsTable'
-import { FRRankingArgs } from '../funding-rate/hooks/useFRRankingQuery'
-import { OIRankingArgs } from '../open-interest/hooks/useOIRankingQuery'
-import { FRTimeSeriesByProtocolArgs } from '../funding-rate/hooks/useFRTimeSeriesByProtocolQuery'
-import { OITimeSeriesArgs } from '../open-interest/hooks/useOITimeSeriesQueries'
-import { OIByTokensAndProtocolsArgs } from '../markets/hooks/useOpenInterestByTokensAndProtocols'
-import { FRByTokensAndProtocolsArgs } from '../markets/hooks/useFundingRateByTokensAndProtocols'
-import { FRTimeSeriesByTokenArgs } from '../funding-rate/hooks/useFRTimeSeriesByTokenQuery'
+import { ProtocolKeys } from "../../constants/protocols"
+import { SortDir, Tier } from "../../types"
+import { FRArgs } from "../funding-rate/hooks/useFRQuery"
+import { FRRankingArgs } from "../funding-rate/hooks/useFRRankingQuery"
+import { FRTimeSeriesByProtocolArgs } from "../funding-rate/hooks/useFRTimeSeriesByProtocolQuery"
+import { FRTimeSeriesByTokenArgs } from "../funding-rate/hooks/useFRTimeSeriesByTokenQuery"
+import { FRByTokensAndProtocolsArgs } from "../markets/hooks/useFundingRateByTokensAndProtocols"
+import { OIByTokensAndProtocolsArgs } from "../markets/hooks/useOpenInterestByTokensAndProtocols"
+import { OIArgs } from "../open-interest/hooks/useOIQuery"
+import { OIRankingArgs } from "../open-interest/hooks/useOIRankingQuery"
+import { OITimeSeriesArgs } from "../open-interest/hooks/useOITimeSeriesQueries"
+import { ReferralsSorting } from "../referral/GlobalReferralsTable"
 
 export const queryKeys = {
   globalActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
-    'globalActivityFeed',
+    "globalActivityFeed",
     limit,
     protocol,
   ],
   traderActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
-    'traderActivityFeed',
+    "traderActivityFeed",
     limit,
     protocol,
   ],
 
   // Favorites
-  favoritesList: (wallet_address: string) => ['favoritesList', wallet_address],
+  favoritesList: (wallet_address: string) => ["favoritesList", wallet_address],
 
   // Referrals
-  referralStats: (wallet_address: string) => ['referralStats', wallet_address],
+  referralStats: (wallet_address: string) => ["referralStats", wallet_address],
   referralTimeSeries: (wallet_address: string, tier: Tier) => [
-    'referralTimeSeries',
+    "referralTimeSeries",
     wallet_address,
     tier,
   ],
@@ -38,37 +38,37 @@ export const queryKeys = {
     sortDir: SortDir,
     offset: number,
     limit: number
-  ) => ['globalLeaderboard', sortBy, sortDir, offset, limit],
+  ) => ["globalLeaderboard", sortBy, sortDir, offset, limit],
   userLeaderboard: (
     user_address: string,
     sortBy: ReferralsSorting,
     sortDir: SortDir,
     offset: number,
     limit: number
-  ) => ['userLeaderboard', user_address, sortBy, sortDir, offset, limit],
+  ) => ["userLeaderboard", user_address, sortBy, sortDir, offset, limit],
 
   // Open Interest
-  openInterest: (args: OIArgs) => ['open-interest', args],
-  openInterestRanking: (args: OIRankingArgs) => ['open-interest-ranking', args],
-  openInterestTimeSeries: (args: OITimeSeriesArgs) => ['open-interest-timeseries', args],
+  openInterest: (args: OIArgs) => ["open-interest", args],
+  openInterestRanking: (args: OIRankingArgs) => ["open-interest-ranking", args],
+  openInterestTimeSeries: (args: OITimeSeriesArgs) => ["open-interest-timeseries", args],
 
   // Funding Rate
-  fundingRate: (args: FRArgs) => ['funding-rate', args],
-  fundingRateRanking: (args: FRRankingArgs) => ['funding-rate-ranking', args],
+  fundingRate: (args: FRArgs) => ["funding-rate", args],
+  fundingRateRanking: (args: FRRankingArgs) => ["funding-rate-ranking", args],
   fundingRateTimeSeriesByProtocol: (args: FRTimeSeriesByProtocolArgs) => [
-    'funding-rate-timeseries-by-protocol',
+    "funding-rate-timeseries-by-protocol",
     args,
   ],
   fundingRateTimeSeriesByToken: (args: FRTimeSeriesByTokenArgs) => [
-    'funding-rate-timeseries-by-token',
+    "funding-rate-timeseries-by-token",
     args,
   ],
 
-  oiByTokensAndProtocols: (args: OIByTokensAndProtocolsArgs) => ['oiByTokensAndProtocols', args],
+  oiByTokensAndProtocols: (args: OIByTokensAndProtocolsArgs) => ["oiByTokensAndProtocols", args],
 
-  frByTokensAndProtocols: (args: FRByTokensAndProtocolsArgs) => ['frByTokensAndProtocols', args],
+  frByTokensAndProtocols: (args: FRByTokensAndProtocolsArgs) => ["frByTokensAndProtocols", args],
 
   // User
-  userAccount: (wallet_address?: string) => ['userAccount', wallet_address],
-  recentComments: ['recentComments'],
+  userAccount: (wallet_address?: string) => ["userAccount", wallet_address],
+  recentComments: ["recentComments"],
 }

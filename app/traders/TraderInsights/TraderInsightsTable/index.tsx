@@ -1,23 +1,22 @@
-'use client'
+"use client"
 
-import React, { useMemo, useState } from 'react'
-import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
+import React, { useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
+import TableFallback from "../../../../components/TableFallback"
+import { Skeleton } from "../../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
-  TableRow,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
-} from '../../../../components/ui/Table'
-import { Skeleton } from '../../../../components/ui'
-import TableFallback from '../../../../components/TableFallback'
-import TradeDetailsSheet from '../../../orders/TradeDetailsSheet'
-
-import { columns } from './columns'
-import { Trade } from '../../../../types'
+  TableRow,
+} from "../../../../components/ui/Table"
+import { Trade } from "../../../../types"
+import TradeDetailsSheet from "../../../orders/TradeDetailsSheet"
+import { columns } from "./columns"
 
 type Props = {
   tableData?: Trade[]

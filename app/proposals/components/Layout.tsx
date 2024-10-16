@@ -1,8 +1,6 @@
-import React from 'react'
+import React from "react"
+import Link from "next/link"
 
-import { CreateProposalDialog } from './Modals'
-
-import { cn } from '../../../utils'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,8 +8,9 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '../../../components/ui/Breadcrumb'
-import Link from 'next/link'
+} from "../../../components/ui/Breadcrumb"
+import { cn } from "../../../utils"
+import { CreateProposalDialog } from "./Modals"
 
 interface Props {
   children: React.ReactNode
@@ -41,7 +40,7 @@ const Layout = ({ children, isRoot = false, title, onSubmitSuccess }: Props) => 
       )}
 
       <div className="mb-8 flex w-full items-center justify-between gap-2 px-4 sm:gap-4 sm:px-0">
-        {isRoot && <h1 className={cn('whitespace-nowrap text-2xl font-semibold')}>{title}</h1>}
+        {isRoot && <h1 className={cn("whitespace-nowrap text-2xl font-semibold")}>{title}</h1>}
 
         <div className="flex w-full justify-end gap-4">
           <CreateProposalDialog onSuccess={onSubmitSuccess} />

@@ -1,22 +1,21 @@
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import { Cell } from '../../../components/tableCells'
-import { ImagesStack } from '../../../components/ui'
-
-import { TraderStats } from '../../../types'
-import { copyClipboard } from '../../../utils'
-import { formatAddress } from '../../../utils/format'
-import { PROTOCOLS } from '../../../constants/protocols'
+import { Cell } from "../../../components/tableCells"
+import { ImagesStack } from "../../../components/ui"
+import { PROTOCOLS } from "../../../constants/protocols"
+import { TraderStats } from "../../../types"
+import { copyClipboard } from "../../../utils"
+import { formatAddress } from "../../../utils/format"
 
 const columnHelper = createColumnHelper<TraderStats>()
 
 export const columns = [
   columnHelper.display({
-    header: '#',
+    header: "#",
     cell: ({ row }) => <p className="text-text-muted">{row.index + 1}</p>,
   }),
   columnHelper.display({
-    header: 'Trader',
+    header: "Trader",
     cell: ({ row }) => (
       <button
         className="flex flex-col gap-0.5"
@@ -39,19 +38,19 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Followers',
+    header: "Followers",
     cell: ({ row }) => <p>{row.original.number_followers}</p>,
   }),
   columnHelper.display({
-    header: 'PnL',
+    header: "PnL",
     cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
   columnHelper.display({
-    header: 'ROI',
+    header: "ROI",
     cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
   columnHelper.display({
-    header: 'Win Rate',
+    header: "Win Rate",
     cell: ({ row }) => <Cell value={row.original.win_rate} percentage colorCoded={false} />,
   }),
 ]

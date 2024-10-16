@@ -1,53 +1,51 @@
-'use client'
+"use client"
 
-import React, { useState, useMemo, useRef } from 'react'
-import { parseAsInteger, parseAsBoolean, useQueryStates, parseAsStringLiteral } from 'nuqs'
-import { useRouter } from 'next/navigation'
-import { ChevronDown, ChevronUp } from 'lucide-react'
-import { useVirtualizer } from '@tanstack/react-virtual'
-import { flexRender, useReactTable, getCoreRowModel, VisibilityState } from '@tanstack/react-table'
+import React, { useMemo, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { useVirtualizer } from "@tanstack/react-virtual"
+import { ChevronDown, ChevronUp } from "lucide-react"
+import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useIsDesktop } from '../../../hooks'
-import useGetFavoritesList from '../Favorites/useGetFavoritesList'
-import useTradersQuery from '../../../hooks/queries/useTradersQuery'
-
+import PerpsSwitch from "../../../components/PerpsSwitch"
+import TableFallback from "../../../components/TableFallback"
+import TableFooter from "../../../components/TableFooter"
+import { Skeleton } from "../../../components/ui"
 import {
   Select,
-  SelectItem,
-  SelectValue,
-  SelectTrigger,
   SelectContent,
-} from '../../../components/ui/Select'
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../../components/ui/Select"
 import {
-  TableRow,
+  HeaderTableRow,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
-} from '../../../components/ui/Table'
-import ProtocolsDialog from './ProtocolsDialog'
-import { Skeleton } from '../../../components/ui'
-import TableFooter from '../../../components/TableFooter'
-import PerpsSwitch from '../../../components/PerpsSwitch'
-import TableFallback from '../../../components/TableFallback'
-
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { ProtocolKeys } from '../../../constants/protocols'
-import useSettingsStore from '../../../stores/useSettingsStore'
-import { Pagination, SortDir, Tier, TraderStats, tierLabelMap } from '../../../types'
+  TableRow,
+} from "../../../components/ui/Table"
+import { ProtocolKeys } from "../../../constants/protocols"
+import { useIsDesktop } from "../../../hooks"
+import useTradersQuery from "../../../hooks/queries/useTradersQuery"
+import useSettingsStore from "../../../stores/useSettingsStore"
+import { Pagination, SortDir, Tier, tierLabelMap, TraderStats } from "../../../types"
+import { cn } from "../../../utils"
+import useGetFavoritesList from "../Favorites/useGetFavoritesList"
+import { columns } from "./columns"
+import ProtocolsDialog from "./ProtocolsDialog"
 
 const sortByArray = [
-  'first_open_trade',
-  'last_closed_trade',
-  'pnl',
-  'avg_volume',
-  'roi',
-  'trade_count',
-  'win_rate',
-  'avg_leverage',
-  'max_drawdown',
+  "first_open_trade",
+  "last_closed_trade",
+  "pnl",
+  "avg_volume",
+  "roi",
+  "trade_count",
+  "win_rate",
+  "avg_leverage",
+  "max_drawdown",
 ] as const
 
 type SortType = (typeof sortByArray)[number]
@@ -74,7 +72,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
     openOrders: parseAsBoolean.withDefault(false),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(100),
-    sortBy: parseAsStringLiteral(sortByArray).withDefault('pnl'),
+    sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
@@ -143,7 +141,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
     getScrollElement: () => tableContainerRef.current,
     // measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
-      typeof window !== 'undefined' && navigator.userAgent.indexOf('Firefox') === -1
+      typeof window !== "undefined" && navigator.userAgent.indexOf("Firefox") === -1
         ? (element) => element?.getBoundingClientRect().height
         : undefined,
   })
@@ -173,7 +171,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
         <div className="flex items-center justify-between px-3 py-[10px]">
           <Select
             defaultValue={openOrders.toString()}
-            onValueChange={(val) => setParams({ openOrders: val === 'true' ? true : false })}
+            onValueChange={(val) => setParams({ openOrders: val === "true" ? true : false })}
           >
             <SelectTrigger size="sm" className="border-none">
               <SelectValue placeholder="Sort By" />
@@ -212,9 +210,9 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                   <TableHead
                     key={header.id}
                     className={cn({
-                      'w-10 lg:w-12': header.id === 'Favorites',
-                      'flex-[2]': header.id === 'Account',
-                      'flex-1 justify-end': header.id !== 'Account' && header.id !== 'Favorites',
+                      "w-10 lg:w-12": header.id === "Favorites",
+                      "flex-[2]": header.id === "Account",
+                      "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
                     })}
                   >
                     {!header.isPlaceholder && (
@@ -233,10 +231,10 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                           })
                         }}
                         className={cn(
-                          'flex items-center gap-1 truncate',
+                          "flex items-center gap-1 truncate",
                           header.column.getCanSort()
-                            ? 'cursor-pointer select-none hover:text-text'
-                            : 'pointer-events-none'
+                            ? "cursor-pointer select-none hover:text-text"
+                            : "pointer-events-none"
                         )}
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
@@ -245,9 +243,9 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                           <>
                             {sortBy === header.id ? (
                               <>
-                                {sortDir === 'asc' ? (
+                                {sortDir === "asc" ? (
                                   <ChevronDown size={12} />
-                                ) : sortDir === 'desc' ? (
+                                ) : sortDir === "desc" ? (
                                   <ChevronUp size={12} />
                                 ) : (
                                   <></>
@@ -267,7 +265,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
           </TableHeader>
 
           <TableBody
-            style={{ height: data.length === 0 ? '100%' : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
+            style={{ height: data.length === 0 ? "100%" : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
           >
             {table.getRowModel().rows?.length ? (
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
@@ -282,14 +280,14 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                     onClick={() =>
                       !isLoading &&
                       router.push(
-                        `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ''}`
+                        `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
                       )
                     }
                     className={cn(
-                      'absolute',
-                      virtualRow.index % 2 === 0 ? '!bg-[#171821]' : '!bg-transparent', // Necessary to override the odd row background color in pandem with table virtualization
+                      "absolute",
+                      virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
                       {
-                        'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]':
+                        "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
                           row.original.wallet_address === wallet?.address,
                       }
                     )}
@@ -298,10 +296,10 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
                       <TableCell
                         key={cell.id}
                         className={cn({
-                          'w-10 lg:w-12': cell.column.id === 'Favorites',
-                          'flex-[2]': cell.column.id === 'Account',
-                          'flex-1 justify-end':
-                            cell.column.id !== 'Account' && cell.column.id !== 'Favorites',
+                          "w-10 lg:w-12": cell.column.id === "Favorites",
+                          "flex-[2]": cell.column.id === "Account",
+                          "flex-1 justify-end":
+                            cell.column.id !== "Account" && cell.column.id !== "Favorites",
                         })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

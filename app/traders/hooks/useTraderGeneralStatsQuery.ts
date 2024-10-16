@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { TraderGeneralStats } from '../../../types'
-import { ProtocolKeys } from '../../../constants/protocols'
-import { queryKeys } from '../../../constants/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { queryKeys } from "../../../constants/queryKeys"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { TraderGeneralStats } from "../../../types"
 
 const useTraderGeneralStatsQuery = (traderAddress: string, protocol: ProtocolKeys | null) =>
   useQuery<TraderGeneralStats>({
@@ -12,7 +12,7 @@ const useTraderGeneralStatsQuery = (traderAddress: string, protocol: ProtocolKey
       const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/stats`)
 
       if (protocol) {
-        url.searchParams.append('protocol', protocol)
+        url.searchParams.append("protocol", protocol)
       }
 
       return await fetch(url.toString()).then((res) => {

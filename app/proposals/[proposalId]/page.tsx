@@ -1,22 +1,21 @@
-'use client'
+"use client"
 
-import React from 'react'
-import Head from 'next/head'
-import { toast } from 'sonner'
-import { File } from 'lucide-react'
-import { useParams } from 'next/navigation'
+import React from "react"
+import Head from "next/head"
+import { useParams } from "next/navigation"
+import { File } from "lucide-react"
+import { toast } from "sonner"
 
-import { useAddVoteMutation, useDeleteVoteMutation, useProposalQuery } from '../hooks'
-import { Layout, SkeletonThread, Thread } from '../components'
-
-import { useSettingsStore } from '../../../stores'
+import { useSettingsStore } from "../../../stores"
+import { Layout, SkeletonThread, Thread } from "../components"
+import { useAddVoteMutation, useDeleteVoteMutation, useProposalQuery } from "../hooks"
 
 // interface Props {
 //   lastPage?: string
 // }
 
 const ProposalPage = (/* { lastPage }: Props */) => {
-  const lastPage = '' // TODO
+  const lastPage = "" // TODO
   const params = useParams()
 
   const proposalId = params.proposalId as string
@@ -33,7 +32,7 @@ const ProposalPage = (/* { lastPage }: Props */) => {
 
   const handleVoteClick = async (id: string) => {
     if (!connectedWallet) {
-      toast('You need to connect a wallet to vote on proposals')
+      toast("You need to connect a wallet to vote on proposals")
       return
     }
 

@@ -1,13 +1,11 @@
-import React from 'react'
+import React from "react"
 
-import { useCurrencyFormatter } from '../../../../hooks'
-
-import { Image } from '../../../../components/ui'
-
-import { cn } from '../../../../utils'
-import { PROTOCOLS } from '../../../../constants/protocols'
-import { formatAmount, formatPercentage } from '../../../../utils/format'
-import { OIByTokensAndProtocols } from '../../hooks/useOpenInterestByTokensAndProtocols'
+import { Image } from "../../../../components/ui"
+import { PROTOCOLS } from "../../../../constants/protocols"
+import { useCurrencyFormatter } from "../../../../hooks"
+import { cn } from "../../../../utils"
+import { formatAmount, formatPercentage } from "../../../../utils/format"
+import { OIByTokensAndProtocols } from "../../hooks/useOpenInterestByTokensAndProtocols"
 
 type Props = {
   data: OIByTokensAndProtocols
@@ -22,7 +20,7 @@ const OIStatsCards = ({ data, className }: Props) => {
   const longPercentage = (long_volume * 100) / (long_volume + short_volume)
 
   return (
-    <div className={cn(className, 'px-6 py-3')}>
+    <div className={cn(className, "px-6 py-3")}>
       <div className="flex w-full items-center justify-between text-xs lg:text-sm">
         <p className="whitespace-nowrap">
           <span className="text-text-secondary">BULLS </span>
@@ -30,7 +28,7 @@ const OIStatsCards = ({ data, className }: Props) => {
         </p>
 
         <div className="flex items-center gap-1.5">
-          {aggregate_by === 'PROTOCOL' ? (
+          {aggregate_by === "PROTOCOL" ? (
             <>
               <Image
                 alt=""
@@ -53,7 +51,7 @@ const OIStatsCards = ({ data, className }: Props) => {
         </div>
 
         <p className="whitespace-nowrap">
-          {formatPercentage(100 - longPercentage)}{' '}
+          {formatPercentage(100 - longPercentage)}{" "}
           <span className="text-text-secondary"> BEARS</span>
         </p>
       </div>

@@ -1,8 +1,8 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
+import { motion } from "framer-motion"
 
-import { cn } from '../../utils'
+import { cn } from "../../utils"
 
 interface Props<T> {
   activeTab: T
@@ -10,12 +10,12 @@ interface Props<T> {
   onChange: (tab: T) => void
   role?: string
   color?: string
-  size?: 'small' | 'medium' | 'large'
+  size?: "small" | "medium" | "large"
 }
 
 const UnderlineTab = <T extends string | null>({
   tabs,
-  color = 'bg-text',
+  color = "bg-text",
   activeTab,
   onChange,
 }: Props<T>) => {
@@ -26,10 +26,10 @@ const UnderlineTab = <T extends string | null>({
           key={index}
           onClick={() => onChange(tab.value)}
           className={cn(
-            'relative grid w-full cursor-pointer place-content-center whitespace-nowrap px-3 py-1 transition',
+            "relative grid w-full cursor-pointer place-content-center whitespace-nowrap px-3 py-1 transition",
             activeTab === tab.value
-              ? 'pointer-events-none font-semibold text-text'
-              : 'text-text-secondary'
+              ? "pointer-events-none font-semibold text-text"
+              : "text-text-secondary"
           )}
         >
           {tab.label}
@@ -38,7 +38,7 @@ const UnderlineTab = <T extends string | null>({
             <motion.span
               layoutId="underline-tab"
               transition={{ duration: 0.3 }}
-              className={cn(color, 'absolute inset-x-0 bottom-0 z-10 h-0.5')}
+              className={cn(color, "absolute inset-x-0 bottom-0 z-10 h-0.5")}
             />
           )}
         </div>

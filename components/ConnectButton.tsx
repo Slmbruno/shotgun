@@ -1,24 +1,22 @@
-import React, { useState } from 'react'
+import React, { useState } from "react"
 
-import { useIsDesktop } from '../hooks'
-import useGetUserAccount from '../app/traders/Favorites/useGetUserAccount'
-import useCreateUserMutation from '../app/traders/Favorites/useCreateUserMutation'
-
+import useCreateUserMutation from "../app/traders/Favorites/useCreateUserMutation"
+import useGetUserAccount from "../app/traders/Favorites/useGetUserAccount"
+import { useIsDesktop } from "../hooks"
+import { useSettingsStore } from "../stores"
+import { Button, Input } from "./ui"
 import {
   Dialog,
   DialogClose,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
-  DialogContent,
+  DialogTitle,
   DialogTrigger,
-} from './ui/Dialog'
-import { Button, Input } from './ui'
-
-import { useSettingsStore } from '../stores'
+} from "./ui/Dialog"
 
 const ConnectButton = () => {
-  const [address, setAddress] = useState('0x1501cf2e9afd2624a485e675427609a1932772ec')
+  const [address, setAddress] = useState("0x1501cf2e9afd2624a485e675427609a1932772ec")
 
   const { connect } = useSettingsStore((s) => s.actions)
 
@@ -47,8 +45,8 @@ const ConnectButton = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size={isDesktop ? 'default' : 'sm'} className="whitespace-nowrap">
-          {isDesktop ? 'Connect Wallet' : 'Connect'}
+        <Button size={isDesktop ? "default" : "sm"} className="whitespace-nowrap">
+          {isDesktop ? "Connect Wallet" : "Connect"}
         </Button>
       </DialogTrigger>
 

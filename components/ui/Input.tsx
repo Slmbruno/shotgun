@@ -1,46 +1,46 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 
-import { cn } from '../../utils'
+import { cn } from "../../utils"
 
 interface WrapperProps {
   children: React.ReactNode
   error?: boolean
-  size?: 'small' | 'medium' | 'large'
+  size?: "small" | "medium" | "large"
   className?: string
 }
 
 const Wrapper = ({ error, children, className, size }: WrapperProps) => (
   <div
     className={`${
-      size === 'large' ? 'h-12' : size === 'small' ? 'h-8' : 'h-9'
+      size === "large" ? "h-12" : size === "small" ? "h-8" : "h-9"
     } flex items-center rounded-xl border text-base font-medium hover:bg-hover-surface1 lg:text-sm ${
       error
-        ? 'border-destructive focus-within:border-destructive'
-        : 'border-border focus-within:border-text'
+        ? "border-destructive focus-within:border-destructive"
+        : "border-border focus-within:border-text"
     } ${className}`}
   >
     {children}
   </div>
 )
 
-interface Props extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> {
+interface Props extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "prefix"> {
   error?: boolean
   prefix?: string | JSX.Element
   sufix?: string | JSX.Element
   button?: boolean
   inputClassname?: string
-  inputSize?: 'small' | 'medium' | 'large'
+  inputSize?: "small" | "medium" | "large"
 }
 
 const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
   const {
     placeholder,
     error = false,
-    className = '',
-    inputClassname = '',
-    inputSize = 'medium',
+    className = "",
+    inputClassname = "",
+    inputSize = "medium",
     prefix,
     sufix,
     ...otherProps
@@ -53,7 +53,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
       <input
         ref={ref}
         className={cn(
-          'block size-full truncate bg-transparent px-3 outline-none placeholder:text-text-secondary focus-within:placeholder:text-text-muted',
+          "block size-full truncate bg-transparent px-3 outline-none placeholder:text-text-secondary focus-within:placeholder:text-text-muted",
           inputClassname
         )}
         placeholder={placeholder}

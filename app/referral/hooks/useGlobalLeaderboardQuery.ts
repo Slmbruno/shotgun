@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import handleApiResponse from '../../../utils/api'
-import { queryKeys } from '../../overview/queryKeys'
-import { ReferralStats, SortDir } from '../../../types'
-import { ReferralsSorting } from '../GlobalReferralsTable'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { ReferralStats, SortDir } from "../../../types"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
+import { ReferralsSorting } from "../GlobalReferralsTable"
 
 type ApiResponse = {
   response: ReferralStats[]
@@ -22,10 +22,10 @@ const useGlobalLeaderboardQuery = (
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/referrals/global_leaderboard`)
 
-      url.searchParams.append('sort_by', sortBy)
-      url.searchParams.append('sort_direction', sortDir)
-      url.searchParams.append('offset', offset.toString())
-      url.searchParams.append('limit', limit.toString())
+      url.searchParams.append("sort_by", sortBy)
+      url.searchParams.append("sort_direction", sortDir)
+      url.searchParams.append("offset", offset.toString())
+      url.searchParams.append("limit", limit.toString())
 
       const res = await fetch(url.toString())
 

@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react"
 
 interface SpinnerProps {
   size?: number
@@ -31,7 +31,7 @@ interface Props {
   className?: string
 }
 
-const Loader = ({ content = false, size, className = '' }: Props) => {
+const Loader = ({ content = false, size, className = "" }: Props) => {
   if (content) {
     return (
       <div id="loader" className="grid size-full place-content-center">

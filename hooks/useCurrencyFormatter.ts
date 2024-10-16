@@ -1,9 +1,8 @@
-import { useCallback } from 'react'
+import { useCallback } from "react"
 
-import useCurrenciesApi from './useCurrenciesApi'
-
-import { formatAmount } from '../utils/format'
-import { CurrencyKeys } from '../types/currencies'
+import { CurrencyKeys } from "../types/currencies"
+import { formatAmount } from "../utils/format"
+import useCurrenciesApi from "./useCurrenciesApi"
 
 interface FormatCurrencyOptions {
   withCode?: boolean
@@ -19,11 +18,11 @@ const useCurrencyFormatter = () => {
   } = {
     id: null,
     key: CurrencyKeys.USD,
-    symbol: '$',
+    symbol: "$",
   }
 
-  const prefix = symbol ? symbol : ''
-  const sufix = symbol ? '' : ` ${key}`
+  const prefix = symbol ? symbol : ""
+  const sufix = symbol ? "" : ` ${key}`
 
   const { data } = useCurrenciesApi()
 
@@ -44,11 +43,11 @@ const useCurrencyFormatter = () => {
 
   const formatCurrency = useCallback(
     (value: number | string | null, options?: FormatCurrencyOptions) => {
-      if (value === null) return 'No price'
+      if (value === null) return "No price"
 
       const numberValue = switchCurrencies(value)
 
-      const sign = numberValue < 0 ? '-' : ''
+      const sign = numberValue < 0 ? "-" : ""
 
       const formattedValue = formatAmount(numberValue, {
         decimals: options?.decimalPlaces,

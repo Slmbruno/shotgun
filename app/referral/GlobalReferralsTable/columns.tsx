@@ -1,35 +1,35 @@
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import { ReferralStats } from '../../../types'
-import { formatAmount } from '../../../utils/format'
-import { TraderCell } from '../../../components/tableCells'
-import VolumeCell from '../../../components/tableCells/VolumeCell'
+import { TraderCell } from "../../../components/tableCells"
+import VolumeCell from "../../../components/tableCells/VolumeCell"
+import { ReferralStats } from "../../../types"
+import { formatAmount } from "../../../utils/format"
 
 const columnHelper = createColumnHelper<ReferralStats>()
 
 export const columns = [
   columnHelper.display({
-    header: '#',
+    header: "#",
     cell: ({ row }) => <p className="text-text-muted">{row.index}</p>,
   }),
   columnHelper.display({
-    header: 'Address',
+    header: "Address",
     cell: ({ row }) => <TraderCell data={row.original} />,
   }),
   columnHelper.display({
-    header: 'Users Registered',
+    header: "Users Registered",
     cell: ({ row }) => <p>{row.original.total_users}</p>,
   }),
   columnHelper.display({
-    header: 'Total Orders',
+    header: "Total Orders",
     cell: ({ row }) => <p>{row.original.total_orders}</p>,
   }),
   columnHelper.display({
-    header: 'Volume',
+    header: "Volume",
     cell: ({ row }) => <VolumeCell data={row.original} />,
   }),
   columnHelper.display({
-    header: 'Earnings',
+    header: "Earnings",
     cell: ({ row }) => (
       <p>{formatAmount(row.original.total_points, { decimals: 0, abbreviate: true })}</p>
     ),

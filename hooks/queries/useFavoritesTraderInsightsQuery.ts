@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import handleApiResponse from '../../utils/api'
-import { apiBaseUrl } from '../useCurrenciesApi'
-import { Filter } from '../../constants/filters'
-import { Tier, TraderInsights } from '../../types'
-import { queryKeys } from '../../constants/queryKeys'
-import { ProtocolKeys } from '../../constants/protocols'
+import { Filter } from "../../constants/filters"
+import { ProtocolKeys } from "../../constants/protocols"
+import { queryKeys } from "../../constants/queryKeys"
+import { Tier, TraderInsights } from "../../types"
+import handleApiResponse from "../../utils/api"
+import { apiBaseUrl } from "../useCurrenciesApi"
 
 const useFavoritesTraderInsightsQuery = (
   tier: Tier,
@@ -18,16 +18,16 @@ const useFavoritesTraderInsightsQuery = (
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/favorites/insights`)
 
-      url.searchParams.append('tier', tier)
-      url.searchParams.append('open_trades_limit', '10')
-      url.searchParams.append('activity_feed_limit', '10')
-      listId && url.searchParams.append('list_id', listId)
+      url.searchParams.append("tier", tier)
+      url.searchParams.append("open_trades_limit", "10")
+      url.searchParams.append("activity_feed_limit", "10")
+      listId && url.searchParams.append("list_id", listId)
 
       const res = await fetch(url.toString(), {
-        method: 'POST',
+        method: "POST",
         headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
+          accept: "application/json",
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(filters),
       })

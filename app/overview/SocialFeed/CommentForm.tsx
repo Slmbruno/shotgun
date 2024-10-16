@@ -1,16 +1,14 @@
-import { z } from 'zod'
-import React from 'react'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import React from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
 
-import useAddCommentListMutation from './useAddCommentMutation'
-
-import { Button, TextArea } from '../../../components/ui'
-
-import { Comment } from './types'
+import { Button, TextArea } from "../../../components/ui"
+import { Comment } from "./types"
+import useAddCommentListMutation from "./useAddCommentMutation"
 
 const FormSchema = z.object({
-  comment: z.string().min(1, { message: 'Required' }),
+  comment: z.string().min(1, { message: "Required" }),
 })
 
 type Form = z.infer<typeof FormSchema>
@@ -23,7 +21,7 @@ type Props = {
 const CommentForm = ({ comment, onClose }: Props) => {
   const { register, handleSubmit } = useForm<Form>({
     resolver: zodResolver(FormSchema),
-    defaultValues: { comment: '' },
+    defaultValues: { comment: "" },
   })
 
   const { mutateAsync } = useAddCommentListMutation()
@@ -47,7 +45,7 @@ const CommentForm = ({ comment, onClose }: Props) => {
           id="description"
           className="ml-1 flex-1"
           placeholder="How can I eat farnel everyday for free?"
-          {...register('comment')}
+          {...register("comment")}
         />
       </div>
 

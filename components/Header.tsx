@@ -1,40 +1,37 @@
-'use client'
+"use client"
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { Wallet } from 'lucide-react'
-import { usePathname } from 'next/navigation'
-import { parseAsBoolean, useQueryState } from 'nuqs'
-import { User, Copy, ChevronDown, Menu } from 'lucide-react'
+import { useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { ChevronDown, Copy, Menu, User, Wallet } from "lucide-react"
+import { parseAsBoolean, useQueryState } from "nuqs"
 
-import { useCurrencyFormatter, useIsDesktop } from '../hooks'
-
-import ConnectButton from './ConnectButton'
-import { Button, Image } from './ui'
-import { Popover, PopoverContent, PopoverTrigger } from './ui/Popover'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './ui/Sheet'
-
-import { cn, copyClipboard } from '../utils'
-import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from '../constants'
-import { useSettingsStore } from '../stores'
-import { formatAddress } from '../utils/format'
-import NotificationsDialog from '../app/notifications-settings/NotificationsDialog'
-import SearchDialog from './SearchDialog'
-import SearchBar from './SearchBar'
+import NotificationsDialog from "../app/notifications-settings/NotificationsDialog"
+import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from "../constants"
+import { useCurrencyFormatter, useIsDesktop } from "../hooks"
+import { useSettingsStore } from "../stores"
+import { cn, copyClipboard } from "../utils"
+import { formatAddress } from "../utils/format"
+import ConnectButton from "./ConnectButton"
+import SearchBar from "./SearchBar"
+import SearchDialog from "./SearchDialog"
+import { Button, Image } from "./ui"
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/Popover"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/Sheet"
 
 const navItems: NavigationRoute[] = [
-  { text: 'Overview', route: '/overview' },
-  { text: 'Trade', route: '/trade' },
-  { text: 'Traders', route: '/traders' },
-  { text: 'Orders', route: '/orders' },
-  { text: 'Markets', route: '/markets' },
-  { text: 'Referral', route: '/referral' },
-  { text: 'Liquidations', route: '/liquidations' },
-  { text: 'Stats', route: '/stats' },
-  { text: 'OI', route: '/open-interest' },
-  { text: 'Funding Rate', route: '/funding-rate' },
-  { text: 'Proposals', route: '/proposals' },
-  { text: 'Telegram Bot', route: '/tg-bot' },
+  { text: "Overview", route: "/overview" },
+  { text: "Trade", route: "/trade" },
+  { text: "Traders", route: "/traders" },
+  { text: "Orders", route: "/orders" },
+  { text: "Markets", route: "/markets" },
+  { text: "Referral", route: "/referral" },
+  { text: "Liquidations", route: "/liquidations" },
+  { text: "Stats", route: "/stats" },
+  { text: "OI", route: "/open-interest" },
+  { text: "Funding Rate", route: "/funding-rate" },
+  { text: "Proposals", route: "/proposals" },
+  { text: "Telegram Bot", route: "/tg-bot" },
 ]
 
 const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void }) => {
@@ -47,10 +44,10 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
         href={nav.route}
         onClick={onClick}
         className={cn(
-          'cursor-pointer whitespace-nowrap px-3',
+          "cursor-pointer whitespace-nowrap px-3",
           pathname === nav.route
-            ? 'font-semibold text-primary-light'
-            : 'text-text-muted hover:text-text-secondary'
+            ? "font-semibold text-primary-light"
+            : "text-text-muted hover:text-text-secondary"
         )}
       >
         {nav.text}
@@ -74,7 +71,7 @@ const Header = () => {
 
   const isDesktop = useIsDesktop()
 
-  const [favorites] = useQueryState('favorites', parseAsBoolean)
+  const [favorites] = useQueryState("favorites", parseAsBoolean)
 
   const wallet = useSettingsStore((s) => s.wallet)
   const { disconnect } = useSettingsStore((s) => s.actions)
@@ -102,8 +99,8 @@ const Header = () => {
             <Link
               href={`/traders?favorites=${!favorites}`}
               className={cn(
-                'cursor-pointer whitespace-nowrap px-3 text-text-muted',
-                favorites ? 'text-primary' : ''
+                "cursor-pointer whitespace-nowrap px-3 text-text-muted",
+                favorites ? "text-primary" : ""
               )}
             >
               Favorites
@@ -191,7 +188,7 @@ const Header = () => {
       </Sheet>
 
       <p className="absolute left-1/2 -translate-x-1/2 text-base">
-        {pathname.split('/')[1].toUpperCase()}
+        {pathname.split("/")[1].toUpperCase()}
       </p>
 
       <div className="flex items-center gap-3">

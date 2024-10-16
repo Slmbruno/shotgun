@@ -1,21 +1,20 @@
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table"
 
-import { Image } from '../../../components/ui'
-
-import { cn } from '../../../utils'
-import { MarketGlobalStats } from '../../../types'
-import { formatAmount, formatPercentage } from '../../../utils/format'
+import { Image } from "../../../components/ui"
+import { MarketGlobalStats } from "../../../types"
+import { cn } from "../../../utils"
+import { formatAmount, formatPercentage } from "../../../utils/format"
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 
 export const columns = [
   columnHelper.display({
-    header: 'Tokens',
+    header: "Tokens",
     cell: ({ row }) => (
       <div className="flex items-center gap-3 truncate">
-        {row.original.aggregate_by === 'TOKEN' && (
+        {row.original.aggregate_by === "TOKEN" && (
           <>
-            <Image alt="" src={row.original.token.image || ''} className="size-6 rounded-full" />
+            <Image alt="" src={row.original.token.image || ""} className="size-6 rounded-full" />
             <p className="truncate">{row.original.token.denom}</p>
           </>
         )}
@@ -23,7 +22,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'OI',
+    header: "OI",
     cell: ({ row }) => (
       <p>
         {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
@@ -33,9 +32,9 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: 'Funding',
+    header: "Funding",
     cell: ({ row }) =>
-      row.original.aggregate_by === 'TOKEN' ? (
+      row.original.aggregate_by === "TOKEN" ? (
         <p className="text-end">
           {formatPercentage(row.original.avg_funding_rate, { decimals: 4 })}
         </p>
@@ -44,7 +43,7 @@ export const columns = [
       ),
   }),
   columnHelper.display({
-    header: 'Sentiment',
+    header: "Sentiment",
     cell: ({ row }) => {
       const totalVolume = row.original.long_total_volume + row.original.short_total_volume
 
@@ -63,7 +62,7 @@ export const columns = [
           )}
           <div className="flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
             <div
-              className={cn('h-full rounded-3xl bg-[#539A67]')}
+              className={cn("h-full rounded-3xl bg-[#539A67]")}
               style={{ width: `${longPercentage}%` }}
             />
           </div>

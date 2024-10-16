@@ -1,19 +1,17 @@
-import React, { useState } from 'react'
-import { useSearchParams } from 'next/navigation'
-
-import { useProposalsQuery } from '../hooks'
+import React, { useState } from "react"
+import { useSearchParams } from "next/navigation"
 
 import {
   Select,
-  SelectItem,
-  SelectValue,
   SelectContent,
+  SelectItem,
   SelectTrigger,
-} from '../../../components/ui/Select'
-import ThreadSummary from './ThreadSummary'
-
-import { statusColor } from '../utils'
-import { ProposalSorting, ProposalStatus } from '../types'
+  SelectValue,
+} from "../../../components/ui/Select"
+import { useProposalsQuery } from "../hooks"
+import { ProposalSorting, ProposalStatus } from "../types"
+import { statusColor } from "../utils"
+import ThreadSummary from "./ThreadSummary"
 
 interface Props {
   status: ProposalStatus
@@ -24,7 +22,7 @@ interface Props {
 const AdminTable = ({ status, title, filter }: Props) => {
   const [sortingMode, setSortingMode] = useState(ProposalSorting.TOPVOTED)
 
-  const authToken = useSearchParams().get('a')
+  const authToken = useSearchParams().get("a")
 
   const { data } = useProposalsQuery({ status, sortingMode })
 

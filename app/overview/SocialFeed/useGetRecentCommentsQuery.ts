@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { Comment } from './types'
-import handleApiResponse from '../../../utils/api'
-import { queryKeys } from '../../overview/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
+import { Comment } from "./types"
 
 const useGetRecentCommentsQuery = () => {
   return useQuery<Comment[]>({
@@ -11,8 +11,8 @@ const useGetRecentCommentsQuery = () => {
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/user_account/get_recent_comments`)
 
-      url.searchParams.append('offset', '0')
-      url.searchParams.append('limit', '10')
+      url.searchParams.append("offset", "0")
+      url.searchParams.append("limit", "10")
 
       const res = await fetch(url.toString())
 

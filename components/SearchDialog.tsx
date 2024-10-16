@@ -1,21 +1,20 @@
-import React, { useState } from 'react'
-import { Search } from 'lucide-react'
-
-import { useTraderSearchMutation } from '../hooks/queries'
+import React, { useState } from "react"
+import { Search } from "lucide-react"
 
 import {
   Dialog,
-  DialogTitle,
+  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
-  DialogContent,
-} from '../components/ui/Dialog'
-import { Button, Input } from './ui'
+} from "../components/ui/Dialog"
+import { useTraderSearchMutation } from "../hooks/queries"
+import { Button, Input } from "./ui"
 
 const SearchDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState("")
 
   const { mutate } = useTraderSearchMutation()
 

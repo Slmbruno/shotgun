@@ -1,10 +1,10 @@
-import { toast } from 'sonner'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
-import { useSettingsStore } from '../../../stores'
-import { queryKeys } from '../../overview/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import handleApiResponse, { ApiError } from '../../../utils/api'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { useSettingsStore } from "../../../stores"
+import handleApiResponse, { ApiError } from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
 
 type InputArgs = {
   name: string
@@ -21,23 +21,23 @@ const useAddFavoritesListMutation = () => {
     mutationFn: async ({ name, favWalletAddress }) => {
       const url = new URL(`${apiBaseUrl}/favorites/new_list`)
 
-      url.searchParams.append('wallet_address', wallet?.address || '')
-      url.searchParams.append('name', name)
-      if (favWalletAddress) url.searchParams.append('fav_wallet_address', favWalletAddress)
+      url.searchParams.append("wallet_address", wallet?.address || "")
+      url.searchParams.append("name", name)
+      if (favWalletAddress) url.searchParams.append("fav_wallet_address", favWalletAddress)
 
       const res = await fetch(url.toString(), {
-        method: 'POST',
+        method: "POST",
         headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
+          accept: "application/json",
+          "Content-Type": "application/json",
         },
       })
 
       return handleApiResponse(res)
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || '') })
-      toast('List created successfully')
+      queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || "") })
+      toast("List created successfully")
     },
   })
 }

@@ -1,16 +1,14 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
-import { Ellipsis, Trash2 } from 'lucide-react'
+import React, { useState } from "react"
+import { Ellipsis, Trash2 } from "lucide-react"
 
-import useGetFavoritesList from './useGetFavoritesList'
-import useDeleteFavoritesListMutation from './useDeleteFavoritesListMutation'
-
-import AddListDialog from './AddListDialog'
-import EditListDialog from './EditListDialog'
-import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/Popover'
-
-import { cn } from '../../../utils'
+import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/Popover"
+import { cn } from "../../../utils"
+import AddListDialog from "./AddListDialog"
+import EditListDialog from "./EditListDialog"
+import useDeleteFavoritesListMutation from "./useDeleteFavoritesListMutation"
+import useGetFavoritesList from "./useGetFavoritesList"
 
 const Indicator = () => (
   <div className="absolute left-0 top-1/2 h-9 w-1 -translate-y-1/2 rounded-r-md bg-primary" />
@@ -32,11 +30,11 @@ const Favorites = () => {
           key={entry.id}
           onClick={() => setSelected(index)}
           className={cn(
-            'relative flex items-center justify-between px-4 py-3',
-            { 'border-t border-border-secondary': index !== 0 },
+            "relative flex items-center justify-between px-4 py-3",
+            { "border-t border-border-secondary": index !== 0 },
             selected === index
-              ? 'bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]'
-              : 'cursor-pointer hover:bg-hover'
+              ? "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]"
+              : "cursor-pointer hover:bg-hover"
           )}
         >
           {selected === index && <Indicator />}

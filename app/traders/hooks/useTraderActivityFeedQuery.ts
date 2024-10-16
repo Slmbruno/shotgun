@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import { ActivityFeed } from '../../../types'
-import handleApiResponse from '../../../utils/api'
-import { queryKeys } from '../../overview/queryKeys'
-import { ProtocolKeys } from '../../../constants/protocols'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { ActivityFeed } from "../../../types"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
 
 const useTraderActivityFeedQuery = (
   walletAddress: string,
@@ -17,8 +17,8 @@ const useTraderActivityFeedQuery = (
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/traders/${walletAddress}/activity-feed`)
 
-      url.searchParams.append('limit', limit.toString())
-      protocol && url.searchParams.append('protocol', protocol)
+      url.searchParams.append("limit", limit.toString())
+      protocol && url.searchParams.append("protocol", protocol)
 
       const res = await fetch(url.toString())
 

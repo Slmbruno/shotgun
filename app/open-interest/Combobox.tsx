@@ -1,11 +1,10 @@
-'use client'
+"use client"
 
-import { useState } from 'react'
-import { parseAsString, useQueryState } from 'nuqs'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { useState } from "react"
+import { Check, ChevronsUpDown } from "lucide-react"
+import { parseAsString, useQueryState } from "nuqs"
 
-import { useMarketTokens } from '../../hooks'
-
+import { Button, Image } from "../../components/ui"
 import {
   Command,
   CommandEmpty,
@@ -13,11 +12,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '../../components/ui/Command'
-import { Button, Image } from '../../components/ui'
-import { Popover, PopoverContent, PopoverTrigger } from '../../components/ui/Popover'
-
-import { cn } from '../../utils'
+} from "../../components/ui/Command"
+import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/Popover"
+import { useMarketTokens } from "../../hooks"
+import { cn } from "../../utils"
 
 export const ComboboxDemo = () => {
   // TODO
@@ -25,7 +23,7 @@ export const ComboboxDemo = () => {
 
   const { data: tokens } = useMarketTokens()
 
-  const [selectedToken, setSelectedToken] = useQueryState('token', parseAsString.withDefault('BTC'))
+  const [selectedToken, setSelectedToken] = useQueryState("token", parseAsString.withDefault("BTC"))
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -41,7 +39,7 @@ export const ComboboxDemo = () => {
               <Image
                 src={
                   Object.values(tokens || {})?.find((token) => token.denom === selectedToken)
-                    ?.image || ''
+                    ?.image || ""
                 }
                 alt=""
                 className="size-3 rounded-full"
@@ -49,7 +47,7 @@ export const ComboboxDemo = () => {
               {Object.values(tokens || {})?.find((token) => token.denom === selectedToken)?.denom}
             </div>
           ) : (
-            'Select a token...'
+            "Select a token..."
           )}
           <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
         </Button>
@@ -66,20 +64,20 @@ export const ComboboxDemo = () => {
                   key={token.denom}
                   value={token.denom}
                   onSelect={(currentValue) => {
-                    setSelectedToken(currentValue === selectedToken ? '' : currentValue)
+                    setSelectedToken(currentValue === selectedToken ? "" : currentValue)
                     setOpen(false)
                   }}
                   className="justify-between"
                 >
                   <div className="flex items-center gap-2">
-                    <Image src={token.image || ''} alt="" className="size-3 rounded-full" />
+                    <Image src={token.image || ""} alt="" className="size-3 rounded-full" />
                     {token.denom}
                   </div>
 
                   <Check
                     className={cn(
-                      'mr-2 size-4 stroke-primary',
-                      selectedToken === token.denom ? 'opacity-100' : 'opacity-0'
+                      "mr-2 size-4 stroke-primary",
+                      selectedToken === token.denom ? "opacity-100" : "opacity-0"
                     )}
                   />
                 </CommandItem>

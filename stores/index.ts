@@ -1,1 +1,1 @@
-export { default as useSettingsStore } from './useSettingsStore'
+export { default as useSettingsStore } from "./useSettingsStore"

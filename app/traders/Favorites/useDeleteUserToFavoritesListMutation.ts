@@ -1,10 +1,10 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 
-import { Favorites } from './types'
-import handleApiResponse from '../../../utils/api'
-import { useSettingsStore } from '../../../stores'
-import { queryKeys } from '../../overview/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { useSettingsStore } from "../../../stores"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
+import { Favorites } from "./types"
 
 type InputArgs = {
   list_id: string
@@ -20,18 +20,18 @@ const useDeleteUserToFavoritesListMutation = () => {
     mutationFn: async ({ list_id, address }) => {
       const url = new URL(`${apiBaseUrl}/favorites/delete_favorite_user_from_list`)
 
-      url.searchParams.append('list_id', list_id)
-      url.searchParams.append('wallet_address', address)
+      url.searchParams.append("list_id", list_id)
+      url.searchParams.append("wallet_address", address)
 
       const res = await fetch(url.toString(), {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
       })
 
       return handleApiResponse(res)
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || '') })
+      queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || "") })
     },
   })
 }

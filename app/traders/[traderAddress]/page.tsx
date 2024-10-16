@@ -1,32 +1,26 @@
-'use client'
+"use client"
 
-import React, { useState } from 'react'
+import React, { useState } from "react"
+import Head from "next/head"
+import Link from "next/link"
+import { useParams } from "next/navigation"
 import {
-  Star,
-  Radio,
-  Crosshair,
-  Share2Icon,
-  EllipsisVertical,
   ChartNoAxesColumn,
-} from 'lucide-react'
-import Link from 'next/link'
-import Head from 'next/head'
-import Identicon from 'react-identicons'
-import { useParams } from 'next/navigation'
-import { Copy, Share2 } from 'lucide-react'
-import { parseAsStringEnum, useQueryState } from 'nuqs'
+  Copy,
+  Crosshair,
+  EllipsisVertical,
+  Radio,
+  Share2,
+  Share2Icon,
+  Star,
+} from "lucide-react"
+import { parseAsStringEnum, useQueryState } from "nuqs"
+import Identicon from "react-identicons"
 
-import { useIsDesktop } from '../../../hooks'
-import { useTierStatsQuery, useTraderActivityFeedQuery } from '../hooks'
-
-import {
-  Select,
-  SelectItem,
-  SelectValue,
-  SelectGroup,
-  SelectTrigger,
-  SelectContent,
-} from '../../../components/ui/Select'
+import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
+import Dropdown from "../../../components/Dropdown"
+import PerpsSwitch from "../../../components/PerpsSwitch"
+import { Image } from "../../../components/ui"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -34,35 +28,40 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '../../../components/ui/Breadcrumb'
-import RankStats from './RankStats'
-import TraderStats from './TraderStats'
-import ActivityFeed from '../ActivityFeed'
-import { Image } from '../../../components/ui'
-import TraderStatsTable from './TraderStatsTable'
-import Dropdown from '../../../components/Dropdown'
-import TraderOrdersTable from './TraderOrdersTable'
-import PerpsSwitch from '../../../components/PerpsSwitch'
-import FavoritesButton from '../Favorites/FavoritesButton'
-import BottomMenu, { BottomMenuRoute } from '../../../components/BottomMenu'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/Tooltip'
-import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/Popover'
-
-import { Tier } from '../../../types'
-import { copyClipboard } from '../../../utils'
-import { formatAddress } from '../../../utils/format'
-import { PROTOCOLS, ProtocolKeys, envEnabledProtocols } from '../../../constants/protocols'
+} from "../../../components/ui/Breadcrumb"
+import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/Popover"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../../components/ui/Select"
+import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { useIsDesktop } from "../../../hooks"
+import { Tier } from "../../../types"
+import { copyClipboard } from "../../../utils"
+import { formatAddress } from "../../../utils/format"
+import ActivityFeed from "../ActivityFeed"
+import FavoritesButton from "../Favorites/FavoritesButton"
+import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
+import RankStats from "./RankStats"
+import TraderOrdersTable from "./TraderOrdersTable"
+import TraderStats from "./TraderStats"
+import TraderStatsTable from "./TraderStatsTable"
 
 const navItems: BottomMenuRoute[] = [
-  { text: 'Stats', Icon: ChartNoAxesColumn },
-  { text: 'Rank', Icon: Crosshair },
-  { text: 'Feed', Icon: Radio },
+  { text: "Stats", Icon: ChartNoAxesColumn },
+  { text: "Rank", Icon: Crosshair },
+  { text: "Feed", Icon: Radio },
 ]
 
 const TraderPage = () => {
-  const [selected, setSelected] = useState('Stats')
+  const [selected, setSelected] = useState("Stats")
 
-  const [protocol, setProtocol] = useQueryState('protocol', parseAsStringEnum(envEnabledProtocols))
+  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
   const isDesktop = useIsDesktop()
 
@@ -77,9 +76,9 @@ const TraderPage = () => {
 
   const ProtocolsSelect = () => (
     <Select
-      value={protocol ?? 'All Protocols'}
-      onValueChange={(val: ProtocolKeys | 'All Protocols') =>
-        setProtocol(val === 'All Protocols' ? null : val)
+      value={protocol ?? "All Protocols"}
+      onValueChange={(val: ProtocolKeys | "All Protocols") =>
+        setProtocol(val === "All Protocols" ? null : val)
       }
     >
       <SelectTrigger size="sm" className="lg:w-36">
@@ -246,7 +245,7 @@ const TraderPage = () => {
       </div>
 
       <div className="flex min-h-0 flex-1">
-        {selected === 'Stats' ? (
+        {selected === "Stats" ? (
           <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden lg:px-8 lg:py-5">
             <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
@@ -254,7 +253,7 @@ const TraderPage = () => {
 
             <TraderStatsTable protocol={protocol} />
           </div>
-        ) : selected === 'Rank' ? (
+        ) : selected === "Rank" ? (
           <div className="grid size-full">
             <RankStats
               availableProtocols={availableProtocols}

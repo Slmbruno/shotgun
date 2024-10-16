@@ -1,27 +1,25 @@
-'use client'
+"use client"
 
-import React, { useMemo } from 'react'
-import { useRouter } from 'next/navigation'
-import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
+import React, { useMemo } from "react"
+import { useRouter } from "next/navigation"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useTradersQuery } from '../../../hooks/queries'
-
+import TableFallback from "../../../components/TableFallback"
+import { Skeleton } from "../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
   TableBody,
+  TableCell,
   TableHead,
   TableHeader,
-  HeaderTableRow,
   TableRow,
-  TableCell,
-} from '../../../components/ui/Table'
-import { Skeleton } from '../../../components/ui'
-import TableFallback from '../../../components/TableFallback'
-
-import { cn } from '../../../utils'
-import { columns } from './columns'
-import { SortDir, Tier, TraderStats } from '../../../types'
-import { ProtocolKeys } from '../../../constants/protocols'
+} from "../../../components/ui/Table"
+import { ProtocolKeys } from "../../../constants/protocols"
+import { useTradersQuery } from "../../../hooks/queries"
+import { SortDir, Tier, TraderStats } from "../../../types"
+import { cn } from "../../../utils"
+import { columns } from "./columns"
 
 const PAGE_SIZE = 5
 
@@ -34,7 +32,7 @@ const FollowersTable = ({ protocol }: Props) => {
 
   const { data: tableData, isLoading } = useTradersQuery(
     Tier.ALL_TIME,
-    'number_followers',
+    "number_followers",
     SortDir.DESC,
     0,
     PAGE_SIZE,
@@ -76,17 +74,17 @@ const FollowersTable = ({ protocol }: Props) => {
               <TableHead
                 key={header.id}
                 colSpan={header.colSpan}
-                className={cn(header.id === '#' ? 'w-8' : 'flex-1', {
-                  'justify-end': header.id !== 'Trader',
+                className={cn(header.id === "#" ? "w-8" : "flex-1", {
+                  "justify-end": header.id !== "Trader",
                 })}
               >
                 {!header.isPlaceholder && (
                   <div
                     className={cn(
-                      'flex items-center gap-1 truncate',
+                      "flex items-center gap-1 truncate",
                       header.column.getCanSort()
-                        ? 'cursor-pointer select-none hover:text-text'
-                        : 'pointer-events-none'
+                        ? "cursor-pointer select-none hover:text-text"
+                        : "pointer-events-none"
                     )}
                   >
                     {flexRender(header.column.columnDef.header, header.getContext())}
@@ -106,15 +104,15 @@ const FollowersTable = ({ protocol }: Props) => {
               onClick={() =>
                 !isLoading &&
                 router.push(
-                  `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ''}`
+                  `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
                 )
               }
             >
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id}
-                  className={cn(cell.column.id === '#' ? 'w-8' : 'flex-1', {
-                    'justify-end': cell.column.id !== 'Trader',
+                  className={cn(cell.column.id === "#" ? "w-8" : "flex-1", {
+                    "justify-end": cell.column.id !== "Trader",
                   })}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

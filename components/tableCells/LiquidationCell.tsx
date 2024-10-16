@@ -1,14 +1,12 @@
-'use client'
+"use client"
 
-import React from 'react'
-import { Skull } from 'lucide-react'
-import { Row } from '@tanstack/react-table'
+import React from "react"
+import { Row } from "@tanstack/react-table"
+import { Skull } from "lucide-react"
 
-import { useCurrencyFormatter } from '../../hooks'
-
-import LiquidationBar from '../LiquidationBar'
-
-import { Trade, TradeStatus } from '../../types'
+import { useCurrencyFormatter } from "../../hooks"
+import { Trade, TradeStatus } from "../../types"
+import LiquidationBar from "../LiquidationBar"
 
 interface Props {
   row: Row<Trade>

@@ -1,25 +1,23 @@
-'use client'
+"use client"
 
-import { useState, useMemo } from 'react'
-import { ChevronUp } from 'lucide-react'
-import { VisibilityState, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
+import { useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { ChevronUp } from "lucide-react"
 
-import { useTradeQuery } from '../../../../hooks/queries'
-
+import TableFallback from "../../../../components/TableFallback"
+import { Skeleton } from "../../../../components/ui"
 import {
+  HeaderTableRow,
   Table,
   TableBody,
   TableHead,
   TableHeader,
-  HeaderTableRow,
   TableRow,
-} from '../../../../components/ui/Table'
-import { Skeleton } from '../../../../components/ui'
-import TableFallback from '../../../../components/TableFallback'
-
-import { columns } from './columns'
-import { cn } from '../../../../utils'
-import { TradeAction } from '../../../../types'
+} from "../../../../components/ui/Table"
+import { useTradeQuery } from "../../../../hooks/queries"
+import { TradeAction } from "../../../../types"
+import { cn } from "../../../../utils"
+import { columns } from "./columns"
 
 interface Props {
   tradeId: string
@@ -59,18 +57,18 @@ const TradeActionsTable = ({ tradeId }: Props) => {
               <TableHead
                 key={header.id}
                 colSpan={header.colSpan}
-                className={cn(header.id === 'Time' ? 'flex-[4]' : 'flex-[2]', {
-                  ['justify-end']:
-                    header.id === 'Action' ||
-                    header.id === 'Size Delta' ||
-                    header.id === 'Market Price' ||
-                    header.id === 'Collateral Delta',
+                className={cn(header.id === "Time" ? "flex-[4]" : "flex-[2]", {
+                  ["justify-end"]:
+                    header.id === "Action" ||
+                    header.id === "Size Delta" ||
+                    header.id === "Market Price" ||
+                    header.id === "Collateral Delta",
                 })}
               >
                 {!header.isPlaceholder && (
                   <div className="flex items-center gap-1 truncate">
                     {flexRender(header.column.columnDef.header, header.getContext())}
-                    {header.id === 'Time' && <ChevronUp size={12} />}
+                    {header.id === "Time" && <ChevronUp size={12} />}
                   </div>
                 )}
               </TableHead>
@@ -87,14 +85,14 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                 <td
                   key={cell.id}
                   className={cn(
-                    'flex items-center truncate p-2 lg:px-4 lg:py-3',
-                    cell.column.id === 'Time' ? 'flex-[4]' : 'flex-[2]',
+                    "flex items-center truncate p-2 lg:px-4 lg:py-3",
+                    cell.column.id === "Time" ? "flex-[4]" : "flex-[2]",
                     {
-                      ['justify-end']:
-                        cell.column.id === 'Action' ||
-                        cell.column.id === 'Size Delta' ||
-                        cell.column.id === 'Market Price' ||
-                        cell.column.id === 'Collateral Delta',
+                      ["justify-end"]:
+                        cell.column.id === "Action" ||
+                        cell.column.id === "Size Delta" ||
+                        cell.column.id === "Market Price" ||
+                        cell.column.id === "Collateral Delta",
                     }
                   )}
                 >

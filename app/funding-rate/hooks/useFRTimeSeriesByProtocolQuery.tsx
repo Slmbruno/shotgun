@@ -1,11 +1,11 @@
-import { useQueries } from '@tanstack/react-query'
+import { useQueries } from "@tanstack/react-query"
 
-import { Tier } from '../../../types'
-import handleApiResponse from '../../../utils/api'
-import { queryKeys } from '../../overview/queryKeys'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import { EventsTimeSeries } from '../../../types/timeSeries'
-import { ProtocolKeys } from '../../../constants/protocols'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { Tier } from "../../../types"
+import { EventsTimeSeries } from "../../../types/timeSeries"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
 
 export type FRTimeSeriesByProtocolArgs = {
   tier: Tier
@@ -20,9 +20,9 @@ const useFRTimeSeriesByProtocolQuery = (args: FRTimeSeriesByProtocolArgs) => {
       queryFn: async () => {
         const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)
 
-        url.searchParams.append('tier', args.tier)
-        url.searchParams.append('protocol', protocol)
-        args.token && url.searchParams.append('token', args.token)
+        url.searchParams.append("tier", args.tier)
+        url.searchParams.append("protocol", protocol)
+        args.token && url.searchParams.append("token", args.token)
 
         const res = await fetch(url.toString())
 

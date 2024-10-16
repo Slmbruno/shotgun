@@ -1,14 +1,13 @@
-import { toast } from 'sonner'
-import { ArrowUp } from 'lucide-react'
-import { useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from "@tanstack/react-query"
+import { ArrowUp } from "lucide-react"
+import { toast } from "sonner"
 
-import { useAddVoteMutation, useDeleteVoteMutation } from '../hooks'
-
-import { cn } from '../../../utils'
-import { Proposal } from '../types'
-import { queryKeys } from '../constants/queryKeys'
-import { useSettingsStore } from '../../../stores'
-import { abbreviate } from '../../../utils/format'
+import { useSettingsStore } from "../../../stores"
+import { cn } from "../../../utils"
+import { abbreviate } from "../../../utils/format"
+import { queryKeys } from "../constants/queryKeys"
+import { useAddVoteMutation, useDeleteVoteMutation } from "../hooks"
+import { Proposal } from "../types"
 
 interface WrapperProps {
   children: React.ReactNode
@@ -45,7 +44,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
 
   const handleVoteClick = async () => {
     if (!connectedWallet) {
-      toast('You need to connect a wallet to vote on proposals')
+      toast("You need to connect a wallet to vote on proposals")
       return
     }
 
@@ -65,12 +64,12 @@ const VotingIndicator = ({ proposal, small }: Props) => {
     <Wrapper isConnected={connectedWallet ? true : false}>
       <button
         className={cn(
-          'flex shrink-0 flex-col items-center overflow-hidden rounded-[10px] shadow-[0px_2px_6px_2px_rgba(0,0,0,15%),_0px_1px_2px_rgba(0,0,0,30%)] disabled:pointer-events-none',
+          "flex shrink-0 flex-col items-center overflow-hidden rounded-[10px] shadow-[0px_2px_6px_2px_rgba(0,0,0,15%),_0px_1px_2px_rgba(0,0,0,30%)] disabled:pointer-events-none",
           {
-            'h-12 w-10': small,
-            'h-[64px] w-[48px]': !small,
-            'bg-primary text-background hover:bg-secondary-hover': proposal.stats.has_voted,
-            'border border-primary bg-background-surface1 text-text-secondary hover:bg-hover-surface1 hover:text-text':
+            "h-12 w-10": small,
+            "h-[64px] w-[48px]": !small,
+            "bg-primary text-background hover:bg-secondary-hover": proposal.stats.has_voted,
+            "border border-primary bg-background-surface1 text-text-secondary hover:bg-hover-surface1 hover:text-text":
               !proposal.stats.has_voted,
           }
         )}
@@ -81,16 +80,16 @@ const VotingIndicator = ({ proposal, small }: Props) => {
         }}
       >
         <ArrowUp
-          className={cn('flex-1', {
-            'stroke-[3px]': proposal.stats.has_voted,
-            'size-4': small,
-            'size-5': !small,
+          className={cn("flex-1", {
+            "stroke-[3px]": proposal.stats.has_voted,
+            "size-4": small,
+            "size-5": !small,
           })}
         />
         <p
           className={`flex flex-1 items-center justify-center ${
-            small ? 'text-[11px]' : 'text-sm'
-          } ${proposal.stats.has_voted ? 'font-bold' : 'font-medium'}`}
+            small ? "text-[11px]" : "text-sm"
+          } ${proposal.stats.has_voted ? "font-bold" : "font-medium"}`}
         >
           {small ? displayVotes : proposal.vote_count}
         </p>

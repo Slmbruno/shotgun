@@ -1,9 +1,9 @@
-import { toast } from 'sonner'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation } from "@tanstack/react-query"
+import { toast } from "sonner"
 
-import { useSettingsStore } from '../../../stores'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
-import handleApiResponse, { ApiError } from '../../../utils/api'
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { useSettingsStore } from "../../../stores"
+import handleApiResponse, { ApiError } from "../../../utils/api"
 
 // TODO
 const getCookieValue = (): string | undefined => {
@@ -11,7 +11,7 @@ const getCookieValue = (): string | undefined => {
   const parts = value.split(`; referral=`)
 
   if (parts.length === 2) {
-    return parts.pop()?.split(';').shift()
+    return parts.pop()?.split(";").shift()
   }
 
   return undefined
@@ -33,27 +33,27 @@ const useCreateUserMutation = () => {
     mutationFn: async ({ address }) => {
       const url = new URL(`${apiBaseUrl}/user_account/new_user_account`)
 
-      url.searchParams.append('login_id', address ?? (wallet?.address || ''))
-      url.searchParams.append('wallet_address', address ?? (wallet?.address || ''))
+      url.searchParams.append("login_id", address ?? (wallet?.address || ""))
+      url.searchParams.append("wallet_address", address ?? (wallet?.address || ""))
 
       const referralCode = getCookieValue()
 
       if (referralCode) {
-        url.searchParams.append('referral', referralCode)
+        url.searchParams.append("referral", referralCode)
       }
 
       const res = await fetch(url.toString(), {
-        method: 'POST',
+        method: "POST",
         headers: {
-          accept: 'application/json',
-          'Content-Type': 'application/json',
+          accept: "application/json",
+          "Content-Type": "application/json",
         },
       })
 
       return handleApiResponse(res)
     },
     onSuccess: () => {
-      toast.success('User created successfully')
+      toast.success("User created successfully")
       deleteCookie()
     },
   })

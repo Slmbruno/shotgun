@@ -1,37 +1,37 @@
 export const CHART_COLORS = [
-  '#FDA4A4',
-  '#FDEEA4',
-  '#C2FDA4',
-  '#A4FDD1',
-  '#B3A4FD',
-  '#FDA4FD',
-  '#F9627B',
-  '#99B78E',
-  '#A4E2FD',
+  "#FDA4A4",
+  "#FDEEA4",
+  "#C2FDA4",
+  "#A4FDD1",
+  "#B3A4FD",
+  "#FDA4FD",
+  "#F9627B",
+  "#99B78E",
+  "#A4E2FD",
 ]
 
 export const defaultChartOptions: Highcharts.Options = {
-  title: { text: '' },
-  subtitle: { text: '' },
+  title: { text: "" },
+  subtitle: { text: "" },
   legend: {
     enabled: false,
-    itemStyle: { color: '#A9B0D1' },
-    itemHoverStyle: { color: 'white' },
+    itemStyle: { color: "#A9B0D1" },
+    itemHoverStyle: { color: "white" },
   },
   credits: { enabled: false },
   exporting: { enabled: false },
   accessibility: { enabled: false },
   chart: {
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
   },
   lang: {
-    noData: 'No data to display',
+    noData: "No data to display",
   },
   noData: {
     style: {
-      fontWeight: 'bold',
-      fontSize: '13px',
-      color: '#606B83',
+      fontWeight: "bold",
+      fontSize: "13px",
+      color: "#606B83",
     },
   },
   tooltip: {
@@ -41,23 +41,23 @@ export const defaultChartOptions: Highcharts.Options = {
     shared: true,
     shadow: false,
     useHTML: true,
-    backgroundColor: '#25293D',
-    style: { zIndex: 9999, color: '#FFFFFF' },
+    backgroundColor: "#25293D",
+    style: { zIndex: 9999, color: "#FFFFFF" },
   },
 }
 
 export const zoomingOptions: Highcharts.ChartZoomingOptions = {
-  type: 'x',
+  type: "x",
   resetButton: {
     theme: {
       r: 6,
-      fill: '#1B1F30',
-      stroke: '#3C435D',
-      style: { color: '#A9B0D1' },
+      fill: "#1B1F30",
+      stroke: "#3C435D",
+      style: { color: "#A9B0D1" },
       states: {
         hover: {
-          fill: '#1F2437',
-          style: { color: 'white' },
+          fill: "#1F2437",
+          style: { color: "white" },
         },
       },
     },

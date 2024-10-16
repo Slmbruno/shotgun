@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 
-import handleApiResponse from '../../../utils/api'
-import { queryKeys } from '../../overview/queryKeys'
-import { AggregationType, Token } from '../../../types'
-import { ProtocolKeys } from '../../../constants/protocols'
-import { apiBaseUrl } from '../../../hooks/useCurrenciesApi'
+import { ProtocolKeys } from "../../../constants/protocols"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { AggregationType, Token } from "../../../types"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../../overview/queryKeys"
 
 type OIByTokensAndProtocolsBase = {
   aggregate_by: AggregationType
@@ -15,12 +15,12 @@ type OIByTokensAndProtocolsBase = {
 }
 
 type OIByProtocols = {
-  aggregate_by: 'PROTOCOL'
+  aggregate_by: "PROTOCOL"
   protocol: ProtocolKeys
 } & OIByTokensAndProtocolsBase
 
 type OIByTokens = {
-  aggregate_by: 'TOKEN'
+  aggregate_by: "TOKEN"
   token: Token
 } & OIByTokensAndProtocolsBase
 
@@ -38,10 +38,10 @@ const useOpenInterestByTokensAndProtocols = (args: OIByTokensAndProtocolsArgs) =
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/open-interest/by-tokens-and-protocols`)
 
-      url.searchParams.append('aggregate_by', args.aggregateBy.toString() || '')
+      url.searchParams.append("aggregate_by", args.aggregateBy.toString() || "")
 
-      args.tokens?.forEach((token) => url.searchParams.append('tokens', token))
-      args.protocols?.forEach((protocol) => url.searchParams.append('protocols', protocol))
+      args.tokens?.forEach((token) => url.searchParams.append("tokens", token))
+      args.protocols?.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
       const res = await fetch(url.toString())
 

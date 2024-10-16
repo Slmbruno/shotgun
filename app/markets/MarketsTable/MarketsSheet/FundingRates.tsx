@@ -1,36 +1,36 @@
-'use client'
+"use client"
 
-import React, { useMemo, useState } from 'react'
-import { chunk } from 'lodash' // Lodash for chunking arrays
+import React, { useMemo, useState } from "react"
+import { chunk } from "lodash" // Lodash for chunking arrays
 
-import { useFundingRateByTokensAndProtocols } from '../../hooks'
-import useFRTimeSeriesByTokenQuery from '../../../funding-rate/hooks/useFRTimeSeriesByTokenQuery'
-import useFRTimeSeriesByProtocolQuery from '../../../funding-rate/hooks/useFRTimeSeriesByProtocolQuery'
-
-import {
-  Select,
-  SelectItem,
-  SelectValue,
-  SelectContent,
-  SelectTrigger,
-} from '../../../../components/ui/Select'
+import { Image } from "../../../../components/ui"
 import {
   Carousel,
+  CarouselContent,
   CarouselItem,
   CarouselNext,
-  CarouselContent,
   CarouselPrevious,
-} from '../../../../components/ui/Carousel'
-import Loading from '../../../loading'
-import { Image } from '../../../../components/ui'
-import FundingRateChart from '../../../funding-rate/FundingRateChart'
-
-import { cn } from '../../../../utils'
-import { mapSeriesData } from '../../../../utils/timeSeries'
-import { formatPercentage } from '../../../../utils/format'
-import { AggregationType, Tier, tierLabelMap } from '../../../../types'
-import { ProtocolKeys, PROTOCOLS } from '../../../../constants/protocols'
-import { useIsDesktop } from '../../../../hooks'
+} from "../../../../components/ui/Carousel"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../../../components/ui/Select"
+import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
+import { useIsDesktop } from "../../../../hooks"
+import { AggregationType, Tier, tierLabelMap } from "../../../../types"
+import { cn } from "../../../../utils"
+import { formatPercentage } from "../../../../utils/format"
+import { mapSeriesData } from "../../../../utils/timeSeries"
+import FundingRateChart from "../../../funding-rate/components/FundingRateChart"
+import {
+  useFRTimeSeriesByProtocolQuery,
+  useFRTimeSeriesByTokenQuery,
+} from "../../../funding-rate/hooks"
+import Loading from "../../../loading"
+import { useFundingRateByTokensAndProtocols } from "../../hooks"
 
 const ITEMS_PER_SLIDE = 5
 
@@ -64,7 +64,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
   const { data: seriesData, isSeriesLoading } = useMemo(() => {
     const dataSelected =
-      aggregateBy === 'PROTOCOL' ? frTimeSeriesByProtocolQuery : frTimeSeriesByTokenQuery
+      aggregateBy === "PROTOCOL" ? frTimeSeriesByProtocolQuery : frTimeSeriesByTokenQuery
     if (!dataSelected.data)
       return {
         data: [],
@@ -76,7 +76,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
         series: mapSeriesData(Object.entries(entry?.data?.timeseries || {})),
       })),
       isSeriesLoading:
-        aggregateBy === 'PROTOCOL'
+        aggregateBy === "PROTOCOL"
           ? frTimeSeriesByProtocolQuery.isLoading
           : frTimeSeriesByTokenQuery.isLoading,
     }
@@ -96,7 +96,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                   {chunkedData.map((entry, index) => (
                     <div key={index} className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        {entry.aggregate_by === 'TOKEN' ? (
+                        {entry.aggregate_by === "TOKEN" ? (
                           <>
                             <Image
                               alt=""
@@ -119,8 +119,8 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
                       <p
                         className={cn({
-                          'text-[#E57070]': entry.value < 0,
-                          'text-[#80C69A]': entry.value > 0,
+                          "text-[#E57070]": entry.value < 0,
+                          "text-[#80C69A]": entry.value > 0,
                         })}
                       >
                         {formatPercentage(entry.value, { decimals: 4 })}
@@ -159,7 +159,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           <p className="text-text-secondary">Funding Rates History (USD):</p>
 
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-            <SelectTrigger size={isDesktop ? 'default' : 'sm'} className="lg:w-[150px]">
+            <SelectTrigger size={isDesktop ? "default" : "sm"} className="lg:w-[150px]">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
