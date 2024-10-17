@@ -52,23 +52,23 @@ function FundingRate() {
   const isDesktop = useIsDesktop()
 
   return (
-    <div className="relative flex h-full flex-col">
+    <div className="relative flex w-full flex-col p-5">
       <Head>
         <title>Funding Rate</title>
       </Head>
 
-      <h1 className="p-4 text-lg font-semibold lg:text-2xl">Funding Rate</h1>
+      <h1 className="text-lg font-semibold lg:mb-6 lg:text-2xl">Funding Rate</h1>
 
       <FundingRateTable
         protocols={protocols}
         setProtocols={(protocols) => setParams({ protocols })}
       />
 
-      <h1 className="mb-3 mt-5 px-4 text-lg font-semibold lg:mb-8 lg:mt-10 lg:px-0 lg:text-2xl">
+      <h1 className="mb-3 mt-5 px-4 text-lg font-semibold lg:mb-7 lg:mt-14 lg:px-0 lg:text-2xl">
         Funding Rate Stats
       </h1>
 
-      <div className="mb-6 flex items-center justify-between p-4">
+      <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -107,13 +107,15 @@ function FundingRate() {
             </Select>
           </div>
 
-          {isLoading ? (
-            <div className="grid place-content-center">
-              <Loading />
-            </div>
-          ) : (
-            <FundingRateChart data={seriesData} />
-          )}
+          <div className="grid h-96">
+            {isLoading ? (
+              <div className="grid place-content-center">
+                <Loading />
+              </div>
+            ) : (
+              <FundingRateChart data={seriesData} />
+            )}
+          </div>
         </div>
       </div>
     </div>

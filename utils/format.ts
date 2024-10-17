@@ -17,6 +17,7 @@ interface FormatOptions {
   decimals?: number
   abbreviate?: boolean
   absolute?: boolean
+  precision?: number
 }
 
 export const formatAmount = (value?: number | string | null, options?: FormatOptions): string => {
@@ -31,6 +32,9 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
     return prefix + abbreviate(absValue)
   }
 
+  if (options?.precision) {
+    return prefix + formatValueWithPrecision(absValue, options?.precision ?? 2)
+  }
   return prefix + formatValue(absValue, options?.decimals ?? 2)
 }
 
@@ -45,6 +49,33 @@ export const formatPercentage = (number?: number | string | null, options?: Form
   const prefix = percentage < 0 ? "-" : ""
 
   return prefix + absValue.toFixed(decimalPlaces) + "%"
+}
+
+function formatValueWithPrecision(value: number, precision: number) {
+  // Use toPrecision to handle precision, ensuring the result is not in exponential form
+  let formattedValue = value.toPrecision(precision)
+
+  // If the result includes exponential notation, force it to fixed-point format
+  if (formattedValue.includes("e")) {
+    formattedValue = value.toFixed(precision)
+  }
+
+  // Split the formatted value into integer and decimal parts
+  const [integerPart, decimalPart] = formattedValue.split(".")
+
+  // Format only the integer part with commas, if the integer part exists and is greater than or equal to 1
+  const formattedIntegerPart =
+    Math.abs(Number(integerPart)) >= 1
+      ? integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+      : integerPart
+
+  // Recombine the integer and decimal parts (if the decimal part exists)
+  formattedValue = decimalPart ? `${formattedIntegerPart}.${decimalPart}` : formattedIntegerPart
+
+  // Remove any unnecessary trailing zeros after the decimal point
+  formattedValue = formattedValue.replace(/(\.\d*?[1-9])0+|\.0*$/, "$1")
+
+  return formattedValue
 }
 
 function formatValue(value: number, decimalPlaces: number) {

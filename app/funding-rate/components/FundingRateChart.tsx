@@ -18,7 +18,7 @@ const yAxisOptions = {
   allowDecimals: true,
   title: { text: "" },
   gridLineColor: "#2D3247",
-  labels: { format: "{value}%", style: { color: "#2D3247" } },
+  labels: { format: "{value}%", style: { color: "#A9B0D1" } },
 }
 
 type Props = {
@@ -34,9 +34,12 @@ const FundingRateChart = ({ data }: Props) => {
     xAxis: {
       crosshair: true,
       type: "datetime",
-      labels: { style: { color: "#2D3247" } },
+      lineColor: "#A9B0D1",
+      labels: { style: { color: "#A9B0D1" } },
       dateTimeLabelFormats: { day: "%d %b" },
     },
+    yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
+
     legend: {
       ...defaultChartOptions.legend,
       enabled: true,
@@ -64,7 +67,6 @@ const FundingRateChart = ({ data }: Props) => {
                   </div>`
       },
     },
-    yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
     series: data.map((entry) => ({
       stack: 0,
       type: "column" as const,

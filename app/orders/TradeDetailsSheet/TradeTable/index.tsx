@@ -65,9 +65,9 @@ const TradeTable = ({ tradeId }: Props) => {
                 key={header.id}
                 colSpan={header.colSpan}
                 className={cn("flex-1", {
-                  ["lg:flex-[2]"]: header.id === "Size",
+                  ["lg:flex-[2]"]: header.id === "Notional Size",
                   ["justify-end"]:
-                    header.id === "Size" ||
+                    header.id === "Notional Size" ||
                     header.id === "Entry" ||
                     header.id === "Unr. PnL" ||
                     header.id === "Paid Fees",
@@ -89,9 +89,9 @@ const TradeTable = ({ tradeId }: Props) => {
                 <TableCell
                   key={cell.id}
                   className={cn("flex-1", {
-                    ["lg:flex-[2]"]: cell.column.id === "Size",
+                    ["lg:flex-[2]"]: cell.column.id === "Notional Size",
                     ["justify-end"]:
-                      cell.column.id === "Size" ||
+                      cell.column.id === "Notional Size" ||
                       cell.column.id === "Entry" ||
                       cell.column.id === "Unr. PnL" ||
                       cell.column.id === "Paid Fees",

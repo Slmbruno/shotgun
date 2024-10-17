@@ -5,7 +5,7 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 
-import { CHART_COLORS, defaultChartOptions } from "../../constants/charts"
+import { defaultChartOptions } from "../../constants/charts"
 import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
 import { useCurrencyFormatter } from "../../hooks"
 import { SeriesMap } from "../../utils/timeSeries"
@@ -14,12 +14,35 @@ if (typeof Highcharts === "object") {
   noData(Highcharts)
 }
 
+export const COLORS = [
+  "#FAA0A0",
+  "#FBACF7",
+  "#D09DF8",
+  "#B7ACFB",
+  "#ACD0FB",
+  "#82F4A9",
+  "#DDFBAB",
+  "#F9DA89",
+  "#F9A489",
+  "#E56060",
+  "#EE8276",
+  "#F281E3",
+  "#D18CF4",
+  "#AC96F6",
+  "#8DB1F0",
+  "#60E299",
+  "#B6ED7C",
+  "#E1C859",
+  "#E99267",
+  "#D66558",
+]
+
 const yAxisOptions = {
   min: 0,
   allowDecimals: false,
   title: { text: "" },
   gridLineColor: "#2D3247",
-  labels: { style: { color: "#2D3247" } },
+  labels: { style: { color: "#A9B0D1" } },
 }
 
 type Props = {
@@ -62,19 +85,19 @@ const OIChart = ({ data }: Props) => {
     xAxis: {
       type: "datetime",
       crosshair: true,
-      labels: { style: { color: "#2D3247" } },
+      labels: { style: { color: "#A9B0D1" } },
       dateTimeLabelFormats: { day: "%d %b" },
     },
     yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
     series: [
       ...data.map((entry, index) => ({
         type: "column" as const,
-        color: "#99B78E",
+        color: COLORS[index % COLORS.length],
         stack: 0,
         marker: { enabled: false },
         data: entry.series,
         name: entry.name,
-        originalColor: CHART_COLORS[index % CHART_COLORS.length],
+        originalColor: COLORS[index % COLORS.length],
       })),
       // {
       //   type: 'line' as const,
@@ -84,6 +107,13 @@ const OIChart = ({ data }: Props) => {
       //   marker: { enabled: false },
       // },
     ],
+    plotOptions: {
+      column: {
+        stacking: "normal",
+        borderRadius: 0,
+        borderWidth: 0,
+      },
+    },
     tooltip: {
       ...defaultChartOptions.tooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
@@ -108,13 +138,6 @@ const OIChart = ({ data }: Props) => {
         })
 
         return s
-      },
-    },
-    plotOptions: {
-      column: {
-        stacking: "normal",
-        borderRadius: 0,
-        borderColor: "#99B78E",
       },
     },
   }

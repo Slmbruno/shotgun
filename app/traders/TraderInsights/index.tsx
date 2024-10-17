@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from "react"
 import { Layout, Table } from "lucide-react"
 
+import TreeMapChart from "~/components/TreeMapChart"
+
 import { TabButton, TabSwitch } from "../../../components/ui"
 import { useIsDesktop } from "../../../hooks"
 import { TraderInsights as TraderInsightsType } from "../../../types"
@@ -10,7 +12,6 @@ import { formatPercentage } from "../../../utils/format"
 import TradersComparison from "../../markets/MarketsTable/MarketsSheet/TradersComparison"
 import SentimentTable from "./SentimentTable"
 import TraderInsightsTable from "./TraderInsightsTable"
-import TraderInsightsTreemap from "./TraderInsightsTreemap"
 
 const tabs = ["Top Open Orders", "Sentiment", "Breakdown"] as const
 type Tab = (typeof tabs)[number]
@@ -92,7 +93,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
           {activeLayout === "table" ? (
             <TraderInsightsTable tableData={tableData?.open_trades} isLoading={isLoading} />
           ) : (
-            <TraderInsightsTreemap data={tableData?.open_trades} />
+            <TreeMapChart data={tableData?.open_trades} />
           )}
         </>
       ) : activeTab === "Sentiment" ? (

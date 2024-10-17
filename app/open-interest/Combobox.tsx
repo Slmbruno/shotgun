@@ -18,12 +18,11 @@ import { useMarketTokens } from "../../hooks"
 import { cn } from "../../utils"
 
 export const ComboboxDemo = () => {
-  // TODO
   const [open, setOpen] = useState(false)
 
-  const { data: tokens } = useMarketTokens()
-
   const [selectedToken, setSelectedToken] = useQueryState("token", parseAsString.withDefault("BTC"))
+
+  const { data: tokens } = useMarketTokens()
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

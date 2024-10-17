@@ -16,7 +16,7 @@ export const columns = [
     cell: ({ row }) => <EntryCell row={row} />,
   }),
   columnHelper.display({
-    header: "Size",
+    header: "Notional Size",
     cell: ({ row }) => <DebtCell row={row} />,
   }),
   columnHelper.display({

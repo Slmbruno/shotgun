@@ -2,7 +2,6 @@ export enum ProtocolKeys {
   GMX = "GMX",
   GMX_V2 = "GMX_V2",
   KWENTA = "KWENTA",
-  CME = "CME",
   HTX = "HTX",
   OKX = "OKX",
   DYDX = "DYDX",
@@ -11,14 +10,15 @@ export enum ProtocolKeys {
   BYBIT = "BYBIT",
   BITGET = "BITGET",
   BITMEX = "BITMEX",
-  COINEX = "COINEX",
   KRAKEN = "KRAKEN",
-  VERTEX = "VERTEX",
   BINANCE = "BINANCE",
-  DERIBIT = "DERIBIT",
-  BITFINEX = "BITFINEX",
   COINBASE = "COINBASE",
   CRYPTO_COM = "CRYPTO.COM",
+  COINEX = "COINEX",
+  DERIBIT = "DERIBIT",
+  CME = "CME",
+  BITFINEX = "BITFINEX",
+  VERTEX = "VERTEX",
 }
 
 export const allProtocols = Object.values(ProtocolKeys) as ProtocolKeys[]
@@ -29,6 +29,8 @@ export interface ProtocolInfo {
   chainName: string
   image: string
   explorer?: string
+  noOI?: boolean
+  noFR?: boolean
 }
 
 export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
@@ -38,6 +40,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     chainName: "Arbitrum",
     image: "/protocols/GMX-logo.png",
     explorer: "https://arbiscan.io/tx/",
+    noFR: true,
   },
   [ProtocolKeys.GMX_V2]: {
     key: ProtocolKeys.GMX_V2,
@@ -58,6 +61,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "CME",
     chainName: "CME",
     image: "/protocols/CME-logo.png",
+    noFR: true,
   },
   [ProtocolKeys.HTX]: {
     key: ProtocolKeys.HTX,
@@ -82,6 +86,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "Gate.io",
     chainName: "GATE",
     image: "/protocols/GATE-logo.png",
+    noOI: true,
   },
   [ProtocolKeys.BINGX]: {
     key: ProtocolKeys.BINGX,
@@ -106,12 +111,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "BitMEX",
     chainName: "BITMEX",
     image: "/protocols/BITMEX-logo.png",
-  },
-  [ProtocolKeys.COINEX]: {
-    key: ProtocolKeys.COINEX,
-    name: "CoinEx",
-    chainName: "COINEX",
-    image: "/protocols/COINEX-logo.png",
+    noFR: true,
   },
   [ProtocolKeys.KRAKEN]: {
     key: ProtocolKeys.KRAKEN,
@@ -124,6 +124,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "Vertex",
     chainName: "VERTEX",
     image: "/protocols/VERTEX-logo.png",
+    noOI: true,
   },
   [ProtocolKeys.BINANCE]: {
     key: ProtocolKeys.BINANCE,
@@ -136,12 +137,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "Deribit",
     chainName: "DERIBIT",
     image: "/protocols/DERIBIT-logo.png",
-  },
-  [ProtocolKeys.BITFINEX]: {
-    key: ProtocolKeys.BITFINEX,
-    name: "Bitfinex",
-    chainName: "BITFINEX",
-    image: "/protocols/BITFINEX-logo.png",
+    noFR: true,
   },
   [ProtocolKeys.COINBASE]: {
     key: ProtocolKeys.COINBASE,
@@ -154,6 +150,18 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "Crypto.com",
     chainName: "CRYPTO_COM",
     image: "/protocols/CRYPTO_COM-logo.png",
+  },
+  [ProtocolKeys.COINEX]: {
+    key: ProtocolKeys.COINEX,
+    name: "CoinEx",
+    chainName: "COINEX",
+    image: "/protocols/COINEX-logo.png",
+  },
+  [ProtocolKeys.BITFINEX]: {
+    key: ProtocolKeys.BITFINEX,
+    name: "Bitfinex",
+    chainName: "BITFINEX",
+    image: "/protocols/BITFINEX-logo.png",
   },
 }
 

@@ -8,6 +8,7 @@ interface FormatCurrencyOptions {
   withCode?: boolean
   abbreviate?: boolean
   decimalPlaces?: number
+  precision?: number
 }
 
 const useCurrencyFormatter = () => {
@@ -53,6 +54,7 @@ const useCurrencyFormatter = () => {
         decimals: options?.decimalPlaces,
         abbreviate: options?.abbreviate,
         absolute: true,
+        precision: options?.precision,
       })
 
       return sign + prefix + formattedValue + sufix

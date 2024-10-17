@@ -79,22 +79,24 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
           </div>
         ),
       }),
-      ...protocols.map((key) =>
-        columnHelper.display({
-          id: PROTOCOLS[key].name,
-          header: () => (
-            <div className="flex w-full items-center gap-2">
-              <Image
-                alt=""
-                src={PROTOCOLS[key].image}
-                className="size-4 rounded-full border border-border"
-              />
-              <p>{PROTOCOLS[key].name}</p>
-            </div>
-          ),
-          cell: ({ row }) => <OICell data={row.original} protocol={PROTOCOLS[key].key} />,
-        })
-      ),
+      ...protocols
+        .filter((key) => !PROTOCOLS[key].noOI)
+        .map((key) =>
+          columnHelper.display({
+            id: PROTOCOLS[key].name,
+            header: () => (
+              <div className="flex w-full items-center gap-2">
+                <Image
+                  alt=""
+                  src={PROTOCOLS[key].image}
+                  className="size-4 rounded-full border border-border"
+                />
+                <p>{PROTOCOLS[key].name}</p>
+              </div>
+            ),
+            cell: ({ row }) => <OICell data={row.original} protocol={PROTOCOLS[key].key} />,
+          })
+        ),
     ],
     [protocols]
   )
@@ -120,7 +122,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
   return (
     <>
-      <div className="flex items-center justify-between p-3 lg:mb-6 lg:p-0">
+      <div className="flex items-center justify-between p-3 lg:mb-5 lg:p-0">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -173,11 +175,9 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                     key={header.id}
                     colSpan={header.colSpan}
                     className={cn(
-                      "flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none",
-                      header.id === "favorites" ? "w-8" : "flex-1",
-                      {
-                        ["justify-end"]: header.id !== "Token",
-                      }
+                      "flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
+                      header.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
+                      { ["justify-end"]: header.id !== "Token" }
                     )}
                   >
                     {!header.isPlaceholder && (
@@ -207,7 +207,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                       key={cell.id}
                       className={cn(
                         "flex items-center truncate",
-                        cell.column.id === "favorites" ? "w-8" : "flex-1",
+                        cell.column.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
                         {
                           ["justify-end"]: cell.column.id !== "Token",
                           "border-t border-border-background": index > 0,
