@@ -20,7 +20,7 @@ const OICell = ({ data, protocol }: Props) => {
 
   if (!openInterest)
     return (
-      <div className={cn("flex size-full items-center justify-end px-4 py-3")}>
+      <div className={cn("flex size-full items-center justify-end px-3 py-2")}>
         <p className="text-text-muted">--/--</p>
       </div>
     )
@@ -29,7 +29,7 @@ const OICell = ({ data, protocol }: Props) => {
 
   return (
     <div
-      className={cn("w-full px-4 py-3 text-end", {
+      className={cn("w-full px-3 py-2 text-end", {
         "bg-[#336D4A] bg-opacity-25": change_24h > 0,
         "bg-[#58DB88] bg-opacity-30": change_24h > 10,
         "bg-[#56FC93] bg-opacity-35": change_24h > 20,
