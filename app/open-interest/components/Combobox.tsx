@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
 import { parseAsString, useQueryState } from "nuqs"
 
-import { Button, Image } from "../../components/ui"
+import { Button, Image } from "../../../components/ui"
 import {
   Command,
   CommandEmpty,
@@ -12,10 +12,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "../../components/ui/Command"
-import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/Popover"
-import { useMarketTokens } from "../../hooks"
-import { cn } from "../../utils"
+} from "../../../components/ui/Command"
+import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/Popover"
+import { useMarketTokens } from "../../../hooks"
+import { cn } from "../../../utils"
 
 export const ComboboxDemo = () => {
   const [open, setOpen] = useState(false)

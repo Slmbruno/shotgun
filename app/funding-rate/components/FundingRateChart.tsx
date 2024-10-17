@@ -60,7 +60,6 @@ const FundingRateChart = ({ data }: Props) => {
 
         const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
 
-        console.log(this.name)
         return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
                     <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
                     <p style="margin: 0px;">${protocolInfo.name}</p>

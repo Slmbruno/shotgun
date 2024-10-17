@@ -2,11 +2,11 @@
 
 import React from "react"
 
-import { ProtocolKeys } from "../../../constants/protocols"
-import { useCurrencyFormatter } from "../../../hooks"
-import { cn } from "../../../utils"
-import { formatPercentage } from "../../../utils/format"
-import { OIEntry } from "../types"
+import { ProtocolKeys } from "../../../../constants/protocols"
+import { useCurrencyFormatter } from "../../../../hooks"
+import { cn } from "../../../../utils"
+import { formatPercentage } from "../../../../utils/format"
+import { OIEntry } from "../../types"
 
 type Props = {
   data: OIEntry

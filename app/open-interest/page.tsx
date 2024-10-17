@@ -17,11 +17,11 @@ import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../ty
 import { TimeSeriesEntry } from "../../types/timeSeries"
 import { SeriesMap } from "../../utils/timeSeries"
 import Loading from "../loading"
-import { ComboboxDemo } from "./Combobox"
+import { ComboboxDemo } from "./components/Combobox"
+import OIChart from "./components/OIChart"
+import OIStats from "./components/OIStats"
+import OpenInterestTable from "./components/OpenInterestTable"
 import { useOITimeSeriesQueries } from "./hooks"
-import OIChart from "./OIChart"
-import OIStats from "./OIStats"
-import OpenInterestTable from "./OpenInterestTable"
 
 function OpenInterest() {
   const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
@@ -51,7 +51,6 @@ function OpenInterest() {
 
     const cummulativeData: SeriesMap = []
 
-    console.log(data)
     const mapSeriesData = (data: TimeSeriesEntry[]): SeriesMap => {
       const seriesData = data.map((entry, index) => {
         cummulativeData[index] = {

@@ -41,7 +41,6 @@ const TradeChart = ({
   zoom = true,
   displayTooltip = true,
 }: Props) => {
-  console.log(data)
   const { formatCurrency } = useCurrencyFormatter()
   const { maxValue, minValue, defaultColor } = useMemo(() => {
     let isNegative = false

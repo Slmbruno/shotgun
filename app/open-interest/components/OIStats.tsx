@@ -1,20 +1,20 @@
 import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
-import { Image, Skeleton } from "../../components/ui"
+import { Image, Skeleton } from "../../../components/ui"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "../../components/ui/Carousel"
-import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
-import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
-import { ExchangeType } from "../../types"
-import { cn } from "../../utils"
-import { formatPercentage } from "../../utils/format"
-import useOIRankingQuery, { OIRanking } from "./hooks/useOIRankingQuery"
+} from "../../../components/ui/Carousel"
+import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
+import { ExchangeType } from "../../../types"
+import { cn } from "../../../utils"
+import { formatPercentage } from "../../../utils/format"
+import useOIRankingQuery, { OIRanking } from "../hooks/useOIRankingQuery"
 
 const StatsCard = ({
   title,
