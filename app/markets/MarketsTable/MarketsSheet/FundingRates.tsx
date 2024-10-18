@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react"
 import { chunk } from "lodash" // Lodash for chunking arrays
 
+import useTokenPriceTimeSeriesQuery from "~/app/open-interest/hooks/useTokenPriceTimeSeriesQuery"
 import { Image } from "../../../../components/ui"
 import {
   Carousel,
@@ -65,6 +66,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   const { data: seriesData, isSeriesLoading } = useMemo(() => {
     const dataSelected =
       aggregateBy === "PROTOCOL" ? frTimeSeriesByProtocolQuery : frTimeSeriesByTokenQuery
+
     if (!dataSelected.data)
       return {
         data: [],
@@ -81,6 +83,15 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           : frTimeSeriesByTokenQuery.isLoading,
     }
   }, [aggregateBy, frTimeSeriesByProtocolQuery, frTimeSeriesByTokenQuery])
+
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token: tokens[0], tier })
+
+  const tokenPriceTimeSeries = useMemo(() => {
+    return {
+      series: mapSeriesData(Object.entries(tokenPriceTimeSeriesQuery.data?.timeseries || {})),
+      name: tokens[0] + " Price",
+    }
+  }, [tokenPriceTimeSeriesQuery])
 
   return (
     <>
@@ -177,7 +188,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
             <Loading />
           </div>
         ) : (
-          <FundingRateChart data={seriesData} />
+          <FundingRateChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />
         )}
       </div>
     </>

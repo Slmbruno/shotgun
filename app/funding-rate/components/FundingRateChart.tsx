@@ -25,7 +25,7 @@ const yAxisOptions = {
 type Props = {
   data: {
     series: SeriesMap
-    name: ProtocolKeys | undefined
+    name: ProtocolKeys | string | undefined
   }[]
   tokenPriceSeries: {
     series: SeriesMap
