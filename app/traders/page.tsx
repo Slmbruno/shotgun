@@ -82,27 +82,31 @@ const Traders = () => {
         </Head>
 
         <div className="flex h-full">
-          <div className="flex items-center justify-between px-5 py-[10px]">
-            <PerpsSwitch />
-
-            <div className="flex justify-end gap-4">
-              <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-                <SelectTrigger className="w-fit">
-                  <SelectValue placeholder="Sort By" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Object.values(Tier).map((entry) => (
-                    <SelectItem key={entry} value={entry}>
-                      {tierLabelMap[entry]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
           <div className="flex h-full min-w-0 flex-1">
-            <TradersTable tier={tier} protocols={selectedProtocols} />
+            <div className="flex size-full flex-col">
+              <div className="flex items-center justify-between px-5 py-[10px]">
+                <PerpsSwitch />
+
+                <div className="flex justify-end gap-4">
+                  <Select
+                    defaultValue={tier}
+                    onValueChange={(val) => setParams({ tier: val as Tier })}
+                  >
+                    <SelectTrigger className="w-fit">
+                      <SelectValue placeholder="Sort By" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Object.values(Tier).map((entry) => (
+                        <SelectItem key={entry} value={entry}>
+                          {tierLabelMap[entry]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <TradersTable tier={tier} protocols={selectedProtocols} />
+            </div>
           </div>
 
           <div className="flex h-full w-[455px] flex-col border-l border-border-background">

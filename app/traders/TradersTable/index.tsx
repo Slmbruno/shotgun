@@ -136,127 +136,145 @@ const TradersTable = ({ protocols, tier }: Props) => {
   })
 
   return (
-    <div ref={tableContainerRef} className="custom-scrollbar relative size-full overflow-auto">
-      <table className="size-full border-collapse">
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
-                    "flex-[2]": header.id === "Account",
-                    "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
-                  })}
-                >
-                  {!header.isPlaceholder && (
-                    <div
-                      onClick={() => {
-                        setParams({
-                          sortBy: header.id as SortType,
-                          sortDir:
-                            sortBy === header.id
-                              ? sortDir === SortDir.ASC
-                                ? SortDir.DESC
-                                : sortDir === SortDir.DESC
-                                  ? SortDir.ASC
-                                  : SortDir.DESC
-                              : SortDir.DESC,
-                        })
-                      }}
-                      className={cn(
-                        "flex items-center gap-1 truncate",
-                        header.column.getCanSort()
-                          ? "cursor-pointer select-none hover:text-text"
-                          : "pointer-events-none"
-                      )}
-                    >
-                      {flexRender(header.column.columnDef.header, header.getContext())}
+    <>
+      <div ref={tableContainerRef} className="custom-scrollbar relative size-full overflow-auto">
+        <table className="size-full border-collapse">
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <HeaderTableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead
+                    key={header.id}
+                    className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
+                      "flex-[2]": header.id === "Account",
+                      "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
+                    })}
+                  >
+                    {!header.isPlaceholder && (
+                      <div
+                        onClick={() => {
+                          setParams({
+                            sortBy: header.id as SortType,
+                            sortDir:
+                              sortBy === header.id
+                                ? sortDir === SortDir.ASC
+                                  ? SortDir.DESC
+                                  : sortDir === SortDir.DESC
+                                    ? SortDir.ASC
+                                    : SortDir.DESC
+                                : SortDir.DESC,
+                          })
+                        }}
+                        className={cn(
+                          "flex items-center gap-1 truncate",
+                          header.column.getCanSort()
+                            ? "cursor-pointer select-none hover:text-text"
+                            : "pointer-events-none"
+                        )}
+                      >
+                        {flexRender(header.column.columnDef.header, header.getContext())}
 
-                      {header.column.getCanSort() && (
-                        <>
-                          {sortBy === header.id ? (
-                            <>
-                              {sortDir === "asc" ? (
-                                <ChevronDown size={12} />
-                              ) : sortDir === "desc" ? (
-                                <ChevronUp size={12} />
-                              ) : (
-                                <></>
-                              )}
-                            </>
-                          ) : (
-                            <></>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  )}
-                </TableHead>
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
+                        {header.column.getCanSort() && (
+                          <>
+                            {sortBy === header.id ? (
+                              <>
+                                {sortDir === "asc" ? (
+                                  <ChevronDown size={12} />
+                                ) : sortDir === "desc" ? (
+                                  <ChevronUp size={12} />
+                                ) : (
+                                  <></>
+                                )}
+                              </>
+                            ) : (
+                              <></>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </TableHead>
+                ))}
+              </HeaderTableRow>
+            ))}
+          </TableHeader>
 
-        <TableBody
-          style={{ height: data.length === 0 ? "100%" : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
-        >
-          {table.getRowModel().rows?.length ? (
-            rowVirtualizer.getVirtualItems().map((virtualRow) => {
-              const row = rows[virtualRow.index]
+          <TableBody
+            style={{ height: data.length === 0 ? "100%" : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
+          >
+            {table.getRowModel().rows?.length ? (
+              rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                const row = rows[virtualRow.index]
 
-              return (
-                <TableRow
-                  key={row.id}
-                  data-index={virtualRow.index} //needed for dynamic row height measurement
-                  ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                  style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
-                  onClick={() =>
-                    !isLoading &&
-                    router.push(
-                      `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
-                    )
-                  }
-                  className={cn(
-                    "absolute",
-                    virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
-                    {
-                      "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
-                        row.original.wallet_address === wallet?.address,
+                return (
+                  <TableRow
+                    key={row.id}
+                    data-index={virtualRow.index} //needed for dynamic row height measurement
+                    ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                    style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
+                    onClick={() =>
+                      !isLoading &&
+                      router.push(
+                        `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
+                      )
                     }
-                  )}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      className={cn(cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
-                        "flex-[2]": cell.column.id === "Account",
-                        "flex-1 justify-end":
-                          cell.column.id !== "Account" && cell.column.id !== "Favorites",
-                      })}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              )
-            })
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </table>
+                    className={cn(
+                      "absolute",
+                      virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
+                      {
+                        "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
+                          row.original.wallet_address === wallet?.address,
+                      }
+                    )}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn(
+                          cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20",
+                          {
+                            "flex-[2]": cell.column.id === "Account",
+                            "flex-1 justify-end":
+                              cell.column.id !== "Account" && cell.column.id !== "Favorites",
+                          }
+                        )}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                )
+              })
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
+            )}
+          </TableBody>
+        </table>
+        {!isDesktop && (
+          <TableFooter
+            page={page}
+            pageSize={pageSize}
+            isLoading={isLoading}
+            total={tableData?.total}
+            hasData={Boolean(tableData)}
+            setParams={setParams}
+            showPageSize={isDesktop}
+          />
+        )}
+      </div>
 
-      <TableFooter
-        page={page}
-        pageSize={pageSize}
-        isLoading={isLoading}
-        total={tableData?.total}
-        hasData={Boolean(tableData)}
-        setParams={setParams}
-        showPageSize={isDesktop}
-      />
-    </div>
+      {isDesktop && (
+        <TableFooter
+          page={page}
+          pageSize={pageSize}
+          isLoading={isLoading}
+          total={tableData?.total}
+          hasData={Boolean(tableData)}
+          setParams={setParams}
+          showPageSize={isDesktop}
+        />
+      )}
+    </>
   )
 }
 
