@@ -7,17 +7,9 @@ import { useVirtualizer } from "@tanstack/react-virtual"
 import { ChevronDown, ChevronUp } from "lucide-react"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import PerpsSwitch from "../../../components/PerpsSwitch"
 import TableFallback from "../../../components/TableFallback"
 import TableFooter from "../../../components/TableFooter"
 import { Skeleton } from "../../../components/ui"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../../components/ui/Select"
 import {
   HeaderTableRow,
   TableBody,
@@ -30,11 +22,10 @@ import { ProtocolKeys } from "../../../constants/protocols"
 import { useIsDesktop } from "../../../hooks"
 import useTradersQuery from "../../../hooks/queries/useTradersQuery"
 import useSettingsStore from "../../../stores/useSettingsStore"
-import { Pagination, SortDir, Tier, tierLabelMap, TraderStats } from "../../../types"
+import { Pagination, SortDir, Tier, TraderStats } from "../../../types"
 import { cn } from "../../../utils"
 import useGetFavoritesList from "../Favorites/useGetFavoritesList"
 import { columns } from "./columns"
-import ProtocolsDialog from "./ProtocolsDialog"
 
 const sortByArray = [
   "first_open_trade",
@@ -53,12 +44,10 @@ type SortType = (typeof sortByArray)[number]
 type Props = {
   protocols: ProtocolKeys[]
   tier: Tier
-  setTier: (tier: Tier) => void
 }
 
-const TradersTable = ({ protocols, tier, setTier }: Props) => {
+const TradersTable = ({ protocols, tier }: Props) => {
   const [pagination] = useState<Pagination>([]) // TODO
-  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
 
   const router = useRouter()
   const isDesktop = useIsDesktop()
@@ -147,173 +136,116 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
   })
 
   return (
-    <div className="flex size-full flex-col">
-      {isDesktop ? (
-        <div className="flex items-center justify-between px-5 py-[10px]">
-          <PerpsSwitch />
+    <div ref={tableContainerRef} className="custom-scrollbar relative size-full overflow-auto">
+      <table className="size-full border-collapse">
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
+                    "flex-[2]": header.id === "Account",
+                    "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
+                  })}
+                >
+                  {!header.isPlaceholder && (
+                    <div
+                      onClick={() => {
+                        setParams({
+                          sortBy: header.id as SortType,
+                          sortDir:
+                            sortBy === header.id
+                              ? sortDir === SortDir.ASC
+                                ? SortDir.DESC
+                                : sortDir === SortDir.DESC
+                                  ? SortDir.ASC
+                                  : SortDir.DESC
+                              : SortDir.DESC,
+                        })
+                      }}
+                      className={cn(
+                        "flex items-center gap-1 truncate",
+                        header.column.getCanSort()
+                          ? "cursor-pointer select-none hover:text-text"
+                          : "pointer-events-none"
+                      )}
+                    >
+                      {flexRender(header.column.columnDef.header, header.getContext())}
 
-          <div className="flex justify-end gap-4">
-            <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-              <SelectTrigger className="w-fit">
-                <SelectValue placeholder="Sort By" />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.values(Tier).map((entry) => (
-                  <SelectItem key={entry} value={entry}>
-                    {tierLabelMap[entry]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-      ) : (
-        <div className="flex items-center justify-between px-3 py-[10px]">
-          <Select
-            defaultValue={openOrders.toString()}
-            onValueChange={(val) => setParams({ openOrders: val === "true" ? true : false })}
-          >
-            <SelectTrigger size="sm" className="border-none">
-              <SelectValue placeholder="Sort By" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="false">All Traders</SelectItem>
-              <SelectItem value="Open">Open Orders</SelectItem>
-            </SelectContent>
-          </Select>
+                      {header.column.getCanSort() && (
+                        <>
+                          {sortBy === header.id ? (
+                            <>
+                              {sortDir === "asc" ? (
+                                <ChevronDown size={12} />
+                              ) : sortDir === "desc" ? (
+                                <ChevronUp size={12} />
+                              ) : (
+                                <></>
+                              )}
+                            </>
+                          ) : (
+                            <></>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
+                </TableHead>
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
 
-          <div className="flex items-center gap-3">
-            <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-              <SelectTrigger size="sm" className="border-none">
-                <SelectValue placeholder="Sort By" />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.values(Tier).map((entry) => (
-                  <SelectItem key={entry} value={entry}>
-                    {tierLabelMap[entry]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+        <TableBody
+          style={{ height: data.length === 0 ? "100%" : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
+        >
+          {table.getRowModel().rows?.length ? (
+            rowVirtualizer.getVirtualItems().map((virtualRow) => {
+              const row = rows[virtualRow.index]
 
-            <ProtocolsDialog itemsState={[selectedProtocols, setSelectedProtocols]} />
-          </div>
-        </div>
-      )}
-
-      <div ref={tableContainerRef} className="custom-scrollbar relative size-full overflow-auto">
-        <table className="size-full border-collapse">
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    className={cn({
-                      "w-10 lg:w-12": header.id === "Favorites",
-                      "flex-[2]": header.id === "Account",
-                      "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
-                    })}
-                  >
-                    {!header.isPlaceholder && (
-                      <div
-                        onClick={() => {
-                          setParams({
-                            sortBy: header.id as SortType,
-                            sortDir:
-                              sortBy === header.id
-                                ? sortDir === SortDir.ASC
-                                  ? SortDir.DESC
-                                  : sortDir === SortDir.DESC
-                                    ? SortDir.ASC
-                                    : SortDir.DESC
-                                : SortDir.DESC,
-                          })
-                        }}
-                        className={cn(
-                          "flex items-center gap-1 truncate",
-                          header.column.getCanSort()
-                            ? "cursor-pointer select-none hover:text-text"
-                            : "pointer-events-none"
-                        )}
-                      >
-                        {flexRender(header.column.columnDef.header, header.getContext())}
-
-                        {header.column.getCanSort() && (
-                          <>
-                            {sortBy === header.id ? (
-                              <>
-                                {sortDir === "asc" ? (
-                                  <ChevronDown size={12} />
-                                ) : sortDir === "desc" ? (
-                                  <ChevronUp size={12} />
-                                ) : (
-                                  <></>
-                                )}
-                              </>
-                            ) : (
-                              <></>
-                            )}
-                          </>
-                        )}
-                      </div>
-                    )}
-                  </TableHead>
-                ))}
-              </HeaderTableRow>
-            ))}
-          </TableHeader>
-
-          <TableBody
-            style={{ height: data.length === 0 ? "100%" : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
-          >
-            {table.getRowModel().rows?.length ? (
-              rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                const row = rows[virtualRow.index]
-
-                return (
-                  <TableRow
-                    key={row.id}
-                    data-index={virtualRow.index} //needed for dynamic row height measurement
-                    ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                    style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
-                    onClick={() =>
-                      !isLoading &&
-                      router.push(
-                        `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
-                      )
+              return (
+                <TableRow
+                  key={row.id}
+                  data-index={virtualRow.index} //needed for dynamic row height measurement
+                  ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                  style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
+                  onClick={() =>
+                    !isLoading &&
+                    router.push(
+                      `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
+                    )
+                  }
+                  className={cn(
+                    "absolute",
+                    virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
+                    {
+                      "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
+                        row.original.wallet_address === wallet?.address,
                     }
-                    className={cn(
-                      "absolute",
-                      virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
-                      {
-                        "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
-                          row.original.wallet_address === wallet?.address,
-                      }
-                    )}
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell
-                        key={cell.id}
-                        className={cn({
-                          "w-10 lg:w-12": cell.column.id === "Favorites",
-                          "flex-[2]": cell.column.id === "Account",
-                          "flex-1 justify-end":
-                            cell.column.id !== "Account" && cell.column.id !== "Favorites",
-                        })}
-                      >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                )
-              })
-            ) : (
-              <TableFallback colSpan={columnsData.length} />
-            )}
-          </TableBody>
-        </table>
-      </div>
+                  )}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn(cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
+                        "flex-[2]": cell.column.id === "Account",
+                        "flex-1 justify-end":
+                          cell.column.id !== "Account" && cell.column.id !== "Favorites",
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              )
+            })
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </table>
 
       <TableFooter
         page={page}
@@ -322,6 +254,7 @@ const TradersTable = ({ protocols, tier, setTier }: Props) => {
         total={tableData?.total}
         hasData={Boolean(tableData)}
         setParams={setParams}
+        showPageSize={isDesktop}
       />
     </div>
   )

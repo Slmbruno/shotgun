@@ -5,6 +5,15 @@ import Head from "next/head"
 import { Crosshair, User } from "lucide-react"
 import { parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import PerpsSwitch from "~/components/PerpsSwitch"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
+
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import ConnectButton from "../../components/ConnectButton"
 import Dropdown from "../../components/Dropdown"
@@ -13,12 +22,13 @@ import { useIsDesktop } from "../../hooks"
 import { useTraderInsightsQuery } from "../../hooks/queries"
 import useFavoritesTraderInsightsQuery from "../../hooks/queries/useFavoritesTraderInsightsQuery"
 import useSettingsStore from "../../stores/useSettingsStore"
-import { Tier } from "../../types"
+import { Tier, tierLabelMap } from "../../types"
 import Favorites from "./Favorites"
 import useGetFavoritesList from "./Favorites/useGetFavoritesList"
 import FiltersMenu from "./FiltersMenu"
 import TraderInsights from "./TraderInsights"
 import TradersTable from "./TradersTable"
+import ProtocolsDialog from "./TradersTable/ProtocolsDialog"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Traders", Icon: User },
@@ -30,9 +40,10 @@ const Traders = () => {
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
   const [selected, setSelected] = useState("Traders")
 
-  const [{ tier, favorites }, setParams] = useQueryStates({
+  const [{ tier, favorites, openOrders }, setParams] = useQueryStates({
     favorites: parseAsBoolean,
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
+    openOrders: parseAsBoolean.withDefault(false),
   })
 
   const isDesktop = useIsDesktop()
@@ -71,12 +82,27 @@ const Traders = () => {
         </Head>
 
         <div className="flex h-full">
+          <div className="flex items-center justify-between px-5 py-[10px]">
+            <PerpsSwitch />
+
+            <div className="flex justify-end gap-4">
+              <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+                <SelectTrigger className="w-fit">
+                  <SelectValue placeholder="Sort By" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.values(Tier).map((entry) => (
+                    <SelectItem key={entry} value={entry}>
+                      {tierLabelMap[entry]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
           <div className="flex h-full min-w-0 flex-1">
-            <TradersTable
-              tier={tier}
-              protocols={selectedProtocols}
-              setTier={(tier) => setParams({ tier })}
-            />
+            <TradersTable tier={tier} protocols={selectedProtocols} />
           </div>
 
           <div className="flex h-full w-[455px] flex-col border-l border-border-background">
@@ -132,14 +158,33 @@ const Traders = () => {
         <title>Traders</title>
       </Head>
 
+      <div className="flex items-center justify-between border-b border-border-background px-3 py-[10px]">
+        <Select
+          value={openOrders ? "open" : favorites ? "favorites" : "all"}
+          onValueChange={(val) =>
+            setParams({
+              openOrders: val === "open" ? true : false,
+              favorites: val === "favorites" ? true : false,
+            })
+          }
+        >
+          <SelectTrigger size="sm" className="border-none">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Traders</SelectItem>
+            <SelectItem value="open">Open Orders</SelectItem>
+            <SelectItem value="favorites">Favorites</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <ProtocolsDialog itemsState={[selectedProtocols, setSelectedProtocols]} />
+      </div>
+
       <div className="flex min-h-0 flex-1">
         {
           selected === "Traders" ? (
-            <TradersTable
-              protocols={selectedProtocols}
-              tier={tier}
-              setTier={(tier) => setParams({ tier })}
-            />
+            <TradersTable tier={tier} protocols={selectedProtocols} />
           ) : (
             <TraderInsights
               tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
