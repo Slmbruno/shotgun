@@ -15,13 +15,14 @@ import {
 import { allProtocols, ProtocolKeys } from "../../constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
 import { TimeSeriesEntry } from "../../types/timeSeries"
-import { SeriesMap } from "../../utils/timeSeries"
+import { mapSeriesData, SeriesMap } from "../../utils/timeSeries"
 import Loading from "../loading"
 import { ComboboxDemo } from "./components/Combobox"
 import OIChart from "./components/OIChart"
 import OIStats from "./components/OIStats"
 import OpenInterestTable from "./components/OpenInterestTable"
 import { useOITimeSeriesQueries } from "./hooks"
+import useTokenPriceTimeSeriesQuery from "./hooks/useTokenPriceTimeSeriesQuery"
 
 function OpenInterest() {
   const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
@@ -40,7 +41,16 @@ function OpenInterest() {
     tier,
   })
 
-  const { data: seriesData, cummulativeData } = useMemo(() => {
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
+
+  const tokenPriceTimeSeries = useMemo(() => {
+    return {
+      series: mapSeriesData(Object.entries(tokenPriceTimeSeriesQuery.data?.timeseries || {})),
+      name: token + " Price",
+    }
+  }, [tokenPriceTimeSeriesQuery, token])
+
+  const { data: seriesData } = useMemo(() => {
     // TODO: improve
     if (!data) return { data: [], cummulativeData: [] }
 
@@ -49,15 +59,8 @@ function OpenInterest() {
       name: ProtocolKeys | undefined
     }[] = []
 
-    const cummulativeData: SeriesMap = []
-
-    const mapSeriesData = (data: TimeSeriesEntry[]): SeriesMap => {
-      const seriesData = data.map((entry, index) => {
-        cummulativeData[index] = {
-          x: new Date(Number(entry[0]) * 1000).getTime(),
-          y: Number(cummulativeData[index] ? cummulativeData[index].y : 0) + Number(entry[1]),
-        }
-
+    const mapSerieData = (data: TimeSeriesEntry[]): SeriesMap => {
+      const seriesData = data.map((entry) => {
         return {
           x: new Date(Number(entry[0]) * 1000).getTime(),
           y: entry[1],
@@ -72,13 +75,12 @@ function OpenInterest() {
       if (Object.keys(entry?.data.data?.timeseries || {}).length === 0) return
 
       seriesData.push({
-        series: mapSeriesData(Object.entries(entry?.data?.data?.timeseries || {})),
+        series: mapSerieData(Object.entries(entry?.data?.data?.timeseries || {})),
         name: entry?.data.protocol,
       })
     })
 
     return {
-      cummulativeData,
       data: seriesData,
     }
   }, [data])
@@ -141,7 +143,7 @@ function OpenInterest() {
               <Loading />
             </div>
           ) : (
-            <OIChart data={seriesData} cummulativeData={cummulativeData} />
+            <OIChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />
           )}
         </div>
       </div>

@@ -24,11 +24,15 @@ const yAxisOptions = {
 type Props = {
   data: {
     series: SeriesMap
-    name: string | undefined
+    name: ProtocolKeys | undefined
   }[]
+  tokenPriceSeries: {
+    series: SeriesMap
+    name: string
+  }
 }
 
-const FundingRateChart = ({ data }: Props) => {
+const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     xAxis: {
@@ -66,24 +70,35 @@ const FundingRateChart = ({ data }: Props) => {
                   </div>`
       },
     },
-    series: data.map((entry) => ({
-      stack: 0,
-      type: "column" as const,
-      marker: { enabled: false },
-      data: entry.series,
-      name: entry.name,
-      zones: [
-        {
-          value: 0,
-          color: "#E57070",
-          borderColor: "#E57070",
-        },
-        {
-          color: "#99B78E",
-          borderColor: "#99B78E",
-        },
-      ],
-    })),
+    series: [
+      ...data.map((entry) => ({
+        stack: 0,
+        type: "column" as const,
+        marker: { enabled: false },
+        data: entry.series,
+        name: entry.name,
+        zones: [
+          {
+            value: 0,
+            color: "#E57070",
+            borderColor: "#E57070",
+          },
+          {
+            color: "#99B78E",
+            borderColor: "#99B78E",
+          },
+        ],
+      })),
+      {
+        type: "line" as const,
+        name: tokenPriceSeries.name,
+        data: tokenPriceSeries.series,
+        color: "#C2BEF7",
+        marker: { enabled: false },
+        yAxis: 1,
+        lineWidth: 1,
+      },
+    ],
     plotOptions: {
       column: {
         stacking: "normal",
@@ -102,18 +117,29 @@ const FundingRateChart = ({ data }: Props) => {
 
         this.points.forEach((point) => {
           if (!Object.keys(PROTOCOLS).includes(point.series.name)) {
-            return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                        <p style="margin: 0px;">${point.series.name}</p>
-                      </div>`
+            return `  <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background-color: ${point.color};"></span>
+                    <p>${point.series.name}</p>
+                </div>
+
+                <p>${formatPercentage(Number(point.y), { decimals: 4 })}</p>
+            </div>`
           }
 
           const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
+
+          let name = point.series.name
+
+          if (!point.series.name.includes("Price")) {
+            name = protocolInfo.name
+          }
 
           s += `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
                 <div style="display: flex; align-items: center; gap: 4px;">
                     <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${point.series.name}_image"/>
-                    <p>${protocolInfo.name}</p>
+                    <p>${name}</p>
                 </div>
 
                 <p>${formatPercentage(Number(point.y), { decimals: 4 })}</p>

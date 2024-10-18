@@ -50,10 +50,13 @@ type Props = {
     series: SeriesMap
     name: ProtocolKeys | undefined
   }[]
-  cummulativeData: SeriesMap
+  tokenPriceSeries: {
+    series: SeriesMap
+    name: string
+  }
 }
 
-const OIChart = ({ data }: Props) => {
+const OIChart = ({ data, tokenPriceSeries }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const options: Highcharts.Options = {
@@ -66,21 +69,21 @@ const OIChart = ({ data }: Props) => {
       ...defaultChartOptions.legend,
       enabled: true,
       useHTML: true,
-      symbolHeight: 0,
-      symbolWidth: 0,
-      padding: 10,
+      // symbolHeight: 0,
+      // symbolWidth: 0,
+      // padding: 10,
       itemStyle: {
         ...defaultChartOptions.legend?.itemStyle,
-        padding: "8px",
+        // padding: "8px",
       },
-      labelFormatter: function () {
-        const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
+      // labelFormatter: function () {
+      //   const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
 
-        return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                    <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
-                    <p style="margin: 0px;">${protocolInfo.name}</p>
-                  </div>`
-      },
+      //   return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+      //               <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
+      //               <p style="margin: 0px;">${protocolInfo.name}</p>
+      //             </div>`
+      // },
     },
     xAxis: {
       type: "datetime",
@@ -97,15 +100,17 @@ const OIChart = ({ data }: Props) => {
         marker: { enabled: false },
         data: entry.series,
         name: entry.name,
-        originalColor: COLORS[index % COLORS.length],
+        yAxis: 0,
       })),
-      // {
-      //   type: 'line' as const,
-      //   name: 'Cumulative',
-      //   data: cummulativeData,
-      //   color: '#ADD8E6',
-      //   marker: { enabled: false },
-      // },
+      {
+        type: "line" as const,
+        name: tokenPriceSeries.name,
+        data: tokenPriceSeries.series,
+        color: "#C4FFAF",
+        marker: { enabled: false },
+        yAxis: 1,
+        lineWidth: 1,
+      },
     ],
     plotOptions: {
       column: {
@@ -123,14 +128,23 @@ const OIChart = ({ data }: Props) => {
                     ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
                   </p>`
 
-        this.points.forEach((point) => {
+        this.points.forEach((point, index) => {
           const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
+
+          let name = point.series.name
+          let color = point.series.color
+
+          if (!point.series.name.includes("Price")) {
+            name = protocolInfo.name
+            color = COLORS[index % COLORS.length]
+          }
 
           s += `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
-                <div style="display: flex; align-items: center; gap: 4px;">
-                    <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${point.series.name}_image"/>
-                    <p>${protocolInfo.name}</p>
+            
+            <div style="display: flex; align-items: center; gap: 4px;">
+                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background-color: ${color};"></span>
+                    <p>${name}</p>
                 </div>
 
                 <p>${formatCurrency(Number(point.y), { abbreviate: true })}</p>

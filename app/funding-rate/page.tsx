@@ -18,6 +18,7 @@ import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../ty
 import { mapSeriesData } from "../../utils/timeSeries"
 import Loading from "../loading"
 import { ComboboxDemo } from "../open-interest/components/Combobox"
+import useTokenPriceTimeSeriesQuery from "../open-interest/hooks/useTokenPriceTimeSeriesQuery"
 import FRStats from "./components/FRStats"
 import FundingRateChart from "./components/FundingRateChart"
 import FundingRateTable from "./components/FundingRateTable"
@@ -48,6 +49,15 @@ function FundingRate() {
     }),
     [data]
   )
+
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
+
+  const tokenPriceTimeSeries = useMemo(() => {
+    return {
+      series: mapSeriesData(Object.entries(tokenPriceTimeSeriesQuery.data?.timeseries || {})),
+      name: token + " Price",
+    }
+  }, [tokenPriceTimeSeriesQuery, token])
 
   const isDesktop = useIsDesktop()
 
@@ -113,7 +123,7 @@ function FundingRate() {
                 <Loading />
               </div>
             ) : (
-              <FundingRateChart data={seriesData} />
+              <FundingRateChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />
             )}
           </div>
         </div>
