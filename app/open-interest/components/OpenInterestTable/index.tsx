@@ -165,77 +165,79 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
         </div>
       </div>
 
-      <div className="custom-scrollbar relative size-full overflow-auto border border-border-background">
-        <table className="size-full border-collapse">
-          <thead className="border-b border-border-background text-xxs lg:text-sm">
-            {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="flex">
-                {headerGroup.headers.map((header) => (
-                  <th
-                    key={header.id}
-                    colSpan={header.colSpan}
-                    className={cn(
-                      "flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
-                      header.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
-                      { ["justify-end"]: header.id !== "Token" }
-                    )}
-                  >
-                    {!header.isPlaceholder && (
-                      <div
-                        className={cn(
-                          "flex items-center gap-1 truncate",
-                          header.column.getCanSort()
-                            ? "cursor-pointer select-none hover:text-text"
-                            : "pointer-events-none"
-                        )}
-                      >
-                        {flexRender(header.column.columnDef.header, header.getContext())}
-                      </div>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-
-          <TableBody>
-            {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row, index) => (
-                <tr key={row.id} className="flex w-full">
-                  {row.getVisibleCells().map((cell) => (
-                    <td
-                      key={cell.id}
+      <div className="border border-border-background lg:rounded-[10px]">
+        <div className="custom-scrollbar relative size-full overflow-auto">
+          <table className="size-full border-collapse">
+            <thead className="border-b border-border-background text-xxs lg:text-sm">
+              {table.getHeaderGroups().map((headerGroup) => (
+                <tr key={headerGroup.id} className="flex">
+                  {headerGroup.headers.map((header) => (
+                    <th
+                      key={header.id}
+                      colSpan={header.colSpan}
                       className={cn(
-                        "flex items-center truncate",
-                        cell.column.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
-                        {
-                          ["justify-end"]: cell.column.id !== "Token",
-                          "border-t border-border-background": index > 0,
-                        }
+                        "flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
+                        header.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
+                        { ["justify-end"]: header.id !== "Token" }
                       )}
                     >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
+                      {!header.isPlaceholder && (
+                        <div
+                          className={cn(
+                            "flex items-center gap-1 truncate",
+                            header.column.getCanSort()
+                              ? "cursor-pointer select-none hover:text-text"
+                              : "pointer-events-none"
+                          )}
+                        >
+                          {flexRender(header.column.columnDef.header, header.getContext())}
+                        </div>
+                      )}
+                    </th>
                   ))}
                 </tr>
-              ))
-            ) : (
-              <TableFallback colSpan={columnsData.length} />
-            )}
-          </TableBody>
-        </table>
-      </div>
+              ))}
+            </thead>
 
-      <TableFooter
-        page={page}
-        pageSize={PAGE_SIZE}
-        isLoading={isLoading}
-        total={tableData?.total}
-        hasData={Boolean(tableData)}
-        setParams={setParams}
-        showTotal={false}
-        showPageSize={false}
-      />
+            <TableBody>
+              {table.getRowModel().rows?.length ? (
+                table.getRowModel().rows.map((row, index) => (
+                  <tr key={row.id} className="flex w-full">
+                    {row.getVisibleCells().map((cell) => (
+                      <td
+                        key={cell.id}
+                        className={cn(
+                          "flex items-center truncate",
+                          cell.column.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
+                          {
+                            ["justify-end"]: cell.column.id !== "Token",
+                            "border-t border-border-background": index > 0,
+                          }
+                        )}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              ) : (
+                <TableFallback colSpan={columnsData.length} />
+              )}
+            </TableBody>
+          </table>
+        </div>
+
+        <TableFooter
+          page={page}
+          pageSize={PAGE_SIZE}
+          isLoading={isLoading}
+          total={tableData?.total}
+          hasData={Boolean(tableData)}
+          setParams={setParams}
+          showTotal={false}
+          showPageSize={false}
+        />
+      </div>
     </>
   )
 }

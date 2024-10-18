@@ -5,6 +5,7 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 
+import { useCurrencyFormatter } from "~/hooks"
 import { defaultChartOptions } from "../../../constants/charts"
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
 import { formatPercentage } from "../../../utils/format"
@@ -18,7 +19,7 @@ const yAxisOptions = {
   allowDecimals: true,
   title: { text: "" },
   gridLineColor: "#2D3247",
-  labels: { format: "{value}%", style: { color: "#A9B0D1" } },
+  labels: { style: { color: "#A9B0D1" } },
 }
 
 type Props = {
@@ -33,6 +34,8 @@ type Props = {
 }
 
 const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
+  const { formatCurrency } = useCurrencyFormatter()
+
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     xAxis: {
@@ -42,7 +45,13 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
       labels: { style: { color: "#A9B0D1" } },
       dateTimeLabelFormats: { day: "%d %b" },
     },
-    yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
+    yAxis: [
+      { ...yAxisOptions, labels: { ...yAxisOptions.labels, format: "{value}%" } },
+      {
+        ...yAxisOptions,
+        opposite: true,
+      },
+    ],
 
     legend: {
       ...defaultChartOptions.legend,
@@ -96,6 +105,7 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
         color: "#C2BEF7",
         marker: { enabled: false },
         yAxis: 1,
+
         lineWidth: 1,
       },
     ],
@@ -116,33 +126,32 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
                   </p>`
 
         this.points.forEach((point) => {
-          if (!Object.keys(PROTOCOLS).includes(point.series.name)) {
-            return `  <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
-                <div style="display: flex; align-items: center; gap: 4px;">
-                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background-color: ${point.color};"></span>
-                    <p>${point.series.name}</p>
-                </div>
-
-                <p>${formatPercentage(Number(point.y), { decimals: 4 })}</p>
-            </div>`
-          }
-
           const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
+
+          const isToken = point.series.name.includes("Price")
 
           let name = point.series.name
 
-          if (!point.series.name.includes("Price")) {
+          if (!isToken) {
             name = protocolInfo.name
           }
 
           s += `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
                 <div style="display: flex; align-items: center; gap: 4px;">
-                    <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${point.series.name}_image"/>
+                    ${
+                      isToken
+                        ? `
+                            <span style="display: inline-block; width: 12px; height: 12px; border-radius: 9999px; background-color: ${point.color};"></span>
+                          `
+                        : `
+                            <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${point.series.name}_image"/>
+                          `
+                    }
                     <p>${name}</p>
                 </div>
 
-                <p>${formatPercentage(Number(point.y), { decimals: 4 })}</p>
+                <p>${isToken ? formatCurrency(Number(point.y)) : formatPercentage(Number(point.y), { decimals: 4 })}</p>
             </div>`
         })
 
