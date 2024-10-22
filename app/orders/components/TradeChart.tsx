@@ -397,7 +397,7 @@ const TradeChart = ({
   }
 
   return (
-    <div className="relative flex h-60 flex-col border-t border-border-background p-4 lg:border-none">
+    <div className="relative flex h-60 flex-col border-t border-border-background p-4 lg:h-80 lg:border-none">
       <div>
         <p>Trade {tradeStatus === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
 
