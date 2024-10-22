@@ -261,9 +261,6 @@ const TradeChart = ({
           Highcharts.addEvent(chart.container, "mouseleave", function () {
             const { label1, label2 } = getLabels()
 
-            console.log("label1", label1)
-            console.log("label2", label2)
-            console.log("lastPoint", lastPoint)
             if (label1 && label2 && lastPoint) {
               setLabels(label1, label2, lastPoint)
             }

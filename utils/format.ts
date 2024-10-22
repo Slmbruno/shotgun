@@ -37,8 +37,6 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
     return prefix + formatValueWithPrecision(absValue, options?.precision ?? 2)
   }
 
-  console.log(options?.signal)
-  console.log(prefix)
   return prefix + formatValue(absValue, options?.decimals ?? 2)
 }
 
