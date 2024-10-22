@@ -10,7 +10,7 @@ import UnderlineTab from "../../components/ui/UnderlineTab"
 import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from "../../hooks"
 import { useSettingsStore } from "../../stores"
 import { formatAmount, formatPercentage } from "../../utils/format"
-import OrdersTable from "../orders/OrdersTable"
+import { OrdersTable } from "../orders/components"
 import StockChart from "./StockChart"
 
 const tabs = ["Routes", "Order Book"] as const

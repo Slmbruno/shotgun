@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { TradesSortType } from "../../app/orders/OrdersTable"
+import { TradesSortType } from "~/app/overview/TopOpenOrdersTable"
 import { ProtocolKeys } from "../../constants/protocols"
 import { queryKeys } from "../../constants/queryKeys"
 import { SortDir, Trade } from "../../types"
