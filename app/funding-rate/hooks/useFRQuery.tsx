@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { useSettingsStore } from "~/stores"
 import { ProtocolKeys } from "../../../constants/protocols"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { ExchangeType, MarketToken } from "../../../types"
@@ -25,8 +26,10 @@ type ApiResponse = {
 }
 
 const useFRQuery = (args: FRArgs) => {
+  const favorites = useSettingsStore((s) => s.favorites.fr)
+
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.fundingRate(args),
+    queryKey: queryKeys.fundingRate(args, favorites),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/funding-rate`)
 
@@ -34,6 +37,7 @@ const useFRQuery = (args: FRArgs) => {
       url.searchParams.append("limit", args.limit.toString())
       url.searchParams.append("exchange", args.exchange.toString())
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
+      favorites.forEach((token) => url.searchParams.append("fav_tokens", token))
 
       args.tokenFilter && url.searchParams.append("token_filter", args.tokenFilter.toString())
 

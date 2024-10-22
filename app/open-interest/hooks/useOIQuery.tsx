@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { useSettingsStore } from "~/stores"
 import { ProtocolKeys } from "../../../constants/protocols"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { ExchangeType } from "../../../types"
@@ -22,8 +23,10 @@ export type OIArgs = {
 }
 
 const useOIQuery = (args: OIArgs) => {
+  const favorites = useSettingsStore((s) => s.favorites.oi)
+
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.openInterest(args),
+    queryKey: queryKeys.openInterest(args, favorites),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/open-interest`)
 
@@ -32,6 +35,7 @@ const useOIQuery = (args: OIArgs) => {
       url.searchParams.append("side", args.side.toString())
       url.searchParams.append("exchange", args.exchange.toString())
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
+      favorites.forEach((token) => url.searchParams.append("fav_tokens", token))
 
       args.tokenFilter && url.searchParams.append("token_filter", args.tokenFilter.toString())
 

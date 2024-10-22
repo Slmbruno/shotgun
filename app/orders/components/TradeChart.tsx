@@ -206,6 +206,7 @@ const TradeChart = ({
     chart: {
       ...defaultChartOptions.chart,
       type: "areaspline",
+      marginTop: 16,
       marginLeft: 0,
       marginRight: 0,
       marginBottom: axes ? 20 : 0,

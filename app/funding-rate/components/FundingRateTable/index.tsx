@@ -10,6 +10,7 @@ import {
 import { Search, Share2, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { useSettingsStore } from "~/stores"
 import TableFallback from "../../../../components/TableFallback"
 import TableFooter from "../../../../components/TableFooter"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
@@ -42,6 +43,9 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
 
   const debouncedInput = useDebounce(inputValue, 500)
 
+  const favorites = useSettingsStore((s) => s.favorites.fr)
+  const { toggleFRFavorite } = useSettingsStore((s) => s.actions)
+
   const { data: tableData, isLoading } = useFRQuery({
     exchange: primaryTab,
     offset: PAGE_SIZE * page,
@@ -58,14 +62,21 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
   const columns = useMemo(
     () => [
       columnHelper.display({
-        header: "",
-        id: "favorites",
-        cell: ({}) => <Star className="stroke-destructive-focus" size={16} />,
-      }),
-      columnHelper.display({
         header: "Token",
         cell: ({ row }) => (
-          <div className="flex items-center gap-2 px-3 py-2">
+          <div className="flex items-center gap-1.5 px-3 py-2">
+            <button onClick={() => toggleFRFavorite(row.original.token.denom)}>
+              <Star
+                className={cn(
+                  "mr-1 size-3",
+                  favorites.includes(row.original.token.denom)
+                    ? "stroke-primary"
+                    : "stroke-text-muted hover:stroke-text-secondary"
+                )}
+                size={16}
+              />
+            </button>
+
             <Image
               alt=""
               src={row.original.token.image || ""}
@@ -94,13 +105,13 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
           })
         ),
     ],
-    [protocols]
+    [favorites, protocols, toggleFRFavorite]
   )
 
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-11 w-full" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
         : columns,
     [isLoading, columns]
   )
@@ -171,11 +182,8 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                       key={header.id}
                       colSpan={header.colSpan}
                       className={cn(
-                        "flex px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
-                        header.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
-                        {
-                          ["justify-end"]: header.id !== "Token",
-                        }
+                        "flex min-w-[136px] flex-1 px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
+                        { ["justify-end"]: header.id !== "Token" }
                       )}
                     >
                       {!header.isPlaceholder && (
@@ -203,11 +211,9 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                     {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
-                        className={cn(
-                          "flex items-center truncate",
-                          cell.column.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
-                          { "border-t border-border-background": index > 0 }
-                        )}
+                        className={cn("flex min-w-[136px] flex-1 items-center truncate", {
+                          "border-t border-border-background": index > 0,
+                        })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>

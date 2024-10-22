@@ -10,6 +10,7 @@ import {
 import { Search, Settings, Share2, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { useSettingsStore } from "~/stores"
 import TableFallback from "../../../../components/TableFallback"
 import TableFooter from "../../../../components/TableFooter"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
@@ -34,16 +35,18 @@ type Props = {
 }
 
 const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
+  const [inputValue, setInputValue] = useState("")
+
   const [{ page, primaryTab }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
   })
 
-  const [inputValue, setInputValue] = useState("")
-
+  const isDesktop = useIsDesktop()
   const debouncedInput = useDebounce(inputValue, 500)
 
-  const isDesktop = useIsDesktop()
+  const favorites = useSettingsStore((s) => s.favorites.oi)
+  const { toggleOIFavorite } = useSettingsStore((s) => s.actions)
 
   const { data: tableData, isLoading } = useOIQuery({
     exchange: primaryTab,
@@ -62,14 +65,21 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const columns = useMemo(
     () => [
       columnHelper.display({
-        header: "",
-        id: "favorites",
-        cell: ({}) => <Star className="stroke-destructive-focus" size={16} />,
-      }),
-      columnHelper.display({
         header: "Token",
         cell: ({ row }) => (
-          <div className="flex items-center gap-2 px-3 py-2">
+          <div className="flex items-center gap-1.5 px-3 py-2">
+            <button onClick={() => toggleOIFavorite(row.original.token.denom)}>
+              <Star
+                className={cn(
+                  "mr-1 size-3",
+                  favorites.includes(row.original.token.denom)
+                    ? "stroke-primary"
+                    : "stroke-text-muted hover:stroke-text-secondary"
+                )}
+                size={16}
+              />
+            </button>
+
             <Image
               alt=""
               src={row.original.token.image || ""}
@@ -98,7 +108,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
           })
         ),
     ],
-    [protocols]
+    [favorites, protocols, toggleOIFavorite]
   )
 
   const columnsData = useMemo(
@@ -106,7 +116,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
       isLoading
         ? columns.map((col) => ({
             ...col,
-            cell: () => <Skeleton className="h-14 w-full lg:h-[60px]" />,
+            cell: () => <Skeleton className="h-[52px] w-full" />,
           }))
         : columns,
     [isLoading, columns]
@@ -176,8 +186,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                       key={header.id}
                       colSpan={header.colSpan}
                       className={cn(
-                        "flex truncate px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
-                        header.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
+                        "flex min-w-[136px] flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
                         { ["justify-end"]: header.id !== "Token" }
                       )}
                     >
@@ -206,14 +215,10 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                     {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
-                        className={cn(
-                          "flex items-center truncate",
-                          cell.column.id === "favorites" ? "w-8" : "min-w-[136px] flex-1",
-                          {
-                            ["justify-end"]: cell.column.id !== "Token",
-                            "border-t border-border-background": index > 0,
-                          }
-                        )}
+                        className={cn("flex min-w-[136px] flex-1 items-center truncate", {
+                          ["justify-end"]: cell.column.id !== "Token",
+                          "border-t border-border-background": index > 0,
+                        })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>

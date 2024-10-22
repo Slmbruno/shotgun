@@ -52,12 +52,12 @@ export const queryKeys = {
   ) => ["userLeaderboard", user_address, sortBy, sortDir, offset, limit],
 
   // Open Interest
-  openInterest: (args: OIArgs) => ["open-interest", args],
+  openInterest: (args: OIArgs, favorites: string[]) => ["open-interest", args, favorites],
   openInterestRanking: (args: OIRankingArgs) => ["open-interest-ranking", args],
   openInterestTimeSeries: (args: OITimeSeriesArgs) => ["open-interest-timeseries", args],
 
   // Funding Rate
-  fundingRate: (args: FRArgs) => ["funding-rate", args],
+  fundingRate: (args: FRArgs, favorites: string[]) => ["funding-rate", args, favorites],
   fundingRateRanking: (args: FRRankingArgs) => ["funding-rate-ranking", args],
   fundingRateTimeSeriesByProtocol: (args: FRTimeSeriesByProtocolArgs) => [
     "funding-rate-timeseries-by-protocol",

@@ -75,6 +75,9 @@ interface Actions {
   // updateCurrency: (currency: CurrencyInfo) => void
   toggleGlobalColumnVisibility: (option: string) => void
   toggleTraderColumnVisibility: (option: string) => void
+
+  toggleFRFavorite: (denom: string) => void
+  toggleOIFavorite: (denom: string) => void
 }
 
 export interface SettingsState {
@@ -87,6 +90,10 @@ export interface SettingsState {
   currency: CurrencyInfo
   globalColumnVisibility: VisibilityState
   traderColumnVisibility: VisibilityState
+  favorites: {
+    fr: string[]
+    oi: string[]
+  }
   actions: Actions
 }
 
@@ -111,6 +118,10 @@ const useSettingsStore = create<SettingsState>()(
         devMode: false,
         globalColumnVisibility: initialGlobalColumnVisibility,
         traderColumnVisibility: initialTraderColumnVisibility,
+        favorites: {
+          fr: [],
+          oi: [],
+        },
         actions: {
           connect: (newAddress) => {
             set(
@@ -156,6 +167,36 @@ const useSettingsStore = create<SettingsState>()(
               { traderColumnVisibility: updatedOptions },
               false,
               `toggleTraderColumnVisibility: ${option}`
+            )
+          },
+          toggleFRFavorite: (denom: string) => {
+            set(
+              (state) => ({
+                ...state,
+                favorites: {
+                  ...state.favorites,
+                  fr: state.favorites.fr.includes(denom)
+                    ? state.favorites.fr.filter((e) => e !== denom)
+                    : [...state.favorites.fr, denom],
+                },
+              }),
+              false,
+              `toggleFRFavorite: ${denom}`
+            )
+          },
+          toggleOIFavorite: (denom: string) => {
+            set(
+              (state) => ({
+                ...state,
+                favorites: {
+                  ...state.favorites,
+                  oi: state.favorites.oi.includes(denom)
+                    ? state.favorites.oi.filter((e) => e !== denom)
+                    : [...state.favorites.oi, denom],
+                },
+              }),
+              false,
+              `toggleOIFavorite: ${denom}`
             )
           },
           toggleGlobalColumnVisibility: (option: string) => {
