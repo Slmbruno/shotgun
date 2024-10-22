@@ -36,7 +36,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
   const { data: tableData, isLoading } = useTradeQuery(tradeId)
 
   const data = useMemo(
-    () => (isLoading ? Array(3).fill({}) : tableData?.actions || []),
+    () => (isLoading ? Array(3).fill({}) : tableData?.actions.reverse() || []),
     [isLoading, tableData?.actions]
   )
 

@@ -171,7 +171,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               </Wrapper>
               <Wrapper>
                 <p className="text-text-secondary">Entry Price</p>
-                <p>{formatCurrency("0")}</p>
+                <p>{formatCurrency(trade.actions[0].price)}</p>
               </Wrapper>
               <Wrapper>
                 <p className="text-text-secondary">Average Price</p>
