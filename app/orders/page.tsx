@@ -1,6 +1,6 @@
 import Head from "next/head"
 
-import OrdersTable from "./OrdersTable"
+import OrdersTable from "./components/OrdersTable"
 
 function Orders() {
   return (

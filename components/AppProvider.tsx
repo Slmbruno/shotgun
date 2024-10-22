@@ -13,10 +13,11 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter()
 
   useEffect(() => {
+    //TODO
     if (pathname === "/") {
       router.push("/traders")
     }
-  }, [])
+  }, [pathname, router])
 
   return (
     <TanstackQueryClientProvider>

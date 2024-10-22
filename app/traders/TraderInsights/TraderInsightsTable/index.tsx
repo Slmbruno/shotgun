@@ -15,7 +15,7 @@ import {
   TableRow,
 } from "../../../../components/ui/Table"
 import { Trade } from "../../../../types"
-import TradeDetailsSheet from "../../../orders/TradeDetailsSheet"
+import TradeDetailsSheet from "../../../orders/components/TradeDetailsSheet"
 import { columns } from "./columns"
 
 type Props = {

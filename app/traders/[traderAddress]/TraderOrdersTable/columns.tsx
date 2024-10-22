@@ -49,7 +49,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Liq. Price",
-    cell: ({ row }) => <LiquidationCell row={row} />,
+    cell: ({ row }) => <LiquidationCell data={row.original} />,
   }),
   columnHelper.display({
     header: "Paid Fees",

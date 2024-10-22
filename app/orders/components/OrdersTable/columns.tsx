@@ -1,8 +1,9 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "../../../components/tableCells"
-import { Trade } from "../../../types"
-import { getTimeDifference } from "../../../utils"
+import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
+
+import { Trade } from "~/types"
+import { getTimeDifference } from "~/utils"
 import OrdersSizeCell from "./OrdersSizeCell"
 
 const columnHelper = createColumnHelper<Trade>()
@@ -35,7 +36,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Liq. Price",
-    cell: ({ row }) => <LiquidationCell row={row} />,
+    cell: ({ row }) => <LiquidationCell data={row.original} />,
   }),
   columnHelper.display({
     header: "Paid Fees",

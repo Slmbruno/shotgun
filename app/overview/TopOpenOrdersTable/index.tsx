@@ -19,7 +19,7 @@ import { ProtocolKeys } from "../../../constants/protocols"
 import { useTradesQuery } from "../../../hooks/queries"
 import { SortDir, Trade } from "../../../types"
 import { cn } from "../../../utils"
-import TradeDetailsSheet from "../../orders/TradeDetailsSheet"
+import TradeDetailsSheet from "../../orders/components/TradeDetailsSheet"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const

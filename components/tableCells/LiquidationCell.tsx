@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-import { Row } from "@tanstack/react-table"
 import { Skull } from "lucide-react"
 
 import { useCurrencyFormatter } from "../../hooks"
@@ -9,22 +8,22 @@ import { Trade, TradeStatus } from "../../types"
 import LiquidationBar from "../LiquidationBar"
 
 interface Props {
-  row: Row<Trade>
+  data: Trade
 }
 
-const LiquidationCell = ({ row }: Props) => {
+const LiquidationCell = ({ data }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const isLiquidated = row.original.status === TradeStatus.LIQUIDATED
+  const isLiquidated = data.status === TradeStatus.LIQUIDATED
 
   return (
-    <div className="flex w-full flex-col gap-2">
+    <div className="flex w-full flex-col gap-0.5">
       <div className="flex items-center justify-end gap-1">
         {isLiquidated && <Skull size={12} className="stroke-[#E57070]" />}
-        <p>{formatCurrency(row.original.liquidation_price)}</p>
+        <p>{formatCurrency(data.liquidation_price)}</p>
       </div>
 
-      <LiquidationBar data={row.original} />
+      <LiquidationBar data={data} />
     </div>
   )
 }

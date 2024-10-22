@@ -22,7 +22,7 @@ import { useTraderTradesQuery } from "../../../hooks/queries"
 import { useSettingsStore } from "../../../stores"
 import { Trade, TradeStatus } from "../../../types"
 import { cn } from "../../../utils"
-import TradeDetailsSheet from "../../orders/TradeDetailsSheet"
+import TradeDetailsSheet from "../../orders/components/TradeDetailsSheet"
 import { columns } from "./columns"
 
 type Props = {

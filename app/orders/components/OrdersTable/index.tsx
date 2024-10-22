@@ -4,10 +4,12 @@ import { useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import PerpsSwitch from "../../../components/PerpsSwitch"
-import TableFallback from "../../../components/TableFallback"
-import TableFooter from "../../../components/TableFooter"
-import { Skeleton, TabSwitch } from "../../../components/ui"
+import { useTradesQuery } from "~/hooks/queries"
+
+import PerpsSwitch from "~/components/PerpsSwitch"
+import TableFallback from "~/components/TableFallback"
+import TableFooter from "~/components/TableFooter"
+import { Skeleton, TabSwitch } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -16,13 +18,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/Table"
-import { envEnabledProtocols, ProtocolKeys } from "../../../constants/protocols"
-import { useIsDesktop } from "../../../hooks"
-import { useTradesQuery } from "../../../hooks/queries"
-import { SortDir, Trade } from "../../../types"
-import { cn } from "../../../utils"
-import FiltersDialog from "../../markets/MarketsTable/FiltersDialog"
+} from "~/components/ui/Table"
+
+import FiltersDialog from "~/app/markets/MarketsTable/FiltersDialog"
+import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
+import { useIsDesktop } from "~/hooks"
+import { SortDir, Trade } from "~/types"
+import { cn } from "~/utils"
 import TradeDetailsSheet from "../TradeDetailsSheet"
 import { columns } from "./columns"
 

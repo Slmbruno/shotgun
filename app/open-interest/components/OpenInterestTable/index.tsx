@@ -69,7 +69,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
       columnHelper.display({
         header: "Token",
         cell: ({ row }) => (
-          <div className="flex items-center gap-2 px-4 py-3">
+          <div className="flex items-center gap-2 px-3 py-2">
             <Image
               alt=""
               src={row.original.token.image || ""}
@@ -147,18 +147,18 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
               <ExchangesDialog setProtocols={(protocols) => setProtocols(protocols)} />
 
-              <Button variant="outline" className="grid place-content-center !p-[10px]">
-                <Share2 size={16} className="stroke-destructive-focus" />
+              <Button variant="outline" size="icon" className="grid place-content-center">
+                <Share2 className="size-3 stroke-destructive-focus lg:size-4" />
               </Button>
             </>
           ) : (
             <>
-              <Button variant="outline" className="grid place-content-center !p-[10px]">
-                <Search size={16} />
+              <Button variant="outline" size="icon" className="grid place-content-center">
+                <Search className="size-3 lg:size-4" />
               </Button>
 
-              <Button variant="outline" className="grid place-content-center !p-[10px]">
-                <Settings size={16} />
+              <Button variant="outline" size="icon" className="grid place-content-center">
+                <Settings className="size-3 lg:size-4" />
               </Button>
             </>
           )}

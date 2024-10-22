@@ -5,6 +5,7 @@ import { Image, Skeleton } from "../../../components/ui"
 import {
   Carousel,
   CarouselContent,
+  CarouselDotButtons,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
@@ -52,7 +53,10 @@ const StatsCard = ({
                 const value = percentage ? entry.change_24h : entry.value
 
                 return (
-                  <div key={protocol} className="flex items-center justify-between">
+                  <div
+                    key={protocol}
+                    className="lg:txt-sm flex items-center justify-between text-xs"
+                  >
                     <div className="flex items-center gap-2">
                       <Image
                         alt=""
@@ -139,24 +143,34 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
     )
 
   return (
-    <Carousel className="mx-14 max-w-screen-sm">
-      <CarouselContent>
-        <CarouselItem className="basis-1/2 lg:basis-1/4">
-          <StatsCard title="Highest OI" query={highestOIQuery} />
-        </CarouselItem>
-        <CarouselItem className="basis-1/2 lg:basis-1/4">
-          <StatsCard title="Lowest OI" query={lowestOIQuery} />
-        </CarouselItem>
-        <CarouselItem className="basis-1/2 lg:basis-1/4">
-          <StatsCard title="Highest OI 24h %" query={highestOI24hQuery} percentage />
-        </CarouselItem>
-        <CarouselItem className="basis-1/2 lg:basis-1/4">
-          <StatsCard title="Lowest OI 24h %" query={lowestOI24hQuery} percentage />
-        </CarouselItem>
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
-    </Carousel>
+    <>
+      <Carousel
+        opts={{ loop: true }}
+        // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
+        className="h-[220px] w-full sm:h-[310px] md:w-1/4"
+      >
+        <CarouselContent className="h-full min-h-0 flex-1 pb-10">
+          <CarouselItem className="basis-1/2 lg:basis-1/4">
+            <StatsCard title="Highest OI" query={highestOIQuery} />
+          </CarouselItem>
+          <CarouselItem className="basis-1/2 lg:basis-1/4">
+            <StatsCard title="Lowest OI" query={lowestOIQuery} />
+          </CarouselItem>
+          <CarouselItem className="basis-1/2 lg:basis-1/4">
+            <StatsCard title="Highest OI 24h %" query={highestOI24hQuery} percentage />
+          </CarouselItem>
+          <CarouselItem className="basis-1/2 lg:basis-1/4">
+            <StatsCard title="Lowest OI 24h %" query={lowestOI24hQuery} percentage />
+          </CarouselItem>
+        </CarouselContent>
+
+        <div className="absolute bottom-0 flex w-full min-w-0 flex-1 items-center justify-between px-4">
+          <CarouselPrevious />
+          <CarouselDotButtons />
+          <CarouselNext />
+        </div>
+      </Carousel>
+    </>
   )
 }
 

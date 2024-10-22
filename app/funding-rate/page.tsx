@@ -62,7 +62,7 @@ function FundingRate() {
   const isDesktop = useIsDesktop()
 
   return (
-    <div className="relative flex w-full flex-col p-5">
+    <div className="relative flex w-full flex-col lg:p-5">
       <Head>
         <title>Funding Rate</title>
       </Head>

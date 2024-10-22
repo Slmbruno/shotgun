@@ -18,6 +18,7 @@ type Props = {
   setParams: SetValues<any>
   showTotal?: boolean
   label?: string
+  classname?: string
 }
 
 const TableFooter = ({
@@ -29,6 +30,7 @@ const TableFooter = ({
   isLoading,
   showTotal = true,
   showPageSize = true,
+  classname = "",
   setParams,
 }: Props) => {
   const isDesktop = useIsDesktop()
@@ -39,7 +41,8 @@ const TableFooter = ({
     <div
       className={cn(
         "flex items-center whitespace-nowrap border-t border-border-secondary py-1 pl-3 text-xs lg:px-4 lg:py-2",
-        showTotal ? "justify-between" : "justify-end"
+        showTotal ? "justify-between" : "justify-end",
+        classname
       )}
     >
       {showTotal && (

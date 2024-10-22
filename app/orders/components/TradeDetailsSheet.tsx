@@ -1,0 +1,242 @@
+"use client"
+
+import React, { useMemo, useState } from "react"
+import { Clock, FileText } from "lucide-react"
+
+import { LiquidationCell } from "~/components/tableCells"
+
+import { Image, Separator } from "../../../components/ui"
+import { Sheet, SheetContent, SheetTitle } from "../../../components/ui/Sheet"
+import { PROTOCOLS } from "../../../constants/protocols"
+import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
+import { useTradeTimeSeries } from "../../../hooks/queries"
+import { Trade, TradeStatus } from "../../../types"
+import { cn, copyClipboard, getTimeDifference } from "../../../utils"
+import { formatAddress, formatAmount } from "../../../utils/format"
+import { TimeSeriesMap } from "../../../utils/timeSeries"
+import TradeActionsTable from "./TradeActionsTable"
+import TradeChart from "./TradeChart"
+
+type TabButtonProps = {
+  active: boolean
+} & React.ButtonHTMLAttributes<HTMLButtonElement>
+
+const TabButton = ({ active, children, ...props }: TabButtonProps) => {
+  return (
+    <button
+      {...props}
+      className={cn(
+        "flex w-full items-center justify-center gap-1.5 border-b border-background-surface1 px-3 py-2 lg:py-3",
+        active ? "border-primary text-primary" : "border-transparent"
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+
+const mapSeriesData = (
+  //TODO
+  data: [string, { pnl: number | null; roi: number | null }][]
+): TimeSeriesMap => {
+  const timeSeriesData = data.map((entry) => ({
+    x: new Date(Number(entry[0]) * 1000).getTime(),
+    y: entry[1].pnl,
+    value: entry[1].roi,
+  }))
+
+  return [{ data: timeSeriesData }]
+}
+
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div className="flex items-center justify-between py-2">{children}</div>
+)
+
+interface Props {
+  trade: Trade
+  isOpen: boolean
+  onClose: () => void
+}
+
+const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
+  const [activeTab, setActiveTab] = useState<"Trade Details" | "Trade History">("Trade Details")
+
+  const isDesktop = useIsDesktop()
+  const { formatCurrency } = useCurrencyFormatter()
+
+  const { data, isLoading } = useTradeTimeSeries(trade.id)
+
+  const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
+    if (!data || isLoading)
+      return {
+        timeSeriesData: [],
+        timeSeriesEvents: [],
+      }
+
+    return {
+      timeSeriesData: mapSeriesData(Object.entries(data.timeseries)),
+      timeSeriesEvents: Object.entries(data.events).map(([timestamp, entry]) => ({
+        x: timestamp,
+        y: data.timeseries[timestamp].pnl,
+        stats: entry,
+      })),
+    }
+  }, [data, isLoading])
+
+  return (
+    <Sheet open={isOpen} onOpenChange={onClose}>
+      <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
+        <SheetTitle>Trade Details</SheetTitle>
+
+        <div className="size-full">
+          <div className="flex items-center justify-between border-y border-border-background px-4 py-2">
+            <div className="flex items-center gap-[10px] text-base">
+              <p className={cn(trade.is_long ? "text-[#80C69A]" : "text-[#E57070]")}>
+                {trade.is_long ? "LONG" : "SHORT"}
+              </p>
+
+              <Separator orientation="vertical" />
+              <div className="flex items-center gap-2">
+                <Image
+                  alt=""
+                  className="size-4 rounded-full border border-border"
+                  src={trade.index_token.image || ""}
+                />
+                <p>{trade.index_token.denom}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 lg:gap-2">
+              <p className="text-text-muted">Status</p>
+              <div
+                className={cn(
+                  "size-2 shrink-0 rounded-full lg:size-3",
+                  trade.status === TradeStatus.OPEN
+                    ? "bg-[#80C69A]"
+                    : trade.status === TradeStatus.LIQUIDATED
+                      ? "bg-[#E57070]"
+                      : "bg-text-muted"
+                )}
+              />
+              <p
+                className={cn(
+                  "text-xs lg:text-base",
+                  trade.status === TradeStatus.OPEN
+                    ? "text-[#80C69A]"
+                    : trade.status === TradeStatus.LIQUIDATED
+                      ? "text-[#E57070]"
+                      : "text-text-muted"
+                )}
+              >
+                {trade.status}
+              </p>
+            </div>
+          </div>
+
+          <TradeChart
+            data={timeSeriesData}
+            isLoading={isLoading}
+            tradeStatus={trade.status}
+            eventsData={timeSeriesEvents}
+          />
+
+          <div className="flex border-t border-border-background bg-background-surface1">
+            <TabButton
+              active={activeTab === "Trade Details"}
+              onClick={() => setActiveTab("Trade Details")}
+            >
+              <FileText className="size-4" />
+              Trade Details
+            </TabButton>
+            <TabButton
+              active={activeTab === "Trade History"}
+              onClick={() => setActiveTab("Trade History")}
+            >
+              <Clock className="size-4" />
+              Trade History
+            </TabButton>
+          </div>
+
+          {activeTab === "Trade Details" ? (
+            <div className="flex flex-col overflow-auto border-t border-border-background px-4 py-2 lg:px-6 lg:py-3">
+              <Wrapper>
+                <p className="text-text-secondary">Current Price (1d)</p>
+                <p>{formatCurrency(trade.index_token.price)}</p>
+              </Wrapper>
+              <Wrapper>
+                <p className="text-text-secondaryx whitespace-nowrap">Liquidation Price</p>
+                <div>
+                  <LiquidationCell data={trade} />
+                </div>
+              </Wrapper>
+              <Wrapper>
+                <p className="text-text-secondary">Entry Price</p>
+                <p>{formatCurrency("0")}</p>
+              </Wrapper>
+              <Wrapper>
+                <p className="text-text-secondary">Average Price</p>
+                <p>{formatCurrency(trade.average_price)}</p>
+              </Wrapper>
+
+              <Separator className="my-1.5" />
+
+              <Wrapper>
+                <p className="text-text-secondary">Size</p>
+                <p>{formatCurrency(trade.size)}</p>
+              </Wrapper>
+              <Wrapper>
+                <p className="text-text-secondary">Leverage</p>
+                <p>{formatAmount(trade.leverage)}x</p>
+              </Wrapper>
+              <Wrapper>
+                <p className="text-text-secondary">Total Collateral</p>
+                <p>{formatCurrency(trade.collateral)}</p>
+              </Wrapper>
+              <Wrapper>
+                <p className="text-text-secondary">Fees</p>
+                <p className={cn(trade.fee > 0 ? "text-[#80C69A]" : "text-[#E57070]")}>
+                  {formatCurrency(trade.fee)}
+                </p>
+              </Wrapper>
+              <Wrapper>
+                <p className="text-text-secondary">Funding</p>
+                <p className={cn(trade.average_price > 0 ? "text-[#80C69A]" : "text-[#E57070]")}>
+                  {formatCurrency(trade.average_price)}
+                </p>
+              </Wrapper>
+
+              <Separator className="my-1.5" />
+
+              <Wrapper>
+                <p className="text-text-secondary">Duration</p>
+                <p>{getTimeDifference(trade.open_block_time)}</p>
+              </Wrapper>
+              <Wrapper>
+                <p className="text-text-secondary">Trader</p>
+
+                <button
+                  className="group flex items-center gap-1 lg:gap-2"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    copyClipboard(trade.wallet_address)
+                  }}
+                >
+                  <Image
+                    alt=""
+                    src={PROTOCOLS[trade.protocol].image}
+                    className="size-4 rounded-full border border-border"
+                  />
+                  <p className="text-[#5689D6] underline">{formatAddress(trade.wallet_address)}</p>
+                </button>
+              </Wrapper>
+            </div>
+          ) : (
+            <TradeActionsTable tradeId={trade.id} />
+          )}
+        </div>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+export default TradeDetailsSheet

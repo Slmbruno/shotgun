@@ -6,7 +6,7 @@ const useTimeFormat = () => {
   const dateFormat = useSettingsStore((s) => s.dateFormat)
 
   return useCallback(
-    (timestamp: number, options?: any) =>
+    (timestamp: number, options?: Intl.DateTimeFormatOptions) =>
       new Date(timestamp * 1000).toLocaleTimeString(dateFormat, options),
     [dateFormat]
   )

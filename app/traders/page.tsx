@@ -87,7 +87,7 @@ const Traders = () => {
               <div className="flex items-center justify-between px-5 py-[10px]">
                 <PerpsSwitch />
 
-                <div className="flex justify-end gap-4">
+                <div className="relative flex justify-end gap-4">
                   <Select
                     defaultValue={tier}
                     onValueChange={(val) => setParams({ tier: val as Tier })}
@@ -177,8 +177,9 @@ const Traders = () => {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Traders</SelectItem>
-            <SelectItem value="open">Open Orders</SelectItem>
-            <SelectItem value="favorites">Favorites</SelectItem>
+            <SelectItem value="favorites" disabled={!wallet}>
+              Favorites
+            </SelectItem>
           </SelectContent>
         </Select>
 

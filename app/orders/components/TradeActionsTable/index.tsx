@@ -1,8 +1,10 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { ChevronUp } from "lucide-react"
 
+import { useIsDesktop } from "~/hooks"
 import TableFallback from "../../../../components/TableFallback"
 import { Skeleton } from "../../../../components/ui"
 import {
@@ -14,9 +16,8 @@ import {
   TableHeader,
   TableRow,
 } from "../../../../components/ui/Table"
-import { useIsDesktop } from "../../../../hooks"
 import { useTradeQuery } from "../../../../hooks/queries"
-import { Trade } from "../../../../types"
+import { TradeAction } from "../../../../types"
 import { cn } from "../../../../utils"
 import { columns } from "./columns"
 
@@ -24,20 +25,19 @@ interface Props {
   tradeId: string
 }
 
-const TradeTable = ({ tradeId }: Props) => {
-  const { data: tableData, isLoading } = useTradeQuery(tradeId)
-
+const TradeActionsTable = ({ tradeId }: Props) => {
   const isDesktop = useIsDesktop()
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    Trader: !isDesktop,
-    "Paid Fees": isDesktop,
-    "Unr. PnL": isDesktop,
+    "Size Delta": isDesktop,
+    "Market Price": isDesktop,
   })
 
+  const { data: tableData, isLoading } = useTradeQuery(tradeId)
+
   const data = useMemo(
-    () => (isLoading ? Array(1).fill({}) : tableData ? [{ ...tableData }] : []),
-    [isLoading, tableData]
+    () => (isLoading ? Array(3).fill({}) : tableData?.actions || []),
+    [isLoading, tableData?.actions]
   )
 
   const columnsData = useMemo(
@@ -45,15 +45,22 @@ const TradeTable = ({ tradeId }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<Trade>({
+  const table = useReactTable<TradeAction>({
     data,
     columns: columnsData,
     state: { columnVisibility },
-    getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
+    getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,
   })
+
+  useEffect(() => {
+    setColumnVisibility({
+      "Size Delta": isDesktop,
+      "Market Price": isDesktop,
+    })
+  }, [isDesktop])
 
   return (
     <Table>
@@ -65,16 +72,19 @@ const TradeTable = ({ tradeId }: Props) => {
                 key={header.id}
                 colSpan={header.colSpan}
                 className={cn("flex-1", {
-                  ["lg:flex-[2]"]: header.id === "Notional Size",
                   ["justify-end"]:
-                    header.id === "Notional Size" ||
-                    header.id === "Entry" ||
-                    header.id === "Unr. PnL" ||
-                    header.id === "Paid Fees",
+                    header.id === "Size Delta" ||
+                    header.id === "Coll. Delta" ||
+                    header.id === "Market Price" ||
+                    header.id === "Collateral Delta",
                 })}
               >
-                {!header.isPlaceholder &&
-                  flexRender(header.column.columnDef.header, header.getContext())}
+                {!header.isPlaceholder && (
+                  <div className="flex items-center gap-1 truncate">
+                    {flexRender(header.column.columnDef.header, header.getContext())}
+                    {header.id === "Time" && <ChevronUp size={12} />}
+                  </div>
+                )}
               </TableHead>
             ))}
           </HeaderTableRow>
@@ -89,12 +99,11 @@ const TradeTable = ({ tradeId }: Props) => {
                 <TableCell
                   key={cell.id}
                   className={cn("flex-1", {
-                    ["lg:flex-[2]"]: cell.column.id === "Notional Size",
                     ["justify-end"]:
-                      cell.column.id === "Notional Size" ||
-                      cell.column.id === "Entry" ||
-                      cell.column.id === "Unr. PnL" ||
-                      cell.column.id === "Paid Fees",
+                      cell.column.id === "Size Delta" ||
+                      cell.column.id === "Coll. Delta" ||
+                      cell.column.id === "Market Price" ||
+                      cell.column.id === "Collateral Delta",
                   })}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -110,4 +119,4 @@ const TradeTable = ({ tradeId }: Props) => {
   )
 }
 
-export default TradeTable
+export default TradeActionsTable

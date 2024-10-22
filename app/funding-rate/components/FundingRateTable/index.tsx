@@ -65,7 +65,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
       columnHelper.display({
         header: "Token",
         cell: ({ row }) => (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 px-3 py-2">
             <Image
               alt=""
               src={row.original.token.image || ""}

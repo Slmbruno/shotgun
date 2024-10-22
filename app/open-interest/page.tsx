@@ -4,6 +4,7 @@ import { useMemo } from "react"
 import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { useIsDesktop } from "~/hooks"
 import { TabButton } from "../../components/ui"
 import {
   Select,
@@ -40,6 +41,8 @@ function OpenInterest() {
     side: "BOTH",
     tier,
   })
+
+  const isDesktop = useIsDesktop()
 
   const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
 
@@ -86,12 +89,12 @@ function OpenInterest() {
   }, [data])
 
   return (
-    <div className="relative flex w-full flex-col p-5">
+    <div className="relative flex w-full flex-col lg:p-5">
       <Head>
         <title>Open Interest</title>
       </Head>
 
-      <h1 className="text-lg font-semibold lg:mb-6 lg:text-2xl">Open Interest</h1>
+      {isDesktop && <h1 className="text-lg font-semibold lg:mb-6 lg:text-2xl">Open Interest</h1>}
 
       <OpenInterestTable
         protocols={protocols}
@@ -102,7 +105,7 @@ function OpenInterest() {
         Stats
       </h1>
 
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex items-center justify-between px-4 py-3 lg:px-0 lg:py-0">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -122,8 +125,9 @@ function OpenInterest() {
       <OIStats denom={token} exchange={secondaryTab} protocols={protocols} />
 
       <div className="rounded-2xl border-border-background p-4 lg:mt-8 lg:border">
-        <div className="flex items-center justify-between">
-          <h2 className="mb-6 text-base">Exchange Futures Open Interest (USD)</h2>
+        <div className="mb-4 flex justify-between lg:mb-6">
+          <h2 className="lg:text-base">Exchange Futures Open Interest (USD)</h2>
+
           <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
             <SelectTrigger className="lg:w-[150px]">
               <SelectValue placeholder="Sort By" />
@@ -137,6 +141,7 @@ function OpenInterest() {
             </SelectContent>
           </Select>
         </div>
+
         <div className="grid h-80">
           {isLoading ? (
             <div className="grid place-content-center">

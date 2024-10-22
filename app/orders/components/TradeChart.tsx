@@ -42,10 +42,34 @@ const TradeChart = ({
   displayTooltip = true,
 }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
-  const { maxValue, minValue, defaultColor } = useMemo(() => {
+
+  const { maxValue, minValue, waitTimeInMinutes, defaultColor, hasEnoughData } = useMemo(() => {
     let isNegative = false
     let maxValue = 0
     let minValue = Number.MAX_VALUE
+
+    let hasEnoughData = true
+    let waitTimeInMinutes = 0
+
+    if (data.length === 0) {
+      return {
+        maxValue,
+        minValue,
+        hasEnoughData,
+        waitTimeInMinutes,
+        defaultColor: isNegative ? "#E57070" : "#80C69A",
+      }
+    }
+
+    const datapoints = data[0].data
+
+    if (datapoints.length < 3) {
+      hasEnoughData = false
+
+      // Calculate the wait time if the timeseries has less than 3 datapoints
+      const remainingDataPoints = 3 - datapoints.length // Calculate how many points are needed to reach 3
+      waitTimeInMinutes = remainingDataPoints * 5 // Since each point arrives in a 5-minute interval
+    }
 
     data.forEach((timeseries, index) => {
       if (timeseries.data.length === 0) return
@@ -80,7 +104,13 @@ const TradeChart = ({
       }
     })
 
-    return { maxValue, minValue, defaultColor: isNegative ? "#E57070" : "#80C69A" }
+    return {
+      maxValue,
+      minValue,
+      hasEnoughData,
+      waitTimeInMinutes,
+      defaultColor: isNegative ? "#E57070" : "#80C69A",
+    }
   }, [data])
 
   const annotations: AnnotationsOptions[] = [
@@ -142,7 +172,6 @@ const TradeChart = ({
     max: maxValue,
     gridLineWidth: 0,
     minRange: 5000, // Set minimum range to cover the full data span
-
     labels: { enabled: false },
   }
 
@@ -165,6 +194,13 @@ const TradeChart = ({
     )
   }
 
+  function getLabels() {
+    const label1 = document.getElementById("label1")
+    const label2 = document.getElementById("label2")
+
+    return { label1, label2 }
+  }
+
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     chart: {
@@ -178,10 +214,10 @@ const TradeChart = ({
         load: function () {
           // eslint-disable-next-line @typescript-eslint/no-this-alias
           const chart = this
-          const label1 = document.getElementById("label1")
-          const label2 = document.getElementById("label2")
 
-          const lastPoint = chart.series[0].data[
+          const { label1, label2 } = getLabels()
+
+          let lastPoint = chart.series[0].data[
             chart.series[0].data.length - 1
           ] as Highcharts.Point & TimeSeriesPoint
 
@@ -196,8 +232,12 @@ const TradeChart = ({
               const point = chart.series[0].searchPoint(event, true) as Highcharts.Point &
                 TimeSeriesPoint
 
-              if (point && label1 && label2) {
+              const { label1, label2 } = getLabels()
+
+              // Check if point is valid and has defined x and y
+              if (point && label1 && label2 && point.x !== undefined && point.y !== undefined) {
                 setLabels(label1, label2, point)
+                lastPoint = point // Update lastPoint on mousemove
               }
             }
           )
@@ -209,14 +249,21 @@ const TradeChart = ({
               const point = chart.series[0].searchPoint(event, true) as Highcharts.Point &
                 TimeSeriesPoint
 
-              if (point && label1 && label2) {
+              // Check if point is valid and has defined x and y
+              if (point && label1 && label2 && point.x !== undefined && point.y !== undefined) {
                 setLabels(label1, label2, point)
+                lastPoint = point // Update lastPoint on mousemove
               }
             }
           )
 
           // Mouseleave event to reset labels
           Highcharts.addEvent(chart.container, "mouseleave", function () {
+            const { label1, label2 } = getLabels()
+
+            console.log("label1", label1)
+            console.log("label2", label2)
+            console.log("lastPoint", lastPoint)
             if (label1 && label2 && lastPoint) {
               setLabels(label1, label2, lastPoint)
             }
@@ -301,7 +348,7 @@ const TradeChart = ({
             dashStyle: "LongDash",
             label: {
               text: formatCurrency(maxValue),
-              align: "right",
+              align: "left",
               style: { color: "#606B83" },
             },
           },
@@ -312,7 +359,7 @@ const TradeChart = ({
             dashStyle: "LongDash",
             label: {
               text: formatCurrency(minValue),
-              align: "right",
+              align: "left",
               style: { color: "#606B83" },
             },
           },
@@ -353,52 +400,29 @@ const TradeChart = ({
   }
 
   return (
-    <div className="relative flex flex-col border-t border-border-background p-4 lg:border-none">
-      <div className="flex items-center justify-between">
-        <div>
-          <p>Trade {tradeStatus === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
+    <div className="relative flex h-60 flex-col border-t border-border-background p-4 lg:border-none">
+      <div>
+        <p>Trade {tradeStatus === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
 
-          <div className="flex items-end gap-2 font-semibold">
-            <p id="label1"></p>
-            <p id="label2"></p>
-          </div>
+        <div className="flex items-end gap-2 font-semibold">
+          <p id="label1"></p>
+          <p id="label2"></p>
         </div>
+      </div>
 
-        <div className="flex items-center gap-1.5 lg:gap-2">
-          <div
-            className={cn(
-              "size-2 shrink-0 rounded-full lg:size-3",
-              tradeStatus === TradeStatus.OPEN
-                ? "bg-[#80C69A]"
-                : tradeStatus === TradeStatus.LIQUIDATED
-                  ? "bg-[#E57070]"
-                  : "bg-text-muted"
-            )}
-          />
-          <p
-            className={cn(
-              "text-xs lg:text-base",
-              tradeStatus === TradeStatus.OPEN
-                ? "text-[#80C69A]"
-                : tradeStatus === TradeStatus.LIQUIDATED
-                  ? "text-[#E57070]"
-                  : "text-text-muted"
-            )}
-          >
-            {tradeStatus}
+      {!hasEnoughData ? (
+        <div className="grid h-full place-content-center">
+          <p className="text-center text-text-muted">
+            Trade timeseries will be available in {waitTimeInMinutes} minutes
           </p>
         </div>
-      </div>
-
-      <div className="grid h-48 lg:h-60">
-        {isLoading ? (
-          <div className="grid place-content-center">
-            <Loading />
-          </div>
-        ) : (
-          <HighchartsReact highcharts={Highcharts} options={options} />
-        )}
-      </div>
+      ) : isLoading ? (
+        <div className="grid place-content-center">
+          <Loading />
+        </div>
+      ) : (
+        <HighchartsReact highcharts={Highcharts} options={options} />
+      )}
     </div>
   )
 }

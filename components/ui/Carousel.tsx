@@ -1,11 +1,9 @@
-"use client"
-
 import * as React from "react"
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
-import { cn } from "../../utils"
-import Button from "./Button"
+import { cn } from "~/utils"
+import { DotButton, useDotButton } from "./DotButton"
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
@@ -45,10 +43,7 @@ const Carousel = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement> & CarouselProps
 >(({ orientation = "horizontal", opts, setApi, plugins, className, children, ...props }, ref) => {
   const [carouselRef, api] = useEmblaCarousel(
-    {
-      ...opts,
-      axis: orientation === "horizontal" ? "x" : "y",
-    },
+    { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
     plugins
   )
   const [canScrollPrev, setCanScrollPrev] = React.useState(false)
@@ -139,7 +134,7 @@ const CarouselContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
     const { carouselRef, orientation } = useCarousel()
 
     return (
-      <div ref={carouselRef} className="overflow-hidden">
+      <div ref={carouselRef} className="h-full overflow-hidden">
         <div
           ref={ref}
           className={cn(
@@ -176,60 +171,76 @@ const CarouselItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLD
 )
 CarouselItem.displayName = "CarouselItem"
 
-const CarouselPrevious = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof Button>>(
-  ({ className, variant = "outline", size = "icon", ...props }, ref) => {
-    const { orientation, scrollPrev, canScrollPrev } = useCarousel()
+const CarouselPrevious = React.forwardRef<HTMLButtonElement>(({ ...props }, ref) => {
+  const { scrollPrev, canScrollPrev } = useCarousel()
 
-    return (
-      <Button
-        ref={ref}
-        variant={variant}
-        size={size}
-        className={cn(
-          "absolute h-8 w-8 rounded-full",
-          orientation === "horizontal"
-            ? "-left-12 top-1/2 -translate-y-1/2"
-            : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
-          className
-        )}
-        disabled={!canScrollPrev}
-        onClick={scrollPrev}
-        {...props}
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span className="sr-only">Previous slide</span>
-      </Button>
-    )
-  }
-)
+  return (
+    <button
+      ref={ref}
+      className="group grid size-8 place-content-center"
+      disabled={!canScrollPrev}
+      onClick={scrollPrev}
+      {...props}
+    >
+      <ChevronLeft className="size-4 stroke-text-muted group-hover:stroke-text-secondary" />
+      <span className="sr-only">Previous slide</span>
+    </button>
+  )
+})
 CarouselPrevious.displayName = "CarouselPrevious"
 
-const CarouselNext = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof Button>>(
-  ({ className, variant = "outline", size = "icon", ...props }, ref) => {
-    const { orientation, scrollNext, canScrollNext } = useCarousel()
+const CarouselNext = React.forwardRef<HTMLButtonElement>(({ ...props }, ref) => {
+  const { scrollNext, canScrollNext } = useCarousel()
 
-    return (
-      <Button
-        ref={ref}
-        variant={variant}
-        size={size}
-        className={cn(
-          "absolute h-8 w-8 rounded-full",
-          orientation === "horizontal"
-            ? "-right-12 top-1/2 -translate-y-1/2"
-            : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
-          className
-        )}
-        disabled={!canScrollNext}
-        onClick={scrollNext}
-        {...props}
-      >
-        <ArrowRight className="h-4 w-4" />
-        <span className="sr-only">Next slide</span>
-      </Button>
-    )
-  }
-)
+  return (
+    <button
+      ref={ref}
+      className="group grid size-8 place-content-center"
+      disabled={!canScrollNext}
+      onClick={scrollNext}
+      {...props}
+    >
+      <ChevronRight className="size-4 stroke-text-muted group-hover:stroke-text-secondary" />
+      <span className="sr-only">Next slide</span>
+    </button>
+  )
+})
 CarouselNext.displayName = "CarouselNext"
 
-export { type CarouselApi, Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext }
+const CarouselDotButtons = () => {
+  const { api } = useCarousel()
+
+  const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(api)
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      {scrollSnaps.map((_, index) => (
+        <DotButton
+          className="group grid size-3 place-content-center"
+          key={index}
+          onClick={() => onDotButtonClick(index)}
+        >
+          <div
+            className={cn(
+              "rounded-full",
+              index === selectedIndex
+                ? "size-3 bg-white"
+                : "size-2 bg-border group-hover:bg-text-secondary"
+            )}
+          />
+        </DotButton>
+      ))}
+    </div>
+  )
+}
+CarouselDotButtons.displayName = "CarouselDotButtons"
+
+export {
+  type CarouselApi,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselDotButtons,
+  CarouselNext,
+  CarouselPrevious,
+}

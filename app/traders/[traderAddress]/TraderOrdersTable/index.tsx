@@ -20,7 +20,7 @@ import { useIsDesktop } from "../../../../hooks"
 import { useTraderTradesQuery } from "../../../../hooks/queries"
 import { Trade, TradeStatus } from "../../../../types"
 import { cn } from "../../../../utils"
-import TradeDetailsSheet from "../../../orders/TradeDetailsSheet"
+import TradeDetailsSheet from "../../../orders/components/TradeDetailsSheet"
 import { columns } from "./columns"
 
 interface Props {

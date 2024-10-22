@@ -3,6 +3,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowDown, ArrowUp, Circle, RefreshCcw, Square, X } from "lucide-react"
 
+import { formatAmount } from "~/utils/format"
 import { Cell } from "../../../../components/tableCells"
 import TransactionCell from "../../../../components/tableCells/TransactionCell"
 import { TradeAction } from "../../../../types"
@@ -66,12 +67,12 @@ export const columns = [
     },
   }),
   columnHelper.display({
-    header: "Collateral Delta",
-    cell: ({ row }) => <Cell value={row.original.collateral_delta} colorCoded={false} />,
+    header: "Coll. Delta",
+    cell: ({ row }) => <p>{formatAmount(row.original.collateral_delta, { signal: true })}</p>,
   }),
   columnHelper.display({
     header: "Size Delta",
-    cell: ({ row }) => <Cell value={row.original.size_delta} colorCoded={false} />,
+    cell: ({ row }) => <p>{formatAmount(row.original.collateral_delta, { signal: true })}</p>,
   }),
   columnHelper.display({
     header: "Market Price",
