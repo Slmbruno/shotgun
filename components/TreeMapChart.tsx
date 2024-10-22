@@ -29,10 +29,40 @@ const TreeMapChart = ({ data }: Props) => {
       ...defaultChartOptions.chart,
       margin: 2,
     },
-    tooltip: { enabled: false },
+    tooltip: {
+      ...defaultChartOptions.tooltip,
+      formatter: function () {
+        return (
+          '<span class="font-bold text-center">' +
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          //@ts-expect-error
+          this.point.denom +
+          "</span> " +
+          "<br>" +
+          "<p>" +
+          '<span class="text-base font-normal">' +
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          //@ts-expect-error
+          this.point.amount +
+          "</span>" +
+          '<span class="text-base font-extralight"> | </span>' +
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          //@ts-expect-error
+          this.point.leverage +
+          "</span>" +
+          "<br>" +
+          '<span class="text-xs opacity-40">' +
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          //@ts-expect-error
+          this.point.address +
+          "</span>"
+        )
+      },
+    },
     series: [
       {
         type: "treemap",
+        layoutAlgorithm: "squarified",
         data:
           data?.map((entry) => ({
             type: "treemap",
@@ -54,28 +84,25 @@ const TreeMapChart = ({ data }: Props) => {
                   ],
             },
           })) || [],
-        levels: [
-          {
-            level: 1,
-            borderColor: "#2D3247",
-          },
-        ],
+        levels: [{ level: 1, borderColor: "#2D3247" }],
       },
     ],
     plotOptions: {
       treemap: {
         dataLabels: {
           enabled: true,
-          className: "text-center",
           style: {
             textAlign: "center",
             fontSize: "15px",
             textOutline: "none",
             color: "white",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            overflow: "hidden",
           },
           formatter: function () {
             return (
-              '<span class="font-bold text-center">' +
+              '<span class="font-bold text-center truncate">' +
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               //@ts-expect-error
               this.point.denom +
@@ -87,13 +114,13 @@ const TreeMapChart = ({ data }: Props) => {
               //@ts-expect-error
               this.point.amount +
               "</span>" +
-              '<span class="text-base font-extralight"> | </span>' +
+              '<span class="text-base font-extralight truncate"> | </span>' +
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               //@ts-expect-error
               this.point.leverage +
               "</span>" +
               "<br>" +
-              '<span class="text-xs opacity-40">' +
+              '<span class="text-xs opacity-40 truncate">' +
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               //@ts-expect-error
               this.point.address +
@@ -101,6 +128,7 @@ const TreeMapChart = ({ data }: Props) => {
             )
           },
         },
+
         colorByPoint: true,
         colors: ["#539A67", "#FFD700"],
         states: {
