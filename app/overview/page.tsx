@@ -12,7 +12,7 @@ import { Image } from "../../components/ui"
 import * as Select from "../../components/ui/Select"
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
 import { useIsDesktop } from "../../hooks"
-import ActivityFeed from "../traders/ActivityFeed"
+import ActivityFeed from "../traders/components/ActivityFeed"
 import {
   FollowersTable,
   MarketStatsTable,

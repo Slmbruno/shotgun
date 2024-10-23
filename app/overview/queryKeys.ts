@@ -1,5 +1,4 @@
 import { ProtocolKeys } from "../../constants/protocols"
-import { SortDir, Tier } from "../../types"
 import { FRArgs } from "../funding-rate/hooks/useFRQuery"
 import { FRRankingArgs } from "../funding-rate/hooks/useFRRankingQuery"
 import { FRTimeSeriesByProtocolArgs } from "../funding-rate/hooks/useFRTimeSeriesByProtocolQuery"
@@ -10,7 +9,6 @@ import { OIArgs } from "../open-interest/hooks/useOIQuery"
 import { OIRankingArgs } from "../open-interest/hooks/useOIRankingQuery"
 import { OITimeSeriesArgs } from "../open-interest/hooks/useOITimeSeriesQueries"
 import { TokenPriceTimeSeriesArgs } from "../open-interest/hooks/useTokenPriceTimeSeriesQuery"
-import { ReferralsSorting } from "../referral/components/GlobalReferralsTable"
 
 //TODO: order
 export const queryKeys = {
@@ -26,30 +24,6 @@ export const queryKeys = {
     limit,
     protocol,
   ],
-
-  // Favorites
-  favoritesList: (wallet_address: string) => ["favoritesList", wallet_address],
-
-  // Referrals
-  referralStats: (wallet_address: string) => ["referralStats", wallet_address],
-  referralTimeSeries: (wallet_address: string, tier: Tier) => [
-    "referralTimeSeries",
-    wallet_address,
-    tier,
-  ],
-  globalLeaderboard: (
-    sortBy: ReferralsSorting,
-    sortDir: SortDir,
-    offset: number,
-    limit: number
-  ) => ["globalLeaderboard", sortBy, sortDir, offset, limit],
-  userLeaderboard: (
-    user_address: string,
-    sortBy: ReferralsSorting,
-    sortDir: SortDir,
-    offset: number,
-    limit: number
-  ) => ["userLeaderboard", user_address, sortBy, sortDir, offset, limit],
 
   // Open Interest
   openInterest: (args: OIArgs, favorites: string[]) => ["open-interest", args, favorites],

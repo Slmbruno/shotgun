@@ -23,12 +23,9 @@ import { useTraderInsightsQuery } from "../../hooks/queries"
 import useFavoritesTraderInsightsQuery from "../../hooks/queries/useFavoritesTraderInsightsQuery"
 import useSettingsStore from "../../stores/useSettingsStore"
 import { Tier, tierLabelMap } from "../../types"
-import Favorites from "./Favorites"
-import useGetFavoritesList from "./Favorites/useGetFavoritesList"
-import FiltersMenu from "./FiltersMenu"
-import TraderInsights from "./TraderInsights"
-import TradersTable from "./TradersTable"
-import ProtocolsDialog from "./TradersTable/ProtocolsDialog"
+import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
+import ProtocolsDialog from "./components/ProtocolsDialog"
+import useGetFavoritesList from "./hooks/favorites/useGetFavoritesList"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Traders", Icon: User },
@@ -113,7 +110,7 @@ const Traders = () => {
             {favorites ? (
               <Dropdown name="Favorites List">
                 {wallet ? (
-                  <Favorites />
+                  <FavoritesMenu />
                 ) : (
                   <div className="grid h-full place-content-center border-t border-border-background">
                     <ConnectButton />

@@ -4,7 +4,7 @@ import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { useSettingsStore } from "../../../stores"
 import { ReferralStats } from "../../../types"
 import handleApiResponse from "../../../utils/api"
-import { queryKeys } from "../../overview/queryKeys"
+import { queryKeys } from "../queryKeys"
 
 const useReferralStatsQuery = () => {
   const wallet = useSettingsStore((s) => s.wallet)

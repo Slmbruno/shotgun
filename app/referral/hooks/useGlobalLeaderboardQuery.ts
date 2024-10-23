@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/react-query"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { ReferralStats, SortDir } from "../../../types"
 import handleApiResponse from "../../../utils/api"
-import { queryKeys } from "../../overview/queryKeys"
 import { ReferralsSorting } from "../components/GlobalReferralsTable"
+import { queryKeys } from "../queryKeys"
 
 type ApiResponse = {
   response: ReferralStats[]

@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 
-import useCreateUserMutation from "../app/traders/Favorites/useCreateUserMutation"
-import useGetUserAccount from "../app/traders/Favorites/useGetUserAccount"
+import useCreateUserMutation from "~/app/traders/hooks/favorites/useCreateUserMutation"
+import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
 import { useIsDesktop } from "../hooks"
 import { useSettingsStore } from "../stores"
 import { Button, Input } from "./ui"

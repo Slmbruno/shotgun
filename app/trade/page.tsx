@@ -11,7 +11,7 @@ import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from "../../hooks
 import { useSettingsStore } from "../../stores"
 import { formatAmount, formatPercentage } from "../../utils/format"
 import { OrdersTable } from "../orders/components"
-import StockChart from "./StockChart"
+import { StockChart } from "./components"
 
 const tabs = ["Routes", "Order Book"] as const
 type Tab = (typeof tabs)[number]

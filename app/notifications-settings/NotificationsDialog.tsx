@@ -18,7 +18,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/Pop
 import { ProtocolKeys } from "../../constants/protocols"
 import { useSettingsStore } from "../../stores"
 import useGlobalActivityFeedQuery from "../overview/hooks/useGlobalActivityFeedQuery"
-import ActivityFeed from "../traders/ActivityFeed"
+import ActivityFeed from "../traders/components/ActivityFeed"
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
