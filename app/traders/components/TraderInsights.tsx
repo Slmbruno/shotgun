@@ -1,50 +1,75 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
-import { Layout, Table } from "lucide-react"
-
-import TreeMapChart from "~/components/TreeMapChart"
-import { TabButton, TabSwitch } from "~/components/ui"
+import React, { useMemo } from "react"
 
 import TradersComparison from "~/app/markets/components/MarketsSheet/TradersComparison"
-import { useIsDesktop } from "~/hooks"
 import { TraderInsights as TraderInsightsType } from "~/types"
 import { formatPercentage } from "~/utils/format"
-import SentimentTable from "./SentimentTable"
-import TraderInsightsTable from "./TraderInsightsTable"
 
-const tabs = ["Top Open Orders", "Sentiment", "Breakdown"] as const
-type Tab = (typeof tabs)[number]
+// const tabs = ["Sentiment", "Breakdown"] as const
+// type Tab = (typeof tabs)[number]
 
 type Props = {
   tableData?: TraderInsightsType
   isLoading: boolean
 }
 
-const TraderInsights = ({ tableData, isLoading }: Props) => {
-  const [activeTab, setActiveTab] = useState<Tab>("Top Open Orders")
-  const [activeLayout, setActiveLayout] = useState<"table" | "treemap">("table")
+const TraderInsights = ({ tableData }: Props) => {
+  // const [activeTab, setActiveTab] = useState<Tab>("Sentiment")
+  // const [activeLayout, setActiveLayout] = useState<"table" | "treemap">("table")
 
-  const isDesktop = useIsDesktop()
-
-  const { bullSentiment, shortSentiment } = useMemo(() => {
+  const { bullOrders, bearOrders, bullSentiment, shortSentiment } = useMemo(() => {
+    let bullOrders = 0
+    let bearOrders = 0
     let shortVolume = 0
     let longVolume = 0
 
     tableData?.global_stats.forEach((entry) => {
       shortVolume += entry.short_total_volume
       longVolume += entry.long_total_volume
+      bullOrders += entry.long_total_count
+      bearOrders += entry.short_total_count
     })
 
     return {
       bullSentiment: (longVolume / (longVolume + shortVolume)) * 100,
       shortSentiment: (shortVolume / (longVolume + shortVolume)) * 100,
+      bullOrders,
+      bearOrders,
     }
   }, [tableData?.global_stats])
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex items-center justify-between p-3">
+      <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
+        <div className="flex w-full flex-col gap-1">
+          <div className="flex justify-between">
+            <p className="whitespace-nowrap text-[#539A67]">
+              BULLS <span className="text-text">{formatPercentage(bullSentiment)}</span>
+            </p>
+
+            <p className="whitespace-nowrap text-[#C46363]">
+              <span className="text-text">{formatPercentage(shortSentiment)}</span> BEARS
+            </p>
+          </div>
+
+          <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
+            <div
+              className="h-full rounded-3xl bg-[#539A67]"
+              style={{ width: `${bullSentiment}%` }}
+            />
+          </div>
+          <div className="flex justify-between">
+            <p className="text-text-muted">{bullOrders} Orders</p>
+            <p className="text-text-muted">{bearOrders} Orders</p>
+          </div>
+        </div>
+      </div>
+
+      <TradersComparison data={tableData?.avg_stats} />
+
+      {/*   <div className="flex items-center justify-between p-3">
+       
         <div className="flex gap-2">
           {tabs.map((tab) => (
             <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
@@ -53,7 +78,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
           ))}
         </div>
 
-        {activeTab === "Top Open Orders" && isDesktop && (
+            {activeTab === "Top Open Orders" && isDesktop && (
           <TabSwitch
             size="small"
             role="trader_insights_table"
@@ -64,31 +89,13 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
               { label: "", value: "treemap", Icon: Layout },
             ]}
           />
-        )}
+        )} 
       </div>
 
-      {activeTab !== "Top Open Orders" && activeTab === "Sentiment" && (
-        <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
-          <div className="flex w-full items-center gap-3">
-            <p className="whitespace-nowrap text-[#539A67]">
-              BULLS <span className="text-text">{formatPercentage(bullSentiment)}</span>
-            </p>
+      {
+        /* activeTab !== "Top Open Orders" && activeTab === "Sentiment" &&  */}
 
-            <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
-              <div
-                className="h-full rounded-3xl bg-[#539A67]"
-                style={{ width: `${bullSentiment}%` }}
-              />
-            </div>
-
-            <p className="whitespace-nowrap text-[#C46363]">
-              <span className="text-text">{formatPercentage(shortSentiment)}</span> BEARS
-            </p>
-          </div>
-        </div>
-      )}
-
-      {activeTab === "Top Open Orders" ? (
+      {/* activeTab === "Top Open Orders" ? (
         <>
           {activeLayout === "table" ? (
             <TraderInsightsTable tableData={tableData?.open_trades} isLoading={isLoading} />
@@ -96,11 +103,12 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
             <TreeMapChart data={tableData?.open_trades} />
           )}
         </>
-      ) : activeTab === "Sentiment" ? (
-        <SentimentTable tableData={tableData?.global_stats} isLoading={isLoading} />
-      ) : (
-        <TradersComparison data={tableData?.avg_stats} />
-      )}
+      ) :activeTab === "Sentiment" ? (
+          <SentimentTable tableData={tableData?.global_stats} isLoading={isLoading} />
+        ) : (
+          
+        )
+     */}
     </div>
   )
 }

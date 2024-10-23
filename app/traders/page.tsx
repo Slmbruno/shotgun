@@ -22,7 +22,7 @@ import { useIsDesktop } from "../../hooks"
 import { useTraderInsightsQuery } from "../../hooks/queries"
 import useFavoritesTraderInsightsQuery from "../../hooks/queries/useFavoritesTraderInsightsQuery"
 import useSettingsStore from "../../stores/useSettingsStore"
-import { Tier, tierLabelMap } from "../../types"
+import { Tier } from "../../types"
 import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
 import ProtocolsDialog from "./components/ProtocolsDialog"
 import useGetFavoritesList from "./hooks/favorites/useGetFavoritesList"
@@ -83,25 +83,8 @@ const Traders = () => {
             <div className="flex size-full flex-col">
               <div className="flex items-center justify-between px-5 py-[10px]">
                 <PerpsSwitch />
-
-                <div className="relative flex justify-end gap-4">
-                  <Select
-                    defaultValue={tier}
-                    onValueChange={(val) => setParams({ tier: val as Tier })}
-                  >
-                    <SelectTrigger className="w-fit">
-                      <SelectValue placeholder="Sort By" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {Object.values(Tier).map((entry) => (
-                        <SelectItem key={entry} value={entry}>
-                          {tierLabelMap[entry]}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
               </div>
+
               <TradersTable tier={tier} protocols={selectedProtocols} />
             </div>
           </div>
@@ -126,7 +109,7 @@ const Traders = () => {
               </Dropdown>
             )}
 
-            <Dropdown name="Trader Insights" sub="24h">
+            <Dropdown name="Trader Insights">
               <TraderInsights
                 tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
                 isLoading={

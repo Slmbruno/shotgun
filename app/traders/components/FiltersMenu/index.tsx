@@ -1,14 +1,21 @@
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
-import { parseAsBoolean, useQueryStates } from "nuqs"
+import { parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { Button, Switch } from "~/components/ui"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
 import { Filter, Filters } from "~/constants/filters"
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
 import { useSettingsStore } from "~/stores"
-import AddFilterDialog from "./AddFilterDialog"
+import { Tier, tierLabelMap } from "~/types"
 import FilterItem from "./FilterItem"
 import ProtocolsDialog from "./ProtocolsDialog"
 
@@ -19,8 +26,9 @@ type Props = {
 }
 
 const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
-  const [{ openOrders }, setParams] = useQueryStates({
+  const [{ openOrders, tier }, setParams] = useQueryStates({
     openOrders: parseAsBoolean.withDefault(false),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
   })
 
   const [activeFilters, setActiveFilters] = useState(Object.values(filters))
@@ -63,17 +71,6 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
   return (
     <div className="relative flex h-full flex-col">
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        <div className="flex w-full items-center justify-between gap-4 border-b border-border-background px-3 py-2">
-          <p>Open Orders</p>
-
-          <div className="grid h-10 place-content-center">
-            <Switch
-              checked={openOrders}
-              onCheckedChange={() => setParams({ openOrders: !openOrders })}
-            />
-          </div>
-        </div>
-
         <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
           <p className="flex-1">Protocols</p>
 
@@ -81,6 +78,34 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
             <ProtocolsDialog
               items={envEnabledProtocols.map((key) => PROTOCOLS[key])}
               itemsState={selectedProtocols}
+            />
+          </div>
+        </div>
+
+        <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
+          <p className="flex-1">Tier</p>
+
+          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+            <SelectTrigger size="lg" className="flex flex-[2] items-center">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.values(Tier).map((entry) => (
+                <SelectItem key={entry} value={entry}>
+                  {tierLabelMap[entry]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex w-full items-center justify-between gap-4 border-b border-border-background px-3 py-2">
+          <p>Open Orders</p>
+
+          <div className="grid h-10 place-content-center">
+            <Switch
+              checked={openOrders}
+              onCheckedChange={() => setParams({ openOrders: !openOrders })}
             />
           </div>
         </div>
@@ -97,7 +122,7 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
       </div>
 
       <div className="bottom-0 flex gap-6 border-t border-border-background px-4 py-3">
-        <AddFilterDialog activeFiltersState={[activeFilters, setActiveFilters]} />
+        {/* <AddFilterDialog activeFiltersState={[activeFilters, setActiveFilters]} /> */}
 
         <Button
           disabled={!hasChanged}

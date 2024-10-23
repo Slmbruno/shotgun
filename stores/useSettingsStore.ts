@@ -10,6 +10,7 @@ import { CurrencyKeys } from "../types/currencies"
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
   total_loss: false,
+  last_closed_trade: false,
   min_roi: false,
   max_roi: false,
   wins: false,
@@ -22,6 +23,7 @@ const initialGlobalColumnVisibility: VisibilityState = {
   min_leverage: false,
   max_leverage: false,
   avg_duration: false,
+  avg_leverage: false,
   min_duration: false,
   max_duration: false,
   max_drawdown_pnl: false,
