@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react"
 
-import { Image, Input, OverflowTooltip, Switch } from "../../../components/ui"
-import { ProtocolKeys } from "../../../constants/protocols"
-import { cn } from "../../../utils"
+import { Image, Input, OverflowTooltip, Switch } from "~/components/ui"
+
+import { ProtocolKeys } from "~/constants/protocols"
+import { cn } from "~/utils"
 
 type Item<T> = {
   key: T

@@ -5,9 +5,11 @@ import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@ta
 import { Search } from "lucide-react"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
-import PerpsSwitch from "../../../components/PerpsSwitch"
-import TableFallback from "../../../components/TableFallback"
-import { Input, Skeleton, TabSwitch } from "../../../components/ui"
+import { useGlobalStatsAggregatedQuery } from "~/hooks/queries"
+
+import PerpsSwitch from "~/components/PerpsSwitch"
+import TableFallback from "~/components/TableFallback"
+import { Input, Skeleton, TabSwitch } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -16,15 +18,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/Table"
-import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import { useIsDesktop } from "../../../hooks"
-import { useGlobalStatsAggregatedQuery } from "../../../hooks/queries"
-import { MarketGlobalStats } from "../../../types"
-import { cn } from "../../../utils"
+} from "~/components/ui/Table"
+
+import { ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
+import { useIsDesktop } from "~/hooks"
+import { MarketGlobalStats } from "~/types"
+import { cn } from "~/utils"
+import FiltersDialog from "../FiltersDialog"
+import MarketsSheet from "../MarketsSheet"
 import { columns } from "./columns"
-import FiltersDialog from "./FiltersDialog"
-import MarketsSheet from "./MarketsSheet"
 import { mobileColumns } from "./mobileColumns"
 
 const tabs = ["tokens", "protocols"] as const

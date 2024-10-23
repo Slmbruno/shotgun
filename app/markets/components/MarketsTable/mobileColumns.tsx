@@ -2,11 +2,12 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import SentimentCell from "../../../components/tableCells/SentimentCell"
-import { Image, ImagesStack } from "../../../components/ui"
-import { PROTOCOLS } from "../../../constants/protocols"
-import { MarketGlobalStats } from "../../../types"
-import { formatAmount } from "../../../utils/format"
+import SentimentCell from "~/components/tableCells/SentimentCell"
+import { Image, ImagesStack } from "~/components/ui"
+
+import { PROTOCOLS } from "~/constants/protocols"
+import { MarketGlobalStats } from "~/types"
+import { formatAmount } from "~/utils/format"
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 

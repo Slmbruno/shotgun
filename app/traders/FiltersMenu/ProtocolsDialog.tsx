@@ -2,6 +2,7 @@
 
 import React, { useState } from "react"
 
+import FilterRow from "~/app/markets/components/FiltersDialog/FiltersRow"
 import { Button, Image } from "../../../components/ui"
 import {
   Dialog,
@@ -13,7 +14,6 @@ import {
   DialogTrigger,
 } from "../../../components/ui/Dialog"
 import { ProtocolInfo, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import FilterRow from "../../markets/MarketsTable/FiltersRow"
 
 type Props = {
   items: ProtocolInfo[]

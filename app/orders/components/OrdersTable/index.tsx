@@ -20,7 +20,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import FiltersDialog from "~/app/markets/MarketsTable/FiltersDialog"
+import FiltersDialog from "~/app/markets/components/FiltersDialog"
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
 import { useIsDesktop } from "~/hooks"
 import { SortDir, Trade } from "~/types"

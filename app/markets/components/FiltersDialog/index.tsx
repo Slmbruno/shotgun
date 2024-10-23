@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import { Filter } from "lucide-react"
 
-import { Button } from "../../../components/ui"
+import { Button } from "~/components/ui"
 import {
   Dialog,
   DialogClose,
@@ -10,10 +10,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "../../../components/ui/Dialog"
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import { useIsDesktop, useMarketTokens } from "../../../hooks"
-import { cn } from "../../../utils"
+} from "~/components/ui/Dialog"
+
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
+import { useIsDesktop, useMarketTokens } from "~/hooks"
+import { cn } from "~/utils"
 import FilterRow from "./FiltersRow"
 
 interface Props {

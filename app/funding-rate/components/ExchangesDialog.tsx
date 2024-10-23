@@ -3,6 +3,7 @@
 import React, { useState } from "react"
 import { Settings } from "lucide-react"
 
+import FilterRow from "~/app/markets/components/FiltersDialog/FiltersRow"
 import { Button } from "../../../components/ui"
 import {
   Dialog,
@@ -14,7 +15,6 @@ import {
   DialogTrigger,
 } from "../../../components/ui/Dialog"
 import { allProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import FilterRow from "../../markets/MarketsTable/FiltersRow"
 
 type Props = {
   setProtocols: (protocols: ProtocolKeys[]) => void

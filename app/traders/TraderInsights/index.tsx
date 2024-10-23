@@ -5,11 +5,11 @@ import { Layout, Table } from "lucide-react"
 
 import TreeMapChart from "~/components/TreeMapChart"
 
+import TradersComparison from "~/app/markets/components/MarketsSheet/TradersComparison"
 import { TabButton, TabSwitch } from "../../../components/ui"
 import { useIsDesktop } from "../../../hooks"
 import { TraderInsights as TraderInsightsType } from "../../../types"
 import { formatPercentage } from "../../../utils/format"
-import TradersComparison from "../../markets/MarketsTable/MarketsSheet/TradersComparison"
 import SentimentTable from "./SentimentTable"
 import TraderInsightsTable from "./TraderInsightsTable"
 
