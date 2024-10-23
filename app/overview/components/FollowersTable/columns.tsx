@@ -1,11 +1,12 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { Cell } from "../../../components/tableCells"
-import { ImagesStack } from "../../../components/ui"
-import { PROTOCOLS } from "../../../constants/protocols"
-import { TraderStats } from "../../../types"
-import { copyClipboard } from "../../../utils"
-import { formatAddress } from "../../../utils/format"
+import { Cell } from "~/components/tableCells"
+import { ImagesStack } from "~/components/ui"
+
+import { PROTOCOLS } from "~/constants/protocols"
+import { TraderStats } from "~/types"
+import { copyClipboard } from "~/utils"
+import { formatAddress } from "~/utils/format"
 
 const columnHelper = createColumnHelper<TraderStats>()
 

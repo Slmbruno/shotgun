@@ -1,6 +1,6 @@
 import Head from "next/head"
 
-import MarketsTable from "./components/MarketsTable"
+import { MarketsTable } from "./components"
 
 function Markets() {
   return (

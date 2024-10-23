@@ -1,4 +1,4 @@
-import { TradesSortType } from "~/app/overview/TopOpenOrdersTable"
+import { TradesSortType } from "~/app/orders/components/OrdersTable"
 import { GlobalStatsQueryArgs } from "../hooks/queries/useGlobalStatsAggregatedQuery"
 import { AggregationType, SortDir, StatsKeys, Tier } from "../types"
 import { Filter } from "./filters"

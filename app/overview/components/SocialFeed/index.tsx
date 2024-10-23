@@ -2,9 +2,10 @@
 
 import React from "react"
 
-import { Table } from "../../../components/ui/Table"
+import { Table } from "~/components/ui/Table"
+
+import useGetRecentCommentsQuery from "../../hooks/useGetRecentCommentsQuery"
 import Thread from "./Thread"
-import useGetRecentCommentsQuery from "./useGetRecentCommentsQuery"
 
 const SocialFeed = () => {
   const { data } = useGetRecentCommentsQuery()

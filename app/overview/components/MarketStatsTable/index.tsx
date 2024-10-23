@@ -3,9 +3,10 @@
 import React, { useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import MarketsSheet from "~/app/markets/components/MarketsSheet"
-import TableFallback from "../../../components/TableFallback"
-import { Skeleton } from "../../../components/ui"
+import { useGlobalStatsAggregatedQuery } from "~/hooks/queries"
+
+import TableFallback from "~/components/TableFallback"
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -14,11 +15,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/Table"
-import { ProtocolKeys } from "../../../constants/protocols"
-import { useGlobalStatsAggregatedQuery } from "../../../hooks/queries"
-import { MarketGlobalStats } from "../../../types"
-import { cn } from "../../../utils"
+} from "~/components/ui/Table"
+
+import MarketsSheet from "~/app/markets/components/MarketsSheet"
+import { ProtocolKeys } from "~/constants/protocols"
+import { MarketGlobalStats } from "~/types"
+import { cn } from "~/utils"
 import { columns } from "./columns"
 
 type Props = {

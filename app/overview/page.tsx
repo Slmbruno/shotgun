@@ -13,15 +13,17 @@ import * as Select from "../../components/ui/Select"
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
 import { useIsDesktop } from "../../hooks"
 import ActivityFeed from "../traders/ActivityFeed"
-import FollowersTable from "./FollowersTable"
+import {
+  FollowersTable,
+  MarketStatsTable,
+  MyOrdersTable,
+  SocialFeed,
+  TopOpenOrdersTable,
+} from "./components"
+import InfoPanel from "./components/InfoPanel"
+import Referrals from "./components/Referrals"
+import AddCommentDialog from "./components/SocialFeed/AddCommentDialog"
 import useGlobalActivityFeedQuery from "./hooks/useGlobalActivityFeedQuery"
-import InfoPanel from "./InfoPanel"
-import MarketStatsTable from "./MarketStatsTable"
-import MyOrdersTable from "./MyOrdersTable"
-import Referrals from "./Referrals"
-import SocialFeed from "./SocialFeed"
-import AddCommentDialog from "./SocialFeed/AddCommentDialog"
-import TopOpenOrdersTable from "./TopOpenOrdersTable"
 
 const Wrapper = ({
   route,

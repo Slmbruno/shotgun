@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 
-import { Button, TextArea } from "../../../components/ui"
+import { Button, TextArea } from "~/components/ui"
 import {
   Dialog,
   DialogClose,
@@ -15,9 +15,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "../../../components/ui/Dialog"
-import { useSettingsStore } from "../../../stores"
-import useAddCommentListMutation from "./useAddCommentMutation"
+} from "~/components/ui/Dialog"
+
+import { useSettingsStore } from "~/stores"
+import useAddCommentListMutation from "../../hooks/useAddCommentMutation"
 
 const FormSchema = z.object({
   comment: z.string().min(1, { message: "Required" }),

@@ -4,8 +4,10 @@ import React, { useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import TableFallback from "../../../components/TableFallback"
-import { Skeleton } from "../../../components/ui"
+import { useTradesQuery } from "~/hooks/queries"
+
+import TableFallback from "~/components/TableFallback"
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -14,12 +16,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/Table"
-import { ProtocolKeys } from "../../../constants/protocols"
-import { useTradesQuery } from "../../../hooks/queries"
-import { SortDir, Trade } from "../../../types"
-import { cn } from "../../../utils"
-import TradeDetailsSheet from "../../orders/components/TradeDetailsSheet"
+} from "~/components/ui/Table"
+
+import { TradeDetailsSheet } from "~/app/orders/components"
+import { ProtocolKeys } from "~/constants/protocols"
+import { SortDir, Trade } from "~/types"
+import { cn } from "~/utils"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const

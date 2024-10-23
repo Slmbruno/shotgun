@@ -4,9 +4,11 @@ import React, { useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
-import PerpsSwitch from "../../../components/PerpsSwitch"
-import TableFallback from "../../../components/TableFallback"
-import { Skeleton, TabSwitch } from "../../../components/ui"
+import { useTraderTradesQuery } from "~/hooks/queries"
+
+import PerpsSwitch from "~/components/PerpsSwitch"
+import TableFallback from "~/components/TableFallback"
+import { Skeleton, TabSwitch } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -15,14 +17,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/Table"
-import { ProtocolKeys } from "../../../constants/protocols"
-import { useIsDesktop } from "../../../hooks"
-import { useTraderTradesQuery } from "../../../hooks/queries"
-import { useSettingsStore } from "../../../stores"
-import { Trade, TradeStatus } from "../../../types"
-import { cn } from "../../../utils"
-import TradeDetailsSheet from "../../orders/components/TradeDetailsSheet"
+} from "~/components/ui/Table"
+
+import { TradeDetailsSheet } from "~/app/orders/components"
+import { ProtocolKeys } from "~/constants/protocols"
+import { useIsDesktop } from "~/hooks"
+import { useSettingsStore } from "~/stores"
+import { Trade, TradeStatus } from "~/types"
+import { cn } from "~/utils"
 import { columns } from "./columns"
 
 type Props = {

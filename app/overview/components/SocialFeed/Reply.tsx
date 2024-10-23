@@ -3,12 +3,12 @@ import { MessageSquare } from "lucide-react"
 import Identicon from "react-identicons"
 import { toast } from "sonner"
 
-import { useDateFormatter } from "../../../hooks"
-import { useSettingsStore } from "../../../stores"
-import { formatAddress } from "../../../utils/format"
+import { useDateFormatter } from "~/hooks"
+import { useSettingsStore } from "~/stores"
+import { formatAddress } from "~/utils/format"
+import VoteButtons from "../VoteButtons"
 import CommentForm from "./CommentForm"
 import { Comment } from "./types"
-import VoteButtons from "./VoteButtons"
 
 type Props = {
   reply: Comment

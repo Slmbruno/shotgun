@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-import { useSettingsStore } from "../../../stores"
-import handleApiResponse, { ApiError } from "../../../utils/api"
-import { queryKeys } from "../../overview/queryKeys"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
+
+import { useSettingsStore } from "~/stores"
+import handleApiResponse, { ApiError } from "~/utils/api"
+import { queryKeys } from "../queryKeys"
 
 type InputArgs = {
   comment: string
@@ -12,7 +13,7 @@ type InputArgs = {
 }
 
 // TODO => optimistic update
-const useAddCommentListMutation = () => {
+const useAddCommentMutation = () => {
   const queryClient = useQueryClient()
 
   const wallet = useSettingsStore((s) => s.wallet)
@@ -42,4 +43,4 @@ const useAddCommentListMutation = () => {
   })
 }
 
-export default useAddCommentListMutation
+export default useAddCommentMutation

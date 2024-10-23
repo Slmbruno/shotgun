@@ -2,12 +2,12 @@
 
 import React from "react"
 
-import ConnectButton from "../../components/ConnectButton"
-import Dropdown from "../../components/Dropdown"
-import { ProtocolKeys } from "../../constants/protocols"
-import { useSettingsStore } from "../../stores"
-import ActivityFeed from "../traders/ActivityFeed"
-import useGlobalActivityFeedQuery from "./hooks/useGlobalActivityFeedQuery"
+import ConnectButton from "../../../components/ConnectButton"
+import Dropdown from "../../../components/Dropdown"
+import { ProtocolKeys } from "../../../constants/protocols"
+import { useSettingsStore } from "../../../stores"
+import ActivityFeed from "../../traders/ActivityFeed"
+import useGlobalActivityFeedQuery from "../hooks/useGlobalActivityFeedQuery"
 import MyOrdersTable from "./MyOrdersTable"
 import Referrals from "./Referrals"
 

@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-import handleApiResponse from "../../../utils/api"
-import { queryKeys } from "../../overview/queryKeys"
-import { Comment } from "./types"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
+
+import handleApiResponse from "~/utils/api"
+import { Comment } from "../components/SocialFeed/types"
+import { queryKeys } from "../queryKeys"
 
 const useGetRecentCommentsQuery = () => {
   return useQuery<Comment[]>({

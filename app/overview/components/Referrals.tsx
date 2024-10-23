@@ -1,13 +1,13 @@
 import React from "react"
 import { Copy } from "lucide-react"
 
-import ConnectButton from "../../components/ConnectButton"
-import { Separator, Skeleton } from "../../components/ui"
-import { useCurrencyFormatter } from "../../hooks"
-import { useSettingsStore } from "../../stores"
-import { copyClipboard } from "../../utils"
-import useReferralStatsQuery from "../referral/hooks/useReferralStatsQuery"
-import useGetUserAccount from "../traders/Favorites/useGetUserAccount"
+import ConnectButton from "../../../components/ConnectButton"
+import { Separator, Skeleton } from "../../../components/ui"
+import { useCurrencyFormatter } from "../../../hooks"
+import { useSettingsStore } from "../../../stores"
+import { copyClipboard } from "../../../utils"
+import useReferralStatsQuery from "../../referral/hooks/useReferralStatsQuery"
+import useGetUserAccount from "../../traders/Favorites/useGetUserAccount"
 
 const Referrals = () => {
   const wallet = useSettingsStore((s) => s.wallet)

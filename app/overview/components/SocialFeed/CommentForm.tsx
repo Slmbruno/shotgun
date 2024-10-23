@@ -3,9 +3,10 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import { Button, TextArea } from "../../../components/ui"
+import { Button, TextArea } from "~/components/ui"
+
+import { useAddCommentMutation } from "../../hooks"
 import { Comment } from "./types"
-import useAddCommentListMutation from "./useAddCommentMutation"
 
 const FormSchema = z.object({
   comment: z.string().min(1, { message: "Required" }),
@@ -24,7 +25,7 @@ const CommentForm = ({ comment, onClose }: Props) => {
     defaultValues: { comment: "" },
   })
 
-  const { mutateAsync } = useAddCommentListMutation()
+  const { mutateAsync } = useAddCommentMutation()
 
   const onSubmit = async (data: Form) => {
     await mutateAsync(

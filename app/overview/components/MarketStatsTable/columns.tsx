@@ -1,9 +1,10 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { Image } from "../../../components/ui"
-import { MarketGlobalStats } from "../../../types"
-import { cn } from "../../../utils"
-import { formatAmount, formatPercentage } from "../../../utils/format"
+import { Image } from "~/components/ui"
+
+import { MarketGlobalStats } from "~/types"
+import { cn } from "~/utils"
+import { formatAmount, formatPercentage } from "~/utils/format"
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 

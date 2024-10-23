@@ -4,8 +4,10 @@ import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import TableFallback from "../../../components/TableFallback"
-import { Skeleton } from "../../../components/ui"
+import { useTradersQuery } from "~/hooks/queries"
+
+import TableFallback from "~/components/TableFallback"
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -14,11 +16,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/Table"
-import { ProtocolKeys } from "../../../constants/protocols"
-import { useTradersQuery } from "../../../hooks/queries"
-import { SortDir, Tier, TraderStats } from "../../../types"
-import { cn } from "../../../utils"
+} from "~/components/ui/Table"
+
+import { ProtocolKeys } from "~/constants/protocols"
+import { SortDir, Tier, TraderStats } from "~/types"
+import { cn } from "~/utils"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 5
