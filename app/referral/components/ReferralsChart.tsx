@@ -5,10 +5,10 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 
-import { defaultChartOptions } from "../../constants/charts"
-import { formatAmount } from "../../utils/format"
-import { TimeSeriesPoint } from "../../utils/timeSeries"
-import { ReferralSeriesData } from "./page"
+import { defaultChartOptions } from "../../../constants/charts"
+import { formatAmount } from "../../../utils/format"
+import { TimeSeriesPoint } from "../../../utils/timeSeries"
+import { ReferralSeriesData } from "../page"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)

@@ -10,7 +10,7 @@ import { OIArgs } from "../open-interest/hooks/useOIQuery"
 import { OIRankingArgs } from "../open-interest/hooks/useOIRankingQuery"
 import { OITimeSeriesArgs } from "../open-interest/hooks/useOITimeSeriesQueries"
 import { TokenPriceTimeSeriesArgs } from "../open-interest/hooks/useTokenPriceTimeSeriesQuery"
-import { ReferralsSorting } from "../referral/GlobalReferralsTable"
+import { ReferralsSorting } from "../referral/components/GlobalReferralsTable"
 
 //TODO: order
 export const queryKeys = {

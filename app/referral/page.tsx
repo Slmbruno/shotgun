@@ -20,11 +20,9 @@ import { copyClipboard } from "../../utils"
 import { formatAmount } from "../../utils/format"
 import Loading from "../loading"
 import useGetUserAccount from "../traders/Favorites/useGetUserAccount"
-import GlobalReferralsTable from "./GlobalReferralsTable"
-import useReferralStatsQuery from "./hooks/useReferralStatsQuery"
-import useReferralTimeSeriesQuery from "./hooks/useReferralTimeSeriesQuery"
-import MyReferralsTable from "./MyReferralsTable"
-import ReferralsChart from "./ReferralsChart"
+import { GlobalReferralsTable, MyReferralsTable } from "./components"
+import ReferralsChart from "./components/ReferralsChart"
+import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "./hooks"
 
 const GraphCard = ({
   title,

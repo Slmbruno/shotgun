@@ -4,9 +4,9 @@ import React, { useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import TableFallback from "../../../components/TableFallback"
-import TableFooter from "../../../components/TableFooter"
-import { Skeleton } from "../../../components/ui"
+import TableFallback from "~/components/TableFallback"
+import TableFooter from "~/components/TableFooter"
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -15,12 +15,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/Table"
-import { useIsDesktop } from "../../../hooks"
-import { useSettingsStore } from "../../../stores"
-import { ReferralStats, SortDir } from "../../../types"
-import { cn } from "../../../utils"
-import useGlobalLeaderboardQuery from "../hooks/useGlobalLeaderboardQuery"
+} from "~/components/ui/Table"
+
+import { useIsDesktop } from "~/hooks"
+import { useSettingsStore } from "~/stores"
+import { ReferralStats, SortDir } from "~/types"
+import { cn } from "~/utils"
+import { useGlobalLeaderboardQuery } from "../../hooks"
 import { columns } from "./columns"
 
 const sorting = ["total_orders", "total_points", "total_users", "total_volume"] as const

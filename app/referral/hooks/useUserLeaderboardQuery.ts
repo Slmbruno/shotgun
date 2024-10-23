@@ -5,17 +5,8 @@ import { useSettingsStore } from "../../../stores"
 import { SortDir } from "../../../types"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../../overview/queryKeys"
-import { ReferralsSorting } from "../GlobalReferralsTable"
-
-export type UserReferralStats = {
-  tier: string
-  wallet_address: string
-  date_registered: string
-  total_users: number
-  total_orders: number
-  total_volume: number
-  total_points: number
-}
+import { ReferralsSorting } from "../components/GlobalReferralsTable"
+import { UserReferralStats } from "../types"
 
 type ApiResponse = {
   response: UserReferralStats[]

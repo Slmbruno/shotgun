@@ -1,10 +1,11 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { DateCell, TraderCell } from "../../../components/tableCells"
-import VolumeCell from "../../../components/tableCells/VolumeCell"
-import { cn } from "../../../utils"
-import { formatAmount } from "../../../utils/format"
-import { UserReferralStats } from "../hooks/useUserLeaderboardQuery"
+import { DateCell, TraderCell } from "~/components/tableCells"
+import VolumeCell from "~/components/tableCells/VolumeCell"
+
+import { cn } from "~/utils"
+import { formatAmount } from "~/utils/format"
+import { UserReferralStats } from "../../types"
 
 const columnHelper = createColumnHelper<UserReferralStats>()
 

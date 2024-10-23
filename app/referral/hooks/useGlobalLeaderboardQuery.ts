@@ -4,7 +4,7 @@ import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { ReferralStats, SortDir } from "../../../types"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../../overview/queryKeys"
-import { ReferralsSorting } from "../GlobalReferralsTable"
+import { ReferralsSorting } from "../components/GlobalReferralsTable"
 
 type ApiResponse = {
   response: ReferralStats[]
