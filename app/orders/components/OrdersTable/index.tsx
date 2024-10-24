@@ -128,7 +128,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
             <TabSwitch
               role="trades_status"
               activeTab={String(isOpen)}
-              onChange={(val) => setParams({ isOpen: val === "true" })}
+              onChange={(val) => setParams({ isOpen: val === "true", page: 0 })}
               tabs={[
                 { value: "true", label: "Open" },
                 { value: "false", label: "Closed" },

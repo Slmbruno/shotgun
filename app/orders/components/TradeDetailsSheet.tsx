@@ -129,7 +129,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                       : "text-text-muted"
                 )}
               >
-                {trade.status}
+                {trade.status === TradeStatus.OPEN ? "OPEN" : "CLOSED"}
               </p>
             </div>
           </div>
@@ -164,12 +164,15 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <p className="text-text-secondary">Current Price (1d)</p>
                 <p>{formatCurrency(trade.index_token.price)}</p>
               </Wrapper>
-              <Wrapper>
-                <p className="text-text-secondaryx whitespace-nowrap">Liquidation Price</p>
-                <div>
-                  <LiquidationCell data={trade} />
-                </div>
-              </Wrapper>
+
+              {trade.status === TradeStatus.OPEN && (
+                <Wrapper>
+                  <p className="text-text-secondaryx whitespace-nowrap">Liquidation Price</p>
+                  <div>
+                    <LiquidationCell data={trade} />
+                  </div>
+                </Wrapper>
+              )}
               <Wrapper>
                 <p className="text-text-secondary">Entry Price</p>
                 <p>{formatCurrency(trade.actions[0].price)}</p>
