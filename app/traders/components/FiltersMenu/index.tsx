@@ -29,11 +29,11 @@ const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
   })
-
-  const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
-
   const filters = useSettingsStore((s) => s.filters)
   const { setFilters } = useSettingsStore((s) => s.actions)
+
+  const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
+  const [selectedTier, setSelectedTier] = useState(tier)
 
   const [activeFilters, setActiveFilters] = useState(
     Object.values(filters).concat(
@@ -45,8 +45,12 @@ const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
       return JSON.stringify(arr1) === JSON.stringify(arr2)
     }
 
-    return !deepCompareFilters(Object.values(filters), activeFilters) || isOpenOrders !== openOrders //TODO
-  }, [activeFilters, filters, isOpenOrders, openOrders])
+    return (
+      !deepCompareFilters(Object.values(filters), activeFilters) || //TODO
+      isOpenOrders !== openOrders ||
+      selectedTier !== tier
+    )
+  }, [activeFilters, filters, isOpenOrders, openOrders, selectedTier, tier])
 
   const handleFilterUpdate = (
     index: number,
@@ -86,7 +90,10 @@ const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
           <p className="flex-1">Data Since</p>
 
           <div className="flex-[2]">
-            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+            <Select
+              defaultValue={selectedTier}
+              onValueChange={(val) => setSelectedTier(val as Tier)}
+            >
               <SelectTrigger size="lg" className="w-full">
                 <SelectValue placeholder="Sort By" />
               </SelectTrigger>
@@ -133,6 +140,7 @@ const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
               )
             )
             setParams({ openOrders: isOpenOrders })
+            setParams({ tier: selectedTier })
             onSubmit && onSubmit()
           }}
           className="flex-1"
