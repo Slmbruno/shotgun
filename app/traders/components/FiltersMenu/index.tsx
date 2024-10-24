@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useMemo, useState } from "react"
 import { parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { Button, Switch } from "~/components/ui"
@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { Filter, Filters } from "~/constants/filters"
+import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
 import { useSettingsStore } from "~/stores"
 import { Tier, tierLabelMap } from "~/types"
@@ -20,32 +20,33 @@ import FilterItem from "./FilterItem"
 import ProtocolsDialog from "./ProtocolsDialog"
 
 type Props = {
-  filters: Filters
   selectedProtocols: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
   onSubmit?: () => void
 }
 
-const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
+const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
   const [{ openOrders, tier }, setParams] = useQueryStates({
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
   })
 
-  const [activeFilters, setActiveFilters] = useState(Object.values(filters))
+  const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
 
+  const filters = useSettingsStore((s) => s.filters)
   const { setFilters } = useSettingsStore((s) => s.actions)
 
+  const [activeFilters, setActiveFilters] = useState(
+    Object.values(filters).concat(
+      Object.values(FILTER_DEFAULTS).filter((entry) => !filters[entry.filter])
+    )
+  )
   const hasChanged = useMemo(() => {
     const deepCompareFilters = (arr1: Filter[], arr2: Filter[]) => {
       return JSON.stringify(arr1) === JSON.stringify(arr2)
     }
 
-    return !deepCompareFilters(Object.values(filters), activeFilters) //TODO
-  }, [activeFilters, filters])
-
-  useEffect(() => {
-    setActiveFilters(Object.values(filters)) //TODO
-  }, [filters])
+    return !deepCompareFilters(Object.values(filters), activeFilters) || isOpenOrders !== openOrders //TODO
+  }, [activeFilters, filters, isOpenOrders, openOrders])
 
   const handleFilterUpdate = (
     index: number,
@@ -76,8 +77,8 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
 
           <div className="grid h-10 place-content-center">
             <Switch
-              checked={openOrders}
-              onCheckedChange={() => setParams({ openOrders: !openOrders })}
+              checked={isOpenOrders}
+              onCheckedChange={() => setIsOpenOrders((prev) => !prev)}
             />
           </div>
         </div>
@@ -110,7 +111,7 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
           </div>
         </div>
 
-        {Object.values(activeFilters).map((entry, index) => (
+        {activeFilters.map((entry, index) => (
           <FilterItem
             key={entry.filter}
             index={index}
@@ -122,8 +123,6 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
       </div>
 
       <div className="bottom-0 flex gap-6 border-t border-border-background px-4 py-3">
-        {/* <AddFilterDialog activeFiltersState={[activeFilters, setActiveFilters]} /> */}
-
         <Button
           disabled={!hasChanged}
           onClick={() => {
@@ -133,6 +132,7 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
                 {} as Filters
               )
             )
+            setParams({ openOrders: isOpenOrders })
             onSubmit && onSubmit()
           }}
           className="flex-1"

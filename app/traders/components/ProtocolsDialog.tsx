@@ -12,7 +12,6 @@ import {
 } from "~/components/ui/Dialog"
 
 import { ProtocolKeys } from "~/constants/protocols"
-import { useSettingsStore } from "~/stores"
 import FiltersMenu from "./FiltersMenu"
 
 type Props = {
@@ -22,8 +21,6 @@ type Props = {
 //TOD0: DUPLICATED NAME
 const ProtocolsDialog = ({ itemsState }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
-
-  const filters = useSettingsStore((s) => s.filters)
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -37,11 +34,7 @@ const ProtocolsDialog = ({ itemsState }: Props) => {
         </DialogHeader>
 
         <div className="flex size-full flex-col">
-          <FiltersMenu
-            filters={filters}
-            selectedProtocols={itemsState}
-            onSubmit={() => setIsOpen(false)}
-          />
+          <FiltersMenu selectedProtocols={itemsState} onSubmit={() => setIsOpen(false)} />
         </div>
       </DialogContent>
     </Dialog>

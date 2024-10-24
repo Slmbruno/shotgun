@@ -31,14 +31,17 @@ const SelectValue = SelectPrimitive.Value
 
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> &
-    VariantProps<typeof selectVariants>
->(({ className, size, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
+    arrow?: boolean
+  } & VariantProps<typeof selectVariants>
+>(({ className, size, arrow = true, children, ...props }, ref) => (
   <SelectPrimitive.Trigger className={cn(selectVariants({ size }), className)} ref={ref} {...props}>
     {children}
-    <SelectPrimitive.Icon asChild>
-      <ChevronDown className="size-4 shrink-0 stroke-text-secondary transition-transform duration-200" />
-    </SelectPrimitive.Icon>
+    {arrow && (
+      <SelectPrimitive.Icon asChild>
+        <ChevronDown className="size-4 shrink-0 stroke-text-secondary transition-transform duration-200" />
+      </SelectPrimitive.Icon>
+    )}
   </SelectPrimitive.Trigger>
 ))
 SelectTrigger.displayName = SelectPrimitive.Trigger.displayName

@@ -102,10 +102,7 @@ const Traders = () => {
               </Dropdown>
             ) : (
               <Dropdown name="Filters">
-                <FiltersMenu
-                  filters={filters}
-                  selectedProtocols={[selectedProtocols, setSelectedProtocols]}
-                />
+                <FiltersMenu selectedProtocols={[selectedProtocols, setSelectedProtocols]} />
               </Dropdown>
             )}
 

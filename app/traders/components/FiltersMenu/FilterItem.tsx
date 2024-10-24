@@ -1,10 +1,17 @@
 import React, { useState } from "react"
-import { X } from "lucide-react"
 
 import { Checkbox, Input } from "~/components/ui"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
 import { Filter } from "~/constants/filters"
-import { filterTypeLabelMap, statsKeysLabelMap } from "~/types"
+import { FilterType, filterTypeLabelMap, statsKeysLabelMap } from "~/types"
+import { cn } from "~/utils"
 
 type Props = {
   filter: Filter
@@ -13,7 +20,7 @@ type Props = {
   onRemove: (index: number) => void
 }
 
-const FilterItem = ({ filter, index, onUpdate, onRemove }: Props) => {
+const FilterItem = ({ filter, index, onUpdate }: Props) => {
   const [inputValue, setInputValue] = useState(String(filter.value))
 
   return (
@@ -24,14 +31,30 @@ const FilterItem = ({ filter, index, onUpdate, onRemove }: Props) => {
           className="p-2 hover:!bg-inherit"
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
-        <p>{statsKeysLabelMap[filter.filter]}</p>
+        <p className={cn(filter.isActive ? "" : "opacity-50")}>
+          {statsKeysLabelMap[filter.filter]}
+        </p>
       </div>
 
-      <div className="flex flex-[2] items-center">
+      <div className="flex flex-1 items-center gap-2">
+        <Select defaultValue={filter.type}>
+          <SelectTrigger disabled={!filter.isActive} arrow={false}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={FilterType.GREATER_THAN}>
+              {filterTypeLabelMap[FilterType.GREATER_THAN]}
+            </SelectItem>
+            <SelectItem value={FilterType.LOWER_THAN}>
+              {filterTypeLabelMap[FilterType.LOWER_THAN]}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+
         <Input
-          prefix={filterTypeLabelMap[filter.type]}
           className="w-full"
           value={inputValue}
+          disabled={!filter.isActive}
           inputClassname="text-right"
           sufix={filter.symbol}
           onChange={(e) => {
@@ -40,9 +63,9 @@ const FilterItem = ({ filter, index, onUpdate, onRemove }: Props) => {
           }}
         />
 
-        <button className="p-3" onClick={() => onRemove(index)}>
+        {/* <button className="p-3" onClick={() => onRemove(index)}>
           <X size={16} />
-        </button>
+        </button> */}
       </div>
     </div>
   )
