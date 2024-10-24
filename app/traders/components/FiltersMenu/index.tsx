@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react"
 import { parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { Button, Switch } from "~/components/ui"
+import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import {
   Select,
   SelectContent,
@@ -14,6 +15,7 @@ import {
 
 import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
+import { useIsDesktop } from "~/hooks"
 import { useSettingsStore } from "~/stores"
 import { Tier, tierLabelMap } from "~/types"
 import FilterItem from "./FilterItem"
@@ -31,7 +33,7 @@ const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
   })
   const filters = useSettingsStore((s) => s.filters)
   const { setFilters } = useSettingsStore((s) => s.actions)
-
+  const isDesktop = useIsDesktop()
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
 
@@ -75,6 +77,11 @@ const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
 
   return (
     <div className="relative flex h-full flex-col">
+      {!isDesktop && (
+        <DialogHeader>
+          <DialogTitle>Filters</DialogTitle>
+        </DialogHeader>
+      )}
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
         <div className="flex w-full items-center justify-between gap-4 border-b border-border-background px-3 py-2">
           <p>Open Orders</p>

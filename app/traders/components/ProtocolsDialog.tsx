@@ -3,13 +3,7 @@
 import React, { useState } from "react"
 import { Filter } from "lucide-react"
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "~/components/ui/Dialog"
+import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/Dialog"
 
 import { ProtocolKeys } from "~/constants/protocols"
 import FiltersMenu from "./FiltersMenu"
@@ -29,13 +23,7 @@ const ProtocolsDialog = ({ itemsState }: Props) => {
       </DialogTrigger>
 
       <DialogContent className="!size-full">
-        <DialogHeader>
-          <DialogTitle>Filters</DialogTitle>
-        </DialogHeader>
-
-        <div className="flex size-full flex-col">
-          <FiltersMenu selectedProtocols={itemsState} onSubmit={() => setIsOpen(false)} />
-        </div>
+        <FiltersMenu selectedProtocols={itemsState} onSubmit={() => setIsOpen(false)} />
       </DialogContent>
     </Dialog>
   )
