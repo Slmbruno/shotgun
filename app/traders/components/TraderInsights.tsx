@@ -66,7 +66,7 @@ const TraderInsights = ({ tableData }: Props) => {
         </div>
       </div>
 
-      <TradersComparison data={tableData?.avg_stats} />
+      <TradersComparison data={tableData?.avg_stats} header={false} />
 
       {/*   <div className="flex items-center justify-between p-3">
        

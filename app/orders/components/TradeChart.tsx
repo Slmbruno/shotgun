@@ -218,13 +218,17 @@ const TradeChart = ({
 
           const { label1, label2 } = getLabels()
 
-          let lastPoint = chart.series[0].data[
-            chart.series[0].data.length - 1
-          ] as Highcharts.Point & TimeSeriesPoint
+          const resetLabels = () => {
+            if (label1 && label2) {
+              const lastPoint = chart.series[0].data[
+                chart.series[0].data.length - 1
+              ] as Highcharts.Point & TimeSeriesPoint
 
-          if (label1 && label2) {
-            setLabels(label1, label2, lastPoint)
+              setLabels(label1, label2, lastPoint)
+            }
           }
+
+          resetLabels()
 
           Highcharts.addEvent(
             chart.container,
@@ -238,7 +242,7 @@ const TradeChart = ({
               // Check if point is valid and has defined x and y
               if (point && label1 && label2 && point.x !== undefined && point.y !== undefined) {
                 setLabels(label1, label2, point)
-                lastPoint = point // Update lastPoint on mousemove
+                // lastPoint = lastPoint // Update lastPoint on mousemove
               }
             }
           )
@@ -250,21 +254,15 @@ const TradeChart = ({
               const point = chart.series[0].searchPoint(event, true) as Highcharts.Point &
                 TimeSeriesPoint
 
-              // Check if point is valid and has defined x and y
               if (point && label1 && label2 && point.x !== undefined && point.y !== undefined) {
                 setLabels(label1, label2, point)
-                lastPoint = point // Update lastPoint on mousemove
               }
             }
           )
 
-          // Mouseleave event to reset labels
+          // Mouseleave event to reset labelsx
           Highcharts.addEvent(chart.container, "mouseleave", function () {
-            const { label1, label2 } = getLabels()
-
-            if (label1 && label2 && lastPoint) {
-              setLabels(label1, label2, lastPoint)
-            }
+            resetLabels()
           })
         },
       },

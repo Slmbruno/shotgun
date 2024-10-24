@@ -83,12 +83,13 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     }
   }, [data, isLoading])
 
+  console.log(trade.liquidation_price)
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
-        <SheetTitle>Trade Details</SheetTitle>
+        <div className="flex size-full flex-col">
+          <SheetTitle>Trade Details</SheetTitle>
 
-        <div className="size-full">
           <div className="flex items-center justify-between border-y border-border-background px-4 py-2">
             <div className="flex items-center gap-[10px] text-base">
               <p className={cn(trade.is_long ? "text-[#80C69A]" : "text-[#E57070]")}>
@@ -158,7 +159,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
           </div>
 
           {activeTab === "Trade Details" ? (
-            <div className="flex flex-col overflow-auto border-t border-border-background px-4 py-2 lg:px-6 lg:py-3">
+            <div className="custom-scrollbar overflow-auto border-t border-border-background px-4 py-2 lg:px-6 lg:py-3">
               <Wrapper>
                 <p className="text-text-secondary">Current Price (1d)</p>
                 <p>{formatCurrency(trade.index_token.price)}</p>
@@ -194,16 +195,17 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               </Wrapper>
               <Wrapper>
                 <p className="text-text-secondary">Fees</p>
-                <p className={cn(trade.fee > 0 ? "text-[#80C69A]" : "text-[#E57070]")}>
-                  {formatCurrency(trade.fee)}
-                </p>
+                <p>{formatCurrency(trade.fee)}</p>
               </Wrapper>
-              <Wrapper>
-                <p className="text-text-secondary">Funding</p>
-                <p className={cn(trade.average_price > 0 ? "text-[#80C69A]" : "text-[#E57070]")}>
-                  {formatCurrency(trade.average_price)}
-                </p>
-              </Wrapper>
+
+              {!!trade.funding && (
+                <Wrapper>
+                  <p className="text-text-secondary">Funding</p>
+                  <p className={cn(trade.funding > 0 ? "text-[#80C69A]" : "text-[#E57070]")}>
+                    {formatCurrency(trade.funding)}
+                  </p>
+                </Wrapper>
+              )}
 
               <Separator className="my-1.5" />
 

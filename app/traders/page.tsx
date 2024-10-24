@@ -135,7 +135,7 @@ const Traders = () => {
       </div>
     )
   }
-
+  console.log(openOrders ? "open" : favorites ? "favorites" : "all")
   return (
     <div className="flex size-full flex-col">
       <Head>
@@ -144,7 +144,7 @@ const Traders = () => {
 
       <div className="flex items-center justify-between border-b border-border-background px-3 py-[10px]">
         <Select
-          value={openOrders ? "open" : favorites ? "favorites" : "all"}
+          defaultValue={openOrders ? "open" : favorites ? "favorites" : "all"}
           onValueChange={(val) =>
             setParams({
               openOrders: val === "open" ? true : false,
@@ -153,7 +153,7 @@ const Traders = () => {
           }
         >
           <SelectTrigger size="sm" className="border-none">
-            <SelectValue />
+            <SelectValue placeholder="Sort by" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Traders</SelectItem>

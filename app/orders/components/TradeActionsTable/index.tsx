@@ -63,59 +63,62 @@ const TradeActionsTable = ({ tradeId }: Props) => {
   }, [isDesktop])
 
   return (
-    <Table>
-      <TableHeader className="!bg-transparent">
-        {table.getHeaderGroups().map((headerGroup) => (
-          <HeaderTableRow key={headerGroup.id}>
-            {headerGroup.headers.map((header) => (
-              <TableHead
-                key={header.id}
-                colSpan={header.colSpan}
-                className={cn("flex-1", {
-                  ["justify-end"]:
-                    header.id === "Size Delta" ||
-                    header.id === "Coll. Delta" ||
-                    header.id === "Market Price" ||
-                    header.id === "Collateral Delta",
-                })}
-              >
-                {!header.isPlaceholder && (
-                  <div className="flex items-center gap-1 truncate">
-                    {flexRender(header.column.columnDef.header, header.getContext())}
-                    {header.id === "Time" && <ChevronUp size={12} />}
-                  </div>
-                )}
-              </TableHead>
-            ))}
-          </HeaderTableRow>
-        ))}
-      </TableHeader>
-
-      <TableBody>
-        {table.getRowModel().rows?.length ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id} className="odd:bg-[#222330]">
-              {row.getVisibleCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
+    <>
+      <table>
+        <TableHeader className="!bg-transparent">
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  colSpan={header.colSpan}
                   className={cn("flex-1", {
                     ["justify-end"]:
-                      cell.column.id === "Size Delta" ||
-                      cell.column.id === "Coll. Delta" ||
-                      cell.column.id === "Market Price" ||
-                      cell.column.id === "Collateral Delta",
+                      header.id === "Size Delta" ||
+                      header.id === "Coll. Delta" ||
+                      header.id === "Market Price" ||
+                      header.id === "Collateral Delta",
                   })}
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
+                  {!header.isPlaceholder && (
+                    <div className="flex items-center gap-1 truncate">
+                      {flexRender(header.column.columnDef.header, header.getContext())}
+                      {header.id === "Time" && <ChevronUp size={12} />}
+                    </div>
+                  )}
+                </TableHead>
               ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback colSpan={columnsData.length} />
-        )}
-      </TableBody>
-    </Table>
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
+      <Table>
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id} className="odd:bg-[#222330]">
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn("flex-1", {
+                      ["justify-end"]:
+                        cell.column.id === "Size Delta" ||
+                        cell.column.id === "Coll. Delta" ||
+                        cell.column.id === "Market Price" ||
+                        cell.column.id === "Collateral Delta",
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </Table>
+    </>
   )
 }
 

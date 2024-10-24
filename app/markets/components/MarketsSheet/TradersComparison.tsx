@@ -22,9 +22,10 @@ const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
 
 interface Props {
   data: AvgTraderStats[] | undefined
+  header?: boolean
 }
 
-const TradersComparison = ({ data }: Props) => {
+const TradersComparison = ({ data, header = true }: Props) => {
   const { longStats, shortStats } = useMemo(() => {
     const longStats: AvgTraderStats[] = []
     const shortStats: AvgTraderStats[] = []
@@ -100,15 +101,13 @@ const TradersComparison = ({ data }: Props) => {
 
   return (
     <div className="flex h-full flex-col">
-      <p className="border-y border-border-background px-2 py-[10px] text-center text-text-secondary">
-        Compare Stats of Current Traders with Open Orders
-      </p>
-
-      <div className="flex w-full items-center font-semibold">
-        <div className="flex w-full items-center justify-end p-2 text-[#51B877]">BULLS</div>
-        <div className="my-auto grid w-[125px] shrink-0 py-3" />
-        <div className="flex w-full items-center p-2 text-[#E15252]">BEARS</div>
-      </div>
+      {header && (
+        <div className="flex w-full items-center border-y border-border-background font-semibold">
+          <div className="flex w-full items-center justify-end p-2 text-[#51B877]">BULLS</div>
+          <div className="my-auto grid w-[125px] shrink-0 py-3" />
+          <div className="flex w-full items-center p-2 text-[#E15252]">BEARS</div>
+        </div>
+      )}
 
       <div className="flex flex-col">
         <Row name="avg_win_rate" percentage className="bg-[#171821]" />

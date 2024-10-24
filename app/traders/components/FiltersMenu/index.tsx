@@ -71,34 +71,6 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
   return (
     <div className="relative flex h-full flex-col">
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
-          <p className="flex-1">Protocols</p>
-
-          <div className="flex flex-[2] items-center">
-            <ProtocolsDialog
-              items={envEnabledProtocols.map((key) => PROTOCOLS[key])}
-              itemsState={selectedProtocols}
-            />
-          </div>
-        </div>
-
-        <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
-          <p className="flex-1">Tier</p>
-
-          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger size="lg" className="flex flex-[2] items-center">
-              <SelectValue placeholder="Sort By" />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.values(Tier).map((entry) => (
-                <SelectItem key={entry} value={entry}>
-                  {tierLabelMap[entry]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
         <div className="flex w-full items-center justify-between gap-4 border-b border-border-background px-3 py-2">
           <p>Open Orders</p>
 
@@ -106,6 +78,34 @@ const FiltersMenu = ({ filters, selectedProtocols, onSubmit }: Props) => {
             <Switch
               checked={openOrders}
               onCheckedChange={() => setParams({ openOrders: !openOrders })}
+            />
+          </div>
+        </div>
+        <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
+          <p className="flex-1">Data Since</p>
+
+          <div className="flex-[2]">
+            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+              <SelectTrigger size="lg" className="w-full">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Tier).map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
+          <p className="flex-1">Protocols</p>
+
+          <div className="flex flex-[2] items-center">
+            <ProtocolsDialog
+              items={envEnabledProtocols.map((key) => PROTOCOLS[key])}
+              itemsState={selectedProtocols}
             />
           </div>
         </div>
