@@ -8,6 +8,7 @@ import { Image } from "../../../../components/ui"
 import {
   Carousel,
   CarouselContent,
+  CarouselDotButtons,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
@@ -91,7 +92,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
       series: mapSeriesData(Object.entries(tokenPriceTimeSeriesQuery.data?.timeseries || {})),
       name: tokens[0] + " Price",
     }
-  }, [tokenPriceTimeSeriesQuery])
+  }, [tokenPriceTimeSeriesQuery.data?.timeseries, tokens])
 
   return (
     <>
@@ -99,10 +100,14 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
         <div className="flex items-center justify-between">
           <p className="text-text-secondary">Current Funding Rates:</p>
         </div>
-        <Carousel className="mx-auto w-full max-w-screen-md">
+
+        <Carousel
+          opts={{ loop: true }}
+          // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
+        >
           <CarouselContent>
             {chunk(data || [], ITEMS_PER_SLIDE).map((chunkedData, chunkIndex) => (
-              <CarouselItem key={chunkIndex} className="md:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={chunkIndex} className="basis-1/2 lg:basis-1/3">
                 <div className="flex flex-col gap-4">
                   {chunkedData.map((entry, index) => (
                     <div key={index} className="flex items-center justify-between">
@@ -142,9 +147,14 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+
+          <div className="bottom-0 flex w-full min-w-0 flex-1 items-center justify-between px-4">
+            <CarouselPrevious />
+            <CarouselDotButtons />
+            <CarouselNext />
+          </div>
         </Carousel>
+
         <div className="grid grid-cols-2 grid-rows-3 gap-x-6 gap-y-2 lg:grid-cols-4">
           {/* {isLoading
             ? Array(20)
