@@ -34,27 +34,24 @@ function FundingRate() {
     ),
   })
 
-  const { data, isLoading } = useFRTimeSeriesByProtocolQuery({
-    tier,
-    token,
-    protocols,
-  })
-
-  const { data: seriesData } = useMemo(
-    () => ({
-      data: data.map((entry) => ({
-        name: entry.name,
-        series: mapSeriesData(Object.entries(entry.data?.timeseries || {})),
-      })),
-    }),
-    [data]
-  )
-
   const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
+
+  const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery({ tier, token, protocols })
+
+  const seriesData = useMemo(() => {
+    const filteredData = frTimeSeriesQuery.data.filter(
+      (entry) => Object.keys(entry?.data?.timeseries || {}).length > 0
+    )
+
+    return filteredData.map((entry) => ({
+      name: entry.name,
+      series: mapSeriesData(entry.data?.timeseries || {}),
+    }))
+  }, [frTimeSeriesQuery.data])
 
   const tokenPriceTimeSeries = useMemo(() => {
     return {
-      data: mapSeriesData(Object.entries(tokenPriceTimeSeriesQuery.data?.timeseries || {})),
+      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries || {}),
       name: token + " Price",
     }
   }, [tokenPriceTimeSeriesQuery, token])
@@ -118,7 +115,7 @@ function FundingRate() {
           </div>
 
           <div className="grid h-96">
-            {isLoading ? (
+            {frTimeSeriesQuery.isLoading ? (
               <div className="grid place-content-center">
                 <Loading />
               </div>

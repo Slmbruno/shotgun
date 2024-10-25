@@ -1,4 +1,4 @@
-import { TimeSeriesEntry } from "../types/timeSeries"
+import { TimeSeriesEntry, TimeSeriesResponse } from "../types/timeSeries"
 
 export type TimeSeriesPoint = {
   x: number
@@ -23,10 +23,10 @@ export const mapTimeSeriesData = (data: TimeSeriesEntry[]): TimeSeriesMap => {
 
 export type SeriesMap = TimeSeriesPoint[]
 
-export const mapSeriesData = (data: TimeSeriesEntry[]): SeriesMap => {
-  const seriesData = data.map((entry) => ({
-    x: new Date(Number(entry[0]) * 1000).getTime(),
-    y: entry[1],
+export const mapSeriesData = (data: TimeSeriesResponse): SeriesMap => {
+  const seriesData = Object.entries(data).map(([timestamp, value]) => ({
+    x: new Date(Number(timestamp) * 1000).getTime(),
+    y: value,
   }))
 
   return seriesData

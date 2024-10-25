@@ -15,8 +15,7 @@ import {
 } from "../../components/ui/Select"
 import { allProtocols, ProtocolKeys } from "../../constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
-import { TimeSeriesEntry } from "../../types/timeSeries"
-import { mapSeriesData, SeriesMap } from "../../utils/timeSeries"
+import { mapSeriesData } from "../../utils/timeSeries"
 import Loading from "../loading"
 import { ComboboxDemo } from "./components/Combobox"
 import OIChart from "./components/OIChart"
@@ -35,58 +34,36 @@ function OpenInterest() {
     ),
   })
 
-  const { data, isLoading } = useOITimeSeriesQueries({
+  const isDesktop = useIsDesktop()
+
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
+
+  const oiTimeSeriesQuery = useOITimeSeriesQueries({
     protocols,
     token,
     side: "BOTH",
     tier,
   })
 
-  const isDesktop = useIsDesktop()
-
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
-
   const tokenPriceTimeSeries = useMemo(() => {
     return {
-      data: mapSeriesData(Object.entries(tokenPriceTimeSeriesQuery.data?.timeseries || {})),
+      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries || {}),
       name: token + " Price",
     }
   }, [tokenPriceTimeSeriesQuery, token])
 
-  const { data: seriesData } = useMemo(() => {
-    // TODO: improve
-    if (!data) return { data: [], cummulativeData: [] }
+  const seriesData = useMemo(() => {
+    if (!oiTimeSeriesQuery.data) return []
 
-    const seriesData: {
-      series: SeriesMap
-      name: ProtocolKeys | undefined
-    }[] = []
+    const filteredData = oiTimeSeriesQuery.data.filter(
+      (entry) => Object.keys(entry?.data?.data?.timeseries || {}).length > 0
+    )
 
-    const mapSerieData = (data: TimeSeriesEntry[]): SeriesMap => {
-      const seriesData = data.map((entry) => {
-        return {
-          x: new Date(Number(entry[0]) * 1000).getTime(),
-          y: entry[1],
-        }
-      })
-
-      return seriesData
-    }
-
-    data.forEach((entry) => {
-      // filter out empty data
-      if (Object.keys(entry?.data.data?.timeseries || {}).length === 0) return
-
-      seriesData.push({
-        series: mapSerieData(Object.entries(entry?.data?.data?.timeseries || {})),
-        name: entry?.data.protocol,
-      })
-    })
-
-    return {
-      data: seriesData,
-    }
-  }, [data])
+    return filteredData.map((entry) => ({
+      series: mapSeriesData(entry?.data?.data?.timeseries || {}),
+      name: entry?.data?.protocol,
+    }))
+  }, [oiTimeSeriesQuery.data])
 
   return (
     <div className="relative flex w-full flex-col lg:p-5">
@@ -143,7 +120,7 @@ function OpenInterest() {
         </div>
 
         <div className="grid h-80">
-          {isLoading ? (
+          {oiTimeSeriesQuery.isLoading ? (
             <div className="grid place-content-center">
               <Loading />
             </div>
