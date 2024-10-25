@@ -2,17 +2,18 @@ import * as React from "react"
 
 import { cn } from "../../utils"
 
-const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
-  ({ className, ...props }, ref) => (
-    <div className="custom-scrollbar relative size-full overflow-auto">
-      <table
-        ref={ref}
-        className={cn("size-full caption-bottom border-collapse", className)}
-        {...props}
-      />
-    </div>
-  )
-)
+const Table = React.forwardRef<
+  HTMLTableElement,
+  React.HTMLAttributes<HTMLTableElement> & { wrapperClassname?: string }
+>(({ className, wrapperClassname = "", ...props }, ref) => (
+  <div className={cn("custom-scrollbar relative size-full overflow-auto", wrapperClassname)}>
+    <table
+      ref={ref}
+      className={cn("size-full caption-bottom border-collapse", className)}
+      {...props}
+    />
+  </div>
+))
 Table.displayName = "Table"
 
 const TableHeader = React.forwardRef<

@@ -106,8 +106,8 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   }
 
   return (
-    <div className="mb-8">
-      <div className="flex items-center justify-between px-3 py-2 lg:flex-col lg:items-start lg:py-4">
+    <div className="mb-8 w-full">
+      <div className="flex items-center justify-between px-3 py-2 lg:py-4">
         <h2 className="text-base font-semibold">Orders</h2>
 
         <TabSwitch
@@ -123,60 +123,64 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
         />
       </div>
 
-      <Table className="h-[354px]">
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  colSpan={header.colSpan}
-                  className={cn("flex-1", {
-                    ["justify-end"]:
-                      header.id === "PnL" ||
-                      header.id === "Size" ||
-                      header.id === "Leverage" ||
-                      header.id === "Unr. PnL" ||
-                      header.id === "Paid Fees" ||
-                      header.id === "Liq. Price",
-                  })}
-                >
-                  {header.isPlaceholder ? null : (
-                    <>{flexRender(header.column.columnDef.header, header.getContext())}</>
-                  )}
-                </TableHead>
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-
-        <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
+      <div className="flex h-[354px] flex-col">
+        <table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <HeaderTableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead
+                    key={header.id}
+                    colSpan={header.colSpan}
                     className={cn("flex-1", {
                       ["justify-end"]:
-                        cell.column.id === "PnL" ||
-                        cell.column.id === "Size" ||
-                        cell.column.id === "Leverage" ||
-                        cell.column.id === "Unr. PnL" ||
-                        cell.column.id === "Paid Fees" ||
-                        cell.column.id === "Liq. Price",
+                        header.id === "PnL" ||
+                        header.id === "Size" ||
+                        header.id === "Leverage" ||
+                        header.id === "Unr. PnL" ||
+                        header.id === "Paid Fees" ||
+                        header.id === "Liq. Price",
                     })}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
+                    {header.isPlaceholder ? null : (
+                      <>{flexRender(header.column.columnDef.header, header.getContext())}</>
+                    )}
+                  </TableHead>
                 ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </Table>
+              </HeaderTableRow>
+            ))}
+          </TableHeader>
+        </table>
+
+        <Table>
+          <TableBody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn("flex-1", {
+                        ["justify-end"]:
+                          cell.column.id === "PnL" ||
+                          cell.column.id === "Size" ||
+                          cell.column.id === "Leverage" ||
+                          cell.column.id === "Unr. PnL" ||
+                          cell.column.id === "Paid Fees" ||
+                          cell.column.id === "Liq. Price",
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
+            )}
+          </TableBody>
+        </Table>
+      </div>
 
       {selectedTrade && (
         <TradeDetailsSheet
