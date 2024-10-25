@@ -102,6 +102,10 @@ const TradeChart = ({
       if (index === 0) {
         isNegative = Number(latestValue) < Number(initialValue)
       }
+
+      if (tradeStatus !== TradeStatus.OPEN) {
+        hasEnoughData = true
+      }
     })
 
     return {
@@ -111,7 +115,7 @@ const TradeChart = ({
       waitTimeInMinutes,
       defaultColor: isNegative ? "#E57070" : "#80C69A",
     }
-  }, [data])
+  }, [data, tradeStatus])
 
   const annotations: AnnotationsOptions[] = [
     {
@@ -182,7 +186,7 @@ const TradeChart = ({
   ) {
     const percentage = Number(point.value)
 
-    label1.innerText = formatCurrency(Number(point.y))
+    label1.innerText = formatCurrency(Number(point.y), { precision: 2 })
     label2.innerText = "(" + formatPercentage(percentage) + ")"
     label2.className = cn(
       "text-sm lg:text-xl",

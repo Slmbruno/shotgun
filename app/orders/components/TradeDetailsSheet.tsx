@@ -83,7 +83,6 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     }
   }, [data, isLoading])
 
-  console.log(trade.liquidation_price)
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
@@ -129,7 +128,11 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                       : "text-text-muted"
                 )}
               >
-                {trade.status === TradeStatus.OPEN ? "OPEN" : "CLOSED"}
+                {trade.status === TradeStatus.OPEN
+                  ? "OPEN"
+                  : trade.status === TradeStatus.CLOSE
+                    ? "CLOSED"
+                    : "LIQUIDATED"}
               </p>
             </div>
           </div>

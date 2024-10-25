@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
@@ -36,6 +36,39 @@ type Props = {
 const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
+  const { maxValue, minValue } = useMemo(() => {
+    let maxValue = 0
+    let minValue = Number.MAX_VALUE
+
+    if (tokenPriceSeries.series.length === 0) return { maxValue, minValue }
+
+    const datapoints = tokenPriceSeries.series
+
+    let initialValue = datapoints[0].y
+
+    // calculates min values from timeseries
+    datapoints.forEach((entry) => {
+      // entry.y bugs because 0 is falsy
+      const yValue = Number(entry.y)
+
+      if (entry && entry.y !== null && entry.y !== undefined) {
+        if (yValue < minValue) {
+          minValue = yValue
+        }
+
+        if (yValue > maxValue) {
+          maxValue = yValue
+        }
+
+        if (initialValue === null) {
+          initialValue = yValue
+        }
+      }
+    })
+
+    return { maxValue, minValue }
+  }, [tokenPriceSeries])
+
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     xAxis: {
@@ -50,6 +83,8 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
       {
         ...yAxisOptions,
         opposite: true,
+        min: minValue,
+        max: maxValue,
       },
     ],
 
@@ -65,18 +100,18 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
         padding: "8px",
       },
       labelFormatter: function () {
-        if (!Object.keys(PROTOCOLS).includes(this.name)) {
-          return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+        // if (!Object.keys(PROTOCOLS).includes(this.name)) {
+        return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
                       <p style="margin: 0px;">${this.name}</p>
                     </div>`
-        }
+        // }
 
-        const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
+        // const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
 
-        return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                    <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
-                    <p style="margin: 0px;">${protocolInfo.name}</p>
-                  </div>`
+        // return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+        //             <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
+        //             <p style="margin: 0px;">${protocolInfo.name}</p>
+        //           </div>`
       },
     },
     series: [
@@ -130,11 +165,13 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
 
           const isToken = point.series.name.includes("Price")
 
-          let name = point.series.name
+          const name = point.series.name
 
-          if (!isToken) {
-            name = protocolInfo.name
-          }
+          // if (!isToken) {
+          //   console.log(point.series.name)
+          //   console.log(protocolInfo)
+          //   name = protocolInfo.name
+          // }
 
           s += `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">

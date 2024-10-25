@@ -132,7 +132,7 @@ const Traders = () => {
       </div>
     )
   }
-  console.log(openOrders ? "open" : favorites ? "favorites" : "all")
+
   return (
     <div className="flex size-full flex-col">
       <Head>

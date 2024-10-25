@@ -30,6 +30,7 @@ interface Props {
 const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
+  //TODO: Refactor this to a separate function used everywhere
   const { maxValue, minValue, defaultColor } = useMemo(() => {
     let isNegative = false
     let maxValue = 0

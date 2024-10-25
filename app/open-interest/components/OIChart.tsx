@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
@@ -59,6 +59,39 @@ type Props = {
 const OIChart = ({ data, tokenPriceSeries }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
+  const { maxValue, minValue } = useMemo(() => {
+    let maxValue = 0
+    let minValue = Number.MAX_VALUE
+
+    if (tokenPriceSeries.series.length === 0) return { maxValue, minValue }
+
+    const datapoints = tokenPriceSeries.series
+
+    let initialValue = datapoints[0].y
+
+    // calculates min values from timeseries
+    datapoints.forEach((entry) => {
+      // entry.y bugs because 0 is falsy
+      const yValue = Number(entry.y)
+
+      if (entry && entry.y !== null && entry.y !== undefined) {
+        if (yValue < minValue) {
+          minValue = yValue
+        }
+
+        if (yValue > maxValue) {
+          maxValue = yValue
+        }
+
+        if (initialValue === null) {
+          initialValue = yValue
+        }
+      }
+    })
+
+    return { maxValue, minValue }
+  }, [tokenPriceSeries])
+
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     chart: {
@@ -91,7 +124,15 @@ const OIChart = ({ data, tokenPriceSeries }: Props) => {
       labels: { style: { color: "#A9B0D1" } },
       dateTimeLabelFormats: { day: "%d %b" },
     },
-    yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
+    yAxis: [
+      { ...yAxisOptions },
+      {
+        ...yAxisOptions,
+        opposite: true,
+        min: minValue,
+        max: maxValue,
+      },
+    ],
     series: [
       ...data.map((entry, index) => ({
         type: "column" as const,
