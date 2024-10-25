@@ -16,9 +16,9 @@ import {
   TableHeader,
   TableRow,
 } from "../../../../components/ui/Table"
-import { useTradeQuery } from "../../../../hooks/queries"
 import { TradeAction } from "../../../../types"
 import { cn } from "../../../../utils"
+import { useTradeQuery } from "../../hooks"
 import { columns } from "./columns"
 
 interface Props {

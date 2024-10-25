@@ -4,7 +4,7 @@ import { EventsTimeSeries } from "~/types/timeSeries"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { Tier } from "../../../types"
 import handleApiResponse from "../../../utils/api"
-import { queryKeys } from "../../overview/queryKeys"
+import { queryKeys } from "../queryKeys"
 
 type ApiResponse = EventsTimeSeries
 

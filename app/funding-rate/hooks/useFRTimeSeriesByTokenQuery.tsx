@@ -5,7 +5,7 @@ import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { Tier } from "../../../types"
 import { EventsTimeSeries } from "../../../types/timeSeries"
 import handleApiResponse from "../../../utils/api"
-import { queryKeys } from "../../overview/queryKeys"
+import { queryKeys } from "../queryKeys"
 
 export type FRTimeSeriesByTokenArgs = {
   tier: Tier

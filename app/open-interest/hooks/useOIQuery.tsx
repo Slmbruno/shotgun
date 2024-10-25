@@ -5,7 +5,7 @@ import { ProtocolKeys } from "../../../constants/protocols"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { ExchangeType } from "../../../types"
 import handleApiResponse from "../../../utils/api"
-import { queryKeys } from "../../overview/queryKeys"
+import { queryKeys } from "../queryKeys"
 import { OIEntry, Side } from "../types"
 
 type ApiResponse = {

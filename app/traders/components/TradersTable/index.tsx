@@ -14,8 +14,6 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import useTradersQuery from "~/hooks/queries/useTradersQuery"
-
 import TableFallback from "~/components/TableFallback"
 import TableFooter from "~/components/TableFooter"
 import { Skeleton } from "~/components/ui"
@@ -28,6 +26,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import useTradersQuery from "~/app/traders/hooks/useTradersQuery"
 import { ProtocolKeys } from "~/constants/protocols"
 import { useIsDesktop } from "~/hooks"
 import useSettingsStore from "~/stores/useSettingsStore"

@@ -4,8 +4,6 @@ import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useTradersQuery } from "~/hooks/queries"
-
 import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
 import {
@@ -18,6 +16,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import { useTradersQuery } from "~/app/traders/hooks"
 import { ProtocolKeys } from "~/constants/protocols"
 import { SortDir, Tier, TraderStats } from "~/types"
 import { cn } from "~/utils"

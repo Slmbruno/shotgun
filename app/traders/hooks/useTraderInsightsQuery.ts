@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { Filter } from "../../constants/filters"
-import { ProtocolKeys } from "../../constants/protocols"
-import { queryKeys } from "../../constants/queryKeys"
-import { Tier, TraderInsights } from "../../types"
-import handleApiResponse from "../../utils/api"
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { Filter } from "../../../constants/filters"
+import { ProtocolKeys } from "../../../constants/protocols"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { Tier, TraderInsights } from "../../../types"
+import handleApiResponse from "../../../utils/api"
+import { queryKeys } from "../queryKeys"
 
 const useTraderInsightsQuery = (tier: Tier, protocols: ProtocolKeys[], filters: Filter[]) => {
   return useQuery<TraderInsights>({

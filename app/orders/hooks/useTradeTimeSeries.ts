@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { queryKeys } from "../../constants/queryKeys"
-import { TimeSeriesEvents } from "../../types/timeSeries"
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+import { TimeSeriesEvents } from "../../../types/timeSeries"
+import { queryKeys } from "../queryKeys"
 
 interface TradeTimeseries {
   timeseries: {

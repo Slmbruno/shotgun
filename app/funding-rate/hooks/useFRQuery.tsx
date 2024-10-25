@@ -5,7 +5,7 @@ import { ProtocolKeys } from "../../../constants/protocols"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { ExchangeType, MarketToken } from "../../../types"
 import handleApiResponse from "../../../utils/api"
-import { queryKeys } from "../../overview/queryKeys"
+import { queryKeys } from "../queryKeys"
 
 export type FREntry = {
   token: MarketToken

@@ -1,9 +1,9 @@
 import { useQueries } from "@tanstack/react-query"
 
 import { ProtocolKeys } from "../../../constants/protocols"
-import { queryKeys } from "../../../constants/queryKeys"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { Tier, TierStats } from "../../../types"
+import { queryKeys } from "../queryKeys"
 
 const useTierStatsQueries = (traderAddress: string, protocol: ProtocolKeys | null) => {
   return useQueries({

@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { ProtocolKeys } from "../../../constants/protocols"
-import { queryKeys } from "../../../constants/queryKeys"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { Tier } from "../../../types"
 import { TimeSeriesEvents, TimeSeriesResponse } from "../../../types/timeSeries"
+import { queryKeys } from "../queryKeys"
 
 const useTraderTimeSeries = (
   traderAddress: string,

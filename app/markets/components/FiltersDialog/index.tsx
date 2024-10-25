@@ -25,7 +25,6 @@ interface Props {
   protocolsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
 }
 
-// TODO: duplicated name file move to root folder??
 const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: Props) => {
   const [showFiltersModal, setShowFiltersModal] = useState(false)
 
