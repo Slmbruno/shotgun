@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
-import { parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
+import { parseAsArrayOf, parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { Button, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
@@ -14,29 +14,33 @@ import {
 } from "~/components/ui/Select"
 
 import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
+import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
 import { useIsDesktop } from "~/hooks"
 import { useSettingsStore } from "~/stores"
 import { Tier, tierLabelMap } from "~/types"
 import FilterItem from "./FilterItem"
-import ProtocolsDialog from "./ProtocolsDialog"
+import ProtocolsDropdown from "./ProtocolsDropdown"
 
 type Props = {
   modal?: boolean
-  selectedProtocols: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
   onSubmit?: () => void
 }
 
-const FiltersMenu = ({ modal = false, selectedProtocols, onSubmit }: Props) => {
-  const [{ openOrders, tier }, setParams] = useQueryStates({
+const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
+  const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
+    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
+      envEnabledProtocols
+    ),
   })
+
   const filters = useSettingsStore((s) => s.filters)
   const { setFilters } = useSettingsStore((s) => s.actions)
   const isDesktop = useIsDesktop()
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
+  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
 
   const [activeFilters, setActiveFilters] = useState(
     Object.values(filters).concat(
@@ -51,9 +55,20 @@ const FiltersMenu = ({ modal = false, selectedProtocols, onSubmit }: Props) => {
     return (
       !deepCompareFilters(Object.values(filters), activeFilters) || //TODO
       isOpenOrders !== openOrders ||
-      selectedTier !== tier
+      selectedTier !== tier ||
+      !selectedProtocols.every((entry) => protocols.includes(entry)) ||
+      selectedProtocols.length !== protocols.length
     )
-  }, [activeFilters, filters, isOpenOrders, openOrders, selectedTier, tier])
+  }, [
+    activeFilters,
+    filters,
+    isOpenOrders,
+    openOrders,
+    protocols,
+    selectedProtocols,
+    selectedTier,
+    tier,
+  ])
 
   const handleFilterUpdate = (
     index: number,
@@ -83,6 +98,7 @@ const FiltersMenu = ({ modal = false, selectedProtocols, onSubmit }: Props) => {
           <DialogTitle>Filters</DialogTitle>
         </DialogHeader>
       )}
+
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
         <div className="flex w-full items-center justify-between gap-4 border-b border-border-background px-3 py-2">
           <p>Open Orders</p>
@@ -115,13 +131,14 @@ const FiltersMenu = ({ modal = false, selectedProtocols, onSubmit }: Props) => {
             </Select>
           </div>
         </div>
+
         <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
           <p className="flex-1">Protocols</p>
 
-          <div className="flex flex-[2] items-center">
-            <ProtocolsDialog
-              items={envEnabledProtocols.map((key) => PROTOCOLS[key])}
-              itemsState={selectedProtocols}
+          <div className="flex-[2]">
+            <ProtocolsDropdown
+              selectedProtocols={selectedProtocols}
+              setSelectedProtocols={setSelectedProtocols}
             />
           </div>
         </div>
@@ -147,8 +164,11 @@ const FiltersMenu = ({ modal = false, selectedProtocols, onSubmit }: Props) => {
                 {} as Filters
               )
             )
-            setParams({ openOrders: isOpenOrders })
-            setParams({ tier: selectedTier })
+            setParams({
+              openOrders: isOpenOrders,
+              tier: selectedTier,
+              protocols: selectedProtocols,
+            })
             onSubmit && onSubmit()
           }}
           className="flex-1"

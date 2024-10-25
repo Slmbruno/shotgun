@@ -5,7 +5,14 @@ import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { ChevronDown, ChevronUp } from "lucide-react"
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
+import {
+  parseAsArrayOf,
+  parseAsBoolean,
+  parseAsInteger,
+  parseAsStringEnum,
+  parseAsStringLiteral,
+  useQueryStates,
+} from "nuqs"
 
 import useTradersQuery from "~/hooks/queries/useTradersQuery"
 
@@ -44,11 +51,10 @@ const sortByArray = [
 type SortType = (typeof sortByArray)[number]
 
 type Props = {
-  protocols: ProtocolKeys[]
   tier: Tier
 }
 
-const TradersTable = ({ protocols, tier }: Props) => {
+const TradersTable = ({ tier }: Props) => {
   const [pagination] = useState<Pagination>([]) // TODO
 
   const router = useRouter()
@@ -58,14 +64,16 @@ const TradersTable = ({ protocols, tier }: Props) => {
   const filters = useSettingsStore((s) => s.filters)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
 
-  const [{ openOrders, page, pageSize, sortBy, sortDir, favorites }, setParams] = useQueryStates({
-    favorites: parseAsBoolean,
-    openOrders: parseAsBoolean.withDefault(false),
-    page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(100),
-    sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-  })
+  const [{ openOrders, page, pageSize, sortBy, sortDir, favorites, protocols }, setParams] =
+    useQueryStates({
+      favorites: parseAsBoolean,
+      openOrders: parseAsBoolean.withDefault(false),
+      page: parseAsInteger.withDefault(0),
+      pageSize: parseAsInteger.withDefault(100),
+      sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
+      sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+      protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
+    })
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
   const { data: favoritesList } = useGetFavoritesList()

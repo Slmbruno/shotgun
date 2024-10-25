@@ -1,0 +1,60 @@
+import React from "react"
+import { Check } from "lucide-react"
+
+import { Button, Image } from "~/components/ui"
+import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
+
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
+
+type Props = {
+  selectedProtocols: ProtocolKeys[]
+  setSelectedProtocols: React.Dispatch<React.SetStateAction<ProtocolKeys[]>>
+}
+const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) => {
+  return (
+    <Popover>
+      <PopoverTrigger onClick={(e) => e.stopPropagation()} asChild>
+        <Button
+          variant="outline"
+          className="flex h-10 w-full items-center justify-end rounded-[10px] border border-border px-2"
+        >
+          {selectedProtocols.map((entry) => (
+            <Image
+              key={entry}
+              alt=""
+              src={PROTOCOLS[entry].image}
+              className="size-4 rounded-full border border-border"
+            />
+          ))}
+        </Button>
+      </PopoverTrigger>
+
+      <PopoverContent align="end" className="w-[274px] border border-border p-1">
+        {envEnabledProtocols.map((entry) => (
+          <button
+            className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-none hover:bg-hover-secondary hover:text-white focus:bg-hover-secondary focus:text-white lg:text-sm"
+            key={entry}
+            onClick={() =>
+              setSelectedProtocols((prev) =>
+                prev.includes(entry) ? prev.filter((e) => e !== entry) : [...prev, entry]
+              )
+            }
+          >
+            <div className="flex items-center gap-2">
+              <Image alt="" src={PROTOCOLS[entry].image} className="size-4 rounded-full" />
+              <p>{PROTOCOLS[entry].name}</p>
+            </div>
+
+            {selectedProtocols.includes(entry) && (
+              <span className="absolute right-2 flex size-3.5 items-center justify-center">
+                <Check className="size-4 stroke-primary" />
+              </span>
+            )}
+          </button>
+        ))}
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+export default ProtocolsDropdown

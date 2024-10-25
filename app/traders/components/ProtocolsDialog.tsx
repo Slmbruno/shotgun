@@ -5,15 +5,10 @@ import { Filter } from "lucide-react"
 
 import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/Dialog"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import FiltersMenu from "./FiltersMenu"
 
-type Props = {
-  itemsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
-}
-
 //TOD0: DUPLICATED NAME
-const ProtocolsDialog = ({ itemsState }: Props) => {
+const ProtocolsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -23,7 +18,7 @@ const ProtocolsDialog = ({ itemsState }: Props) => {
       </DialogTrigger>
 
       <DialogContent className="!size-full">
-        <FiltersMenu selectedProtocols={itemsState} modal onSubmit={() => setIsOpen(false)} />
+        <FiltersMenu modal onSubmit={() => setIsOpen(false)} />
       </DialogContent>
     </Dialog>
   )

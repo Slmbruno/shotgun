@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import Head from "next/head"
 import { Crosshair, User } from "lucide-react"
-import { parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
+import { parseAsArrayOf, parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import PerpsSwitch from "~/components/PerpsSwitch"
 import {
@@ -34,13 +34,13 @@ const navItems: BottomMenuRoute[] = [
 ]
 
 const Traders = () => {
-  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
   const [selected, setSelected] = useState("Traders")
 
-  const [{ tier, favorites, openOrders }, setParams] = useQueryStates({
+  const [{ tier, favorites, openOrders, protocols }, setParams] = useQueryStates({
     favorites: parseAsBoolean,
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),
+    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
   })
 
   const isDesktop = useIsDesktop()
@@ -51,7 +51,7 @@ const Traders = () => {
   const { data: favoritesList } = useGetFavoritesList()
   const traderInsightsQuery = useTraderInsightsQuery(
     tier,
-    selectedProtocols,
+    protocols,
     Object.values(filters).filter((filter) => filter.isActive)
   )
 
@@ -65,7 +65,7 @@ const Traders = () => {
 
   const favoritesTraderInsightsQuery = useFavoritesTraderInsightsQuery(
     tier,
-    selectedProtocols,
+    protocols,
     Object.values(filters).filter((filter) => filter.isActive),
     listId
     //TODO :enabled only when isFavorites
@@ -85,7 +85,7 @@ const Traders = () => {
                 <PerpsSwitch />
               </div>
 
-              <TradersTable tier={tier} protocols={selectedProtocols} />
+              <TradersTable tier={tier} />
             </div>
           </div>
 
@@ -102,7 +102,7 @@ const Traders = () => {
               </Dropdown>
             ) : (
               <Dropdown name="Filters">
-                <FiltersMenu selectedProtocols={[selectedProtocols, setSelectedProtocols]} />
+                <FiltersMenu />
               </Dropdown>
             )}
 
@@ -160,13 +160,13 @@ const Traders = () => {
           </SelectContent>
         </Select>
 
-        <ProtocolsDialog itemsState={[selectedProtocols, setSelectedProtocols]} />
+        <ProtocolsDialog />
       </div>
 
       <div className="flex min-h-0 flex-1">
         {
           selected === "Traders" ? (
-            <TradersTable tier={tier} protocols={selectedProtocols} />
+            <TradersTable tier={tier} />
           ) : (
             <TraderInsights
               tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
