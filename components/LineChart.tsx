@@ -1,8 +1,10 @@
-import React, { useMemo } from "react"
+import React from "react"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
+
+import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import { defaultChartOptions, zoomingOptions } from "../constants/charts"
 import { useCurrencyFormatter } from "../hooks"
@@ -30,47 +32,7 @@ interface Props {
 const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  //TODO: Refactor this to a separate function used everywhere
-  const { maxValue, minValue, defaultColor } = useMemo(() => {
-    let isNegative = false
-    let maxValue = 0
-    let minValue = Number.MAX_VALUE
-
-    data.forEach((timeseries, index) => {
-      if (timeseries.data.length === 0) return
-
-      const datapoints = timeseries.data
-
-      let initialValue = datapoints[0].y
-      const latestValue = datapoints[datapoints.length - 1].y
-
-      // calculates min values from timeseries
-      datapoints.forEach((entry) => {
-        // entry.y bugs because 0 is falsy
-        const yValue = Number(entry.y)
-
-        if (entry && entry.y !== null && entry.y !== undefined) {
-          if (yValue < minValue) {
-            minValue = yValue
-          }
-
-          if (yValue > maxValue) {
-            maxValue = yValue
-          }
-
-          if (initialValue === null) {
-            initialValue = yValue
-          }
-        }
-      })
-
-      if (index === 0) {
-        isNegative = Number(latestValue) < Number(initialValue)
-      }
-    })
-
-    return { maxValue, minValue, defaultColor: isNegative ? "#E57070" : "#80C69A" }
-  }, [data])
+  const { maxValue, minValue, defaultColor } = useSeriesMinMax(data)
 
   const yAxisOptions = {
     title: { text: "" },

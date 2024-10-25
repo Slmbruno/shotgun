@@ -4,6 +4,8 @@ import HighchartsReact from "highcharts-react-official"
 import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 
+import useSeriesMinMax from "~/hooks/useSeriesMinMax"
+
 import { defaultChartOptions, zoomingOptions } from "../../../constants/charts"
 import { useCurrencyFormatter } from "../../../hooks"
 import { TradeStatus } from "../../../types"
@@ -43,21 +45,16 @@ const TradeChart = ({
 }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { maxValue, minValue, waitTimeInMinutes, defaultColor, hasEnoughData } = useMemo(() => {
-    let isNegative = false
-    let maxValue = 0
-    let minValue = Number.MAX_VALUE
+  const { maxValue, minValue, defaultColor } = useSeriesMinMax(data)
 
+  const { waitTimeInMinutes, hasEnoughData } = useMemo(() => {
     let hasEnoughData = true
     let waitTimeInMinutes = 0
 
     if (data.length === 0) {
       return {
-        maxValue,
-        minValue,
         hasEnoughData,
         waitTimeInMinutes,
-        defaultColor: isNegative ? "#E57070" : "#80C69A",
       }
     }
 
@@ -71,49 +68,13 @@ const TradeChart = ({
       waitTimeInMinutes = remainingDataPoints * 5 // Since each point arrives in a 5-minute interval
     }
 
-    data.forEach((timeseries, index) => {
-      if (timeseries.data.length === 0) return
-
-      const datapoints = timeseries.data
-
-      let initialValue = datapoints[0].y
-      const latestValue = datapoints[datapoints.length - 1].y
-
-      // calculates min values from timeseries
-      datapoints.forEach((entry) => {
-        // entry.y bugs because 0 is falsy
-        const yValue = Number(entry.y)
-
-        if (entry && entry.y !== null && entry.y !== undefined) {
-          if (yValue < minValue) {
-            minValue = yValue
-          }
-
-          if (yValue > maxValue) {
-            maxValue = yValue
-          }
-
-          if (initialValue === null) {
-            initialValue = yValue
-          }
-        }
-      })
-
-      if (index === 0) {
-        isNegative = Number(latestValue) < Number(initialValue)
-      }
-
-      if (tradeStatus !== TradeStatus.OPEN) {
-        hasEnoughData = true
-      }
-    })
+    if (tradeStatus !== TradeStatus.OPEN) {
+      hasEnoughData = true
+    }
 
     return {
-      maxValue,
-      minValue,
       hasEnoughData,
       waitTimeInMinutes,
-      defaultColor: isNegative ? "#E57070" : "#80C69A",
     }
   }, [data, tradeStatus])
 

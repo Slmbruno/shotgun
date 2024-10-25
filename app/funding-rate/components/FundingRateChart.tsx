@@ -1,9 +1,11 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React from "react"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
+
+import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import { useCurrencyFormatter } from "~/hooks"
 import { defaultChartOptions } from "../../../constants/charts"
@@ -28,7 +30,7 @@ type Props = {
     name: ProtocolKeys | string | undefined
   }[]
   tokenPriceSeries: {
-    series: SeriesMap
+    data: SeriesMap
     name: string
   }
 }
@@ -36,38 +38,7 @@ type Props = {
 const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { maxValue, minValue } = useMemo(() => {
-    let maxValue = 0
-    let minValue = Number.MAX_VALUE
-
-    if (tokenPriceSeries.series.length === 0) return { maxValue, minValue }
-
-    const datapoints = tokenPriceSeries.series
-
-    let initialValue = datapoints[0].y
-
-    // calculates min values from timeseries
-    datapoints.forEach((entry) => {
-      // entry.y bugs because 0 is falsy
-      const yValue = Number(entry.y)
-
-      if (entry && entry.y !== null && entry.y !== undefined) {
-        if (yValue < minValue) {
-          minValue = yValue
-        }
-
-        if (yValue > maxValue) {
-          maxValue = yValue
-        }
-
-        if (initialValue === null) {
-          initialValue = yValue
-        }
-      }
-    })
-
-    return { maxValue, minValue }
-  }, [tokenPriceSeries])
+  const { maxValue, minValue } = useSeriesMinMax([tokenPriceSeries])
 
   const options: Highcharts.Options = {
     ...defaultChartOptions,
@@ -134,13 +105,11 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
         ],
       })),
       {
+        ...tokenPriceSeries,
         type: "line" as const,
-        name: tokenPriceSeries.name,
-        data: tokenPriceSeries.series,
         color: "#C2BEF7",
         marker: { enabled: false },
         yAxis: 1,
-
         lineWidth: 1,
       },
     ],

@@ -48,7 +48,7 @@ function OpenInterest() {
 
   const tokenPriceTimeSeries = useMemo(() => {
     return {
-      series: mapSeriesData(Object.entries(tokenPriceTimeSeriesQuery.data?.timeseries || {})),
+      data: mapSeriesData(Object.entries(tokenPriceTimeSeriesQuery.data?.timeseries || {})),
       name: token + " Price",
     }
   }, [tokenPriceTimeSeriesQuery, token])
