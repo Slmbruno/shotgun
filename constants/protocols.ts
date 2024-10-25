@@ -14,12 +14,12 @@ export enum ProtocolKeys {
   BINANCE = "BINANCE",
   COINBASE = "COINBASE",
   CRYPTO_COM = "CRYPTO.COM",
+  VERTEX = "VERTEX",
   COINEX = "COINEX",
   GMX = "GMX",
   DERIBIT = "DERIBIT",
   CME = "CME",
   BITFINEX = "BITFINEX",
-  VERTEX = "VERTEX",
 }
 
 export const allProtocols = Object.values(ProtocolKeys) as ProtocolKeys[]
