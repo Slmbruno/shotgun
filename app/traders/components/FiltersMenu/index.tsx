@@ -22,11 +22,12 @@ import FilterItem from "./FilterItem"
 import ProtocolsDialog from "./ProtocolsDialog"
 
 type Props = {
+  modal?: boolean
   selectedProtocols: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
   onSubmit?: () => void
 }
 
-const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
+const FiltersMenu = ({ modal = false, selectedProtocols, onSubmit }: Props) => {
   const [{ openOrders, tier }, setParams] = useQueryStates({
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
@@ -77,7 +78,7 @@ const FiltersMenu = ({ selectedProtocols, onSubmit }: Props) => {
 
   return (
     <div className="relative flex h-full flex-col">
-      {!isDesktop && (
+      {!isDesktop && modal && (
         <DialogHeader>
           <DialogTitle>Filters</DialogTitle>
         </DialogHeader>

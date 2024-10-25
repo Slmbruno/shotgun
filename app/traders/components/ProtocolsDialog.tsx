@@ -23,7 +23,7 @@ const ProtocolsDialog = ({ itemsState }: Props) => {
       </DialogTrigger>
 
       <DialogContent className="!size-full">
-        <FiltersMenu selectedProtocols={itemsState} onSubmit={() => setIsOpen(false)} />
+        <FiltersMenu selectedProtocols={itemsState} modal onSubmit={() => setIsOpen(false)} />
       </DialogContent>
     </Dialog>
   )
