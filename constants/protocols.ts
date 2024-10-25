@@ -1,5 +1,5 @@
+// Ordered specifically to match the order of the UI
 export enum ProtocolKeys {
-  GMX = "GMX",
   GMX_V2 = "GMX_V2",
   KWENTA = "KWENTA",
   HTX = "HTX",
@@ -15,6 +15,7 @@ export enum ProtocolKeys {
   COINBASE = "COINBASE",
   CRYPTO_COM = "CRYPTO.COM",
   COINEX = "COINEX",
+  GMX = "GMX",
   DERIBIT = "DERIBIT",
   CME = "CME",
   BITFINEX = "BITFINEX",
