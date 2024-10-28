@@ -330,6 +330,7 @@ export interface TradeAction {
   funding: number
   is_close: boolean
   is_limit_order: boolean
+  protocol: ProtocolKeys
   is_open: boolean
   leverage: number
   price: number

@@ -2,7 +2,7 @@ import { FilterKey, FilterType, TraderStatsFilter } from "../types"
 
 export type Filter = TraderStatsFilter & {
   isActive: boolean
-  symbol?: "%" | "d" | "$" | "h" | "x"
+  symbol?: "%" | "d" | "$" | "h" | "x" | ""
   common?: boolean
 }
 
@@ -22,6 +22,7 @@ export const FILTER_DEFAULTS: Filters = {
     filter: FilterKey.TRADE_COUNT,
     type: FilterType.GREATER_THAN,
     isActive: true,
+    symbol: "",
     value: 2,
     common: true,
   },
@@ -68,12 +69,14 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 5,
+    symbol: "",
   },
   [FilterKey.LOSSES]: {
     filter: FilterKey.LOSSES,
     type: FilterType.LOWER_THAN,
     isActive: false,
     value: 4,
+    symbol: "",
   },
   [FilterKey.PROFIT_RATE]: {
     filter: FilterKey.PROFIT_RATE,
@@ -94,17 +97,21 @@ export const FILTER_DEFAULTS: Filters = {
     filter: FilterKey.ORDER_POS_RATIO,
     type: FilterType.LOWER_THAN,
     isActive: false,
+    symbol: "",
     value: 5,
   },
   [FilterKey.PNL_RATIO]: {
     filter: FilterKey.PNL_RATIO,
     type: FilterType.GREATER_THAN,
     isActive: false,
+    symbol: "",
+
     value: 1,
   },
   [FilterKey.PROFIT_FACTOR]: {
     filter: FilterKey.PROFIT_FACTOR,
     type: FilterType.GREATER_THAN,
+    symbol: "",
     isActive: false,
     value: 1.5,
   },
