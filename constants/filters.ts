@@ -1,8 +1,17 @@
 import { FilterKey, FilterType, TraderStatsFilter } from "../types"
 
+enum FILTER_SYMBOL {
+  DAY = "d",
+  HOUR = "h",
+  DOLLAR = "$",
+  PERCENTAGE = "%",
+  MULTIPLIER = "x",
+  NUMBER = "",
+}
+
 export type Filter = TraderStatsFilter & {
   isActive: boolean
-  symbol?: "%" | "d" | "$" | "h" | "x" | ""
+  symbol: FILTER_SYMBOL
   common?: boolean
 }
 
@@ -16,13 +25,13 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 10,
-    symbol: "d",
+    symbol: FILTER_SYMBOL.DAY,
   },
   [FilterKey.TRADE_COUNT]: {
     filter: FilterKey.TRADE_COUNT,
     type: FilterType.GREATER_THAN,
     isActive: true,
-    symbol: "",
+    symbol: FILTER_SYMBOL.NUMBER,
     value: 2,
     common: true,
   },
@@ -31,7 +40,7 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: true,
     value: 100,
-    symbol: "$",
+    symbol: FILTER_SYMBOL.DOLLAR,
     common: true,
   },
   [FilterKey.LAST_CLOSED_TRADE]: {
@@ -39,7 +48,7 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.LOWER_THAN,
     isActive: false,
     value: 30,
-    symbol: "d",
+    symbol: FILTER_SYMBOL.DAY,
     common: true,
   },
   [FilterKey.ROI]: {
@@ -47,7 +56,7 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 20,
-    symbol: "%",
+    symbol: FILTER_SYMBOL.PERCENTAGE,
     common: true,
   },
   [FilterKey.MIN_ROI]: {
@@ -55,63 +64,63 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 5,
-    symbol: "%",
+    symbol: FILTER_SYMBOL.PERCENTAGE,
   },
   [FilterKey.MAX_ROI]: {
     filter: FilterKey.MAX_ROI,
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 50,
-    symbol: "%",
+    symbol: FILTER_SYMBOL.PERCENTAGE,
   },
   [FilterKey.WINS]: {
     filter: FilterKey.WINS,
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 5,
-    symbol: "",
+    symbol: FILTER_SYMBOL.NUMBER,
   },
   [FilterKey.LOSSES]: {
     filter: FilterKey.LOSSES,
     type: FilterType.LOWER_THAN,
     isActive: false,
     value: 4,
-    symbol: "",
+    symbol: FILTER_SYMBOL.NUMBER,
   },
   [FilterKey.PROFIT_RATE]: {
     filter: FilterKey.PROFIT_RATE,
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 100,
-    symbol: "%",
+    symbol: FILTER_SYMBOL.PERCENTAGE,
   },
   [FilterKey.WIN_RATE]: {
     filter: FilterKey.WIN_RATE,
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 50,
-    symbol: "%",
+    symbol: FILTER_SYMBOL.PERCENTAGE,
     common: true,
   },
   [FilterKey.ORDER_POS_RATIO]: {
     filter: FilterKey.ORDER_POS_RATIO,
     type: FilterType.LOWER_THAN,
     isActive: false,
-    symbol: "",
+    symbol: FILTER_SYMBOL.NUMBER,
     value: 5,
   },
   [FilterKey.PNL_RATIO]: {
     filter: FilterKey.PNL_RATIO,
     type: FilterType.GREATER_THAN,
     isActive: false,
-    symbol: "",
+    symbol: FILTER_SYMBOL.NUMBER,
 
     value: 1,
   },
   [FilterKey.PROFIT_FACTOR]: {
     filter: FilterKey.PROFIT_FACTOR,
     type: FilterType.GREATER_THAN,
-    symbol: "",
+    symbol: FILTER_SYMBOL.NUMBER,
     isActive: false,
     value: 1.5,
   },
@@ -120,55 +129,55 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.LOWER_THAN,
     isActive: false,
     value: 10,
-    symbol: "h",
+    symbol: FILTER_SYMBOL.HOUR,
   },
   [FilterKey.MIN_DURATION]: {
     filter: FilterKey.MIN_DURATION,
     type: FilterType.LOWER_THAN,
     isActive: false,
     value: 1,
-    symbol: "h",
+    symbol: FILTER_SYMBOL.HOUR,
   },
   [FilterKey.MAX_DURATION]: {
     filter: FilterKey.MAX_DURATION,
     type: FilterType.LOWER_THAN,
     isActive: false,
     value: 50,
-    symbol: "h",
+    symbol: FILTER_SYMBOL.HOUR,
   },
   [FilterKey.AVG_LEVERAGE]: {
     filter: FilterKey.AVG_LEVERAGE,
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 20,
-    symbol: "x",
+    symbol: FILTER_SYMBOL.MULTIPLIER,
   },
   [FilterKey.MIN_LEVERAGE]: {
     filter: FilterKey.MIN_LEVERAGE,
     type: FilterType.LOWER_THAN,
     isActive: false,
     value: 0,
-    symbol: "x",
+    symbol: FILTER_SYMBOL.MULTIPLIER,
   },
   [FilterKey.MAX_LEVERAGE]: {
     filter: FilterKey.MAX_LEVERAGE,
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: 30,
-    symbol: "x",
+    symbol: FILTER_SYMBOL.MULTIPLIER,
   },
   [FilterKey.MAX_DRAWDOWN]: {
     filter: FilterKey.MAX_DRAWDOWN,
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: -30,
-    symbol: "%",
+    symbol: FILTER_SYMBOL.PERCENTAGE,
   },
   [FilterKey.MAX_DRAWDOWN_PNL]: {
     filter: FilterKey.MAX_DRAWDOWN_PNL,
     type: FilterType.GREATER_THAN,
     isActive: false,
     value: -100,
-    symbol: "$",
+    symbol: FILTER_SYMBOL.DOLLAR,
   },
 }
