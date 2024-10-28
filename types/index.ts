@@ -56,12 +56,16 @@ export enum SortDir {
 
 export enum FilterType {
   GREATER_THAN = "GT",
+  GREATER_THAN_EQUALS = "GTE",
   LOWER_THAN = "LT",
+  LOWER_THAN_EQUALS = "LTE",
 }
 
 export const filterTypeLabelMap = {
-  [FilterType.GREATER_THAN]: `>`,
+  [FilterType.GREATER_THAN]: ">",
+  [FilterType.GREATER_THAN_EQUALS]: "≥",
   [FilterType.LOWER_THAN]: "<",
+  [FilterType.LOWER_THAN_EQUALS]: "≤",
 }
 
 export type TraderStatsFilter = {

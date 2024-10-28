@@ -10,7 +10,7 @@ import {
 } from "~/components/ui/Select"
 
 import { Filter } from "~/constants/filters"
-import { FilterType, filterTypeLabelMap, statsKeysLabelMap } from "~/types"
+import { filterTypeLabelMap, statsKeysLabelMap } from "~/types"
 import { cn } from "~/utils"
 
 type Props = {
@@ -37,17 +37,16 @@ const FilterItem = ({ filter, index, onUpdate }: Props) => {
       </div>
 
       <div className="flex flex-1 items-center gap-2">
-        <Select defaultValue={filter.type}>
+        <Select defaultValue={filter.type} onValueChange={(type) => onUpdate(index, "type", type)}>
           <SelectTrigger disabled={!filter.isActive} arrow={false}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={FilterType.GREATER_THAN}>
-              {filterTypeLabelMap[FilterType.GREATER_THAN]}
-            </SelectItem>
-            <SelectItem value={FilterType.LOWER_THAN}>
-              {filterTypeLabelMap[FilterType.LOWER_THAN]}
-            </SelectItem>
+            {Object.entries(filterTypeLabelMap).map(([key, type]) => (
+              <SelectItem key={key} value={key}>
+                {type}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
 
