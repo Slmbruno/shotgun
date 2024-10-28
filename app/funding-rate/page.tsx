@@ -64,7 +64,7 @@ function FundingRate() {
         <title>Funding Rate</title>
       </Head>
 
-      <h1 className="text-lg font-semibold lg:mb-6 lg:text-2xl">Funding Rate</h1>
+      {isDesktop && <h1 className="text-lg font-semibold lg:mb-6 lg:text-2xl">Funding Rate</h1>}
 
       <FundingRateTable
         protocols={protocols}
@@ -75,7 +75,7 @@ function FundingRate() {
         Funding Rate Stats
       </h1>
 
-      <div className="mb-6 flex items-center justify-between">
+      <div className="flex items-center justify-between px-4 lg:mb-6 lg:px-0">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -97,9 +97,9 @@ function FundingRate() {
       <div className="flex gap-6">
         {isDesktop && <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />}
 
-        <div className="h-full w-full rounded-2xl border-border-background p-4 lg:w-[80%] lg:border">
+        <div className="flex h-full w-full flex-col gap-4 rounded-2xl border-border-background p-4 lg:w-[80%] lg:gap-6 lg:border">
           <div className="flex items-center justify-between">
-            <h2 className="mb-6 text-base">Funding Rate History</h2>
+            <h2 className="text-base">Funding Rate History</h2>
             <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
               <SelectTrigger className="lg:w-[150px]">
                 <SelectValue placeholder="Sort By" />

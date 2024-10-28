@@ -1,3 +1,4 @@
+import { FilteredProposalsArgs } from "../hooks/useFilteredProposalsQuery"
 import { ProposalSorting, ProposalStatus } from "../types"
 
 export const queryKeys = {
@@ -10,12 +11,7 @@ export const queryKeys = {
   addProposal: (proposalId: string) => ["addProposal", proposalId],
   submitProposal: (title: string) => ["submitProposal", title],
   proposalsAdminSorted: (title: string) => ["submitProposal", title],
-  filteredProposals: (sortBy: string, status: string, category: string) => [
-    "filteredProposals",
-    sortBy,
-    status,
-    category,
-  ],
+  filteredProposals: (args: FilteredProposalsArgs) => ["filteredProposals", args],
   proposalsAdmin: ["proposalsAdmin"],
   adminProposalsSorted: (status: ProposalStatus, sortBy: ProposalSorting) => [
     "adminProposalsSorted",

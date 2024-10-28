@@ -14,8 +14,8 @@ const TransactionCell = ({ action }: Props) => {
   const formatTime = useTimeFormat()
 
   return (
-    <a //TODO : hardcoded protocol
-      href={PROTOCOLS.GMX.explorer + action.tx_hash}
+    <a
+      href={PROTOCOLS[action.protocol].explorer + action.tx_hash}
       target="_blank"
       rel="noopener noreferrer"
       className="flex items-center gap-0.5 text-[#5689D6] underline"

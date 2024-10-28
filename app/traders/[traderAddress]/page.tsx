@@ -65,7 +65,7 @@ const TraderPage = () => {
 
   const isDesktop = useIsDesktop()
 
-  const { traderAddress } = useParams<{ traderAddress: string }>() //TODO protocol???
+  const { traderAddress } = useParams<{ traderAddress: string }>()
 
   const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
   const aggregatedTierStats = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)

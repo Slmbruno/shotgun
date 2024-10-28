@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { useQuery } from "@tanstack/react-query"
 import { File } from "lucide-react"
 import { toast } from "sonner"
+
+import { TabButton } from "~/components/ui"
 
 import {
   Select,
@@ -13,119 +14,68 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../components/ui/Select"
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
 import { useSettingsStore } from "../../../../stores"
-import { cn } from "../../../../utils"
 import { Layout, SkeletonThread, Thread } from "../../components"
-import { queryKeys } from "../../constants/queryKeys"
-import { useAddVoteMutation, useDeleteVoteMutation } from "../../hooks"
-import { Proposal, ProposalCategory, ProposalSorting, ProposalStatus } from "../../types"
-import { categoryPathLabelMap, categoryURLPathMap, statusLabel } from "../../utils"
+import { useAddVoteMutation, useDeleteVoteMutation, useFilteredProposalsQuery } from "../../hooks"
+import { ProposalSorting, ProposalStatus } from "../../types"
+import {
+  categoryPathLabelMap,
+  categoryURLPathMap,
+  findCategoryById,
+  statusLabel,
+} from "../../utils"
 
 function ProposalCategoryPage() {
   const [sortingMode, setSortingMode] = useState(ProposalSorting.TOPVOTED)
   const [statusFilter, setStatusFilter] = useState<ProposalStatus | null>(ProposalStatus.PLANNED)
 
-  const router = useRouter()
-  const params = useParams() //TODO
+  const { categoryId } = useParams<{ categoryId: string }>()
 
-  const proposalCategory =
-    Object.keys(categoryURLPathMap).find(
-      (key) => categoryURLPathMap[key as ProposalCategory] === params.categoryId
-    ) || ""
+  const router = useRouter()
+
+  const category = findCategoryById(categoryId)
 
   const connectedWallet = useSettingsStore((s) => s.wallet)
 
-  const walletQueryString = connectedWallet
-    ? `wallet_address=${connectedWallet.address}&chain=${connectedWallet.address}`
-    : ""
-
-  const queryKey = queryKeys.filteredProposals(sortingMode, statusFilter || "", proposalCategory)
-
-  const { mutate: addVoteMutation, isPending: isAddLoading } = useAddVoteMutation()
-  const { mutate: deleteVoteMutation, isPending: isDeleteLoading } = useDeleteVoteMutation()
-
-  const { data, isLoading } = useQuery<Proposal[]>({
-    queryKey,
-    queryFn: async () =>
-      fetch(
-        proposalCategory
-          ? `${apiBaseUrl}/proposals?sort_type=${sortingMode}&proposal_category=${proposalCategory}&limit=9999&${walletQueryString}${
-              statusFilter ? `&proposal_status=${statusFilter}` : ""
-            }`
-          : ""
-      ).then((res) => {
-        if (!res.ok) {
-          throw new Error()
-        }
-
-        return res.json()
-      }),
+  const addVoteMutation = useAddVoteMutation()
+  const deleteVoteMutation = useDeleteVoteMutation()
+  const filteredProposals = useFilteredProposalsQuery({
+    limit: 9999,
+    category,
+    sortBy: sortingMode,
+    status: statusFilter,
   })
 
   useEffect(() => {
-    if (!Object.values(categoryURLPathMap).includes(params.categoryId as string)) {
+    if (!Object.values(categoryURLPathMap).includes(categoryId)) {
       router.push("/proposals")
     }
-  }, [params.categoryId, router])
+  }, [categoryId, router])
 
-  const handleVoteClick = async (id: string, hasVoted: boolean) => {
+  const handleVoteClick = async (proposalId: string, hasVoted: boolean) => {
     if (!connectedWallet) {
       toast("You need to connect a wallet to vote on proposals")
       return
     }
 
     if (hasVoted) {
-      deleteVoteMutation({ proposalId: id, queryKey })
+      deleteVoteMutation.mutate({ proposalId, queryKey: ["filteredProposals"] })
     } else {
-      addVoteMutation({ proposalId: id, queryKey })
+      addVoteMutation.mutate({ proposalId, queryKey: ["filteredProposals"] })
     }
   }
 
-  type Props = {
-    active: boolean
-  } & React.ButtonHTMLAttributes<HTMLButtonElement>
-  //TODO: DUPLICATED
-  const TabButton = ({ active, children, ...props }: Props) => {
-    return (
-      <button
-        {...props}
-        className={cn(
-          "rounded-full border border-background-surface1 px-4 py-2",
-          active
-            ? "bg-background-surface1 text-white"
-            : "bg-background-surface text-text-secondary hover:bg-[#34384E]"
-        )}
-      >
-        {children}
-      </button>
-    )
-  }
-
   return (
-    <Layout title={categoryPathLabelMap[params.categoryId as string]}>
-      {/* 
-      <TabButton
-        activeTab={statusFilter}
-        onChange={() => setStatusFilter()}
-        color="bg-secondary-light"
-        tabs={[
-          { label: ' All', value: null },
-          { label: statusLabel.PLANNED, value: ProposalStatus.PLANNED },
-          { label: statusLabel.IN_PROGRESS, value: ProposalStatus.IN_PROGRESS },
-          { label: statusLabel.DONE, value: ProposalStatus.DONE },
-        ]}
-      /> */}
-
+    <Layout title={categoryPathLabelMap[categoryId]}>
       <div className="my-8 mr-4 flex justify-between">
         <div className="flex items-center gap-3">
-          {Object.keys(statusLabel).map((tab, index) => (
+          {Object.entries(statusLabel).map(([key, val], index) => (
             <TabButton
               key={index}
-              active={statusFilter === tab}
-              onClick={() => setStatusFilter(tab as ProposalStatus)}
+              active={statusFilter === key}
+              onClick={() => setStatusFilter(key as ProposalStatus)}
             >
-              {tab}
+              {val}
             </TabButton>
           ))}
         </div>
@@ -145,34 +95,30 @@ function ProposalCategoryPage() {
       </div>
 
       <div className="flex h-full flex-col gap-6">
-        {isLoading ? (
+        {filteredProposals.isLoading ? (
           <>
             <SkeletonThread />
             <SkeletonThread />
             <SkeletonThread />
           </>
+        ) : !filteredProposals.data || filteredProposals.data.length === 0 ? (
+          <div className="flex h-full w-full flex-1 flex-col items-center justify-center rounded-[20px] bg-background-surface">
+            <File className="mb-4 h-8 w-8 stroke-secondary" />
+            <p className="max-w-[170px] text-center text-lg font-medium text-text-secondary">
+              There are no Proposals Available
+            </p>
+          </div>
         ) : (
-          <>
-            {(!data || data.length === 0) && (
-              <div className="flex h-full w-full flex-1 flex-col items-center justify-center rounded-[20px] bg-background-surface">
-                <File className="mb-4 h-8 w-8 stroke-secondary" />
-                <p className="max-w-[170px] text-center text-lg font-medium text-text-secondary">
-                  There are no Proposals Available
-                </p>
-              </div>
-            )}
-          </>
+          filteredProposals.data.map((entry) => (
+            <Thread
+              key={entry.id}
+              data={entry}
+              onThreadClick={() => router.push(`/proposals/${entry.id}`)}
+              onVote={() => handleVoteClick(entry.id, entry.stats.has_voted)}
+              isLoading={deleteVoteMutation.isPending || addVoteMutation.isPending}
+            />
+          ))
         )}
-
-        {data?.map((entry) => (
-          <Thread
-            key={entry.id}
-            data={entry}
-            onThreadClick={() => router.push(`/proposals/${entry.id}`)}
-            onVote={() => handleVoteClick(entry.id, entry.stats.has_voted)}
-            isLoading={isDeleteLoading || isAddLoading}
-          />
-        ))}
       </div>
     </Layout>
   )

@@ -22,6 +22,7 @@ import { cn } from "../../../../utils"
 import { useFRQuery } from "../../hooks"
 import { FREntry } from "../../hooks/useFRQuery"
 import ExchangesDialog from "../ExchangesDialog"
+import SearchTokenDialog from "../SearchTokenDialog"
 import FRCell from "./FRCell"
 
 const columnHelper = createColumnHelper<FREntry>()
@@ -111,7 +112,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-8 w-full lg:h-9" /> }))
         : columns,
     [isLoading, columns]
   )
@@ -126,6 +127,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
 
   const isDesktop = useIsDesktop()
 
+  console.log(inputValue)
   return (
     <>
       <div className="flex items-center justify-between p-3 lg:mb-6 lg:p-0">
@@ -142,13 +144,15 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
         </div>
 
         <div className="flex items-center gap-4">
-          {isDesktop && (
+          {isDesktop ? (
             <Input
               value={inputValue}
               prefix={<Search size={16} />}
               placeholder="Search for a token"
               onChange={(e) => setInputValue(e.target.value)}
             />
+          ) : (
+            <SearchTokenDialog onSubmitClick={setInputValue} />
           )}
 
           <ExchangesDialog setProtocols={setProtocols} />
@@ -158,18 +162,6 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
           </Button>
         </div>
       </div>
-
-      {!isDesktop && (
-        <div className="px-3 pb-4">
-          <Input
-            value={inputValue}
-            prefix={<Search size={16} />}
-            placeholder="Search for a token"
-            className="!bg-transparent"
-            onChange={(e) => setInputValue(e.target.value)}
-          />
-        </div>
-      )}
 
       <div className="border border-border-background lg:rounded-[10px]">
         <div className="custom-scrollbar relative overflow-auto">
