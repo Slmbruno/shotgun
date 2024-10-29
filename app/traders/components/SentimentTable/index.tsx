@@ -74,15 +74,11 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  colSpan={header.colSpan}
+                  header={header}
                   className={cn("flex-1", {
                     ["justify-end"]: header.id === "Traders" || header.id === "Volume",
                   })}
-                >
-                  {header.isPlaceholder ? null : (
-                    <>{flexRender(header.column.columnDef.header, header.getContext())}</>
-                  )}
-                </TableHead>
+                />
               ))}
             </HeaderTableRow>
           ))}

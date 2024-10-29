@@ -131,7 +131,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
-                    colSpan={header.colSpan}
+                    header={header}
                     className={cn("flex-1", {
                       ["justify-end"]:
                         header.id === "PnL" ||
@@ -141,11 +141,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                         header.id === "Paid Fees" ||
                         header.id === "Liq. Price",
                     })}
-                  >
-                    {header.isPlaceholder ? null : (
-                      <>{flexRender(header.column.columnDef.header, header.getContext())}</>
-                    )}
-                  </TableHead>
+                  />
                 ))}
               </HeaderTableRow>
             ))}

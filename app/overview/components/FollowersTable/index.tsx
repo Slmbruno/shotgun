@@ -74,24 +74,11 @@ const FollowersTable = ({ protocol }: Props) => {
             {headerGroup.headers.map((header) => (
               <TableHead
                 key={header.id}
-                colSpan={header.colSpan}
+                header={header}
                 className={cn(header.id === "#" ? "w-8" : "flex-1", {
                   "justify-end": header.id !== "Trader",
                 })}
-              >
-                {!header.isPlaceholder && (
-                  <div
-                    className={cn(
-                      "flex items-center gap-1 truncate",
-                      header.column.getCanSort()
-                        ? "cursor-pointer select-none hover:text-text"
-                        : "pointer-events-none"
-                    )}
-                  >
-                    {flexRender(header.column.columnDef.header, header.getContext())}
-                  </div>
-                )}
-              </TableHead>
+              />
             ))}
           </HeaderTableRow>
         ))}

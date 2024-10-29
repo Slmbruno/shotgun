@@ -155,7 +155,7 @@ const MarketsTable = () => {
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  colSpan={header.colSpan}
+                  header={header}
                   className={cn("flex-1", {
                     ["justify-end"]:
                       header.id === "Long Volume" ||
@@ -163,10 +163,7 @@ const MarketsTable = () => {
                       header.id === "Open Interest" ||
                       header.id === "Avg. Funding Rate",
                   })}
-                >
-                  {!header.isPlaceholder &&
-                    flexRender(header.column.columnDef.header, header.getContext())}
-                </TableHead>
+                />
               ))}
             </HeaderTableRow>
           ))}

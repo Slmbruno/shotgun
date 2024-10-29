@@ -90,7 +90,7 @@ const GlobalReferralsTable = () => {
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  colSpan={header.colSpan}
+                  header={header}
                   className={cn(
                     {
                       ["justify-end"]:
@@ -102,20 +102,7 @@ const GlobalReferralsTable = () => {
                     },
                     header.id === "#" ? "w-8" : "flex-1"
                   )}
-                >
-                  {!header.isPlaceholder && (
-                    <div
-                      className={cn(
-                        "flex items-center gap-1 truncate",
-                        header.column.getCanSort()
-                          ? "cursor-pointer select-none hover:text-text"
-                          : "pointer-events-none"
-                      )}
-                    >
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-                    </div>
-                  )}
-                </TableHead>
+                />
               ))}
             </HeaderTableRow>
           ))}

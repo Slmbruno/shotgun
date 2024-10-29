@@ -144,6 +144,22 @@ const TradersTable = ({ tier }: Props) => {
         : undefined,
   })
 
+  const onHeaderClick = (headerName: string) => {
+    let newSortDir = SortDir.DESC
+
+    if (sortBy === headerName) {
+      if (sortDir === SortDir.ASC) {
+        newSortDir = SortDir.DESC
+      }
+
+      if (sortDir === SortDir.DESC) {
+        newSortDir = SortDir.ASC
+      }
+    }
+
+    setParams({ sortBy: headerName as SortType, sortDir: newSortDir })
+  }
+
   return (
     <>
       <div ref={tableContainerRef} className="custom-scrollbar relative size-full overflow-auto">
@@ -154,6 +170,10 @@ const TradersTable = ({ tier }: Props) => {
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
+                    header={header}
+                    sortBy={sortBy}
+                    sortDir={sortDir}
+                    onClick={() => onHeaderClick(header.id)}
                     className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
                       "flex-[2]": header.id === "Account",
                       "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
@@ -161,19 +181,6 @@ const TradersTable = ({ tier }: Props) => {
                   >
                     {!header.isPlaceholder && (
                       <div
-                        onClick={() => {
-                          setParams({
-                            sortBy: header.id as SortType,
-                            sortDir:
-                              sortBy === header.id
-                                ? sortDir === SortDir.ASC
-                                  ? SortDir.DESC
-                                  : sortDir === SortDir.DESC
-                                    ? SortDir.ASC
-                                    : SortDir.DESC
-                                : SortDir.DESC,
-                          })
-                        }}
                         className={cn(
                           "flex items-center gap-1 truncate",
                           header.column.getCanSort()

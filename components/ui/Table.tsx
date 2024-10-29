@@ -1,5 +1,8 @@
 import * as React from "react"
+import { flexRender, Header } from "@tanstack/react-table"
+import { ChevronDown, ChevronUp } from "lucide-react"
 
+import { SortDir } from "~/types"
 import { cn } from "../../utils"
 
 const Table = React.forwardRef<
@@ -32,46 +35,62 @@ const TableHeader = React.forwardRef<
 
 TableHeader.displayName = "TableHeader"
 
-// TODO
-// type TableHeadProps<T> = {
-//   header: Header<T, unknown>
-// } & React.ThHTMLAttributes<HTMLTableCellElement>
+type TableHeadProps<T> = {
+  header: Header<T, unknown>
+  sortBy?: string | null
+  sortDir?: SortDir
+} & React.ThHTMLAttributes<HTMLTableCellElement>
 
-// const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
-//   ({ className, header, ...props }, ref) => (
-//     <th
-//       ref={ref}
-//       colSpan={header.colSpan}
-//       className={cn(
-//         'flex w-full items-center truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none',
-//         '[&:has([role=checkbox])]:pr-0',
-//         className
-//       )}
-//       {...props}
-//     >
-//       {header.isPlaceholder ? null : (
-//         <>{flexRender(header.column.columnDef.header, header.getContext())}</>
-//       )}
-//     </th>
-//   )
-// )
-// TableHead.displayName = 'TableHead'
-
-const TableHead = React.forwardRef<
-  HTMLTableCellElement,
-  React.ThHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
-  <th
-    ref={ref}
-    className={cn(
-      "flex w-full items-center truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none",
-      "[&:has([role=checkbox])]:pr-0",
-      className
-    )}
-    {...props}
-  />
-))
+const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
+  ({ className, sortBy, sortDir, header, ...props }, ref) => (
+    <th
+      ref={ref}
+      colSpan={header.colSpan}
+      className={cn(
+        "flex w-full items-center gap-1 truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none [&:has([role=checkbox])]:pr-0",
+        header.column.getCanSort()
+          ? "cursor-pointer select-none hover:text-text"
+          : "pointer-events-none",
+        className
+      )}
+      {...props}
+    >
+      {header.isPlaceholder ? null : (
+        <>
+          {flexRender(header.column.columnDef.header, header.getContext())}
+          {header.column.getCanSort() && sortBy === header.id && (
+            <>
+              {sortDir === "asc" ? (
+                <ChevronDown size={12} />
+              ) : sortDir === "desc" ? (
+                <ChevronUp size={12} />
+              ) : (
+                <></>
+              )}
+            </>
+          )}
+        </>
+      )}
+    </th>
+  )
+)
 TableHead.displayName = "TableHead"
+
+// const TableHead = React.forwardRef<
+//   HTMLTableCellElement,
+//   React.ThHTMLAttributes<HTMLTableCellElement>
+// >(({ className, ...props }, ref) => (
+//   <th
+//     ref={ref}
+//     className={cn(
+//       "flex w-full items-center truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none",
+//       "[&:has([role=checkbox])]:pr-0",
+//       className
+//     )}
+//     {...props}
+//   />
+// ))
+// TableHead.displayName = "TableHead"
 
 const TableBody = React.forwardRef<
   HTMLTableSectionElement,

@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
-import { ChevronUp } from "lucide-react"
 
 import { useIsDesktop } from "~/hooks"
 import TableFallback from "../../../../components/TableFallback"
@@ -74,7 +73,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  colSpan={header.colSpan}
+                  header={header}
                   className={cn("flex-1", {
                     ["justify-end"]:
                       header.id === "Size Delta" ||
@@ -83,18 +82,14 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                       header.id === "Collateral Delta",
                   })}
                 >
-                  {!header.isPlaceholder && (
-                    <div className="flex items-center gap-1 truncate">
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-                      {header.id === "Time" && <ChevronUp size={12} />}
-                    </div>
-                  )}
+                  {/* TODO {header.id === "Time" && <ChevronUp size={12} />} */}
                 </TableHead>
               ))}
             </HeaderTableRow>
           ))}
         </TableHeader>
       </table>
+
       <Table>
         <TableBody>
           {table.getRowModel().rows?.length ? (

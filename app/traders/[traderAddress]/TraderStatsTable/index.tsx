@@ -10,7 +10,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../components/ui/Select"
-import { Table, TableBody, TableHead, TableHeader } from "../../../../components/ui/Table"
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableRow,
+} from "../../../../components/ui/Table"
 import { ProtocolKeys } from "../../../../constants/protocols"
 import { useIsDesktop } from "../../../../hooks"
 import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "../../../../types"
@@ -19,7 +26,7 @@ import { useTierStatsQueries } from "../../hooks"
 
 const tiers = Object.values(Tier)
 
-interface TableRowProps {
+interface TableRowYProps {
   stat: TierStatsKeys
   standard?: boolean
   format?: boolean
@@ -42,7 +49,7 @@ const TraderStatsTable = ({ protocol }: Props) => {
 
   const { data, isLoading } = useTierStatsQueries(traderAddress, protocol)
 
-  const TableRow = ({
+  const TableRowY = ({
     stat,
     standard = false,
     leverage = false,
@@ -50,12 +57,10 @@ const TraderStatsTable = ({ protocol }: Props) => {
     format = true,
     colorCoded = true,
     percentage = false,
-  }: TableRowProps) => {
+  }: TableRowYProps) => {
     return (
-      <tr className="flex w-full cursor-pointer odd:bg-[#171821] hover:bg-hover">
-        <td className="flex flex-1 items-center truncate px-1.5 py-2 lg:px-4 lg:py-3">
-          {statsKeysLabelMap[stat]}
-        </td>
+      <TableRow>
+        <TableCell className="flex-1">{statsKeysLabelMap[stat]}</TableCell>
 
         {tiers
           .filter((tier) => (isDesktop ? true : tier === selectedTier))
@@ -64,10 +69,7 @@ const TraderStatsTable = ({ protocol }: Props) => {
             const hasData = data && tierData
 
             return (
-              <td
-                key={tier}
-                className="flex flex-1 items-center justify-end truncate px-1.5 py-2 lg:px-4 lg:py-3"
-              >
+              <TableCell className="flex-1 justify-end" key={tier}>
                 {isLoading ? (
                   <Skeleton />
                 ) : !hasData ? (
@@ -86,10 +88,10 @@ const TraderStatsTable = ({ protocol }: Props) => {
                 ) : (
                   <Cell percentage={percentage} colorCoded={colorCoded} value={tierData[stat]} />
                 )}
-              </td>
+              </TableCell>
             )
           })}
-      </tr>
+      </TableRow>
     )
   }
 
@@ -116,46 +118,53 @@ const TraderStatsTable = ({ protocol }: Props) => {
 
       <Table>
         <TableHeader>
-          <tr className="flex border-y border-border-secondary">
-            <TableHead scope="col" className="flex-1">
+          <HeaderTableRow>
+            <th
+              scope="col"
+              className="flex w-full flex-1 items-center gap-1 truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none [&:has([role=checkbox])]:pr-0"
+            >
               Stats
-            </TableHead>
+            </th>
 
             {tiers
-              .filter((tier) => (isDesktop ? true : tier === selectedTier))
+              .filter((tier) => isDesktop || tier === selectedTier)
               .map((tier) => (
-                <TableHead key={tier} scope="col" className="flex-1 justify-end">
+                <th
+                  key={tier}
+                  scope="col"
+                  className="flex w-full flex-1 items-center justify-end gap-1 truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none [&:has([role=checkbox])]:pr-0"
+                >
                   {tierLabelMap[tier]}
-                </TableHead>
+                </th>
               ))}
-          </tr>
+          </HeaderTableRow>
         </TableHeader>
 
         <TableBody>
-          <TableRow stat="pnl" />
-          <TableRow stat="total_gain" />
-          <TableRow stat="total_loss" />
-          <TableRow stat="avg_volume" colorCoded={false} />
-          <TableRow stat="roi" percentage />
-          <TableRow stat="min_roi" percentage />
-          <TableRow stat="max_roi" percentage />
-          <TableRow stat="trade_count" standard format={false} />
-          <TableRow stat="wins" standard format={false} />
-          <TableRow stat="losses" standard format={false} />
-          <TableRow stat="win_rate" percentage colorCoded={false} />
-          <TableRow stat="profit_rate" percentage colorCoded={false} />
-          <TableRow stat="win_loss_ratio" standard />
-          <TableRow stat="order_pos_ratio" standard />
-          <TableRow stat="pnl_ratio" standard />
-          <TableRow stat="profit_factor" standard />
-          <TableRow stat="avg_leverage" standard leverage />
-          <TableRow stat="min_leverage" standard leverage />
-          <TableRow stat="max_leverage" standard leverage />
-          <TableRow stat="avg_duration" standard duration />
-          <TableRow stat="min_duration" standard duration />
-          <TableRow stat="max_duration" standard duration />
-          <TableRow stat="max_drawdown" />
-          <TableRow stat="max_drawdown_pnl" />
+          <TableRowY stat="pnl" />
+          <TableRowY stat="total_gain" />
+          <TableRowY stat="total_loss" />
+          <TableRowY stat="avg_volume" colorCoded={false} />
+          <TableRowY stat="roi" percentage />
+          <TableRowY stat="min_roi" percentage />
+          <TableRowY stat="max_roi" percentage />
+          <TableRowY stat="trade_count" standard format={false} />
+          <TableRowY stat="wins" standard format={false} />
+          <TableRowY stat="losses" standard format={false} />
+          <TableRowY stat="win_rate" percentage colorCoded={false} />
+          <TableRowY stat="profit_rate" percentage colorCoded={false} />
+          <TableRowY stat="win_loss_ratio" standard />
+          <TableRowY stat="order_pos_ratio" standard />
+          <TableRowY stat="pnl_ratio" standard />
+          <TableRowY stat="profit_factor" standard />
+          <TableRowY stat="avg_leverage" standard leverage />
+          <TableRowY stat="min_leverage" standard leverage />
+          <TableRowY stat="max_leverage" standard leverage />
+          <TableRowY stat="avg_duration" standard duration />
+          <TableRowY stat="min_duration" standard duration />
+          <TableRowY stat="max_duration" standard duration />
+          <TableRowY stat="max_drawdown" />
+          <TableRowY stat="max_drawdown_pnl" />
         </TableBody>
       </Table>
     </div>

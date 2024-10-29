@@ -137,30 +137,18 @@ const MyOrdersTable = ({ protocol }: Props) => {
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  colSpan={header.colSpan}
+                  header={header}
                   className={cn(header.id === "time" ? "w-12" : "flex-1", {
                     "justify-end":
                       header.id === "size" || header.id === "Unr. PnL" || header.id === "PnL",
                   })}
-                >
-                  {!header.isPlaceholder && (
-                    <div
-                      className={cn(
-                        "flex items-center gap-1 truncate",
-                        header.column.getCanSort()
-                          ? "cursor-pointer select-none hover:text-text"
-                          : "pointer-events-none"
-                      )}
-                    >
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-                    </div>
-                  )}
-                </TableHead>
+                />
               ))}
             </HeaderTableRow>
           ))}
         </TableHeader>
       </table>
+
       <Table>
         <TableBody>
           {table.getRowModel().rows?.length ? (

@@ -65,10 +65,7 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead key={header.id} className="flex-1">
-                  {!header.isPlaceholder &&
-                    flexRender(header.column.columnDef.header, header.getContext())}
-                </TableHead>
+                <TableHead header={header} key={header.id} className="flex-1" />
               ))}
             </HeaderTableRow>
           ))}

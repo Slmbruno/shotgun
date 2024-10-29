@@ -117,6 +117,22 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     setIsDialogOpen(true)
   }
 
+  const onHeaderClick = (headerName: string) => {
+    let newSortDir = SortDir.DESC
+
+    if (sortBy === headerName) {
+      if (sortDir === SortDir.ASC) {
+        newSortDir = SortDir.DESC
+      }
+
+      if (sortDir === SortDir.DESC) {
+        newSortDir = SortDir.ASC
+      }
+    }
+
+    setParams({ sortBy: headerName as TradesSortType, sortDir: newSortDir })
+  }
+
   return (
     <>
       {withFilters && (
@@ -150,45 +166,15 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  colSpan={header.colSpan}
+                  header={header}
+                  sortBy={sortBy}
+                  sortDir={sortDir}
+                  onClick={() => onHeaderClick(header.id)}
                   className={cn(header.id === "open_block_time" ? "w-[34px]" : "flex-1", {
-                    ["justify-end"]:
-                      header.id === "PnL" ||
-                      header.id === "size" ||
-                      header.id === "leverage" ||
-                      header.id === "Unr. PnL" ||
-                      header.id === "Paid Fees" ||
-                      header.id === "Liq. Price" ||
-                      header.id === "open_block_time",
+                    ["justify-end"]: header.id !== "Entry" && header.id !== "Protocol",
                     ["bg-background"]: withFilters,
                   })}
-                >
-                  {!header.isPlaceholder && (
-                    <div
-                      onClick={() => {
-                        setParams({
-                          sortBy: header.id as TradesSortType,
-                          sortDir:
-                            sortBy === header.id
-                              ? sortDir === SortDir.ASC
-                                ? SortDir.DESC
-                                : sortDir === SortDir.DESC
-                                  ? SortDir.ASC
-                                  : SortDir.DESC
-                              : SortDir.DESC,
-                        })
-                      }}
-                      className={cn(
-                        "flex items-center gap-1 truncate",
-                        header.column.getCanSort()
-                          ? "cursor-pointer select-none hover:text-text"
-                          : "pointer-events-none"
-                      )}
-                    >
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-                    </div>
-                  )}
-                </TableHead>
+                ></TableHead>
               ))}
             </HeaderTableRow>
           ))}
@@ -204,14 +190,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                   <TableCell
                     key={cell.id}
                     className={cn(cell.column.id === "open_block_time" ? "w-[34px]" : "flex-1", {
-                      ["justify-end"]:
-                        cell.column.id === "PnL" ||
-                        cell.column.id === "size" ||
-                        cell.column.id === "leverage" ||
-                        cell.column.id === "Unr. PnL" ||
-                        cell.column.id === "Paid Fees" ||
-                        cell.column.id === "Liq. Price" ||
-                        cell.column.id === "open_block_time",
+                      ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Protocol",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

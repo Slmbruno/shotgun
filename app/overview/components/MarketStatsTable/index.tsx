@@ -81,15 +81,12 @@ const MarketStatsTable = ({ protocol }: Props) => {
               {headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  colSpan={header.colSpan}
+                  header={header}
                   className={cn("flex-1", {
                     ["justify-end"]:
                       header.id === "OI" || header.id === "Funding" || header.id === "Sentiment",
                   })}
-                >
-                  {!header.isPlaceholder &&
-                    flexRender(header.column.columnDef.header, header.getContext())}
-                </TableHead>
+                />
               ))}
             </HeaderTableRow>
           ))}
