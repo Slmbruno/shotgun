@@ -1,7 +1,7 @@
 "use client"
 
-import React, { Fragment, useEffect, useMemo, useState } from "react"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import React, { Fragment, useCallback, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { Search } from "lucide-react"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
@@ -19,7 +19,7 @@ import {
 } from "~/components/ui/Table"
 
 import { ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
-import { useIsDesktop } from "~/hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { MarketGlobalStats } from "~/types"
 import { cn } from "~/utils"
 import { useGlobalStatsAggregatedQuery } from "../../hooks"
@@ -43,9 +43,10 @@ const MarketsTable = () => {
     "marketsTab",
     parseAsStringLiteral(tabs).withDefault("tokens")
   )
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    "Avg. Funding Rate": activeTab === "tokens",
-  })
+
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(() => ({ "Avg. Funding Rate": activeTab === "tokens" }), [activeTab])
+  )
 
   const { data, isLoading } = useGlobalStatsAggregatedQuery({
     tokens: selectedTokens,
@@ -69,31 +70,22 @@ const MarketsTable = () => {
       return Array(20).fill({})
     }
 
-    if (!data) {
-      return []
-    }
+    if (!data) return []
 
-    if (!inputValue) {
-      // TODO: is this necessary?
-      return data
-    }
+    // if (!inputValue) {
+    //   // TODO: is this necessary?
+    //   return data
+    // }
 
     const filteredData = data?.filter((entry) => {
-      if (entry.aggregate_by === "TOKEN") {
-        return entry.token.denom.toLowerCase().includes(inputValue.toLowerCase())
-      }
+      const dataToSort =
+        entry.aggregate_by === "TOKEN" ? entry.token.denom : PROTOCOLS[entry.protocol].name
 
-      if (entry.aggregate_by === "PROTOCOL") {
-        return PROTOCOLS[entry.protocol].name.toLowerCase().includes(inputValue.toLowerCase())
-      }
+      return dataToSort.toLowerCase().includes(inputValue.toLowerCase())
     })
 
     return filteredData
   }, [inputValue, isLoading, data])
-
-  useEffect(() => {
-    setColumnVisibility({ "Avg. Funding Rate": activeTab === "tokens" })
-  }, [activeTab])
 
   const table = useReactTable<MarketGlobalStats>({
     data: tableData,

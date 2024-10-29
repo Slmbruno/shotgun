@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { useCallback, useMemo } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useIsDesktop } from "~/hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import TableFallback from "../../../../components/TableFallback"
 import { Skeleton } from "../../../../components/ui"
 import {
@@ -27,10 +27,9 @@ interface Props {
 const TradeActionsTable = ({ tradeId }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    "Size Delta": isDesktop,
-    "Market Price": isDesktop,
-  })
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(() => ({ "Size Delta": isDesktop, "Market Price": isDesktop }), [isDesktop])
+  )
 
   const { data: tableData, isLoading } = useTradeQuery(tradeId)
 
@@ -56,13 +55,6 @@ const TradeActionsTable = ({ tradeId }: Props) => {
     debugTable: true,
     manualPagination: true,
   })
-
-  useEffect(() => {
-    setColumnVisibility({
-      "Size Delta": isDesktop,
-      "Market Price": isDesktop,
-    })
-  }, [isDesktop])
 
   return (
     <>

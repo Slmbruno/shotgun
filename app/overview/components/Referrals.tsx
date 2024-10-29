@@ -13,7 +13,7 @@ const Referrals = () => {
   const wallet = useSettingsStore((s) => s.wallet)
 
   const referralQuery = useReferralStatsQuery()
-  const userAccountQuery = useGetUserAccount(wallet?.address)
+  const userAccountQuery = useGetUserAccount()
 
   const { formatCurrency } = useCurrencyFormatter()
 

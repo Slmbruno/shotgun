@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import React, { useCallback, useMemo } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
@@ -13,7 +13,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { useIsDesktop } from "~/hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { MarketGlobalStats } from "~/types"
 import { cn } from "~/utils"
 import { columns } from "./columns"
@@ -26,11 +26,16 @@ type Props = {
 const SentimentTable = ({ tableData, isLoading }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    Size: !isDesktop,
-    Traders: isDesktop,
-    Volume: isDesktop,
-  })
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        Size: !isDesktop,
+        Traders: isDesktop,
+        Volume: isDesktop,
+      }),
+      [isDesktop]
+    )
+  )
 
   const data = useMemo(
     () => (isLoading ? Array(10).fill({}) : tableData || []),
@@ -54,16 +59,6 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
     debugTable: true,
     manualPagination: true,
   })
-
-  useEffect(
-    () =>
-      setColumnVisibility({
-        Size: !isDesktop,
-        Traders: isDesktop,
-        Volume: isDesktop,
-      }),
-    [isDesktop]
-  )
 
   return (
     <>

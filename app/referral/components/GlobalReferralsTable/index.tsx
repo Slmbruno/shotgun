@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import React, { useCallback, useMemo } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import TableFallback from "~/components/TableFallback"
@@ -17,7 +17,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { useIsDesktop } from "~/hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { useSettingsStore } from "~/stores"
 import { ReferralStats, SortDir } from "~/types"
 import { cn } from "~/utils"
@@ -31,11 +31,17 @@ const GlobalReferralsTable = () => {
   const wallet = useSettingsStore((s) => s.wallet)
   const isDesktop = useIsDesktop()
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    Tier: isDesktop,
-    Orders: isDesktop,
-    "Total Orders": isDesktop,
-  })
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        Tier: isDesktop,
+        Orders: isDesktop,
+        "Total Orders": isDesktop,
+      }),
+      [isDesktop]
+    )
+  )
+
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
@@ -72,14 +78,6 @@ const GlobalReferralsTable = () => {
     debugTable: true,
     manualPagination: true,
   })
-
-  useEffect(() => {
-    setColumnVisibility({
-      Tier: isDesktop,
-      Orders: isDesktop,
-      "Total Orders": isDesktop,
-    })
-  }, [isDesktop])
 
   return (
     <>

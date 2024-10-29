@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import React, { useCallback, useMemo } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import TableFallback from "~/components/TableFallback"
@@ -17,7 +17,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { useIsDesktop } from "~/hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { SortDir } from "~/types"
 import { cn } from "~/utils"
 import { useUserLeaderboardQuery } from "../../hooks"
@@ -36,11 +36,16 @@ const MyReferralsTable = () => {
 
   const isDesktop = useIsDesktop()
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    Tier: isDesktop,
-    Orders: isDesktop,
-    "Date Registered": isDesktop,
-  })
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        Tier: isDesktop,
+        Orders: isDesktop,
+        "Date Registered": isDesktop,
+      }),
+      [isDesktop]
+    )
+  )
 
   const { data: tableData, isLoading } = useUserLeaderboardQuery(
     sortBy,
@@ -71,14 +76,6 @@ const MyReferralsTable = () => {
     debugTable: true,
     manualPagination: true,
   })
-
-  useEffect(() => {
-    setColumnVisibility({
-      Tier: isDesktop,
-      Orders: isDesktop,
-      "Date Registered": isDesktop,
-    })
-  }, [isDesktop])
 
   return (
     <>

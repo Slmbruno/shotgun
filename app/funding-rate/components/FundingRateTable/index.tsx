@@ -127,7 +127,6 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
 
   const isDesktop = useIsDesktop()
 
-  console.log(inputValue)
   return (
     <>
       <div className="flex items-center justify-between p-3 lg:mb-6 lg:p-0">

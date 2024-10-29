@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { useCallback, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import PerpsSwitch from "~/components/PerpsSwitch"
@@ -20,7 +20,7 @@ import {
 
 import FiltersDialog from "~/app/markets/components/FiltersDialog"
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
-import { useIsDesktop } from "~/hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { SortDir, Trade } from "~/types"
 import { cn } from "~/utils"
 import { useTradesQuery } from "../../hooks"
@@ -54,14 +54,19 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    PnL: !isOpen,
-    "Unr. PnL": isOpen,
-    "Liq. Price": isOpen && isDesktop,
-    Protocol: withFilters,
-    Leverage: isDesktop,
-    "Paid Fees": isDesktop,
-  })
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        PnL: !isOpen,
+        "Unr. PnL": isOpen,
+        "Liq. Price": isOpen && isDesktop,
+        Protocol: withFilters,
+        Leverage: isDesktop,
+        "Paid Fees": isDesktop,
+      }),
+      [isDesktop, isOpen, withFilters]
+    )
+  )
 
   const { data: tableData, isLoading } = useTradesQuery(
     selectedTokens,
@@ -95,18 +100,6 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     debugTable: true,
     manualPagination: true,
   })
-
-  useEffect(() => {
-    setColumnVisibility((prev) => ({
-      ...prev,
-      PnL: !isOpen,
-      "Unr. PnL": isOpen,
-      "Liq. Price": isOpen && isDesktop,
-      Protocol: withFilters,
-      Leverage: isDesktop,
-      "Paid Fees": isDesktop,
-    }))
-  }, [isDesktop, isOpen, withFilters])
 
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()

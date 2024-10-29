@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import React, { useCallback, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
 import { useTraderTradesQuery } from "~/app/orders/hooks"
@@ -17,7 +17,7 @@ import {
   TableRow,
 } from "../../../../components/ui/Table"
 import { ProtocolKeys } from "../../../../constants/protocols"
-import { useIsDesktop } from "../../../../hooks"
+import { useColumnVisibility, useIsDesktop } from "../../../../hooks"
 import { Trade, TradeStatus } from "../../../../types"
 import { cn } from "../../../../utils"
 import TradeDetailsSheet from "../../../orders/components/TradeDetailsSheet"
@@ -39,14 +39,19 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
 
   const isDesktop = useIsDesktop()
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    Protocol: isDesktop,
-    Leverage: isDesktop,
-    "Paid Fees": isDesktop,
-    PnL: activeTab === TradeStatus.CLOSE,
-    "Unr. PnL": activeTab === TradeStatus.OPEN,
-    "Liq. Price": activeTab === TradeStatus.OPEN && isDesktop,
-  })
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        Protocol: isDesktop,
+        Leverage: isDesktop,
+        "Paid Fees": isDesktop,
+        PnL: activeTab === TradeStatus.CLOSE,
+        "Unr. PnL": activeTab === TradeStatus.OPEN,
+        "Liq. Price": activeTab === TradeStatus.OPEN && isDesktop,
+      }),
+      [activeTab, isDesktop]
+    )
+  )
 
   const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
 
@@ -84,17 +89,6 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
     debugTable: true,
     manualPagination: true,
   })
-
-  useEffect(() => {
-    setColumnVisibility({
-      Protocol: isDesktop,
-      Leverage: isDesktop,
-      "Paid Fees": isDesktop,
-      PnL: activeTab === TradeStatus.CLOSE,
-      "Unr. PnL": activeTab === TradeStatus.OPEN,
-      "Liq. Price": activeTab === TradeStatus.OPEN && isDesktop,
-    })
-  }, [activeTab, isDesktop])
 
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()

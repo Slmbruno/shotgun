@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import React, { useCallback, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
 import PerpsSwitch from "~/components/PerpsSwitch"
@@ -20,7 +20,7 @@ import {
 import { TradeDetailsSheet } from "~/app/orders/components"
 import { useTraderTradesQuery } from "~/app/orders/hooks"
 import { ProtocolKeys } from "~/constants/protocols"
-import { useIsDesktop } from "~/hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { useSettingsStore } from "~/stores"
 import { Trade, TradeStatus } from "~/types"
 import { cn } from "~/utils"
@@ -38,10 +38,16 @@ const MyOrdersTable = ({ protocol }: Props) => {
     "orders",
     parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN)
   )
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
-    PnL: activeTab === TradeStatus.CLOSE,
-    "Unr. PnL": activeTab === TradeStatus.OPEN,
-  })
+
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        PnL: activeTab === TradeStatus.CLOSE,
+        "Unr. PnL": activeTab === TradeStatus.OPEN,
+      }),
+      [activeTab]
+    )
+  )
 
   const isDesktop = useIsDesktop()
   const wallet = useSettingsStore((s) => s.wallet)
@@ -86,15 +92,6 @@ const MyOrdersTable = ({ protocol }: Props) => {
     debugTable: true,
     manualPagination: true,
   })
-
-  useEffect(
-    () =>
-      setColumnVisibility({
-        PnL: activeTab === TradeStatus.CLOSE,
-        "Unr. PnL": activeTab === TradeStatus.OPEN,
-      }),
-    [activeTab]
-  )
 
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
