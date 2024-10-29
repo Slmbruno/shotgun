@@ -12,7 +12,7 @@ type ApiResponse = {
   referral_link: string
 }
 
-const useGetUserAccount = () => {
+const useGetUserAccount = (newAddress?: string) => {
   const address = useSettingsStore((s) => s.wallet?.address)
 
   return useQuery<ApiResponse>({
@@ -20,7 +20,7 @@ const useGetUserAccount = () => {
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/user_account/get_account_by_wallet_address`)
 
-      address && url.searchParams.append("wallet_address", address)
+      url.searchParams.append("wallet_address", newAddress ? newAddress : (address ?? ""))
 
       const res = await fetch(url.toString())
 

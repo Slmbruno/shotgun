@@ -14,7 +14,6 @@ import {
   SelectValue,
 } from "../../components/ui/Select"
 import { useIsDesktop } from "../../hooks"
-import { useSettingsStore } from "../../stores"
 import { Tier, tierLabelMap } from "../../types"
 import { copyClipboard } from "../../utils"
 import { formatAmount } from "../../utils/format"
@@ -88,10 +87,8 @@ const Referral = () => {
   )
   const isDesktop = useIsDesktop()
 
-  const wallet = useSettingsStore((s) => s.wallet)
-
   const referralStatsQuery = useReferralStatsQuery()
-  const userAccountQuery = useGetUserAccount(wallet?.address)
+  const userAccountQuery = useGetUserAccount()
   const referralTimeSeriesQuery = useReferralTimeSeriesQuery(tier)
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
