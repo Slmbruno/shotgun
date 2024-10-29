@@ -72,11 +72,6 @@ const MarketsTable = () => {
 
     if (!data) return []
 
-    // if (!inputValue) {
-    //   // TODO: is this necessary?
-    //   return data
-    // }
-
     const filteredData = data?.filter((entry) => {
       const dataToSort =
         entry.aggregate_by === "TOKEN" ? entry.token.denom : PROTOCOLS[entry.protocol].name

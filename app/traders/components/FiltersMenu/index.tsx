@@ -53,7 +53,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     }
 
     return (
-      !deepCompareFilters(Object.values(filters), activeFilters) || //TODO
+      !deepCompareFilters(Object.values(filters), activeFilters) ||
       isOpenOrders !== openOrders ||
       selectedTier !== tier ||
       !selectedProtocols.every((entry) => protocols.includes(entry)) ||

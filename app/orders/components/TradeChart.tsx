@@ -5,9 +5,9 @@ import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
+import { useCurrencyFormatter } from "../../../hooks"
 
 import { defaultChartOptions, zoomingOptions } from "../../../constants/charts"
-import { useCurrencyFormatter } from "../../../hooks"
 import { TradeStatus } from "../../../types"
 import { TimeSeriesEvent } from "../../../types/timeSeries"
 import { cn } from "../../../utils"
@@ -52,10 +52,7 @@ const TradeChart = ({
     let waitTimeInMinutes = 0
 
     if (data.length === 0) {
-      return {
-        hasEnoughData,
-        waitTimeInMinutes,
-      }
+      return { hasEnoughData, waitTimeInMinutes }
     }
 
     const datapoints = data[0].data
@@ -64,8 +61,8 @@ const TradeChart = ({
       hasEnoughData = false
 
       // Calculate the wait time if the timeseries has less than 3 datapoints
-      const remainingDataPoints = 3 - datapoints.length // Calculate how many points are needed to reach 3
-      waitTimeInMinutes = remainingDataPoints * 5 // Since each point arrives in a 5-minute interval
+      const remainingDataPoints = 3 - datapoints.length
+      waitTimeInMinutes = remainingDataPoints * 5
     }
 
     if (tradeStatus !== TradeStatus.OPEN) {
@@ -168,6 +165,7 @@ const TradeChart = ({
 
   const options: Highcharts.Options = {
     ...defaultChartOptions,
+    annotations,
     chart: {
       ...defaultChartOptions.chart,
       type: "areaspline",
@@ -244,7 +242,7 @@ const TradeChart = ({
         id: String((line as any).identifier),
         data: line.data,
         color,
-        animation: { defer: index * 1000 }, // animation delay
+        animation: { defer: index * 1000 },
         yAxis: index,
         threshold: 0, // INVERTED APPEARENCE
         zones: [
@@ -277,10 +275,7 @@ const TradeChart = ({
       type: "datetime",
       lineColor: "#606B83",
       dateTimeLabelFormats: { day: "%d %b" },
-      crosshair: {
-        dashStyle: "Dash",
-        color: defaultColor,
-      },
+      crosshair: { dashStyle: "Dash", color: defaultColor },
       labels: {
         y: 16,
         padding: 0,
@@ -326,23 +321,11 @@ const TradeChart = ({
           },
         ],
       },
-      {
-        ...yAxisOptions,
-        opposite: true, // y axis displayed on the opposite side
-      },
+      { ...yAxisOptions, opposite: true },
     ],
-    annotations: annotations,
     plotOptions: {
       areaspline: {
         marker: { radius: 4, lineColor: "#666666", lineWidth: 1 },
-      },
-      //TODO CHECK IF NECESSARY
-      series: {
-        lineWidth: 1,
-        marker: { enabled: false },
-        animation: { duration: 1000 },
-        threshold: null,
-        states: { select: { color: "#A9B0D1" } },
       },
     },
     tooltip: {

@@ -10,7 +10,6 @@ import Thread from "./Thread"
 const SocialFeed = () => {
   const { data } = useGetRecentCommentsQuery()
 
-  // TODO:  add snap effect on scroll list elements
   return (
     <Table>
       {data?.map((comment, index) => <Thread key={comment.id} comment={comment} index={index} />)}

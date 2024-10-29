@@ -18,7 +18,7 @@ const Indicator = () => (
 const FavoritesMenu = () => {
   const [selected, setSelected] = useState(0)
 
-  const { data } = useGetFavoritesList() //TODO: skeleton loader
+  const { data } = useGetFavoritesList()
 
   const { mutate: deleteMutation } = useDeleteFavoritesListMutation()
 

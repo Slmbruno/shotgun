@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Head from "next/head"
+import { UseQueryResult } from "@tanstack/react-query"
 import { Crosshair, User } from "lucide-react"
 import { parseAsArrayOf, parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
@@ -20,7 +21,7 @@ import Dropdown from "../../components/Dropdown"
 import { ProtocolKeys } from "../../constants/protocols"
 import { useIsDesktop } from "../../hooks"
 import useSettingsStore from "../../stores/useSettingsStore"
-import { Tier } from "../../types"
+import { Tier, TraderInsights as TraderInsightsType } from "../../types"
 import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
 import ProtocolsDialog from "./components/ProtocolsDialog"
 import { useTraderInsightsQuery } from "./hooks"
@@ -68,8 +69,11 @@ const Traders = () => {
     protocols,
     Object.values(filters).filter((filter) => filter.isActive),
     listId
-    //TODO :enabled only when isFavorites
   )
+
+  const { data, isLoading } = useMemo<UseQueryResult<TraderInsightsType, Error>>(() => {
+    return favorites ? favoritesTraderInsightsQuery : traderInsightsQuery
+  }, [favorites, favoritesTraderInsightsQuery, traderInsightsQuery])
 
   if (isDesktop) {
     return (
@@ -107,12 +111,7 @@ const Traders = () => {
             )}
 
             <Dropdown name="Trader Insights">
-              <TraderInsights
-                tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
-                isLoading={
-                  favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
-                }
-              />
+              <TraderInsights tableData={data} isLoading={isLoading} />
             </Dropdown>
 
             {/* <Dropdown name="Activity Feed" show={false}>
@@ -123,7 +122,7 @@ const Traders = () => {
                     : traderInsightsQuery.data?.activity_feed
                 }
                 isLoading={
-                  favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
+                 isLoading
                 }
               />
             </Dropdown> */}
@@ -168,12 +167,7 @@ const Traders = () => {
           selected === "Traders" ? (
             <TradersTable tier={tier} />
           ) : (
-            <TraderInsights
-              tableData={favorites ? favoritesTraderInsightsQuery.data : traderInsightsQuery.data}
-              isLoading={
-                favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
-              }
-            />
+            <TraderInsights tableData={data} isLoading={isLoading} />
           )
           // : (
           //   <ActivityFeed
@@ -183,7 +177,7 @@ const Traders = () => {
           //         : traderInsightsQuery.data?.activity_feed
           //     }
           //     isLoading={
-          //       favorites ? favoritesTraderInsightsQuery.isLoading : traderInsightsQuery.isLoading
+          //      isLoading
           //     }
           //   />
           // )

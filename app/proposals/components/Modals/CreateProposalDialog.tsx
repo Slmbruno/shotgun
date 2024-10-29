@@ -3,6 +3,8 @@ import { DialogTrigger } from "@radix-ui/react-dialog"
 import { Copy } from "lucide-react"
 import { toast } from "sonner"
 
+import { useSubmitProposalMutation } from "../../hooks"
+
 import Loader from "../../../../components/Loading"
 import { Button, Input, TextArea } from "../../../../components/ui"
 import {
@@ -19,11 +21,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../components/ui/Select"
+
 import { WALLET_MENU_WIDTH } from "../../../../constants"
 import { useSettingsStore } from "../../../../stores"
 import { copyClipboard } from "../../../../utils"
 import { formatAddress } from "../../../../utils/format"
-import { useSubmitProposalMutation } from "../../hooks"
 import { ProposalCategory } from "../../types"
 import { categoryLabelMap } from "../../utils"
 import ShareProposalDialog from "./ShareProposalDialog"
@@ -137,7 +139,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
     )
   }
 
-  if (shareProposalDialog && createdProposalId)
+  if (shareProposalDialog && createdProposalId) {
     return (
       <ShareProposalDialog
         id={createdProposalId}
@@ -148,6 +150,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
         }}
       />
     )
+  }
 
   // TODO: react hook form
   return (
