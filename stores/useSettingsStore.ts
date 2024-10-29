@@ -29,33 +29,6 @@ const initialGlobalColumnVisibility: VisibilityState = {
   max_drawdown_pnl: false,
 }
 
-const initialTraderColumnVisibility: VisibilityState = {
-  pnl: true,
-  total_gain: true,
-  total_loss: true,
-  avg_volume: true,
-  roi: true,
-  min_roi: true,
-  max_roi: true,
-  trade_count: true,
-  wins: true,
-  losses: true,
-  win_rate: true,
-  profit_rate: true,
-  win_loss_ratio: true,
-  order_pos_ratio: true,
-  pnl_ratio: true,
-  profit_factor: true,
-  avg_leverage: true,
-  min_leverage: true,
-  max_leverage: true,
-  avg_duration: true,
-  min_duration: true,
-  max_duration: true,
-  max_drawdown: true,
-  max_drawdown_pnl: true,
-}
-
 interface CurrencyInfo {
   id: string | null
   key: CurrencyKeys
@@ -74,9 +47,8 @@ interface Actions {
   connect: (newAddress: string) => void
   disconnect: () => void
   resetFilters: () => void
-  // updateCurrency: (currency: CurrencyInfo) => void
+
   toggleGlobalColumnVisibility: (option: string) => void
-  toggleTraderColumnVisibility: (option: string) => void
 
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
@@ -91,7 +63,6 @@ export interface SettingsState {
   dateFormat: DateFormat
   currency: CurrencyInfo
   globalColumnVisibility: VisibilityState
-  traderColumnVisibility: VisibilityState
   favorites: {
     fr: string[]
     oi: string[]
@@ -119,7 +90,6 @@ const useSettingsStore = create<SettingsState>()(
         },
         devMode: false,
         globalColumnVisibility: initialGlobalColumnVisibility,
-        traderColumnVisibility: initialTraderColumnVisibility,
         favorites: {
           fr: [],
           oi: [],
@@ -146,30 +116,6 @@ const useSettingsStore = create<SettingsState>()(
           },
           formatDate: (format) => {
             set({ dateFormat: format }, false, `formatDate (${format})`)
-          },
-          // updateCurrency: (newCurrency) => {
-          //   if (!newCurrency) return
-
-          //   set({ currency: newCurrency }, false, `updateCurrency(${newCurrency})`)
-          // },
-          toggleTraderColumnVisibility: (option: string) => {
-            const prevVisibilityState = { ...get().traderColumnVisibility }
-
-            const prevOptionState = prevVisibilityState[option]
-
-            let updatedOptions: VisibilityState = {}
-
-            if (prevOptionState === undefined) {
-              updatedOptions = { ...prevVisibilityState, [option]: false }
-            } else {
-              updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
-            }
-
-            set(
-              { traderColumnVisibility: updatedOptions },
-              false,
-              `toggleTraderColumnVisibility: ${option}`
-            )
           },
           toggleFRFavorite: (denom: string) => {
             set(
