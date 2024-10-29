@@ -1,6 +1,8 @@
 import React from "react"
 import { DialogDescription, DialogTrigger } from "@radix-ui/react-dialog"
 
+import useDeleteProposalMutation from "../../hooks/useDeleteProposalMutation"
+
 import { Button } from "../../../../components/ui"
 import {
   Dialog,
@@ -10,7 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../../../../components/ui/Dialog"
-import useDeleteProposalMutation from "../../hooks/useDeleteProposalMutation"
 
 interface Props {
   proposalId: string

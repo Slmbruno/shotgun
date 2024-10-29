@@ -4,6 +4,9 @@ import { useMemo } from "react"
 import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { useIsDesktop } from "../../hooks"
+import { useFRTimeSeriesByProtocolQuery } from "./hooks"
+
 import { TabButton } from "../../components/ui"
 import {
   Select,
@@ -12,17 +15,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../components/ui/Select"
+import FRStats from "./components/FRStats"
+import FundingRateChart from "./components/FundingRateChart"
+import FundingRateTable from "./components/FundingRateTable"
+
 import { allProtocols, ProtocolKeys } from "../../constants/protocols"
-import { useIsDesktop } from "../../hooks"
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
 import { mapSeriesData } from "../../utils/timeSeries"
 import Loading from "../loading"
 import { ComboboxDemo } from "../open-interest/components/Combobox"
 import useTokenPriceTimeSeriesQuery from "../open-interest/hooks/useTokenPriceTimeSeriesQuery"
-import FRStats from "./components/FRStats"
-import FundingRateChart from "./components/FundingRateChart"
-import FundingRateTable from "./components/FundingRateTable"
-import { useFRTimeSeriesByProtocolQuery } from "./hooks"
 
 function FundingRate() {
   const [{ token, tier, protocols, secondaryTab }, setParams] = useQueryStates({

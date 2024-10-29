@@ -1,6 +1,8 @@
 import React, { useState } from "react"
 import { Search } from "lucide-react"
 
+import { useTraderSearchMutation } from "../hooks/queries"
+
 import {
   Dialog,
   DialogContent,
@@ -9,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../components/ui/Dialog"
-import { useTraderSearchMutation } from "../hooks/queries"
+
 import { Button, Input } from "./ui"
 
 const SearchDialog = () => {

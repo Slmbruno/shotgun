@@ -2,8 +2,9 @@
 
 import React from "react"
 
-import { ProtocolKeys } from "../../../../constants/protocols"
 import { useCurrencyFormatter } from "../../../../hooks"
+
+import { ProtocolKeys } from "../../../../constants/protocols"
 import { cn } from "../../../../utils"
 import { formatPercentage } from "../../../../utils/format"
 import { OIEntry } from "../../types"

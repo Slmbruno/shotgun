@@ -4,6 +4,9 @@ import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useUserLeaderboardQuery } from "../../hooks"
+
 import TableFallback from "~/components/TableFallback"
 import TableFooter from "~/components/TableFooter"
 import { Skeleton } from "~/components/ui"
@@ -17,10 +20,8 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { SortDir } from "~/types"
 import { cn } from "~/utils"
-import { useUserLeaderboardQuery } from "../../hooks"
 import { UserReferralStats } from "../../types"
 import { columns } from "./columns"
 

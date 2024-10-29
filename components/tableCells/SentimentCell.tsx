@@ -3,6 +3,7 @@
 import React from "react"
 
 import { useIsDesktop } from "../../hooks"
+
 import { MarketGlobalStats } from "../../types"
 import { cn } from "../../utils"
 import { formatPercentage } from "../../utils/format"

@@ -6,10 +6,12 @@ import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 import { Search } from "lucide-react"
 
+import { useProposalsGlobalStatsQuery } from "./hooks"
+
 import { Input, Skeleton } from "../../components/ui"
 import { Layout, StatusList } from "./components"
+
 import { queryKeys } from "./constants/queryKeys"
-import { useProposalsGlobalStatsQuery } from "./hooks"
 import { ProposalCategory, ProposalsGlobalStats, ProposalStatus } from "./types"
 import { categoryURLPathMap, statusLabel } from "./utils"
 

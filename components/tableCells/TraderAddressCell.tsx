@@ -1,8 +1,9 @@
 import React from "react"
 import { Copy } from "lucide-react"
 
-import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
 import { useIsDesktop } from "../../hooks"
+
+import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
 import { copyClipboard } from "../../utils"
 import { formatAddress } from "../../utils/format"
 import { Image } from "../ui"

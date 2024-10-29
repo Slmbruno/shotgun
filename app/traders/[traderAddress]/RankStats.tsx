@@ -1,9 +1,11 @@
 import React, { useMemo } from "react"
 
+import { useTraderGeneralStatsQuery } from "../hooks"
+
 import { Image, ImagesStack, Skeleton } from "../../../components/ui"
+
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
 import Loading from "../../loading"
-import { useTraderGeneralStatsQuery } from "../hooks"
 import PolarChart from "./PolarChart"
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {

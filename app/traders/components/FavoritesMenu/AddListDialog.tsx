@@ -6,6 +6,8 @@ import { Plus } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
+import useAddFavoritesListMutation from "../../hooks/favorites/useAddFavoritesListMutation"
+
 import { Button, Input } from "~/components/ui"
 import {
   Dialog,
@@ -16,8 +18,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/Dialog"
-
-import useAddFavoritesListMutation from "../../hooks/favorites/useAddFavoritesListMutation"
 
 const FormSchema = z.object({
   name: z.string().min(1, { message: "Required" }),

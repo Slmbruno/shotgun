@@ -4,14 +4,16 @@ import { useState } from "react"
 import Head from "next/head"
 import { Settings } from "lucide-react"
 
+import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from "../../hooks"
+
 import ConnectButton from "../../components/ConnectButton"
 import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../components/ui"
 import UnderlineTab from "../../components/ui/UnderlineTab"
-import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from "../../hooks"
+import { StockChart } from "./components"
+
 import { useSettingsStore } from "../../stores"
 import { formatAmount, formatPercentage } from "../../utils/format"
 import { OrdersTable } from "../orders/components"
-import { StockChart } from "./components"
 
 const tabs = ["Routes", "Order Book"] as const
 type Tab = (typeof tabs)[number]

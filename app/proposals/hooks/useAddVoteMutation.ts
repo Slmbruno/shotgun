@@ -1,6 +1,7 @@
 import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+
 import { useSettingsStore } from "../../../stores"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../constants/queryKeys"

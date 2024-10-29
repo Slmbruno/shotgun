@@ -5,8 +5,9 @@ import { useParams, useRouter } from "next/navigation"
 import { File } from "lucide-react"
 import { toast } from "sonner"
 
-import { TabButton } from "~/components/ui"
+import { useAddVoteMutation, useDeleteVoteMutation, useFilteredProposalsQuery } from "../../hooks"
 
+import { TabButton } from "~/components/ui"
 import {
   Select,
   SelectContent,
@@ -14,9 +15,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../components/ui/Select"
-import { useSettingsStore } from "../../../../stores"
 import { Layout, SkeletonThread, Thread } from "../../components"
-import { useAddVoteMutation, useDeleteVoteMutation, useFilteredProposalsQuery } from "../../hooks"
+
+import { useSettingsStore } from "../../../../stores"
 import { ProposalSorting, ProposalStatus } from "../../types"
 import {
   categoryPathLabelMap,

@@ -3,17 +3,18 @@
 import React, { useMemo, useState } from "react"
 import { Clock, FileText } from "lucide-react"
 
-import { LiquidationCell } from "~/components/tableCells"
+import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
+import { useTradeTimeSeries } from "../hooks"
 
+import { LiquidationCell } from "~/components/tableCells"
 import { Image, Separator } from "../../../components/ui"
 import { Sheet, SheetContent, SheetTitle } from "../../../components/ui/Sheet"
+
 import { PROTOCOLS } from "../../../constants/protocols"
-import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
 import { Trade, TradeStatus } from "../../../types"
 import { cn, copyClipboard, getTimeDifference } from "../../../utils"
 import { formatAddress, formatAmount } from "../../../utils/format"
 import { TimeSeriesMap } from "../../../utils/timeSeries"
-import { useTradeTimeSeries } from "../hooks"
 import TradeActionsTable from "./TradeActionsTable"
 import TradeChart from "./TradeChart"
 

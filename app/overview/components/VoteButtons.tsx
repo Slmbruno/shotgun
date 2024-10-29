@@ -2,8 +2,9 @@ import React from "react"
 import { ArrowBigDown, ArrowBigUp } from "lucide-react"
 import { toast } from "sonner"
 
-import { useSettingsStore } from "~/stores"
 import { useAddUpVoteMutation, useDeleteUpVoteMutation } from "../hooks"
+
+import { useSettingsStore } from "~/stores"
 import { Comment } from "./SocialFeed/types"
 
 type Props = {

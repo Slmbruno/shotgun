@@ -3,9 +3,10 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowDown, ArrowUp, Circle, RefreshCcw, Square, X } from "lucide-react"
 
-import { formatAmount } from "~/utils/format"
 import { Cell } from "../../../../components/tableCells"
 import TransactionCell from "../../../../components/tableCells/TransactionCell"
+
+import { formatAmount } from "~/utils/format"
 import { TradeAction } from "../../../../types"
 
 const columnHelper = createColumnHelper<TradeAction>()

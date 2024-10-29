@@ -3,6 +3,8 @@
 import React, { useState } from "react"
 import { Filter } from "lucide-react"
 
+import { useIsDesktop, useMarketTokens } from "~/hooks"
+
 import { Button } from "~/components/ui"
 import {
   Dialog,
@@ -15,7 +17,6 @@ import {
 } from "~/components/ui/Dialog"
 
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
-import { useIsDesktop, useMarketTokens } from "~/hooks"
 import { cn } from "~/utils"
 import FilterRow from "./FiltersRow"
 

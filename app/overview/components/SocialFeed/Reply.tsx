@@ -4,6 +4,7 @@ import Identicon from "react-identicons"
 import { toast } from "sonner"
 
 import { useDateFormatter } from "~/hooks"
+
 import { useSettingsStore } from "~/stores"
 import { formatAddress } from "~/utils/format"
 import VoteButtons from "../VoteButtons"

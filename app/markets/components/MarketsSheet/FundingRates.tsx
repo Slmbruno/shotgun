@@ -3,7 +3,9 @@
 import React, { useMemo, useState } from "react"
 import { chunk } from "lodash" // Lodash for chunking arrays
 
-import useTokenPriceTimeSeriesQuery from "~/app/open-interest/hooks/useTokenPriceTimeSeriesQuery"
+import { useIsDesktop } from "../../../../hooks"
+import { useFundingRateByTokensAndProtocols } from "../../hooks"
+
 import { Image } from "../../../../components/ui"
 import {
   Carousel,
@@ -20,8 +22,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../components/ui/Select"
+
+import useTokenPriceTimeSeriesQuery from "~/app/open-interest/hooks/useTokenPriceTimeSeriesQuery"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
-import { useIsDesktop } from "../../../../hooks"
 import { AggregationType, Tier, tierLabelMap } from "../../../../types"
 import { cn } from "../../../../utils"
 import { formatPercentage } from "../../../../utils/format"
@@ -32,7 +35,6 @@ import {
   useFRTimeSeriesByTokenQuery,
 } from "../../../funding-rate/hooks"
 import Loading from "../../../loading"
-import { useFundingRateByTokensAndProtocols } from "../../hooks"
 
 const ITEMS_PER_SLIDE = 5
 

@@ -1,10 +1,12 @@
 import React from "react"
 import { Copy } from "lucide-react"
 
-import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
+import { useCurrencyFormatter } from "../../../hooks"
+
 import ConnectButton from "../../../components/ConnectButton"
 import { Separator, Skeleton } from "../../../components/ui"
-import { useCurrencyFormatter } from "../../../hooks"
+
+import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
 import { useSettingsStore } from "../../../stores"
 import { copyClipboard } from "../../../utils"
 import useReferralStatsQuery from "../../referral/hooks/useReferralStatsQuery"

@@ -6,13 +6,13 @@ import Link from "next/link"
 import { Book, Radio, User } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
+import { useIsDesktop } from "../../hooks"
+import useGlobalActivityFeedQuery from "./hooks/useGlobalActivityFeedQuery"
+
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import PerpsSwitch from "../../components/PerpsSwitch"
 import { Image } from "../../components/ui"
 import * as Select from "../../components/ui/Select"
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
-import { useIsDesktop } from "../../hooks"
-import ActivityFeed from "../traders/components/ActivityFeed"
 import {
   FollowersTable,
   MarketStatsTable,
@@ -23,7 +23,9 @@ import {
 import InfoPanel from "./components/InfoPanel"
 import Referrals from "./components/Referrals"
 import AddCommentDialog from "./components/SocialFeed/AddCommentDialog"
-import useGlobalActivityFeedQuery from "./hooks/useGlobalActivityFeedQuery"
+
+import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
+import ActivityFeed from "../traders/components/ActivityFeed"
 
 const Wrapper = ({
   route,

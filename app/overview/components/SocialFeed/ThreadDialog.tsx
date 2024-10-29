@@ -8,14 +8,15 @@ import Identicon from "react-identicons"
 import { toast } from "sonner"
 import { z } from "zod"
 
+import { useDateFormatter } from "~/hooks"
+import useAddCommentListMutation from "../../hooks/useAddCommentMutation"
+
 import { Button, TextArea } from "~/components/ui"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 
-import { useDateFormatter } from "~/hooks"
 import { useSettingsStore } from "~/stores"
 import { cn } from "~/utils"
 import { formatAddress } from "~/utils/format"
-import useAddCommentListMutation from "../../hooks/useAddCommentMutation"
 import VoteButtons from "../VoteButtons"
 import Reply from "./Reply"
 import { Comment } from "./types"

@@ -1,4 +1,5 @@
 import { FilteredProposalsArgs } from "../hooks/useFilteredProposalsQuery"
+
 import { ProposalSorting, ProposalStatus } from "../types"
 
 export const queryKeys = {

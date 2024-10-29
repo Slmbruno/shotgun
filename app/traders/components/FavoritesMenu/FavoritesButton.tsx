@@ -4,14 +4,15 @@ import React, { MouseEvent, useMemo } from "react"
 import { Star } from "lucide-react"
 import { toast } from "sonner"
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
-
-import { useSettingsStore } from "~/stores"
-import { cn } from "~/utils"
 import useAddFavoritesListMutation from "../../hooks/favorites/useAddFavoritesListMutation"
 import useAddUserToFavoritesListMutation from "../../hooks/favorites/useAddUserToFavoritesListMutation"
 import useDeleteUserToFavoritesListMutation from "../../hooks/favorites/useDeleteUserToFavoritesListMutation"
 import useGetFavoritesList from "../../hooks/favorites/useGetFavoritesList"
+
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
+
+import { useSettingsStore } from "~/stores"
+import { cn } from "~/utils"
 
 type Props = {
   traderAddress: string

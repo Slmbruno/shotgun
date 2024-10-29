@@ -6,9 +6,10 @@ import { usePathname } from "next/navigation"
 import { ChevronDown, Copy, Menu, User, Wallet } from "lucide-react"
 import { parseAsBoolean, useQueryState } from "nuqs"
 
+import { useCurrencyFormatter, useIsDesktop } from "../hooks"
+
 import NotificationsDialog from "../app/notifications-settings/NotificationsDialog"
 import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from "../constants"
-import { useCurrencyFormatter, useIsDesktop } from "../hooks"
 import { useSettingsStore } from "../stores"
 import { cn, copyClipboard } from "../utils"
 import { formatAddress } from "../utils/format"

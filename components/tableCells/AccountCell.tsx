@@ -5,6 +5,7 @@ import { Copy, User } from "lucide-react"
 import Identicon from "react-identicons"
 
 import { useIsDesktop } from "../../hooks"
+
 import { useSettingsStore } from "../../stores"
 import { TraderStats } from "../../types"
 import { cn, copyClipboard } from "../../utils"

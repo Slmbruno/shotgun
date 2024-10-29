@@ -1,6 +1,7 @@
 import React from "react"
 
 import { useIsDesktop } from "../../hooks"
+
 import { formatAmount } from "../../utils/format"
 
 type Props = {

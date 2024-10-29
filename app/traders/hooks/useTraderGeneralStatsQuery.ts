@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ProtocolKeys } from "../../../constants/protocols"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+
+import { ProtocolKeys } from "../../../constants/protocols"
 import { TraderGeneralStats } from "../../../types"
 import { queryKeys } from "../queryKeys"
 

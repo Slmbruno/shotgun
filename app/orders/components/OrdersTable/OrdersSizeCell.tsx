@@ -1,8 +1,9 @@
 import React from "react"
 
+import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
+
 import { SizeCell } from "~/components/tableCells"
 
-import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 import { Trade } from "~/types"
 
 type Props = {

@@ -3,8 +3,9 @@
 import React from "react"
 import Identicon from "react-identicons"
 
-import { UserReferralStats } from "~/app/referral/types"
 import { useIsDesktop } from "../../hooks"
+
+import { UserReferralStats } from "~/app/referral/types"
 import { cn, copyClipboard } from "../../utils"
 import { formatAddress } from "../../utils/format"
 

@@ -10,17 +10,19 @@ import {
 import { Search, Share2, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useSettingsStore } from "~/stores"
+import { useDebounce, useIsDesktop } from "../../../../hooks"
+import { useFRQuery } from "../../hooks"
+import { FREntry } from "../../hooks/useFRQuery"
+
 import TableFallback from "../../../../components/TableFallback"
 import TableFooter from "../../../../components/TableFooter"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import { TableBody } from "../../../../components/ui/Table"
+
+import { useSettingsStore } from "~/stores"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
-import { useDebounce, useIsDesktop } from "../../../../hooks"
 import { ExchangeType, exchangeTypeLabelMap } from "../../../../types"
 import { cn } from "../../../../utils"
-import { useFRQuery } from "../../hooks"
-import { FREntry } from "../../hooks/useFRQuery"
 import ExchangesDialog from "../ExchangesDialog"
 import SearchTokenDialog from "../SearchTokenDialog"
 import FRCell from "./FRCell"

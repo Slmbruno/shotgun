@@ -17,6 +17,9 @@ import {
 import { parseAsStringEnum, useQueryState } from "nuqs"
 import Identicon from "react-identicons"
 
+import { useIsDesktop } from "../../../hooks"
+import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
+
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import Dropdown from "../../../components/Dropdown"
 import PerpsSwitch from "../../../components/PerpsSwitch"
@@ -39,14 +42,13 @@ import {
   SelectValue,
 } from "../../../components/ui/Select"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
+import ActivityFeed from "../components/ActivityFeed"
+import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
+
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import { useIsDesktop } from "../../../hooks"
 import { Tier } from "../../../types"
 import { copyClipboard } from "../../../utils"
 import { formatAddress } from "../../../utils/format"
-import ActivityFeed from "../components/ActivityFeed"
-import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
-import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
 import RankStats from "./RankStats"
 import TraderOrdersTable from "./TraderOrdersTable"
 import TraderStats from "./TraderStats"

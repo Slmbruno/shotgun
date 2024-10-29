@@ -4,6 +4,8 @@ import { useState } from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
 import { parseAsString, useQueryState } from "nuqs"
 
+import { useMarketTokens } from "../../../hooks"
+
 import { Button, Image } from "../../../components/ui"
 import {
   Command,
@@ -14,7 +16,7 @@ import {
   CommandList,
 } from "../../../components/ui/Command"
 import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/Popover"
-import { useMarketTokens } from "../../../hooks"
+
 import { cn } from "../../../utils"
 
 export const ComboboxDemo = () => {

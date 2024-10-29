@@ -1,6 +1,9 @@
 import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
+import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
+import useOIRankingQuery, { OIRanking } from "../hooks/useOIRankingQuery"
+
 import { Image, Skeleton } from "../../../components/ui"
 import {
   Carousel,
@@ -10,12 +13,11 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "../../../components/ui/Carousel"
+
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
 import { ExchangeType } from "../../../types"
 import { cn } from "../../../utils"
 import { formatPercentage } from "../../../utils/format"
-import useOIRankingQuery, { OIRanking } from "../hooks/useOIRankingQuery"
 
 const StatsCard = ({
   title,

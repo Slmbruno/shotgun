@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
+
 import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
 import {
@@ -13,7 +15,6 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { MarketGlobalStats } from "~/types"
 import { cn } from "~/utils"
 import { columns } from "./columns"

@@ -8,6 +8,7 @@ import { Input } from "../../../components/ui"
 // import { GetServerSideProps } from 'next'
 
 import { AdminTable } from "../components"
+
 import { ProposalStatus } from "../types"
 import { statusLabel } from "../utils"
 

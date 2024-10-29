@@ -3,6 +3,7 @@
 import React from "react"
 
 import { Switch, TabSwitch } from "../../components/ui"
+
 import ManagePriceAlertsDialog from "./ManagePriceAlertsDialog"
 
 const SettingsToggle = ({ label }: { label: string }) => (

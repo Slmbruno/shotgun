@@ -1,6 +1,8 @@
 import React, { useState } from "react"
 import { useSearchParams } from "next/navigation"
 
+import { useProposalsQuery } from "../hooks"
+
 import {
   Select,
   SelectContent,
@@ -8,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../components/ui/Select"
-import { useProposalsQuery } from "../hooks"
+
 import { ProposalSorting, ProposalStatus } from "../types"
 import { statusColor } from "../utils"
 import ThreadSummary from "./ThreadSummary"

@@ -4,6 +4,7 @@ import React from "react"
 import { Skull } from "lucide-react"
 
 import { useCurrencyFormatter } from "../../hooks"
+
 import { Trade, TradeStatus } from "../../types"
 import LiquidationBar from "../LiquidationBar"
 

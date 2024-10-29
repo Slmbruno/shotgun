@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { SetValues } from "nuqs"
 
 import { useIsDesktop } from "../hooks"
+
 import { cn } from "../utils"
 import { formatAmount } from "../utils/format"
 import { Skeleton } from "./ui"

@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from "react"
 import { parseAsArrayOf, parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { useIsDesktop } from "~/hooks"
+
 import { Button, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import {
@@ -15,7 +17,6 @@ import {
 
 import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
-import { useIsDesktop } from "~/hooks"
 import { useSettingsStore } from "~/stores"
 import { Tier, tierLabelMap } from "~/types"
 import FilterItem from "./FilterItem"

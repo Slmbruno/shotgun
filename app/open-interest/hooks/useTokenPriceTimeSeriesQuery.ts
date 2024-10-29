@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { EventsTimeSeries } from "~/types/timeSeries"
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+
+import { EventsTimeSeries } from "~/types/timeSeries"
 import { Tier } from "../../../types"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"

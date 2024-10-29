@@ -5,9 +5,9 @@ import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
+import { useCurrencyFormatter } from "../hooks"
 
 import { defaultChartOptions, zoomingOptions } from "../constants/charts"
-import { useCurrencyFormatter } from "../hooks"
 import { TimeSeriesEvent } from "../types/timeSeries"
 import { formatPercentage } from "../utils/format"
 import { TimeSeriesMap } from "../utils/timeSeries"

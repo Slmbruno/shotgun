@@ -10,18 +10,20 @@ import {
 import { Search, Settings, Share2, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useSettingsStore } from "~/stores"
+import { useIsDesktop } from "../../../../hooks"
+import useDebounce from "../../../../hooks/useDebounce"
+import { useOIQuery } from "../../hooks"
+
 import TableFallback from "../../../../components/TableFallback"
 import TableFooter from "../../../../components/TableFooter"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import { TableBody } from "../../../../components/ui/Table"
+
+import { useSettingsStore } from "~/stores"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
-import { useIsDesktop } from "../../../../hooks"
-import useDebounce from "../../../../hooks/useDebounce"
 import { ExchangeType, exchangeTypeLabelMap } from "../../../../types"
 import { cn } from "../../../../utils"
 import ExchangesDialog from "../../../funding-rate/components/ExchangesDialog"
-import { useOIQuery } from "../../hooks"
 import { OIEntry } from "../../types"
 import OICell from "./OICell"
 

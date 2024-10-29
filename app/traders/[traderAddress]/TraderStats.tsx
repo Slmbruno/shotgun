@@ -1,16 +1,18 @@
 import React, { useMemo } from "react"
 
+import { useIsDesktop } from "../../../hooks"
+import { useTierStatsQuery, useTraderTimeSeries } from "../hooks"
+
 import LineChart from "../../../components/LineChart"
 import { Cell } from "../../../components/tableCells"
 import { Skeleton } from "../../../components/ui"
+
 import { ProtocolKeys } from "../../../constants/protocols"
-import { useIsDesktop } from "../../../hooks"
 import { Tier } from "../../../types"
 import { getTimeDifference } from "../../../utils"
 import { formatPercentage } from "../../../utils/format"
 import { mapTimeSeriesData } from "../../../utils/timeSeries"
 import Loading from "../../loading"
-import { useTierStatsQuery, useTraderTimeSeries } from "../hooks"
 
 interface WrapperProps {
   label: string

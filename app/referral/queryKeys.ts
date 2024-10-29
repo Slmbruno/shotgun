@@ -1,5 +1,6 @@
-import { SortDir, Tier } from "~/types"
 import { ReferralsSorting } from "./components/GlobalReferralsTable"
+
+import { SortDir, Tier } from "~/types"
 
 export const queryKeys = {
   referralStats: (wallet_address: string) => ["referralStats", wallet_address],

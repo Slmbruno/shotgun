@@ -5,6 +5,9 @@ import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useIsDesktop } from "~/hooks"
+import { useOITimeSeriesQueries } from "./hooks"
+import useTokenPriceTimeSeriesQuery from "./hooks/useTokenPriceTimeSeriesQuery"
+
 import { TabButton } from "../../components/ui"
 import {
   Select,
@@ -13,16 +16,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../components/ui/Select"
-import { allProtocols, ProtocolKeys } from "../../constants/protocols"
-import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
-import { mapSeriesData } from "../../utils/timeSeries"
-import Loading from "../loading"
 import { ComboboxDemo } from "./components/Combobox"
 import OIChart from "./components/OIChart"
 import OIStats from "./components/OIStats"
 import OpenInterestTable from "./components/OpenInterestTable"
-import { useOITimeSeriesQueries } from "./hooks"
-import useTokenPriceTimeSeriesQuery from "./hooks/useTokenPriceTimeSeriesQuery"
+
+import { allProtocols, ProtocolKeys } from "../../constants/protocols"
+import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
+import { mapSeriesData } from "../../utils/timeSeries"
+import Loading from "../loading"
 
 function OpenInterest() {
   const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({

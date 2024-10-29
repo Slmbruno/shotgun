@@ -1,12 +1,14 @@
 import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
+import useFRRankingQuery, { FRRanking } from "../hooks/useFRRankingQuery"
+
 import { Image, Skeleton } from "../../../components/ui"
+
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
 import { ExchangeType } from "../../../types"
 import { cn } from "../../../utils"
 import { formatPercentage } from "../../../utils/format"
-import useFRRankingQuery, { FRRanking } from "../hooks/useFRRankingQuery"
 
 const StatsCard = ({
   title,

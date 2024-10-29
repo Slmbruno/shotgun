@@ -5,6 +5,9 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { Search } from "lucide-react"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useGlobalStatsAggregatedQuery } from "../../hooks"
+
 import PerpsSwitch from "~/components/PerpsSwitch"
 import TableFallback from "~/components/TableFallback"
 import { Input, Skeleton, TabSwitch } from "~/components/ui"
@@ -19,10 +22,8 @@ import {
 } from "~/components/ui/Table"
 
 import { ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { MarketGlobalStats } from "~/types"
 import { cn } from "~/utils"
-import { useGlobalStatsAggregatedQuery } from "../../hooks"
 import FiltersDialog from "../FiltersDialog"
 import MarketsSheet from "../MarketsSheet"
 import { columns } from "./columns"

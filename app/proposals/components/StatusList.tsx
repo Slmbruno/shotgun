@@ -1,8 +1,10 @@
 import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
 
-import { Skeleton } from "../../../components/ui"
 import { useProposalsQuery } from "../hooks"
+
+import { Skeleton } from "../../../components/ui"
+
 import { ProposalSorting, ProposalStatus } from "../types"
 import { statusColor } from "../utils"
 import ThreadSummary from "./ThreadSummary"

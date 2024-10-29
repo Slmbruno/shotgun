@@ -1,6 +1,9 @@
 import React, { useState } from "react"
 import { useParams } from "next/navigation"
 
+import { useIsDesktop } from "../../../../hooks"
+import { useTierStatsQueries } from "../../hooks"
+
 import { Cell, DurationCell } from "../../../../components/tableCells"
 import { Skeleton } from "../../../../components/ui"
 import {
@@ -18,11 +21,10 @@ import {
   TableHeader,
   TableRow,
 } from "../../../../components/ui/Table"
+
 import { ProtocolKeys } from "../../../../constants/protocols"
-import { useIsDesktop } from "../../../../hooks"
 import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "../../../../types"
 import { formatAmount } from "../../../../utils/format"
-import { useTierStatsQueries } from "../../hooks"
 
 const tiers = Object.values(Tier)
 

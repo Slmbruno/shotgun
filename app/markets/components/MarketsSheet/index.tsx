@@ -2,17 +2,19 @@
 
 import React, { useMemo, useState } from "react"
 
-import { OrdersTable } from "~/app/orders/components"
-import { useTradesQuery } from "~/app/orders/hooks"
+import { useCurrencyFormatter, useIsDesktop } from "../../../../hooks"
+import { useAvgTraderStatsAggregatedQuery, useOpenInterestByTokensAndProtocols } from "../../hooks"
+
 import TreeMapChart from "../../../../components/TreeMapChart"
 import { Image, ImagesStack, Separator, TabButton } from "../../../../components/ui"
 import { Sheet, SheetContent } from "../../../../components/ui/Sheet"
+
+import { OrdersTable } from "~/app/orders/components"
+import { useTradesQuery } from "~/app/orders/hooks"
 import { PROTOCOLS } from "../../../../constants/protocols"
-import { useCurrencyFormatter, useIsDesktop } from "../../../../hooks"
 import { MarketGlobalStats, SortDir } from "../../../../types"
 import { cn } from "../../../../utils"
 import { formatPercentage } from "../../../../utils/format"
-import { useAvgTraderStatsAggregatedQuery, useOpenInterestByTokensAndProtocols } from "../../hooks"
 import BullsVSBearsCard from "./BullsVSBearsCard"
 import FundingRates from "./FundingRates"
 import OIStatsCards from "./OIStatsCards"

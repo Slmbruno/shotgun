@@ -4,6 +4,7 @@ import React from "react"
 import { Row } from "@tanstack/react-table"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
+
 import { Trade } from "../../types"
 import { Image } from "../ui"
 

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation"
 import Layout from "../components/Layout"
 import { Toaster } from "../components/ui/Sonner"
 import { TooltipProvider } from "../components/ui/Tooltip"
+
 import TanstackQueryClientProvider from "../context/TanstackQueryClientProvider"
 
 const AppProvider = ({ children }: { children: React.ReactNode }) => {

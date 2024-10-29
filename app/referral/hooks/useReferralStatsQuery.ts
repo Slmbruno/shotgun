@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+
 import { useSettingsStore } from "../../../stores"
 import { ReferralStats } from "../../../types"
 import handleApiResponse from "../../../utils/api"

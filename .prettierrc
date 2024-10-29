@@ -14,9 +14,11 @@
     "^(next/(.*)$)|^(next$)",
     "<THIRD_PARTY_MODULES>",
     "",
-    "^~/hooks/(.*)$",
+    "^~/hooks(/.*)?$",
+    "^[./]*hooks(/.*)?$",
     "",
-    "^~/components/(.*)$",
+    "^~/components(/.*)?$",
+    "^[./]*components(/.*)?$",
     "",
     "^~/(.*)$",
     "^[./]"

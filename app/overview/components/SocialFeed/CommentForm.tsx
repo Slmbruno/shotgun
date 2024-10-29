@@ -3,9 +3,10 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
+import { useAddCommentMutation } from "../../hooks"
+
 import { Button, TextArea } from "~/components/ui"
 
-import { useAddCommentMutation } from "../../hooks"
 import { Comment } from "./types"
 
 const FormSchema = z.object({

@@ -4,6 +4,8 @@ import { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useTradeQuery } from "../../hooks"
+
 import TableFallback from "../../../../components/TableFallback"
 import { Skeleton } from "../../../../components/ui"
 import {
@@ -15,9 +17,9 @@ import {
   TableHeader,
   TableRow,
 } from "../../../../components/ui/Table"
+
 import { TradeAction } from "../../../../types"
 import { cn } from "../../../../utils"
-import { useTradeQuery } from "../../hooks"
 import { columns } from "./columns"
 
 interface Props {

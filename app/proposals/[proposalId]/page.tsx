@@ -6,9 +6,11 @@ import { useParams } from "next/navigation"
 import { File } from "lucide-react"
 import { toast } from "sonner"
 
-import { useSettingsStore } from "../../../stores"
-import { Layout, SkeletonThread, Thread } from "../components"
 import { useAddVoteMutation, useDeleteVoteMutation, useProposalQuery } from "../hooks"
+
+import { Layout, SkeletonThread, Thread } from "../components"
+
+import { useSettingsStore } from "../../../stores"
 
 // interface Props {
 //   lastPage?: string

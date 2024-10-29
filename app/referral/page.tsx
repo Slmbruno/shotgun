@@ -5,6 +5,9 @@ import Head from "next/head"
 import { Copy } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
+import { useIsDesktop } from "../../hooks"
+import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "./hooks"
+
 import { Separator, Skeleton, TabButton } from "../../components/ui"
 import {
   Select,
@@ -13,15 +16,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../components/ui/Select"
-import { useIsDesktop } from "../../hooks"
+import { GlobalReferralsTable, MyReferralsTable } from "./components"
+import ReferralsChart from "./components/ReferralsChart"
+
 import { Tier, tierLabelMap } from "../../types"
 import { copyClipboard } from "../../utils"
 import { formatAmount } from "../../utils/format"
 import Loading from "../loading"
 import useGetUserAccount from "../traders/hooks/favorites/useGetUserAccount"
-import { GlobalReferralsTable, MyReferralsTable } from "./components"
-import ReferralsChart from "./components/ReferralsChart"
-import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "./hooks"
 
 const GraphCard = ({
   title,

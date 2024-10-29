@@ -1,8 +1,9 @@
-import { ProtocolKeys } from "~/constants/protocols"
-import { AggregationType } from "~/types"
 import { FRByTokensAndProtocolsArgs } from "./hooks/useFundingRateByTokensAndProtocols"
 import { GlobalStatsQueryArgs } from "./hooks/useGlobalStatsAggregatedQuery"
 import { OIByTokensAndProtocolsArgs } from "./hooks/useOpenInterestByTokensAndProtocols"
+
+import { ProtocolKeys } from "~/constants/protocols"
+import { AggregationType } from "~/types"
 
 export const queryKeys = {
   avgTraderStatsAggregated: (

@@ -6,6 +6,11 @@ import { UseQueryResult } from "@tanstack/react-query"
 import { Crosshair, User } from "lucide-react"
 import { parseAsArrayOf, parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { useIsDesktop } from "../../hooks"
+import { useTraderInsightsQuery } from "./hooks"
+import useFavoritesTraderInsightsQuery from "./hooks/favorites/useFavoritesTraderInsightsQuery"
+import useGetFavoritesList from "./hooks/favorites/useGetFavoritesList"
+
 import PerpsSwitch from "~/components/PerpsSwitch"
 import {
   Select,
@@ -14,19 +19,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/Select"
-
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import ConnectButton from "../../components/ConnectButton"
 import Dropdown from "../../components/Dropdown"
-import { ProtocolKeys } from "../../constants/protocols"
-import { useIsDesktop } from "../../hooks"
-import useSettingsStore from "../../stores/useSettingsStore"
-import { Tier, TraderInsights as TraderInsightsType } from "../../types"
 import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
 import ProtocolsDialog from "./components/ProtocolsDialog"
-import { useTraderInsightsQuery } from "./hooks"
-import useFavoritesTraderInsightsQuery from "./hooks/favorites/useFavoritesTraderInsightsQuery"
-import useGetFavoritesList from "./hooks/favorites/useGetFavoritesList"
+
+import { ProtocolKeys } from "../../constants/protocols"
+import useSettingsStore from "../../stores/useSettingsStore"
+import { Tier, TraderInsights as TraderInsightsType } from "../../types"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Traders", Icon: User },

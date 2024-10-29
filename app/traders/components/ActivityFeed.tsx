@@ -1,7 +1,9 @@
 import React from "react"
 
-import { Skeleton } from "../../../components/ui"
 import { useCurrencyFormatter } from "../../../hooks"
+
+import { Skeleton } from "../../../components/ui"
+
 import { ActivityFeed as ActivityFeedI } from "../../../types"
 import { cn, getTimeDifference } from "../../../utils"
 import { formatAddress } from "../../../utils/format"

@@ -14,6 +14,9 @@ import {
   useQueryStates,
 } from "nuqs"
 
+import { useIsDesktop } from "~/hooks"
+import useGetFavoritesList from "../../hooks/favorites/useGetFavoritesList"
+
 import TableFallback from "~/components/TableFallback"
 import TableFooter from "~/components/TableFooter"
 import { Skeleton } from "~/components/ui"
@@ -28,11 +31,9 @@ import {
 
 import useTradersQuery from "~/app/traders/hooks/useTradersQuery"
 import { ProtocolKeys } from "~/constants/protocols"
-import { useIsDesktop } from "~/hooks"
 import useSettingsStore from "~/stores/useSettingsStore"
 import { Pagination, SortDir, Tier, TraderStats } from "~/types"
 import { cn } from "~/utils"
-import useGetFavoritesList from "../../hooks/favorites/useGetFavoritesList"
 import { columns } from "./columns"
 
 const sortByArray = [

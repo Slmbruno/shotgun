@@ -1,11 +1,13 @@
 import React from "react"
 
-import { Image } from "../../../../components/ui"
-import { PROTOCOLS } from "../../../../constants/protocols"
 import { useCurrencyFormatter } from "../../../../hooks"
+import { OIByTokensAndProtocols } from "../../hooks/useOpenInterestByTokensAndProtocols"
+
+import { Image } from "../../../../components/ui"
+
+import { PROTOCOLS } from "../../../../constants/protocols"
 import { cn } from "../../../../utils"
 import { formatAmount, formatPercentage } from "../../../../utils/format"
-import { OIByTokensAndProtocols } from "../../hooks/useOpenInterestByTokensAndProtocols"
 
 type Props = {
   data: OIByTokensAndProtocols

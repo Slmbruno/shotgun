@@ -2,6 +2,7 @@ import React, { useMemo } from "react"
 import { Crown } from "lucide-react"
 
 import { useCurrencyFormatter } from "../../../../hooks"
+
 import { AvgTraderStats } from "../../../../types"
 import { cn } from "../../../../utils"
 import { formatAmount, formatPercentage } from "../../../../utils/format"

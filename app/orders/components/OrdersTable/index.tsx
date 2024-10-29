@@ -4,6 +4,9 @@ import { useCallback, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useTradesQuery } from "../../hooks"
+
 import PerpsSwitch from "~/components/PerpsSwitch"
 import TableFallback from "~/components/TableFallback"
 import TableFooter from "~/components/TableFooter"
@@ -20,10 +23,8 @@ import {
 
 import FiltersDialog from "~/app/markets/components/FiltersDialog"
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { SortDir, Trade } from "~/types"
 import { cn } from "~/utils"
-import { useTradesQuery } from "../../hooks"
 import TradeDetailsSheet from "../TradeDetailsSheet"
 import { columns } from "./columns"
 

@@ -6,10 +6,10 @@ import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
+import { useCurrencyFormatter } from "../../../hooks"
 
 import { defaultChartOptions } from "../../../constants/charts"
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import { useCurrencyFormatter } from "../../../hooks"
 import { SeriesMap } from "../../../utils/timeSeries"
 
 if (typeof Highcharts === "object") {

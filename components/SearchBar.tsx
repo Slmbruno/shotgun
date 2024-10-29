@@ -5,6 +5,7 @@ import useLocalStorageState from "use-local-storage-state"
 
 import { useClickOutside } from "../hooks"
 import { useTraderSearchMutation } from "../hooks/queries"
+
 import { cn } from "../utils"
 import { formatAddress } from "../utils/format"
 import { Input } from "./ui"

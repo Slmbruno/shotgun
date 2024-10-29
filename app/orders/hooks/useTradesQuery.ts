@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
+
 import { TradesSortType } from "~/app/orders/components/OrdersTable"
 import { ProtocolKeys } from "../../../constants/protocols"
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 import { SortDir, Trade } from "../../../types"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"

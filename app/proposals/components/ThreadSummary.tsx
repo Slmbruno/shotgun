@@ -1,6 +1,8 @@
 import React from "react"
 import { useRouter } from "next/navigation"
 
+import { useUpdateProposalMutation } from "../hooks"
+
 import {
   Select,
   SelectContent,
@@ -8,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../components/ui/Select"
-import { useUpdateProposalMutation } from "../hooks"
+
 import { Proposal, ProposalCategory, ProposalStatus } from "../types"
 import { categoryLabelMap } from "../utils"
 import { DeleteProposalDialog } from "./Modals"

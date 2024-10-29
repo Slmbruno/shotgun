@@ -2,11 +2,12 @@ import { useQueryClient } from "@tanstack/react-query"
 import { ArrowUp } from "lucide-react"
 import { toast } from "sonner"
 
+import { useAddVoteMutation, useDeleteVoteMutation } from "../hooks"
+
 import { useSettingsStore } from "../../../stores"
 import { cn } from "../../../utils"
 import { abbreviate } from "../../../utils/format"
 import { queryKeys } from "../constants/queryKeys"
-import { useAddVoteMutation, useDeleteVoteMutation } from "../hooks"
 import { Proposal } from "../types"
 
 interface WrapperProps {

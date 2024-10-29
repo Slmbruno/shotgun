@@ -3,6 +3,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Cell, EntryCell, SizeCell } from "../../../../components/tableCells"
 import LiquidationCell from "../../../../components/tableCells/LiquidationCell"
 import { Image } from "../../../../components/ui"
+
 import { PROTOCOLS } from "../../../../constants/protocols"
 import { Trade } from "../../../../types"
 import { getTimeDifference } from "../../../../utils"
