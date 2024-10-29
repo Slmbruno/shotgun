@@ -10,6 +10,7 @@ import { LiquidationCell } from "~/components/tableCells"
 import { Image, Separator } from "../../../components/ui"
 import { Sheet, SheetContent, SheetTitle } from "../../../components/ui/Sheet"
 
+import { TimeSeriesEvents } from "~/types/timeSeries"
 import { PROTOCOLS } from "../../../constants/protocols"
 import { Trade, TradeStatus } from "../../../types"
 import { cn, copyClipboard, getTimeDifference } from "../../../utils"
@@ -34,19 +35,6 @@ const TabButton = ({ active, children, ...props }: TabButtonProps) => {
       {children}
     </button>
   )
-}
-
-const mapSeriesData = (
-  //TODO
-  data: [string, { pnl: number | null; roi: number | null }][]
-): TimeSeriesMap => {
-  const timeSeriesData = data.map((entry) => ({
-    x: new Date(Number(entry[0]) * 1000).getTime(),
-    y: entry[1].pnl,
-    value: entry[1].roi,
-  }))
-
-  return [{ data: timeSeriesData }]
 }
 
 const Wrapper = ({ children }: { children: React.ReactNode }) => (
@@ -74,13 +62,31 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
         timeSeriesEvents: [],
       }
 
-    return {
-      timeSeriesData: mapSeriesData(Object.entries(data.timeseries)),
-      timeSeriesEvents: Object.entries(data.events).map(([timestamp, entry]) => ({
+    const mapSeriesData = (data: {
+      [x: string]: {
+        pnl: number
+        roi: number
+      }
+    }): TimeSeriesMap => {
+      const timeSeriesData = Object.entries(data).map((entry) => ({
+        x: new Date(Number(entry[0]) * 1000).getTime(),
+        y: entry[1].pnl,
+        value: entry[1].roi,
+      }))
+
+      return [{ data: timeSeriesData }]
+    }
+
+    const mapEventData = (events: TimeSeriesEvents) =>
+      Object.entries(events).map(([timestamp, entry]) => ({
         x: timestamp,
         y: data.timeseries[timestamp].pnl,
         stats: entry,
-      })),
+      }))
+
+    return {
+      timeSeriesData: mapSeriesData(data.timeseries),
+      timeSeriesEvents: mapEventData(data.events),
     }
   }, [data, isLoading])
 

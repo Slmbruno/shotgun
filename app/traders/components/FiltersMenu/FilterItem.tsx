@@ -10,7 +10,7 @@ import {
 } from "~/components/ui/Select"
 
 import { Filter } from "~/constants/filters"
-import { filterTypeLabelMap, statsKeysLabelMap } from "~/types"
+import { FilterType, filterTypeLabelMap, statsKeysLabelMap } from "~/types"
 import { cn } from "~/utils"
 
 type Props = {
@@ -42,11 +42,15 @@ const FilterItem = ({ filter, index, onUpdate }: Props) => {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {Object.entries(filterTypeLabelMap).map(([key, type]) => (
-              <SelectItem key={key} value={key}>
-                {type}
-              </SelectItem>
-            ))}
+            {/* {Object.entries(filterTypeLabelMap).map(([key, type]) => ( */}
+            <SelectItem value={FilterType.GREATER_THAN_EQUALS}>
+              {filterTypeLabelMap[FilterType.GREATER_THAN_EQUALS]}
+            </SelectItem>
+            <SelectItem value={FilterType.LOWER_THAN_EQUALS}>
+              {filterTypeLabelMap[FilterType.LOWER_THAN_EQUALS]}
+            </SelectItem>
+
+            {/* ))} */}
           </SelectContent>
         </Select>
 

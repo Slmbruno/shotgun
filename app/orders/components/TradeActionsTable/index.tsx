@@ -18,7 +18,7 @@ import {
   TableRow,
 } from "../../../../components/ui/Table"
 
-import { TradeAction } from "../../../../types"
+import { SortDir, TradeAction } from "../../../../types"
 import { cn } from "../../../../utils"
 import { columns } from "./columns"
 
@@ -68,6 +68,8 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
+                  sortDir={SortDir.DESC}
+                  sortBy="Time"
                   className={cn("flex-1", {
                     ["justify-end"]:
                       header.id === "Size Delta" ||
@@ -75,9 +77,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                       header.id === "Market Price" ||
                       header.id === "Collateral Delta",
                   })}
-                >
-                  {/* TODO {header.id === "Time" && <ChevronUp size={12} />} */}
-                </TableHead>
+                />
               ))}
             </HeaderTableRow>
           ))}

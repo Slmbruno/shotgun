@@ -14,7 +14,6 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter()
 
   useEffect(() => {
-    //TODO
     if (pathname === "/") {
       router.push("/traders")
     }
@@ -30,7 +29,6 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
           richColors
           toastOptions={
             {
-              // TODO : remove richcolors
               // unstyled: true,
               // classNames: {
               //   error: 'bg-red-400',

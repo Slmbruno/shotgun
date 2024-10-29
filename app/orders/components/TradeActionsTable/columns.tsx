@@ -14,6 +14,7 @@ const columnHelper = createColumnHelper<TradeAction>()
 export const columns = [
   columnHelper.display({
     header: "Time",
+    enableSorting: true,
     cell: ({ row }) => <TransactionCell action={row.original} />,
   }),
   columnHelper.display({
