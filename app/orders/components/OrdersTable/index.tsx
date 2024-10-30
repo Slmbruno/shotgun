@@ -62,7 +62,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         "Unr. PnL": isOpen,
         "Liq. Price": isOpen && isDesktop,
         Protocol: withFilters,
-        Leverage: isDesktop,
+        leverage: isDesktop,
         "Paid Fees": isDesktop,
       }),
       [isDesktop, isOpen, withFilters]

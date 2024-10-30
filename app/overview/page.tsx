@@ -110,7 +110,7 @@ function Overview() {
                           height={16}
                           className="rounded-full"
                         />
-                        <Select.SelectItem value={entry}>{entry}</Select.SelectItem>
+                        <Select.SelectItem value={entry}>{PROTOCOLS[entry].name}</Select.SelectItem>
                       </div>
                     ))}
                   </Select.SelectGroup>
@@ -189,7 +189,7 @@ function Overview() {
                           src={PROTOCOLS[entry].image}
                           className="size-4 shrink-0 rounded-full"
                         />
-                        <Select.SelectItem value={entry}>{entry}</Select.SelectItem>
+                        <Select.SelectItem value={entry}>{PROTOCOLS[entry].name}</Select.SelectItem>
                       </div>
                     ))}
                   </Select.SelectGroup>

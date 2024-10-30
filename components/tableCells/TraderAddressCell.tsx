@@ -35,13 +35,11 @@ const TraderAddressCell = ({ data, image }: Props) => {
               <Image
                 alt=""
                 src={PROTOCOLS[data.protocol].image}
-                className="size-3 shrink-0 rounded-full border border-background-surface2"
+                className="size-4 shrink-0 rounded-full border border-background-surface2"
               />
             )}
 
-            <p className="text-[#5689D6] group-hover:underline">
-              {formatAddress(data.wallet_address)}
-            </p>
+            <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
 
             <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={12} />
           </button>

@@ -1,8 +1,9 @@
 import { createColumnHelper } from "@tanstack/react-table"
+import { Skull } from "lucide-react"
 
 import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
 
-import { Trade } from "~/types"
+import { Trade, TradeStatus } from "~/types"
 import { getTimeDifference } from "~/utils"
 import OrdersSizeCell from "./OrdersSizeCell"
 
@@ -48,6 +49,13 @@ export const columns = [
   }),
   columnHelper.display({
     header: "PnL",
-    cell: ({ row }) => <Cell value={row.original.realised_pnl} />,
+    cell: ({ row }) => (
+      <div className="flex items-center gap-1 lg:gap-3">
+        {row.original.status === TradeStatus.LIQUIDATED && (
+          <Skull size={8} className="size-3 stroke-[#E57070] lg:size-4" />
+        )}
+        <Cell value={row.original.realised_pnl} />
+      </div>
+    ),
   }),
 ]

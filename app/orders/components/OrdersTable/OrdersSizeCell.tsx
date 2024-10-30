@@ -13,7 +13,7 @@ const OrdersSizeCell = ({ data }: Props) => {
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
-  if (isDesktop) return <p>{formatCurrency(data.size, { abbreviate: true })}</p>
+  if (isDesktop) return <p>{formatCurrency(data.size, { abbreviate: !isDesktop })}</p>
 
   return <SizeCell data={data} />
 }
