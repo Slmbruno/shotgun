@@ -36,7 +36,7 @@ import { Pagination, SortDir, Tier, TraderStats } from "~/types"
 import { cn } from "~/utils"
 import { columns } from "./columns"
 
-const sortByArray = [
+export const sortByArray = [
   "first_open_trade",
   "last_closed_trade",
   "pnl",

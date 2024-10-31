@@ -1,14 +1,13 @@
 "use client"
 
 import React from "react"
-import { Copy, User } from "lucide-react"
-import Identicon from "react-identicons"
+import { Copy } from "lucide-react"
 
 import { useIsDesktop } from "../../hooks"
 
-import { useSettingsStore } from "../../stores"
+import UserAvatar from "~/app/traders/components/UserAvatar"
 import { TraderStats } from "../../types"
-import { cn, copyClipboard } from "../../utils"
+import { copyClipboard } from "../../utils"
 import { formatAddress } from "../../utils/format"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 
@@ -19,7 +18,6 @@ type Props = {
 const AccountCell = ({ data }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const wallet = useSettingsStore((s) => s.wallet)
   // const [inputValue, setInputValue] = useState('')
 
   return (
@@ -75,25 +73,7 @@ const AccountCell = ({ data }: Props) => {
           </PopoverContent> 
         </Popover>*/}
 
-      {isDesktop && (
-        <div className="relative grid size-8">
-          <div
-            className={cn(
-              "grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3",
-              { "bg-primary": wallet?.address === data.wallet_address }
-            )}
-          >
-            {wallet?.address === data.wallet_address ? (
-              <User size={16} className="stroke-background" />
-            ) : (
-              <Identicon string={data.wallet_address} size={32} />
-            )}
-            {data.has_open_trade && (
-              <div className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light" />
-            )}
-          </div>
-        </div>
-      )}
+      <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
 
       <div className="flex flex-col gap-1">
         <Tooltip>

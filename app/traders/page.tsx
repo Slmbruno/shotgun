@@ -4,10 +4,17 @@ import { useMemo, useState } from "react"
 import Head from "next/head"
 import { UseQueryResult } from "@tanstack/react-query"
 import { Crosshair, User } from "lucide-react"
-import { parseAsArrayOf, parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
+import {
+  parseAsArrayOf,
+  parseAsBoolean,
+  parseAsInteger,
+  parseAsStringEnum,
+  parseAsStringLiteral,
+  useQueryStates,
+} from "nuqs"
 
 import { useIsDesktop } from "../../hooks"
-import { useTraderInsightsQuery } from "./hooks"
+import { useTraderInsightsQuery, useTradersQuery } from "./hooks"
 import useFavoritesTraderInsightsQuery from "./hooks/favorites/useFavoritesTraderInsightsQuery"
 import useGetFavoritesList from "./hooks/favorites/useGetFavoritesList"
 
@@ -24,10 +31,12 @@ import ConnectButton from "../../components/ConnectButton"
 import Dropdown from "../../components/Dropdown"
 import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
 import ProtocolsDialog from "./components/ProtocolsDialog"
+import TraderCard from "./components/TraderCard"
+import { sortByArray } from "./components/TradersTable"
 
 import { ProtocolKeys } from "../../constants/protocols"
 import useSettingsStore from "../../stores/useSettingsStore"
-import { Tier, TraderInsights as TraderInsightsType } from "../../types"
+import { Pagination, SortDir, Tier, TraderInsights as TraderInsightsType } from "../../types"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Traders", Icon: User },
@@ -38,12 +47,17 @@ const navItems: BottomMenuRoute[] = [
 const Traders = () => {
   const [selected, setSelected] = useState("Traders")
 
-  const [{ tier, favorites, openOrders, protocols }, setParams] = useQueryStates({
-    favorites: parseAsBoolean,
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
-    openOrders: parseAsBoolean.withDefault(false),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
-  })
+  const [{ tier, favorites, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
+    useQueryStates({
+      favorites: parseAsBoolean,
+      tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
+      openOrders: parseAsBoolean.withDefault(false),
+      protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
+      page: parseAsInteger.withDefault(0),
+      pageSize: parseAsInteger.withDefault(100),
+      sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
+      sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+    })
 
   const isDesktop = useIsDesktop()
 
@@ -70,6 +84,33 @@ const Traders = () => {
     protocols,
     Object.values(filters).filter((filter) => filter.isActive),
     listId
+  )
+
+  const [pagination] = useState<Pagination>([]) // TODO
+
+  const tradersAddresses = useMemo(() => {
+    if (!favorites) return []
+
+    const favoriteAddressesList = new Set<string>()
+
+    favoritesList?.forEach((list) =>
+      list.list_users.forEach((address) => favoriteAddressesList.add(address))
+    )
+
+    return Array.from(favoriteAddressesList)
+  }, [favorites, favoritesList])
+
+  const { data: tableData } = useTradersQuery(
+    tier,
+    sortBy,
+    sortDir,
+    pageSize * page,
+    pageSize,
+    protocols,
+    Object.values(filters).filter((filter) => filter.isActive),
+    pagination,
+    openOrders,
+    tradersAddresses
   )
 
   const { data, isLoading } = useMemo<UseQueryResult<TraderInsightsType, Error>>(() => {
@@ -163,27 +204,29 @@ const Traders = () => {
         <ProtocolsDialog />
       </div>
 
-      <div className="flex min-h-0 flex-1">
-        {
-          selected === "Traders" ? (
-            <TradersTable tier={tier} />
-          ) : (
+      {
+        selected === "Traders" ? (
+          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-3">
+            {tableData?.response.map((trader, index) => <TraderCard key={index} data={trader} />)}{" "}
+          </div>
+        ) : (
+          <div className="flex min-h-0 flex-1">
             <TraderInsights tableData={data} isLoading={isLoading} />
-          )
-          // : (
-          //   <ActivityFeed
-          //     data={
-          //       favorites
-          //         ? favoritesTraderInsightsQuery.data?.activity_feed
-          //         : traderInsightsQuery.data?.activity_feed
-          //     }
-          //     isLoading={
-          //      isLoading
-          //     }
-          //   />
-          // )
-        }
-      </div>
+          </div>
+        )
+        // : (
+        //   <ActivityFeed
+        //     data={
+        //       favorites
+        //         ? favoritesTraderInsightsQuery.data?.activity_feed
+        //         : traderInsightsQuery.data?.activity_feed
+        //     }
+        //     isLoading={
+        //      isLoading
+        //     }
+        //   />
+        // )
+      }
 
       <BottomMenu navItems={navItems} initialState={[selected, setSelected]} />
     </div>

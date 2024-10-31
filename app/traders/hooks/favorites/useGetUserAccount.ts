@@ -26,7 +26,7 @@ const useGetUserAccount = (newAddress?: string) => {
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(address),
+    enabled: Boolean(newAddress || address),
   })
 }
 

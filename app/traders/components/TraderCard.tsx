@@ -1,0 +1,69 @@
+import React from "react"
+
+import { useCurrencyFormatter } from "~/hooks"
+
+import { Separator } from "~/components/ui"
+
+import { TraderStats } from "~/types"
+import { copyClipboard, getTimeDifference } from "~/utils"
+import { formatAddress, formatAmount, formatPercentage } from "~/utils/format"
+import FavoritesButton from "./FavoritesMenu/FavoritesButton"
+import UserAvatar from "./UserAvatar"
+
+type Props = {
+  data: TraderStats
+}
+
+const TraderCard = ({ data }: Props) => {
+  const { formatCurrency } = useCurrencyFormatter()
+
+  return (
+    <div className="flex-1 rounded-lg border border-[#171821]">
+      <div className="flex justify-between bg-[#171821] px-3 py-2">
+        <div className="flex gap-2">
+          <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
+
+          <button
+            className="group flex items-center gap-1 lg:gap-2"
+            onClick={(e) => {
+              e.stopPropagation()
+              copyClipboard(data.wallet_address)
+            }}
+          >
+            <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
+          </button>
+        </div>
+
+        <div className="flex gap-2">
+          <p className="text-text-muted">Last Trade {getTimeDifference(data.last_closed_trade)}</p>
+          <Separator orientation="vertical" />
+          <FavoritesButton traderAddress={data.wallet_address} />
+        </div>
+      </div>
+
+      <div className="flex gap-3 p-3">
+        <div className="flex flex-1 flex-col gap-0.5">
+          <p className="text-text-secondary">PnL</p>
+          <p>{formatCurrency(data.pnl, { abbreviate: true })}</p>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-0.5">
+          <p className="text-text-secondary">ROI</p>
+          <p>{formatPercentage(data.roi)}</p>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-0.5">
+          <p className="text-text-secondary">TRADES</p>
+          <p>{formatAmount(data.trade_count, { abbreviate: true, precision: 1 })}</p>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-0.5">
+          <p className="text-text-secondary">WIN RATE</p>
+          <p>{formatPercentage(data.win_rate)}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default TraderCard
