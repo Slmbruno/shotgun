@@ -45,9 +45,9 @@ const navItems: BottomMenuRoute[] = [
 ]
 
 const Traders = () => {
+  const [pagination] = useState<Pagination>([]) // TODO
   const [selected, setSelected] = useState("Traders")
 
-  // TODO: duplicated on traders table
   const [{ tier, favorites, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
     useQueryStates({
       favorites: parseAsBoolean,
@@ -66,6 +66,32 @@ const Traders = () => {
   const filters = useSettingsStore((s) => s.filters)
 
   const { data: favoritesList } = useGetFavoritesList()
+
+  const tradersAddresses = useMemo(() => {
+    if (!favorites) return []
+
+    const favoriteAddressesList = new Set<string>()
+
+    favoritesList?.forEach((list) =>
+      list.list_users.forEach((address) => favoriteAddressesList.add(address))
+    )
+
+    return Array.from(favoriteAddressesList)
+  }, [favorites, favoritesList])
+
+  const tradersQuery = useTradersQuery(
+    tier,
+    sortBy,
+    sortDir,
+    pageSize * page,
+    pageSize,
+    protocols,
+    Object.values(filters).filter((filter) => filter.isActive),
+    pagination,
+    openOrders,
+    tradersAddresses
+  )
+
   const traderInsightsQuery = useTraderInsightsQuery(
     tier,
     protocols,
@@ -87,36 +113,6 @@ const Traders = () => {
     listId
   )
 
-  //TODO: duplicated on traders table
-  const [pagination] = useState<Pagination>([]) // TODO
-
-  //TODO: duplicated on traders table
-  const tradersAddresses = useMemo(() => {
-    if (!favorites) return []
-
-    const favoriteAddressesList = new Set<string>()
-
-    favoritesList?.forEach((list) =>
-      list.list_users.forEach((address) => favoriteAddressesList.add(address))
-    )
-
-    return Array.from(favoriteAddressesList)
-  }, [favorites, favoritesList])
-
-  //TODO: duplicated on traders table
-  const tradersQuery = useTradersQuery(
-    tier,
-    sortBy,
-    sortDir,
-    pageSize * page,
-    pageSize,
-    protocols,
-    Object.values(filters).filter((filter) => filter.isActive),
-    pagination,
-    openOrders,
-    tradersAddresses
-  )
-
   const { data, isLoading } = useMemo<UseQueryResult<TraderInsightsType, Error>>(() => {
     return favorites ? favoritesTraderInsightsQuery : traderInsightsQuery
   }, [favorites, favoritesTraderInsightsQuery, traderInsightsQuery])
@@ -135,7 +131,7 @@ const Traders = () => {
                 <PerpsSwitch />
               </div>
 
-              <TradersTable tier={tier} />
+              <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isLoading} />
             </div>
           </div>
 

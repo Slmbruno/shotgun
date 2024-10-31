@@ -5,17 +5,7 @@ import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { ChevronDown, ChevronUp } from "lucide-react"
-import {
-  parseAsArrayOf,
-  parseAsBoolean,
-  parseAsInteger,
-  parseAsStringEnum,
-  parseAsStringLiteral,
-  useQueryStates,
-} from "nuqs"
-
-import { useIsDesktop } from "~/hooks"
-import useGetFavoritesList from "../../hooks/favorites/useGetFavoritesList"
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import TableFallback from "~/components/TableFallback"
 import TableFooter from "~/components/TableFooter"
@@ -29,10 +19,8 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import useTradersQuery from "~/app/traders/hooks/useTradersQuery"
-import { ProtocolKeys } from "~/constants/protocols"
 import useSettingsStore from "~/stores/useSettingsStore"
-import { Pagination, SortDir, Tier, TraderStats } from "~/types"
+import { SortDir, TraderStats } from "~/types"
 import { cn } from "~/utils"
 import { columns } from "./columns"
 
@@ -51,70 +39,33 @@ export const sortByArray = [
 type SortType = (typeof sortByArray)[number]
 
 type Props = {
-  tier: Tier
+  data?: { response: TraderStats[]; total: number }
+  isLoading: boolean
 }
 
-const TradersTable = ({ tier }: Props) => {
-  const [pagination] = useState<Pagination>([]) // TODO
-
+const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const router = useRouter()
-  const isDesktop = useIsDesktop()
 
   const wallet = useSettingsStore((s) => s.wallet)
-  const filters = useSettingsStore((s) => s.filters)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
 
-  const [{ openOrders, page, pageSize, sortBy, sortDir, favorites, protocols }, setParams] =
-    useQueryStates({
-      favorites: parseAsBoolean,
-      openOrders: parseAsBoolean.withDefault(false),
-      page: parseAsInteger.withDefault(0),
-      pageSize: parseAsInteger.withDefault(100),
-      sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
-      sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-      protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
-    })
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
+    page: parseAsInteger.withDefault(0),
+    pageSize: parseAsInteger.withDefault(100),
+    sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
+    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+  })
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
-  const { data: favoritesList } = useGetFavoritesList()
-
-  const tradersAddresses = useMemo(() => {
-    if (!favorites) return []
-
-    const favoriteAddressesList = new Set<string>()
-
-    favoritesList?.forEach((list) =>
-      list.list_users.forEach((address) => favoriteAddressesList.add(address))
-    )
-
-    return Array.from(favoriteAddressesList)
-  }, [favorites, favoritesList])
-
-  const { data: tableData, isLoading } = useTradersQuery(
-    tier,
-    sortBy,
-    sortDir,
-    pageSize * page,
-    pageSize,
-    protocols,
-    Object.values(filters).filter((filter) => filter.isActive),
-    pagination,
-    openOrders,
-    tradersAddresses
-  )
 
   const data = useMemo(() => {
-    if (favorites) {
-      return isLoading ? Array(pageSize).fill({}) : tableData?.response || []
-    }
-
     return isLoading ? Array(pageSize).fill({}) : tableData?.response || []
-  }, [favorites, isLoading, pageSize, tableData?.response])
+  }, [isLoading, pageSize, tableData?.response])
 
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-8 w-full lg:h-9" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
         : columns,
     [isLoading]
   )
@@ -136,7 +87,7 @@ const TradersTable = ({ tier }: Props) => {
   const rowVirtualizer = useVirtualizer({
     overscan: 5,
     count: rows.length,
-    estimateSize: () => (isDesktop ? 60 : 48),
+    estimateSize: () => 60,
     getScrollElement: () => tableContainerRef.current,
     // measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
@@ -267,30 +218,16 @@ const TradersTable = ({ tier }: Props) => {
             )}
           </TableBody>
         </table>
-        {!isDesktop && (
-          <TableFooter
-            page={page}
-            pageSize={pageSize}
-            isLoading={isLoading}
-            total={tableData?.total}
-            hasData={Boolean(tableData)}
-            setParams={setParams}
-            showPageSize={isDesktop}
-          />
-        )}
       </div>
 
-      {isDesktop && (
-        <TableFooter
-          page={page}
-          pageSize={pageSize}
-          isLoading={isLoading}
-          total={tableData?.total}
-          hasData={Boolean(tableData)}
-          setParams={setParams}
-          showPageSize={isDesktop}
-        />
-      )}
+      <TableFooter
+        page={page}
+        pageSize={pageSize}
+        isLoading={isLoading}
+        total={tableData?.total}
+        hasData={Boolean(tableData)}
+        setParams={setParams}
+      />
     </>
   )
 }
