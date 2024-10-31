@@ -67,6 +67,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
       !deepCompareFilters(Object.values(filters), activeFilters) ||
       isOpenOrders !== openOrders ||
       selectedTier !== tier ||
+      selectedSort !== sortBy ||
       !selectedProtocols.every((entry) => protocols.includes(entry)) ||
       selectedProtocols.length !== protocols.length
     )
@@ -77,7 +78,9 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     openOrders,
     protocols,
     selectedProtocols,
+    selectedSort,
     selectedTier,
+    sortBy,
     tier,
   ])
 
