@@ -1,3 +1,5 @@
+"use client"
+
 import { useEffect, useState } from "react"
 
 // TODO: find a better way to detect desktop vs mobile

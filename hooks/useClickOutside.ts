@@ -1,3 +1,5 @@
+"use client"
+
 import { useEffect } from "react"
 
 function useClickOutside(ref: React.MutableRefObject<HTMLElement | null>, callback: () => void) {

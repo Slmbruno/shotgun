@@ -90,6 +90,7 @@ const TradersComparison = ({ data, header = true }: Props) => {
                 : formatAmount(short, { abbreviate: true })}
             {leverage ? "x" : ""}
           </p>
+
           {short > long && (
             <span className="pr-4">
               <Crown size={12} className="shrink-0 stroke-yellow-400" />
@@ -103,7 +104,7 @@ const TradersComparison = ({ data, header = true }: Props) => {
   return (
     <div className="flex h-full flex-col">
       {header && (
-        <div className="flex w-full items-center border-y border-border-background font-semibold">
+        <div className="ixtems-center flex w-full border-y border-border-background font-semibold">
           <div className="flex w-full items-center justify-end p-2 text-[#51B877]">BULLS</div>
           <div className="my-auto grid w-[125px] shrink-0 py-3" />
           <div className="flex w-full items-center p-2 text-[#E15252]">BEARS</div>

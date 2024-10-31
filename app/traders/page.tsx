@@ -31,7 +31,7 @@ import ConnectButton from "../../components/ConnectButton"
 import Dropdown from "../../components/Dropdown"
 import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
 import ProtocolsDialog from "./components/ProtocolsDialog"
-import TraderCard from "./components/TraderCard"
+import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
 
 import { ProtocolKeys } from "../../constants/protocols"
@@ -47,6 +47,7 @@ const navItems: BottomMenuRoute[] = [
 const Traders = () => {
   const [selected, setSelected] = useState("Traders")
 
+  // TODO: duplicated on traders table
   const [{ tier, favorites, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
     useQueryStates({
       favorites: parseAsBoolean,
@@ -86,8 +87,10 @@ const Traders = () => {
     listId
   )
 
+  //TODO: duplicated on traders table
   const [pagination] = useState<Pagination>([]) // TODO
 
+  //TODO: duplicated on traders table
   const tradersAddresses = useMemo(() => {
     if (!favorites) return []
 
@@ -100,7 +103,8 @@ const Traders = () => {
     return Array.from(favoriteAddressesList)
   }, [favorites, favoritesList])
 
-  const { data: tableData } = useTradersQuery(
+  //TODO: duplicated on traders table
+  const tradersQuery = useTradersQuery(
     tier,
     sortBy,
     sortDir,
@@ -204,29 +208,32 @@ const Traders = () => {
         <ProtocolsDialog />
       </div>
 
-      {
-        selected === "Traders" ? (
-          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-3">
-            {tableData?.response.map((trader, index) => <TraderCard key={index} data={trader} />)}{" "}
-          </div>
-        ) : (
-          <div className="flex min-h-0 flex-1">
-            <TraderInsights tableData={data} isLoading={isLoading} />
-          </div>
-        )
-        // : (
-        //   <ActivityFeed
-        //     data={
-        //       favorites
-        //         ? favoritesTraderInsightsQuery.data?.activity_feed
-        //         : traderInsightsQuery.data?.activity_feed
-        //     }
-        //     isLoading={
-        //      isLoading
-        //     }
-        //   />
-        // )
-      }
+      {selected === "Traders" ? (
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-3">
+          {tradersQuery.isLoading
+            ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
+            : tradersQuery.data?.response.map((trader, index) => (
+                <TraderCard key={index} data={trader} />
+              ))}
+        </div>
+      ) : (
+        <div className="flex min-h-0 flex-1">
+          <TraderInsights tableData={data} isLoading={isLoading} />
+        </div>
+      )}
+
+      {/*   : (
+         <ActivityFeed
+           data={
+             favorites
+               ? favoritesTraderInsightsQuery.data?.activity_feed
+               : traderInsightsQuery.data?.activity_feed
+           }
+           isLoading={
+            isLoading
+           }
+         />
+       ) */}
 
       <BottomMenu navItems={navItems} initialState={[selected, setSelected]} />
     </div>

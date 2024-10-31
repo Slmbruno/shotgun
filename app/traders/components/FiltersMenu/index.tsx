@@ -1,7 +1,13 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
-import { parseAsArrayOf, parseAsBoolean, parseAsStringEnum, useQueryStates } from "nuqs"
+import {
+  parseAsArrayOf,
+  parseAsBoolean,
+  parseAsStringEnum,
+  parseAsStringLiteral,
+  useQueryStates,
+} from "nuqs"
 
 import { useIsDesktop } from "~/hooks"
 
@@ -18,7 +24,7 @@ import {
 import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
 import { useSettingsStore } from "~/stores"
-import { Tier, tierLabelMap } from "~/types"
+import { SortDir, statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "~/types"
 import FilterItem from "./FilterItem"
 import ProtocolsDropdown from "./ProtocolsDropdown"
 
@@ -27,13 +33,16 @@ type Props = {
   onSubmit?: () => void
 }
 
+const sortingArray = ["roi", "pnl", "trade_count", "win_rate"]
 const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
-  const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
+  const [{ openOrders, tier, protocols, sortBy }, setParams] = useQueryStates({
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       envEnabledProtocols
     ),
+    sortBy: parseAsStringLiteral(sortingArray).withDefault("pnl"),
+    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
   const filters = useSettingsStore((s) => s.filters)
@@ -41,6 +50,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
   const isDesktop = useIsDesktop()
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
+  const [selectedSort, setSelectedSort] = useState(sortBy)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
 
   const [activeFilters, setActiveFilters] = useState(
@@ -111,10 +121,11 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
             />
           </div>
         </div>
+
         <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
           <p className="flex-1">Data Since</p>
 
-          <div className="flex-[2]">
+          <div className="flex-1">
             <Select
               defaultValue={selectedTier}
               onValueChange={(val) => setSelectedTier(val as Tier)}
@@ -136,13 +147,37 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
         <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
           <p className="flex-1">Protocols</p>
 
-          <div className="flex-[2]">
+          <div className="flex-1">
             <ProtocolsDropdown
               selectedProtocols={selectedProtocols}
               setSelectedProtocols={setSelectedProtocols}
             />
           </div>
         </div>
+
+        {!isDesktop && (
+          <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
+            <p className="flex-1">Sort by</p>
+
+            <div className="flex-1">
+              <Select
+                defaultValue={selectedSort}
+                onValueChange={(sort) => setSelectedSort(sort as TierStatsKeys)}
+              >
+                <SelectTrigger size="lg" className="w-full">
+                  <SelectValue placeholder="Sort By" />
+                </SelectTrigger>
+                <SelectContent>
+                  {sortingArray.map((entry) => (
+                    <SelectItem key={entry} value={entry}>
+                      Highest {statsKeysLabelMap[entry as TierStatsKeys]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        )}
 
         {activeFilters.map((entry, index) => (
           <FilterItem
@@ -169,6 +204,8 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
               openOrders: isOpenOrders,
               tier: selectedTier,
               protocols: selectedProtocols,
+              sortBy: selectedSort,
+              sortDir: SortDir.DESC,
             })
             onSubmit && onSubmit()
           }}

@@ -1,8 +1,9 @@
 import React from "react"
+import { useRouter } from "next/navigation"
 
 import { useCurrencyFormatter } from "~/hooks"
 
-import { Separator } from "~/components/ui"
+import { Separator, Skeleton } from "~/components/ui"
 
 import { TraderStats } from "~/types"
 import { copyClipboard, getTimeDifference } from "~/utils"
@@ -10,15 +11,60 @@ import { formatAddress, formatAmount, formatPercentage } from "~/utils/format"
 import FavoritesButton from "./FavoritesMenu/FavoritesButton"
 import UserAvatar from "./UserAvatar"
 
+export const SkeletonTraderCard = () => (
+  <div className="flex-1 rounded-lg border border-[#171821]">
+    <div className="flex justify-between bg-[#171821] px-3 py-2">
+      <div className="flex gap-2">
+        <Skeleton className="size-5 rounded-full" />
+
+        <Skeleton className="h-5 w-20" />
+      </div>
+
+      <Skeleton className="h-5 w-20" />
+    </div>
+
+    <div className="flex gap-3 p-3">
+      <div className="flex flex-1 flex-col gap-0.5">
+        <p className="text-text-secondary">PnL</p>
+        <Skeleton className="h-5" />
+      </div>
+
+      <div className="flex flex-1 flex-col gap-0.5">
+        <p className="text-text-secondary">ROI</p>
+
+        <Skeleton className="h-5" />
+      </div>
+
+      <div className="flex flex-1 flex-col gap-0.5">
+        <p className="text-text-secondary">TRADES</p>
+        <Skeleton className="h-5" />
+      </div>
+
+      <div className="flex flex-1 flex-col gap-0.5">
+        <p className="text-text-secondary">WIN RATE</p>
+        <Skeleton className="h-5" />
+      </div>
+    </div>
+  </div>
+)
+
 type Props = {
   data: TraderStats
 }
-
 const TraderCard = ({ data }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
+  const router = useRouter()
+
   return (
-    <div className="flex-1 rounded-lg border border-[#171821]">
+    <div
+      className="flex-1 rounded-lg border border-[#171821]"
+      onClick={() =>
+        router.push(
+          `/traders/${data.wallet_address}${data.protocol ? `?protocol=${data.protocol}` : ""}`
+        )
+      }
+    >
       <div className="flex justify-between bg-[#171821] px-3 py-2">
         <div className="flex gap-2">
           <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
