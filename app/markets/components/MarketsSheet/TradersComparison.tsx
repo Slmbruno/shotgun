@@ -23,10 +23,12 @@ const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
 
 interface Props {
   data: AvgTraderStats[] | undefined
+  longVolume: number
+  shortVolume: number
   header?: boolean
 }
 
-const TradersComparison = ({ data, header = true }: Props) => {
+const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Props) => {
   const { longStats, shortStats } = useMemo(() => {
     const longStats: AvgTraderStats[] = []
     const shortStats: AvgTraderStats[] = []
@@ -38,25 +40,31 @@ const TradersComparison = ({ data, header = true }: Props) => {
     return { longStats, shortStats }
   }, [data])
 
-  const Row = ({
+  const ComparisonRow = ({
     name,
     percentage,
     currency,
     className,
     leverage,
+    longVol,
+    shortVol,
+    title,
   }: {
     name: AvgTraderStatsKeys
     percentage?: boolean
     leverage?: boolean
     currency?: boolean
     className?: string
+    title?: string
+    longVol?: number
+    shortVol?: number
   }) => {
     const { formatCurrency } = useCurrencyFormatter()
 
     if (!longStats || !shortStats) return null
 
-    const long = Number(longStats[0][name])
-    const short = Number(shortStats[0][name])
+    const long = longVol ?? Number(longStats[0][name])
+    const short = shortVol ?? Number(shortStats[0][name])
 
     return (
       <div className={cn(className, "flex w-full flex-1 items-center")}>
@@ -78,7 +86,7 @@ const TradersComparison = ({ data, header = true }: Props) => {
         </div>
 
         <p className="my-auto grid w-[125px] shrink-0 place-content-center py-3 capitalize text-text-secondary">
-          {comparisonLabelMap[name]}
+          {title ?? comparisonLabelMap[name]}
         </p>
 
         <div className="flex size-full items-center justify-between">
@@ -112,13 +120,19 @@ const TradersComparison = ({ data, header = true }: Props) => {
       )}
 
       <div className="flex flex-col">
-        <Row name="avg_win_rate" percentage className="bg-[#171821]" />
-        <Row name="avg_volume" currency />
-        <Row name="avg_leverage" leverage className="bg-[#171821]" />
-        <Row name="avg_trade_count" />
-        <Row name="avg_pnl" className="bg-[#171821]" />
-        <Row name="avg_roi" percentage />
-        <Row name="avg_profit_rate" percentage className="bg-[#171821]" />
+        <ComparisonRow
+          name="avg_duration" // just as placeholder
+          title="Total Size"
+          longVol={longVolume}
+          shortVol={shortVolume}
+        />
+        <ComparisonRow name="avg_win_rate" percentage className="bg-[#171821]" />
+        <ComparisonRow name="avg_volume" currency />
+        <ComparisonRow name="avg_leverage" leverage className="bg-[#171821]" />
+        <ComparisonRow name="avg_trade_count" />
+        <ComparisonRow name="avg_pnl" className="bg-[#171821]" />
+        <ComparisonRow name="avg_roi" percentage />
+        <ComparisonRow name="avg_profit_rate" percentage className="bg-[#171821]" />
       </div>
     </div>
   )

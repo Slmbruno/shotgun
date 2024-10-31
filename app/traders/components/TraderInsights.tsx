@@ -18,26 +18,29 @@ const TraderInsights = ({ tableData }: Props) => {
   // const [activeTab, setActiveTab] = useState<Tab>("Sentiment")
   // const [activeLayout, setActiveLayout] = useState<"table" | "treemap">("table")
 
-  const { bullOrders, bearOrders, bullSentiment, shortSentiment } = useMemo(() => {
-    let bullOrders = 0
-    let bearOrders = 0
-    let shortVolume = 0
-    let longVolume = 0
+  const { bullOrders, bearOrders, bullSentiment, shortSentiment, longVolume, shortVolume } =
+    useMemo(() => {
+      let bullOrders = 0
+      let bearOrders = 0
+      let shortVolume = 0
+      let longVolume = 0
 
-    tableData?.global_stats.forEach((entry) => {
-      shortVolume += entry.short_total_volume
-      longVolume += entry.long_total_volume
-      bullOrders += entry.long_total_count
-      bearOrders += entry.short_total_count
-    })
+      tableData?.global_stats.forEach((entry) => {
+        shortVolume += entry.short_total_volume
+        longVolume += entry.long_total_volume
+        bullOrders += entry.long_total_count
+        bearOrders += entry.short_total_count
+      })
 
-    return {
-      bullSentiment: (longVolume / (longVolume + shortVolume)) * 100,
-      shortSentiment: (shortVolume / (longVolume + shortVolume)) * 100,
-      bullOrders,
-      bearOrders,
-    }
-  }, [tableData?.global_stats])
+      return {
+        bullSentiment: (longVolume / (longVolume + shortVolume)) * 100,
+        shortSentiment: (shortVolume / (longVolume + shortVolume)) * 100,
+        shortVolume,
+        longVolume,
+        bullOrders,
+        bearOrders,
+      }
+    }, [tableData?.global_stats])
 
   return (
     <div className="flex size-full flex-col">
@@ -66,7 +69,12 @@ const TraderInsights = ({ tableData }: Props) => {
         </div>
       </div>
 
-      <TradersComparison data={tableData?.avg_stats} header={false} />
+      <TradersComparison
+        data={tableData?.avg_stats}
+        header={false}
+        longVolume={longVolume}
+        shortVolume={shortVolume}
+      />
 
       {/*   <div className="flex items-center justify-between p-3">
        
