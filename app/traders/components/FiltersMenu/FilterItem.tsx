@@ -1,16 +1,9 @@
 import React, { useState } from "react"
 
 import { Checkbox, Input } from "~/components/ui"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select"
 
 import { Filter } from "~/constants/filters"
-import { FilterType, filterTypeLabelMap, statsKeysLabelMap } from "~/types"
+import { filterTypeLabelMap, statsKeysLabelMap } from "~/types"
 import { cn } from "~/utils"
 
 type Props = {
@@ -37,22 +30,19 @@ const FilterItem = ({ filter, index, onUpdate }: Props) => {
       </div>
 
       <div className="flex flex-1 items-center gap-2">
-        <Select defaultValue={filter.type} onValueChange={(type) => onUpdate(index, "type", type)}>
+        {/* <Select defaultValue={filter.type} onValueChange={(type) => onUpdate(index, "type", type)}>
           <SelectTrigger disabled={!filter.isActive} arrow={false}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {/* {Object.entries(filterTypeLabelMap).map(([key, type]) => ( */}
             <SelectItem value={FilterType.GREATER_THAN_EQUALS}>
               {filterTypeLabelMap[FilterType.GREATER_THAN_EQUALS]}
             </SelectItem>
             <SelectItem value={FilterType.LOWER_THAN_EQUALS}>
               {filterTypeLabelMap[FilterType.LOWER_THAN_EQUALS]}
             </SelectItem>
-
-            {/* ))} */}
           </SelectContent>
-        </Select>
+        </Select> */}
 
         <Input
           className="w-full"
@@ -60,6 +50,7 @@ const FilterItem = ({ filter, index, onUpdate }: Props) => {
           disabled={!filter.isActive}
           inputClassname="text-right"
           sufix={filter.symbol}
+          prefix={filterTypeLabelMap[filter.type]}
           onChange={(e) => {
             setInputValue(e.target.value)
             onUpdate(index, "value", Number(e.target.value))
