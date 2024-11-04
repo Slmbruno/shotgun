@@ -23,8 +23,8 @@ const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
 
 interface Props {
   data: AvgTraderStats[] | undefined
-  longVolume: number
-  shortVolume: number
+  longVolume?: number
+  shortVolume?: number
   header?: boolean
 }
 
