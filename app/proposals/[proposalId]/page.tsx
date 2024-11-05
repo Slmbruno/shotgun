@@ -34,7 +34,7 @@ const ProposalPage = (/* { lastPage }: Props */) => {
 
   const handleVoteClick = async (id: string) => {
     if (!connectedWallet) {
-      toast("You need to connect a wallet to vote on proposals")
+      toast.info("Connect a wallet to proceed!")
       return
     }
 

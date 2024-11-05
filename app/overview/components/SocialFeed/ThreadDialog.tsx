@@ -115,7 +115,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
             <button
               onClick={() => {
                 if (!wallet) {
-                  toast("Connect a wallet to proceed!")
+                  toast.info("Connect a wallet to proceed!")
                   return
                 }
 

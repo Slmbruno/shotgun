@@ -55,7 +55,7 @@ function ProposalCategoryPage() {
 
   const handleVoteClick = async (proposalId: string, hasVoted: boolean) => {
     if (!connectedWallet) {
-      toast("You need to connect a wallet to vote on proposals")
+      toast.info("Connect a wallet to proceed!")
       return
     }
 

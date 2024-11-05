@@ -48,7 +48,7 @@ const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
     e.stopPropagation()
 
     if (!wallet) {
-      toast("Connect a wallet to proceed!")
+      toast.info("Connect a wallet to proceed!")
       return
     }
 

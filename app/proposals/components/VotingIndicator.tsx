@@ -45,7 +45,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
 
   const handleVoteClick = async () => {
     if (!connectedWallet) {
-      toast("You need to connect a wallet to vote on proposals")
+      toast.info("Connect a wallet to proceed!")
       return
     }
 
