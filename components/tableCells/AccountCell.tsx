@@ -6,6 +6,7 @@ import { Copy } from "lucide-react"
 import { useIsDesktop } from "../../hooks"
 
 import UserAvatar from "~/app/traders/components/UserAvatar"
+
 import { TraderStats } from "../../types"
 import { copyClipboard } from "../../utils"
 import { formatAddress } from "../../utils/format"

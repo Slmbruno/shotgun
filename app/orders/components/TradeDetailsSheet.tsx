@@ -6,9 +6,9 @@ import { Clock, FileText } from "lucide-react"
 import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
 import { useTradeTimeSeries } from "../hooks"
 
-import { LiquidationCell } from "~/components/tableCells"
 import { Image, Separator } from "../../../components/ui"
 import { Sheet, SheetContent, SheetTitle } from "../../../components/ui/Sheet"
+import { LiquidationCell } from "~/components/tableCells"
 
 import { TimeSeriesEvents } from "~/types/timeSeries"
 import { PROTOCOLS } from "../../../constants/protocols"

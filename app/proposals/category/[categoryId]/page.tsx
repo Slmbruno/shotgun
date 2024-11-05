@@ -7,7 +7,6 @@ import { toast } from "sonner"
 
 import { useAddVoteMutation, useDeleteVoteMutation, useFilteredProposalsQuery } from "../../hooks"
 
-import { TabButton } from "~/components/ui"
 import {
   Select,
   SelectContent,
@@ -16,6 +15,7 @@ import {
   SelectValue,
 } from "../../../../components/ui/Select"
 import { Layout, SkeletonThread, Thread } from "../../components"
+import { TabButton } from "~/components/ui"
 
 import { useSettingsStore } from "../../../../stores"
 import { ProposalSorting, ProposalStatus } from "../../types"

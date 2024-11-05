@@ -18,12 +18,12 @@ import TableFallback from "../../../../components/TableFallback"
 import TableFooter from "../../../../components/TableFooter"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import { TableBody } from "../../../../components/ui/Table"
+import ExchangesDialog from "../../../funding-rate/components/ExchangesDialog"
 
 import { useSettingsStore } from "~/stores"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "../../../../types"
 import { cn } from "../../../../utils"
-import ExchangesDialog from "../../../funding-rate/components/ExchangesDialog"
 import { OIEntry } from "../../types"
 import OICell from "./OICell"
 

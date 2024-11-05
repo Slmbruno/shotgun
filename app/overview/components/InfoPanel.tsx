@@ -6,10 +6,10 @@ import useGlobalActivityFeedQuery from "../hooks/useGlobalActivityFeedQuery"
 
 import ConnectButton from "../../../components/ConnectButton"
 import Dropdown from "../../../components/Dropdown"
+import ActivityFeed from "../../traders/components/ActivityFeed"
 
 import { ProtocolKeys } from "../../../constants/protocols"
 import { useSettingsStore } from "../../../stores"
-import ActivityFeed from "../../traders/components/ActivityFeed"
 import MyOrdersTable from "./MyOrdersTable"
 import Referrals from "./Referrals"
 

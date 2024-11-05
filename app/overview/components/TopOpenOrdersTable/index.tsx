@@ -4,6 +4,9 @@ import React, { useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
+import { useTradesQuery } from "~/app/orders/hooks"
+
+import { TradeDetailsSheet } from "~/app/orders/components"
 import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
 import {
@@ -16,8 +19,6 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { TradeDetailsSheet } from "~/app/orders/components"
-import { useTradesQuery } from "~/app/orders/hooks"
 import { ProtocolKeys } from "~/constants/protocols"
 import { SortDir, Trade } from "~/types"
 import { cn } from "~/utils"

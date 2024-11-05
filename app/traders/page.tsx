@@ -18,6 +18,13 @@ import { useTraderInsightsQuery, useTradersQuery } from "./hooks"
 import useFavoritesTraderInsightsQuery from "./hooks/favorites/useFavoritesTraderInsightsQuery"
 import useGetFavoritesList from "./hooks/favorites/useGetFavoritesList"
 
+import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
+import ConnectButton from "../../components/ConnectButton"
+import Dropdown from "../../components/Dropdown"
+import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
+import ProtocolsDialog from "./components/ProtocolsDialog"
+import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
+import { sortByArray } from "./components/TradersTable"
 import PerpsSwitch from "~/components/PerpsSwitch"
 import {
   Select,
@@ -26,13 +33,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/Select"
-import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
-import ConnectButton from "../../components/ConnectButton"
-import Dropdown from "../../components/Dropdown"
-import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
-import ProtocolsDialog from "./components/ProtocolsDialog"
-import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
-import { sortByArray } from "./components/TradersTable"
 
 import { ProtocolKeys } from "../../constants/protocols"
 import useSettingsStore from "../../stores/useSettingsStore"

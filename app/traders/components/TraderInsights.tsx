@@ -3,6 +3,7 @@
 import React, { useMemo } from "react"
 
 import TradersComparison from "~/app/markets/components/MarketsSheet/TradersComparison"
+
 import { TraderInsights as TraderInsightsType } from "~/types"
 import { formatPercentage } from "~/utils/format"
 

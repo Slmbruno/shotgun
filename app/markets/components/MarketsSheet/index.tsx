@@ -4,13 +4,13 @@ import React, { useMemo, useState } from "react"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../../../hooks"
 import { useAvgTraderStatsAggregatedQuery, useOpenInterestByTokensAndProtocols } from "../../hooks"
+import { useTradesQuery } from "~/app/orders/hooks"
 
 import TreeMapChart from "../../../../components/TreeMapChart"
 import { Image, ImagesStack, Separator, TabButton } from "../../../../components/ui"
 import { Sheet, SheetContent } from "../../../../components/ui/Sheet"
-
 import { OrdersTable } from "~/app/orders/components"
-import { useTradesQuery } from "~/app/orders/hooks"
+
 import { PROTOCOLS } from "../../../../constants/protocols"
 import { MarketGlobalStats, SortDir } from "../../../../types"
 import { cn } from "../../../../utils"

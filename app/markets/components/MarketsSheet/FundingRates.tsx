@@ -4,7 +4,12 @@ import React, { useMemo, useState } from "react"
 import { chunk } from "lodash" // Lodash for chunking arrays
 
 import { useIsDesktop } from "../../../../hooks"
+import {
+  useFRTimeSeriesByProtocolQuery,
+  useFRTimeSeriesByTokenQuery,
+} from "../../../funding-rate/hooks"
 import { useFundingRateByTokensAndProtocols } from "../../hooks"
+import useTokenPriceTimeSeriesQuery from "~/app/open-interest/hooks/useTokenPriceTimeSeriesQuery"
 
 import { Image } from "../../../../components/ui"
 import {
@@ -22,18 +27,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../components/ui/Select"
+import FundingRateChart from "../../../funding-rate/components/FundingRateChart"
 
-import useTokenPriceTimeSeriesQuery from "~/app/open-interest/hooks/useTokenPriceTimeSeriesQuery"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
 import { AggregationType, Tier, tierLabelMap } from "../../../../types"
 import { cn } from "../../../../utils"
 import { formatPercentage } from "../../../../utils/format"
 import { mapSeriesData } from "../../../../utils/timeSeries"
-import FundingRateChart from "../../../funding-rate/components/FundingRateChart"
-import {
-  useFRTimeSeriesByProtocolQuery,
-  useFRTimeSeriesByTokenQuery,
-} from "../../../funding-rate/hooks"
 import Loading from "../../../loading"
 
 const ITEMS_PER_SLIDE = 5

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
+import { TradeDetailsSheet } from "~/app/orders/components"
 import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
 import {
@@ -15,7 +16,6 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { TradeDetailsSheet } from "~/app/orders/components"
 import { Trade } from "~/types"
 import { columns } from "./columns"
 

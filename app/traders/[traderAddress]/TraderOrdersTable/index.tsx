@@ -5,6 +5,7 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
 import { useColumnVisibility, useIsDesktop } from "../../../../hooks"
+import { useTraderTradesQuery } from "~/app/orders/hooks"
 
 import TableFallback from "../../../../components/TableFallback"
 import { Skeleton, TabSwitch } from "../../../../components/ui"
@@ -17,12 +18,11 @@ import {
   TableHeader,
   TableRow,
 } from "../../../../components/ui/Table"
+import TradeDetailsSheet from "../../../orders/components/TradeDetailsSheet"
 
-import { useTraderTradesQuery } from "~/app/orders/hooks"
 import { ProtocolKeys } from "../../../../constants/protocols"
 import { Trade, TradeStatus } from "../../../../types"
 import { cn } from "../../../../utils"
-import TradeDetailsSheet from "../../../orders/components/TradeDetailsSheet"
 import { columns } from "./columns"
 
 interface Props {

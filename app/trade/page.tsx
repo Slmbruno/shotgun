@@ -9,11 +9,11 @@ import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from "../../hooks
 import ConnectButton from "../../components/ConnectButton"
 import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../components/ui"
 import UnderlineTab from "../../components/ui/UnderlineTab"
+import { OrdersTable } from "../orders/components"
 import { StockChart } from "./components"
 
 import { useSettingsStore } from "../../stores"
 import { formatAmount, formatPercentage } from "../../utils/format"
-import { OrdersTable } from "../orders/components"
 
 const tabs = ["Routes", "Order Book"] as const
 type Tab = (typeof tabs)[number]

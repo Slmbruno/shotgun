@@ -1,8 +1,8 @@
 import React, { useState } from "react"
 import { Search } from "lucide-react"
 
-import { useIsDesktop } from "~/hooks"
 import { useTraderSearchMutation } from "../hooks/queries"
+import { useIsDesktop } from "~/hooks"
 
 import {
   Dialog,

@@ -4,9 +4,9 @@ import { useMemo } from "react"
 import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useIsDesktop } from "~/hooks"
 import { useOITimeSeriesQueries } from "./hooks"
 import useTokenPriceTimeSeriesQuery from "./hooks/useTokenPriceTimeSeriesQuery"
+import { useIsDesktop } from "~/hooks"
 
 import { TabButton } from "../../components/ui"
 import {

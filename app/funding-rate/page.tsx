@@ -5,6 +5,7 @@ import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useIsDesktop } from "../../hooks"
+import useTokenPriceTimeSeriesQuery from "../open-interest/hooks/useTokenPriceTimeSeriesQuery"
 import { useFRTimeSeriesByProtocolQuery } from "./hooks"
 
 import { TabButton } from "../../components/ui"
@@ -15,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../components/ui/Select"
+import { ComboboxDemo } from "../open-interest/components/Combobox"
 import FRStats from "./components/FRStats"
 import FundingRateChart from "./components/FundingRateChart"
 import FundingRateTable from "./components/FundingRateTable"
@@ -23,8 +25,6 @@ import { allProtocols, ProtocolKeys } from "../../constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
 import { mapSeriesData } from "../../utils/timeSeries"
 import Loading from "../loading"
-import { ComboboxDemo } from "../open-interest/components/Combobox"
-import useTokenPriceTimeSeriesQuery from "../open-interest/hooks/useTokenPriceTimeSeriesQuery"
 
 function FundingRate() {
   const [{ token, tier, protocols, secondaryTab }, setParams] = useQueryStates({

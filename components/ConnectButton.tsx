@@ -1,9 +1,9 @@
 import React, { useState } from "react"
 
 import { useIsDesktop } from "../hooks"
-
 import useCreateUserMutation from "~/app/traders/hooks/favorites/useCreateUserMutation"
 import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
+
 import { useSettingsStore } from "../stores"
 import { Button, Input } from "./ui"
 import {

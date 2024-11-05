@@ -4,6 +4,8 @@ import React, { useState } from "react"
 import Link from "next/link"
 import { Bell, Settings } from "lucide-react"
 
+import useGlobalActivityFeedQuery from "../overview/hooks/useGlobalActivityFeedQuery"
+
 import { Button } from "../../components/ui"
 import {
   Dialog,
@@ -15,11 +17,10 @@ import {
   DialogTrigger,
 } from "../../components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/Popover"
+import ActivityFeed from "../traders/components/ActivityFeed"
 
 import { ProtocolKeys } from "../../constants/protocols"
 import { useSettingsStore } from "../../stores"
-import useGlobalActivityFeedQuery from "../overview/hooks/useGlobalActivityFeedQuery"
-import ActivityFeed from "../traders/components/ActivityFeed"
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)

@@ -6,6 +6,7 @@ import { Copy } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../hooks"
+import useGetUserAccount from "../traders/hooks/favorites/useGetUserAccount"
 import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "./hooks"
 
 import { Separator, Skeleton, TabButton } from "../../components/ui"
@@ -23,7 +24,6 @@ import { Tier, tierLabelMap } from "../../types"
 import { copyClipboard } from "../../utils"
 import { formatAmount } from "../../utils/format"
 import Loading from "../loading"
-import useGetUserAccount from "../traders/hooks/favorites/useGetUserAccount"
 
 const GraphCard = ({
   title,

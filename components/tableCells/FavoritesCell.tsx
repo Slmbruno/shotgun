@@ -2,6 +2,7 @@ import React from "react"
 import { Check } from "lucide-react"
 
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
+
 import { useSettingsStore } from "../../stores"
 import { TraderStats } from "../../types"
 

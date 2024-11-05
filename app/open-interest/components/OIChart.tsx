@@ -5,8 +5,8 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 
-import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 import { useCurrencyFormatter } from "../../../hooks"
+import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import { defaultChartOptions } from "../../../constants/charts"
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"

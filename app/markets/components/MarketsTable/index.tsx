@@ -5,8 +5,8 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { Search } from "lucide-react"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { useGlobalStatsAggregatedQuery } from "../../hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import PerpsSwitch from "~/components/PerpsSwitch"
 import TableFallback from "~/components/TableFallback"

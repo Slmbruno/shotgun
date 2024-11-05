@@ -13,8 +13,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../../../components/ui/Dialog"
-
 import FilterRow from "~/app/markets/components/FiltersDialog/FiltersRow"
+
 import { allProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
 
 type Props = {

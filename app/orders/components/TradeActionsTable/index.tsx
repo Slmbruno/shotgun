@@ -3,8 +3,8 @@
 import { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
 import { useTradeQuery } from "../../hooks"
+import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import TableFallback from "../../../../components/TableFallback"
 import { Skeleton } from "../../../../components/ui"
