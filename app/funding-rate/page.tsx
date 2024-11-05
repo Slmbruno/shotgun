@@ -116,7 +116,7 @@ function FundingRate() {
             </Select>
           </div>
 
-          <div className="grid h-96">
+          <div className="grid h-[360px]">
             {frTimeSeriesQuery.isLoading ? (
               <div className="grid place-content-center">
                 <Loading />

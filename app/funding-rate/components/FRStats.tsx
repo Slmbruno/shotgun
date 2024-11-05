@@ -19,10 +19,10 @@ const StatsCard = ({
   isLoading?: boolean
 }) => {
   return (
-    <div className="flex-1 rounded-lg border-border-background py-2 lg:border">
+    <div className="flex-1 rounded-lg border-border-background p-4 lg:border">
       <h2 className="mb-4 whitespace-nowrap">{title}</h2>
 
-      <div className="flex h-[148px] flex-col gap-3">
+      <div className="flex h-[148px] flex-col gap-3 lg:h-[100px]">
         {query.isLoading
           ? Array(4)
               .fill({})
@@ -87,7 +87,7 @@ const FRStats = ({ denom, exchange, protocols }: Props) => {
   })
 
   return (
-    <div className="flex gap-4 px-4 py-3 lg:w-[20%] lg:flex-col lg:gap-6">
+    <div className="flex gap-4 lg:w-[20%] lg:flex-col lg:gap-6">
       <StatsCard title="Highest Funding Rate" query={highestFRQuery} />
       <StatsCard title="Lowest Funding Rate" query={lowestFRQuery} />
     </div>

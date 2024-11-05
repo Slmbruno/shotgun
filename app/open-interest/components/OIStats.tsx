@@ -35,7 +35,7 @@ const StatsCard = ({
     <div className="flex-1 rounded-lg border-border-background lg:border lg:p-4">
       <h2 className="mb-4 whitespace-nowrap">{title}</h2>
 
-      <div className="flex h-[116px] flex-col gap-3">
+      <div className="flex h-[100px] flex-col gap-3">
         {query.isLoading
           ? Array(4)
               .fill({})
