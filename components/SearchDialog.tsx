@@ -1,6 +1,7 @@
 import React, { useState } from "react"
 import { Search } from "lucide-react"
 
+import { useIsDesktop } from "~/hooks"
 import { useTraderSearchMutation } from "../hooks/queries"
 
 import {
@@ -17,6 +18,8 @@ import { Button, Input } from "./ui"
 const SearchDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [inputValue, setInputValue] = useState("")
+
+  const isDesktop = useIsDesktop()
 
   const { mutate } = useTraderSearchMutation()
 
@@ -40,7 +43,7 @@ const SearchDialog = () => {
         </div>
       </DialogTrigger>
 
-      <DialogContent>
+      <DialogContent onOpenAutoFocus={(e) => !isDesktop && e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>Search</DialogTitle>
         </DialogHeader>
