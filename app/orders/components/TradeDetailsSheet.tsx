@@ -171,7 +171,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
           {activeTab === "Trade Details" ? (
             <div className="custom-scrollbar overflow-auto border-t border-border-background px-4 py-2 lg:px-6 lg:py-3">
               <Wrapper>
-                <p className="text-text-secondary">Current Price (1d)</p>
+                <p className="text-text-secondary">Current Price ({trade.index_token.denom})</p>
                 <p>{formatCurrency(trade.index_token.price)}</p>
               </Wrapper>
 
