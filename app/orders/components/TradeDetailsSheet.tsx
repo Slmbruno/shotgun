@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
-import { Clock, FileText } from "lucide-react"
+import { ArrowUpRight, Clock, FileText } from "lucide-react"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
 import { useTradeTimeSeries } from "../hooks"
@@ -13,7 +13,7 @@ import { LiquidationCell } from "~/components/tableCells"
 import { TimeSeriesEvents } from "~/types/timeSeries"
 import { PROTOCOLS } from "../../../constants/protocols"
 import { Trade, TradeStatus } from "../../../types"
-import { cn, copyClipboard, getTimeDifference } from "../../../utils"
+import { cn, getTimeDifference } from "../../../utils"
 import { formatAddress, formatAmount } from "../../../utils/format"
 import { TimeSeriesMap } from "../../../utils/timeSeries"
 import TradeActionsTable from "./TradeActionsTable"
@@ -229,12 +229,11 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <Wrapper>
                 <p className="text-text-secondary">Trader</p>
 
-                <button
+                <a
+                  href={`/traders/${trade.wallet_address}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group flex items-center gap-1 lg:gap-2"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    copyClipboard(trade.wallet_address)
-                  }}
                 >
                   <Image
                     alt=""
@@ -242,7 +241,8 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                     className="size-4 rounded-full border border-border"
                   />
                   <p className="text-[#5689D6] underline">{formatAddress(trade.wallet_address)}</p>
-                </button>
+                  <ArrowUpRight className="size-3 text-text-muted" />
+                </a>
               </Wrapper>
             </div>
           ) : (
