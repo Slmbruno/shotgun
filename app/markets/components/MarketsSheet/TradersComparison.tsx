@@ -121,6 +121,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
 
       <div className="flex flex-col">
         <ComparisonRow
+          currency
           name="avg_duration" // just as placeholder
           title="Total Size"
           longVol={longVolume}

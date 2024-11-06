@@ -168,7 +168,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     ["justify-end"]: header.id !== "Entry" && header.id !== "Protocol",
                     ["bg-background"]: withFilters,
                   })}
-                ></TableHead>
+                />
               ))}
             </HeaderTableRow>
           ))}

@@ -19,11 +19,11 @@ import {
   TableRow,
 } from "../../../../components/ui/Table"
 import TradeDetailsSheet from "../../../orders/components/TradeDetailsSheet"
+import { columns } from "~/app/orders/components/OrdersTable/columns"
 
 import { ProtocolKeys } from "../../../../constants/protocols"
 import { Trade, TradeStatus } from "../../../../types"
 import { cn } from "../../../../utils"
-import { columns } from "./columns"
 
 interface Props {
   address: string
@@ -128,14 +128,8 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                   <TableHead
                     key={header.id}
                     header={header}
-                    className={cn("flex-1", {
-                      ["justify-end"]:
-                        header.id === "PnL" ||
-                        header.id === "Size" ||
-                        header.id === "Leverage" ||
-                        header.id === "Unr. PnL" ||
-                        header.id === "Paid Fees" ||
-                        header.id === "Liq. Price",
+                    className={cn(header.id === "open_block_time" ? "w-[34px]" : "flex-1", {
+                      ["justify-end"]: header.id !== "Entry" && header.id !== "Protocol",
                     })}
                   />
                 ))}
@@ -152,14 +146,9 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
-                      className={cn("flex-1", {
+                      className={cn(cell.column.id === "open_block_time" ? "w-[34px]" : "flex-1", {
                         ["justify-end"]:
-                          cell.column.id === "PnL" ||
-                          cell.column.id === "Size" ||
-                          cell.column.id === "Leverage" ||
-                          cell.column.id === "Unr. PnL" ||
-                          cell.column.id === "Paid Fees" ||
-                          cell.column.id === "Liq. Price",
+                          cell.column.id !== "Entry" && cell.column.id !== "Protocol",
                       })}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
