@@ -19,7 +19,7 @@ const OIStatsCards = ({ data, className }: Props) => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const longPercentage = (long_volume * 100) / (long_volume + short_volume)
+  const longPercentage = (long_orders * 100) / (long_orders + short_orders)
 
   return (
     <div className={cn(className, "px-6 py-3")}>
@@ -63,19 +63,11 @@ const OIStatsCards = ({ data, className }: Props) => {
       </div>
 
       <div className="mb-1 flex w-full items-center justify-between text-xxs lg:text-sm">
-        <div className="whitespace-nowrap">
-          <p>{formatCurrency(long_volume, { decimalPlaces: 0 })}</p>
-          <p className="text-xxs text-text-muted">
-            ({formatAmount(long_orders, { decimals: 0 })} Orders)
-          </p>
-        </div>
+        <p className="text-text-muted">{formatAmount(long_orders, { decimals: 0 })} Orders</p>
 
         <p>{formatCurrency(long_volume + short_volume, { decimalPlaces: 0 })} </p>
 
-        <div className="whitespace-nowrap text-end">
-          <p>{formatCurrency(short_volume, { decimalPlaces: 0 })}</p>
-          <p className="text-text-muted">({formatAmount(short_orders, { decimals: 0 })} Orders)</p>
-        </div>
+        <p className="text-text-muted">{formatAmount(short_orders, { decimals: 0 })} Orders</p>
       </div>
     </div>
   )
