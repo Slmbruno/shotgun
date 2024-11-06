@@ -7,13 +7,14 @@ import noData from "highcharts/modules/no-data-to-display"
 import { useCurrencyFormatter } from "../../../hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
+import Loader from "~/components/Loader"
+
 import { defaultChartOptions, zoomingOptions } from "../../../constants/charts"
 import { TradeStatus } from "../../../types"
 import { TimeSeriesEvent } from "../../../types/timeSeries"
 import { cn } from "../../../utils"
 import { formatPercentage } from "../../../utils/format"
 import { TimeSeriesMap, TimeSeriesPoint } from "../../../utils/timeSeries"
-import Loading from "../../loading"
 
 if (typeof Highcharts === "object") {
   AnnotationsFactory(Highcharts)
@@ -361,8 +362,8 @@ const TradeChart = ({
           </p>
         </div>
       ) : isLoading ? (
-        <div className="grid place-content-center">
-          <Loading />
+        <div className="grid h-full place-content-center">
+          <Loader />
         </div>
       ) : (
         <HighchartsReact highcharts={Highcharts} options={options} />

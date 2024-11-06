@@ -20,11 +20,11 @@ import { ComboboxDemo } from "../open-interest/components/Combobox"
 import FRStats from "./components/FRStats"
 import FundingRateChart from "./components/FundingRateChart"
 import FundingRateTable from "./components/FundingRateTable"
+import Loader from "~/components/Loader"
 
 import { allProtocols, ProtocolKeys } from "../../constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
 import { mapSeriesData } from "../../utils/timeSeries"
-import Loading from "../loading"
 
 function FundingRate() {
   const [{ token, tier, protocols, secondaryTab }, setParams] = useQueryStates({
@@ -119,7 +119,7 @@ function FundingRate() {
           <div className="grid h-[360px]">
             {frTimeSeriesQuery.isLoading ? (
               <div className="grid place-content-center">
-                <Loading />
+                <Loader />
               </div>
             ) : (
               <FundingRateChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />

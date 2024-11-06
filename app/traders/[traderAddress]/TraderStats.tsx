@@ -6,13 +6,13 @@ import { useTierStatsQuery, useTraderTimeSeries } from "../hooks"
 import LineChart from "../../../components/LineChart"
 import { Cell } from "../../../components/tableCells"
 import { Skeleton } from "../../../components/ui"
+import Loader from "~/components/Loader"
 
 import { ProtocolKeys } from "../../../constants/protocols"
 import { Tier } from "../../../types"
 import { getTimeDifference } from "../../../utils"
 import { formatPercentage } from "../../../utils/format"
 import { mapTimeSeriesData } from "../../../utils/timeSeries"
-import Loading from "../../loading"
 
 interface WrapperProps {
   label: string
@@ -56,7 +56,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
 
           <div className="grid h-12 w-28 place-content-center">
             {timeSeriesQuery.isLoading ? (
-              <Loading />
+              <Loader />
             ) : (
               <LineChart data={timeSeriesData} axes={false} zoom={false} />
             )}
@@ -134,7 +134,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
 
         <div className="grid h-12 w-28 place-content-center">
           {timeSeriesQuery.isLoading ? (
-            <Loading />
+            <Loader />
           ) : (
             <LineChart data={timeSeriesData} axes={false} />
           )}

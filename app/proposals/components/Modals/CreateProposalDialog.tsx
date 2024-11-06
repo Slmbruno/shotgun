@@ -1,11 +1,10 @@
 import React, { useState } from "react"
 import { DialogTrigger } from "@radix-ui/react-dialog"
-import { Copy } from "lucide-react"
+import { Copy, Loader } from "lucide-react"
 import { toast } from "sonner"
 
 import { useSubmitProposalMutation } from "../../hooks"
 
-import Loader from "../../../../components/Loading"
 import { Button, Input, TextArea } from "../../../../components/ui"
 import {
   Dialog,

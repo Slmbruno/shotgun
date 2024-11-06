@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from "react"
 import { chunk } from "lodash" // Lodash for chunking arrays
 
+import { Loader } from "lucide-react"
+
 import { useIsDesktop } from "../../../../hooks"
 import {
   useFRTimeSeriesByProtocolQuery,
@@ -34,7 +36,6 @@ import { AggregationType, Tier, tierLabelMap } from "../../../../types"
 import { cn } from "../../../../utils"
 import { formatPercentage } from "../../../../utils/format"
 import { mapSeriesData } from "../../../../utils/timeSeries"
-import Loading from "../../../loading"
 
 const ITEMS_PER_SLIDE = 5
 
@@ -197,7 +198,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
         {isSeriesLoading ? (
           <div className="grid place-content-center">
-            <Loading />
+            <Loader />
           </div>
         ) : (
           <FundingRateChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />

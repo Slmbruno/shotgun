@@ -2,6 +2,7 @@
 
 import { useMemo } from "react"
 import Head from "next/head"
+import { Loader } from "lucide-react"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useOITimeSeriesQueries } from "./hooks"
@@ -24,7 +25,6 @@ import OpenInterestTable from "./components/OpenInterestTable"
 import { allProtocols, ProtocolKeys } from "../../constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
 import { mapSeriesData } from "../../utils/timeSeries"
-import Loading from "../loading"
 
 function OpenInterest() {
   const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
@@ -124,7 +124,7 @@ function OpenInterest() {
         <div className="grid h-80">
           {oiTimeSeriesQuery.isLoading ? (
             <div className="grid place-content-center">
-              <Loading />
+              <Loader />
             </div>
           ) : (
             <OIChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />

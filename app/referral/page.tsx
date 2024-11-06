@@ -19,11 +19,11 @@ import {
 } from "../../components/ui/Select"
 import { GlobalReferralsTable, MyReferralsTable } from "./components"
 import ReferralsChart from "./components/ReferralsChart"
+import Loader from "~/components/Loader"
 
 import { Tier, tierLabelMap } from "../../types"
 import { copyClipboard } from "../../utils"
 import { formatAmount } from "../../utils/format"
-import Loading from "../loading"
 
 const GraphCard = ({
   title,
@@ -41,7 +41,7 @@ const GraphCard = ({
     <p className="mb-4 text-xs text-text-secondary lg:mb-6 lg:text-sm">{subtitle}</p>
 
     <div className="grid h-[400px] place-content-center">
-      {isLoading ? <Loading /> : <>{children}</>}
+      {isLoading ? <Loader /> : <>{children}</>}
     </div>
   </div>
 )

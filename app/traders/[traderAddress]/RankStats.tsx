@@ -3,9 +3,9 @@ import React, { useMemo } from "react"
 import { useTraderGeneralStatsQuery } from "../hooks"
 
 import { Image, ImagesStack, Skeleton } from "../../../components/ui"
+import Loader from "~/components/Loader"
 
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import Loading from "../../loading"
 import PolarChart from "./PolarChart"
 
 const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
@@ -129,7 +129,7 @@ const RankStats = ({ availableProtocols, protocol, traderAddress }: Props) => {
         </div>
       ) : (
         <div className="size-full">
-          <Loading />
+          <Loader />
         </div>
       )}
     </div>
