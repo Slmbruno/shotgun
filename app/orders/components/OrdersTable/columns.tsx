@@ -20,7 +20,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: "Protocol",
+    header: "Trader",
     cell: ({ row }) => <TraderAddressCell data={row.original} image />,
   }),
   columnHelper.display({

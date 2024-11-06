@@ -44,7 +44,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
-        Protocol: isDesktop,
+        Trader: isDesktop,
         Leverage: isDesktop,
         "Paid Fees": isDesktop,
         PnL: activeTab === TradeStatus.CLOSE,
@@ -129,7 +129,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                     key={header.id}
                     header={header}
                     className={cn(header.id === "open_block_time" ? "w-[34px]" : "flex-1", {
-                      ["justify-end"]: header.id !== "Entry" && header.id !== "Protocol",
+                      ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
                     })}
                   />
                 ))}
@@ -147,8 +147,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
                     <TableCell
                       key={cell.id}
                       className={cn(cell.column.id === "open_block_time" ? "w-[34px]" : "flex-1", {
-                        ["justify-end"]:
-                          cell.column.id !== "Entry" && cell.column.id !== "Protocol",
+                        ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader",
                       })}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

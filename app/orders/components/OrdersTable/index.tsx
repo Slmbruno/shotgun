@@ -61,7 +61,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         PnL: !isOpen,
         "Unr. PnL": isOpen,
         "Liq. Price": isOpen && isDesktop,
-        Protocol: withFilters,
+        Trader: withFilters,
         leverage: isDesktop,
         "Paid Fees": isDesktop,
       }),
@@ -165,7 +165,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                   sortDir={sortDir}
                   onClick={() => onHeaderClick(header.id)}
                   className={cn(header.id === "open_block_time" ? "w-[34px]" : "flex-1", {
-                    ["justify-end"]: header.id !== "Entry" && header.id !== "Protocol",
+                    ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
                     ["bg-background"]: withFilters,
                   })}
                 />
@@ -184,7 +184,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                   <TableCell
                     key={cell.id}
                     className={cn(cell.column.id === "open_block_time" ? "w-[34px]" : "flex-1", {
-                      ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Protocol",
+                      ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
