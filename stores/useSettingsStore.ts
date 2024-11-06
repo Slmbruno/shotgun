@@ -1,6 +1,6 @@
 import { VisibilityState } from "@tanstack/react-table"
 import { create } from "zustand"
-import { devtools, persist } from "zustand/middleware"
+import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
 import { FILTER_DEFAULTS, Filters } from "../constants/filters"
@@ -78,102 +78,102 @@ const initialFiltersState = {
 
 const useSettingsStore = create<SettingsState>()(
   devtools(
-    persist(
-      immer((set, get) => ({
-        wallet: null,
-        filters: initialFiltersState,
-        dateFormat: DateFormat.EN_GB,
-        currency: {
-          id: null,
-          key: CurrencyKeys.USD,
-          symbol: "$",
+    // persist(
+    immer((set, get) => ({
+      wallet: null,
+      filters: initialFiltersState,
+      dateFormat: DateFormat.EN_GB,
+      currency: {
+        id: null,
+        key: CurrencyKeys.USD,
+        symbol: "$",
+      },
+      devMode: false,
+      globalColumnVisibility: initialGlobalColumnVisibility,
+      favorites: {
+        fr: [],
+        oi: [],
+      },
+      actions: {
+        connect: (newAddress) => {
+          set(
+            (state) => ({
+              ...state,
+              wallet: { address: newAddress, balance: 123.12 },
+            }),
+            false,
+            `connect(${newAddress})`
+          )
         },
-        devMode: false,
-        globalColumnVisibility: initialGlobalColumnVisibility,
-        favorites: {
-          fr: [],
-          oi: [],
+        disconnect: () => {
+          set((state) => ({ ...state, wallet: null }), false, `disconnect`)
         },
-        actions: {
-          connect: (newAddress) => {
-            set(
-              (state) => ({
-                ...state,
-                wallet: { address: newAddress, balance: 123.12 },
-              }),
-              false,
-              `connect(${newAddress})`
-            )
-          },
-          disconnect: () => {
-            set((state) => ({ ...state, wallet: null }), false, `disconnect`)
-          },
-          resetFilters: () => {
-            set((state) => ({ ...state, filters: initialFiltersState }), false, `resetFilters`)
-          },
-          setFilters: (newFilters) => {
-            set({ filters: newFilters }, false, `setFilters (${newFilters})`)
-          },
-          formatDate: (format) => {
-            set({ dateFormat: format }, false, `formatDate (${format})`)
-          },
-          toggleFRFavorite: (denom: string) => {
-            set(
-              (state) => ({
-                ...state,
-                favorites: {
-                  ...state.favorites,
-                  fr: state.favorites.fr.includes(denom)
-                    ? state.favorites.fr.filter((e) => e !== denom)
-                    : [...state.favorites.fr, denom],
-                },
-              }),
-              false,
-              `toggleFRFavorite: ${denom}`
-            )
-          },
-          toggleOIFavorite: (denom: string) => {
-            set(
-              (state) => ({
-                ...state,
-                favorites: {
-                  ...state.favorites,
-                  oi: state.favorites.oi.includes(denom)
-                    ? state.favorites.oi.filter((e) => e !== denom)
-                    : [...state.favorites.oi, denom],
-                },
-              }),
-              false,
-              `toggleOIFavorite: ${denom}`
-            )
-          },
-          toggleGlobalColumnVisibility: (option: string) => {
-            const prevVisibilityState = { ...get().globalColumnVisibility }
-
-            const prevOptionState = prevVisibilityState[option]
-
-            let updatedOptions: VisibilityState = {}
-
-            if (prevOptionState === undefined) {
-              updatedOptions = { ...prevVisibilityState, [option]: false }
-            } else {
-              updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
-            }
-
-            set(
-              { globalColumnVisibility: updatedOptions },
-              false,
-              `toggleGlobalColumnVisibility: ${option}`
-            )
-          },
+        resetFilters: () => {
+          set((state) => ({ ...state, filters: initialFiltersState }), false, `resetFilters`)
         },
-      })),
-      {
-        name: "settings",
-        partialize: (state) =>
-          Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
-      }
-    ),
+        setFilters: (newFilters) => {
+          set({ filters: newFilters }, false, `setFilters (${newFilters})`)
+        },
+        formatDate: (format) => {
+          set({ dateFormat: format }, false, `formatDate (${format})`)
+        },
+        toggleFRFavorite: (denom: string) => {
+          set(
+            (state) => ({
+              ...state,
+              favorites: {
+                ...state.favorites,
+                fr: state.favorites.fr.includes(denom)
+                  ? state.favorites.fr.filter((e) => e !== denom)
+                  : [...state.favorites.fr, denom],
+              },
+            }),
+            false,
+            `toggleFRFavorite: ${denom}`
+          )
+        },
+        toggleOIFavorite: (denom: string) => {
+          set(
+            (state) => ({
+              ...state,
+              favorites: {
+                ...state.favorites,
+                oi: state.favorites.oi.includes(denom)
+                  ? state.favorites.oi.filter((e) => e !== denom)
+                  : [...state.favorites.oi, denom],
+              },
+            }),
+            false,
+            `toggleOIFavorite: ${denom}`
+          )
+        },
+        toggleGlobalColumnVisibility: (option: string) => {
+          const prevVisibilityState = { ...get().globalColumnVisibility }
+
+          const prevOptionState = prevVisibilityState[option]
+
+          let updatedOptions: VisibilityState = {}
+
+          if (prevOptionState === undefined) {
+            updatedOptions = { ...prevVisibilityState, [option]: false }
+          } else {
+            updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
+          }
+
+          set(
+            { globalColumnVisibility: updatedOptions },
+            false,
+            `toggleGlobalColumnVisibility: ${option}`
+          )
+        },
+      },
+    })),
+    //   {
+    //     name: "settings",
+    //     partialize: (state) =>
+    //       Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
+    //   }
+    // ),
     {
       name: "Settings",
       enabled: process.env.NODE_ENV === "development",
