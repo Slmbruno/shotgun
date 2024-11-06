@@ -25,7 +25,6 @@ import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./comp
 import ProtocolsDialog from "./components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
-import PerpsSwitch from "~/components/PerpsSwitch"
 import {
   Select,
   SelectContent,
@@ -39,7 +38,7 @@ import useSettingsStore from "../../stores/useSettingsStore"
 import { Pagination, SortDir, Tier, TraderInsights as TraderInsightsType } from "../../types"
 
 const navItems: BottomMenuRoute[] = [
-  { text: "Traders", Icon: User },
+  { text: "Futures Traders", Icon: User },
   { text: "Insights", Icon: Crosshair },
   // { text: 'Feed', Icon: Radio },
 ]
@@ -121,15 +120,15 @@ const Traders = () => {
     return (
       <div className="flex size-full flex-col">
         <Head>
-          <title>Traders</title>
+          <title>Futures Traders</title>
         </Head>
 
         <div className="flex h-full">
           <div className="flex h-full min-w-0 flex-1">
             <div className="flex size-full flex-col">
-              <div className="flex items-center justify-between px-5 py-[10px]">
+              {/* <div className="flex items-center justify-between px-5 py-[10px]">
                 <PerpsSwitch />
-              </div>
+              </div> */}
 
               <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isLoading} />
             </div>

@@ -46,9 +46,9 @@ export const columns = [
   columnHelper.display({
     header: "Sentiment",
     cell: ({ row }) => {
-      const totalVolume = row.original.long_total_volume + row.original.short_total_volume
+      const totalCount = row.original.long_total_count + row.original.short_total_count
 
-      const longPercentage = (row.original.long_total_volume * 100) / totalVolume
+      const longPercentage = (row.original.long_total_count * 100) / totalCount
 
       return (
         <div className="flex w-full flex-col gap-2">

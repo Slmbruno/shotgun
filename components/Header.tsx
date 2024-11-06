@@ -23,7 +23,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui
 const navItems: NavigationRoute[] = [
   { text: "Overview", route: "/overview" },
   { text: "Trade", route: "/trade" },
-  { text: "Traders", route: "/traders" },
+  { text: "Futures Traders", route: "/traders" },
+  { text: "Spot Traders", route: "/spot-traders" },
   { text: "Orders", route: "/orders" },
   { text: "Markets", route: "/markets" },
   { text: "Referral", route: "/referral" },

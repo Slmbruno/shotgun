@@ -44,7 +44,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
-        Trader: isDesktop,
+        Trader: false,
         Leverage: isDesktop,
         "Paid Fees": isDesktop,
         PnL: activeTab === TradeStatus.CLOSE,
