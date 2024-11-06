@@ -10,29 +10,36 @@ import { cn } from "~/utils"
 type Props = {
   address: string
   hasOpenTrade: boolean
+  size?: number
 }
-const UserAvatar = ({ address, hasOpenTrade }: Props) => {
-  const wallet = useSettingsStore((s) => s.wallet)
 
-  const isMyWalet = wallet?.address === address
-
+const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
   const isDesktop = useIsDesktop()
+
+  const isMyWalet = useSettingsStore((s) => s.wallet?.address === address)
+
+  const finalSize = size ?? (isDesktop ? 32 : 20)
+
   return (
-    <div className="relative grid size-5 lg:size-8">
+    <div className="relative grid" style={{ width: finalSize, height: finalSize }}>
       <div
+        style={{ width: finalSize, height: finalSize }}
         className={cn(
-          "grid size-5 shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3 lg:size-8",
+          "grid shrink-0 place-items-center overflow-hidden rounded-full border border-background-surface3",
           { "bg-primary": isMyWalet }
         )}
       >
         {isMyWalet ? (
-          <User size={16} className="stroke-background" />
+          <User size={finalSize / 2} className="stroke-background" />
         ) : (
-          <Identicon string={address} size={isDesktop ? 32 : 20} />
+          <Identicon string={address} size={finalSize} />
         )}
 
         {hasOpenTrade && (
-          <div className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light" />
+          <div
+            style={{ width: finalSize / 3, height: finalSize / 3 }}
+            className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light"
+          />
         )}
       </div>
     </div>

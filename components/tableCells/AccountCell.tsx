@@ -3,8 +3,6 @@
 import React from "react"
 import { Copy } from "lucide-react"
 
-import { useIsDesktop } from "../../hooks"
-
 import UserAvatar from "~/app/traders/components/UserAvatar"
 
 import { TraderStats } from "../../types"
@@ -14,67 +12,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 
 type Props = {
   data: TraderStats
+  size?: number
 }
 
-const AccountCell = ({ data }: Props) => {
-  const isDesktop = useIsDesktop()
-
-  // const [inputValue, setInputValue] = useState('')
-
+const AccountCell = ({ data, size }: Props) => {
   return (
     <div className="relative flex items-center gap-3">
-      {/*   <Popover>
-          <PopoverTrigger asChild>
-            <FavoritesButton traderAddress={data.wallet_address} size={16} />
-          </PopoverTrigger>
-        <PopoverContent align="start">
-            <p>Add to Favorites</p>
-            <Input
-              inputSize="small"
-              placeholder="Find a list"
-              value={inputValue}
-              className=""
-              onChange={(e) => setInputValue(e.target.value)}
-            />
-
-            <button
-              onClick={(e) => e.stopPropagation()}
-              className="flex w-full items-center gap-4 p-2 hover:bg-hover-surface1"
-            >
-              <Plus size={16} className="stroke-text-secondary" />
-              <p>New List</p>
-            </button>
-
-            <div className="flex flex-col">
-              {favoritesList
-                ?.filter((list) =>
-                  inputValue === ''
-                    ? true
-                    : list.name.toLowerCase().includes(inputValue.toLowerCase())
-                )
-                .map((list) => (
-                  <button
-                    key={list.id}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      e.preventDefault()
-                      list.list_users.includes(data.wallet_address)
-                        ? deleteUserToFavoritesListMutation({ list_id: list.id, address: data.wallet_address })
-                        : addUserToFavoritesListMutation({ list_id: list.id, address: data.wallet_address })
-                    }}
-                    className="flex items-center justify-between p-2 hover:bg-hover-surface1"
-                  >
-                    <p>{list.name}</p>
-                    {list.list_users.includes(data.wallet_address) && (
-                      <Check size={16} className="stroke-primary" />
-                    )}
-                  </button>
-                ))}
-            </div>
-          </PopoverContent> 
-        </Popover>*/}
-
-      <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
+      <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} size={size} />
 
       <div className="flex flex-col gap-1">
         <Tooltip>
@@ -87,13 +31,8 @@ const AccountCell = ({ data }: Props) => {
               }}
             >
               <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
-              {isDesktop ? (
-                <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={12} />
-              ) : (
-                data.has_open_trade && (
-                  <div className="size-2 rounded-full border border-border bg-profit-light" />
-                )
-              )}
+
+              <Copy className="size-3 stroke-text-muted group-hover:stroke-text-secondary" />
             </button>
           </TooltipTrigger>
 
@@ -101,16 +40,6 @@ const AccountCell = ({ data }: Props) => {
             <p>Copy</p>
           </TooltipContent>
         </Tooltip>
-
-        {/* {data.protocol ? (
-          <Image
-            alt=""
-            src={PROTOCOLS[data.protocol]?.image}
-            className="size-3 rounded-full border border-border-secondary"
-          />
-        ) : (
-          <ImagesStack images={data.protocols.map((protocol) => PROTOCOLS[protocol].image)} />
-        )} */}
       </div>
     </div>
   )

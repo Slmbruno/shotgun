@@ -23,7 +23,7 @@ const InfoPanel = ({ protocol }: Props) => {
   const wallet = useSettingsStore((s) => s.wallet)
 
   return (
-    <div className="flex h-full w-[455px] flex-col border-l border-border-background">
+    <div className="flex h-full w-[386px] flex-col border-l border-border-background">
       <Dropdown name="My Positions">
         {wallet ? (
           <MyOrdersTable protocol={protocol} />

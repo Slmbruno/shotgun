@@ -39,9 +39,12 @@ const TraderAddressCell = ({ data, image }: Props) => {
               />
             )}
 
-            <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
+            <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address, 2)}</p>
 
-            <Copy className="stroke-text-muted group-hover:stroke-text-secondary" size={12} />
+            <Copy
+              className="shrink-0 stroke-text-muted group-hover:stroke-text-secondary"
+              size={12}
+            />
           </button>
         </TooltipTrigger>
 
