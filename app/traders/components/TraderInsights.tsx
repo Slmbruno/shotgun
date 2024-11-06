@@ -33,9 +33,11 @@ const TraderInsights = ({ tableData }: Props) => {
         bearOrders += entry.short_total_count
       })
 
+      const totalOrders = bullOrders + bearOrders
+
       return {
-        bullSentiment: (longVolume / (longVolume + shortVolume)) * 100,
-        shortSentiment: (shortVolume / (longVolume + shortVolume)) * 100,
+        bullSentiment: (bullOrders / totalOrders) * 100,
+        shortSentiment: (bearOrders / totalOrders) * 100,
         shortVolume,
         longVolume,
         bullOrders,

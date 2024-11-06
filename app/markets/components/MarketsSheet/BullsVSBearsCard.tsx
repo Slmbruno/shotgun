@@ -9,7 +9,7 @@ type Props = {
 
 const BullsVSBearsCard = ({ data }: Props) => {
   const longPercentage =
-    (data.long_total_volume * 100) / (data.long_total_volume + data.short_total_volume)
+    (data.long_total_count * 100) / (data.long_total_count + data.short_total_count)
 
   return (
     <div className="border-y border-border-secondary px-4 py-3 lg:py-4">
