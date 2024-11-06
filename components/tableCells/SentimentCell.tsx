@@ -15,9 +15,9 @@ interface Props {
 const SentimentCell = ({ data }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const totalVolume = data.long_total_volume + data.short_total_volume
+  const totalCount = data.long_total_count + data.short_total_count
 
-  const longPercentage = (data.long_total_volume * 100) / totalVolume
+  const longPercentage = (data.long_total_count * 100) / totalCount
 
   if (isDesktop)
     return (
