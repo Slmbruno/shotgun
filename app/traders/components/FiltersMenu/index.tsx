@@ -133,7 +133,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
               defaultValue={selectedTier}
               onValueChange={(val) => setSelectedTier(val as Tier)}
             >
-              <SelectTrigger size="lg" className="w-full">
+              <SelectTrigger size="lg" className="w-full justify-end">
                 <SelectValue placeholder="Sort By" />
               </SelectTrigger>
               <SelectContent>

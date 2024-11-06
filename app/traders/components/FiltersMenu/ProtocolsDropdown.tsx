@@ -1,5 +1,5 @@
 import React from "react"
-import { Check } from "lucide-react"
+import { Check, ChevronDown } from "lucide-react"
 
 import { Button, Image } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
@@ -13,7 +13,11 @@ type Props = {
 const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) => {
   return (
     <Popover>
-      <PopoverTrigger onClick={(e) => e.stopPropagation()} asChild>
+      <PopoverTrigger
+        onClick={(e) => e.stopPropagation()}
+        asChild
+        className="[&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180"
+      >
         <Button
           variant="outline"
           className="flex h-10 w-full items-center justify-end rounded-[10px] border border-border px-2"
@@ -26,13 +30,15 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
               className="size-4 rounded-full border border-border"
             />
           ))}
+
+          <ChevronDown className="mx-1 size-4 stroke-text-secondary transition-transform" />
         </Button>
       </PopoverTrigger>
 
       <PopoverContent align="end" className="w-[274px] border border-border p-1">
         {envEnabledProtocols.map((entry) => (
           <button
-            className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-none hover:bg-hover-secondary hover:text-white focus:bg-hover-secondary focus:text-white lg:text-sm"
+            className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-none hover:bg-hover-secondary hover:text-white lg:text-sm"
             key={entry}
             onClick={() =>
               setSelectedProtocols((prev) =>
