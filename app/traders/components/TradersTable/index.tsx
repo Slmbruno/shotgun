@@ -24,17 +24,7 @@ import { SortDir, TraderStats } from "~/types"
 import { cn } from "~/utils"
 import { columns } from "./columns"
 
-export const sortByArray = [
-  "first_open_trade",
-  "last_closed_trade",
-  "pnl",
-  "avg_volume",
-  "roi",
-  "trade_count",
-  "win_rate",
-  "avg_leverage",
-  "max_drawdown",
-] as const
+export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
 
 type SortType = (typeof sortByArray)[number]
 

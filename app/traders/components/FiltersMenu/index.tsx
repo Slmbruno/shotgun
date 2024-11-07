@@ -24,7 +24,7 @@ import {
 import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
 import { useSettingsStore } from "~/stores"
-import { SortDir, statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "~/types"
+import { SortDir, Tier, tierLabelMap } from "~/types"
 import FilterItem from "./FilterItem"
 import ProtocolsDropdown from "./ProtocolsDropdown"
 
@@ -33,15 +33,13 @@ type Props = {
   onSubmit?: () => void
 }
 
-const sortingArray = ["roi", "pnl", "trade_count", "win_rate"]
 const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
-  const [{ openOrders, tier, protocols, sortBy }, setParams] = useQueryStates({
+  const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       envEnabledProtocols
     ),
-    sortBy: parseAsStringLiteral(sortingArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
@@ -50,7 +48,6 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
   const isDesktop = useIsDesktop()
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
-  const [selectedSort, setSelectedSort] = useState(sortBy)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
 
   const [activeFilters, setActiveFilters] = useState(
@@ -67,7 +64,6 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
       !deepCompareFilters(Object.values(filters), activeFilters) ||
       isOpenOrders !== openOrders ||
       selectedTier !== tier ||
-      selectedSort !== sortBy ||
       !selectedProtocols.every((entry) => protocols.includes(entry)) ||
       selectedProtocols.length !== protocols.length
     )
@@ -78,9 +74,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     openOrders,
     protocols,
     selectedProtocols,
-    selectedSort,
     selectedTier,
-    sortBy,
     tier,
   ])
 
@@ -105,6 +99,18 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     setActiveFilters((prev) => prev.filter((_, i) => i !== index))
   }
 
+  const onSubmitClick = () => {
+    setFilters(
+      activeFilters.reduce((acc, entry) => ({ ...acc, [entry.filter]: entry }), {} as Filters)
+    )
+    setParams({
+      openOrders: isOpenOrders,
+      tier: selectedTier,
+      protocols: selectedProtocols,
+      sortDir: SortDir.DESC,
+    })
+    onSubmit && onSubmit()
+  }
   return (
     <div className="relative flex h-full flex-col">
       {!isDesktop && modal && (
@@ -134,7 +140,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
               onValueChange={(val) => setSelectedTier(val as Tier)}
             >
               <SelectTrigger size="lg" className="w-full justify-end">
-                <SelectValue placeholder="Sort By" />
+                <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {Object.values(Tier).map((entry) => (
@@ -158,62 +164,21 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        {!isDesktop && (
-          <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
-            <p className="flex-1">Sort by</p>
-
-            <div className="flex-1">
-              <Select
-                defaultValue={selectedSort}
-                onValueChange={(sort) => setSelectedSort(sort as TierStatsKeys)}
-              >
-                <SelectTrigger size="lg" className="w-full">
-                  <SelectValue placeholder="Sort By" />
-                </SelectTrigger>
-                <SelectContent>
-                  {sortingArray.map((entry) => (
-                    <SelectItem key={entry} value={entry}>
-                      Highest {statsKeysLabelMap[entry as TierStatsKeys]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        )}
-
-        {activeFilters.map((entry, index) => (
-          <FilterItem
-            key={entry.filter}
-            index={index}
-            filter={entry}
-            onUpdate={handleFilterUpdate}
-            onRemove={handleRemoveFilter}
-          />
-        ))}
+        <form onSubmit={onSubmitClick}>
+          {activeFilters.map((entry, index) => (
+            <FilterItem
+              key={entry.filter}
+              index={index}
+              filter={entry}
+              onUpdate={handleFilterUpdate}
+              onRemove={handleRemoveFilter}
+            />
+          ))}
+        </form>
       </div>
 
       <div className="bottom-0 flex gap-6 border-t border-border-background px-4 py-3">
-        <Button
-          disabled={!hasChanged}
-          onClick={() => {
-            setFilters(
-              activeFilters.reduce(
-                (acc, entry) => ({ ...acc, [entry.filter]: entry }),
-                {} as Filters
-              )
-            )
-            setParams({
-              openOrders: isOpenOrders,
-              tier: selectedTier,
-              protocols: selectedProtocols,
-              sortBy: selectedSort,
-              sortDir: SortDir.DESC,
-            })
-            onSubmit && onSubmit()
-          }}
-          className="flex-1"
-        >
+        <Button type="submit" disabled={!hasChanged} onClick={onSubmitClick} className="flex-1">
           Save
         </Button>
       </div>

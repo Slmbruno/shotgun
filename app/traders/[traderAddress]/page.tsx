@@ -7,6 +7,7 @@ import { useParams } from "next/navigation"
 import { ChartNoAxesColumn, Copy, Crosshair, Radio, Share2, Share2Icon, Star } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 import Identicon from "react-identicons"
+import { toast } from "sonner"
 
 import { useIsDesktop } from "../../../hooks"
 import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
@@ -196,7 +197,7 @@ const TraderPage = () => {
         <title>{formatAddress(traderAddress)}</title>
       </Head>
 
-      <div className="flex justify-between px-3 py-2">
+      <div className="flex px-3 py-2">
         <div className="flex items-center">
           <Identicon
             size={24}
@@ -208,15 +209,13 @@ const TraderPage = () => {
         </div>
 
         <div className="flex gap-4">
-          <Button size="icon" variant="outline" onClick={() => {}}>
-            <Star size={12} className="stroke-text-secondary" />
-          </Button>
-          <Button size="icon" variant="outline" onClick={() => {}}>
-            <Copy size={12} className="stroke-text-secondary" />
-          </Button>
-          <Button size="icon" variant="outline" onClick={() => {}}>
-            <Share2Icon size={12} className="stroke-text-secondary" />
-          </Button>
+          <FavoritesButton size={16} traderAddress={traderAddress} />
+          <button onClick={() => copyClipboard(traderAddress)}>
+            <Copy size={16} className="stroke-text-muted" />
+          </button>
+          <button onClick={() => {}}>
+            <Share2Icon size={16} className="stroke-text-muted" />
+          </button>
         </div>
       </div>
 

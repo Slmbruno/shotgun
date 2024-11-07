@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import Head from "next/head"
 import { UseQueryResult } from "@tanstack/react-query"
-import { Crosshair, User } from "lucide-react"
+import { Check, Crosshair, SortDescIcon, User } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -25,6 +25,7 @@ import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./comp
 import ProtocolsDialog from "./components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
+import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
   SelectContent,
@@ -33,9 +34,17 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { cn } from "~/utils"
 import { ProtocolKeys } from "../../constants/protocols"
 import useSettingsStore from "../../stores/useSettingsStore"
-import { Pagination, SortDir, Tier, TraderInsights as TraderInsightsType } from "../../types"
+import {
+  Pagination,
+  SortDir,
+  statsKeysLabelMap,
+  Tier,
+  TierStatsKeys,
+  TraderInsights as TraderInsightsType,
+} from "../../types"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },
@@ -200,7 +209,31 @@ const Traders = () => {
           </SelectContent>
         </Select>
 
-        <ProtocolsDialog />
+        <div className="flex">
+          <Popover>
+            <PopoverTrigger className="p-2">
+              <SortDescIcon size={16} />
+            </PopoverTrigger>
+            <PopoverContent align="end">
+              {sortByArray.map((entry) => (
+                <button
+                  onClick={() => setParams({ sortBy: entry })}
+                  key={entry}
+                  className={cn(
+                    "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-none focus:bg-hover-secondary focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50 lg:text-sm"
+                  )}
+                >
+                  Highest {statsKeysLabelMap[entry as TierStatsKeys]}
+                  <span className="absolute right-2 flex size-3.5 items-center justify-center">
+                    {sortBy === entry && <Check className="size-4 stroke-primary" />}
+                  </span>
+                </button>
+              ))}
+            </PopoverContent>
+          </Popover>
+
+          <ProtocolsDialog />
+        </div>
       </div>
 
       {selected === "Traders" ? (
