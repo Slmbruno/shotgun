@@ -11,7 +11,7 @@ import {
 
 import { useIsDesktop } from "~/hooks"
 
-import { Button, Switch } from "~/components/ui"
+import { Button, Checkbox, Input, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import {
   Select,
@@ -24,8 +24,8 @@ import {
 import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
 import { useSettingsStore } from "~/stores"
-import { SortDir, Tier, tierLabelMap } from "~/types"
-import FilterItem from "./FilterItem"
+import { filterTypeLabelMap, SortDir, statsKeysLabelMap, Tier, tierLabelMap } from "~/types"
+import { cn } from "~/utils"
 import ProtocolsDropdown from "./ProtocolsDropdown"
 
 type Props = {
@@ -172,6 +172,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
               filter={entry}
               onUpdate={handleFilterUpdate}
               onRemove={handleRemoveFilter}
+              onSubmit={onSubmitClick}
             />
           ))}
         </form>
@@ -181,6 +182,57 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
         <Button type="submit" disabled={!hasChanged} onClick={onSubmitClick} className="flex-1">
           Save
         </Button>
+      </div>
+    </div>
+  )
+}
+
+const FilterItem = ({
+  filter,
+  index,
+  onUpdate,
+  onSubmit,
+}: {
+  filter: Filter
+  index: number
+  onUpdate: (index: number, field: keyof Filter, newValue: boolean | number | string) => void
+  onRemove: (index: number) => void
+  onSubmit: () => void
+}) => {
+  const [inputValue, setInputValue] = useState(String(filter.value))
+
+  return (
+    <div className="flex w-full gap-4 px-3 py-2">
+      <div className="flex flex-1 items-center gap-3">
+        <Checkbox
+          checked={filter.isActive}
+          className="p-2 hover:!bg-inherit"
+          onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
+        />
+        <p className={cn(filter.isActive ? "" : "opacity-50")}>
+          {statsKeysLabelMap[filter.filter]}
+        </p>
+      </div>
+
+      <div className="flex flex-1 items-center gap-2">
+        <Input
+          className="w-full"
+          value={inputValue}
+          disabled={!filter.isActive}
+          inputClassname="text-right"
+          sufix={filter.symbol}
+          prefix={filterTypeLabelMap[filter.type]}
+          onChange={(e) => {
+            setInputValue(e.target.value)
+            onUpdate(index, "value", Number(e.target.value))
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault() // Prevent default behavior (e.g., newline in textarea)
+              onSubmit() // Trigger the form submission
+            }
+          }}
+        />
       </div>
     </div>
   )
