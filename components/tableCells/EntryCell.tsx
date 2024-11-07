@@ -22,20 +22,20 @@ const EntryCell = ({ row }: Props) => {
         <p className={`${row.original.is_long ? "text-profit-light" : "text-destructive-light"}`}>
           {row.original.is_long ? "L" : "S"}
         </p>
-
         <div className="mx-1.5 h-3 w-px bg-background-surface3" />
-
         <Image
           alt=""
           src={row.original.index_token.image || ""}
           className="size-3 shrink-0 rounded-full border border-border"
         />
-
         <p className="ml-1">{row.original.index_token.denom}</p>
-
         <div className="mx-1.5 h-3 w-px bg-background-surface3" />
-
-        <p>{formatCurrency(row.original.average_price, { abbreviate: true })}</p>
+        <p>
+          {formatCurrency(row.original.average_price, {
+            abbreviate: true,
+            precision: 2,
+          })}
+        </p>
       </div>
     )
 
@@ -55,7 +55,12 @@ const EntryCell = ({ row }: Props) => {
         />
       </div>
 
-      <p>{formatCurrency(row.original.average_price, { abbreviate: true })}</p>
+      <p>
+        {formatCurrency(row.original.average_price, {
+          abbreviate: true,
+          precision: 2,
+        })}
+      </p>
     </div>
   )
 }

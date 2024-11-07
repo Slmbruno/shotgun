@@ -18,7 +18,7 @@ const LiquidationCell = ({ data }: Props) => {
   const isLiquidated = data.status === TradeStatus.LIQUIDATED
 
   return (
-    <div className="flex w-full flex-col gap-0.5">
+    <div className="flex items-center gap-1">
       <div className="flex items-center justify-end gap-1">
         {isLiquidated && <Skull size={12} className="stroke-[#E57070]" />}
         <p>{formatCurrency(data.liquidation_price)}</p>

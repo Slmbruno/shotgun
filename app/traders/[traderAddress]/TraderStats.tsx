@@ -122,9 +122,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
     )
 
   return (
-    <div className="mb-4 flex flex-col p-4">
-      <p className="mb-4">All Time Statistics</p>
-
+    <div className="flex flex-col p-4">
       <div className="mb-3 flex items-center justify-between">
         <Wrapper label="PnL" isLoading={tierStatsQuery.isLoading}>
           <div className="flex items-center gap-3">

@@ -164,10 +164,17 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                   sortBy={sortBy}
                   sortDir={sortDir}
                   onClick={() => onHeaderClick(header.id)}
-                  className={cn(header.id === "open_block_time" ? "w-[34px]" : "flex-1", {
-                    ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
-                    ["bg-background"]: withFilters,
-                  })}
+                  className={cn(
+                    header.id === "open_block_time"
+                      ? "w-[34px]"
+                      : header.id === "Entry"
+                        ? "w-full lg:w-[200%]"
+                        : "w-full",
+                    {
+                      ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
+                      ["bg-background"]: withFilters,
+                    }
+                  )}
                 />
               ))}
             </HeaderTableRow>
@@ -183,9 +190,16 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "open_block_time" ? "w-[34px]" : "flex-1", {
-                      ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader",
-                    })}
+                    className={cn(
+                      cell.column.id === "open_block_time"
+                        ? "w-[34px]"
+                        : cell.column.id === "Entry"
+                          ? "w-full lg:w-[200%]"
+                          : "w-full",
+                      {
+                        ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader",
+                      }
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>

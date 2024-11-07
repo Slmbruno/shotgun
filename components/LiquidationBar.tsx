@@ -4,6 +4,7 @@ import React from "react"
 
 import { Trade } from "../types"
 import { cn } from "../utils"
+import LiquidationMeter from "./LiquidationMeter"
 
 function calculateHealthPercentage(
   isLong: boolean,
@@ -68,6 +69,8 @@ const LiquidationBar = ({ data }: Props) => {
       </div>
     )
   }
+
+  return <LiquidationMeter percentage={healthPercentage} />
 
   return (
     <div className="h-0.5 w-full rounded-full bg-[#21263D] lg:h-1">

@@ -4,16 +4,7 @@ import React, { useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import {
-  ChartNoAxesColumn,
-  Copy,
-  Crosshair,
-  EllipsisVertical,
-  Radio,
-  Share2,
-  Share2Icon,
-  Star,
-} from "lucide-react"
+import { ChartNoAxesColumn, Copy, Crosshair, Radio, Share2, Share2Icon, Star } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 import Identicon from "react-identicons"
 
@@ -23,7 +14,7 @@ import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import Dropdown from "../../../components/Dropdown"
 import PerpsSwitch from "../../../components/PerpsSwitch"
-import { Image } from "../../../components/ui"
+import { Button, Image } from "../../../components/ui"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -32,7 +23,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "../../../components/ui/Breadcrumb"
-import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/Popover"
 import {
   Select,
   SelectContent,
@@ -206,7 +196,7 @@ const TraderPage = () => {
         <title>{formatAddress(traderAddress)}</title>
       </Head>
 
-      <div className="flex justify-between border-b border-border-background py-2 pl-3 pr-1.5">
+      <div className="flex justify-between px-3 py-2">
         <div className="flex items-center">
           <Identicon
             size={24}
@@ -215,35 +205,19 @@ const TraderPage = () => {
           />
 
           <p className="ml-2 mr-3">{formatAddress(traderAddress)}</p>
-
-          <Popover>
-            <PopoverTrigger>
-              <EllipsisVertical size={16} className="stroke-text-secondary" />
-            </PopoverTrigger>
-            <PopoverContent align="end" className="!w-32">
-              <div className="flex flex-col gap-1 rounded-[10px] p-1 text-xs font-semibold">
-                <p className="px-2 py-1 text-text-secondary">Actions:</p>
-
-                <button onClick={() => {}} className="flex items-center gap-1.5 px-2 py-1">
-                  <Copy size={12} className="stroke-text-secondary" />
-                  <p>Copy Address</p>
-                </button>
-
-                <button onClick={() => {}} className="flex items-center gap-1.5 px-2 py-1">
-                  <Star size={12} className="stroke-text-secondary" />
-                  <p>Favorite</p>
-                </button>
-
-                <button onClick={() => {}} className="flex items-center gap-1.5 px-2 py-1">
-                  <Share2Icon size={12} className="stroke-text-secondary" />
-                  <p>Share</p>
-                </button>
-              </div>
-            </PopoverContent>
-          </Popover>
         </div>
 
-        <ProtocolsSelect />
+        <div className="flex gap-4">
+          <Button size="icon" variant="outline" onClick={() => {}}>
+            <Star size={12} className="stroke-text-secondary" />
+          </Button>
+          <Button size="icon" variant="outline" onClick={() => {}}>
+            <Copy size={12} className="stroke-text-secondary" />
+          </Button>
+          <Button size="icon" variant="outline" onClick={() => {}}>
+            <Share2Icon size={12} className="stroke-text-secondary" />
+          </Button>
+        </div>
       </div>
 
       <div className="flex min-h-0 flex-1">

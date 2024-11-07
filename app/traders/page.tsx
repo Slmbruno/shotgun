@@ -45,7 +45,7 @@ const navItems: BottomMenuRoute[] = [
 
 const Traders = () => {
   const [pagination] = useState<Pagination>([]) // TODO
-  const [selected, setSelected] = useState("Traders")
+  const [selected, setSelected] = useState("Futures Traders")
 
   const [{ tier, favorites, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
     useQueryStates({
@@ -134,7 +134,7 @@ const Traders = () => {
             </div>
           </div>
 
-          <div className="flex h-full w-[455px] flex-col border-l border-border-background">
+          <div className="flex h-full w-[386px] flex-col border-l border-border-background">
             {favorites ? (
               <Dropdown name="Favorites List">
                 {wallet ? (
