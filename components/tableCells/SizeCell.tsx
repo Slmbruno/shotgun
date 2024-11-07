@@ -5,7 +5,6 @@ import React from "react"
 import { useCurrencyFormatter } from "../../hooks"
 
 import { Trade } from "../../types"
-import { cn } from "../../utils"
 import LiquidationBar from "../LiquidationBar"
 
 interface Props {
@@ -17,10 +16,17 @@ const SizeCell = ({ data, leverage = true }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <div className="flex w-full items-center justify-end gap-1">
+    <div className="flex h-full w-full items-center justify-end gap-1">
       <p>{formatCurrency(data.size, { abbreviate: true })}</p>
 
-      {leverage && <p className="pl-1">{data.leverage.toFixed(1)}x</p>}
+      <div className="mx-1.5 h-3 w-px bg-background-surface3" />
+
+      {leverage && (
+        <>
+          <p>{data.leverage.toFixed(1)}x</p>
+          <div className="mx-1.5 h-3 w-px bg-background-surface3" />
+        </>
+      )}
 
       <LiquidationBar data={data} />
     </div>
