@@ -13,6 +13,10 @@ const config: Config = {
         xs: ["11px", "16px"],
         sm: ["13px", "20px"],
       },
+      spacing: {
+        header: "68px",
+        "mobile-header": "48px",
+      },
       fontFamily: {
         mono: ['"IBM Plex Mono"', "monospace"],
       },

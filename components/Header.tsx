@@ -8,8 +8,8 @@ import { parseAsBoolean, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter, useIsDesktop } from "../hooks"
 
+import { FEATURE_FlAGS } from "~/constants/featureFlags"
 import NotificationsDialog from "../app/notifications-settings/NotificationsDialog"
-import { HEADER_HEIGHT, MOBILE_HEADER_HEIGHT } from "../constants"
 import { useSettingsStore } from "../stores"
 import { cn, copyClipboard } from "../utils"
 import { formatAddress } from "../utils/format"
@@ -20,7 +20,7 @@ import { Button, Image } from "./ui"
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/Popover"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/Sheet"
 
-const navItems: NavigationRoute[] = [
+export const navItems: NavigationRoute[] = [
   { text: "Overview", route: "/overview" },
   { text: "Trade", route: "/trade" },
   { text: "Futures Traders", route: "/traders" },
@@ -58,7 +58,7 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
   )
 }
 
-interface NavigationRoute {
+export interface NavigationRoute {
   text: string
   route: string
 }
@@ -80,19 +80,18 @@ const Header = () => {
 
   if (isDesktop) {
     return (
-      <div
-        style={{ height: HEADER_HEIGHT }}
-        className="fixed top-0 z-20 mx-auto flex w-full items-center justify-between border-b border-border-background bg-background px-4 py-3"
-      >
+      <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between border-b border-border-background bg-background px-4 py-3">
         <Link href="/overview" className="text-lg font-semibold text-primary">
           FARNELX
         </Link>
 
-        <div className="custom-scrollbar flex h-full items-center divide-x divide-border-background overflow-auto px-4 py-2">
-          {navItems.map((item, idx) => (
-            <NavItem key={idx} nav={item} />
-          ))}
-        </div>
+        <nav className="custom-scrollbar flex h-full items-center divide-x divide-border-background overflow-auto px-4 py-2">
+          {navItems
+            .filter((e) => !FEATURE_FlAGS.DISABLED_FEATURE?.includes(e.text))
+            .map((item, idx) => (
+              <NavItem key={idx} nav={item} />
+            ))}
+        </nav>
 
         <div className="flex items-center gap-6">
           <SearchBar />
@@ -163,15 +162,12 @@ const Header = () => {
             <ConnectButton />
           )}
         </div>
-      </div>
+      </header>
     )
   }
 
   return (
-    <div
-      style={{ height: MOBILE_HEADER_HEIGHT }}
-      className="fixed top-0 z-20 mx-auto flex w-full items-center justify-between border-b border-border-background bg-background px-4 py-3"
-    >
+    <div className="fixed top-0 z-20 mx-auto flex h-mobile-header w-full items-center justify-between border-b border-border-background bg-background px-4 py-3">
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger className="text-lg font-semibold text-primary">
           <Menu />

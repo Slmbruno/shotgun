@@ -136,12 +136,6 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
 
           const name = point.series.name
 
-          // if (!isToken) {
-          //   console.log(point.series.name)
-          //   console.log(protocolInfo)
-          //   name = protocolInfo.name
-          // }
-
           s += `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
                 <div style="display: flex; align-items: center; gap: 4px;">

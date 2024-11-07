@@ -21,7 +21,6 @@ import {
   SelectValue,
 } from "../../../../components/ui/Select"
 
-import { WALLET_MENU_WIDTH } from "../../../../constants"
 import { useSettingsStore } from "../../../../stores"
 import { copyClipboard } from "../../../../utils"
 import { formatAddress } from "../../../../utils/format"
@@ -155,9 +154,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild disabled={!connectedWallet}>
-        <Button className="flex-1" style={{ maxWidth: WALLET_MENU_WIDTH }}>
-          Create Proposal
-        </Button>
+        <Button className="flex-1">Create Proposal</Button>
       </DialogTrigger>
 
       <DialogContent>
