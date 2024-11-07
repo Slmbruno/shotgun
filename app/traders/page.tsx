@@ -236,7 +236,7 @@ const Traders = () => {
         </div>
       </div>
 
-      {selected === "Traders" ? (
+      {selected === "Futures Traders" ? (
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-3">
           {tradersQuery.isLoading
             ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
