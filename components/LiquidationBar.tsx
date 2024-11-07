@@ -1,9 +1,9 @@
 "use client"
 
 import React from "react"
+import { Skull } from "lucide-react"
 
 import { Trade } from "../types"
-import { cn } from "../utils"
 import LiquidationMeter from "./LiquidationMeter"
 
 function calculateHealthPercentage(
@@ -56,37 +56,40 @@ const LiquidationBar = ({ data }: Props) => {
   )
 
   if (data.status === "LIQUIDATED") {
-    return (
-      <div className="flex h-0.5 w-full gap-0.5 rounded-full bg-[#21263D] lg:h-1">
-        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-        <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-      </div>
-    )
+    return <Skull className="size-5 stroke-[#E57070]" />
   }
 
   return <LiquidationMeter percentage={healthPercentage} />
 
-  return (
-    <div className="h-0.5 w-full rounded-full bg-[#21263D] lg:h-1">
-      <div
-        style={{ width: `${healthPercentage}%` }}
-        className={cn(
-          "h-full rounded-full",
-          healthPercentage < 10
-            ? "bg-[#E57070]"
-            : healthPercentage < 30
-              ? "bg-progress"
-              : "bg-[#80C69A]"
-        )}
-      />
-    </div>
-  )
+  // if (data.status === "LIQUIDATED") {
+  // return (
+  //   <div className="flex h-0.5 w-full gap-0.5 rounded-full bg-[#21263D] lg:h-1">
+  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
+  //   </div>
+  // )}
+
+  // return (
+  //   <div className="h-0.5 w-full rounded-full bg-[#21263D] lg:h-1">
+  //     <div
+  //       style={{ width: `${healthPercentage}%` }}
+  //       className={cn(
+  //         "h-full rounded-full",
+  //         healthPercentage < 10
+  //           ? "bg-[#E57070]"
+  //           : healthPercentage < 30
+  //             ? "bg-progress"
+  //             : "bg-[#80C69A]"
+  //       )}
+  //     />
+  //   </div>
+  // )
 }
 
 export default LiquidationBar
