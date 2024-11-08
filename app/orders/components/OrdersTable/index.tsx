@@ -166,10 +166,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                   onClick={() => onHeaderClick(header.id)}
                   className={cn(
                     header.id === "open_block_time"
-                      ? "w-[34px]"
+                      ? "flex-[0.25]"
                       : header.id === "Entry"
-                        ? "w-full lg:w-[200%]"
-                        : "w-full",
+                        ? "flex-1 lg:flex-[2]"
+                        : "flex-1",
                     {
                       ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
                       ["bg-background"]: withFilters,
@@ -192,10 +192,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                     key={cell.id}
                     className={cn(
                       cell.column.id === "open_block_time"
-                        ? "w-[34px]"
+                        ? "flex-[0.25]"
                         : cell.column.id === "Entry"
-                          ? "w-full lg:w-[200%]"
-                          : "w-full",
+                          ? "flex-1 lg:flex-[2]"
+                          : "flex-1",
                       {
                         ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader",
                       }

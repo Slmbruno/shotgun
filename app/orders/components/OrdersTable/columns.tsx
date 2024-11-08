@@ -14,9 +14,7 @@ export const columns = [
     header: "",
     enableSorting: true,
     cell: ({ row }) => (
-      <p className="text-xs text-text-secondary">
-        {getTimeDifference(row.original.open_block_time)}
-      </p>
+      <p className="text-text-secondary">{getTimeDifference(row.original.open_block_time)}</p>
     ),
   }),
   columnHelper.display({

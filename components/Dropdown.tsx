@@ -52,7 +52,7 @@ const Dropdown = ({
               collapsed: { height: 0, opacity: 0 },
             }}
             transition={{ height: { duration: 0.2 }, opacity: { duration: 0.2 } }}
-            className="custom-scrollbar min-h-0 flex-1 overflow-auto"
+            className="min-h-0 flex-1 overflow-hidden"
           >
             {children}
           </motion.div>

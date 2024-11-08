@@ -14,7 +14,7 @@ import { TimeSeriesEvents } from "~/types/timeSeries"
 import { PROTOCOLS } from "../../../constants/protocols"
 import { Trade, TradeStatus } from "../../../types"
 import { cn, getTimeDifference } from "../../../utils"
-import { formatAddress, formatAmount } from "../../../utils/format"
+import { formatAddress, formatAmount, formatPercentage } from "../../../utils/format"
 import { TimeSeriesMap } from "../../../utils/timeSeries"
 import TradeActionsTable from "./TradeActionsTable"
 import TradeChart from "./TradeChart"
@@ -89,7 +89,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
       timeSeriesEvents: mapEventData(data.events),
     }
   }, [data, isLoading])
-
+  console.log(trade.index_token)
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
@@ -172,7 +172,14 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <div className="custom-scrollbar overflow-auto border-t border-border-background px-4 py-2 lg:px-6 lg:py-3">
               <Wrapper>
                 <p className="text-text-secondary">Current Price ({trade.index_token.denom})</p>
-                <p>{formatCurrency(trade.index_token.price)}</p>
+                <div className="flex gap-1">
+                  <p
+                    className={cn("mr-1", trade.funding > 0 ? "text-[#80C69A]" : "text-[#E57070]")}
+                  >
+                    {"(" + formatPercentage(trade.index_token.price) + ")"}
+                  </p>
+                  <p>{formatCurrency(trade.index_token.price)}</p>
+                </div>
               </Wrapper>
 
               {trade.status === TradeStatus.OPEN && (
@@ -195,7 +202,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <Separator className="my-1.5" />
 
               <Wrapper>
-                <p className="text-text-secondary">Size</p>
+                <p className="text-text-secondary">Total Size</p>
                 <p>{formatCurrency(trade.size)}</p>
               </Wrapper>
               <Wrapper>
@@ -203,7 +210,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <p>{formatAmount(trade.leverage)}x</p>
               </Wrapper>
               <Wrapper>
-                <p className="text-text-secondary">Total Collateral</p>
+                <p className="text-text-secondary">Collateral</p>
                 <p>{formatCurrency(trade.collateral)}</p>
               </Wrapper>
               <Wrapper>
