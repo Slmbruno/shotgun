@@ -4,10 +4,9 @@ import React, { useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ChartNoAxesColumn, Copy, Crosshair, Radio, Share2, Share2Icon, Star } from "lucide-react"
+import { ChartNoAxesColumn, Copy, Crosshair, Radio, Share2, Share2Icon } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 import Identicon from "react-identicons"
-import { toast } from "sonner"
 
 import { useIsDesktop } from "../../../hooks"
 import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
@@ -15,7 +14,7 @@ import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import Dropdown from "../../../components/Dropdown"
 import PerpsSwitch from "../../../components/PerpsSwitch"
-import { Button, Image } from "../../../components/ui"
+import { Image } from "../../../components/ui"
 import {
   Breadcrumb,
   BreadcrumbItem,
