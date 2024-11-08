@@ -177,7 +177,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                       )
                     }
                     className={cn(
-                      "absolute",
+                      "absolute hover:!bg-[#232532]",
                       virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
                       {
                         "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
