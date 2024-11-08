@@ -128,7 +128,7 @@ const RankStats = ({ availableProtocols, protocol, traderAddress }: Props) => {
           <PolarChart data={chartData} />
         </div>
       ) : (
-        <div className="size-full">
+        <div className="grid size-full place-content-center">
           <Loader />
         </div>
       )}

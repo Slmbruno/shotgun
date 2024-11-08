@@ -173,7 +173,7 @@ const TraderPage = () => {
             <TraderStatsTable protocol={protocol} />
           </div>
 
-          <div className="flex h-full w-[455px] flex-col border-l border-border-background">
+          <div className="flex h-full w-[386px] flex-col border-l border-border-background">
             <Dropdown name="Rank">
               <RankStats
                 availableProtocols={availableProtocols}
