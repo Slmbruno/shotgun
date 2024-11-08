@@ -174,9 +174,12 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <p className="text-text-secondary">Current Price ({trade.index_token.denom})</p>
                 <div className="flex gap-1">
                   <p
-                    className={cn("mr-1", trade.funding > 0 ? "text-[#80C69A]" : "text-[#E57070]")}
+                    className={cn(
+                      "mr-1",
+                      trade.index_token.price_24h_change > 0 ? "text-[#80C69A]" : "text-[#E57070]"
+                    )}
                   >
-                    {"(" + formatPercentage(trade.index_token.price) + ")"}
+                    {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
                   </p>
                   <p>{formatCurrency(trade.index_token.price)}</p>
                 </div>

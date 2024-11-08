@@ -96,6 +96,7 @@ export interface MarketToken {
   image: string | null
   name: string
   price: number | null
+  price_24h_change: number
 }
 
 export interface AvgTraderStats {
