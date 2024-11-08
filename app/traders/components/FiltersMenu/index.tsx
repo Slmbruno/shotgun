@@ -120,7 +120,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
       )}
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        <div className="flex w-full items-center justify-between gap-4 border-b border-border-background px-3 py-2">
+        <div className="flex w-full items-center justify-between gap-4 px-3 py-2">
           <p>Open Orders</p>
 
           <div className="grid h-10 place-content-center">
@@ -131,7 +131,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
+        <div className="flex w-full items-center gap-4 px-3 py-2">
           <p className="flex-1">Data Since</p>
 
           <div className="flex-1">
@@ -153,7 +153,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        <div className="flex w-full items-center gap-4 border-b border-border-background px-3 py-2">
+        <div className="flex w-full items-center gap-4 px-3 py-2">
           <p className="flex-1">Protocols</p>
 
           <div className="flex-1">
