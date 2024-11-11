@@ -43,6 +43,14 @@ export const FILTER_DEFAULTS: Filters = {
     symbol: FILTER_SYMBOL.PERCENTAGE,
     common: true,
   },
+  [FilterKey.PNL]: {
+    filter: FilterKey.PNL,
+    type: FilterType.GREATER_THAN_EQUALS,
+    isActive: false,
+    value: 1000,
+    symbol: FILTER_SYMBOL.DOLLAR,
+    common: true,
+  },
   [FilterKey.AVG_VOLUME]: {
     filter: FilterKey.AVG_VOLUME,
     type: FilterType.GREATER_THAN_EQUALS,
@@ -114,7 +122,6 @@ export const FILTER_DEFAULTS: Filters = {
     type: FilterType.GREATER_THAN_EQUALS,
     isActive: false,
     symbol: FILTER_SYMBOL.NUMBER,
-
     value: 1,
   },
   [FilterKey.PROFIT_FACTOR]: {
