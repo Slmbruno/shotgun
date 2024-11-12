@@ -152,7 +152,10 @@ const TraderPage = () => {
 
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <button className="group p-[10px]" onClick={() => copyClipboard(traderAddress)}>
+                    <button
+                      className="group p-[10px]"
+                      onClick={() => copyClipboard(window.location.href)}
+                    >
                       <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
                     </button>
                   </TooltipTrigger>

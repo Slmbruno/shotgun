@@ -23,7 +23,7 @@ import ExchangesDialog from "../../../funding-rate/components/ExchangesDialog"
 import { useSettingsStore } from "~/stores"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "../../../../types"
-import { cn } from "../../../../utils"
+import { cn, copyClipboard } from "../../../../utils"
 import { OIEntry } from "../../types"
 import OICell from "./OICell"
 
@@ -159,8 +159,12 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
               <ExchangesDialog setProtocols={(protocols) => setProtocols(protocols)} />
 
-              <Button variant="outline" size="icon" className="grid place-content-center">
-                <Share2 className="size-3 stroke-destructive-focus lg:size-4" />
+              <Button
+                size="icon"
+                variant="outline"
+                onClick={() => copyClipboard(window.location.href)}
+              >
+                <Share2 className="size-3 lg:size-4" />
               </Button>
             </>
           ) : (
