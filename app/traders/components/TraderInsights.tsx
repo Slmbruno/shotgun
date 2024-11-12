@@ -3,6 +3,7 @@
 import React, { useMemo } from "react"
 
 import TradersComparison from "~/app/markets/components/MarketsSheet/TradersComparison"
+import { Skeleton } from "~/components/ui"
 
 import { TraderInsights as TraderInsightsType } from "~/types"
 import { formatPercentage } from "~/utils/format"
@@ -15,7 +16,7 @@ type Props = {
   isLoading: boolean
 }
 
-const TraderInsights = ({ tableData }: Props) => {
+const TraderInsights = ({ tableData, isLoading }: Props) => {
   // const [activeTab, setActiveTab] = useState<Tab>("Sentiment")
   // const [activeLayout, setActiveLayout] = useState<"table" | "treemap">("table")
 
@@ -50,13 +51,23 @@ const TraderInsights = ({ tableData }: Props) => {
       <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
         <div className="flex w-full flex-col gap-1">
           <div className="flex justify-between">
-            <p className="whitespace-nowrap text-[#539A67]">
-              BULLS <span className="text-text">{formatPercentage(bullSentiment)}</span>
-            </p>
+            <div className="flex items-center gap-1 whitespace-nowrap text-[#539A67]">
+              BULLS{" "}
+              {isLoading ? (
+                <Skeleton className="h-4 w-12" />
+              ) : (
+                <span className="text-text">{formatPercentage(bullSentiment)}</span>
+              )}
+            </div>
 
-            <p className="whitespace-nowrap text-[#C46363]">
-              <span className="text-text">{formatPercentage(shortSentiment)}</span> BEARS
-            </p>
+            <div className="flex items-center gap-1 whitespace-nowrap text-[#C46363]">
+              {isLoading ? (
+                <Skeleton className="h-4 w-12" />
+              ) : (
+                <span className="text-text">{formatPercentage(shortSentiment)}</span>
+              )}{" "}
+              BEARS
+            </div>
           </div>
 
           <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
@@ -66,8 +77,12 @@ const TraderInsights = ({ tableData }: Props) => {
             />
           </div>
           <div className="flex justify-between">
-            <p className="text-text-muted">{bullOrders} Orders</p>
-            <p className="text-text-muted">{bearOrders} Orders</p>
+            <div className="flex items-center gap-1 text-text-muted">
+              {isLoading ? <Skeleton className="h-4 w-12" /> : bullOrders} Orders
+            </div>
+            <div className="flex items-center gap-1 text-text-muted">
+              {isLoading ? <Skeleton className="h-4 w-12" /> : bearOrders} Orders
+            </div>
           </div>
         </div>
       </div>
