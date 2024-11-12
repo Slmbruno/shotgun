@@ -32,16 +32,17 @@ type Props = {
 const FollowersTable = ({ protocol }: Props) => {
   const router = useRouter()
 
-  const { data: tableData, isLoading } = useTradersQuery(
-    Tier.ALL_TIME,
-    "number_followers",
-    SortDir.DESC,
-    0,
-    PAGE_SIZE,
-    protocol ? [protocol] : [],
-    [],
-    []
-  )
+  const { data: tableData, isLoading } = useTradersQuery({
+    tier: Tier.ALL_TIME,
+    page: 0,
+    sortBy: "number_followers",
+    sortDir: SortDir.DESC,
+    protocols: protocol ? [protocol] : [],
+    traderAddresses: [],
+    limit: PAGE_SIZE,
+    offset: 0,
+    filters: [],
+  })
 
   const data = useMemo(
     () => (isLoading ? Array(PAGE_SIZE).fill({}) : tableData?.response || []),

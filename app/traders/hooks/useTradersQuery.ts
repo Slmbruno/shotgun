@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
+import { useSettingsStore } from "~/stores"
 import { Filter } from "../../../constants/filters"
 import { ProtocolKeys } from "../../../constants/protocols"
 import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "../../../types"
@@ -11,55 +12,75 @@ import { queryKeys } from "../queryKeys"
 interface ApiResponse {
   response: TraderStats[]
   total: number
+  pagination: Pagination
+  has_next: boolean
 }
 
-const useTradersQuery = (
-  tier: Tier,
-  sortBy: StatsKeys | null,
-  sortDir: SortDir,
-  offset: number,
-  limit: number,
-  protocols: ProtocolKeys[],
-  filters: Filter[],
-  pagination: Pagination,
-  hasOpenTrade?: boolean,
+type QueryArgs = {
+  tier: Tier
+  page: number
+  limit: number
+  offset: number
+  sortBy: StatsKeys | null
+  sortDir: SortDir
+  filters: Filter[]
+  protocols: ProtocolKeys[]
+  hasOpenTrade?: boolean
   traderAddresses?: string[]
-) => {
+}
+
+const useTradersQuery = (args: QueryArgs) => {
+  const pagination = useSettingsStore((s) => s.pagination)
+  const { setPagination } = useSettingsStore((s) => s.actions)
+
   return useQuery<ApiResponse>({
     queryKey: queryKeys.traders(
-      tier,
-      sortBy,
-      sortDir,
-      offset,
-      limit,
-      protocols,
-      filters,
-      traderAddresses,
-      hasOpenTrade
+      args.tier,
+      args.sortBy,
+      args.sortDir,
+      args.offset,
+      args.limit,
+      args.protocols,
+      args.filters,
+      args.traderAddresses,
+      args.hasOpenTrade
     ),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/traders/tier_stats`)
 
-      url.searchParams.append("tier", tier)
-      url.searchParams.append("sort_direction", sortDir)
-      url.searchParams.append("limit", limit.toString())
-      protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
+      url.searchParams.append("tier", args.tier)
+      url.searchParams.append("sort_direction", args.sortDir)
+      url.searchParams.append("limit", args.limit.toString())
+      args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
-      if (traderAddresses && traderAddresses.length > 0) {
-        traderAddresses.forEach((address) =>
+      args.sortBy && url.searchParams.append("sort_by", args.sortBy)
+      args.hasOpenTrade && url.searchParams.append("has_open_trade", args.hasOpenTrade.toString())
+
+      if (args.traderAddresses && args.traderAddresses.length > 0) {
+        args.traderAddresses.forEach((address) =>
           url.searchParams.append("traders_address_list", address)
         )
       }
-      if (hasOpenTrade) url.searchParams.append("has_open_trade", hasOpenTrade.toString())
-      if (sortBy) url.searchParams.append("sort_by", sortBy)
 
       const res = await fetch(`${url.toString()}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ stats_filters: filters, pagination }),
+        headers: {
+          accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          stats_filters: args.filters,
+          pagination: pagination[args.page],
+        }),
       })
 
-      return handleApiResponse(res)
+      return handleApiResponse(res).then((data) => {
+        if (data.has_next && !pagination[args.page + 1]) {
+          setPagination(data.pagination)
+        }
+
+        return data
+      })
     },
   })
 }

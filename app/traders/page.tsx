@@ -38,7 +38,6 @@ import { cn } from "~/utils"
 import { ProtocolKeys } from "../../constants/protocols"
 import useSettingsStore from "../../stores/useSettingsStore"
 import {
-  Pagination,
   SortDir,
   statsKeysLabelMap,
   Tier,
@@ -53,7 +52,6 @@ const navItems: BottomMenuRoute[] = [
 ]
 
 const Traders = () => {
-  const [pagination] = useState<Pagination>([]) // TODO
   const [selected, setSelected] = useState("Futures Traders")
 
   const [{ tier, favorites, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
@@ -75,7 +73,7 @@ const Traders = () => {
 
   const { data: favoritesList } = useGetFavoritesList()
 
-  const tradersAddresses = useMemo(() => {
+  const traderAddresses = useMemo(() => {
     if (!favorites) return []
 
     const favoriteAddressesList = new Set<string>()
@@ -87,18 +85,18 @@ const Traders = () => {
     return Array.from(favoriteAddressesList)
   }, [favorites, favoritesList])
 
-  const tradersQuery = useTradersQuery(
+  const tradersQuery = useTradersQuery({
     tier,
+    page,
     sortBy,
     sortDir,
-    pageSize * page,
-    pageSize,
     protocols,
-    Object.values(filters).filter((filter) => filter.isActive),
-    pagination,
-    openOrders,
-    tradersAddresses
-  )
+    traderAddresses,
+    limit: pageSize,
+    offset: pageSize * page,
+    hasOpenTrade: openOrders,
+    filters: Object.values(filters).filter((filter) => filter.isActive),
+  })
 
   const traderInsightsQuery = useTraderInsightsQuery(
     tier,
@@ -139,7 +137,7 @@ const Traders = () => {
                 <PerpsSwitch />
               </div> */}
 
-              <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isLoading} />
+              <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
             </div>
           </div>
 

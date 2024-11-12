@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo, useRef, useState } from "react"
+import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
@@ -37,6 +37,8 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const router = useRouter()
 
   const wallet = useSettingsStore((s) => s.wallet)
+  const pagination = useSettingsStore((s) => s.pagination)
+  const { resetPagination } = useSettingsStore((s) => s.actions)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
 
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
@@ -99,8 +101,19 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
       }
     }
 
-    setParams({ sortBy: headerName as SortType, sortDir: newSortDir })
+    resetPagination()
+    setParams({
+      page: 0,
+      sortBy: headerName as SortType,
+      sortDir: newSortDir,
+    })
   }
+
+  useEffect(() => {
+    if (page > 0 && !pagination[page]) {
+      setParams({ page: 0 })
+    }
+  }, [page, pagination, setParams])
 
   return (
     <>

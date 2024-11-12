@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
+  parseAsInteger,
   parseAsStringEnum,
   parseAsStringLiteral,
   useQueryStates,
@@ -35,6 +36,7 @@ type Props = {
 
 const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
   const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
+    page: parseAsInteger.withDefault(0),
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
@@ -44,7 +46,8 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
   })
 
   const filters = useSettingsStore((s) => s.filters)
-  const { setFilters } = useSettingsStore((s) => s.actions)
+  const { setFilters, resetPagination } = useSettingsStore((s) => s.actions)
+
   const isDesktop = useIsDesktop()
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
@@ -103,14 +106,19 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     setFilters(
       activeFilters.reduce((acc, entry) => ({ ...acc, [entry.filter]: entry }), {} as Filters)
     )
+
+    resetPagination()
     setParams({
+      page: 0,
       openOrders: isOpenOrders,
       tier: selectedTier,
       protocols: selectedProtocols,
       sortDir: SortDir.DESC,
     })
+
     onSubmit && onSubmit()
   }
+
   return (
     <div className="relative flex h-full flex-col">
       {!isDesktop && modal && (

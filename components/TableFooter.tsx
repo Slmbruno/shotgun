@@ -4,6 +4,7 @@ import { SetValues } from "nuqs"
 
 import { useIsDesktop } from "../hooks"
 
+import { useSettingsStore } from "~/stores"
 import { cn } from "../utils"
 import { formatAmount } from "../utils/format"
 import { Skeleton } from "./ui"
@@ -38,6 +39,8 @@ const TableFooter = ({
 
   const pageNumberIs0 = !hasData || total === 0
 
+  const { resetPagination } = useSettingsStore((s) => s.actions)
+
   return (
     <div
       className={cn(
@@ -60,7 +63,10 @@ const TableFooter = ({
             <Select
               disabled={pageNumberIs0}
               defaultValue={String(pageSize)}
-              onValueChange={(val) => setParams({ pageSize: Number(val) })}
+              onValueChange={(val) => {
+                resetPagination()
+                setParams({ page: 0, pageSize: Number(val) })
+              }}
             >
               <SelectTrigger size="sm" className="lg:w-[70px]">
                 <SelectValue />

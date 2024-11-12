@@ -4,7 +4,7 @@ import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
 import { FILTER_DEFAULTS, Filters } from "../constants/filters"
-import { FilterKey } from "../types"
+import { FilterKey, Pagination } from "../types"
 import { CurrencyKeys } from "../types/currencies"
 
 const initialGlobalColumnVisibility: VisibilityState = {
@@ -52,6 +52,9 @@ interface Actions {
 
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
+
+  resetPagination: () => void
+  setPagination: (pagination: Pagination) => void
 }
 
 export interface SettingsState {
@@ -67,6 +70,7 @@ export interface SettingsState {
     fr: string[]
     oi: string[]
   }
+  pagination: Pagination[]
   actions: Actions
 }
 
@@ -74,6 +78,7 @@ const initialFiltersState = {
   [FilterKey.FIRST_OPEN_TRADE]: FILTER_DEFAULTS[FilterKey.FIRST_OPEN_TRADE],
   [FilterKey.AVG_VOLUME]: FILTER_DEFAULTS[FilterKey.AVG_VOLUME],
   [FilterKey.TRADE_COUNT]: FILTER_DEFAULTS[FilterKey.TRADE_COUNT],
+  [FilterKey.WIN_RATE]: FILTER_DEFAULTS[FilterKey.WIN_RATE],
 }
 
 const useSettingsStore = create<SettingsState>()(
@@ -94,7 +99,18 @@ const useSettingsStore = create<SettingsState>()(
         fr: [],
         oi: [],
       },
+      pagination: [[]],
       actions: {
+        resetPagination: () => {
+          set({ pagination: [[]] }, false, `resetPagination`)
+        },
+        setPagination: (pagination) => {
+          set(
+            (state) => ({ ...state, pagination: [...state.pagination, pagination] }),
+            false,
+            `setPagination`
+          )
+        },
         connect: (newAddress) => {
           set(
             (state) => ({
