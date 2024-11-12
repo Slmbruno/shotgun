@@ -1,8 +1,14 @@
 "use client"
 
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
+import {
+  parseAsBoolean,
+  parseAsInteger,
+  parseAsString,
+  parseAsStringLiteral,
+  useQueryStates,
+} from "nuqs"
 
 import { useTradesQuery } from "../../hooks"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
@@ -45,7 +51,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
 
   const isDesktop = useIsDesktop()
 
-  const [{ isOpen, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
+  const [{ isOpen, page, pageSize, sortBy, sortDir, tradeId }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
@@ -53,6 +59,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
       withFilters ? "open_block_time" : "size"
     ),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+    tradeId: parseAsString,
   })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -102,13 +109,31 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     manualPagination: true,
   })
 
+  // Automatically open the trade details sheet if tradeId is in the URL
+  useEffect(() => {
+    if (!tradeId || !tableData) return
+
+    const trade = tableData.response.find((trade) => trade.id === tradeId)
+
+    if (trade) {
+      setSelectedTrade(trade)
+      setIsDialogOpen(true)
+    }
+  }, [tradeId, tableData])
+
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
 
     if (isLoading) return
 
-    setSelectedTrade(trade)
     setIsDialogOpen(true)
+    setSelectedTrade(trade)
+    setParams({ tradeId: trade.id })
+  }
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false)
+    setParams({ tradeId: null })
   }
 
   const onHeaderClick = (headerName: string) => {
@@ -228,7 +253,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         <TradeDetailsSheet
           trade={selectedTrade}
           isOpen={isDialogOpen}
-          onClose={() => setIsDialogOpen(false)}
+          onClose={handleDialogClose}
         />
       )}
     </>

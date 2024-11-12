@@ -1,8 +1,14 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
+import {
+  parseAsBoolean,
+  parseAsInteger,
+  parseAsString,
+  parseAsStringLiteral,
+  useQueryStates,
+} from "nuqs"
 
 import { useTradesQuery } from "~/app/orders/hooks"
 
@@ -35,12 +41,13 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
-  const [{ isOpen, page, pageSize, sortBy, sortDir }] = useQueryStates({
+  const [{ isOpen, page, pageSize, sortBy, sortDir, tradeId }, setParams] = useQueryStates({
     isOpen: parseAsBoolean.withDefault(true),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(5),
     sortBy: parseAsStringLiteral(tradesSorting).withDefault("size"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+    tradeId: parseAsString,
   })
 
   const { data: tableData, isLoading } = useTradesQuery(
@@ -77,6 +84,18 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
     manualPagination: true,
   })
 
+  // Automatically open the trade details sheet if tradeId is in the URL
+  useEffect(() => {
+    if (!tradeId || !tableData) return
+
+    const trade = tableData.response.find((trade) => trade.id === tradeId)
+
+    if (trade) {
+      setSelectedTrade(trade)
+      setIsDialogOpen(true)
+    }
+  }, [tradeId, tableData])
+
   const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
 
@@ -84,6 +103,12 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
 
     setSelectedTrade(trade)
     setIsDialogOpen(true)
+    setParams({ tradeId: trade.id })
+  }
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false)
+    setParams({ tradeId: null })
   }
 
   return (
@@ -131,7 +156,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
         <TradeDetailsSheet
           trade={selectedTrade}
           isOpen={isDialogOpen}
-          onClose={() => setIsDialogOpen(false)}
+          onClose={handleDialogClose}
         />
       )}
     </>

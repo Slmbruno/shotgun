@@ -1,9 +1,9 @@
 "use client"
 
-import React, { Fragment, useCallback, useMemo, useState } from "react"
+import React, { Fragment, useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { Search } from "lucide-react"
-import { parseAsStringLiteral, useQueryState } from "nuqs"
+import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useGlobalStatsAggregatedQuery } from "../../hooks"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
@@ -40,10 +40,11 @@ const MarketsTable = () => {
 
   const isDesktop = useIsDesktop()
 
-  const [activeTab, setActiveTab] = useQueryState(
-    "marketsTab",
-    parseAsStringLiteral(tabs).withDefault("tokens")
-  )
+  const [{ marketsTab: activeTab, marketTokenId, marketProtocolId }, setParams] = useQueryStates({
+    marketsTab: parseAsStringLiteral(tabs).withDefault("tokens"),
+    marketTokenId: parseAsString,
+    marketProtocolId: parseAsString,
+  })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ "Avg. Funding Rate": activeTab === "tokens" }), [activeTab])
@@ -93,11 +94,54 @@ const MarketsTable = () => {
     manualPagination: true,
   })
 
-  const handleRowClick = (data: MarketGlobalStats) => {
+  // Automatically open the MarketsSheet if marketId exists in URL
+  useEffect(() => {
+    if (marketTokenId && tableData) {
+      const market = tableData.find(
+        (mkt) => mkt.aggregate_by === "TOKEN" && mkt.token.denom === marketTokenId
+      )
+
+      if (market) {
+        setSelectedRow(market)
+        setIsDialogOpen(true)
+      }
+
+      return
+    }
+
+    if (marketProtocolId && tableData) {
+      const market = tableData.find(
+        (mkt) => mkt.aggregate_by === "PROTOCOL" && mkt.protocol === marketProtocolId
+      )
+
+      if (market) {
+        setSelectedRow(market)
+        setIsDialogOpen(true)
+      }
+    }
+  }, [marketProtocolId, marketTokenId, tableData])
+
+  const handleRowClick = (
+    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
+    data: MarketGlobalStats
+  ) => {
+    e.stopPropagation()
+
     if (isLoading) return
 
     setSelectedRow(data)
     setIsDialogOpen(true)
+
+    if (data.aggregate_by === "TOKEN") {
+      setParams({ marketTokenId: data.token.denom })
+    } else {
+      setParams({ marketProtocolId: data.protocol })
+    }
+  }
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false)
+    setParams({ marketTokenId: null, marketProtocolId: null })
   }
 
   return (
@@ -110,7 +154,9 @@ const MarketsTable = () => {
             role="market_type"
             size={isDesktop ? "medium" : "small"}
             activeTab={activeTab}
-            onChange={setActiveTab}
+            onChange={() =>
+              setParams({ marketsTab: activeTab === "tokens" ? "protocols" : "tokens" })
+            }
             tabs={[
               { value: "tokens", label: "Tokens" },
               { value: "protocols", label: "Protocols" },
@@ -162,7 +208,7 @@ const MarketsTable = () => {
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={() => handleRowClick(row.original)}>
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
@@ -186,11 +232,7 @@ const MarketsTable = () => {
       </Table>
 
       {selectedRow && (
-        <MarketsSheet
-          data={selectedRow}
-          isOpen={isDialogOpen}
-          onClose={() => setIsDialogOpen(false)}
-        />
+        <MarketsSheet data={selectedRow} isOpen={isDialogOpen} onClose={handleDialogClose} />
       )}
     </>
   )

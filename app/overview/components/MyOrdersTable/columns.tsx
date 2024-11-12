@@ -1,6 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { Cell, EntryCell, SizeCell, TraderAddressCell } from "~/components/tableCells"
+import { Cell, EntryCell, SizeCell } from "~/components/tableCells"
 
 import { Trade } from "~/types"
 import { getTimeDifference } from "~/utils"
@@ -15,10 +15,10 @@ export const columns = [
       <p className="text-text-muted">{getTimeDifference(row.original.open_block_time)}</p>
     ),
   }),
-  columnHelper.display({
-    header: "Trader",
-    cell: ({ row }) => <TraderAddressCell data={row.original} image />,
-  }),
+  // columnHelper.display({
+  //   header: "Trader",
+  //   cell: ({ row }) => <TraderAddressCell data={row.original} image />,
+  // }),
   columnHelper.display({
     header: "Entry",
     cell: ({ row }) => <EntryCell row={row} />,

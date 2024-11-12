@@ -1,7 +1,8 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { parseAsString, useQueryStates } from "nuqs" // Assuming nuqs for query param parsing
 
 import { useGlobalStatsAggregatedQuery } from "~/app/markets/hooks"
 
@@ -37,6 +38,10 @@ const MarketStatsTable = ({ protocol }: Props) => {
     aggregateBy: "TOKEN",
   })
 
+  const [{ marketTokenId }, setParams] = useQueryStates({
+    marketTokenId: parseAsString,
+  })
+
   const columnsData = useMemo(
     () =>
       isLoading
@@ -66,11 +71,39 @@ const MarketStatsTable = ({ protocol }: Props) => {
     manualPagination: true,
   })
 
-  const handleRowClick = (data: MarketGlobalStats) => {
+  // Automatically open the MarketsSheet if marketId exists in URL
+  useEffect(() => {
+    if (marketTokenId && tableData) {
+      const market = tableData.find(
+        (mkt) => mkt.aggregate_by === "TOKEN" && mkt.token.denom === marketTokenId
+      )
+
+      if (market) {
+        setSelectedRow(market)
+        setIsDialogOpen(true)
+      }
+    }
+  }, [marketTokenId, tableData])
+
+  const handleRowClick = (
+    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
+    data: MarketGlobalStats
+  ) => {
+    e.stopPropagation()
+
     if (isLoading) return
 
     setSelectedRow(data)
     setIsDialogOpen(true)
+
+    if (data.aggregate_by === "TOKEN") {
+      setParams({ marketTokenId: data.token.denom })
+    }
+  }
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false)
+    setParams({ marketTokenId: null })
   }
 
   return (
@@ -96,7 +129,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={() => handleRowClick(row.original)}>
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
@@ -119,11 +152,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
       </Table>
 
       {selectedRow && (
-        <MarketsSheet
-          data={selectedRow}
-          isOpen={isDialogOpen}
-          onClose={() => setIsDialogOpen(false)}
-        />
+        <MarketsSheet data={selectedRow} isOpen={isDialogOpen} onClose={handleDialogClose} />
       )}
     </>
   )
