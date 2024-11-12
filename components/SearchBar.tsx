@@ -89,36 +89,38 @@ const SearchBar = () => {
           </div>
 
           <ul className="custom-scrollbar relative -mr-1 flex max-h-[342px] flex-col gap-[6px] overflow-y-auto pr-1">
-            {history.map((address, index) => (
-              <li
-                key={index}
-                onClick={(e) => {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  handleSuggestionClick(address)
-                }}
-                className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 hover:bg-hover"
-              >
-                <div className="flex items-center gap-[10px]">
-                  <div className="grid size-6 place-items-center overflow-hidden rounded-full border border-border-secondary">
-                    <Identicon string={address} size={20} />
-                  </div>
-                  <div>
-                    <p className="text-sm text-text-secondary">{formatAddress(address)}</p>
-                  </div>
-                </div>
-
-                <button
+            {history
+              .filter((address) => address.includes(query))
+              .map((address, index) => (
+                <li
+                  key={index}
                   onClick={(e) => {
+                    e.preventDefault()
                     e.stopPropagation()
-                    setHistory((prev) => [...prev.filter((e) => e !== address)])
+                    handleSuggestionClick(address)
                   }}
-                  className="group hidden rounded-md p-1 group-hover:block"
+                  className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 hover:bg-hover"
                 >
-                  <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
-                </button>
-              </li>
-            ))}
+                  <div className="flex items-center gap-[10px]">
+                    <div className="grid size-6 place-items-center overflow-hidden rounded-full border border-border-secondary">
+                      <Identicon string={address} size={20} />
+                    </div>
+                    <div>
+                      <p className="text-sm text-text-secondary">{formatAddress(address)}</p>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setHistory((prev) => [...prev.filter((e) => e !== address)])
+                    }}
+                    className="group hidden rounded-md p-1 group-hover:block"
+                  >
+                    <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
+                  </button>
+                </li>
+              ))}
           </ul>
         </div>
       )}

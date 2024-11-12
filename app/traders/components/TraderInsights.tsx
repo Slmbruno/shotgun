@@ -78,10 +78,10 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
           </div>
           <div className="flex justify-between">
             <div className="flex items-center gap-1 text-text-muted">
-              {isLoading ? <Skeleton className="h-4 w-12" /> : bullOrders} Orders
+              {isLoading ? <Skeleton className="h-4 w-12" /> : bullOrders} Open Orders
             </div>
             <div className="flex items-center gap-1 text-text-muted">
-              {isLoading ? <Skeleton className="h-4 w-12" /> : bearOrders} Orders
+              {isLoading ? <Skeleton className="h-4 w-12" /> : bearOrders} Open Orders
             </div>
           </div>
         </div>
