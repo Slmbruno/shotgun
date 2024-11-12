@@ -89,7 +89,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
       timeSeriesEvents: mapEventData(data.events),
     }
   }, [data, isLoading])
-  console.log(trade.index_token)
+
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
