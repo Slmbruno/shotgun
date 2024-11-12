@@ -135,9 +135,13 @@ const OIChart = ({ data, tokenPriceSeries }: Props) => {
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         if (!this.points) return ""
 
-        let s = ` <p style="color: #606B83; margin-bottom: 4px;">
-                    ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
-                  </p>`
+        let content = ""
+        let cummulativeValue = 0
+
+        const header = `
+                <p style="color: #606B83; margin-bottom: 4px;">
+                  ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
+                </p>`
 
         this.points.forEach((point, index) => {
           const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
@@ -150,10 +154,12 @@ const OIChart = ({ data, tokenPriceSeries }: Props) => {
             color = COLORS[index % COLORS.length]
           }
 
-          s += `
+          cummulativeValue += Number(point.y)
+
+          content += `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
             
-            <div style="display: flex; align-items: center; gap: 4px;">
+                <div style="display: flex; align-items: center; gap: 4px;">
                     <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background-color: ${color};"></span>
                     <p>${name}</p>
                 </div>
@@ -162,7 +168,13 @@ const OIChart = ({ data, tokenPriceSeries }: Props) => {
             </div>`
         })
 
-        return s
+        const footer = `
+              <div style="margin-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 24px;">
+                <p>Total</p>
+                <p>${formatCurrency(cummulativeValue, { abbreviate: true })}</p>
+               </div>`
+
+        return header + content + footer
       },
     },
   }
