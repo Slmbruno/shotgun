@@ -4,7 +4,15 @@ import React, { useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ChartNoAxesColumn, Copy, Crosshair, Radio, Share2, Share2Icon } from "lucide-react"
+import {
+  ArrowLeft,
+  ChartNoAxesColumn,
+  Copy,
+  Crosshair,
+  Radio,
+  Share2,
+  Share2Icon,
+} from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 import Identicon from "react-identicons"
 
@@ -13,16 +21,7 @@ import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
 
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import Dropdown from "../../../components/Dropdown"
-import PerpsSwitch from "../../../components/PerpsSwitch"
 import { Image } from "../../../components/ui"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "../../../components/ui/Breadcrumb"
 import {
   Select,
   SelectContent,
@@ -105,14 +104,14 @@ const TraderPage = () => {
 
         <div className="flex h-full">
           <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden p-4 lg:px-8 lg:py-5">
-            <div className="mb-4 flex items-center justify-between">
-              {/* <Link
-            href="/traders"
-            className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
-            >
-            <ArrowLeft className="size-4" />
-            <p className="text-sm font-medium">Explore Traders</p>
-            </Link> */}
+            {/* <div className="mb-4 flex items-center justify-between">
+              <Link
+                href="/traders"
+                className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
+              >
+                <ArrowLeft className="size-4" />
+                <p className="text-sm font-medium">Explore Traders</p>
+              </Link>
 
               <Breadcrumb>
                 <BreadcrumbList>
@@ -129,10 +128,17 @@ const TraderPage = () => {
               </Breadcrumb>
 
               <PerpsSwitch />
-            </div>
+            </div> */}
 
-            <div className="flex items-center justify-between">
-              <div className="mb-4 flex items-center gap-4">
+            <div className="mb-4 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/traders"
+                  className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
+                >
+                  <ArrowLeft className="size-6" />
+                </Link>
+
                 <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
                   <Identicon string={traderAddress} size={40} />
                 </div>

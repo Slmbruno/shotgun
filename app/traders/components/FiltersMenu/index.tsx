@@ -53,26 +53,37 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
   const [selectedTier, setSelectedTier] = useState(tier)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
 
-  const [activeFilters, setActiveFilters] = useState(
-    Object.values(filters).concat(
-      Object.values(FILTER_DEFAULTS).filter((entry) => !filters[entry.filter])
-    )
+  const filterState = useMemo(
+    () =>
+      Object.values(filters).concat(
+        Object.values(FILTER_DEFAULTS).filter((entry) => !filters[entry.filter])
+      ),
+    [filters]
   )
+
+  const [activeFilters, setActiveFilters] = useState(filterState)
+
   const hasChanged = useMemo(() => {
     const deepCompareFilters = (arr1: Filter[], arr2: Filter[]) => {
       return JSON.stringify(arr1) === JSON.stringify(arr2)
     }
 
+    const haveFiltersChanged = !deepCompareFilters(filterState, activeFilters)
+    const haveProtocolChanged = !selectedProtocols.every((entry) => protocols.includes(entry))
+    const haveProtocolsLengthChanged = selectedProtocols.length !== protocols.length
+    const hasTierChanged = selectedTier !== tier
+    const hasOpenOrdersChanged = isOpenOrders !== openOrders
+
     return (
-      !deepCompareFilters(Object.values(filters), activeFilters) ||
-      isOpenOrders !== openOrders ||
-      selectedTier !== tier ||
-      !selectedProtocols.every((entry) => protocols.includes(entry)) ||
-      selectedProtocols.length !== protocols.length
+      haveFiltersChanged ||
+      hasOpenOrdersChanged ||
+      hasTierChanged ||
+      haveProtocolChanged ||
+      haveProtocolsLengthChanged
     )
   }, [
     activeFilters,
-    filters,
+    filterState,
     isOpenOrders,
     openOrders,
     protocols,

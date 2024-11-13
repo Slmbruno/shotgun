@@ -40,7 +40,7 @@ const AccountCell = ({ data, size }: Props) => {
               </button>
 
               {lastSeen[data.wallet_address] && (
-                <p className="text-text-muted">
+                <p className="text-primary-dark">
                   Last seen {getTimeDifference(lastSeen[data.wallet_address])} ago
                 </p>
               )}
