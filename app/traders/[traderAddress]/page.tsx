@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
+import React, { useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
@@ -57,7 +57,6 @@ const TraderPage = () => {
   const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
-  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
   const isDesktop = useIsDesktop()
 
@@ -96,13 +95,6 @@ const TraderPage = () => {
       </SelectContent>
     </Select>
   )
-
-  // Update last seen only when component unmounts or page changes
-  useEffect(() => {
-    return () => {
-      setLastSeenTraders({ ...lastSeenTraders, [traderAddress]: Date.now() / 1000 })
-    }
-  }, [])
 
   if (isDesktop)
     return (

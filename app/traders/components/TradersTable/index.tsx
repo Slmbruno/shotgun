@@ -42,6 +42,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const { resetPagination } = useSettingsStore((s) => s.actions)
 
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
+  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -117,10 +118,20 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
     }
   }, [page, pagination, setParams])
 
-  const handleRowClick = (row: TraderStats) => {
+  const handleRowClick = (row: TraderStats, event: React.MouseEvent) => {
     if (isLoading) return
 
-    router.push(`/traders/${row.wallet_address}${row.protocol ? `?protocol=${row.protocol}` : ""}`)
+    const isCtrlClick = event.ctrlKey || event.metaKey
+
+    const url = `/traders/${row.wallet_address}${row.protocol ? `?protocol=${row.protocol}` : ""}`
+
+    if (isCtrlClick) {
+      window.open(url, "_blank")
+    } else {
+      router.push(url)
+    }
+
+    setLastSeenTraders({ ...lastSeenTraders, [row.wallet_address]: Date.now() / 1000 })
   }
 
   return (
@@ -191,14 +202,14 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                     data-index={virtualRow.index} //needed for dynamic row height measurement
                     ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
                     style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
-                    onClick={() => handleRowClick(row.original)}
+                    onClick={(e) => handleRowClick(row.original, e)}
                     className={cn(
                       "absolute hover:!bg-[#232532]",
                       virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
                       {
                         "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
                           row.original.wallet_address === wallet?.address,
-                        "opacity-30": lastSeenTraders[row.original.wallet_address],
+                        "opacity-60": lastSeenTraders[row.original.wallet_address],
                       }
                     )}
                   >
