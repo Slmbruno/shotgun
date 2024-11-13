@@ -19,7 +19,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import useSettingsStore from "~/stores/useSettingsStore"
+import { useAccountStore, useSettingsStore } from "~/stores"
 import { SortDir, TraderStats } from "~/types"
 import { cn } from "~/utils"
 import { columns } from "./columns"
@@ -38,8 +38,10 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
 
   const wallet = useSettingsStore((s) => s.wallet)
   const pagination = useSettingsStore((s) => s.pagination)
-  const { resetPagination } = useSettingsStore((s) => s.actions)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
+  const { resetPagination } = useSettingsStore((s) => s.actions)
+
+  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
 
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -115,6 +117,12 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
     }
   }, [page, pagination, setParams])
 
+  const handleRowClick = (row: TraderStats) => {
+    if (isLoading) return
+
+    router.push(`/traders/${row.wallet_address}${row.protocol ? `?protocol=${row.protocol}` : ""}`)
+  }
+
   return (
     <>
       <div ref={tableContainerRef} className="custom-scrollbar relative size-full overflow-auto">
@@ -183,18 +191,14 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                     data-index={virtualRow.index} //needed for dynamic row height measurement
                     ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
                     style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
-                    onClick={() =>
-                      !isLoading &&
-                      router.push(
-                        `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
-                      )
-                    }
+                    onClick={() => handleRowClick(row.original)}
                     className={cn(
                       "absolute hover:!bg-[#232532]",
                       virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
                       {
                         "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
                           row.original.wallet_address === wallet?.address,
+                        "opacity-30": lastSeenTraders[row.original.wallet_address],
                       }
                     )}
                   >

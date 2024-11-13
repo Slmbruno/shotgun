@@ -1,0 +1,130 @@
+import { create } from "zustand"
+import { devtools, persist } from "zustand/middleware"
+import { immer } from "zustand/middleware/immer"
+
+import { CurrencyKeys } from "../types/currencies"
+
+interface CurrencyInfo {
+  id: string | null
+  key: CurrencyKeys
+  symbol?: string
+}
+
+export enum DateFormat {
+  EN_GB = "en-GB",
+  EN_US = "en-US",
+  EN_ZA = "en-ZA",
+}
+
+type LastSeen = { [key in string]: number }
+
+interface Actions {
+  formatDate: (format: DateFormat) => void
+
+  connect: (newAddress: string) => void
+  disconnect: () => void
+
+  toggleFRFavorite: (denom: string) => void
+  toggleOIFavorite: (denom: string) => void
+
+  setLastSeenTraders: (lastSeenTraders: LastSeen) => void
+}
+
+export interface AccountState {
+  wallet: {
+    address: string
+    balance: number
+  } | null
+  dateFormat: DateFormat
+  currency: CurrencyInfo
+  favorites: {
+    fr: string[]
+    oi: string[]
+  }
+  lastSeenTraders: LastSeen
+  actions: Actions
+}
+
+const useAccountStore = create<AccountState>()(
+  devtools(
+    persist(
+      immer((set) => ({
+        wallet: null,
+        dateFormat: DateFormat.EN_GB,
+        currency: {
+          id: null,
+          key: CurrencyKeys.USD,
+          symbol: "$",
+        },
+        favorites: {
+          fr: [],
+          oi: [],
+        },
+        lastSeenTraders: {},
+        actions: {
+          setLastSeenTraders: (lastSeenTraders) => {
+            set({ lastSeenTraders }, false, `setLastSeenTraders`)
+          },
+          connect: (newAddress) => {
+            set(
+              (state) => ({
+                ...state,
+                wallet: { address: newAddress, balance: 123.12 },
+              }),
+              false,
+              `connect(${newAddress})`
+            )
+          },
+          disconnect: () => {
+            set((state) => ({ ...state, wallet: null }), false, `disconnect`)
+          },
+          formatDate: (format) => {
+            set({ dateFormat: format }, false, `formatDate (${format})`)
+          },
+          toggleFRFavorite: (denom: string) => {
+            set(
+              (state) => ({
+                ...state,
+                favorites: {
+                  ...state.favorites,
+                  fr: state.favorites.fr.includes(denom)
+                    ? state.favorites.fr.filter((e) => e !== denom)
+                    : [...state.favorites.fr, denom],
+                },
+              }),
+              false,
+              `toggleFRFavorite: ${denom}`
+            )
+          },
+          toggleOIFavorite: (denom: string) => {
+            set(
+              (state) => ({
+                ...state,
+                favorites: {
+                  ...state.favorites,
+                  oi: state.favorites.oi.includes(denom)
+                    ? state.favorites.oi.filter((e) => e !== denom)
+                    : [...state.favorites.oi, denom],
+                },
+              }),
+              false,
+              `toggleOIFavorite: ${denom}`
+            )
+          },
+        },
+      })),
+      {
+        name: "persist: account",
+        partialize: (state) =>
+          Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
+      }
+    ),
+    {
+      name: "Account Store",
+      enabled: process.env.NODE_ENV === "development",
+      trace: true,
+    }
+  )
+)
+
+export default useAccountStore

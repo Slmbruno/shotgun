@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
@@ -35,9 +35,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
 
+import { useAccountStore } from "~/stores"
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
 import { Tier } from "../../../types"
-import { copyClipboard } from "../../../utils"
+import { copyClipboard, getTimeDifference } from "../../../utils"
 import { formatAddress } from "../../../utils/format"
 import RankStats from "./RankStats"
 import TraderOrdersTable from "./TraderOrdersTable"
@@ -55,6 +56,9 @@ const TraderPage = () => {
 
   const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
+  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
+  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
+
   const isDesktop = useIsDesktop()
 
   const { traderAddress } = useParams<{ traderAddress: string }>()
@@ -65,7 +69,6 @@ const TraderPage = () => {
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStats.data?.protocols.includes(entry)
   )
-
   const ProtocolsSelect = () => (
     <Select
       value={protocol ?? "All Protocols"}
@@ -93,6 +96,13 @@ const TraderPage = () => {
       </SelectContent>
     </Select>
   )
+
+  // Update last seen only when component unmounts or page changes
+  useEffect(() => {
+    return () => {
+      setLastSeenTraders({ ...lastSeenTraders, [traderAddress]: Date.now() / 1000 })
+    }
+  }, [])
 
   if (isDesktop)
     return (
@@ -129,44 +139,51 @@ const TraderPage = () => {
               <PerpsSwitch />
             </div>
 
-            <div className="mb-4 flex items-center gap-4">
-              <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-                <Identicon string={traderAddress} size={40} />
+            <div className="flex items-center justify-between">
+              <div className="mb-4 flex items-center gap-4">
+                <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
+                  <Identicon string={traderAddress} size={40} />
+                </div>
+                <p className="text-2xl">{formatAddress(traderAddress)}</p>
+                <div className="flex items-center gap-2">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        className="group p-[10px]"
+                        onClick={() => copyClipboard(traderAddress)}
+                      >
+                        <Copy size={20} className="stroke-text-muted group-hover:stroke-text" />
+                      </button>
+                    </TooltipTrigger>
+
+                    <TooltipContent>
+                      <p>Copy</p>
+                    </TooltipContent>
+                  </Tooltip>
+                  <FavoritesButton traderAddress={traderAddress} />
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        className="group p-[10px]"
+                        onClick={() => copyClipboard(window.location.href)}
+                      >
+                        <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
+                      </button>
+                    </TooltipTrigger>
+
+                    <TooltipContent>
+                      <p>Share</p>
+                    </TooltipContent>
+                  </Tooltip>
+                  <ProtocolsSelect />
+                </div>
               </div>
-              <p className="text-2xl">{formatAddress(traderAddress)}</p>
 
-              <div className="flex items-center gap-2">
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button className="group p-[10px]" onClick={() => copyClipboard(traderAddress)}>
-                      <Copy size={20} className="stroke-text-muted group-hover:stroke-text" />
-                    </button>
-                  </TooltipTrigger>
-
-                  <TooltipContent>
-                    <p>Copy</p>
-                  </TooltipContent>
-                </Tooltip>
-
-                <FavoritesButton traderAddress={traderAddress} />
-
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button
-                      className="group p-[10px]"
-                      onClick={() => copyClipboard(window.location.href)}
-                    >
-                      <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
-                    </button>
-                  </TooltipTrigger>
-
-                  <TooltipContent>
-                    <p>Share</p>
-                  </TooltipContent>
-                </Tooltip>
-
-                <ProtocolsSelect />
-              </div>
+              {lastSeenTraders[traderAddress] && (
+                <p className="text-text-secondary">
+                  Last seen {getTimeDifference(lastSeenTraders[traderAddress])} ago
+                </p>
+              )}
             </div>
 
             <TraderStats traderAddress={traderAddress} protocol={protocol} />

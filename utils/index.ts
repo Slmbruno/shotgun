@@ -38,7 +38,7 @@ export function getTimeDifference(timestamp: number): string {
   const years = Math.floor(days / 365.25)
 
   if (timeDifferenceInSeconds < 60) {
-    return `${timeDifferenceInSeconds}s`
+    return `${Math.floor(timeDifferenceInSeconds)}s`
   } else if (minutes < 60) {
     return `${minutes}m`
   } else if (hours < 24) {
