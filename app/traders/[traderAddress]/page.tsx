@@ -179,11 +179,12 @@ const TraderPage = () => {
                 </div>
               </div>
 
-              {lastSeenTraders[traderAddress] && (
-                <p className="text-text-secondary">
-                  Last seen {getTimeDifference(lastSeenTraders[traderAddress])} ago
-                </p>
-              )}
+              {lastSeenTraders[traderAddress] &&
+                Date.now() / 1000 - lastSeenTraders[traderAddress] > 30 && (
+                  <p className="text-text-secondary">
+                    Last seen {getTimeDifference(lastSeenTraders[traderAddress])} ago
+                  </p>
+                )}
             </div>
 
             <TraderStats traderAddress={traderAddress} protocol={protocol} />
