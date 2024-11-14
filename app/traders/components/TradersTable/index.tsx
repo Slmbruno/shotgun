@@ -80,7 +80,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const { rows } = table.getRowModel()
 
   const rowVirtualizer = useVirtualizer({
-    overscan: 5,
+    overscan: 10,
     count: rows.length,
     estimateSize: () => 60,
     getScrollElement: () => tableContainerRef.current,
@@ -136,59 +136,64 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
 
   return (
     <>
-      <div ref={tableContainerRef} className="custom-scrollbar relative size-full overflow-auto">
-        <table className="size-full border-collapse">
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    header={header}
-                    sortBy={sortBy}
-                    sortDir={sortDir}
-                    onClick={() => onHeaderClick(header.id)}
-                    className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
-                      "flex-[2]": header.id === "Account",
-                      "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
-                    })}
-                  >
-                    {!header.isPlaceholder && (
-                      <div
-                        className={cn(
-                          "flex items-center gap-1 truncate",
-                          header.column.getCanSort()
-                            ? "cursor-pointer select-none hover:text-text"
-                            : "pointer-events-none"
-                        )}
-                      >
-                        {flexRender(header.column.columnDef.header, header.getContext())}
+      <table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  sortBy={sortBy}
+                  sortDir={sortDir}
+                  onClick={() => onHeaderClick(header.id)}
+                  className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
+                    "flex-[2]": header.id === "Account",
+                    "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
+                  })}
+                >
+                  {!header.isPlaceholder && (
+                    <div
+                      className={cn(
+                        "flex items-center gap-1 truncate",
+                        header.column.getCanSort()
+                          ? "cursor-pointer select-none hover:text-text"
+                          : "pointer-events-none"
+                      )}
+                    >
+                      {flexRender(header.column.columnDef.header, header.getContext())}
 
-                        {header.column.getCanSort() && (
-                          <>
-                            {sortBy === header.id ? (
-                              <>
-                                {sortDir === "asc" ? (
-                                  <ChevronDown size={12} />
-                                ) : sortDir === "desc" ? (
-                                  <ChevronUp size={12} />
-                                ) : (
-                                  <></>
-                                )}
-                              </>
-                            ) : (
-                              <></>
-                            )}
-                          </>
-                        )}
-                      </div>
-                    )}
-                  </TableHead>
-                ))}
-              </HeaderTableRow>
-            ))}
-          </TableHeader>
+                      {header.column.getCanSort() && (
+                        <>
+                          {sortBy === header.id ? (
+                            <>
+                              {sortDir === "asc" ? (
+                                <ChevronDown size={12} />
+                              ) : sortDir === "desc" ? (
+                                <ChevronUp size={12} />
+                              ) : (
+                                <></>
+                              )}
+                            </>
+                          ) : (
+                            <></>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
+                </TableHead>
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
 
+      <div
+        ref={tableContainerRef}
+        className={cn("custom-scrollbar relative size-full overflow-auto")}
+      >
+        <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody
             style={{ height: data.length === 0 ? "100%" : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
           >
@@ -237,7 +242,6 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
           </TableBody>
         </table>
       </div>
-
       <TableFooter
         page={page}
         pageSize={pageSize}

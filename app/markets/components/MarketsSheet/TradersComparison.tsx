@@ -110,7 +110,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="custom-scrollbar flex h-full flex-col overflow-auto">
       {header && (
         <div className="ixtems-center flex w-full border-y border-border-background font-semibold">
           <div className="flex w-full items-center justify-end p-2 text-[#51B877]">BULLS</div>
