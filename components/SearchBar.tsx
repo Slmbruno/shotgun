@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react"
+import React, { useMemo, useRef, useState } from "react"
 import { Search, X } from "lucide-react"
 import Identicon from "react-identicons"
 import useLocalStorageState from "use-local-storage-state"
@@ -23,6 +23,11 @@ const SearchBar = () => {
   const searchBarRef = useRef<HTMLDivElement>(null)
 
   const { mutateAsync } = useTraderSearchMutation()
+
+  const filteredHistory = useMemo(
+    () => history.filter((address) => address.includes(query)),
+    [history, query]
+  )
 
   const onSubmit = async (query: string) => {
     if (query === "") return
@@ -77,50 +82,48 @@ const SearchBar = () => {
           onFocus={() => setIsHistoryVisible(true)}
           prefix={<Search size={16} className="stroke-text-secondary" />}
           className={cn("w-[230px] bg-[#1E2034]", {
-            "!rounded-b-none": isHistoryVisible && history.length > 0,
+            "!rounded-b-none": isHistoryVisible && filteredHistory.length > 0,
           })}
         />
       </form>
 
-      {isHistoryVisible && history.length > 0 && (
+      {isHistoryVisible && filteredHistory.length > 0 && (
         <div className="rounded-x-xl absolute z-40 flex w-full flex-col gap-[6px] rounded-b-xl border border-border-secondary border-t-transparent bg-background p-2 shadow-[0px_4px_4px_0px_rgba(0,_0,_0,_0.30),_0px_8px__12px_6px_rgba(0,_0,_0,_0.15)]">
           <div className="mx-[10px] flex items-center gap-1 text-text-muted">
             <p>Previous Searches:</p>
           </div>
 
           <ul className="custom-scrollbar relative -mr-1 flex max-h-[342px] flex-col gap-[6px] overflow-y-auto pr-1">
-            {history
-              .filter((address) => address.includes(query))
-              .map((address, index) => (
-                <li
-                  key={index}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    e.stopPropagation()
-                    handleSuggestionClick(address)
-                  }}
-                  className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 hover:bg-hover"
-                >
-                  <div className="flex items-center gap-[10px]">
-                    <div className="grid size-6 place-items-center overflow-hidden rounded-full border border-border-secondary">
-                      <Identicon string={address} size={20} />
-                    </div>
-                    <div>
-                      <p className="text-sm text-text-secondary">{formatAddress(address)}</p>
-                    </div>
+            {filteredHistory.map((address, index) => (
+              <li
+                key={index}
+                onClick={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  handleSuggestionClick(address)
+                }}
+                className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 hover:bg-hover"
+              >
+                <div className="flex items-center gap-[10px]">
+                  <div className="grid size-6 place-items-center overflow-hidden rounded-full border border-border-secondary">
+                    <Identicon string={address} size={20} />
                   </div>
+                  <div>
+                    <p className="text-sm text-text-secondary">{formatAddress(address)}</p>
+                  </div>
+                </div>
 
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setHistory((prev) => [...prev.filter((e) => e !== address)])
-                    }}
-                    className="group hidden rounded-md p-1 group-hover:block"
-                  >
-                    <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
-                  </button>
-                </li>
-              ))}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setHistory((prev) => [...prev.filter((e) => e !== address)])
+                  }}
+                  className="group hidden rounded-md p-1 group-hover:block"
+                >
+                  <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
+                </button>
+              </li>
+            ))}
           </ul>
         </div>
       )}
