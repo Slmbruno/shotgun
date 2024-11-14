@@ -5,7 +5,6 @@ import { immer } from "zustand/middleware/immer"
 
 import { FILTER_DEFAULTS, Filters } from "../constants/filters"
 import { FilterKey, Pagination } from "../types"
-import { CurrencyKeys } from "../types/currencies"
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
@@ -29,23 +28,8 @@ const initialGlobalColumnVisibility: VisibilityState = {
   max_drawdown_pnl: false,
 }
 
-interface CurrencyInfo {
-  id: string | null
-  key: CurrencyKeys
-  symbol?: string
-}
-
-export enum DateFormat {
-  EN_GB = "en-GB",
-  EN_US = "en-US",
-  EN_ZA = "en-ZA",
-}
-
 interface Actions {
-  formatDate: (format: DateFormat) => void
   setFilters: (filters: Filters) => void
-  connect: (newAddress: string) => void
-  disconnect: () => void
   resetFilters: () => void
 
   toggleGlobalColumnVisibility: (option: string) => void
@@ -58,13 +42,7 @@ interface Actions {
 }
 
 export interface SettingsState {
-  wallet: {
-    address: string
-    balance: number
-  } | null
   filters: Filters
-  dateFormat: DateFormat
-  currency: CurrencyInfo
   globalColumnVisibility: VisibilityState
   favorites: {
     fr: string[]
@@ -83,16 +61,10 @@ const initialFiltersState = {
 
 const useSettingsStore = create<SettingsState>()(
   devtools(
-    // persist(
     immer((set, get) => ({
       wallet: null,
       filters: initialFiltersState,
-      dateFormat: DateFormat.EN_GB,
-      currency: {
-        id: null,
-        key: CurrencyKeys.USD,
-        symbol: "$",
-      },
+
       devMode: false,
       globalColumnVisibility: initialGlobalColumnVisibility,
       favorites: {
@@ -111,27 +83,11 @@ const useSettingsStore = create<SettingsState>()(
             `setPagination`
           )
         },
-        connect: (newAddress) => {
-          set(
-            (state) => ({
-              ...state,
-              wallet: { address: newAddress, balance: 123.12 },
-            }),
-            false,
-            `connect(${newAddress})`
-          )
-        },
-        disconnect: () => {
-          set((state) => ({ ...state, wallet: null }), false, `disconnect`)
-        },
         resetFilters: () => {
           set((state) => ({ ...state, filters: initialFiltersState }), false, `resetFilters`)
         },
         setFilters: (newFilters) => {
           set({ filters: newFilters }, false, `setFilters (${newFilters})`)
-        },
-        formatDate: (format) => {
-          set({ dateFormat: format }, false, `formatDate (${format})`)
         },
         toggleFRFavorite: (denom: string) => {
           set(
@@ -184,12 +140,6 @@ const useSettingsStore = create<SettingsState>()(
         },
       },
     })),
-    //   {
-    //     name: "settings",
-    //     partialize: (state) =>
-    //       Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
-    //   }
-    // ),
     {
       name: "Settings",
       enabled: process.env.NODE_ENV === "development",

@@ -20,7 +20,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import { ReferralStats, SortDir } from "~/types"
 import { cn } from "~/utils"
 import { columns } from "./columns"
@@ -29,7 +29,7 @@ const sorting = ["total_orders", "total_points", "total_users", "total_volume"] 
 export type ReferralsSorting = (typeof sorting)[number]
 
 const GlobalReferralsTable = () => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(

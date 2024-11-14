@@ -4,7 +4,7 @@ import { toast } from "sonner"
 
 import { useAddVoteMutation, useDeleteVoteMutation } from "../hooks"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 import { cn } from "../../../utils"
 import { abbreviate } from "../../../utils/format"
 import { queryKeys } from "../constants/queryKeys"
@@ -38,7 +38,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
 
   const queryClient = useQueryClient()
 
-  const connectedWallet = useSettingsStore((s) => s.wallet)
+  const connectedWallet = useAccountStore((s) => s.wallet)
 
   const { mutate: addVoteMutation, isPending: isAddLoading } = useAddVoteMutation()
   const { mutate: deleteVoteMutation, isPending: isDeleteLoading } = useDeleteVoteMutation()

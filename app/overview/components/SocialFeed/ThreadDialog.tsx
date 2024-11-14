@@ -14,7 +14,7 @@ import { useDateFormatter } from "~/hooks"
 import { Button, TextArea } from "~/components/ui"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 import { formatAddress } from "~/utils/format"
 import VoteButtons from "../VoteButtons"
@@ -36,7 +36,7 @@ type Props = {
 const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
   const [commentAreaVisible, setCommentAreaVisible] = useState(false)
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   const formatDate = useDateFormatter()
 

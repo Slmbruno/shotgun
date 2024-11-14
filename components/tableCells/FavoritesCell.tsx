@@ -3,7 +3,7 @@ import { Check } from "lucide-react"
 
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
 
-import { useSettingsStore } from "../../stores"
+import { useAccountStore } from "../../stores"
 import { TraderStats } from "../../types"
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
 }
 
 const FavoritesCell = ({ data }: Props) => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   if (wallet?.address === data.wallet_address)
     return (

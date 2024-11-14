@@ -34,6 +34,7 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 import { ProtocolKeys } from "../../constants/protocols"
 import useSettingsStore from "../../stores/useSettingsStore"
@@ -68,7 +69,7 @@ const Traders = () => {
 
   const isDesktop = useIsDesktop()
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
   const filters = useSettingsStore((s) => s.filters)
 
   const { data: favoritesList } = useGetFavoritesList()

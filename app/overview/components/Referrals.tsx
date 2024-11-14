@@ -8,11 +8,11 @@ import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
 import ConnectButton from "../../../components/ConnectButton"
 import { Separator, Skeleton } from "../../../components/ui"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "~/stores"
 import { copyClipboard } from "../../../utils"
 
 const Referrals = () => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   const referralQuery = useReferralStatsQuery()
   const userAccountQuery = useGetUserAccount()

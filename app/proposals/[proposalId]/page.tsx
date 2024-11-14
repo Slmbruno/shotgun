@@ -10,7 +10,7 @@ import { useAddVoteMutation, useDeleteVoteMutation, useProposalQuery } from "../
 
 import { Layout, SkeletonThread, Thread } from "../components"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 
 // interface Props {
 //   lastPage?: string
@@ -22,7 +22,7 @@ const ProposalPage = (/* { lastPage }: Props */) => {
 
   const proposalId = params.proposalId as string
 
-  const connectedWallet = useSettingsStore((s) => s.wallet)
+  const connectedWallet = useAccountStore((s) => s.wallet)
 
   const { data: proposalData, isLoading } = useProposalQuery(proposalId)
 

@@ -20,12 +20,12 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/Pop
 import ActivityFeed from "../traders/components/ActivityFeed"
 
 import { ProtocolKeys } from "../../constants/protocols"
-import { useSettingsStore } from "../../stores"
+import { useAccountStore } from "../../stores"
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   const activityFeedQuery = useGlobalActivityFeedQuery(10, ProtocolKeys.GMX, isOpen)
 

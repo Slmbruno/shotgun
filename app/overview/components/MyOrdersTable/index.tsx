@@ -22,7 +22,7 @@ import {
 } from "~/components/ui/Table"
 
 import { ProtocolKeys } from "~/constants/protocols"
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import { Trade, TradeStatus } from "~/types"
 import { cn } from "~/utils"
 import { columns } from "./columns"
@@ -51,7 +51,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
   )
 
   const isDesktop = useIsDesktop()
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || "", protocol)
 

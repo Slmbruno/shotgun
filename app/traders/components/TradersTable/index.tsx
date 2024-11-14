@@ -36,7 +36,7 @@ type Props = {
 const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const router = useRouter()
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
   const pagination = useSettingsStore((s) => s.pagination)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
   const { resetPagination } = useSettingsStore((s) => s.actions)

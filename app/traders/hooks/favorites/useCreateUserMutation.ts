@@ -3,7 +3,7 @@ import { toast } from "sonner"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import handleApiResponse, { ApiError } from "~/utils/api"
 
 // TODO
@@ -28,7 +28,7 @@ type InputArgs = {
 
 // TODO => optimistic update
 const useCreateUserMutation = () => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ address }) => {

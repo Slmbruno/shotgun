@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 import handleApiResponse from "../../../utils/api"
 import { ProposalCategory } from "../types"
 
@@ -19,7 +19,7 @@ interface ApiResponse {
 }
 
 const useSubmitProposalMutation = () => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return useMutation<ApiResponse, any, Input>({
     mutationFn: async ({ title, category, description, urlText, address }) => {

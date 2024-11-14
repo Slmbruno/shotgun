@@ -9,7 +9,7 @@ import Dropdown from "../../../components/Dropdown"
 import ActivityFeed from "../../traders/components/ActivityFeed"
 
 import { ProtocolKeys } from "../../../constants/protocols"
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 import MyOrdersTable from "./MyOrdersTable"
 import Referrals from "./Referrals"
 
@@ -20,7 +20,7 @@ type Props = {
 const InfoPanel = ({ protocol }: Props) => {
   const activityFeedQuery = useGlobalActivityFeedQuery(20, protocol)
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return (
     <div className="flex h-full w-[386px] flex-col border-l border-border-background">

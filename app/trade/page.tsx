@@ -12,7 +12,7 @@ import UnderlineTab from "../../components/ui/UnderlineTab"
 import { OrdersTable } from "../orders/components"
 import { StockChart } from "./components"
 
-import { useSettingsStore } from "../../stores"
+import { useAccountStore } from "../../stores"
 import { formatAmount, formatPercentage } from "../../utils/format"
 
 const tabs = ["Routes", "Order Book"] as const
@@ -34,7 +34,7 @@ function Trade() {
   const { data: tokens } = useMarketTokens()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return (
     <div className="flex size-full text-destructive-focus">

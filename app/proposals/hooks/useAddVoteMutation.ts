@@ -2,13 +2,13 @@ import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../constants/queryKeys"
 import { Proposal } from "../types"
 
 function useAddVoteMutation() {
-  const connectedWallet = useSettingsStore((s) => s.wallet)
+  const connectedWallet = useAccountStore((s) => s.wallet)
 
   const queryClient = useQueryClient()
 

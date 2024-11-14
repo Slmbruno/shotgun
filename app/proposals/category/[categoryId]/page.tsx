@@ -17,7 +17,7 @@ import {
 import { Layout, SkeletonThread, Thread } from "../../components"
 import { TabButton } from "~/components/ui"
 
-import { useSettingsStore } from "../../../../stores"
+import { useAccountStore } from "../../../../stores"
 import { ProposalSorting, ProposalStatus } from "../../types"
 import {
   categoryPathLabelMap,
@@ -36,7 +36,7 @@ function ProposalCategoryPage() {
 
   const category = findCategoryById(categoryId)
 
-  const connectedWallet = useSettingsStore((s) => s.wallet)
+  const connectedWallet = useAccountStore((s) => s.wallet)
 
   const addVoteMutation = useAddVoteMutation()
   const deleteVoteMutation = useDeleteVoteMutation()

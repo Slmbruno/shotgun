@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 import { Tier } from "../../../types"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
@@ -29,7 +29,7 @@ type ReferralTimeSeries = {
 }
 
 const useReferralTimeSeriesQuery = (tier: Tier) => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return useQuery<ReferralTimeSeries[]>({
     queryKey: queryKeys.referralTimeSeries(wallet?.address || "", tier),

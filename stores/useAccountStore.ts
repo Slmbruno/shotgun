@@ -1,3 +1,4 @@
+import { toast } from "sonner"
 import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
@@ -76,6 +77,8 @@ const useAccountStore = create<AccountState>()(
             )
           },
           disconnect: () => {
+            toast.info("Wallet disconnected")
+
             set((state) => ({ ...state, wallet: null }), false, `disconnect`)
           },
           formatDate: (format) => {

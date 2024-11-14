@@ -10,9 +10,10 @@ import { useCurrencyFormatter, useIsDesktop } from "../hooks"
 
 import { FEATURE_FlAGS } from "~/constants/featureFlags"
 import NotificationsDialog from "../app/notifications-settings/NotificationsDialog"
-import { useSettingsStore } from "../stores"
+import { useAccountStore } from "../stores"
 import { cn, copyClipboard } from "../utils"
 import { formatAddress } from "../utils/format"
+import AccountMenu from "./AccountMenu"
 import ConnectButton from "./ConnectButton"
 import SearchBar from "./SearchBar"
 import SearchDialog from "./SearchDialog"
@@ -75,8 +76,8 @@ const Header = () => {
 
   const [favorites] = useQueryState("favorites", parseAsBoolean)
 
-  const wallet = useSettingsStore((s) => s.wallet)
-  const { disconnect } = useSettingsStore((s) => s.actions)
+  const wallet = useAccountStore((s) => s.wallet)
+  const { disconnect } = useAccountStore((s) => s.actions)
 
   if (isDesktop) {
     return (
@@ -112,55 +113,7 @@ const Header = () => {
             <NotificationsDialog />
           </div>
 
-          {wallet ? (
-            <Popover>
-              <PopoverTrigger>
-                <div className="flex items-center gap-3 rounded-[10px] bg-[#1E2034] p-1">
-                  <User size={28} />
-                  <p>{formatCurrency(wallet.balance)}</p>
-
-                  <div className="p-1">
-                    <ChevronDown size={16} className="stroke-text-muted" />
-                  </div>
-                </div>
-              </PopoverTrigger>
-              <PopoverContent align="end">
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <Image alt="" className="size-7 rounded-[10px] bg-purple-300" />
-                    <div>
-                      <p className="text-text-secondary">EOA Wallet</p>
-                      <p className="font-semibold">{formatAddress(wallet.address)}</p>
-                    </div>
-                  </div>
-
-                  <button className="group p-1" onClick={() => copyClipboard(wallet.address)}>
-                    <Copy size={16} className="stroke-text-secondary group-hover:stroke-white" />
-                  </button>
-                </div>
-
-                <div className="mb-6 flex items-center gap-3">
-                  <div className="p-1">
-                    <Wallet size={16} className="stroke-text-secondary" />
-                  </div>
-                  <div>
-                    <p className="text-text-secondary">Wallet Balance</p>
-                    <p className="font-semibold">{formatCurrency(wallet.balance)}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <Button variant="outline">Change Wallet</Button>
-                  <Button variant="outline"> Profile</Button>
-                  <Button variant="destructive" onClick={() => disconnect()}>
-                    Disconnect
-                  </Button>
-                </div>
-              </PopoverContent>
-            </Popover>
-          ) : (
-            <ConnectButton />
-          )}
+          <AccountMenu />
         </div>
       </header>
     )
@@ -191,6 +144,51 @@ const Header = () => {
 
       <div className="flex items-center gap-3">
         <SearchDialog />
+        <Popover>
+          <PopoverTrigger>
+            <div className="flex items-center gap-3 rounded-[10px] bg-[#1E2034] p-1">
+              <User size={28} />
+              {/* <p>{formatCurrency(wallet.balance)}</p> */}
+
+              <div className="p-1">
+                <ChevronDown size={16} className="stroke-text-muted" />
+              </div>
+            </div>
+          </PopoverTrigger>
+          <PopoverContent align="end">
+            <div className="mb-4 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Image alt="" className="size-7 rounded-[10px] bg-purple-300" />
+                <div>
+                  <p className="text-text-secondary">EOA Wallet</p>
+                  {/* <p className="font-semibold">{formatAddress(wallet.address)}</p> */}
+                </div>
+              </div>
+
+              {/* <button className="group p-1" onClick={() => copyClipboard(wallet.address)}>
+                <Copy size={16} className="stroke-text-secondary group-hover:stroke-white" />
+              </button> */}
+            </div>
+
+            <div className="mb-6 flex items-center gap-3">
+              <div className="p-1">
+                <Wallet size={16} className="stroke-text-secondary" />
+              </div>
+              <div>
+                <p className="text-text-secondary">Wallet Balance</p>
+                {/* <p className="font-semibold">{formatCurrency(wallet.balance)}</p> */}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <Button variant="outline">Change Wallet</Button>
+              <Button variant="outline"> Profile</Button>
+              <Button variant="destructive" onClick={() => disconnect()}>
+                Disconnect
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>
 
         {wallet ? (
           <Popover>

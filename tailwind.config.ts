@@ -21,6 +21,13 @@ const config: Config = {
         mono: ['"IBM Plex Mono"', "monospace"],
       },
       colors: {
+        accent: {
+          DEFAULT: "#C4FFAF",
+          light: "#D9FBCD",
+          dark: "#94C284",
+          hover: "#A6F48B",
+          focus: "#EA1A5F",
+        },
         primary: {
           DEFAULT: "#C4FFAF",
           light: "#D9FBCD",

@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "../../../../components/ui/Select"
 
-import { useSettingsStore } from "../../../../stores"
+import { useAccountStore } from "../../../../stores"
 import { copyClipboard } from "../../../../utils"
 import { formatAddress } from "../../../../utils/format"
 import { ProposalCategory } from "../../types"
@@ -53,7 +53,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
   // const inputRef = useAutoFocus()
   // const isDesktop = useIsDesktop()
-  const connectedWallet = useSettingsStore((s) => s.wallet)
+  const connectedWallet = useAccountStore((s) => s.wallet)
 
   const { mutateAsync: mutateProposal, isPending: isLoading } = useSubmitProposalMutation()
 

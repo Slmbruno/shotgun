@@ -4,7 +4,7 @@ import { toast } from "sonner"
 
 import { useAddUpVoteMutation, useDeleteUpVoteMutation } from "../hooks"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import { Comment } from "./SocialFeed/types"
 
 type Props = {
@@ -15,7 +15,7 @@ const VoteButtons = ({ comment }: Props) => {
   const { mutateAsync: addUpVote } = useAddUpVoteMutation()
   const { mutateAsync: deleteUpVote } = useDeleteUpVoteMutation()
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return (
     <div className="flex items-center gap-1">

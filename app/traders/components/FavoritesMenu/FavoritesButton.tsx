@@ -11,7 +11,7 @@ import useGetFavoritesList from "../../hooks/favorites/useGetFavoritesList"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 
 type Props = {
@@ -20,7 +20,7 @@ type Props = {
 }
 
 const FavoritesButton = ({ traderAddress, size = 20 }: Props) => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   const { data: favoritesList } = useGetFavoritesList()
 

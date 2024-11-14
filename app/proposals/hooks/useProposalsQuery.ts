@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../constants/queryKeys"
 import { Proposal, ProposalSorting, ProposalStatus } from "../types"
@@ -13,7 +13,7 @@ type Args = {
 }
 
 const useProposalsQuery = (args: Args) => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return useQuery<Proposal[]>({
     queryKey: queryKeys.adminProposalsSorted(args.status, args.sortingMode),

@@ -5,7 +5,7 @@ import { toast } from "sonner"
 
 import { useDateFormatter } from "~/hooks"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import { formatAddress } from "~/utils/format"
 import VoteButtons from "../VoteButtons"
 import CommentForm from "./CommentForm"
@@ -18,7 +18,7 @@ type Props = {
 const Reply = ({ reply }: Props) => {
   const [showReplyBox, setShowReplyBox] = useState(false)
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   const formatDate = useDateFormatter()
 

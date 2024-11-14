@@ -19,7 +19,7 @@ import {
   DialogTitle,
 } from "~/components/ui/Dialog"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 
 const FormSchema = z.object({
   comment: z.string().min(1, { message: "Required" }),
@@ -29,7 +29,7 @@ type Form = z.infer<typeof FormSchema>
 const AddCommentDialog = () => {
   const [open, setOpen] = useState(false)
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   const {
     register,

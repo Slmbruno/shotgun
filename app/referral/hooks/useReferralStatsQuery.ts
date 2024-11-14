@@ -2,13 +2,13 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 import { ReferralStats } from "../../../types"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
 
 const useReferralStatsQuery = () => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return useQuery<ReferralStats>({
     queryKey: queryKeys.referralStats(wallet?.address || ""),

@@ -4,7 +4,7 @@ import { useIsDesktop } from "../hooks"
 import useCreateUserMutation from "~/app/traders/hooks/favorites/useCreateUserMutation"
 import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
 
-import { useSettingsStore } from "../stores"
+import { useAccountStore } from "../stores"
 import { Button, Input } from "./ui"
 import {
   Dialog,
@@ -19,7 +19,7 @@ import {
 const ConnectButton = () => {
   const [address, setAddress] = useState("0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0")
 
-  const { connect } = useSettingsStore((s) => s.actions)
+  const { connect } = useAccountStore((s) => s.actions)
 
   const isDesktop = useIsDesktop()
 

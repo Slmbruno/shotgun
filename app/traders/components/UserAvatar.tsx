@@ -4,7 +4,7 @@ import Identicon from "react-identicons"
 
 import { useIsDesktop } from "~/hooks"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
 const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const isMyWalet = useSettingsStore((s) => s.wallet?.address === address)
+  const isMyWalet = useAccountStore((s) => s.wallet?.address === address)
 
   const finalSize = size ?? (isDesktop ? 32 : 20)
 

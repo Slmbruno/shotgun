@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../queryKeys"
 
@@ -14,7 +14,7 @@ type InputArgs = {
 const useDeleteUpVoteMutation = () => {
   const queryClient = useQueryClient()
 
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ commentId }) => {

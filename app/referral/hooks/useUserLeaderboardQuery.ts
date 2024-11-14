@@ -4,7 +4,7 @@ import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
 import { ReferralsSorting } from "../components/GlobalReferralsTable"
 
-import { useSettingsStore } from "../../../stores"
+import { useAccountStore } from "../../../stores"
 import { SortDir } from "../../../types"
 import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
@@ -21,7 +21,7 @@ const useUserLeaderboardQuery = (
   offset: number,
   limit: number
 ) => {
-  const wallet = useSettingsStore((s) => s.wallet)
+  const wallet = useAccountStore((s) => s.wallet)
 
   return useQuery<ApiResponse>({
     queryKey: queryKeys.userLeaderboard(wallet?.address || "", sortBy, sortDir, offset, limit),

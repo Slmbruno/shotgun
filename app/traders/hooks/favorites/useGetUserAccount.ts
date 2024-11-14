@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { queryKeys } from "~/app/overview/queryKeys"
-import { useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import handleApiResponse from "~/utils/api"
 
 type ApiResponse = {
@@ -13,7 +13,7 @@ type ApiResponse = {
 }
 
 const useGetUserAccount = (newAddress?: string) => {
-  const address = useSettingsStore((s) => s.wallet?.address)
+  const address = useAccountStore((s) => s.wallet?.address)
 
   return useQuery<ApiResponse>({
     queryKey: queryKeys.userAccount(address),
