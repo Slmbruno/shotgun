@@ -21,21 +21,12 @@ import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
 
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import Dropdown from "../../../components/Dropdown"
-import { Image } from "../../../components/ui"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../../components/ui/Select"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
 
 import { useAccountStore } from "~/stores"
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { envEnabledProtocols } from "../../../constants/protocols"
 import { Tier } from "../../../types"
 import { copyClipboard, getTimeDifference } from "../../../utils"
 import { formatAddress } from "../../../utils/format"
@@ -53,7 +44,7 @@ const navItems: BottomMenuRoute[] = [
 const TraderPage = () => {
   const [selected, setSelected] = useState("Stats")
 
-  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
+  const [protocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
 
@@ -67,33 +58,34 @@ const TraderPage = () => {
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStats.data?.protocols.includes(entry)
   )
-  const ProtocolsSelect = () => (
-    <Select
-      value={protocol ?? "All Protocols"}
-      onValueChange={(val: ProtocolKeys | "All Protocols") =>
-        setProtocol(val === "All Protocols" ? null : val)
-      }
-    >
-      <SelectTrigger size="sm" className="lg:w-36">
-        <SelectValue />
-      </SelectTrigger>
 
-      <SelectContent>
-        <SelectGroup>
-          <SelectItem value="All Protocols">All Protocols</SelectItem>
+  // const ProtocolsSelect = () => (
+  //   <Select
+  //     value={protocol ?? "All Protocols"}
+  //     onValueChange={(val: ProtocolKeys | "All Protocols") =>
+  //       setProtocol(val === "All Protocols" ? null : val)
+  //     }
+  //   >
+  //     <SelectTrigger size="sm" className="lg:w-36">
+  //       <SelectValue />
+  //     </SelectTrigger>
 
-          {envEnabledProtocols.map((entry, idx) => (
-            <SelectItem key={idx} disabled={!availableProtocols.includes(entry)} value={entry}>
-              <div className="flex items-center gap-2">
-                <Image alt="" src={PROTOCOLS[entry].image} className="size-4 rounded-full" />
-                {entry}
-              </div>
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  )
+  //     <SelectContent>
+  //       <SelectGroup>
+  //         <SelectItem value="All Protocols">All Protocols</SelectItem>
+
+  //         {envEnabledProtocols.map((entry, idx) => (
+  //           <SelectItem key={idx} disabled={!availableProtocols.includes(entry)} value={entry}>
+  //             <div className="flex items-center gap-2">
+  //               <Image alt="" src={PROTOCOLS[entry].image} className="size-4 rounded-full" />
+  //               {entry}
+  //             </div>
+  //           </SelectItem>
+  //         ))}
+  //       </SelectGroup>
+  //     </SelectContent>
+  //   </Select>
+  // )
 
   if (isDesktop)
     return (
@@ -173,7 +165,8 @@ const TraderPage = () => {
                       <p>Share</p>
                     </TooltipContent>
                   </Tooltip>
-                  <ProtocolsSelect />
+
+                  {/* <ProtocolsSelect /> */}
                 </div>
               </div>
 
