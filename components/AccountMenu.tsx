@@ -54,7 +54,7 @@ const AccountMenu = () => {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button className="flex items-center gap-3 rounded-full bg-[#1E2034] p-1">
-            <User size={28} />
+            <User className="size-5 lg:size-7" />
 
             <div className="p-1">
               <ChevronDown size={16} className="stroke-text-muted" />

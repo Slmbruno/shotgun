@@ -5,8 +5,9 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import { Separator, Skeleton } from "~/components/ui"
 
+import { useAccountStore } from "~/stores"
 import { TraderStats } from "~/types"
-import { copyClipboard, getTimeDifference } from "~/utils"
+import { cn, copyClipboard, getTimeDifference } from "~/utils"
 import { formatAddress, formatAmount, formatPercentage } from "~/utils/format"
 import FavoritesButton from "./FavoritesMenu/FavoritesButton"
 import UserAvatar from "./UserAvatar"
@@ -56,16 +57,20 @@ const TraderCard = ({ data }: Props) => {
 
   const router = useRouter()
 
+  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
+
   return (
     <div
-      className="flex-1 rounded-lg border border-[#171821]"
+      className={cn("flex-1 rounded-lg border border-[#171821]", {
+        "opacity-60": lastSeen[data.wallet_address],
+      })}
       onClick={() =>
         router.push(
           `/traders/${data.wallet_address}${data.protocol ? `?protocol=${data.protocol}` : ""}`
         )
       }
     >
-      <div className="flex justify-between bg-[#171821] px-3 py-2">
+      <div className="relative flex justify-between bg-[#171821] px-3 py-2">
         <div className="flex gap-2">
           <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
 
@@ -78,6 +83,12 @@ const TraderCard = ({ data }: Props) => {
           >
             <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
           </button>
+
+          {lastSeen[data.wallet_address] && (
+            <p className="absolute left-1/2 -translate-x-1/2 text-xs text-primary-dark">
+              Last seen {getTimeDifference(lastSeen[data.wallet_address])} ago
+            </p>
+          )}
         </div>
 
         <div className="flex gap-2">
