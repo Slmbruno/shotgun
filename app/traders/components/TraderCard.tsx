@@ -57,18 +57,23 @@ const TraderCard = ({ data }: Props) => {
 
   const router = useRouter()
 
-  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
+  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
+  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
+
+  const handleRowClick = () => {
+    const url = `/traders/${data.wallet_address}${data.protocol ? `?protocol=${data.protocol}` : ""}`
+
+    router.push(url)
+
+    setLastSeenTraders({ ...lastSeenTraders, [data.wallet_address]: Date.now() / 1000 })
+  }
 
   return (
     <div
       className={cn("flex-1 rounded-lg border border-[#171821]", {
-        "opacity-60": lastSeen[data.wallet_address],
+        "opacity-60": lastSeenTraders[data.wallet_address],
       })}
-      onClick={() =>
-        router.push(
-          `/traders/${data.wallet_address}${data.protocol ? `?protocol=${data.protocol}` : ""}`
-        )
-      }
+      onClick={handleRowClick}
     >
       <div className="relative flex justify-between bg-[#171821] px-3 py-2">
         <div className="flex gap-2">
@@ -84,9 +89,9 @@ const TraderCard = ({ data }: Props) => {
             <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
           </button>
 
-          {lastSeen[data.wallet_address] && (
+          {lastSeenTraders[data.wallet_address] && (
             <p className="absolute left-1/2 -translate-x-1/2 text-xs text-primary-dark">
-              Last seen {getTimeDifference(lastSeen[data.wallet_address])} ago
+              Last seen {getTimeDifference(lastSeenTraders[data.wallet_address])} ago
             </p>
           )}
         </div>
