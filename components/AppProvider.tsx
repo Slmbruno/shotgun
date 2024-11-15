@@ -12,7 +12,7 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <TanstackQueryClientProvider>
       <Suspense fallback={<div>Loading...</div>}>
-        <TooltipProvider>
+        <TooltipProvider delayDuration={0}>
           <Layout>{children}</Layout>
         </TooltipProvider>
         <Toaster

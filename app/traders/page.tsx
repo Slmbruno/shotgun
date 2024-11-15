@@ -55,17 +55,20 @@ const navItems: BottomMenuRoute[] = [
 const Traders = () => {
   const [selected, setSelected] = useState("Futures Traders")
 
-  const [{ tier, favorites, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
-    useQueryStates({
-      favorites: parseAsBoolean,
-      tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
-      openOrders: parseAsBoolean.withDefault(false),
-      protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
-      page: parseAsInteger.withDefault(0),
-      pageSize: parseAsInteger.withDefault(100),
-      sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
-      sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-    })
+  const [
+    { tier, favorites, openOrders, protocols, sortBy, sortDir, page, pageSize, listIdx },
+    setParams,
+  ] = useQueryStates({
+    listIdx: parseAsInteger.withDefault(0),
+    favorites: parseAsBoolean,
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
+    openOrders: parseAsBoolean.withDefault(false),
+    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
+    page: parseAsInteger.withDefault(0),
+    pageSize: parseAsInteger.withDefault(100),
+    sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
+    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+  })
 
   const isDesktop = useIsDesktop()
 
@@ -79,12 +82,13 @@ const Traders = () => {
 
     const favoriteAddressesList = new Set<string>()
 
-    favoritesList?.forEach((list) =>
+    favoritesList?.forEach((list, index) => {
+      if (index !== listIdx) return
       list.list_users.forEach((address) => favoriteAddressesList.add(address))
-    )
+    })
 
     return Array.from(favoriteAddressesList)
-  }, [favorites, favoritesList])
+  }, [favorites, favoritesList, listIdx])
 
   const tradersQuery = useTradersQuery({
     tier,

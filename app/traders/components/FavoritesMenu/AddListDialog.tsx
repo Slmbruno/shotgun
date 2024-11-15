@@ -2,7 +2,6 @@
 
 import React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Plus } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -16,7 +15,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "~/components/ui/Dialog"
 
 const FormSchema = z.object({
@@ -24,7 +22,11 @@ const FormSchema = z.object({
 })
 type Form = z.infer<typeof FormSchema>
 
-const AddListDialog = () => {
+type Props = {
+  children: React.ReactNode
+}
+
+const AddListDialog = ({ children }: Props) => {
   const {
     register,
     handleSubmit,
@@ -36,22 +38,18 @@ const AddListDialog = () => {
 
   const { mutateAsync } = useAddFavoritesListMutation()
 
-  const onSubmit = async (data: Form) => {
+  const onSubmit = async (data: Form, e: any) => {
+    e.preventDefault()
     await mutateAsync({ name: data.name })
   }
 
   return (
     <Dialog>
-      <DialogTrigger className="w-full" disabled>
-        <div className="flex w-full items-center gap-2 border-y border-border-background px-3 py-4 text-primary-dark hover:bg-hover">
-          <Plus size={20} />
-          <p>Add List</p>
-        </div>
-      </DialogTrigger>
+      {children}
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add List</DialogTitle>
+          <DialogTitle>Add Favorites List</DialogTitle>
         </DialogHeader>
 
         <form
@@ -77,9 +75,11 @@ const AddListDialog = () => {
               </Button>
             </DialogClose>
 
-            <Button className="w-full" disabled={isSubmitting}>
-              Create List
-            </Button>
+            <DialogClose asChild>
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
+                Create List
+              </Button>
+            </DialogClose>
           </DialogFooter>
         </form>
       </DialogContent>

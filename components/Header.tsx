@@ -4,7 +4,6 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
-import { parseAsBoolean, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../hooks"
 
@@ -68,8 +67,6 @@ const Header = () => {
 
   const isDesktop = useIsDesktop()
 
-  const [favorites] = useQueryState("favorites", parseAsBoolean)
-
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between border-b border-border-background bg-background px-4 py-3">
@@ -89,16 +86,6 @@ const Header = () => {
           <SearchBar />
 
           <div className="flex h-full items-center">
-            <Link
-              href={`/traders?favorites=${!favorites}`}
-              className={cn(
-                "cursor-pointer whitespace-nowrap px-3 text-text-muted",
-                favorites ? "text-primary" : ""
-              )}
-            >
-              Favorites
-            </Link>
-
             <Divider />
 
             <NotificationsDialog />
