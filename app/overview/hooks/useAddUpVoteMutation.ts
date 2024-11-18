@@ -33,7 +33,7 @@ const useAddUpVoteMutation = () => {
 
       return handleApiResponse(res)
     },
-    onSuccess: () => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.recentComments })
     },
   })

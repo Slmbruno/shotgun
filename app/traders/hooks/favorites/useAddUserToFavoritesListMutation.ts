@@ -5,7 +5,7 @@ import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 import { useAccountStore } from "~/stores"
 import handleApiResponse from "~/utils/api"
 import { queryKeys } from "../../queryKeys"
-import { Favorites } from "../../types"
+import { FavoritesList } from "../../types"
 
 type InputArgs = {
   listId: string
@@ -17,7 +17,9 @@ const useAddUserToFavoritesListMutation = () => {
 
   const queryClient = useQueryClient()
 
-  return useMutation<Favorites[], any, InputArgs>({
+  const queryKey = queryKeys.favoritesLists(wallet?.address || "")
+
+  return useMutation<FavoritesList[], any, InputArgs>({
     mutationFn: async ({ listId, walletAddress }) => {
       const url = new URL(`${apiBaseUrl}/favorites/new_favorite_user`)
 
@@ -31,8 +33,38 @@ const useAddUserToFavoritesListMutation = () => {
 
       return handleApiResponse(res)
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || "") })
+    onMutate: async ({ listId, walletAddress }) => {
+      // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
+      await queryClient.cancelQueries({ queryKey })
+
+      // Snapshot the previous value
+      const previous = queryClient.getQueryData<FavoritesList[]>(queryKey)
+
+      if (previous) {
+        // Optimistically update to the new value
+        queryClient.setQueryData<FavoritesList[]>(queryKey, (old) =>
+          old?.map((list) => {
+            if (list.id === listId) {
+              return {
+                ...list,
+                list_users: [...list.list_users, walletAddress],
+              }
+            }
+
+            return list
+          })
+        )
+      }
+
+      // Return a context object with the snapshotted value
+      return previous
+    },
+    // If the mutation fails, use the context returned from onMutate to roll back
+    onError: (err, data, context) => {
+      queryClient.setQueryData(queryKey, context)
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey })
     },
   })
 }

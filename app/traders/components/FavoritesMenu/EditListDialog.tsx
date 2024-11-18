@@ -40,13 +40,13 @@ const EditListDialog = ({ listId, name }: Props) => {
     defaultValues: { name: name },
   })
 
-  const { mutateAsync } = useUpdateFavoritesListMutation()
+  const { mutate } = useUpdateFavoritesListMutation()
 
-  const onSubmit = async (data: Form) => {
-    await mutateAsync(
+  const onSubmit = (data: Form) => {
+    mutate(
       { listId: listId, name: data.name },
       {
-        onSuccess: () => {
+        onSettled: () => {
           setIsOpen(false)
         },
       }

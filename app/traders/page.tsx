@@ -16,7 +16,7 @@ import {
 import { useIsDesktop } from "../../hooks"
 import { useTraderInsightsQuery, useTradersQuery } from "./hooks"
 import useFavoritesTraderInsightsQuery from "./hooks/favorites/useFavoritesTraderInsightsQuery"
-import useGetFavoritesList from "./hooks/favorites/useGetFavoritesList"
+import useGetFavoritesLists from "./hooks/favorites/useGetFavoritesLists"
 
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import ConnectButton from "../../components/ConnectButton"
@@ -75,20 +75,20 @@ const Traders = () => {
   const wallet = useAccountStore((s) => s.wallet)
   const filters = useSettingsStore((s) => s.filters)
 
-  const { data: favoritesList } = useGetFavoritesList()
+  const { data: favoritesLists } = useGetFavoritesLists()
 
   const traderAddresses = useMemo(() => {
     if (!favorites) return []
 
     const favoriteAddressesList = new Set<string>()
 
-    favoritesList?.forEach((list, index) => {
+    favoritesLists?.forEach((list, index) => {
       if (index !== listIdx) return
       list.list_users.forEach((address) => favoriteAddressesList.add(address))
     })
 
     return Array.from(favoriteAddressesList)
-  }, [favorites, favoritesList, listIdx])
+  }, [favorites, favoritesLists, listIdx])
 
   const tradersQuery = useTradersQuery({
     tier,
@@ -110,12 +110,12 @@ const Traders = () => {
   )
 
   const listId = useMemo(() => {
-    if (!favoritesList || favoritesList.length === 0) {
+    if (!favoritesLists || favoritesLists.length === 0) {
       return null
     }
 
-    return favoritesList[0].id
-  }, [favoritesList])
+    return favoritesLists[0].id
+  }, [favoritesLists])
 
   const favoritesTraderInsightsQuery = useFavoritesTraderInsightsQuery(
     tier,

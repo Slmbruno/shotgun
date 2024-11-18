@@ -5,13 +5,13 @@ import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 import { useAccountStore } from "~/stores"
 import handleApiResponse from "~/utils/api"
 import { queryKeys } from "../../queryKeys"
-import { Favorites } from "../../types"
+import { FavoritesList } from "../../types"
 
-const useGetFavoritesList = () => {
+const useGetFavoritesLists = () => {
   const wallet = useAccountStore((s) => s.wallet)
 
-  return useQuery<Favorites[]>({
-    queryKey: queryKeys.favoritesList(wallet?.address || ""),
+  return useQuery<FavoritesList[]>({
+    queryKey: queryKeys.favoritesLists(wallet?.address || ""),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/favorites/get_favorites_lists_by_wallet_address`)
 
@@ -25,4 +25,4 @@ const useGetFavoritesList = () => {
   })
 }
 
-export default useGetFavoritesList
+export default useGetFavoritesLists

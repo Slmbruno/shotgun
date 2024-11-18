@@ -3,7 +3,14 @@ import { ProtocolKeys } from "~/constants/protocols"
 import { SortDir, StatsKeys, Tier } from "~/types"
 
 export const queryKeys = {
-  favoritesList: (wallet_address: string) => ["favoritesList", wallet_address],
+  favoritesLists: (wallet_address: string) => ["favoritesLists", wallet_address],
+  favoritesTraderInsights: (
+    protocols: ProtocolKeys[] | null,
+    tier: Tier | null,
+    filters: Filter[],
+    listId: string | null
+  ) => ["favoritesTraderInsights", protocols, tier, filters, listId],
+
   traderInsights: (protocols: ProtocolKeys[] | null, tier: Tier | null, filters: Filter[]) => [
     "traderInsights",
     protocols,
@@ -57,11 +64,4 @@ export const queryKeys = {
     traderAddress,
     protocol,
   ],
-
-  favoritesTraderInsights: (
-    protocols: ProtocolKeys[] | null,
-    tier: Tier | null,
-    filters: Filter[],
-    listId: string | null
-  ) => ["favoritesTraderInsights", protocols, tier, filters, listId],
 }

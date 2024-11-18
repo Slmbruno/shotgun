@@ -61,7 +61,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
   }) => {
     const { formatCurrency } = useCurrencyFormatter()
 
-    if (!longStats || !shortStats) return null
+    if (!longStats || !shortStats || longStats.length === 0 || shortStats.length === 0) return null
 
     const long = longVol ?? Number(longStats[0][name])
     const short = shortVol ?? Number(shortStats[0][name])

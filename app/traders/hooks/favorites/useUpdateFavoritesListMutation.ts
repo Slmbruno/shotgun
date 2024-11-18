@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { toast } from "sonner"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
@@ -7,18 +6,18 @@ import { useAccountStore } from "~/stores"
 import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../../queryKeys"
 
-type InputArgs = {
+export type UpdateFavoritesListMutationInputArgs = {
   listId: string
   name: string
 }
 
-// TODO => optimistic update
 const useUpdateFavoritesListMutation = () => {
   const queryClient = useQueryClient()
 
   const wallet = useAccountStore((s) => s.wallet)
 
-  return useMutation<unknown, ApiError, InputArgs>({
+  return useMutation<unknown, ApiError, UpdateFavoritesListMutationInputArgs>({
+    mutationKey: ["updateFavoritesListMutation"],
     mutationFn: async ({ listId, name }) => {
       const res = await fetch(
         `${apiBaseUrl}/favorites/update_list?list_id=${listId}&name=${name}`,
@@ -33,9 +32,10 @@ const useUpdateFavoritesListMutation = () => {
 
       return handleApiResponse(res)
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.favoritesList(wallet?.address || "") })
-      toast("List updated successfully")
+    onSettled: async () => {
+      return await queryClient.invalidateQueries({
+        queryKey: queryKeys.favoritesLists(wallet?.address || ""),
+      })
     },
   })
 }

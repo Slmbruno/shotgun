@@ -36,11 +36,12 @@ const AddListDialog = ({ children }: Props) => {
     defaultValues: { name: "" },
   })
 
-  const { mutateAsync } = useAddFavoritesListMutation()
+  const addFavoritesListMutation = useAddFavoritesListMutation()
 
-  const onSubmit = async (data: Form, e: any) => {
+  const onSubmit = (data: Form, e: any) => {
     e.preventDefault()
-    await mutateAsync({ name: data.name })
+
+    addFavoritesListMutation.mutate({ name: data.name })
   }
 
   return (

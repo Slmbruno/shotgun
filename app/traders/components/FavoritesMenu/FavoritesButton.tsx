@@ -4,11 +4,11 @@ import React, { MouseEvent, useEffect, useMemo, useState } from "react"
 import { DialogTrigger } from "@radix-ui/react-dialog"
 import { Popover } from "@radix-ui/react-popover"
 import { Separator } from "@radix-ui/react-separator"
-import { Check, Edit, Plus, Star } from "lucide-react"
+import { Check, Edit, Plus, Search, Star } from "lucide-react"
 import { toast } from "sonner"
 
 import useAddFavoritesListMutation from "../../hooks/favorites/useAddFavoritesListMutation"
-import useGetFavoritesList from "../../hooks/favorites/useGetFavoritesList"
+import useGetFavoritesLists from "../../hooks/favorites/useGetFavoritesLists"
 import useAddUserToFavoritesListMutation from "~/app/traders/hooks/favorites/useAddUserToFavoritesListMutation"
 import useDeleteUserToFavoritesListMutation from "~/app/traders/hooks/favorites/useDeleteUserToFavoritesListMutation"
 
@@ -17,7 +17,7 @@ import { Button, Input } from "~/components/ui"
 import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { Favorites } from "~/app/traders/types"
+import { FavoritesList } from "~/app/traders/types"
 import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 import { formatAddress } from "~/utils/format"
@@ -33,9 +33,9 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
   const [inputValue, setInputValue] = useState("")
   const [selectedLists, setSelectedLists] = useState<string[]>([])
 
-  const { data: favoritesList } = useGetFavoritesList()
+  const { data: favoritesLists } = useGetFavoritesLists()
 
-  const { mutate: createListMutation } = useAddFavoritesListMutation()
+  const addFavoritesListMutation = useAddFavoritesListMutation()
   const { mutate: addUserToFavoritesListMutation } = useAddUserToFavoritesListMutation()
   const { mutate: deleteUserToFavoritesListMutation } = useDeleteUserToFavoritesListMutation()
 
@@ -43,18 +43,18 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
 
   const initialSelectedLists = useMemo(() => {
     return (
-      favoritesList
+      favoritesLists
         ?.filter((list) => list.list_users.includes(traderAddress))
         .map((list) => list.id) || []
     )
-  }, [traderAddress, favoritesList])
+  }, [traderAddress, favoritesLists])
 
   useMemo(() => {
     setSelectedLists(initialSelectedLists)
   }, [initialSelectedLists])
 
   const { isFavorite, listId } = useMemo(() => {
-    if (!favoritesList || favoritesList.length === 0) {
+    if (!favoritesLists || favoritesLists.length === 0) {
       return {
         listId: "",
         isFavorite: false,
@@ -62,12 +62,12 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
     }
 
     return {
-      listId: favoritesList[0].id,
-      isFavorite: favoritesList.some(({ list_users }) =>
+      listId: favoritesLists[0].id,
+      isFavorite: favoritesLists.some(({ list_users }) =>
         list_users.some((address) => address === traderAddress)
       ),
     }
-  }, [traderAddress, favoritesList])
+  }, [traderAddress, favoritesLists])
 
   const hasChanges = useMemo(() => {
     const selectedSet = new Set(selectedLists)
@@ -91,12 +91,16 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
     }
 
     if (isFavorite) {
-      setIsOpen(true)
+      setIsOpen(!isOpen)
       return
     }
 
-    if (!favoritesList || favoritesList?.length === 0) {
-      createListMutation({ name: "Starred Traders", favWalletAddress: traderAddress })
+    if (!favoritesLists || favoritesLists?.length === 0) {
+      addFavoritesListMutation.mutate({
+        name: "Starred Traders",
+        favWalletAddress: traderAddress,
+      })
+
       return
     }
 
@@ -105,7 +109,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
 
   const handleClick = (
     e: React.MouseEvent<HTMLButtonElement, globalThis.MouseEvent>,
-    list: Favorites
+    list: FavoritesList
   ) => {
     e.stopPropagation()
     e.preventDefault()
@@ -121,7 +125,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
     const selectedSet = new Set(selectedLists)
     const initialSet = new Set(initialSelectedLists)
 
-    favoritesList?.forEach((list) => {
+    favoritesLists?.forEach((list) => {
       const isSelected = selectedSet.has(list.id)
       const wasInitiallySelected = initialSet.has(list.id)
 
@@ -176,7 +180,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
         <PopoverContent align="start" className="p-1" onClick={(e) => e.stopPropagation()}>
           <div className="p-1">
             <p className="text-text-secondary">Add to Favorites</p>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between rounded-lg bg-hover-secondary px-2 py-1">
               <p>{formatAddress(traderAddress)}</p>
               <Edit className="size-3" />
             </div>
@@ -185,8 +189,9 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
           <Input
             inputSize="small"
             placeholder="Find a list"
+            prefix={<Search className="size-4" />}
             value={inputValue}
-            className="my-2"
+            className="my-2 !rounded-md"
             onChange={(e) => setInputValue(e.target.value)}
           />
 
@@ -202,7 +207,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
           <Separator className="!bg-background-surface1" />
 
           <div className="custom-scrollbar flex h-36 flex-col overflow-auto shadow-inner">
-            {favoritesList
+            {favoritesLists
               ?.filter((list) =>
                 inputValue === ""
                   ? true
