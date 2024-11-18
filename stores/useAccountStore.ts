@@ -5,6 +5,8 @@ import { immer } from "zustand/middleware/immer"
 
 import { CurrencyKeys } from "../types/currencies"
 
+const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
+
 interface CurrencyInfo {
   id: string | null
   key: CurrencyKeys
@@ -29,6 +31,7 @@ interface Actions {
   toggleOIFavorite: (denom: string) => void
 
   setLastSeenTraders: (lastSeenTraders: LastSeen) => void
+  cleanupLastSeen: () => void
 }
 
 export interface AccountState {
@@ -65,6 +68,19 @@ const useAccountStore = create<AccountState>()(
         actions: {
           setLastSeenTraders: (lastSeenTraders) => {
             set({ lastSeenTraders }, false, `setLastSeenTraders`)
+          },
+          cleanupLastSeen: () => {
+            const currentTime = Date.now() / 1000
+
+            set((state) => ({
+              lastSeenTraders: Object.fromEntries(
+                Object.entries(state.lastSeenTraders).filter(([_, timestamp]) => {
+                  const dif = currentTime - timestamp
+
+                  return dif <= SEVEN_DAYS_IN_SECONDS
+                })
+              ),
+            }))
           },
           connect: (newAddress) => {
             set(

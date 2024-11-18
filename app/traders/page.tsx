@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import { UseQueryResult } from "@tanstack/react-query"
 import { Check, Crosshair, SortDescIcon, User } from "lucide-react"
@@ -74,6 +74,7 @@ const Traders = () => {
 
   const wallet = useAccountStore((s) => s.wallet)
   const filters = useSettingsStore((s) => s.filters)
+  const { cleanupLastSeen } = useAccountStore((s) => s.actions)
 
   const { data: favoritesLists } = useGetFavoritesLists()
 
@@ -127,6 +128,10 @@ const Traders = () => {
   const { data, isLoading } = useMemo<UseQueryResult<TraderInsightsType, Error>>(() => {
     return favorites ? favoritesTraderInsightsQuery : traderInsightsQuery
   }, [favorites, favoritesTraderInsightsQuery, traderInsightsQuery])
+
+  useEffect(() => {
+    cleanupLastSeen()
+  }, [cleanupLastSeen])
 
   if (isDesktop) {
     return (
