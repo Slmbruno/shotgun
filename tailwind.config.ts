@@ -18,7 +18,7 @@ const config: Config = {
         "mobile-header": "48px",
       },
       fontFamily: {
-        mono: ['"IBM Plex Mono"', "monospace"],
+        mono: ['"Geist Mono"', "monospace"],
       },
       colors: {
         accent: {
@@ -29,7 +29,7 @@ const config: Config = {
           focus: "#EA1A5F",
         },
         primary: {
-          DEFAULT: "#0399FC",
+          DEFAULT: "#6091F1",
           light: "#D9FBCD",
           dark: "#94C284",
           hover: "#A6F48B",

@@ -26,7 +26,7 @@ function ExpandableCard({ className, title, children }: Props) {
     >
       <header
         onClick={() => setIsExpanded(!isExpanded)}
-        className="flex cursor-pointer items-center justify-between bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2"
+        className="flex cursor-pointer items-center justify-between bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2 hover:bg-white/5"
       >
         {title}
 
