@@ -47,7 +47,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
     }, [tableData?.global_stats])
 
   return (
-    <div className="flex flex-col bg-white/[0.02]">
+    <div className="relative flex h-full flex-col bg-white/[0.02]">
       <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
         <div className="flex w-full flex-col gap-1">
           <div className="flex justify-between">
@@ -87,12 +87,14 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         </div>
       </div>
 
-      <TradersComparison
-        data={tableData?.avg_stats}
-        header={false}
-        longVolume={longVolume}
-        shortVolume={shortVolume}
-      />
+      <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
+        <TradersComparison
+          data={tableData?.avg_stats}
+          header={false}
+          longVolume={longVolume}
+          shortVolume={shortVolume}
+        />
+      </div>
 
       {/*   <div className="flex items-center justify-between p-3">
        
@@ -118,8 +120,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         )} 
       </div>
 
-      {
-        /* activeTab !== "Top Open Orders" && activeTab === "Sentiment" &&  */}
+      { /* activeTab !== "Top Open Orders" && activeTab === "Sentiment" &&  */}
 
       {/* activeTab === "Top Open Orders" ? (
         <>
