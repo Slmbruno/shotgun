@@ -84,34 +84,25 @@ function Overview() {
                 }
               >
                 <Select.SelectTrigger size="sm" className="lg:w-28">
-                  <div className="flex items-center gap-2">
-                    {protocol && (
-                      <Image
-                        alt=""
-                        src={PROTOCOLS[protocol].image}
-                        width={16}
-                        height={16}
-                        className="rounded-full"
-                      />
-                    )}
-                    <Select.SelectValue />
-                  </div>
+                  <Select.SelectValue />
                 </Select.SelectTrigger>
                 <Select.SelectContent>
                   <Select.SelectGroup>
                     <Select.SelectItem value="All">All</Select.SelectItem>
 
                     {envEnabledProtocols.map((entry, idx) => (
-                      <div key={idx} className="flex items-center gap-2">
-                        <Image
-                          alt=""
-                          src={PROTOCOLS[entry].image}
-                          width={16}
-                          height={16}
-                          className="rounded-full"
-                        />
-                        <Select.SelectItem value={entry}>{PROTOCOLS[entry].name}</Select.SelectItem>
-                      </div>
+                      <Select.SelectItem value={entry} key={idx}>
+                        <div className="flex items-center gap-2">
+                          <Image
+                            alt=""
+                            src={PROTOCOLS[entry].image}
+                            width={16}
+                            height={16}
+                            className="rounded-full"
+                          />
+                          {PROTOCOLS[entry].name}
+                        </div>
+                      </Select.SelectItem>
                     ))}
                   </Select.SelectGroup>
                 </Select.SelectContent>
