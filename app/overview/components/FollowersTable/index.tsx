@@ -16,6 +16,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { ProtocolKeys } from "~/constants/protocols"
@@ -69,52 +70,54 @@ const FollowersTable = ({ protocol }: Props) => {
   })
 
   return (
-    <Table>
-      <TableHeader>
-        {table.getHeaderGroups().map((headerGroup) => (
-          <HeaderTableRow key={headerGroup.id}>
-            {headerGroup.headers.map((header) => (
-              <TableHead
-                key={header.id}
-                header={header}
-                className={cn(header.id === "#" ? "w-8" : "flex-1", {
-                  "justify-end": header.id !== "Trader",
-                })}
-              />
-            ))}
-          </HeaderTableRow>
-        ))}
-      </TableHeader>
-
-      <TableBody>
-        {table.getRowModel().rows?.length ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow
-              key={row.id}
-              onClick={() =>
-                !isLoading &&
-                router.push(
-                  `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
-                )
-              }
-            >
-              {row.getVisibleCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
-                  className={cn(cell.column.id === "#" ? "w-8" : "flex-1", {
-                    "justify-end": cell.column.id !== "Trader",
+    <TableWrapper>
+      <Table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn(header.id === "#" ? "w-8" : "flex-1", {
+                    "justify-end": header.id !== "Trader",
                   })}
-                >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
+                />
               ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback colSpan={columnsData.length} />
-        )}
-      </TableBody>
-    </Table>
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow
+                key={row.id}
+                onClick={() =>
+                  !isLoading &&
+                  router.push(
+                    `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
+                  )
+                }
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn(cell.column.id === "#" ? "w-8" : "flex-1", {
+                      "justify-end": cell.column.id !== "Trader",
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </Table>
+    </TableWrapper>
   )
 }
 

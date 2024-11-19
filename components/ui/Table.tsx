@@ -19,6 +19,13 @@ const Table = React.forwardRef<
 ))
 Table.displayName = "Table"
 
+const TableWrapper = ({ children }: { children: React.ReactNode }) => (
+  <div className="flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]">
+    {children}
+  </div>
+)
+Table.displayName = "TableWrapper"
+
 const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
@@ -145,6 +152,7 @@ export {
   TableHeader,
   HeaderTableRow,
   TableBody,
+  TableWrapper,
   TableFooter,
   TableHead,
   TableRow,

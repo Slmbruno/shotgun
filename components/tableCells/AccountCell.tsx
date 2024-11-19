@@ -34,13 +34,13 @@ const AccountCell = ({ data, size }: Props) => {
                   copyClipboard(data.wallet_address)
                 }}
               >
-                <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</p>
+                <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address, 3)}</p>
 
                 <Copy className="size-3 stroke-text-muted group-hover:stroke-text-secondary" />
               </button>
 
               {lastSeen[data.wallet_address] && (
-                <p className="text-primary-dark">
+                <p className="text-primary">
                   Last seen {getTimeDifference(lastSeen[data.wallet_address])} ago
                 </p>
               )}

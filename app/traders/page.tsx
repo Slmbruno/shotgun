@@ -19,7 +19,7 @@ import useFavoritesTraderInsightsQuery from "./hooks/favorites/useFavoritesTrade
 import useGetFavoritesLists from "./hooks/favorites/useGetFavoritesLists"
 
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
-import { FiltersMenu, TraderInsights, TradersTable } from "./components"
+import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
 import ProtocolsDialog from "./components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
@@ -145,23 +145,16 @@ const Traders = () => {
           </div>
 
           <div className="flex h-full w-[363px] flex-col gap-6">
-            {/* {favorites ? (
-            <Dropdown name="Favorites List">
-              <FavoritesMenu />
-            </Dropdown>
-          ) : (
-            <Dropdown name="Filters">
-              <FiltersMenu />
-            </Dropdown>
-          )}
+            {favorites ? (
+              <ExpandableCard title="Favorites List">
+                <FavoritesMenu />
+              </ExpandableCard>
+            ) : (
+              <ExpandableCard title="Filters">
+                <FiltersMenu />
+              </ExpandableCard>
+            )}
 
-          <Dropdown name="Trader Insights">
-            <TraderInsights tableData={data} isLoading={isLoading} />
-          </Dropdown> */}
-
-            <ExpandableCard title="Filters">
-              <FiltersMenu />
-            </ExpandableCard>
             <ExpandableCard title="Trader Insights">
               <TraderInsights tableData={data} isLoading={isLoading} />
             </ExpandableCard>

@@ -5,8 +5,8 @@ import React from "react"
 import useGlobalActivityFeedQuery from "../hooks/useGlobalActivityFeedQuery"
 
 import ConnectButton from "../../../components/ConnectButton"
-import Dropdown from "../../../components/Dropdown"
 import ActivityFeed from "../../traders/components/ActivityFeed"
+import ExpandableCard from "~/components/ExpandableCard"
 
 import { ProtocolKeys } from "../../../constants/protocols"
 import { useAccountStore } from "../../../stores"
@@ -23,8 +23,8 @@ const InfoPanel = ({ protocol }: Props) => {
   const wallet = useAccountStore((s) => s.wallet)
 
   return (
-    <div className="flex h-full w-[386px] flex-col border-l border-border-background">
-      <Dropdown name="My Positions">
+    <div className="flex h-full w-[363px] flex-col gap-6">
+      <ExpandableCard title="My Positions">
         {wallet ? (
           <MyOrdersTable protocol={protocol} />
         ) : (
@@ -33,15 +33,15 @@ const InfoPanel = ({ protocol }: Props) => {
             <ConnectButton />
           </div>
         )}
-      </Dropdown>
+      </ExpandableCard>
 
-      <Dropdown name="Your Referral Stats">
+      <ExpandableCard title="My Referral Stats">
         <Referrals />
-      </Dropdown>
+      </ExpandableCard>
 
-      <Dropdown name="Global Activity Feed">
+      <ExpandableCard title="Global Activity Feed">
         <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
-      </Dropdown>
+      </ExpandableCard>
     </div>
   )
 }

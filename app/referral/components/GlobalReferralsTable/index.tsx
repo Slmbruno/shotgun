@@ -18,6 +18,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { useAccountStore } from "~/stores"
@@ -81,7 +82,7 @@ const GlobalReferralsTable = () => {
   })
 
   return (
-    <>
+    <TableWrapper>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -113,7 +114,7 @@ const GlobalReferralsTable = () => {
               <TableRow
                 key={row.id}
                 className={cn({
-                  ["bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]"]:
+                  ["bg-gradient-to-r from-white/5 to-white/0"]:
                     row.original.wallet_address === wallet?.address,
                 })}
               >
@@ -151,7 +152,7 @@ const GlobalReferralsTable = () => {
         hasData={Boolean(tableData)}
         setParams={setParams}
       />
-    </>
+    </TableWrapper>
   )
 }
 

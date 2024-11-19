@@ -19,6 +19,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
@@ -146,7 +147,7 @@ const MarketsTable = () => {
 
   return (
     <>
-      <div className="flex justify-between gap-3 px-4 py-3 lg:px-0">
+      <div className="flex justify-between gap-3 px-4 py-3 lg:px-0 lg:pt-0">
         <div className="flex w-full items-center justify-between gap-6 lg:justify-start">
           <PerpsSwitch />
 
@@ -182,54 +183,56 @@ const MarketsTable = () => {
         />
       </div>
 
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn("flex-1", {
-                    ["justify-end"]:
-                      header.id === "Long Volume" ||
-                      header.id === "Short Volume" ||
-                      header.id === "Open Interest" ||
-                      header.id === "Avg. Funding Rate",
-                  })}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
-
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
+      <TableWrapper>
+        <table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <HeaderTableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead
+                    key={header.id}
+                    header={header}
                     className={cn("flex-1", {
                       ["justify-end"]:
-                        cell.column.id === "Long Volume" ||
-                        cell.column.id === "Short Volume" ||
-                        cell.column.id === "Open Interest" ||
-                        cell.column.id === "Avg. Funding Rate",
+                        header.id === "Long Volume" ||
+                        header.id === "Short Volume" ||
+                        header.id === "Open Interest" ||
+                        header.id === "Avg. Funding Rate",
                     })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
+                  />
                 ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
-      </Table>
+              </HeaderTableRow>
+            ))}
+          </TableHeader>
+        </table>
+
+        <Table>
+          <TableBody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn("flex-1", {
+                        ["justify-end"]:
+                          cell.column.id === "Long Volume" ||
+                          cell.column.id === "Short Volume" ||
+                          cell.column.id === "Open Interest" ||
+                          cell.column.id === "Avg. Funding Rate",
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableFallback colSpan={columns.length} />
+            )}
+          </TableBody>
+        </Table>
+      </TableWrapper>
 
       {selectedRow && (
         <MarketsSheet data={selectedRow} isOpen={isDialogOpen} onClose={handleDialogClose} />

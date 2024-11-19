@@ -17,7 +17,12 @@ import { FREntry } from "../../hooks/useFRQuery"
 import TableFallback from "../../../../components/TableFallback"
 import TableFooter from "../../../../components/TableFooter"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
-import { TableBody } from "../../../../components/ui/Table"
+import {
+  HeaderTableRow,
+  TableBody,
+  TableHeader,
+  TableWrapper,
+} from "../../../../components/ui/Table"
 
 import { useSettingsStore } from "~/stores"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
@@ -164,12 +169,12 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
         </div>
       </div>
 
-      <div className="border border-border-background lg:rounded-[10px]">
-        <div className="custom-scrollbar relative overflow-auto">
+      <TableWrapper>
+        <div className="custom-scrollbar relative size-full overflow-auto">
           <table className="size-full border-collapse">
-            <thead className="border-b border-border-background text-xxs lg:text-sm">
+            <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
-                <tr key={headerGroup.id} className="flex">
+                <HeaderTableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
                     <th
                       key={header.id}
@@ -193,9 +198,9 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                       )}
                     </th>
                   ))}
-                </tr>
+                </HeaderTableRow>
               ))}
-            </thead>
+            </TableHeader>
 
             <TableBody>
               {table.getRowModel().rows?.length ? (
@@ -230,7 +235,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
           showTotal={false}
           showPageSize={false}
         />
-      </div>
+      </TableWrapper>
     </>
   )
 }

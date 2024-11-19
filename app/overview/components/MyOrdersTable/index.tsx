@@ -8,7 +8,6 @@ import { useTraderTradesQuery } from "~/app/orders/hooks"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import { TradeDetailsSheet } from "~/app/orders/components"
-import PerpsSwitch from "~/components/PerpsSwitch"
 import TableFallback from "~/components/TableFallback"
 import { Skeleton, TabSwitch } from "~/components/ui"
 import {
@@ -106,8 +105,6 @@ const MyOrdersTable = ({ protocol }: Props) => {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-4 py-3">
-        <PerpsSwitch />
-
         <TabSwitch
           role="orders"
           className="w-fit"

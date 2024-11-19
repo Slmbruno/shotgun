@@ -4,7 +4,7 @@ import React from "react"
 
 import useGetRecentCommentsQuery from "../../hooks/useGetRecentCommentsQuery"
 
-import { Table } from "~/components/ui/Table"
+import { TableWrapper } from "~/components/ui/Table"
 
 import Thread from "./Thread"
 
@@ -12,9 +12,9 @@ const SocialFeed = () => {
   const { data } = useGetRecentCommentsQuery()
 
   return (
-    <Table>
+    <TableWrapper>
       {data?.map((comment, index) => <Thread key={comment.id} comment={comment} index={index} />)}
-    </Table>
+    </TableWrapper>
   )
 }
 

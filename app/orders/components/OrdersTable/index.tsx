@@ -155,7 +155,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
   return (
     <>
       {withFilters && (
-        <div className="flex justify-between gap-3 px-4 py-3 lg:px-0">
+        <div className="flex justify-between gap-3 px-4 py-3 lg:px-0 lg:pt-0">
           <div className="flex w-full items-center justify-between gap-6 lg:justify-start">
             <PerpsSwitch />
 
@@ -178,84 +178,86 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         </div>
       )}
 
-      <table>
-        <TableHeader className="bg-[#1C1D28]">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  sortBy={sortBy}
-                  sortDir={sortDir}
-                  onClick={() => onHeaderClick(header.id)}
-                  className={cn(
-                    header.id === "open_block_time"
-                      ? "flex-[0.25]"
-                      : header.id === "Entry"
-                        ? "flex-1 lg:flex-[2]"
-                        : "flex-1",
-                    {
-                      ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
-                      ["bg-background"]: withFilters,
-                    }
-                  )}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
-
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
+      <div className="flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]">
+        <table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <HeaderTableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead
+                    key={header.id}
+                    header={header}
+                    sortBy={sortBy}
+                    sortDir={sortDir}
+                    onClick={() => onHeaderClick(header.id)}
                     className={cn(
-                      cell.column.id === "open_block_time"
+                      header.id === "open_block_time"
                         ? "flex-[0.25]"
-                        : cell.column.id === "Entry"
+                        : header.id === "Entry"
                           ? "flex-1 lg:flex-[2]"
                           : "flex-1",
                       {
-                        ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader",
+                        ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
                       }
                     )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
+                  />
                 ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </Table>
+              </HeaderTableRow>
+            ))}
+          </TableHeader>
+        </table>
 
-      {withFilters && (
-        <TableFooter
-          page={page}
-          pageSize={pageSize}
-          isLoading={isLoading}
-          total={tableData?.total}
-          hasData={Boolean(tableData)}
-          setParams={setParams}
-          label="Orders"
-        />
-      )}
+        <Table>
+          <TableBody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn(
+                        cell.column.id === "open_block_time"
+                          ? "flex-[0.25]"
+                          : cell.column.id === "Entry"
+                            ? "flex-1 lg:flex-[2]"
+                            : "flex-1",
+                        {
+                          ["justify-end"]:
+                            cell.column.id !== "Entry" && cell.column.id !== "Trader",
+                        }
+                      )}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
+            )}
+          </TableBody>
+        </Table>
 
-      {selectedTrade && (
-        <TradeDetailsSheet
-          trade={selectedTrade}
-          isOpen={isDialogOpen}
-          onClose={handleDialogClose}
-        />
-      )}
+        {withFilters && (
+          <TableFooter
+            page={page}
+            pageSize={pageSize}
+            isLoading={isLoading}
+            total={tableData?.total}
+            hasData={Boolean(tableData)}
+            setParams={setParams}
+            label="Orders"
+          />
+        )}
+
+        {selectedTrade && (
+          <TradeDetailsSheet
+            trade={selectedTrade}
+            isOpen={isDialogOpen}
+            onClose={handleDialogClose}
+          />
+        )}
+      </div>
     </>
   )
 }

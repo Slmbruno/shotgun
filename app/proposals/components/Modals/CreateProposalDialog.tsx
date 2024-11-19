@@ -154,7 +154,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild disabled={!connectedWallet}>
-        <Button className="flex-1">Create Proposal</Button>
+        <Button>Create Proposal</Button>
       </DialogTrigger>
 
       <DialogContent>

@@ -131,7 +131,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
   }
 
   return (
-    <div className="relative flex h-full flex-col bg-white/[0.02]">
+    <div className="relative flex h-full flex-col">
       {!isDesktop && modal && (
         <DialogHeader>
           <DialogTitle>Filters</DialogTitle>

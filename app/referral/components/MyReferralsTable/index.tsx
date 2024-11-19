@@ -18,6 +18,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { SortDir } from "~/types"
@@ -79,7 +80,7 @@ const MyReferralsTable = () => {
   })
 
   return (
-    <>
+    <TableWrapper>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -137,7 +138,7 @@ const MyReferralsTable = () => {
         hasData={Boolean(tableData)}
         setParams={setParams}
       />
-    </>
+    </TableWrapper>
   )
 }
 

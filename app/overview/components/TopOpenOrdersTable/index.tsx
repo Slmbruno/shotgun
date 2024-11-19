@@ -23,6 +23,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { ProtocolKeys } from "~/constants/protocols"
@@ -112,7 +113,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
   }
 
   return (
-    <>
+    <TableWrapper>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -159,7 +160,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
           onClose={handleDialogClose}
         />
       )}
-    </>
+    </TableWrapper>
   )
 }
 

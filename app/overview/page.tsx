@@ -67,12 +67,12 @@ function Overview() {
 
   if (isDesktop) {
     return (
-      <div className="flex size-full">
+      <div className="flex size-full gap-6 p-6">
         <Head>
           <title>Overview</title>
         </Head>
 
-        <div className="flex h-full min-w-0 flex-1 flex-col p-4 lg:px-8 lg:py-5">
+        <div className="flex h-full min-w-0 flex-1 flex-col">
           <div className="mb-9 flex items-center justify-between">
             <div className="flex w-fit items-center gap-6">
               <h1 className="text-2xl">Overview</h1>

@@ -24,12 +24,12 @@ const Referrals = () => {
       {wallet ? (
         <div className="flex h-full flex-col">
           <div className="w-full p-4 py-3">
-            <p className="mb-3 text-xs lg:text-base">Share your referral link:</p>
+            <p className="mb-3 text-xs lg:text-sm">Share your referral link:</p>
 
             <button
               disabled={userAccountQuery.isLoading}
               onClick={() => copyClipboard(userAccountQuery.data?.referral_link || "")}
-              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-[10px]"
+              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-2"
             >
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
@@ -44,20 +44,19 @@ const Referrals = () => {
 
           <Separator />
 
-          <div className="flex justify-between border-b border-border-background p-3">
+          <div className="flex justify-between p-3">
             <p className="text-text-secondary">Total Volume</p>
             <p>{formatCurrency(referralQuery.data?.total_volume || "")}</p>
           </div>
 
-          <div className="flex border-b border-border-background">
-            <div className="flex flex-1 justify-between border-r border-border-background p-3">
-              <p className="text-text-secondary">Users</p>
-              <p>{referralQuery.data?.total_users}</p>
-            </div>
-            <div className="flex flex-1 justify-between border-r border-border-background p-3">
-              <p className="text-text-secondary">Trades</p>
-              <p>{referralQuery.data?.total_orders}</p>
-            </div>
+          <div className="flex justify-between border-r border-border-background p-3">
+            <p className="text-text-secondary">Users</p>
+            <p>{referralQuery.data?.total_users}</p>
+          </div>
+
+          <div className="flex justify-between border-r border-border-background p-3">
+            <p className="text-text-secondary">Trades</p>
+            <p>{referralQuery.data?.total_orders}</p>
           </div>
         </div>
       ) : (

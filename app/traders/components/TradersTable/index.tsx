@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
-import { ChevronDown, ChevronUp } from "lucide-react"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import TableFallback from "~/components/TableFallback"
@@ -138,38 +137,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                     "flex-[2]": header.id === "Account",
                     "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
                   })}
-                >
-                  {!header.isPlaceholder && (
-                    <div
-                      className={cn(
-                        "flex items-center gap-1 truncate",
-                        header.column.getCanSort()
-                          ? "cursor-pointer select-none hover:text-text"
-                          : "pointer-events-none"
-                      )}
-                    >
-                      {flexRender(header.column.columnDef.header, header.getContext())}
-
-                      {header.column.getCanSort() && (
-                        <>
-                          {sortBy === header.id ? (
-                            <>
-                              {sortDir === "asc" ? (
-                                <ChevronDown size={12} />
-                              ) : sortDir === "desc" ? (
-                                <ChevronUp size={12} />
-                              ) : (
-                                <></>
-                              )}
-                            </>
-                          ) : (
-                            <></>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  )}
-                </TableHead>
+                />
               ))}
             </HeaderTableRow>
           ))}

@@ -17,6 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { ProtocolKeys } from "~/constants/protocols"
@@ -107,7 +108,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
   }
 
   return (
-    <>
+    <TableWrapper>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map(({ headers, id }) => (
@@ -154,7 +155,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
       {selectedRow && (
         <MarketsSheet data={selectedRow} isOpen={isDialogOpen} onClose={handleDialogClose} />
       )}
-    </>
+    </TableWrapper>
   )
 }
 

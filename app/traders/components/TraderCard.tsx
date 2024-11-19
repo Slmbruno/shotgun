@@ -90,7 +90,7 @@ const TraderCard = ({ data }: Props) => {
           </button>
 
           {lastSeenTraders[data.wallet_address] && (
-            <p className="absolute left-1/2 -translate-x-1/2 text-xs text-primary-dark">
+            <p className="absolute left-1/2 -translate-x-1/2 text-xs text-primary">
               Last seen {getTimeDifference(lastSeenTraders[data.wallet_address])} ago
             </p>
           )}
