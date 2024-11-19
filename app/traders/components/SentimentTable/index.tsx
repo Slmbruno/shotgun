@@ -3,13 +3,13 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
-import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
   TableBody,
   TableCell,
+  TableFallback,
   TableHead,
   TableHeader,
   TableRow,

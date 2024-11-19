@@ -156,7 +156,7 @@ const Referral = () => {
 
             <button
               onClick={() => copyClipboard(referralLink)}
-              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-[#171925] px-4 py-[10px]"
+              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-[10px] hover:bg-white/5"
             >
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />

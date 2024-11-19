@@ -14,12 +14,12 @@ import { useIsDesktop } from "../../../../hooks"
 import useDebounce from "../../../../hooks/useDebounce"
 import { useOIQuery } from "../../hooks"
 
-import TableFallback from "../../../../components/TableFallback"
-import TableFooter from "../../../../components/TableFooter"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import {
   HeaderTableRow,
   TableBody,
+  TableFallback,
+  TableFooter,
   TableHeader,
   TableWrapper,
 } from "../../../../components/ui/Table"

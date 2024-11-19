@@ -8,13 +8,13 @@ import { useTraderTradesQuery } from "~/app/orders/hooks"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import { TradeDetailsSheet } from "~/app/orders/components"
-import TableFallback from "~/components/TableFallback"
 import { Skeleton, TabSwitch } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
   TableBody,
   TableCell,
+  TableFallback,
   TableHead,
   TableHeader,
   TableRow,

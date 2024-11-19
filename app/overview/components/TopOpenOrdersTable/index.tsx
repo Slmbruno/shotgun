@@ -13,13 +13,13 @@ import {
 import { useTradesQuery } from "~/app/orders/hooks"
 
 import { TradeDetailsSheet } from "~/app/orders/components"
-import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
   TableBody,
   TableCell,
+  TableFallback,
   TableHead,
   TableHeader,
   TableRow,

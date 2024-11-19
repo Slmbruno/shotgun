@@ -15,14 +15,14 @@ import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import FiltersDialog from "~/app/markets/components/FiltersDialog"
 import PerpsSwitch from "~/components/PerpsSwitch"
-import TableFallback from "~/components/TableFallback"
-import TableFooter from "~/components/TableFooter"
 import { Skeleton, TabSwitch } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
   TableBody,
   TableCell,
+  TableFallback,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,

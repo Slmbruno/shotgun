@@ -4,13 +4,13 @@ import React, { useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { TradeDetailsSheet } from "~/app/orders/components"
-import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
   TableBody,
   TableCell,
+  TableFallback,
   TableHead,
   TableHeader,
   TableRow,

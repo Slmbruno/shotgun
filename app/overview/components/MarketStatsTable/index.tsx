@@ -7,13 +7,13 @@ import { parseAsString, useQueryStates } from "nuqs" // Assuming nuqs for query 
 import { useGlobalStatsAggregatedQuery } from "~/app/markets/hooks"
 
 import MarketsSheet from "~/app/markets/components/MarketsSheet"
-import TableFallback from "~/components/TableFallback"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
   TableBody,
   TableCell,
+  TableFallback,
   TableHead,
   TableHeader,
   TableRow,

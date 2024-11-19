@@ -14,12 +14,12 @@ import { useDebounce, useIsDesktop } from "../../../../hooks"
 import { useFRQuery } from "../../hooks"
 import { FREntry } from "../../hooks/useFRQuery"
 
-import TableFallback from "../../../../components/TableFallback"
-import TableFooter from "../../../../components/TableFooter"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import {
   HeaderTableRow,
   TableBody,
+  TableFallback,
+  TableFooter,
   TableHeader,
   TableWrapper,
 } from "../../../../components/ui/Table"

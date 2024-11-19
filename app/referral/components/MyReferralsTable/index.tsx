@@ -7,14 +7,14 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 import { useUserLeaderboardQuery } from "../../hooks"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
-import TableFallback from "~/components/TableFallback"
-import TableFooter from "~/components/TableFooter"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
   TableBody,
   TableCell,
+  TableFallback,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,

@@ -9,13 +9,13 @@ import { useGlobalStatsAggregatedQuery } from "../../hooks"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import PerpsSwitch from "~/components/PerpsSwitch"
-import TableFallback from "~/components/TableFallback"
 import { Input, Skeleton, TabSwitch } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
   TableBody,
   TableCell,
+  TableFallback,
   TableHead,
   TableHeader,
   TableRow,

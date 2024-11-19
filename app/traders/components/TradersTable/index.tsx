@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import TableFallback from "~/components/TableFallback"
-import TableFooter from "~/components/TableFooter"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   TableBody,
   TableCell,
+  TableFallback,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
