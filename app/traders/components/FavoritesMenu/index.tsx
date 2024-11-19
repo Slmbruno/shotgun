@@ -44,7 +44,7 @@ const FavoritesMenu = () => {
     <div className="flex h-full w-full flex-col">
       <AddListDialog>
         <DialogTrigger asChild className="w-full">
-          <button className="flex w-full items-center gap-2 border-y border-border-background px-3 py-4 text-primary-dark hover:bg-hover">
+          <button className="flex w-full items-center gap-2 border-y border-border-background px-3 py-4 text-primary hover:bg-hover">
             <Plus size={20} />
             <p>Add List</p>
           </button>

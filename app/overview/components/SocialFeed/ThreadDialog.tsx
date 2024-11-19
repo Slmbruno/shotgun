@@ -125,7 +125,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
                 "flex w-full cursor-pointer items-center justify-start gap-3 from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)] px-3 py-2 hover:bg-gradient-to-r"
               )}
             >
-              <Plus className="stroke-primary-light" />
+              <Plus className="stroke-primary" />
               <p>Add a comment</p>
             </button>
           )}

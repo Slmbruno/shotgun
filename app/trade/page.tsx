@@ -123,7 +123,7 @@ function Trade() {
         <div className="flex h-full w-[20%] flex-col border-l border-border-background">
           <div className="flex justify-center gap-2 bg-background-surface p-3">
             <Image alt="" className="size-4 rounded-full border border-border" />
-            <p className="font-semibold text-primary-light">Hyperliquid</p>
+            <p className="font-semibold text-primary">Hyperliquid</p>
           </div>
 
           <div className="flex justify-center gap-2 px-4 py-3">
@@ -174,7 +174,7 @@ function Trade() {
 
                 <div className="mt-1 flex justify-between">
                   <p className="text-xs text-text-muted">0x</p>
-                  <p className="text-xs text-primary-light">50x</p>
+                  <p className="text-xs text-primary">50x</p>
                 </div>
               </div>
             </div>

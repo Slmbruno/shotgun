@@ -70,7 +70,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
       <div
         className={cn(
           className,
-          "flex w-full flex-1 items-center from-white/5 to-white/0 to-[30%]",
+          "flex w-full items-center from-white/5 to-white/0 to-[30%]",
           long > short ? "bg-gradient-to-r" : "bg-gradient-to-l"
         )}
       >
@@ -95,7 +95,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
           {title ?? comparisonLabelMap[name]}
         </p>
 
-        <div className="flex size-full items-center justify-between">
+        <div className="flex size-full items-center">
           <p className="w-full px-2">
             {percentage
               ? formatPercentage(short)

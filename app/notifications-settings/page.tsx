@@ -22,7 +22,7 @@ const NotificationsSettings = () => {
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Price Movements</p>
-          <button className="text-primary-light">Activate All</button>
+          <button className="text-primary">Activate All</button>
         </div>
 
         <div className="flex justify-between">
@@ -50,7 +50,7 @@ const NotificationsSettings = () => {
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Favorite Traders Movements</p>
-          <button className="text-primary-light">Activate All</button>
+          <button className="text-primary">Activate All</button>
         </div>
 
         <SettingsToggle label="Open" />
@@ -76,7 +76,7 @@ const NotificationsSettings = () => {
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">{`Traders I'm Copying Movements`}</p>
-          <button className="text-primary-light">Activate All</button>
+          <button className="text-primary">Activate All</button>
         </div>
 
         <SettingsToggle label="Open" />
@@ -102,7 +102,7 @@ const NotificationsSettings = () => {
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">System</p>
-          <button className="text-primary-light">Activate All</button>
+          <button className="text-primary">Activate All</button>
         </div>
 
         <SettingsToggle label="Announcements" />
@@ -115,7 +115,7 @@ const NotificationsSettings = () => {
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Channels</p>
-          <button className="text-primary-light">Activate All</button>
+          <button className="text-primary">Activate All</button>
         </div>
 
         <SettingsToggle label="Webapp" />
@@ -129,7 +129,7 @@ const NotificationsSettings = () => {
           By unlinking FarnelX to your telegram account you’ll stop receiving notifications through
           telegram.
         </p>
-        <button className="rounded-[10px] border border-destructive-light px-4 py-2 text-destructive-light">
+        <button className="rounded-[10px] border border-destructive px-4 py-2 text-destructive">
           Unlink
         </button>
       </section>

@@ -14,7 +14,7 @@ const ProtocolsDialog = () => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger className="p-2">
-        <Filter size={16} className="stroke-primary-light" />
+        <Filter size={16} className="stroke-primary" />
       </DialogTrigger>
 
       <DialogContent className="!size-full">

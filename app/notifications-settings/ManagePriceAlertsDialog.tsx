@@ -20,7 +20,7 @@ const ManagePriceAlertsDialog = () => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <button className="flex items-center gap-1 text-primary-light">
+        <button className="flex items-center gap-1 text-primary">
           Manage <ChevronRight size={16} />
         </button>
       </DialogTrigger>
