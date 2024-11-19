@@ -47,7 +47,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
     }, [tableData?.global_stats])
 
   return (
-    <div className="flex size-full flex-col">
+    <div className="flex flex-col bg-white/[0.02]">
       <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
         <div className="flex w-full flex-col gap-1">
           <div className="flex justify-between">

@@ -165,7 +165,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
                 <Star
                   size={size}
                   className={cn("stroke-text-muted group-hover:stroke-primary", {
-                    ["fill-primary-light stroke-primary-light"]: isFavorite,
+                    ["fill-primary stroke-primary"]: isFavorite,
                   })}
                 />
               </div>

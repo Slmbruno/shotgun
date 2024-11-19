@@ -131,7 +131,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
   }
 
   return (
-    <div className="relative flex h-full flex-col">
+    <div className="relative flex h-full flex-col bg-white/[0.02]">
       {!isDesktop && modal && (
         <DialogHeader>
           <DialogTitle>Filters</DialogTitle>
@@ -197,8 +197,13 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
         </form>
       </div>
 
-      <div className="bottom-0 flex gap-6 border-t border-border-background px-4 py-3">
-        <Button type="submit" disabled={!hasChanged} onClick={onSubmitClick} className="flex-1">
+      <div className="bottom-0 flex gap-6 p-3">
+        <Button
+          type="submit"
+          disabled={!hasChanged}
+          onClick={onSubmitClick}
+          className="flex-1 !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]"
+        >
           Save
         </Button>
       </div>

@@ -1,5 +1,7 @@
 import React, { createContext, RefObject, useContext } from "react"
 
+import { Table } from "~/components/ui/Table"
+
 const TableContainerContext = createContext<RefObject<HTMLDivElement> | null>(null)
 
 export const useTableContainer = () => {
@@ -14,7 +16,7 @@ export const useTableContainer = () => {
 export const TableContainerProvider = ({ children, tableContainerRef }: any) => {
   return (
     <TableContainerContext.Provider value={tableContainerRef}>
-      {children}
+      <Table>{children}</Table>
     </TableContainerContext.Provider>
   )
 }

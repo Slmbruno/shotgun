@@ -43,7 +43,7 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
         className={cn(
           "cursor-pointer whitespace-nowrap px-3",
           pathname === nav.route
-            ? "font-semibold text-primary-light"
+            ? "bg-gradient-to-r from-[#647BF7] to-[#62D1E9] bg-clip-text font-semibold text-transparent"
             : "text-text-muted hover:text-text-secondary"
         )}
       >
@@ -70,7 +70,10 @@ const Header = () => {
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between border-b border-border-background bg-background px-4 py-3">
-        <Link href="/overview" className="text-lg font-semibold text-primary">
+        <Link
+          href="/overview"
+          className="bg-gradient-to-r from-white to-[rgba(75,170,223,1)] to-[90%] bg-clip-text text-lg font-semibold text-transparent"
+        >
           FARNELX
         </Link>
 

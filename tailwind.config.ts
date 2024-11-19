@@ -29,7 +29,7 @@ const config: Config = {
           focus: "#EA1A5F",
         },
         primary: {
-          DEFAULT: "#C4FFAF",
+          DEFAULT: "#0399FC",
           light: "#D9FBCD",
           dark: "#94C284",
           hover: "#A6F48B",
@@ -43,7 +43,7 @@ const config: Config = {
           focus: "#2E4060",
         },
         background: {
-          DEFAULT: "#0F1018",
+          DEFAULT: "#0C1328",
           surface: "#181A27",
           surface1: "#25293D",
           surface2: "#2D3247",

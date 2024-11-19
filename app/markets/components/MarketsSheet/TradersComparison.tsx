@@ -67,7 +67,13 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
     const short = shortVol ?? Number(shortStats[0][name])
 
     return (
-      <div className={cn(className, "flex w-full flex-1 items-center")}>
+      <div
+        className={cn(
+          className,
+          "flex w-full flex-1 items-center from-white/5 to-white/0 to-[30%]",
+          long > short ? "bg-gradient-to-r" : "bg-gradient-to-l"
+        )}
+      >
         <div className="flex size-full items-center text-right">
           {long > short && (
             <span className="pl-4">
@@ -110,7 +116,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
   }
 
   return (
-    <div className="custom-scrollbar flex h-full flex-col overflow-auto">
+    <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
       {header && (
         <div className="ixtems-center flex w-full border-y border-border-background font-semibold">
           <div className="flex w-full items-center justify-end p-2 text-[#51B877]">BULLS</div>
@@ -119,22 +125,20 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
         </div>
       )}
 
-      <div className="flex flex-col">
-        <ComparisonRow
-          currency
-          name="avg_duration" // just as placeholder
-          title="Total Size"
-          longVol={longVolume}
-          shortVol={shortVolume}
-        />
-        <ComparisonRow name="avg_win_rate" percentage className="bg-[#171821]" />
-        <ComparisonRow name="avg_volume" currency />
-        <ComparisonRow name="avg_leverage" leverage className="bg-[#171821]" />
-        <ComparisonRow name="avg_trade_count" />
-        <ComparisonRow name="avg_pnl" className="bg-[#171821]" />
-        <ComparisonRow name="avg_roi" percentage />
-        <ComparisonRow name="avg_profit_rate" percentage className="bg-[#171821]" />
-      </div>
+      <ComparisonRow
+        currency
+        name="avg_duration" // just as placeholder
+        title="Total Size"
+        longVol={longVolume}
+        shortVol={shortVolume}
+      />
+      <ComparisonRow name="avg_win_rate" percentage />
+      <ComparisonRow name="avg_volume" currency />
+      <ComparisonRow name="avg_leverage" leverage />
+      <ComparisonRow name="avg_trade_count" />
+      <ComparisonRow name="avg_pnl" />
+      <ComparisonRow name="avg_roi" percentage />
+      <ComparisonRow name="avg_profit_rate" percentage />
     </div>
   )
 }

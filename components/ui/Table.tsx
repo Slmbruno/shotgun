@@ -1,6 +1,6 @@
 import * as React from "react"
 import { flexRender, Header } from "@tanstack/react-table"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 
 import { SortDir } from "~/types"
 import { cn } from "../../utils"
@@ -26,7 +26,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "sticky top-0 z-10 bg-background text-xxs lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
+      "sticky top-0 z-10 bg-white bg-opacity-5 text-xxs lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
       className
     )}
     {...props}
@@ -42,55 +42,40 @@ type TableHeadProps<T> = {
 } & React.ThHTMLAttributes<HTMLTableCellElement>
 
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
-  ({ className, sortBy, sortDir, header, ...props }, ref) => (
-    <th
-      ref={ref}
-      colSpan={header.colSpan}
-      className={cn(
-        "flex w-full items-center gap-1 truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none [&:has([role=checkbox])]:pr-0",
-        header.column.getCanSort()
-          ? "cursor-pointer select-none hover:text-text"
-          : "pointer-events-none",
-        className
-      )}
-      {...props}
-    >
-      {header.isPlaceholder ? null : (
-        <>
-          {flexRender(header.column.columnDef.header, header.getContext())}
-          {header.column.getCanSort() && sortBy === header.id && (
-            <>
-              {sortDir === "asc" ? (
-                <ChevronDown size={12} />
-              ) : sortDir === "desc" ? (
-                <ChevronUp size={12} />
-              ) : (
-                <></>
-              )}
-            </>
-          )}
-        </>
-      )}
-    </th>
-  )
+  ({ className, sortBy, sortDir, header, ...props }, ref) => {
+    const isBeingSorted = header.column.getCanSort() && sortBy === header.id
+
+    return (
+      <th
+        ref={ref}
+        colSpan={header.colSpan}
+        className={cn(
+          "flex w-full items-center gap-1 truncate px-2 py-1.5 font-normal lg:px-4 lg:py-3 lg:leading-none [&:has([role=checkbox])]:pr-0",
+          header.column.getCanSort() ? "cursor-pointer select-none" : "pointer-events-none",
+          isBeingSorted ? "text-primary" : "text-[#C7CDDA]",
+          className
+        )}
+        {...props}
+      >
+        {header.isPlaceholder ? null : (
+          <>
+            {flexRender(header.column.columnDef.header, header.getContext())}
+            {isBeingSorted && (
+              <div
+                className={cn("transition-transform duration-200", {
+                  "rotate-180": isBeingSorted && sortDir === "asc",
+                })}
+              >
+                <ChevronDown size={12} className="stroke-primary" />
+              </div>
+            )}
+          </>
+        )}
+      </th>
+    )
+  }
 )
 TableHead.displayName = "TableHead"
-
-// const TableHead = React.forwardRef<
-//   HTMLTableCellElement,
-//   React.ThHTMLAttributes<HTMLTableCellElement>
-// >(({ className, ...props }, ref) => (
-//   <th
-//     ref={ref}
-//     className={cn(
-//       "flex w-full items-center truncate px-2 py-1.5 font-normal text-text-secondary lg:px-4 lg:py-3 lg:leading-none",
-//       "[&:has([role=checkbox])]:pr-0",
-//       className
-//     )}
-//     {...props}
-//   />
-// ))
-// TableHead.displayName = "TableHead"
 
 const TableBody = React.forwardRef<
   HTMLTableSectionElement,
@@ -117,7 +102,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "flex w-full cursor-pointer odd:bg-[#171821] hover:bg-[#232532] [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
+        "o flex w-full cursor-pointer [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
         className
       )}
       {...props}
@@ -129,9 +114,7 @@ TableRow.displayName = "TableRow"
 const HeaderTableRow = React.forwardRef<
   HTMLTableRowElement,
   React.HTMLAttributes<HTMLTableRowElement>
->(({ className, ...props }, ref) => (
-  <tr ref={ref} className={cn("flex border-y border-border-secondary", className)} {...props} />
-))
+>(({ className, ...props }, ref) => <tr ref={ref} className={cn("flex", className)} {...props} />)
 HeaderTableRow.displayName = "HeaderTableRow"
 
 const TableCell = React.forwardRef<

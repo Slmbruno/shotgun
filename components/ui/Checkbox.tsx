@@ -19,7 +19,7 @@ const Checkbox = React.forwardRef<
     {...props}
   >
     <CheckboxPrimitive.Indicator className={cn("grid size-full place-content-center text-current")}>
-      <Check size={12} />
+      <Check size={12} className="stroke-primary" />
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>
 ))

@@ -19,12 +19,11 @@ import useFavoritesTraderInsightsQuery from "./hooks/favorites/useFavoritesTrade
 import useGetFavoritesLists from "./hooks/favorites/useGetFavoritesLists"
 
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
-import ConnectButton from "../../components/ConnectButton"
-import Dropdown from "../../components/Dropdown"
-import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
+import { FiltersMenu, TraderInsights, TradersTable } from "./components"
 import ProtocolsDialog from "./components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
+import ExpandableCard from "~/components/ExpandableCard"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
@@ -135,42 +134,37 @@ const Traders = () => {
 
   if (isDesktop) {
     return (
-      <div className="flex size-full flex-col">
+      <div className="size-full p-6">
         <Head>
           <title>Futures Traders</title>
         </Head>
 
-        <div className="flex h-full">
-          <div className="flex h-full min-w-0 flex-1">
-            <div className="flex size-full flex-col">
-              {/* <div className="flex items-center justify-between px-5 py-[10px]">
-                <PerpsSwitch />
-              </div> */}
-
-              <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
-            </div>
+        <div className="flex size-full gap-6">
+          <div className="flex flex-1">
+            <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
           </div>
 
-          <div className="flex h-full w-[386px] flex-col border-l border-border-background">
-            {favorites ? (
-              <Dropdown name="Favorites List">
-                {wallet ? (
-                  <FavoritesMenu />
-                ) : (
-                  <div className="grid h-full place-content-center border-t border-border-background">
-                    <ConnectButton />
-                  </div>
-                )}
-              </Dropdown>
-            ) : (
-              <Dropdown name="Filters">
-                <FiltersMenu />
-              </Dropdown>
-            )}
-
-            <Dropdown name="Trader Insights">
-              <TraderInsights tableData={data} isLoading={isLoading} />
+          <div className="flex h-full w-[363px] flex-col gap-6">
+            {/* {favorites ? (
+            <Dropdown name="Favorites List">
+              <FavoritesMenu />
             </Dropdown>
+          ) : (
+            <Dropdown name="Filters">
+              <FiltersMenu />
+            </Dropdown>
+          )}
+
+          <Dropdown name="Trader Insights">
+            <TraderInsights tableData={data} isLoading={isLoading} />
+          </Dropdown> */}
+
+            <ExpandableCard title="Filters">
+              <FiltersMenu />
+            </ExpandableCard>
+            <ExpandableCard title="Trader Insights">
+              <TraderInsights tableData={data} isLoading={isLoading} />
+            </ExpandableCard>
 
             {/* <Dropdown name="Activity Feed" show={false}>
               <ActivityFeed

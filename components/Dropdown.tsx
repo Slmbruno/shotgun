@@ -6,10 +6,10 @@ import { ChevronUp } from "lucide-react"
 
 import { cn } from "../utils"
 
+// Deprecated ???
 const Dropdown = ({
   children,
   name,
-  sub = "",
   show = true,
 }: {
   children: React.ReactNode
@@ -20,14 +20,17 @@ const Dropdown = ({
   const [showDropdown, setShowDropdown] = useState(show)
 
   return (
-    <div className={cn("relative flex flex-col", showDropdown ? "min-h-0 flex-1" : "")}>
-      <div
+    <div
+      className={cn(
+        "overflow-hidden rounded-xl border border-border-secondary",
+        showDropdown ? "min-h-0 flex-1" : "" // apply flex-1 only when the dropdown is open
+      )}
+    >
+      <header
         onClick={() => setShowDropdown(!showDropdown)}
-        className="flex w-full cursor-pointer justify-between border-b border-border-background bg-[#1E2034] px-4 py-2"
+        className="flex w-full cursor-pointer justify-between border-b border-border-background bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2"
       >
-        <p>
-          {name} <span className="text-text-secondary">{sub}</span>
-        </p>
+        <p>{name}</p>
 
         <div className="grid content-center p-1">
           <motion.div
@@ -39,20 +42,16 @@ const Dropdown = ({
             <ChevronUp size={16} className="stroke-text-secondary" />
           </motion.div>
         </div>
-      </div>
+      </header>
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence>
         {showDropdown && (
           <motion.div
-            initial="collapsed"
-            animate="open"
-            exit="collapsed"
-            variants={{
-              open: { height: "auto", opacity: 1 },
-              collapsed: { height: 0, opacity: 0 },
-            }}
-            transition={{ height: { duration: 0.2 }, opacity: { duration: 0.2 } }}
-            className="min-h-0 flex-1 overflow-hidden"
+            initial={{ maxHeight: 0, opacity: 0 }}
+            animate={{ maxHeight: "1000px", opacity: 1 }} // Set a large enough value for maxHeight
+            exit={{ maxHeight: 0, opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            className="custom-scrollbar overflow-auto"
           >
             {children}
           </motion.div>

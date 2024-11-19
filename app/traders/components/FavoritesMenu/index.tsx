@@ -10,9 +10,11 @@ import useDeleteFavoritesListMutation from "../../hooks/favorites/useDeleteFavor
 import useGetFavoritesLists from "../../hooks/favorites/useGetFavoritesLists"
 import { UpdateFavoritesListMutationInputArgs } from "../../hooks/favorites/useUpdateFavoritesListMutation"
 
+import ConnectButton from "~/components/ConnectButton"
 import { DialogTrigger } from "~/components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
+import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 import { FavoritesList } from "../../types"
 import AddListDialog from "./AddListDialog"
@@ -25,10 +27,18 @@ const Indicator = () => (
 const FavoritesMenu = () => {
   const { data: favoritesLists } = useGetFavoritesLists()
 
+  const wallet = useAccountStore((s) => s.wallet)
   const variables = useMutationState<AddFavoritesMutationInputArgs>({
     filters: { mutationKey: ["addFavoritesListMutation"], status: "pending" },
     select: (mutation) => mutation.state.variables as AddFavoritesMutationInputArgs,
   })
+
+  if (!wallet)
+    return (
+      <div className="grid h-full place-content-center border-t border-border-background">
+        <ConnectButton />
+      </div>
+    )
 
   return (
     <div className="flex h-full w-full flex-col">

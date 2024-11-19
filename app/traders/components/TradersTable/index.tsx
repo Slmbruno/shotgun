@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
-import { useVirtualizer } from "@tanstack/react-virtual"
 import { ChevronDown, ChevronUp } from "lucide-react"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
@@ -79,20 +78,6 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   //The virtualizer needs to know the scrollable container element
   const tableContainerRef = useRef<HTMLDivElement>(null)
 
-  const { rows } = table.getRowModel()
-
-  const rowVirtualizer = useVirtualizer({
-    overscan: 20,
-    count: rows.length,
-    estimateSize: () => 56,
-    getScrollElement: () => tableContainerRef.current,
-    // measure dynamic row height, except in firefox because it measures table border height incorrectly
-    measureElement:
-      typeof window !== "undefined" && navigator.userAgent.indexOf("Firefox") === -1
-        ? (element) => element?.getBoundingClientRect().height
-        : undefined,
-  })
-
   const onHeaderClick = (headerName: string) => {
     let newSortDir = SortDir.DESC
 
@@ -137,11 +122,11 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   }
 
   return (
-    <>
+    <div className="flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]">
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id} className="!border-t-0">
+            <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
@@ -192,59 +177,39 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
       </table>
 
       <TableContainerProvider tableContainerRef={tableContainerRef}>
-        <div
-          ref={tableContainerRef}
-          className={cn("custom-scrollbar relative size-full overflow-auto")}
-        >
-          <table className={cn("size-full caption-bottom border-collapse")}>
-            <TableBody
-              style={{ height: data.length === 0 ? "100%" : `${rowVirtualizer.getTotalSize()}px` }} //tells scrollbar how big the table is
-            >
-              {table.getRowModel().rows?.length ? (
-                rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                  const row = rows[virtualRow.index]
-
-                  return (
-                    <TableRow
-                      key={row.id}
-                      data-index={virtualRow.index} //needed for dynamic row height measurement
-                      ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                      style={{ transform: `translateY(${virtualRow.start}px)` }} //this should always be a `style` as it changes on scroll
-                      onClick={(e) => handleRowClick(row.original, e)}
-                      className={cn(
-                        "absolute hover:!bg-[#232532]",
-                        virtualRow.index % 2 === 0 ? "!bg-[#171821]" : "!bg-transparent", // Necessary to override the odd row background color in pandem with table virtualization
-                        {
-                          "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]":
-                            row.original.wallet_address === wallet?.address,
-                          "opacity-60": lastSeenTraders[row.original.wallet_address] && !favorites,
-                        }
-                      )}
-                    >
-                      {row.getVisibleCells().map((cell) => (
-                        <TableCell
-                          key={cell.id}
-                          className={cn(
-                            cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20",
-                            {
-                              "flex-[2]": cell.column.id === "Account",
-                              "flex-1 justify-end":
-                                cell.column.id !== "Account" && cell.column.id !== "Favorites",
-                            }
-                          )}
-                        >
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </TableCell>
-                      ))}
-                    </TableRow>
-                  )
-                })
-              ) : (
-                <TableFallback colSpan={columnsData.length} />
-              )}
-            </TableBody>
-          </table>
-        </div>
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow
+                key={row.id}
+                onClick={(e) => handleRowClick(row.original, e)}
+                className={cn("", {
+                  "bg-gradient-to-r from-white/5 to-white/0":
+                    row.original.wallet_address === wallet?.address,
+                  "opacity-60":
+                    lastSeenTraders[row.original.wallet_address] &&
+                    !favorites &&
+                    row.original.wallet_address !== wallet?.address,
+                })}
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn(cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
+                      "flex-[2]": cell.column.id === "Account",
+                      "flex-1 justify-end":
+                        cell.column.id !== "Account" && cell.column.id !== "Favorites",
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
       </TableContainerProvider>
 
       <TableFooter
@@ -255,7 +220,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
         hasData={Boolean(tableData)}
         setParams={setParams}
       />
-    </>
+    </div>
   )
 }
 

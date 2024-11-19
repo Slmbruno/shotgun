@@ -70,13 +70,13 @@ const TraderCard = ({ data }: Props) => {
 
   return (
     <div
-      className={cn("flex-1 rounded-lg border border-[#171821]", {
+      className={cn("flex-1 overflow-clip rounded-lg border border-border-secondary", {
         "opacity-60": lastSeenTraders[data.wallet_address],
       })}
       onClick={handleRowClick}
     >
-      <div className="relative flex justify-between bg-[#171821] px-3 py-2">
-        <div className="flex gap-2">
+      <div className="relative flex items-center justify-between bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-3 py-2">
+        <div className="flex items-center gap-2">
           <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
 
           <button
@@ -96,7 +96,7 @@ const TraderCard = ({ data }: Props) => {
           )}
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
           <p className="text-text-muted">Last Trade {getTimeDifference(data.last_closed_trade)}</p>
           <Separator orientation="vertical" />
           <FavoritesButton traderAddress={data.wallet_address} />
