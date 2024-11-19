@@ -17,6 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "../../../../components/ui/Table"
 import TradeDetailsSheet from "../../../orders/components/TradeDetailsSheet"
 import { columns } from "~/app/orders/components/OrdersTable/columns"
@@ -137,7 +138,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
         />
       </div>
 
-      <div className="flex h-[354px] flex-col">
+      <TableWrapper className="flex h-[354px] flex-col">
         <table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -178,7 +179,7 @@ const TraderOrdersTable = ({ address, protocol }: Props) => {
             )}
           </TableBody>
         </Table>
-      </div>
+      </TableWrapper>
 
       {selectedTrade && (
         <TradeDetailsSheet

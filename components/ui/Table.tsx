@@ -19,8 +19,19 @@ const Table = React.forwardRef<
 ))
 Table.displayName = "Table"
 
-const TableWrapper = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]">
+const TableWrapper = ({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode
+  className?: string
+}) => (
+  <div
+    className={cn(
+      "flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]",
+      className
+    )}
+  >
     {children}
   </div>
 )

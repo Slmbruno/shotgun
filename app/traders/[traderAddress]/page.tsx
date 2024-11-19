@@ -20,10 +20,10 @@ import { useIsDesktop } from "../../../hooks"
 import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
 
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
-import Dropdown from "../../../components/Dropdown"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
+import ExpandableCard from "~/components/ExpandableCard"
 
 import { useAccountStore } from "~/stores"
 import { envEnabledProtocols } from "../../../constants/protocols"
@@ -89,14 +89,13 @@ const TraderPage = () => {
 
   if (isDesktop)
     return (
-      <div className="flex size-full flex-col">
+      <div className="flex size-full gap-6 p-6">
         <Head>
           <title>{formatAddress(traderAddress)}</title>
         </Head>
 
-        <div className="flex h-full">
-          <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden p-4 lg:px-8 lg:py-5">
-            {/* <div className="mb-4 flex items-center justify-between">
+        <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden p-4">
+          {/* <div className="mb-4 flex items-center justify-between">
               <Link
                 href="/traders"
                 className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
@@ -122,81 +121,77 @@ const TraderPage = () => {
               <PerpsSwitch />
             </div> */}
 
-            <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <Link
-                  href="/traders"
-                  className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
-                >
-                  <ArrowLeft className="size-6" />
-                </Link>
+          <div className="mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Link
+                href="/traders"
+                className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
+              >
+                <ArrowLeft className="size-6" />
+              </Link>
 
-                <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-                  <Identicon string={traderAddress} size={40} />
-                </div>
-                <p className="text-2xl">{formatAddress(traderAddress)}</p>
-                <div className="flex items-center gap-2">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button
-                        className="group p-[10px]"
-                        onClick={() => copyClipboard(traderAddress)}
-                      >
-                        <Copy size={20} className="stroke-text-muted group-hover:stroke-text" />
-                      </button>
-                    </TooltipTrigger>
-
-                    <TooltipContent>
-                      <p>Copy</p>
-                    </TooltipContent>
-                  </Tooltip>
-                  <FavoritesButton traderAddress={traderAddress} />
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button
-                        className="group p-[10px]"
-                        onClick={() => copyClipboard(window.location.href)}
-                      >
-                        <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
-                      </button>
-                    </TooltipTrigger>
-
-                    <TooltipContent>
-                      <p>Share</p>
-                    </TooltipContent>
-                  </Tooltip>
-
-                  {/* <ProtocolsSelect /> */}
-                </div>
+              <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
+                <Identicon string={traderAddress} size={40} />
               </div>
+              <p className="text-2xl">{formatAddress(traderAddress)}</p>
+              <div className="flex items-center gap-2">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button className="group p-[10px]" onClick={() => copyClipboard(traderAddress)}>
+                      <Copy size={20} className="stroke-text-muted group-hover:stroke-text" />
+                    </button>
+                  </TooltipTrigger>
 
-              {lastSeenTraders[traderAddress] && (
-                <p className="text-text-secondary">
-                  Last seen {getTimeDifference(lastSeenTraders[traderAddress])} ago
-                </p>
-              )}
+                  <TooltipContent>
+                    <p>Copy</p>
+                  </TooltipContent>
+                </Tooltip>
+                <FavoritesButton traderAddress={traderAddress} />
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      className="group p-[10px]"
+                      onClick={() => copyClipboard(window.location.href)}
+                    >
+                      <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
+                    </button>
+                  </TooltipTrigger>
+
+                  <TooltipContent>
+                    <p>Share</p>
+                  </TooltipContent>
+                </Tooltip>
+
+                {/* <ProtocolsSelect /> */}
+              </div>
             </div>
 
-            <TraderStats traderAddress={traderAddress} protocol={protocol} />
-
-            <TraderOrdersTable address={traderAddress} protocol={protocol} />
-
-            <TraderStatsTable protocol={protocol} />
+            {lastSeenTraders[traderAddress] && (
+              <p className="text-text-secondary">
+                Last seen {getTimeDifference(lastSeenTraders[traderAddress])} ago
+              </p>
+            )}
           </div>
 
-          <div className="flex h-full w-[386px] flex-col border-l border-border-background">
-            <Dropdown name="Rank">
-              <RankStats
-                availableProtocols={availableProtocols}
-                protocol={protocol}
-                traderAddress={traderAddress}
-              />
-            </Dropdown>
+          <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
-            <Dropdown name="Activity Feed">
-              <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
-            </Dropdown>
-          </div>
+          <TraderOrdersTable address={traderAddress} protocol={protocol} />
+
+          <TraderStatsTable protocol={protocol} />
+        </div>
+
+        <div className="flex h-full w-[363px] flex-col gap-6">
+          <ExpandableCard title="Rank">
+            <RankStats
+              availableProtocols={availableProtocols}
+              protocol={protocol}
+              traderAddress={traderAddress}
+            />
+          </ExpandableCard>
+
+          <ExpandableCard title="Activity Feed">
+            <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
+          </ExpandableCard>
         </div>
       </div>
     )
