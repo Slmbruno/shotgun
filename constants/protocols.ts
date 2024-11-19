@@ -54,7 +54,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     key: ProtocolKeys.KWENTA,
     name: "Kwenta",
     chainName: "Optimism",
-    image: "/protocols/Kwenta-logo.png",
+    image: "/protocols/K-logo.png",
     explorer: "https://optimistic.etherscan.io/tx/",
   },
   [ProtocolKeys.CME]: {
