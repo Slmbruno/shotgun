@@ -2,10 +2,13 @@
 
 import React, { useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { ChevronDown, HelpCircle, ReceiptText, Settings, User } from "lucide-react"
 
 const Sidebar = () => {
-  const [showDropdown, setShowDropdown] = useState(false)
+  const pathname = usePathname()
+
+  const [showDropdown, setShowDropdown] = useState(pathname.includes("/account/settings"))
 
   return (
     <div className="flex w-56 shrink-0 flex-col gap-4">
@@ -33,28 +36,50 @@ const Sidebar = () => {
             >
               <span>General</span>
             </Link>
+
             <Link
               href="/account/settings/notifications"
               className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
             >
               <span>Notifications</span>
             </Link>
+
+            {pathname === "/account/settings/notifications" && (
+              <div className="flex">
+                <div className="ml-10 mr-2 w-px bg-border" />
+                <div>
+                  <Link
+                    href="/account/settings/notifications#channels"
+                    className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
+                  >
+                    <span>Channels</span>
+                  </Link>
+
+                  <Link
+                    href="/account/settings/notifications#system"
+                    className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
+                  >
+                    <span>System</span>
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
 
       <Link
-        href="/billing"
+        href="/account/billing"
         className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
       >
         <ReceiptText /> <span>Billing</span>
       </Link>
 
       <Link
-        href="/account"
+        href="/help-center"
         className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
       >
-        <HelpCircle /> <span>Support</span>
+        <HelpCircle /> <span>Help Center</span>
       </Link>
     </div>
   )

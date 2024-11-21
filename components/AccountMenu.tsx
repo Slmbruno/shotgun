@@ -16,7 +16,6 @@ import {
 import { useAccountStore } from "~/stores"
 import ConnectButton from "./ConnectButton"
 import LogoutDialog from "./LogoutDialog"
-import SettingsDialog from "./SettingsDialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,7 +31,6 @@ import {
 
 const AccountMenu = () => {
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false)
-  const [isSettingsDialogOpen, setIsSettingsDialogOpen] = useState(false)
 
   const wallet = useAccountStore((s) => s.wallet)
 
@@ -117,10 +115,12 @@ const AccountMenu = () => {
                 <span>Favorites</span>
               </Link>
             </DropdownMenuItem>
+
             <DropdownMenuItem disabled>
               <Crown />
               <span>Subscription</span>
             </DropdownMenuItem>
+
             <DropdownMenuItem asChild>
               <Link href="/referral">
                 <UserPlus />
@@ -128,9 +128,11 @@ const AccountMenu = () => {
               </Link>
             </DropdownMenuItem>
 
-            <DropdownMenuItem onClick={() => setIsSettingsDialogOpen(true)}>
-              <Settings />
-              <span>Settings</span>
+            <DropdownMenuItem asChild>
+              <Link href="/account/settings/general">
+                <Settings />
+                <span>Settings</span>
+              </Link>
             </DropdownMenuItem>
           </DropdownMenuGroup>
 
@@ -153,10 +155,6 @@ const AccountMenu = () => {
       <LogoutDialog
         open={isLogoutDialogOpen}
         onOpenChange={() => setIsLogoutDialogOpen(!isLogoutDialogOpen)}
-      />
-      <SettingsDialog
-        open={isSettingsDialogOpen}
-        onOpenChange={() => setIsSettingsDialogOpen(!isSettingsDialogOpen)}
       />
     </>
   )

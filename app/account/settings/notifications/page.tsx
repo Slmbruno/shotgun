@@ -15,7 +15,10 @@ const SettingsToggle = ({ label }: { label: string }) => (
 const NotificationsPage = () => {
   return (
     <div className="text-destructive-focus">
-      <section className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section
+        id="#price-movements"
+        className="flex flex-col gap-4 border-b border-border-background p-4"
+      >
         <div className="flex justify-between">
           <p className="text-base font-semibold">Price Movements</p>
           <button className="text-primary">Activate All</button>
@@ -43,7 +46,10 @@ const NotificationsPage = () => {
         />
       </section>
 
-      <section className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section
+        id="favorite-traders-movements"
+        className="flex flex-col gap-4 border-b border-border-background p-4"
+      >
         <div className="flex justify-between">
           <p className="text-base font-semibold">Favorite Traders Movements</p>
           <button className="text-primary">Activate All</button>
@@ -69,7 +75,10 @@ const NotificationsPage = () => {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section
+        id="traders-im-copying"
+        className="flex flex-col gap-4 border-b border-border-background p-4"
+      >
         <div className="flex justify-between">
           <p className="text-base font-semibold">{`Traders I'm Copying Movements`}</p>
           <button className="text-primary">Activate All</button>
@@ -95,7 +104,7 @@ const NotificationsPage = () => {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section id="system" className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">System</p>
           <button className="text-primary">Activate All</button>
@@ -108,7 +117,7 @@ const NotificationsPage = () => {
         <SettingsToggle label="About to be Liquidated" />
       </section>
 
-      <section className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section id="channels" className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Channels</p>
           <button className="text-primary">Activate All</button>

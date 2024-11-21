@@ -31,7 +31,7 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex w-full flex-1 items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2 font-medium transition-all [&[data-state=open]>svg]:rotate-180 [&[data-state=open]]:rounded-b-none",
+        "flex w-full flex-1 items-center justify-between rounded-xl px-4 py-2 font-medium transition-all [&[data-state=open]>svg]:rotate-180 [&[data-state=open]]:rounded-b-none",
         className
       )}
       {...props}

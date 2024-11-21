@@ -10,7 +10,7 @@ type Props = {
   className?: string
 }
 
-function ExpandableCard({ className = "", title, children, Icon }: Props) {
+function Card({ className = "", title, children, Icon }: Props) {
   return (
     <div
       className={cn(
@@ -18,8 +18,8 @@ function ExpandableCard({ className = "", title, children, Icon }: Props) {
         className
       )}
     >
-      <header className="flex cursor-pointer items-center justify-between bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2 hover:bg-white/5">
-        <div className="flex items-center gap-2">
+      <header className="flex cursor-pointer items-center justify-between bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2">
+        <div className="flex items-center gap-2 text-base">
           {Icon && <Icon className="size-4 stroke-[#777E8C]" />}
 
           {title}
@@ -31,4 +31,4 @@ function ExpandableCard({ className = "", title, children, Icon }: Props) {
   )
 }
 
-export default ExpandableCard
+export default Card
