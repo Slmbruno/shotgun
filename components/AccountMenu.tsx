@@ -1,8 +1,6 @@
 import React, { useState } from "react"
 import Link from "next/link"
 import {
-  ChevronDown,
-  Copy,
   Crown,
   Edit,
   HelpCircle,
@@ -13,24 +11,17 @@ import {
   Star,
   User,
   UserPlus,
-  Wallet,
 } from "lucide-react"
 
-import { useCurrencyFormatter } from "~/hooks"
-
 import { useAccountStore } from "~/stores"
-import { copyClipboard } from "~/utils"
-import { formatAddress } from "~/utils/format"
 import ConnectButton from "./ConnectButton"
 import LogoutDialog from "./LogoutDialog"
 import SettingsDialog from "./SettingsDialog"
-import { Image } from "./ui"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuPortal,
   DropdownMenuSeparator,
   DropdownMenuSub,
@@ -43,8 +34,6 @@ const AccountMenu = () => {
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false)
   const [isSettingsDialogOpen, setIsSettingsDialogOpen] = useState(false)
 
-  const { formatCurrency } = useCurrencyFormatter()
-
   const wallet = useAccountStore((s) => s.wallet)
 
   if (!wallet) return <ConnectButton />
@@ -53,19 +42,17 @@ const AccountMenu = () => {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center gap-3 rounded-full bg-[#1E2034] p-1">
-            <User className="size-5 lg:size-7" />
-
-            <div className="p-1">
-              <ChevronDown size={16} className="stroke-text-muted" />
+          <button className="size-12 rounded-full bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-0.5">
+            <div className="grid size-full place-content-center rounded-full bg-[#1E2034]">
+              <User className="size-5 shrink-0 lg:size-7" />
             </div>
           </button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent className="w-56" align="end">
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        <DropdownMenuContent className="w-40" align="end">
+          {/* <DropdownMenuLabel>My Account</DropdownMenuLabel> */}
 
-          <DropdownMenuGroup>
+          {/* <DropdownMenuGroup>
             <DropdownMenuItem
               className="justify-between"
               onClick={(e) => {
@@ -74,7 +61,7 @@ const AccountMenu = () => {
               }}
             >
               <div className="flex items-center gap-3">
-                <Image alt="" className="size-7 rounded-[10px] bg-purple-300" />
+                <Avatar size={28} string={wallet.address} className="rounded-[10px]" />
                 <p className="font-semibold">{formatAddress(wallet.address)}</p>
               </div>
 
@@ -93,9 +80,9 @@ const AccountMenu = () => {
                 <p className="font-semibold">{formatCurrency(wallet.balance)}</p>
               </div>
             </DropdownMenuItem>
-          </DropdownMenuGroup>
+          </DropdownMenuGroup> */}
 
-          <DropdownMenuSeparator />
+          {/* <DropdownMenuSeparator /> */}
           <DropdownMenuGroup>
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
@@ -108,9 +95,12 @@ const AccountMenu = () => {
                     <Share />
                     <span>Export</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem disabled>
-                    <Edit />
-                    <span>Edit Profile</span>
+
+                  <DropdownMenuItem asChild>
+                    <Link href="/account">
+                      <Edit />
+                      <span>Edit Profile</span>
+                    </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem disabled>

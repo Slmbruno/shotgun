@@ -1,5 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Skull } from "lucide-react"
+import { Clock, Skull } from "lucide-react"
 
 import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
 
@@ -11,7 +11,7 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("open_block_time", {
-    header: "",
+    header: () => <Clock size={12} />,
     enableSorting: true,
     cell: ({ row }) => (
       <p className="text-text-secondary">{getTimeDifference(row.original.open_block_time)}</p>

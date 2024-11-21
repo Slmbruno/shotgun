@@ -137,7 +137,7 @@ const Referral = () => {
   const referralLink = `${baseUrl}?referral=${userAccountQuery.data?.referral_link || ""}`
 
   return (
-    <div className="mx-auto flex w-full flex-col lg:py-10" style={{ maxWidth: 1330 }}>
+    <div className="mx-auto flex w-full max-w-container flex-col lg:py-10">
       <Head>
         <title>Traders</title>
       </Head>

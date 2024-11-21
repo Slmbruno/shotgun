@@ -2,11 +2,13 @@
 
 import React, { useState } from "react"
 import Link from "next/link"
+import { Popover } from "@radix-ui/react-popover"
 import { Bell, Settings } from "lucide-react"
 
-import useGlobalActivityFeedQuery from "../overview/hooks/useGlobalActivityFeedQuery"
+import { useGlobalActivityFeedQuery } from "~/app/overview/hooks"
 
-import { Button } from "../../components/ui"
+import { ActivityFeed } from "~/app/traders/components"
+import { Button } from "~/components/ui"
 import {
   Dialog,
   DialogClose,
@@ -15,12 +17,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "../../components/ui/Dialog"
-import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/Popover"
-import ActivityFeed from "../traders/components/ActivityFeed"
+} from "~/components/ui/Dialog"
+import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { ProtocolKeys } from "../../constants/protocols"
-import { useAccountStore } from "../../stores"
+import { ProtocolKeys } from "~/constants/protocols"
+import { useAccountStore } from "~/stores"
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)

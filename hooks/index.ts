@@ -1,4 +1,5 @@
 export { default as useDebounce } from "./useDebounce"
+export { default as useIsMobile } from "./useIsMobile"
 export { default as useIsDesktop } from "./useIsDesktop"
 export { default as useTimeFormat } from "./useTimeFormat"
 export { default as useMarketTokens } from "./useMarketTokens"

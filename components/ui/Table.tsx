@@ -150,7 +150,7 @@ const TableFooter = React.forwardRef<
     const { resetPagination } = useSettingsStore((s) => s.actions)
 
     return (
-      <tfoot
+      <div
         ref={ref}
         className={cn(
           "flex items-center whitespace-nowrap border-t border-border-secondary py-1 pl-3 text-xs lg:px-4 lg:py-2",
@@ -221,7 +221,7 @@ const TableFooter = React.forwardRef<
             <ChevronRight size={20} />
           </button>
         </div>
-      </tfoot>
+      </div>
     )
   }
 )

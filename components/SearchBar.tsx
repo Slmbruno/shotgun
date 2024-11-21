@@ -1,6 +1,5 @@
 import React, { useMemo, useRef, useState } from "react"
 import { Search, X } from "lucide-react"
-import Identicon from "react-identicons"
 import useLocalStorageState from "use-local-storage-state"
 
 import { useClickOutside } from "../hooks"
@@ -8,6 +7,7 @@ import { useTraderSearchMutation } from "../hooks/queries"
 
 import { cn } from "../utils"
 import { formatAddress } from "../utils/format"
+import Avatar from "./Identicon"
 import { Input } from "./ui"
 
 const SearchBar = () => {
@@ -106,7 +106,7 @@ const SearchBar = () => {
               >
                 <div className="flex items-center gap-[10px]">
                   <div className="grid size-6 place-items-center overflow-hidden rounded-full border border-border-secondary">
-                    <Identicon string={address} size={20} />
+                    <Avatar string={address} size={20} />
                   </div>
                   <div>
                     <p className="text-sm text-text-secondary">{formatAddress(address)}</p>

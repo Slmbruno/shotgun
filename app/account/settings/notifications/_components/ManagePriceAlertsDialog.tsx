@@ -3,7 +3,7 @@
 import React, { useState } from "react"
 import { ChevronRight } from "lucide-react"
 
-import { Button, Image, Input } from "../../components/ui"
+import { Button, Image, Input } from "~/components/ui"
 import {
   Dialog,
   DialogClose,
@@ -12,7 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "../../components/ui/Dialog"
+} from "~/components/ui/Dialog"
 
 const ManagePriceAlertsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -59,6 +59,7 @@ const ManagePriceAlertsDialog = () => {
             </div>
           </div>
         </div>
+
         <DialogFooter>
           <DialogClose asChild>
             <Button className="w-full">Add new price</Button>

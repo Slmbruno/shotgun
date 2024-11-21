@@ -39,7 +39,10 @@ const ConnectButton = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size={isDesktop ? "default" : "sm"} className="whitespace-nowrap">
+        <Button
+          size={isDesktop ? "default" : "sm"}
+          className="whitespace-nowrap !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]"
+        >
           {isDesktop ? "Connect Wallet" : "Connect"}
         </Button>
       </DialogTrigger>

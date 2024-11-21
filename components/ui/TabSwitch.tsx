@@ -46,7 +46,10 @@ const TabSwitch = <T extends string>({
       {tabs.map((tab, index) => (
         <button
           key={index}
-          onClick={() => onChange(tab.value)}
+          onClick={(e) => {
+            e.stopPropagation()
+            onChange(tab.value)
+          }}
           className={cn(
             "relative grid w-full place-content-center whitespace-nowrap transition",
             activeTab === tab.value ? "text-primary" : "text-text-secondary",
@@ -68,7 +71,7 @@ const TabSwitch = <T extends string>({
               layoutId={`pill-tab-${role}`}
               transition={{ type: "spring", duration: 0.3 }}
               className={cn(
-                "absolute inset-0 z-0 rounded-[4px] text-text",
+                "absolute inset-0 z-0 rounded-md text-text",
                 {
                   "border border-[#282D42] bg-[#25283F]": variant === "default",
                   "bg-background": variant === "secondary",

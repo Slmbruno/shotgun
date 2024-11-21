@@ -2,10 +2,10 @@
 
 import React, { useState } from "react"
 import { MessageSquare } from "lucide-react"
-import Identicon from "react-identicons"
 
 import { useDateFormatter } from "~/hooks"
 
+import Avatar from "~/components/Identicon"
 import { TableCell, TableRow } from "~/components/ui/Table"
 
 import { formatAddress } from "~/utils/format"
@@ -30,7 +30,7 @@ const Thread = ({ comment }: Props) => {
           <div className="relative">
             <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />
 
-            <Identicon string={comment.wallet_address} size={24} />
+            <Avatar string={comment.wallet_address} size={24} />
           </div>
           <div>
             <p>{formatAddress(comment.wallet_address)}</p>

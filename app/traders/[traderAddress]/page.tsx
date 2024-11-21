@@ -14,7 +14,6 @@ import {
   Share2Icon,
 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
-import Identicon from "react-identicons"
 
 import { useIsDesktop } from "../../../hooks"
 import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
@@ -24,6 +23,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
 import ExpandableCard from "~/components/ExpandableCard"
+import Avatar from "~/components/Identicon"
 
 import { useAccountStore } from "~/stores"
 import { envEnabledProtocols } from "../../../constants/protocols"
@@ -130,8 +130,8 @@ const TraderPage = () => {
                 <ArrowLeft className="size-6" />
               </Link>
 
-              <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-                <Identicon string={traderAddress} size={40} />
+              <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
+                <Avatar string={traderAddress} size={40} />
               </div>
               <p className="text-2xl">{formatAddress(traderAddress)}</p>
               <div className="flex items-center gap-2">
@@ -204,7 +204,7 @@ const TraderPage = () => {
 
       <div className="flex px-3 py-2">
         <div className="flex items-center">
-          <Identicon
+          <Avatar
             size={24}
             string={traderAddress}
             className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"

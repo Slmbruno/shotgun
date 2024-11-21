@@ -1,4 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
+import { Clock } from "lucide-react"
 
 import { Cell, EntryCell, SizeCell } from "~/components/tableCells"
 
@@ -9,7 +10,7 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    header: "",
+    header: () => <Clock size={12} />,
     id: "time",
     cell: ({ row }) => (
       <p className="text-text-muted">{getTimeDifference(row.original.open_block_time)}</p>

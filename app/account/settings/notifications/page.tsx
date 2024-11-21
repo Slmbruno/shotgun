@@ -2,23 +2,19 @@
 
 import React from "react"
 
-import { Switch, TabSwitch } from "../../components/ui"
-
-import ManagePriceAlertsDialog from "./ManagePriceAlertsDialog"
+import ManagePriceAlertsDialog from "./_components/ManagePriceAlertsDialog"
+import { Switch, TabSwitch } from "~/components/ui"
 
 const SettingsToggle = ({ label }: { label: string }) => (
   <div className="flex justify-between">
     <p>{label}</p>
-    <Switch className="h-fit" onClick={() => {}} />
+    <Switch defaultChecked className="h-fit" onClick={() => {}} />
   </div>
 )
 
-const NotificationsSettings = () => {
+const NotificationsPage = () => {
   return (
-    <div
-      className="mx-auto flex size-full flex-col py-10 text-destructive-focus"
-      style={{ maxWidth: 1330 }}
-    >
+    <div className="text-destructive-focus">
       <section className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Price Movements</p>
@@ -137,4 +133,4 @@ const NotificationsSettings = () => {
   )
 }
 
-export default NotificationsSettings
+export default NotificationsPage

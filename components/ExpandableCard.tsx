@@ -1,20 +1,30 @@
 import React, { useState } from "react"
 import { motion } from "framer-motion"
-import { ChevronUp } from "lucide-react"
+import { ChevronUp, LucideIcon } from "lucide-react"
+import { parseAsStringLiteral, useQueryState } from "nuqs"
 
+import { useIsDesktop } from "~/hooks"
+
+import { TradeStatus } from "~/types"
 import { cn } from "~/utils"
+import { TabSwitch } from "./ui"
 
-interface Props {
+type Props = {
   title: string
   children: React.ReactNode
-  totalSize?: number
-  totalSelected?: number
+  Icon?: LucideIcon
+  tab?: boolean
   className?: string
-  expanded?: boolean
 }
 
-function ExpandableCard({ className, title, children }: Props) {
+function ExpandableCard({ className = "", tab, title, children, Icon }: Props) {
   const [isExpanded, setIsExpanded] = useState(true)
+
+  const [activeTab, setActiveTab] = useQueryState(
+    "orders",
+    parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN)
+  )
+  const isDesktop = useIsDesktop()
 
   return (
     <div
@@ -28,7 +38,25 @@ function ExpandableCard({ className, title, children }: Props) {
         onClick={() => setIsExpanded(!isExpanded)}
         className="flex cursor-pointer items-center justify-between bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2 hover:bg-white/5"
       >
-        {title}
+        <div className="flex items-center gap-2">
+          {Icon && <Icon className="size-4 stroke-[#777E8C]" />}
+
+          {title}
+
+          {tab && (
+            <TabSwitch
+              role="orders"
+              className="w-fit"
+              activeTab={activeTab}
+              onChange={setActiveTab}
+              size={isDesktop ? "medium" : "small"}
+              tabs={[
+                { value: TradeStatus.OPEN, label: "Open" },
+                { value: TradeStatus.CLOSE, label: "Closed" },
+              ]}
+            />
+          )}
+        </div>
 
         <div className="grid content-center p-1">
           <motion.div

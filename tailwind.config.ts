@@ -16,6 +16,7 @@ const config: Config = {
       spacing: {
         header: "68px",
         "mobile-header": "48px",
+        container: "1330px",
       },
       fontFamily: {
         mono: ['"Geist Mono"', "monospace"],

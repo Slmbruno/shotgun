@@ -4,7 +4,7 @@ import { MarketsTable } from "./components"
 
 function Markets() {
   return (
-    <div className="mx-auto flex size-full flex-col p-6" style={{ maxWidth: 1330 }}>
+    <div className="max-w-container mx-auto flex size-full flex-col p-6">
       <Head>
         <title>Markets</title>
       </Head>

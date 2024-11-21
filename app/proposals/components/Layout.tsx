@@ -23,7 +23,7 @@ interface Props {
 
 const Layout = ({ children, isRoot = false, title, onSubmitSuccess }: Props) => {
   return (
-    <div className="mx-auto flex size-full flex-col gap-4 py-10" style={{ maxWidth: 1330 }}>
+    <div className="max-w-container mx-auto flex size-full flex-col gap-4 py-10">
       {!isRoot && (
         <Breadcrumb>
           <BreadcrumbList>

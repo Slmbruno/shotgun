@@ -5,10 +5,10 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
 import { useTraderTradesQuery } from "~/app/orders/hooks"
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import { TradeDetailsSheet } from "~/app/orders/components"
-import { Skeleton, TabSwitch } from "~/components/ui"
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -49,7 +49,6 @@ const MyOrdersTable = ({ protocol }: Props) => {
     )
   )
 
-  const isDesktop = useIsDesktop()
   const wallet = useAccountStore((s) => s.wallet)
 
   const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || "", protocol)
@@ -104,19 +103,6 @@ const MyOrdersTable = ({ protocol }: Props) => {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between px-4 py-3">
-        <TabSwitch
-          role="orders"
-          className="w-fit"
-          activeTab={activeTab}
-          onChange={setActiveTab}
-          size={isDesktop ? "medium" : "small"}
-          tabs={[
-            { value: TradeStatus.OPEN, label: "Open" },
-            { value: TradeStatus.CLOSE, label: "Closed" },
-          ]}
-        />
-      </div>
       {/* <div className="flex gap-2 border-b border-border-background p-3">
         {tabs.map((tab) => (
           <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>

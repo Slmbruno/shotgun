@@ -24,6 +24,8 @@ type LastSeen = { [key in string]: number }
 interface Actions {
   formatDate: (format: DateFormat) => void
 
+  setUsername: (username: string) => void
+
   connect: (newAddress: string) => void
   disconnect: () => void
 
@@ -35,6 +37,7 @@ interface Actions {
 }
 
 export interface AccountState {
+  username: string | null
   wallet: {
     address: string
     balance: number
@@ -53,6 +56,7 @@ const useAccountStore = create<AccountState>()(
   devtools(
     persist(
       immer((set) => ({
+        username: null,
         wallet: null,
         dateFormat: DateFormat.EN_GB,
         currency: {
@@ -66,6 +70,9 @@ const useAccountStore = create<AccountState>()(
         },
         lastSeenTraders: {},
         actions: {
+          setUsername: (username) => {
+            set({ username }, false, `setUsername`)
+          },
           setLastSeenTraders: (lastSeenTraders) => {
             set({ lastSeenTraders }, false, `setLastSeenTraders`)
           },

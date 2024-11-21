@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import { UseQueryResult } from "@tanstack/react-query"
-import { Check, Crosshair, SortDescIcon, User } from "lucide-react"
+import { BookOpen, Check, Crosshair, Filter, SortDescIcon, Star, User } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -146,16 +146,16 @@ const Traders = () => {
 
           <div className="flex h-full w-[363px] flex-col gap-6">
             {favorites ? (
-              <ExpandableCard title="Favorites List">
+              <ExpandableCard title="Favorites List" Icon={Star}>
                 <FavoritesMenu />
               </ExpandableCard>
             ) : (
-              <ExpandableCard title="Filters">
+              <ExpandableCard title="Filters" Icon={Filter}>
                 <FiltersMenu />
               </ExpandableCard>
             )}
 
-            <ExpandableCard title="Trader Insights">
+            <ExpandableCard title="Trader Insights" Icon={BookOpen}>
               <TraderInsights tableData={data} isLoading={isLoading} />
             </ExpandableCard>
 

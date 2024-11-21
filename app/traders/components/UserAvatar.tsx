@@ -1,8 +1,9 @@
 import React from "react"
 import { User } from "lucide-react"
-import Identicon from "react-identicons"
 
 import { useIsDesktop } from "~/hooks"
+
+import Avatar from "~/components/Identicon"
 
 import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
@@ -32,7 +33,7 @@ const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
         {isMyWalet ? (
           <User size={finalSize / 2} className="stroke-background" />
         ) : (
-          <Identicon string={address} size={finalSize} />
+          <Avatar string={address} size={finalSize} />
         )}
 
         {hasOpenTrade && (

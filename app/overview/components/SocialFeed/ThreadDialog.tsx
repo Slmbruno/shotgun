@@ -4,13 +4,13 @@ import React, { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Plus } from "lucide-react"
 import { useForm } from "react-hook-form"
-import Identicon from "react-identicons"
 import { toast } from "sonner"
 import { z } from "zod"
 
 import useAddCommentListMutation from "../../hooks/useAddCommentMutation"
 import { useDateFormatter } from "~/hooks"
 
+import Avatar from "~/components/Identicon"
 import { Button, TextArea } from "~/components/ui"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 
@@ -72,7 +72,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
             <div className="flex items-center gap-3 p-4">
               <div className="relative">
                 <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />
-                <Identicon string={comment.wallet_address} size={24} />
+                <Avatar string={comment.wallet_address} size={24} />
               </div>
 
               <div>

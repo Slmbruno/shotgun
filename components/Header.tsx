@@ -7,8 +7,9 @@ import { Menu } from "lucide-react"
 
 import { useIsDesktop } from "../hooks"
 
+import NotificationsDialog from "~/app/account/settings/notifications/_components/NotificationsDialog"
+
 import { FEATURE_FlAGS } from "~/constants/featureFlags"
-import NotificationsDialog from "../app/notifications-settings/NotificationsDialog"
 import { cn } from "../utils"
 import AccountMenu from "./AccountMenu"
 import SearchBar from "./SearchBar"
@@ -69,7 +70,7 @@ const Header = () => {
 
   if (isDesktop) {
     return (
-      <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between border-b border-border-background bg-background px-4 py-3">
+      <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between border-b border-border-background bg-background px-6 py-3">
         <Link
           href="/overview"
           className="bg-gradient-to-r from-white to-[rgba(75,170,223,1)] to-[90%] bg-clip-text text-lg font-semibold text-transparent"
