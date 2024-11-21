@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react"
 
 import { useIsDesktop } from "~/hooks"
 
-import { Button, Switch } from "~/components/ui"
+import { Button } from "~/components/ui"
 import {
   Select,
   SelectContent,
@@ -14,13 +14,6 @@ import {
 } from "~/components/ui/Select"
 
 import useAccountStore, { DateFormat } from "~/stores/useAccountStore"
-
-const SettingsToggle = ({ label }: { label: string }) => (
-  <div className="flex justify-between">
-    <p>{label}</p>
-    <Switch defaultChecked className="h-fit" onClick={() => {}} />
-  </div>
-)
 
 const dateFormatLabelMap: { [key in DateFormat]?: string } = {
   [DateFormat.EN_GB]: "DD / MM / YYYY",

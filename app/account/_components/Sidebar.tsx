@@ -10,6 +10,16 @@ const Sidebar = () => {
 
   const [showDropdown, setShowDropdown] = useState(pathname.includes("/account/settings"))
 
+  const handleScroll = (id: string) => {
+    const element = document.getElementById(id)
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      })
+    }
+  }
+
   return (
     <div className="flex w-56 shrink-0 flex-col gap-4">
       <Link
@@ -48,19 +58,19 @@ const Sidebar = () => {
               <div className="flex">
                 <div className="ml-10 mr-2 w-px bg-border" />
                 <div>
-                  <Link
-                    href="/account/settings/notifications#channels"
+                  <button
+                    onClick={() => handleScroll("channels")}
                     className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
                   >
                     <span>Channels</span>
-                  </Link>
+                  </button>
 
-                  <Link
-                    href="/account/settings/notifications#system"
+                  <button
+                    onClick={() => handleScroll("system")}
                     className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
                   >
                     <span>System</span>
-                  </Link>
+                  </button>
                 </div>
               </div>
             )}

@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Search } from "lucide-react"
+import { Search, Shield, User } from "lucide-react"
 
 import Card from "~/components/Card"
 import { Button, Input, Separator } from "~/components/ui"
@@ -34,7 +34,7 @@ const Page = () => {
 
       <section className="mt-28 flex flex-col gap-8">
         <h2 className="ml-4 text-xl">F.A.Q</h2>
-        <Card title="Account and Billing">
+        <Card Icon={User} title="Account and Billing">
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger>Account Settings</AccordionTrigger>
@@ -57,7 +57,7 @@ const Page = () => {
           </Accordion>
         </Card>
 
-        <Card title="Privacy and Security">
+        <Card Icon={Shield} title="Privacy and Security">
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger>Account Settings</AccordionTrigger>
@@ -88,7 +88,7 @@ const Page = () => {
           type="submit"
           className="w-44 !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]"
         >
-          Contact us
+          Contact Us!
         </Button>
       </div>
     </div>

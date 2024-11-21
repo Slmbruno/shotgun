@@ -1,17 +1,6 @@
 import React, { useState } from "react"
 import Link from "next/link"
-import {
-  Crown,
-  Edit,
-  HelpCircle,
-  LogOut,
-  PlusCircle,
-  Settings,
-  Share,
-  Star,
-  User,
-  UserPlus,
-} from "lucide-react"
+import { Crown, HelpCircle, LogOut, Settings, Star, User, UserPlus } from "lucide-react"
 
 import { useAccountStore } from "~/stores"
 import ConnectButton from "./ConnectButton"
@@ -21,11 +10,7 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "./ui/DropdownMenu"
 
@@ -82,7 +67,14 @@ const AccountMenu = () => {
 
           {/* <DropdownMenuSeparator /> */}
           <DropdownMenuGroup>
-            <DropdownMenuSub>
+            <DropdownMenuItem asChild>
+              <Link href="/account">
+                <User />
+                <span>Account</span>
+              </Link>
+            </DropdownMenuItem>
+
+            {/* <DropdownMenuSub>
               <DropdownMenuSubTrigger>
                 <User />
                 <span>Account</span>
@@ -107,7 +99,7 @@ const AccountMenu = () => {
                   </DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuPortal>
-            </DropdownMenuSub>
+            </DropdownMenuSub> */}
 
             <DropdownMenuItem asChild>
               <Link href="/traders?favorites=true">
@@ -138,9 +130,11 @@ const AccountMenu = () => {
 
           <DropdownMenuSeparator />
 
-          <DropdownMenuItem disabled>
-            <HelpCircle />
-            <span>Support</span>
+          <DropdownMenuItem asChild>
+            <Link href="/help-center">
+              <HelpCircle />
+              <span>Support</span>
+            </Link>
           </DropdownMenuItem>
 
           <DropdownMenuSeparator />
