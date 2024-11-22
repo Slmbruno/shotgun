@@ -24,7 +24,7 @@ const useCurrenciesApi = () => {
   return useQuery({
     queryKey: queryKeys.getAllCurrencies,
     queryFn: async () => {
-      const res = await fetch(`${apiBaseUrl}/currency/all`)
+      const res = await fetch(`${process.env.NEXT_PUBLIC_PULSAR_API_PATH}/currency/all`)
       const currencies = (await res.json()) as APICurrencyModel
 
       const fiatCurrencies = currencies["fiat_currencies"]
@@ -55,7 +55,6 @@ const useCurrenciesApi = () => {
         defiCurrencies: filteredDefiCurrencies,
       }
     },
-    enabled: false,
   })
 }
 

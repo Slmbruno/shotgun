@@ -79,7 +79,6 @@ const AccountPage = () => {
             <Card title="Linked Addresses">
               <div className="flex justify-between p-4">
                 <p>{formatAddress(wallet.address)}</p>
-                <Switch />
               </div>
             </Card>
           </div>
@@ -87,7 +86,7 @@ const AccountPage = () => {
           <Card title="My Stats">
             <div className="p-4">
               <p className="mb-3 text-base">Social</p>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-3 gap-4 text-red-500">
                 <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
                   <p className="text-xs lg:text-base">Reach</p>
 
@@ -108,7 +107,7 @@ const AccountPage = () => {
 
             <div className="p-4">
               <p className="mb-3 text-base">Referrals</p>
-              <div className="grid grid-cols-2 gap-6 lg:mb-6">
+              <div className="grid grid-cols-2 gap-6">
                 <StatsCard
                   title="Users Registered"
                   value={referralStatsQuery.data?.total_users}

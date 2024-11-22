@@ -1,14 +1,12 @@
 "use client"
 
-import React, { useState } from "react"
+import React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronDown, HelpCircle, ReceiptText, Settings, User } from "lucide-react"
+import { Bell, HelpCircle, ReceiptText, Settings, User } from "lucide-react"
 
 const Sidebar = () => {
   const pathname = usePathname()
-
-  const [showDropdown, setShowDropdown] = useState(pathname.includes("/account/settings"))
 
   const handleScroll = (id: string) => {
     const element = document.getElementById(id)
@@ -21,63 +19,54 @@ const Sidebar = () => {
   }
 
   return (
-    <div className="flex w-56 shrink-0 flex-col gap-4">
+    <div className="flex w-60 shrink-0 flex-col gap-4">
       <Link
         href="/account"
         className="flex items-center gap-2 rounded-xl p-3 text-base text-primary hover:bg-white/5"
       >
-        <User /> <span>Account</span>
+        <User /> <span>Profile</span>
       </Link>
 
-      <button
-        onClick={() => setShowDropdown(!showDropdown)}
+      <Link
+        href="/account/settings"
         className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
       >
-        <Settings /> <span>Settings</span> <ChevronDown className="ml-auto" />
-      </button>
+        <Settings /> <span>Settings</span>
+      </Link>
 
-      {showDropdown && (
+      <Link
+        href="/account/notifications"
+        className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
+      >
+        <Bell /> <span>Notifications</span>
+      </Link>
+
+      {pathname === "/account/notifications" && (
         <div className="flex">
           <div className="ml-10 mr-2 w-px bg-border" />
           <div>
-            <Link
-              href="/account/settings/general"
+            <button
+              onClick={() => handleScroll("favorite-traders-movements")}
               className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
             >
-              <span>General</span>
-            </Link>
-
-            <Link
-              href="/account/settings/notifications"
+              <span>Traders Movements</span>
+            </button>
+            <button
+              onClick={() => handleScroll("channels")}
               className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
             >
-              <span>Notifications</span>
-            </Link>
+              <span>Channels</span>
+            </button>
 
-            {pathname === "/account/settings/notifications" && (
-              <div className="flex">
-                <div className="ml-10 mr-2 w-px bg-border" />
-                <div>
-                  <button
-                    onClick={() => handleScroll("channels")}
-                    className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-                  >
-                    <span>Channels</span>
-                  </button>
-
-                  <button
-                    onClick={() => handleScroll("system")}
-                    className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-                  >
-                    <span>System</span>
-                  </button>
-                </div>
-              </div>
-            )}
+            <button
+              onClick={() => handleScroll("system")}
+              className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
+            >
+              <span>System</span>
+            </button>
           </div>
         </div>
       )}
-
       <Link
         href="/account/billing"
         className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"

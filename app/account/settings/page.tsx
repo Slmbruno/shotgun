@@ -3,7 +3,9 @@
 import React, { useMemo, useState } from "react"
 
 import { useIsDesktop } from "~/hooks"
+import { Currency } from "~/hooks/useCurrenciesApi"
 
+import CurrenciesDialog from "./_components/CurrenciesDialog"
 import { Button } from "~/components/ui"
 import {
   Select,
@@ -13,7 +15,9 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { CURRENCIES, FIAT_CURRENCIES } from "~/constants/currencies"
 import useAccountStore, { DateFormat } from "~/stores/useAccountStore"
+import { CurrencyKeys } from "~/types/currencies"
 
 const dateFormatLabelMap: { [key in DateFormat]?: string } = {
   [DateFormat.EN_GB]: "DD / MM / YYYY",
@@ -25,25 +29,46 @@ const GeneralSettingsPage = () => {
   const isDesktop = useIsDesktop()
 
   const dateFormatState = useAccountStore((s) => s.dateFormat)
-  const { formatDate } = useAccountStore((s) => s.actions)
+  const { formatDate, updateCurrency } = useAccountStore((s) => s.actions)
 
   const [dateFormat, setDateFormat] = useState(dateFormatState)
+  const currency = useAccountStore((s) => s.currency)
+  const [selectedCurrency, setSelectedCurrency] = useState<Currency>({
+    currency_id: currency.id || "",
+    name: currency.key,
+    denom: currency.key,
+    image: CURRENCIES[currency.key]?.image || "",
+    price: 1,
+  })
 
-  const { changedDateFormat, isSettingsChanged } = useMemo(() => {
+  const { changedDateFormat, isSettingsChanged, changedCurrency } = useMemo(() => {
     let isSettingsChanged = false
 
     const changedDateFormat = dateFormat !== dateFormatState
+    const changedCurrency = selectedCurrency?.denom !== currency.key
 
-    if (changedDateFormat) {
+    if (changedDateFormat || changedCurrency) {
       isSettingsChanged = true
     }
 
-    return { changedDateFormat, isSettingsChanged }
-  }, [dateFormat, dateFormatState])
+    return { changedDateFormat, isSettingsChanged, changedCurrency }
+  }, [currency.key, dateFormat, dateFormatState, selectedCurrency?.denom])
 
   const handleSubmit = () => {
     if (changedDateFormat) {
       formatDate(dateFormat)
+    }
+    if (changedCurrency) {
+      const { currency_id: currencyID, denom } = selectedCurrency
+      const currencyKey = denom as CurrencyKeys
+
+      const fiat = FIAT_CURRENCIES[currencyKey]
+
+      updateCurrency({
+        id: currencyID || null,
+        key: currencyKey,
+        symbol: fiat?.symbol,
+      })
     }
   }
 
@@ -54,7 +79,7 @@ const GeneralSettingsPage = () => {
           <p className="text-base font-semibold">General Settings</p>
         </div>
 
-        <div className="flex items-center justify-between px-3 py-6">
+        <div className="flex items-center justify-between">
           <p className="whitespace-nowrap">Date Format</p>
 
           <Select
@@ -73,13 +98,22 @@ const GeneralSettingsPage = () => {
             </SelectContent>
           </Select>
         </div>
-      </section>
 
-      {isSettingsChanged && (
-        <div className="flex justify-end">
-          <Button onClick={handleSubmit}>Save Changes</Button>
+        <div className="flex items-center justify-between">
+          <p className="whitespace-nowrap">Currency</p>
+          <CurrenciesDialog
+            onSubmit={handleSubmit}
+            onChange={(currency: Currency) => setSelectedCurrency(currency)}
+            selectedCurrency={selectedCurrency}
+          />
         </div>
-      )}
+
+        {isSettingsChanged && (
+          <div className="mt-8 flex justify-end">
+            <Button onClick={handleSubmit}>Save Changes</Button>
+          </div>
+        )}
+      </section>
     </>
   )
 }

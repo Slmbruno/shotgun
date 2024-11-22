@@ -29,6 +29,8 @@ interface Actions {
   connect: (newAddress: string) => void
   disconnect: () => void
 
+  updateCurrency: (currency: CurrencyInfo) => void
+
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
 
@@ -88,6 +90,17 @@ const useAccountStore = create<AccountState>()(
                 })
               ),
             }))
+          },
+          updateCurrency: (newCurrency) => {
+            if (!newCurrency) return
+
+            set(
+              (state) => {
+                state.currency = newCurrency
+              },
+              false,
+              `updateCurrency(${newCurrency})`
+            )
           },
           connect: (newAddress) => {
             set(

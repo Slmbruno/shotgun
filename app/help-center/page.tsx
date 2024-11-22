@@ -12,6 +12,8 @@ import {
   AccordionTrigger,
 } from "~/components/ui/Accordion"
 
+import { SOCIAL_LINKS } from "~/constants/socials"
+
 const Page = () => {
   const [input, setInput] = useState("")
 
@@ -24,7 +26,7 @@ const Page = () => {
           <Input
             prefix={<Search />}
             inputSize="large"
-            className="w-96 bg-background"
+            className="w-96 bg-background text-red-500"
             placeholder="Type a question,topic or issue"
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -38,7 +40,7 @@ const Page = () => {
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger>Account Settings</AccordionTrigger>
-              <AccordionContent className="flex flex-col gap-2 p-4">
+              <AccordionContent className="flex flex-col gap-2 p-4 text-red-500">
                 <a className="underline">How to change your plan</a>
                 <a className="underline">How to cancel your subscription</a>
                 <a className="underline">How to change or reset your password</a>
@@ -48,7 +50,7 @@ const Page = () => {
             <Separator />
             <AccordionItem value="item-2">
               <AccordionTrigger>Paying for FarnelX</AccordionTrigger>
-              <AccordionContent className="flex flex-col gap-2 p-4">
+              <AccordionContent className="flex flex-col gap-2 p-4 text-red-500">
                 <a className="underline">Billings and Payments</a>
                 <a className="underline">How to remove payment methods from your account</a>
                 <a className="underline">How to find your billing date</a>
@@ -61,7 +63,7 @@ const Page = () => {
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger>Account Settings</AccordionTrigger>
-              <AccordionContent className="flex flex-col gap-2 p-4">
+              <AccordionContent className="flex flex-col gap-2 p-4 text-red-500">
                 <a className="underline">How to change your plan</a>
                 <a className="underline">How to cancel your subscription</a>
                 <a className="underline">How to change or reset your password</a>
@@ -71,7 +73,7 @@ const Page = () => {
             <Separator />
             <AccordionItem value="item-2">
               <AccordionTrigger>Paying for FarnelX</AccordionTrigger>
-              <AccordionContent className="flex flex-col gap-2 p-4">
+              <AccordionContent className="flex flex-col gap-2 p-4 text-red-500">
                 <a className="underline">Billings and Payments</a>
                 <a className="underline">How to remove payment methods from your account</a>
                 <a className="underline">How to find your billing date</a>
@@ -85,10 +87,12 @@ const Page = () => {
         <p className="mb-5 text-center text-base">Need more help?</p>
 
         <Button
-          type="submit"
+          asChild
           className="w-44 !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]"
         >
-          Contact Us!
+          <a href={SOCIAL_LINKS.TELEGRAM} target="_blank" rel="noopener noreferrer">
+            Contact Us!
+          </a>
         </Button>
       </div>
     </div>

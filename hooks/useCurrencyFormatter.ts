@@ -1,6 +1,6 @@
 import { useCallback } from "react"
 
-import { CurrencyKeys } from "../types/currencies"
+import { useAccountStore } from "~/stores"
 import { formatAmount } from "../utils/format"
 import useCurrenciesApi from "./useCurrenciesApi"
 
@@ -12,15 +12,7 @@ interface FormatCurrencyOptions {
 }
 
 const useCurrencyFormatter = () => {
-  const {
-    id: currencyId,
-    symbol,
-    key,
-  } = {
-    id: null,
-    key: CurrencyKeys.USD,
-    symbol: "$",
-  }
+  const { id: currencyId, symbol, key } = useAccountStore((s) => s.currency)
 
   const prefix = symbol ? symbol : ""
   const sufix = symbol ? "" : ` ${key}`

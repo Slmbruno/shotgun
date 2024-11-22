@@ -121,7 +121,7 @@ const AccountMenu = () => {
             </DropdownMenuItem>
 
             <DropdownMenuItem asChild>
-              <Link href="/account/settings/general">
+              <Link href="/account/settings">
                 <Settings />
                 <span>Settings</span>
               </Link>

@@ -7,7 +7,7 @@ import { Menu } from "lucide-react"
 
 import { useIsDesktop } from "../hooks"
 
-import NotificationsDialog from "~/app/account/settings/notifications/_components/NotificationsDialog"
+import NotificationsDialog from "~/app/account/notifications/_components/NotificationsDialog"
 
 import { FEATURE_FlAGS } from "~/constants/featureFlags"
 import { cn } from "../utils"
