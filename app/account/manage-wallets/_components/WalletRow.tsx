@@ -1,48 +1,32 @@
 "use client"
 
-import React, { useState } from "react"
-import { Edit, Wallet as WalletIcon } from "lucide-react"
+import React from "react"
+import { Wallet as WalletIcon } from "lucide-react"
 
-import { Input } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import useAccountStore, { Wallet } from "~/stores/useAccountStore"
+import { Wallet } from "~/stores/useAccountStore"
 import { formatAddress } from "~/utils/format"
 import ConfirmationDialog from "./ConfirmationDialog"
+import EditWalletDialog from "./EditWalletDialog"
 import WalletSettingsDialog from "./WalletSettingsDialog"
 
 type Props = {
   wallet: Wallet
 }
+
 const WalletRow = ({ wallet }: Props) => {
-  const [inputValue, setInputValue] = useState("")
-  const [isDisabled, setIsDisabled] = useState(true)
-
-  const { updateWallet } = useAccountStore((s) => s.actions)
-
-  const onSubmit = () => {
-    updateWallet({ ...wallet, name: inputValue })
-  }
-
   return (
     <div className="flex justify-between rounded-xl border border-border-secondary p-4">
-      <div className="flex items-center gap-12">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-1 items-center gap-12">
+        <div className="flex flex-1 items-center gap-3">
           <WalletIcon />
-          <form onSubmit={onSubmit}>
-            <Input
-              onChange={(e) => setInputValue(e.target.value)}
-              disabled={isDisabled}
-              placeholder={wallet.name ?? formatAddress(wallet.apiKey)}
-            />
-          </form>
+          <p>{wallet.name ?? formatAddress(wallet.apiKey)}</p>
 
-          <button onClick={() => setIsDisabled(false)}>
-            <Edit size={12} />
-          </button>
+          <EditWalletDialog wallet={wallet} />
         </div>
 
-        <div>
+        <div className="flex-[2]">
           <p className="text-text-secondary">API Key</p>
           <div className="flex items-center gap-1">
             <p>{formatAddress(wallet.apiKey)}</p>
