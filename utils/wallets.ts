@@ -1,6 +1,6 @@
 import { ProtocolKeys } from "~/constants/protocols"
 
-const ProtocolAddressFinder: Partial<Record<ProtocolKeys, RegExp>> = {
+const ProtocolAddressMatcher: Partial<Record<ProtocolKeys, RegExp>> = {
   [ProtocolKeys.BINANCE]: /^[a-zA-Z0-9]{64}-[a-zA-Z0-9]{64}$/,
   [ProtocolKeys.OKX]: /^.{36}_.{32}-.*/,
   [ProtocolKeys.GATE]: /^.{32}-.{64}$/,
@@ -17,19 +17,19 @@ export const isAddressValid = (
   passphrase?: string
 ): boolean => {
   try {
+    const matcher = ProtocolAddressMatcher[protocol]
+
     let address = `${apiKey}-${apiSecret}`
 
     if (requiresPassphrase(protocol)) {
       address = `${apiKey}_${apiSecret}-${passphrase}`
     }
 
-    const finder = ProtocolAddressFinder[protocol]
-
-    if (!finder) {
-      throw new Error(`No match found for protocol '${protocol}'`)
+    if (!matcher) {
+      throw new Error(`No matcher found for protocol '${protocol}'`)
     }
 
-    return finder.test(address)
+    return matcher.test(address)
   } catch (error) {
     console.error(`Validation error: ${error}`)
 
