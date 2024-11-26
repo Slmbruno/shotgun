@@ -11,7 +11,7 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("open_block_time", {
-    header: () => <Clock size={12} />,
+    header: () => <Clock size={12} className="shrink-0" />,
     enableSorting: true,
     cell: ({ row }) => (
       <p className="text-text-secondary">{getTimeDifference(row.original.open_block_time)}</p>

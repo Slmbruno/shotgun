@@ -42,7 +42,7 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
         href={nav.route}
         onClick={onClick}
         className={cn(
-          "cursor-pointer whitespace-nowrap px-3",
+          "cursor-pointer whitespace-nowrap px-3 transition-colors",
           pathname === nav.route
             ? "bg-gradient-to-r from-[#647BF7] to-[#62D1E9] bg-clip-text font-semibold text-transparent"
             : "text-text-muted hover:text-text-secondary"

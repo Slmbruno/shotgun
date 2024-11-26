@@ -78,14 +78,15 @@ const Sidebar = () => {
   }
 
   return (
-    <div className="flex w-60 shrink-0 flex-col gap-4">
+    <div className="w-sidebar fixed flex shrink-0 flex-col gap-4">
       {items.map((item) => (
         <>
           <Link
             href={item.url}
-            className={cn("flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5", {
-              "text-primary": item.url === pathname,
-            })}
+            className={cn(
+              "flex items-center gap-2 rounded-xl p-3 text-base text-text-secondary transition-all ease-in-out hover:scale-105",
+              item.url === pathname ? "text-primary" : "hover:text-white"
+            )}
           >
             <item.icon /> <span>{item.title}</span>
           </Link>
@@ -101,7 +102,7 @@ const Sidebar = () => {
                     onClick={() => handleScroll(item.url)}
                     className="flex items-center gap-2 rounded-xl p-3 text-base text-text-secondary hover:text-white"
                   >
-                    <span>{item.title}</span>
+                    {item.title}
                   </button>
                 ))}
               </div>

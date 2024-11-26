@@ -17,6 +17,7 @@ const config: Config = {
         header: "68px",
         "mobile-header": "48px",
         container: "1330px",
+        sidebar: "240px",
       },
       fontFamily: {
         mono: ['"Geist Mono"', "monospace"],
@@ -35,13 +36,6 @@ const config: Config = {
           dark: "#94C284",
           hover: "#A6F48B",
           focus: "#EA1A5F",
-        },
-        secondary: {
-          DEFAULT: "#455F90",
-          light: "#7DA4ED",
-          dark: "#233048",
-          hover: "#3A4F78",
-          focus: "#2E4060",
         },
         background: {
           DEFAULT: "#0C1328",
@@ -66,18 +60,12 @@ const config: Config = {
           primary: "#FF7BA7",
           muted: "#606B83",
         },
-        profit: {
-          light: "#9FF5BE",
-        },
         destructive: {
           light: "#F98E93",
           DEFAULT: "#FA4D56",
           dark: "#7D262B",
           hover: "#F73B45",
           focus: "#E32730",
-        },
-        progress: {
-          DEFAULT: "#FA954D",
         },
       },
       keyframes: {

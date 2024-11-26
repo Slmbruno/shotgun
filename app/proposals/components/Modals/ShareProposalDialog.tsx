@@ -38,7 +38,7 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
           className="w-full"
         > */}
-          <div className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-secondary text-sm hover:bg-secondary-hover hover:text-text">
+          <div className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-secondary text-sm hover:text-text">
             <Twitter className="hover:text-text" size={16} />
             Share on Twitter
           </div>
@@ -46,7 +46,6 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
 
           <DialogClose asChild>
             <Button
-              variant="secondary"
               className="flex w-full items-center justify-center gap-2 hover:text-text"
               onClick={() => {
                 copyClipboard(window.location.host + "/proposals/" + id)

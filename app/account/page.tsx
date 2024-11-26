@@ -41,6 +41,7 @@ const StatsCard = ({
 
 const AccountPage = () => {
   const wallet = useAccountStore((s) => s.wallet)
+  const wallets = useAccountStore((s) => s.wallets)
   const username = useAccountStore((s) => s.username)
 
   const referralStatsQuery = useReferralStatsQuery()
@@ -76,10 +77,13 @@ const AccountPage = () => {
                 <p className="text-base text-primary">Standard</p>
               </div>
             </div>
-            <Card title="Linked Addresses">
-              <div className="flex justify-between p-4">
-                <p>{formatAddress(wallet.address)}</p>
-              </div>
+            <Card title="My Wallets">
+              {wallets.map((entry) => (
+                <div key={entry.apiKey} className="flex justify-between px-4 py-2">
+                  <p>{entry.name ?? formatAddress(entry.apiKey)}</p>
+                  <p className="text-text-secondary">Enabled</p>
+                </div>
+              ))}
             </Card>
           </div>
 

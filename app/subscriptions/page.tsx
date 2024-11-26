@@ -7,18 +7,20 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import { Button } from "~/components/ui"
 
+const SubscriptionCard = ({ children }: { children: React.ReactNode }) => (
+  <section className="flex flex-1 flex-col justify-between rounded-2xl bg-white/[0.02] p-6 transition-all ease-in-out hover:scale-105">
+    {children}
+  </section>
+)
 const SubscriptionsPage = () => {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
     <div className="mx-auto grid size-full max-w-container grid-cols-4 place-content-center gap-5 p-6">
-      <section className="flex flex-1 flex-col justify-between rounded-2xl bg-white/[0.02] p-6">
+      <SubscriptionCard>
         <div className="h-full">
           <h1 className="mb-5 text-center text-lg">Basic</h1>
-          <h2 className="mb-8 text-4xl font-bold">FREE</h2>
-          <Button variant="outline" className="mb-5">
-            Free Trial
-          </Button>
+          <h2 className="mb-8 text-4xl font-bold">{formatCurrency(0)}</h2>
 
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
@@ -31,11 +33,11 @@ const SubscriptionsPage = () => {
         </div>
 
         <Button className="mt-8 w-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]">
-          Buy
+          Get Started
         </Button>
-      </section>
+      </SubscriptionCard>
 
-      <section className="flex flex-1 flex-col justify-between rounded-2xl bg-white/[0.02] p-6">
+      <SubscriptionCard>
         <div className="h-full">
           <h1 className="mb-5 text-center text-lg">Standard</h1> <span></span>
           <h2 className="mb-8 text-4xl font-bold">{formatCurrency(14.99)}</h2>
@@ -58,11 +60,11 @@ const SubscriptionsPage = () => {
           </div>
         </div>
         <Button className="mt-8 w-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]">
-          Buy
+          Get Started
         </Button>
-      </section>
+      </SubscriptionCard>
 
-      <section className="relative flex flex-1 scale-110 flex-col rounded-2xl bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-0.5">
+      <section className="relative mx-4 flex flex-1 scale-110 flex-col rounded-2xl bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-0.5 transition-all hover:scale-125">
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-lg bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] px-2 py-1">
           Best Value!
         </div>
@@ -95,12 +97,12 @@ const SubscriptionsPage = () => {
           </div>
 
           <Button className="mt-8 w-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]">
-            Buy
+            Get Started
           </Button>
         </div>
       </section>
 
-      <section className="flex flex-1 flex-col justify-between rounded-2xl bg-white/[0.02] p-6">
+      <SubscriptionCard>
         <div className="h-full">
           <h1 className="mb-5 text-center text-lg">DegenX</h1>
           <h2 className="mb-8 text-4xl font-bold">{formatCurrency(99.99)}</h2>
@@ -131,9 +133,9 @@ const SubscriptionsPage = () => {
         </div>
 
         <Button className="mt-8 w-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]">
-          Buy
+          Get Started
         </Button>
-      </section>
+      </SubscriptionCard>
     </div>
   )
 }

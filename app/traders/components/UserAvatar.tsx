@@ -39,7 +39,7 @@ const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
         {hasOpenTrade && (
           <div
             style={{ width: finalSize / 3, height: finalSize / 3 }}
-            className="absolute right-0 top-0 size-3 rounded-full border border-border bg-profit-light"
+            className="absolute right-0 top-0 size-3 rounded-full border border-border bg-[#80C69A]"
           />
         )}
       </div>

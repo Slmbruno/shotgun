@@ -19,7 +19,7 @@ const EntryCell = ({ row }: Props) => {
   if (isDesktop)
     return (
       <div className="flex shrink-0 items-center">
-        <p className={`${row.original.is_long ? "text-profit-light" : "text-destructive-light"}`}>
+        <p className={`${row.original.is_long ? "text-[#80C69A]" : "text-destructive-light"}`}>
           {row.original.is_long ? "L" : "S"}
         </p>
         <div className="mx-1.5 h-3 w-px bg-background-surface3" />
@@ -42,7 +42,7 @@ const EntryCell = ({ row }: Props) => {
   return (
     <div className="flex flex-col gap-0.5">
       <div className="flex shrink-0 items-center gap-1.5">
-        <p className={`${row.original.is_long ? "text-profit-light" : "text-destructive-light"}`}>
+        <p className={`${row.original.is_long ? "text-[#80C69A]" : "text-destructive-light"}`}>
           {row.original.is_long ? "L" : "S"}
         </p>
 

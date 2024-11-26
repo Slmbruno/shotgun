@@ -10,7 +10,7 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    header: () => <Clock size={12} />,
+    header: () => <Clock size={12} className="shrink-0" />,
     id: "time",
     cell: ({ row }) => (
       <p className="text-text-muted">{getTimeDifference(row.original.open_block_time)}</p>

@@ -163,7 +163,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               active={activeTab === "Trade History"}
               onClick={() => setActiveTab("Trade History")}
             >
-              <Clock className="size-4" />
+              <Clock className="size-4 shrink-0" />
               Trade History
             </TabButton>
           </div>
