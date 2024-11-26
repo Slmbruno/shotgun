@@ -3,7 +3,66 @@
 import React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Bell, HelpCircle, ReceiptText, Settings, User } from "lucide-react"
+import { Bell, HelpCircle, ReceiptText, Settings, User, Wallet } from "lucide-react"
+
+import { cn } from "~/utils"
+
+const notificationsItems = [
+  {
+    title: "Price Movements",
+    url: "#price-movements",
+  },
+  {
+    title: "Traders Movements",
+    url: "#favorite-traders-movements",
+  },
+  {
+    title: "Traders Copying",
+    url: "#traders-im-copying",
+  },
+  {
+    title: "System",
+    url: "#system",
+  },
+  {
+    title: "Channels",
+    url: "#channels",
+  },
+]
+
+const items = [
+  {
+    title: "Profile",
+    url: "/account",
+    icon: User,
+  },
+  {
+    title: "Notifications",
+    url: "/account/notifications",
+    icon: Bell,
+    subItems: notificationsItems,
+  },
+  {
+    title: "Manage Wallets",
+    url: "/account/manage-wallets",
+    icon: Wallet,
+  },
+  {
+    title: "Settings",
+    url: "/account/settings",
+    icon: Settings,
+  },
+  {
+    title: "Subscriptions",
+    url: "/subscriptions",
+    icon: ReceiptText,
+  },
+  {
+    title: "Help center",
+    url: "/help-center",
+    icon: HelpCircle,
+  },
+]
 
 const Sidebar = () => {
   const pathname = usePathname()
@@ -20,66 +79,36 @@ const Sidebar = () => {
 
   return (
     <div className="flex w-60 shrink-0 flex-col gap-4">
-      <Link
-        href="/account"
-        className="flex items-center gap-2 rounded-xl p-3 text-base text-primary hover:bg-white/5"
-      >
-        <User /> <span>Profile</span>
-      </Link>
+      {items.map((item) => (
+        <>
+          <Link
+            href={item.url}
+            className={cn("flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5", {
+              "text-primary": item.url === pathname,
+            })}
+          >
+            <item.icon /> <span>{item.title}</span>
+          </Link>
 
-      <Link
-        href="/account/settings"
-        className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-      >
-        <Settings /> <span>Settings</span>
-      </Link>
+          {pathname === item.url && item.subItems && (
+            <div className="flex">
+              <div className="my-4 ml-10 mr-2 w-px bg-border" />
 
-      <Link
-        href="/account/notifications"
-        className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-      >
-        <Bell /> <span>Notifications</span>
-      </Link>
-
-      {pathname === "/account/notifications" && (
-        <div className="flex">
-          <div className="ml-10 mr-2 w-px bg-border" />
-          <div>
-            <button
-              onClick={() => handleScroll("favorite-traders-movements")}
-              className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-            >
-              <span>Traders Movements</span>
-            </button>
-            <button
-              onClick={() => handleScroll("channels")}
-              className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-            >
-              <span>Channels</span>
-            </button>
-
-            <button
-              onClick={() => handleScroll("system")}
-              className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-            >
-              <span>System</span>
-            </button>
-          </div>
-        </div>
-      )}
-      <Link
-        href="/account/billing"
-        className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-      >
-        <ReceiptText /> <span>Billing</span>
-      </Link>
-
-      <Link
-        href="/help-center"
-        className="flex items-center gap-2 rounded-xl p-3 text-base hover:bg-white/5"
-      >
-        <HelpCircle /> <span>Help Center</span>
-      </Link>
+              <div>
+                {item.subItems.map((item) => (
+                  <button
+                    key={item.url}
+                    onClick={() => handleScroll(item.url)}
+                    className="flex items-center gap-2 rounded-xl p-3 text-base text-text-secondary hover:text-white"
+                  >
+                    <span>{item.title}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      ))}
     </div>
   )
 }

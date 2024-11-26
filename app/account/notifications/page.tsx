@@ -47,7 +47,7 @@ const NotificationsPage = () => {
       </section>
 
       <section
-        id="favorite-traders-movements"
+        id="#favorite-traders-movements"
         className="flex flex-col gap-4 border-b border-border-background p-4"
       >
         <div className="flex justify-between">
@@ -76,7 +76,7 @@ const NotificationsPage = () => {
       </section>
 
       <section
-        id="traders-im-copying"
+        id="#traders-im-copying"
         className="flex flex-col gap-4 border-b border-border-background p-4"
       >
         <div className="flex justify-between">
@@ -104,7 +104,7 @@ const NotificationsPage = () => {
         </div>
       </section>
 
-      <section id="system" className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section id="#system" className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">System</p>
           <button className="text-primary">Activate All</button>
@@ -117,7 +117,7 @@ const NotificationsPage = () => {
         <SettingsToggle label="About to be Liquidated" />
       </section>
 
-      <section id="channels" className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section id="#channels" className="flex flex-col gap-4 border-b border-border-background p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Channels</p>
           <button className="text-primary">Activate All</button>

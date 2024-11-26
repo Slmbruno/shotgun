@@ -3,6 +3,7 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import { ProtocolKeys } from "~/constants/protocols"
 import { CurrencyKeys } from "../types/currencies"
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
@@ -36,20 +37,32 @@ interface Actions {
 
   setLastSeenTraders: (lastSeenTraders: LastSeen) => void
   cleanupLastSeen: () => void
+
+  addWallet: (apiKey: string, protocolKey: ProtocolKeys, name?: string) => void
+  updateWallet: (wallet: Wallet) => void
+  deleteWallet: (apiKey: string) => void
+}
+
+type ConnectedWallet = {
+  address: string
+  balance: number
+  createdAt: number
+} | null
+
+export type Wallet = {
+  apiKey: string
+  protocolKey: ProtocolKeys
+  createdAt: number
+  name?: string
 }
 
 export interface AccountState {
   username: string | null
-  wallet: {
-    address: string
-    balance: number
-  } | null
+  wallet: ConnectedWallet
+  wallets: Wallet[]
   dateFormat: DateFormat
   currency: CurrencyInfo
-  favorites: {
-    fr: string[]
-    oi: string[]
-  }
+  favorites: { fr: string[]; oi: string[] }
   lastSeenTraders: LastSeen
   actions: Actions
 }
@@ -60,6 +73,7 @@ const useAccountStore = create<AccountState>()(
       immer((set) => ({
         username: null,
         wallet: null,
+        wallets: [],
         dateFormat: DateFormat.EN_GB,
         currency: {
           id: null,
@@ -72,13 +86,40 @@ const useAccountStore = create<AccountState>()(
         },
         lastSeenTraders: {},
         actions: {
-          setUsername: (username) => {
+          addWallet(apiKey, protocolKey, name) {
+            const newWallet = {
+              name,
+              apiKey,
+              protocolKey,
+              createdAt: Date.now(),
+            }
+
+            set((state) => ({ wallets: [...state.wallets, newWallet] }))
+          },
+          updateWallet(newWallet) {
+            set((state) => ({
+              wallets: state.wallets.reduce((acc, wallet) => {
+                if (wallet.apiKey === newWallet.apiKey) {
+                  return [...acc, newWallet]
+                }
+
+                return [...acc, wallet]
+              }, [] as Wallet[]),
+            }))
+          },
+          deleteWallet(apiKey) {
+            set((state) => ({
+              wallets: state.wallets.filter((wallet) => wallet.apiKey !== apiKey),
+            }))
+          },
+          setUsername(username) {
             set({ username }, false, `setUsername`)
           },
-          setLastSeenTraders: (lastSeenTraders) => {
+          setLastSeenTraders(lastSeenTraders) {
             set({ lastSeenTraders }, false, `setLastSeenTraders`)
           },
-          cleanupLastSeen: () => {
+          cleanupLastSeen() {
+            // TODO : find better solution
             const currentTime = Date.now() / 1000
 
             set((state) => ({
@@ -91,36 +132,32 @@ const useAccountStore = create<AccountState>()(
               ),
             }))
           },
-          updateCurrency: (newCurrency) => {
-            if (!newCurrency) return
-
-            set(
-              (state) => {
-                state.currency = newCurrency
-              },
-              false,
-              `updateCurrency(${newCurrency})`
-            )
+          updateCurrency(newCurrency) {
+            set({ currency: newCurrency }, false, `updateCurrency (${newCurrency})`)
           },
-          connect: (newAddress) => {
+          connect(newAddress) {
             set(
               (state) => ({
                 ...state,
-                wallet: { address: newAddress, balance: 123.12 },
+                wallet: {
+                  address: newAddress,
+                  balance: 123.12,
+                  createdAt: Date.now(),
+                },
               }),
               false,
               `connect(${newAddress})`
             )
           },
-          disconnect: () => {
+          disconnect() {
             toast.info("Wallet disconnected")
 
             set((state) => ({ ...state, wallet: null }), false, `disconnect`)
           },
-          formatDate: (format) => {
+          formatDate(format) {
             set({ dateFormat: format }, false, `formatDate (${format})`)
           },
-          toggleFRFavorite: (denom: string) => {
+          toggleFRFavorite(denom: string) {
             set(
               (state) => ({
                 ...state,
@@ -135,7 +172,7 @@ const useAccountStore = create<AccountState>()(
               `toggleFRFavorite: ${denom}`
             )
           },
-          toggleOIFavorite: (denom: string) => {
+          toggleOIFavorite(denom: string) {
             set(
               (state) => ({
                 ...state,

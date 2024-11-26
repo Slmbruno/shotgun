@@ -29,7 +29,7 @@ const Referrals = () => {
             <button
               disabled={userAccountQuery.isLoading}
               onClick={() => copyClipboard(userAccountQuery.data?.referral_link || "")}
-              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2 hover:bg-white/5"
+              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-2 hover:bg-white/5"
             >
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />

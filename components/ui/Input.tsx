@@ -70,5 +70,6 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
     </Wrapper>
   )
 })
+Input.displayName = "Input"
 
 export default Input

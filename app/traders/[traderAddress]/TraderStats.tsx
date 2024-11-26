@@ -46,7 +46,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
 
   if (isDesktop)
     return (
-      <div className="mb-8 flex w-full justify-evenly gap-6 rounded-xl border border-[#1E2034] bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] p-4">
+      <div className="mb-8 flex w-full justify-evenly gap-6 rounded-xl border border-[#1E2034] bg-gradient-to-r from-white/[0.04] to-white/10 p-4">
         <div className="flex items-center gap-3">
           <Wrapper label="PnL" isLoading={tierStatsQuery.isLoading}>
             <div className="flex items-center gap-3">

@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import Link from "next/link"
-import { Crown, HelpCircle, LogOut, Settings, Star, User, UserPlus } from "lucide-react"
+import { Crown, HelpCircle, LogOut, Settings, Star, User, UserPlus, Wallet } from "lucide-react"
 
 import { useAccountStore } from "~/stores"
 import ConnectButton from "./ConnectButton"
@@ -108,9 +108,18 @@ const AccountMenu = () => {
               </Link>
             </DropdownMenuItem>
 
-            <DropdownMenuItem disabled>
-              <Crown />
-              <span>Subscription</span>
+            <DropdownMenuItem asChild>
+              <Link href="/account/manage-wallets">
+                <Wallet />
+                <span>Manage</span>
+              </Link>
+            </DropdownMenuItem>
+
+            <DropdownMenuItem asChild>
+              <Link href="/subscriptions">
+                <Crown />
+                <span>Subscriptions</span>
+              </Link>
             </DropdownMenuItem>
 
             <DropdownMenuItem asChild>
@@ -119,17 +128,16 @@ const AccountMenu = () => {
                 <span>Referral</span>
               </Link>
             </DropdownMenuItem>
-
-            <DropdownMenuItem asChild>
-              <Link href="/account/settings">
-                <Settings />
-                <span>Settings</span>
-              </Link>
-            </DropdownMenuItem>
           </DropdownMenuGroup>
 
           <DropdownMenuSeparator />
 
+          <DropdownMenuItem asChild>
+            <Link href="/account/settings">
+              <Settings />
+              <span>Settings</span>
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href="/help-center">
               <HelpCircle />

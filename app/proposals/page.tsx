@@ -41,7 +41,7 @@ const CategoryCard = ({
   onClick: () => void
 }) => (
   <div
-    className="cursor-pointer rounded-xl border border-background-surface1 bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] p-3 hover:bg-hover-surface1 sm:p-4"
+    className="cursor-pointer rounded-xl border border-background-surface1 bg-gradient-to-r from-white/[0.04] to-white/10 p-3 hover:bg-hover-surface1 sm:p-4"
     onClick={onClick}
   >
     <div className="flex flex-1 items-center justify-between">

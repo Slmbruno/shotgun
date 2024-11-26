@@ -75,7 +75,7 @@ const TraderCard = ({ data }: Props) => {
       })}
       onClick={handleRowClick}
     >
-      <div className="relative flex items-center justify-between bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-3 py-2">
+      <div className="relative flex items-center justify-between bg-gradient-to-r from-white/[0.04] to-white/10 px-3 py-2">
         <div className="flex items-center gap-2">
           <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
 

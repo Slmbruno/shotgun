@@ -18,7 +18,7 @@ function Card({ className = "", title, children, Icon }: Props) {
         className
       )}
     >
-      <header className="flex cursor-pointer items-center justify-between bg-gradient-to-r from-[rgba(255,255,255,0.04)] to-[rgba(255,255,255,0.1)] px-4 py-2">
+      <header className="flex cursor-pointer items-center justify-between bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-2">
         <div className="flex items-center gap-2 text-base">
           {Icon && <Icon className="size-4 stroke-[#777E8C]" />}
 

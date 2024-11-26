@@ -24,7 +24,7 @@ export enum ProtocolKeys {
 
 export const allProtocols = Object.values(ProtocolKeys) as ProtocolKeys[]
 
-export interface ProtocolInfo {
+export interface ProtocolInfoBase {
   key: ProtocolKeys
   name: string
   chainName: string
@@ -32,7 +32,23 @@ export interface ProtocolInfo {
   explorer?: string
   noOI?: boolean
   noFR?: boolean
+  wallet?: boolean
 }
+
+export interface ProtocolInfoWithWallet extends ProtocolInfoBase {
+  wallet: true
+  urls: {
+    help: string
+    createApi: string
+  }
+}
+
+export interface ProtocolInfoWithoutWallet extends ProtocolInfoBase {
+  wallet?: false
+  urls?: never
+}
+
+export type ProtocolInfo = ProtocolInfoWithWallet | ProtocolInfoWithoutWallet
 
 export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.GMX]: {
@@ -75,6 +91,11 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "OKX",
     chainName: "OKX",
     image: "/protocols/OKX-logo.png",
+    wallet: true,
+    urls: {
+      createApi: "",
+      help: "https://www.okx.com/docs-v5/en/#overview-v5-api-key-creation",
+    },
   },
   [ProtocolKeys.DYDX]: {
     key: ProtocolKeys.DYDX,
@@ -88,24 +109,44 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     chainName: "GATE",
     image: "/protocols/GATE-logo.png",
     noOI: true,
+    wallet: true,
+    urls: {
+      createApi: "",
+      help: "https://support.gate.io/hc/en-us/articles/900000114363-What-are-APIKey-and-APIV4keys-for-",
+    },
   },
   [ProtocolKeys.BINGX]: {
     key: ProtocolKeys.BINGX,
     name: "BingX",
     chainName: "BINGX",
     image: "/protocols/BINGX-logo.png",
+    wallet: true,
+    urls: {
+      createApi: "",
+      help: "",
+    },
   },
   [ProtocolKeys.BYBIT]: {
     key: ProtocolKeys.BYBIT,
     name: "Bybit",
     chainName: "BYBIT",
     image: "/protocols/BYBIT-logo.png",
+    wallet: true,
+    urls: {
+      createApi: "",
+      help: "https://www.bybithelp.com/bybitHC_Article?language=en_US&id=000001352",
+    },
   },
   [ProtocolKeys.BITGET]: {
     key: ProtocolKeys.BITGET,
     name: "Bitget",
     chainName: "BITGET",
     image: "/protocols/BITGET-logo.png",
+    wallet: true,
+    urls: {
+      createApi: "",
+      help: "",
+    },
   },
   [ProtocolKeys.BITMEX]: {
     key: ProtocolKeys.BITMEX,
@@ -119,6 +160,11 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "Kraken",
     chainName: "KRAKEN",
     image: "/protocols/KRAKEN-logo.png",
+    wallet: true,
+    urls: {
+      createApi: "",
+      help: "https://support.kraken.com/hc/en-us/articles/360000919966-How-to-create-an-API-key",
+    },
   },
   [ProtocolKeys.VERTEX]: {
     key: ProtocolKeys.VERTEX,
@@ -132,6 +178,11 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "Binance",
     chainName: "BINANCE",
     image: "/protocols/BINANCE-logo.png",
+    wallet: true,
+    urls: {
+      createApi: "",
+      help: "https://www.binance.com/en/support/faq/how-to-create-api-360002502072",
+    },
   },
   [ProtocolKeys.DERIBIT]: {
     key: ProtocolKeys.DERIBIT,
@@ -145,6 +196,11 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     name: "Coinbase",
     chainName: "COINBASE",
     image: "/protocols/COINBASE-logo.png",
+    wallet: true,
+    urls: {
+      createApi: "",
+      help: "https://help.coinbase.com/en/exchange/managing-my-account/how-to-create-an-api-key",
+    },
   },
   [ProtocolKeys.CRYPTO_COM]: {
     key: ProtocolKeys.CRYPTO_COM,
