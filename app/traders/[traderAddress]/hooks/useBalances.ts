@@ -22,82 +22,59 @@ export const getBalances = (tokens: WalletToken[], integrations: WalletIntegrati
   const tokenBalances: BalancePositions = {}
   const balances: BalancePositions = {}
 
-  tokens.forEach((walletToken) => {
-    const { token, balance } = walletToken
+  const addOrUpdateBalance = (
+    key: string,
+    balanceData: BalanceState,
+    price: string | null,
+    amount: number
+  ) => {
+    const existingBalance = balances[key]
 
-    const prevBalance = balances[token.id]
+    balances[key] = existingBalance
+      ? { ...existingBalance, amount: existingBalance.amount + amount, price }
+      : { ...balanceData, amount, price }
+  }
 
-    if (!prevBalance) {
-      const newBalance = {
-        tokenId: token.id,
-        type: BalanceType.DEPOSIT,
-        amount: Number(balance),
-        price: token.latest_price,
-      }
+  tokens.forEach(({ token, balance }) => {
+    const balanceId = token.id
+    const amount = Number(balance)
 
-      balances[token.id] = newBalance
-      tokenBalances[token.id] = newBalance
-      return
-    }
+    addOrUpdateBalance(
+      balanceId,
+      { type: BalanceType.DEPOSIT, tokenId: balanceId, amount, price: token.latest_price },
+      token.latest_price,
+      amount
+    )
 
-    const newBalance = {
-      ...prevBalance,
-      amount: prevBalance.amount + Number(balance),
-      price: token.latest_price,
-    }
-
-    balances[token.id] = newBalance
-    tokenBalances[token.id] = newBalance
+    tokenBalances[balanceId] = balances[balanceId]
   })
 
-  integrations.forEach((walletIntegration) => {
-    const { integration, wallet } = walletIntegration
-
+  integrations.forEach(({ integration, wallet, balances: intBalances, nft_balances }) => {
     const entryID = `${integration.integration_id}_${wallet.address}_${integration.position_id}`
 
-    walletIntegration.balances.forEach((balanceEntry) => {
-      const { token, balance, balance_type } = balanceEntry
-
+    intBalances.forEach(({ token, balance, balance_type }) => {
       const balanceId = `${entryID}_${balance_type}_${token.id}`
-      const prevBalance = balances[balanceId]
 
-      if (!prevBalance) {
-        balances[balanceId] = {
-          type: balance_type,
-          tokenId: token.id,
-          amount: Number(balance),
-          price: token.latest_price,
-        }
-
-        return
-      }
-
-      balances[balanceId] = {
-        ...prevBalance,
-        amount: prevBalance.amount + Number(balance),
-        price: token.latest_price,
-      }
+      addOrUpdateBalance(
+        balanceId,
+        { type: balance_type, tokenId: token.id, amount: 0, price: token.latest_price },
+        token.latest_price,
+        Number(balance)
+      )
     })
 
-    walletIntegration.nft_balances.forEach((nftBalanceEntry) => {
-      const { nft_collection, balance, balance_type } = nftBalanceEntry
-
+    nft_balances.forEach(({ nft_collection, balance, balance_type }) => {
       const balanceId = `${entryID}_${balance_type}_${nft_collection.token.id}`
-      const prevBalance = balances[balanceId]
 
-      if (!prevBalance) {
-        balances[balanceId] = {
-          type: balance_type,
-          tokenId: nft_collection.token.id,
-          amount: Number(balance),
-          floorPrice: Number(nft_collection.floor_price),
-          price: null,
-        }
-
-        return
+      const baseBalance = {
+        type: balance_type,
+        tokenId: nft_collection.token.id,
+        amount: 0,
+        price: null,
+        floorPrice: Number(nft_collection.floor_price),
       }
 
-      balances[balanceId] = { ...prevBalance, amount: prevBalance.amount + Number(balance) }
+      addOrUpdateBalance(balanceId, baseBalance, null, Number(balance))
     })
   })
 
