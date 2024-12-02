@@ -27,6 +27,8 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
             <Image
               key={entry}
               alt=""
+              width={16}
+              height={16}
               src={PROTOCOLS[entry].image}
               className="size-4 rounded-full border border-border"
             />
