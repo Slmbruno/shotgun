@@ -45,7 +45,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
 
   const [{ page, pageSize, sortBy, sortDir, favorites }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(100),
+    pageSize: parseAsInteger.withDefault(20),
     favorites: parseAsBoolean,
     sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
@@ -163,11 +163,15 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
-                      "flex-[2]": cell.column.id === "Account",
-                      "flex-1 justify-end":
-                        cell.column.id !== "Account" && cell.column.id !== "Favorites",
-                    })}
+                    className={cn(
+                      "h-[68px]",
+                      cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20",
+                      {
+                        "flex-[2]": cell.column.id === "Account",
+                        "flex-1 justify-end":
+                          cell.column.id !== "Account" && cell.column.id !== "Favorites",
+                      }
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>

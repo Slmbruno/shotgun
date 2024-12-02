@@ -2,7 +2,7 @@
 
 "use client"
 
-import { useState } from "react"
+import { MouseEvent, useState } from "react"
 import { Check, Copy } from "lucide-react"
 
 import { cn } from "~/utils"
@@ -10,12 +10,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip"
 
 type Props = {
   text: string
+  size?: number
 }
 
-const CopyButton = ({ text }: Props) => {
+const CopyButton = ({ text, size = 16 }: Props) => {
   const [copied, setCopied] = useState(false)
 
-  const handleCopy = () => {
+  const handleCopy = (e: MouseEvent<HTMLButtonElement, globalThis.MouseEvent>) => {
+    e.stopPropagation()
     navigator.clipboard.writeText(text)
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
@@ -26,8 +28,8 @@ const CopyButton = ({ text }: Props) => {
       <Tooltip>
         <TooltipTrigger asChild>
           <button
-            onClick={handleCopy}
-            className="text-muted-foreground/80 hover:text-foreground focus-visible:text-foreground focus-visible:outline-ring/70 flex h-full w-9 items-center justify-center rounded-e-lg border border-transparent outline-offset-2 transition-colors focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed"
+            onClick={(e) => handleCopy(e)}
+            className="focus-visible:outline-ring/70 flex h-full items-center justify-center rounded-e-lg border border-transparent text-text-muted outline-offset-2 transition-colors hover:text-text-secondary focus-visible:text-text focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed"
             aria-label={copied ? "Copied" : "Copy to clipboard"}
             disabled={copied}
           >
@@ -37,7 +39,12 @@ const CopyButton = ({ text }: Props) => {
                 copied ? "scale-100 opacity-100" : "scale-0 opacity-0"
               )}
             >
-              <Check className="stroke-emerald-500" size={16} strokeWidth={2} aria-hidden="true" />
+              <Check
+                className="stroke-emerald-500"
+                size={size}
+                strokeWidth={2}
+                aria-hidden="true"
+              />
             </div>
             <div
               className={cn(
@@ -45,14 +52,12 @@ const CopyButton = ({ text }: Props) => {
                 copied ? "scale-0 opacity-0" : "scale-100 opacity-100"
               )}
             >
-              <Copy size={16} strokeWidth={2} aria-hidden="true" />
+              <Copy size={size} strokeWidth={2} aria-hidden="true" />
             </div>
           </button>
         </TooltipTrigger>
 
-        <TooltipContent className="border-input bg-popover text-muted-foreground border px-2 py-1 text-xs">
-          Copy to clipboard
-        </TooltipContent>
+        <TooltipContent>Copy to clipboard</TooltipContent>
       </Tooltip>
     </div>
   )

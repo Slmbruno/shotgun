@@ -38,7 +38,7 @@ const BottomMenu = ({ navItems, initialState }: Props) => {
 
           {selected === entry.text && (
             <motion.span
-              layoutId="underline-tab"
+              layoutId="bottom-menu-tab"
               transition={{ duration: 0.3 }}
               className={cn("absolute inset-x-0 top-0 z-10 h-px bg-primary")}
             />

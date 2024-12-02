@@ -1,0 +1,150 @@
+import React, { useState } from "react"
+import Highcharts from "highcharts"
+import HighchartsReact from "highcharts-react-official"
+import variablePie from "highcharts/modules/variable-pie"
+
+import { useCurrencyFormatter } from "~/hooks"
+
+import Loader from "~/components/Loader"
+import { Skeleton } from "~/components/ui"
+
+import { cn } from "~/utils"
+import { formatAmount, formatPercentage } from "~/utils/format"
+
+// Initialize the variable pie module
+if (typeof Highcharts === "object") {
+  variablePie(Highcharts)
+}
+
+const COLORS = ["#ACD0FB", "#ABFBC6", "#DDFBAB", "#F9DA89", "#F9DA89", "#E57070"]
+
+/* pointer-events-none is important to preserve the chart interactivity */
+const Overlay: React.FC<React.PropsWithChildren> = ({ children }) => (
+  <div className="pointer-events-none absolute left-1/2 top-1/2 flex max-w-[110px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center text-center">
+    <div className="relative w-full">{children}</div>
+  </div>
+)
+
+type AssetIndicatorProps = {
+  label?: string
+  color?: string
+  percentage?: string
+}
+
+const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
+  <div className="flex w-full items-center justify-between text-xs">
+    <div className="flex items-center truncate">
+      <div
+        className="h-0.5 w-2 shrink-0 rounded-full"
+        style={{ backgroundColor: color || "#606B83" }}
+      />
+      <span className={cn("ml-1", { "text-text-muted": !label })}>{label || "N / A"}</span>
+    </div>
+
+    <p className={cn("ml-2 text-left", { "text-text-muted": !label })}>{percentage || "N / A"}</p>
+  </div>
+)
+
+interface Props {
+  data: Highcharts.PointOptionsObject[]
+  totalValue: number
+  isLoading: boolean
+}
+
+const PieChart = ({ data, totalValue, isLoading }: Props) => {
+  const [currentItem, setCurrentItem] = useState<Highcharts.PointOptionsObject | null>(null)
+
+  const { formatCurrency } = useCurrencyFormatter()
+
+  const options: Highcharts.Options = {
+    title: { text: "" },
+    subtitle: { text: "" },
+    legend: { enabled: false },
+    credits: { enabled: false },
+    tooltip: { enabled: false },
+    exporting: { enabled: false },
+    accessibility: { enabled: true },
+    chart: {
+      type: "pie",
+      backgroundColor: "transparent",
+      plotShadow: false,
+      marginTop: 0,
+      marginBottom: 0,
+      marginLeft: 0,
+      marginRight: 0,
+    },
+    series: [
+      {
+        type: "pie",
+        data: data.length === 0 ? [{ label: "", x: 0, y: 1 }] : data,
+        innerSize: "85%",
+        borderRadius: 4,
+        borderColor: "#1B1F30",
+        colors: COLORS,
+        dataLabels: { enabled: false },
+        point: {
+          events: {
+            mouseOver: function () {
+              setCurrentItem(this)
+            },
+          },
+        },
+      },
+    ],
+  }
+
+  return (
+    <div className="mt-4 flex flex-1">
+      <div className="relative grid size-32 flex-1">
+        {isLoading ? (
+          <Loader content />
+        ) : (
+          <HighchartsReact highcharts={Highcharts} options={options} />
+        )}
+
+        {isLoading ? null : data.length === 0 ? (
+          <Overlay>
+            <p className="mb-1 font-semibold text-text-muted">N / A</p>
+            <p className="text-xs text-text-muted">N / A</p>
+          </Overlay>
+        ) : (
+          <>
+            {currentItem && currentItem.y && (
+              <Overlay>
+                <p className="mb-1 font-semibold">
+                  {formatCurrency(currentItem.y, { abbreviate: true })}
+                </p>
+                <p className="truncate text-xs text-text-secondary">
+                  {`${formatAmount(currentItem.x, { abbreviate: true })} ${currentItem.label}`}
+                </p>
+              </Overlay>
+            )}
+          </>
+        )}
+      </div>
+
+      <div className="flex w-full flex-1 flex-col flex-wrap justify-center gap-2 px-2">
+        {isLoading
+          ? Array.from({ length: 6 }).map((_, index) => (
+              <Skeleton key={index} className="flex h-4 w-full" />
+            ))
+          : data.length === 0
+            ? Array(6 - data.length)
+                .fill({})
+                .map((_, index) => <AssetIndicator key={index} />)
+            : data.map((asset, index) => (
+                <AssetIndicator
+                  key={index}
+                  label={asset.label}
+                  color={COLORS[index]}
+                  percentage={formatPercentage((Number(asset.y) / totalValue) * 100, {
+                    precision: 2,
+                  })}
+                />
+              ))}
+      </div>
+    </div>
+  )
+}
+
+export default React.memo(PieChart)

@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { DialogTrigger } from "@radix-ui/react-dialog"
-import { Copy, Loader } from "lucide-react"
+import { Loader } from "lucide-react"
 import { toast } from "sonner"
 
 import { useSubmitProposalMutation } from "../../hooks"
@@ -20,9 +20,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../components/ui/Select"
+import CopyButton from "~/components/ui/CopyButton"
 
 import { useAccountStore } from "../../../../stores"
-import { copyClipboard } from "../../../../utils"
 import { formatAddress } from "../../../../utils/format"
 import { ProposalCategory } from "../../types"
 import { categoryLabelMap } from "../../utils"
@@ -272,14 +272,11 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
           <div className="mt-6 flex items-center justify-end gap-2">
             <p className="text-xs font-medium text-text-secondary">Proposed by:</p>
 
-            <div
-              className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border"
-              onClick={() => copyClipboard(connectedWallet?.address || "")}
-            >
+            <div className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border">
               <p className="text-xs text-text-secondary">
                 {formatAddress(connectedWallet?.address || "")}
               </p>
-              <Copy className="size-[14px] shrink-0" />
+              <CopyButton size={14} text={connectedWallet?.address || ""} />
             </div>
           </div>
         </form>

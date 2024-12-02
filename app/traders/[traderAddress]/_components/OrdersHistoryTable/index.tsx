@@ -1,0 +1,158 @@
+"use client"
+
+import React, { useCallback, useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { parseAsString, useQueryStates } from "nuqs"
+
+import { useTraderTradesQuery } from "~/app/orders/hooks"
+import { useColumnVisibility } from "~/hooks"
+
+import { TradeDetailsSheet } from "~/app/orders/components"
+import { columns } from "~/app/orders/components/OrdersTable/columns"
+import { Skeleton } from "~/components/ui"
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableFallback,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableWrapper,
+} from "~/components/ui/Table"
+
+import { ProtocolKeys } from "~/constants/protocols"
+import { Trade } from "~/types"
+import { cn } from "~/utils"
+
+interface Props {
+  address: string
+  protocol: ProtocolKeys | null
+}
+
+const OrdersHistoryTable = ({ address, protocol }: Props) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
+
+  const [{ closedTradeId }, setParams] = useQueryStates({ closedTradeId: parseAsString })
+
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        Trader: false,
+        leverage: false,
+        "Paid Fees": false,
+        PnL: true,
+        "Unr. PnL": false,
+        "Liq. Price": false,
+      }),
+      []
+    )
+  )
+
+  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
+
+  const data = useMemo<Trade[]>(() => {
+    return isLoading ? Array(10).fill({}) : tableData?.filter((e) => e.status === "CLOSE") || []
+  }, [isLoading, tableData])
+
+  const columnsData = useMemo(
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+        : columns,
+    [isLoading]
+  )
+  const table = useReactTable<Trade>({
+    data,
+    columns: columnsData,
+    state: { columnVisibility },
+    getCoreRowModel: getCoreRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
+    debugTable: true,
+    manualPagination: true,
+  })
+
+  // Automatically open the trade details sheet if closedTradeId is in the URL
+  useEffect(() => {
+    if (!closedTradeId || !tableData) return
+
+    const trade = tableData.find((trade) => trade.id === closedTradeId)
+
+    if (trade) {
+      setSelectedTrade(trade)
+      setIsDialogOpen(true)
+    }
+  }, [closedTradeId, tableData])
+
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+    e.stopPropagation()
+
+    if (isLoading) return
+
+    setSelectedTrade(trade)
+    setIsDialogOpen(true)
+    setParams({ closedTradeId: trade.id })
+  }
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false)
+    setParams({ closedTradeId: null })
+  }
+
+  return (
+    <TableWrapper className="lg:rounded-none lg:border-none">
+      <table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn(header.id === "open_block_time" ? "w-12" : "flex-1", {
+                    ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
+                  })}
+                />
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
+
+      <Table>
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn(cell.column.id === "open_block_time" ? "w-12" : "flex-1", {
+                      ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader",
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </Table>
+
+      {selectedTrade && (
+        <TradeDetailsSheet
+          trade={selectedTrade}
+          isOpen={isDialogOpen}
+          onClose={handleDialogClose}
+        />
+      )}
+    </TableWrapper>
+  )
+}
+
+export default OrdersHistoryTable

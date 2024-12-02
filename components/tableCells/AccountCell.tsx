@@ -1,15 +1,15 @@
 "use client"
 
 import React from "react"
-import { Copy } from "lucide-react"
 
 import UserAvatar from "~/app/traders/components/UserAvatar"
 
+import { getTraderTag } from "~/app/traders/[traderAddress]/utils"
 import { useAccountStore } from "~/stores"
 import { TraderStats } from "../../types"
-import { copyClipboard, getTimeDifference } from "../../utils"
+import { getEllapsedTime } from "../../utils"
 import { formatAddress } from "../../utils/format"
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
+import CopyButton from "../ui/CopyButton"
 
 type Props = {
   data: TraderStats
@@ -24,33 +24,17 @@ const AccountCell = ({ data, size }: Props) => {
       <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} size={size} />
 
       <div className="flex flex-col gap-1">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <div>
-              <button
-                className="group flex items-center gap-1 lg:gap-2"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  copyClipboard(data.wallet_address)
-                }}
-              >
-                <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address, 3)}</p>
+        <div className="flex items-center gap-1 lg:gap-2">
+          <p className="underline">{formatAddress(data.wallet_address, 3)}</p>
 
-                <Copy className="size-3 stroke-text-muted group-hover:stroke-text-secondary" />
-              </button>
+          {getTraderTag(data.avg_volume)}
 
-              {lastSeen[data.wallet_address] && (
-                <p className="text-primary">
-                  Last seen {getTimeDifference(lastSeen[data.wallet_address])} ago
-                </p>
-              )}
-            </div>
-          </TooltipTrigger>
+          <CopyButton text={data.wallet_address} size={12} />
+        </div>
 
-          <TooltipContent>
-            <p>Copy</p>
-          </TooltipContent>
-        </Tooltip>
+        {lastSeen[data.wallet_address] && (
+          <p className="text-primary">Last seen {getEllapsedTime(lastSeen[data.wallet_address])}</p>
+        )}
       </div>
     </div>
   )

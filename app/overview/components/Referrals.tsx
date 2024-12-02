@@ -1,5 +1,4 @@
 import React from "react"
-import { Copy } from "lucide-react"
 
 import { useCurrencyFormatter } from "../../../hooks"
 import useReferralStatsQuery from "../../referral/hooks/useReferralStatsQuery"
@@ -7,9 +6,9 @@ import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
 
 import ConnectButton from "../../../components/ConnectButton"
 import { Separator, Skeleton } from "../../../components/ui"
+import CopyButton from "~/components/ui/CopyButton"
 
 import { useAccountStore } from "~/stores"
-import { copyClipboard } from "../../../utils"
 
 const Referrals = () => {
   const wallet = useAccountStore((s) => s.wallet)
@@ -26,11 +25,7 @@ const Referrals = () => {
           <div className="w-full p-4 py-3">
             <p className="mb-3 text-xs lg:text-sm">Share your referral link:</p>
 
-            <button
-              disabled={userAccountQuery.isLoading}
-              onClick={() => copyClipboard(userAccountQuery.data?.referral_link || "")}
-              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-2 hover:bg-white/5"
-            >
+            <div className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-2 hover:bg-white/5">
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
@@ -38,8 +33,9 @@ const Referrals = () => {
                   {userAccountQuery.data?.referral_link}
                 </p>
               )}
-              <Copy className="size-4 shrink-0 stroke-primary lg:size-6" />
-            </button>
+
+              <CopyButton text={userAccountQuery.data?.referral_link || ""} />
+            </div>
           </div>
 
           <Separator />

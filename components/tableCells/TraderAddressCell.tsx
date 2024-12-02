@@ -1,5 +1,4 @@
 import React from "react"
-import { Copy } from "lucide-react"
 
 import { useIsDesktop } from "../../hooks"
 
@@ -7,7 +6,7 @@ import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
 import { copyClipboard } from "../../utils"
 import { formatAddress } from "../../utils/format"
 import { Image } from "../ui"
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
+import CopyButton from "../ui/CopyButton"
 
 interface Props {
   data: {
@@ -22,36 +21,19 @@ const TraderAddressCell = ({ data, image }: Props) => {
 
   if (isDesktop)
     return (
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            className="group flex items-center gap-2"
-            onClick={(e) => {
-              e.stopPropagation()
-              copyClipboard(data.wallet_address)
-            }}
-          >
-            {image && (
-              <Image
-                alt=""
-                src={PROTOCOLS[data.protocol].image}
-                className="size-4 shrink-0 rounded-full border border-background-surface2"
-              />
-            )}
+      <div className="group flex items-center gap-2">
+        {image && (
+          <Image
+            alt=""
+            src={PROTOCOLS[data.protocol].image}
+            className="size-4 shrink-0 rounded-full border border-background-surface2"
+          />
+        )}
 
-            <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address, 2)}</p>
+        <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address, 2)}</p>
 
-            <Copy
-              className="shrink-0 stroke-text-muted group-hover:stroke-text-secondary"
-              size={12}
-            />
-          </button>
-        </TooltipTrigger>
-
-        <TooltipContent>
-          <p>Copy</p>
-        </TooltipContent>
-      </Tooltip>
+        <CopyButton size={12} text={data.wallet_address} />
+      </div>
     )
 
   return (

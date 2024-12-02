@@ -102,7 +102,7 @@ const AccountMenu = () => {
             </DropdownMenuSub> */}
 
             <DropdownMenuItem asChild>
-              <Link href="/traders?favorites=true">
+              <Link href="/traders?activeTab=favorites">
                 <Star />
                 <span>Favorites</span>
               </Link>

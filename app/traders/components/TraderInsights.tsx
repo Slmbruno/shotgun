@@ -51,7 +51,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
       <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
         <div className="flex w-full flex-col gap-1">
           <div className="flex justify-between">
-            <div className="flex items-center gap-1 whitespace-nowrap text-[#539A67]">
+            <div className="flex items-center gap-1 whitespace-nowrap text-[#51B877]">
               BULLS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
@@ -60,7 +60,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
               )}
             </div>
 
-            <div className="flex items-center gap-1 whitespace-nowrap text-[#C46363]">
+            <div className="flex items-center gap-1 whitespace-nowrap text-[#E15252]">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
@@ -70,9 +70,9 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
             </div>
           </div>
 
-          <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#C46363]">
+          <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#E15252]">
             <div
-              className="h-full rounded-3xl bg-[#539A67]"
+              className="h-full rounded-3xl bg-[#51B877]"
               style={{ width: `${bullSentiment}%` }}
             />
           </div>

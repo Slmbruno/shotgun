@@ -232,7 +232,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "flex w-full cursor-pointer [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
+        "flex w-full cursor-pointer border-b border-white/[0.02] [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
         className
       )}
       {...props}
@@ -272,11 +272,11 @@ TableCaption.displayName = "TableCaption"
 
 const TableFallback = React.forwardRef<
   HTMLTableRowElement,
-  React.HTMLAttributes<HTMLTableRowElement> & { colSpan: number }
->(({ colSpan, className, ...props }, ref) => (
+  React.HTMLAttributes<HTMLTableRowElement> & { colSpan: number; text?: string }
+>(({ colSpan, className, text, ...props }, ref) => (
   <tr ref={ref} className={cn("grid h-full place-content-center", className)} {...props}>
     <td colSpan={colSpan} className="text-base text-text-muted">
-      No results found.
+      {text ?? "No results found."}
     </td>
   </tr>
 ))

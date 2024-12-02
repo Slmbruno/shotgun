@@ -4,15 +4,7 @@ import React, { useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import {
-  ArrowLeft,
-  ChartNoAxesColumn,
-  Copy,
-  Crosshair,
-  Radio,
-  Share2,
-  Share2Icon,
-} from "lucide-react"
+import { ArrowLeft, Award, Book, ChartNoAxesColumn, EllipsisVertical, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
@@ -22,33 +14,41 @@ import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
-import ExpandableCard from "~/components/ExpandableCard"
+import OpenOrdersTable from "./_components/OpenOrdersTable"
+import OrdersHistoryTable from "./_components/OrdersHistoryTable"
+import RankStats from "./_components/RankStats"
+import TraderStats from "./_components/TraderStats"
+import Card from "~/components/Card"
 import Avatar from "~/components/Identicon"
+import { Skeleton, UnderlineTab } from "~/components/ui"
+import CopyButton from "~/components/ui/CopyButton"
+import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { useAccountStore } from "~/stores"
 import { envEnabledProtocols } from "../../../constants/protocols"
 import { Tier } from "../../../types"
-import { copyClipboard, getTimeDifference } from "../../../utils"
+import { copyClipboard, getEllapsedTime } from "../../../utils"
 import { formatAddress } from "../../../utils/format"
-import RankStats from "./RankStats"
-import TraderOrdersTable from "./TraderOrdersTable"
-import TraderStats from "./TraderStats"
-import TraderStatsTable from "./TraderStatsTable"
+import { getTraderTag } from "./utils"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Stats", Icon: ChartNoAxesColumn },
-  { text: "Rank", Icon: Crosshair },
-  { text: "Feed", Icon: Radio },
+  { text: "Order History", Icon: Book },
+  { text: "Rank", Icon: Award },
 ]
 
+const tabs = ["Open Orders", "Activity Feed", "Transactions", "Trader Stats"] as const
+type Tab = (typeof tabs)[number]
+
 const TraderPage = () => {
+  const [activeTab, setActiveTab] = useState<Tab>("Open Orders")
   const [selected, setSelected] = useState("Stats")
 
   const [protocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
-  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
-
   const isDesktop = useIsDesktop()
+
+  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
   const { traderAddress } = useParams<{ traderAddress: string }>()
 
@@ -87,6 +87,28 @@ const TraderPage = () => {
   //   </Select>
   // )
 
+  const renderContent = () => {
+    if (activeTab === "Open Orders") {
+      return <OpenOrdersTable address={traderAddress} protocol={protocol} />
+    }
+
+    if (activeTab === "Activity Feed") {
+      return (
+        <ActivityFeed
+          data={activityFeedQuery.data}
+          isLoading={activityFeedQuery.isLoading}
+          className="rounded-lg border border-border-secondary bg-white/[0.02]"
+        />
+      )
+    }
+
+    return (
+      <div className="grid size-full place-content-center rounded-lg border border-border-secondary bg-white/[0.02] text-text-muted">
+        Not Available
+      </div>
+    )
+  }
+
   if (isDesktop)
     return (
       <div className="flex size-full gap-6 p-6">
@@ -94,33 +116,7 @@ const TraderPage = () => {
           <title>{formatAddress(traderAddress)}</title>
         </Head>
 
-        <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden p-4">
-          {/* <div className="mb-4 flex items-center justify-between">
-              <Link
-                href="/traders"
-                className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
-              >
-                <ArrowLeft className="size-4" />
-                <p className="text-sm font-medium">Explore Traders</p>
-              </Link>
-
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                      <Link href="/traders">Traders</Link>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{formatAddress(traderAddress)}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-
-              <PerpsSwitch />
-            </div> */}
-
+        <div className="flex size-full flex-col">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link
@@ -134,19 +130,20 @@ const TraderPage = () => {
                 <Avatar string={traderAddress} size={40} />
               </div>
               <p className="text-2xl">{formatAddress(traderAddress)}</p>
-              <div className="flex items-center gap-2">
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button className="group p-[10px]" onClick={() => copyClipboard(traderAddress)}>
-                      <Copy size={20} className="stroke-text-muted group-hover:stroke-text" />
-                    </button>
-                  </TooltipTrigger>
 
-                  <TooltipContent>
-                    <p>Copy</p>
-                  </TooltipContent>
-                </Tooltip>
+              <div className="flex items-center gap-2">
+                <div className="rounded-full bg-white/10 px-2 py-0.5">
+                  {aggregatedTierStats.isLoading ? (
+                    <Skeleton className="flex h-5 w-12" />
+                  ) : (
+                    getTraderTag(aggregatedTierStats.data?.avg_volume || 0, true)
+                  )}
+                </div>
+
+                <CopyButton text={traderAddress} size={20} />
+
                 <FavoritesButton traderAddress={traderAddress} />
+
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button
@@ -161,37 +158,42 @@ const TraderPage = () => {
                     <p>Share</p>
                   </TooltipContent>
                 </Tooltip>
-
-                {/* <ProtocolsSelect /> */}
               </div>
             </div>
-
-            {lastSeenTraders[traderAddress] && (
-              <p className="text-text-secondary">
-                Last seen {getTimeDifference(lastSeenTraders[traderAddress])} ago
+            {lastSeen[traderAddress] && (
+              <p className="text-text-muted">
+                Last seen {getEllapsedTime(lastSeen[traderAddress])}
               </p>
             )}
           </div>
 
           <TraderStats traderAddress={traderAddress} protocol={protocol} />
+          <div className="mb-6 flex items-center">
+            <UnderlineTab
+              color="bg-primary"
+              className="w-fit"
+              activeTab={activeTab}
+              onChange={setActiveTab}
+              tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+            />
+            <div className="h-px w-full bg-border" />
+          </div>
 
-          <TraderOrdersTable address={traderAddress} protocol={protocol} />
-
-          <TraderStatsTable protocol={protocol} />
+          <div className="min-h-0 flex-1">{renderContent()}</div>
         </div>
 
-        <div className="flex h-full w-[363px] flex-col gap-6">
-          <ExpandableCard title="Rank">
+        <div className="flex h-full w-[400px] shrink-0 flex-col gap-6">
+          <Card className="min-h-0 flex-1" title="ORDER HISTORY" Icon={Book}>
+            <OrdersHistoryTable address={traderAddress} protocol={protocol} />
+          </Card>
+
+          <Card className="flex-1" title="PERPS RANK" Icon={Award}>
             <RankStats
               availableProtocols={availableProtocols}
               protocol={protocol}
               traderAddress={traderAddress}
             />
-          </ExpandableCard>
-
-          <ExpandableCard title="Activity Feed">
-            <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
-          </ExpandableCard>
+          </Card>
         </div>
       </div>
     )
@@ -202,26 +204,57 @@ const TraderPage = () => {
         <title>{formatAddress(traderAddress)}</title>
       </Head>
 
-      <div className="flex px-3 py-2">
+      <div className="flex justify-between px-3 pb-1 pt-4">
         <div className="flex items-center">
-          <Avatar
-            size={24}
-            string={traderAddress}
-            className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
-          />
+          <div className="flex items-center">
+            <Avatar
+              size={24}
+              string={traderAddress}
+              className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
+            />
 
-          <p className="ml-2 mr-3">{formatAddress(traderAddress)}</p>
+            <p className="ml-2 mr-3">{formatAddress(traderAddress)}</p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="grid size-6 place-content-center rounded-full">
+              {aggregatedTierStats.isLoading ? (
+                <Skeleton className="flex size-6" />
+              ) : (
+                getTraderTag(aggregatedTierStats.data?.avg_volume || 0)
+              )}
+            </div>
+            <div className="h-3 w-px bg-white/5" />
+            <Popover>
+              <PopoverTrigger className="p-1">
+                <EllipsisVertical size={16} className="size-4 stroke-[#777E8C]" />
+              </PopoverTrigger>
+              <PopoverContent align="end">
+                <div className="flex items-center justify-between px-2 py-1">
+                  Copy address
+                  <div className="p-1">
+                    <CopyButton text={traderAddress} size={16} />
+                  </div>
+                </div>
+                <div className="flex items-center justify-between px-2 py-1">
+                  Add to Favorites
+                  <FavoritesButton size={16} traderAddress={traderAddress} />
+                </div>
+
+                <div className="flex items-center justify-between px-2 py-1">
+                  Share trader
+                  <button onClick={() => copyClipboard(window.location.href)} className="p-1">
+                    <Share2 size={16} className="stroke-text-muted group-hover:stroke-text" />
+                  </button>
+                </div>
+              </PopoverContent>
+            </Popover>
+          </div>
         </div>
 
-        <div className="flex gap-4">
-          <FavoritesButton size={16} traderAddress={traderAddress} />
-          <button onClick={() => copyClipboard(traderAddress)}>
-            <Copy size={16} className="stroke-text-muted" />
-          </button>
-          <button onClick={() => {}}>
-            <Share2Icon size={16} className="stroke-text-muted" />
-          </button>
-        </div>
+        {lastSeen[traderAddress] && (
+          <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[traderAddress])}</p>
+        )}
       </div>
 
       <div className="flex min-h-0 flex-1">
@@ -229,20 +262,27 @@ const TraderPage = () => {
           <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden lg:px-8 lg:py-5">
             <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
-            <TraderOrdersTable address={traderAddress} protocol={protocol} />
+            <div className="flex flex-1 flex-col">
+              <UnderlineTab
+                color="bg-primary"
+                activeTab={activeTab}
+                onChange={setActiveTab}
+                tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+              />
 
-            <TraderStatsTable protocol={protocol} />
+              <div className="p-3">{renderContent()}</div>
+            </div>
           </div>
-        ) : selected === "Rank" ? (
-          <div className="grid size-full">
-            <RankStats
-              availableProtocols={availableProtocols}
-              protocol={protocol}
-              traderAddress={traderAddress}
-            />
+        ) : selected === "Order History" ? (
+          <div className="w-full p-3">
+            <OrdersHistoryTable address={traderAddress} protocol={protocol} />
           </div>
         ) : (
-          <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
+          <RankStats
+            availableProtocols={availableProtocols}
+            protocol={protocol}
+            traderAddress={traderAddress}
+          />
         )}
       </div>
 

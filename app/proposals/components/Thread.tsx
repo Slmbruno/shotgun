@@ -1,5 +1,7 @@
 import React from "react"
-import { Copy, Share2 } from "lucide-react"
+import { Share2 } from "lucide-react"
+
+import CopyButton from "~/components/ui/CopyButton"
 
 import { copyClipboard, getTimeDifference } from "../../../utils"
 import { formatAddress } from "../../../utils/format"
@@ -75,12 +77,9 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
         <div className="flex items-center justify-end gap-2">
           <p className="text-xs text-text-secondary">Reported address:</p>
 
-          <div
-            className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border"
-            onClick={() => copyClipboard(address)}
-          >
+          <div className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border">
             <p className="text-xs text-text-secondary">{formatAddress(address)}</p>
-            <Copy className="size-[14px] shrink-0" />
+            <CopyButton size={14} text={address} />
           </div>
         </div>
       )}
@@ -99,7 +98,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
               onClick={() => copyClipboard(creator)}
             >
               <p className="text-xs text-text-secondary">{formatAddress(creator)}</p>
-              <Copy className="size-[14px] shrink-0" />
+              <CopyButton size={14} text={creator} />
             </div>
           </div>
         )}

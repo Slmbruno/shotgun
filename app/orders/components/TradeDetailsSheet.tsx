@@ -1,14 +1,14 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
-import { ArrowUpRight, Clock, FileText } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
 import { useTradeTimeSeries } from "../hooks"
 
-import { Image, Separator } from "../../../components/ui"
+import { Image, Separator, UnderlineTab } from "../../../components/ui"
 import { Sheet, SheetContent, SheetTitle } from "../../../components/ui/Sheet"
-import { LiquidationCell } from "~/components/tableCells"
+import LiquidationBar from "~/components/LiquidationBar"
 
 import { TimeSeriesEvents } from "~/types/timeSeries"
 import { PROTOCOLS } from "../../../constants/protocols"
@@ -19,27 +19,12 @@ import { TimeSeriesMap } from "../../../utils/timeSeries"
 import TradeActionsTable from "./TradeActionsTable"
 import TradeChart from "./TradeChart"
 
-type TabButtonProps = {
-  active: boolean
-} & React.ButtonHTMLAttributes<HTMLButtonElement>
-
-const TabButton = ({ active, children, ...props }: TabButtonProps) => {
-  return (
-    <button
-      {...props}
-      className={cn(
-        "flex w-full items-center justify-center gap-1.5 border-b border-background-surface1 px-3 py-2 lg:py-3",
-        active ? "border-primary text-primary" : "border-transparent"
-      )}
-    >
-      {children}
-    </button>
-  )
-}
-
 const Wrapper = ({ children }: { children: React.ReactNode }) => (
   <div className="flex items-center justify-between py-2">{children}</div>
 )
+
+const tabs = ["Trade Details", "Trade History"] as const
+type Tab = (typeof tabs)[number]
 
 interface Props {
   trade: Trade
@@ -48,7 +33,7 @@ interface Props {
 }
 
 const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
-  const [activeTab, setActiveTab] = useState<"Trade Details" | "Trade History">("Trade Details")
+  const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
@@ -150,23 +135,13 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             tradeStatus={trade.status}
             eventsData={timeSeriesEvents}
           />
-
-          <div className="flex border-t border-border-background bg-background-surface1">
-            <TabButton
-              active={activeTab === "Trade Details"}
-              onClick={() => setActiveTab("Trade Details")}
-            >
-              <FileText className="size-4" />
-              Trade Details
-            </TabButton>
-            <TabButton
-              active={activeTab === "Trade History"}
-              onClick={() => setActiveTab("Trade History")}
-            >
-              <Clock className="size-4 shrink-0" />
-              Trade History
-            </TabButton>
-          </div>
+          <UnderlineTab
+            role="trade-sheet-tab"
+            color="bg-primary"
+            activeTab={activeTab}
+            onChange={setActiveTab}
+            tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+          />
 
           {activeTab === "Trade Details" ? (
             <div className="custom-scrollbar overflow-auto border-t border-border-background px-4 py-2 lg:px-6 lg:py-3">
@@ -188,8 +163,10 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               {trade.status === TradeStatus.OPEN && (
                 <Wrapper>
                   <p className="text-text-secondaryx whitespace-nowrap">Liquidation Price</p>
-                  <div>
-                    <LiquidationCell data={trade} />
+                  <div className="flex items-center gap-1">
+                    <LiquidationBar data={trade} />
+                    <Separator orientation="vertical" />
+                    <p>{formatCurrency(trade.liquidation_price)}</p>
                   </div>
                 </Wrapper>
               )}

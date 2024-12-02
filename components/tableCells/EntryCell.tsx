@@ -10,9 +10,10 @@ import { Image } from "../ui"
 
 interface Props {
   row: Row<Trade>
+  denom?: boolean
 }
 
-const EntryCell = ({ row }: Props) => {
+const EntryCell = ({ row, denom = true }: Props) => {
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -22,14 +23,14 @@ const EntryCell = ({ row }: Props) => {
         <p className={`${row.original.is_long ? "text-[#80C69A]" : "text-destructive-light"}`}>
           {row.original.is_long ? "L" : "S"}
         </p>
-        <div className="mx-1.5 h-3 w-px bg-background-surface3" />
+        <div className="mx-1.5 h-2 w-px bg-background-surface3" />
         <Image
           alt=""
           src={row.original.index_token.image || ""}
           className="size-3 shrink-0 rounded-full border border-border"
         />
-        <p className="ml-1">{row.original.index_token.denom}</p>
-        <div className="mx-1.5 h-3 w-px bg-background-surface3" />
+        {denom && <p className="ml-1">{row.original.index_token.denom}</p>}
+        <div className="mx-1.5 h-2 w-px bg-background-surface3" />
         <p>
           {formatCurrency(row.original.average_price, {
             abbreviate: true,
@@ -46,7 +47,7 @@ const EntryCell = ({ row }: Props) => {
           {row.original.is_long ? "L" : "S"}
         </p>
 
-        <div className="h-3 w-px bg-background-surface3" />
+        <div className="h-2 w-px bg-background-surface3" />
 
         <Image
           alt=""

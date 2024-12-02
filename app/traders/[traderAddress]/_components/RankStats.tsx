@@ -1,41 +1,40 @@
-import React, { useMemo } from "react"
+import React, { useState } from "react"
 
-import { useTraderGeneralStatsQuery } from "../hooks"
+import { UnderlineTab } from "~/components/ui"
 
-import { Image, ImagesStack, Skeleton } from "../../../components/ui"
-import Loader from "~/components/Loader"
+import { ProtocolKeys } from "~/constants/protocols"
 
-import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import PolarChart from "./PolarChart"
+// const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
+//   let placement = ""
 
-const RankingTag = ({ isLoading, value }: { isLoading: boolean; value?: number }) => {
-  let placement = ""
+//   if (value === 1) {
+//     placement = "st"
+//   } else if (value === 2) {
+//     placement = "nd"
+//   } else if (value === 3) {
+//     placement = "rd"
+//   } else {
+//     placement = "th"
+//   }
 
-  if (value === 1) {
-    placement = "st"
-  } else if (value === 2) {
-    placement = "nd"
-  } else if (value === 3) {
-    placement = "rd"
-  } else {
-    placement = "th"
-  }
+//   if (isLoading) {
+//     return <Skeleton className="h-full w-20" />
+//   }
 
-  if (isLoading) {
-    return <Skeleton className="h-full w-20" />
-  }
+//   if (!value) {
+//     return <p className="text-text-muted">--/--</p>
+//   }
 
-  if (!value) {
-    return <p className="text-text-muted">--/--</p>
-  }
+//   return (
+//     <p className="text-destructive-focus">
+//       {value}
+//       <sup>{placement}</sup>
+//     </p>
+//   )
+// }
 
-  return (
-    <p className="text-destructive-focus">
-      {value}
-      <sup>{placement}</sup>
-    </p>
-  )
-}
+const tabs = ["PnL", "ROI", "Win Rate"] as const
+type Tab = (typeof tabs)[number]
 
 type Props = {
   availableProtocols: ProtocolKeys[]
@@ -43,33 +42,43 @@ type Props = {
   traderAddress: string
 }
 
-const RankStats = ({ availableProtocols, protocol, traderAddress }: Props) => {
-  const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
+const RankStats = ({}: Props) => {
+  const [activeTab, setActiveTab] = useState<Tab>("PnL")
 
-  const chartData = useMemo(() => {
-    if (!generalStatsQuery.data) return []
+  // const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
 
-    const { pnl, roi, win_rate, total_traders } = generalStatsQuery.data.trader_comparisons
+  // const chartData = useMemo(() => {
+  //   if (!generalStatsQuery.data) return []
 
-    return [
-      {
-        value: 100 - (pnl / total_traders) * 100,
-        label: "PNL",
-      },
-      {
-        value: 100 - (roi / total_traders) * 100,
-        label: "ROI",
-      },
-      {
-        value: 100 - (win_rate / total_traders) * 100,
-        label: "Win Rate",
-      },
-    ]
-  }, [generalStatsQuery.data])
+  //   const { pnl, roi, win_rate, total_traders } = generalStatsQuery.data.trader_comparisons
+
+  //   return [
+  //     {
+  //       value: 100 - (pnl / total_traders) * 100,
+  //       label: "PNL",
+  //     },
+  //     {
+  //       value: 100 - (roi / total_traders) * 100,
+  //       label: "ROI",
+  //     },
+  //     {
+  //       value: 100 - (win_rate / total_traders) * 100,
+  //       label: "Win Rate",
+  //     },
+  //   ]
+  // }, [generalStatsQuery.data])
 
   return (
     <div className="flex size-full flex-col">
-      <div>
+      <UnderlineTab
+        role="perps_rank_tab"
+        color="bg-primary"
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+      />
+
+      {/* <div>
         <div className="flex border-b border-border-background">
           <div className="flex flex-1 justify-between border-r border-border-background px-4 py-3">
             <p className="text-text-secondary">Platform</p>
@@ -131,7 +140,7 @@ const RankStats = ({ availableProtocols, protocol, traderAddress }: Props) => {
         <div className="grid size-full place-content-center">
           <Loader />
         </div>
-      )}
+      )} */}
     </div>
   )
 }

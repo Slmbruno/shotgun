@@ -51,3 +51,30 @@ export function getTimeDifference(timestamp: number): string {
     return `${years}y`
   }
 }
+
+export function getEllapsedTime(timestamp: number): string {
+  const currentTimestamp = Math.floor(Date.now() / 1000)
+  const timeDifferenceInSeconds = currentTimestamp - timestamp
+
+  const minutes = Math.floor(timeDifferenceInSeconds / 60)
+  const hours = Math.floor(minutes / 60)
+  const days = Math.floor(hours / 24)
+  const weeks = Math.floor(days / 7)
+  const years = Math.floor(days / 365.25)
+
+  if (timeDifferenceInSeconds < 10) {
+    return `just now`
+  } else if (timeDifferenceInSeconds < 60) {
+    return `${Math.floor(timeDifferenceInSeconds)}s ago`
+  } else if (minutes < 60) {
+    return `${minutes}m ago`
+  } else if (hours < 24) {
+    return `${hours}h ago`
+  } else if (days < 31) {
+    return `${days}d ago`
+  } else if (weeks < 52) {
+    return `${weeks}w ago`
+  } else {
+    return `${years}y ago`
+  }
+}

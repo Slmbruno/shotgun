@@ -11,9 +11,10 @@ import { formatAddress } from "../../../utils/format"
 type Props = {
   data?: ActivityFeedI[]
   isLoading: boolean
+  className?: string
 }
 
-const ActivityFeed = ({ data, isLoading }: Props) => {
+const ActivityFeed = ({ data, isLoading, className = "" }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   if (isLoading)
@@ -44,7 +45,12 @@ const ActivityFeed = ({ data, isLoading }: Props) => {
   }
 
   return (
-    <div className="custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-auto text-xs lg:text-sm">
+    <div
+      className={cn(
+        "custom-scrollbar flex h-full min-h-0 flex-1 flex-col overflow-y-auto text-xs lg:text-sm",
+        className
+      )}
+    >
       {data?.map((entry, index) => (
         <div key={index} className="flex shrink-0 items-center gap-4 truncate p-2">
           <p className="w-8 text-text-muted">{getTimeDifference(entry.block_time)}</p>

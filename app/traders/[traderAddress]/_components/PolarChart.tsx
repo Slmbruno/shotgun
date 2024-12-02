@@ -6,8 +6,8 @@ import HighchartsReact from "highcharts-react-official"
 import HighchartsMore from "highcharts/highcharts-more"
 import noData from "highcharts/modules/no-data-to-display"
 
-import { defaultChartOptions } from "../../../constants/charts"
-import { formatPercentage } from "../../../utils/format"
+import { defaultChartOptions } from "~/constants/charts"
+import { formatPercentage } from "~/utils/format"
 
 if (typeof Highcharts === "object") {
   HighchartsMore(Highcharts)

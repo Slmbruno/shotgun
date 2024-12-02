@@ -1,31 +1,31 @@
 import React, { useState } from "react"
 import { useParams } from "next/navigation"
+import { Table } from "lucide-react"
 
-import { useIsDesktop } from "../../../../hooks"
-import { useTierStatsQueries } from "../../hooks"
+import { useTierStatsQueries } from "~/app/traders/hooks"
+import { useIsDesktop } from "~/hooks"
 
-import { Cell, DurationCell } from "../../../../components/tableCells"
-import { Skeleton } from "../../../../components/ui"
+import { Cell, DurationCell } from "~/components/tableCells"
+import { Skeleton } from "~/components/ui"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../../../components/ui/Select"
+} from "~/components/ui/Select"
 import {
   HeaderTableRow,
-  Table,
   TableBody,
   TableCell,
   TableHeader,
   TableRow,
   TableWrapper,
-} from "../../../../components/ui/Table"
+} from "~/components/ui/Table"
 
-import { ProtocolKeys } from "../../../../constants/protocols"
-import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "../../../../types"
-import { formatAmount } from "../../../../utils/format"
+import { ProtocolKeys } from "~/constants/protocols"
+import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "~/types"
+import { formatAmount } from "~/utils/format"
 
 const tiers = Object.values(Tier)
 
@@ -43,6 +43,7 @@ type Props = {
   protocol: ProtocolKeys | null
 }
 
+// TODO: deprecated
 const TraderStatsTable = ({ protocol }: Props) => {
   const [selectedTier, setTier] = useState(Tier.TWO_MONTHS)
 

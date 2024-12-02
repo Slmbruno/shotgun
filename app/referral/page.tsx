@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react"
 import Head from "next/head"
-import { Copy } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../hooks"
@@ -20,9 +19,9 @@ import {
 import { GlobalReferralsTable, MyReferralsTable } from "./components"
 import ReferralsChart from "./components/ReferralsChart"
 import Loader from "~/components/Loader"
+import CopyButton from "~/components/ui/CopyButton"
 
 import { Tier, tierLabelMap } from "../../types"
-import { copyClipboard } from "../../utils"
 import { formatAmount } from "../../utils/format"
 
 const GraphCard = ({
@@ -154,17 +153,15 @@ const Referral = () => {
           <div className="w-full max-w-[500px]">
             <p className="mb-3 text-xs lg:text-base">Share your referral link:</p>
 
-            <button
-              onClick={() => copyClipboard(referralLink)}
-              className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-[10px] hover:bg-white/5"
-            >
+            <div className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-[10px] hover:bg-white/5">
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
                 <p className="truncate text-xs text-text-secondary lg:text-base">{referralLink}</p>
               )}
-              <Copy className="size-4 shrink-0 stroke-primary lg:size-6" />
-            </button>
+
+              <CopyButton text={referralLink} />
+            </div>
           </div>
         </div>
       </div>

@@ -23,7 +23,8 @@ import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./comp
 import ProtocolsDialog from "./components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
-import ExpandableCard from "~/components/ExpandableCard"
+import Card from "~/components/Card"
+import { TabSwitch } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
@@ -51,20 +52,23 @@ const navItems: BottomMenuRoute[] = [
   // { text: 'Feed', Icon: Radio },
 ]
 
+const tabs = ["discovery", "favorites"] as const
+
 const Traders = () => {
+  const [isOpen, setIsOpen] = useState(false)
   const [selected, setSelected] = useState("Futures Traders")
 
   const [
-    { tier, favorites, openOrders, protocols, sortBy, sortDir, page, pageSize, listIdx },
+    { tier, activeTab, openOrders, protocols, sortBy, sortDir, page, pageSize, listIdx },
     setParams,
   ] = useQueryStates({
     listIdx: parseAsInteger.withDefault(0),
-    favorites: parseAsBoolean,
+    activeTab: parseAsStringLiteral(tabs).withDefault("discovery"),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(100),
+    pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
@@ -78,7 +82,7 @@ const Traders = () => {
   const { data: favoritesLists } = useGetFavoritesLists()
 
   const traderAddresses = useMemo(() => {
-    if (!favorites) return []
+    if (activeTab !== "favorites") return []
 
     const favoriteAddressesList = new Set<string>()
 
@@ -88,7 +92,7 @@ const Traders = () => {
     })
 
     return Array.from(favoriteAddressesList)
-  }, [favorites, favoritesLists, listIdx])
+  }, [activeTab, favoritesLists, listIdx])
 
   const tradersQuery = useTradersQuery({
     tier,
@@ -109,24 +113,24 @@ const Traders = () => {
     Object.values(filters).filter((filter) => filter.isActive)
   )
 
-  const listId = useMemo(() => {
+  const selectedList = useMemo(() => {
     if (!favoritesLists || favoritesLists.length === 0) {
       return null
     }
 
-    return favoritesLists[0].id
-  }, [favoritesLists])
+    return favoritesLists[listIdx]
+  }, [favoritesLists, listIdx])
 
   const favoritesTraderInsightsQuery = useFavoritesTraderInsightsQuery(
     tier,
     protocols,
     Object.values(filters).filter((filter) => filter.isActive),
-    listId
+    selectedList?.id || null
   )
 
   const { data, isLoading } = useMemo<UseQueryResult<TraderInsightsType, Error>>(() => {
-    return favorites ? favoritesTraderInsightsQuery : traderInsightsQuery
-  }, [favorites, favoritesTraderInsightsQuery, traderInsightsQuery])
+    return activeTab === "favorites" ? favoritesTraderInsightsQuery : traderInsightsQuery
+  }, [activeTab, favoritesTraderInsightsQuery, traderInsightsQuery])
 
   useEffect(() => {
     cleanupLastSeen()
@@ -140,24 +144,37 @@ const Traders = () => {
         </Head>
 
         <div className="flex size-full gap-6">
-          <div className="flex flex-1">
-            <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
+          <div className="flex flex-1 flex-col gap-4">
+            <TabSwitch
+              activeTab={activeTab}
+              className="w-fit"
+              onChange={(val) => setParams({ activeTab: val })}
+              tabs={[
+                { label: "Trader Discovery", value: "discovery" },
+                { label: "Favorite Traders", value: "favorites" },
+              ]}
+            />
+
+            <TradersTable
+              data={selectedList?.list_users.length === 0 ? undefined : tradersQuery.data}
+              isLoading={tradersQuery.isPending}
+            />
           </div>
 
           <div className="flex h-full w-[363px] flex-col gap-6">
-            {favorites ? (
-              <ExpandableCard title="Favorites List" Icon={Star}>
-                <FavoritesMenu />
-              </ExpandableCard>
-            ) : (
-              <ExpandableCard title="Filters" Icon={Filter}>
+            {activeTab === "discovery" ? (
+              <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
                 <FiltersMenu />
-              </ExpandableCard>
+              </Card>
+            ) : (
+              <Card title="Favorites List" className="min-h-0 flex-1" Icon={Star}>
+                <FavoritesMenu />
+              </Card>
             )}
 
-            <ExpandableCard title="Trader Insights" Icon={BookOpen}>
+            <Card title="Trader Insights" className="min-h-0 flex-1" Icon={BookOpen}>
               <TraderInsights tableData={data} isLoading={isLoading} />
-            </ExpandableCard>
+            </Card>
 
             {/* <Dropdown name="Activity Feed" show={false}>
               <ActivityFeed
@@ -185,11 +202,11 @@ const Traders = () => {
 
       <div className="flex items-center justify-between border-b border-border-background px-3 py-[10px]">
         <Select
-          defaultValue={openOrders ? "open" : favorites ? "favorites" : "all"}
+          defaultValue={openOrders ? "open" : activeTab === "favorites" ? "favorites" : "all"}
           onValueChange={(val) =>
             setParams({
               openOrders: val === "open" ? true : false,
-              favorites: val === "favorites" ? true : false,
+              activeTab: val === "favorites" ? "favorites" : "discovery",
             })
           }
         >
@@ -205,17 +222,20 @@ const Traders = () => {
         </Select>
 
         <div className="flex">
-          <Popover>
+          <Popover open={isOpen} onOpenChange={setIsOpen}>
             <PopoverTrigger className="p-2">
               <SortDescIcon size={16} />
             </PopoverTrigger>
             <PopoverContent align="end">
               {sortByArray.map((entry) => (
                 <button
-                  onClick={() => setParams({ sortBy: entry })}
+                  onClick={() => {
+                    setParams({ sortBy: entry })
+                    setIsOpen(false)
+                  }}
                   key={entry}
                   className={cn(
-                    "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-none focus:bg-hover-secondary focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50 lg:text-sm"
+                    "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-none focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50 lg:text-sm"
                   )}
                 >
                   Highest {statsKeysLabelMap[entry as TierStatsKeys]}
@@ -240,23 +260,8 @@ const Traders = () => {
               ))}
         </div>
       ) : (
-        <div className="flex min-h-0 flex-1">
-          <TraderInsights tableData={data} isLoading={isLoading} />
-        </div>
+        <TraderInsights tableData={data} isLoading={isLoading} />
       )}
-
-      {/*   : (
-         <ActivityFeed
-           data={
-             favorites
-               ? favoritesTraderInsightsQuery.data?.activity_feed
-               : traderInsightsQuery.data?.activity_feed
-           }
-           isLoading={
-            isLoading
-           }
-         />
-       ) */}
 
       <BottomMenu navItems={navItems} initialState={[selected, setSelected]} />
     </div>

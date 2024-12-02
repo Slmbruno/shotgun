@@ -7,7 +7,7 @@ import { Separator, Skeleton } from "~/components/ui"
 
 import { useAccountStore } from "~/stores"
 import { TraderStats } from "~/types"
-import { cn, copyClipboard, getTimeDifference } from "~/utils"
+import { cn, copyClipboard, getEllapsedTime, getTimeDifference } from "~/utils"
 import { formatAddress, formatAmount, formatPercentage } from "~/utils/format"
 import FavoritesButton from "./FavoritesMenu/FavoritesButton"
 import UserAvatar from "./UserAvatar"
@@ -70,7 +70,7 @@ const TraderCard = ({ data }: Props) => {
 
   return (
     <div
-      className={cn("flex-1 overflow-clip rounded-lg border border-border-secondary", {
+      className={cn("flex-1 rounded-lg border border-border-secondary", {
         "opacity-60": lastSeenTraders[data.wallet_address],
       })}
       onClick={handleRowClick}
@@ -91,7 +91,7 @@ const TraderCard = ({ data }: Props) => {
 
           {lastSeenTraders[data.wallet_address] && (
             <p className="absolute left-1/2 -translate-x-1/2 text-xs text-primary">
-              Last seen {getTimeDifference(lastSeenTraders[data.wallet_address])} ago
+              Last seen {getEllapsedTime(lastSeenTraders[data.wallet_address])}
             </p>
           )}
         </div>

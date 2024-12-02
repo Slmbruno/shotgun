@@ -1,0 +1,143 @@
+"use client"
+
+import React, { useEffect, useMemo, useState } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { parseAsString, useQueryStates } from "nuqs"
+
+import { useTraderTradesQuery } from "~/app/orders/hooks"
+
+import { TradeDetailsSheet } from "~/app/orders/components"
+import { Skeleton } from "~/components/ui"
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableFallback,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableWrapper,
+} from "~/components/ui/Table"
+
+import { ProtocolKeys } from "~/constants/protocols"
+import { Trade } from "~/types"
+import { cn } from "~/utils"
+import { columns } from "./columns"
+
+interface Props {
+  address: string
+  protocol: ProtocolKeys | null
+}
+
+const OpenOrdersTable = ({ address, protocol }: Props) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
+
+  const [{ openTradeId }, setParams] = useQueryStates({ openTradeId: parseAsString })
+
+  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
+
+  const data = useMemo<Trade[]>(
+    () => (isLoading ? Array(10).fill({}) : tableData?.filter((e) => e.status === "OPEN") || []),
+    [isLoading, tableData]
+  )
+
+  const columnsData = useMemo(
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+        : columns,
+    [isLoading]
+  )
+
+  const table = useReactTable<Trade>({
+    data,
+    columns: columnsData,
+    getCoreRowModel: getCoreRowModel(),
+    debugTable: true,
+    manualPagination: true,
+  })
+
+  // Automatically open the trade details sheet if tradeId is in the URL
+  useEffect(() => {
+    if (!openTradeId || !tableData) return
+
+    const trade = tableData.find((trade) => trade.id === openTradeId)
+
+    if (trade) {
+      setSelectedTrade(trade)
+      setIsDialogOpen(true)
+    }
+  }, [openTradeId, tableData])
+
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+    e.stopPropagation()
+
+    if (isLoading) return
+
+    setSelectedTrade(trade)
+    setIsDialogOpen(true)
+    setParams({ openTradeId: trade.id })
+  }
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false)
+    setParams({ openTradeId: null })
+  }
+
+  return (
+    <TableWrapper>
+      <table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn(header.id === "Unr. PnL" ? "flex-1" : "flex-[2]", {
+                    ["justify-end"]: header.id !== "Entry",
+                  })}
+                />
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
+
+      <Table>
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn(cell.column.id === "Unr. PnL" ? "flex-1" : "flex-[2]", {
+                      ["justify-end"]: cell.column.id !== "Entry",
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback text="No Open Orders" colSpan={columnsData.length} />
+          )}
+        </TableBody>
+      </Table>
+
+      {selectedTrade && (
+        <TradeDetailsSheet
+          trade={selectedTrade}
+          isOpen={isDialogOpen}
+          onClose={handleDialogClose}
+        />
+      )}
+    </TableWrapper>
+  )
+}
+
+export default OpenOrdersTable
