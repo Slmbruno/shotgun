@@ -1,7 +1,8 @@
 import React from "react"
+import Image from "next/image"
 import { Check, ChevronDown } from "lucide-react"
 
-import { Button, Image } from "~/components/ui"
+import { Button } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
@@ -47,7 +48,13 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
             }
           >
             <div className="flex items-center gap-2">
-              <Image alt="" src={PROTOCOLS[entry].image} className="size-4 rounded-full" />
+              <Image
+                alt=""
+                width={16}
+                height={16}
+                src={PROTOCOLS[entry].image}
+                className="size-4 rounded-full"
+              />
               <p>{PROTOCOLS[entry].name}</p>
             </div>
 

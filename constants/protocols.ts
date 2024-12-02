@@ -55,7 +55,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     key: ProtocolKeys.GMX,
     name: "Gmx",
     chainName: "Arbitrum",
-    image: "/protocols/GMX-logo.png",
+    image: "/protocols/GMX_V1-logo.png",
     explorer: "https://arbiscan.io/tx/",
     noFR: true,
   },

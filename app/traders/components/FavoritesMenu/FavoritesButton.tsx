@@ -160,15 +160,17 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <Tooltip>
           <TooltipTrigger asChild>
-            <PopoverTrigger asChild onClick={(e) => handleFavoritesClick(e)}>
-              <div className="group grid place-content-center p-1">
-                <Star
-                  size={size}
-                  className={cn("stroke-text-muted group-hover:stroke-primary", {
-                    ["fill-primary stroke-primary"]: isFavorite,
-                  })}
-                />
-              </div>
+            <PopoverTrigger
+              className="group grid place-content-center p-1"
+              asChild
+              onClick={(e) => handleFavoritesClick(e)}
+            >
+              <Star
+                size={size}
+                className={cn("stroke-text-muted group-hover:stroke-primary", {
+                  ["fill-primary stroke-primary"]: isFavorite,
+                })}
+              />
             </PopoverTrigger>
           </TooltipTrigger>
 
