@@ -1,7 +1,5 @@
 import React from "react"
 
-import { useIsDesktop } from "../../hooks"
-
 import { formatAmount } from "../../utils/format"
 
 type Props = {
@@ -11,12 +9,10 @@ type Props = {
   }
 }
 const VolumeCell = ({ data }: Props) => {
-  const isDesktop = useIsDesktop()
-
   return (
     <div className="text-end">
       <p>{formatAmount(data.total_volume, { abbreviate: true })}</p>
-      {!isDesktop && <p className="text-text-secondary">{data.total_orders} Orders</p>}
+      <p className="block text-text-secondary lg:hidden">{data.total_orders} Orders</p>
     </div>
   )
 }

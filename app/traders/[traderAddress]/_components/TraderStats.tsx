@@ -70,7 +70,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
       <Wrapper className="flex justify-between gap-1 lg:col-span-3">
         <div className="space-y-1">
           {tierStatsQuery.isLoading ? (
-            <Skeleton />
+            <Skeleton className="flex h-8 w-32" />
           ) : (
             <Cell className="text-base font-bold lg:text-2xl" value={tierStatsQuery.data?.pnl} />
           )}
@@ -139,48 +139,71 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
       </Wrapper>
 
       <Wrapper className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-2 lg:order-6 lg:col-span-6">
-        <div className="flex items-center justify-between">
-          <p className="text-text-secondary">Last Trade</p>
-          <p>
-            {tierStatsQuery.data?.first_open_trade ? (
-              getTimeDifference(tierStatsQuery.data?.last_closed_trade)
-            ) : (
-              <span className="text-text-muted">--/--</span>
-            )}
-          </p>
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
+          <p className="whitespace-nowrap text-text-secondary">Last Trade</p>
+
+          {tierStatsQuery.isLoading ? (
+            <Skeleton className="flex h-5 w-full" />
+          ) : tierStatsQuery.data?.first_open_trade ? (
+            <p>{getTimeDifference(tierStatsQuery.data?.last_closed_trade)}</p>
+          ) : (
+            <span className="text-text-muted">--/--</span>
+          )}
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">Avg. Leverage</p>
-          <p>{tierStatsQuery.data?.avg_leverage}x</p>
+          {tierStatsQuery.isLoading ? (
+            <Skeleton className="flex h-5 w-full" />
+          ) : (
+            <p>{tierStatsQuery.data?.avg_leverage}x</p>
+          )}
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">Avg. Volume</p>
-          <p>
-            {formatCurrency(tierStatsQuery.data?.avg_volume || null, { abbreviate: !isDesktop })}
-          </p>
+
+          {tierStatsQuery.isLoading ? (
+            <Skeleton className="flex h-5 w-full" />
+          ) : (
+            <p>
+              {formatCurrency(tierStatsQuery.data?.avg_volume || null, { abbreviate: !isDesktop })}
+            </p>
+          )}
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">Runtime</p>
-          <p>
-            {tierStatsQuery.data?.first_open_trade ? (
-              getTimeDifference(tierStatsQuery.data?.first_open_trade)
-            ) : (
-              <span className="text-text-muted">--/--</span>
-            )}
-          </p>
+          {tierStatsQuery.isLoading ? (
+            <Skeleton className="flex h-5 w-full" />
+          ) : (
+            <p>
+              {tierStatsQuery.data?.first_open_trade ? (
+                getTimeDifference(tierStatsQuery.data?.first_open_trade)
+              ) : (
+                <span className="text-text-muted">--/--</span>
+              )}
+            </p>
+          )}
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">Profit Rate</p>
-          <p>{formatPercentage(tierStatsQuery.data?.profit_rate)}</p>
+          {pulsarApiQuery.isLoading ? (
+            <Skeleton className="h-4 w-14" />
+          ) : (
+            <p>{formatPercentage(tierStatsQuery.data?.profit_rate)}</p>
+          )}
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">Followers</p>
-          <p>{tierStatsQuery.data?.number_followers}</p>
+
+          {pulsarApiQuery.isLoading ? (
+            <Skeleton className="h-4 w-14" />
+          ) : (
+            <p>{tierStatsQuery.data?.number_followers}</p>
+          )}
         </div>
       </Wrapper>
 
       <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-3 lg:col-span-4">
-        <div className="mb-2 flex items-center justify-between font-bold">
+        <div className="mb-2 flex items-center justify-between whitespace-nowrap font-bold">
           <p>Portfolio Balance</p>
           {pulsarApiQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
@@ -189,7 +212,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">Wallet Tokens</p>
 
           {pulsarApiQuery.isLoading ? (
@@ -208,7 +231,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">DeFi Holdings</p>
 
           {pulsarApiQuery.isLoading ? (
@@ -231,7 +254,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
 
         <Separator className="my-4" />
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p>Token Allocation</p>
           <a
             href={`${process.env.NEXT_PUBLIC_PULSAR_BASE_URL}?active=${traderAddress}`}

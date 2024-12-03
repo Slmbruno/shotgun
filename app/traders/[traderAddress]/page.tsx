@@ -141,7 +141,6 @@ const TraderPage = () => {
                 </div>
 
                 <CopyButton text={traderAddress} size={20} />
-
                 <FavoritesButton traderAddress={traderAddress} />
 
                 <Tooltip>

@@ -66,7 +66,7 @@ function FundingRate() {
         <title>Funding Rate</title>
       </Head>
 
-      {isDesktop && <h1 className="text-lg font-semibold lg:mb-6 lg:text-2xl">Funding Rate</h1>}
+      <h1 className="hidden text-lg font-semibold lg:mb-6 lg:block lg:text-2xl">Funding Rate</h1>
 
       <FundingRateTable
         protocols={protocols}

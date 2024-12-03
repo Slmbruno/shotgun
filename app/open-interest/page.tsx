@@ -7,7 +7,6 @@ import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from
 
 import { useOITimeSeriesQueries } from "./hooks"
 import useTokenPriceTimeSeriesQuery from "./hooks/useTokenPriceTimeSeriesQuery"
-import { useIsDesktop } from "~/hooks"
 
 import { TabButton } from "../../components/ui"
 import {
@@ -35,8 +34,6 @@ function OpenInterest() {
       allProtocols
     ),
   })
-
-  const isDesktop = useIsDesktop()
 
   const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
 
@@ -73,7 +70,7 @@ function OpenInterest() {
         <title>Open Interest</title>
       </Head>
 
-      {isDesktop && <h1 className="text-lg font-semibold lg:mb-6 lg:text-2xl">Open Interest</h1>}
+      <h1 className="hidden: text-lg font-semibold lg:mb-6 lg:block lg:text-2xl">Open Interest</h1>
 
       <OpenInterestTable
         protocols={protocols}

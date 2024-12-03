@@ -3,8 +3,6 @@ import { flexRender, Header } from "@tanstack/react-table"
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
 import { SetValues } from "nuqs"
 
-import { useIsDesktop } from "~/hooks"
-
 import { useSettingsStore } from "~/stores"
 import { SortDir } from "~/types"
 import { formatAmount } from "~/utils/format"
@@ -143,8 +141,6 @@ const TableFooter = React.forwardRef<
     },
     ref
   ) => {
-    const isDesktop = useIsDesktop()
-
     const pageNumberIs0 = !hasData || total === 0
 
     const { resetPagination } = useSettingsStore((s) => s.actions)
@@ -168,7 +164,7 @@ const TableFooter = React.forwardRef<
         <div className="flex items-center gap-2">
           {showPageSize && (
             <>
-              {isDesktop && <p className="mr-4 text-text-secondary">Results Per Page</p>}
+              <p className="mr-4 hidden text-text-secondary lg:block">Results Per Page</p>
 
               <Select
                 disabled={pageNumberIs0}

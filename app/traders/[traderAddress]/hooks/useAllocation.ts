@@ -94,9 +94,7 @@ const useAllocation = (walletTokens: WalletToken[], integrationsArray: WalletInt
         totalValue += usdValue
       }
 
-      walletTokens.forEach((walletToken) => {
-        const { token, balance, wallet, usd_value } = walletToken
-
+      walletTokens.forEach(({ token, balance, wallet, usd_value }) => {
         processToken("TOKEN", token, balance, usd_value, wallet)
       })
 

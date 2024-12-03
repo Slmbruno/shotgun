@@ -4,7 +4,6 @@ import { useMemo, useState } from "react"
 import Head from "next/head"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useIsDesktop } from "../../hooks"
 import useGetUserAccount from "../traders/hooks/favorites/useGetUserAccount"
 import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "./hooks"
 
@@ -86,7 +85,6 @@ const Referral = () => {
     "tier",
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
-  const isDesktop = useIsDesktop()
 
   const referralStatsQuery = useReferralStatsQuery()
   const userAccountQuery = useGetUserAccount()
@@ -143,7 +141,10 @@ const Referral = () => {
 
       <div className="lg_gap-6 flex flex-col justify-between lg:mb-12 lg:flex-row">
         <div className="flex-1 p-4 lg:p-0">
-          {isDesktop && <h1 className="mb-3 text-lg font-semibold lg:text-2xl">Referral Center</h1>}
+          <h1 className="mb-3 hidden text-lg font-semibold lg:block lg:text-2xl">
+            Referral Center
+          </h1>
+
           <p className="text-xs text-text-secondary lg:text-sm">
             {`You will receive 10% of referred users taker fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.`}
           </p>

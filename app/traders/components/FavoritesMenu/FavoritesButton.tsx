@@ -161,7 +161,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
         <Tooltip>
           <TooltipTrigger asChild>
             <PopoverTrigger
-              className="group grid place-content-center p-1"
+              className="group grid place-content-center"
               asChild
               onClick={(e) => handleFavoritesClick(e)}
             >
