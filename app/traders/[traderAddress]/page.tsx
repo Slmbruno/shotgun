@@ -2,6 +2,7 @@
 
 import React, { useState } from "react"
 import Head from "next/head"
+import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import { ArrowLeft, Award, Book, ChartNoAxesColumn, EllipsisVertical, Share2 } from "lucide-react"
@@ -25,9 +26,9 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { useAccountStore } from "~/stores"
-import { envEnabledProtocols } from "../../../constants/protocols"
+import { envEnabledProtocols, PROTOCOLS } from "../../../constants/protocols"
 import { Tier } from "../../../types"
-import { copyClipboard, getEllapsedTime } from "../../../utils"
+import { cn, copyClipboard, getEllapsedTime } from "../../../utils"
 import { formatAddress } from "../../../utils/format"
 import { getTraderTag } from "./utils"
 
@@ -41,10 +42,10 @@ const tabs = ["Open Orders", "Activity Feed", "Transactions", "Trader Stats"] as
 type Tab = (typeof tabs)[number]
 
 const TraderPage = () => {
-  const [activeTab, setActiveTab] = useState<Tab>("Open Orders")
   const [selected, setSelected] = useState("Stats")
+  const [activeTab, setActiveTab] = useState<Tab>("Open Orders")
 
-  const [protocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
+  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
   const isDesktop = useIsDesktop()
 
@@ -53,39 +54,11 @@ const TraderPage = () => {
   const { traderAddress } = useParams<{ traderAddress: string }>()
 
   const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
-  const aggregatedTierStats = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
+  const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
 
   const availableProtocols = envEnabledProtocols.filter((entry) =>
-    aggregatedTierStats.data?.protocols.includes(entry)
+    aggregatedTierStatsQuery.data?.protocols.includes(entry)
   )
-
-  // const ProtocolsSelect = () => (
-  //   <Select
-  //     value={protocol ?? "All Protocols"}
-  //     onValueChange={(val: ProtocolKeys | "All Protocols") =>
-  //       setProtocol(val === "All Protocols" ? null : val)
-  //     }
-  //   >
-  //     <SelectTrigger size="sm" className="lg:w-36">
-  //       <SelectValue />
-  //     </SelectTrigger>
-
-  //     <SelectContent>
-  //       <SelectGroup>
-  //         <SelectItem value="All Protocols">All Protocols</SelectItem>
-
-  //         {envEnabledProtocols.map((entry, idx) => (
-  //           <SelectItem key={idx} disabled={!availableProtocols.includes(entry)} value={entry}>
-  //             <div className="flex items-center gap-2">
-  //               <Image alt="" src={PROTOCOLS[entry].image} className="size-4 rounded-full" />
-  //               {entry}
-  //             </div>
-  //           </SelectItem>
-  //         ))}
-  //       </SelectGroup>
-  //     </SelectContent>
-  //   </Select>
-  // )
 
   const renderContent = () => {
     if (activeTab === "Open Orders") {
@@ -133,10 +106,10 @@ const TraderPage = () => {
 
               <div className="flex items-center gap-2">
                 <div className="rounded-full bg-white/10 px-2 py-0.5">
-                  {aggregatedTierStats.isLoading ? (
+                  {aggregatedTierStatsQuery.isLoading ? (
                     <Skeleton className="flex h-5 w-12" />
                   ) : (
-                    getTraderTag(aggregatedTierStats.data?.avg_volume || 0, true)
+                    getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0, true)
                   )}
                 </div>
 
@@ -157,6 +130,32 @@ const TraderPage = () => {
                     <p>Share</p>
                   </TooltipContent>
                 </Tooltip>
+
+                <div className="mr-1 h-4 w-px bg-border-secondary" />
+
+                <div className="relative flex items-center">
+                  {availableProtocols.map((entry, index) => (
+                    <button
+                      key={index}
+                      className="size-6 cursor-pointer disabled:pointer-events-none"
+                      disabled={availableProtocols.length === 1}
+                      onClick={() => setProtocol((prev) => (prev !== entry ? entry : null))}
+                    >
+                      <Image
+                        key={index}
+                        alt="icon"
+                        width={28}
+                        height={28}
+                        src={PROTOCOLS[entry].image}
+                        className={cn(
+                          "size-6 shrink-0 rounded-full border-2 border-border bg-background transition-all hover:scale-110",
+                          protocol === entry ? "border-primary" : "border-border",
+                          { "-ml-2": index > 0 }
+                        )}
+                      />
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
             {lastSeen[traderAddress] && (
@@ -167,16 +166,13 @@ const TraderPage = () => {
           </div>
 
           <TraderStats traderAddress={traderAddress} protocol={protocol} />
-          <div className="mb-6 flex items-center">
-            <UnderlineTab
-              color="bg-primary"
-              className="w-fit"
-              activeTab={activeTab}
-              onChange={setActiveTab}
-              tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
-            />
-            <div className="h-px w-full bg-border" />
-          </div>
+          <UnderlineTab
+            color="bg-primary"
+            className="mb-6 w-fit"
+            activeTab={activeTab}
+            onChange={setActiveTab}
+            tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+          />
 
           <div className="min-h-0 flex-1">{renderContent()}</div>
         </div>
@@ -217,10 +213,10 @@ const TraderPage = () => {
 
           <div className="flex items-center gap-3">
             <div className="grid size-6 place-content-center rounded-full">
-              {aggregatedTierStats.isLoading ? (
+              {aggregatedTierStatsQuery.isLoading ? (
                 <Skeleton className="flex size-6" />
               ) : (
-                getTraderTag(aggregatedTierStats.data?.avg_volume || 0)
+                getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0)
               )}
             </div>
             <div className="h-3 w-px bg-white/5" />

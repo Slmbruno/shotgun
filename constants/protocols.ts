@@ -1,3 +1,5 @@
+import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
+
 // Ordered specifically to match the order of the UI
 export enum ProtocolKeys {
   GMX_V2 = "GMX_V2",
@@ -54,7 +56,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.GMX]: {
     key: ProtocolKeys.GMX,
     name: "Gmx",
-    chainName: "Arbitrum",
+    chainName: ChainKeys.ARBITRUM,
     image: "/protocols/GMX_V1-logo.png",
     explorer: "https://arbiscan.io/tx/",
     noFR: true,
@@ -62,14 +64,14 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.GMX_V2]: {
     key: ProtocolKeys.GMX_V2,
     name: "Gmx v2",
-    chainName: "Arbitrum",
+    chainName: ChainKeys.ARBITRUM,
     image: "/protocols/GMX_V2-logo.png",
     explorer: "https://arbiscan.io/tx/",
   },
   [ProtocolKeys.KWENTA]: {
     key: ProtocolKeys.KWENTA,
     name: "Kwenta",
-    chainName: "Optimism",
+    chainName: ChainKeys.OPTIMISM,
     image: "/protocols/K-logo.png",
     explorer: "https://optimistic.etherscan.io/tx/",
   },
@@ -89,7 +91,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.OKX]: {
     key: ProtocolKeys.OKX,
     name: "OKX",
-    chainName: "OKX",
+    chainName: ChainKeys.OKX,
     image: "/protocols/OKX-logo.png",
     wallet: true,
     urls: {
@@ -100,13 +102,13 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.DYDX]: {
     key: ProtocolKeys.DYDX,
     name: "dYdX",
-    chainName: "DYDX",
+    chainName: ChainKeys.DYDX,
     image: "/protocols/DYDX-logo.png",
   },
   [ProtocolKeys.GATE]: {
     key: ProtocolKeys.GATE,
     name: "Gate.io",
-    chainName: "GATE",
+    chainName: ChainKeys.GATE,
     image: "/protocols/GATE-logo.png",
     noOI: true,
     wallet: true,
@@ -129,7 +131,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.BYBIT]: {
     key: ProtocolKeys.BYBIT,
     name: "Bybit",
-    chainName: "BYBIT",
+    chainName: ChainKeys.BYBIT,
     image: "/protocols/BYBIT-logo.png",
     wallet: true,
     urls: {
@@ -158,7 +160,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.KRAKEN]: {
     key: ProtocolKeys.KRAKEN,
     name: "Kraken",
-    chainName: "KRAKEN",
+    chainName: ChainKeys.KRAKEN,
     image: "/protocols/KRAKEN-logo.png",
     wallet: true,
     urls: {
@@ -176,7 +178,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.BINANCE]: {
     key: ProtocolKeys.BINANCE,
     name: "Binance",
-    chainName: "BINANCE",
+    chainName: ChainKeys.BINANCE,
     image: "/protocols/BINANCE-logo.png",
     wallet: true,
     urls: {
@@ -194,7 +196,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.COINBASE]: {
     key: ProtocolKeys.COINBASE,
     name: "Coinbase",
-    chainName: "COINBASE",
+    chainName: ChainKeys.COINBASE,
     image: "/protocols/COINBASE-logo.png",
     wallet: true,
     urls: {
