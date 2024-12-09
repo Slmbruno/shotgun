@@ -58,9 +58,9 @@ const TabSwitch = <T extends string>({
               "hover:bg-hover-secondary": variant === "secondary" && activeTab !== tab.value,
             },
             {
-              "px-1": size === "small",
-              "px-2": size === "medium",
-              "px-3": size === "large",
+              "rounded-md px-1": size === "small",
+              "rounded-lg px-2": size === "medium",
+              "rounded-lg px-3": size === "large",
             }
           )}
         >

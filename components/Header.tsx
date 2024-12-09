@@ -25,6 +25,8 @@ export const navItems: NavigationRoute[] = [
   { text: "Markets", route: "/markets" },
   { text: "Referral", route: "/referral" },
   { text: "Liquidations", route: "/liquidations" },
+  { text: "Token Discovery", route: "/token-discovery" },
+  { text: "Trader Leaderboard", route: "/trader-leaderboard" },
   { text: "Stats", route: "/stats" },
   { text: "OI", route: "/open-interest" },
   { text: "Funding Rate", route: "/funding-rate" },

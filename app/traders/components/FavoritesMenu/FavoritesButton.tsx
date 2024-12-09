@@ -165,12 +165,14 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
               asChild
               onClick={(e) => handleFavoritesClick(e)}
             >
-              <Star
-                size={size}
-                className={cn("stroke-text-muted group-hover:stroke-primary", {
-                  ["fill-primary stroke-primary"]: isFavorite,
-                })}
-              />
+              <button>
+                <Star
+                  size={size}
+                  className={cn("stroke-text-muted group-hover:stroke-primary", {
+                    ["fill-primary stroke-primary"]: isFavorite,
+                  })}
+                />
+              </button>
             </PopoverTrigger>
           </TooltipTrigger>
 

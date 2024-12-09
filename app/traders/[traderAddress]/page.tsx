@@ -5,7 +5,7 @@ import Head from "next/head"
 import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Award, Book, ChartNoAxesColumn, EllipsisVertical, Share2 } from "lucide-react"
+import { ArrowLeft, Award, Book, ChartNoAxesColumn, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
@@ -23,7 +23,6 @@ import Card from "~/components/Card"
 import Avatar from "~/components/Identicon"
 import { Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
-import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { useAccountStore } from "~/stores"
 import { envEnabledProtocols, PROTOCOLS } from "../../../constants/protocols"
@@ -77,7 +76,7 @@ const TraderPage = () => {
 
     return (
       <div className="grid size-full place-content-center rounded-lg border border-border-secondary bg-white/[0.02] text-text-muted">
-        Not Available
+        Unavailable
       </div>
     )
   }
@@ -166,6 +165,7 @@ const TraderPage = () => {
           </div>
 
           <TraderStats traderAddress={traderAddress} protocol={protocol} />
+
           <UnderlineTab
             color="bg-primary"
             className="mb-6 w-fit"
@@ -174,21 +174,16 @@ const TraderPage = () => {
             tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
           />
 
-          <div className="min-h-0 flex-1">{renderContent()}</div>
-        </div>
-
-        <div className="flex h-full w-[400px] shrink-0 flex-col gap-6">
-          <Card className="min-h-0 flex-1" title="ORDER HISTORY" Icon={Book}>
-            <OrdersHistoryTable address={traderAddress} protocol={protocol} />
-          </Card>
-
-          <Card className="flex-1" title="PERPS RANK" Icon={Award}>
-            <RankStats
-              availableProtocols={availableProtocols}
-              protocol={protocol}
-              traderAddress={traderAddress}
-            />
-          </Card>
+          <div className="flex min-h-0 flex-1 gap-6">
+            <>
+              {renderContent()}
+              <div className="flex h-full w-[400px] shrink-0 flex-col gap-6">
+                <Card className="min-h-0 flex-1" title="ORDER HISTORY" Icon={Book}>
+                  <OrdersHistoryTable address={traderAddress} protocol={protocol} />
+                </Card>
+              </div>
+            </>
+          </div>
         </div>
       </div>
     )
@@ -208,7 +203,7 @@ const TraderPage = () => {
               className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
             />
 
-            <p className="ml-2 mr-3">{formatAddress(traderAddress)}</p>
+            <p className="ml-2">{formatAddress(traderAddress)}</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -220,30 +215,14 @@ const TraderPage = () => {
               )}
             </div>
             <div className="h-3 w-px bg-white/5" />
-            <Popover>
-              <PopoverTrigger className="p-1">
-                <EllipsisVertical size={16} className="size-4 stroke-[#777E8C]" />
-              </PopoverTrigger>
-              <PopoverContent align="end">
-                <div className="flex items-center justify-between px-2 py-1">
-                  Copy address
-                  <div className="p-1">
-                    <CopyButton text={traderAddress} size={16} />
-                  </div>
-                </div>
-                <div className="flex items-center justify-between px-2 py-1">
-                  Add to Favorites
-                  <FavoritesButton size={16} traderAddress={traderAddress} />
-                </div>
 
-                <div className="flex items-center justify-between px-2 py-1">
-                  Share trader
-                  <button onClick={() => copyClipboard(window.location.href)} className="p-1">
-                    <Share2 size={16} className="stroke-text-muted group-hover:stroke-text" />
-                  </button>
-                </div>
-              </PopoverContent>
-            </Popover>
+            <CopyButton text={traderAddress} size={16} />
+
+            <FavoritesButton size={16} traderAddress={traderAddress} />
+
+            <button onClick={() => copyClipboard(window.location.href)} className="p-1">
+              <Share2 size={16} className="stroke-text-muted group-hover:stroke-text" />
+            </button>
           </div>
         </div>
 
@@ -273,11 +252,7 @@ const TraderPage = () => {
             <OrdersHistoryTable address={traderAddress} protocol={protocol} />
           </div>
         ) : (
-          <RankStats
-            availableProtocols={availableProtocols}
-            protocol={protocol}
-            traderAddress={traderAddress}
-          />
+          <RankStats protocol={protocol} traderAddress={traderAddress} />
         )}
       </div>
 

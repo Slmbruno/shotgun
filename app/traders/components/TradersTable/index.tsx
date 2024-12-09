@@ -74,7 +74,6 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
     debugTable: true,
   })
 
-  //The virtualizer needs to know the scrollable container element
   const tableContainerRef = useRef<HTMLDivElement>(null)
 
   const onHeaderClick = (headerName: string) => {

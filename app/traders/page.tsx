@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import { UseQueryResult } from "@tanstack/react-query"
-import { BookOpen, Check, Crosshair, Filter, SortDescIcon, Star, User } from "lucide-react"
+import { Check, Crosshair, Filter, SortDescIcon, Star, Target, User } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -172,7 +172,7 @@ const Traders = () => {
               </Card>
             )}
 
-            <Card title="Trader Insights" className="min-h-0 flex-1" Icon={BookOpen}>
+            <Card title="Trader Insights" className="min-h-0 flex-1" Icon={Target}>
               <TraderInsights tableData={data} isLoading={isLoading} />
             </Card>
 
