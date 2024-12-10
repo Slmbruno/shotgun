@@ -38,6 +38,10 @@ export const columns = [
     cell: ({ row }) => <LiquidationCell data={row.original} />,
   }),
   columnHelper.display({
+    header: "Avg. Price",
+    cell: ({ row }) => <Cell value={row.original.average_price} colorCoded={false} />,
+  }),
+  columnHelper.display({
     header: "Paid Fees",
     cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} decimals={2} />,
   }),

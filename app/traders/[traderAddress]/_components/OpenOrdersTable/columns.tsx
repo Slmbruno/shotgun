@@ -11,6 +11,10 @@ export const columns = [
     header: "Entry",
     cell: ({ row }) => <EntryCell row={row} denom={false} />,
   }),
+  columnHelper.display({
+    header: "Avg. Price",
+    cell: ({ row }) => <Cell value={row.original.average_price} colorCoded={false} />,
+  }),
   columnHelper.accessor("size", {
     header: "Size",
     cell: ({ row }) => <SizeCell data={row.original} />,
