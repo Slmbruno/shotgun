@@ -37,7 +37,14 @@ const navItems: BottomMenuRoute[] = [
   { text: "Rank", Icon: Award },
 ]
 
-const tabs = ["Open Orders", "Activity Feed", "Transactions", "Trader Stats"] as const
+const tabs = [
+  "Open Orders",
+  "Order History",
+  "Trader Stats",
+  "Activity Feed",
+  "Transactions",
+  "Related Wallets",
+] as const
 type Tab = (typeof tabs)[number]
 
 const TraderPage = () => {

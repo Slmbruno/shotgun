@@ -67,12 +67,11 @@ const AccountPage = () => {
               </div>
               <div className="w-full">
                 <div className="flex items-center justify-between">
-                  <h1 className="text-2xl text-text-secondary">
-                    {username ?? formatAddress(wallet?.address)}
-                  </h1>
-
+                  {username && <h1 className="text-2xl">{username}</h1>}
                   <EditUsernameDialog />
                 </div>
+
+                <h2 className="text-xl text-text-secondary">{formatAddress(wallet?.address)}</h2>
 
                 <p className="text-base text-primary">Standard</p>
               </div>

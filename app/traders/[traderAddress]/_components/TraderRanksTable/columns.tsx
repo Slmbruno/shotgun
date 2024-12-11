@@ -15,12 +15,14 @@ const columnHelper = createColumnHelper<TraderRank>()
 export const columns = [
   columnHelper.display({
     id: "position",
+    header: "#",
     cell: ({ row }) => <p>{row.original.position}</p>,
   }),
   columnHelper.display({
     id: "wallet_address",
+    header: "Trader",
     cell: ({ row }) => (
-      <div className="ml-4 flex flex-1 items-center gap-2">
+      <div className="flex items-center gap-2">
         <UserAvatar size={16} address={row.original.wallet_address} hasOpenTrade={false} />
         <p>{formatAddress(row.original.wallet_address, 3)}</p>
         <CopyButton text={row.original.wallet_address} size={12} />
@@ -28,7 +30,13 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    id: "value",
+    id: "currency_value",
+    header: "Value",
+    cell: ({ row }) => <Cell colorCoded={false} value={row.original.value} />,
+  }),
+  columnHelper.display({
+    id: "percentage_value",
+    header: "Value",
     cell: ({ row }) => <Cell percentage colorCoded={false} value={row.original.value} />,
   }),
 ]

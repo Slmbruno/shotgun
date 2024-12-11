@@ -1,32 +1,48 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { TraderRank } from "../../hooks/useTraderRankQuery"
+import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
+  HeaderTableRow,
   Table,
   TableBody,
   TableCell,
   TableFallback,
+  TableHead,
+  TableHeader,
   TableRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { LeaderboardTab } from "~/app/trader-leaderboard/page"
 import { cn } from "~/utils"
 import { columns } from "./columns"
 
 interface Props {
   tableData: TraderRank[]
   isLoading: boolean
+  tab: LeaderboardTab
 }
 
-const TraderRanksTable = ({ tableData, isLoading }: Props) => {
+const TraderRanksTable = ({ tableData, isLoading, tab }: Props) => {
   const data = useMemo<TraderRank[]>(() => {
-    return isLoading ? Array(10).fill({}) : tableData
+    return isLoading ? Array(20).fill({}) : tableData
   }, [isLoading, tableData])
+
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        currency_value: tab !== "win_rate",
+        percentage_value: tab === "win_rate",
+      }),
+      [tab]
+    )
+  )
 
   const columnsData = useMemo(
     () =>
@@ -35,16 +51,38 @@ const TraderRanksTable = ({ tableData, isLoading }: Props) => {
         : columns,
     [isLoading]
   )
+
   const table = useReactTable<TraderRank>({
     data,
     columns: columnsData,
+    state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
     debugTable: true,
     manualPagination: true,
   })
 
   return (
-    <TableWrapper className="lg:rounded-none lg:border-none">
+    <TableWrapper>
+      <table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn(header.id === "position" ? "w-12" : "flex-1", {
+                    "justify-end":
+                      header.id === "currency_value" || header.id === "percentage_value",
+                  })}
+                />
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
+
       <Table>
         <TableBody>
           {table.getRowModel().rows?.length ? (
@@ -54,7 +92,9 @@ const TraderRanksTable = ({ tableData, isLoading }: Props) => {
                   <TableCell
                     key={cell.id}
                     className={cn("!p-2", cell.column.id === "position" ? "w-12" : "flex-1", {
-                      "justify-end": cell.column.id === "value",
+                      "justify-end":
+                        cell.column.id === "currency_value" ||
+                        cell.column.id === "percentage_value",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
