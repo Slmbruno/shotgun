@@ -6,13 +6,6 @@ import useTraderRankQuery, { TraderRank } from "../traders/[traderAddress]/hooks
 
 import TraderRanksTable from "../traders/[traderAddress]/_components/TraderRanksTable"
 import { TabSwitch } from "~/components/ui"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select"
 
 import { ProtocolKeys } from "~/constants/protocols"
 import { useAccountStore } from "~/stores"
