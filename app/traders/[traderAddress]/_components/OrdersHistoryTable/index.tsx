@@ -102,7 +102,7 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
   }
 
   return (
-    <TableWrapper className="lg:rounded-none lg:border-none">
+    <TableWrapper>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (

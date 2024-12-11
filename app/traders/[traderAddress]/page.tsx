@@ -71,6 +71,10 @@ const TraderPage = () => {
       return <OpenOrdersTable address={traderAddress} protocol={protocol} />
     }
 
+    if (activeTab === "Order History") {
+      return <OrdersHistoryTable address={traderAddress} protocol={protocol} />
+    }
+
     if (activeTab === "Activity Feed") {
       return (
         <ActivityFeed
@@ -181,16 +185,7 @@ const TraderPage = () => {
             tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
           />
 
-          <div className="flex min-h-0 flex-1 gap-6">
-            <>
-              {renderContent()}
-              <div className="flex h-full w-[400px] shrink-0 flex-col gap-6">
-                <Card className="min-h-0 flex-1" title="ORDER HISTORY" Icon={Book}>
-                  <OrdersHistoryTable address={traderAddress} protocol={protocol} />
-                </Card>
-              </div>
-            </>
-          </div>
+          <div className="flex min-h-0 flex-1 gap-6">{renderContent()}</div>
         </div>
       </div>
     )
