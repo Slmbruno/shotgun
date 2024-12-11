@@ -1,24 +1,21 @@
 import React, { useMemo } from "react"
-import { ArrowUpRight } from "lucide-react"
 
 import { useTierStatsQuery, useTraderTimeSeries } from "../../hooks"
-import useAllocation from "../hooks/useAllocation"
-import useBalances from "../hooks/useBalances"
-import usePulsarApi from "../hooks/usePulsarApi"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import LineChart from "~/components/LineChart"
 import Loader from "~/components/Loader"
 import { Cell } from "~/components/tableCells"
-import { Separator, Skeleton } from "~/components/ui"
+import { Skeleton } from "~/components/ui"
 
 import { ProtocolKeys } from "~/constants/protocols"
 import { Tier } from "~/types"
 import { cn, getTimeDifference } from "~/utils"
 import { formatPercentage } from "~/utils/format"
 import { mapTimeSeriesData } from "~/utils/timeSeries"
-import PieChart from "./PieChart"
+import PortfolioStats from "./PortfolioStats"
 import RankStats from "./RankStats"
+import StatsCarousel from "./StatsCarousel"
 
 interface WrapperProps {
   children: React.ReactNode
@@ -47,18 +44,6 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
-
-  const pulsarApiQuery = usePulsarApi(traderAddress)
-
-  const totalAssets = useBalances(
-    pulsarApiQuery?.data?.tokens.stats || [],
-    pulsarApiQuery?.data?.integrations.stats || []
-  )
-
-  const allocation = useAllocation(
-    pulsarApiQuery?.data?.tokens.stats || [],
-    pulsarApiQuery?.data?.integrations.stats || []
-  )
 
   const timeSeriesData = useMemo(() => {
     if (!timeSeriesQuery.data || timeSeriesQuery.isLoading) return []
@@ -139,81 +124,21 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
         <p className="text-text-secondary">Total Orders</p>
       </Wrapper>
 
-      <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-3 lg:col-span-3">
-        <RankStats protocol={protocol} traderAddress={traderAddress} />
+      <Wrapper className="relative col-span-2 row-span-3 flex flex-col lg:order-3 lg:col-span-3">
+        {isDesktop ? (
+          <RankStats protocol={protocol} traderAddress={traderAddress} />
+        ) : (
+          <div>
+            <StatsCarousel protocol={protocol} traderAddress={traderAddress} />
+          </div>
+        )}
       </Wrapper>
 
-      <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4 lg:col-span-3">
-        <div className="mb-2 flex items-center justify-between whitespace-nowrap font-bold">
-          <p>Portfolio Balance</p>
-          {pulsarApiQuery.isLoading ? (
-            <Skeleton className="h-4 w-14" />
-          ) : (
-            <p>{formatCurrency(totalAssets.totalAssets)}</p>
-          )}
-        </div>
-
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Wallet Tokens</p>
-
-          {pulsarApiQuery.isLoading ? (
-            <Skeleton className="h-4 w-24" />
-          ) : (
-            <p className="text-text-secondary">
-              <span className="mr-1 text-text-muted">
-                (
-                {formatPercentage((totalAssets.totalTokens / totalAssets.totalAssets) * 100, {
-                  precision: 2,
-                })}
-                )
-              </span>
-              {formatCurrency(totalAssets.totalTokens)}
-            </p>
-          )}
-        </div>
-
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">DeFi Holdings</p>
-
-          {pulsarApiQuery.isLoading ? (
-            <Skeleton className="h-4 w-24" />
-          ) : (
-            <p className="text-text-secondary">
-              <span className="mr-1 text-text-muted">
-                (
-                {formatPercentage(
-                  ((totalAssets.totalAssets - totalAssets.totalTokens) / totalAssets.totalAssets) *
-                    100,
-                  { precision: 2 }
-                )}
-                )
-              </span>
-              {formatCurrency(totalAssets.totalAssets - totalAssets.totalTokens)}
-            </p>
-          )}
-        </div>
-
-        <Separator className="my-4" />
-
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="font-bold">Token Allocation</p>
-          <a
-            href={`${process.env.NEXT_PUBLIC_PULSAR_BASE_URL}?active=${traderAddress}`}
-            target="_blank"
-            rel="noopener noreferer"
-            className="flex items-center gap-1 text-text-secondary"
-          >
-            Pulsar Finance
-            <ArrowUpRight size={12} />
-          </a>
-        </div>
-
-        <PieChart
-          data={allocation.tokens}
-          totalValue={allocation.totalValue}
-          isLoading={pulsarApiQuery.isLoading}
-        />
-      </Wrapper>
+      {isDesktop && (
+        <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4 lg:col-span-3">
+          <PortfolioStats traderAddress={traderAddress} />
+        </Wrapper>
+      )}
 
       <Wrapper className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-2 lg:order-7 lg:col-span-4">
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
@@ -262,7 +187,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">Profit Rate</p>
-          {pulsarApiQuery.isLoading ? (
+          {tierStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
             <p>{formatPercentage(tierStatsQuery.data?.profit_rate)}</p>
@@ -271,7 +196,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-text-secondary">Followers</p>
 
-          {pulsarApiQuery.isLoading ? (
+          {tierStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
             <p>{tierStatsQuery.data?.number_followers}</p>
