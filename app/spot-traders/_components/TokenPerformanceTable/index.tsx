@@ -52,7 +52,6 @@ const TokenPerformanceTable = ({ address }: Props) => {
     manualPagination: true,
   })
 
-  console.log("tableData", tableData)
   return (
     <TableWrapper>
       <table>

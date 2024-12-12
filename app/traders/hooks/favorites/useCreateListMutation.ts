@@ -11,20 +11,20 @@ export type AddFavoritesMutationInputArgs = {
   favWalletAddress?: string
 }
 
-const useAddFavoritesListMutation = () => {
+const useCreateListMutation = () => {
   const queryClient = useQueryClient()
 
   const wallet = useAccountStore((s) => s.wallet)
 
+  const ownerAddress = wallet?.address || ""
+
   return useMutation<unknown, ApiError, AddFavoritesMutationInputArgs>({
     mutationKey: ["addFavoritesListMutation"],
-    mutationFn: async ({ name, favWalletAddress }) => {
-      const url = new URL(`${apiBaseUrl}/favorites/new_list`)
+    mutationFn: async ({ name }) => {
+      const url = new URL(`${apiBaseUrl}/favorites/create-new-list`)
 
-      url.searchParams.append("wallet_address", wallet?.address || "")
-      url.searchParams.append("name", name)
-
-      if (favWalletAddress) url.searchParams.append("fav_wallet_address", favWalletAddress)
+      url.searchParams.append("owner_address", ownerAddress)
+      url.searchParams.append("favorite_list_name", name)
 
       const res = await fetch(url.toString(), {
         method: "POST",
@@ -38,10 +38,10 @@ const useAddFavoritesListMutation = () => {
     },
     onSettled: async () => {
       return await queryClient.invalidateQueries({
-        queryKey: queryKeys.favoritesLists(wallet?.address || ""),
+        queryKey: queryKeys.userLists(ownerAddress),
       })
     },
   })
 }
 
-export default useAddFavoritesListMutation
+export default useCreateListMutation

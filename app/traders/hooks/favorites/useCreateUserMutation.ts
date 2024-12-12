@@ -17,6 +17,7 @@ const getCookieValue = (): string | undefined => {
 
   return undefined
 }
+
 // TODO
 const deleteCookie = () => {
   document.cookie = `referral=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`

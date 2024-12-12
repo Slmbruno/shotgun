@@ -10,6 +10,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
 import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
+import useGetFavorite from "../hooks/favorites/useGetFavorite"
 
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
@@ -58,6 +59,8 @@ const TraderPage = () => {
 
   const { traderAddress } = useParams<{ traderAddress: string }>()
 
+  const favoriteQuery = useGetFavorite(traderAddress)
+
   const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
   const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
 
@@ -99,8 +102,8 @@ const TraderPage = () => {
         </Head>
 
         <div className="flex size-full flex-col">
-          <div className="mb-4 flex items-center justify-between">
-            <div className="flex items-center gap-4">
+          <div className="mb-4 flex items-center justify-between gap-20">
+            <div className="flex items-center gap-4 truncate">
               <Link
                 href="/traders"
                 className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
@@ -111,7 +114,17 @@ const TraderPage = () => {
               <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
                 <Avatar string={traderAddress} size={40} />
               </div>
-              <p className="text-2xl">{formatAddress(traderAddress)}</p>
+
+              {favoriteQuery.isLoading ? (
+                <Skeleton className="h-8 w-40" />
+              ) : favoriteQuery.data?.user_name ? (
+                <div className="flex items-end truncate">
+                  <p className="mr-1 truncate text-2xl"> {favoriteQuery.data?.user_name}</p>
+                  <p className="text-text-secondary">({formatAddress(traderAddress)})</p>
+                </div>
+              ) : (
+                <p className="text-2xl">{formatAddress(traderAddress)}</p>
+              )}
 
               <div className="flex items-center gap-2">
                 <div className="rounded-full bg-white/10 px-2 py-0.5">
@@ -168,7 +181,7 @@ const TraderPage = () => {
               </div>
             </div>
             {lastSeen[traderAddress] && (
-              <p className="text-text-muted">
+              <p className="text-nowrap text-text-muted">
                 Last seen {getEllapsedTime(lastSeen[traderAddress])}
               </p>
             )}

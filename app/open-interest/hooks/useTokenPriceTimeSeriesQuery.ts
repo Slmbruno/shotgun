@@ -18,7 +18,7 @@ const useTokenPriceTimeSeriesQuery = (args: TokenPriceTimeSeriesArgs) => {
   return useQuery<ApiResponse>({
     queryKey: queryKeys.tokenPriceTimeSeries(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/token-prices/timeseries`)
+      const url = new URL(`${apiBaseUrl}/tokens/price-timeseries`)
 
       url.searchParams.append("token", args.token)
       url.searchParams.append("tier", args.tier.toString())

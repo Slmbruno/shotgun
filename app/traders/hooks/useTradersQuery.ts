@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
@@ -29,7 +29,7 @@ type QueryArgs = {
   traderAddresses?: string[]
 }
 
-const useTradersQuery = (args: QueryArgs) => {
+const useTradersQuery = (args: QueryArgs, queryOptions?: Partial<UseQueryOptions<ApiResponse>>) => {
   const pagination = useSettingsStore((s) => s.pagination)
   const { setPagination } = useSettingsStore((s) => s.actions)
 
@@ -82,6 +82,7 @@ const useTradersQuery = (args: QueryArgs) => {
         return data
       })
     },
+    ...queryOptions,
   })
 }
 

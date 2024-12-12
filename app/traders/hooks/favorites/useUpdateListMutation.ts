@@ -7,37 +7,41 @@ import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../../queryKeys"
 
 export type UpdateFavoritesListMutationInputArgs = {
-  listId: string
   name: string
+  listId: string
 }
 
-const useUpdateFavoritesListMutation = () => {
+const useUpdateListMutation = () => {
   const queryClient = useQueryClient()
 
   const wallet = useAccountStore((s) => s.wallet)
 
+  const ownerAddress = wallet?.address || ""
+
   return useMutation<unknown, ApiError, UpdateFavoritesListMutationInputArgs>({
     mutationKey: ["updateFavoritesListMutation"],
-    mutationFn: async ({ listId, name }) => {
-      const res = await fetch(
-        `${apiBaseUrl}/favorites/update_list?list_id=${listId}&name=${name}`,
-        {
-          method: "PUT",
-          headers: {
-            accept: "application/json",
-            "Content-Type": "application/json",
-          },
-        }
-      )
+    mutationFn: async ({ name, listId }) => {
+      const url = new URL(`${apiBaseUrl}/favorites/update-list`)
+
+      url.searchParams.append("name", name)
+      url.searchParams.append("list_id", listId)
+
+      const res = await fetch(url.toString(), {
+        method: "PUT",
+        headers: {
+          accept: "application/json",
+          "Content-Type": "application/json",
+        },
+      })
 
       return handleApiResponse(res)
     },
     onSettled: async () => {
       return await queryClient.invalidateQueries({
-        queryKey: queryKeys.favoritesLists(wallet?.address || ""),
+        queryKey: queryKeys.userLists(ownerAddress),
       })
     },
   })
 }
 
-export default useUpdateFavoritesListMutation
+export default useUpdateListMutation

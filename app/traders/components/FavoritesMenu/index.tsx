@@ -1,14 +1,14 @@
 "use client"
 
-import React from "react"
+import React, { useState } from "react"
 import { useMutationState } from "@tanstack/react-query"
-import { Ellipsis, Plus, Trash2 } from "lucide-react"
+import { Edit, Ellipsis, Plus, Trash2 } from "lucide-react"
 import { parseAsInteger, useQueryState } from "nuqs"
 
-import { AddFavoritesMutationInputArgs } from "../../hooks/favorites/useAddFavoritesListMutation"
-import useDeleteFavoritesListMutation from "../../hooks/favorites/useDeleteFavoritesListMutation"
-import useGetFavoritesLists from "../../hooks/favorites/useGetFavoritesLists"
-import { UpdateFavoritesListMutationInputArgs } from "../../hooks/favorites/useUpdateFavoritesListMutation"
+import { AddFavoritesMutationInputArgs } from "../../hooks/favorites/useCreateListMutation"
+import useDeleteListMutation from "../../hooks/favorites/useDeleteListMutation"
+import useGetUserLists from "../../hooks/favorites/useGetUserLists"
+import { UpdateFavoritesListMutationInputArgs } from "../../hooks/favorites/useUpdateListMutation"
 
 import ConnectButton from "~/components/ConnectButton"
 import { DialogTrigger } from "~/components/ui/Dialog"
@@ -25,7 +25,7 @@ const Indicator = () => (
 )
 
 const FavoritesMenu = () => {
-  const { data: favoritesLists } = useGetFavoritesLists()
+  const { data: favoritesLists } = useGetUserLists()
 
   const wallet = useAccountStore((s) => s.wallet)
   const variables = useMutationState<AddFavoritesMutationInputArgs>({
@@ -58,7 +58,12 @@ const FavoritesMenu = () => {
           <List
             className="opacity-50"
             index={(favoritesLists?.length ?? 0) + 1}
-            list={{ id: "", list_users: [], name: variables[0].name, wallet_address: "" }}
+            list={{
+              id: "",
+              favorite_users_list: [],
+              favorite_list_name: variables[0].name,
+              owner_wallet_address: wallet.address,
+            }}
           />
         )}
       </div>
@@ -73,14 +78,13 @@ type ListProps = {
 }
 
 function List({ list, index, className }: ListProps) {
-  const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
+  const [isOpen, setIsOpen] = useState(false)
+  const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger)
 
-  const deleteMutation = useDeleteFavoritesListMutation()
+  const deleteListMutation = useDeleteListMutation()
 
   const handleClick = () => {
-    // e.preventDefault()
-
-    deleteMutation.mutate(
+    deleteListMutation.mutate(
       { listId: list.id },
       {
         onSettled: () => {
@@ -102,8 +106,7 @@ function List({ list, index, className }: ListProps) {
 
   return (
     <div
-      key={list.id}
-      onClick={() => setListIdx(index)}
+      onClick={() => setListIdx((prev) => (prev === index ? null : index))}
       className={cn(
         "relative flex items-center justify-between px-4 py-3",
         { "border-t border-border-secondary": index !== 0 },
@@ -117,26 +120,39 @@ function List({ list, index, className }: ListProps) {
 
       <div>
         <p className={cn(isUpdating ? "opacity-50" : "")}>
-          {isUpdating ? variables[0].name : list.name}
+          {isUpdating ? variables[0].name : list.favorite_list_name}
         </p>
         <p className="text-text-secondary">
-          {list.list_users.length} Trader{list.list_users.length === 1 ? "" : "s"}
+          {list.favorite_users_list.length} Trader{list.favorite_users_list.length === 1 ? "" : "s"}
         </p>
       </div>
 
-      <Popover>
-        <PopoverTrigger onClick={(e) => e.stopPropagation()}>
-          <button className="group p-1">
-            <Ellipsis size={16} className="stroke-text-secondary group-hover:stroke-white" />
-          </button>
+      <Popover open={isOpen} onOpenChange={setIsOpen}>
+        <PopoverTrigger onClick={(e) => e.stopPropagation()} className="group p-1">
+          <Ellipsis size={16} className="stroke-text-secondary group-hover:stroke-white" />
         </PopoverTrigger>
 
         <PopoverContent align="end" className="!p-0">
           <div className="flex flex-col">
-            <EditListDialog listId={list.id} name={list.name} />
+            <EditListDialog
+              listId={list.id}
+              name={list.favorite_list_name}
+              onSubmitClick={() => setIsOpen(false)}
+            >
+              <DialogTrigger
+                onClick={(e) => e.stopPropagation()}
+                className="flex w-full items-center gap-2 p-3 text-text-secondary hover:text-white"
+              >
+                <Edit size={16} />
+                <p>Rename</p>
+              </DialogTrigger>
+            </EditListDialog>
 
             <button
-              onClick={handleClick}
+              onClick={(e) => {
+                e.stopPropagation()
+                handleClick()
+              }}
               className="flex items-center gap-2 p-3 text-text-secondary hover:text-white"
             >
               <Trash2 size={16} />

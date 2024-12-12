@@ -2,11 +2,10 @@
 
 import React, { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Edit } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import useUpdateFavoritesListMutation from "../../hooks/favorites/useUpdateFavoritesListMutation"
+import useUpdateListMutation from "../../hooks/favorites/useUpdateListMutation"
 
 import { Button, Input } from "~/components/ui"
 import {
@@ -16,7 +15,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "~/components/ui/Dialog"
 
 const FormSchema = z.object({
@@ -27,9 +25,11 @@ type Form = z.infer<typeof FormSchema>
 type Props = {
   listId: string
   name: string
+  children: React.ReactNode
+  onSubmitClick: () => void
 }
 
-const EditListDialog = ({ listId, name }: Props) => {
+const EditListDialog = ({ listId, children, name, onSubmitClick }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const {
     register,
@@ -40,10 +40,10 @@ const EditListDialog = ({ listId, name }: Props) => {
     defaultValues: { name: name },
   })
 
-  const { mutate } = useUpdateFavoritesListMutation()
+  const updateListMutation = useUpdateListMutation()
 
   const onSubmit = (data: Form) => {
-    mutate(
+    updateListMutation.mutate(
       { listId: listId, name: data.name },
       {
         onSettled: () => {
@@ -51,16 +51,13 @@ const EditListDialog = ({ listId, name }: Props) => {
         },
       }
     )
+
+    onSubmitClick()
   }
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger className="w-full">
-        <button className="flex items-center gap-2 p-3 text-text-secondary hover:text-white">
-          <Edit size={16} />
-          <p>Rename</p>
-        </button>
-      </DialogTrigger>
+      {children}
 
       <DialogContent>
         <DialogHeader>

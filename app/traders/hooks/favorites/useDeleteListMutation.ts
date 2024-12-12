@@ -3,58 +3,48 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { useAccountStore } from "~/stores"
-import handleApiResponse from "~/utils/api"
+import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../../queryKeys"
 import { FavoritesList } from "../../types"
 
 type InputArgs = {
   listId: string
-  walletAddress: string
 }
 
-const useAddUserToFavoritesListMutation = () => {
-  const wallet = useAccountStore((s) => s.wallet)
-
+const useDeleteListMutation = () => {
   const queryClient = useQueryClient()
 
-  const queryKey = queryKeys.favoritesLists(wallet?.address || "")
+  const wallet = useAccountStore((s) => s.wallet)
 
-  return useMutation<FavoritesList[], any, InputArgs>({
-    mutationFn: async ({ listId, walletAddress }) => {
-      const url = new URL(`${apiBaseUrl}/favorites/new_favorite_user`)
+  const queryKey = queryKeys.userLists(wallet?.address || "")
+
+  return useMutation<unknown, ApiError, InputArgs, FavoritesList[]>({
+    mutationFn: async ({ listId }) => {
+      const url = new URL(`${apiBaseUrl}/favorites/delete-list`)
 
       url.searchParams.append("list_id", listId)
-      url.searchParams.append("wallet_address", walletAddress)
 
       const res = await fetch(url.toString(), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: "DELETE",
+        headers: {
+          accept: "application/json",
+          "Content-Type": "application/json",
+        },
       })
 
       return handleApiResponse(res)
     },
-    onMutate: async ({ listId, walletAddress }) => {
+    onMutate: async ({ listId }) => {
       // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
       await queryClient.cancelQueries({ queryKey })
 
       // Snapshot the previous value
       const previous = queryClient.getQueryData<FavoritesList[]>(queryKey)
 
-      if (previous) {
-        // Optimistically update to the new value
-        queryClient.setQueryData<FavoritesList[]>(queryKey, (old) =>
-          old?.map((list) => {
-            if (list.id === listId) {
-              return {
-                ...list,
-                list_users: [...list.list_users, walletAddress],
-              }
-            }
-
-            return list
-          })
-        )
-      }
+      // Optimistically update to the new value
+      queryClient.setQueryData<FavoritesList[]>(queryKey, (old) =>
+        old?.filter((list) => list.id !== listId)
+      )
 
       // Return a context object with the snapshotted value
       return previous
@@ -69,4 +59,4 @@ const useAddUserToFavoritesListMutation = () => {
   })
 }
 
-export default useAddUserToFavoritesListMutation
+export default useDeleteListMutation

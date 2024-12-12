@@ -16,7 +16,8 @@ import {
 import { useIsDesktop } from "../../hooks"
 import { useTraderInsightsQuery, useTradersQuery } from "./hooks"
 import useFavoritesTraderInsightsQuery from "./hooks/favorites/useFavoritesTraderInsightsQuery"
-import useGetFavoritesLists from "./hooks/favorites/useGetFavoritesLists"
+import useGetFavorites from "./hooks/favorites/useGetFavorites"
+import useGetUserLists from "./hooks/favorites/useGetUserLists"
 
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
@@ -62,7 +63,7 @@ const Traders = () => {
     { tier, activeTab, openOrders, protocols, sortBy, sortDir, page, pageSize, listIdx },
     setParams,
   ] = useQueryStates({
-    listIdx: parseAsInteger.withDefault(0),
+    listIdx: parseAsInteger,
     activeTab: parseAsStringLiteral(tabs).withDefault("discovery"),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),
@@ -79,53 +80,60 @@ const Traders = () => {
   const filters = useSettingsStore((s) => s.filters)
   const { cleanupLastSeen } = useAccountStore((s) => s.actions)
 
-  const { data: favoritesLists } = useGetFavoritesLists()
-
-  const traderAddresses = useMemo(() => {
-    if (activeTab !== "favorites") return []
-
-    const favoriteAddressesList = new Set<string>()
-
-    favoritesLists?.forEach((list, index) => {
-      if (index !== listIdx) return
-      list.list_users.forEach((address) => favoriteAddressesList.add(address))
-    })
-
-    return Array.from(favoriteAddressesList)
-  }, [activeTab, favoritesLists, listIdx])
-
-  const tradersQuery = useTradersQuery({
-    tier,
-    page,
-    sortBy,
-    sortDir,
-    protocols,
-    traderAddresses,
-    limit: pageSize,
-    offset: pageSize * page,
-    hasOpenTrade: openOrders,
-    filters: Object.values(filters).filter((filter) => filter.isActive),
-  })
-
-  const traderInsightsQuery = useTraderInsightsQuery(
-    tier,
-    protocols,
-    Object.values(filters).filter((filter) => filter.isActive)
-  )
+  const { data: favorites } = useGetFavorites()
+  const { data: favoritesLists } = useGetUserLists()
 
   const selectedList = useMemo(() => {
-    if (!favoritesLists || favoritesLists.length === 0) {
+    if (!favoritesLists || favoritesLists.length === 0 || listIdx === null) {
       return null
     }
 
     return favoritesLists[listIdx]
   }, [favoritesLists, listIdx])
 
+  //TODO: do this directly???
+  const traderAddresses = useMemo(() => {
+    if (activeTab !== "favorites") return []
+
+    const favoriteAddressesList = new Set<string>()
+    if (selectedList) {
+      selectedList.favorite_users_list.forEach((address) => favoriteAddressesList.add(address))
+    } else {
+      favorites?.forEach((list) => favoriteAddressesList.add(list.user_wallet_address))
+    }
+
+    return Array.from(favoriteAddressesList)
+  }, [activeTab, favorites, selectedList])
+
+  const tradersQuery = useTradersQuery(
+    {
+      tier,
+      page,
+      sortBy,
+      sortDir,
+      protocols,
+      traderAddresses,
+      limit: pageSize,
+      offset: pageSize * page,
+      hasOpenTrade: openOrders,
+      filters: Object.values(filters).filter((filter) => filter.isActive),
+    },
+    { enabled: Boolean(activeTab === "discovery" || favorites) }
+  )
+
+  const traderInsightsQuery = useTraderInsightsQuery(
+    tier,
+    protocols,
+    Object.values(filters).filter((filter) => filter.isActive),
+    { enabled: activeTab === "discovery" }
+  )
+
   const favoritesTraderInsightsQuery = useFavoritesTraderInsightsQuery(
     tier,
     protocols,
     Object.values(filters).filter((filter) => filter.isActive),
-    selectedList?.id || null
+    selectedList?.id || null,
+    { enabled: activeTab === "favorites" }
   )
 
   const { data, isLoading } = useMemo<UseQueryResult<TraderInsightsType, Error>>(() => {
@@ -156,7 +164,7 @@ const Traders = () => {
             />
 
             <TradersTable
-              data={selectedList?.list_users.length === 0 ? undefined : tradersQuery.data}
+              data={selectedList?.favorite_users_list.length === 0 ? undefined : tradersQuery.data}
               isLoading={tradersQuery.isPending}
             />
           </div>
@@ -167,7 +175,7 @@ const Traders = () => {
                 <FiltersMenu />
               </Card>
             ) : (
-              <Card title="Favorites List" className="min-h-0 flex-1" Icon={Star}>
+              <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
                 <FavoritesMenu />
               </Card>
             )}

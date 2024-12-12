@@ -15,7 +15,7 @@ import {
 
 import { useTraderInsightsQuery } from "../traders/hooks"
 import useFavoritesTraderInsightsQuery from "../traders/hooks/favorites/useFavoritesTraderInsightsQuery"
-import useGetFavoritesLists from "../traders/hooks/favorites/useGetFavoritesLists"
+import useGetFavoritesLists from "../traders/hooks/favorites/useGetFavorites"
 import { useSpotStatsQuery } from "./_hooks"
 
 import { FavoritesMenu, FiltersMenu, TraderInsights } from "../traders/components"
@@ -36,7 +36,7 @@ const SpotTradersPage = () => {
     { tier, activeTab, openOrders, protocols, sortBy, sortDir, page, pageSize, listIdx },
     setParams,
   ] = useQueryStates({
-    listIdx: parseAsInteger.withDefault(0),
+    listIdx: parseAsInteger,
     activeTab: parseAsStringLiteral(tabs).withDefault("discovery"),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),
@@ -52,26 +52,13 @@ const SpotTradersPage = () => {
 
   const { data: favoritesLists } = useGetFavoritesLists()
 
-  const traderAddresses = useMemo(() => {
-    if (activeTab !== "favorites") return []
-
-    const favoriteAddressesList = new Set<string>()
-
-    favoritesLists?.forEach((list, index) => {
-      if (index !== listIdx) return
-      list.list_users.forEach((address) => favoriteAddressesList.add(address))
-    })
-
-    return Array.from(favoriteAddressesList)
-  }, [activeTab, favoritesLists, listIdx])
-
   const spotsQuery = useSpotStatsQuery({
     tier,
     page,
     sortBy,
     sortDir,
     protocols,
-    traderAddresses,
+    traderAddresses: [],
     limit: pageSize,
     offset: pageSize * page,
     hasOpenTrade: openOrders,
@@ -81,11 +68,12 @@ const SpotTradersPage = () => {
   const traderInsightsQuery = useTraderInsightsQuery(
     tier,
     protocols,
-    Object.values(filters).filter((filter) => filter.isActive)
+    Object.values(filters).filter((filter) => filter.isActive),
+    { enabled: activeTab === "discovery" }
   )
 
   const selectedList = useMemo(() => {
-    if (!favoritesLists || favoritesLists.length === 0) {
+    if (!favoritesLists || favoritesLists.length === 0 || listIdx === null) {
       return null
     }
 
@@ -96,7 +84,8 @@ const SpotTradersPage = () => {
     tier,
     protocols,
     Object.values(filters).filter((filter) => filter.isActive),
-    selectedList?.id || null
+    selectedList?.id || null,
+    { enabled: activeTab === "favorites" }
   )
 
   const { data, isLoading } = useMemo<UseQueryResult<TraderInsightsType, Error>>(() => {
@@ -114,7 +103,7 @@ const SpotTradersPage = () => {
           <FiltersMenu />
         </Card>
       ) : (
-        <Card title="Favorites List" className="min-h-0 flex-1" Icon={Star}>
+        <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
           <FavoritesMenu />
         </Card>
       )}

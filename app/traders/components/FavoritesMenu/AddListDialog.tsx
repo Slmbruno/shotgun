@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import useAddFavoritesListMutation from "../../hooks/favorites/useAddFavoritesListMutation"
+import useCreateListMutation from "../../hooks/favorites/useCreateListMutation"
 
 import { Button, Input } from "~/components/ui"
 import {
@@ -31,17 +31,14 @@ const AddListDialog = ({ children }: Props) => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<Form>({
-    resolver: zodResolver(FormSchema),
-    defaultValues: { name: "" },
-  })
+  } = useForm<Form>({ resolver: zodResolver(FormSchema), defaultValues: { name: "" } })
 
-  const addFavoritesListMutation = useAddFavoritesListMutation()
+  const createListMutation = useCreateListMutation()
 
   const onSubmit = (data: Form, e: any) => {
     e.preventDefault()
 
-    addFavoritesListMutation.mutate({ name: data.name })
+    createListMutation.mutate({ name: data.name })
   }
 
   return (

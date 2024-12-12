@@ -1,19 +1,21 @@
 "useClient"
 
 import React, { MouseEvent, useEffect, useMemo, useState } from "react"
-import { DialogTrigger } from "@radix-ui/react-dialog"
 import { Popover } from "@radix-ui/react-popover"
 import { Separator } from "@radix-ui/react-separator"
 import { Check, Edit, Plus, Search, Star } from "lucide-react"
 import { toast } from "sonner"
 
-import useAddFavoritesListMutation from "../../hooks/favorites/useAddFavoritesListMutation"
-import useGetFavoritesLists from "../../hooks/favorites/useGetFavoritesLists"
-import useAddUserToFavoritesListMutation from "~/app/traders/hooks/favorites/useAddUserToFavoritesListMutation"
-import useDeleteUserToFavoritesListMutation from "~/app/traders/hooks/favorites/useDeleteUserToFavoritesListMutation"
+import useAddUserToListMutation from "../../hooks/favorites/useAddUserToListMutation"
+import useCreateFavoriteUserMutation from "../../hooks/favorites/useCreateFavoriteUserMutation"
+import useGetFavorites from "../../hooks/favorites/useGetFavorites"
+import useGetUserLists from "../../hooks/favorites/useGetUserLists"
+import useUpdateUserMutation from "../../hooks/favorites/useUpdateUserMutation"
+import useDeleteUserFromListMutation from "~/app/traders/hooks/favorites/useDeleteUserFromListMutation"
 
 import AddListDialog from "~/app/traders/components/FavoritesMenu/AddListDialog"
 import { Button, Input } from "~/components/ui"
+import { DialogTrigger } from "~/components/ui/Dialog"
 import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -21,6 +23,7 @@ import { FavoritesList } from "~/app/traders/types"
 import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 import { formatAddress } from "~/utils/format"
+import RemoveFavoriteDialog from "./RemoveFavoriteDialog"
 
 type Props = {
   traderAddress: string
@@ -33,18 +36,27 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
   const [inputValue, setInputValue] = useState("")
   const [selectedLists, setSelectedLists] = useState<string[]>([])
 
-  const { data: favoritesLists } = useGetFavoritesLists()
+  const { data: favorites } = useGetFavorites()
+  const { data: favoritesLists } = useGetUserLists()
 
-  const addFavoritesListMutation = useAddFavoritesListMutation()
-  const { mutate: addUserToFavoritesListMutation } = useAddUserToFavoritesListMutation()
-  const { mutate: deleteUserToFavoritesListMutation } = useDeleteUserToFavoritesListMutation()
+  const { mutate: createNewFavoriteUserMutation } = useCreateFavoriteUserMutation()
+
+  const updateUserMutation = useUpdateUserMutation()
+  const addUserToListMutation = useAddUserToListMutation()
+  const deleteUserFromListMutation = useDeleteUserFromListMutation()
 
   const wallet = useAccountStore((s) => s.wallet)
+
+  const isFavorite = useMemo(() => {
+    if (!favorites || favorites.length === 0) return false
+
+    return favorites.some(({ user_wallet_address }) => user_wallet_address === traderAddress)
+  }, [favorites, traderAddress])
 
   const initialSelectedLists = useMemo(() => {
     return (
       favoritesLists
-        ?.filter((list) => list.list_users.includes(traderAddress))
+        ?.filter((list) => list.favorite_users_list.includes(traderAddress))
         .map((list) => list.id) || []
     )
   }, [traderAddress, favoritesLists])
@@ -53,33 +65,24 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
     setSelectedLists(initialSelectedLists)
   }, [initialSelectedLists])
 
-  const { isFavorite, listId } = useMemo(() => {
-    if (!favoritesLists || favoritesLists.length === 0) {
-      return {
-        listId: "",
-        isFavorite: false,
-      }
-    }
-
-    return {
-      listId: favoritesLists[0].id,
-      isFavorite: favoritesLists.some(({ list_users }) =>
-        list_users.some((address) => address === traderAddress)
-      ),
-    }
-  }, [traderAddress, favoritesLists])
+  const [name, setName] = useState(
+    favorites?.find((e) => e.user_wallet_address === traderAddress)?.user_name || traderAddress
+  )
 
   const hasChanges = useMemo(() => {
     const selectedSet = new Set(selectedLists)
     const initialSet = new Set(initialSelectedLists)
+
+    if (name !== "") return true
 
     if (selectedSet.size !== initialSet.size) return true
 
     for (const id in selectedSet) {
       if (!initialSet.has(id)) return true
     }
+
     return false
-  }, [selectedLists, initialSelectedLists])
+  }, [selectedLists, initialSelectedLists, name])
 
   const handleFavoritesClick = async (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
@@ -95,16 +98,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
       return
     }
 
-    if (!favoritesLists || favoritesLists?.length === 0) {
-      addFavoritesListMutation.mutate({
-        name: "Starred Traders",
-        favWalletAddress: traderAddress,
-      })
-
-      return
-    }
-
-    addUserToFavoritesListMutation({ walletAddress: traderAddress, listId })
+    createNewFavoriteUserMutation({ userAddress: traderAddress })
   }
 
   const handleClick = (
@@ -120,21 +114,28 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
   }
 
   const handleSubmit = () => {
-    // e.stopPropagation()
-
     const selectedSet = new Set(selectedLists)
     const initialSet = new Set(initialSelectedLists)
-
+    //TODO PROMISE.ALL
     favoritesLists?.forEach((list) => {
       const isSelected = selectedSet.has(list.id)
       const wasInitiallySelected = initialSet.has(list.id)
 
+      const listDetails = { listId: list.id, userAddress: traderAddress }
+
       if (isSelected && !wasInitiallySelected) {
-        addUserToFavoritesListMutation({ listId: list.id, walletAddress: traderAddress })
+        addUserToListMutation.mutate(listDetails)
       } else if (!isSelected && wasInitiallySelected) {
-        deleteUserToFavoritesListMutation({ listId: list.id, walletAddress: traderAddress })
+        deleteUserFromListMutation.mutate(listDetails)
       }
     })
+
+    const user = favorites?.find((e) => e.user_wallet_address === traderAddress)
+
+    if (user && name && user.user_name !== name) {
+      updateUserMutation.mutate({ userAddress: user.user_wallet_address, name })
+      setName("")
+    }
 
     setIsOpen(false)
   }
@@ -156,83 +157,90 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
   }, [isOpen, tableContainerRef])
 
   return (
-    <>
-      <Popover open={isOpen} onOpenChange={setIsOpen}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <PopoverTrigger
-              className="group grid place-content-center"
-              asChild
-              onClick={(e) => handleFavoritesClick(e)}
-            >
-              <button>
-                <Star
-                  size={size}
-                  className={cn("stroke-text-muted group-hover:stroke-primary", {
-                    ["fill-primary stroke-primary"]: isFavorite,
-                  })}
-                />
-              </button>
-            </PopoverTrigger>
-          </TooltipTrigger>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <PopoverTrigger
+            className="group grid place-content-center"
+            asChild
+            onClick={(e) => handleFavoritesClick(e)}
+          >
+            <button>
+              <Star
+                size={size}
+                className={cn("stroke-text-muted group-hover:stroke-primary", {
+                  ["fill-primary stroke-primary"]: isFavorite,
+                })}
+              />
+            </button>
+          </PopoverTrigger>
+        </TooltipTrigger>
 
-          <TooltipContent>
-            <p>Add to Favorites</p>
-          </TooltipContent>
-        </Tooltip>
+        <TooltipContent>
+          <p>Add to Favorites</p>
+        </TooltipContent>
+      </Tooltip>
 
-        <PopoverContent align="start" className="p-1" onClick={(e) => e.stopPropagation()}>
-          <div className="p-1">
-            <p className="text-text-secondary">Add to Favorites</p>
-            <div className="flex items-center justify-between rounded-lg bg-hover-secondary px-2 py-1">
-              <p>{formatAddress(traderAddress)}</p>
-              <Edit className="size-3" />
-            </div>
-          </div>
-
+      <PopoverContent align="start" className="p-1" onClick={(e) => e.stopPropagation()}>
+        <div className="p-1">
           <Input
-            inputSize="small"
-            placeholder="Find a list"
-            prefix={<Search className="size-4" />}
-            value={inputValue}
-            className="my-2 !rounded-md"
-            onChange={(e) => setInputValue(e.target.value)}
+            value={name}
+            className="!bg-hover-secondary"
+            sufix={<Edit className="size-3" />}
+            placeholder={formatAddress(traderAddress)}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+
+        <Input
+          inputSize="small"
+          placeholder="Find a list"
+          prefix={<Search className="size-4" />}
+          value={inputValue}
+          className="my-2 !rounded-md"
+          onChange={(e) => setInputValue(e.target.value)}
+        />
+
+        <AddListDialog>
+          <DialogTrigger asChild>
+            <button className="flex w-full items-center gap-2 rounded p-2 hover:bg-hover-surface1">
+              <Plus size={16} className="stroke-text-secondary" />
+              <p>New list</p>
+            </button>
+          </DialogTrigger>
+        </AddListDialog>
+
+        <Separator className="!bg-background-surface1" />
+
+        <div className="custom-scrollbar flex h-36 flex-col overflow-auto shadow-inner">
+          {favoritesLists
+            ?.filter((list) =>
+              inputValue === ""
+                ? true
+                : list.favorite_list_name.toLowerCase().includes(inputValue.toLowerCase())
+            )
+            .map((list) => (
+              <button
+                key={list.id}
+                onClick={(e) => handleClick(e, list)}
+                className="flex items-center justify-between rounded p-2 hover:bg-hover-surface1"
+              >
+                <p>{list.favorite_list_name}</p>
+
+                {selectedLists.includes(list.id) && <Check size={16} className="stroke-primary" />}
+              </button>
+            ))}
+        </div>
+
+        <div className="mt-1 flex justify-between gap-2 p-1">
+          <RemoveFavoriteDialog
+            address={traderAddress}
+            lists={
+              favoritesLists?.filter((e) => e.favorite_users_list.includes(traderAddress)) || []
+            }
           />
 
-          <AddListDialog>
-            <DialogTrigger asChild>
-              <button className="flex w-full items-center gap-2 rounded p-2 hover:bg-hover-surface1">
-                <Plus size={16} className="stroke-text-secondary" />
-                <p>New list</p>
-              </button>
-            </DialogTrigger>
-          </AddListDialog>
-
-          <Separator className="!bg-background-surface1" />
-
-          <div className="custom-scrollbar flex h-36 flex-col overflow-auto shadow-inner">
-            {favoritesLists
-              ?.filter((list) =>
-                inputValue === ""
-                  ? true
-                  : list.name.toLowerCase().includes(inputValue.toLowerCase())
-              )
-              .map((list) => (
-                <button
-                  key={list.id}
-                  onClick={(e) => handleClick(e, list)}
-                  className="flex items-center justify-between rounded p-2 hover:bg-hover-surface1"
-                >
-                  <p>{list.name}</p>
-
-                  {selectedLists.includes(list.id) && (
-                    <Check size={16} className="stroke-primary" />
-                  )}
-                </button>
-              ))}
-          </div>
-
-          <div className="mt-1 flex justify-end gap-2 p-1">
+          <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => setIsOpen(false)}>
               Cancel
             </Button>
@@ -241,9 +249,9 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
               Save
             </Button>
           </div>
-        </PopoverContent>
-      </Popover>
-    </>
+        </div>
+      </PopoverContent>
+    </Popover>
   )
 }
 

@@ -9,31 +9,31 @@ import { FavoritesList } from "../../types"
 
 type InputArgs = {
   listId: string
-  walletAddress: string
+  userAddress: string
 }
 
-const useDeleteUserToFavoritesListMutation = () => {
+const useAddUserToListMutation = () => {
   const wallet = useAccountStore((s) => s.wallet)
 
   const queryClient = useQueryClient()
 
-  const queryKey = queryKeys.favoritesLists(wallet?.address || "")
+  const queryKey = queryKeys.userLists(wallet?.address || "")
 
-  return useMutation<FavoritesList[], any, InputArgs, FavoritesList[]>({
-    mutationFn: async ({ listId, walletAddress }) => {
-      const url = new URL(`${apiBaseUrl}/favorites/delete_favorite_user_from_list`)
+  return useMutation<FavoritesList[], any, InputArgs>({
+    mutationFn: async ({ listId, userAddress }) => {
+      const url = new URL(`${apiBaseUrl}/favorites/add-favorite-user-to-list`)
 
       url.searchParams.append("list_id", listId)
-      url.searchParams.append("wallet_address", walletAddress)
+      url.searchParams.append("user_address", userAddress)
 
       const res = await fetch(url.toString(), {
-        method: "DELETE",
+        method: "POST",
         headers: { "Content-Type": "application/json" },
       })
 
       return handleApiResponse(res)
     },
-    onMutate: async ({ listId, walletAddress }) => {
+    onMutate: async ({ listId, userAddress }) => {
       // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
       await queryClient.cancelQueries({ queryKey })
 
@@ -47,7 +47,7 @@ const useDeleteUserToFavoritesListMutation = () => {
             if (list.id === listId) {
               return {
                 ...list,
-                list_users: list.list_users.filter((user) => user !== walletAddress),
+                list_users: [...list.favorite_users_list, userAddress],
               }
             }
 
@@ -69,4 +69,4 @@ const useDeleteUserToFavoritesListMutation = () => {
   })
 }
 
-export default useDeleteUserToFavoritesListMutation
+export default useAddUserToListMutation
