@@ -12,7 +12,7 @@ import {
 
 import { useIsDesktop } from "~/hooks"
 
-import { Button, Checkbox, Input, Switch } from "~/components/ui"
+import { Button, Checkbox, Input, Separator, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import {
   Select,
@@ -139,7 +139,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
       )}
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        <div className="flex w-full items-center justify-between gap-4 px-3 py-2">
+        <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
           <p>Open Orders</p>
 
           <div className="grid h-10 place-content-center">
@@ -150,7 +150,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        <div className="flex w-full items-center gap-4 px-3 py-2">
+        <div className="flex w-full items-center gap-4 px-4 py-2">
           <p className="flex-1">Data Since</p>
 
           <div className="flex-1">
@@ -158,7 +158,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
               defaultValue={selectedTier}
               onValueChange={(val) => setSelectedTier(val as Tier)}
             >
-              <SelectTrigger size="lg" className="w-full justify-end">
+              <SelectTrigger className="w-full justify-end">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -172,7 +172,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        <div className="flex w-full items-center gap-4 px-3 py-2">
+        <div className="flex w-full items-center gap-4 px-4 py-2">
           <p className="flex-1">Protocols</p>
 
           <div className="flex-1">
@@ -182,6 +182,8 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
             />
           </div>
         </div>
+
+        <Separator className="my-1.5 !bg-white/5" />
 
         <form onSubmit={onSubmitClick}>
           {activeFilters.map((entry, index) => (
@@ -197,12 +199,12 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
         </form>
       </div>
 
-      <div className="bottom-0 flex gap-6 p-3">
+      <div className="bottom-0 flex gap-6 border-t border-white/5 p-4">
         <Button
           type="submit"
           disabled={!hasChanged}
           onClick={onSubmitClick}
-          className="flex-1 !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]"
+          className="flex-1 !bg-primary"
         >
           Save
         </Button>
@@ -226,7 +228,7 @@ const FilterItem = ({
   const [inputValue, setInputValue] = useState(String(filter.value))
 
   return (
-    <div className="flex w-full gap-4 px-3 py-2">
+    <div className="flex w-full gap-4 px-4 py-2">
       <div className="flex flex-1 items-center gap-3">
         <Checkbox
           checked={filter.isActive}

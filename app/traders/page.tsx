@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import { UseQueryResult } from "@tanstack/react-query"
-import { Check, Crosshair, Filter, SortDescIcon, Star, Target, User } from "lucide-react"
+import { Check, Compass, Crosshair, Filter, SortDescIcon, Star, User } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -21,11 +21,11 @@ import useGetUserLists from "./hooks/favorites/useGetUserLists"
 
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import { FavoritesMenu, FiltersMenu, TraderInsights, TradersTable } from "./components"
+import MainTab from "./components/MainTab"
 import ProtocolsDialog from "./components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
 import Card from "~/components/Card"
-import { TabSwitch } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
@@ -146,30 +146,28 @@ const Traders = () => {
 
   if (isDesktop) {
     return (
-      <div className="size-full p-6">
+      <div className="flex size-full flex-col gap-3 p-6">
         <Head>
           <title>Futures Traders</title>
         </Head>
 
-        <div className="flex size-full gap-6">
-          <div className="flex flex-1 flex-col gap-4">
-            <TabSwitch
-              activeTab={activeTab}
-              className="w-fit"
-              onChange={(val) => setParams({ activeTab: val })}
-              tabs={[
-                { label: "Trader Discovery", value: "discovery" },
-                { label: "Favorite Traders", value: "favorites" },
-              ]}
-            />
+        <MainTab
+          activeTab={activeTab}
+          className="ml-4 w-fit"
+          onChange={(val) => setParams({ activeTab: val })}
+          tabs={[
+            { label: "Discovery", value: "discovery" },
+            { label: "Favorites", value: "favorites" },
+          ]}
+        />
 
-            <TradersTable
-              data={selectedList?.favorite_users_list.length === 0 ? undefined : tradersQuery.data}
-              isLoading={tradersQuery.isPending}
-            />
-          </div>
+        <div className="flex min-h-0 flex-1 gap-2">
+          <TradersTable
+            data={selectedList?.favorite_users_list.length === 0 ? undefined : tradersQuery.data}
+            isLoading={tradersQuery.isPending}
+          />
 
-          <div className="flex h-full w-[363px] flex-col gap-6">
+          <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
             {activeTab === "discovery" ? (
               <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
                 <FiltersMenu />
@@ -180,10 +178,9 @@ const Traders = () => {
               </Card>
             )}
 
-            <Card title="Trader Insights" className="min-h-0 flex-1" Icon={Target}>
+            <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
               <TraderInsights tableData={data} isLoading={isLoading} />
             </Card>
-
             {/* <Dropdown name="Activity Feed" show={false}>
               <ActivityFeed
                 data={

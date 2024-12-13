@@ -70,14 +70,14 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
       <div
         className={cn(
           className,
-          "flex w-full items-center from-white/5 to-white/0 to-[30%]",
+          "flex w-full items-center from-[#E4B765]/[0.04] to-white/0 to-[30%]",
           long > short ? "bg-gradient-to-r" : "bg-gradient-to-l"
         )}
       >
         <div className="flex size-full items-center text-right">
           {long > short && (
             <span className="pl-4">
-              <Crown size={12} className="shrink-0 stroke-yellow-400" />
+              <Crown size={12} className="shrink-0 stroke-[#E4B765]" />
             </span>
           )}
 
@@ -107,7 +107,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
 
           {short > long && (
             <span className="pr-4">
-              <Crown size={12} className="shrink-0 stroke-yellow-400" />
+              <Crown size={12} className="shrink-0 stroke-[#E4B765]" />
             </span>
           )}
         </div>

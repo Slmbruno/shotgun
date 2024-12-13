@@ -29,7 +29,7 @@ const CopyButton = ({ text, size = 16 }: Props) => {
         <TooltipTrigger asChild>
           <button
             onClick={(e) => handleCopy(e)}
-            className="focus-visible:outline-ring/70 flex h-full items-center justify-center rounded-e-lg border border-transparent text-text-muted outline-offset-2 transition-colors hover:text-text-secondary focus-visible:text-text focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed"
+            className="focus-visible:outline-ring/70 flex h-full items-center justify-center rounded-e-lg border border-transparent text-[#5A5C65] outline-offset-2 transition-colors hover:text-text-secondary focus-visible:text-text focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed"
             aria-label={copied ? "Copied" : "Copy to clipboard"}
             disabled={copied}
           >

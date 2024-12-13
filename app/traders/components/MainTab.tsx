@@ -1,0 +1,50 @@
+"use client"
+
+import { motion } from "framer-motion"
+
+import { cn } from "~/utils"
+
+interface Props<T> {
+  activeTab: T
+  tabs: { value: T; label: string }[]
+  onChange: (tab: T) => void
+  role?: string
+  color?: string
+  className?: string
+  size?: "small" | "medium" | "large"
+}
+
+const MainTab = <T extends string | null>({
+  tabs,
+  activeTab,
+  role,
+  onChange,
+  className = "",
+}: Props<T>) => {
+  return (
+    <div className={cn("relative flex gap-4 transition-all", className)}>
+      {tabs.map((tab, index) => (
+        <div
+          key={index}
+          onClick={() => onChange(tab.value)}
+          className={cn(
+            "relative grid w-full cursor-pointer place-content-center whitespace-nowrap py-2 font-semibold",
+            activeTab === tab.value ? "pointer-events-none" : "text-[#C7CDDA]"
+          )}
+        >
+          {tab.label}
+
+          {activeTab === tab.value && (
+            <motion.span
+              layoutId={role ?? "underline-tab"}
+              transition={{ duration: 0.3 }}
+              className={cn("absolute inset-x-0 bottom-0 z-10 h-0.5 rounded-sm bg-primary")}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default MainTab

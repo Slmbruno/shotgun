@@ -32,10 +32,7 @@ const TableWrapper = ({
   className?: string
 }) => (
   <div
-    className={cn(
-      "flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]",
-      className
-    )}
+    className={cn("flex size-full flex-col overflow-auto rounded-2xl bg-white/[0.02]", className)}
   >
     {children}
   </div>
@@ -49,7 +46,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "sticky top-0 z-10 bg-white bg-opacity-5 text-xxs lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
+      "text-xxs sticky top-0 z-10 border-b border-white/5 lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
       className
     )}
     {...props}
@@ -73,16 +70,15 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
         ref={ref}
         colSpan={header.colSpan}
         className={cn(
-          "flex w-full items-center gap-1 truncate px-2 py-1.5 font-normal lg:px-4 lg:py-3 lg:leading-none [&:has([role=checkbox])]:pr-0",
+          "flex w-full items-center gap-1 truncate px-2 py-1.5 font-normal lg:px-4 lg:py-[10px] [&:has([role=checkbox])]:pr-0",
           header.column.getCanSort() ? "cursor-pointer select-none" : "pointer-events-none",
-          isBeingSorted ? "text-primary" : "text-[#C7CDDA]",
+          isBeingSorted ? "font-bold" : "text-[#ABAEB9]",
           className
         )}
         {...props}
       >
         {header.isPlaceholder ? null : (
           <>
-            {flexRender(header.column.columnDef.header, header.getContext())}
             {isBeingSorted && (
               <div
                 className={cn("transition-transform duration-200", {
@@ -92,6 +88,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                 <ChevronDown size={12} className="stroke-primary" />
               </div>
             )}
+            {flexRender(header.column.columnDef.header, header.getContext())}
           </>
         )}
       </th>
@@ -156,15 +153,15 @@ const TableFooter = React.forwardRef<
         {...props}
       >
         {showTotal && (
-          <p>
+          <p className="text-[#ABAEB9]">
             {formatAmount(total, { decimals: 0 })} {label}
           </p>
         )}
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center">
           {showPageSize && (
             <>
-              <p className="mr-4 hidden text-text-secondary lg:block">Results Per Page</p>
+              <p className="mr-4 hidden text-[#ABAEB9] lg:block">Results Per Page</p>
 
               <Select
                 disabled={pageNumberIs0}
@@ -174,7 +171,7 @@ const TableFooter = React.forwardRef<
                   setParams({ page: 0, pageSize: Number(val) })
                 }}
               >
-                <SelectTrigger size="sm" className="lg:w-[70px]">
+                <SelectTrigger size="sm" className="!border-none lg:w-[54px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -185,37 +182,38 @@ const TableFooter = React.forwardRef<
                   ))}
                 </SelectContent>
               </Select>
-
-              <div className="h-full w-px bg-border" />
+              <span className="mx-6 flex h-6 w-px bg-white/5" />
             </>
           )}
 
-          <button
-            onClick={() => setParams({ page: page - 1 })}
-            disabled={page + 1 === 1 || pageNumberIs0}
-            className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
-          >
-            <ChevronLeft size={20} />
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => setParams({ page: page - 1 })}
+              disabled={page + 1 === 1 || pageNumberIs0}
+              className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
+            >
+              <ChevronLeft size={20} />
+            </button>
 
-          {isLoading ? (
-            <div className="flex">
-              <Skeleton className="h-[14px] w-2" />/<Skeleton className="h-[14px] w-2" />
-            </div>
-          ) : (
-            <p>
-              {pageNumberIs0 ? 0 : page + 1}
-              <span className="text-text-secondary">/{Math.ceil((total || 0) / pageSize)}</span>
-            </p>
-          )}
+            {isLoading ? (
+              <div className="flex">
+                <Skeleton className="h-[14px] w-2" />/<Skeleton className="h-[14px] w-2" />
+              </div>
+            ) : (
+              <p>
+                {pageNumberIs0 ? 0 : page + 1}
+                <span className="text-[#C7CDDA]">/{Math.ceil((total || 0) / pageSize)}</span>
+              </p>
+            )}
 
-          <button
-            onClick={() => setParams({ page: page + 1 })}
-            disabled={pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize)}
-            className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
-          >
-            <ChevronRight size={20} />
-          </button>
+            <button
+              onClick={() => setParams({ page: page + 1 })}
+              disabled={pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize)}
+              className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
         </div>
       </div>
     )
@@ -228,7 +226,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "flex w-full cursor-pointer border-b border-white/[0.02] [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
+        "flex w-full cursor-pointer border-b border-white/5 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
         className
       )}
       {...props}
@@ -250,7 +248,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "flex items-center truncate p-2 lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0",
+      "flex items-center truncate p-2 lg:px-4 lg:py-[10px] [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}

@@ -19,7 +19,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Account",
-    cell: ({ row }) => <AccountCell data={row.original} />,
+    cell: ({ row }) => <AccountCell data={row.original} size={28} />,
   }),
   columnHelper.accessor("last_closed_trade", {
     header: statsKeysLabelMap["last_closed_trade"],
@@ -67,7 +67,9 @@ export const columns = [
   }),
   columnHelper.accessor("win_rate", {
     header: statsKeysLabelMap["win_rate"],
-    cell: ({ row }) => <Cell percentage colorCoded={false} value={row.original.win_rate} />,
+    cell: ({ row }) => (
+      <Cell percentage colorCoded={false} value={row.original.win_rate} decimals={1} />
+    ),
   }),
   columnHelper.accessor("profit_rate", {
     header: statsKeysLabelMap["profit_rate"],

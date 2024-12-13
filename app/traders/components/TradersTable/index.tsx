@@ -15,6 +15,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { useAccountStore, useSettingsStore } from "~/stores"
@@ -43,7 +44,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
   const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
-  const [{ page, pageSize, sortBy, sortDir, favorites }, setParams] = useQueryStates({
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     favorites: parseAsBoolean,
@@ -120,7 +121,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   }
 
   return (
-    <div className="flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]">
+    <TableWrapper>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -132,8 +133,8 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                   sortBy={sortBy}
                   sortDir={sortDir}
                   onClick={() => onHeaderClick(header.id)}
-                  className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
-                    "flex-[2]": header.id === "Account",
+                  className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-[120px]", {
+                    "w-full": header.id === "Account",
                     "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
                   })}
                 />
@@ -153,20 +154,15 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                 className={cn("", {
                   "bg-gradient-to-r from-white/5 to-white/0":
                     row.original.wallet_address === wallet?.address,
-                  "opacity-60":
-                    lastSeenTraders[row.original.wallet_address] &&
-                    !favorites &&
-                    row.original.wallet_address !== wallet?.address,
                 })}
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      "h-[68px]",
-                      cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20",
+                      cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-[120px]",
                       {
-                        "flex-[2]": cell.column.id === "Account",
+                        "w-full": cell.column.id === "Account",
                         "flex-1 justify-end":
                           cell.column.id !== "Account" && cell.column.id !== "Favorites",
                       }
@@ -191,7 +187,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
         hasData={Boolean(tableData)}
         setParams={setParams}
       />
-    </div>
+    </TableWrapper>
   )
 }
 

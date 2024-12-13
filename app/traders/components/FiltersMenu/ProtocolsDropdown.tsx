@@ -21,7 +21,7 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
       >
         <Button
           variant="outline"
-          className="flex h-10 w-full items-center justify-end rounded-[10px] border border-border px-2"
+          className="flex h-9 w-full items-center justify-end rounded-[10px] border border-border px-2"
         >
           {selectedProtocols.map((entry) => (
             <Image

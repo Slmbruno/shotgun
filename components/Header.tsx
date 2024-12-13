@@ -40,16 +40,14 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
   const pathname = usePathname()
 
   return (
-    <div className="flex h-full items-center p-2">
+    <div className="flex h-full items-center px-[10px] py-1.5">
       <Link
         passHref
         href={nav.route}
         onClick={onClick}
         className={cn(
-          "cursor-pointer whitespace-nowrap px-3 transition-colors",
-          pathname === nav.route
-            ? "bg-gradient-to-r from-[#647BF7] to-[#62D1E9] bg-clip-text font-semibold text-transparent"
-            : "text-text-muted hover:text-text-secondary"
+          "cursor-pointer whitespace-nowrap transition-colors",
+          pathname === nav.route ? "font-semibold" : "text-[#ABAEB9] hover:text-text-secondary"
         )}
       >
         {nav.text}
@@ -74,15 +72,12 @@ const Header = () => {
 
   if (isDesktop) {
     return (
-      <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between border-b border-border-background bg-background px-6 py-3">
-        <Link
-          href="/overview"
-          className="bg-gradient-to-r from-white to-[rgba(75,170,223,1)] to-[90%] bg-clip-text text-lg font-semibold text-transparent"
-        >
+      <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between px-6">
+        <Link href="/overview" className="text-lg font-semibold">
           FARNELX
         </Link>
 
-        <nav className="custom-scrollbar flex h-full items-center divide-x divide-border-background overflow-auto px-4 py-2">
+        <nav className="custom-scrollbar scrollbar-hide mx-8 flex h-full items-center gap-2 overflow-auto">
           {navItems
             .filter((e) => !FEATURE_FlAGS.DISABLED_FEATURE?.includes(e.text))
             .map((item, idx) => (

@@ -8,19 +8,20 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      fontSize: {
-        xxs: ["9px", "14px"],
-        xs: ["11px", "16px"],
-        sm: ["13px", "20px"],
-      },
+      // fontSize: {
+      //   xxs: ["9px", "14px"],
+      //   xs: ["11px", "16px"],
+      //   sm: ["13px", "20px"],
+      // },
       spacing: {
-        header: "68px",
+        header: "52px",
         "mobile-header": "48px",
         container: "1330px",
         sidebar: "240px",
       },
       fontFamily: {
-        mono: ['"Geist Mono"', "monospace"],
+        sans: ["var(--font-geist-sans)"],
+        mono: ["var(--font-geist-mono)"],
       },
       colors: {
         accent: {
@@ -31,14 +32,14 @@ const config: Config = {
           focus: "#EA1A5F",
         },
         primary: {
-          DEFAULT: "#6091F1",
+          DEFAULT: "#5C7CED",
           light: "#D9FBCD",
           dark: "#94C284",
           hover: "#A6F48B",
           focus: "#EA1A5F",
         },
         background: {
-          DEFAULT: "#0C1328",
+          DEFAULT: "#0F1321",
           surface: "#181A27",
           surface1: "#25293D",
           surface2: "#2D3247",

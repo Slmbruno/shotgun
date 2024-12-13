@@ -48,39 +48,44 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
 
   return (
     <div className="relative flex h-full flex-col">
-      <div className="flex items-center justify-between border-t border-border-background px-3 py-2">
-        <div className="flex w-full flex-col gap-1">
+      <div className="flex items-center justify-between border-t border-border-background p-4">
+        <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
-            <div className="flex items-center gap-1 whitespace-nowrap text-[#51B877]">
+            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-[#60CA8B]">
               BULLS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span className="text-text">{formatPercentage(bullSentiment)}</span>
+                <span className="text-text">
+                  {formatPercentage(bullSentiment, { decimals: 0 })}
+                </span>
               )}
             </div>
 
-            <div className="flex items-center gap-1 whitespace-nowrap text-[#E15252]">
+            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-[#E34F52]">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span className="text-text">{formatPercentage(shortSentiment)}</span>
+                <span className="text-text">
+                  {formatPercentage(shortSentiment, { decimals: 0 })}
+                </span>
               )}{" "}
               BEARS
             </div>
           </div>
 
-          <div className="flex h-2 w-full gap-1 rounded-3xl bg-[#E15252]">
+          <div className="flex h-2 w-full gap-1 rounded-sm bg-[#E34F52]">
             <div
-              className="h-full rounded-3xl bg-[#51B877]"
+              className="h-full rounded-sm bg-[#60CA8B]"
               style={{ width: `${bullSentiment}%` }}
             />
           </div>
+
           <div className="flex justify-between">
-            <div className="flex items-center gap-1 text-text-muted">
+            <div className="flex items-center gap-1 text-[#777E8C]">
               {isLoading ? <Skeleton className="h-4 w-12" /> : bullOrders} Open Orders
             </div>
-            <div className="flex items-center gap-1 text-text-muted">
+            <div className="flex items-center gap-1 text-[#777E8C]">
               {isLoading ? <Skeleton className="h-4 w-12" /> : bearOrders} Open Orders
             </div>
           </div>

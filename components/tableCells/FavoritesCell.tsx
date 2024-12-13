@@ -26,8 +26,8 @@ const FavoritesCell = ({ data }: Props) => {
 
   return (
     <FavoritesButton
-      traderAddress={data.wallet_address}
       size={16}
+      traderAddress={data.wallet_address}
       tableContainerRef={tableContainerRef}
     />
   )
