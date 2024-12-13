@@ -1,0 +1,121 @@
+"use client"
+
+import React from "react"
+import { Filter, Globe, Pill, Telescope, Twitter, Zap } from "lucide-react"
+
+import { useCurrencyFormatter } from "~/hooks"
+
+import { Button, Image } from "~/components/ui"
+import CopyButton from "~/components/ui/CopyButton"
+
+import { calculateTimeElapsed } from "~/app/token-discovery/TokensTable/columns"
+import { formatAmount } from "~/utils/format"
+import { Gem } from "../types"
+
+type Props = {
+  title: string
+  data: Gem[]
+  buyAmount: number
+}
+
+const Gems = ({ title, data, buyAmount }: Props) => {
+  return (
+    <div className="w-full rounded-md border border-border p-1">
+      <div className="flex items-center justify-between p-2">
+        <h1>{title}</h1>
+        <Button variant="outline" size="icon">
+          <Filter className="size-3" />
+        </Button>
+      </div>
+
+      <div className="flex flex-col gap-1 p-1">
+        {data.map((gem, index) => (
+          <GemCard key={index} data={gem} buyAmount={buyAmount} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
+  const { formatCurrency } = useCurrencyFormatter()
+
+  return (
+    <div className="flex items-center justify-between gap-8 rounded-lg border border-border bg-white/[0.02] p-2">
+      <div className="flex items-center gap-3">
+        <Image className="size-12 rounded-full" alt="" src={data.baseAsset.icon} />
+        <div className="truncate">
+          <div className="flex items-center gap-1">
+            <p className="truncate">
+              {data.baseAsset.symbol}{" "}
+              <span className="truncate text-text-secondary">{data.baseAsset.name}</span>
+            </p>
+            <CopyButton text={data.baseAsset.id} size={12} />
+          </div>
+          <p className="text-text-secondary">
+            T10: <span></span>
+          </p>
+
+          <div className="flex items-center gap-1">
+            <p className="text-text-secondary">{calculateTimeElapsed(data.createdAt)}</p>
+            <a
+              target="_blank"
+              rel="noopener,noreferer"
+              href={`https://pump.fun/coin/${data.baseAsset.id}`}
+            >
+              <Pill className="size-3 stroke-text-muted" />
+            </a>
+            {data.baseAsset.twitter && (
+              <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.twitter}>
+                <Twitter className="size-3 stroke-text-muted" />
+              </a>
+            )}
+            {data.baseAsset.telegram && (
+              <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.telegram}>
+                <Telescope className="size-3 stroke-text-muted" />
+              </a>
+            )}
+            {data.baseAsset.website && (
+              <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.website}>
+                <Globe className="size-3 stroke-text-muted" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-end gap-2">
+        <Button className="gap-2" size="sm">
+          <Zap className="size-4" />
+          {buyAmount}
+        </Button>
+
+        <div className="flex gap-2">
+          <p className="text-text-secondary">
+            Txs
+            <span className="text-white">
+              {" "}
+              {formatAmount(data.stats1h.numBuys + data.stats1h.numSells, { decimals: 0 })}
+            </span>
+          </p>
+          <p className="text-text-secondary">
+            Vol
+            <span className="text-white">
+              {" "}
+              {formatCurrency(data.stats1h.buyVolume, { abbreviate: true, decimalPlaces: 0 })}
+            </span>
+          </p>
+          <p className="text-text-secondary">
+            MC
+            <span className="text-white">
+              {" "}
+              {formatCurrency(data.baseAsset.mcap, { abbreviate: true })}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Gems

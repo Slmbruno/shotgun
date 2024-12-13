@@ -26,6 +26,7 @@ export const navItems: NavigationRoute[] = [
   { text: "Referral", route: "/referral" },
   { text: "Liquidations", route: "/liquidations" },
   { text: "Token Discovery", route: "/token-discovery" },
+  { text: "Hunt Gems", route: "/hunt-gems" },
   { text: "Trader Leaderboard", route: "/trader-leaderboard" },
   { text: "Stats", route: "/stats" },
   { text: "Strategies", route: "/strategies" },
