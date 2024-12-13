@@ -146,7 +146,7 @@ const Traders = () => {
 
   if (isDesktop) {
     return (
-      <div className="flex size-full flex-col gap-3 p-6">
+      <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
         <Head>
           <title>Futures Traders</title>
         </Head>
