@@ -61,7 +61,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
   return (
     <>
       <table>
-        <TableHeader className="bg-[#1C1D28]">
+        <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
@@ -88,7 +88,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} className="odd:bg-[#222330]">
+              <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}

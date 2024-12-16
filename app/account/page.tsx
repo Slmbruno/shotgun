@@ -8,7 +8,7 @@ import { useReferralStatsQuery } from "../referral/hooks"
 
 import EditUsernameDialog from "./_components/EditUsernameDialog"
 import Card from "~/components/Card"
-import Avatar from "~/components/Identicon"
+import Identicon from "~/components/Identicon"
 import { Button, Skeleton, Switch } from "~/components/ui"
 
 import { useAccountStore } from "~/stores"
@@ -59,7 +59,7 @@ const AccountPage = () => {
           <div className="flex flex-1 flex-col justify-between">
             <div className="flex items-center gap-5">
               <div className="rounded-full bg-primary p-1">
-                <Avatar
+                <Identicon
                   size={120}
                   string={wallet?.address || ""}
                   className="size-10 rounded-full"

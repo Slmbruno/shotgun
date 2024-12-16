@@ -5,23 +5,24 @@ import Head from "next/head"
 import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Award, Book, ChartNoAxesColumn, Share2 } from "lucide-react"
+import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
 import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
-import useGetFavorite from "../hooks/favorites/useGetFavorite"
+import useGetFavorites from "../hooks/favorites/useGetFavorites"
 
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
 import MainTab from "../components/MainTab"
+import CopyTraderButton from "./_components/CopyTraderButton"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import OrdersHistoryTable from "./_components/OrdersHistoryTable"
 import RankStats from "./_components/RankStats"
 import TraderStats from "./_components/TraderStats"
-import Avatar from "~/components/Identicon"
+import Identicon from "~/components/Identicon"
 import { Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
@@ -60,8 +61,7 @@ const TraderPage = () => {
 
   const { traderAddress } = useParams<{ traderAddress: string }>()
 
-  const favoriteQuery = useGetFavorite(traderAddress)
-
+  const favoritesQuery = useGetFavorites()
   const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
   const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
 
@@ -104,7 +104,7 @@ const TraderPage = () => {
 
         <div className="flex size-full flex-col">
           <div className="mb-4 flex items-center justify-between gap-20">
-            <div className="flex items-center gap-4 truncate">
+            <div className="flex items-center gap-3 truncate">
               <Link
                 href="/traders"
                 className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
@@ -112,80 +112,109 @@ const TraderPage = () => {
                 <ArrowLeft className="size-6" />
               </Link>
 
-              <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-                <Avatar string={traderAddress} size={40} />
-              </div>
+              <Identicon string={traderAddress} />
 
-              {favoriteQuery.isLoading ? (
+              {favoritesQuery.isLoading ? (
                 <Skeleton className="h-8 w-40" />
-              ) : favoriteQuery.data?.user_name ? (
+              ) : favoritesQuery.data?.some((t) => t.user_wallet_address === traderAddress) ? (
                 <div className="flex items-end truncate">
-                  <p className="mr-1 truncate text-2xl"> {favoriteQuery.data?.user_name}</p>
+                  <p className="mr-1 truncate text-2xl">
+                    {
+                      favoritesQuery.data?.find((t) => t.user_wallet_address === traderAddress)
+                        ?.user_name
+                    }
+                  </p>
                   <p className="text-text-secondary">({formatAddress(traderAddress)})</p>
                 </div>
               ) : (
                 <p className="text-2xl">{formatAddress(traderAddress)}</p>
               )}
 
-              <div className="flex items-center gap-2">
-                <div className="rounded-full bg-white/10 px-2 py-0.5">
-                  {aggregatedTierStatsQuery.isLoading ? (
-                    <Skeleton className="flex h-5 w-12" />
-                  ) : (
-                    getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0, true)
-                  )}
-                </div>
+              <div className="rounded-full bg-white/10 px-2 py-0.5">
+                {aggregatedTierStatsQuery.isLoading ? (
+                  <Skeleton className="flex h-5 w-12" />
+                ) : (
+                  getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0, true)
+                )}
+              </div>
+              <div className="mr-1 h-4 w-px bg-border-secondary" />
 
-                <CopyButton text={traderAddress} size={20} />
-                <FavoritesButton traderAddress={traderAddress} />
+              <CopyButton text={traderAddress} size={20} />
 
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button
-                      className="group p-[10px]"
-                      onClick={() => copyClipboard(window.location.href)}
-                    >
-                      <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
-                    </button>
-                  </TooltipTrigger>
+              <FavoritesButton traderAddress={traderAddress} />
 
-                  <TooltipContent>
-                    <p>Share</p>
-                  </TooltipContent>
-                </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button onClick={() => copyClipboard(window.location.href)}>
+                    <Share2 size={20} className="stroke-white/30 group-hover:stroke-text" />
+                  </button>
+                </TooltipTrigger>
 
-                <div className="mr-1 h-4 w-px bg-border-secondary" />
+                <TooltipContent>
+                  <p>Share</p>
+                </TooltipContent>
+              </Tooltip>
 
-                <div className="relative flex items-center">
-                  {availableProtocols.map((entry, index) => (
-                    <button
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button>
+                    <OctagonX size={20} className="stroke-white/30 group-hover:stroke-text" />
+                  </button>
+                </TooltipTrigger>
+
+                <TooltipContent>
+                  <p>Blacklist</p>
+                </TooltipContent>
+              </Tooltip>
+
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button>
+                    <Edit size={20} className="stroke-white/30 group-hover:stroke-text" />
+                  </button>
+                </TooltipTrigger>
+
+                <TooltipContent>
+                  <p>Edit</p>
+                </TooltipContent>
+              </Tooltip>
+
+              <div className="mr-1 h-4 w-px bg-border-secondary" />
+
+              <div className="relative flex items-center">
+                {availableProtocols.map((entry, index) => (
+                  <button
+                    key={index}
+                    className="size-6 cursor-pointer disabled:pointer-events-none"
+                    disabled={availableProtocols.length === 1}
+                    onClick={() => setProtocol((prev) => (prev !== entry ? entry : null))}
+                  >
+                    <Image
                       key={index}
-                      className="size-6 cursor-pointer disabled:pointer-events-none"
-                      disabled={availableProtocols.length === 1}
-                      onClick={() => setProtocol((prev) => (prev !== entry ? entry : null))}
-                    >
-                      <Image
-                        key={index}
-                        alt="icon"
-                        width={28}
-                        height={28}
-                        src={PROTOCOLS[entry].image}
-                        className={cn(
-                          "size-6 shrink-0 rounded-full border-2 border-border bg-background transition-all hover:scale-110",
-                          protocol === entry ? "border-primary" : "border-border",
-                          { "-ml-2": index > 0 }
-                        )}
-                      />
-                    </button>
-                  ))}
-                </div>
+                      alt="icon"
+                      width={28}
+                      height={28}
+                      src={PROTOCOLS[entry].image}
+                      className={cn(
+                        "size-6 shrink-0 rounded-full border-2 border-border bg-background transition-all hover:scale-110",
+                        protocol === entry ? "border-primary" : "border-border",
+                        { "-ml-2": index > 0 }
+                      )}
+                    />
+                  </button>
+                ))}
               </div>
             </div>
-            {lastSeen[traderAddress] && (
-              <p className="text-nowrap text-text-muted">
-                Last seen {getEllapsedTime(lastSeen[traderAddress])}
-              </p>
-            )}
+
+            <div className="flex items-center gap-4">
+              {lastSeen[traderAddress] && (
+                <p className="text-nowrap text-text-muted">
+                  Last seen {getEllapsedTime(lastSeen[traderAddress])}
+                </p>
+              )}
+
+              <CopyTraderButton />
+            </div>
           </div>
 
           <TraderStats traderAddress={traderAddress} protocol={protocol} />
@@ -211,7 +240,7 @@ const TraderPage = () => {
       <div className="flex justify-between px-3 pb-1 pt-4">
         <div className="flex items-center">
           <div className="flex items-center">
-            <Avatar
+            <Identicon
               size={24}
               string={traderAddress}
               className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"

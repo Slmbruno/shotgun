@@ -4,7 +4,7 @@ import { toast } from "sonner"
 
 import { useDateFormatter } from "~/hooks"
 
-import Avatar from "~/components/Identicon"
+import Identicon from "~/components/Identicon"
 
 import { useAccountStore } from "~/stores"
 import { formatAddress } from "~/utils/format"
@@ -28,7 +28,7 @@ const Reply = ({ reply }: Props) => {
       <div className="flex items-center gap-3">
         <div className="relative">
           <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />
-          <Avatar string={reply.wallet_address} size={24} />
+          <Identicon string={reply.wallet_address} size={24} />
         </div>
 
         <div>

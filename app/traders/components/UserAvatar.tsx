@@ -3,6 +3,8 @@ import { User } from "lucide-react"
 
 import { useIsDesktop } from "~/hooks"
 
+import Identicon from "~/components/Identicon"
+
 import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 
@@ -12,27 +14,8 @@ type Props = {
   size?: number
 }
 
-const generateColorFromText = (text: string): string => {
-  // Hash the text to a number
-  let hash = 0
-  for (let i = 0; i < text.length; i++) {
-    hash = text.charCodeAt(i) + ((hash << 5) - hash)
-  }
-
-  // Convert the hash to a color code
-  const color =
-    `#${((hash >> 24) & 0xff).toString(16).padStart(2, "0")}${((hash >> 16) & 0xff).toString(16).padStart(2, "0")}${((hash >> 8) & 0xff).toString(16).padStart(2, "0")}`.slice(
-      0,
-      7
-    )
-
-  // Ensure the color is valid
-  return color || "#000000"
-}
-
 const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
   const isDesktop = useIsDesktop()
-  const color = generateColorFromText(address) // Generate color based on the address
 
   const isMyWalet = useAccountStore((s) => s.wallet?.address === address)
 
@@ -49,12 +32,7 @@ const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
         {isMyWalet ? (
           <User size={finalSize / 2} className="stroke-background" />
         ) : (
-          <div
-            style={{ height: 28, width: 28, backgroundColor: color }}
-            className="relative rounded-full"
-          >
-            <div className="size-full rounded-full bg-opacity-20 bg-gradient-to-b from-white/0 to-white/20 bg-blend-screen" />
-          </div>
+          <Identicon size={size} string={address} />
         )}
 
         {hasOpenTrade && (

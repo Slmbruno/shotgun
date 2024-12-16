@@ -44,7 +44,7 @@ const AccountMenu = () => {
               }}
             >
               <div className="flex items-center gap-3">
-                <Avatar size={28} string={wallet.address} className="rounded-[10px]" />
+                <Identicon size={28} string={wallet.address} className="rounded-[10px]" />
                 <p className="font-semibold">{formatAddress(wallet.address)}</p>
               </div>
 

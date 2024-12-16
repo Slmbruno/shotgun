@@ -16,6 +16,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { useAccountStore, useSettingsStore } from "~/stores"
@@ -122,7 +123,7 @@ const SpotsTable = ({ data: tableData, isLoading }: Props) => {
   }
 
   return (
-    <div className="flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]">
+    <TableWrapper>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -193,7 +194,7 @@ const SpotsTable = ({ data: tableData, isLoading }: Props) => {
         hasData={Boolean(tableData)}
         setParams={setParams}
       />
-    </div>
+    </TableWrapper>
   )
 }
 

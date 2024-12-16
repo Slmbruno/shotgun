@@ -19,10 +19,10 @@ import useGetFavoritesLists from "../traders/hooks/favorites/useGetFavorites"
 import { useSpotStatsQuery } from "./_hooks"
 
 import { FavoritesMenu, FiltersMenu, TraderInsights } from "../traders/components"
+import MainTab from "../traders/components/MainTab"
 import { sortByArray } from "../traders/components/TradersTable"
 import SpotsTable from "./_components/SpotsTable"
 import Card from "~/components/Card"
-import { TabSwitch } from "~/components/ui"
 
 import { useAccountStore } from "~/stores"
 import { ProtocolKeys } from "../../constants/protocols"
@@ -121,9 +121,9 @@ const SpotTradersPage = () => {
       </Head>
 
       <div className="flex flex-1 flex-col gap-4">
-        <TabSwitch
+        <MainTab
           activeTab={activeTab}
-          className="w-fit"
+          className="ml-4 w-fit"
           onChange={(val) => setParams({ activeTab: val })}
           tabs={[
             { label: "Trader Discovery", value: "discovery" },

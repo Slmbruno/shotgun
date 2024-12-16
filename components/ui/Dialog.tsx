@@ -67,7 +67,7 @@ DialogHeader.displayName = "DialogHeader"
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col-reverse border-t border-border-background px-4 py-3 sm:flex-row sm:justify-end sm:space-x-2",
+      "flex flex-col-reverse px-4 py-3 sm:flex-row sm:justify-end sm:space-x-2",
       className
     )}
     {...props}

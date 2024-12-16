@@ -4,7 +4,7 @@ import React, { useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Award, Book, ChartNoAxesColumn, Share2, Target } from "lucide-react"
+import { ArrowLeft, Award, Book, ChartNoAxesColumn, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
@@ -14,12 +14,13 @@ import SpotStats from "../_components/SpotStats"
 import TokenPerformanceTable from "../_components/TokenPerformanceTable"
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
+import CopyTraderButton from "~/app/traders/[traderAddress]/_components/CopyTraderButton"
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
 import RankStats from "~/app/traders/[traderAddress]/_components/RankStats"
 import { ActivityFeed } from "~/app/traders/components"
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
-import Avatar from "~/components/Identicon"
-import { Button, UnderlineTab } from "~/components/ui"
+import Identicon from "~/components/Identicon"
+import { UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { useAccountStore } from "~/stores"
@@ -89,19 +90,11 @@ const SpotTraderPage = () => {
             </Link>
 
             <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-              <Avatar string={spotAddress} size={40} />
+              <Identicon string={spotAddress} size={40} />
             </div>
             <p className="text-2xl">{formatAddress(spotAddress)}</p>
 
             <div className="flex items-center gap-2">
-              {/* <div className="rounded-full bg-white/10 px-2 py-0.5">
-                {spotAddressStatsQuery.isLoading ? (
-                  <Skeleton className="flex h-5 w-12" />
-                ) : (
-                  getTraderTag(spotAddressStatsQuery.data?.avg_volume || 0, true)
-                )}
-              </div> */}
-
               <CopyButton text={spotAddress} size={20} />
               <FavoritesButton traderAddress={spotAddress} />
 
@@ -153,10 +146,7 @@ const SpotTraderPage = () => {
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[spotAddress])}</p>
             )}
 
-            <Button className="gap-2">
-              <Target className="size-4 shrink-0 stroke-black" />
-              <span className="text-white">COPY TRADER</span>
-            </Button>
+            <CopyTraderButton />
           </div>
         </div>
 
@@ -183,7 +173,7 @@ const SpotTraderPage = () => {
       <div className="flex justify-between px-3 pb-1 pt-4">
         <div className="flex items-center">
           <div className="flex items-center">
-            <Avatar
+            <Identicon
               size={24}
               string={spotAddress}
               className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
@@ -193,15 +183,6 @@ const SpotTraderPage = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* <div className="grid size-6 place-content-center rounded-full">
-              {spotAddressStatsQuery.isLoading ? (
-                <Skeleton className="flex size-6" />
-              ) : (
-                getTraderTag(spotAddressStatsQuery.data?.avg_volume || 0)
-              )}
-            </div> */}
-            <div className="h-3 w-px bg-white/5" />
-
             <CopyButton text={spotAddress} size={16} />
             <FavoritesButton size={16} traderAddress={spotAddress} />
 
@@ -211,10 +192,7 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <Button className="gap-2" size="sm">
-          <Target className="size-4 shrink-0 stroke-black" />
-          <span className="text-white">COPY TRADER</span>
-        </Button>
+        <CopyTraderButton />
       </div>
 
       {lastSeen[spotAddress] && (
