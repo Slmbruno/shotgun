@@ -16,6 +16,7 @@ import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
+import MainTab from "../components/MainTab"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import OrdersHistoryTable from "./_components/OrdersHistoryTable"
 import RankStats from "./_components/RankStats"
@@ -82,13 +83,13 @@ const TraderPage = () => {
         <ActivityFeed
           data={activityFeedQuery.data}
           isLoading={activityFeedQuery.isLoading}
-          className="rounded-lg border border-border-secondary bg-white/[0.02]"
+          className="rounded-lg bg-white/[0.02]"
         />
       )
     }
 
     return (
-      <div className="grid size-full place-content-center rounded-lg border border-border-secondary bg-white/[0.02] text-text-muted">
+      <div className="grid size-full place-content-center rounded-lg bg-white/[0.02] text-text-muted">
         Unavailable
       </div>
     )
@@ -189,9 +190,8 @@ const TraderPage = () => {
 
           <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
-          <UnderlineTab
-            color="bg-primary"
-            className="mb-6 w-fit"
+          <MainTab
+            className="mb-3 ml-4 w-fit"
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={tabs.map((tab) => ({ value: tab, label: tab }))}

@@ -26,6 +26,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
@@ -178,7 +179,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         </div>
       )}
 
-      <div className="flex size-full flex-col overflow-auto rounded-xl border border-border-secondary bg-white/[0.02]">
+      <TableWrapper>
         <table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -257,7 +258,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
             onClose={handleDialogClose}
           />
         )}
-      </div>
+      </TableWrapper>
     </>
   )
 }

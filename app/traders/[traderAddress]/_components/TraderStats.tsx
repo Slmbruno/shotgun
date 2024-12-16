@@ -23,14 +23,7 @@ interface WrapperProps {
 }
 
 const Wrapper = ({ children, className = "" }: WrapperProps) => (
-  <div
-    className={cn(
-      "flex-1 rounded-xl bg-gradient-to-r from-white/[0.04] to-white/10 p-3",
-      className
-    )}
-  >
-    {children}
-  </div>
+  <div className={cn("flex-1 rounded-xl bg-white/[0.02] p-3", className)}>{children}</div>
 )
 
 interface Props {
