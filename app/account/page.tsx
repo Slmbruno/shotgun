@@ -58,7 +58,7 @@ const AccountPage = () => {
         <div className="flex gap-10">
           <div className="flex flex-1 flex-col justify-between">
             <div className="flex items-center gap-5">
-              <div className="rounded-full bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-1">
+              <div className="rounded-full bg-primary p-1">
                 <Avatar
                   size={120}
                   string={wallet?.address || ""}
@@ -174,7 +174,7 @@ const AccountPage = () => {
 
               <Link
                 href="subscriptions"
-                className="flex items-center gap-1 rounded-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] px-2 font-semibold"
+                className="flex items-center gap-1 rounded-full bg-primary px-2 font-semibold"
               >
                 Free 7 day trial
                 <ArrowUpRight />
@@ -189,7 +189,7 @@ const AccountPage = () => {
 
               <Link
                 href="subscriptions"
-                className="flex items-center gap-1 rounded-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] px-2 font-semibold"
+                className="flex items-center gap-1 rounded-full bg-primary px-2 font-semibold"
               >
                 Upgrade to Pro
                 <ArrowUpRight />
@@ -207,12 +207,7 @@ const AccountPage = () => {
 
         {hasChanged && (
           <div className="bottom-0 flex justify-end">
-            <Button
-              type="submit"
-              className="!bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]"
-            >
-              Save Changes
-            </Button>
+            <Button type="submit">Save Changes</Button>
           </div>
         )}
       </div>

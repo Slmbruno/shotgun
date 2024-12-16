@@ -25,9 +25,10 @@ const Indicator = () => (
 )
 
 const FavoritesMenu = () => {
-  const { data: favoritesLists } = useGetUserLists()
-
   const wallet = useAccountStore((s) => s.wallet)
+
+  const { data: userLists } = useGetUserLists()
+
   const variables = useMutationState<AddFavoritesMutationInputArgs>({
     filters: { mutationKey: ["addFavoritesListMutation"], status: "pending" },
     select: (mutation) => mutation.state.variables as AddFavoritesMutationInputArgs,
@@ -44,20 +45,20 @@ const FavoritesMenu = () => {
     <div className="flex h-full w-full flex-col">
       <AddListDialog>
         <DialogTrigger asChild className="w-full">
-          <button className="flex w-full items-center gap-2 border-y border-border-background px-3 py-4 text-primary hover:bg-hover">
-            <Plus size={20} />
-            <p>Add List</p>
+          <button className="flex w-full items-center gap-3 border-y border-border-background px-4 py-[10px]">
+            <Plus size={16} className="stroke-primary" />
+            <p className="font-semibold text-primary">Add List</p>
           </button>
         </DialogTrigger>
       </AddListDialog>
 
       <div className="custom-scrollbar overflow-auto">
-        {favoritesLists?.map((list, index) => <List key={list.id} list={list} index={index} />)}
+        {userLists?.map((list, index) => <List key={list.id} list={list} index={index} />)}
 
         {variables.length > 0 && (
           <List
             className="opacity-50"
-            index={(favoritesLists?.length ?? 0) + 1}
+            index={(userLists?.length ?? 0) + 1}
             list={{
               id: "",
               favorite_users_list: [],
@@ -108,28 +109,28 @@ function List({ list, index, className }: ListProps) {
     <div
       onClick={() => setListIdx((prev) => (prev === index ? null : index))}
       className={cn(
-        "relative flex items-center justify-between px-4 py-3",
-        { "border-t border-border-secondary": index !== 0 },
+        "relative flex items-center justify-between gap-4 px-4 py-[10px]",
+        { "border-t border-white/5": index !== 0 },
         listIdx === index
-          ? "bg-gradient-to-r from-[rgba(217,251,205,0.05)] to-[rgba(23,26,43,0.05)]"
+          ? "bg-gradient-to-r from-[rgba(100,233,247,0.05)] to-[rgba(100,233,247,0)]"
           : "cursor-pointer hover:bg-hover",
         className
       )}
     >
       {listIdx === index && <Indicator />}
 
-      <div>
-        <p className={cn(isUpdating ? "opacity-50" : "")}>
+      <div className="space-y-1">
+        <p className={cn("text-[#C7CDDA]", isUpdating ? "opacity-50" : "")}>
           {isUpdating ? variables[0].name : list.favorite_list_name}
         </p>
-        <p className="text-text-secondary">
+        <p className="text-[#777E8C]">
           {list.favorite_users_list.length} Trader{list.favorite_users_list.length === 1 ? "" : "s"}
         </p>
       </div>
 
       <Popover open={isOpen} onOpenChange={setIsOpen}>
-        <PopoverTrigger onClick={(e) => e.stopPropagation()} className="group p-1">
-          <Ellipsis size={16} className="stroke-text-secondary group-hover:stroke-white" />
+        <PopoverTrigger onClick={(e) => e.stopPropagation()} className="group p-[10px]">
+          <Ellipsis size={16} className="stroke-[#ABAEB9] group-hover:stroke-white" />
         </PopoverTrigger>
 
         <PopoverContent align="end" className="!p-0">

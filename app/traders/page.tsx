@@ -26,6 +26,7 @@ import ProtocolsDialog from "./components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
 import Card from "~/components/Card"
+import ConnectRequiredDialog from "~/components/Dialogs/ConnectRequiredDialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
@@ -144,6 +145,17 @@ const Traders = () => {
     cleanupLastSeen()
   }, [cleanupLastSeen])
 
+  const [showConnectModal, setShowConnectModal] = useState(false)
+
+  const onTabClick = (val: any) => {
+    if (activeTab === "discovery" && !wallet) {
+      setShowConnectModal(true)
+      return
+    }
+
+    setParams({ activeTab: val })
+  }
+
   if (isDesktop) {
     return (
       <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
@@ -154,7 +166,7 @@ const Traders = () => {
         <MainTab
           activeTab={activeTab}
           className="ml-4 w-fit"
-          onChange={(val) => setParams({ activeTab: val })}
+          onChange={onTabClick}
           tabs={[
             { label: "Discovery", value: "discovery" },
             { label: "Favorites", value: "favorites" },
@@ -163,7 +175,11 @@ const Traders = () => {
 
         <div className="flex min-h-0 flex-1 gap-2">
           <TradersTable
-            data={selectedList?.favorite_users_list.length === 0 ? undefined : tradersQuery.data}
+            data={
+              !selectedList || selectedList?.favorite_users_list.length > 0
+                ? tradersQuery.data
+                : undefined
+            }
             isLoading={tradersQuery.isPending}
           />
 
@@ -181,20 +197,14 @@ const Traders = () => {
             <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
               <TraderInsights tableData={data} isLoading={isLoading} />
             </Card>
-            {/* <Dropdown name="Activity Feed" show={false}>
-              <ActivityFeed
-                data={
-                  favorites
-                    ? favoritesTraderInsightsQuery.data?.activity_feed
-                    : traderInsightsQuery.data?.activity_feed
-                }
-                isLoading={
-                 isLoading
-                }
-              />
-            </Dropdown> */}
           </div>
         </div>
+
+        <ConnectRequiredDialog
+          isOpen={showConnectModal}
+          onClose={() => setParams({ activeTab: "favorites" })}
+          onOpenChange={() => setShowConnectModal(!showConnectModal)}
+        />
       </div>
     )
   }

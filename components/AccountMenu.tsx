@@ -25,7 +25,7 @@ const AccountMenu = () => {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="size-8 rounded-full bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-0.5 lg:size-10">
+          <button className="size-8 rounded-full bg-primary p-0.5 lg:size-10">
             <div className="grid size-full place-content-center rounded-full bg-[#1E2034]">
               <User className="size-5 shrink-0 lg:size-7" />
             </div>

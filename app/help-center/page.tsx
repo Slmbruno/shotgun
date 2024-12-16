@@ -22,7 +22,7 @@ const Page = () => {
       <div className="grid w-full place-content-center text-center">
         <h1 className="mb-5 text-2xl">How can we help?</h1>
 
-        <div className="flex-1 rounded-[14px] bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-0.5">
+        <div className="flex-1 rounded-[14px] bg-primary p-0.5">
           <Input
             prefix={<Search />}
             inputSize="large"
@@ -86,10 +86,7 @@ const Page = () => {
       <div className="mt-24 grid place-content-center">
         <p className="mb-5 text-center text-base">Need more help?</p>
 
-        <Button
-          asChild
-          className="w-44 !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]"
-        >
+        <Button asChild className="w-44">
           <a href={SOCIAL_LINKS.TELEGRAM} target="_blank" rel="noopener noreferrer">
             Contact Us!
           </a>

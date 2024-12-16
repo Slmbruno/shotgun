@@ -52,9 +52,7 @@ const SubscriptionsPage = () => {
             </div>
           </div>
 
-          <Button className="mt-8 w-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]">
-            Upgrade
-          </Button>
+          <Button className="mt-8 w-full">Upgrade</Button>
         </SubscriptionCard>
 
         <SubscriptionCard>
@@ -81,9 +79,7 @@ const SubscriptionsPage = () => {
               </div>
             </div>
           </div>
-          <Button className="mt-8 w-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]">
-            Upgrade
-          </Button>
+          <Button className="mt-8 w-full">Upgrade</Button>
         </SubscriptionCard>
 
         <section className="relative mx-4 flex flex-1 scale-110 flex-col rounded-2xl bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-0.5 transition-all hover:scale-125">
@@ -121,9 +117,7 @@ const SubscriptionsPage = () => {
               </div>
             </div>
 
-            <Button className="mt-8 w-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]">
-              Upgrade
-            </Button>
+            <Button className="mt-8 w-full">Upgrade</Button>
           </div>
         </section>
 
@@ -160,9 +154,7 @@ const SubscriptionsPage = () => {
             </div>
           </div>
 
-          <Button className="mt-8 w-full !bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)]">
-            Upgrade
-          </Button>
+          <Button className="mt-8 w-full">Upgrade</Button>
         </SubscriptionCard>
       </div>
       <p className="mb-8 text-center text-text-muted">
