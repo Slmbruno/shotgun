@@ -78,9 +78,9 @@ const Sidebar = () => {
   }
 
   return (
-    <div className="w-sidebar fixed flex shrink-0 flex-col gap-4">
+    <div className="fixed flex w-sidebar shrink-0 flex-col gap-4">
       {items.map((item) => (
-        <>
+        <div key={item.title}>
           <Link
             href={item.url}
             className={cn(
@@ -108,7 +108,7 @@ const Sidebar = () => {
               </div>
             </div>
           )}
-        </>
+        </div>
       ))}
     </div>
   )
