@@ -1,14 +1,15 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useMemo, useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Award, Book, ChartNoAxesColumn, Share2 } from "lucide-react"
+import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
-import { useTraderActivityFeedQuery } from "~/app/traders/hooks"
+import { useTierStatsQuery, useTraderActivityFeedQuery } from "~/app/traders/hooks"
+import useGetFavorites from "~/app/traders/hooks/favorites/useGetFavorites"
 
 import SpotStats from "../_components/SpotStats"
 import TokenPerformanceTable from "../_components/TokenPerformanceTable"
@@ -20,10 +21,12 @@ import RankStats from "~/app/traders/[traderAddress]/_components/RankStats"
 import { ActivityFeed } from "~/app/traders/components"
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
 import Identicon from "~/components/Identicon"
-import { UnderlineTab } from "~/components/ui"
+import { Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { getTraderTag } from "~/app/traders/[traderAddress]/utils"
 import { useAccountStore } from "~/stores"
+import { Tier } from "~/types"
 import { envEnabledProtocols } from "../../../constants/protocols"
 import { copyClipboard, getEllapsedTime } from "../../../utils"
 import { formatAddress } from "../../../utils/format"
@@ -41,15 +44,21 @@ const SpotTraderPage = () => {
   const [selected, setSelected] = useState("Stats")
   const [activeTab, setActiveTab] = useState<Tab>("Token Performance")
 
+  const { spotAddress } = useParams<{ spotAddress: string }>()
   const [protocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
   const isDesktop = useIsDesktop()
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
-  const { spotAddress } = useParams<{ spotAddress: string }>()
-
+  const favoritesQuery = useGetFavorites()
   const activityFeedQuery = useTraderActivityFeedQuery(spotAddress, 10, protocol)
+  const aggregatedTierStatsQuery = useTierStatsQuery(spotAddress, null, Tier.ALL_TIME)
+
+  const favoriteUser = useMemo(
+    () => favoritesQuery.data?.find((t) => t.user_wallet_address === spotAddress),
+    [favoritesQuery.data, spotAddress]
+  )
 
   const renderContent = () => {
     if (activeTab === "Token Performance") {
@@ -89,56 +98,66 @@ const SpotTraderPage = () => {
               <ArrowLeft className="size-6" />
             </Link>
 
-            <div className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary">
-              <Identicon string={spotAddress} size={40} />
-            </div>
-            <p className="text-2xl">{formatAddress(spotAddress)}</p>
+            <Identicon string={spotAddress} size={24} />
 
-            <div className="flex items-center gap-2">
-              <CopyButton text={spotAddress} size={20} />
-              <FavoritesButton traderAddress={spotAddress} />
+            {favoritesQuery.isLoading ? (
+              <Skeleton className="h-8 w-40" />
+            ) : favoriteUser ? (
+              <div className="flex items-end gap-2 truncate">
+                <p className="truncate text-base">{favoriteUser?.user_name}</p>
+                <p className="text-xs text-[#777E8C]">({formatAddress(spotAddress)})</p>
+              </div>
+            ) : (
+              <p className="text-base">{formatAddress(spotAddress)}</p>
+            )}
 
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    className="group p-[10px]"
-                    onClick={() => copyClipboard(window.location.href)}
-                  >
-                    <Share2 size={20} className="stroke-text-muted group-hover:stroke-text" />
-                  </button>
-                </TooltipTrigger>
+            {aggregatedTierStatsQuery.isLoading ? (
+              <Skeleton className="flex size-4 rounded-full" />
+            ) : (
+              getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0)
+            )}
 
-                <TooltipContent>
-                  <p>Share</p>
-                </TooltipContent>
-              </Tooltip>
+            <div className="mr-1 h-4 w-px bg-border-secondary" />
 
-              <div className="mr-1 h-4 w-px bg-border-secondary" />
+            <CopyButton text={spotAddress} size={16} />
 
-              {/* <div className="relative flex items-center">
-                {availableProtocols.map((entry, index) => (
-                  <button
-                    key={index}
-                    className="size-6 cursor-pointer disabled:pointer-events-none"
-                    disabled={availableProtocols.length === 1}
-                    onClick={() => setProtocol((prev) => (prev !== entry ? entry : null))}
-                  >
-                    <Image
-                      key={index}
-                      alt="icon"
-                      width={28}
-                      height={28}
-                      src={PROTOCOLS[entry].image}
-                      className={cn(
-                        "size-6 shrink-0 rounded-full border-2 border-border bg-background transition-all hover:scale-110",
-                        protocol === entry ? "border-primary" : "border-border",
-                        { "-ml-2": index > 0 }
-                      )}
-                    />
-                  </button>
-                ))}
-              </div> */}
-            </div>
+            <FavoritesButton size={16} traderAddress={spotAddress} name={favoriteUser?.user_name} />
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button onClick={() => copyClipboard(window.location.href)}>
+                  <Share2 size={16} className="stroke-white/30 group-hover:stroke-text" />
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Share</p>
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button>
+                  <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Blacklist</p>
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button>
+                  <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Edit</p>
+              </TooltipContent>
+            </Tooltip>
           </div>
 
           <div className="flex items-center gap-4">

@@ -97,7 +97,7 @@ const SpotTradersPage = () => {
   }, [cleanupLastSeen])
 
   const SidePanel = () => (
-    <div className="flex h-full w-[363px] flex-col gap-6">
+    <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
       {activeTab === "discovery" ? (
         <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
           <FiltersMenu />
@@ -115,27 +115,26 @@ const SpotTradersPage = () => {
   )
 
   return (
-    <div className="flex size-full gap-6 p-6">
+    <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
       <Head>
-        <title>Futures Traders</title>
+        <title>Spot Traders</title>
       </Head>
 
-      <div className="flex flex-1 flex-col gap-4">
-        <MainTab
-          activeTab={activeTab}
-          className="ml-4 w-fit"
-          onChange={(val) => setParams({ activeTab: val })}
-          tabs={[
-            { label: "Trader Discovery", value: "discovery" },
-            { label: "Favorites", value: "favorites" },
-            { label: "Copiers", value: "copiers" },
-          ]}
-        />
-
+      <MainTab
+        activeTab={activeTab}
+        className="ml-4 w-fit"
+        onChange={(val) => setParams({ activeTab: val })}
+        tabs={[
+          { label: "Trader Discovery", value: "discovery" },
+          { label: "Favorites", value: "favorites" },
+          { label: "Copiers", value: "copiers" },
+        ]}
+      />
+      <div className="flex min-h-0 flex-1 gap-2">
         <SpotsTable data={spotsQuery.data} isLoading={spotsQuery.isPending} />
-      </div>
 
-      <SidePanel />
+        <SidePanel />
+      </div>
     </div>
   )
 }

@@ -5,7 +5,9 @@ import Link from "next/link"
 import { ArrowUpRight, CheckCircle, CircleOff } from "lucide-react"
 
 import { useReferralStatsQuery } from "../referral/hooks"
+import { useCurrencyFormatter } from "~/hooks"
 
+import DepositDialog from "./_components/DepositDialog"
 import EditUsernameDialog from "./_components/EditUsernameDialog"
 import Card from "~/components/Card"
 import Identicon from "~/components/Identicon"
@@ -44,6 +46,8 @@ const AccountPage = () => {
   const wallets = useAccountStore((s) => s.wallets)
   const username = useAccountStore((s) => s.username)
 
+  const { formatCurrency } = useCurrencyFormatter()
+
   const referralStatsQuery = useReferralStatsQuery()
 
   if (!wallet) {
@@ -58,13 +62,8 @@ const AccountPage = () => {
         <div className="flex gap-10">
           <div className="flex flex-1 flex-col justify-between">
             <div className="flex items-center gap-5">
-              <div className="rounded-full bg-primary p-1">
-                <Identicon
-                  size={120}
-                  string={wallet?.address || ""}
-                  className="size-10 rounded-full"
-                />
-              </div>
+              <Identicon size={120} string={wallet?.address || ""} />
+
               <div className="w-full">
                 <div className="flex items-center justify-between">
                   {username && <h1 className="text-2xl">{username}</h1>}
@@ -76,6 +75,31 @@ const AccountPage = () => {
                 <p className="text-base text-primary">Standard</p>
               </div>
             </div>
+
+            <div className="flex flex-col gap-6">
+              <div className="flex items-center gap-3">
+                <p className="text-4xl font-bold">{formatCurrency(wallet.balance)}</p>
+                <div className="text-base">
+                  <p>Remaining in wallet</p>
+                  <p>USDC deposited on Arbitrum</p>
+                </div>
+              </div>
+
+              <div className="flex w-full gap-4">
+                <DepositDialog />
+                <Button className="w-full" variant="outline">
+                  Withdraw
+                </Button>
+              </div>
+            </div>
+            <Card title="Asset Breakdown">
+              <div className="flex justify-between px-4 py-2">
+                <p>{formatAmount(wallet.balance)}</p>
+                <p className="text-text-secondary">
+                  USDC <span className="text-text-muted">on Arbitrum</span>
+                </p>
+              </div>
+            </Card>
             <Card title="My Wallets">
               {wallets.map((entry) => (
                 <div key={entry.apiKey} className="flex justify-between px-4 py-2">

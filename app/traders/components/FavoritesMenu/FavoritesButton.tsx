@@ -27,12 +27,14 @@ import RemoveFavoriteDialog from "./RemoveFavoriteDialog"
 
 type Props = {
   traderAddress: string
+  name?: string
   size?: number
   tableContainerRef?: React.RefObject<HTMLDivElement>
 }
 
-const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props) => {
+const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
+  const [newName, setNewName] = useState(name)
   const [inputValue, setInputValue] = useState("")
   const [selectedLists, setSelectedLists] = useState<string[]>([])
 
@@ -65,15 +67,11 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
     setSelectedLists(initialSelectedLists)
   }, [initialSelectedLists])
 
-  const [name, setName] = useState(
-    favorites?.find((e) => e.user_wallet_address === traderAddress)?.user_name || traderAddress
-  )
-
   const hasChanges = useMemo(() => {
     const selectedSet = new Set(selectedLists)
     const initialSet = new Set(initialSelectedLists)
 
-    if (name !== "") return true
+    if (newName !== "") return true
 
     if (selectedSet.size !== initialSet.size) return true
 
@@ -82,7 +80,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
     }
 
     return false
-  }, [selectedLists, initialSelectedLists, name])
+  }, [selectedLists, initialSelectedLists, newName])
 
   const handleFavoritesClick = async (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
@@ -132,9 +130,9 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
 
     const user = favorites?.find((e) => e.user_wallet_address === traderAddress)
 
-    if (user && name && user.user_name !== name) {
-      updateUserMutation.mutate({ userAddress: user.user_wallet_address, name })
-      setName("")
+    if (user && newName && user.user_name !== newName) {
+      updateUserMutation.mutate({ userAddress: user.user_wallet_address, name: newName })
+      setNewName("")
     }
 
     setIsOpen(false)
@@ -184,11 +182,11 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef }: Props)
       <PopoverContent align="start" className="p-1" onClick={(e) => e.stopPropagation()}>
         <div className="p-1">
           <Input
-            value={name}
+            value={newName}
             className="!bg-hover-secondary"
             sufix={<Edit className="size-3" />}
             placeholder={formatAddress(traderAddress)}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => setNewName(e.target.value)}
           />
         </div>
 

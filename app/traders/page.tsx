@@ -156,6 +156,24 @@ const Traders = () => {
     setParams({ activeTab: val })
   }
 
+  const SidePanel = () => (
+    <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
+      {activeTab === "discovery" ? (
+        <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
+          <FiltersMenu />
+        </Card>
+      ) : (
+        <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
+          <FavoritesMenu />
+        </Card>
+      )}
+
+      <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
+        <TraderInsights tableData={data} isLoading={isLoading} />
+      </Card>
+    </div>
+  )
+
   if (isDesktop) {
     return (
       <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
@@ -184,21 +202,7 @@ const Traders = () => {
             isLoading={tradersQuery.isPending}
           />
 
-          <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-            {activeTab === "discovery" ? (
-              <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
-                <FiltersMenu />
-              </Card>
-            ) : (
-              <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
-                <FavoritesMenu />
-              </Card>
-            )}
-
-            <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
-              <TraderInsights tableData={data} isLoading={isLoading} />
-            </Card>
-          </div>
+          <SidePanel />
         </div>
 
         <ConnectRequiredDialog

@@ -21,14 +21,7 @@ interface WrapperProps {
 }
 
 const Wrapper = ({ children, className = "" }: WrapperProps) => (
-  <div
-    className={cn(
-      "flex-1 rounded-xl bg-gradient-to-r from-white/[0.04] to-white/10 p-3",
-      className
-    )}
-  >
-    {children}
-  </div>
+  <div className={cn("flex-1 rounded-xl bg-white/[0.02] px-4 py-3", className)}>{children}</div>
 )
 
 interface Props {
@@ -50,13 +43,10 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell
-              className="text-base font-bold lg:text-lg"
-              value={spotAddressStatsQuery.data?.pnl}
-            />
+            <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
           )}
         </div>
-        <p className="text-text-secondary">Realised PnL</p>
+        <p className="text-[#ABAEB9]">Realised PnL</p>
       </Wrapper>
 
       <Wrapper className="space-y-1 lg:order-7">
@@ -64,13 +54,10 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell
-              className="text-base font-bold lg:text-lg"
-              value={spotAddressStatsQuery.data?.pnl}
-            />
+            <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
           )}
         </div>
-        <p className="text-text-secondary">Unrealised PnL</p>
+        <p className="text-[#ABAEB9]">Unrealised PnL</p>
       </Wrapper>
 
       <Wrapper className="space-y-1 lg:order-6">
@@ -78,14 +65,10 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell
-              percentage
-              className="text-base font-bold lg:text-lg"
-              value={spotAddressStatsQuery.data?.roi}
-            />
+            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.roi} />
           )}
         </div>
-        <p className="text-text-secondary">Realized ROI</p>
+        <p className="text-[#ABAEB9]">Realized ROI</p>
       </Wrapper>
 
       <Wrapper className="space-y-1">
@@ -93,14 +76,10 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell
-              percentage
-              className="text-base font-bold lg:text-lg"
-              value={spotAddressStatsQuery.data?.roi}
-            />
+            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.roi} />
           )}
         </div>
-        <p className="text-text-secondary">Unrealized ROI</p>
+        <p className="text-[#ABAEB9]">Unrealized ROI</p>
       </Wrapper>
 
       <Wrapper className="space-y-1">
@@ -110,7 +89,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           ) : (
             <Cell
               percentage
-              className="text-base font-bold lg:text-lg"
+              className="font-bold"
               value={
                 spotAddressStatsQuery.data?.wins && tierStatsQuery.data?.trade_count
                   ? (spotAddressStatsQuery.data?.wins / tierStatsQuery.data?.trade_count) * 100
@@ -119,7 +98,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
             />
           )}
         </div>
-        <p className="text-text-secondary">Win Rate</p>
+        <p className="text-[#ABAEB9]">Win Rate</p>
       </Wrapper>
 
       <Wrapper className="space-y-1 lg:order-8">
@@ -127,7 +106,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <p className="text-base font-bold lg:text-lg">
+            <p className="font-bold">
               {tierStatsQuery.data?.trade_count ? (
                 tierStatsQuery.data.trade_count
               ) : (
@@ -136,7 +115,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
             </p>
           )}
         </div>
-        <p className="text-text-secondary">Total Orders</p>
+        <p className="text-[#ABAEB9]">Total Orders</p>
       </Wrapper>
 
       <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4">
@@ -157,7 +136,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
 
       <Wrapper className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-2 lg:order-9 lg:col-span-3">
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="whitespace-nowrap text-text-secondary">Last Trade</p>
+          <p className="whitespace-nowrap text-[#ABAEB9]">Last Trade</p>
 
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
@@ -168,7 +147,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Moonshots</p>
+          <p className="text-[#ABAEB9]">Moonshots</p>
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
@@ -176,7 +155,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Avg. Order</p>
+          <p className="text-[#ABAEB9]">Avg. Order</p>
 
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
@@ -189,7 +168,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Runtime</p>
+          <p className="text-[#ABAEB9]">Runtime</p>
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
@@ -203,7 +182,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Profit Rate</p>
+          <p className="text-[#ABAEB9]">Profit Rate</p>
           {tierStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
@@ -211,7 +190,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Followers</p>
+          <p className="text-[#ABAEB9]">Followers</p>
 
           {tierStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />

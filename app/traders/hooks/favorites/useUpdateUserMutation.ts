@@ -44,6 +44,9 @@ const useUpdateUserMutation = () => {
           queryKey: queryKeys.userLists(ownerAddress),
         }),
         queryClient.invalidateQueries({
+          queryKey: queryKeys.favoritesLists(ownerAddress),
+        }),
+        queryClient.invalidateQueries({
           queryKey: queryKeys.favorite(variables.userAddress, ownerAddress),
         }),
       ])

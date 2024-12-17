@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useMemo, useState } from "react"
 import Head from "next/head"
 import Image from "next/image"
 import Link from "next/link"
@@ -69,6 +69,11 @@ const TraderPage = () => {
     aggregatedTierStatsQuery.data?.protocols.includes(entry)
   )
 
+  const favoriteUser = useMemo(
+    () => favoritesQuery.data?.find((t) => t.user_wallet_address === traderAddress),
+    [favoritesQuery.data, traderAddress]
+  )
+
   const renderContent = () => {
     if (activeTab === "Open Orders") {
       return <OpenOrdersTable address={traderAddress} protocol={protocol} />
@@ -116,14 +121,9 @@ const TraderPage = () => {
 
               {favoritesQuery.isLoading ? (
                 <Skeleton className="h-8 w-40" />
-              ) : favoritesQuery.data?.some((t) => t.user_wallet_address === traderAddress) ? (
+              ) : favoriteUser ? (
                 <div className="flex items-end gap-2 truncate">
-                  <p className="truncate text-base">
-                    {
-                      favoritesQuery.data?.find((t) => t.user_wallet_address === traderAddress)
-                        ?.user_name
-                    }
-                  </p>
+                  <p className="truncate text-base">{favoriteUser?.user_name}</p>
                   <p className="text-xs text-[#777E8C]">({formatAddress(traderAddress)})</p>
                 </div>
               ) : (
@@ -140,7 +140,11 @@ const TraderPage = () => {
 
               <CopyButton text={traderAddress} size={16} />
 
-              <FavoritesButton traderAddress={traderAddress} size={16} />
+              <FavoritesButton
+                size={16}
+                traderAddress={traderAddress}
+                name={favoriteUser?.user_name}
+              />
 
               <Tooltip>
                 <TooltipTrigger asChild>
