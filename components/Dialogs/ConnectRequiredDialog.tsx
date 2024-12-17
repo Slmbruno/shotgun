@@ -4,7 +4,7 @@ import useCreateUserMutation from "~/app/traders/hooks/favorites/useCreateUserMu
 import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
 
 import { useAccountStore } from "~/stores"
-import { Button, Input } from "../ui"
+import { Button } from "../ui"
 import {
   Dialog,
   DialogClose,
@@ -20,7 +20,7 @@ type Props = {
   onOpenChange: () => void
 }
 const ConnectRequiredDialog = ({ isOpen, onClose, onOpenChange }: Props) => {
-  const [address, setAddress] = useState("0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0")
+  const [address] = useState("0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0")
 
   const { connect } = useAccountStore((s) => s.actions)
 
