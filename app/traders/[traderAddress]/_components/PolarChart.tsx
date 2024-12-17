@@ -61,7 +61,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       gridLineWidth: 1,
       gridLineDashStyle: "LongDash",
       labels: {
-        style: { color: "#fff" },
+        style: { color: "#ABAEB9" },
         formatter: function () {
           const dataPoint = data[this.pos / (360 / data.length)]
 
@@ -72,11 +72,33 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
     yAxis: {
       min: 0,
       max: 100,
-      gridLineWidth: 1,
       gridLineColor: "#21263D",
       gridLineInterpolation: "polygon",
       tickAmount: 1,
       showFirstLabel: false,
+      tickmarkPlacement: "on", // Ensure ticks are placed on the axis
+      plotLines: [
+        {
+          value: 25,
+          color: "#21263D",
+          width: 1,
+        },
+        {
+          value: 50,
+          color: "#21263D",
+          width: 1,
+        },
+        {
+          value: 75,
+          color: "#21263D",
+          width: 1,
+        },
+        {
+          value: 100,
+          color: "#21263D",
+          width: 1,
+        },
+      ],
     },
     tooltip: {
       ...defaultChartOptions.tooltip,
@@ -92,15 +114,15 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
     },
     plotOptions: {
       series: {
-        // pointStart: 180,
         pointInterval: 360 / data.length,
         marker: {
-          enabled: false, // Disable point markers
+          enabled: false,
         },
+        lineWidth: 0, // Remove the outer line
+        borderWidth: 0, // Remove any border
       },
-      column: {
-        pointPadding: 0,
-        groupPadding: 0,
+      area: {
+        fillOpacity: 0.1,
       },
     },
     series: [
@@ -109,21 +131,17 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
         type: "area",
         color: "#6091F1",
         lineWidth: 1,
-        fillColor: "rgba(96, 145, 241, 0.1)",
+        fillColor: "rgba(96,145,241,0.1)",
       },
     ],
   }
 
   return (
-    <div className="relative grid size-60 place-content-center">
+    <div className="relative m-auto grid size-56 place-content-center">
       {generalStatsQuery.isLoading ? (
         <Loader />
       ) : (
-        <>
-          <div className="absolute-center size-60 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(110,_122,_173,_0.3)_0%,_rgba(19,_21,_32,_0)_100%)]" />
-
-          <HighchartsReact options={options} highcharts={Highcharts} />
-        </>
+        <HighchartsReact options={options} highcharts={Highcharts} />
       )}
     </div>
   )

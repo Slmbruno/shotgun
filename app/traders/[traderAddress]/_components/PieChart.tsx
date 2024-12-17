@@ -32,16 +32,18 @@ type AssetIndicatorProps = {
 }
 
 const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
-  <div className="flex w-full items-center justify-between text-xs">
+  <div className="flex w-full items-center justify-between gap-2 text-xs">
     <div className="flex items-center truncate">
       <div
         className="h-0.5 w-2 shrink-0 rounded-full"
         style={{ backgroundColor: color || "#606B83" }}
       />
-      <span className={cn("ml-1", { "text-text-muted": !label })}>{label || "N / A"}</span>
+      <span className={cn("ml-2 text-[#ABAEB9]")}>{label || "N / A"}</span>
     </div>
 
-    <p className={cn("ml-2 text-left", { "text-text-muted": !label })}>{percentage || "N / A"}</p>
+    <p className={cn("text-left font-bold", { "text-text[#ABAEB9]": !label })}>
+      {percentage || "N / A"}
+    </p>
   </div>
 )
 
@@ -94,8 +96,8 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
   }
 
   return (
-    <div className="mt-4 flex flex-1">
-      <div className="relative grid size-32 flex-1">
+    <div className="mt-4 flex flex-1 gap-3">
+      <div className="relative my-auto grid size-[106px]">
         {isLoading ? (
           <Loader content />
         ) : (
@@ -123,7 +125,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
         )}
       </div>
 
-      <div className="flex w-full flex-1 flex-col flex-wrap justify-center gap-2 px-2">
+      <div className="my-auto grid h-fit w-full flex-[2] grid-cols-2 justify-center gap-x-3 gap-y-2">
         {isLoading
           ? Array.from({ length: 6 }).map((_, index) => (
               <Skeleton key={index} className="flex h-4 w-full" />

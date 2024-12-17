@@ -1,23 +1,43 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { Cell, EntryCell, SizeCell } from "~/components/tableCells"
+import LiquidationBar from "~/components/LiquidationBar"
+import { Cell, EntryCell } from "~/components/tableCells"
 
 import { Trade } from "~/types"
+import { cn } from "~/utils"
+import { formatAmount } from "~/utils/format"
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.display({
-    header: "Entry",
-    cell: ({ row }) => <EntryCell row={row} denom={false} />,
+    header: "Type",
+    cell: ({ row }) => (
+      <div
+        className={cn(
+          "w-full rounded-full px-1.5 py-0.5 text-center font-bold",
+          row.original.is_long ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
+        )}
+      >
+        {row.original.is_long ? "LONG" : "SHORT"}
+      </div>
+    ),
   }),
   columnHelper.display({
-    header: "Avg. Price",
-    cell: ({ row }) => <Cell value={row.original.average_price} colorCoded={false} />,
+    header: "Entry",
+    cell: ({ row }) => <EntryCell row={row} />,
   }),
   columnHelper.accessor("size", {
     header: "Size",
-    cell: ({ row }) => <SizeCell data={row.original} />,
+    cell: ({ row }) => <Cell value={row.original.size} colorCoded={false} />,
+  }),
+  columnHelper.display({
+    header: "Leverage",
+    cell: ({ row }) => <p>{formatAmount(row.original.leverage, { precision: 1 })}x</p>,
+  }),
+  columnHelper.display({
+    header: "Health",
+    cell: ({ row }) => <LiquidationBar data={row.original} />,
   }),
   columnHelper.display({
     header: "Unr. PnL",

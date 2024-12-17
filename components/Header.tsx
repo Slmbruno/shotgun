@@ -5,11 +5,12 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
 
-import { useIsDesktop } from "../hooks"
+import { useCurrencyFormatter, useIsDesktop } from "../hooks"
 
 import NotificationsDialog from "~/app/account/notifications/_components/NotificationsDialog"
 
 import { FEATURE_FlAGS } from "~/constants/featureFlags"
+import { useAccountStore } from "~/stores"
 import { cn } from "../utils"
 import AccountMenu from "./AccountMenu"
 import SearchBar from "./SearchBar"
@@ -61,14 +62,14 @@ export interface NavigationRoute {
   route: string
 }
 
-const Divider = () => <div className="h-full w-px bg-border-secondary" />
-
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const pathname = usePathname()
+  const wallet = useAccountStore((s) => s.wallet)
 
+  const pathname = usePathname()
   const isDesktop = useIsDesktop()
+  const { formatCurrency } = useCurrencyFormatter()
 
   if (isDesktop) {
     return (
@@ -85,14 +86,19 @@ const Header = () => {
             ))}
         </nav>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           <SearchBar />
 
-          <div className="flex h-full items-center">
-            <Divider />
+          <div className="h-5 w-px bg-border-secondary" />
 
-            <NotificationsDialog />
-          </div>
+          {wallet && (
+            <div className="flex gap-4 rounded-md bg-white/5 px-2 py-1.5">
+              <p>Wallet</p>
+              <p>{formatCurrency(wallet.balance, { abbreviate: true })}</p>
+            </div>
+          )}
+
+          <NotificationsDialog />
 
           <AccountMenu />
         </div>

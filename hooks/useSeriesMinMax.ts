@@ -33,7 +33,7 @@ const useSeriesMinMax = (data: TimeSeriesMap) => {
       }
     })
 
-    const defaultColor = isNegative ? "#E57070" : "#80C69A"
+    const defaultColor = isNegative ? "#E9595C" : "#60CA8B"
 
     return { maxValue, minValue, defaultColor }
   }, [data])

@@ -56,11 +56,11 @@ export const columns = [
       return (
         <div className="flex items-center gap-2">
           {row.original.type === "DECREASE" ? (
-            <ArrowDown size={12} className="stroke-[#E57070]" />
+            <ArrowDown size={12} className="stroke-[#E9595C]" />
           ) : row.original.type === "INCREASE" ? (
-            <ArrowUp size={12} className="stroke-[#80C69A]" />
+            <ArrowUp size={12} className="stroke-[#60CA8B]" />
           ) : (
-            <RefreshCcw size={12} className="stroke-text-muted" />
+            <RefreshCcw size={12} className="stroke-[#777E8C]" />
           )}
 
           <p className="capitalize">{row.original.type.replaceAll("_", " ").toLowerCase()}</p>

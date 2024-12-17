@@ -146,14 +146,14 @@ const TradeChart = ({
     const percentage = Number(point.value)
 
     label1.innerText = formatCurrency(Number(point.y), { precision: 2 })
-    label2.innerText = "(" + formatPercentage(percentage) + ")"
+    label2.innerText = "ROI: " + formatPercentage(percentage)
     label2.className = cn(
-      "text-sm lg:text-xl",
-      percentage > 0 ? "text-[#80C69A]" : "text-[#E57070]"
+      "text-sm lg:text-xl rounded-full px-2 py-0.5",
+      percentage > 0 ? "text-[#60CA8B] bg-[#60CA8B]/10" : "text-[#E9595C] bg-[#E9595C]/10"
     )
     label1.className = cn(
       "text-lg lg:text-3xl",
-      percentage > 0 ? "text-[#80C69A]" : "text-[#E57070]"
+      percentage > 0 ? "text-[#60CA8B]" : "text-[#E9595C]"
     )
   }
 
@@ -274,13 +274,13 @@ const TradeChart = ({
       tickWidth: 0,
       visible: axes,
       type: "datetime",
-      lineColor: "#606B83",
+      lineColor: "#FFFFFF1A",
       dateTimeLabelFormats: { day: "%d %b" },
       crosshair: { dashStyle: "Dash", color: defaultColor },
       labels: {
         y: 16,
         padding: 0,
-        style: { fontSize: "12px", color: "#606B83" },
+        style: { fontSize: "12px", color: "#ABAEB9" },
       },
     },
     yAxis: [
@@ -295,7 +295,7 @@ const TradeChart = ({
             label: {
               text: "0",
               align: "right",
-              style: { color: "#606B83" },
+              style: { color: "#ABAEB9" },
             },
           },
           {
@@ -306,7 +306,7 @@ const TradeChart = ({
             label: {
               text: formatCurrency(maxValue),
               align: "left",
-              style: { color: "#606B83" },
+              style: { color: "#777E8C" },
             },
           },
           {
@@ -317,7 +317,7 @@ const TradeChart = ({
             label: {
               text: formatCurrency(minValue),
               align: "left",
-              style: { color: "#606B83" },
+              style: { color: "#777E8C" },
             },
           },
         ],
@@ -347,9 +347,9 @@ const TradeChart = ({
   return (
     <div className="relative flex h-60 shrink-0 flex-col border-t border-border-background p-4 lg:h-80 lg:border-none">
       <div>
-        <p>Trade {tradeStatus === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
+        <p className="mb-1">Trade {tradeStatus === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
 
-        <div className="flex items-end gap-2 font-semibold">
+        <div className="flex items-end gap-2 font-bold">
           <p id="label1"></p>
           <p id="label2"></p>
         </div>

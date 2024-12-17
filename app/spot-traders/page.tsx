@@ -29,7 +29,7 @@ import { ProtocolKeys } from "../../constants/protocols"
 import useSettingsStore from "../../stores/useSettingsStore"
 import { SortDir, Tier, TraderInsights as TraderInsightsType } from "../../types"
 
-const tabs = ["discovery", "favorites"] as const
+const tabs = ["discovery", "favorites", "copiers"] as const
 
 const SpotTradersPage = () => {
   const [
@@ -128,6 +128,7 @@ const SpotTradersPage = () => {
           tabs={[
             { label: "Trader Discovery", value: "discovery" },
             { label: "Favorites", value: "favorites" },
+            { label: "Copiers", value: "copiers" },
           ]}
         />
 

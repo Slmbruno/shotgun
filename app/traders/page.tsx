@@ -54,7 +54,7 @@ const navItems: BottomMenuRoute[] = [
   // { text: 'Feed', Icon: Radio },
 ]
 
-const tabs = ["discovery", "favorites"] as const
+const tabs = ["discovery", "favorites", "copiers"] as const
 
 const Traders = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -170,6 +170,7 @@ const Traders = () => {
           tabs={[
             { label: "Discovery", value: "discovery" },
             { label: "Favorites", value: "favorites" },
+            { label: "Copiers", value: "copiers" },
           ]}
         />
 

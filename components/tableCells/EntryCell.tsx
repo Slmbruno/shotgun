@@ -20,17 +20,19 @@ const EntryCell = ({ row, denom = true }: Props) => {
   if (isDesktop)
     return (
       <div className="flex shrink-0 items-center">
-        <p className={`${row.original.is_long ? "text-[#80C69A]" : "text-destructive-light"}`}>
+        {/* <p className={`${row.original.is_long ? "text-[#80C69A]" : "text-destructive-light"}`}>
           {row.original.is_long ? "L" : "S"}
-        </p>
-        <div className="mx-1.5 h-2 w-px bg-background-surface3" />
+        </p> 
+        <div className="mx-1.5 h-2 w-px bg-background-surface3" />*/}
         <Image
           alt=""
           src={row.original.index_token.image || ""}
-          className="size-3 shrink-0 rounded-full border border-border"
+          className="size-4 shrink-0 rounded-full border border-border"
         />
         {denom && <p className="ml-1">{row.original.index_token.denom}</p>}
+
         <div className="mx-1.5 h-2 w-px bg-background-surface3" />
+
         <p>
           {formatCurrency(row.original.average_price, {
             abbreviate: true,

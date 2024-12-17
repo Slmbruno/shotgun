@@ -13,11 +13,7 @@ const RankStats = ({ traderAddress, protocol }: Props) => {
     <div>
       <h1>Trader Rank</h1>
 
-      <div className="h-64">
-        <div className="flex justify-center">
-          <PolarChart traderAddress={traderAddress} protocol={protocol} />
-        </div>
-      </div>
+      <PolarChart traderAddress={traderAddress} protocol={protocol} />
     </div>
   )
 }

@@ -107,46 +107,45 @@ const TraderPage = () => {
             <div className="flex items-center gap-3 truncate">
               <Link
                 href="/traders"
-                className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
+                className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
               >
-                <ArrowLeft className="size-6" />
+                <ArrowLeft className="size-5" />
               </Link>
 
-              <Identicon string={traderAddress} />
+              <Identicon string={traderAddress} size={24} />
 
               {favoritesQuery.isLoading ? (
                 <Skeleton className="h-8 w-40" />
               ) : favoritesQuery.data?.some((t) => t.user_wallet_address === traderAddress) ? (
-                <div className="flex items-end truncate">
-                  <p className="mr-1 truncate text-2xl">
+                <div className="flex items-end gap-2 truncate">
+                  <p className="truncate text-base">
                     {
                       favoritesQuery.data?.find((t) => t.user_wallet_address === traderAddress)
                         ?.user_name
                     }
                   </p>
-                  <p className="text-text-secondary">({formatAddress(traderAddress)})</p>
+                  <p className="text-xs text-[#777E8C]">({formatAddress(traderAddress)})</p>
                 </div>
               ) : (
-                <p className="text-2xl">{formatAddress(traderAddress)}</p>
+                <p className="text-base">{formatAddress(traderAddress)}</p>
               )}
 
-              <div className="rounded-full bg-white/10 px-2 py-0.5">
-                {aggregatedTierStatsQuery.isLoading ? (
-                  <Skeleton className="flex h-5 w-12" />
-                ) : (
-                  getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0, true)
-                )}
-              </div>
+              {aggregatedTierStatsQuery.isLoading ? (
+                <Skeleton className="flex size-4 rounded-full" />
+              ) : (
+                getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0)
+              )}
+
               <div className="mr-1 h-4 w-px bg-border-secondary" />
 
-              <CopyButton text={traderAddress} size={20} />
+              <CopyButton text={traderAddress} size={16} />
 
-              <FavoritesButton traderAddress={traderAddress} />
+              <FavoritesButton traderAddress={traderAddress} size={16} />
 
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button onClick={() => copyClipboard(window.location.href)}>
-                    <Share2 size={20} className="stroke-white/30 group-hover:stroke-text" />
+                    <Share2 size={16} className="stroke-white/30 group-hover:stroke-text" />
                   </button>
                 </TooltipTrigger>
 
@@ -158,7 +157,7 @@ const TraderPage = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button>
-                    <OctagonX size={20} className="stroke-white/30 group-hover:stroke-text" />
+                    <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
                   </button>
                 </TooltipTrigger>
 
@@ -170,7 +169,7 @@ const TraderPage = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button>
-                    <Edit size={20} className="stroke-white/30 group-hover:stroke-text" />
+                    <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
                   </button>
                 </TooltipTrigger>
 
@@ -196,7 +195,7 @@ const TraderPage = () => {
                       height={28}
                       src={PROTOCOLS[entry].image}
                       className={cn(
-                        "size-6 shrink-0 rounded-full border-2 border-border bg-background transition-all hover:scale-110",
+                        "size-6 shrink-0 rounded-full bg-black transition-all hover:scale-110",
                         protocol === entry ? "border-primary" : "border-border",
                         { "-ml-2": index > 0 }
                       )}

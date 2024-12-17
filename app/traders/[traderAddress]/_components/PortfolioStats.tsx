@@ -43,13 +43,13 @@ const PortfolioStats = ({ traderAddress }: Props) => {
       </div>
 
       <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-        <p className="text-text-secondary">Wallet Tokens</p>
+        <p className="text-[#ABAEB9]">Wallet Tokens</p>
 
         {pulsarApiQuery.isLoading ? (
           <Skeleton className="h-4 w-24" />
         ) : (
-          <p className="text-text-secondary">
-            <span className="mr-1 text-text-muted">
+          <p className="text-[#ABAEB9]">
+            <span className="mr-2 text-[#777E8C]">
               (
               {formatPercentage((totalAssets.totalTokens / totalAssets.totalAssets) * 100, {
                 precision: 2,
@@ -62,13 +62,13 @@ const PortfolioStats = ({ traderAddress }: Props) => {
       </div>
 
       <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-        <p className="text-text-secondary">DeFi Holdings</p>
+        <p className="text-[#ABAEB9]">DeFi Holdings</p>
 
         {pulsarApiQuery.isLoading ? (
           <Skeleton className="h-4 w-24" />
         ) : (
-          <p className="text-text-secondary">
-            <span className="mr-1 text-text-muted">
+          <p className="text-[#ABAEB9]">
+            <span className="mr-2 text-[#777E8C]">
               (
               {formatPercentage(
                 ((totalAssets.totalAssets - totalAssets.totalTokens) / totalAssets.totalAssets) *
@@ -90,7 +90,7 @@ const PortfolioStats = ({ traderAddress }: Props) => {
           href={`${process.env.NEXT_PUBLIC_PULSAR_BASE_URL}?active=${traderAddress}`}
           target="_blank"
           rel="noopener noreferer"
-          className="flex items-center gap-1 text-text-secondary"
+          className="flex items-center gap-1 text-[#777E8C]"
         >
           Pulsar Finance
           <ArrowUpRight size={12} />

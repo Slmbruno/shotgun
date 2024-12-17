@@ -45,23 +45,8 @@ const ConnectRequiredDialog = ({ isOpen, onClose, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Connect Your Wallet</DialogTitle>
+          <DialogTitle>You need an account to use this feature!</DialogTitle>
         </DialogHeader>
-
-        <form className="flex flex-col gap-4 p-4">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="address" className="text-base font-medium">
-              Wallet Address <sup className="text-text-secondary">*</sup>
-            </label>
-
-            <Input
-              id="address"
-              placeholder="Insert the address you wish to connect"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-            />
-          </div>
-        </form>
 
         <DialogFooter className="flex w-full gap-6">
           <DialogClose asChild>
@@ -72,7 +57,7 @@ const ConnectRequiredDialog = ({ isOpen, onClose, onOpenChange }: Props) => {
 
           <DialogClose asChild>
             <Button className="w-full" onClick={onSubmit}>
-              Connect
+              Login
             </Button>
           </DialogClose>
         </DialogFooter>

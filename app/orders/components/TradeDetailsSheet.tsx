@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Clock, FileText } from "lucide-react"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
 import { useTradeTimeSeries } from "../hooks"
@@ -83,30 +83,31 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
           <div className="flex items-center justify-between border-y border-border-background px-4 py-2">
             <div className="flex items-center gap-[10px] text-base">
-              <p className={cn(trade.is_long ? "text-[#80C69A]" : "text-[#E57070]")}>
+              <p className={cn("font-bold", trade.is_long ? "text-[#60CA8B]" : "text-[#E9595C]")}>
                 {trade.is_long ? "LONG" : "SHORT"}
               </p>
 
-              <Separator orientation="vertical" />
+              <Separator orientation="vertical" className="h-2" />
+
               <div className="flex items-center gap-2">
                 <Image
                   alt=""
                   className="size-4 rounded-full border border-border"
                   src={trade.index_token.image || ""}
                 />
-                <p>{trade.index_token.denom}</p>
+                <p className="font-bold">{trade.index_token.denom}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 lg:gap-2">
-              <p className="text-text-muted">Status</p>
+              <p className="text-[#777E8C]">Status</p>
               <div
                 className={cn(
                   "size-2 shrink-0 rounded-full lg:size-3",
                   trade.status === TradeStatus.OPEN
-                    ? "bg-[#80C69A]"
+                    ? "bg-[#60CA8B]"
                     : trade.status === TradeStatus.LIQUIDATED
-                      ? "bg-[#E57070]"
+                      ? "bg-[#E9595C]"
                       : "bg-text-muted"
                 )}
               />
@@ -114,9 +115,9 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 className={cn(
                   "text-xs lg:text-base",
                   trade.status === TradeStatus.OPEN
-                    ? "text-[#80C69A]"
+                    ? "text-[#60CA8B]"
                     : trade.status === TradeStatus.LIQUIDATED
-                      ? "text-[#E57070]"
+                      ? "text-[#E9595C]"
                       : "text-text-muted"
                 )}
               >
@@ -135,23 +136,29 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             tradeStatus={trade.status}
             eventsData={timeSeriesEvents}
           />
+
           <UnderlineTab
             role="trade-sheet-tab"
             color="bg-primary"
+            className="mt-2"
             activeTab={activeTab}
             onChange={setActiveTab}
-            tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+            tabs={tabs.map((tab) => ({
+              value: tab,
+              label: tab,
+              Icon: tab === "Trade Details" ? FileText : Clock,
+            }))}
           />
 
           {activeTab === "Trade Details" ? (
-            <div className="custom-scrollbar overflow-auto border-t border-border-background px-4 py-2 lg:px-6 lg:py-3">
+            <div className="custom-scrollbar overflow-auto border-t border-border-background px-4 py-2">
               <Wrapper>
-                <p className="text-text-secondary">Current Price ({trade.index_token.denom})</p>
+                <p className="text-[#ABAEB9]">Current Price ({trade.index_token.denom})</p>
                 <div className="flex gap-1">
                   <p
                     className={cn(
                       "mr-1",
-                      trade.index_token.price_24h_change > 0 ? "text-[#80C69A]" : "text-[#E57070]"
+                      trade.index_token.price_24h_change > 0 ? "text-[#60CA8B]" : "text-[#E9595C]"
                     )}
                   >
                     {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
@@ -162,7 +169,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
               {trade.status === TradeStatus.OPEN && (
                 <Wrapper>
-                  <p className="text-text-secondaryx whitespace-nowrap">Liquidation Price</p>
+                  <p className="whitespace-nowrap text-[#ABAEB9]">Liquidation Price</p>
                   <div className="flex items-center gap-1">
                     <LiquidationBar data={trade} />
                     <Separator orientation="vertical" />
@@ -171,37 +178,37 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 </Wrapper>
               )}
               <Wrapper>
-                <p className="text-text-secondary">Entry Price</p>
+                <p className="text-[#ABAEB9]">Entry Price</p>
                 <p>{formatCurrency(trade.actions[0].price, { precision: 2 })}</p>
               </Wrapper>
               <Wrapper>
-                <p className="text-text-secondary">Average Price</p>
+                <p className="text-[#ABAEB9]">Average Price</p>
                 <p>{formatCurrency(trade.average_price, { precision: 2 })}</p>
               </Wrapper>
 
               <Separator className="my-1.5" />
 
               <Wrapper>
-                <p className="text-text-secondary">Total Size</p>
+                <p className="text-[#ABAEB9]">Total Size</p>
                 <p>{formatCurrency(trade.size)}</p>
               </Wrapper>
               <Wrapper>
-                <p className="text-text-secondary">Leverage</p>
+                <p className="text-[#ABAEB9]">Leverage</p>
                 <p>{formatAmount(trade.leverage)}x</p>
               </Wrapper>
               <Wrapper>
-                <p className="text-text-secondary">Collateral</p>
+                <p className="text-[#ABAEB9]">Collateral</p>
                 <p>{formatCurrency(trade.collateral)}</p>
               </Wrapper>
               <Wrapper>
-                <p className="text-text-secondary">Fees</p>
-                <p>{formatCurrency(trade.fee)}</p>
+                <p className="text-[#ABAEB9]">Fees</p>
+                <p className="text-[#E9595C]">{formatCurrency(trade.fee)}</p>
               </Wrapper>
 
               {!!trade.funding && (
                 <Wrapper>
-                  <p className="text-text-secondary">Funding</p>
-                  <p className={cn(trade.funding > 0 ? "text-[#80C69A]" : "text-[#E57070]")}>
+                  <p className="text-[#ABAEB9]">Funding</p>
+                  <p className={cn(trade.funding > 0 ? "text-[#60CA8B]" : "text-[#E9595C]")}>
                     {formatCurrency(trade.funding)}
                   </p>
                 </Wrapper>
@@ -210,11 +217,11 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <Separator className="my-1.5" />
 
               <Wrapper>
-                <p className="text-text-secondary">Duration</p>
+                <p className="text-[#ABAEB9]">Duration</p>
                 <p>{getTimeDifference(trade.open_block_time)}</p>
               </Wrapper>
               <Wrapper>
-                <p className="text-text-secondary">Trader</p>
+                <p className="text-[#ABAEB9]">Trader</p>
 
                 <a
                   href={`/traders/${trade.wallet_address}`}

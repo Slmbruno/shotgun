@@ -23,7 +23,7 @@ interface WrapperProps {
 }
 
 const Wrapper = ({ children, className = "" }: WrapperProps) => (
-  <div className={cn("flex-1 rounded-xl bg-white/[0.02] p-3", className)}>{children}</div>
+  <div className={cn("flex-1 rounded-xl bg-white/[0.02] px-4 py-3", className)}>{children}</div>
 )
 
 interface Props {
@@ -45,19 +45,19 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
   }, [timeSeriesQuery.data, timeSeriesQuery.isLoading])
 
   return (
-    <div className="grid w-full grid-cols-2 gap-3 p-3 lg:mb-8 lg:grid-cols-10 lg:gap-4 lg:p-0">
-      <Wrapper className="flex justify-between gap-1 lg:col-span-2">
-        <div className="space-y-1">
+    <div className="grid w-full grid-cols-2 gap-2 p-3 lg:mb-8 lg:grid-cols-10 lg:p-0">
+      <Wrapper className="flex items-center justify-between gap-1 lg:col-span-2">
+        <div className="flex flex-col gap-1">
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell className="text-base font-bold lg:text-2xl" value={tierStatsQuery.data?.pnl} />
+            <Cell className="!font-bold" value={tierStatsQuery.data?.pnl} />
           )}
 
-          <p className="text-text-secondary">PnL</p>
+          <p className="text-[#ABAEB9]">Realized PnL</p>
         </div>
 
-        <div className="grid h-12 w-1/4 place-content-center lg:h-14">
+        <div className="grid h-10 w-1/4 place-content-center">
           {timeSeriesQuery.isLoading ? (
             <Loader size={24} />
           ) : (
@@ -71,14 +71,10 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell
-              percentage
-              className="text-base font-bold lg:text-2xl"
-              value={tierStatsQuery.data?.roi}
-            />
+            <Cell percentage className="font-bold" value={tierStatsQuery.data?.roi} />
           )}
         </div>
-        <p className="text-text-secondary">ROI</p>
+        <p className="text-[#ABAEB9]">Realized ROI</p>
       </Wrapper>
 
       <Wrapper className="space-y-1 lg:order-2 lg:col-span-2">
@@ -88,7 +84,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           ) : (
             <Cell
               percentage
-              className="text-base font-bold lg:text-2xl"
+              className="font-bold"
               value={
                 tierStatsQuery.data?.wins && tierStatsQuery.data?.trade_count
                   ? (tierStatsQuery.data?.wins / tierStatsQuery.data?.trade_count) * 100
@@ -97,7 +93,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
             />
           )}
         </div>
-        <p className="text-text-secondary">Win Rate</p>
+        <p className="text-[#ABAEB9]">Win Rate</p>
       </Wrapper>
 
       <Wrapper className="space-y-1 lg:order-6 lg:col-span-2">
@@ -105,7 +101,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <p className="text-base font-bold lg:text-2xl">
+            <p className="font-bold">
               {tierStatsQuery.data?.trade_count ? (
                 tierStatsQuery.data.trade_count
               ) : (
@@ -114,7 +110,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
             </p>
           )}
         </div>
-        <p className="text-text-secondary">Total Orders</p>
+        <p className="text-[#ABAEB9]">Total Orders</p>
       </Wrapper>
 
       <Wrapper className="relative col-span-2 row-span-3 flex flex-col lg:order-3 lg:col-span-3">
@@ -135,7 +131,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
 
       <Wrapper className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-2 lg:order-7 lg:col-span-4">
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="whitespace-nowrap text-text-secondary">Last Trade</p>
+          <p className="whitespace-nowrap text-[#ABAEB9]">Last Trade</p>
 
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
@@ -146,7 +142,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Avg. Leverage</p>
+          <p className="text-[#ABAEB9]">Avg. Leverage</p>
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
@@ -154,7 +150,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Avg. Volume</p>
+          <p className="text-[#ABAEB9]">Avg. Volume</p>
 
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
@@ -165,7 +161,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Runtime</p>
+          <p className="text-[#ABAEB9]">Runtime</p>
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
@@ -179,7 +175,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Profit Rate</p>
+          <p className="text-[#ABAEB9]">Profit Rate</p>
           {tierStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
@@ -187,7 +183,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-          <p className="text-text-secondary">Followers</p>
+          <p className="text-[#ABAEB9]">Followers</p>
 
           {tierStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
