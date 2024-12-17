@@ -10,6 +10,7 @@ import { useCurrencyFormatter } from "~/hooks"
 import WalletsTable from "./_components/WalletsTable"
 import MainTab from "~/app/traders/components/MainTab"
 import Identicon from "~/components/Identicon"
+import { Button } from "~/components/ui"
 
 import { cn } from "~/utils"
 import { formatAmount, formatPercentage } from "~/utils/format"
@@ -29,90 +30,86 @@ const StrategyAddressPage = () => {
 
   return (
     <div className="flex size-full flex-col gap-6 px-6 pb-6 pt-2">
-      <div className="flex items-center gap-3 truncate">
-        <Link
-          href="/strategies"
-          className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
-        >
-          <ArrowLeft className="size-5" />
-        </Link>
+      <div className="flex justify-between">
+        <div className="flex items-center gap-3 truncate">
+          <Link
+            href="/strategies"
+            className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
+          >
+            <ArrowLeft className="size-5" />
+          </Link>
 
-        <Identicon string={vault.address} size={24} />
+          <Identicon string={vault.address} size={24} />
 
-        <p className="truncate text-base">{vault.name}</p>
+          <p className="truncate text-base">{vault.name}</p>
 
-        <span className="rounded-full bg-[#ABAEB91A] px-2 py-0.5">5 Wallets</span>
-      </div>
-      <section>
-        <h2 className="mb-4 font-bold">Most Popular Vaults</h2>
-
-        <div className="flex gap-4">
-          <Wrapper>
-            <p className="text-lg font-bold">{formatCurrency(vault.copiers)}</p>
-            <p className="text-[#ABAEB9]">Current Balance</p>
-          </Wrapper>
-
-          <Wrapper>
-            <div className="flex items-center justify-between">
-              <p
-                className={cn(
-                  "text-lg font-bold",
-                  vault.roi > 0 ? "text-[#60CA8B]" : "text-[#E34F52]"
-                )}
-              >
-                {formatCurrency(vault.copiers)}
-              </p>
-              <p
-                className={cn(
-                  "h-fit rounded-full px-2 py-0.5 text-sm",
-                  vault.roi > 0
-                    ? "bg-[#60CA8B]/10 text-[#60CA8B]"
-                    : "bg-[#E34F52]/10 text-[#E34F52]"
-                )}
-              >
-                {formatPercentage(vault.roi)}
-              </p>
-            </div>
-            <p className="text-[#ABAEB9]">Realized PnL</p>
-          </Wrapper>
-
-          <Wrapper>
-            <div className="flex items-center justify-between">
-              <p
-                className={cn(
-                  "text-lg font-bold",
-                  vault.roi > 0 ? "text-[#60CA8B]" : "text-[#E34F52]"
-                )}
-              >
-                {formatCurrency(vault.copiers)}
-              </p>
-              <p
-                className={cn(
-                  "h-fit rounded-full px-2 py-0.5 text-sm",
-                  vault.roi > 0
-                    ? "bg-[#60CA8B]/10 text-[#60CA8B]"
-                    : "bg-[#E34F52]/10 text-[#E34F52]"
-                )}
-              >
-                {formatPercentage(vault.roi)}
-              </p>
-            </div>
-            <p className="text-[#ABAEB9]">Unrealized PnL</p>
-          </Wrapper>
-
-          <Wrapper>
-            <p className="text-lg font-bold">{formatPercentage(vault.win_rate)}</p>
-            <p className="text-[#ABAEB9]">Win Rate</p>
-          </Wrapper>
-          <Wrapper>
-            <p className="text-lg font-bold">{formatCurrency(vault.tvl, { abbreviate: true })}</p>
-            <p className="text-[#ABAEB9]">TVL</p>
-          </Wrapper>
-          <Wrapper>
-            <p className="text-lg font-bold">{formatAmount(vault.copiers, { decimals: 0 })}</p>
-            <p className="text-[#ABAEB9]">Copiers</p>
-          </Wrapper>
+          <span className="rounded-full bg-[#ABAEB91A] px-2 py-0.5">5 Wallets</span>
         </div>
+        <Button className="w-28">Copy</Button>
+      </div>
+
+      <section className="flex gap-4">
+        <Wrapper>
+          <p className="text-lg font-bold">{formatCurrency(vault.copiers)}</p>
+          <p className="text-[#ABAEB9]">Current Balance</p>
+        </Wrapper>
+
+        <Wrapper>
+          <div className="flex items-center justify-between">
+            <p
+              className={cn(
+                "text-lg font-bold",
+                vault.roi > 0 ? "text-[#60CA8B]" : "text-[#E34F52]"
+              )}
+            >
+              {formatCurrency(vault.copiers)}
+            </p>
+            <p
+              className={cn(
+                "h-fit rounded-full px-2 py-0.5 text-sm",
+                vault.roi > 0 ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E34F52]/10 text-[#E34F52]"
+              )}
+            >
+              {formatPercentage(vault.roi)}
+            </p>
+          </div>
+          <p className="text-[#ABAEB9]">Realized PnL</p>
+        </Wrapper>
+
+        <Wrapper>
+          <div className="flex items-center justify-between">
+            <p
+              className={cn(
+                "text-lg font-bold",
+                vault.roi > 0 ? "text-[#60CA8B]" : "text-[#E34F52]"
+              )}
+            >
+              {formatCurrency(vault.copiers)}
+            </p>
+            <p
+              className={cn(
+                "h-fit rounded-full px-2 py-0.5 text-sm",
+                vault.roi > 0 ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E34F52]/10 text-[#E34F52]"
+              )}
+            >
+              {formatPercentage(vault.roi)}
+            </p>
+          </div>
+          <p className="text-[#ABAEB9]">Unrealized PnL</p>
+        </Wrapper>
+
+        <Wrapper>
+          <p className="text-lg font-bold">{formatPercentage(vault.win_rate)}</p>
+          <p className="text-[#ABAEB9]">Win Rate</p>
+        </Wrapper>
+        <Wrapper>
+          <p className="text-lg font-bold">{formatCurrency(vault.tvl, { abbreviate: true })}</p>
+          <p className="text-[#ABAEB9]">TVL</p>
+        </Wrapper>
+        <Wrapper>
+          <p className="text-lg font-bold">{formatAmount(vault.copiers, { decimals: 0 })}</p>
+          <p className="text-[#ABAEB9]">Copiers</p>
+        </Wrapper>
       </section>
 
       <section className="flex min-h-0 flex-1 flex-col">
