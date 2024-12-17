@@ -1,0 +1,55 @@
+[
+  {
+    "address": "0x29snc29f3cbdskc078324sdkc9",
+    "pnl": 50413,
+    "win_rate": 93,
+    "balance": 87432,
+    "invested": 454324,
+    "unrealized_pnl": 2,
+    "orders": 234,
+    "pnl_change": 43
+  },
+  {
+    "address": "23454320FJSDON0S",
+    "name": "MEME TRADERS",
+    "pnl": -50413,
+    "win_rate": -23,
+    "balance": 66142,
+    "invested": 23000,
+    "unrealized_pnl": 2,
+    "orders": 234,
+    "pnl_change": 43
+  },
+  {
+    "address": "hj13dvi799dsnlkdkcnso9",
+    "pnl": 50413,
+    "win_rate": 93,
+    "balance": 21453,
+    "invested": 453000,
+    "unrealized_pnl": 2,
+    "orders": 234,
+    "pnl_change": 43
+  },
+  {
+    "address": "qwerfcrw3eafc3qc",
+    "name": "Group 55",
+    "pnl": 50413,
+    "win_rate": 93,
+    "balance": 19424,
+    "invested": 51000,
+    "unrealized_pnl": 2,
+    "orders": 234,
+    "pnl_change": 43
+  },
+  {
+    "address": "qwerfi9h3pc9u",
+    "name": "Blue Chips Traders",
+    "pnl": -50413,
+    "win_rate": -93,
+    "balance": 14352,
+    "invested": 34000,
+    "unrealized_pnl": 2,
+    "orders": 234,
+    "pnl_change": 43
+  }
+]
