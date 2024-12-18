@@ -4,7 +4,16 @@ import React, { useMemo, useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } from "lucide-react"
+import {
+  ArrowLeft,
+  Award,
+  Book,
+  ChartNoAxesColumn,
+  Edit,
+  Filter,
+  OctagonX,
+  Share2,
+} from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
@@ -20,7 +29,7 @@ import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/Orders
 import RankStats from "~/app/traders/[traderAddress]/_components/RankStats"
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
 import Identicon from "~/components/Identicon"
-import { Skeleton, UnderlineTab } from "~/components/ui"
+import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { getTraderTag } from "~/app/traders/[traderAddress]/utils"
@@ -159,13 +168,20 @@ const SpotTraderPage = () => {
 
         <SpotStats traderAddress={spotAddress} protocol={protocol} />
 
-        <UnderlineTab
-          color="bg-primary"
-          className="mb-6 w-fit"
-          activeTab={activeTab}
-          onChange={setActiveTab}
-          tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
-        />
+        <div className="flex items-center justify-between">
+          <UnderlineTab
+            color="bg-primary"
+            className="mb-6 w-fit"
+            activeTab={activeTab}
+            onChange={setActiveTab}
+            tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+          />
+
+          <Button variant="outline" size="sm" className="gap-2">
+            <Filter size={16} className="stroke-text-secondary" />
+            Filters
+          </Button>
+        </div>
 
         <div className="min-h-0 flex-1">{renderContent()}</div>
       </div>

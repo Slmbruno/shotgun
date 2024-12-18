@@ -2,6 +2,7 @@
 
 import React from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { parseAsInteger, useQueryStates } from "nuqs"
 
 import {
   HeaderTableRow,
@@ -9,6 +10,7 @@ import {
   TableBody,
   TableCell,
   TableFallback,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -40,6 +42,11 @@ export type TempTokenAction = {
   sell_orders: number
 }
 const TokenPerformanceTable = ({}: Props) => {
+  const [{ page, pageSize }, setParams] = useQueryStates({
+    page: parseAsInteger.withDefault(0),
+    pageSize: parseAsInteger.withDefault(20),
+  })
+
   // const { data: tableData, isLoading } = useSpotTokenActions(address)
 
   // const data = useMemo<TokenAction[]>(
@@ -105,6 +112,15 @@ const TokenPerformanceTable = ({}: Props) => {
           )}
         </TableBody>
       </Table>
+
+      <TableFooter
+        page={page}
+        pageSize={pageSize}
+        isLoading={false}
+        total={data?.length}
+        hasData={Boolean(data)}
+        setParams={setParams}
+      />
     </TableWrapper>
   )
 }
