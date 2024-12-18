@@ -69,7 +69,7 @@ const SpotTraderPage = () => {
 
   const renderContent = () => {
     if (activeTab === "Token Performance") {
-      return <TokenPerformanceTable address={spotAddress} protocol={protocol} />
+      return <TokenPerformanceTable />
     }
 
     return (

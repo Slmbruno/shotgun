@@ -18,16 +18,10 @@ import {
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
-import { ProtocolKeys } from "~/constants/protocols"
 import { cn } from "~/utils"
 import { columns } from "./columns"
 import data from "./mockdata.json"
 import SpotDetailsSheet from "./SpotDetailsSheet"
-
-interface Props {
-  spotAddress: string
-  protocol: ProtocolKeys | null
-}
 
 export type TempTokenAction = {
   name: string
@@ -42,7 +36,7 @@ export type TempTokenAction = {
   buy_orders: number
   sell_orders: number
 }
-const TokenPerformanceTable = ({}: Props) => {
+const TokenPerformanceTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TempTokenAction | null>(null)
 
