@@ -134,7 +134,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
 
       {isDesktop && (
         <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-5">
-          <PortfolioStats traderAddress={traderAddress} />
+          <PortfolioStats traderAddress={"0x4b711234ff5e444024afe00437f1e60dbcd2386a"} />
         </Wrapper>
       )}
 

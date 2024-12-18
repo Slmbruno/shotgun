@@ -1,7 +1,7 @@
 {
   "protocol": "GMX",
   "protocols": [],
-  "wallet_address": "string",
+  "wallet_address": "0x4b711234ff5e444024afe00437f1e60dbcd2386a",
   "tier": "1d",
   "pnl": 0,
   "total_gain": 0,
