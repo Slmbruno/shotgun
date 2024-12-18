@@ -8,17 +8,16 @@ import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } fro
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
-import { useTierStatsQuery, useTraderActivityFeedQuery } from "~/app/traders/hooks"
+import { useTierStatsQuery } from "~/app/traders/hooks"
 import useGetFavorites from "~/app/traders/hooks/favorites/useGetFavorites"
 
-import SpotStats from "../_components/SpotStats"
-import TokenPerformanceTable from "../_components/TokenPerformanceTable"
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
+import SpotStats from "./_components/SpotStats"
+import TokenPerformanceTable from "./_components/TokenPerformanceTable"
 import CopyTraderButton from "~/app/traders/[traderAddress]/_components/CopyTraderButton"
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
 import RankStats from "~/app/traders/[traderAddress]/_components/RankStats"
-import { ActivityFeed } from "~/app/traders/components"
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
 import Identicon from "~/components/Identicon"
 import { Skeleton, UnderlineTab } from "~/components/ui"
@@ -37,7 +36,7 @@ const navItems: BottomMenuRoute[] = [
   { text: "Rank", Icon: Award },
 ]
 
-const tabs = ["Token Performance", "Trade Activity", "Trader Stats", "Related Wallets"] as const
+const tabs = ["Token Performance", "Trader Activity", "Trader Stats", "Related Wallets"] as const
 type Tab = (typeof tabs)[number]
 
 const SpotTraderPage = () => {
@@ -52,7 +51,6 @@ const SpotTraderPage = () => {
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
   const favoritesQuery = useGetFavorites()
-  const activityFeedQuery = useTraderActivityFeedQuery(spotAddress, 10, protocol)
   const aggregatedTierStatsQuery = useTierStatsQuery(spotAddress, null, Tier.ALL_TIME)
 
   const favoriteUser = useMemo(
@@ -65,18 +63,8 @@ const SpotTraderPage = () => {
       return <TokenPerformanceTable address={spotAddress} protocol={protocol} />
     }
 
-    if (activeTab === "Trade Activity") {
-      return (
-        <ActivityFeed
-          data={activityFeedQuery.data}
-          isLoading={activityFeedQuery.isLoading}
-          className="rounded-lg border border-border-secondary bg-white/[0.02]"
-        />
-      )
-    }
-
     return (
-      <div className="grid size-full place-content-center rounded-lg border border-border-secondary bg-white/[0.02] text-text-muted">
+      <div className="grid size-full place-content-center rounded-lg bg-white/[0.02] text-text-muted">
         Unavailable
       </div>
     )
@@ -92,7 +80,7 @@ const SpotTraderPage = () => {
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link
-              href="/traders"
+              href="/spot-traders"
               className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
             >
               <ArrowLeft className="size-6" />

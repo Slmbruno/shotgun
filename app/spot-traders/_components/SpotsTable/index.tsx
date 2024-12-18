@@ -1,12 +1,11 @@
 "use client"
 
-import React, { useEffect, useMemo, useRef, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { TableContainerProvider } from "~/app/traders/components/TradersTable/context"
-import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   TableBody,
@@ -24,6 +23,7 @@ import { SortDir } from "~/types"
 import { cn } from "~/utils"
 import { Spot } from "../../types"
 import { columns } from "./columns"
+import data from "./mockdata.json"
 
 export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
 
@@ -35,7 +35,7 @@ type Props = {
   isLoading: boolean
 }
 
-const SpotsTable = ({ data: tableData, isLoading }: Props) => {
+const SpotsTable = ({}: Props) => {
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
@@ -58,21 +58,21 @@ const SpotsTable = ({ data: tableData, isLoading }: Props) => {
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
 
-  const data = useMemo(() => {
-    return isLoading ? Array(pageSize).fill({}) : tableData || []
-  }, [isLoading, pageSize, tableData])
+  // const data = useMemo(() => {
+  //   return isLoading ? Array(pageSize).fill({}) : tableData || []
+  // }, [isLoading, pageSize, tableData])
 
-  const columnsData = useMemo(
-    () =>
-      isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
-        : columns,
-    [isLoading]
-  )
+  // const columnsData = useMemo(
+  //   () =>
+  //     isLoading
+  //       ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
+  //       : columns,
+  //   [isLoading]
+  // )
 
   const table = useReactTable<Spot>({
     data,
-    columns: columnsData,
+    columns,
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
@@ -107,7 +107,7 @@ const SpotsTable = ({ data: tableData, isLoading }: Props) => {
   }, [page, pagination, setParams])
 
   const handleRowClick = (row: Spot, event: React.MouseEvent) => {
-    if (isLoading) return
+    // if (isLoading) return
 
     const isCtrlClick = event.ctrlKey || event.metaKey
 
@@ -134,10 +134,10 @@ const SpotsTable = ({ data: tableData, isLoading }: Props) => {
                   header={header}
                   sortBy={sortBy}
                   sortDir={sortDir}
+                  colSpan={header.colSpan}
                   onClick={() => onHeaderClick(header.id)}
-                  className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20", {
-                    "flex-[2]": header.id === "Account",
-                    "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
+                  className={cn(header.id === "Trader" ? "w-full" : "min-w-36 flex-1", {
+                    "justify-end": header.id !== "Trader",
                   })}
                 />
               ))}
@@ -165,15 +165,9 @@ const SpotsTable = ({ data: tableData, isLoading }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(
-                      "h-[68px]",
-                      cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-20",
-                      {
-                        "flex-[2]": cell.column.id === "Account",
-                        "flex-1 justify-end":
-                          cell.column.id !== "Account" && cell.column.id !== "Favorites",
-                      }
-                    )}
+                    className={cn(cell.column.id === "Trader" ? "w-full" : "min-w-36 flex-1", {
+                      "justify-end": cell.column.id !== "Trader",
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
@@ -181,7 +175,7 @@ const SpotsTable = ({ data: tableData, isLoading }: Props) => {
               </TableRow>
             ))
           ) : (
-            <TableFallback colSpan={columnsData.length} />
+            <TableFallback colSpan={columns.length} />
           )}
         </TableBody>
       </TableContainerProvider>
@@ -189,9 +183,9 @@ const SpotsTable = ({ data: tableData, isLoading }: Props) => {
       <TableFooter
         page={page}
         pageSize={pageSize}
-        isLoading={isLoading}
+        isLoading={false}
         // total={tableData?.total}
-        hasData={Boolean(tableData)}
+        hasData={true}
         setParams={setParams}
       />
     </TableWrapper>

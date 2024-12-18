@@ -19,7 +19,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Account",
-    cell: ({ row }) => <AccountCell data={row.original} size={28} />,
+    cell: ({ row }) => <AccountCell data={row.original} />,
   }),
   columnHelper.accessor("last_closed_trade", {
     header: statsKeysLabelMap["last_closed_trade"],

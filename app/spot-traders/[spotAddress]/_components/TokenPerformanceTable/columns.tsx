@@ -4,37 +4,37 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
 import { formatAmount } from "~/utils/format"
-import { TokenAction } from "../../types"
+import { TempTokenAction } from "."
 
-const columnHelper = createColumnHelper<TokenAction>()
+const columnHelper = createColumnHelper<TempTokenAction>()
 
 export const columns = [
   columnHelper.display({
     header: "Token",
     cell: ({ row }) => (
-      <div className="flex gap-2 text-red-500">
+      <div className="flex items-center gap-2">
         <Image alt="" src={""} className="size-8 rounded-full border border-border" />
         <div>
-          <p className="font-bold">{row.original.token_address}</p>
-          <p className="text-xs text-text-muted">Curr. price: ${formatAmount(0)}</p>
+          <p className="font-bold">{row.original.name}</p>
+          <p className="text-[#C7CDDA]">{row.original.chain}</p>
         </div>
       </div>
     ),
   }),
   columnHelper.display({
     header: "Unrealized PnL",
-    cell: ({}) => (
+    cell: ({ row }) => (
       <div className="text-end text-red-500">
-        <Cell value={0} decimals={2} />
+        <Cell value={row.original.unrealized_pnl} decimals={2} />
         <Cell percentage value={123} className="text-xs" />
       </div>
     ),
   }),
   columnHelper.display({
     header: "Realized PnL",
-    cell: ({}) => (
+    cell: ({ row }) => (
       <div className="text-end text-red-500">
-        <Cell value={0} decimals={2} />
+        <Cell value={row.original.realized_pnl} decimals={2} />
         <Cell percentage value={123} className="text-xs" />
       </div>
     ),
@@ -43,7 +43,7 @@ export const columns = [
     header: "Holdings",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.current_amount} decimals={2} />
+        <Cell colorCoded={false} value={row.original.holdings} decimals={2} />
         <p className="text-text-muted">{formatAmount(123000, { abbreviate: true })}</p>
       </div>
     ),
@@ -52,8 +52,8 @@ export const columns = [
     header: "Buy (Avg.)",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.avg_buy_price_sum} decimals={2} />
-        <p className="text-text-muted">{row.original.avg_buy_price_sum}</p>
+        <Cell colorCoded={false} value={row.original.buy_amount} decimals={2} />
+        <p className="text-text-muted">{row.original.avg_buy_price}</p>
       </div>
     ),
   }),
@@ -61,8 +61,8 @@ export const columns = [
     header: "Sell (Avg.)",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.avg_sell_price_sum} decimals={2} />
-        <p className="text-text-muted">$0.011</p>
+        <Cell colorCoded={false} value={row.original.sell_amount} decimals={2} />
+        <p className="text-text-muted">{row.original.avg_sell_price}</p>
       </div>
     ),
   }),
@@ -70,8 +70,8 @@ export const columns = [
     header: "30d Txs ",
     cell: ({ row }) => (
       <div className="text-text-muted">
-        <span className="text-[#80C69A]">{row.original.buy_amount}</span>/
-        <span className="text-[#E57070]">{row.original.sell_amount}</span>
+        <span className="text-[#80C69A]">{row.original.buy_orders}</span>/
+        <span className="text-[#E57070]">{row.original.sell_orders}</span>
       </div>
     ),
   }),

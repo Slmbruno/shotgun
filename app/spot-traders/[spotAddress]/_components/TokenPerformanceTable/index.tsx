@@ -1,11 +1,8 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import useSpotTokenActions from "../../_hooks/useSpotTokenActions"
-
-import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -18,35 +15,49 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
 import { ProtocolKeys } from "~/constants/protocols"
 import { cn } from "~/utils"
-import { TokenAction } from "../../types"
 import { columns } from "./columns"
+import data from "./mockdata.json"
 
 interface Props {
   address: string
   protocol: ProtocolKeys | null
 }
 
-const TokenPerformanceTable = ({ address }: Props) => {
-  const { data: tableData, isLoading } = useSpotTokenActions(address)
+export type TempTokenAction = {
+  name: string
+  chain: ChainKeys
+  unrealized_pnl: number
+  realized_pnl: number
+  holdings: number
+  buy_amount: number
+  avg_buy_price: number
+  avg_sell_price: number
+  sell_amount: number
+  buy_orders: number
+  sell_orders: number
+}
+const TokenPerformanceTable = ({}: Props) => {
+  // const { data: tableData, isLoading } = useSpotTokenActions(address)
 
-  const data = useMemo<TokenAction[]>(
-    () => (isLoading ? Array(10).fill({}) : tableData || []),
-    [isLoading, tableData]
-  )
+  // const data = useMemo<TokenAction[]>(
+  //   () => (isLoading ? Array(10).fill({}) : tableData || []),
+  //   [isLoading, tableData]
+  // )
 
-  const columnsData = useMemo(
-    () =>
-      isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
-        : columns,
-    [isLoading]
-  )
+  // const columnsData = useMemo(
+  //   () =>
+  //     isLoading
+  //       ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+  //       : columns,
+  //   [isLoading]
+  // )
 
-  const table = useReactTable<TokenAction>({
-    data,
-    columns: columnsData,
+  const table = useReactTable<TempTokenAction>({
+    data: data as any,
+    columns,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,
@@ -90,7 +101,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
               </TableRow>
             ))
           ) : (
-            <TableFallback text="No Open Orders" colSpan={columnsData.length} />
+            <TableFallback text="No Open Orders" colSpan={columns.length} />
           )}
         </TableBody>
       </Table>

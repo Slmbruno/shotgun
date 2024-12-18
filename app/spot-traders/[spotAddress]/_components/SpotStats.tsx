@@ -1,7 +1,5 @@
 import React from "react"
 
-import { useSpotAddressStatsQuery } from "../_hooks"
-import { useTierStatsQuery } from "~/app/traders/hooks"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import PortfolioStats from "~/app/traders/[traderAddress]/_components/PortfolioStats"
@@ -11,9 +9,10 @@ import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
 import { ProtocolKeys } from "~/constants/protocols"
-import { Tier } from "~/types"
 import { cn, getTimeDifference } from "~/utils"
 import { formatPercentage } from "~/utils/format"
+import data from "./mockdata.json"
+import tierData from "./mockdata2.json"
 
 interface WrapperProps {
   children: React.ReactNode
@@ -30,9 +29,10 @@ interface Props {
 }
 
 const SpotStats = ({ traderAddress, protocol }: Props) => {
-  const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, Tier.ALL_TIME) //TODO: remove
-  const spotAddressStatsQuery = useSpotAddressStatsQuery(traderAddress)
-
+  // const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, Tier.ALL_TIME) //TODO: remove
+  // const spotAddressStatsQuery = useSpotAddressStatsQuery(traderAddress)
+  const spotAddressStatsQuery = { data: data, isLoading: false }
+  const tierStatsQuery = { data: tierData, isLoading: false }
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -43,18 +43,18 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
+            <Cell className="font-bold" value={spotAddressStatsQuery.data?.realized_pnl} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Realised PnL</p>
       </Wrapper>
 
-      <Wrapper className="space-y-1 lg:order-7">
+      <Wrapper className="space-y-1">
         <div>
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
+            <Cell className="font-bold" value={spotAddressStatsQuery.data?.unrealized_pnl} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Unrealised PnL</p>
@@ -65,18 +65,28 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.roi} />
+            <Cell
+              percentage
+              className="font-bold"
+              colorCoded={false}
+              value={spotAddressStatsQuery.data?.realized_roi}
+            />
           )}
         </div>
         <p className="text-[#ABAEB9]">Realized ROI</p>
       </Wrapper>
 
-      <Wrapper className="space-y-1">
+      <Wrapper className="space-y-1 lg:order-7">
         <div>
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.roi} />
+            <Cell
+              percentage
+              colorCoded={false}
+              className="font-bold"
+              value={spotAddressStatsQuery.data?.unrealized_roi}
+            />
           )}
         </div>
         <p className="text-[#ABAEB9]">Unrealized ROI</p>
@@ -87,15 +97,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell
-              percentage
-              className="font-bold"
-              value={
-                spotAddressStatsQuery.data?.wins && tierStatsQuery.data?.trade_count
-                  ? (spotAddressStatsQuery.data?.wins / tierStatsQuery.data?.trade_count) * 100
-                  : null
-              }
-            />
+            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.win_rate} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Win Rate</p>
@@ -103,15 +105,17 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
 
       <Wrapper className="space-y-1 lg:order-8">
         <div>
-          {tierStatsQuery.isLoading ? (
+          {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
             <p className="font-bold">
-              {tierStatsQuery.data?.trade_count ? (
-                tierStatsQuery.data.trade_count
-              ) : (
-                <span className="text-text-muted">--/--</span>
-              )}
+              {spotAddressStatsQuery.data.buy_orders + spotAddressStatsQuery.data.sell_orders}{" "}
+              <span className="font-normal text-[#80C69A]">
+                {spotAddressStatsQuery.data.buy_orders} /{" "}
+                <span className="font-normal text-[#E57070]">
+                  {spotAddressStatsQuery.data.sell_orders}
+                </span>
+              </span>
             </p>
           )}
         </div>
@@ -138,7 +142,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="whitespace-nowrap text-[#ABAEB9]">Last Trade</p>
 
-          {spotAddressStatsQuery.isLoading ? (
+          {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : tierStatsQuery.data?.first_open_trade ? (
             <p>{getTimeDifference(tierStatsQuery.data?.last_closed_trade)}</p>
@@ -169,7 +173,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-[#ABAEB9]">Runtime</p>
-          {spotAddressStatsQuery.isLoading ? (
+          {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
             <p>
