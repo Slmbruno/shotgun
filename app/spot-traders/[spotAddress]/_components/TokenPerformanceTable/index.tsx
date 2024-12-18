@@ -1,8 +1,8 @@
 "use client"
 
-import React from "react"
+import React, { useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsInteger, useQueryStates } from "nuqs"
+import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
 import {
   HeaderTableRow,
@@ -22,9 +22,10 @@ import { ProtocolKeys } from "~/constants/protocols"
 import { cn } from "~/utils"
 import { columns } from "./columns"
 import data from "./mockdata.json"
+import SpotDetailsSheet from "./SpotDetailsSheet"
 
 interface Props {
-  address: string
+  spotAddress: string
   protocol: ProtocolKeys | null
 }
 
@@ -42,9 +43,13 @@ export type TempTokenAction = {
   sell_orders: number
 }
 const TokenPerformanceTable = ({}: Props) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedSpot, setSelectedSpot] = useState<TempTokenAction | null>(null)
+
   const [{ page, pageSize }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
+    spotAddress: parseAsString,
   })
 
   // const { data: tableData, isLoading } = useSpotTokenActions(address)
@@ -70,6 +75,24 @@ const TokenPerformanceTable = ({}: Props) => {
     manualPagination: true,
   })
 
+  const handleRowClick = (
+    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
+    spot: TempTokenAction
+  ) => {
+    e.stopPropagation()
+
+    // if (isLoading) return
+
+    setSelectedSpot(spot)
+    setIsDialogOpen(true)
+    setParams({ spotAddress: spot.name })
+  }
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false)
+    setParams({ spotAddress: null })
+  }
+
   return (
     <TableWrapper>
       <table>
@@ -94,7 +117,7 @@ const TokenPerformanceTable = ({}: Props) => {
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
@@ -121,6 +144,10 @@ const TokenPerformanceTable = ({}: Props) => {
         hasData={Boolean(data)}
         setParams={setParams}
       />
+
+      {selectedSpot && (
+        <SpotDetailsSheet spot={selectedSpot} isOpen={isDialogOpen} onClose={handleDialogClose} />
+      )}
     </TableWrapper>
   )
 }
