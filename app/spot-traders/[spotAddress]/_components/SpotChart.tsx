@@ -1,14 +1,15 @@
-import React, { useMemo } from "react"
+import React, { ForwardRefExoticComponent, RefAttributes, useMemo } from "react"
+import { motion } from "framer-motion"
 import Highcharts, { AnnotationsOptions } from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
+import { LucideProps } from "lucide-react"
 
 import { useCurrencyFormatter } from "~/hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import Loader from "~/components/Loader"
-import { TabSwitch } from "~/components/ui"
 
 import { defaultChartOptions, zoomingOptions } from "~/constants/charts"
 import { TimeSeriesEvent } from "~/types/timeSeries"
@@ -385,3 +386,83 @@ const SpotChart = ({
 }
 
 export default SpotChart
+
+interface Props3<T> {
+  tabs: {
+    value: T
+    label: string
+    Icon?: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>
+  }[]
+  activeTab: T
+  size?: "small" | "medium" | "large"
+  variant?: "default" | "secondary"
+  className?: string
+  pillClassname?: string
+  role?: string
+  onChange: (tab: T) => void
+}
+
+function TabSwitch<T extends string>({
+  tabs,
+  activeTab,
+  onChange,
+  className = "",
+  pillClassname = "",
+  size = "medium",
+  variant = "default",
+  role = "switch",
+}: Props3<T>) {
+  return (
+    <div
+      className={cn(
+        "relative flex gap-1 border border-white/10 p-0.5 text-center",
+        {
+          "h-7 rounded-md": size === "small",
+          "h-9 rounded-[10px]": size === "medium",
+          "h-10 rounded-[10px]": size === "large",
+        },
+        className
+      )}
+    >
+      {tabs.map((tab, index) => (
+        <button
+          key={index}
+          onClick={(e) => {
+            e.stopPropagation()
+            onChange(tab.value)
+          }}
+          className={cn(
+            "relative grid w-full place-content-center whitespace-nowrap transition",
+            activeTab === tab.value ? "text-white" : "text-text-secondary",
+            {
+              "hover:bg-hover": variant === "default" && activeTab !== tab.value,
+              "hover:bg-hover-secondary": variant === "secondary" && activeTab !== tab.value,
+            },
+            {
+              "rounded-md px-1": size === "small",
+              "rounded-lg px-2": size === "medium",
+              "rounded-lg px-3": size === "large",
+            }
+          )}
+        >
+          <span className="relative z-10">{tab.Icon ? <tab.Icon size={16} /> : tab.label}</span>
+
+          {activeTab === tab.value && (
+            <motion.span
+              layoutId={`pill-tab-${role}`}
+              transition={{ type: "spring", duration: 0.3 }}
+              className={cn(
+                "absolute inset-0 z-0 rounded-md text-text",
+                {
+                  "border border-[#282D42] bg-white/10": variant === "default",
+                  "bg-background": variant === "secondary",
+                },
+                pillClassname
+              )}
+            />
+          )}
+        </button>
+      ))}
+    </div>
+  )
+}
