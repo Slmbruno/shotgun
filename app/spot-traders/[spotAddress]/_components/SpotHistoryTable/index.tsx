@@ -49,9 +49,12 @@ const SpotHistoryTable = () => {
                   header={header}
                   sortDir={SortDir.DESC}
                   sortBy="Time"
-                  className={cn("flex-1", {
-                    ["justify-end"]: header.id !== "time",
-                  })}
+                  className={cn(
+                    header.id === "time" ? "w-12" : header.id === "Action" ? "w-20" : "flex-1",
+                    {
+                      ["justify-end"]: header.id !== "time" && header.id !== "Action",
+                    }
+                  )}
                 />
               ))}
             </HeaderTableRow>
@@ -67,9 +70,16 @@ const SpotHistoryTable = () => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn("flex-1", {
-                      ["justify-end"]: cell.column.id !== "time",
-                    })}
+                    className={cn(
+                      cell.column.id === "time"
+                        ? "w-12"
+                        : cell.column.id === "Action"
+                          ? "w-24"
+                          : "flex-1",
+                      {
+                        ["justify-end"]: cell.column.id !== "time" && cell.column.id !== "Action",
+                      }
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
