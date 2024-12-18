@@ -15,6 +15,7 @@ import { formatAddress } from "~/utils/format"
 import { TimeSeriesMap } from "~/utils/timeSeries"
 import { TempTokenAction } from "."
 import SpotChart from "../SpotChart"
+import SpotHistoryTable from "../SpotHistoryTable"
 
 const Wrapper = ({ children }: { children: React.ReactNode }) => (
   <div className="flex items-center justify-between py-2">{children}</div>
@@ -194,8 +195,7 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               </Wrapper>
             </div>
           ) : (
-            // <TradeActionsTable tradeId={spot.id} />
-            <></>
+            <SpotHistoryTable />
           )}
         </div>
       </SheetContent>
