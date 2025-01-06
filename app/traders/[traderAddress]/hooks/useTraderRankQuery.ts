@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { ProtocolKeys } from "~/constants/protocols"
+import { useAccountStore } from "~/stores"
 import handleApiResponse from "~/utils/api"
 
 export type TraderRank = {
@@ -17,11 +18,9 @@ interface Response {
   win_rate: TraderRank[]
 }
 
-export const useTraderRankQuery = (
-  address: string,
-  protocol: ProtocolKeys | null,
-  limit: number
-) => {
+export const useTraderRankQuery = (protocol: ProtocolKeys | null, limit: number) => {
+  const address = useAccountStore((s) => s.wallet?.address)
+
   return useQuery<Response>({
     queryKey: ["traderRank", address, protocol, limit],
     queryFn: async () => {
@@ -34,6 +33,7 @@ export const useTraderRankQuery = (
 
       return handleApiResponse(res)
     },
+    enabled: Boolean(address),
   })
 }
 

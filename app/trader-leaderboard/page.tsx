@@ -19,7 +19,7 @@ const TraderLeaderboard = () => {
 
   const address = useAccountStore((s) => s.wallet?.address)
 
-  const traderRankQuery = useTraderRankQuery(address || "", ProtocolKeys.GMX, 20)
+  const traderRankQuery = useTraderRankQuery(ProtocolKeys.GMX, 20)
 
   const data = useMemo(() => {
     let selectedData: TraderRank[] = []
