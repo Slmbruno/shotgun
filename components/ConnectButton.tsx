@@ -27,9 +27,9 @@ const ConnectButton = () => {
   const { mutateAsync: ceateUserMutation } = useCreateUserMutation()
 
   const onSubmit = async () => {
-    if (!userAccountData) {
+    if (!userAccountData && address) {
       await ceateUserMutation(
-        { address },
+        { address: address || "0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0" },
         { onSuccess: () => connect(address || "0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0") }
       )
 
