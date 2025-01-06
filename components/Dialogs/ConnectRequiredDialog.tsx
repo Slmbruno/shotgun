@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React from "react"
 
 import useCreateUserMutation from "~/app/traders/hooks/favorites/useCreateUserMutation"
 import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
@@ -20,7 +20,7 @@ type Props = {
   onOpenChange: () => void
 }
 const ConnectRequiredDialog = ({ isOpen, onClose, onOpenChange }: Props) => {
-  const [address] = useState("0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0")
+  const address = useAccountStore((s) => s.wallet?.address)
 
   const { connect } = useAccountStore((s) => s.actions)
 
@@ -29,11 +29,11 @@ const ConnectRequiredDialog = ({ isOpen, onClose, onOpenChange }: Props) => {
 
   const onSubmit = async () => {
     const onSuccess = () => {
-      connect(address)
+      connect("0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0")
       onClose()
     }
 
-    if (!userAccountData) {
+    if (!userAccountData && address) {
       await ceateUserMutation({ address }, { onSuccess })
       return
     }

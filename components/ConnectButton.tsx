@@ -17,7 +17,7 @@ import {
 } from "./ui/Dialog"
 
 const ConnectButton = () => {
-  const [address] = useState("0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0")
+  const [address] = useState("")
 
   const { connect } = useAccountStore((s) => s.actions)
 
@@ -28,7 +28,10 @@ const ConnectButton = () => {
 
   const onSubmit = async () => {
     if (!userAccountData) {
-      await ceateUserMutation({ address }, { onSuccess: () => connect(address) })
+      await ceateUserMutation(
+        { address },
+        { onSuccess: () => connect(address || "0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0") }
+      )
 
       return
     }
