@@ -49,7 +49,7 @@ const Page = () => {
             </AccordionItem>
             <Separator />
             <AccordionItem value="item-2">
-              <AccordionTrigger>Paying for FarnelX</AccordionTrigger>
+              <AccordionTrigger>Paying for Shotgun.fun</AccordionTrigger>
               <AccordionContent className="flex flex-col gap-2 p-4 text-red-500">
                 <a className="underline">Billings and Payments</a>
                 <a className="underline">How to remove payment methods from your account</a>
@@ -72,7 +72,7 @@ const Page = () => {
             </AccordionItem>
             <Separator />
             <AccordionItem value="item-2">
-              <AccordionTrigger>Paying for FarnelX</AccordionTrigger>
+              <AccordionTrigger>Paying for Shotgun.fun</AccordionTrigger>
               <AccordionContent className="flex flex-col gap-2 p-4 text-red-500">
                 <a className="underline">Billings and Payments</a>
                 <a className="underline">How to remove payment methods from your account</a>

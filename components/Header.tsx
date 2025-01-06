@@ -75,7 +75,7 @@ const Header = () => {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between px-6">
         <Link href="/overview" className="text-lg font-semibold">
-          FARNELX
+          Shotgun.fun
         </Link>
 
         <nav className="custom-scrollbar scrollbar-hide mx-8 flex h-full items-center gap-2 overflow-auto">
@@ -114,7 +114,7 @@ const Header = () => {
         </SheetTrigger>
         <SheetContent side="left" className="!w-80">
           <SheetHeader>
-            <SheetTitle className="text-lg font-semibold text-primary">FARNELX</SheetTitle>
+            <SheetTitle className="text-lg font-semibold text-primary">Shotgun.fun</SheetTitle>
           </SheetHeader>
 
           <div className="custom-scrollbar flex flex-col overflow-auto">

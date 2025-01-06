@@ -1,13 +1,13 @@
 import Head from "next/head"
 
-function FarnelX() {
+function LandingPage() {
   return (
     <div className="relative">
       <Head>
-        <title>FarnelX</title>
+        <title>LandingPage</title>
       </Head>
     </div>
   )
 }
 
-export default FarnelX
+export default LandingPage

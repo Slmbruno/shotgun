@@ -32,7 +32,7 @@ const ConnectWalletDialog = ({ onClose }: Props) => {
 
       <DialogContent className="!max-w-[1000px]">
         <DialogHeader>
-          <DialogTitle>Connect to FarnelX</DialogTitle>
+          <DialogTitle>Connect to Shotgun.fun</DialogTitle>
         </DialogHeader>
         <div className="mb-10">
           <p className="mb-4 text-sm text-text-secondary">Select your Wallet Provider</p>
