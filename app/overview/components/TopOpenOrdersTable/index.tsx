@@ -155,6 +155,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
 
       {selectedTrade && (
         <TradeDetailsSheet
+          key={selectedTrade.id}
           trade={selectedTrade}
           isOpen={isDialogOpen}
           onClose={handleDialogClose}

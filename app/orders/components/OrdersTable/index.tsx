@@ -253,6 +253,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
 
         {selectedTrade && (
           <TradeDetailsSheet
+            key={selectedTrade.id}
             trade={selectedTrade}
             isOpen={isDialogOpen}
             onClose={handleDialogClose}

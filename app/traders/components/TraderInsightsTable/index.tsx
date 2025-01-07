@@ -92,6 +92,7 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
 
       {selectedTrade && (
         <TradeDetailsSheet
+          key={selectedTrade.id}
           trade={selectedTrade}
           isOpen={isDialogOpen}
           onClose={() => setIsDialogOpen(false)}
