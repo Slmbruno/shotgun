@@ -1,3 +1,4 @@
+import { FEATURE_FlAGS } from "~/lib/featureFlags"
 import { FilterKey, FilterType, TraderStatsFilter } from "../types"
 
 enum FILTER_SYMBOL {
@@ -19,7 +20,7 @@ export type Filters = {
   [key in FilterKey]?: Filter
 }
 
-export const FILTER_DEFAULTS: Filters = {
+export let FILTER_DEFAULTS: Filters = {
   [FilterKey.FIRST_OPEN_TRADE]: {
     filter: FilterKey.FIRST_OPEN_TRADE,
     type: FilterType.GREATER_THAN_EQUALS,
@@ -117,27 +118,6 @@ export const FILTER_DEFAULTS: Filters = {
   //   symbol: FILTER_SYMBOL.NUMBER,
   //   value: 5,
   // },
-  [FilterKey.PNL_RATIO]: {
-    filter: FilterKey.PNL_RATIO,
-    type: FilterType.GREATER_THAN_EQUALS,
-    isActive: false,
-    symbol: FILTER_SYMBOL.NUMBER,
-    value: 1,
-  },
-  [FilterKey.PROFIT_FACTOR]: {
-    filter: FilterKey.PROFIT_FACTOR,
-    type: FilterType.GREATER_THAN_EQUALS,
-    symbol: FILTER_SYMBOL.NUMBER,
-    isActive: false,
-    value: 1.5,
-  },
-  [FilterKey.AVG_DURATION]: {
-    filter: FilterKey.AVG_DURATION,
-    type: FilterType.LOWER_THAN_EQUALS,
-    isActive: false,
-    value: 10,
-    symbol: FILTER_SYMBOL.HOUR,
-  },
   // [FilterKey.MIN_DURATION]: {
   //   filter: FilterKey.MIN_DURATION,
   //   type: FilterType.LOWER_THAN_EQUALS,
@@ -173,18 +153,46 @@ export const FILTER_DEFAULTS: Filters = {
   //   value: 30,
   //   symbol: FILTER_SYMBOL.MULTIPLIER,
   // },
-  [FilterKey.MAX_DRAWDOWN]: {
-    filter: FilterKey.MAX_DRAWDOWN,
-    type: FilterType.GREATER_THAN_EQUALS,
-    isActive: false,
-    value: -30,
-    symbol: FILTER_SYMBOL.PERCENTAGE,
-  },
-  [FilterKey.MAX_DRAWDOWN_PNL]: {
-    filter: FilterKey.MAX_DRAWDOWN_PNL,
-    type: FilterType.GREATER_THAN_EQUALS,
-    isActive: false,
-    value: -100,
-    symbol: FILTER_SYMBOL.DOLLAR,
-  },
+}
+
+if (FEATURE_FlAGS.DEV_ENV) {
+  FILTER_DEFAULTS = {
+    ...FILTER_DEFAULTS,
+    [FilterKey.PNL_RATIO]: {
+      filter: FilterKey.PNL_RATIO,
+      type: FilterType.GREATER_THAN_EQUALS,
+      isActive: false,
+      symbol: FILTER_SYMBOL.NUMBER,
+      value: 1,
+    },
+    [FilterKey.PROFIT_FACTOR]: {
+      filter: FilterKey.PROFIT_FACTOR,
+      type: FilterType.GREATER_THAN_EQUALS,
+      symbol: FILTER_SYMBOL.NUMBER,
+      isActive: false,
+      value: 1.5,
+    },
+    [FilterKey.AVG_DURATION]: {
+      filter: FilterKey.AVG_DURATION,
+      type: FilterType.LOWER_THAN_EQUALS,
+      isActive: false,
+      value: 10,
+      symbol: FILTER_SYMBOL.HOUR,
+    },
+    [FilterKey.MAX_DRAWDOWN]: {
+      filter: FilterKey.MAX_DRAWDOWN,
+      type: FilterType.GREATER_THAN_EQUALS,
+      isActive: false,
+      value: -30,
+
+      symbol: FILTER_SYMBOL.PERCENTAGE,
+    },
+    [FilterKey.MAX_DRAWDOWN_PNL]: {
+      filter: FilterKey.MAX_DRAWDOWN_PNL,
+      type: FilterType.GREATER_THAN_EQUALS,
+      isActive: false,
+      value: -100,
+      symbol: FILTER_SYMBOL.DOLLAR,
+    },
+  }
 }
