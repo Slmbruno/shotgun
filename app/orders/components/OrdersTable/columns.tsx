@@ -4,7 +4,7 @@ import { Clock, Skull } from "lucide-react"
 import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
 
 import { Trade, TradeStatus } from "~/types"
-import { getTimeDifference } from "~/utils"
+import { cn, getTimeDifference } from "~/utils"
 import OrdersSizeCell from "./OrdersSizeCell"
 
 const columnHelper = createColumnHelper<Trade>()
@@ -15,6 +15,19 @@ export const columns = [
     enableSorting: true,
     cell: ({ row }) => (
       <p className="text-text-secondary">{getTimeDifference(row.original.open_block_time)}</p>
+    ),
+  }),
+  columnHelper.display({
+    header: "Type",
+    cell: ({ row }) => (
+      <div
+        className={cn(
+          "w-full rounded-full px-1.5 py-0.5 text-center font-bold",
+          row.original.is_long ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
+        )}
+      >
+        {row.original.is_long ? "LONG" : "SHORT"}
+      </div>
     ),
   }),
   columnHelper.display({

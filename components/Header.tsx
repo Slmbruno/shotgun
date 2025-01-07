@@ -2,14 +2,14 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { Menu } from "lucide-react"
 
 import { useCurrencyFormatter, useIsDesktop } from "../hooks"
 
-import NotificationsDialog from "~/app/account/notifications/_components/NotificationsDialog"
+import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
-import { FEATURE_FlAGS } from "~/constants/featureFlags"
+import { FEATURE_FlAGS } from "~/lib/featureFlags"
 import { useAccountStore } from "~/stores"
 import { cn } from "../utils"
 import AccountMenu from "./AccountMenu"
@@ -67,35 +67,39 @@ const Header = () => {
 
   const wallet = useAccountStore((s) => s.wallet)
 
+  const router = useRouter()
   const pathname = usePathname()
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
   if (isDesktop) {
     return (
-      <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center justify-between px-6">
+      <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center px-6">
         <Link href="/overview" className="text-lg font-semibold">
           FARNELX
         </Link>
 
         <nav className="custom-scrollbar scrollbar-hide mx-8 flex h-full items-center gap-2 overflow-auto">
           {navItems
-            .filter((e) => !FEATURE_FlAGS.DISABLED_FEATURE?.split(",").includes(e.text))
+            .filter((e) => !FEATURE_FlAGS.DISABLED_PAGE?.split(",").includes(e.text))
             .map((item, idx) => (
               <NavItem key={idx} nav={item} />
             ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="ml-auto flex items-center gap-4">
           <SearchBar />
 
           <div className="h-5 w-px bg-border-secondary" />
 
           {wallet && (
-            <div className="flex gap-4 rounded-md bg-white/5 px-2 py-1.5">
+            <button
+              onClick={() => router.push("/profile")}
+              className="flex cursor-pointer gap-4 rounded-md bg-white/5 px-2 py-1.5"
+            >
               <p>Wallet</p>
               <p>{formatCurrency(wallet.balance, { abbreviate: true })}</p>
-            </div>
+            </button>
           )}
 
           <NotificationsDialog />

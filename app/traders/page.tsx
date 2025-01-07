@@ -163,9 +163,11 @@ const Traders = () => {
           <FiltersMenu />
         </Card>
       ) : (
-        <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
-          <FavoritesMenu />
-        </Card>
+        activeTab === "favorites" && (
+          <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
+            <FavoritesMenu />
+          </Card>
+        )
       )}
 
       <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>

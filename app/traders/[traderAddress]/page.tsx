@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import Image from "next/image"
 import Link from "next/link"
@@ -11,6 +11,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 import { useIsDesktop } from "../../../hooks"
 import { useTierStatsQuery, useTraderActivityFeedQuery } from "../hooks"
 import useGetFavorites from "../hooks/favorites/useGetFavorites"
+import { useTraderTradesQuery } from "~/app/orders/hooks"
 
 import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
@@ -23,9 +24,11 @@ import OrdersHistoryTable from "./_components/OrdersHistoryTable"
 import RankStats from "./_components/RankStats"
 import TraderStats from "./_components/TraderStats"
 import Identicon from "~/components/Identicon"
+import Loader from "~/components/Loader"
 import { Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { FEATURE_FlAGS } from "~/lib/featureFlags"
 import { useAccountStore } from "~/stores"
 import { envEnabledProtocols, PROTOCOLS } from "../../../constants/protocols"
 import { Tier } from "../../../types"
@@ -39,19 +42,17 @@ const navItems: BottomMenuRoute[] = [
   { text: "Rank", Icon: Award },
 ]
 
-const tabs = [
-  "Open Orders",
-  "Order History",
-  "Trader Stats",
-  "Activity Feed",
-  "Transactions",
-  "Related Wallets",
-] as const
+const tabs = ["Open Orders", "Order History"]
+
+if (FEATURE_FlAGS.DEV_ENV === "true") {
+  tabs.push("Trader Stats", "Activity Feed", "Transactions", "Related Wallets")
+}
+
 type Tab = (typeof tabs)[number]
 
 const TraderPage = () => {
   const [selected, setSelected] = useState("Stats")
-  const [activeTab, setActiveTab] = useState<Tab>("Open Orders")
+  const [activeTab, setActiveTab] = useState<Tab | null>(null)
 
   const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
@@ -74,7 +75,19 @@ const TraderPage = () => {
     [favoritesQuery.data, traderAddress]
   )
 
+  const { data: tableData, isLoading } = useTraderTradesQuery(traderAddress, protocol)
+
+  useEffect(() => {
+    if (!isLoading && tableData) {
+      setActiveTab(tableData.length > 0 ? "Open Orders" : "Order History")
+    }
+  }, [isLoading, tableData])
+
   const renderContent = () => {
+    if (!activeTab) {
+      return <Loader className="grid size-full place-content-center" />
+    }
+
     if (activeTab === "Open Orders") {
       return <OpenOrdersTable address={traderAddress} protocol={protocol} />
     }
@@ -158,29 +171,33 @@ const TraderPage = () => {
                 </TooltipContent>
               </Tooltip>
 
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button>
-                    <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
-                  </button>
-                </TooltipTrigger>
+              {FEATURE_FlAGS.DEV_ENV === "true" && (
+                <>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button>
+                        <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
+                      </button>
+                    </TooltipTrigger>
 
-                <TooltipContent>
-                  <p>Blacklist</p>
-                </TooltipContent>
-              </Tooltip>
+                    <TooltipContent>
+                      <p>Blacklist</p>
+                    </TooltipContent>
+                  </Tooltip>
 
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button>
-                    <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
-                  </button>
-                </TooltipTrigger>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button>
+                        <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
+                      </button>
+                    </TooltipTrigger>
 
-                <TooltipContent>
-                  <p>Edit</p>
-                </TooltipContent>
-              </Tooltip>
+                    <TooltipContent>
+                      <p>Edit</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </>
+              )}
 
               <div className="mr-1 h-4 w-px bg-border-secondary" />
 
@@ -210,7 +227,7 @@ const TraderPage = () => {
             </div>
 
             <div className="flex items-center gap-4">
-              {lastSeen[traderAddress] && (
+              {lastSeen[traderAddress] && FEATURE_FlAGS.DEV_ENV === "true" && (
                 <p className="text-nowrap text-text-muted">
                   Last seen {getEllapsedTime(lastSeen[traderAddress])}
                 </p>

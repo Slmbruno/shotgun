@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import { Search, X } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
@@ -8,12 +9,16 @@ import { useTraderSearchMutation } from "../hooks/queries"
 import { cn } from "../utils"
 import { formatAddress } from "../utils/format"
 import Identicon from "./Identicon"
-import { Input } from "./ui"
+import { Button, Input } from "./ui"
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "./ui/Dialog"
 
 const SearchBar = () => {
   const [query, setQuery] = useState("")
   const [isValid, setIsValid] = useState(true)
   const [isHistoryVisible, setIsHistoryVisible] = useState(false)
+  const [showTraderChoiceDialog, setShowTraderChoiceDialog] = useState("")
+
+  const router = useRouter()
 
   const [history, setHistory] = useLocalStorageState<string[]>("history", {
     defaultValue: [],
@@ -35,13 +40,15 @@ const SearchBar = () => {
     await mutateAsync(
       { address: query },
       {
-        onSuccess: () => {
+        onSuccess: (data) => {
           if (!history.includes(query)) {
             setHistory((prev) => [query, ...prev])
           }
 
           setQuery("")
           setIsHistoryVisible(false)
+
+          setShowTraderChoiceDialog(data[0])
         },
         onError: () => {
           setIsValid(false)
@@ -66,68 +73,98 @@ const SearchBar = () => {
   useClickOutside(searchBarRef, () => setIsHistoryVisible(false))
 
   return (
-    <div ref={searchBarRef} onClick={(e) => e.stopPropagation()} className="relative">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          onSubmit(query)
-        }}
-      >
-        <Input
-          ref={inputRef}
-          value={query}
-          error={!isValid}
-          onChange={(e) => handleChange(e)}
-          placeholder={"Search for an address"}
-          onFocus={() => setIsHistoryVisible(true)}
-          prefix={<Search size={16} className="stroke-text-secondary" />}
-          className={cn("w-[230px] bg-[#1E2034]", {
-            "!rounded-b-none": isHistoryVisible && filteredHistory.length > 0,
-          })}
-        />
-      </form>
+    <>
+      <div ref={searchBarRef} onClick={(e) => e.stopPropagation()} className="relative">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            onSubmit(query)
+          }}
+        >
+          <Input
+            ref={inputRef}
+            value={query}
+            error={!isValid}
+            onChange={(e) => handleChange(e)}
+            placeholder={"Search for an address"}
+            onFocus={() => setIsHistoryVisible(true)}
+            prefix={<Search size={16} className="stroke-text-secondary" />}
+            className={cn("w-[230px] bg-[#1E2034]", {
+              "!rounded-b-none": isHistoryVisible && filteredHistory.length > 0,
+            })}
+          />
+        </form>
 
-      {isHistoryVisible && filteredHistory.length > 0 && (
-        <div className="rounded-x-xl absolute z-40 flex w-full flex-col gap-[6px] rounded-b-xl border border-border-secondary border-t-transparent bg-background p-2 shadow-[0px_4px_4px_0px_rgba(0,_0,_0,_0.30),_0px_8px__12px_6px_rgba(0,_0,_0,_0.15)]">
-          <div className="mx-[10px] flex items-center gap-1 text-text-muted">
-            <p>Previous Searches:</p>
-          </div>
+        {isHistoryVisible && filteredHistory.length > 0 && (
+          <div className="rounded-x-xl absolute z-40 flex w-full flex-col gap-[6px] rounded-b-xl border border-border-secondary border-t-transparent bg-background p-2 shadow-[0px_4px_4px_0px_rgba(0,_0,_0,_0.30),_0px_8px__12px_6px_rgba(0,_0,_0,_0.15)]">
+            <div className="mx-[10px] flex items-center gap-1 text-text-muted">
+              <p>Previous Searches:</p>
+            </div>
 
-          <ul className="custom-scrollbar relative -mr-1 flex max-h-[342px] flex-col gap-[6px] overflow-y-auto pr-1">
-            {filteredHistory.map((address, index) => (
-              <li
-                key={index}
-                onClick={(e) => {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  handleSuggestionClick(address)
-                }}
-                className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 hover:bg-hover"
-              >
-                <div className="flex items-center gap-[10px]">
-                  <div className="grid size-6 place-items-center overflow-hidden rounded-full border border-border-secondary">
-                    <Identicon string={address} size={20} />
-                  </div>
-                  <div>
-                    <p className="text-sm text-text-secondary">{formatAddress(address)}</p>
-                  </div>
-                </div>
-
-                <button
+            <ul className="custom-scrollbar relative -mr-1 flex max-h-[342px] flex-col gap-[6px] overflow-y-auto pr-1">
+              {filteredHistory.map((address, index) => (
+                <li
+                  key={index}
                   onClick={(e) => {
+                    e.preventDefault()
                     e.stopPropagation()
-                    setHistory((prev) => [...prev.filter((e) => e !== address)])
+                    handleSuggestionClick(address)
                   }}
-                  className="group hidden rounded-md p-1 group-hover:block"
+                  className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 hover:bg-hover"
                 >
-                  <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
+                  <div className="flex items-center gap-[10px]">
+                    <div className="grid size-6 place-items-center overflow-hidden rounded-full border border-border-secondary">
+                      <Identicon string={address} size={20} />
+                    </div>
+                    <div>
+                      <p className="text-sm text-text-secondary">{formatAddress(address)}</p>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setHistory((prev) => [...prev.filter((e) => e !== address)])
+                    }}
+                    className="group hidden rounded-md p-1 group-hover:block"
+                  >
+                    <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      <Dialog open={Boolean(showTraderChoiceDialog)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Choose</DialogTitle>
+          </DialogHeader>
+
+          <DialogFooter>
+            <Button
+              className="w-full"
+              onClick={() => {
+                router.push(`/traders/${showTraderChoiceDialog}`)
+                setShowTraderChoiceDialog("")
+              }}
+            >
+              Futures
+            </Button>
+            <Button
+              className="w-full"
+              onClick={() => {
+                router.push(`/spot-traders/${showTraderChoiceDialog}`)
+                setShowTraderChoiceDialog("")
+              }}
+            >
+              Spot
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }
 

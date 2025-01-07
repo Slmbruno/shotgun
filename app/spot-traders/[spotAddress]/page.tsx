@@ -33,6 +33,7 @@ import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { getTraderTag } from "~/app/traders/[traderAddress]/utils"
+import { FEATURE_FlAGS } from "~/lib/featureFlags"
 import { useAccountStore } from "~/stores"
 import { Tier } from "~/types"
 import { envEnabledProtocols } from "../../../constants/protocols"
@@ -45,8 +46,12 @@ const navItems: BottomMenuRoute[] = [
   { text: "Rank", Icon: Award },
 ]
 
-const tabs = ["Token Performance", "Trader Activity", "Trader Stats", "Related Wallets"] as const
+const tabs = ["Token Performance", "Trader Activity"]
 type Tab = (typeof tabs)[number]
+
+if (FEATURE_FlAGS.DEV_ENV === "true") {
+  tabs.push("Trader Stats", "Related Wallets")
+}
 
 const SpotTraderPage = () => {
   const [selected, setSelected] = useState("Stats")
@@ -132,33 +137,37 @@ const SpotTraderPage = () => {
               </TooltipContent>
             </Tooltip>
 
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button>
-                  <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
-                </button>
-              </TooltipTrigger>
+            {FEATURE_FlAGS.DEV_ENV === "true" && (
+              <>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button>
+                      <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
+                    </button>
+                  </TooltipTrigger>
 
-              <TooltipContent>
-                <p>Blacklist</p>
-              </TooltipContent>
-            </Tooltip>
+                  <TooltipContent>
+                    <p>Blacklist</p>
+                  </TooltipContent>
+                </Tooltip>
 
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button>
-                  <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
-                </button>
-              </TooltipTrigger>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button>
+                      <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
+                    </button>
+                  </TooltipTrigger>
 
-              <TooltipContent>
-                <p>Edit</p>
-              </TooltipContent>
-            </Tooltip>
+                  <TooltipContent>
+                    <p>Edit</p>
+                  </TooltipContent>
+                </Tooltip>
+              </>
+            )}
           </div>
 
           <div className="flex items-center gap-4">
-            {lastSeen[spotAddress] && (
+            {lastSeen[spotAddress] && FEATURE_FlAGS.DEV_ENV === "true" && (
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[spotAddress])}</p>
             )}
 

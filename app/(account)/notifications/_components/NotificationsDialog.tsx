@@ -45,7 +45,7 @@ const NotificationsDialog = () => {
               <p>Notifications</p>
             </div>
 
-            <Link href="/account/notifications" onClick={() => setIsOpen(false)}>
+            <Link href="/notifications" onClick={() => setIsOpen(false)}>
               <Settings size={16} />
             </Link>
           </header>

@@ -68,7 +68,7 @@ const AccountMenu = () => {
           {/* <DropdownMenuSeparator /> */}
           <DropdownMenuGroup>
             <DropdownMenuItem asChild>
-              <Link href="/account">
+              <Link href="/profile">
                 <User />
                 <span>Account</span>
               </Link>
@@ -109,7 +109,7 @@ const AccountMenu = () => {
             </DropdownMenuItem>
 
             <DropdownMenuItem asChild>
-              <Link href="/account/manage-wallets">
+              <Link href="/manage-wallets">
                 <Wallet />
                 <span>Manage</span>
               </Link>
@@ -133,7 +133,7 @@ const AccountMenu = () => {
           <DropdownMenuSeparator />
 
           <DropdownMenuItem asChild>
-            <Link href="/account/settings">
+            <Link href="/settings">
               <Settings />
               <span>Settings</span>
             </Link>

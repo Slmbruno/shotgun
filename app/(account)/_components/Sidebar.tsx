@@ -33,23 +33,23 @@ const notificationsItems = [
 const items = [
   {
     title: "Profile",
-    url: "/account",
+    url: "/profile",
     icon: User,
   },
   {
     title: "Notifications",
-    url: "/account/notifications",
+    url: "/notifications",
     icon: Bell,
     subItems: notificationsItems,
   },
   {
     title: "Manage Wallets",
-    url: "/account/manage-wallets",
+    url: "/manage-wallets",
     icon: Wallet,
   },
   {
     title: "Settings",
-    url: "/account/settings",
+    url: "/settings",
     icon: Settings,
   },
   {

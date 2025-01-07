@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import Head from "next/head"
-import { Filter, Star } from "lucide-react"
+import { Compass, Filter, Star } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -14,7 +14,7 @@ import {
 
 import { useSpotStatsQuery } from "./_hooks"
 
-import { FavoritesMenu, FiltersMenu } from "../traders/components"
+import { FavoritesMenu, FiltersMenu, TraderInsights } from "../traders/components"
 import MainTab from "../traders/components/MainTab"
 import { sortByArray } from "../traders/components/TradersTable"
 import SpotsTable from "./_components/SpotsTable"
@@ -66,9 +66,16 @@ const SpotTradersPage = () => {
         <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
           <FiltersMenu />
         </Card>
-      ) : (
+      ) : activeTab === "favorites" ? (
         <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
           <FavoritesMenu />
+        </Card>
+      ) : (
+        <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
+          <TraderInsights
+            tableData={{ activity_feed: [], avg_stats: [], global_stats: [], open_trades: [] }}
+            isLoading={false}
+          />
         </Card>
       )}
     </div>

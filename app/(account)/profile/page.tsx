@@ -4,11 +4,11 @@ import React from "react"
 import Link from "next/link"
 import { ArrowUpRight, CheckCircle, CircleOff } from "lucide-react"
 
-import { useReferralStatsQuery } from "../referral/hooks"
+import { useReferralStatsQuery } from "../../referral/hooks"
 import { useCurrencyFormatter } from "~/hooks"
 
-import DepositDialog from "./_components/DepositDialog"
-import EditUsernameDialog from "./_components/EditUsernameDialog"
+import DepositDialog from "../_components/DepositDialog"
+import EditUsernameDialog from "../_components/EditUsernameDialog"
 import Card from "~/components/Card"
 import Identicon from "~/components/Identicon"
 import { Button, Skeleton, Switch } from "~/components/ui"
@@ -41,7 +41,7 @@ const StatsCard = ({
   </div>
 )
 
-const AccountPage = () => {
+const ProfilePage = () => {
   const wallet = useAccountStore((s) => s.wallet)
   const wallets = useAccountStore((s) => s.wallets)
   const username = useAccountStore((s) => s.username)
@@ -239,4 +239,4 @@ const AccountPage = () => {
   )
 }
 
-export default AccountPage
+export default ProfilePage
