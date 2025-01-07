@@ -79,7 +79,9 @@ const TraderPage = () => {
 
   useEffect(() => {
     if (!isLoading && tableData) {
-      setActiveTab(tableData.length > 0 ? "Open Orders" : "Order History")
+      setActiveTab(
+        tableData.filter((e) => e.status === "OPEN").length > 0 ? "Open Orders" : "Order History"
+      )
     }
   }, [isLoading, tableData])
 
