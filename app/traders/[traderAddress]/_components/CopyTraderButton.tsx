@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React from "react"
 import { DialogClose } from "@radix-ui/react-dialog"
 import { ChevronDown, RefreshCcw, Target } from "lucide-react"
 
@@ -10,23 +10,10 @@ import { Spot } from "~/app/spot-traders/types"
 import { TraderStats } from "~/types"
 
 const CopyTraderButton = ({ data, icon = true }: { data?: TraderStats | Spot; icon?: boolean }) => {
-  const [isOpen, setIsOpen] = useState(false)
-
   return (
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger
-        onClick={(e) => {
-          e.stopPropagation()
-        }}
-      >
-        <Button
-          className="gap-2"
-          size="sm"
-          onClick={(e) => {
-            e.stopPropagation()
-            setIsOpen(true)
-          }}
-        >
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button className="gap-2" size="sm">
           {icon && <Target className="size-4 shrink-0 stroke-black" />}
           <span className="text-white">COPY TRADER</span>
         </Button>

@@ -162,6 +162,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
+                    onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                     className={cn({
                       "w-10 lg:w-12": cell.column.id === "Favorites",
                       "min-w-36 flex-1": cell.column.id === "Copy",

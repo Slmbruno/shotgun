@@ -136,8 +136,9 @@ const SpotsTable = ({}: Props) => {
                   sortDir={sortDir}
                   colSpan={header.colSpan}
                   onClick={() => onHeaderClick(header.id)}
-                  className={cn(header.id === "Trader" ? "w-full" : "min-w-36 flex-1", {
-                    "justify-end": header.id !== "Trader",
+                  className={cn({
+                    "w-full": header.id === "Trader",
+                    "min-w-36 flex-1 justify-end": header.id !== "Trader",
                   })}
                 />
               ))}
@@ -165,8 +166,10 @@ const SpotsTable = ({}: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "Trader" ? "w-full" : "min-w-36 flex-1", {
-                      "justify-end": cell.column.id !== "Trader",
+                    onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                    className={cn({
+                      "w-full": cell.column.id === "Trader",
+                      "min-w-36 flex-1 justify-end": cell.column.id !== "Trader",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
