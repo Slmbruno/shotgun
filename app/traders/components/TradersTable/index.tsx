@@ -133,9 +133,12 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                   sortBy={sortBy}
                   sortDir={sortDir}
                   onClick={() => onHeaderClick(header.id)}
-                  className={cn(header.id === "Favorites" ? "w-10 lg:w-12" : "min-w-[120px]", {
+                  className={cn({
+                    "w-10 lg:w-12": header.id === "Favorites",
+                    "min-w-36 flex-1": header.id === "Copy",
                     "w-full": header.id === "Account",
-                    "flex-1 justify-end": header.id !== "Account" && header.id !== "Favorites",
+                    "min-w-[120px] flex-1 justify-end":
+                      header.id !== "Account" && header.id !== "Favorites" && header.id !== "Copy",
                   })}
                 />
               ))}
@@ -159,14 +162,15 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(
-                      cell.column.id === "Favorites" ? "w-10 lg:w-12" : "min-w-[120px]",
-                      {
-                        "w-full": cell.column.id === "Account",
-                        "flex-1 justify-end":
-                          cell.column.id !== "Account" && cell.column.id !== "Favorites",
-                      }
-                    )}
+                    className={cn({
+                      "w-10 lg:w-12": cell.column.id === "Favorites",
+                      "min-w-36 flex-1": cell.column.id === "Copy",
+                      "w-full": cell.column.id === "Account",
+                      "min-w-[120px] flex-1 justify-end":
+                        cell.column.id !== "Account" &&
+                        cell.column.id !== "Favorites" &&
+                        cell.column.id !== "Copy",
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>

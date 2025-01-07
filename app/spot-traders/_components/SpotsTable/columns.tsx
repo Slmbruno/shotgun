@@ -2,6 +2,7 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
+import CopyTraderButton from "~/app/traders/[traderAddress]/_components/CopyTraderButton"
 import { Cell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
 
@@ -45,5 +46,9 @@ export const columns = [
   columnHelper.display({
     header: "Win Rate",
     cell: ({ row }) => <Cell percentage colorCoded={false} value={row.original.win_rate} />,
+  }),
+  columnHelper.display({
+    id: "Copy",
+    cell: ({ row }) => <CopyTraderButton data={row.original} icon={false} />,
   }),
 ]

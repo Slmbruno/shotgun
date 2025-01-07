@@ -235,7 +235,7 @@ const TraderPage = () => {
                 </p>
               )}
 
-              <CopyTraderButton />
+              <CopyTraderButton data={aggregatedTierStatsQuery.data} />
             </div>
           </div>
 

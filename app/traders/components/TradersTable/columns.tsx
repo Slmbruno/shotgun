@@ -2,6 +2,7 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
+import CopyTraderButton from "../../[traderAddress]/_components/CopyTraderButton"
 import { Cell, DurationCell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
@@ -118,5 +119,9 @@ export const columns = [
   columnHelper.accessor("max_drawdown_pnl", {
     header: statsKeysLabelMap["max_drawdown_pnl"],
     cell: ({ row }) => <Cell value={row.original.max_drawdown_pnl} percentage />,
+  }),
+  columnHelper.display({
+    id: "Copy",
+    cell: ({ row }) => <CopyTraderButton data={row.original} icon={false} />,
   }),
 ]

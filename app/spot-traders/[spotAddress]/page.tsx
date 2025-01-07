@@ -171,7 +171,7 @@ const SpotTraderPage = () => {
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[spotAddress])}</p>
             )}
 
-            <CopyTraderButton />
+            <CopyTraderButton data={aggregatedTierStatsQuery.data} />
           </div>
         </div>
 
@@ -224,7 +224,7 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <CopyTraderButton />
+        <CopyTraderButton data={aggregatedTierStatsQuery.data} />
       </div>
 
       {lastSeen[spotAddress] && (
