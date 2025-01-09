@@ -46,7 +46,7 @@ const WalletRow = ({ wallet }: Props) => {
         </div>
       </div>
 
-      <div className="flex flex-1 gap-4">
+      <div className="flex flex-1 gap-4" onClick={(e) => e.stopPropagation()}>
         <DepositDialog title="Add Funds" variant />
         <Button variant="outline">Withdraw</Button>
       </div>
