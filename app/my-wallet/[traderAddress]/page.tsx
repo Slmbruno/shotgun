@@ -24,6 +24,7 @@ import OpenOrdersTable from "~/app/traders/[traderAddress]/_components/OpenOrder
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
 import TraderStats from "~/app/traders/[traderAddress]/_components/TraderStats"
 import { ActivityFeed } from "~/app/traders/components"
+import CopiersTable from "~/app/traders/components/CopiersTable"
 import MainTab from "~/app/traders/components/MainTab"
 import Identicon from "~/components/Identicon"
 import Loader from "~/components/Loader"
@@ -38,14 +39,27 @@ import { Tier } from "../../../types"
 import { cn, copyClipboard, getEllapsedTime } from "../../../utils"
 import { formatAddress } from "../../../utils/format"
 
-const spotTabs = ["Token Performance", "Trader Activity"]
+const spotTabs = [
+  "Copy Trade",
+  "Token Performance",
+  "Trader Activity",
+  "Deposit/Widthrawal History",
+]
 type SpotTab = (typeof spotTabs)[number]
 
 if (FEATURE_FlAGS.DEV_ENV === "true") {
   spotTabs.push("Trader Stats", "Related Wallets")
 }
 
-const perpTabs = ["Open Orders", "Order History", "Recent PnL", "Holdings", "Activity"]
+const perpTabs = [
+  "Copy Trade",
+  "Open Orders",
+  "Order History",
+  "Recent PnL",
+  "Holdings",
+  "Activity",
+  "Deposit/Widthrawal History",
+]
 
 if (FEATURE_FlAGS.DEV_ENV === "true") {
   perpTabs.push("Trader Stats", "Activity Feed", "Transactions", "Related Wallets")
@@ -93,6 +107,9 @@ const MyWalletPage = () => {
   const renderPerpsContent = () => {
     if (!activeTab) return <Loader className="grid size-full place-content-center" />
 
+    if (activeTab === "Copy Trade") {
+      return <CopiersTable />
+    }
     if (activeTab === "Recent PnL") return <RecentPnLTable />
     if (activeTab === "Holdings") return <HoldingsTable />
     if (activeTab === "Activity") return <ActivityTable />
@@ -120,6 +137,9 @@ const MyWalletPage = () => {
   }
 
   const renderSpotContent = () => {
+    if (activeTab === "Copy Trade") {
+      return <CopiersTable />
+    }
     if (activeTab === "Token Performance") {
       return <TokenPerformanceTable />
     }

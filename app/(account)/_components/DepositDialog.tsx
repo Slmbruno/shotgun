@@ -14,11 +14,13 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-const DepositDialog = () => {
+const DepositDialog = ({ title, variant }: { title?: string; variant?: boolean }) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="w-full">Deposit</Button>
+        <Button variant={variant ? "outline" : "default"} className="w-full">
+          {title ?? "Deposit"}
+        </Button>
       </DialogTrigger>
 
       <DialogContent>
