@@ -3,6 +3,7 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
 import { ProtocolKeys } from "~/constants/protocols"
 import { CurrencyKeys } from "../types/currencies"
 
@@ -29,7 +30,7 @@ interface Actions {
 
   connect: (newAddress: string) => void
   disconnect: () => void
-
+  toggleFlashBuy: () => void
   updateCurrency: (currency: CurrencyInfo) => void
 
   toggleFRFavorite: (denom: string) => void
@@ -38,7 +39,7 @@ interface Actions {
   setLastSeenTraders: (lastSeenTraders: LastSeen) => void
   cleanupLastSeen: () => void
 
-  addWallet: (apiKey: string, protocolKey: ProtocolKeys, name?: string) => void
+  addWallet: (apiKey: string, protocolKey: ProtocolKeys, adress: string, name?: string) => void
   updateWallet: (wallet: Wallet) => void
   deleteWallet: (apiKey: string) => void
 }
@@ -53,6 +54,7 @@ export type Wallet = {
   apiKey: string
   protocolKey: ProtocolKeys
   createdAt: number
+  address: string
   name?: string
 }
 
@@ -61,6 +63,7 @@ export interface AccountState {
   wallet: ConnectedWallet
   wallets: Wallet[]
   dateFormat: DateFormat
+  flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
   favorites: { fr: string[]; oi: string[] }
   lastSeenTraders: LastSeen
@@ -70,7 +73,7 @@ export interface AccountState {
 const useAccountStore = create<AccountState>()(
   devtools(
     persist(
-      immer((set) => ({
+      immer((set, get) => ({
         username: null,
         wallet: null,
         wallets: [],
@@ -84,17 +87,22 @@ const useAccountStore = create<AccountState>()(
           fr: [],
           oi: [],
         },
+        flashBuy: false,
         lastSeenTraders: {},
         actions: {
-          addWallet(apiKey, protocolKey, name) {
+          addWallet(apiKey, protocolKey, address, name) {
             const newWallet = {
               name,
               apiKey,
               protocolKey,
+              address,
               createdAt: Date.now(),
             }
 
             set((state) => ({ wallets: [...state.wallets, newWallet] }))
+          },
+          toggleFlashBuy: () => {
+            set({ flashBuy: !get().flashBuy })
           },
           updateWallet(newWallet) {
             set((state) => ({
@@ -136,14 +144,18 @@ const useAccountStore = create<AccountState>()(
             set({ currency: newCurrency }, false, `updateCurrency (${newCurrency})`)
           },
           connect(newAddress) {
+            const wallet = {
+              name: "",
+              apiKey: "",
+              protocolKey: ChainKeys.ARBITRUM,
+              address: newAddress,
+              createdAt: Date.now(),
+            }
             set(
               (state) => ({
                 ...state,
-                wallet: {
-                  address: newAddress,
-                  balance: 123.12,
-                  createdAt: Date.now(),
-                },
+                wallet: wallet,
+                wallets: [wallet],
               }),
               false,
               `connect(${newAddress})`

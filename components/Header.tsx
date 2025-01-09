@@ -2,10 +2,10 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
 
-import { useCurrencyFormatter, useIsDesktop } from "../hooks"
+import { useIsDesktop } from "../hooks"
 
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
@@ -16,6 +16,7 @@ import AccountMenu from "./AccountMenu"
 import SearchBar from "./SearchBar"
 import SearchDialog from "./SearchDialog"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/Sheet"
+import WalletsDropdown from "./WalletsDropdown"
 
 export const navItems: NavigationRoute[] = [
   { text: "Overview", route: "/overview" },
@@ -65,12 +66,10 @@ export interface NavigationRoute {
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const wallet = useAccountStore((s) => s.wallet)
-
-  const router = useRouter()
   const pathname = usePathname()
   const isDesktop = useIsDesktop()
-  const { formatCurrency } = useCurrencyFormatter()
+
+  const wallet = useAccountStore((s) => s.wallet)
 
   if (isDesktop) {
     return (
@@ -92,15 +91,7 @@ const Header = () => {
 
           <div className="h-5 w-px bg-border-secondary" />
 
-          {wallet && (
-            <button
-              onClick={() => router.push("/profile")}
-              className="flex cursor-pointer gap-4 rounded-md bg-white/5 px-2 py-1.5"
-            >
-              <p>Wallet</p>
-              <p>{formatCurrency(wallet.balance, { abbreviate: true })}</p>
-            </button>
-          )}
+          {wallet && <WalletsDropdown />}
 
           <NotificationsDialog />
 

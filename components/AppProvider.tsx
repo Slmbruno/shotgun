@@ -6,12 +6,19 @@ import Layout from "../components/Layout"
 import { Toaster } from "../components/ui/Sonner"
 import { TooltipProvider } from "../components/ui/Tooltip"
 
+import Loading from "~/app/loading"
 import TanstackQueryClientProvider from "../context/TanstackQueryClientProvider"
 
 const AppProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <TanstackQueryClientProvider>
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense //TODO: CHECK
+        fallback={
+          <div className="grid h-screen w-screen place-content-center">
+            <Loading />
+          </div>
+        }
+      >
         <TooltipProvider delayDuration={0}>
           <Layout>{children}</Layout>
         </TooltipProvider>

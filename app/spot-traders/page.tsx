@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import Head from "next/head"
-import { Compass, Filter, Star } from "lucide-react"
+import { Filter } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -14,7 +14,8 @@ import {
 
 import { useSpotStatsQuery } from "./_hooks"
 
-import { FavoritesMenu, FiltersMenu, TraderInsights } from "../traders/components"
+import { FiltersMenu } from "../traders/components"
+import CopiersTable from "../traders/components/CopiersTable"
 import MainTab from "../traders/components/MainTab"
 import { sortByArray } from "../traders/components/TradersTable"
 import SpotsTable from "./_components/SpotsTable"
@@ -25,7 +26,7 @@ import { ProtocolKeys } from "../../constants/protocols"
 import useSettingsStore from "../../stores/useSettingsStore"
 import { SortDir, Tier } from "../../types"
 
-const tabs = ["discovery", "favorites", "copiers"] as const
+const tabs = ["discovery", "copiers"] as const
 
 const SpotTradersPage = () => {
   const [{ tier, activeTab, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
@@ -62,22 +63,9 @@ const SpotTradersPage = () => {
 
   const SidePanel = () => (
     <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-      {activeTab === "discovery" ? (
-        <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
-          <FiltersMenu />
-        </Card>
-      ) : activeTab === "favorites" ? (
-        <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
-          <FavoritesMenu />
-        </Card>
-      ) : (
-        <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
-          <TraderInsights
-            tableData={{ activity_feed: [], avg_stats: [], global_stats: [], open_trades: [] }}
-            isLoading={false}
-          />
-        </Card>
-      )}
+      <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
+        <FiltersMenu />
+      </Card>
     </div>
   )
 
@@ -93,14 +81,17 @@ const SpotTradersPage = () => {
         onChange={(val) => setParams({ activeTab: val })}
         tabs={[
           { label: "Trader Discovery", value: "discovery" },
-          { label: "Favorites", value: "favorites" },
           { label: "Copiers", value: "copiers" },
         ]}
       />
       <div className="flex min-h-0 flex-1 gap-2">
-        <SpotsTable data={spotsQuery.data} isLoading={spotsQuery.isPending} />
+        {activeTab === "discovery" ? (
+          <SpotsTable data={spotsQuery.data} isLoading={spotsQuery.isPending} />
+        ) : (
+          <CopiersTable />
+        )}
 
-        <SidePanel />
+        {activeTab === "discovery" && <SidePanel />}
       </div>
     </div>
   )

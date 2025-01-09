@@ -3,8 +3,9 @@
 import React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Bell, HelpCircle, ReceiptText, Settings, User, Wallet } from "lucide-react"
+import { Bell, HelpCircle, LucideIcon, ReceiptText, Settings, User, Wallet } from "lucide-react"
 
+import { FEATURE_FlAGS } from "~/lib/featureFlags"
 import { cn } from "~/utils"
 
 const notificationsItems = [
@@ -30,18 +31,7 @@ const notificationsItems = [
   },
 ]
 
-const items = [
-  {
-    title: "Profile",
-    url: "/profile",
-    icon: User,
-  },
-  {
-    title: "Notifications",
-    url: "/notifications",
-    icon: Bell,
-    subItems: notificationsItems,
-  },
+const items: { title: string; url: string; icon: LucideIcon; subItems?: any[] }[] = [
   {
     title: "Manage Wallets",
     url: "/manage-wallets",
@@ -53,17 +43,34 @@ const items = [
     icon: Settings,
   },
   {
-    title: "Subscriptions",
-    url: "/subscriptions",
-    icon: ReceiptText,
-  },
-  {
-    title: "Help center",
+    title: "Support",
     url: "/help-center",
     icon: HelpCircle,
   },
 ]
 
+if (FEATURE_FlAGS.DEV_ENV === "true") {
+  items.push(
+    ...[
+      {
+        title: "Profile",
+        url: "/profile",
+        icon: User,
+      },
+      {
+        title: "Notifications",
+        url: "/notifications",
+        icon: Bell,
+        subItems: notificationsItems,
+      },
+      {
+        title: "Subscriptions",
+        url: "/subscriptions",
+        icon: ReceiptText,
+      },
+    ]
+  )
+}
 const Sidebar = () => {
   const pathname = usePathname()
 

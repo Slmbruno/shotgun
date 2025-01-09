@@ -2,6 +2,7 @@ import React, { useState } from "react"
 import Link from "next/link"
 import { Crown, HelpCircle, LogOut, Settings, Star, User, UserPlus, Wallet } from "lucide-react"
 
+import { FEATURE_FlAGS } from "~/lib/featureFlags"
 import { useAccountStore } from "~/stores"
 import ConnectButton from "./ConnectButton"
 import LogoutDialog from "./LogoutDialog"
@@ -33,9 +34,8 @@ const AccountMenu = () => {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent className="w-40" align="end">
-          {/* <DropdownMenuLabel>My Account</DropdownMenuLabel> */}
-
-          {/* <DropdownMenuGroup>
+          {/* <DropdownMenuLabel>My Account</DropdownMenuLabel> 
+           <DropdownMenuGroup>
             <DropdownMenuItem
               className="justify-between"
               onClick={(e) => {
@@ -67,12 +67,14 @@ const AccountMenu = () => {
 
           {/* <DropdownMenuSeparator /> */}
           <DropdownMenuGroup>
-            <DropdownMenuItem asChild>
-              <Link href="/profile">
-                <User />
-                <span>Account</span>
-              </Link>
-            </DropdownMenuItem>
+            {FEATURE_FlAGS.DEV_ENV === "true" && (
+              <DropdownMenuItem asChild>
+                <Link href="/profile">
+                  <User />
+                  <span>Account</span>
+                </Link>
+              </DropdownMenuItem>
+            )}
 
             {/* <DropdownMenuSub>
               <DropdownMenuSubTrigger>
@@ -102,7 +104,7 @@ const AccountMenu = () => {
             </DropdownMenuSub> */}
 
             <DropdownMenuItem asChild>
-              <Link href="/traders?activeTab=favorites">
+              <Link href="/favorites">
                 <Star />
                 <span>Favorites</span>
               </Link>
@@ -115,12 +117,14 @@ const AccountMenu = () => {
               </Link>
             </DropdownMenuItem>
 
-            <DropdownMenuItem asChild>
-              <Link href="/subscriptions">
-                <Crown />
-                <span>Subscriptions</span>
-              </Link>
-            </DropdownMenuItem>
+            {FEATURE_FlAGS.DEV_ENV === "true" && (
+              <DropdownMenuItem asChild>
+                <Link href="/subscriptions">
+                  <Crown />
+                  <span>Subscriptions</span>
+                </Link>
+              </DropdownMenuItem>
+            )}
 
             <DropdownMenuItem asChild>
               <Link href="/referral">

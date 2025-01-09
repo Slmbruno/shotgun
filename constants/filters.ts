@@ -155,7 +155,7 @@ export let FILTER_DEFAULTS: Filters = {
   // },
 }
 
-if (FEATURE_FlAGS.DEV_ENV) {
+if (FEATURE_FlAGS.DEV_ENV === "true") {
   FILTER_DEFAULTS = {
     ...FILTER_DEFAULTS,
     [FilterKey.PNL_RATIO]: {

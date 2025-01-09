@@ -137,7 +137,7 @@ const TraderPage = () => {
               {favoritesQuery.isLoading ? (
                 <Skeleton className="h-8 w-40" />
               ) : favoriteUser ? (
-                <div className="flex items-end gap-2 truncate">
+                <div className="flex items-center gap-2 truncate">
                   <p className="truncate text-base">{favoriteUser?.user_name}</p>
                   <p className="text-xs text-[#777E8C]">({formatAddress(traderAddress)})</p>
                 </div>
@@ -186,7 +186,6 @@ const TraderPage = () => {
                       <p>Blacklist</p>
                     </TooltipContent>
                   </Tooltip>
-
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button>
@@ -200,8 +199,6 @@ const TraderPage = () => {
                   </Tooltip>
                 </>
               )}
-
-              <div className="mr-1 h-4 w-px bg-border-secondary" />
 
               <div className="relative flex items-center">
                 {availableProtocols.map((entry, index) => (
@@ -242,6 +239,7 @@ const TraderPage = () => {
           <TraderStats traderAddress={traderAddress} protocol={protocol} />
 
           <MainTab
+            role="trader-tab"
             className="mb-3 ml-4 w-fit"
             activeTab={activeTab}
             onChange={setActiveTab}

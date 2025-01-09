@@ -24,6 +24,7 @@ import BottomMenu, { BottomMenuRoute } from "../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import SpotStats from "./_components/SpotStats"
 import TokenPerformanceTable from "./_components/TokenPerformanceTable"
+import TradeActivityTable from "./_components/TradeActivityTable"
 import CopyTraderButton from "~/app/traders/[traderAddress]/_components/CopyTraderButton"
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
 import RankStats from "~/app/traders/[traderAddress]/_components/RankStats"
@@ -75,6 +76,10 @@ const SpotTraderPage = () => {
   const renderContent = () => {
     if (activeTab === "Token Performance") {
       return <TokenPerformanceTable />
+    }
+
+    if (activeTab === "Trader Activity") {
+      return <TradeActivityTable />
     }
 
     return (

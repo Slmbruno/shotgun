@@ -27,7 +27,7 @@ import PasswordInput from "~/components/ui/PasswordInput"
 
 import { ProtocolInfo, ProtocolKeys } from "~/constants/protocols"
 import { useAccountStore } from "~/stores"
-import { isAddressValid, requiresPassphrase } from "~/utils/wallets"
+import { requiresPassphrase, validateAddress } from "~/utils/wallets"
 
 const formSchema = z.object({
   apiKey: z.string().min(1, { message: "Required" }),
@@ -67,7 +67,14 @@ const WalletConnectDialog = ({ protocol }: Props) => {
         return
       }
 
-      if (!isAddressValid(protocol.key, data.apiKey, data.apiSecret, data.passphrase)) {
+      const validatedAddress = validateAddress(
+        protocol.key,
+        data.apiKey,
+        data.apiSecret,
+        data.passphrase
+      )
+
+      if (!validatedAddress) {
         toast.error("Invalid Api Key or Api Secret!")
         return
       }
@@ -77,7 +84,7 @@ const WalletConnectDialog = ({ protocol }: Props) => {
         return
       }
 
-      addWallet(data.apiKey, protocol.key, data.walletName)
+      addWallet(data.apiKey, protocol.key, validatedAddress, data.walletName)
       setIsOpen(false)
     } catch (error) {
       console.error("Form submission error", error)

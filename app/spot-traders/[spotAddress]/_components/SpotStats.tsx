@@ -37,7 +37,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <div className="grid w-full grid-cols-2 gap-3 p-3 lg:mb-8 lg:grid-cols-7 lg:gap-4 lg:p-0">
+    <div className="grid w-full grid-cols-2 gap-3 p-3 lg:mb-8 lg:grid-cols-7 lg:gap-2 lg:p-0">
       <Wrapper className="space-y-1">
         <div>
           {spotAddressStatsQuery.isLoading ? (

@@ -2,11 +2,10 @@
 
 import React, { useMemo, useState } from "react"
 
-import { useIsDesktop } from "~/hooks"
 import { Currency } from "~/hooks/useCurrenciesApi"
 
 import CurrenciesDialog from "./_components/CurrenciesDialog"
-import { Button } from "~/components/ui"
+import { Button, Switch } from "~/components/ui"
 import {
   Select,
   SelectContent,
@@ -26,8 +25,6 @@ const dateFormatLabelMap: { [key in DateFormat]?: string } = {
 }
 
 const GeneralSettingsPage = () => {
-  const isDesktop = useIsDesktop()
-
   const dateFormatState = useAccountStore((s) => s.dateFormat)
   const { formatDate, updateCurrency } = useAccountStore((s) => s.actions)
 
@@ -86,7 +83,7 @@ const GeneralSettingsPage = () => {
             defaultValue={dateFormat}
             onValueChange={(val) => setDateFormat(val as DateFormat)}
           >
-            <SelectTrigger size={isDesktop ? "default" : "sm"}>
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -106,6 +103,31 @@ const GeneralSettingsPage = () => {
             onChange={(currency: Currency) => setSelectedCurrency(currency)}
             selectedCurrency={selectedCurrency}
           />
+        </div>
+
+        <div className="flex items-center justify-between">
+          <p>Language</p>
+          <p className="text-text-secondary">EN</p>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <p>Theme</p>
+          <p className="text-text-secondary">Dark</p>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <p>Email</p>
+          <p className="text-text-secondary">myemail@myemail.com</p>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <p>Password</p>
+          <p className="text-text-secondary">************</p>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <p>Notifications</p>
+          <Switch defaultChecked />
         </div>
 
         {isSettingsChanged && (

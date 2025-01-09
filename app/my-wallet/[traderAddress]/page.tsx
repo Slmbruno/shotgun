@@ -1,0 +1,300 @@
+"use client"
+
+import React, { useEffect, useMemo, useState } from "react"
+import Head from "next/head"
+import Image from "next/image"
+import { useParams } from "next/navigation"
+import { Edit, OctagonX, Share2 } from "lucide-react"
+import { parseAsStringEnum, useQueryState } from "nuqs"
+
+import { useCurrencyFormatter } from "../../../hooks"
+import { useTraderTradesQuery } from "~/app/orders/hooks"
+import { useTierStatsQuery, useTraderActivityFeedQuery } from "~/app/traders/hooks"
+
+import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
+import ActivityTable from "./_components/ActivityTable"
+import HoldingsTable from "./_components/HoldingsTable"
+import RecentPnLTable from "./_components/RecentPnLTable"
+import DepositDialog from "~/app/(account)/_components/DepositDialog"
+import SpotStats from "~/app/spot-traders/[spotAddress]/_components/SpotStats"
+import TokenPerformanceTable from "~/app/spot-traders/[spotAddress]/_components/TokenPerformanceTable"
+import TradeActivityTable from "~/app/spot-traders/[spotAddress]/_components/TradeActivityTable"
+import CopyTraderButton from "~/app/traders/[traderAddress]/_components/CopyTraderButton"
+import OpenOrdersTable from "~/app/traders/[traderAddress]/_components/OpenOrdersTable"
+import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
+import TraderStats from "~/app/traders/[traderAddress]/_components/TraderStats"
+import { ActivityFeed } from "~/app/traders/components"
+import MainTab from "~/app/traders/components/MainTab"
+import Identicon from "~/components/Identicon"
+import Loader from "~/components/Loader"
+import { Button, Skeleton, TabSwitch } from "~/components/ui"
+import CopyButton from "~/components/ui/CopyButton"
+
+import { getTraderTag } from "~/app/traders/[traderAddress]/utils"
+import { FEATURE_FlAGS } from "~/lib/featureFlags"
+import { useAccountStore } from "~/stores"
+import { envEnabledProtocols, PROTOCOLS } from "../../../constants/protocols"
+import { Tier } from "../../../types"
+import { cn, copyClipboard, getEllapsedTime } from "../../../utils"
+import { formatAddress } from "../../../utils/format"
+
+const spotTabs = ["Token Performance", "Trader Activity"]
+type SpotTab = (typeof spotTabs)[number]
+
+if (FEATURE_FlAGS.DEV_ENV === "true") {
+  spotTabs.push("Trader Stats", "Related Wallets")
+}
+
+const perpTabs = ["Open Orders", "Order History", "Recent PnL", "Holdings", "Activity"]
+
+if (FEATURE_FlAGS.DEV_ENV === "true") {
+  perpTabs.push("Trader Stats", "Activity Feed", "Transactions", "Related Wallets")
+}
+
+type PerpTab = (typeof perpTabs)[number]
+
+const MyWalletPage = () => {
+  const [perpsTab, setPerpsTab] = useState<"Perps" | "Spot">("Perps")
+
+  const [activeTab, setActiveTab] = useState<PerpTab | SpotTab | null>(null)
+
+  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
+
+  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
+
+  const { traderAddress } = useParams<{ traderAddress: string }>()
+
+  const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
+  const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
+
+  const availableProtocols = envEnabledProtocols.filter((entry) =>
+    aggregatedTierStatsQuery.data?.protocols.includes(entry)
+  )
+
+  const { data: tableData, isLoading } = useTraderTradesQuery(traderAddress, protocol)
+
+  const wallets = useAccountStore((s) => s.wallets)
+
+  const myWallet = useMemo(
+    () => wallets.find((w) => w.address === traderAddress),
+    [traderAddress, wallets]
+  )
+
+  const { formatCurrency } = useCurrencyFormatter()
+
+  useEffect(() => {
+    if (!isLoading && tableData) {
+      setActiveTab(
+        tableData.filter((e) => e.status === "OPEN").length > 0 ? "Open Orders" : "Order History"
+      )
+    }
+  }, [isLoading, tableData])
+
+  const renderPerpsContent = () => {
+    if (!activeTab) return <Loader className="grid size-full place-content-center" />
+
+    if (activeTab === "Recent PnL") return <RecentPnLTable />
+    if (activeTab === "Holdings") return <HoldingsTable />
+    if (activeTab === "Activity") return <ActivityTable />
+    if (activeTab === "Open Orders") {
+      return <OpenOrdersTable address={traderAddress} protocol={protocol} />
+    }
+    if (activeTab === "Order History") {
+      return <OrdersHistoryTable address={traderAddress} protocol={protocol} />
+    }
+    if (activeTab === "Activity Feed") {
+      return (
+        <ActivityFeed
+          data={activityFeedQuery.data}
+          isLoading={activityFeedQuery.isLoading}
+          className="rounded-lg bg-white/[0.02]"
+        />
+      )
+    }
+
+    return (
+      <div className="grid size-full place-content-center rounded-lg bg-white/[0.02] text-text-muted">
+        Unavailable
+      </div>
+    )
+  }
+
+  const renderSpotContent = () => {
+    if (activeTab === "Token Performance") {
+      return <TokenPerformanceTable />
+    }
+
+    if (activeTab === "Trader Activity") {
+      return <TradeActivityTable />
+    }
+
+    return (
+      <div className="grid size-full place-content-center rounded-lg bg-white/[0.02] text-text-muted">
+        Unavailable
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex size-full flex-col p-6">
+      <Head>
+        <title>{formatAddress(traderAddress)}</title>
+      </Head>
+
+      <div className="mb-4 flex items-center justify-between gap-20">
+        <div>
+          <div className="flex items-center gap-3 truncate">
+            <Identicon string={traderAddress} size={24} />
+
+            <div className="flex items-center gap-2 truncate">
+              <p className="truncate text-base">
+                {/* //TODO */}
+                {myWallet?.name !== "" ? myWallet?.name : formatAddress(myWallet?.address || "")}
+              </p>
+              <p className="text-xs text-[#777E8C]">({formatAddress(traderAddress)})</p>
+            </div>
+
+            {aggregatedTierStatsQuery.isLoading ? (
+              <Skeleton className="flex size-4 rounded-full" />
+            ) : (
+              getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0)
+            )}
+
+            <div className="mr-1 h-4 w-px bg-border-secondary" />
+
+            {(FEATURE_FlAGS.DEV_ENV === "true" || myWallet) && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button>
+                    <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
+                  </button>
+                </TooltipTrigger>
+
+                <TooltipContent>
+                  <p>Edit</p>
+                </TooltipContent>
+              </Tooltip>
+            )}
+
+            <CopyButton text={traderAddress} size={16} />
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button onClick={() => copyClipboard(window.location.href)}>
+                  <Share2 size={16} className="stroke-white/30 group-hover:stroke-text" />
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Share</p>
+              </TooltipContent>
+            </Tooltip>
+
+            {FEATURE_FlAGS.DEV_ENV === "true" && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button>
+                    <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
+                  </button>
+                </TooltipTrigger>
+
+                <TooltipContent>
+                  <p>Blacklist</p>
+                </TooltipContent>
+              </Tooltip>
+            )}
+
+            <div className="relative flex items-center">
+              {availableProtocols.map((entry, index) => (
+                <button
+                  key={index}
+                  className="size-6 cursor-pointer disabled:pointer-events-none"
+                  disabled={availableProtocols.length === 1}
+                  onClick={() => setProtocol((prev) => (prev !== entry ? entry : null))}
+                >
+                  <Image
+                    key={index}
+                    alt="icon"
+                    width={28}
+                    height={28}
+                    src={PROTOCOLS[entry].image}
+                    className={cn(
+                      "size-6 shrink-0 rounded-full bg-black transition-all hover:scale-110",
+                      protocol === entry ? "border-primary" : "border-border",
+                      { "-ml-2": index > 0 }
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 w-fit">
+            <TabSwitch
+              role="perps"
+              activeTab={perpsTab}
+              onChange={setPerpsTab}
+              tabs={[
+                { value: "Perps", label: "Perps" },
+                { value: "Spot", label: "Spot" },
+              ]}
+            />
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          {lastSeen[traderAddress] && FEATURE_FlAGS.DEV_ENV === "true" && (
+            <p className="text-nowrap text-text-muted">
+              Last seen {getEllapsedTime(lastSeen[traderAddress])}
+            </p>
+          )}
+
+          {myWallet ? (
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-3">
+                <p className="text-4xl font-bold">{formatCurrency(123.23)}</p>
+                <div className="text-base">
+                  <p>Remaining in wallet</p>
+                  <p>USDC deposited on Arbitrum</p>
+                </div>
+              </div>
+
+              <div className="flex w-full gap-4">
+                <DepositDialog />
+                <Button className="w-full" variant="outline">
+                  Withdraw
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <CopyTraderButton data={aggregatedTierStatsQuery.data} />
+          )}
+        </div>
+      </div>
+
+      {perpsTab === "Perps" ? (
+        <TraderStats traderAddress={traderAddress} protocol={protocol} />
+      ) : (
+        <SpotStats traderAddress={traderAddress} protocol={protocol} />
+      )}
+
+      <MainTab
+        role="trader-tab"
+        className="mb-3 ml-4 w-fit"
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={
+          perpsTab === "Perps"
+            ? perpTabs.map((tab) => ({ value: tab, label: tab }))
+            : spotTabs.map((tab) => ({ value: tab, label: tab }))
+        }
+      />
+
+      <div className="flex min-h-0 flex-1 gap-6">
+        {perpsTab === "Perps" ? renderPerpsContent() : renderSpotContent()}
+      </div>
+    </div>
+  )
+}
+
+export default MyWalletPage

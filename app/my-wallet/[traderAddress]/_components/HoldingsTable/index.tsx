@@ -1,0 +1,94 @@
+"use client"
+
+import React from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableFallback,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableWrapper,
+} from "~/components/ui/Table"
+
+import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
+import { cn } from "~/utils"
+import { columns } from "./columns"
+import data from "./mockdata.json"
+
+export type TempTokenAction = {
+  name: string
+  chain: ChainKeys
+  unrealized_pnl: number
+  realized_pnl: number
+  holdings: number
+  buy_amount: number
+  avg_buy_price: number
+  avg_sell_price: number
+  sell_amount: number
+  buy_orders: number
+  sell_orders: number
+}
+
+const HoldingsTable = () => {
+  const table = useReactTable<TempTokenAction>({
+    data: data as any,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    debugTable: true,
+    manualPagination: true,
+  })
+
+  return (
+    <TableWrapper>
+      <table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn({
+                    ["flex-[2]"]: header.id === "Token",
+                    ["flex-1 justify-end"]: header.id !== "Token",
+                  })}
+                />
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
+
+      <Table>
+        <TableBody>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={cn({
+                      ["flex-[2]"]: cell.column.id === "Token",
+                      ["flex-1 justify-end"]: cell.column.id !== "Token",
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columns.length} />
+          )}
+        </TableBody>
+      </Table>
+    </TableWrapper>
+  )
+}
+
+export default HoldingsTable

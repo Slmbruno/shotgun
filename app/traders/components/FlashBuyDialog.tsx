@@ -1,0 +1,107 @@
+import React from "react"
+import { ChevronDown, RefreshCcw, Settings, Zap } from "lucide-react"
+
+import { Button, Input, TabSwitch } from "~/components/ui"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "~/components/ui/Dialog"
+
+import { useAccountStore } from "~/stores"
+import { cn } from "~/utils"
+
+const FlashBuyDialog = () => {
+  const flashBuy = useAccountStore((s) => s.flashBuy)
+  const { toggleFlashBuy } = useAccountStore((s) => s.actions)
+
+  return (
+    <Dialog>
+      <div className="inline-flex -space-x-px divide-x divide-white/10 rounded-lg border border-white/10 rtl:space-x-reverse">
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={toggleFlashBuy}
+          className="flex gap-2 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10"
+        >
+          <Zap size={16} className={cn({ "fill-yellow-400 stroke-yellow-400": flashBuy })} />
+          Flash Buy
+        </Button>
+
+        <DialogTrigger asChild>
+          <Button
+            variant="ghost"
+            className="size-8 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10"
+            aria-label="QR code"
+          >
+            <Settings size={16} className="shrink-0 stroke-white" />
+          </Button>
+        </DialogTrigger>
+      </div>
+
+      <DialogContent className="!max-w-[1000px]">
+        <DialogHeader>
+          <DialogTitle>Flash Buy Settings</DialogTitle>
+        </DialogHeader>
+
+        <form className="p-4">
+          <TabSwitch
+            activeTab="max"
+            className="mb-4 mt-8"
+            onChange={() => {}}
+            tabs={[
+              { label: "Max Buy Amount", value: "max" },
+              { label: "Fixed Buy Amount", value: "fixed" },
+            ]}
+          />
+          <Input placeholder="Amount" sufix="SOL" />
+          <div className="mt-2 flex justify-between text-text-muted">
+            <p>=$0 (0 SOL)</p>
+            <p>Bal: (0 SOL)</p>
+          </div>
+
+          <div className="mt-8">
+            <p className="mb-4 text-base font-bold">Sell Method</p>
+            <div className="grid grid-cols-2 gap-4">
+              <Button variant="outline" className="w-full">
+                Auto Sells
+              </Button>
+              <Button variant="outline" className="w-full">
+                Not Sells
+              </Button>
+              <Button variant="outline" className="w-full">
+                Customize TP & SL
+              </Button>
+            </div>
+          </div>
+
+          <div className="mt-6 flex justify-between">
+            <p className="flex gap-1">
+              Advanced Settings{" "}
+              <span className="flex items-center text-green-300">
+                Open <ChevronDown size={12} />
+              </span>
+            </p>
+            <button className="flex items-center gap-1 text-text-muted">
+              <RefreshCcw size={16} />
+              Clear
+            </button>
+          </div>
+        </form>
+
+        <DialogFooter>
+          <DialogClose>
+            <Button variant="outline">Cancel / Discard</Button>
+            <Button>Save</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default FlashBuyDialog

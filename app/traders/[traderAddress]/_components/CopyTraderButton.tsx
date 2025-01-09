@@ -1,15 +1,31 @@
 import React from "react"
 import { DialogClose } from "@radix-ui/react-dialog"
-import { ChevronDown, RefreshCcw, Target } from "lucide-react"
+import { ChevronDown, RefreshCcw, Target, Zap } from "lucide-react"
 
 import { Button, Input, TabSwitch } from "~/components/ui"
 import { DialogFooter } from "~/components/ui/Dialog"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/Sheet"
 
 import { Spot } from "~/app/spot-traders/types"
+import { useAccountStore } from "~/stores"
 import { TraderStats } from "~/types"
 
-const CopyTraderButton = ({ data, icon = true }: { data?: TraderStats | Spot; icon?: boolean }) => {
+type Props = {
+  data?: TraderStats | Spot
+  icon?: boolean
+}
+
+const CopyTraderButton = ({ data, icon = true }: Props) => {
+  const flashBuy = useAccountStore((s) => s.flashBuy)
+
+  if (flashBuy) {
+    return (
+      <Button size="icon" variant="outline">
+        <Zap size={16} className="fill-yellow-400 stroke-yellow-400" />
+      </Button>
+    )
+  }
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -34,7 +50,9 @@ const CopyTraderButton = ({ data, icon = true }: { data?: TraderStats | Spot; ic
               { label: "Fixed Buy Amount", value: "fixed" },
             ]}
           />
+
           <Input placeholder="Amount" sufix="SOL" />
+
           <div className="mt-2 flex justify-between text-text-muted">
             <p>=$0 (0 SOL)</p>
             <p>Bal: (0 SOL)</p>

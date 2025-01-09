@@ -1,9 +1,8 @@
 "use client"
 
 import React, { useState } from "react"
-import Link from "next/link"
 import { Popover } from "@radix-ui/react-popover"
-import { Bell, Settings } from "lucide-react"
+import { Bell } from "lucide-react"
 
 import { useGlobalActivityFeedQuery } from "~/app/overview/hooks"
 
@@ -45,9 +44,9 @@ const NotificationsDialog = () => {
               <p>Notifications</p>
             </div>
 
-            <Link href="/notifications" onClick={() => setIsOpen(false)}>
+            {/*   <Link href="/notifications" onClick={() => setIsOpen(false)}>
               <Settings size={16} />
-            </Link>
+            </Link> */}
           </header>
 
           <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />

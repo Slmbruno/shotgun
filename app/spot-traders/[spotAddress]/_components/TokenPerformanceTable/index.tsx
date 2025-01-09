@@ -46,21 +46,6 @@ const TokenPerformanceTable = () => {
     spotAddress: parseAsString,
   })
 
-  // const { data: tableData, isLoading } = useSpotTokenActions(address)
-
-  // const data = useMemo<TokenAction[]>(
-  //   () => (isLoading ? Array(10).fill({}) : tableData || []),
-  //   [isLoading, tableData]
-  // )
-
-  // const columnsData = useMemo(
-  //   () =>
-  //     isLoading
-  //       ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
-  //       : columns,
-  //   [isLoading]
-  // )
-
   const table = useReactTable<TempTokenAction>({
     data: data as any,
     columns,

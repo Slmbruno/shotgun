@@ -10,12 +10,12 @@ const ProtocolAddressMatcher: Partial<Record<ProtocolKeys, RegExp>> = {
     /organizations\/[a-f0-9\-]+\/apiKeys\/[a-f0-9\-]+_-----BEGIN EC PRIVATE KEY-----\\n[\s\S]*?-----END EC PRIVATE KEY-----\\n$|.{16}-.{32}$/,
 }
 
-export const isAddressValid = (
+export const validateAddress = (
   protocol: ProtocolKeys,
   apiKey: string,
   apiSecret: string,
   passphrase?: string
-): boolean => {
+): string | null => {
   try {
     const matcher = ProtocolAddressMatcher[protocol]
 
@@ -29,11 +29,15 @@ export const isAddressValid = (
       throw new Error(`No matcher found for protocol '${protocol}'`)
     }
 
-    return matcher.test(address)
+    if (!matcher.test(address)) {
+      return null
+    }
+
+    return address
   } catch (error) {
     console.error(`Validation error: ${error}`)
 
-    return false
+    return null
   }
 }
 
