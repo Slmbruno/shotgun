@@ -36,7 +36,7 @@ const CopyTradeSheet = ({ data, children }: Props) => {
         <form className="p-4">
           <div className="p-2">
             <p>Copy From</p>
-            <div className="mt-1 rounded-md border border-border">{data?.wallet_address}</div>
+            <Input value={data?.wallet_address} className="shrink-0" />
             <p className="text-text-muted underline">Import multiple wallets</p>
           </div>
 

@@ -24,7 +24,7 @@ import ProtocolsDialog from "../traders/components/ProtocolsDialog"
 import TradersTable, { sortByArray } from "../traders/components/TradersTable"
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
 import Card from "~/components/Card"
-import PerpsSwitch from "~/components/PerpsSwitch"
+import { TabSwitch } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
@@ -51,6 +51,7 @@ const tabs = ["discovery", "copiers"] as const
 const FavoritesPage = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [selected, setSelected] = useState("Futures Traders")
+  const [perpsTab, setPerpsTab] = useState<"Perps" | "Spot">("Perps")
 
   const [
     { tier, listIdx, activeTab, openOrders, protocols, sortBy, sortDir, page, pageSize },
@@ -134,7 +135,15 @@ const FavoritesPage = () => {
         <div className="flex items-center justify-between px-4">
           <div className="flex items-center gap-3">
             <p className="text-base">Favorite Traders</p>
-            <PerpsSwitch />
+            <TabSwitch
+              role="perps"
+              activeTab={perpsTab}
+              onChange={setPerpsTab}
+              tabs={[
+                { value: "Perps", label: "Perps" },
+                { value: "Spot", label: "Spot" },
+              ]}
+            />
           </div>
           <FlashBuyDialog />
         </div>
@@ -146,7 +155,11 @@ const FavoritesPage = () => {
             <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
               <FavoritesMenu />
             </Card>
-            <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
+            <Card
+              title={perpsTab === "Perps" ? "Insights" : "Top Buys (7d)"}
+              className="min-h-0 flex-1"
+              Icon={Compass}
+            >
               <TraderInsights
                 tableData={favoritesTraderInsightsQuery.data}
                 isLoading={favoritesTraderInsightsQuery.isLoading}

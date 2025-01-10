@@ -308,17 +308,21 @@ const MyWalletPage = () => {
         <SpotStats traderAddress={traderAddress} protocol={protocol} />
       )}
 
-      <MainTab
-        role="trader-tab"
-        className="mb-3 ml-4 w-fit"
-        activeTab={activeTab}
-        onChange={setActiveTab}
-        tabs={
-          perpsTab === "Perps"
-            ? perpTabs.map((tab) => ({ value: tab, label: tab }))
-            : spotTabs.map((tab) => ({ value: tab, label: tab }))
-        }
-      />
+      <div className="flex items-center justify-between">
+        <MainTab
+          role="trader-tab"
+          className="mb-3 ml-4 w-fit"
+          activeTab={activeTab}
+          onChange={setActiveTab}
+          tabs={
+            perpsTab === "Perps"
+              ? perpTabs.map((tab) => ({ value: tab, label: tab }))
+              : spotTabs.map((tab) => ({ value: tab, label: tab }))
+          }
+        />
+
+        <Button variant="outline">Filters</Button>
+      </div>
 
       <div className="flex min-h-0 flex-1 gap-6">
         {perpsTab === "Perps" ? renderPerpsContent() : renderSpotContent()}
