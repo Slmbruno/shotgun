@@ -113,7 +113,7 @@ const AccountMenu = () => {
             <DropdownMenuItem asChild>
               <Link href="/manage-wallets">
                 <Wallet />
-                <span>Manage</span>
+                <span>Manage Wallets</span>
               </Link>
             </DropdownMenuItem>
 
