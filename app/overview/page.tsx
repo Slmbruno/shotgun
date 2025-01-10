@@ -116,18 +116,44 @@ function Overview() {
           </div>
 
           <div className="grid grid-cols-1 gap-x-7 gap-y-9 xl:grid-cols-2">
-            <Wrapper title="Most Followed Traders" route="/traders">
+            <div className="flex flex-col gap-3 lg:gap-4">
+              <div className="flex justify-between pl-4 pr-2">
+                <div className="flex gap-3">
+                  <h2 className="lg: text-base">Most Followed Traders</h2>
+                  <h2 className="lg: text-base text-text-secondary">Favorites</h2>
+                </div>
+                <Link
+                  href={"/markets"}
+                  className="rounded-[10px] px-2 py-1.5 text-xs text-text-secondary hover:bg-[#222535]"
+                >
+                  Show More
+                </Link>
+              </div>
               <FollowersTable protocol={protocol} />
-            </Wrapper>
+            </div>
+
             {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <Wrapper title="Top Open Orders" route="/orders">
                 <TopOpenOrdersTable protocol={protocol} />
               </Wrapper>
             )}
-            <Wrapper title="Market Stats" route="/markets">
-              <MarketStatsTable protocol={protocol} />
-            </Wrapper>
 
+            <div className="flex flex-col gap-3 lg:gap-4">
+              <div className="flex justify-between pl-4 pr-2">
+                <div className="flex gap-3">
+                  <h2 className="lg: text-base">Market Stats</h2>
+                  <h2 className="lg: text-base text-text-secondary">ETF</h2>
+                  <h2 className="lg: text-base text-text-secondary">Stable Coin Supply</h2>
+                </div>
+                <Link
+                  href={"/markets"}
+                  className="rounded-[10px] px-2 py-1.5 text-xs text-text-secondary hover:bg-[#222535]"
+                >
+                  Show More
+                </Link>
+              </div>
+              <MarketStatsTable protocol={protocol} />
+            </div>
             {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <div className="flex flex-col gap-4">
                 <div className="flex justify-between">

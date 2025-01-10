@@ -116,6 +116,11 @@ const GeneralSettingsPage = () => {
         </div>
 
         <div className="flex items-center justify-between">
+          <p>Telegram Account Id:</p>
+          <p className="text-text-secondary">tg1641435t623</p>
+        </div>
+
+        <div className="flex items-center justify-between">
           <p>Email</p>
           <p className="text-text-secondary">myemail@myemail.com</p>
         </div>

@@ -24,7 +24,7 @@ const InfoPanel = ({ protocol }: Props) => {
 
   return (
     <div className="flex h-full w-[363px] flex-col gap-6">
-      <ExpandableCard title="My Positions" tab>
+      <ExpandableCard title="My Positions/Portfolio Holdings" tab>
         {wallet ? (
           <MyOrdersTable protocol={protocol} />
         ) : (
