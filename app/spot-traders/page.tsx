@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import Head from "next/head"
-import { Filter } from "lucide-react"
+import { Filter, Target } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -16,10 +16,12 @@ import { useSpotStatsQuery } from "./_hooks"
 
 import { FiltersMenu } from "../traders/components"
 import CopiersTable from "../traders/components/CopiersTable"
+import FlashBuyDialog from "../traders/components/FlashBuyDialog"
 import MainTab from "../traders/components/MainTab"
 import { sortByArray } from "../traders/components/TradersTable"
 import SpotsTable from "./_components/SpotsTable"
 import Card from "~/components/Card"
+import { Button } from "~/components/ui"
 
 import { useAccountStore } from "~/stores"
 import { ProtocolKeys } from "../../constants/protocols"
@@ -74,16 +76,27 @@ const SpotTradersPage = () => {
       <Head>
         <title>Spot Traders</title>
       </Head>
+      <div className="flex items-center justify-between">
+        <MainTab
+          activeTab={activeTab}
+          className="ml-4 w-fit"
+          onChange={(val) => setParams({ activeTab: val })}
+          tabs={[
+            { label: "Trader Discovery", value: "discovery" },
+            { label: "Copiers", value: "copiers" },
+          ]}
+        />
 
-      <MainTab
-        activeTab={activeTab}
-        className="ml-4 w-fit"
-        onChange={(val) => setParams({ activeTab: val })}
-        tabs={[
-          { label: "Trader Discovery", value: "discovery" },
-          { label: "Copiers", value: "copiers" },
-        ]}
-      />
+        {activeTab === "discovery" ? (
+          <FlashBuyDialog />
+        ) : (
+          <Button className="gap-2" size="sm">
+            <Target className="size-4 shrink-0 stroke-black" />
+            <span className="text-white">Create Copy Trade</span>
+          </Button>
+        )}
+      </div>
+
       <div className="flex min-h-0 flex-1 gap-2">
         {activeTab === "discovery" ? (
           <SpotsTable data={spotsQuery.data} isLoading={spotsQuery.isPending} />

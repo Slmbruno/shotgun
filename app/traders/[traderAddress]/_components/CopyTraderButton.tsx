@@ -20,7 +20,7 @@ const CopyTraderButton = ({ data, icon = true }: Props) => {
 
   if (flashBuy) {
     return (
-      <Button size="icon" variant="outline">
+      <Button size="icon" variant="outline" className="ml-auto">
         <Zap size={16} className="fill-yellow-400 stroke-yellow-400" />
       </Button>
     )

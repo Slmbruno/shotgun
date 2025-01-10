@@ -1,10 +1,10 @@
 "use client"
 
-import React from "react"
-import { useRouter } from "next/navigation"
+import React, { useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, useQueryStates } from "nuqs"
 
+import CopierSheet from "~/app/copier/[copierAddress]/_components/CopierSheet"
 import {
   HeaderTableRow,
   Table,
@@ -32,11 +32,13 @@ export type Copier = {
   last_active: number
 }
 const CopiersTable = () => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTrade, setSelectedTrade] = useState<string | null>(null)
+
   const [{ page }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
   })
 
-  const router = useRouter()
   const table = useReactTable<Copier>({
     data,
     columns,
@@ -45,6 +47,17 @@ const CopiersTable = () => {
     manualPagination: true,
   })
 
+  const handleRowClick = (
+    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
+    address: string
+  ) => {
+    e.stopPropagation()
+
+    // if (isLoading) return
+
+    setSelectedTrade(address)
+    setIsDialogOpen(true)
+  }
   return (
     <TableWrapper>
       <table>
@@ -72,7 +85,8 @@ const CopiersTable = () => {
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={() => router.push(`/copier/${row.original.address}`)}>
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original.address)}>
+                {/* <TableRow key={row.id} onClick={() => router.push(`/copier/${row.original.address}`)}> */}
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
@@ -102,6 +116,15 @@ const CopiersTable = () => {
         hasData={true}
         setParams={setParams}
       />
+
+      {selectedTrade && (
+        <CopierSheet
+          key={selectedTrade}
+          copierAddress={selectedTrade}
+          isOpen={isDialogOpen}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
     </TableWrapper>
   )
 }

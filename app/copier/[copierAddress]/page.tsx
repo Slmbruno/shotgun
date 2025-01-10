@@ -1,8 +1,9 @@
 "use client"
 
 import React from "react"
+import Link from "next/link"
 import { useParams } from "next/navigation"
-import { Edit, Edit2, Pause, X } from "lucide-react"
+import { ArrowLeft, Edit, Edit2, Pause, X } from "lucide-react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useCurrencyFormatter } from "~/hooks"
@@ -29,6 +30,13 @@ const CopierPage = () => {
     <div className="mx-auto flex size-full max-w-container flex-col p-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
+          <Link
+            href="/traders?activeTab=copiers"
+            className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
+          >
+            <ArrowLeft className="size-5" />
+          </Link>
+
           <Identicon string={copierAddress} size={48} />
           <div>
             <div className="flex items-center gap-2">

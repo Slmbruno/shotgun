@@ -122,6 +122,14 @@ export const columns = [
   }),
   columnHelper.display({
     id: "Copy",
-    cell: ({ row }) => <CopyTraderButton data={row.original} icon={false} />,
+    cell: ({ row }) => {
+      const shouldRenderButton = Math.random() > 0.5
+
+      return shouldRenderButton ? (
+        <CopyTraderButton data={row.original} icon={false} />
+      ) : (
+        <div className="mx-auto text-green-300">Copying</div>
+      )
+    },
   }),
 ]
