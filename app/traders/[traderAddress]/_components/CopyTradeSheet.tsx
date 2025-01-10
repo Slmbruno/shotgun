@@ -1,6 +1,6 @@
 import React from "react"
 import { DialogClose } from "@radix-ui/react-dialog"
-import { ChevronDown, RefreshCcw, Target, Zap } from "lucide-react"
+import { ChevronDown, RefreshCcw, Zap } from "lucide-react"
 
 import { Button, Input, TabSwitch } from "~/components/ui"
 import { DialogFooter } from "~/components/ui/Dialog"
