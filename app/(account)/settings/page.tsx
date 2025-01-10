@@ -73,7 +73,7 @@ const GeneralSettingsPage = () => {
     <>
       <section className="flex flex-col gap-4 p-4">
         <div className="flex justify-between">
-          <p className="text-base font-semibold">General Settings</p>
+          <p className="text-base font-semibold">Account Settings</p>
         </div>
 
         <div className="flex items-center justify-between">

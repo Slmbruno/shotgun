@@ -31,6 +31,7 @@ export type Copier = {
   realized: number
   last_active: number
 }
+
 const CopiersTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<string | null>(null)
@@ -69,10 +70,10 @@ const CopiersTable = () => {
                   key={header.id}
                   header={header}
                   className={cn({
-                    "w-full": header.id === "Tracking Wallet",
-                    "min-w-96 flex-1": header.id === "copy",
+                    "w-full": header.id === "Copy Trading Wallets",
+                    "min-w-96 flex-1": header.id === "Copy",
                     "min-w-36 flex-1 justify-end":
-                      header.id !== "Tracking Wallet" && header.id !== "copy",
+                      header.id !== "Copy Trading Wallets" && header.id !== "Copy",
                   })}
                 />
               ))}
@@ -90,11 +91,12 @@ const CopiersTable = () => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
+                    onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                     className={cn({
-                      "w-full": cell.column.id === "Tracking Wallet",
-                      "min-w-96 flex-1": cell.column.id === "copy",
+                      "w-full": cell.column.id === "Copy Trading Wallets",
+                      "min-w-96 flex-1": cell.column.id === "Copy",
                       "min-w-36 flex-1 justify-end":
-                        cell.column.id !== "Tracking Wallet" && cell.column.id !== "copy",
+                        cell.column.id !== "Copy Trading Wallets" && cell.column.id !== "Copy",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

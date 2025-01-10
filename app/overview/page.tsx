@@ -14,6 +14,7 @@ import PerpsSwitch from "../../components/PerpsSwitch"
 import { Image } from "../../components/ui"
 import * as Select from "../../components/ui/Select"
 import ActivityFeed from "../traders/components/ActivityFeed"
+import CopiersTable from "../traders/components/CopiersTable"
 import {
   FollowersTable,
   MarketStatsTable,
@@ -77,36 +78,38 @@ function Overview() {
             <div className="flex w-fit items-center gap-6">
               <h1 className="text-2xl">Overview</h1>
 
-              <Select.Select
-                value={protocol ?? "All"}
-                onValueChange={(val: ProtocolKeys | "All") =>
-                  setProtocol(val === "All" ? null : val)
-                }
-              >
-                <Select.SelectTrigger size="sm" className="lg:w-28">
-                  <Select.SelectValue />
-                </Select.SelectTrigger>
-                <Select.SelectContent>
-                  <Select.SelectGroup>
-                    <Select.SelectItem value="All">All</Select.SelectItem>
+              {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+                <Select.Select
+                  value={protocol ?? "All"}
+                  onValueChange={(val: ProtocolKeys | "All") =>
+                    setProtocol(val === "All" ? null : val)
+                  }
+                >
+                  <Select.SelectTrigger size="sm" className="lg:w-28">
+                    <Select.SelectValue />
+                  </Select.SelectTrigger>
+                  <Select.SelectContent>
+                    <Select.SelectGroup>
+                      <Select.SelectItem value="All">All</Select.SelectItem>
 
-                    {envEnabledProtocols.map((entry, idx) => (
-                      <Select.SelectItem value={entry} key={idx}>
-                        <div className="flex items-center gap-2">
-                          <Image
-                            alt=""
-                            src={PROTOCOLS[entry].image}
-                            width={16}
-                            height={16}
-                            className="rounded-full"
-                          />
-                          {PROTOCOLS[entry].name}
-                        </div>
-                      </Select.SelectItem>
-                    ))}
-                  </Select.SelectGroup>
-                </Select.SelectContent>
-              </Select.Select>
+                      {envEnabledProtocols.map((entry, idx) => (
+                        <Select.SelectItem value={entry} key={idx}>
+                          <div className="flex items-center gap-2">
+                            <Image
+                              alt=""
+                              src={PROTOCOLS[entry].image}
+                              width={16}
+                              height={16}
+                              className="rounded-full"
+                            />
+                            {PROTOCOLS[entry].name}
+                          </div>
+                        </Select.SelectItem>
+                      ))}
+                    </Select.SelectGroup>
+                  </Select.SelectContent>
+                </Select.Select>
+              )}
             </div>
 
             <PerpsSwitch />
@@ -116,20 +119,31 @@ function Overview() {
             <Wrapper title="Most Followed Traders" route="/traders">
               <FollowersTable protocol={protocol} />
             </Wrapper>
-            <Wrapper title="Top Open Orders" route="/orders">
-              <TopOpenOrdersTable protocol={protocol} />
-            </Wrapper>
+            {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+              <Wrapper title="Top Open Orders" route="/orders">
+                <TopOpenOrdersTable protocol={protocol} />
+              </Wrapper>
+            )}
             <Wrapper title="Market Stats" route="/markets">
               <MarketStatsTable protocol={protocol} />
             </Wrapper>
 
-            <div className="flex flex-col gap-4">
-              <div className="flex justify-between">
-                <h2 className="text-base">Social Feed</h2>
-                <AddCommentDialog />
-              </div>
+            {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+              <div className="flex flex-col gap-4">
+                <div className="flex justify-between">
+                  <h2 className="text-base">Social Feed</h2>
+                  <AddCommentDialog />
+                </div>
 
-              <SocialFeed />
+                <SocialFeed />
+              </div>
+            )}
+
+            <div className="col-span-2 flex flex-col gap-3 lg:gap-4">
+              <div className="flex justify-between pl-4 pr-2">
+                <h2 className="lg: text-base">Copiers</h2>
+              </div>
+              <CopiersTable />
             </div>
           </div>
         </div>

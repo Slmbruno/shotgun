@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Edit, Pause, X } from "lucide-react"
 
+import CopyTradeSheet from "../../[traderAddress]/_components/CopyTradeSheet"
 import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 import { Button } from "~/components/ui"
@@ -13,7 +14,7 @@ const columnHelper = createColumnHelper<Copier>()
 
 export const columns = [
   columnHelper.display({
-    header: "Tracking Wallet",
+    header: "Copy Trading Wallets",
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         <Identicon string={row.original.address} />
@@ -22,10 +23,22 @@ export const columns = [
     ),
   }),
   columnHelper.display({
+    header: "ROI",
+    cell: ({}) => <Cell value={23} percentage />,
+  }),
+  columnHelper.display({
+    header: "PnL",
+    cell: ({ row }) => <Cell value={row.original.bought} />,
+  }),
+  columnHelper.display({
+    header: "Unr. Gains",
+    cell: ({ row }) => <p>{formatAmount(row.original.realized)}</p>,
+  }),
+  columnHelper.display({
     header: "Bought",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell value={row.original.bought} />
+        <Cell value={row.original.bought} colorCoded={false} />
       </div>
     ),
   }),
@@ -42,25 +55,29 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: "Realized",
-    cell: ({ row }) => <p>{formatAmount(row.original.realized)}</p>,
-  }),
-  columnHelper.display({
-    header: "Last Active",
+    header: "Last Trade",
     cell: ({ row }) => <p>{getTimeDifference(row.original.last_active)}</p>,
   }),
   columnHelper.display({
-    id: "copy",
+    header: "Open Positions",
+    cell: ({}) => <p>2</p>,
+  }),
+  columnHelper.display({
+    id: "Copy",
     cell: () => (
       <div className="flex w-full gap-4">
         <Button variant="outline" className="w-full gap-2" size="sm">
           <Pause size={16} />
           Pause
         </Button>
-        <Button variant="outline" className="w-full gap-2" size="sm">
-          <Edit size={16} />
-          Edit
-        </Button>
+
+        <CopyTradeSheet>
+          <Button variant="outline" className="w-full gap-2" size="sm">
+            <Edit size={16} />
+            Edit
+          </Button>
+        </CopyTradeSheet>
+
         <Button variant="outline" className="w-full gap-2" size="sm">
           <X size={16} />
           Stop

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, Plus } from "lucide-react"
 
 import { useAccountStore } from "~/stores"
 import { formatAddress } from "~/utils/format"
@@ -27,6 +27,7 @@ const WalletsDropdown = () => {
   }
 
   const activeWallet = wallets[Number(selectedIndex)]
+
   return (
     <div className="inline-flex -space-x-px divide-x divide-white/10 rounded-lg border border-white/10 shadow-sm rtl:space-x-reverse">
       <button
@@ -70,6 +71,16 @@ const WalletsDropdown = () => {
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>
+
+          <button
+            onClick={() => router.push("/manage-wallets")}
+            className="items-start [&>span]:pt-1.5"
+          >
+            <div className="flex items-center gap-2">
+              <Plus size={16} />
+              <span className="text-sm font-medium">Add Wallet</span>
+            </div>
+          </button>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

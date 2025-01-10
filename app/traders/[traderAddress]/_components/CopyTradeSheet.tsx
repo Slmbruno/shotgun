@@ -13,9 +13,10 @@ import { TraderStats } from "~/types"
 type Props = {
   data?: TraderStats | Spot
   icon?: boolean
+  children: React.ReactNode
 }
 
-const CopyTraderButton = ({ data, icon = true }: Props) => {
+const CopyTradeSheet = ({ data, children }: Props) => {
   const flashBuy = useAccountStore((s) => s.flashBuy)
 
   if (flashBuy) {
@@ -28,12 +29,7 @@ const CopyTraderButton = ({ data, icon = true }: Props) => {
 
   return (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button className="gap-2" size="sm">
-          {icon && <Target className="size-4 shrink-0 stroke-black" />}
-          <span className="text-white">COPY TRADER</span>
-        </Button>
-      </SheetTrigger>
+      <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="flex flex-col">
         <SheetTitle>Copy Trade</SheetTitle>
 
@@ -113,4 +109,4 @@ const CopyTraderButton = ({ data, icon = true }: Props) => {
   )
 }
 
-export default CopyTraderButton
+export default CopyTradeSheet

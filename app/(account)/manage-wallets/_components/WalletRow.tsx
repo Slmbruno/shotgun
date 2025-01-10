@@ -2,17 +2,17 @@
 
 import React from "react"
 import { useRouter } from "next/navigation"
-import { Wallet as WalletIcon } from "lucide-react"
+import { Check, Wallet as WalletIcon } from "lucide-react"
 
 import DepositDialog from "../../_components/DepositDialog"
-import { Button } from "~/components/ui"
+import { Button, Checkbox } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { Wallet } from "~/stores/useAccountStore"
+import useAccountStore, { Wallet } from "~/stores/useAccountStore"
 import { formatAddress } from "~/utils/format"
 import ConfirmationDialog from "./ConfirmationDialog"
 import EditWalletDialog from "./EditWalletDialog"
-import WalletSettingsDialog from "./WalletSettingsDialog"
+import WalletSettingsSheet from "./WalletSettingsSheet"
 
 type Props = {
   wallet: Wallet
@@ -21,16 +21,19 @@ type Props = {
 const WalletRow = ({ wallet }: Props) => {
   const router = useRouter()
 
+  const mainWallet = useAccountStore((s) => s.wallet)
   return (
-    <div
-      className="flex cursor-pointer justify-between gap-12 rounded-xl border border-border-secondary p-4 hover:bg-white/[0.02]"
-      onClick={() => router.push(`/my-wallet/${wallet.address}`)}
-    >
+    <div className="flex cursor-pointer justify-between gap-12 rounded-xl border border-border-secondary p-4 hover:bg-white/[0.02]">
       <div className="flex flex-1 items-center gap-3">
-        <WalletIcon />
-        <p>{wallet.name ? wallet.name : formatAddress(wallet.address)}</p>
+        <button onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
+          <div className="flex items-center gap-2">
+            <WalletIcon />
+            <p>{wallet.name}</p>
+            <EditWalletDialog wallet={wallet} />
+          </div>
 
-        <EditWalletDialog wallet={wallet} />
+          <p className="mt-1 text-text-secondary">{formatAddress(wallet.address)}</p>
+        </button>
       </div>
 
       <div>
@@ -46,14 +49,22 @@ const WalletRow = ({ wallet }: Props) => {
         </div>
       </div>
 
-      <div className="flex flex-1 gap-4" onClick={(e) => e.stopPropagation()}>
+      <div>
+        {mainWallet?.address === wallet.address ? (
+          <Check className="stroke-green-300" />
+        ) : (
+          <Checkbox />
+        )}
+      </div>
+
+      <div className="flex flex-1 gap-4">
         <DepositDialog title="Add Funds" variant />
         <Button variant="outline">Withdraw</Button>
       </div>
 
       <div className="flex gap-2">
         <ConfirmationDialog apiKey={wallet.apiKey} />
-        <WalletSettingsDialog />
+        <WalletSettingsSheet />
       </div>
     </div>
   )

@@ -38,7 +38,7 @@ const items: { title: string; url: string; icon: LucideIcon; subItems?: any[] }[
     icon: Wallet,
   },
   {
-    title: "Settings",
+    title: "Account Settings",
     url: "/settings",
     icon: Settings,
   },

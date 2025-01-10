@@ -2,9 +2,10 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import CopyTraderButton from "~/app/traders/[traderAddress]/_components/CopyTraderButton"
+import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
 import { Cell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
+import { Button } from "~/components/ui"
 
 import { formatAmount } from "~/utils/format"
 import { Spot } from "../../types"
@@ -17,20 +18,12 @@ export const columns = [
     cell: ({ row }) => <AccountCell data={row.original as any} />,
   }),
   columnHelper.display({
-    header: "Realized PnL",
+    header: "PnL",
     cell: ({ row }) => <Cell value={row.original.realized_pnl} />,
   }),
   columnHelper.display({
-    header: "Realized ROI",
+    header: "ROI",
     cell: ({ row }) => <Cell value={row.original.realized_roi} percentage />,
-  }),
-  columnHelper.display({
-    header: "Unrealized PnL",
-    cell: ({ row }) => <Cell value={row.original.unrealized_pnl} />,
-  }),
-  columnHelper.display({
-    header: "Unrealized ROI",
-    cell: ({ row }) => <Cell value={row.original.unrealized_roi} percentage />,
   }),
 
   columnHelper.display({
@@ -49,6 +42,27 @@ export const columns = [
   }),
   columnHelper.display({
     id: "Copy",
-    cell: ({ row }) => <CopyTraderButton data={row.original} icon={false} />,
+    cell: ({}) => (
+      <CopyTradeSheet>
+        <Button className="gap-2" size="sm">
+          COPY TRADER
+        </Button>
+      </CopyTradeSheet>
+    ),
   }),
 ]
+
+if (process.env.NEXT_PUBLIC_DEV_ENV === "true") {
+  columns.push(
+    ...[
+      columnHelper.display({
+        header: "Unrealized PnL",
+        cell: ({ row }) => <Cell value={row.original.unrealized_pnl} />,
+      }),
+      columnHelper.display({
+        header: "Unrealized ROI",
+        cell: ({ row }) => <Cell value={row.original.unrealized_roi} percentage />,
+      }),
+    ]
+  )
+}

@@ -2,10 +2,11 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import CopyTraderButton from "../../[traderAddress]/_components/CopyTraderButton"
+import CopyTradeSheet from "../../[traderAddress]/_components/CopyTradeSheet"
 import { Cell, DurationCell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
+import { Button } from "~/components/ui"
 
 import { statsKeysLabelMap, TraderStats } from "~/types"
 import { getTimeDifference } from "~/utils"
@@ -126,7 +127,9 @@ export const columns = [
       const shouldRenderButton = Math.random() > 0.5
 
       return shouldRenderButton ? (
-        <CopyTraderButton data={row.original} icon={false} />
+        <CopyTradeSheet data={row.original}>
+          <Button className="mx-auto">Copy</Button>
+        </CopyTradeSheet>
       ) : (
         <div className="mx-auto text-green-300">Copying</div>
       )

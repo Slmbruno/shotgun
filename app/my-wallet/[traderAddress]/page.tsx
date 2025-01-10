@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import Image from "next/image"
 import { useParams } from "next/navigation"
-import { Edit, OctagonX, Share2 } from "lucide-react"
+import { Edit, OctagonX, Share2, Target } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
@@ -16,10 +16,11 @@ import ActivityTable from "./_components/ActivityTable"
 import HoldingsTable from "./_components/HoldingsTable"
 import RecentPnLTable from "./_components/RecentPnLTable"
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
+import WalletSettingsSheet from "~/app/(account)/manage-wallets/_components/WalletSettingsSheet"
 import SpotStats from "~/app/spot-traders/[spotAddress]/_components/SpotStats"
 import TokenPerformanceTable from "~/app/spot-traders/[spotAddress]/_components/TokenPerformanceTable"
 import TradeActivityTable from "~/app/spot-traders/[spotAddress]/_components/TradeActivityTable"
-import CopyTraderButton from "~/app/traders/[traderAddress]/_components/CopyTraderButton"
+import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
 import OpenOrdersTable from "~/app/traders/[traderAddress]/_components/OpenOrdersTable"
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
 import TraderStats from "~/app/traders/[traderAddress]/_components/TraderStats"
@@ -54,7 +55,7 @@ if (FEATURE_FlAGS.DEV_ENV === "true") {
 const perpTabs = [
   "Copy Trade",
   "Open Orders",
-  "Order History",
+  "Copy Trade Activity",
   "Recent PnL",
   "Holdings",
   "Activity",
@@ -99,7 +100,9 @@ const MyWalletPage = () => {
   useEffect(() => {
     if (!isLoading && tableData) {
       setActiveTab(
-        tableData.filter((e) => e.status === "OPEN").length > 0 ? "Open Orders" : "Order History"
+        tableData.filter((e) => e.status === "OPEN").length > 0
+          ? "Open Orders"
+          : "Copy Trade Activity"
       )
     }
   }, [isLoading, tableData])
@@ -116,7 +119,7 @@ const MyWalletPage = () => {
     if (activeTab === "Open Orders") {
       return <OpenOrdersTable address={traderAddress} protocol={protocol} />
     }
-    if (activeTab === "Order History") {
+    if (activeTab === "Copy Trade Activity") {
       return <OrdersHistoryTable address={traderAddress} protocol={protocol} />
     }
     if (activeTab === "Activity Feed") {
@@ -210,6 +213,8 @@ const MyWalletPage = () => {
               </TooltipContent>
             </Tooltip>
 
+            <WalletSettingsSheet />
+
             {FEATURE_FlAGS.DEV_ENV === "true" && (
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -287,7 +292,12 @@ const MyWalletPage = () => {
               </div>
             </div>
           ) : (
-            <CopyTraderButton data={aggregatedTierStatsQuery.data} />
+            <CopyTradeSheet>
+              <Button className="gap-2" size="sm">
+                <Target className="size-4 shrink-0 stroke-black" />
+                <span className="text-white">COPY TRADER</span>
+              </Button>
+            </CopyTradeSheet>
           )}
         </div>
       </div>

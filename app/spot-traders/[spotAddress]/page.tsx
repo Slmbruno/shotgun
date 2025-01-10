@@ -13,6 +13,7 @@ import {
   Filter,
   OctagonX,
   Share2,
+  Target,
 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
@@ -25,7 +26,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/
 import SpotStats from "./_components/SpotStats"
 import TokenPerformanceTable from "./_components/TokenPerformanceTable"
 import TradeActivityTable from "./_components/TradeActivityTable"
-import CopyTraderButton from "~/app/traders/[traderAddress]/_components/CopyTraderButton"
+import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
 import RankStats from "~/app/traders/[traderAddress]/_components/RankStats"
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
@@ -175,8 +176,12 @@ const SpotTraderPage = () => {
             {lastSeen[spotAddress] && FEATURE_FlAGS.DEV_ENV === "true" && (
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[spotAddress])}</p>
             )}
-
-            <CopyTraderButton data={aggregatedTierStatsQuery.data} />
+            <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+              <Button className="gap-2" size="sm">
+                <Target className="size-4 shrink-0 stroke-black" />
+                <span className="text-white">COPY TRADER</span>
+              </Button>
+            </CopyTradeSheet>
           </div>
         </div>
 
@@ -229,7 +234,12 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <CopyTraderButton data={aggregatedTierStatsQuery.data} />
+        <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+          <Button className="gap-2" size="sm">
+            <Target className="size-4 shrink-0 stroke-black" />
+            <span className="text-white">COPY TRADER</span>
+          </Button>
+        </CopyTradeSheet>
       </div>
 
       {lastSeen[spotAddress] && (

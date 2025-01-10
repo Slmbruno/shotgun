@@ -14,11 +14,12 @@ import {
 
 import { useSpotStatsQuery } from "./_hooks"
 
+import CopyTradeSheet from "../traders/[traderAddress]/_components/CopyTradeSheet"
 import { FiltersMenu } from "../traders/components"
-import CopiersTable from "../traders/components/CopiersTable"
 import FlashBuyDialog from "../traders/components/FlashBuyDialog"
 import MainTab from "../traders/components/MainTab"
 import { sortByArray } from "../traders/components/TradersTable"
+import SpotCopyTradeTable from "./_components/SpotCopyTradeTable"
 import SpotsTable from "./_components/SpotsTable"
 import Card from "~/components/Card"
 import { Button } from "~/components/ui"
@@ -90,10 +91,12 @@ const SpotTradersPage = () => {
         {activeTab === "discovery" ? (
           <FlashBuyDialog />
         ) : (
-          <Button className="gap-2" size="sm">
-            <Target className="size-4 shrink-0 stroke-black" />
-            <span className="text-white">Create Copy Trade</span>
-          </Button>
+          <CopyTradeSheet>
+            <Button className="gap-2" size="sm">
+              <Target className="size-4 shrink-0 stroke-black" />
+              <span className="text-white">Create Copy Trade</span>
+            </Button>
+          </CopyTradeSheet>
         )}
       </div>
 
@@ -101,7 +104,7 @@ const SpotTradersPage = () => {
         {activeTab === "discovery" ? (
           <SpotsTable data={spotsQuery.data} isLoading={spotsQuery.isPending} />
         ) : (
-          <CopiersTable />
+          <SpotCopyTradeTable />
         )}
 
         {activeTab === "discovery" && <SidePanel />}

@@ -5,7 +5,16 @@ import Head from "next/head"
 import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } from "lucide-react"
+import {
+  ArrowLeft,
+  Award,
+  Book,
+  ChartNoAxesColumn,
+  Edit,
+  OctagonX,
+  Share2,
+  Target,
+} from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
@@ -18,14 +27,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
 import MainTab from "../components/MainTab"
-import CopyTraderButton from "./_components/CopyTraderButton"
+import CopyTradeSheet from "./_components/CopyTradeSheet"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import OrdersHistoryTable from "./_components/OrdersHistoryTable"
 import RankStats from "./_components/RankStats"
 import TraderStats from "./_components/TraderStats"
 import Identicon from "~/components/Identicon"
 import Loader from "~/components/Loader"
-import { Skeleton, UnderlineTab } from "~/components/ui"
+import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { FEATURE_FlAGS } from "~/lib/featureFlags"
@@ -232,7 +241,12 @@ const TraderPage = () => {
                 </p>
               )}
 
-              <CopyTraderButton data={aggregatedTierStatsQuery.data} />
+              <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+                <Button className="gap-2" size="sm">
+                  <Target className="size-4 shrink-0 stroke-black" />
+                  <span className="text-white">COPY TRADER</span>
+                </Button>
+              </CopyTradeSheet>
             </div>
           </div>
 
