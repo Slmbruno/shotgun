@@ -30,7 +30,13 @@ const TradeActionsTable = ({ tradeId }: Props) => {
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(() => ({ "Size Delta": isDesktop, "Market Price": isDesktop }), [isDesktop])
+    useCallback(
+      () => ({
+        "Size Delta": isDesktop,
+        "Market Price": isDesktop,
+      }),
+      [isDesktop]
+    )
   )
 
   const { data: tableData, isLoading } = useTradeQuery(tradeId)

@@ -1,8 +1,10 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useCallback, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, useQueryStates } from "nuqs"
+
+import { useColumnVisibility } from "~/hooks"
 
 import CopierSheet from "~/app/copier/[copierAddress]/_components/CopierSheet"
 import {
@@ -40,9 +42,20 @@ const CopiersTable = () => {
     page: parseAsInteger.withDefault(0),
   })
 
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        // "Open Positions": activeTab === "copiers",
+      }),
+      []
+    )
+  )
+
   const table = useReactTable<Copier>({
     data,
     columns,
+    state: { columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,

@@ -22,6 +22,7 @@ const Cell = ({
   percentage = false,
   className = "",
   decimals = 0,
+  precision = 2,
 }: Props) => {
   const isDesktop = useIsDesktop()
 
@@ -50,7 +51,7 @@ const Cell = ({
           : formatCurrency(numberValue, {
               decimalPlaces: decimals,
               abbreviate: true,
-              precision: 2,
+              precision: precision,
             })}
       </p>
     )
@@ -62,7 +63,7 @@ const Cell = ({
         : formatCurrency(numberValue, {
             decimalPlaces: decimals,
             abbreviate: !isDesktop,
-            precision: 2,
+            precision: precision,
           })}
     </p>
   )

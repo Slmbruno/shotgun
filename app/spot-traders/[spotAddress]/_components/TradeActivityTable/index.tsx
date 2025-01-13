@@ -26,6 +26,7 @@ import data from "./mockdata.json"
 export type TempTokenAction = {
   name: string
   chain: ChainKeys
+  image: string
   unrealized_pnl: number
   realized_pnl: number
   holdings: number
@@ -36,6 +37,7 @@ export type TempTokenAction = {
   buy_orders: number
   sell_orders: number
 }
+
 const TradeActivityTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TempTokenAction | null>(null)
@@ -135,7 +137,11 @@ const TradeActivityTable = () => {
       />
 
       {selectedSpot && (
-        <SpotDetailsSheet spot={selectedSpot} isOpen={isDialogOpen} onClose={handleDialogClose} />
+        <SpotDetailsSheet
+          spot={selectedSpot as any}
+          isOpen={isDialogOpen}
+          onClose={handleDialogClose}
+        />
       )}
     </TableWrapper>
   )

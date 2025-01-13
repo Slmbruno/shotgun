@@ -139,16 +139,18 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
       )}
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
-          <p>Open Orders</p>
+        {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+          <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
+            <p>Open Orders</p>
 
-          <div className="grid h-10 place-content-center">
-            <Switch
-              checked={isOpenOrders}
-              onCheckedChange={() => setIsOpenOrders((prev) => !prev)}
-            />
+            <div className="grid h-10 place-content-center">
+              <Switch
+                checked={isOpenOrders}
+                onCheckedChange={() => setIsOpenOrders((prev) => !prev)}
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="flex w-full items-center gap-4 px-4 py-2">
           <p className="flex-1">Data Since</p>
@@ -172,16 +174,18 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        <div className="flex w-full items-center gap-4 px-4 py-2">
-          <p className="flex-1">Protocols</p>
+        {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+          <div className="flex w-full items-center gap-4 px-4 py-2">
+            <p className="flex-1">Protocols</p>
 
-          <div className="flex-1">
-            <ProtocolsDropdown
-              selectedProtocols={selectedProtocols}
-              setSelectedProtocols={setSelectedProtocols}
-            />
+            <div className="flex-1">
+              <ProtocolsDropdown
+                selectedProtocols={selectedProtocols}
+                setSelectedProtocols={setSelectedProtocols}
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         <Separator className="my-1.5 !bg-white/5" />
 

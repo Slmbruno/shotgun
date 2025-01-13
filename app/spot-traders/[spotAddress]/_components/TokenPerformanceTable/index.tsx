@@ -25,17 +25,23 @@ import SpotDetailsSheet from "./SpotDetailsSheet"
 
 export type TempTokenAction = {
   name: string
+  image: string
+  address: string
   chain: ChainKeys
-  unrealized_pnl: number
+  realized_roi: number
   realized_pnl: number
+  unrealized_roi: number
+  unrealized_pnl: number
+  holdings_usd: number
   holdings: number
   buy_amount: number
   avg_buy_price: number
-  avg_sell_price: number
   sell_amount: number
+  avg_sell_price: number
   buy_orders: number
   sell_orders: number
 }
+
 const TokenPerformanceTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TempTokenAction | null>(null)

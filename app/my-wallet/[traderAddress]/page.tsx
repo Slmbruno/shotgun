@@ -42,6 +42,7 @@ import { formatAddress } from "../../../utils/format"
 
 const spotTabs = [
   "Copy Trade",
+  "Copy Trade Activity",
   "Token Performance",
   "Trader Activity",
   "Deposit/Widthrawal History",

@@ -1,14 +1,12 @@
 export type Spot = {
   wallet_address: string
-  losses: number
-  realized_pnl: number
-  unrealized_pnl: number
-  realized_roi: number
-  unrealized_roi: number
-  average_order: number
-  average_volume: number
+  pnl: number
+  roi: number
   orders: number
+  losses: number
   win_rate: number
+  avg_order: number
+  avg_volume: number
 }
 
 type Action = {

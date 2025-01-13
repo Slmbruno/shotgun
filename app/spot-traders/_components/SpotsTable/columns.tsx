@@ -7,7 +7,6 @@ import { Cell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
 import { Button } from "~/components/ui"
 
-import { formatAmount } from "~/utils/format"
 import { Spot } from "../../types"
 
 const columnHelper = createColumnHelper<Spot>()
@@ -19,21 +18,21 @@ export const columns = [
   }),
   columnHelper.display({
     header: "PnL",
-    cell: ({ row }) => <Cell value={row.original.realized_pnl} />,
+    cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
   columnHelper.display({
     header: "ROI",
-    cell: ({ row }) => <Cell value={row.original.realized_roi} percentage />,
+    cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
 
   columnHelper.display({
     header: "Avg. Order",
-    cell: ({ row }) => <Cell colorCoded={false} value={row.original.average_order} />,
+    cell: ({ row }) => <Cell colorCoded={false} value={row.original.avg_order} />,
   }),
 
   columnHelper.display({
     header: "Trades",
-    cell: ({ row }) => <p>{formatAmount(row.original.orders)}</p>,
+    cell: ({ row }) => <p>{row.original.orders}</p>,
   }),
 
   columnHelper.display({
@@ -57,11 +56,11 @@ if (process.env.NEXT_PUBLIC_DEV_ENV === "true") {
     ...[
       columnHelper.display({
         header: "Unrealized PnL",
-        cell: ({ row }) => <Cell value={row.original.unrealized_pnl} />,
+        cell: ({ row }) => <Cell value={row.original.pnl} />,
       }),
       columnHelper.display({
         header: "Unrealized ROI",
-        cell: ({ row }) => <Cell value={row.original.unrealized_roi} percentage />,
+        cell: ({ row }) => <Cell value={row.original.roi} percentage />,
       }),
     ]
   )

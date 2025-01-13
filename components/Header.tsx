@@ -49,7 +49,9 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
         onClick={onClick}
         className={cn(
           "cursor-pointer whitespace-nowrap transition-colors",
-          pathname === nav.route ? "font-semibold" : "text-[#ABAEB9] hover:text-text-secondary"
+          pathname.includes(nav.route)
+            ? "font-semibold"
+            : "text-[#ABAEB9] hover:text-text-secondary"
         )}
       >
         {nav.text}

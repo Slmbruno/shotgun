@@ -5,6 +5,7 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
 import { cn } from "~/utils"
+import { formatAmount } from "~/utils/format"
 import { TempTokenAction } from "."
 
 const columnHelper = createColumnHelper<TempTokenAction>()
@@ -13,7 +14,7 @@ export const columns = [
   columnHelper.display({
     header: () => <Timer size={12} />,
     id: "timer",
-    cell: ({}) => <p>1D</p>,
+    cell: ({}) => <p className="text-text-secondary">1D</p>,
   }),
 
   columnHelper.display({
@@ -35,39 +36,44 @@ export const columns = [
     header: "Token",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <Image alt="" src={""} className="size-8 rounded-full border border-border" />
-        <div>
-          <p className="font-bold">{row.original.name}</p>
-          <p className="text-[#C7CDDA]">Current Price: $13.32</p>
-        </div>
+        <Image
+          alt=""
+          src={row.original.image}
+          className="size-8 rounded-full border border-border"
+        />
+        <p className="font-bold">{row.original.name}</p>
       </div>
     ),
   }),
   columnHelper.display({
     header: "Total USD",
     cell: ({ row }) => (
-      <div className="text-end text-text-muted">
-        <Cell value={row.original.holdings} colorCoded={false} />
-        <p className="text-[#C7CDDA]">$0.02</p>
-      </div>
+      <Cell
+        value={
+          row.original.buy_orders > row.original.sell_orders
+            ? row.original.buy_amount
+            : row.original.sell_amount
+        }
+        colorCoded={false}
+      />
     ),
   }),
   columnHelper.display({
     header: "Token Amount",
-    cell: ({ row }) => (
-      <div className="text-end text-text-muted">
-        <Cell value={row.original.holdings} colorCoded={false} />
-        <Cell value={12.32} />
-      </div>
-    ),
+    cell: ({ row }) => <p>{formatAmount(row.original.holdings, { abbreviate: true })}</p>,
   }),
   columnHelper.display({
     header: "Price",
     cell: ({ row }) => (
-      <div className="text-end text-text-muted">
-        <Cell value={row.original.holdings} colorCoded={false} />
-        <Cell value={12.32} />
-      </div>
+      <Cell
+        value={
+          row.original.buy_orders > row.original.sell_orders
+            ? row.original.avg_buy_price
+            : row.original.avg_sell_price
+        }
+        precision={5}
+        colorCoded={false}
+      />
     ),
   }),
   columnHelper.display({

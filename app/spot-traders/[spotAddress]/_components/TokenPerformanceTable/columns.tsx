@@ -13,7 +13,11 @@ export const columns = [
     header: "Token",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <Image alt="" src={""} className="size-8 rounded-full border border-border" />
+        <Image
+          alt=""
+          src={row.original.image}
+          className="size-8 rounded-full border border-border"
+        />
         <div>
           <p className="font-bold">{row.original.name}</p>
           <p className="text-[#C7CDDA]">{row.original.chain}</p>
@@ -23,28 +27,43 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Unrealized PnL",
-    cell: ({ row }) => (
-      <div className="text-end text-red-500">
-        <Cell value={row.original.unrealized_pnl} decimals={2} />
-        <Cell percentage value={123} className="text-xs" />
-      </div>
-    ),
+    cell: ({ row }) => {
+      if (row.original.unrealized_pnl === null && row.original.unrealized_roi === null) {
+        return <p className="text-[#777E8C]">SELL ALL</p>
+      }
+
+      return (
+        <div className="text-end">
+          <Cell value={row.original.unrealized_pnl} decimals={2} />
+          <Cell value={row.original.unrealized_roi} percentage className="text-xs" />
+        </div>
+      )
+    },
   }),
   columnHelper.display({
     header: "Realized PnL",
-    cell: ({ row }) => (
-      <div className="text-end text-red-500">
-        <Cell value={row.original.realized_pnl} decimals={2} />
-        <Cell percentage value={123} className="text-xs" />
-      </div>
-    ),
+    cell: ({ row }) => {
+      if (row.original.realized_pnl === null && row.original.realized_roi === null) {
+        return <p className="text-[#777E8C]">HODL</p>
+      }
+
+      return (
+        <div className="text-end">
+          <Cell value={row.original.realized_pnl} decimals={2} />
+          <Cell value={row.original.realized_roi} percentage className="text-xs" />
+        </div>
+      )
+    },
   }),
+
   columnHelper.display({
     header: "Holdings",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.holdings} decimals={2} />
-        <p className="text-text-muted">{formatAmount(123000, { abbreviate: true })}</p>
+        <Cell colorCoded={false} value={row.original.holdings_usd} decimals={2} />
+        <p className="text-text-muted">
+          {formatAmount(row.original.holdings, { abbreviate: true })}
+        </p>
       </div>
     ),
   }),
