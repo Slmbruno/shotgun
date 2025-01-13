@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
+import { usePathname } from "next/navigation"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import HighchartsMore from "highcharts/highcharts-more"
@@ -27,15 +28,32 @@ type Props = {
 
 const PolarChart = ({ traderAddress, protocol }: Props) => {
   const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
+  const pathname = usePathname()
 
   const data = useMemo(() => {
+    const isSpot = pathname.includes("spot-traders")
+
     if (!generalStatsQuery.data) return []
 
-    const totalTraders = generalStatsQuery.data.trader_comparisons.total_traders
+    const totalTraders = isSpot ? 1000 : generalStatsQuery.data.trader_comparisons.total_traders
 
     function calcPercentage(val: number) {
       return 100 - (val / totalTraders) * 100
     }
+
+    if (isSpot)
+      return Object.entries({
+        avg_leverage: 123,
+        avg_volume: 4,
+        pnl: 87,
+        roi: 50,
+        trade_count: 89,
+      }).map(([key, value]) => {
+        const label = statsKeysLabelMap[key as TierStatsKeys]
+
+        return { label, value: calcPercentage(value) }
+      })
+
     return Object.entries(generalStatsQuery.data.trader_comparisons)
       .filter((e) => e[0] !== "total_traders" && e[0] !== "win_rate" && e[0] !== "profit_rate")
       .map(([key, value]) => {
@@ -43,7 +61,9 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
 
         return { label, value: calcPercentage(value) }
       })
-  }, [generalStatsQuery.data])
+  }, [generalStatsQuery.data, pathname])
+
+  console.log(data)
 
   const options: Highcharts.Options = {
     ...defaultChartOptions,
