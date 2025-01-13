@@ -7,7 +7,7 @@ import { Cell } from "~/components/tableCells"
 import { Button } from "~/components/ui"
 
 import { getTimeDifference } from "~/utils"
-import { formatAddress, formatAmount } from "~/utils/format"
+import { formatAddress } from "~/utils/format"
 import { Copier } from "."
 
 const columnHelper = createColumnHelper<Copier>()
