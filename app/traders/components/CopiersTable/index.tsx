@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useState } from "react"
+import { usePathname } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, useQueryStates } from "nuqs"
 
@@ -29,6 +30,8 @@ export type Copier = {
   sold: number
   address: string
   txs_sent: number
+  roi: number
+  pnl: number
   txs_received: number
   realized: number
   last_active: number
@@ -41,13 +44,13 @@ const CopiersTable = () => {
   const [{ page }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
   })
-
+  const pathname = usePathname()
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
-        // "Open Positions": activeTab === "copiers",
+        "Open Positions": !pathname.includes("spot-traders"),
       }),
-      []
+      [pathname]
     )
   )
 
@@ -84,9 +87,9 @@ const CopiersTable = () => {
                   header={header}
                   className={cn({
                     "w-full": header.id === "Copy Trading Wallets",
-                    "min-w-96 flex-1": header.id === "Copy",
+                    "min-w-48 flex-1": header.id === "Actions",
                     "min-w-36 flex-1 justify-end":
-                      header.id !== "Copy Trading Wallets" && header.id !== "Copy",
+                      header.id !== "Copy Trading Wallets" && header.id !== "Actions",
                   })}
                 />
               ))}
@@ -107,9 +110,9 @@ const CopiersTable = () => {
                     onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                     className={cn({
                       "w-full": cell.column.id === "Copy Trading Wallets",
-                      "min-w-96 flex-1": cell.column.id === "Copy",
+                      "min-w-48 flex-1": cell.column.id === "Actions",
                       "min-w-36 flex-1 justify-end":
-                        cell.column.id !== "Copy Trading Wallets" && cell.column.id !== "Copy",
+                        cell.column.id !== "Copy Trading Wallets" && cell.column.id !== "Actions",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

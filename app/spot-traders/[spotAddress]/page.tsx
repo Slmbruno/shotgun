@@ -30,6 +30,7 @@ import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeS
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
 import RankStats from "~/app/traders/[traderAddress]/_components/RankStats"
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
+import MainTab from "~/app/traders/components/MainTab"
 import Identicon from "~/components/Identicon"
 import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
@@ -188,9 +189,10 @@ const SpotTraderPage = () => {
         <SpotStats traderAddress={spotAddress} protocol={protocol} />
 
         <div className="flex items-center justify-between">
-          <UnderlineTab
+          <MainTab
+            role="spot-traders-tab"
             color="bg-primary"
-            className="mb-6 w-fit"
+            className="mb-6 ml-4 w-fit"
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={tabs.map((tab) => ({ value: tab, label: tab }))}

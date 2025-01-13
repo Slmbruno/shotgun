@@ -6,6 +6,7 @@ import { ArrowUpRight, Clock, FileText } from "lucide-react"
 import { useTradeTimeSeries } from "~/app/orders/hooks"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
+import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
 import Identicon from "~/components/Identicon"
 import { Image, Separator, UnderlineTab } from "~/components/ui"
 import { Sheet, SheetContent } from "~/components/ui/Sheet"
@@ -80,7 +81,11 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
         <div className="flex size-full flex-col">
           <div className="flex items-center gap-2 border-y border-border-background p-4">
-            <Image alt="" className="size-6 rounded-full border border-border" src={""} />
+            <Image
+              alt=""
+              className="size-6 rounded-full border border-border"
+              src="https://s2.coinmarketcap.com/static/img/coins/64x64/34078.png"
+            />
             <p className="text-base">{spot.name}</p>
           </div>
 
@@ -88,13 +93,19 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
 
           <div className="flex w-full gap-4 p-4">
             <div className="w-full">
-              <p className="text-base font-bold text-[#80C69A]">+$239,993 (42,435)%</p>
+              <p className="text-base font-bold text-[#80C69A]">+$993.54 (10,32%)</p>
               <p className="text-[#C7CDDA]">Realized PnL</p>
             </div>
             <div className="w-full">
-              <p className="text-base font-bold">SELL ALL</p>
+              <p className="text-base font-bold text-red-500">-$6435.3 (-159,3%)</p>
               <p className="text-[#C7CDDA]">Unrealized PnL</p>
             </div>
+            <CopyTradeSheet>
+              <button className="py-1 text-lg text-green-500">Buy</button>
+            </CopyTradeSheet>
+            <CopyTradeSheet>
+              <button className="py-1 text-lg text-red-500">Sell</button>
+            </CopyTradeSheet>
           </div>
 
           <UnderlineTab
@@ -115,27 +126,28 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               <Wrapper>
                 <p className="text-[#ABAEB9]">Bought</p>
                 <p>
-                  <span className="text-xs text-[#EDF0F5]">(1.34k CHILLGUY) </span>
-                  {formatCurrency(2244)}
+                  <span className="text-xs text-[#EDF0F5]">(443.7k ELIZA) </span>
+                  {formatCurrency(20500, { abbreviate: true })}
                 </p>
               </Wrapper>
               <Wrapper>
                 <p className="text-[#ABAEB9]">Sold</p>
                 <p>
-                  <span className="text-xs text-[#EDF0F5]">(45.4M CHILLGUY) </span>
-                  {formatCurrency(287993)}
+                  <span className="text-xs text-[#EDF0F5]">(231.5K ELIZA) </span>
+                  {formatCurrency(10700, { abbreviate: true })}
                 </p>
               </Wrapper>
               <Wrapper>
                 <p className="text-[#ABAEB9]">Avg BUY / SELL Price</p>
                 <p>
-                  {formatCurrency(0.44)} / <span>{formatCurrency(2.43)}</span>
+                  {formatCurrency(0.0834, { precision: 3 })} /{" "}
+                  <span>{formatCurrency(0.07081, { precision: 3 })}</span>
                 </p>
               </Wrapper>
               <Wrapper>
                 <p className="text-[#ABAEB9]">Avg BUY / SELL Amount</p>
                 <p>
-                  {formatCurrency(343)} / <span>{formatCurrency(123)}</span>
+                  {formatCurrency(1709.7)} / <span>{formatCurrency(757.56)}</span>
                 </p>
               </Wrapper>
 
@@ -144,18 +156,19 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               <Wrapper>
                 <p className="text-[#ABAEB9]">Avg BUY / SELL Market Cap</p>
                 <p>
-                  {formatCurrency(5458)} / <span>{formatCurrency(103345)}</span>
+                  {formatCurrency(50300000, { abbreviate: true })} /{" "}
+                  <span>{formatCurrency(47000000, { abbreviate: true })}</span>
                 </p>
               </Wrapper>
               <Wrapper>
                 <p className="text-[#ABAEB9]">Transaction Ratio</p>
                 <p className="text-[#80C69A]">
-                  2 / <span className="text-[#E57070]">10</span>
+                  1 / <span className="text-[#E57070]">0</span>
                 </p>
               </Wrapper>
               <Wrapper>
                 <p className="text-[#ABAEB9]">Current Balance</p>
-                <p>{formatCurrency(0)}</p>
+                <p>{formatCurrency(4408.21)}</p>
               </Wrapper>
 
               <Separator className="my-1.5" />
@@ -163,14 +176,15 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               <Wrapper>
                 <p className="text-[#ABAEB9]">First Entry: Price / Market Cap</p>
                 <p>
-                  {formatCurrency(0.44)} / {formatCurrency(5700, { abbreviate: true })}
+                  {formatCurrency(0.0834, { precision: 3 })} /{" "}
+                  {formatCurrency(50300000, { abbreviate: true })}
                 </p>
               </Wrapper>
               <Wrapper>
                 <p className="text-[#ABAEB9]">First Entry: Size</p>
                 <p>
-                  <span className="text-[#C7CDDA]">234M CHILLGUY</span>
-                  {formatCurrency(2244)}
+                  <span className="text-[#C7CDDA]">443.7k ELIZA </span>
+                  {formatCurrency(20500, { abbreviate: true })}
                 </p>
               </Wrapper>
 
@@ -188,8 +202,10 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                   rel="noopener noreferrer"
                   className="group flex items-center gap-1 lg:gap-2"
                 >
-                  <Identicon string={"spot.wallet_address"} />
-                  <p className="text-[#5689D6] underline">{formatAddress("spot.wallet_address")}</p>
+                  <Identicon string={"AtvnQYaJto2DGu5y583rTNzrFxt9fsz8LWR4piK2MHSz"} />
+                  <p className="text-[#5689D6] underline">
+                    {formatAddress("AtvnQYaJto2DGu5y583rTNzrFxt9fsz8LWR4piK2MHSz")}
+                  </p>
                   <ArrowUpRight className="size-3 text-text-muted" />
                 </a>
               </Wrapper>

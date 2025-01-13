@@ -26,8 +26,8 @@ interface Props {
 const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const [{ activeTab }, setParams] = useQueryStates({
-    activeTab: parseAsStringLiteral(tabs).withDefault("activity"),
+  const [{ copyTradeTab }, setParams] = useQueryStates({
+    copyTradeTab: parseAsStringLiteral(tabs).withDefault("activity"),
   })
 
   return (
@@ -43,7 +43,9 @@ const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-base">Demon</p>
-                    <Edit2 size={16} />
+                    <button>
+                      <Edit2 size={16} />
+                    </button>
                   </div>
                   <div className="flex items-center gap-2">
                     <p className="text-text-secondary">{copierAddress}</p>
@@ -93,9 +95,9 @@ const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
 
             <MainTab
               role="copy-trade-sheet-switch"
-              activeTab={activeTab}
+              activeTab={copyTradeTab}
               className="w-fit p-4"
-              onChange={(val) => setParams({ activeTab: val })}
+              onChange={(val) => setParams({ copyTradeTab: val })}
               tabs={[
                 { label: "Acitvity", value: "activity" },
                 { label: "Copy Trade Failed (1)", value: "copy trade failed" },
@@ -103,9 +105,9 @@ const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
               ]}
             />
 
-            {activeTab === "activity" ? (
+            {copyTradeTab === "activity" ? (
               <ActivityTable />
-            ) : activeTab === "copy trade failed" ? (
+            ) : copyTradeTab === "copy trade failed" ? (
               <CopyTradeFailedTable />
             ) : (
               <></>

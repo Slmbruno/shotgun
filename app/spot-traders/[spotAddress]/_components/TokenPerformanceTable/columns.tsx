@@ -1,5 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
@@ -91,6 +92,20 @@ export const columns = [
       <div className="text-text-muted">
         <span className="text-[#80C69A]">{row.original.buy_orders}</span>/
         <span className="text-[#E57070]">{row.original.sell_orders}</span>
+      </div>
+    ),
+  }),
+  columnHelper.display({
+    header: "Actions",
+    cell: ({}) => (
+      <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
+        <CopyTradeSheet>
+          <button className="px-w py-1 text-green-500">Buy</button>
+        </CopyTradeSheet>
+        |
+        <CopyTradeSheet>
+          <button className="px-w py-1 text-red-500">Sell</button>
+        </CopyTradeSheet>
       </div>
     ),
   }),

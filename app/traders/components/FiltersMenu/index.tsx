@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
+import { usePathname } from "next/navigation"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -48,6 +49,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
   const filters = useSettingsStore((s) => s.filters)
   const { setFilters, resetPagination } = useSettingsStore((s) => s.actions)
 
+  const pathname = usePathname()
   const isDesktop = useIsDesktop()
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
@@ -139,7 +141,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
       )}
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+        {(process.env.NEXT_PUBLIC_DEV_ENV === "true" || !pathname.includes("spot-traders")) && (
           <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
             <p>Open Orders</p>
 
@@ -174,7 +176,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+        {(process.env.NEXT_PUBLIC_DEV_ENV === "true" || !pathname.includes("spot-traders")) && (
           <div className="flex w-full items-center gap-4 px-4 py-2">
             <p className="flex-1">Protocols</p>
 

@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowUpRight, Filter, Timer } from "lucide-react"
+import { Timer } from "lucide-react"
 
+import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
@@ -79,9 +80,14 @@ export const columns = [
   columnHelper.display({
     header: "Actions",
     cell: ({}) => (
-      <div className="flex items-center gap-3 text-text-muted">
-        <Filter size={16} />
-        <ArrowUpRight size={16} />
+      <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
+        <CopyTradeSheet>
+          <button className="px-w py-1 text-green-500">Buy</button>
+        </CopyTradeSheet>
+        |
+        <CopyTradeSheet>
+          <button className="px-w py-1 text-red-500">Sell</button>
+        </CopyTradeSheet>
       </div>
     ),
   }),

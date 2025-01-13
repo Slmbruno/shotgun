@@ -24,15 +24,11 @@ export const columns = [
   }),
   columnHelper.display({
     header: "ROI",
-    cell: ({}) => <Cell value={23} percentage />,
+    cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
   columnHelper.display({
     header: "PnL",
-    cell: ({ row }) => <Cell value={row.original.bought} />,
-  }),
-  columnHelper.display({
-    header: "Unr. Gains",
-    cell: ({ row }) => <p>{formatAmount(row.original.realized)}</p>,
+    cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
   columnHelper.display({
     header: "Bought",
@@ -63,24 +59,19 @@ export const columns = [
     cell: ({}) => <p>2</p>,
   }),
   columnHelper.display({
-    id: "Copy",
+    id: "Actions",
     cell: () => (
       <div className="flex w-full gap-4">
         <Button variant="outline" className="w-full gap-2" size="sm">
           <Pause size={16} />
-          Pause
         </Button>
-
         <CopyTradeSheet>
           <Button variant="outline" className="w-full gap-2" size="sm">
             <Edit size={16} />
-            Edit
           </Button>
         </CopyTradeSheet>
-
         <Button variant="outline" className="w-full gap-2" size="sm">
           <X size={16} />
-          Stop
         </Button>
       </div>
     ),

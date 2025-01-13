@@ -1,38 +1,41 @@
 [
   {
-    "bought": 124325353,
-    "sold": 11235544,
-    "address": "nvsuibci3q19xhebhc9348s",
-    "txs_sent": 8,
+    "bought": 2481.15,
+    "sold": 2315.53,
+    "address": "87MiK49kyEnLjCYtcJxdkd4ceMBRCCVUm6xjHLNEd32x",
+    "txs_sent": 1,
+    "roi": 13,
+    "pnl": 2634,
+    "txs_received": 2,
+    "realized": 123,
+    "last_active": 1736773287
+  },
+  {
+    "address": "GjH1aRtBMdqk9kipNLEpXjgdgoc3inMPZCvWrJ2eGUNP",
+    "roi": -4.8,
+    "pnl": -96.4,
+    "win_rate": 87,
+    "orders": 33,
+    "wins": 13,
+    "losses": 20,
+    "avg_order": 985.9,
+
+    "bought": 1425423,
+    "sold": 132341,
+    "txs_sent": 2,
+    "txs_received": 4,
+    "realized": 123,
+    "last_active": 1736694087
+  },
+  {
+    "bought": 324,
+    "sold": 123,
+    "roi": 165,
+    "address": "7jgYhKgDz4XXnqV645Y8sHPorx1Tft9z3wat9u38z21Y",
+    "pnl": 183.52,
+    "txs_sent": 4,
     "txs_received": 1,
     "realized": 123,
-    "last_active": 12452543
-  },
-  {
-    "bought": 1425423,
-    "sold": 132341,
-    "address": "dsnafiur320425342osncj3",
-    "txs_sent": 2,
-    "txs_received": 4,
-    "realized": 123,
-    "last_active": 12452543
-  },
-  {
-    "bought": 1425423,
-    "sold": 132341,
-    "address": "dsnafiur324235230osncj3",
-    "txs_sent": 2,
-    "txs_received": 4,
-    "realized": 123,
-    "last_active": 12452543
-  },
-  {
-    "bought": 1425423,
-    "sold": 132341,
-    "address": "23413425yds4123412c4rwc",
-    "txs_sent": 2,
-    "txs_received": 4,
-    "realized": 123,
-    "last_active": 12452543
+    "last_active": 1736694087
   }
 ]
