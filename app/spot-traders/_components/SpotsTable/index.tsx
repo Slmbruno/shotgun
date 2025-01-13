@@ -71,7 +71,7 @@ const SpotsTable = ({}: Props) => {
   // )
 
   const table = useReactTable<Spot>({
-    data,
+    data: data as any,
     columns,
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
