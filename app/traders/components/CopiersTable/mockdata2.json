@@ -1,0 +1,40 @@
+[
+  {
+    "bought": 2481.15,
+    "sold": 2315.53,
+    "address": "0x63643d4dd9adbe65ace96811a9ec1945cfb0f2c4",
+    "txs_sent": 1,
+    "roi": 13,
+    "pnl": 2634,
+    "txs_received": 4,
+    "realized": 123,
+    "last_active": 1736773287
+  },
+  {
+    "address": "0xf3f8b56cbc5671bd91efa0f44eac681f7c75bb13",
+    "roi": -4.8,
+    "pnl": -96.4,
+    "win_rate": 87,
+    "orders": 33,
+    "wins": 13,
+    "losses": 20,
+    "avg_order": 985.9,
+    "bought": 1425423,
+    "sold": 132341,
+    "txs_sent": 2,
+    "txs_received": 4,
+    "realized": 123,
+    "last_active": 1736694087
+  },
+  {
+    "bought": 324,
+    "sold": 123,
+    "roi": 165,
+    "address": "0xfab10aa58bf87a3499bd5b603af8c442fc48cbac",
+    "pnl": 183.52,
+    "txs_sent": 3,
+    "txs_received": 1,
+    "realized": 123,
+    "last_active": 1736694087
+  }
+]

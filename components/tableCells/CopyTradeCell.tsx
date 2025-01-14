@@ -23,7 +23,10 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
   if (
     data.wallet_address === "87MiK49kyEnLjCYtcJxdkd4ceMBRCCVUm6xjHLNEd32x" ||
     data.wallet_address === "GjH1aRtBMdqk9kipNLEpXjgdgoc3inMPZCvWrJ2eGUNP" ||
-    data.wallet_address === "7jgYhKgDz4XXnqV645Y8sHPorx1Tft9z3wat9u38z21Y"
+    data.wallet_address === "7jgYhKgDz4XXnqV645Y8sHPorx1Tft9z3wat9u38z21Y" ||
+    data.wallet_address === "0x63643d4dd9adbe65ace96811a9ec1945cfb0f2c4" ||
+    data.wallet_address === "0xf3f8b56cbc5671bd91efa0f44eac681f7c75bb13" ||
+    data.wallet_address === "0xfab10aa58bf87a3499bd5b603af8c442fc48cbac"
   )
     return (
       <div className="mx-auto w-20 rounded-md bg-[#5A5C65]/5 py-[5px] text-center text-[#5A5C65]">

@@ -23,7 +23,8 @@ import {
 
 import { cn } from "~/utils"
 import { columns } from "./columns"
-import data from "./mockdata.json"
+import spotData from "./mockdata.json"
+import perpsData from "./mockdata2.json"
 
 export type Copier = {
   bought: number
@@ -55,7 +56,7 @@ const CopiersTable = () => {
   )
 
   const table = useReactTable<Copier>({
-    data,
+    data: pathname.includes("spot-traders") ? spotData : perpsData,
     columns,
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,
@@ -130,7 +131,7 @@ const CopiersTable = () => {
         page={page}
         pageSize={20}
         isLoading={false}
-        total={data.length}
+        total={pathname.includes("spot-traders") ? spotData.length : perpsData.length}
         hasData={true}
         setParams={setParams}
       />
