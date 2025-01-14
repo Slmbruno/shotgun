@@ -101,10 +101,9 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               <p className="text-[#C7CDDA]">Unrealized PnL</p>
             </div>
             <QuickCopySheet>
-              <button className="py-1 text-lg text-green-500">Buy</button>
-            </QuickCopySheet>
-            <QuickCopySheet>
-              <button className="py-1 text-lg text-red-500">Sell</button>
+              <button className="whitespace-nowrap rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-4 py-[10px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+                Buy / Sell
+              </button>
             </QuickCopySheet>
           </div>
 

@@ -2,7 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
 import { Cell } from "~/components/tableCells"
-import { Image } from "~/components/ui"
+import { Button, Image } from "~/components/ui"
 
 import { formatAmount } from "~/utils/format"
 import { TempTokenAction } from "."
@@ -100,11 +100,9 @@ export const columns = [
     cell: ({}) => (
       <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
         <QuickCopySheet>
-          <button className="px-w py-1 text-green-500">Buy</button>
-        </QuickCopySheet>
-        |
-        <QuickCopySheet>
-          <button className="px-w py-1 text-red-500">Sell</button>
+          <Button size="sm" variant="outline" className="text-white">
+            Buy / Sell
+          </Button>
         </QuickCopySheet>
       </div>
     ),

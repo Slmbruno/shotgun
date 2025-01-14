@@ -117,7 +117,7 @@ const QuickCopySheet = ({ data, children }: Props) => {
             </DialogClose>
           </div>
         </DialogFooter>
-      </SheetContent>{" "}
+      </SheetContent>
     </Sheet>
   )
 }
