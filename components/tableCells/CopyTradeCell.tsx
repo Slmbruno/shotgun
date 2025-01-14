@@ -1,0 +1,43 @@
+import React from "react"
+import { Zap } from "lucide-react"
+
+import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
+
+import { Spot } from "~/app/spot-traders/types"
+import { useAccountStore } from "~/stores"
+import { TraderStats } from "~/types"
+
+const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
+  const flashBuy = useAccountStore((s) => s.flashBuy)
+
+  if (flashBuy) {
+    return (
+      <div className="rounded-md bg-gradient-to-b from-[#60CA8B]/30 to-[#E4B765]/30 p-px">
+        <button className="flex w-20 items-center justify-center gap-1 rounded-[5px] bg-[#232735] py-[5px] font-bold text-[#E4B765]">
+          <Zap size={16} className="fill-[#E4B765] stroke-[#E4B765]" /> <p>Copy</p>
+        </button>
+      </div>
+    )
+  }
+
+  if (
+    data.wallet_address === "87MiK49kyEnLjCYtcJxdkd4ceMBRCCVUm6xjHLNEd32x" ||
+    data.wallet_address === "GjH1aRtBMdqk9kipNLEpXjgdgoc3inMPZCvWrJ2eGUNP" ||
+    data.wallet_address === "7jgYhKgDz4XXnqV645Y8sHPorx1Tft9z3wat9u38z21Y"
+  )
+    return (
+      <div className="mx-auto w-20 rounded-md bg-[#5A5C65]/5 py-[5px] text-center text-[#5A5C65]">
+        Copying
+      </div>
+    )
+
+  return (
+    <QuickCopySheet data={data}>
+      <button className="mx-auto w-20 rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+        Copy
+      </button>
+    </QuickCopySheet>
+  )
+}
+
+export default CopyTradeCell

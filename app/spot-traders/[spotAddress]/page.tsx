@@ -237,10 +237,10 @@ const SpotTraderPage = () => {
         </div>
 
         <QuickCopySheet data={aggregatedTierStatsQuery.data}>
-          <Button className="gap-2" size="sm">
+          <button className="mx-auto w-20 rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
             <Target className="size-4 shrink-0 stroke-black" />
             <span className="text-white">COPY TRADER</span>
-          </Button>
+          </button>
         </QuickCopySheet>
       </div>
 

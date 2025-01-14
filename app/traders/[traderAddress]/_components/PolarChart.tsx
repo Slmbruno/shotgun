@@ -63,8 +63,6 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       })
   }, [generalStatsQuery.data, pathname])
 
-  console.log(data)
-
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     chart: {

@@ -2,9 +2,9 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import QuickCopySheet from "../../[traderAddress]/_components/QuickCopySheet"
 import { Cell, DurationCell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
+import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
 
 import { statsKeysLabelMap, TraderStats } from "~/types"
@@ -122,20 +122,6 @@ export const columns = [
   }),
   columnHelper.display({
     id: "Copy",
-    cell: ({ row }) => {
-      const shouldRenderButton = Math.random() > 0.5
-
-      return shouldRenderButton ? (
-        <QuickCopySheet data={row.original}>
-          <button className="mx-auto w-20 rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-            Copy
-          </button>
-        </QuickCopySheet>
-      ) : (
-        <div className="mx-auto w-20 rounded-md bg-[#5A5C65]/5 py-[5px] text-center text-[#5A5C65]">
-          Copying
-        </div>
-      )
-    },
+    cell: ({ row }) => <CopyTradeCell data={row.original} />,
   }),
 ]
