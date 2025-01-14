@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Head from "next/head"
-import { Check, Compass, Crosshair, Filter, SortDescIcon, Target, User } from "lucide-react"
+import { Check, Compass, Crosshair, Filter, SortDescIcon, User } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -26,7 +26,6 @@ import ProtocolsDialog from "./components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./components/TraderCard"
 import { sortByArray } from "./components/TradersTable"
 import Card from "~/components/Card"
-import { Button } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
@@ -124,10 +123,9 @@ const Traders = () => {
             <FlashBuyDialog />
           ) : (
             <QuickCopySheet>
-              <Button className="gap-2" size="sm">
-                <Target className="size-4 shrink-0 stroke-black" />
-                <span className="text-white">Create Copy Trade</span>
-              </Button>
+              <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
+                Copy Trader
+              </button>
             </QuickCopySheet>
           )}
         </div>

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import Head from "next/head"
-import { Filter, Target } from "lucide-react"
+import { Filter } from "lucide-react"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -22,7 +22,6 @@ import MainTab from "../traders/components/MainTab"
 import { sortByArray } from "../traders/components/TradersTable"
 import SpotsTable from "./_components/SpotsTable"
 import Card from "~/components/Card"
-import { Button } from "~/components/ui"
 
 import { useAccountStore } from "~/stores"
 import { ProtocolKeys } from "../../constants/protocols"
@@ -92,10 +91,9 @@ const SpotTradersPage = () => {
           <FlashBuyDialog />
         ) : (
           <QuickCopySheet>
-            <Button className="gap-2" size="sm">
-              <Target className="size-4 shrink-0 stroke-black" />
-              <span className="text-white">Create Copy Trade</span>
-            </Button>
+            <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
+              Copy Trader
+            </button>
           </QuickCopySheet>
         )}
       </div>
