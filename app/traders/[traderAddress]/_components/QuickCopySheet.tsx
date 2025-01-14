@@ -21,8 +21,8 @@ const QuickCopySheet = ({ data, children }: Props) => {
 
   if (flashBuy) {
     return (
-      <div className="rounded-md bg-gradient-to-b from-[#60CA8B] to-[#E4B765] p-px">
-        <button className="flex w-20 items-center justify-center gap-1 rounded-[5px] border bg-background py-[5px] font-bold text-[#E4B765]">
+      <div className="rounded-md bg-gradient-to-b from-[#60CA8B]/30 to-[#E4B765]/30 p-px">
+        <button className="flex w-20 items-center justify-center gap-1 rounded-[5px] bg-[#232735] py-[5px] font-bold text-[#E4B765]">
           <Zap size={16} className="fill-[#E4B765] stroke-[#E4B765]" /> <p>Copy</p>
         </button>
       </div>

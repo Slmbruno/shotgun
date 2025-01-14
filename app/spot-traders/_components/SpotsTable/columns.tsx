@@ -28,12 +28,10 @@ export const columns = [
     header: "Avg. Order",
     cell: ({ row }) => <Cell colorCoded={false} value={row.original.avg_order} />,
   }),
-
   columnHelper.display({
     header: "Trades",
     cell: ({ row }) => <p>{row.original.orders}</p>,
   }),
-
   columnHelper.display({
     header: "Win Rate",
     cell: ({ row }) => <Cell percentage colorCoded={false} value={row.original.win_rate} />,
