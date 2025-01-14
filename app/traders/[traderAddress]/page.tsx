@@ -27,9 +27,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/
 import ActivityFeed from "../components/ActivityFeed"
 import FavoritesButton from "../components/FavoritesMenu/FavoritesButton"
 import MainTab from "../components/MainTab"
-import CopyTradeSheet from "./_components/CopyTradeSheet"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import OrdersHistoryTable from "./_components/OrdersHistoryTable"
+import QuickCopySheet from "./_components/QuickCopySheet"
 import RankStats from "./_components/RankStats"
 import TraderStats from "./_components/TraderStats"
 import Identicon from "~/components/Identicon"
@@ -241,12 +241,12 @@ const TraderPage = () => {
                 </p>
               )}
 
-              <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+              <QuickCopySheet data={aggregatedTierStatsQuery.data}>
                 <Button className="gap-2" size="sm">
                   <Target className="size-4 shrink-0 stroke-black" />
                   <span className="text-white">COPY TRADER</span>
                 </Button>
-              </CopyTradeSheet>
+              </QuickCopySheet>
             </div>
           </div>
 

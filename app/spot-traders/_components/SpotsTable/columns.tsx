@@ -2,7 +2,7 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
+import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
 import { Cell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
 import { Button } from "~/components/ui"
@@ -42,11 +42,11 @@ export const columns = [
   columnHelper.display({
     id: "Copy",
     cell: ({}) => (
-      <CopyTradeSheet>
+      <QuickCopySheet>
         <Button className="gap-2" size="sm">
           COPY TRADER
         </Button>
-      </CopyTradeSheet>
+      </QuickCopySheet>
     ),
   }),
 ]

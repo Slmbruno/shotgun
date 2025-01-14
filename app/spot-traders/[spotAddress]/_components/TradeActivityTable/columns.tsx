@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Timer } from "lucide-react"
 
-import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
+import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
@@ -81,13 +81,13 @@ export const columns = [
     header: "Actions",
     cell: ({}) => (
       <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
-        <CopyTradeSheet>
+        <QuickCopySheet>
           <button className="px-w py-1 text-green-500">Buy</button>
-        </CopyTradeSheet>
+        </QuickCopySheet>
         |
-        <CopyTradeSheet>
+        <QuickCopySheet>
           <button className="px-w py-1 text-red-500">Sell</button>
-        </CopyTradeSheet>
+        </QuickCopySheet>
       </div>
     ),
   }),

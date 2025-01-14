@@ -26,8 +26,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/
 import SpotStats from "./_components/SpotStats"
 import TokenPerformanceTable from "./_components/TokenPerformanceTable"
 import TradeActivityTable from "./_components/TradeActivityTable"
-import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
+import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
 import RankStats from "~/app/traders/[traderAddress]/_components/RankStats"
 import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
 import MainTab from "~/app/traders/components/MainTab"
@@ -177,12 +177,12 @@ const SpotTraderPage = () => {
             {lastSeen[spotAddress] && FEATURE_FlAGS.DEV_ENV === "true" && (
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[spotAddress])}</p>
             )}
-            <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+            <QuickCopySheet data={aggregatedTierStatsQuery.data}>
               <Button className="gap-2" size="sm">
                 <Target className="size-4 shrink-0 stroke-black" />
                 <span className="text-white">COPY TRADER</span>
               </Button>
-            </CopyTradeSheet>
+            </QuickCopySheet>
           </div>
         </div>
 
@@ -236,12 +236,12 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+        <QuickCopySheet data={aggregatedTierStatsQuery.data}>
           <Button className="gap-2" size="sm">
             <Target className="size-4 shrink-0 stroke-black" />
             <span className="text-white">COPY TRADER</span>
           </Button>
-        </CopyTradeSheet>
+        </QuickCopySheet>
       </div>
 
       {lastSeen[spotAddress] && (

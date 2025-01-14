@@ -21,21 +21,27 @@ const FlashBuyDialog = () => {
 
   return (
     <Dialog>
-      <div className="inline-flex -space-x-px divide-x divide-white/10 rounded-lg border border-white/10 rtl:space-x-reverse">
+      <div className="inline-flex -space-x-px divide-x divide-white/5 rounded-lg rtl:space-x-reverse">
         <Button
           size="sm"
           variant="ghost"
           onClick={toggleFlashBuy}
-          className="flex gap-2 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10"
+          className={cn(
+            "flex gap-2 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10",
+            flashBuy ? "bg-[#E4B765]/5 text-[#E4B765]" : "!bg-white/[0.02] hover:!bg-white/[0.04]"
+          )}
         >
-          <Zap size={16} className={cn({ "fill-yellow-400 stroke-yellow-400": flashBuy })} />
-          Flash Buy
+          <Zap size={16} className={cn("stroke-[#E4B765]", { "fill-[#E4B765]": flashBuy })} />
+          Quick Copy
         </Button>
 
         <DialogTrigger asChild>
           <Button
             variant="ghost"
-            className="size-8 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10"
+            className={cn(
+              "size-8 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10",
+              flashBuy ? "bg-[#E4B765]/5 text-[#E4B765]" : "!bg-white/[0.02] hover:!bg-white/[0.04]"
+            )}
             aria-label="QR code"
           >
             <Settings size={16} className="shrink-0 stroke-white" />

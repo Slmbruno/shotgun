@@ -135,7 +135,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                   onClick={() => onHeaderClick(header.id)}
                   className={cn({
                     "w-10 lg:w-12": header.id === "Favorites",
-                    "min-w-36 flex-1": header.id === "Copy",
+                    "min-w-28 flex-1": header.id === "Copy",
                     "w-full": header.id === "Account",
                     "min-w-[120px] flex-1 justify-end":
                       header.id !== "Account" && header.id !== "Favorites" && header.id !== "Copy",
@@ -165,7 +165,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                     onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                     className={cn({
                       "w-10 lg:w-12": cell.column.id === "Favorites",
-                      "min-w-36 flex-1": cell.column.id === "Copy",
+                      "min-w-28 flex-1": cell.column.id === "Copy",
                       "w-full": cell.column.id === "Account",
                       "min-w-[120px] flex-1 justify-end":
                         cell.column.id !== "Account" &&

@@ -17,7 +17,7 @@ import { useTraderInsightsQuery, useTradersQuery } from "./hooks"
 import useGetFavorites from "./hooks/favorites/useGetFavorites"
 
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
-import CopyTradeSheet from "./[traderAddress]/_components/CopyTradeSheet"
+import QuickCopySheet from "./[traderAddress]/_components/QuickCopySheet"
 import { FiltersMenu, TraderInsights, TradersTable } from "./components"
 import CopiersTable from "./components/CopiersTable"
 import FlashBuyDialog from "./components/FlashBuyDialog"
@@ -123,12 +123,12 @@ const Traders = () => {
           {activeTab === "discovery" ? (
             <FlashBuyDialog />
           ) : (
-            <CopyTradeSheet>
+            <QuickCopySheet>
               <Button className="gap-2" size="sm">
                 <Target className="size-4 shrink-0 stroke-black" />
                 <span className="text-white">Create Copy Trade</span>
               </Button>
-            </CopyTradeSheet>
+            </QuickCopySheet>
           )}
         </div>
 

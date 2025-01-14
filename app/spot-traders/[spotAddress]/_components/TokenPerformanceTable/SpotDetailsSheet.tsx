@@ -6,7 +6,7 @@ import { ArrowUpRight, Clock, FileText } from "lucide-react"
 import { useTradeTimeSeries } from "~/app/orders/hooks"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
-import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
+import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
 import Identicon from "~/components/Identicon"
 import { Image, Separator, UnderlineTab } from "~/components/ui"
 import { Sheet, SheetContent } from "~/components/ui/Sheet"
@@ -100,12 +100,12 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               <p className="text-base font-bold text-red-500">-$6435.3 (-159,3%)</p>
               <p className="text-[#C7CDDA]">Unrealized PnL</p>
             </div>
-            <CopyTradeSheet>
+            <QuickCopySheet>
               <button className="py-1 text-lg text-green-500">Buy</button>
-            </CopyTradeSheet>
-            <CopyTradeSheet>
+            </QuickCopySheet>
+            <QuickCopySheet>
               <button className="py-1 text-lg text-red-500">Sell</button>
-            </CopyTradeSheet>
+            </QuickCopySheet>
           </div>
 
           <UnderlineTab

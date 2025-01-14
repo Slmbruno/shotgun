@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Edit, Pause, X } from "lucide-react"
 
-import CopyTradeSheet from "../../[traderAddress]/_components/CopyTradeSheet"
+import QuickCopySheet from "../../[traderAddress]/_components/QuickCopySheet"
 import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 import { Button } from "~/components/ui"
@@ -65,11 +65,11 @@ export const columns = [
         <Button variant="outline" className="w-full gap-2" size="sm">
           <Pause size={16} />
         </Button>
-        <CopyTradeSheet>
+        <QuickCopySheet>
           <Button variant="outline" className="w-full gap-2" size="sm">
             <Edit size={16} />
           </Button>
-        </CopyTradeSheet>
+        </QuickCopySheet>
         <Button variant="outline" className="w-full gap-2" size="sm">
           <X size={16} />
         </Button>

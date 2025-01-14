@@ -20,9 +20,9 @@ import WalletSettingsSheet from "~/app/(account)/manage-wallets/_components/Wall
 import SpotStats from "~/app/spot-traders/[spotAddress]/_components/SpotStats"
 import TokenPerformanceTable from "~/app/spot-traders/[spotAddress]/_components/TokenPerformanceTable"
 import TradeActivityTable from "~/app/spot-traders/[spotAddress]/_components/TradeActivityTable"
-import CopyTradeSheet from "~/app/traders/[traderAddress]/_components/CopyTradeSheet"
 import OpenOrdersTable from "~/app/traders/[traderAddress]/_components/OpenOrdersTable"
 import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
+import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
 import TraderStats from "~/app/traders/[traderAddress]/_components/TraderStats"
 import { ActivityFeed } from "~/app/traders/components"
 import CopiersTable from "~/app/traders/components/CopiersTable"
@@ -293,12 +293,12 @@ const MyWalletPage = () => {
               </div>
             </div>
           ) : (
-            <CopyTradeSheet>
+            <QuickCopySheet>
               <Button className="gap-2" size="sm">
                 <Target className="size-4 shrink-0 stroke-black" />
                 <span className="text-white">COPY TRADER</span>
               </Button>
-            </CopyTradeSheet>
+            </QuickCopySheet>
           )}
         </div>
       </div>

@@ -14,7 +14,7 @@ import {
 
 import { useSpotStatsQuery } from "./_hooks"
 
-import CopyTradeSheet from "../traders/[traderAddress]/_components/CopyTradeSheet"
+import QuickCopySheet from "../traders/[traderAddress]/_components/QuickCopySheet"
 import { FiltersMenu } from "../traders/components"
 import CopiersTable from "../traders/components/CopiersTable"
 import FlashBuyDialog from "../traders/components/FlashBuyDialog"
@@ -91,12 +91,12 @@ const SpotTradersPage = () => {
         {activeTab === "discovery" ? (
           <FlashBuyDialog />
         ) : (
-          <CopyTradeSheet>
+          <QuickCopySheet>
             <Button className="gap-2" size="sm">
               <Target className="size-4 shrink-0 stroke-black" />
               <span className="text-white">Create Copy Trade</span>
             </Button>
-          </CopyTradeSheet>
+          </QuickCopySheet>
         )}
       </div>
 
