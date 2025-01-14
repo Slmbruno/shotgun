@@ -5,7 +5,6 @@ import { createColumnHelper } from "@tanstack/react-table"
 import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
 import { Cell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
-import { Button } from "~/components/ui"
 
 import { Spot } from "../../types"
 
@@ -41,13 +40,21 @@ export const columns = [
   }),
   columnHelper.display({
     id: "Copy",
-    cell: ({}) => (
-      <QuickCopySheet>
-        <Button className="gap-2" size="sm">
-          COPY TRADER
-        </Button>
-      </QuickCopySheet>
-    ),
+    cell: ({ row }) => {
+      const shouldRenderButton = Math.random() > 0.5
+
+      return shouldRenderButton ? (
+        <QuickCopySheet data={row.original}>
+          <button className="mx-auto w-20 rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+            Copy
+          </button>
+        </QuickCopySheet>
+      ) : (
+        <div className="mx-auto w-20 rounded-md bg-[#5A5C65]/5 py-[5px] text-center text-[#5A5C65]">
+          Copying
+        </div>
+      )
+    },
   }),
 ]
 
