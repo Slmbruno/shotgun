@@ -1,13 +1,14 @@
 import { Check } from "lucide-react"
 
-import FavoritesButton from "~/app/traders/components/FavoritesMenu/FavoritesButton"
+import FavoritesButton from "~/app/favorites/_components/FavoritesButton"
 import { useTableContainer } from "~/app/traders/components/TradersTable/context"
 
+import { Spot } from "~/app/spot-traders/types"
 import { useAccountStore } from "../../stores"
 import { TraderStats } from "../../types"
 
 type Props = {
-  data: TraderStats
+  data: TraderStats | Spot
 }
 
 const FavoritesCell = ({ data }: Props) => {

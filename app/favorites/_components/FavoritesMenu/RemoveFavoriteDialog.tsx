@@ -1,7 +1,7 @@
 import React from "react"
 import { Trash } from "lucide-react"
 
-import useDeleteUserMutation from "../../hooks/favorites/useDeleteUserMutation"
+import useDeleteUserMutation from "~/app/traders/hooks/favorites/useDeleteUserMutation"
 
 import { Button } from "~/components/ui"
 import {
@@ -14,7 +14,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { FavoritesList } from "../../types"
+import { FavoritesList } from "~/app/traders/types"
 
 type Props = {
   lists: FavoritesList[]

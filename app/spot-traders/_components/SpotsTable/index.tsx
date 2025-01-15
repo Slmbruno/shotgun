@@ -31,11 +31,11 @@ type SortType = (typeof sortByArray)[number]
 
 type Props = {
   // data?: { response: Spot[]; total: number }
-  data?: Spot[]
+  mockData?: Spot[]
   isLoading: boolean
 }
 
-const SpotsTable = ({}: Props) => {
+const SpotsTable = ({ mockData }: Props) => {
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
@@ -71,7 +71,7 @@ const SpotsTable = ({}: Props) => {
   // )
 
   const table = useReactTable<Spot>({
-    data: data as any,
+    data: mockData ?? (data as any),
     columns,
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
@@ -138,9 +138,12 @@ const SpotsTable = ({}: Props) => {
                   onClick={() => onHeaderClick(header.id)}
                   className={cn({
                     "min-w-28 flex-1": header.id === "Copy",
+                    "w-10 lg:w-12": header.id === "Favorites",
                     "w-full": header.id === "Trader Address",
                     "min-w-36 flex-1 justify-end":
-                      header.id !== "Trader Address" && header.id !== "Copy",
+                      header.id !== "Trader Address" &&
+                      header.id !== "Copy" &&
+                      header.id !== "Favorites",
                   })}
                 />
               ))}
@@ -171,9 +174,12 @@ const SpotsTable = ({}: Props) => {
                     onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                     className={cn({
                       "min-w-28 flex-1": cell.column.id === "Copy",
+                      "w-10 lg:w-12": cell.column.id === "Favorites",
                       "w-full": cell.column.id === "Trader Address",
                       "min-w-36 flex-1 justify-end":
-                        cell.column.id !== "Trader Address" && cell.column.id !== "Copy",
+                        cell.column.id !== "Trader Address" &&
+                        cell.column.id !== "Copy" &&
+                        cell.column.id !== "Favorites",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

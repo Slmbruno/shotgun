@@ -18,10 +18,12 @@ import useFavoritesTraderInsightsQuery from "../traders/hooks/favorites/useFavor
 import useGetFavorites from "../traders/hooks/favorites/useGetFavorites"
 import useGetUserLists from "../traders/hooks/favorites/useGetUserLists"
 
-import { FavoritesMenu, TraderInsights } from "../traders/components"
+import SpotsTable from "../spot-traders/_components/SpotsTable"
+import { TraderInsights } from "../traders/components"
 import FlashBuyDialog from "../traders/components/FlashBuyDialog"
 import ProtocolsDialog from "../traders/components/ProtocolsDialog"
 import TradersTable, { sortByArray } from "../traders/components/TradersTable"
+import { FavoritesMenu } from "./_components"
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
 import Card from "~/components/Card"
 import { TabSwitch } from "~/components/ui"
@@ -39,6 +41,7 @@ import { cn } from "~/utils"
 import { ProtocolKeys } from "../../constants/protocols"
 import useSettingsStore from "../../stores/useSettingsStore"
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "../../types"
+import favoritesData from "./mockdata.json"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },
@@ -149,7 +152,11 @@ const FavoritesPage = () => {
         </div>
 
         <div className="flex min-h-0 flex-1 gap-2">
-          <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
+          {perpsTab === "Perps" ? (
+            <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
+          ) : (
+            <SpotsTable mockData={favoritesData} isLoading={false} />
+          )}
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
             <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>

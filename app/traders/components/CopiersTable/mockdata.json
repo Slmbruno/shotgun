@@ -25,16 +25,5 @@
     "txs_received": 4,
     "realized": 123,
     "last_active": 1736694087
-  },
-  {
-    "bought": 324,
-    "sold": 123,
-    "roi": 165,
-    "address": "7jgYhKgDz4XXnqV645Y8sHPorx1Tft9z3wat9u38z21Y",
-    "pnl": 183.52,
-    "txs_sent": 4,
-    "txs_received": 1,
-    "realized": 123,
-    "last_active": 1736694087
   }
 ]

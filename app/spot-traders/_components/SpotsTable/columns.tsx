@@ -5,12 +5,17 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Cell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
 import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
+import FavoritesCell from "~/components/tableCells/FavoritesCell"
 
 import { Spot } from "../../types"
 
 const columnHelper = createColumnHelper<Spot>()
 
 export const columns = [
+  columnHelper.display({
+    id: "Favorites",
+    cell: ({ row }) => <FavoritesCell data={row.original} />,
+  }),
   columnHelper.display({
     header: "Trader Address",
     cell: ({ row }) => <AccountCell data={row.original as any} />,

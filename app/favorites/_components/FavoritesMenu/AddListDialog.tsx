@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import useCreateListMutation from "../../hooks/favorites/useCreateListMutation"
+import useCreateListMutation from "~/app/traders/hooks/favorites/useCreateListMutation"
 
 import { Button, Input } from "~/components/ui"
 import {

@@ -3,13 +3,13 @@ import { useRouter } from "next/navigation"
 
 import { useCurrencyFormatter } from "~/hooks"
 
+import FavoritesButton from "~/app/favorites/_components/FavoritesButton"
 import { Separator, Skeleton } from "~/components/ui"
 
 import { useAccountStore } from "~/stores"
 import { TraderStats } from "~/types"
 import { cn, copyClipboard, getEllapsedTime, getTimeDifference } from "~/utils"
 import { formatAddress, formatAmount, formatPercentage } from "~/utils/format"
-import FavoritesButton from "./FavoritesMenu/FavoritesButton"
 import UserAvatar from "./UserAvatar"
 
 export const SkeletonTraderCard = () => (

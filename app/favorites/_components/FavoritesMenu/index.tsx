@@ -5,18 +5,18 @@ import { useMutationState } from "@tanstack/react-query"
 import { Edit, Ellipsis, Plus, Trash2 } from "lucide-react"
 import { parseAsInteger, useQueryState } from "nuqs"
 
-import { AddFavoritesMutationInputArgs } from "../../hooks/favorites/useCreateListMutation"
-import useDeleteListMutation from "../../hooks/favorites/useDeleteListMutation"
-import useGetUserLists from "../../hooks/favorites/useGetUserLists"
-import { UpdateFavoritesListMutationInputArgs } from "../../hooks/favorites/useUpdateListMutation"
+import { AddFavoritesMutationInputArgs } from "~/app/traders/hooks/favorites/useCreateListMutation"
+import useDeleteListMutation from "~/app/traders/hooks/favorites/useDeleteListMutation"
+import useGetUserLists from "~/app/traders/hooks/favorites/useGetUserLists"
+import { UpdateFavoritesListMutationInputArgs } from "~/app/traders/hooks/favorites/useUpdateListMutation"
 
 import ConnectButton from "~/components/ConnectButton"
 import { DialogTrigger } from "~/components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
+import { FavoritesList } from "~/app/traders/types"
 import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
-import { FavoritesList } from "../../types"
 import AddListDialog from "./AddListDialog"
 import EditListDialog from "./EditListDialog"
 

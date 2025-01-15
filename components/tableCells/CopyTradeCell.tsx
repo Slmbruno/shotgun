@@ -10,6 +10,7 @@ import { TraderStats } from "~/types"
 
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
   const [isCopying, setIsCopying] = useState(false)
+
   const flashBuy = useAccountStore((s) => s.flashBuy)
 
   const isBeingCopied =
