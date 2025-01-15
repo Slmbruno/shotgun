@@ -51,17 +51,6 @@
     "avg_order": 992
   },
   {
-    "wallet_address": "iqBywFjC58YXao8tAsiEs14UxbcspJ7fU7jzng59fvD",
-    "name": "Roman",
-    "roi": 161.5,
-    "pnl": 128.9,
-    "win_rate": 64.3,
-    "orders": 53,
-    "wins": 28,
-    "losses": 25,
-    "avg_order": 4.8
-  },
-  {
     "wallet_address": "GjH1aRtBMdqk9kipNLEpXjgdgoc3inMPZCvWrJ2eGUNP",
     "roi": -4.8,
     "pnl": -96.4,
