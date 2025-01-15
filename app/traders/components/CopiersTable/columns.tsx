@@ -1,14 +1,12 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Edit, Pause, X } from "lucide-react"
 
-import QuickCopySheet from "../../[traderAddress]/_components/QuickCopySheet"
 import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
-import { Button } from "~/components/ui"
 
 import { getTimeDifference } from "~/utils"
 import { formatAddress } from "~/utils/format"
 import { Copier } from "."
+import CopyTradeActionsCell from "./CopyTradeActionsCell"
 
 const columnHelper = createColumnHelper<Copier>()
 
@@ -60,20 +58,6 @@ export const columns = [
   }),
   columnHelper.display({
     id: "Actions",
-    cell: () => (
-      <div className="flex w-full gap-4">
-        <Button variant="outline" className="w-full gap-2" size="sm">
-          <Pause size={16} />
-        </Button>
-        <QuickCopySheet>
-          <Button variant="outline" className="w-full gap-2" size="sm">
-            <Edit size={16} />
-          </Button>
-        </QuickCopySheet>
-        <Button variant="outline" className="w-full gap-2" size="sm">
-          <X size={16} />
-        </Button>
-      </div>
-    ),
+    cell: () => <CopyTradeActionsCell />,
   }),
 ]

@@ -1,5 +1,6 @@
-import React from "react"
+import React, { useState } from "react"
 import { Zap } from "lucide-react"
+import { toast } from "sonner"
 
 import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
 
@@ -8,6 +9,7 @@ import { useAccountStore } from "~/stores"
 import { TraderStats } from "~/types"
 
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
+  const [isCopying, setIsCopying] = useState(false)
   const flashBuy = useAccountStore((s) => s.flashBuy)
 
   const isBeingCopied =
@@ -16,7 +18,8 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
     data.wallet_address === "7jgYhKgDz4XXnqV645Y8sHPorx1Tft9z3wat9u38z21Y" ||
     data.wallet_address === "0x63643d4dd9adbe65ace96811a9ec1945cfb0f2c4" ||
     data.wallet_address === "0xf3f8b56cbc5671bd91efa0f44eac681f7c75bb13" ||
-    data.wallet_address === "0xfab10aa58bf87a3499bd5b603af8c442fc48cbac"
+    data.wallet_address === "0xfab10aa58bf87a3499bd5b603af8c442fc48cbac" ||
+    isCopying
 
   if (flashBuy) {
     if (isBeingCopied)
@@ -30,7 +33,13 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
 
     return (
       <div className="rounded-md bg-gradient-to-b from-[#60CA8B]/30 to-[#E4B765]/30 p-px">
-        <button className="flex w-20 items-center justify-center gap-1 rounded-[5px] bg-[#232735] py-[5px] font-bold text-[#E4B765]">
+        <button
+          className="flex w-20 items-center justify-center gap-1 rounded-[5px] bg-[#232735] py-[5px] font-bold text-[#E4B765]"
+          onClick={() => {
+            setIsCopying(true)
+            toast.success(`You are now copy trading ${data.wallet_address}!`)
+          }}
+        >
           <Zap size={16} className="fill-[#E4B765] stroke-[#E4B765]" /> <p>Copy</p>
         </button>
       </div>

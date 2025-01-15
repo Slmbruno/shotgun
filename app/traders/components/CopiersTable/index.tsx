@@ -108,7 +108,7 @@ const CopiersTable = () => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                    onClick={(e) => cell.column.id === "Actions" && e.stopPropagation()}
                     className={cn({
                       "w-full": cell.column.id === "Copy Trading Wallets",
                       "min-w-48 flex-1": cell.column.id === "Actions",

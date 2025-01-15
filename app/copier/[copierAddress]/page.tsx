@@ -3,16 +3,16 @@
 import React from "react"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Edit, Edit2, Pause, X } from "lucide-react"
+import { ArrowLeft, Edit2 } from "lucide-react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useCurrencyFormatter } from "~/hooks"
 
 import ActivityTable from "./_components/ActivityTable"
 import CopyTradeFailedTable from "./_components/CopyTradeFailedTable"
+import CopyTradeActionsCell from "~/app/traders/components/CopiersTable/CopyTradeActionsCell"
 import MainTab from "~/app/traders/components/MainTab"
 import Identicon from "~/components/Identicon"
-import { Button } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 const tabs = ["activity", "copy trade failed", "filter list"] as const
@@ -50,20 +50,7 @@ const CopierPage = () => {
           </div>
         </div>
 
-        <div className="flex gap-4">
-          <Button variant="outline" className="w-32 gap-2" size="sm">
-            <Pause size={16} />
-            Pause
-          </Button>
-          <Button variant="outline" className="w-32 gap-2" size="sm">
-            <Edit size={16} />
-            Edit
-          </Button>
-          <Button variant="outline" className="w-32 gap-2" size="sm">
-            <X size={16} />
-            Stop
-          </Button>
-        </div>
+        <CopyTradeActionsCell />
       </div>
 
       <div className="mt-8 grid grid-cols-5 gap-2 rounded-xl">
