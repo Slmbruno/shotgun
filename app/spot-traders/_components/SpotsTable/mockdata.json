@@ -1,15 +1,5 @@
 [
   {
-    "wallet_address": "87MiK49kyEnLjCYtcJxdkd4ceMBRCCVUm6xjHLNEd32x",
-    "roi": 340.2,
-    "pnl": 7835.2,
-    "win_rate": 83.3,
-    "orders": 25,
-    "wins": 10,
-    "losses": 15,
-    "avg_order": 90.5
-  },
-  {
     "wallet_address": "AtvnQYaJto2DGu5y583rTNzrFxt9fsz8LWR4piK2MHSz",
     "roi": 173.8,
     "pnl": 22100,
@@ -18,6 +8,16 @@
     "wins": 20,
     "losses": 11,
     "avg_order": 4449.2
+  },
+  {
+    "wallet_address": "87MiK49kyEnLjCYtcJxdkd4ceMBRCCVUm6xjHLNEd32x",
+    "roi": 340.2,
+    "pnl": 7835.2,
+    "win_rate": 83.3,
+    "orders": 25,
+    "wins": 10,
+    "losses": 15,
+    "avg_order": 90.5
   },
   {
     "wallet_address": "AmfJiZSGxwQH3G29eKkKtBarYk35DYHnZraG38SxsjWf",
