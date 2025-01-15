@@ -21,7 +21,7 @@ import WalletsDropdown from "./WalletsDropdown"
 export const navItems: NavigationRoute[] = [
   { text: "Overview", route: "/overview" },
   { text: "Trade", route: "/trade" },
-  { text: "Futures Traders", route: "/traders" },
+  { text: "Perps Traders", route: "/traders" },
   { text: "Spot Traders", route: "/spot-traders" },
   { text: "Orders", route: "/orders" },
   { text: "Markets", route: "/markets" },
@@ -32,8 +32,8 @@ export const navItems: NavigationRoute[] = [
   { text: "Trader Leaderboard", route: "/trader-leaderboard" },
   { text: "Stats", route: "/stats" },
   { text: "Strategies", route: "/strategies" },
-  { text: "OI", route: "/open-interest" },
-  { text: "Funding Rate", route: "/funding-rate" },
+  { text: "Open Interest", route: "/open-interest" },
+  { text: "Funding Rates", route: "/funding-rate" },
   { text: "Proposals", route: "/proposals" },
   { text: "Telegram Bot", route: "/tg-bot" },
 ]

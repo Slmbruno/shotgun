@@ -19,7 +19,7 @@ export const columns = [
     cell: ({ row }) => <FavoritesCell data={row.original} />,
   }),
   columnHelper.display({
-    header: "Account",
+    header: "Trader Address",
     cell: ({ row }) => <AccountCell data={row.original} />,
   }),
   columnHelper.accessor("last_closed_trade", {

@@ -136,9 +136,11 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                   className={cn({
                     "w-10 lg:w-12": header.id === "Favorites",
                     "min-w-28 flex-1": header.id === "Copy",
-                    "w-full": header.id === "Account",
+                    "w-full": header.id === "Trader Address",
                     "min-w-[120px] flex-1 justify-end":
-                      header.id !== "Account" && header.id !== "Favorites" && header.id !== "Copy",
+                      header.id !== "Trader Address" &&
+                      header.id !== "Favorites" &&
+                      header.id !== "Copy",
                   })}
                 />
               ))}
@@ -166,9 +168,9 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                     className={cn({
                       "w-10 lg:w-12": cell.column.id === "Favorites",
                       "min-w-28 flex-1": cell.column.id === "Copy",
-                      "w-full": cell.column.id === "Account",
+                      "w-full": cell.column.id === "Trader Address",
                       "min-w-[120px] flex-1 justify-end":
-                        cell.column.id !== "Account" &&
+                        cell.column.id !== "Trader Address" &&
                         cell.column.id !== "Favorites" &&
                         cell.column.id !== "Copy",
                     })}

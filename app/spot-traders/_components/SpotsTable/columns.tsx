@@ -12,7 +12,7 @@ const columnHelper = createColumnHelper<Spot>()
 
 export const columns = [
   columnHelper.display({
-    header: "Trader",
+    header: "Trader Address",
     cell: ({ row }) => <AccountCell data={row.original as any} />,
   }),
   columnHelper.display({

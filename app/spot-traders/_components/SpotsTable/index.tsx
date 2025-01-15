@@ -138,8 +138,9 @@ const SpotsTable = ({}: Props) => {
                   onClick={() => onHeaderClick(header.id)}
                   className={cn({
                     "min-w-28 flex-1": header.id === "Copy",
-                    "w-full": header.id === "Trader",
-                    "min-w-36 flex-1 justify-end": header.id !== "Trader" && header.id !== "Copy",
+                    "w-full": header.id === "Trader Address",
+                    "min-w-36 flex-1 justify-end":
+                      header.id !== "Trader Address" && header.id !== "Copy",
                   })}
                 />
               ))}
@@ -170,9 +171,9 @@ const SpotsTable = ({}: Props) => {
                     onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                     className={cn({
                       "min-w-28 flex-1": cell.column.id === "Copy",
-                      "w-full": cell.column.id === "Trader",
+                      "w-full": cell.column.id === "Trader Address",
                       "min-w-36 flex-1 justify-end":
-                        cell.column.id !== "Trader" && cell.column.id !== "Copy",
+                        cell.column.id !== "Trader Address" && cell.column.id !== "Copy",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

@@ -13,7 +13,7 @@ import {
 
 import { useIsDesktop } from "~/hooks"
 
-import { Button, Checkbox, Input, Separator, Switch } from "~/components/ui"
+import { Button, Checkbox, Input, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import {
   Select,
@@ -188,8 +188,6 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
             </div>
           </div>
         )}
-
-        <Separator className="my-1.5 !bg-white/5" />
 
         <form onSubmit={onSubmitClick}>
           {activeFilters.map((entry, index) => (
