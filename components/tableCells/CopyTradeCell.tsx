@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { Zap } from "lucide-react"
+import { Edit, Zap } from "lucide-react"
 import { toast } from "sonner"
 
 import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
@@ -49,9 +49,11 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
 
   if (isBeingCopied)
     return (
-      <div className="mx-auto w-20 rounded-md bg-[#5A5C65]/5 py-[5px] text-center text-[#5A5C65]">
-        Copying
-      </div>
+      <QuickCopySheet data={data}>
+        <button className="mx-auto flex w-20 items-center justify-center gap-1 rounded-md bg-[#5A5C65]/5 py-[5px] text-center text-[#5A5C65] hover:bg-[#5A5C65]/10">
+          <Edit size={12} /> Copying
+        </button>
+      </QuickCopySheet>
     )
 
   return (
