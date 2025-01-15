@@ -129,5 +129,25 @@
     "wins": 73,
     "losses": 20,
     "avg_order": 185.1
+  },
+  {
+    "wallet_address": "EbHYBo9LpENb2MHczXVvypmJaqvcF8je1vLGSYPNYd8D",
+    "roi": 103.7,
+    "pnl": 7405.5,
+    "win_rate": 63.9,
+    "orders": 309,
+    "wins": 183,
+    "losses": 126,
+    "avg_order": 195.1
+  },
+  {
+    "wallet_address": "5xxo9BAHUdrREf5jXrxhW5AyikGwcpdrJPPWTZkqKj3",
+    "roi": 76.8,
+    "pnl": 17832,
+    "win_rate": 54.1,
+    "orders": 223,
+    "wins": 94,
+    "losses": 129,
+    "avg_order": 272.1
   }
 ]
