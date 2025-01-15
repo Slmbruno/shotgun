@@ -83,7 +83,7 @@ const SpotTradersPage = () => {
           onChange={(val) => setParams({ activeTab: val })}
           tabs={[
             { label: "Trader Discovery", value: "discovery" },
-            { label: "Copiers", value: "copiers" },
+            { label: "Copy Trade", value: "copiers" },
           ]}
         />
 

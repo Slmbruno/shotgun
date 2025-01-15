@@ -5,7 +5,6 @@ import React from "react"
 import UserAvatar from "~/app/traders/components/UserAvatar"
 
 import { getTraderTag } from "~/app/traders/[traderAddress]/utils"
-import { useAccountStore } from "~/stores"
 import { cn } from "~/utils"
 import { TraderStats } from "../../types"
 import { formatAddress } from "../../utils/format"
@@ -17,8 +16,8 @@ type Props = {
 }
 
 const AccountCell = ({ data, size }: Props) => {
-  const ownerAddress = useAccountStore((s) => s.wallet?.address)
-  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
+  // const ownerAddress = useAccountStore((s) => s.wallet?.address)
+  // const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
 
   return (
     <div className="relative flex items-center gap-3">
@@ -27,8 +26,8 @@ const AccountCell = ({ data, size }: Props) => {
       <div className="flex items-center gap-1 lg:gap-2">
         <p
           className={cn({
-            "text-[#84709C]":
-              lastSeenTraders[data.wallet_address] && data.wallet_address !== ownerAddress,
+            // "text-[#84709C]":
+            //   lastSeenTraders[data.wallet_address] && data.wallet_address !== ownerAddress,
           })}
         >
           {formatAddress(data.wallet_address, 3)}

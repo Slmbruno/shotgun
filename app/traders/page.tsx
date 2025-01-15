@@ -114,8 +114,8 @@ const Traders = () => {
             className="ml-4 w-fit"
             onChange={(val) => setParams({ activeTab: val })}
             tabs={[
-              { label: "Discovery", value: "discovery" },
-              { label: "Copiers", value: "copiers" },
+              { label: "Trader Discovery", value: "discovery" },
+              { label: "Copy Trade", value: "copiers" },
             ]}
           />
 

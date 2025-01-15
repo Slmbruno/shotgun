@@ -48,7 +48,7 @@ const SpotsTable = ({}: Props) => {
 
   const tableContainerRef = useRef<HTMLDivElement>(null)
 
-  const [{ page, pageSize, sortBy, sortDir, favorites }, setParams] = useQueryStates({
+  const [{ page, pageSize, sortBy, sortDir /* favorites */ }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     favorites: parseAsBoolean,
@@ -158,10 +158,10 @@ const SpotsTable = ({}: Props) => {
                 className={cn("", {
                   "bg-gradient-to-r from-white/5 to-white/0":
                     row.original.wallet_address === wallet?.address,
-                  "opacity-60":
-                    lastSeenTraders[row.original.wallet_address] &&
-                    !favorites &&
-                    row.original.wallet_address !== wallet?.address,
+                  // "opacity-60":
+                  //   lastSeenTraders[row.original.wallet_address] &&
+                  //   !favorites &&
+                  //   row.original.wallet_address !== wallet?.address,
                 })}
               >
                 {row.getVisibleCells().map((cell) => (

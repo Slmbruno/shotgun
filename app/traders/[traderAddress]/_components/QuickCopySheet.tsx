@@ -25,7 +25,7 @@ const QuickCopySheet = ({ data, children }: Props) => {
           Quick Copy
         </SheetTitle>
 
-        <form className="px-6">
+        <form className="size-full overflow-auto px-6">
           <div className="space-y-3 py-4">
             <p>Copy From</p>
             <Input value={data?.wallet_address} className="shrink-0" />
