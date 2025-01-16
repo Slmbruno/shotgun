@@ -77,7 +77,7 @@ const Header = () => {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center px-6">
         <Link href="/overview" className="text-lg font-semibold">
-          Shotgun
+          SHOTGUN
         </Link>
 
         <nav className="custom-scrollbar scrollbar-hide mx-8 flex h-full items-center gap-2 overflow-auto">
