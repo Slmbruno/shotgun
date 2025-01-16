@@ -131,7 +131,7 @@ const NotificationsPage = () => {
 
       <section className="flex items-center justify-between p-4">
         <p className="text-text-secondary">
-          By unlinking FARNELX to your telegram account you’ll stop receiving notifications through
+          By unlinking Shotgun to your telegram account you’ll stop receiving notifications through
           telegram.
         </p>
         <button className="rounded-[10px] border border-destructive px-4 py-2 text-destructive">
