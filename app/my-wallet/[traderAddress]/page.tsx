@@ -78,20 +78,23 @@ const MyWalletPage = () => {
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
-  const { address } = useParams<{ address: string }>()
+  const { traderAddress } = useParams<{ traderAddress: string }>()
 
-  const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
-  const aggregatedTierStatsQuery = useTierStatsQuery(address, null, Tier.ALL_TIME)
+  const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
+  const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
 
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStatsQuery.data?.protocols.includes(entry)
   )
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
+  const { data: tableData, isLoading } = useTraderTradesQuery(traderAddress, protocol)
 
   const wallets = useAccountStore((s) => s.wallets)
 
-  const myWallet = useMemo(() => wallets.find((w) => w.address === address), [address, wallets])
+  const myWallet = useMemo(
+    () => wallets.find((w) => w.address === traderAddress),
+    [traderAddress, wallets]
+  )
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -115,10 +118,10 @@ const MyWalletPage = () => {
     if (activeTab === "Holdings") return <HoldingsTable />
     if (activeTab === "Activity") return <ActivityTable />
     if (activeTab === "Open Orders") {
-      return <OpenOrdersTable address={address} protocol={protocol} />
+      return <OpenOrdersTable address={traderAddress} protocol={protocol} />
     }
     if (activeTab === "Copy Trade Activity") {
-      return <OrdersHistoryTable address={address} protocol={protocol} />
+      return <OrdersHistoryTable address={traderAddress} protocol={protocol} />
     }
     if (activeTab === "Activity Feed") {
       return (
@@ -142,7 +145,7 @@ const MyWalletPage = () => {
       return <CopiersTable />
     }
     if (activeTab === "Token Performance") {
-      return <TokenPerformanceTable address={address} />
+      return <TokenPerformanceTable address={traderAddress} />
     }
 
     if (activeTab === "Trader Activity") {
@@ -159,20 +162,20 @@ const MyWalletPage = () => {
   return (
     <div className="flex size-full flex-col p-6">
       <Head>
-        <title>{formatAddress(address)}</title>
+        <title>{formatAddress(traderAddress)}</title>
       </Head>
 
       <div className="mb-4 flex items-center justify-between gap-20">
         <div>
           <div className="flex items-center gap-3 truncate">
-            <Identicon string={address} size={24} />
+            <Identicon string={traderAddress} size={24} />
 
             <div className="flex items-center gap-2 truncate">
               <p className="truncate text-base">
                 {/* //TODO */}
                 {myWallet?.name !== "" ? myWallet?.name : formatAddress(myWallet?.address || "")}
               </p>
-              <p className="text-xs text-[#777E8C]">({formatAddress(address)})</p>
+              <p className="text-xs text-[#777E8C]">({formatAddress(traderAddress)})</p>
             </div>
 
             {aggregatedTierStatsQuery.isLoading ? (
@@ -197,7 +200,7 @@ const MyWalletPage = () => {
               </Tooltip>
             )}
 
-            <CopyButton text={address} size={16} />
+            <CopyButton text={traderAddress} size={16} />
 
             <Tooltip>
               <TooltipTrigger asChild>
@@ -265,45 +268,45 @@ const MyWalletPage = () => {
           </div>
         </div>
 
+        {myWallet && (
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <p className="text-4xl font-bold">{formatCurrency(123.23)}</p>
+              <div className="text-base">
+                <p>Remaining in wallet</p>
+                <p>USDC deposited on Arbitrum</p>
+              </div>
+            </div>
+
+            <div className="flex w-full gap-4">
+              <DepositDialog />
+              <Button className="w-full" variant="outline">
+                Withdraw
+              </Button>
+            </div>
+          </div>
+        )}
+
         <div className="flex items-center gap-4">
-          {lastSeen[address] && FEATURE_FlAGS.DEV_ENV === "true" && (
+          {lastSeen[traderAddress] && FEATURE_FlAGS.DEV_ENV === "true" && (
             <p className="text-nowrap text-text-muted">
-              Last seen {getEllapsedTime(lastSeen[address])}
+              Last seen {getEllapsedTime(lastSeen[traderAddress])}
             </p>
           )}
 
-          {myWallet ? (
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-3">
-                <p className="text-4xl font-bold">{formatCurrency(123.23)}</p>
-                <div className="text-base">
-                  <p>Remaining in wallet</p>
-                  <p>USDC deposited on Arbitrum</p>
-                </div>
-              </div>
-
-              <div className="flex w-full gap-4">
-                <DepositDialog />
-                <Button className="w-full" variant="outline">
-                  Withdraw
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <QuickCopySheet>
-              <Button className="gap-2" size="sm">
-                <Target className="size-4 shrink-0 stroke-black" />
-                <span className="text-white">COPY TRADER</span>
-              </Button>
-            </QuickCopySheet>
-          )}
+          <QuickCopySheet>
+            <Button className="gap-2" size="sm">
+              <Target className="size-4 shrink-0 stroke-black" />
+              <span className="text-white">{myWallet ? "Create Copy Trade" : "COPY TRADER"}</span>
+            </Button>
+          </QuickCopySheet>
         </div>
       </div>
 
       {perpsTab === "Perps" ? (
-        <TraderStats traderAddress={address} protocol={protocol} />
+        <TraderStats traderAddress={traderAddress} protocol={protocol} />
       ) : (
-        <SpotStats traderAddress={address} />
+        <SpotStats traderAddress={traderAddress} />
       )}
 
       <div className="flex items-center justify-between">
