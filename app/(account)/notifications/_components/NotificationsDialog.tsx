@@ -6,7 +6,7 @@ import { Bell } from "lucide-react"
 
 import { useGlobalActivityFeedQuery } from "~/app/overview/hooks"
 
-import { ActivityFeed } from "~/app/traders/components"
+import { ActivityFeed } from "~/app/(traders)/perps/_components"
 import { Button } from "~/components/ui"
 import {
   Dialog,

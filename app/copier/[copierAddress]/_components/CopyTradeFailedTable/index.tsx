@@ -15,7 +15,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
+import { ChainKeys } from "~/types/chains"
 import { cn } from "~/utils"
 import { columns } from "./columns"
 import data from "./mockdata.json"

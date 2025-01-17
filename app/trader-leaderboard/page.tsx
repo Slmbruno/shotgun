@@ -2,9 +2,11 @@
 
 import React, { useMemo, useState } from "react"
 
-import useTraderRankQuery, { TraderRank } from "../traders/[traderAddress]/hooks/useTraderRankQuery"
+import useTraderRankQuery, {
+  TraderRank,
+} from "../(traders)/perps/[address]/_hooks/useTraderRankQuery"
 
-import TraderRanksTable from "../traders/[traderAddress]/_components/TraderRanksTable"
+import TraderRanksTable from "../(traders)/perps/[address]/_components/TraderRanksTable"
 import { TabSwitch } from "~/components/ui"
 
 import { ProtocolKeys } from "~/constants/protocols"

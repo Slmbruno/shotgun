@@ -2,7 +2,7 @@ import React from "react"
 
 import { useCurrencyFormatter } from "../../../hooks"
 import useReferralStatsQuery from "../../referral/hooks/useReferralStatsQuery"
-import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
+import { useGetUserAccount } from "~/app/(traders)/favorites/_hooks"
 
 import ConnectButton from "../../../components/ConnectButton"
 import { Separator, Skeleton } from "../../../components/ui"

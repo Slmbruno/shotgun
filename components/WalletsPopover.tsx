@@ -29,7 +29,7 @@ const WalletsPopover = () => {
         {wallets.map((entry, index) => (
           <button
             key={index}
-            onClick={() => wallet && router.push(`/traders/${entry.apiKey}`)}
+            onClick={() => wallet && router.push(`/perps/${entry.apiKey}`)}
             className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-none hover:bg-hover-secondary hover:text-white lg:text-sm"
           >
             <div className="flex items-center gap-2">

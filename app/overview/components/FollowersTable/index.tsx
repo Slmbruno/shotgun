@@ -4,7 +4,7 @@ import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useTradersQuery } from "~/app/traders/hooks"
+import { useTradersQuery } from "~/app/(traders)/perps/_hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -96,7 +96,7 @@ const FollowersTable = ({ protocol }: Props) => {
                 onClick={() =>
                   !isLoading &&
                   router.push(
-                    `/traders/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
+                    `/perps/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
                   )
                 }
               >

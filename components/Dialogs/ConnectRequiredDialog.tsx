@@ -1,7 +1,6 @@
 import React from "react"
 
-import useCreateUserMutation from "~/app/traders/hooks/favorites/useCreateUserMutation"
-import useGetUserAccount from "~/app/traders/hooks/favorites/useGetUserAccount"
+import { useCreateUserMutation, useGetUserAccount } from "~/app/(traders)/favorites/_hooks"
 
 import { useAccountStore } from "~/stores"
 import { Button } from "../ui"

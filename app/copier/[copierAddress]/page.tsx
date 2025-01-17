@@ -10,8 +10,8 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import ActivityTable from "./_components/ActivityTable"
 import CopyTradeFailedTable from "./_components/CopyTradeFailedTable"
-import CopyTradeActionsCell from "~/app/traders/components/CopiersTable/CopyTradeActionsCell"
-import MainTab from "~/app/traders/components/MainTab"
+import CopyTradeActionsCell from "~/app/(traders)/perps/_components/CopiersTable/CopyTradeActionsCell"
+import MainTab from "~/app/(traders)/perps/_components/MainTab"
 import Identicon from "~/components/Identicon"
 import CopyButton from "~/components/ui/CopyButton"
 
@@ -31,7 +31,7 @@ const CopierPage = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link
-            href="/traders?activeTab=copiers"
+            href="/perps?activeTab=copiers"
             className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
           >
             <ArrowLeft className="size-5" />

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 import Head from "next/head"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import useGetUserAccount from "../traders/hooks/favorites/useGetUserAccount"
+import { useGetUserAccount } from "../(traders)/favorites/_hooks"
 import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "./hooks"
 
 import { Separator, Skeleton, TabButton } from "../../components/ui"
@@ -86,8 +86,8 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
 
-  const referralStatsQuery = useReferralStatsQuery()
   const userAccountQuery = useGetUserAccount()
+  const referralStatsQuery = useReferralStatsQuery()
   const referralTimeSeriesQuery = useReferralTimeSeriesQuery(tier)
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {

@@ -21,8 +21,8 @@ import WalletsDropdown from "./WalletsDropdown"
 export const navItems: NavigationRoute[] = [
   { text: "Overview", route: "/overview" },
   { text: "Trade", route: "/trade" },
-  { text: "Perps Traders", route: "/traders" },
-  { text: "Spot Traders", route: "/spot-traders" },
+  { text: "Perps Traders", route: "/perps" },
+  { text: "Spot Traders", route: "/spots" },
   { text: "Orders", route: "/orders" },
   { text: "Markets", route: "/markets" },
   { text: "Referral", route: "/referral" },

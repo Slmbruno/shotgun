@@ -224,7 +224,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <p className="text-[#ABAEB9]">Trader</p>
 
                 <a
-                  href={`/traders/${trade.wallet_address}`}
+                  href={`/perps/${trade.wallet_address}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-1 lg:gap-2"

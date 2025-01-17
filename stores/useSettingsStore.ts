@@ -43,6 +43,8 @@ interface Actions {
 
 export interface SettingsState {
   filters: Filters
+  spotFilters: Filters
+
   globalColumnVisibility: VisibilityState
   favorites: {
     fr: string[]
@@ -64,6 +66,7 @@ const useSettingsStore = create<SettingsState>()(
     immer((set, get) => ({
       wallet: null,
       filters: initialFiltersState,
+      spotFilters: [],
 
       devMode: false,
       globalColumnVisibility: initialGlobalColumnVisibility,

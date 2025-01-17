@@ -6,8 +6,8 @@ import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useCurrencyFormatter } from "~/hooks"
 
-import CopyTradeActionsCell from "~/app/traders/components/CopiersTable/CopyTradeActionsCell"
-import MainTab from "~/app/traders/components/MainTab"
+import CopyTradeActionsCell from "~/app/(traders)/perps/_components/CopiersTable/CopyTradeActionsCell"
+import MainTab from "~/app/(traders)/perps/_components/MainTab"
 import Identicon from "~/components/Identicon"
 import CopyButton from "~/components/ui/CopyButton"
 import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"

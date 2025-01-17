@@ -13,8 +13,8 @@ import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import PerpsSwitch from "../../components/PerpsSwitch"
 import { Image } from "../../components/ui"
 import * as Select from "../../components/ui/Select"
-import ActivityFeed from "../traders/components/ActivityFeed"
-import CopiersTable from "../traders/components/CopiersTable"
+import { ActivityFeed } from "../(traders)/perps/_components"
+import CopiersTable from "../(traders)/perps/_components/CopiersTable"
 import {
   FollowersTable,
   MarketStatsTable,
@@ -229,7 +229,7 @@ function Overview() {
             </div>
 
             <div className="grid grid-cols-1 gap-x-7 gap-y-6 xl:grid-cols-2">
-              <Wrapper title="Most Followed Traders" route="/traders">
+              <Wrapper title="Most Followed Traders" route="/perps">
                 <FollowersTable protocol={protocol} />
               </Wrapper>
               <Wrapper title="Top Open Orders" route="/orders">

@@ -8,8 +8,8 @@ import { Edit, OctagonX, Share2, Target } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
+import { useTierStatsQuery, useTraderActivityFeedQuery } from "~/app/(traders)/perps/_hooks"
 import { useTraderTradesQuery } from "~/app/orders/hooks"
-import { useTierStatsQuery, useTraderActivityFeedQuery } from "~/app/traders/hooks"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import ActivityTable from "./_components/ActivityTable"
@@ -17,22 +17,22 @@ import HoldingsTable from "./_components/HoldingsTable"
 import RecentPnLTable from "./_components/RecentPnLTable"
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
 import WalletSettingsSheet from "~/app/(account)/manage-wallets/_components/WalletSettingsSheet"
-import SpotStats from "~/app/spot-traders/[spotAddress]/_components/SpotStats"
-import TokenPerformanceTable from "~/app/spot-traders/[spotAddress]/_components/TokenPerformanceTable"
-import TradeActivityTable from "~/app/spot-traders/[spotAddress]/_components/TradeActivityTable"
-import OpenOrdersTable from "~/app/traders/[traderAddress]/_components/OpenOrdersTable"
-import OrdersHistoryTable from "~/app/traders/[traderAddress]/_components/OrdersHistoryTable"
-import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
-import TraderStats from "~/app/traders/[traderAddress]/_components/TraderStats"
-import { ActivityFeed } from "~/app/traders/components"
-import CopiersTable from "~/app/traders/components/CopiersTable"
-import MainTab from "~/app/traders/components/MainTab"
+import { ActivityFeed } from "~/app/(traders)/perps/_components"
+import CopiersTable from "~/app/(traders)/perps/_components/CopiersTable"
+import MainTab from "~/app/(traders)/perps/_components/MainTab"
+import OpenOrdersTable from "~/app/(traders)/perps/[address]/_components/OpenOrdersTable"
+import OrdersHistoryTable from "~/app/(traders)/perps/[address]/_components/OrdersHistoryTable"
+import QuickCopySheet from "~/app/(traders)/perps/[address]/_components/QuickCopySheet"
+import TraderStats from "~/app/(traders)/perps/[address]/_components/TraderStats"
+import SpotStats from "~/app/(traders)/spots/[address]/_components/SpotStats"
+import TokenPerformanceTable from "~/app/(traders)/spots/[address]/_components/TokenPerformanceTable"
+import TradeActivityTable from "~/app/(traders)/spots/[address]/_components/TradeActivityTable"
 import Identicon from "~/components/Identicon"
 import Loader from "~/components/Loader"
 import { Button, Skeleton, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { getTraderTag } from "~/app/traders/[traderAddress]/utils"
+import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
 import { FEATURE_FlAGS } from "~/lib/featureFlags"
 import { useAccountStore } from "~/stores"
 import { envEnabledProtocols, PROTOCOLS } from "../../../constants/protocols"
@@ -78,23 +78,20 @@ const MyWalletPage = () => {
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
-  const { traderAddress } = useParams<{ traderAddress: string }>()
+  const { address } = useParams<{ address: string }>()
 
-  const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
-  const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
+  const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
+  const aggregatedTierStatsQuery = useTierStatsQuery(address, null, Tier.ALL_TIME)
 
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStatsQuery.data?.protocols.includes(entry)
   )
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(traderAddress, protocol)
+  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
 
   const wallets = useAccountStore((s) => s.wallets)
 
-  const myWallet = useMemo(
-    () => wallets.find((w) => w.address === traderAddress),
-    [traderAddress, wallets]
-  )
+  const myWallet = useMemo(() => wallets.find((w) => w.address === address), [address, wallets])
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -118,10 +115,10 @@ const MyWalletPage = () => {
     if (activeTab === "Holdings") return <HoldingsTable />
     if (activeTab === "Activity") return <ActivityTable />
     if (activeTab === "Open Orders") {
-      return <OpenOrdersTable address={traderAddress} protocol={protocol} />
+      return <OpenOrdersTable address={address} protocol={protocol} />
     }
     if (activeTab === "Copy Trade Activity") {
-      return <OrdersHistoryTable address={traderAddress} protocol={protocol} />
+      return <OrdersHistoryTable address={address} protocol={protocol} />
     }
     if (activeTab === "Activity Feed") {
       return (
@@ -145,7 +142,7 @@ const MyWalletPage = () => {
       return <CopiersTable />
     }
     if (activeTab === "Token Performance") {
-      return <TokenPerformanceTable />
+      return <TokenPerformanceTable address={address} />
     }
 
     if (activeTab === "Trader Activity") {
@@ -162,20 +159,20 @@ const MyWalletPage = () => {
   return (
     <div className="flex size-full flex-col p-6">
       <Head>
-        <title>{formatAddress(traderAddress)}</title>
+        <title>{formatAddress(address)}</title>
       </Head>
 
       <div className="mb-4 flex items-center justify-between gap-20">
         <div>
           <div className="flex items-center gap-3 truncate">
-            <Identicon string={traderAddress} size={24} />
+            <Identicon string={address} size={24} />
 
             <div className="flex items-center gap-2 truncate">
               <p className="truncate text-base">
                 {/* //TODO */}
                 {myWallet?.name !== "" ? myWallet?.name : formatAddress(myWallet?.address || "")}
               </p>
-              <p className="text-xs text-[#777E8C]">({formatAddress(traderAddress)})</p>
+              <p className="text-xs text-[#777E8C]">({formatAddress(address)})</p>
             </div>
 
             {aggregatedTierStatsQuery.isLoading ? (
@@ -200,7 +197,7 @@ const MyWalletPage = () => {
               </Tooltip>
             )}
 
-            <CopyButton text={traderAddress} size={16} />
+            <CopyButton text={address} size={16} />
 
             <Tooltip>
               <TooltipTrigger asChild>
@@ -269,9 +266,9 @@ const MyWalletPage = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          {lastSeen[traderAddress] && FEATURE_FlAGS.DEV_ENV === "true" && (
+          {lastSeen[address] && FEATURE_FlAGS.DEV_ENV === "true" && (
             <p className="text-nowrap text-text-muted">
-              Last seen {getEllapsedTime(lastSeen[traderAddress])}
+              Last seen {getEllapsedTime(lastSeen[address])}
             </p>
           )}
 
@@ -304,9 +301,9 @@ const MyWalletPage = () => {
       </div>
 
       {perpsTab === "Perps" ? (
-        <TraderStats traderAddress={traderAddress} protocol={protocol} />
+        <TraderStats traderAddress={address} protocol={protocol} />
       ) : (
-        <SpotStats traderAddress={traderAddress} protocol={protocol} />
+        <SpotStats traderAddress={address} />
       )}
 
       <div className="flex items-center justify-between">

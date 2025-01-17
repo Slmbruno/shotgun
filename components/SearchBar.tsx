@@ -146,7 +146,7 @@ const SearchBar = () => {
             <Button
               className="w-full"
               onClick={() => {
-                router.push(`/traders/${showTraderChoiceDialog}`)
+                router.push(`/perps/${showTraderChoiceDialog}`)
                 setShowTraderChoiceDialog("")
               }}
             >
@@ -155,7 +155,7 @@ const SearchBar = () => {
             <Button
               className="w-full"
               onClick={() => {
-                router.push(`/spot-traders/${showTraderChoiceDialog}`)
+                router.push(`/spots/${showTraderChoiceDialog}`)
                 setShowTraderChoiceDialog("")
               }}
             >

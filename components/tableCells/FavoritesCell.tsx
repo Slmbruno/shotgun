@@ -1,9 +1,9 @@
 import { Check } from "lucide-react"
 
-import FavoritesButton from "~/app/favorites/_components/FavoritesButton"
-import { useTableContainer } from "~/app/traders/components/TradersTable/context"
+import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButton"
+import { useTableContainer } from "~/app/(traders)/perps/_components/TradersTable/context"
 
-import { Spot } from "~/app/spot-traders/types"
+import { Spot } from "~/app/(traders)/spots/types"
 import { useAccountStore } from "../../stores"
 import { TraderStats } from "../../types"
 

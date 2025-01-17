@@ -12,7 +12,7 @@ const config = {
   useTabs: false,
   plugins: ["@ianvs/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
   tailwindConfig: "./tailwind.config.ts",
-  tailwindFunctions: ["clsx"],
+  tailwindFunctions: ["cn", "cva"],
   importOrder: [
     "^(react/(.*)$)|^(react$)|^(react-native(.*)$)",
     "^(next/(.*)$)|^(next$)",

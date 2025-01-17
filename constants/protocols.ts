@@ -1,4 +1,4 @@
-import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
+import { ChainKeys } from "~/types/chains"
 
 // Ordered specifically to match the order of the UI
 export enum ProtocolKeys {
