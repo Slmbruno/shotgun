@@ -72,6 +72,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         Trader: withFilters,
         leverage: isDesktop,
         "Paid Fees": isDesktop,
+        Protocols: process.env.NEXT_PUBLIC_DEV_ENV === "true",
       }),
       [isDesktop, isOpen, withFilters]
     )

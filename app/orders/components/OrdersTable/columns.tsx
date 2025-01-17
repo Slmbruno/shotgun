@@ -2,7 +2,9 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Clock, Skull } from "lucide-react"
 
 import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
+import { Image } from "~/components/ui"
 
+import { PROTOCOLS } from "~/constants/protocols"
 import { Trade, TradeStatus } from "~/types"
 import { cn, getTimeDifference } from "~/utils"
 import OrdersSizeCell from "./OrdersSizeCell"
@@ -27,6 +29,18 @@ export const columns = [
         )}
       >
         {row.original.is_long ? "LONG" : "SHORT"}
+      </div>
+    ),
+  }),
+  columnHelper.display({
+    header: "Protocol",
+    cell: ({ row }) => (
+      <div>
+        <Image
+          className="size-4 rounded-full"
+          alt=""
+          src={PROTOCOLS[row.original.protocol].image}
+        ></Image>
       </div>
     ),
   }),

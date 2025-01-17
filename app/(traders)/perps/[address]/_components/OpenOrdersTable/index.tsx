@@ -1,10 +1,11 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsString, useQueryStates } from "nuqs"
 
 import { useTraderTradesQuery } from "~/app/orders/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import { TradeDetailsSheet } from "~/app/orders/components"
 import { Skeleton } from "~/components/ui"
@@ -38,6 +39,15 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
 
   const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
 
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        Protocols: process.env.NEXT_PUBLIC_DEV_ENV === "true",
+      }),
+      []
+    )
+  )
+
   const data = useMemo<Trade[]>(
     () => (isLoading ? Array(10).fill({}) : tableData?.filter((e) => e.status === "OPEN") || []),
     [isLoading, tableData]
@@ -54,6 +64,8 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
   const table = useReactTable<Trade>({
     data,
     columns: columnsData,
+    state: { columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,

@@ -2,7 +2,9 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import LiquidationBar from "~/components/LiquidationBar"
 import { Cell, EntryCell } from "~/components/tableCells"
+import { Image } from "~/components/ui"
 
+import { PROTOCOLS } from "~/constants/protocols"
 import { Trade } from "~/types"
 import { cn } from "~/utils"
 import { formatAmount } from "~/utils/format"
@@ -26,6 +28,16 @@ export const columns = [
   columnHelper.display({
     header: "Entry",
     cell: ({ row }) => <EntryCell row={row} />,
+  }),
+  columnHelper.display({
+    header: "Protocol",
+    cell: ({ row }) => (
+      <Image
+        className="size-4 rounded-full"
+        alt=""
+        src={PROTOCOLS[row.original.protocol].image}
+      ></Image>
+    ),
   }),
   columnHelper.accessor("size", {
     header: "Size",

@@ -46,6 +46,7 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
         PnL: true,
         "Unr. PnL": false,
         "Liq. Price": false,
+        Protocols: process.env.NEXT_PUBLIC_DEV_ENV === "true",
       }),
       []
     )
