@@ -1,0 +1,118 @@
+export const formatAddress = (address: string, addressCap?: number) => {
+  const cap = addressCap ?? 4
+
+  if (address.length <= cap * 2) return address
+
+  const initialSubstring = address.substring(0, cap)
+
+  // last cap characters
+  const finalSubstring = address.substring(address.length - cap)
+
+  const formattedAddress = initialSubstring + "..." + finalSubstring
+
+  return formattedAddress
+}
+
+interface FormatOptions {
+  decimals?: number
+  abbreviate?: boolean
+  signal?: boolean
+  absolute?: boolean
+  precision?: number
+}
+
+export const formatAmount = (value?: number | string | null, options?: FormatOptions): string => {
+  if (value === undefined || value === null) return "--/--"
+
+  const numberValue = Number(value)
+  const absValue = Math.abs(numberValue)
+
+  const prefix = numberValue < 0 && !options?.absolute ? "-" : options?.signal ? "+" : ""
+
+  if (options?.abbreviate && absValue >= 1000) {
+    return prefix + abbreviate(absValue)
+  }
+
+  if (options?.precision) {
+    return prefix + formatValueWithPrecision(absValue, options.precision ?? 2)
+  }
+
+  return prefix + formatValue(absValue, options?.decimals ?? 2)
+}
+
+export const formatPercentage = (number?: number | string | null, options?: FormatOptions) => {
+  if (number === undefined || number === null) return "--/--"
+
+  const decimalPlaces = options?.decimals ?? 2
+
+  const percentage = Number(number)
+
+  const absValue = Math.abs(percentage)
+  const prefix = percentage < 0 ? "-" : ""
+
+  return prefix + absValue.toFixed(decimalPlaces) + "%"
+}
+
+function formatValueWithPrecision(value: number, precision: number) {
+  // Use toPrecision to handle precision, ensuring the result is not in exponential form
+  let formattedValue = value.toPrecision(precision)
+
+  // If the result includes exponential notation, force it to fixed-point format
+  if (formattedValue.includes("e")) {
+    formattedValue = value.toFixed(precision)
+  }
+
+  // Split the formatted value into integer and decimal parts
+  const [integerPart, decimalPart] = formattedValue.split(".")
+
+  // Format only the integer part with commas, if the integer part exists and is greater than or equal to 1
+  const formattedIntegerPart =
+    Math.abs(Number(integerPart)) >= 1
+      ? integerPart?.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+      : integerPart
+
+  // Recombine the integer and decimal parts (if the decimal part exists)
+  formattedValue = decimalPart ? `${formattedIntegerPart}.${decimalPart}` : formattedIntegerPart
+
+  // Remove any unnecessary trailing zeros after the decimal point
+  formattedValue = formattedValue.replace(/(\.\d*?[1-9])0+|\.0*$/, "$1")
+
+  return formattedValue
+}
+
+function formatValue(value: number, decimalPlaces: number) {
+  // Format the number with commas and appropriate decimal places
+  let formattedValue = value.toFixed(decimalPlaces).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+
+  if (decimalPlaces === 0) {
+    formattedValue = formattedValue.replace(/\.00$/, "") // remove the decimal point and any decimals
+  }
+
+  return formattedValue
+}
+
+// Shorten long numbers to K, M, B ...
+export function abbreviate(num: number, voting?: boolean) {
+  const si = [
+    { v: 1e3, s: "k" },
+    { v: 1e6, s: "M" },
+    { v: 1e9, s: "B" },
+    { v: 1e12, s: "T" },
+    { v: 1e15, s: "P" },
+    { v: 1e18, s: "E" },
+  ]
+
+  let index = si.length - 1
+
+  for (index = si.length - 1; index > 0; index--) {
+    if (num >= si[index].v) {
+      break
+    }
+  }
+
+  if (voting) {
+    return Math.trunc(num / si[index].v) + si[index].s
+  }
+
+  return (num / si[index].v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1") + si[index].s
+}

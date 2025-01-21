@@ -1,0 +1,53 @@
+"use client"
+
+import { useState } from "react"
+import { Pressable, View } from "react-native"
+import * as Clipboard from "expo-clipboard"
+
+import { Check } from "~/lib/icons/Check"
+import { Copy } from "~/lib/icons/Copy"
+import { cn } from "~/utils"
+
+type Props = {
+  text: string
+  size?: number
+}
+
+const CopyButton = ({ text, size = 16 }: Props) => {
+  const [copied, setCopied] = useState(false)
+
+  const copyToClipboard = async () => {
+    await Clipboard.setStringAsync(text)
+  }
+
+  const handleCopy = () => {
+    copyToClipboard()
+    setCopied(true)
+    setTimeout(() => setCopied(false), 500)
+  }
+
+  return (
+    <View className="relative">
+      <Pressable
+        onPress={handleCopy}
+        className="focus-visible:outline-ring/70 rounded-e-lg border border-transparent text-[#5A5C65] outline-offset-2 transition-colors hover:text-text-secondary focus-visible:text-text focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed"
+      >
+        <View
+          className={cn("transition-all", copied ? "scale-100 opacity-100" : "scale-0 opacity-0")}
+        >
+          <Check className="stroke-emerald-500" size={size} strokeWidth={2} />
+        </View>
+        <View
+          className={cn(
+            "absolute transition-all",
+            copied ? "scale-0 opacity-0" : "scale-100 opacity-100"
+          )}
+        >
+          <Copy size={size} strokeWidth={2} />
+        </View>
+      </Pressable>
+    </View>
+  )
+}
+
+export default CopyButton
