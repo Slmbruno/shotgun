@@ -47,14 +47,14 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Realized PnL",
-    cell: ({}) => {
+    cell: ({ row }) => {
       // if (row.original.realized_pnl === null && row.original.realized_roi === null) {
       //   return <p className="text-[#777E8C]">HODL</p>
       // }
 
       return (
         <div className="text-end">
-          <Cell value={undefined /* row.original.realized_pnl */} decimals={2} />
+          <Cell value={row.original.pnl} decimals={2} />
           <Cell value={undefined /* row.original.realized_roi */} percentage className="text-xs" />
         </div>
       )
@@ -73,10 +73,8 @@ export const columns = [
     header: "Buy (Avg.)",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.buy_amount} decimals={2} />
-        <p className="text-text-muted">
-          {row.original.avg_buy_price_sum / (row.original.number_buys + row.original.number_sells)}
-        </p>
+        <Cell colorCoded={false} value={row.original.buy_avg} decimals={2} />
+        <p className="text-text-muted">--/--</p>
       </div>
     ),
   }),
@@ -84,10 +82,8 @@ export const columns = [
     header: "Sell (Avg.)",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.sell_amount} decimals={2} />
-        <p className="text-text-muted">
-          {row.original.avg_sell_price_sum / (row.original.number_buys + row.original.number_sells)}
-        </p>
+        <Cell colorCoded={false} value={row.original.sell_avg} decimals={2} />
+        <p className="text-text-muted">--/--</p>
       </div>
     ),
   }),

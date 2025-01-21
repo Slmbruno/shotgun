@@ -35,7 +35,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Trades",
-    cell: ({ row }) => <p>{row.original.orders}</p>,
+    cell: ({ row }) => <p>{row.original.total_trades}</p>,
   }),
   columnHelper.display({
     header: "Win Rate",
