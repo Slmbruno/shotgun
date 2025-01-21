@@ -11,11 +11,11 @@ const useReferralStatsQuery = () => {
   const wallet = useAccountStore((s) => s.wallet)
 
   return useQuery<ReferralStats>({
-    queryKey: queryKeys.referralStats(wallet?.address || ""),
+    queryKey: queryKeys.referralStats(wallet?.address ?? ""),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/referrals/user_total_referral_stats`)
 
-      url.searchParams.append("user_address", wallet?.address || "")
+      url.searchParams.append("user_address", wallet?.address ?? "")
 
       const res = await fetch(url.toString())
 

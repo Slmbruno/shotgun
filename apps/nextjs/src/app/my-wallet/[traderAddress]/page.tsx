@@ -33,7 +33,7 @@ import { Button, Skeleton, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
-import { FEATURE_FlAGS } from "~/lib/featureFlags"
+import { env } from "~/env"
 import { useAccountStore } from "~/stores"
 import { envEnabledProtocols, PROTOCOLS } from "../../../constants/protocols"
 import { Tier } from "../../../types"
@@ -49,7 +49,7 @@ const spotTabs = [
 ]
 type SpotTab = (typeof spotTabs)[number]
 
-if (FEATURE_FlAGS.DEV_ENV === "true") {
+if (env.NEXT_PUBLIC_DEV_ENV === "true") {
   spotTabs.push("Trader Stats", "Related Wallets")
 }
 
@@ -63,7 +63,7 @@ const perpTabs = [
   "Deposit/Widthrawal History",
 ]
 
-if (FEATURE_FlAGS.DEV_ENV === "true") {
+if (env.NEXT_PUBLIC_DEV_ENV === "true") {
   perpTabs.push("Trader Stats", "Activity Feed", "Transactions", "Related Wallets")
 }
 
@@ -173,7 +173,7 @@ const MyWalletPage = () => {
             <div className="flex items-center gap-2 truncate">
               <p className="truncate text-base">
                 {/* //TODO */}
-                {myWallet?.name !== "" ? myWallet?.name : formatAddress(myWallet?.address || "")}
+                {myWallet?.name !== "" ? myWallet?.name : formatAddress(myWallet.address || "")}
               </p>
               <p className="text-xs text-[#777E8C]">({formatAddress(traderAddress)})</p>
             </div>
@@ -181,12 +181,12 @@ const MyWalletPage = () => {
             {aggregatedTierStatsQuery.isLoading ? (
               <Skeleton className="flex size-4 rounded-full" />
             ) : (
-              getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0)
+              getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
             )}
 
             <div className="mr-1 h-4 w-px bg-border-secondary" />
 
-            {(FEATURE_FlAGS.DEV_ENV === "true" || myWallet) && (
+            {(env.NEXT_PUBLIC_DEV_ENV === "true" || myWallet) && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button>
@@ -216,7 +216,7 @@ const MyWalletPage = () => {
 
             <WalletSettingsSheet />
 
-            {FEATURE_FlAGS.DEV_ENV === "true" && (
+            {env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button>
@@ -288,7 +288,7 @@ const MyWalletPage = () => {
         )}
 
         <div className="flex items-center gap-4">
-          {lastSeen[traderAddress] && FEATURE_FlAGS.DEV_ENV === "true" && (
+          {lastSeen[traderAddress] && env.NEXT_PUBLIC_DEV_ENV === "true" && (
             <p className="text-nowrap text-text-muted">
               Last seen {getEllapsedTime(lastSeen[traderAddress])}
             </p>

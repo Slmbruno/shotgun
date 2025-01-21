@@ -41,8 +41,8 @@ const useOpenInterestByTokensAndProtocols = (args: OIByTokensAndProtocolsArgs) =
 
       url.searchParams.append("aggregate_by", args.aggregateBy.toString() || "")
 
-      args.tokens?.forEach((token) => url.searchParams.append("tokens", token))
-      args.protocols?.forEach((protocol) => url.searchParams.append("protocols", protocol))
+      args.tokens.forEach((token) => url.searchParams.append("tokens", token))
+      args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
       const res = await fetch(url.toString())
 

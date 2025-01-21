@@ -41,18 +41,13 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const { data, isLoading } = useTradeTimeSeries(trade.id)
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
-    if (!data || isLoading)
+    if (isLoading || !data)
       return {
         timeSeriesData: [],
         timeSeriesEvents: [],
       }
 
-    const mapSeriesData = (data: {
-      [x: string]: {
-        pnl: number
-        roi: number
-      }
-    }): TimeSeriesMap => {
+    const mapSeriesData = (data: Record<string, { pnl: number; roi: number }>): TimeSeriesMap => {
       const timeSeriesData = Object.entries(data).map((entry) => ({
         x: new Date(Number(entry[0]) * 1000).getTime(),
         y: entry[1].pnl,
@@ -65,7 +60,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     const mapEventData = (events: TimeSeriesEvents) =>
       Object.entries(events).map(([timestamp, entry]) => ({
         x: timestamp,
-        y: data.timeseries[timestamp].pnl,
+        y: data.timeseries[timestamp]?.pnl,
         stats: entry,
       }))
 
@@ -93,7 +88,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <Image
                   alt=""
                   className="size-4 rounded-full border border-border"
-                  src={trade.index_token.image || ""}
+                  src={trade.index_token.image ?? ""}
                 />
                 <p className="font-bold">{trade.index_token.denom}</p>
               </div>
@@ -179,7 +174,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               )}
               <Wrapper>
                 <p className="text-[#ABAEB9]">Entry Price</p>
-                <p>{formatCurrency(trade.actions[0].price, { precision: 2 })}</p>
+                <p>{formatCurrency(trade.actions[0]?.price, { precision: 2 })}</p>
               </Wrapper>
               <Wrapper>
                 <p className="text-[#ABAEB9]">Average Price</p>

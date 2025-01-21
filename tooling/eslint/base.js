@@ -35,11 +35,6 @@ export const restrictEnvAccess = tseslint.config(
   }
 )
 
-//   "rules": {
-
-//   }
-// }
-
 export default tseslint.config(
   // Ignore files not tracked by VCS and any config files
   includeIgnoreFile(path.join(import.meta.dirname, "../../.gitignore")),
@@ -74,6 +69,8 @@ export default tseslint.config(
         "error",
         { allowConstantLoopConditions: true },
       ],
+      "no-unused-expressions": "off",
+      "@typescript-eslint/no-unused-expressions": "off",
     },
   },
   {

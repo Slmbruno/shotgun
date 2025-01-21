@@ -89,14 +89,14 @@ const FollowersTable = ({ protocol }: Props) => {
         </TableHeader>
 
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}
                 onClick={() =>
                   !isLoading &&
                   router.push(
-                    `/perps/${row.original.wallet_address}${row.original.protocol ? `?protocol=${row.original.protocol}` : ""}`
+                    `/perps/${row.original.wallet_address}?protocol=${row.original.protocol}`
                   )
                 }
               >

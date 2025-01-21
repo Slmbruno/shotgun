@@ -61,7 +61,7 @@ const TraderCard = ({ data }: Props) => {
   const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
   const handleRowClick = () => {
-    const url = `/perps/${data.wallet_address}${data.protocol ? `?protocol=${data.protocol}` : ""}`
+    const url = `/perps/${data.wallet_address}?protocol=${data.protocol}`
 
     router.push(url)
 

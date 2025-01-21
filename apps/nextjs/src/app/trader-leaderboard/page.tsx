@@ -27,11 +27,11 @@ const TraderLeaderboard = () => {
     let selectedData: TraderRank[] = []
 
     if (activeTab === "pnl") {
-      selectedData = traderRankQuery.data?.pnl || []
+      selectedData = traderRankQuery.data?.pnl ?? []
     } else if (activeTab === "roi") {
-      selectedData = traderRankQuery.data?.roi || []
-    } else if (activeTab === "win_rate") {
-      selectedData = traderRankQuery.data?.win_rate || []
+      selectedData = traderRankQuery.data?.roi ?? []
+    } else {
+      selectedData = traderRankQuery.data?.win_rate ?? []
     }
 
     const top10Data = selectedData.slice(1)
@@ -52,7 +52,7 @@ const TraderLeaderboard = () => {
           activeTab={activeTab}
           className="mx-auto w-64"
           onChange={(val) => setActiveTab(val)}
-          tabs={tabs.map((e) => ({ label: statsKeysLabelMap[e as TierStatsKeys] ?? e, value: e }))}
+          tabs={tabs.map((e) => ({ label: statsKeysLabelMap[e as TierStatsKeys], value: e }))}
         />
 
         <h2 className="text-2xl text-red-500">Top Losers</h2>

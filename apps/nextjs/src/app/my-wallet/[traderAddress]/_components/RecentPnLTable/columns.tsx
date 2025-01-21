@@ -28,7 +28,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Unrealized",
-    cell: ({}) => (
+    cell: () => (
       <div className="text-end">
         <Cell value={0} />
         <Cell value={0} percentage />
@@ -37,11 +37,11 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Realized Profit",
-    cell: ({}) => <p>HODL</p>,
+    cell: () => <p>HODL</p>,
   }),
   columnHelper.display({
     header: "Total PRofit",
-    cell: ({}) => (
+    cell: () => (
       <div className="text-end">
         <Cell value={0} />
         <Cell value={0} percentage />
@@ -50,7 +50,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Balance",
-    cell: ({}) => (
+    cell: () => (
       <div className="text-end">
         <Cell value={0} />
         <p>0.02</p>
@@ -67,7 +67,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Bought Avg",
-    cell: ({}) => (
+    cell: () => (
       <div className="text-end">
         <Cell value={0} />
         <Cell value={0} />
@@ -76,7 +76,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Sold Avg",
-    cell: ({}) => (
+    cell: () => (
       <div className="text-end">
         <Cell value={0} />
         <Cell value={0} />

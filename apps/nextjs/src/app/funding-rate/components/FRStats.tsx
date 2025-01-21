@@ -36,7 +36,7 @@ const StatsCard = ({
                   <Skeleton className="h-5 w-20" />
                 </div>
               ))
-          : Object.entries(query.data || {}).map(([protocol, value]) => (
+          : Object.entries(query.data ?? {}).map(([protocol, value]) => (
               <div key={protocol} className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Image

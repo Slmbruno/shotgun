@@ -79,7 +79,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     return {
       data: dataSelected.data.map((entry) => ({
         name: entry.name,
-        series: mapSeriesData(entry?.data?.timeseries || {}),
+        series: mapSeriesData(entry.data?.timeseries ?? {}),
       })),
       isSeriesLoading:
         aggregateBy === "PROTOCOL"
@@ -92,7 +92,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
   const tokenPriceTimeSeries = useMemo(() => {
     return {
-      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries || {}),
+      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
       name: tokens[0] + " Price",
     }
   }, [tokenPriceTimeSeriesQuery.data?.timeseries, tokens])

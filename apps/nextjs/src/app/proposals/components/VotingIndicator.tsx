@@ -43,7 +43,9 @@ const VotingIndicator = ({ proposal, small }: Props) => {
   const { mutate: addVoteMutation, isPending: isAddLoading } = useAddVoteMutation()
   const { mutate: deleteVoteMutation, isPending: isDeleteLoading } = useDeleteVoteMutation()
 
-  const handleVoteClick = async () => {
+  const handleVoteClick = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    e.stopPropagation()
+
     if (!connectedWallet) {
       toast.info("Connect a wallet to proceed!")
       return
@@ -57,8 +59,8 @@ const VotingIndicator = ({ proposal, small }: Props) => {
       addVoteMutation({ proposalId: proposal.id, queryKey })
     }
 
-    queryClient.invalidateQueries({ queryKey: queryKeys.proposal(proposal.id) })
-    queryClient.invalidateQueries({ queryKey: queryKeys.proposals })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.proposal(proposal.id) })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.proposals })
   }
 
   return (
@@ -75,10 +77,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
           }
         )}
         disabled={isAddLoading || isDeleteLoading}
-        onClick={(e) => {
-          e.stopPropagation()
-          handleVoteClick()
-        }}
+        onClick={handleVoteClick}
       >
         <ArrowUp
           className={cn("flex-1", {

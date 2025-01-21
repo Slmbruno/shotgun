@@ -30,7 +30,7 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip } from "~/components/ui/Tooltip"
 
 import { envEnabledProtocols, PROTOCOLS } from "~/constants/protocols"
-import { FEATURE_FlAGS } from "~/lib/featureFlags"
+import { env } from "~/env"
 import { useAccountStore } from "~/stores"
 import { Tier } from "~/types"
 import { cn, copyClipboard, getEllapsedTime } from "~/utils"
@@ -45,7 +45,7 @@ const navItems: BottomMenuRoute[] = [
 
 const tabs = ["Open Orders", "Order History"]
 
-if (FEATURE_FlAGS.DEV_ENV === "true") {
+if (env.NEXT_PUBLIC_DEV_ENV === "true") {
   tabs.push("Trader Stats", "Activity Feed", "Transactions", "Related Wallets")
 }
 
@@ -139,7 +139,7 @@ const TraderPage = () => {
                 <Skeleton className="h-8 w-40" />
               ) : favoriteUser ? (
                 <div className="flex items-center gap-2 truncate">
-                  <p className="truncate text-base">{favoriteUser?.user_name}</p>
+                  <p className="truncate text-base">{favoriteUser.user_name}</p>
                   <p className="text-xs text-[#777E8C]">({formatAddress(address)})</p>
                 </div>
               ) : (
@@ -149,7 +149,7 @@ const TraderPage = () => {
               {aggregatedTierStatsQuery.isLoading ? (
                 <Skeleton className="flex size-4 rounded-full" />
               ) : (
-                getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0)
+                getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
               )}
 
               <div className="mr-1 h-4 w-px bg-border-secondary" />
@@ -170,7 +170,7 @@ const TraderPage = () => {
                 </TooltipContent>
               </Tooltip>
 
-              {FEATURE_FlAGS.DEV_ENV === "true" && (
+              {env.NEXT_PUBLIC_DEV_ENV === "true" && (
                 <>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -223,7 +223,7 @@ const TraderPage = () => {
             </div>
 
             <div className="flex items-center gap-4">
-              {lastSeen[address] && FEATURE_FlAGS.DEV_ENV === "true" && (
+              {lastSeen[address] && env.NEXT_PUBLIC_DEV_ENV === "true" && (
                 <p className="text-nowrap text-text-muted">
                   Last seen {getEllapsedTime(lastSeen[address])}
                 </p>
@@ -275,7 +275,7 @@ const TraderPage = () => {
               {aggregatedTierStatsQuery.isLoading ? (
                 <Skeleton className="flex size-6" />
               ) : (
-                getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0)
+                getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
               )}
             </div>
             <div className="h-3 w-px bg-white/5" />

@@ -30,6 +30,7 @@ import {
 } from "~/components/ui/Table"
 
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
+import { env } from "~/env"
 import { SortDir, Trade } from "~/types"
 import { cn } from "~/utils"
 import TradeDetailsSheet from "../TradeDetailsSheet"
@@ -72,7 +73,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
         Trader: withFilters,
         leverage: isDesktop,
         "Paid Fees": isDesktop,
-        Protocols: process.env.NEXT_PUBLIC_DEV_ENV === "true",
+        Protocols: env.NEXT_PUBLIC_DEV_ENV === "true",
       }),
       [isDesktop, isOpen, withFilters]
     )
@@ -123,22 +124,25 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     }
   }, [tradeId, tableData])
 
-  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+  const handleRowClick = async (
+    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
+    trade: Trade
+  ) => {
     e.stopPropagation()
 
     if (isLoading) return
 
     setIsDialogOpen(true)
     setSelectedTrade(trade)
-    setParams({ tradeId: trade.id })
+    await setParams({ tradeId: trade.id })
   }
 
-  const handleDialogClose = () => {
+  const handleDialogClose = async () => {
     setIsDialogOpen(false)
-    setParams({ tradeId: null })
+    await setParams({ tradeId: null })
   }
 
-  const onHeaderClick = (headerName: string) => {
+  const onHeaderClick = async (headerName: string) => {
     let newSortDir = SortDir.DESC
 
     if (sortBy === headerName) {
@@ -151,7 +155,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
       }
     }
 
-    setParams({ sortBy: headerName as TradesSortType, sortDir: newSortDir })
+    await setParams({ sortBy: headerName as TradesSortType, sortDir: newSortDir })
   }
 
   return (
@@ -211,7 +215,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
 
         <Table>
           <TableBody>
-            {table.getRowModel().rows?.length ? (
+            {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                   {row.getVisibleCells().map((cell) => (

@@ -39,9 +39,9 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const timeSeriesData = useMemo(() => {
-    if (!timeSeriesQuery.data || timeSeriesQuery.isLoading) return []
+    if (timeSeriesQuery.isLoading || !timeSeriesQuery.data) return []
 
-    return mapTimeSeriesData(Object.entries(timeSeriesQuery.data.timeseries || {}))
+    return mapTimeSeriesData(Object.entries(timeSeriesQuery.data.timeseries))
   }, [timeSeriesQuery.data, timeSeriesQuery.isLoading])
 
   return (
@@ -86,8 +86,8 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
               percentage
               className="font-bold"
               value={
-                tierStatsQuery.data?.wins && tierStatsQuery.data?.trade_count
-                  ? (tierStatsQuery.data?.wins / tierStatsQuery.data?.trade_count) * 100
+                tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
+                  ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
                   : null
               }
             />
@@ -136,7 +136,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : tierStatsQuery.data?.first_open_trade ? (
-            <p>{getTimeDifference(tierStatsQuery.data?.last_closed_trade)}</p>
+            <p>{getTimeDifference(tierStatsQuery.data.last_closed_trade)}</p>
           ) : (
             <span className="text-text-muted">--/--</span>
           )}
@@ -156,7 +156,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
             <Skeleton className="flex h-5 w-full" />
           ) : (
             <p>
-              {formatCurrency(tierStatsQuery.data?.avg_volume || null, { abbreviate: !isDesktop })}
+              {formatCurrency(tierStatsQuery.data?.avg_volume ?? null, { abbreviate: !isDesktop })}
             </p>
           )}
         </div>
@@ -167,7 +167,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
           ) : (
             <p>
               {tierStatsQuery.data?.first_open_trade ? (
-                getTimeDifference(tierStatsQuery.data?.first_open_trade)
+                getTimeDifference(tierStatsQuery.data.first_open_trade)
               ) : (
                 <span className="text-text-muted">--/--</span>
               )}

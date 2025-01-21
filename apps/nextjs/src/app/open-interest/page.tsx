@@ -46,21 +46,19 @@ function OpenInterest() {
 
   const tokenPriceTimeSeries = useMemo(() => {
     return {
-      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries || {}),
+      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
       name: token + " Price",
     }
   }, [tokenPriceTimeSeriesQuery, token])
 
   const seriesData = useMemo(() => {
-    if (!oiTimeSeriesQuery.data) return []
-
     const filteredData = oiTimeSeriesQuery.data.filter(
-      (entry) => Object.keys(entry?.data?.data?.timeseries || {}).length > 0
+      (entry) => Object.keys(entry?.data.data?.timeseries ?? {}).length > 0
     )
 
     return filteredData.map((entry) => ({
-      series: mapSeriesData(entry?.data?.data?.timeseries || {}),
-      name: entry?.data?.protocol,
+      series: mapSeriesData(entry?.data.data?.timeseries ?? {}),
+      name: entry?.data.protocol,
     }))
   }, [oiTimeSeriesQuery.data])
 

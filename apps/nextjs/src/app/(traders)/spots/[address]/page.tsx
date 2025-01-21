@@ -31,9 +31,8 @@ import Identicon from "~/components/Identicon"
 import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { FEATURE_FlAGS } from "~/lib/featureFlags"
+import { env } from "~/env"
 import { useAccountStore } from "~/stores"
-import { ChainKeys } from "~/types/chains"
 import { copyClipboard, getEllapsedTime } from "../../../../utils"
 import { formatAddress } from "../../../../utils/format"
 
@@ -46,7 +45,7 @@ const navItems: BottomMenuRoute[] = [
 const tabs = ["Token Performance", "Trader Activity"]
 type Tab = (typeof tabs)[number]
 
-if (FEATURE_FlAGS.DEV_ENV === "true") {
+if (env.NEXT_PUBLIC_DEV_ENV === "true") {
   tabs.push("Trader Stats", "Related Wallets")
 }
 
@@ -108,7 +107,7 @@ const SpotTraderPage = () => {
               <Skeleton className="h-8 w-40" />
             ) : favoriteUser ? (
               <div className="flex items-end gap-2 truncate">
-                <p className="truncate text-base">{favoriteUser?.user_name}</p>
+                <p className="truncate text-base">{favoriteUser.user_name}</p>
                 <p className="text-xs text-[#777E8C]">({formatAddress(address)})</p>
               </div>
             ) : (
@@ -140,7 +139,7 @@ const SpotTraderPage = () => {
               </TooltipContent>
             </Tooltip>
 
-            {FEATURE_FlAGS.DEV_ENV === "true" && (
+            {env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -170,7 +169,7 @@ const SpotTraderPage = () => {
           </div>
 
           <div className="flex items-center gap-4">
-            {lastSeen[address] && FEATURE_FlAGS.DEV_ENV === "true" && (
+            {lastSeen[address] && env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
             )}
             <QuickCopySheet data={spotAddressStatsQuery.data}>

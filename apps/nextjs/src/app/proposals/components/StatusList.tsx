@@ -36,7 +36,7 @@ const StatusList = ({ filter, status, title }: Props) => {
         if (!filter) return true
 
         return proposal.title.toLowerCase().includes(filter.toLowerCase())
-      }) || []
+      }) ?? []
     )
   }, [data, filter])
 
@@ -49,7 +49,7 @@ const StatusList = ({ filter, status, title }: Props) => {
         </div>
 
         <p className="text-base text-text-secondary">
-          {filteredData?.length || <Skeleton className="w-5" />}
+          {filteredData.length || <Skeleton className="w-5" />}
         </p>
       </div>
 
@@ -67,7 +67,7 @@ const StatusList = ({ filter, status, title }: Props) => {
           </>
         ) : (
           <>
-            {filteredData?.length !== 0 ? (
+            {filteredData.length !== 0 ? (
               <>
                 {filteredData.map((entry, index) => (
                   <ThreadSummary

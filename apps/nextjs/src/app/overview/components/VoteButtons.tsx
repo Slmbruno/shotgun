@@ -17,37 +17,37 @@ const VoteButtons = ({ comment }: Props) => {
 
   const wallet = useAccountStore((s) => s.wallet)
 
+  const upVote = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    e.stopPropagation()
+
+    if (!wallet) {
+      toast("Connect wallet to proceed!")
+      return
+    }
+
+    await addUpVote({ commentId: comment.id })
+  }
+
+  const downVote = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    e.stopPropagation()
+
+    if (!wallet) {
+      toast("Connect wallet to proceed!")
+      return
+    }
+
+    await deleteUpVote({ commentId: comment.id })
+  }
+
   return (
     <div className="flex items-center gap-1">
-      <button
-        onClick={(e) => {
-          e.stopPropagation()
-
-          if (!wallet) {
-            toast("Connect wallet to proceed!")
-            return
-          }
-
-          addUpVote({ commentId: comment.id })
-        }}
-      >
+      <button onClick={upVote}>
         <ArrowBigUp size={20} className="stroke-text-secondary" />
       </button>
 
       <p>{comment.up_votes}</p>
 
-      <button
-        onClick={(e) => {
-          e.stopPropagation()
-
-          if (!wallet) {
-            toast("Connect wallet to proceed!")
-            return
-          }
-
-          deleteUpVote({ commentId: comment.id })
-        }}
-      >
+      <button onClick={downVote}>
         <ArrowBigDown size={20} className="stroke-text-secondary" />
       </button>
     </div>

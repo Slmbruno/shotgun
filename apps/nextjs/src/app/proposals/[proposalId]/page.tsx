@@ -32,7 +32,7 @@ const ProposalPage = (/* { lastPage }: Props */) => {
   const title = proposalData?.title
   const description = proposalData?.description
 
-  const handleVoteClick = async (id: string) => {
+  const handleVoteClick = (id: string) => {
     if (!connectedWallet) {
       toast.info("Connect a wallet to proceed!")
       return
@@ -70,12 +70,12 @@ const ProposalPage = (/* { lastPage }: Props */) => {
           <Thread
             detailed
             data={proposalData}
-            onVote={() => handleVoteClick(proposalData?.id)}
+            onVote={() => handleVoteClick(proposalData.id)}
             isLoading={addVoteMutation.isPending || deleteVoteMutation.isPending}
           />
         ) : (
           <div className="flex h-full w-full flex-1 flex-col items-center justify-center rounded-[20px] bg-background-surface">
-            <File className="mb-4 h-8 w-8 stroke-secondary" />
+            <File className="stroke-secondary mb-4 h-8 w-8" />
             <p className="max-w-[200px] text-center text-lg font-medium text-text-secondary">
               The proposal with
             </p>

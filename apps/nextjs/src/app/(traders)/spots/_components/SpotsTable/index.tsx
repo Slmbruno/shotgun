@@ -156,7 +156,7 @@ const SpotsTable = ({ tableData, isLoading, mockData }: Props) => {
 
       <TableContainerProvider tableContainerRef={tableContainerRef}>
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}

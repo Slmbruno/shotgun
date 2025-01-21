@@ -60,7 +60,7 @@ const AddListDialog = ({ children }: Props) => {
               <span
                 className={`mt-1 text-sm text-red-400 ${errors.name?.message ? "" : "invisible"}`}
               >
-                ({errors.name?.message || "\u00A0"})
+                ({errors.name?.message ?? "\u00A0"})
               </span>
             </div>
             <Input error={!!errors.name?.message} {...register("name")} />

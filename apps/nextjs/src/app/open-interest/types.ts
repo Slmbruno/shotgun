@@ -1,12 +1,7 @@
 import { ProtocolKeys } from "../../constants/protocols"
 import { MarketToken } from "../../types"
 
-type OIStats = {
-  [key in ProtocolKeys]?: {
-    value: number
-    change_24h: number
-  }
-}
+type OIStats = Partial<Record<ProtocolKeys, { value: number; change_24h: number }>>
 
 export type OIEntry = {
   token: MarketToken

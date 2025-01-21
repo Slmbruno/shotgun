@@ -2,9 +2,9 @@ import React, { useState } from "react"
 import { Edit, Zap } from "lucide-react"
 import { toast } from "sonner"
 
-import QuickCopySheet from "~/app/traders/[traderAddress]/_components/QuickCopySheet"
+import QuickCopySheet from "~/app/(traders)/perps/[address]/_components/QuickCopySheet"
 
-import { Spot } from "~/app/spot-traders/types"
+import { Spot } from "~/app/(traders)/spots/types"
 import { useAccountStore } from "~/stores"
 import { TraderStats } from "~/types"
 

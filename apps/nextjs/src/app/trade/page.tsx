@@ -47,7 +47,7 @@ function Trade() {
           <div className="flex shrink-0 items-center gap-6 overflow-hidden px-5 py-[10px]">
             <p className="text-text-secondary">Watchlist</p>
 
-            {Object.values(tokens || {})
+            {Object.values(tokens ?? {})
               .filter((t) => t.denom.length < 6)
               .map((token, index) => (
                 <div key={index} className="flex items-center gap-1 text-xs">

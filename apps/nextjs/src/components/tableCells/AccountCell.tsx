@@ -2,9 +2,9 @@
 
 import React from "react"
 
-import UserAvatar from "~/app/traders/components/UserAvatar"
+import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 
-import { getTraderTag } from "~/app/traders/[traderAddress]/utils"
+import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
 import { cn } from "~/utils"
 import { TraderStats } from "../../types"
 import { formatAddress } from "../../utils/format"

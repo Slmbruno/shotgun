@@ -55,7 +55,7 @@ const SpotChart = ({
       return { hasEnoughData, waitTimeInMinutes }
     }
 
-    const datapoints = data[0].data
+    const datapoints = data[0]?.data ?? []
 
     if (datapoints.length < 3) {
       hasEnoughData = false
@@ -88,7 +88,7 @@ const SpotChart = ({
         },
         y: -20,
       },
-      labels: Object.entries(eventsData || {}).map(([, entry]) => ({
+      labels: Object.entries(eventsData ?? {}).map(([, entry]) => ({
         point: {
           xAxis: 0,
           yAxis: 0,
@@ -143,7 +143,7 @@ const SpotChart = ({
     label1.innerText = formatCurrency(Number(point.y), { precision: 2 })
     label2.innerText = "(" + formatPercentage(percentage) + ")"
     label2.className = cn(
-      "text-sm lg:text-xl rounded-full px-2 py-0.5",
+      "rounded-full px-2 py-0.5 text-sm lg:text-xl",
       percentage > 0 ? "text-[#60CA8B]" : "text-[#E9595C]"
     )
     label1.className = cn("text-lg lg:text-3xl")
@@ -176,7 +176,7 @@ const SpotChart = ({
 
           const resetLabels = () => {
             if (label1 && label2) {
-              const lastPoint = chart.series[0].data[
+              const lastPoint = chart.series[0]?.data[
                 chart.series[0].data.length - 1
               ] as Highcharts.Point & TimeSeriesPoint
 
@@ -190,8 +190,9 @@ const SpotChart = ({
             chart.container,
             "mousemove",
             function (event: Highcharts.PointerEventObject) {
-              const point = chart.series[0].searchPoint(event, true) as Highcharts.Point &
-                TimeSeriesPoint
+              const point = chart.series[0]?.searchPoint(event, true) as
+                | (Highcharts.Point & TimeSeriesPoint)
+                | undefined
 
               const { label1, label2 } = getLabels()
 
@@ -207,8 +208,9 @@ const SpotChart = ({
             chart.container,
             "touchmove",
             function (event: Highcharts.PointerEventObject) {
-              const point = chart.series[0].searchPoint(event, true) as Highcharts.Point &
-                TimeSeriesPoint
+              const point = chart.series[0]?.searchPoint(event, true) as
+                | (Highcharts.Point & TimeSeriesPoint)
+                | undefined
 
               if (point && label1 && label2 && point.x !== undefined && point.y !== undefined) {
                 setLabels(label1, label2, point)
@@ -224,15 +226,15 @@ const SpotChart = ({
       },
     },
     series: data.map((line, index) => {
-      const color = line.color || defaultColor
+      const color = line.color ?? defaultColor
 
-      const fillColorStart = Highcharts.color(color).setOpacity(0.1).get().toString()
+      const fillColorStart = Highcharts.color(color).setOpacity(0.1).get() as string
       // const fillColorEnd = Highcharts.color(color).setOpacity(0).get().toString()
 
       return {
         ...line,
         type: "areaspline",
-        id: String((line as any).identifier),
+        id: line.identifier,
         data: line.data,
         color,
         animation: { defer: index * 1000 },
@@ -329,7 +331,7 @@ const SpotChart = ({
 
         return `
                 <p style="color: #606B83;">
-                  ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
+                  ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                 </p>
               `
       },

@@ -7,6 +7,7 @@ import Gems from "./_components/Gems"
 import { Input } from "~/components/ui"
 
 import mockdata from "./mockdata.json"
+import { Gem } from "./types"
 
 const HuntGems = () => {
   const [buyAmount, setBuyAmount] = useState(0.1)
@@ -35,13 +36,13 @@ const HuntGems = () => {
         </div>
       </div>
       <div className="flex gap-6">
-        <Gems title="New Creations" data={mockdata.new.pools as any} buyAmount={buyAmount} />
+        <Gems title="New Creations" data={mockdata.new.pools as Gem[]} buyAmount={buyAmount} />
         <Gems
           title="Graduating Soon"
-          data={mockdata.aboutToGraduate.pools as any}
+          data={mockdata.aboutToGraduate.pools as Gem[]}
           buyAmount={buyAmount}
         />
-        <Gems title="Graduated" data={mockdata.graduated.pools as any} buyAmount={buyAmount} />
+        <Gems title="Graduated" data={mockdata.graduated.pools as Gem[]} buyAmount={buyAmount} />
       </div>
     </div>
   )

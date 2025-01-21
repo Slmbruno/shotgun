@@ -9,7 +9,7 @@ import { formatAmount, formatPercentage } from "../../../../utils/format"
 
 export type AvgTraderStatsKeys = keyof AvgTraderStats
 
-const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
+const comparisonLabelMap: Partial<Record<AvgTraderStatsKeys, string>> = {
   avg_win_rate: "Win Rate",
   avg_volume: "Volume",
   avg_leverage: "Leverage",
@@ -61,10 +61,10 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
   }) => {
     const { formatCurrency } = useCurrencyFormatter()
 
-    if (!longStats || !shortStats || longStats.length === 0 || shortStats.length === 0) return null
+    if (!longStats || longStats.length === 0 || shortStats.length === 0) return null
 
-    const long = longVol ?? Number(longStats[0][name])
-    const short = shortVol ?? Number(shortStats[0][name])
+    const long = longVol ?? Number(longStats[0]?.[name])
+    const short = shortVol ?? Number(shortStats[0]?.[name])
 
     return (
       <div

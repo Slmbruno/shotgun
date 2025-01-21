@@ -34,7 +34,7 @@ const Referrals = () => {
                 </p>
               )}
 
-              <CopyButton text={userAccountQuery.data?.referral_link || ""} />
+              <CopyButton text={userAccountQuery.data?.referral_link ?? ""} />
             </div>
           </div>
 
@@ -42,7 +42,7 @@ const Referrals = () => {
 
           <div className="flex justify-between p-3">
             <p className="text-text-secondary">Total Volume</p>
-            <p>{formatCurrency(referralQuery.data?.total_volume || "")}</p>
+            <p>{formatCurrency(referralQuery.data?.total_volume ?? "")}</p>
           </div>
 
           <div className="flex justify-between border-r border-border-background p-3">

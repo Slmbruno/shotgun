@@ -18,6 +18,7 @@ import {
 
 import { SortDir } from "~/types"
 import { cn } from "~/utils"
+import { Spot } from "../../../types"
 import { columns } from "./columns"
 
 const SpotHistoryTable = () => {
@@ -27,7 +28,7 @@ const SpotHistoryTable = () => {
     useCallback(() => ({ "Size Delta": isDesktop, "Market Price": isDesktop }), [isDesktop])
   )
 
-  const table = useReactTable<any>({
+  const table = useReactTable<Spot>({
     data: Array.from({ length: 6 }),
     columns,
     state: { columnVisibility },
@@ -64,7 +65,7 @@ const SpotHistoryTable = () => {
 
       <Table>
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (

@@ -54,7 +54,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
   const data = useMemo(() => {
     if (isLoading) return Array(5).fill({})
 
-    return (tableData || [])
+    return (tableData ?? [])
       .sort((a, b) => {
         const openInterestA = a.long_total_volume + a.short_total_volume
         const openInterestB = b.long_total_volume + b.short_total_volume
@@ -86,7 +86,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
     }
   }, [marketTokenId, tableData])
 
-  const handleRowClick = (
+  const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
     data: MarketGlobalStats
   ) => {
@@ -98,13 +98,13 @@ const MarketStatsTable = ({ protocol }: Props) => {
     setIsDialogOpen(true)
 
     if (data.aggregate_by === "TOKEN") {
-      setParams({ marketTokenId: data.token.denom })
+      await setParams({ marketTokenId: data.token.denom })
     }
   }
 
-  const handleDialogClose = () => {
+  const handleDialogClose = async () => {
     setIsDialogOpen(false)
-    setParams({ marketTokenId: null })
+    await setParams({ marketTokenId: null })
   }
 
   return (
@@ -128,7 +128,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
         </TableHeader>
 
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (

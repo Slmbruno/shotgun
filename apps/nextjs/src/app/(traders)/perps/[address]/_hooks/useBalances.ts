@@ -16,7 +16,7 @@ export interface BalanceState {
   floorPrice?: number
 }
 
-type BalancePositions = { [key in string]: BalanceState }
+type BalancePositions = Record<string, BalanceState>
 
 export const getBalances = (tokens: WalletToken[], integrations: WalletIntegration[]) => {
   const tokenBalances: BalancePositions = {}

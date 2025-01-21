@@ -61,7 +61,7 @@ const FavoritesMenu = () => {
             list={{
               id: "",
               favorite_users_list: [],
-              favorite_list_name: variables[0].name,
+              favorite_list_name: variables[0]?.name ?? "",
               owner_wallet_address: wallet.address,
             }}
           />
@@ -102,7 +102,7 @@ function List({ list, index, className }: ListProps) {
     select: (mutation) => mutation.state.variables as UpdateFavoritesListMutationInputArgs,
   })
 
-  const isUpdating = variables.length > 0 && variables[0].listId === list.id
+  const isUpdating = variables.length > 0 && variables[0]?.listId === list.id
 
   return (
     <div
@@ -120,7 +120,7 @@ function List({ list, index, className }: ListProps) {
 
       <div className="space-y-1">
         <p className={cn("text-[#C7CDDA]", isUpdating ? "opacity-50" : "")}>
-          {isUpdating ? variables[0].name : list.favorite_list_name}
+          {isUpdating ? variables[0]?.name : list.favorite_list_name}
         </p>
         <p className="text-[#777E8C]">
           {list.favorite_users_list.length} Trader{list.favorite_users_list.length === 1 ? "" : "s"}

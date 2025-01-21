@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { env } from "~/env"
 import handleApiResponse from "~/utils/api"
 import { ChainKeys } from "../../../../../types/chains"
 import { WalletIntegration, WalletToken } from "../types"
@@ -14,7 +15,7 @@ export const usePulsarApi = (address: string) => {
     queryKey: ["pulsarApi", address],
 
     queryFn: async () => {
-      const url = new URL(`${process.env.NEXT_PUBLIC_PULSAR_API_PATH}/wallet/${address}/balances`)
+      const url = new URL(`${env.NEXT_PUBLIC_PULSAR_API_PATH}/wallet/${address}/balances`)
 
       url.searchParams.append("chain", ChainKeys.ARBITRUM)
 

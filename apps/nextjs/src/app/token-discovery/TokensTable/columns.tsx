@@ -96,7 +96,7 @@ export const columns = [
   columnHelper.display({
     header: "5m Txs",
     cell: ({ row }) => (
-      <p>{(row.original.stats5m.numBuys || 0) + (row.original.stats5m.numSells || 0)}</p>
+      <p>{(row.original.stats5m.numBuys ?? 0) + (row.original.stats5m.numSells ?? 0)}</p>
     ),
   }),
   columnHelper.display({

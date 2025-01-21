@@ -274,9 +274,9 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
             <div className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border">
               <p className="text-xs text-text-secondary">
-                {formatAddress(connectedWallet?.address || "")}
+                {formatAddress(connectedWallet?.address ?? "")}
               </p>
-              <CopyButton size={14} text={connectedWallet?.address || ""} />
+              <CopyButton size={14} text={connectedWallet?.address ?? ""} />
             </div>
           </div>
         </form>

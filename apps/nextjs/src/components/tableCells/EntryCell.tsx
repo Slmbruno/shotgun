@@ -26,7 +26,7 @@ const EntryCell = ({ row, denom = true }: Props) => {
         <div className="mx-1.5 h-2 w-px bg-background-surface3" />*/}
         <Image
           alt=""
-          src={row.original.index_token.image || ""}
+          src={row.original.index_token.image ?? ""}
           className="size-4 shrink-0 rounded-full border border-border"
         />
         {denom && <p className="ml-1">{row.original.index_token.denom}</p>}
@@ -53,7 +53,7 @@ const EntryCell = ({ row, denom = true }: Props) => {
 
         <Image
           alt=""
-          src={row.original.index_token.image || ""}
+          src={row.original.index_token.image ?? ""}
           className="size-3 shrink-0 rounded-full border border-border"
         />
       </div>

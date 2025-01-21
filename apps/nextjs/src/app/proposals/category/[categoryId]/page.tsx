@@ -53,7 +53,7 @@ function ProposalCategoryPage() {
     }
   }, [categoryId, router])
 
-  const handleVoteClick = async (proposalId: string, hasVoted: boolean) => {
+  const handleVoteClick = (proposalId: string, hasVoted: boolean) => {
     if (!connectedWallet) {
       toast.info("Connect a wallet to proceed!")
       return
@@ -67,7 +67,7 @@ function ProposalCategoryPage() {
   }
 
   return (
-    <Layout title={categoryPathLabelMap[categoryId]}>
+    <Layout title={categoryPathLabelMap[categoryId] ?? ""}>
       <div className="my-8 mr-4 flex justify-between">
         <div className="flex items-center gap-3">
           {Object.entries(statusLabel).map(([key, val], index) => (
@@ -104,7 +104,7 @@ function ProposalCategoryPage() {
           </>
         ) : !filteredProposals.data || filteredProposals.data.length === 0 ? (
           <div className="flex h-full w-full flex-1 flex-col items-center justify-center rounded-[20px] bg-background-surface">
-            <File className="mb-4 h-8 w-8 stroke-secondary" />
+            <File className="stroke-secondary mb-4 h-8 w-8" />
             <p className="max-w-[170px] text-center text-lg font-medium text-text-secondary">
               There are no Proposals Available
             </p>

@@ -65,7 +65,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
     manualPagination: true,
   })
 
-  const handleRowClick = (
+  const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
     spot: TokenAction
   ) => {
@@ -75,12 +75,12 @@ const TokenPerformanceTable = ({ address }: Props) => {
 
     setSelectedSpot(spot)
     setIsDialogOpen(true)
-    setParams({ spotAddress: spot.wallet_address })
+    await setParams({ spotAddress: spot.wallet_address })
   }
 
-  const handleDialogClose = () => {
+  const handleDialogClose = async () => {
     setIsDialogOpen(false)
-    setParams({ spotAddress: null })
+    await setParams({ spotAddress: null })
   }
 
   return (
@@ -105,7 +105,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
 
       <Table>
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (

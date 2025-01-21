@@ -166,9 +166,9 @@ const TableFooter = React.forwardRef<
               <Select
                 disabled={pageNumberIs0}
                 defaultValue={String(pageSize)}
-                onValueChange={(val) => {
+                onValueChange={async (val) => {
                   resetPagination()
-                  setParams({ page: 0, pageSize: Number(val) })
+                  await setParams({ page: 0, pageSize: Number(val) })
                 }}
               >
                 <SelectTrigger size="sm" className="!border-none lg:w-[54px]">
@@ -202,7 +202,7 @@ const TableFooter = React.forwardRef<
             ) : (
               <p>
                 {pageNumberIs0 ? 0 : page + 1}
-                <span className="text-[#C7CDDA]">/{Math.ceil((total || 0) / pageSize)}</span>
+                <span className="text-[#C7CDDA]">/{Math.ceil((total ?? 0) / pageSize)}</span>
               </p>
             )}
 

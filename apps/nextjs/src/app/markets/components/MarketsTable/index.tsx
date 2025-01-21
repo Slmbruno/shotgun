@@ -70,12 +70,12 @@ const MarketsTable = () => {
 
   const tableData = useMemo<MarketGlobalStats[]>(() => {
     if (isLoading) {
-      return Array(20).fill({})
+      return Array(20).fill({}) as MarketGlobalStats[]
     }
 
     if (!data) return []
 
-    const filteredData = data?.filter((entry) => {
+    const filteredData = data.filter((entry) => {
       const dataToSort =
         entry.aggregate_by === "TOKEN" ? entry.token.denom : PROTOCOLS[entry.protocol].name
 
@@ -97,7 +97,7 @@ const MarketsTable = () => {
 
   // Automatically open the MarketsSheet if marketId exists in URL
   useEffect(() => {
-    if (marketTokenId && tableData) {
+    if (marketTokenId) {
       const market = tableData.find(
         (mkt) => mkt.aggregate_by === "TOKEN" && mkt.token.denom === marketTokenId
       )
@@ -110,7 +110,7 @@ const MarketsTable = () => {
       return
     }
 
-    if (marketProtocolId && tableData) {
+    if (marketProtocolId) {
       const market = tableData.find(
         (mkt) => mkt.aggregate_by === "PROTOCOL" && mkt.protocol === marketProtocolId
       )
@@ -122,7 +122,7 @@ const MarketsTable = () => {
     }
   }, [marketProtocolId, marketTokenId, tableData])
 
-  const handleRowClick = (
+  const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
     data: MarketGlobalStats
   ) => {
@@ -134,15 +134,15 @@ const MarketsTable = () => {
     setIsDialogOpen(true)
 
     if (data.aggregate_by === "TOKEN") {
-      setParams({ marketTokenId: data.token.denom })
+      await setParams({ marketTokenId: data.token.denom })
     } else {
-      setParams({ marketProtocolId: data.protocol })
+      await setParams({ marketProtocolId: data.protocol })
     }
   }
 
-  const handleDialogClose = () => {
+  const handleDialogClose = async () => {
     setIsDialogOpen(false)
-    setParams({ marketTokenId: null, marketProtocolId: null })
+    await setParams({ marketTokenId: null, marketProtocolId: null })
   }
 
   return (
@@ -168,7 +168,6 @@ const MarketsTable = () => {
             <Input
               prefix={<Search size={16} className="stroke-text-secondary" />}
               value={inputValue}
-              inputSize={isDesktop ? "medium" : "small"}
               className="w-[300px] bg-transparent"
               inputClassname="!placeholder:text-text-muted"
               placeholder={`Search for ${activeTab === "tokens" ? "token" : "protocol"}`}
@@ -208,7 +207,7 @@ const MarketsTable = () => {
 
         <Table>
           <TableBody>
-            {table.getRowModel().rows?.length ? (
+            {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                   {row.getVisibleCells().map((cell) => (

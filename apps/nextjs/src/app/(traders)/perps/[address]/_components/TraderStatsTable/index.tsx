@@ -70,13 +70,12 @@ const TraderStatsTable = ({ protocol }: Props) => {
           .filter((tier) => (isDesktop ? true : tier === selectedTier))
           .map((tier) => {
             const tierData = data[tier]
-            const hasData = data && tierData
 
             return (
               <TableCell className="flex-1 justify-end" key={tier}>
                 {isLoading ? (
                   <Skeleton />
-                ) : !hasData ? (
+                ) : !tierData ? (
                   <p className="text-text-muted">--/--</p>
                 ) : standard ? (
                   <>

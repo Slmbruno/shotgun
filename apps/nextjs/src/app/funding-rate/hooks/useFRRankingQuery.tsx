@@ -15,9 +15,7 @@ export type FRRankingArgs = {
   protocols: ProtocolKeys[]
 }
 
-export type FRRanking = {
-  [key in ProtocolKeys]: number | null
-}
+export type FRRanking = Record<ProtocolKeys, number | null>
 
 const useFRRankingQuery = (args: FRRankingArgs) => {
   return useQuery<FRRanking>({
@@ -25,7 +23,7 @@ const useFRRankingQuery = (args: FRRankingArgs) => {
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/funding-rate/ranking`)
 
-      url.searchParams.append("token", args.denom || "")
+      url.searchParams.append("token", args.denom ?? "")
       url.searchParams.append("limit", args.limit.toString())
       url.searchParams.append("ranking", args.ranking)
       url.searchParams.append("exchange", args.exchange)

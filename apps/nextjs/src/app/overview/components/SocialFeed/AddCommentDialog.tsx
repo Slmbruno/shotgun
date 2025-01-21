@@ -78,7 +78,7 @@ const AddCommentDialog = () => {
               <span
                 className={`mt-1 text-sm text-red-400 ${errors.comment?.message ? "" : "invisible"}`}
               >
-                ({errors.comment?.message || "\u00A0"})
+                ({errors.comment?.message ?? "\u00A0"})
               </span>
             </div>
 

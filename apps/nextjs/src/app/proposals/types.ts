@@ -58,6 +58,6 @@ export interface ProposalsGlobalStats {
   wallet: SimpleWallet
   total: number
   related: number
-  category: { [key: string]: number }
-  status: { [key: string]: number }
+  category: Record<string, number>
+  status: Record<string, number>
 }

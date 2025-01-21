@@ -48,12 +48,7 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
         timeSeriesEvents: [],
       }
 
-    const mapSeriesData = (data: {
-      [x: string]: {
-        pnl: number
-        roi: number
-      }
-    }): TimeSeriesMap => {
+    const mapSeriesData = (data: Record<string, { pnl: number; roi: number }>): TimeSeriesMap => {
       const timeSeriesData = Object.entries(data).map((entry) => ({
         x: new Date(Number(entry[0]) * 1000).getTime(),
         y: entry[1].pnl,
@@ -66,7 +61,7 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
     const mapEventData = (events: TimeSeriesEvents) =>
       Object.entries(events).map(([timestamp, entry]) => ({
         x: timestamp,
-        y: data.timeseries[timestamp].pnl,
+        y: data.timeseries[timestamp]?.pnl,
         stats: entry,
       }))
 

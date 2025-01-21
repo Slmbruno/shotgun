@@ -9,6 +9,7 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 
+import { env } from "~/env"
 import { formatPercentage } from "~/utils/format"
 import PieChart from "./PieChart"
 
@@ -22,13 +23,13 @@ const PortfolioStats = ({ traderAddress }: Props) => {
   const pulsarApiQuery = usePulsarApi(traderAddress)
 
   const totalAssets = useBalances(
-    pulsarApiQuery?.data?.tokens.stats || [],
-    pulsarApiQuery?.data?.integrations.stats || []
+    pulsarApiQuery.data?.tokens.stats ?? [],
+    pulsarApiQuery.data?.integrations.stats ?? []
   )
 
   const allocation = useAllocation(
-    pulsarApiQuery?.data?.tokens.stats || [],
-    pulsarApiQuery?.data?.integrations.stats || []
+    pulsarApiQuery.data?.tokens.stats ?? [],
+    pulsarApiQuery.data?.integrations.stats ?? []
   )
 
   return (
@@ -87,7 +88,7 @@ const PortfolioStats = ({ traderAddress }: Props) => {
       <div className="flex items-center justify-between gap-4 whitespace-nowrap">
         <p className="font-bold">Token Allocation</p>
         <a
-          href={`${process.env.NEXT_PUBLIC_PULSAR_BASE_URL}?active=${traderAddress}`}
+          href={`${env.NEXT_PUBLIC_PULSAR_BASE_URL}?active=${traderAddress}`}
           target="_blank"
           rel="noopener noreferer"
           className="flex items-center gap-1 text-[#777E8C]"

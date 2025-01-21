@@ -6,19 +6,20 @@ import { ArrowUpRight, Clock } from "lucide-react"
 import { Cell } from "~/components/tableCells"
 
 import { formatAmount } from "~/utils/format"
+import { Spot } from "../../../types"
 
-const columnHelper = createColumnHelper<any>()
+const columnHelper = createColumnHelper<Spot>()
 
 export const columns = [
   columnHelper.display({
     header: () => <Clock className="size-4" />,
     id: "time",
     enableSorting: true,
-    cell: ({}) => <p>3h</p>,
+    cell: () => <p>3h</p>,
   }),
   columnHelper.display({
     header: "Action",
-    cell: ({}) => {
+    cell: () => {
       return (
         <>
           {Math.random() > 0.5 ? (
@@ -36,14 +37,14 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Total USD",
-    cell: ({}) => <p>{formatAmount(800000, { abbreviate: true })}</p>,
+    cell: () => <p>{formatAmount(800000, { abbreviate: true })}</p>,
   }),
   columnHelper.display({
     header: "Token Amount",
-    cell: ({}) => <p>{formatAmount(800000, { abbreviate: true })}</p>,
+    cell: () => <p>{formatAmount(800000, { abbreviate: true })}</p>,
   }),
   columnHelper.display({
     header: "Price",
-    cell: ({}) => <Cell value={0.023} colorCoded={false} />,
+    cell: () => <Cell value={0.023} colorCoded={false} />,
   }),
 ]

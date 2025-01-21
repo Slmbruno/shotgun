@@ -140,7 +140,7 @@ const OIChart = ({ data, tokenPriceSeries }: Props) => {
 
         const header = `
                 <p style="color: #606B83; margin-bottom: 4px;">
-                  ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
+                  ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                 </p>`
 
         this.points.forEach((point, index) => {

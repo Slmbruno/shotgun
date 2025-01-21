@@ -49,18 +49,18 @@ function FundingRate() {
 
   const seriesData = useMemo(() => {
     const filteredData = frTimeSeriesQuery.data.filter(
-      (entry) => Object.keys(entry?.data?.timeseries || {}).length > 0
+      (entry) => Object.keys(entry.data?.timeseries ?? {}).length > 0
     )
 
     return filteredData.map((entry) => ({
       name: entry.name,
-      series: mapSeriesData(entry.data?.timeseries || {}),
+      series: mapSeriesData(entry.data?.timeseries ?? {}),
     }))
   }, [frTimeSeriesQuery.data])
 
   const tokenPriceTimeSeries = useMemo(() => {
     return {
-      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries || {}),
+      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
       name: token + " Price",
     }
   }, [tokenPriceTimeSeriesQuery, token])
@@ -83,7 +83,7 @@ function FundingRate() {
               min={50}
               max={200}
               step={1}
-              onValueChange={(val) => setSliderValue(val[0])}
+              onValueChange={(val) => setSliderValue(val[0] ?? 0)}
             />
             {sliderValue}
           </div>

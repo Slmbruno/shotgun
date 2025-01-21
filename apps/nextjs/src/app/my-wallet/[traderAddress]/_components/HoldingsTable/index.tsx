@@ -15,7 +15,6 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { ChainKeys } from "~/types/chains"
 import { cn } from "~/utils"
 import { columns } from "./columns"
 import data from "./mockdata.json"
@@ -36,7 +35,7 @@ export type TempTokenAction = {
 
 const HoldingsTable = () => {
   const table = useReactTable<TempTokenAction>({
-    data: data as any,
+    data: data as TempTokenAction[],
     columns,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
@@ -66,7 +65,7 @@ const HoldingsTable = () => {
 
       <Table>
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (

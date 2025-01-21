@@ -7,6 +7,7 @@ import AccountCell from "~/components/tableCells/AccountCell"
 import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
 
+import { env } from "~/env"
 import { Spot } from "../../types"
 
 const columnHelper = createColumnHelper<Spot>()
@@ -47,7 +48,7 @@ export const columns = [
   }),
 ]
 
-if (process.env.NEXT_PUBLIC_DEV_ENV === "true") {
+if (env.NEXT_PUBLIC_DEV_ENV === "true") {
   columns.push(
     ...[
       columnHelper.display({

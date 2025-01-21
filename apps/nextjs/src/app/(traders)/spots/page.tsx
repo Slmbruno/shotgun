@@ -17,7 +17,6 @@ import Card from "~/components/Card"
 
 import { useAccountStore, useSettingsStore } from "~/stores"
 import { SortDir, Tier } from "../../../types"
-import { ChainKeys } from "../../../types/chains"
 
 const tabs = ["discovery", "copiers"] as const
 

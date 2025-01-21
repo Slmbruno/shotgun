@@ -23,12 +23,7 @@ export interface Token {
   price_24h_change: string
 }
 
-type TokenAddress = {
-  [key in ChainKeys]: {
-    type: string
-    value: string
-  }
-}
+type TokenAddress = Record<ChainKeys, { type: string; value: string }>
 
 export interface WalletToken {
   token: Token
@@ -86,7 +81,7 @@ export interface NFTItem {
   rarity_score: string
   token: Token
   token_id: string
-  traits: { [key in string]: string }
+  traits: Record<string, string>
   traits_hash: string
   video_avatar: string | null
   url: string | null

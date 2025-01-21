@@ -7,10 +7,6 @@ import { Trade } from "~/types"
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
-  // columnHelper.display({
-  //   header: "Trader",
-  //   cell: ({ row }) => <TraderAddressCell data={row.original} image />,
-  // }),
   columnHelper.display({
     header: "Entry",
     cell: ({ row }) => <EntryCell row={row} />,

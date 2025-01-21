@@ -100,7 +100,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
 
   useEffect(() => {
     if (page > 0 && !pagination[page]) {
-      setParams({ page: 0 })
+      await setParams({ page: 0 })
     }
   }, [page, pagination, setParams])
 

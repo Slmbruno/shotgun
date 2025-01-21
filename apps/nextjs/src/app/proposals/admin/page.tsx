@@ -27,7 +27,7 @@ function ProposalsAdminPage() {
         <Input
           prefix={<Search />}
           placeholder="Search"
-          value={inputValue || ""}
+          value={inputValue ?? ""}
           onChange={(e: React.FormEvent<HTMLInputElement>) => setInputValue(e.currentTarget.value)}
         />
       </div>

@@ -61,9 +61,9 @@ const Proposals = () => {
 
   const { data, isLoading } = useProposalsGlobalStatsQuery()
 
-  const handleSubmitDone = () => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.proposalGlobalStats })
-    queryClient.invalidateQueries({ queryKey: queryKeys.proposals })
+  const handleSubmitDone = async () => {
+    await queryClient.invalidateQueries({ queryKey: queryKeys.proposalGlobalStats })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.proposals })
   }
 
   return (
@@ -96,7 +96,7 @@ const Proposals = () => {
             <Input
               prefix={<Search className="size-4 stroke-text-secondary" />}
               placeholder="Seach for a proposal"
-              value={inputValue || ""}
+              value={inputValue ?? ""}
               onChange={(e: React.FormEvent<HTMLInputElement>) =>
                 setInputValue(e.currentTarget.value.trim())
               }

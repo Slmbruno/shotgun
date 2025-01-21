@@ -112,7 +112,7 @@ const Chart = ({ data }: Props) => {
         return `
             <div>
               <p style="color: #606B83; margin-bottom: 4px;">
-                ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
+                ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
               </p>
               
               <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">

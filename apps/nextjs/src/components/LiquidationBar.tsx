@@ -60,36 +60,6 @@ const LiquidationBar = ({ data }: Props) => {
   }
 
   return <LiquidationMeter percentage={healthPercentage} />
-
-  // if (data.status === "LIQUIDATED") {
-  // return (
-  //   <div className="flex h-0.5 w-full gap-0.5 rounded-full bg-[#21263D] lg:h-1">
-  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-  //     <div className={cn("size-full rounded-full", "bg-[#E57070]")} />
-  //   </div>
-  // )}
-
-  // return (
-  //   <div className="h-0.5 w-full rounded-full bg-[#21263D] lg:h-1">
-  //     <div
-  //       style={{ width: `${healthPercentage}%` }}
-  //       className={cn(
-  //         "h-full rounded-full",
-  //         healthPercentage < 10
-  //           ? "bg-[#E57070]"
-  //           : healthPercentage < 30
-  //             ? "bg-progress"
-  //             : "bg-[#80C69A]"
-  //       )}
-  //     />
-  //   </div>
-  // )
 }
 
 export default LiquidationBar

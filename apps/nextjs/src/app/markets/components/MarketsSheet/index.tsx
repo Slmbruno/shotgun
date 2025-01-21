@@ -157,17 +157,15 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
               tokens={tokens}
             />
           ) : (
-            selectedTab === "Open Interest" && (
-              <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto">
-                {oiByTokensAndProtocols?.map((entry, index) => (
-                  <OIStatsCards
-                    key={index}
-                    data={entry}
-                    className={index % 2 === 0 ? "bg-[#22232F]" : ""}
-                  />
-                ))}
-              </div>
-            )
+            <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto">
+              {oiByTokensAndProtocols?.map((entry, index) => (
+                <OIStatsCards
+                  key={index}
+                  data={entry}
+                  className={index % 2 === 0 ? "bg-[#22232F]" : ""}
+                />
+              ))}
+            </div>
           )}
         </div>
       </SheetContent>

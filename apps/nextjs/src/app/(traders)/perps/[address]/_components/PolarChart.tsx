@@ -59,7 +59,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       .map(([key, value]) => {
         const label = statsKeysLabelMap[key as TierStatsKeys]
 
-        return { label, value: calcPercentage(value) }
+        return { label, value: calcPercentage(Number(value)) }
       })
   }, [generalStatsQuery.data, pathname])
 

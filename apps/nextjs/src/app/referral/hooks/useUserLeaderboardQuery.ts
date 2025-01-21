@@ -24,11 +24,11 @@ const useUserLeaderboardQuery = (
   const wallet = useAccountStore((s) => s.wallet)
 
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.userLeaderboard(wallet?.address || "", sortBy, sortDir, offset, limit),
+    queryKey: queryKeys.userLeaderboard(wallet?.address ?? "", sortBy, sortDir, offset, limit),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/referrals/user_leaderboard`)
 
-      url.searchParams.append("user_address", wallet?.address || "")
+      url.searchParams.append("user_address", wallet?.address ?? "")
       url.searchParams.append("sort_by", sortBy)
       url.searchParams.append("sort_direction", sortDir)
       url.searchParams.append("offset", offset.toString())

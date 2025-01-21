@@ -49,14 +49,14 @@ const TradeActivityTable = () => {
   })
 
   const table = useReactTable<TempTokenAction>({
-    data: data as any,
+    data: data as TempTokenAction[],
     columns,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,
   })
 
-  const handleRowClick = (
+  const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
     spot: TempTokenAction
   ) => {
@@ -66,12 +66,12 @@ const TradeActivityTable = () => {
 
     setSelectedSpot(spot)
     setIsDialogOpen(true)
-    setParams({ spotAddress: spot.name })
+    await setParams({ spotAddress: spot.name })
   }
 
-  const handleDialogClose = () => {
+  const handleDialogClose = async () => {
     setIsDialogOpen(false)
-    setParams({ spotAddress: null })
+    await setParams({ spotAddress: null })
   }
 
   return (
@@ -100,7 +100,7 @@ const TradeActivityTable = () => {
 
       <Table>
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (

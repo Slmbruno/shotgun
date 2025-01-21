@@ -58,7 +58,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Best Assets",
-    cell: ({}) => <div className="flex"></div>,
+    cell: () => <div className="flex"></div>,
   }),
   columnHelper.display({
     header: "Actions",

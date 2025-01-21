@@ -187,8 +187,8 @@ const Traders = () => {
             <PopoverContent align="end">
               {sortByArray.map((entry) => (
                 <button
-                  onClick={() => {
-                    setParams({ sortBy: entry })
+                  onClick={async () => {
+                    await setParams({ sortBy: entry })
                     setIsOpen(false)
                   }}
                   key={entry}

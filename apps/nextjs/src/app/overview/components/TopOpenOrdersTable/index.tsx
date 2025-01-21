@@ -97,19 +97,22 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
     }
   }, [tradeId, tableData])
 
-  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+  const handleRowClick = async (
+    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
+    trade: Trade
+  ) => {
     e.stopPropagation()
 
     if (isLoading) return
 
     setSelectedTrade(trade)
     setIsDialogOpen(true)
-    setParams({ tradeId: trade.id })
+    await setParams({ tradeId: trade.id })
   }
 
-  const handleDialogClose = () => {
+  const handleDialogClose = async () => {
     setIsDialogOpen(false)
-    setParams({ tradeId: null })
+    await setParams({ tradeId: null })
   }
 
   return (
@@ -132,7 +135,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
         </TableHeader>
 
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (

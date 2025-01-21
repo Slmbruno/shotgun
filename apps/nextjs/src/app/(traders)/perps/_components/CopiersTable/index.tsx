@@ -7,7 +7,7 @@ import { parseAsInteger, useQueryStates } from "nuqs"
 
 import { useColumnVisibility } from "~/hooks"
 
-import CopierSheet from "~/app/copier/[copierAddress]/_components/CopierSheet"
+import CopierSheet from "~/app/(traders)/_components/CopierSheet"
 import {
   HeaderTableRow,
   Table,

@@ -49,7 +49,7 @@ const StatsCard = ({
                   <Skeleton className="h-5 w-20" />
                 </div>
               ))
-          : Object.entries(query.data || {})
+          : Object.entries(query.data ?? {})
               .slice(0, 4)
               .map(([protocol, entry]) => {
                 const value = percentage ? entry.change_24h : entry.value

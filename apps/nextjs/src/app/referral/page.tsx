@@ -20,6 +20,7 @@ import ReferralsChart from "./components/ReferralsChart"
 import Loader from "~/components/Loader"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { env } from "~/env"
 import { Tier, tierLabelMap } from "../../types"
 import { formatAmount } from "../../utils/format"
 
@@ -129,9 +130,9 @@ const Referral = () => {
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
   }, [referralTimeSeriesQuery.data])
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL
+  const baseUrl = env.NEXT_PUBLIC_BASE_URL
 
-  const referralLink = `${baseUrl}?referral=${userAccountQuery.data?.referral_link || ""}`
+  const referralLink = `${baseUrl}?referral=${userAccountQuery.data?.referral_link ?? ""}`
 
   return (
     <div className="mx-auto flex w-full max-w-container flex-col lg:py-10">

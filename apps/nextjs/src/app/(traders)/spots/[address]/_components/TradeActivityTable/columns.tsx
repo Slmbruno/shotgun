@@ -15,7 +15,7 @@ export const columns = [
   columnHelper.display({
     header: () => <Timer size={12} />,
     id: "timer",
-    cell: ({}) => <p className="text-text-secondary">1D</p>,
+    cell: () => <p className="text-text-secondary">1D</p>,
   }),
 
   columnHelper.display({
@@ -79,7 +79,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Actions",
-    cell: ({}) => (
+    cell: () => (
       <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
         <QuickCopySheet>
           <Button size="sm" variant="outline" className="text-white">

@@ -141,7 +141,7 @@ const SpotStats = ({ traderAddress }: Props) => {
 
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
-          ) : tierStatsQuery.data?.first_open_trade ? (
+          ) : tierStatsQuery.data.first_open_trade ? (
             <p>1d</p>
           ) : (
             <span className="text-text-muted">--/--</span>
@@ -166,8 +166,8 @@ const SpotStats = ({ traderAddress }: Props) => {
             <Skeleton className="flex h-5 w-full" />
           ) : (
             <p>
-              {tierStatsQuery.data?.first_open_trade ? (
-                getTimeDifference(tierStatsQuery.data?.first_open_trade)
+              {tierStatsQuery.data.first_open_trade ? (
+                getTimeDifference(tierStatsQuery.data.first_open_trade)
               ) : (
                 <span className="text-text-muted">--/--</span>
               )}
@@ -179,7 +179,7 @@ const SpotStats = ({ traderAddress }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
-            <p>{formatPercentage(tierStatsQuery.data?.profit_rate)}</p>
+            <p>{formatPercentage(tierStatsQuery.data.profit_rate)}</p>
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
@@ -188,7 +188,7 @@ const SpotStats = ({ traderAddress }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
-            <p>{tierStatsQuery.data?.number_followers}</p>
+            <p>{tierStatsQuery.data.number_followers}</p>
           )}
         </div>
       </Wrapper>

@@ -57,7 +57,7 @@ const MyReferralsTable = () => {
   )
 
   const data = useMemo(
-    () => (isLoading ? Array(20).fill({}) : tableData?.response || []),
+    () => (isLoading ? Array(20).fill({}) : (tableData?.response ?? [])),
     [isLoading, tableData]
   )
 
@@ -104,7 +104,7 @@ const MyReferralsTable = () => {
         </TableHeader>
 
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (

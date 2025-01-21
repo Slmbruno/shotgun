@@ -43,7 +43,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Amount",
-    cell: ({}) => (
+    cell: () => (
       <div className="text-end text-text-muted">
         <Cell value={1000000} />
       </div>
@@ -51,18 +51,18 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Price",
-    cell: ({}) => <Cell value={0.02394} />,
+    cell: () => <Cell value={0.02394} />,
   }),
   columnHelper.display({
     header: "Profit",
-    cell: ({}) => <Cell value={720.88} />,
+    cell: () => <Cell value={720.88} />,
   }),
   columnHelper.display({
     header: "Age",
-    cell: ({}) => <p>1d ago</p>,
+    cell: () => <p>1d ago</p>,
   }),
   columnHelper.display({
     id: "share",
-    cell: ({}) => <p>Share</p>,
+    cell: () => <p>Share</p>,
   }),
 ]

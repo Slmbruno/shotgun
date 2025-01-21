@@ -32,11 +32,11 @@ const useReferralTimeSeriesQuery = (tier: Tier) => {
   const wallet = useAccountStore((s) => s.wallet)
 
   return useQuery<ReferralTimeSeries[]>({
-    queryKey: queryKeys.referralTimeSeries(wallet?.address || "", tier),
+    queryKey: queryKeys.referralTimeSeries(wallet?.address ?? "", tier),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/referrals/user_referral_stats_timeseries`)
 
-      url.searchParams.append("user_address", wallet?.address || "")
+      url.searchParams.append("user_address", wallet?.address ?? "")
       url.searchParams.append("tier", tier)
 
       const res = await fetch(url.toString())

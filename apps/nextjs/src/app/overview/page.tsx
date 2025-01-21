@@ -26,6 +26,7 @@ import InfoPanel from "./components/InfoPanel"
 import Referrals from "./components/Referrals"
 import AddCommentDialog from "./components/SocialFeed/AddCommentDialog"
 
+import { env } from "~/env"
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
 
 const Wrapper = ({
@@ -78,7 +79,7 @@ function Overview() {
             <div className="flex w-fit items-center gap-6">
               <h1 className="text-2xl">Overview</h1>
 
-              {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+              {env.NEXT_PUBLIC_DEV_ENV === "true" && (
                 <Select.Select
                   value={protocol ?? "All"}
                   onValueChange={(val: ProtocolKeys | "All") =>
@@ -132,7 +133,7 @@ function Overview() {
               <FollowersTable protocol={protocol} />
             </div>
 
-            {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+            {env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <Wrapper title="Top Open Orders" route="/orders">
                 <TopOpenOrdersTable protocol={protocol} />
               </Wrapper>
@@ -154,7 +155,7 @@ function Overview() {
               </div>
               <MarketStatsTable protocol={protocol} />
             </div>
-            {process.env.NEXT_PUBLIC_DEV_ENV === "true" && (
+            {env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <div className="flex flex-col gap-4">
                 <div className="flex justify-between">
                   <h2 className="text-base">Social Feed</h2>

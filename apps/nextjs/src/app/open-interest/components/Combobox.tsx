@@ -39,13 +39,13 @@ export const ComboboxDemo = () => {
             <div className="flex items-center gap-2">
               <Image
                 src={
-                  Object.values(tokens || {})?.find((token) => token.denom === selectedToken)
-                    ?.image || ""
+                  Object.values(tokens ?? {}).find((token) => token.denom === selectedToken)
+                    ?.image ?? ""
                 }
                 alt=""
                 className="size-3 rounded-full"
               />
-              {Object.values(tokens || {})?.find((token) => token.denom === selectedToken)?.denom}
+              {Object.values(tokens ?? {}).find((token) => token.denom === selectedToken)?.denom}
             </div>
           ) : (
             "Select a token..."
@@ -60,18 +60,18 @@ export const ComboboxDemo = () => {
           <CommandList className="custom-scrollbar">
             <CommandEmpty>No tokens found.</CommandEmpty>
             <CommandGroup>
-              {Object.values(tokens || {})?.map((token) => (
+              {Object.values(tokens ?? {}).map((token) => (
                 <CommandItem
                   key={token.denom}
                   value={token.denom}
-                  onSelect={(currentValue) => {
-                    setSelectedToken(currentValue === selectedToken ? "" : currentValue)
+                  onSelect={async (currentValue) => {
+                    await setSelectedToken(currentValue === selectedToken ? "" : currentValue)
                     setOpen(false)
                   }}
                   className="justify-between"
                 >
                   <div className="flex items-center gap-2">
-                    <Image src={token.image || ""} alt="" className="size-3 rounded-full" />
+                    <Image src={token.image ?? ""} alt="" className="size-3 rounded-full" />
                     {token.denom}
                   </div>
 

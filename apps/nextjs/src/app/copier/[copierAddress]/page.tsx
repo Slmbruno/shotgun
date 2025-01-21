@@ -8,8 +8,8 @@ import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useCurrencyFormatter } from "~/hooks"
 
-import ActivityTable from "./_components/ActivityTable"
-import CopyTradeFailedTable from "./_components/CopyTradeFailedTable"
+import ActivityTable from "../../(traders)/_components/ActivityTable"
+import CopyTradeFailedTable from "../../(traders)/_components/CopyTradeFailedTable"
 import CopyTradeActionsCell from "~/app/(traders)/perps/_components/CopiersTable/CopyTradeActionsCell"
 import MainTab from "~/app/(traders)/perps/_components/MainTab"
 import Identicon from "~/components/Identicon"

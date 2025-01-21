@@ -36,13 +36,13 @@ const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
     <div className="flex items-center truncate">
       <div
         className="h-0.5 w-2 shrink-0 rounded-full"
-        style={{ backgroundColor: color || "#606B83" }}
+        style={{ backgroundColor: color ?? "#606B83" }}
       />
-      <span className={cn("ml-2 text-[#ABAEB9]")}>{label || "N / A"}</span>
+      <span className={cn("ml-2 text-[#ABAEB9]")}>{label ?? "N / A"}</span>
     </div>
 
     <p className={cn("text-left font-bold", { "text-text[#ABAEB9]": !label })}>
-      {percentage || "N / A"}
+      {percentage ?? "N / A"}
     </p>
   </div>
 )
@@ -111,7 +111,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
           </Overlay>
         ) : (
           <>
-            {currentItem && currentItem.y && (
+            {currentItem?.y && (
               <Overlay>
                 <p className="mb-1 font-semibold">
                   {formatCurrency(currentItem.y, { abbreviate: true })}

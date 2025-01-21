@@ -11,7 +11,7 @@ if (typeof Highcharts === "object") {
 }
 
 type Props = {
-  days: any
+  days: number
   sliderValue: number
 }
 

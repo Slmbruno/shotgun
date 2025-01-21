@@ -123,7 +123,7 @@ const Header = () => {
       </Sheet>
 
       <p className="absolute left-1/2 -translate-x-1/2 text-base">
-        {pathname.split("/")[1].toUpperCase()}
+        {pathname.split("/")[1]?.toUpperCase()}
       </p>
 
       <div className="flex items-center gap-3">

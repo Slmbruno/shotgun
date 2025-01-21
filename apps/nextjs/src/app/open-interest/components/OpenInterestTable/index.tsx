@@ -89,7 +89,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
             <Image
               alt=""
-              src={row.original.token.image || ""}
+              src={row.original.token.image ?? ""}
               className="size-4 rounded-full border border-border"
             />
             <p>{row.original.token.denom}</p>
@@ -220,7 +220,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
             </TableHeader>
 
             <TableBody>
-              {table.getRowModel().rows?.length ? (
+              {table.getRowModel().rows.length ? (
                 table.getRowModel().rows.map((row, index) => (
                   <tr key={row.id} className="flex w-full">
                     {row.getVisibleCells().map((cell) => (

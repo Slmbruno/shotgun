@@ -116,13 +116,13 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     setActiveFilters((prev) => prev.filter((_, i) => i !== index))
   }
 
-  const onSubmitClick = () => {
+  const onSubmitClick = async () => {
     setFilters(
       activeFilters.reduce((acc, entry) => ({ ...acc, [entry.filter]: entry }), {} as Filters)
     )
 
     resetPagination()
-    setParams({
+    await setParams({
       page: 0,
       openOrders: isOpenOrders,
       tier: selectedTier,

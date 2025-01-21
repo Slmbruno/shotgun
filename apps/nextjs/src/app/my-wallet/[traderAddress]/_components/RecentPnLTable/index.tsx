@@ -37,7 +37,7 @@ export type TempTokenAction = {
 //TODO: same as holdings table with one more column
 const RecentPnLTable = () => {
   const table = useReactTable<TempTokenAction>({
-    data: data as any,
+    data: data as TempTokenAction[],
     columns,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
@@ -67,7 +67,7 @@ const RecentPnLTable = () => {
 
       <Table>
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (

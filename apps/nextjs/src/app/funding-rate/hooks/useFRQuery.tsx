@@ -10,7 +10,7 @@ import { queryKeys } from "../queryKeys"
 
 export type FREntry = {
   token: MarketToken
-  stats: { [key in ProtocolKeys]?: number }
+  stats: Partial<Record<ProtocolKeys, number>>
 }
 
 export type FRArgs = {

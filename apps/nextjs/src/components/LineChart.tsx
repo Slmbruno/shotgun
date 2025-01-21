@@ -55,13 +55,13 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
     series: data.map((line, index) => {
       const color = line.color ?? defaultColor
 
-      const fillColorStart = Highcharts.color(color).setOpacity(0.1).get().toString()
+      const fillColorStart = Highcharts.color(color).setOpacity(0.1).get() as string
       // const fillColorEnd = Highcharts.color(color).setOpacity(0).get().toString()
 
       return {
         ...line,
         type: "areaspline",
-        id: String((line as any).identifier),
+        id: line.identifier ?? "",
         data: line.data,
         color,
         animation: { defer: index * 1000 }, // animation delay
@@ -168,7 +168,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
         })
 
         // Fallback
-        if (data.length > 1 && data[1].data.length === 0) {
+        if (data.length > 1 && data[1]?.data.length === 0) {
           pointsContent += `
             <div>
               <div style="display: flex; align-items: center; gap: 4px">
@@ -186,7 +186,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
                     ${pointsContent}
                   </div>
                   <p style="color: #606B83; margin-top: 4px;">
-                    ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0].x))}
+                    ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                   </p>
                 </div>
               `

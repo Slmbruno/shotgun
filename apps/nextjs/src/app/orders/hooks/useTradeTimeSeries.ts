@@ -6,12 +6,7 @@ import { TimeSeriesEvents } from "../../../types/timeSeries"
 import { queryKeys } from "../queryKeys"
 
 interface TradeTimeseries {
-  timeseries: {
-    [key in string]: {
-      pnl: number
-      roi: number
-    }
-  }
+  timeseries: Record<string, { pnl: number; roi: number }>
   events: TimeSeriesEvents
 }
 

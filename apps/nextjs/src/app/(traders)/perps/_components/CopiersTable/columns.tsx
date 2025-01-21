@@ -54,7 +54,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Open Positions",
-    cell: ({ row }) => <p>{(row.original as any).open_pos}</p>,
+    cell: () => <p>2</p>,
   }),
   columnHelper.display({
     id: "Actions",

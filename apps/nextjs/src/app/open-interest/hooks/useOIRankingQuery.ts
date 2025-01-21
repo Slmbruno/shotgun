@@ -17,12 +17,7 @@ export type OIRankingArgs = {
   protocols: ProtocolKeys[]
 }
 
-export type OIRanking = {
-  [key in ProtocolKeys]: {
-    value: number
-    change_24h: number | null
-  }
-}
+export type OIRanking = Record<ProtocolKeys, { value: number; change_24h: number | null }> //todo
 
 const useOIRankingQuery = (args: OIRankingArgs) => {
   return useQuery<OIRanking>({

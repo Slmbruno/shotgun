@@ -28,7 +28,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Unrealized PnL",
-    cell: ({}) => {
+    cell: () => {
       // if (row.original.unrealized_pnl === null && row.original.unrealized_roi === null) {
       //   return <p className="text-[#777E8C]">SELL ALL</p>
       // }
@@ -62,7 +62,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Holdings",
-    cell: ({}) => (
+    cell: () => (
       <div className="text-end">
         <Cell colorCoded={false} value={undefined} decimals={2} />
         <p className="text-text-muted">{formatAmount(undefined, { abbreviate: true })}</p>
@@ -98,7 +98,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Actions",
-    cell: ({}) => (
+    cell: () => (
       <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
         <QuickCopySheet>
           <Button size="sm" variant="outline" className="text-white">
