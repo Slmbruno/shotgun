@@ -6,16 +6,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import { TooltipContent, TooltipTrigger } from "@radix-ui/react-tooltip"
-import {
-  ArrowLeft,
-  Award,
-  Book,
-  ChartNoAxesColumn,
-  Edit,
-  OctagonX,
-  Share2,
-  Target,
-} from "lucide-react"
+import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useTierStatsQuery, useTraderActivityFeedQuery } from "../_hooks"
@@ -34,7 +25,7 @@ import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButt
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
 import Identicon from "~/components/Identicon"
 import Loader from "~/components/Loader"
-import { Button, Skeleton, UnderlineTab } from "~/components/ui"
+import { Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip } from "~/components/ui/Tooltip"
 
@@ -239,10 +230,9 @@ const TraderPage = () => {
               )}
 
               <QuickCopySheet data={aggregatedTierStatsQuery.data}>
-                <Button className="gap-2" size="sm">
-                  <Target className="size-4 shrink-0 stroke-black" />
-                  <span className="text-white">COPY TRADER</span>
-                </Button>
+                <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+                  COPY TRADER
+                </button>
               </QuickCopySheet>
             </div>
           </div>

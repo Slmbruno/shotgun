@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import Image from "next/image"
 import { useParams } from "next/navigation"
-import { Edit, OctagonX, Share2, Target } from "lucide-react"
+import { Edit, OctagonX, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
@@ -295,10 +295,9 @@ const MyWalletPage = () => {
           )}
 
           <QuickCopySheet>
-            <Button className="gap-2" size="sm">
-              <Target className="size-4 shrink-0 stroke-black" />
-              <span className="text-white">{myWallet ? "Create Copy Trade" : "COPY TRADER"}</span>
-            </Button>
+            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+              {myWallet ? "Create Copy Trade" : "COPY TRADER"}
+            </button>
           </QuickCopySheet>
         </div>
       </div>

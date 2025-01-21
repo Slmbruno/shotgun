@@ -13,7 +13,6 @@ import {
   Filter,
   OctagonX,
   Share2,
-  Target,
 } from "lucide-react"
 
 import { useSpotAddressStatsQuery } from "../_hooks"
@@ -175,10 +174,9 @@ const SpotTraderPage = () => {
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
             )}
             <QuickCopySheet data={spotAddressStatsQuery.data}>
-              <Button className="gap-2" size="sm">
-                <Target className="size-4 shrink-0 stroke-black" />
-                <span className="text-white">COPY TRADER</span>
-              </Button>
+              <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+                COPY TRADER
+              </button>
             </QuickCopySheet>
           </div>
         </div>
@@ -234,9 +232,8 @@ const SpotTraderPage = () => {
         </div>
 
         <QuickCopySheet data={spotAddressStatsQuery.data}>
-          <button className="mx-auto w-20 rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-            <Target className="size-4 shrink-0 stroke-black" />
-            <span className="text-white">COPY TRADER</span>
+          <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+            COPY TRADER
           </button>
         </QuickCopySheet>
       </div>
