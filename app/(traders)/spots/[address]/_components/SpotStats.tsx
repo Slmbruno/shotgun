@@ -111,13 +111,9 @@ const SpotStats = ({ traderAddress }: Props) => {
             <Skeleton className="flex h-8 w-32" />
           ) : (
             <p className="font-bold">
-              {Number(spotAddressStatsQuery.data?.wins) +
-                Number(spotAddressStatsQuery.data?.losses)}{" "}
+              {Number(spotAddressStatsQuery.data?.total_trades)}{" "}
               <span className="text-xs font-normal text-[#80C69A]">
-                {spotAddressStatsQuery.data?.wins} /{" "}
-                <span className="font-normal text-[#E57070]">
-                  {spotAddressStatsQuery.data?.losses}
-                </span>
+                --/-- / <span className="font-normal text-[#E57070]">--/--</span>
               </span>
             </p>
           )}

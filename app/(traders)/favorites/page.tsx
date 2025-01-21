@@ -153,7 +153,7 @@ const FavoritesPage = () => {
           {perpsTab === "Perps" ? (
             <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
           ) : (
-            <SpotsTable mockData={favoritesData} isLoading={false} />
+            <SpotsTable mockData={favoritesData as any} isLoading={false} />
           )}
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">

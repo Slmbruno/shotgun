@@ -36,7 +36,6 @@ import { useAccountStore } from "~/stores"
 import { ChainKeys } from "~/types/chains"
 import { copyClipboard, getEllapsedTime } from "../../../../utils"
 import { formatAddress } from "../../../../utils/format"
-import { getTraderTag } from "../../perps/[address]/utils"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Stats", Icon: ChartNoAxesColumn },
@@ -119,7 +118,8 @@ const SpotTraderPage = () => {
             {spotAddressStatsQuery.isLoading ? (
               <Skeleton className="flex size-4 rounded-full" />
             ) : (
-              getTraderTag(spotAddressStatsQuery.data?.avg_volume || 0)
+              // getTraderTag(spotAddressStatsQuery.data?.avg_volume || 0)
+              <>--/--</>
             )}
 
             <div className="mr-1 h-4 w-px bg-border-secondary" />
