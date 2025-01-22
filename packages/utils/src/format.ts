@@ -53,7 +53,7 @@ export const formatPercentage = (number?: number | string | null, options?: Form
   return prefix + absValue.toFixed(decimalPlaces) + "%"
 }
 
-function formatValueWithPrecision(value: number, precision: number) {
+function formatValueWithPrecision(value: number, precision: number): string {
   // Use toPrecision to handle precision, ensuring the result is not in exponential form
   let formattedValue = value.toPrecision(precision)
 
@@ -63,12 +63,15 @@ function formatValueWithPrecision(value: number, precision: number) {
   }
 
   // Split the formatted value into integer and decimal parts
-  const [integerPart, decimalPart] = formattedValue.split(".")
+  const splitValue = formattedValue.split(".")
+
+  const integerPart = splitValue[0] ?? ""
+  const decimalPart = splitValue[1] ?? ""
 
   // Format only the integer part with commas, if the integer part exists and is greater than or equal to 1
   const formattedIntegerPart =
     Math.abs(Number(integerPart)) >= 1
-      ? integerPart?.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+      ? integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
       : integerPart
 
   // Recombine the integer and decimal parts (if the decimal part exists)
@@ -105,14 +108,22 @@ export function abbreviate(num: number, voting?: boolean) {
   let index = si.length - 1
 
   for (index = si.length - 1; index > 0; index--) {
-    if (num >= si[index].v) {
+    const val = si[index]
+
+    if (val && num >= val.v) {
       break
     }
   }
 
-  if (voting) {
-    return Math.trunc(num / si[index].v) + si[index].s
+  const val = si[index]
+
+  if (!val) {
+    throw new Error("Incompatible abbreviation")
   }
 
-  return (num / si[index].v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1") + si[index].s
+  if (voting) {
+    return Math.trunc(num / val.v) + val.s
+  }
+
+  return (num / val.v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1") + val.s
 }
