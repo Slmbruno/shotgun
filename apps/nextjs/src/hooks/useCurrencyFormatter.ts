@@ -36,8 +36,8 @@ const useCurrencyFormatter = () => {
   )
 
   const formatCurrency = useCallback(
-    (value: number | string | null, options?: FormatCurrencyOptions) => {
-      if (value === null) return "No price"
+    (value?: number | string | null, options?: FormatCurrencyOptions) => {
+      if (value === null || value === undefined) return "No price"
 
       const numberValue = switchCurrencies(value)
 

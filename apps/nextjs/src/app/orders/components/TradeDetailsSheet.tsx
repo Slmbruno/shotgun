@@ -61,7 +61,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     const mapEventData = (events: TimeSeriesEvents) =>
       Object.entries(events).map(([timestamp, entry]) => ({
         x: timestamp,
-        y: data.timeseries[timestamp]?.pnl,
+        y: data.timeseries[timestamp]?.pnl ?? 0,
         stats: entry,
       }))
 

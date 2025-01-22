@@ -417,7 +417,7 @@ importers:
         specifier: ^9.1.0
         version: 9.1.0(eslint@9.18.0(jiti@1.21.7))
       jiti:
-        specifier: ^1.21.6
+        specifier: ^1.21.7
         version: 1.21.7
       postcss:
         specifier: ^8.4.49
