@@ -5,8 +5,8 @@ import React, { useMemo } from "react"
 import TradersComparison from "~/app/markets/components/MarketsSheet/TradersComparison"
 import { Skeleton } from "~/components/ui"
 
-import { TraderInsights as TraderInsightsType } from "~/types"
-import { formatPercentage } from "~/utils/format"
+import { TraderInsights as TraderInsightsType } from "@shotgun/types"
+import { formatPercentage } from "@shotgun/utils/format"
 
 // const tabs = ["Sentiment", "Breakdown"] as const
 // type Tab = (typeof tabs)[number]

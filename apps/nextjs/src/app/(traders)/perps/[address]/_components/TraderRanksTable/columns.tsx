@@ -8,7 +8,7 @@ import UserAvatar from "../../../_components/UserAvatar"
 import { Cell } from "~/components/tableCells"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { formatAddress } from "~/utils/format"
+import { formatAddress } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TraderRank>()
 

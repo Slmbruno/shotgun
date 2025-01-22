@@ -1,7 +1,7 @@
 import React from "react"
 import { LucideIcon } from "lucide-react"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
 
 type Props = {
   title: string

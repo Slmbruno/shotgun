@@ -1,6 +1,6 @@
 "use client"
 
-import React, { Fragment, useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { Search } from "lucide-react"
 import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs"
@@ -22,9 +22,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { MarketGlobalStats } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
-import { MarketGlobalStats } from "~/types"
-import { cn } from "~/utils"
 import FiltersDialog from "../FiltersDialog"
 import MarketsSheet from "../MarketsSheet"
 import { columns } from "./columns"
@@ -112,7 +113,8 @@ const MarketsTable = () => {
 
     if (marketProtocolId) {
       const market = tableData.find(
-        (mkt) => mkt.aggregate_by === "PROTOCOL" && mkt.protocol === marketProtocolId
+        (mkt) =>
+          mkt.aggregate_by === "PROTOCOL" && mkt.protocol === (marketProtocolId as ProtocolKeys)
       )
 
       if (market) {

@@ -19,8 +19,9 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { cn } from "@shotgun/utils"
+
 import { LeaderboardTab } from "~/app/trader-leaderboard/page"
-import { cn } from "~/utils"
 import { columns } from "./columns"
 
 interface Props {
@@ -30,8 +31,12 @@ interface Props {
 }
 
 const TraderRanksTable = ({ tableData, isLoading, tab }: Props) => {
-  const data = useMemo<TraderRank[]>(() => {
-    return isLoading ? Array(20).fill({}) : tableData
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(20).fill({}) as TraderRank[]
+    }
+
+    return tableData
   }, [isLoading, tableData])
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(

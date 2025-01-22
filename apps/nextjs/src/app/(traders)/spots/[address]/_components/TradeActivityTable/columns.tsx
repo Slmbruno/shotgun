@@ -5,11 +5,12 @@ import QuickCopySheet from "~/app/(traders)/perps/[address]/_components/QuickCop
 import { Cell } from "~/components/tableCells"
 import { Button, Image } from "~/components/ui"
 
-import { cn } from "~/utils"
-import { formatAmount } from "~/utils/format"
-import { TempTokenAction } from "."
+import { cn } from "@shotgun/utils"
+import { formatAmount } from "@shotgun/utils/format"
 
-const columnHelper = createColumnHelper<TempTokenAction>()
+import { TempTokenActionA } from "."
+
+const columnHelper = createColumnHelper<TempTokenActionA>()
 
 export const columns = [
   columnHelper.display({

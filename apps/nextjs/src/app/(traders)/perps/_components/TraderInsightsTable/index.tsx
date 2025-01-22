@@ -16,7 +16,8 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import type { Trade } from "~/types"
+import type { Trade } from "@shotgun/types"
+
 import { columns } from "./columns"
 
 type Props = {
@@ -28,10 +29,13 @@ const TraderInsightsTable = ({ tableData, isLoading }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
-  const data = useMemo(
-    () => (isLoading ? Array(10).fill({}) : (tableData ?? [])),
-    [isLoading, tableData]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(10).fill({}) as Trade[]
+    }
+
+    return tableData ?? []
+  }, [isLoading, tableData])
 
   const columnsData = useMemo(
     () =>

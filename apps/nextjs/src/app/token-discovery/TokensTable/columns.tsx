@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import { createColumnHelper } from "@tanstack/react-table"
 import { Globe, Pill, Telescope, Twitter } from "lucide-react"
 
@@ -5,9 +6,10 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { cn } from "@shotgun/utils"
+import { formatAddress, formatPercentage } from "@shotgun/utils/format"
+
 import { Gem } from "~/app/hunt-gems/types"
-import { cn } from "~/utils"
-import { formatAddress, formatPercentage } from "~/utils/format"
 
 const columnHelper = createColumnHelper<Gem>()
 

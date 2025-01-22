@@ -9,9 +9,10 @@ import useTraderRankQuery, {
 import TraderRanksTable from "../(traders)/perps/[address]/_components/TraderRanksTable"
 import { TabSwitch } from "~/components/ui"
 
+import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
+
 import { ProtocolKeys } from "~/constants/protocols"
 import { useAccountStore } from "~/stores"
-import { statsKeysLabelMap, TierStatsKeys } from "~/types"
 
 const tabs = ["pnl", "roi", "win_rate"] as const
 export type LeaderboardTab = (typeof tabs)[number]

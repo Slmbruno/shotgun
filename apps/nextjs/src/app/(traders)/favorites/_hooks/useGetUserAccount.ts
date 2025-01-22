@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse from "@shotgun/utils/api"
+
 import { queryKeys } from "~/app/overview/queryKeys"
 import { useAccountStore } from "~/stores"
-import handleApiResponse from "~/utils/api"
 
 type ApiResponse = {
   id: string

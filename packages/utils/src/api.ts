@@ -5,16 +5,16 @@ export interface ApiError {
   error_type: string | null
 }
 
-const handleApiResponse = async (res: Response) => {
+// TODO: CHECK
+const handleApiResponse = async <T>(res: Response): Promise<T> => {
   if (!res.ok) {
-    const errorData: ApiError = await res.json()
+    const errorData = (await res.json()) as ApiError
 
     toast.error(errorData.error)
-
     throw new Error(errorData.error)
   }
 
-  return await res.json()
+  return (await res.json()) as T
 }
 
 export default handleApiResponse

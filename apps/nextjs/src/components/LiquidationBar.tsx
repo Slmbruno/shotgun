@@ -3,7 +3,8 @@
 import React from "react"
 import { Skull } from "lucide-react"
 
-import { Trade, TradeStatus } from "../types"
+import { Trade, TradeStatus } from "@shotgun/types"
+
 import LiquidationMeter from "./LiquidationMeter"
 
 function calculateHealthPercentage(

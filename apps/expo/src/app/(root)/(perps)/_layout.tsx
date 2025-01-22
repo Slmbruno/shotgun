@@ -4,8 +4,9 @@ import { LucideIcon } from "lucide-react-native"
 
 import { Text } from "~/components/ui/text"
 
+import { cn } from "@shotgun/utils"
+
 import { Target, User } from "~/lib/icons/Icons"
-import { cn } from "~/utils"
 
 type TabIconProps = {
   focused: boolean

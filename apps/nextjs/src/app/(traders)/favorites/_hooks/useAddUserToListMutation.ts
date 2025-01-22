@@ -2,8 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse from "@shotgun/utils/api"
+
 import { useAccountStore } from "~/stores"
-import handleApiResponse from "~/utils/api"
 import { queryKeys } from "../queryKeys"
 import { FavoritesList } from "../types"
 
@@ -19,7 +20,7 @@ const useAddUserToListMutation = () => {
 
   const queryKey = queryKeys.userLists(wallet?.address ?? "")
 
-  return useMutation<FavoritesList[], any, InputArgs>({
+  return useMutation<FavoritesList[], unknown, InputArgs>({
     mutationFn: async ({ listId, userAddress }) => {
       const url = new URL(`${apiBaseUrl}/favorites/add-favorite-user-to-list`)
 
@@ -63,8 +64,8 @@ const useAddUserToListMutation = () => {
     onError: (err, data, context) => {
       queryClient.setQueryData(queryKey, context)
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey })
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey })
     },
   })
 }

@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { ChainKeys } from "@shotgun/constants/chains"
+import { SortDir, StatsKeys } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { Filter } from "../../../../constants/filters"
-import { SortDir, StatsKeys } from "../../../../types"
-import { ChainKeys } from "../../../../types/chains"
-import handleApiResponse from "../../../../utils/api"
 import { queryKeys } from "../queryKeys"
 import { Spot } from "../types"
 import { spotApiBaseUrl } from "./useSpotAddressStatsQuery"

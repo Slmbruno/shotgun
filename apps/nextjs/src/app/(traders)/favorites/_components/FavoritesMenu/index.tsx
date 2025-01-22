@@ -13,8 +13,9 @@ import ConnectButton from "~/components/ConnectButton"
 import { DialogTrigger } from "~/components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
+import { cn } from "@shotgun/utils"
+
 import { useAccountStore } from "~/stores"
-import { cn } from "~/utils"
 import { FavoritesList } from "../../types"
 import AddListDialog from "./AddListDialog"
 import EditListDialog from "./EditListDialog"
@@ -87,10 +88,9 @@ function List({ list, index, className }: ListProps) {
     deleteListMutation.mutate(
       { listId: list.id },
       {
-        onSettled: () => {
-          //TODO: not working
+        onSuccess: () => {
           if (listIdx === index) {
-            setListIdx(0)
+            void setListIdx(0)
           }
         },
       }

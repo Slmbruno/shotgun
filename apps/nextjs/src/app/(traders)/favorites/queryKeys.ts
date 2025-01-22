@@ -1,6 +1,7 @@
+import { Tier } from "@shotgun/types"
+
 import { Filter } from "~/constants/filters"
 import { ProtocolKeys } from "~/constants/protocols"
-import { Tier } from "~/types"
 
 export const queryKeys = {
   userLists: (wallet_address: string) => ["userLists", wallet_address],

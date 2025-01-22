@@ -31,11 +31,12 @@ import {
 } from "../../../../components/ui/Select"
 import FundingRateChart from "../../../funding-rate/components/FundingRateChart"
 
+import { AggregationType, Tier, tierLabelMap } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
+import { mapSeriesData } from "@shotgun/utils/timeSeries"
+
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
-import { AggregationType, Tier, tierLabelMap } from "../../../../types"
-import { cn } from "../../../../utils"
-import { formatPercentage } from "../../../../utils/format"
-import { mapSeriesData } from "../../../../utils/timeSeries"
 
 const ITEMS_PER_SLIDE = 5
 
@@ -59,7 +60,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   const frTimeSeriesByProtocolQuery = useFRTimeSeriesByProtocolQuery({
     tier,
     protocols,
-    token: tokens[0],
+    token: tokens[0] ?? "",
   })
   const frTimeSeriesByTokenQuery = useFRTimeSeriesByTokenQuery({
     tier,
@@ -70,11 +71,6 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   const { data: seriesData, isSeriesLoading } = useMemo(() => {
     const dataSelected =
       aggregateBy === "PROTOCOL" ? frTimeSeriesByProtocolQuery : frTimeSeriesByTokenQuery
-
-    if (!dataSelected.data)
-      return {
-        data: [],
-      }
 
     return {
       data: dataSelected.data.map((entry) => ({
@@ -88,7 +84,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     }
   }, [aggregateBy, frTimeSeriesByProtocolQuery, frTimeSeriesByTokenQuery])
 
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token: tokens[0], tier })
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token: tokens[0] ?? "", tier })
 
   const tokenPriceTimeSeries = useMemo(() => {
     return {
@@ -109,7 +105,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
         >
           <CarouselContent>
-            {chunk(data || [], ITEMS_PER_SLIDE).map((chunkedData, chunkIndex) => (
+            {chunk(data ?? [], ITEMS_PER_SLIDE).map((chunkedData, chunkIndex) => (
               <CarouselItem key={chunkIndex} className="basis-1/2 lg:basis-1/3">
                 <div className="flex flex-col gap-4">
                   {chunkedData.map((entry, index) => (

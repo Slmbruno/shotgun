@@ -29,10 +29,11 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { SortDir, Trade } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
 import { env } from "~/env"
-import { SortDir, Trade } from "~/types"
-import { cn } from "~/utils"
 import TradeDetailsSheet from "../TradeDetailsSheet"
 import { columns } from "./columns"
 
@@ -89,10 +90,13 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     pageSize * page
   )
 
-  const data = useMemo(
-    () => (isLoading ? Array(pageSize).fill({}) : tableData?.response || []),
-    [isLoading, pageSize, tableData]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(pageSize).fill({}) as Trade[]
+    }
+
+    return tableData?.response ?? []
+  }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
     () =>

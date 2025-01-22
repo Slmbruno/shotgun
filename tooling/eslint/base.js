@@ -58,7 +58,7 @@ export default tseslint.config(
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
       ],
       "@typescript-eslint/consistent-type-imports": [
-        "warn",
+        "off",
         { prefer: "type-imports", fixStyle: "separate-type-imports" },
       ],
       "no-empty-function": "off",
@@ -71,6 +71,7 @@ export default tseslint.config(
       ],
       "no-unused-expressions": "off",
       "@typescript-eslint/no-unused-expressions": "off",
+      "@typescript-eslint/no-duplicate-type-constituents": "off",
     },
   },
   {

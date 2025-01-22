@@ -3,7 +3,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Cell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
 
-import { TraderStats } from "~/types"
+import { TraderStats } from "@shotgun/types"
 
 const columnHelper = createColumnHelper<TraderStats>()
 

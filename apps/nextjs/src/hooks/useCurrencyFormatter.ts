@@ -1,7 +1,8 @@
 import { useCallback } from "react"
 
+import { formatAmount } from "@shotgun/utils/format"
+
 import { useAccountStore } from "~/stores"
-import { formatAmount } from "../utils/format"
 import useCurrenciesApi from "./useCurrenciesApi"
 
 interface FormatCurrencyOptions {

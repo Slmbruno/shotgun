@@ -3,11 +3,9 @@ import { Crown } from "lucide-react"
 
 import { useCurrencyFormatter } from "../../../../hooks"
 
-import { AvgTraderStats } from "../../../../types"
-import { cn } from "../../../../utils"
-import { formatAmount, formatPercentage } from "../../../../utils/format"
-
-export type AvgTraderStatsKeys = keyof AvgTraderStats
+import { AvgTraderStats, AvgTraderStatsKeys } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 const comparisonLabelMap: Partial<Record<AvgTraderStatsKeys, string>> = {
   avg_win_rate: "Win Rate",

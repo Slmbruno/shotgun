@@ -6,8 +6,9 @@ import { useDateFormatter } from "~/hooks"
 
 import Identicon from "~/components/Identicon"
 
+import { formatAddress } from "@shotgun/utils/format"
+
 import { useAccountStore } from "~/stores"
-import { formatAddress } from "~/utils/format"
 import VoteButtons from "../VoteButtons"
 import CommentForm from "./CommentForm"
 import { Comment } from "./types"

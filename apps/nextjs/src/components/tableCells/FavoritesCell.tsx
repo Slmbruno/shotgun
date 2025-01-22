@@ -3,9 +3,10 @@ import { Check } from "lucide-react"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 import { useTableContainer } from "~/app/(traders)/perps/_components/TradersTable/context"
 
+import { TraderStats } from "@shotgun/types"
+
 import { Spot } from "~/app/(traders)/spots/types"
 import { useAccountStore } from "../../stores"
-import { TraderStats } from "../../types"
 
 type Props = {
   data: TraderStats | Spot

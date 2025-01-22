@@ -31,10 +31,13 @@ import Identicon from "~/components/Identicon"
 import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { ChainKeys } from "@shotgun/constants/chains"
+import { getEllapsedTime } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
-import { copyClipboard, getEllapsedTime } from "../../../../utils"
-import { formatAddress } from "../../../../utils/format"
+import { copyClipboard } from "~/utils"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Stats", Icon: ChartNoAxesColumn },

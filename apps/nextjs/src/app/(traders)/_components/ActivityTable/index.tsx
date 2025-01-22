@@ -15,8 +15,9 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { ChainKeys } from "~/types/chains"
-import { cn } from "~/utils"
+import type { ChainKeys } from "@shotgun/constants/chains"
+import { cn } from "@shotgun/utils"
+
 import { columns } from "./columns"
 import data from "./mockdata.json"
 
@@ -35,7 +36,7 @@ export type TempTokenAction = {
 }
 const ActivityTable = () => {
   const table = useReactTable<TempTokenAction>({
-    data: data as any,
+    data: data as TempTokenAction[],
     columns,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
@@ -53,8 +54,8 @@ const ActivityTable = () => {
                   key={header.id}
                   header={header}
                   className={cn({
-                    ["flex-[2]"]: header.id === "Token",
-                    ["flex-1 justify-end"]: header.id !== "Token",
+                    "flex-2]": header.id === "Token",
+                    "flex-1 justify-end": header.id !== "Token",
                   })}
                 />
               ))}
@@ -65,7 +66,7 @@ const ActivityTable = () => {
 
       <Table>
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (

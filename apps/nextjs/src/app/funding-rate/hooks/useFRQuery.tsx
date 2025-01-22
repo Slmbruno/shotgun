@@ -2,10 +2,11 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
+import { ExchangeType, MarketToken } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { useSettingsStore } from "~/stores"
 import { ProtocolKeys } from "../../../constants/protocols"
-import { ExchangeType, MarketToken } from "../../../types"
-import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
 
 export type FREntry = {

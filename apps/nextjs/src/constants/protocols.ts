@@ -1,4 +1,5 @@
-import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
+import { ChainKeys } from "@shotgun/constants/chains"
+
 import { env } from "~/env"
 
 // Ordered specifically to match the order of the UI

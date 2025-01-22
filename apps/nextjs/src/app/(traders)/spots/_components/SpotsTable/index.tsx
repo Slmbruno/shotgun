@@ -19,9 +19,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { SortDir } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { useAccountStore, useSettingsStore } from "~/stores"
-import { SortDir } from "~/types"
-import { cn } from "~/utils"
 import { Spot } from "../../types"
 import { columns } from "./columns"
 
@@ -61,7 +62,11 @@ const SpotsTable = ({ tableData, isLoading, mockData }: Props) => {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
 
   const data = useMemo(() => {
-    return isLoading ? Array(pageSize).fill({}) : tableData || []
+    if (isLoading) {
+      return Array(pageSize).fill({}) as Spot[]
+    }
+
+    return tableData ?? []
   }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
@@ -81,7 +86,7 @@ const SpotsTable = ({ tableData, isLoading, mockData }: Props) => {
     debugTable: true,
   })
 
-  const onHeaderClick = (headerName: string) => {
+  const onHeaderClick = async (headerName: string) => {
     let newSortDir = SortDir.DESC
 
     if (sortBy === headerName) {
@@ -95,7 +100,7 @@ const SpotsTable = ({ tableData, isLoading, mockData }: Props) => {
     }
 
     resetPagination()
-    setParams({
+    await setParams({
       page: 0,
       sortBy: headerName as SortType,
       sortDir: newSortDir,
@@ -103,9 +108,15 @@ const SpotsTable = ({ tableData, isLoading, mockData }: Props) => {
   }
 
   useEffect(() => {
-    if (page > 0 && !pagination[page]) {
-      setParams({ page: 0 })
+    const updateParams = async () => {
+      if (page > 0 && !pagination[page]) {
+        await setParams({ page: 0 })
+      }
     }
+
+    updateParams().catch((error) => {
+      console.error("Failed to update params:", error)
+    })
   }, [page, pagination, setParams])
 
   const handleRowClick = (row: Spot, event: React.MouseEvent) => {

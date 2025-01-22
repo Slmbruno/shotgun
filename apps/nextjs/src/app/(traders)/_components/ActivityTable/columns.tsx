@@ -3,7 +3,8 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
+
 import { TempTokenAction } from "."
 
 const columnHelper = createColumnHelper<TempTokenAction>()
@@ -74,10 +75,10 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Time",
-    cell: ({}) => <p></p>,
+    cell: () => <p></p>,
   }),
   columnHelper.display({
     header: "CopyTrade Hash",
-    cell: ({}) => <p></p>,
+    cell: () => <p></p>,
   }),
 ]

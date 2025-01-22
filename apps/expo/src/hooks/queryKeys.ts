@@ -1,23 +1,9 @@
-import { SortDir, StatsKeys, Tier } from "~/app/types"
-import { Filter } from "~/constants/filters"
-import { ProtocolKeys } from "~/constants/protocols"
+import { Filter } from "react-native-svg"
+
+import { ProtocolKeys } from "@shotgun/constants/protocols"
+import { SortDir, StatsKeys, Tier } from "@shotgun/types"
 
 export const queryKeys = {
-  userLists: (wallet_address: string) => ["userLists", wallet_address],
-  favoritesLists: (wallet_address: string) => ["favoritesLists", wallet_address],
-  favorite: (userAddress: string, ownerAddress: string) => ["favorite", userAddress, ownerAddress],
-  favoritesTraderInsights: (
-    protocols: ProtocolKeys[] | null,
-    tier: Tier | null,
-    filters: Filter[],
-    listId: string | null
-  ) => ["favoritesTraderInsights", protocols, tier, filters, listId],
-  favoritesActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
-    "favoritesActivityFeed",
-    limit,
-    protocol,
-  ],
-
   traderInsights: (protocols: ProtocolKeys[] | null, tier: Tier | null, filters: Filter[]) => [
     "traderInsights",
     protocols,

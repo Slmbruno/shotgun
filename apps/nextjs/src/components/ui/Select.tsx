@@ -6,7 +6,7 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import { cva } from "class-variance-authority"
 import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
-import { cn } from "../../utils"
+import { cn } from "@shotgun/utils"
 
 const selectVariants = cva(
   "flex items-center justify-between gap-1 whitespace-nowrap border border-border bg-transparent p-2 ring-offset-background placeholder:text-text-muted hover:bg-hover-secondary focus:outline-none focus:ring-0 focus:ring-transparent focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 lg:text-text-secondary [&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180",

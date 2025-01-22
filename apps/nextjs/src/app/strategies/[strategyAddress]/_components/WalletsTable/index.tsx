@@ -17,8 +17,9 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { cn } from "~/utils"
-import { StrategyWallet } from "../../../types"
+import { StrategyWallet } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { columns } from "./columns"
 import data from "./mockdata.json"
 

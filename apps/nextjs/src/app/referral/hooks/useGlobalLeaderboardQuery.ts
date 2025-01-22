@@ -4,8 +4,9 @@ import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
 import { ReferralsSorting } from "../components/GlobalReferralsTable"
 
-import { ReferralStats, SortDir } from "../../../types"
-import handleApiResponse from "../../../utils/api"
+import { ReferralStats, SortDir } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { queryKeys } from "../queryKeys"
 
 type ApiResponse = {

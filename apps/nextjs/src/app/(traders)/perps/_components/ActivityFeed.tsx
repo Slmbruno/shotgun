@@ -4,9 +4,9 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 
-import { ActivityFeed as ActivityFeedI } from "~/types"
-import { cn, getTimeDifference } from "~/utils"
-import { formatAddress } from "~/utils/format"
+import { ActivityFeed as ActivityFeedI } from "@shotgun/types"
+import { cn, getTimeDifference } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
 
 type Props = {
   data?: ActivityFeedI[]

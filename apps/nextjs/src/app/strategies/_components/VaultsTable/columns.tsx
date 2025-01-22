@@ -4,7 +4,8 @@ import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 import { Button } from "~/components/ui"
 
-import { formatAmount } from "~/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
+
 import { Vault } from "../../types"
 
 const columnHelper = createColumnHelper<Vault>()

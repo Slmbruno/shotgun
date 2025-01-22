@@ -6,8 +6,8 @@ import { ArrowDown, ArrowUp, Circle, RefreshCcw, Square, X } from "lucide-react"
 import { Cell } from "../../../../components/tableCells"
 import TransactionCell from "../../../../components/tableCells/TransactionCell"
 
-import { formatAmount } from "~/utils/format"
-import { TradeAction } from "../../../../types"
+import { TradeAction } from "@shotgun/types"
+import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeAction>()
 

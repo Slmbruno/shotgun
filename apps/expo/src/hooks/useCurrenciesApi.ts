@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { DEFI_KEYS, FIAT_KEYS } from "../constants/currencies"
-import { queryKeys } from "../constants/queryKeys"
-import { CurrencyKeys } from "../types/currencies"
+import { DEFI_KEYS, FIAT_KEYS } from "@shotgun/constants/currencies"
+import { CurrencyKeys } from "@shotgun/types/currencies"
+
+import { env } from "~/env"
 
 export interface Currency {
   currency_id: string
@@ -12,7 +13,7 @@ export interface Currency {
   price: number
 }
 
-export const apiBaseUrl = "https://test-prod.pulsar.finance/v1"
+export const apiBaseUrl = env.NEXT_PUBLIC_API_PATH
 
 export type CurrencyData = Record<CurrencyKeys, Currency>
 
@@ -22,13 +23,13 @@ type APICurrencyModel = Record<CurrencyType, CurrencyData>
 
 const useCurrenciesApi = () => {
   return useQuery({
-    queryKey: queryKeys.getAllCurrencies,
+    queryKey: ["getAllCurrencies"],
     queryFn: async () => {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_PULSAR_API_PATH}/currency/all`)
+      const res = await fetch(`${env.NEXT_PUBLIC_PULSAR_API_PATH}/currency/all`)
       const currencies = (await res.json()) as APICurrencyModel
 
-      const fiatCurrencies = currencies["fiat_currencies"]
-      const defiCurrencies = currencies["defi_currencies"]
+      const fiatCurrencies = currencies.fiat_currencies
+      const defiCurrencies = currencies.defi_currencies
 
       const filteredFiatCurrencies = Object.keys(fiatCurrencies).reduce((acc, entry) => {
         const key = entry as CurrencyKeys

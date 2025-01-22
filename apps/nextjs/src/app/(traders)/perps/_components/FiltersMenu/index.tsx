@@ -23,12 +23,13 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { filterTypeLabelMap, SortDir, statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
 import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
 import { env } from "~/env"
 import { useSettingsStore } from "~/stores"
-import { filterTypeLabelMap, SortDir, statsKeysLabelMap, Tier, tierLabelMap } from "~/types"
-import { cn } from "~/utils"
 import ProtocolsDropdown from "./ProtocolsDropdown"
 
 type Props = {
@@ -103,9 +104,11 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     setActiveFilters((prevFilters) => {
       const newFilters = [...prevFilters]
 
-      newFilters[index] = {
-        ...newFilters[index],
-        [field]: newValue,
+      if (newFilters[index]) {
+        newFilters[index] = {
+          ...newFilters[index],
+          [field]: newValue,
+        }
       }
 
       return newFilters
@@ -177,7 +180,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        {(process.env.NEXT_PUBLIC_DEV_ENV === "true" || !pathname.includes("spots")) && (
+        {(env.NEXT_PUBLIC_DEV_ENV === "true" || !pathname.includes("spots")) && (
           <div className="flex w-full items-center gap-4 px-4 py-2">
             <p className="flex-1">Protocols</p>
 

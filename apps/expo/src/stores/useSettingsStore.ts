@@ -3,8 +3,8 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { FilterKey, Pagination } from "~/app/types"
-import { FILTER_DEFAULTS, Filters } from "../constants/filters"
+import { FILTER_DEFAULTS, Filters } from "@shotgun/constants/filters"
+import { FilterKey, Pagination } from "@shotgun/types"
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
@@ -43,6 +43,8 @@ interface Actions {
 
 export interface SettingsState {
   filters: Filters
+  spotFilters: Filters
+
   globalColumnVisibility: VisibilityState
   favorites: {
     fr: string[]
@@ -64,6 +66,7 @@ const useSettingsStore = create<SettingsState>()(
     immer((set, get) => ({
       wallet: null,
       filters: initialFiltersState,
+      spotFilters: [],
 
       devMode: false,
       globalColumnVisibility: initialGlobalColumnVisibility,
@@ -78,10 +81,7 @@ const useSettingsStore = create<SettingsState>()(
         },
         setPagination: (pagination) => {
           set(
-            (state) => ({
-              ...state,
-              pagination: [...state.pagination, pagination],
-            }),
+            (state) => ({ ...state, pagination: [...state.pagination, pagination] }),
             false,
             `setPagination`
           )
@@ -90,7 +90,7 @@ const useSettingsStore = create<SettingsState>()(
           set((state) => ({ ...state, filters: initialFiltersState }), false, `resetFilters`)
         },
         setFilters: (newFilters) => {
-          set({ filters: newFilters }, false, `setFilters (${newFilters})`)
+          set({ filters: newFilters }, false, `setFilters`)
         },
         toggleFRFavorite: (denom: string) => {
           set(
@@ -132,10 +132,7 @@ const useSettingsStore = create<SettingsState>()(
           if (prevOptionState === undefined) {
             updatedOptions = { ...prevVisibilityState, [option]: false }
           } else {
-            updatedOptions = {
-              ...prevVisibilityState,
-              [option]: !prevOptionState,
-            }
+            updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
           }
 
           set(
@@ -148,7 +145,7 @@ const useSettingsStore = create<SettingsState>()(
     })),
     {
       name: "Settings",
-      enabled: process.env.NODE_ENV === "development",
+      // enabled: env.NODE_ENV === "development",
       trace: true,
     }
   )

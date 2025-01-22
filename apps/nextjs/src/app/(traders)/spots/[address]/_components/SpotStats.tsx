@@ -8,10 +8,11 @@ import RankStats from "~/app/(traders)/perps/[address]/_components/RankStats"
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
+import { ChainKeys } from "@shotgun/constants/chains"
+import { cn, getTimeDifference } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { ChainKeys } from "~/types/chains"
-import { cn, getTimeDifference } from "~/utils"
-import { formatPercentage } from "~/utils/format"
 import tierData from "./mockdata2.json"
 
 interface WrapperProps {

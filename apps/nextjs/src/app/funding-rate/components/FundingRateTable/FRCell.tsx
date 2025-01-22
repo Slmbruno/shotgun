@@ -2,9 +2,10 @@ import React from "react"
 
 import { FREntry } from "../../hooks/useFRQuery"
 
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { ProtocolKeys } from "../../../../constants/protocols"
-import { cn } from "../../../../utils"
-import { formatPercentage } from "../../../../utils/format"
 
 type Props = {
   data: FREntry

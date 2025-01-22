@@ -2,10 +2,13 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
+import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 import { Cell } from "~/components/tableCells"
-import AccountCell from "~/components/tableCells/AccountCell"
 import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
+import CopyButton from "~/components/ui/CopyButton"
+
+import { formatAddress } from "@shotgun/utils/format"
 
 import { env } from "~/env"
 import { Spot } from "../../types"
@@ -19,7 +22,17 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Trader Address",
-    cell: ({ row }) => <AccountCell data={row.original as any} />,
+    cell: ({ row }) => (
+      <div className="relative flex items-center gap-3">
+        <UserAvatar address={row.original.wallet_address} hasOpenTrade={false} />
+
+        <div className="flex items-center gap-1 lg:gap-2">
+          <p>{formatAddress(row.original.wallet_address, 3)}</p>
+
+          <CopyButton text={row.original.wallet_address} size={12} />
+        </div>
+      </div>
+    ),
   }),
   columnHelper.display({
     header: "PnL",
@@ -29,7 +42,6 @@ export const columns = [
     header: "ROI",
     cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
-
   columnHelper.display({
     header: "Avg. Order",
     cell: ({ row }) => <Cell colorCoded={false} value={row.original.avg_order} />,

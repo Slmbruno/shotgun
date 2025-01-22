@@ -24,10 +24,12 @@ import {
   TableWrapper,
 } from "../../../../components/ui/Table"
 
+import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { useSettingsStore } from "~/stores"
+import { copyClipboard } from "~/utils"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
-import { ExchangeType, exchangeTypeLabelMap } from "../../../../types"
-import { cn, copyClipboard } from "../../../../utils"
 import ExchangesDialog from "../ExchangesDialog"
 import SearchTokenDialog from "../SearchTokenDialog"
 import FRCell from "./FRCell"
@@ -62,10 +64,13 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
     tokenFilter: debouncedInput,
   })
 
-  const data = useMemo(
-    () => (isLoading ? Array(PAGE_SIZE).fill({}) : tableData?.data || []),
-    [isLoading, tableData]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(PAGE_SIZE).fill({}) as FREntry[]
+    }
+
+    return tableData?.data ?? []
+  }, [isLoading, tableData])
 
   const columns = useMemo(
     () => [

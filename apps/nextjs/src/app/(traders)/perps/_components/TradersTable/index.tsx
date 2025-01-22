@@ -18,9 +18,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { SortDir, TraderStats } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { useAccountStore, useSettingsStore } from "~/stores"
-import { SortDir, TraderStats } from "~/types"
-import { cn } from "~/utils"
 import { columns } from "./columns"
 import { TableContainerProvider } from "./context"
 
@@ -55,8 +56,12 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
 
   const data = useMemo(() => {
-    return isLoading ? Array(pageSize).fill({}) : tableData?.response || []
-  }, [isLoading, pageSize, tableData?.response])
+    if (isLoading) {
+      return Array(pageSize).fill({}) as TraderStats[]
+    }
+
+    return tableData?.response ?? []
+  }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
     () =>
@@ -99,9 +104,15 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   }
 
   useEffect(() => {
-    if (page > 0 && !pagination[page]) {
-      await setParams({ page: 0 })
+    const updateParams = async () => {
+      if (page > 0 && !pagination[page]) {
+        await setParams({ page: 0 })
+      }
     }
+
+    updateParams().catch((error) => {
+      console.error("Failed to update params:", error)
+    })
   }, [page, pagination, setParams])
 
   const handleRowClick = (row: TraderStats, event: React.MouseEvent) => {

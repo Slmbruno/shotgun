@@ -4,7 +4,8 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
+
 import { TempTokenAction } from "."
 
 const columnHelper = createColumnHelper<TempTokenAction>()

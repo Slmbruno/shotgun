@@ -1,5 +1,5 @@
-import { TimeSeriesResponse } from "~/types/timeSeries"
-import { ChainKeys } from "../../../../types/chains"
+import { ChainKeys } from "@shotgun/constants/chains"
+import { TimeSeriesResponse } from "@shotgun/types/timeSeries"
 
 export type WalletChain = {
   address: string

@@ -2,8 +2,10 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import { TraderGeneralStats } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { TraderGeneralStats } from "~/types"
 import { queryKeys } from "./queryKeys"
 
 const useTraderGeneralStatsQuery = (traderAddress: string, protocol: ProtocolKeys | null) =>
@@ -16,13 +18,9 @@ const useTraderGeneralStatsQuery = (traderAddress: string, protocol: ProtocolKey
         url.searchParams.append("protocol", protocol)
       }
 
-      return await fetch(url.toString()).then((res) => {
-        if (!res.ok) {
-          throw new Error()
-        }
+      const res = await fetch(url.toString())
 
-        return res.json()
-      })
+      return handleApiResponse(res)
     },
   })
 

@@ -8,7 +8,7 @@ const nextConfig = {
   reactStrictMode: true,
 
   /** Enables hot reloading for local packages without a build step */
-  transpilePackages: ["@shotgun/ui"],
+  transpilePackages: ["@shotgun/ui", "@shotgun/types", "@shotgun/constants", "@shotgun/utils"],
 
   /** We already do linting and typechecking as separate tasks in CI */
   eslint: { ignoreDuringBuilds: true },

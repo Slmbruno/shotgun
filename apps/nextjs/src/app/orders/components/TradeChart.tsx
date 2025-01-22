@@ -9,12 +9,13 @@ import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import Loader from "~/components/Loader"
 
+import { TradeStatus } from "@shotgun/types"
+import { TimeSeriesEvent } from "@shotgun/types/timeSeries"
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
+import { TimeSeriesMap, TimeSeriesPoint } from "@shotgun/utils/timeSeries"
+
 import { defaultChartOptions, zoomingOptions } from "../../../constants/charts"
-import { TradeStatus } from "../../../types"
-import { TimeSeriesEvent } from "../../../types/timeSeries"
-import { cn } from "../../../utils"
-import { formatPercentage } from "../../../utils/format"
-import { TimeSeriesMap, TimeSeriesPoint } from "../../../utils/timeSeries"
 
 if (typeof Highcharts === "object") {
   AnnotationsFactory(Highcharts)
@@ -205,6 +206,7 @@ const TradeChart = ({
               const { label1, label2 } = getLabels()
 
               // Check if point is valid and has defined x and y
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
               if (point && label1 && label2 && point.x !== undefined && point.y !== undefined) {
                 setLabels(label1, label2, point)
                 // lastPoint = lastPoint // Update lastPoint on mousemove
@@ -220,6 +222,7 @@ const TradeChart = ({
                 | (Highcharts.Point & TimeSeriesPoint)
                 | undefined
 
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
               if (point && label1 && label2 && point.x !== undefined && point.y !== undefined) {
                 setLabels(label1, label2, point)
               }

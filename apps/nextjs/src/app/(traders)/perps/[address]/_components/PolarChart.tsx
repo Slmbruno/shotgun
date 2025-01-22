@@ -11,10 +11,11 @@ import { useTraderGeneralStatsQuery } from "../../_hooks"
 
 import Loader from "~/components/Loader"
 
+import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { defaultChartOptions } from "~/constants/charts"
 import { ProtocolKeys } from "~/constants/protocols"
-import { statsKeysLabelMap, TierStatsKeys } from "~/types"
-import { formatPercentage } from "~/utils/format"
 
 if (typeof Highcharts === "object") {
   HighchartsMore(Highcharts)
@@ -83,7 +84,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
         formatter: function () {
           const dataPoint = data[this.pos / (360 / data.length)]
 
-          return dataPoint?.label
+          return dataPoint?.label ?? ""
         },
       },
     },

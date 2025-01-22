@@ -4,7 +4,7 @@ import { TraderAddressCell } from "~/components/tableCells"
 import EntryCell from "~/components/tableCells/EntryCell"
 import SizeCell from "~/components/tableCells/SizeCell"
 
-import type { Trade } from "~/types"
+import type { Trade } from "@shotgun/types"
 
 const columnHelper = createColumnHelper<Trade>()
 

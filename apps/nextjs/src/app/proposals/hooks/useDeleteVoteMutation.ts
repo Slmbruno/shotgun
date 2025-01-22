@@ -2,8 +2,9 @@ import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
+import handleApiResponse from "@shotgun/utils/api"
+
 import { useAccountStore } from "../../../stores"
-import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../constants/queryKeys"
 import { Proposal } from "../types"
 
@@ -30,6 +31,9 @@ function useDeleteVoteMutation() {
       return handleApiResponse(res)
     },
     onMutate: async ({ proposalId, queryKey }) => {
+      // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
+      await queryClient.cancelQueries({ queryKey })
+
       if (queryKey) {
         // Get a snapshot of current data
         const previousProposals = queryClient.getQueryData<Proposal[]>(queryKey)
@@ -62,7 +66,7 @@ function useDeleteVoteMutation() {
         if (oldProposal) {
           return {
             ...oldProposal,
-            vote_count: oldProposal?.vote_count - 1,
+            vote_count: oldProposal.vote_count - 1,
             stats: {
               ...oldProposal.stats,
               has_voted: false,

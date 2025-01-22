@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { ChainKeys } from "@shotgun/constants/chains"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { env } from "~/env"
-import handleApiResponse from "~/utils/api"
-import { ChainKeys } from "../../../../../types/chains"
 import { WalletIntegration, WalletToken } from "../types"
 
 interface PortfolioData {

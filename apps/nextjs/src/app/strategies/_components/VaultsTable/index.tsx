@@ -18,7 +18,8 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
+
 import data from "../../mockdata.json"
 import { Vault } from "../../types"
 import { columns } from "./columns"

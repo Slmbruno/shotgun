@@ -3,8 +3,8 @@ import { Clock } from "lucide-react"
 
 import { Cell, EntryCell, SizeCell } from "~/components/tableCells"
 
-import { Trade } from "~/types"
-import { getTimeDifference } from "~/utils"
+import { Trade } from "@shotgun/types"
+import { getTimeDifference } from "@shotgun/utils"
 
 const columnHelper = createColumnHelper<Trade>()
 

@@ -98,7 +98,7 @@
       },
       "audit": {
         "mintAuthorityDisabled": true,
-        "freezeAuthorityDisabled": true,
+        "freezeAuthorityDisabled": false,
         "topHoldersPercentage": 5.0473190403379,
         "lpBurnedPercentage": 100
       },
@@ -164,7 +164,7 @@
         "poolAmount": 1.53223192
       },
       "audit": {
-        "mintAuthorityDisabled": true,
+        "mintAuthorityDisabled": false,
         "freezeAuthorityDisabled": true,
         "lpBurnedPercentage": 100
       },
@@ -233,7 +233,7 @@
         "poolAmount": 5.63213041
       },
       "audit": {
-        "mintAuthorityDisabled": true,
+        "mintAuthorityDisabled": false,
         "freezeAuthorityDisabled": true,
         "topHoldersPercentage": 4.1930417096773,
         "lpBurnedPercentage": 100

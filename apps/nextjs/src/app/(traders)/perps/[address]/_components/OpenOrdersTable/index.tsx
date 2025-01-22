@@ -21,10 +21,11 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { Trade, TradeStatus } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { ProtocolKeys } from "~/constants/protocols"
 import { env } from "~/env"
-import { Trade } from "~/types"
-import { cn } from "~/utils"
 import { columns } from "./columns"
 
 interface Props {
@@ -49,10 +50,13 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
     )
   )
 
-  const data = useMemo<Trade[]>(
-    () => (isLoading ? Array(10).fill({}) : (tableData?.filter((e) => e.status === "OPEN") ?? [])),
-    [isLoading, tableData]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(10).fill({}) as Trade[]
+    }
+
+    return tableData?.filter((e) => e.status === TradeStatus.OPEN) ?? []
+  }, [isLoading, tableData])
 
   const columnsData = useMemo(
     () =>

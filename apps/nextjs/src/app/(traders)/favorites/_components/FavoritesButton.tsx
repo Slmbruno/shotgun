@@ -20,9 +20,10 @@ import { DialogTrigger } from "~/components/ui/Dialog"
 import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { cn } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import { useAccountStore } from "~/stores"
-import { cn } from "~/utils"
-import { formatAddress } from "~/utils/format"
 import { FavoritesList } from "../types"
 import AddListDialog from "./FavoritesMenu/AddListDialog"
 import RemoveFavoriteDialog from "./FavoritesMenu/RemoveFavoriteDialog"

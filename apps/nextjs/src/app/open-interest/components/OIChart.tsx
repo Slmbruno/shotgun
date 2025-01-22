@@ -8,9 +8,10 @@ import noData from "highcharts/modules/no-data-to-display"
 import { useCurrencyFormatter } from "../../../hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
+import { SeriesMap } from "@shotgun/utils/timeSeries"
+
 import { defaultChartOptions } from "../../../constants/charts"
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import { SeriesMap } from "../../../utils/timeSeries"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)
@@ -151,6 +152,7 @@ const OIChart = ({ data, tokenPriceSeries }: Props) => {
 
           if (!point.series.name.includes("Price")) {
             name = protocolInfo.name
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             color = COLORS[index % COLORS.length]
           }
 
@@ -160,7 +162,10 @@ const OIChart = ({ data, tokenPriceSeries }: Props) => {
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
             
                 <div style="display: flex; align-items: center; gap: 4px;">
-                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background-color: ${color};"></span>
+                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background-color: ${
+                      // eslint-disable-next-line @typescript-eslint/no-base-to-string, @typescript-eslint/restrict-template-expressions
+                      point.color
+                    };"></span>
                     <p>${name}</p>
                 </div>
 

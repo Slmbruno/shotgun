@@ -9,8 +9,9 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { env } from "~/env"
-import { formatPercentage } from "~/utils/format"
 import PieChart from "./PieChart"
 
 type Props = {

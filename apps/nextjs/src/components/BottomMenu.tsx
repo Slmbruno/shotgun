@@ -4,7 +4,7 @@ import React, { Dispatch, SetStateAction } from "react"
 import { motion } from "framer-motion"
 import { LucideProps } from "lucide-react"
 
-import { cn } from "../utils"
+import { cn } from "@shotgun/utils"
 
 export type BottomMenuRoute = {
   text: string

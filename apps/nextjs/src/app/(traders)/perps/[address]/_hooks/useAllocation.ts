@@ -1,6 +1,7 @@
 import { useMemo } from "react"
 
-import { ChainKeys } from "../../../../../types/chains"
+import { ChainKeys } from "@shotgun/constants/chains"
+
 import {
   BalanceType,
   IntegrationType,
@@ -49,7 +50,7 @@ const useAllocation = (walletTokens: WalletToken[], integrationsArray: WalletInt
     /* <AllocationState> */ () => {
       let totalValue = 0
 
-      const tokens: { [key in string]: Allocation } = {}
+      const tokens: Record<string, Allocation> = {}
 
       const processToken = (
         type: IntegrationType | "TOKEN",
@@ -67,10 +68,12 @@ const useAllocation = (walletTokens: WalletToken[], integrationsArray: WalletInt
           usdValue = usdValue * Number(floorPrice)
         }
 
-        if (tokenId in tokens) {
-          const updatedChains = tokens[tokenId].chains.includes(wallet.chain)
-            ? tokens[tokenId].chains
-            : [...tokens[tokenId].chains, wallet.chain]
+        if (tokens[tokenId]) {
+          const updatedChains = tokens[tokenId].chains
+
+          if (tokens[tokenId].chains.includes(wallet.chain)) {
+            updatedChains.push(wallet.chain)
+          }
 
           tokens[tokenId] = {
             ...tokens[tokenId],
@@ -142,7 +145,7 @@ const useAllocation = (walletTokens: WalletToken[], integrationsArray: WalletInt
       }
 
       for (let i = 6; i < mappedEntries.length; i++) {
-        others.y += mappedEntries[i].y
+        others.y += mappedEntries[i]?.y ?? 0
       }
 
       return { tokens: [...mappedEntries.slice(0, 5), others], totalValue }

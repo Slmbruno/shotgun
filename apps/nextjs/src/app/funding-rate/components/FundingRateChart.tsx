@@ -8,10 +8,11 @@ import noData from "highcharts/modules/no-data-to-display"
 import { useCurrencyFormatter } from "~/hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
+import { formatPercentage } from "@shotgun/utils/format"
+import { SeriesMap } from "@shotgun/utils/timeSeries"
+
 import { defaultChartOptions } from "../../../constants/charts"
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import { formatPercentage } from "../../../utils/format"
-import { SeriesMap } from "../../../utils/timeSeries"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)
@@ -142,7 +143,11 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
                     ${
                       isToken
                         ? `
-                            <span style="display: inline-block; width: 12px; height: 12px; border-radius: 9999px; background-color: ${point.color};"></span>
+                            
+                            <span style="display: inline-block; width: 12px; height: 12px; border-radius: 9999px; background-color: ${
+                              // eslint-disable-next-line @typescript-eslint/no-base-to-string, @typescript-eslint/restrict-template-expressions
+                              point.color
+                            };"></span>
                           `
                         : `
                             <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${point.series.name}_image"/>

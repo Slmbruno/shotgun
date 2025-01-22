@@ -11,9 +11,10 @@ import Identicon from "~/components/Identicon"
 import { Image, Separator, UnderlineTab } from "~/components/ui"
 import { Sheet, SheetContent } from "~/components/ui/Sheet"
 
-import { TimeSeriesEvents } from "~/types/timeSeries"
-import { formatAddress } from "~/utils/format"
-import { TimeSeriesMap } from "~/utils/timeSeries"
+import { TimeSeriesEvents } from "@shotgun/types/timeSeries"
+import { formatAddress } from "@shotgun/utils/format"
+import { TimeSeriesMap } from "@shotgun/utils/timeSeries"
+
 import { TokenAction } from "../../../types"
 import SpotChart from "../SpotChart"
 import SpotHistoryTable from "../SpotHistoryTable"
@@ -42,7 +43,7 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
   )
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
-    if (!data || isLoading)
+    if (isLoading || !data)
       return {
         timeSeriesData: [],
         timeSeriesEvents: [],
@@ -61,7 +62,7 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
     const mapEventData = (events: TimeSeriesEvents) =>
       Object.entries(events).map(([timestamp, entry]) => ({
         x: timestamp,
-        y: data.timeseries[timestamp]?.pnl,
+        y: data.timeseries[timestamp]?.pnl ?? 0, //TODO: check
         stats: entry,
       }))
 

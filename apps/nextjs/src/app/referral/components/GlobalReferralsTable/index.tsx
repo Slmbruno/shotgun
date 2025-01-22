@@ -21,9 +21,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { ReferralStats, SortDir } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { useAccountStore } from "~/stores"
-import { ReferralStats, SortDir } from "~/types"
-import { cn } from "~/utils"
 import { columns } from "./columns"
 
 const sorting = ["total_orders", "total_points", "total_users", "total_volume"] as const
@@ -58,10 +59,13 @@ const GlobalReferralsTable = () => {
     pageSize
   )
 
-  const data = useMemo(
-    () => (isLoading ? Array(20).fill({}) : tableData?.response || []),
-    [isLoading, tableData]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(20).fill({}) as ReferralStats[]
+    }
+
+    return tableData?.response ?? []
+  }, [isLoading, tableData])
 
   const columnsData = useMemo(
     () =>

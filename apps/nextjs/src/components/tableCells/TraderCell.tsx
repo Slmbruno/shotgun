@@ -4,9 +4,11 @@ import React from "react"
 
 import { useIsDesktop } from "../../hooks"
 
+import { cn } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import { UserReferralStats } from "~/app/referral/types"
-import { cn, copyClipboard } from "../../utils"
-import { formatAddress } from "../../utils/format"
+import { copyClipboard } from "~/utils"
 import Identicon from "../Identicon"
 
 type Props = {

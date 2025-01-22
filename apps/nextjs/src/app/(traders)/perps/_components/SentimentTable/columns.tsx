@@ -2,10 +2,11 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import { Image, ImagesStack, Separator } from "~/components/ui"
 
+import { MarketGlobalStats } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+
 import { PROTOCOLS } from "~/constants/protocols"
-import { MarketGlobalStats } from "~/types"
-import { cn } from "~/utils"
-import { formatAmount, formatPercentage } from "~/utils/format"
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 

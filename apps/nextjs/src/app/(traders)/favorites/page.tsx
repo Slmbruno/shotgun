@@ -35,11 +35,13 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { useAccountStore } from "~/stores"
-import { cn } from "~/utils"
 import { ProtocolKeys } from "../../../constants/protocols"
 import useSettingsStore from "../../../stores/useSettingsStore"
-import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "../../../types"
+import { Spot } from "../spots/types"
 import favoritesData from "./mockdata.json"
 
 const navItems: BottomMenuRoute[] = [
@@ -153,7 +155,7 @@ const FavoritesPage = () => {
           {perpsTab === "Perps" ? (
             <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
           ) : (
-            <SpotsTable mockData={favoritesData as any} isLoading={false} />
+            <SpotsTable mockData={favoritesData as Spot[]} isLoading={false} />
           )}
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">

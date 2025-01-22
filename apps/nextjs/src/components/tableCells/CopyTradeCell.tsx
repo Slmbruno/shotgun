@@ -4,9 +4,10 @@ import { toast } from "sonner"
 
 import QuickCopySheet from "~/app/(traders)/perps/[address]/_components/QuickCopySheet"
 
+import { TraderStats } from "@shotgun/types"
+
 import { Spot } from "~/app/(traders)/spots/types"
 import { useAccountStore } from "~/stores"
-import { TraderStats } from "~/types"
 
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
   const [isCopying, setIsCopying] = useState(false)

@@ -26,9 +26,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { SortDir, Trade } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { SortDir, Trade } from "~/types"
-import { cn } from "~/utils"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const
@@ -61,10 +62,13 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
     pageSize * page
   )
 
-  const data = useMemo(
-    () => (isLoading ? Array(pageSize).fill({}) : tableData?.response || []),
-    [isLoading, pageSize, tableData]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(pageSize).fill({}) as Trade[]
+    }
+
+    return tableData?.response ?? []
+  }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
     () =>

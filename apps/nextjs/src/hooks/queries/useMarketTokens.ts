@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
-import handleApiResponse from "~/utils/api"
+import { MarketToken } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { queryKeys } from "../../constants/queryKeys"
-import { MarketToken } from "../../types"
 import { apiBaseUrl } from "../useCurrenciesApi"
 
 const useMarketTokens = () => {

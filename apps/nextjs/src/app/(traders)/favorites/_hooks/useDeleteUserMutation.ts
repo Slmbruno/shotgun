@@ -2,8 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+
 import { useAccountStore } from "~/stores"
-import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../queryKeys"
 import { FavoritesList } from "../types"
 
@@ -35,8 +36,8 @@ const useDeleteUserMutation = () => {
 
       return handleApiResponse(res)
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.userLists(ownerAddress) })
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.userLists(ownerAddress) })
     },
   })
 }

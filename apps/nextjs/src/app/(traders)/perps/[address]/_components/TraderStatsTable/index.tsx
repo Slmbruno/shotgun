@@ -23,9 +23,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "@shotgun/types"
+import { formatAmount } from "@shotgun/utils/format"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "~/types"
-import { formatAmount } from "~/utils/format"
 
 const tiers = Object.values(Tier)
 

@@ -2,10 +2,11 @@ import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import { Tier, TraderInsights } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { Filter } from "~/constants/filters"
 import { ProtocolKeys } from "~/constants/protocols"
-import { Tier, TraderInsights } from "~/types"
-import handleApiResponse from "~/utils/api"
 import { queryKeys } from "./queryKeys"
 
 const useTraderInsightsQuery = (

@@ -2,11 +2,12 @@ import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { Filter } from "~/constants/filters"
 import { ProtocolKeys } from "~/constants/protocols"
 import { useSettingsStore } from "~/stores"
-import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "~/types"
-import handleApiResponse from "~/utils/api"
 import { queryKeys } from "./queryKeys"
 
 interface ApiResponse {
@@ -74,7 +75,7 @@ const useTradersQuery = (args: QueryArgs, queryOptions?: Partial<UseQueryOptions
         }),
       })
 
-      return handleApiResponse(res).then((data) => {
+      return handleApiResponse<ApiResponse>(res).then((data) => {
         if (data.has_next && !pagination[args.page + 1]) {
           setPagination(data.pagination)
         }

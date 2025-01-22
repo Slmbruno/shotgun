@@ -2,8 +2,10 @@ import { useQueries } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import { Tier, TierStats } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { Tier, TierStats } from "~/types"
 import { queryKeys } from "./queryKeys"
 
 const useTierStatsQueries = (traderAddress: string, protocol: ProtocolKeys | null) => {
@@ -19,15 +21,9 @@ const useTierStatsQueries = (traderAddress: string, protocol: ProtocolKeys | nul
 
         url.searchParams.append("tier", tier)
 
-        const res = await fetch(url.toString()).then(async (res) => {
-          if (!res.ok) {
-            return null
-          }
+        const res = await fetch(url.toString())
 
-          return res.json()
-        })
-
-        return res as TierStats
+        return handleApiResponse<TierStats>(res)
       },
     })),
     combine: (result) => ({

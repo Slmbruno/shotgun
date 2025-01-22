@@ -1,7 +1,7 @@
 import React from "react"
 
-import { MarketGlobalStats } from "../../../../types"
-import { formatAmount, formatPercentage } from "../../../../utils/format"
+import { MarketGlobalStats } from "@shotgun/types"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 type Props = {
   data: MarketGlobalStats

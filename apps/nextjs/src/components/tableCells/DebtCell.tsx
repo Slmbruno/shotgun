@@ -3,7 +3,8 @@ import { Row } from "@tanstack/react-table"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
 
-import { Trade } from "../../types"
+import { Trade } from "@shotgun/types"
+
 import { DebtIcon } from "../Icons"
 
 interface Props {

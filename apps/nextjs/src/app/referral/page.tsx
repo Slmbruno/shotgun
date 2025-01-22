@@ -20,9 +20,10 @@ import ReferralsChart from "./components/ReferralsChart"
 import Loader from "~/components/Loader"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { Tier, tierLabelMap } from "@shotgun/types"
+import { formatAmount } from "@shotgun/utils/format"
+
 import { env } from "~/env"
-import { Tier, tierLabelMap } from "../../types"
-import { formatAmount } from "../../utils/format"
 
 const GraphCard = ({
   title,

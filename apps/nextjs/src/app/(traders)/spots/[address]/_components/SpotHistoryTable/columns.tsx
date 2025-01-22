@@ -5,7 +5,8 @@ import { ArrowUpRight, Clock } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
 
-import { formatAmount } from "~/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
+
 import { Spot } from "../../../types"
 
 const columnHelper = createColumnHelper<Spot>()

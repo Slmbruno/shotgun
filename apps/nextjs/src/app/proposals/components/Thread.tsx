@@ -3,8 +3,10 @@ import { Share2 } from "lucide-react"
 
 import CopyButton from "~/components/ui/CopyButton"
 
-import { copyClipboard, getTimeDifference } from "../../../utils"
-import { formatAddress } from "../../../utils/format"
+import { getTimeDifference } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
+import { copyClipboard } from "~/utils"
 import { Proposal } from "../types"
 import { categoryLabelMap, statusColor, statusLabel } from "../utils"
 import VotingIndicator from "./VotingIndicator"

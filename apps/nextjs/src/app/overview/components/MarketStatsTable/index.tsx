@@ -20,9 +20,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { MarketGlobalStats } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { MarketGlobalStats } from "~/types"
-import { cn } from "~/utils"
 import { columns } from "./columns"
 
 type Props = {
@@ -52,7 +53,9 @@ const MarketStatsTable = ({ protocol }: Props) => {
   )
 
   const data = useMemo(() => {
-    if (isLoading) return Array(5).fill({})
+    if (isLoading) {
+      return Array(5).fill({}) as MarketGlobalStats[]
+    }
 
     return (tableData ?? [])
       .sort((a, b) => {

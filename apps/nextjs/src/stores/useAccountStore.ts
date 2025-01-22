@@ -3,10 +3,11 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { ChainKeys } from "~/app/traders/[traderAddress]/constants"
+import { ChainKeys } from "@shotgun/constants/chains"
+import { CurrencyKeys } from "@shotgun/types/currencies"
+
 import { ProtocolKeys } from "~/constants/protocols"
 import { env } from "~/env"
-import { CurrencyKeys } from "../types/currencies"
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
 

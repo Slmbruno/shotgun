@@ -5,8 +5,9 @@ import { parseAsStringLiteral, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "~/hooks"
 
-import { TradeStatus } from "~/types"
-import { cn } from "~/utils"
+import { TradeStatus } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { TabSwitch } from "./ui"
 
 type Props = {

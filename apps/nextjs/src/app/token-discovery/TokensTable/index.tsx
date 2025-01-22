@@ -15,14 +15,15 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { cn } from "@shotgun/utils"
+
 import { Gem } from "~/app/hunt-gems/types"
-import { cn } from "~/utils"
 import data from "../TokensTable/mockdata.json"
 import { columns } from "./columns"
 
 const TokensTable = () => {
   const table = useReactTable<Gem>({
-    data: data.pools as any,
+    data: data.pools as Gem[],
     columns,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,

@@ -6,8 +6,9 @@ import HighchartsReact from "highcharts-react-official"
 import HighchartsMore from "highcharts/highcharts-more"
 import noData from "highcharts/modules/no-data-to-display"
 
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { defaultChartOptions } from "../../../../constants/charts"
-import { formatPercentage } from "../../../../utils/format"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)
@@ -34,7 +35,7 @@ const BullBearsChart = ({ data, data2 }: { data: Data; data2: Data }) => {
         style: { color: "#fff" },
         formatter: function () {
           const dataPoint = data[this.pos / (360 / data.length)]
-          return dataPoint?.label
+          return dataPoint?.label ?? ""
         },
       },
     },

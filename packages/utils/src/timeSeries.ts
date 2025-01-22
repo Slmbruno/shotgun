@@ -1,4 +1,4 @@
-import { TimeSeriesEntry, TimeSeriesResponse } from "../types/timeSeries"
+import { TimeSeriesEntry, TimeSeriesResponse } from "@shotgun/types/timeSeries"
 
 export type TimeSeriesPoint = {
   x: number

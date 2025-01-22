@@ -1,4 +1,4 @@
-import { cn } from "../../utils"
+import { cn } from "@shotgun/utils"
 
 const Skeleton = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => {
   return (

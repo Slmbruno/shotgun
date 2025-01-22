@@ -15,8 +15,10 @@ import QuickCopySheet from "../perps/[address]/_components/QuickCopySheet"
 import SpotsTable, { sortByArray } from "./_components/SpotsTable"
 import Card from "~/components/Card"
 
+import { ChainKeys } from "@shotgun/constants/chains"
+import { SortDir, Tier } from "@shotgun/types"
+
 import { useAccountStore, useSettingsStore } from "~/stores"
-import { SortDir, Tier } from "../../../types"
 
 const tabs = ["discovery", "copiers"] as const
 

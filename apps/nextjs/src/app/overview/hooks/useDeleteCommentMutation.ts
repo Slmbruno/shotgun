@@ -3,7 +3,8 @@ import { toast } from "sonner"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
-import handleApiResponse, { ApiError } from "~/utils/api"
+import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+
 import { queryKeys } from "../queryKeys"
 
 type InputArgs = {
@@ -30,8 +31,8 @@ const useDeleteCommentMutation = () => {
 
       return handleApiResponse(res)
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.recentComments })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.recentComments })
       toast("Comment deleted successfully")
     },
   })

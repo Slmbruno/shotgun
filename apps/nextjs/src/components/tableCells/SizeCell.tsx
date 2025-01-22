@@ -4,7 +4,8 @@ import React from "react"
 
 import { useCurrencyFormatter } from "../../hooks"
 
-import { Trade } from "../../types"
+import { Trade } from "@shotgun/types"
+
 import LiquidationBar from "../LiquidationBar"
 
 interface Props {

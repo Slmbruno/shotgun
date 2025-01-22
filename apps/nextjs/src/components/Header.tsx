@@ -9,9 +9,10 @@ import { useIsDesktop } from "../hooks"
 
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
+import { cn } from "@shotgun/utils"
+
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
-import { cn } from "../utils"
 import AccountMenu from "./AccountMenu"
 import SearchBar from "./SearchBar"
 import SearchDialog from "./SearchDialog"
@@ -21,8 +22,8 @@ import WalletsDropdown from "./WalletsDropdown"
 export const navItems: NavigationRoute[] = [
   { text: "Overview", route: "/overview" },
   { text: "Trade", route: "/trade" },
-  { text: "Perps Traders", route: "/traders" },
-  { text: "Spot Traders", route: "/spot-traders" },
+  { text: "Perps Traders", route: "/perps" },
+  { text: "Spot Traders", route: "/spots" },
   { text: "Orders", route: "/orders" },
   { text: "Markets", route: "/markets" },
   { text: "Referral", route: "/referral" },

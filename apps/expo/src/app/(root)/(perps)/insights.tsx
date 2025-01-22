@@ -9,8 +9,8 @@ import Header from "~/components/Header"
 import TradersComparison from "~/components/TradersComparison"
 import { Text } from "~/components/ui/text"
 
-import { Tier } from "~/app/types"
-import { formatPercentage } from "~/utils/format"
+import { Tier } from "@shotgun/types"
+import { formatPercentage } from "@shotgun/utils/format"
 
 const Insights = () => {
   const { data } = useTraderInsightsQuery(Tier.ALL_TIME, [], [])

@@ -12,8 +12,9 @@ import UnderlineTab from "../../components/ui/UnderlineTab"
 import { OrdersTable } from "../orders/components"
 import { StockChart } from "./components"
 
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+
 import { useAccountStore } from "../../stores"
-import { formatAmount, formatPercentage } from "../../utils/format"
 
 const tabs = ["Routes", "Order Book"] as const
 type Tab = (typeof tabs)[number]

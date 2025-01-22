@@ -17,7 +17,7 @@ import {
 } from "../../../components/ui/Command"
 import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/Popover"
 
-import { cn } from "../../../utils"
+import { cn } from "@shotgun/utils"
 
 export const ComboboxDemo = () => {
   const [open, setOpen] = useState(false)

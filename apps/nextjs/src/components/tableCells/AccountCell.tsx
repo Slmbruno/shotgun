@@ -4,10 +4,11 @@ import React from "react"
 
 import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 
+import { TraderStats } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
-import { cn } from "~/utils"
-import { TraderStats } from "../../types"
-import { formatAddress } from "../../utils/format"
 import CopyButton from "../ui/CopyButton"
 
 type Props = {

@@ -4,7 +4,7 @@ import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import { SizeCell } from "~/components/tableCells"
 
-import { Trade } from "~/types"
+import { Trade } from "@shotgun/types"
 
 type Props = {
   data: Trade

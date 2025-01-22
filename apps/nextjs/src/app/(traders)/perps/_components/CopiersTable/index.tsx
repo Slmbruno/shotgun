@@ -21,7 +21,8 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
+
 import { columns } from "./columns"
 import spotData from "./mockdata.json"
 import perpsData from "./mockdata2.json"

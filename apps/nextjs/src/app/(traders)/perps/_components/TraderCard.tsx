@@ -6,10 +6,12 @@ import { useCurrencyFormatter } from "~/hooks"
 import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButton"
 import { Separator, Skeleton } from "~/components/ui"
 
+import { TraderStats } from "@shotgun/types"
+import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
+import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+
 import { useAccountStore } from "~/stores"
-import { TraderStats } from "~/types"
-import { cn, copyClipboard, getEllapsedTime, getTimeDifference } from "~/utils"
-import { formatAddress, formatAmount, formatPercentage } from "~/utils/format"
+import { copyClipboard } from "~/utils"
 import UserAvatar from "./UserAvatar"
 
 export const SkeletonTraderCard = () => (
@@ -91,7 +93,7 @@ const TraderCard = ({ data }: Props) => {
 
           {lastSeenTraders[data.wallet_address] && (
             <p className="absolute left-1/2 -translate-x-1/2 text-xs text-primary">
-              Last seen {getEllapsedTime(lastSeenTraders[data.wallet_address])}
+              Last seen {getEllapsedTime(lastSeenTraders[data.wallet_address] ?? 0)}
             </p>
           )}
         </div>

@@ -5,8 +5,9 @@ import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
+
 import { StrategyWallet } from "~/app/strategies/types"
-import { formatAddress, formatAmount } from "~/utils/format"
 
 const columnHelper = createColumnHelper<StrategyWallet>()
 

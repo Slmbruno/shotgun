@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
+import { AggregationType, Token } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { ProtocolKeys } from "../../../constants/protocols"
-import { AggregationType, Token } from "../../../types"
-import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
 
 type OIByTokensAndProtocolsBase = {
@@ -39,7 +40,7 @@ const useOpenInterestByTokensAndProtocols = (args: OIByTokensAndProtocolsArgs) =
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/open-interest/by-tokens-and-protocols`)
 
-      url.searchParams.append("aggregate_by", args.aggregateBy.toString() || "")
+      url.searchParams.append("aggregate_by", args.aggregateBy.toString())
 
       args.tokens.forEach((token) => url.searchParams.append("tokens", token))
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))

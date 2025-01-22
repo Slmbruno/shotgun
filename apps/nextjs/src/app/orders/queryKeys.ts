@@ -1,7 +1,8 @@
 import { TradesSortType } from "./components/OrdersTable"
 
+import { SortDir } from "@shotgun/types"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { SortDir } from "~/types"
 
 export const queryKeys = {
   trade: (id: string) => ["trade", id],

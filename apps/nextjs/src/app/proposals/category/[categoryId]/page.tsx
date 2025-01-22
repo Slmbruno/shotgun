@@ -73,7 +73,7 @@ function ProposalCategoryPage() {
           {Object.entries(statusLabel).map(([key, val], index) => (
             <TabButton
               key={index}
-              active={statusFilter === key}
+              active={statusFilter === (key as ProposalStatus)}
               onClick={() => setStatusFilter(key as ProposalStatus)}
             >
               {val}

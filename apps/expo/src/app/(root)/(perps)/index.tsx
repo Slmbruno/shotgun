@@ -9,7 +9,7 @@ import Header from "~/components/Header"
 import TraderCard from "~/components/TraderCard"
 import { Text } from "~/components/ui/text"
 
-import { SortDir, Tier } from "~/app/types"
+import { SortDir, Tier } from "@shotgun/types"
 
 // type RootStackParamList = {
 //   Traders: {

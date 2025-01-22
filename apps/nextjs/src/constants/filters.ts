@@ -1,5 +1,6 @@
+import { FilterKey, FilterType, TraderStatsFilter } from "@shotgun/types"
+
 import { env } from "~/env"
-import { FilterKey, FilterType, TraderStatsFilter } from "../types"
 
 enum FILTER_SYMBOL {
   DAY = "d",

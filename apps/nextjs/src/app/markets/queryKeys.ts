@@ -2,8 +2,9 @@ import { FRByTokensAndProtocolsArgs } from "./hooks/useFundingRateByTokensAndPro
 import { GlobalStatsQueryArgs } from "./hooks/useGlobalStatsAggregatedQuery"
 import { OIByTokensAndProtocolsArgs } from "./hooks/useOpenInterestByTokensAndProtocols"
 
+import { AggregationType } from "@shotgun/types"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { AggregationType } from "~/types"
 
 export const queryKeys = {
   avgTraderStatsAggregated: (

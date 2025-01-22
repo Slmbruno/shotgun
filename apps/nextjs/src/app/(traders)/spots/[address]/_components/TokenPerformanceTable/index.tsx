@@ -20,7 +20,8 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
+
 import { TokenAction } from "../../../types"
 import { columns } from "./columns"
 import SpotDetailsSheet from "./SpotDetailsSheet"
@@ -46,7 +47,11 @@ const TokenPerformanceTable = ({ address }: Props) => {
   })
 
   const data = useMemo(() => {
-    return isLoading ? Array(pageSize).fill({}) : tableData || []
+    if (isLoading) {
+      return Array(pageSize).fill({}) as TokenAction[]
+    }
+
+    return tableData ?? []
   }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
@@ -130,7 +135,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
         page={page}
         pageSize={pageSize}
         isLoading={false}
-        total={data?.length}
+        total={data.length}
         hasData={Boolean(data)}
         setParams={setParams}
       />

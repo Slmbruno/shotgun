@@ -1,6 +1,6 @@
 import { View } from "react-native"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
 
 function generateColorFromText(text: string): string {
   let hash = 0

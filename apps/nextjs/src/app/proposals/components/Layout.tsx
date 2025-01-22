@@ -10,7 +10,8 @@ import {
   BreadcrumbSeparator,
 } from "../../../components/ui/Breadcrumb"
 
-import { cn } from "../../../utils"
+import { cn } from "@shotgun/utils"
+
 import { CreateProposalDialog } from "./Modals"
 
 interface Props {
@@ -23,7 +24,7 @@ interface Props {
 
 const Layout = ({ children, isRoot = false, title, onSubmitSuccess }: Props) => {
   return (
-    <div className="max-w-container mx-auto flex size-full flex-col gap-4 py-10">
+    <div className="mx-auto flex size-full max-w-container flex-col gap-4 py-10">
       {!isRoot && (
         <Breadcrumb>
           <BreadcrumbList>

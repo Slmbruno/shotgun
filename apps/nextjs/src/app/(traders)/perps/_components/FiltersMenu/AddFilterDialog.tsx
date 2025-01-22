@@ -21,8 +21,9 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { FilterKey, statsKeysLabelMap } from "@shotgun/types"
+
 import { Filter, FILTER_DEFAULTS } from "~/constants/filters"
-import { FilterKey, statsKeysLabelMap } from "~/types"
 
 type Props = {
   activeFiltersState: [Filter[], React.Dispatch<React.SetStateAction<Filter[]>>]

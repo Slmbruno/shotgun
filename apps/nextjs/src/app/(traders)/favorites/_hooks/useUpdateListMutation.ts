@@ -2,8 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+
 import { useAccountStore } from "~/stores"
-import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../queryKeys"
 
 export type UpdateFavoritesListMutationInputArgs = {

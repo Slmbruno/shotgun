@@ -3,7 +3,8 @@ import * as React from "react"
 import useEmblaCarousel from "embla-carousel-react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
+
 import { DotButton, useDotButton } from "./DotButton"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -44,7 +45,10 @@ const Carousel = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement> & CarouselProps
 >(({ orientation = "horizontal", opts, setApi, plugins, className, children, ...props }, ref) => {
   const [carouselRef, api] = useEmblaCarousel(
-    { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
+    {
+      ...opts,
+      axis: orientation === "horizontal" ? "x" : "y",
+    },
     plugins
   )
   const [canScrollPrev, setCanScrollPrev] = React.useState(false)
@@ -108,6 +112,7 @@ const Carousel = React.forwardRef<
         carouselRef,
         api: api,
         opts,
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         orientation: orientation || (opts?.axis === "y" ? "vertical" : "horizontal"),
         scrollPrev,
         scrollNext,

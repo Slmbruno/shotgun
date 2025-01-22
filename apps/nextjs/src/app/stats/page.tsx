@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "../../components/ui/Select"
 
-import { Tier, tierLabelMap } from "../../types"
+import { Tier, tierLabelMap } from "@shotgun/types"
 
 const GraphCard = ({
   title,
@@ -37,7 +37,7 @@ function Referral() {
   )
 
   return (
-    <div className="max-w-container mx-auto flex w-full flex-col px-4 py-10 text-destructive-focus lg:px-0">
+    <div className="mx-auto flex w-full max-w-container flex-col px-4 py-10 text-destructive-focus lg:px-0">
       <Head>
         <title>Platform Stats</title>
       </Head>

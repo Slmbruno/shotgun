@@ -3,7 +3,8 @@ import { toast } from "sonner"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
-import handleApiResponse from "../../../utils/api"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { queryKeys } from "../constants/queryKeys"
 import { Proposal } from "../types"
 
@@ -30,8 +31,8 @@ const useUpdateProposalMutation = (proposalId: string, authToken?: string) => {
     },
 
     onError: () => toast("There was an error updating this proposal"),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.proposalsAdmin })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.proposalsAdmin })
       toast("Proposal successfully updated")
     },
   })

@@ -5,7 +5,8 @@ import { Skull } from "lucide-react"
 
 import { useCurrencyFormatter } from "../../hooks"
 
-import { Trade, TradeStatus } from "../../types"
+import { Trade, TradeStatus } from "@shotgun/types"
+
 import LiquidationBar from "../LiquidationBar"
 
 interface Props {

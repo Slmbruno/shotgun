@@ -35,9 +35,7 @@ const AddListDialog = ({ children }: Props) => {
 
   const createListMutation = useCreateListMutation()
 
-  const onSubmit = (data: Form, e: any) => {
-    e.preventDefault()
-
+  const onSubmit = (data: Form) => {
     createListMutation.mutate({ name: data.name })
   }
 

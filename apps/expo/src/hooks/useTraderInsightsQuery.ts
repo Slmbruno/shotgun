@@ -1,11 +1,13 @@
+import { Filter } from "react-native-svg"
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
-import { Tier, TraderInsights } from "~/app/types"
-import { Filter } from "~/constants/filters"
-import { ProtocolKeys } from "~/constants/protocols"
-import handleApiResponse from "~/utils/api"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
+
+import { ProtocolKeys } from "@shotgun/constants/protocols"
+import { Tier, TraderInsights } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { queryKeys } from "./queryKeys"
-import { apiBaseUrl } from "./useCurrenciesApi"
 
 const useTraderInsightsQuery = (
   tier: Tier,

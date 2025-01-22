@@ -6,9 +6,10 @@ import HighchartsExporting from "highcharts/modules/exporting"
 import noData from "highcharts/modules/no-data-to-display"
 import HighchartsTreemap from "highcharts/modules/treemap"
 
+import { Trade } from "@shotgun/types"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
+
 import { defaultChartOptions } from "../constants/charts"
-import { Trade } from "../types"
-import { formatAddress, formatAmount } from "../utils/format"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)

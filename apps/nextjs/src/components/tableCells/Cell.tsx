@@ -4,8 +4,8 @@ import React from "react"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
 
-import { cn } from "../../utils"
-import { formatPercentage } from "../../utils/format"
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
 
 interface Props {
   value?: string | number | null

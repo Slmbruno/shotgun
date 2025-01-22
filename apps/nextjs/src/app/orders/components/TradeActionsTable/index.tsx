@@ -18,8 +18,9 @@ import {
   TableRow,
 } from "../../../../components/ui/Table"
 
-import { SortDir, TradeAction } from "../../../../types"
-import { cn } from "../../../../utils"
+import { SortDir, TradeAction } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { columns } from "./columns"
 
 interface Props {
@@ -41,13 +42,13 @@ const TradeActionsTable = ({ tradeId }: Props) => {
 
   const { data: tableData, isLoading } = useTradeQuery(tradeId)
 
-  const data = useMemo(
-    () =>
-      isLoading
-        ? Array(3).fill({})
-        : tableData?.actions.sort((a, b) => b.block_time - a.block_time) || [],
-    [isLoading, tableData?.actions]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(3).fill({}) as TradeAction[]
+    }
+
+    return tableData?.actions.sort((a, b) => b.block_time - a.block_time) ?? []
+  }, [isLoading, tableData])
 
   const columnsData = useMemo(
     () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),

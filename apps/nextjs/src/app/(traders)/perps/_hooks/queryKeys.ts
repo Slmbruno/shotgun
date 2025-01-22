@@ -1,6 +1,7 @@
+import { SortDir, StatsKeys, Tier } from "@shotgun/types"
+
 import { Filter } from "~/constants/filters"
 import { ProtocolKeys } from "~/constants/protocols"
-import { SortDir, StatsKeys, Tier } from "~/types"
 
 export const queryKeys = {
   traderInsights: (protocols: ProtocolKeys[] | null, tier: Tier | null, filters: Filter[]) => [

@@ -1,0 +1,43 @@
+{
+  "name": "@shotgun/constants",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "react-server": "./src/index.rsc.ts",
+      "default": "./src/index.ts"
+    },
+    "./chains": "./src/chains.ts",
+    "./currencies": "./src/currencies.ts",
+    "./filters": "./src/filters.ts",
+    "./protocols": "./src/protocols.ts",
+    "./queryKeys": "./src/queryKeys.ts",
+    "./socials": "./src/socials.ts"
+  },
+  "license": "MIT",
+  "scripts": {
+    "clean": "git clean -xdf .cache .turbo dist node_modules",
+    "format": "prettier --check . --ignore-path ../../.gitignore",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shotgun/types": "workspace:*",
+    "@t3-oss/env-nextjs": "^0.11.1",
+    "next": "^14.2.15",
+    "next-auth": "5.0.0-beta.25",
+    "react": "catalog:react18",
+    "react-dom": "catalog:react18",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@shotgun/eslint-config": "workspace:*",
+    "@shotgun/prettier-config": "workspace:*",
+    "@shotgun/tsconfig": "workspace:*",
+    "eslint": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "prettier": "@shotgun/prettier-config"
+}

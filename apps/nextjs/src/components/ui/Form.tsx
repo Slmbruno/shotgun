@@ -12,7 +12,8 @@ import {
   useFormContext,
 } from "react-hook-form"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
+
 import { Label } from "./Label"
 
 const Form = FormProvider
@@ -46,6 +47,7 @@ const useFormField = () => {
 
   const fieldState = getFieldState(fieldContext.name, formState)
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!fieldContext) {
     throw new Error("useFormField should be used within <FormField>")
   }

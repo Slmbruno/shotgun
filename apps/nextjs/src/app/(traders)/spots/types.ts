@@ -1,4 +1,4 @@
-import { ChainKeys } from "~/types/chains"
+import { ChainKeys } from "@shotgun/constants/chains"
 
 export type Spot = {
   wallet_address: string

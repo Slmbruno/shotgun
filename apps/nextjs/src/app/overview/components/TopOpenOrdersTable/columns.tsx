@@ -2,7 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import { Cell, EntryCell, SizeCell } from "~/components/tableCells"
 
-import { Trade } from "~/types"
+import { Trade } from "@shotgun/types"
 
 const columnHelper = createColumnHelper<Trade>()
 

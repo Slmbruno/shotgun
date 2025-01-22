@@ -4,29 +4,6 @@ import { twMerge } from "tailwind-merge"
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 
-export const copyClipboard = (text: string) => {
-  if (navigator && navigator.clipboard) {
-    navigator.clipboard.writeText(text)
-  } else {
-    // Fallback for browsers that don't support the Clipboard API
-    const textarea = document.createElement("textarea")
-    textarea.value = text
-
-    document.body.appendChild(textarea)
-    textarea.select()
-
-    try {
-      document.execCommand("copy")
-    } catch (err) {
-      console.error("Fallback copy failed", err)
-    }
-
-    document.body.removeChild(textarea)
-  }
-
-  // toast.success("Copied to your clipboard!");
-}
-
 export function getTimeDifference(timestamp: number): string {
   const currentTimestamp = Math.floor(Date.now() / 1000)
   const timeDifferenceInSeconds = currentTimestamp - timestamp

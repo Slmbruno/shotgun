@@ -21,8 +21,9 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { SortDir } from "~/types"
-import { cn } from "~/utils"
+import { SortDir } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { UserReferralStats } from "../../types"
 import { columns } from "./columns"
 
@@ -57,7 +58,7 @@ const MyReferralsTable = () => {
   )
 
   const data = useMemo(
-    () => (isLoading ? Array(20).fill({}) : (tableData?.response ?? [])),
+    () => (isLoading ? (Array(20).fill({}) as UserReferralStats[]) : (tableData?.response ?? [])),
     [isLoading, tableData]
   )
 

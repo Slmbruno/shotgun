@@ -2,9 +2,10 @@ import React from "react"
 
 import { useIsDesktop } from "../../hooks"
 
+import { formatAddress } from "@shotgun/utils/format"
+
+import { copyClipboard } from "~/utils"
 import { ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
-import { copyClipboard } from "../../utils"
-import { formatAddress } from "../../utils/format"
 import { Image } from "../ui"
 import CopyButton from "../ui/CopyButton"
 

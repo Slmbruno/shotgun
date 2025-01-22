@@ -2,8 +2,9 @@ import { useMemo, useState } from "react"
 
 import { Image, Input, OverflowTooltip, Switch } from "~/components/ui"
 
+import { cn } from "@shotgun/utils"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { cn } from "~/utils"
 
 type Item<T> = {
   key: T
@@ -73,8 +74,8 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedStat
         {items
           .filter(
             (e) =>
-              e.name?.toLowerCase()?.includes(inputValue.toLowerCase()) ||
-              e.denom?.toLowerCase()?.includes(inputValue.toLowerCase())
+              e.name.toLowerCase().includes(inputValue.toLowerCase()) ||
+              e.denom?.toLowerCase().includes(inputValue.toLowerCase())
           )
           .sort((a, b) => a.name.localeCompare(b.name))
           .map((entry, idx) => (
@@ -83,13 +84,13 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedStat
               onClick={() => handleItemToggle(entry.key)}
               className={cn(
                 "flex h-10 cursor-pointer items-center justify-start gap-2 rounded-[10px] border px-3 py-2 hover:bg-border-secondary",
-                !!selectedItems.includes(entry.key)
+                selectedItems.includes(entry.key)
                   ? "border-primary bg-background"
                   : "border-border bg-inherit"
               )}
             >
               <Image
-                src={entry.image || ""}
+                src={entry.image ?? ""}
                 alt="chain"
                 height={16}
                 width={16}

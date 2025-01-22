@@ -22,8 +22,9 @@ import {
 } from "../../../../components/ui/Select"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { formatAddress } from "@shotgun/utils/format"
+
 import { useAccountStore } from "../../../../stores"
-import { formatAddress } from "../../../../utils/format"
 import { ProposalCategory } from "../../types"
 import { categoryLabelMap } from "../../utils"
 import ShareProposalDialog from "./ShareProposalDialog"

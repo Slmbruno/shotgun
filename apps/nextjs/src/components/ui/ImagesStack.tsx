@@ -2,7 +2,8 @@
 
 import React from "react"
 
-import { cn } from "../../utils"
+import { cn } from "@shotgun/utils"
+
 import Image from "./Image"
 
 const ImageIcon = ({ src, index }: { src: string; index: number }) => (

@@ -15,7 +15,9 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { cn } from "~/utils"
+import { ChainKeys } from "@shotgun/constants/chains"
+import { cn } from "@shotgun/utils"
+
 import { columns } from "./columns"
 import data from "./mockdata.json"
 

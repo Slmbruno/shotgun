@@ -25,10 +25,12 @@ import {
 } from "../../../../components/ui/Table"
 import ExchangesDialog from "../../../funding-rate/components/ExchangesDialog"
 
+import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { useSettingsStore } from "~/stores"
+import { copyClipboard } from "~/utils"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
-import { ExchangeType, exchangeTypeLabelMap } from "../../../../types"
-import { cn, copyClipboard } from "../../../../utils"
 import { OIEntry } from "../../types"
 import OICell from "./OICell"
 
@@ -64,10 +66,13 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
     tokenFilter: debouncedInput,
   })
 
-  const data = useMemo(
-    () => (isLoading ? Array(10).fill({}) : tableData?.data || []),
-    [tableData, isLoading]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(10).fill({}) as OIEntry[]
+    }
+
+    return tableData?.data ?? []
+  }, [isLoading, tableData])
 
   const columns = useMemo(
     () => [

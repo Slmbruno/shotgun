@@ -1,4 +1,4 @@
-import { ProtocolKeys } from "~/constants/protocols"
+import { ProtocolKeys } from "../../constants/src/protocols"
 
 export type ActivityFeed = {
   wallet_address: string
@@ -98,6 +98,7 @@ export interface MarketToken {
   price: number | null
   price_24h_change: number
 }
+export type AvgTraderStatsKeys = keyof AvgTraderStats
 
 export interface AvgTraderStats {
   protocol: ProtocolKeys | null
@@ -227,17 +228,15 @@ type MarketGlobalProtocolStats = {
 
 export type MarketGlobalStats = MarketGlobalProtocolStats | MarketGlobalTokenStats
 
-export interface TierStats
-  extends Omit<TraderStats, "protocol" | "wallet_address" | "has_open_trade" | "protocols"> {}
+export type TierStats = Omit<
+  TraderStats,
+  "protocol" | "wallet_address" | "has_open_trade" | "protocols"
+>
 
 export type StatsKeys = keyof TraderStats
 export type TierStatsKeys = keyof TierStats
 
-export type TraderTableStats = {
-  [key in StatsKeys]: {
-    [key in Tier]: string | number | null
-  }
-}
+export type TraderTableStats = Record<StatsKeys, Record<Tier, string | number | null>>
 
 interface TraderComparisons {
   avg_leverage: number
@@ -256,7 +255,7 @@ export interface TraderGeneralStats {
   trader_comparisons: TraderComparisons
 }
 
-export const statsKeysLabelMap: { [key in TierStatsKeys]: string } = {
+export const statsKeysLabelMap: Record<TierStatsKeys, string> = {
   tier: "",
   first_open_trade: "Runtime",
   last_closed_trade: "Last Trade",

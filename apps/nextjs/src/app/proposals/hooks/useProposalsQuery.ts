@@ -2,8 +2,9 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
+import handleApiResponse from "@shotgun/utils/api"
+
 import { useAccountStore } from "../../../stores"
-import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../constants/queryKeys"
 import { Proposal, ProposalSorting, ProposalStatus } from "../types"
 

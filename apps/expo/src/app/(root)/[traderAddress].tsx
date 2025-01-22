@@ -1,9 +1,10 @@
+import React from "react"
 import { TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { RouteProp, useRoute } from "@react-navigation/native"
 import { Edit } from "lucide-react-native"
 
-import { useCurrencyFormatter } from "~/hooks"
+import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
 import useTierStatsQuery from "~/hooks/useTierStatsQuery"
 
 import Cell from "~/components/Cell"
@@ -12,12 +13,13 @@ import Identicon from "~/components/Identicon"
 import { Button } from "~/components/ui/button"
 import { Text } from "~/components/ui/text"
 
-import { ProtocolKeys } from "~/constants/protocols"
+import { ProtocolKeys } from "@shotgun/constants/protocols"
+import { Tier } from "@shotgun/types"
+import { getEllapsedTime, getTimeDifference } from "@shotgun/utils"
+import { formatAddress, formatPercentage } from "@shotgun/utils/format"
+
 import { cn } from "~/lib/utils"
 import useAccountStore from "~/stores/useAccountStore"
-import { getEllapsedTime, getTimeDifference } from "~/utils"
-import { formatAddress, formatPercentage } from "~/utils/format"
-import { Tier } from "../types"
 
 interface WrapperProps {
   children: React.ReactNode
@@ -45,7 +47,6 @@ const TraderPage = () => {
 
   const tierStatsQuery = useTierStatsQuery(traderAddress, ProtocolKeys.GMX_V2, Tier.ALL_TIME)
 
-  console.log("tierStatsQuery", tierStatsQuery.data)
   return (
     <SafeAreaView className="h-full bg-background">
       <View className="mb-4 flex-row justify-between gap-20">
@@ -147,8 +148,8 @@ const TraderPage = () => {
               percentage
               className="font-bold"
               value={
-                tierStatsQuery.data?.wins && tierStatsQuery.data?.trade_count
-                  ? (tierStatsQuery.data?.wins / tierStatsQuery.data?.trade_count) * 100
+                tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
+                  ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
                   : null
               }
             />
@@ -176,7 +177,7 @@ const TraderPage = () => {
             <Text className="whitespace-nowrap text-[#ABAEB9]">Last Trade</Text>
 
             {tierStatsQuery.data?.first_open_trade ? (
-              <Text>{getTimeDifference(tierStatsQuery.data?.last_closed_trade)}</Text>
+              <Text>{getTimeDifference(tierStatsQuery.data.last_closed_trade)}</Text>
             ) : (
               <Text className="text-text-muted">--/--</Text>
             )}
@@ -190,7 +191,7 @@ const TraderPage = () => {
             <Text className="text-[#ABAEB9]">Avg. Volume</Text>
 
             <Text>
-              {formatCurrency(tierStatsQuery.data?.avg_volume || null, { abbreviate: true })}
+              {formatCurrency(tierStatsQuery.data?.avg_volume ?? null, { abbreviate: true })}
             </Text>
           </View>
           <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
@@ -198,7 +199,7 @@ const TraderPage = () => {
 
             <Text>
               {tierStatsQuery.data?.first_open_trade ? (
-                getTimeDifference(tierStatsQuery.data?.first_open_trade)
+                getTimeDifference(tierStatsQuery.data.first_open_trade)
               ) : (
                 <Text className="text-text-muted">--/--</Text>
               )}

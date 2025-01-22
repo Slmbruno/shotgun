@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
+import { ExchangeType } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { ProtocolKeys } from "../../../constants/protocols"
-import { ExchangeType } from "../../../types"
-import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
 import { Side } from "../types"
 
@@ -25,7 +26,7 @@ const useOIRankingQuery = (args: OIRankingArgs) => {
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/open-interest/ranking`)
 
-      url.searchParams.append("token", args.denom?.toString() || "")
+      url.searchParams.append("token", args.denom?.toString() ?? "")
       url.searchParams.append("ranking", args.ranking.toString())
       url.searchParams.append("side", args.side)
       url.searchParams.append("by_24h", args.by_24h.toString())

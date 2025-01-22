@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
@@ -20,10 +20,11 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import { Trade, TradeStatus } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { ProtocolKeys } from "~/constants/protocols"
 import { useAccountStore } from "~/stores"
-import { Trade, TradeStatus } from "~/types"
-import { cn } from "~/utils"
 import { columns } from "./columns"
 
 type Props = {
@@ -51,28 +52,40 @@ const MyOrdersTable = ({ protocol }: Props) => {
 
   const wallet = useAccountStore((s) => s.wallet)
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address || "", protocol)
+  const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address ?? "", protocol)
 
   const { openingPositions, closedPositions } = useMemo(() => {
     const openingPositions: Trade[] = []
     const closedPositions: Trade[] = []
 
     tableData?.filter((e) =>
-      e.status === "OPEN" ? openingPositions.push(e) : closedPositions.push(e)
+      e.status === TradeStatus.OPEN ? openingPositions.push(e) : closedPositions.push(e)
     )
 
-    if (openingPositions.length === 0 && closedPositions.length > 0) {
-      setActiveTab(TradeStatus.CLOSE)
+    return { openingPositions, closedPositions }
+  }, [tableData])
+
+  useEffect(() => {
+    const updateTab = async () => {
+      if (openingPositions.length === 0 && closedPositions.length > 0) {
+        try {
+          await setActiveTab(TradeStatus.CLOSE)
+        } catch (error) {
+          console.error("Failed to set active tab:", error)
+        }
+      }
     }
 
-    return { openingPositions, closedPositions }
-  }, [setActiveTab, tableData])
+    void updateTab()
+  }, [openingPositions, closedPositions, setActiveTab])
 
-  const data = useMemo<Trade[]>(() => {
-    const activeTabData = activeTab === TradeStatus.OPEN ? openingPositions : closedPositions
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(8).fill({}) as Trade[]
+    }
 
-    return isLoading ? Array(8).fill({}) : activeTabData
-  }, [closedPositions, isLoading, openingPositions, activeTab])
+    return activeTab === TradeStatus.OPEN ? openingPositions : closedPositions
+  }, [activeTab, closedPositions, isLoading, openingPositions])
 
   const columnsData = useMemo(
     () =>

@@ -11,8 +11,9 @@ import VaultsTable from "./_components/VaultsTable"
 import Identicon from "~/components/Identicon"
 import { Button } from "~/components/ui"
 
-import { cn } from "~/utils"
-import { formatPercentage } from "~/utils/format"
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
+
 import vaults from "./mockdata.json"
 import { Vault } from "./types"
 

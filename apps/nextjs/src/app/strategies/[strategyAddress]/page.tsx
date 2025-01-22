@@ -12,8 +12,9 @@ import MainTab from "~/app/(traders)/perps/_components/MainTab"
 import Identicon from "~/components/Identicon"
 import { Button } from "~/components/ui"
 
-import { cn } from "~/utils"
-import { formatAmount, formatPercentage } from "~/utils/format"
+import { cn } from "@shotgun/utils"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+
 import vault from "./mockdata.json"
 
 const tabs = ["wallets", "tokenPerformance", "stats"] as const

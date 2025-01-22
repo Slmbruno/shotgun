@@ -4,9 +4,9 @@ import React from "react"
 
 import { useIsDesktop } from "../../hooks"
 
-import { MarketGlobalStats } from "../../types"
-import { cn } from "../../utils"
-import { formatPercentage } from "../../utils/format"
+import { MarketGlobalStats } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
 
 interface Props {
   data: MarketGlobalStats

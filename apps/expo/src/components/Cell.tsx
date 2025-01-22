@@ -2,10 +2,11 @@
 
 import React from "react"
 
-import { useCurrencyFormatter } from "~/hooks"
+import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
+
+import { formatPercentage } from "@shotgun/utils/format"
 
 import { cn } from "~/lib/utils"
-import { formatPercentage } from "~/utils/format"
 import { Text } from "./ui/text"
 
 interface Props {

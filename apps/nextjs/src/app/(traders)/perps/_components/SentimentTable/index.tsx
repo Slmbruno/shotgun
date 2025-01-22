@@ -15,8 +15,9 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { MarketGlobalStats } from "~/types"
-import { cn } from "~/utils"
+import { MarketGlobalStats } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { columns } from "./columns"
 
 type Props = {
@@ -38,10 +39,14 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
     )
   )
 
-  const data = useMemo(
-    () => (isLoading ? Array(10).fill({}) : tableData || []),
-    [isLoading, tableData]
-  )
+  //TODO => custom hook?
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(10).fill({}) as MarketGlobalStats[]
+    }
+
+    return tableData ?? []
+  }, [isLoading, tableData])
 
   const columnsData = useMemo(
     () =>

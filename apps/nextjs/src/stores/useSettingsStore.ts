@@ -3,9 +3,10 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import { FilterKey, Pagination } from "@shotgun/types"
+
 import { env } from "~/env"
 import { FILTER_DEFAULTS, Filters } from "../constants/filters"
-import { FilterKey, Pagination } from "../types"
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
@@ -44,6 +45,8 @@ interface Actions {
 
 export interface SettingsState {
   filters: Filters
+  spotFilters: Filters
+
   globalColumnVisibility: VisibilityState
   favorites: {
     fr: string[]
@@ -65,6 +68,7 @@ const useSettingsStore = create<SettingsState>()(
     immer((set, get) => ({
       wallet: null,
       filters: initialFiltersState,
+      spotFilters: [],
 
       devMode: false,
       globalColumnVisibility: initialGlobalColumnVisibility,

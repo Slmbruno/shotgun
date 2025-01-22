@@ -1,6 +1,6 @@
 import { ReferralsSorting } from "./components/GlobalReferralsTable"
 
-import { SortDir, Tier } from "~/types"
+import { SortDir, Tier } from "@shotgun/types"
 
 export const queryKeys = {
   referralStats: (wallet_address: string) => ["referralStats", wallet_address],

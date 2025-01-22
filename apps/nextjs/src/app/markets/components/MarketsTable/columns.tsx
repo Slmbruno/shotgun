@@ -6,9 +6,10 @@ import CurrencyCell from "~/components/tableCells/CurrencyCell"
 import SentimentCell from "~/components/tableCells/SentimentCell"
 import { Image, ImagesStack } from "~/components/ui"
 
+import { MarketGlobalStats } from "@shotgun/types"
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { PROTOCOLS } from "~/constants/protocols"
-import { MarketGlobalStats } from "~/types"
-import { formatPercentage } from "~/utils/format"
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 

@@ -3,8 +3,9 @@ import { ArrowUpRight } from "lucide-react"
 
 import { useDateFormatter, useTimeFormat } from "../../hooks"
 
+import { TradeAction } from "@shotgun/types"
+
 import { PROTOCOLS } from "../../constants/protocols"
-import { TradeAction } from "../../types"
 
 type Props = {
   action: TradeAction

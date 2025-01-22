@@ -7,9 +7,9 @@ import AccountCell from "~/components/tableCells/AccountCell"
 import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
 
-import { statsKeysLabelMap, TraderStats } from "~/types"
-import { getTimeDifference } from "~/utils"
-import { formatAmount } from "~/utils/format"
+import { statsKeysLabelMap, TraderStats } from "@shotgun/types"
+import { getTimeDifference } from "@shotgun/utils"
+import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TraderStats>()
 

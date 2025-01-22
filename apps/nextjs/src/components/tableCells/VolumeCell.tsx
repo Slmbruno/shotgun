@@ -1,6 +1,6 @@
 import React from "react"
 
-import { formatAmount } from "../../utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 
 type Props = {
   data: {

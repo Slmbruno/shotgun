@@ -6,8 +6,9 @@ import useLocalStorageState from "use-local-storage-state"
 import { useClickOutside } from "../hooks"
 import { useTraderSearchMutation } from "../hooks/queries"
 
-import { cn } from "../utils"
-import { formatAddress } from "../utils/format"
+import { cn } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import Identicon from "./Identicon"
 import { Button, Input } from "./ui"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "./ui/Dialog"

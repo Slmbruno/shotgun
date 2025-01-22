@@ -4,7 +4,7 @@ import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { ChevronUp } from "lucide-react"
 
-import { cn } from "../utils"
+import { cn } from "@shotgun/utils"
 
 // Deprecated ???
 const Dropdown = ({

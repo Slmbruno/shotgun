@@ -4,7 +4,8 @@ import QuickCopySheet from "~/app/(traders)/perps/[address]/_components/QuickCop
 import { Cell } from "~/components/tableCells"
 import { Button, Image } from "~/components/ui"
 
-import { formatAmount } from "~/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
+
 import { TokenAction } from "../../../types"
 
 const columnHelper = createColumnHelper<TokenAction>()

@@ -13,7 +13,13 @@ export const useTableContainer = () => {
   return context
 }
 
-export const TableContainerProvider = ({ children, tableContainerRef }: any) => {
+export const TableContainerProvider = ({
+  children,
+  tableContainerRef,
+}: {
+  children: React.ReactNode
+  tableContainerRef: React.RefObject<HTMLDivElement>
+}) => {
   return (
     <TableContainerContext.Provider value={tableContainerRef}>
       <Table>{children}</Table>

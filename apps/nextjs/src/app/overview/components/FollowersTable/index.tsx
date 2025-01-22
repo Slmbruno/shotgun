@@ -19,9 +19,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { SortDir, Tier, TraderStats } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { ProtocolKeys } from "~/constants/protocols"
-import { SortDir, Tier, TraderStats } from "~/types"
-import { cn } from "~/utils"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 5
@@ -45,10 +46,13 @@ const FollowersTable = ({ protocol }: Props) => {
     filters: [],
   })
 
-  const data = useMemo(
-    () => (isLoading ? Array(PAGE_SIZE).fill({}) : tableData?.response || []),
-    [isLoading, tableData]
-  )
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(PAGE_SIZE).fill({}) as TraderStats[]
+    }
+
+    return tableData?.response ?? []
+  }, [isLoading, tableData])
 
   const columnsData = useMemo(
     () =>

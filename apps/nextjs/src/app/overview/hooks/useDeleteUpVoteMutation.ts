@@ -2,8 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+
 import { useAccountStore } from "~/stores"
-import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../queryKeys"
 
 type InputArgs = {
@@ -20,7 +21,7 @@ const useDeleteUpVoteMutation = () => {
     mutationFn: async ({ commentId }) => {
       const url = new URL(`${apiBaseUrl}/user_account/remove-upvote`)
 
-      url.searchParams.append("wallet_address", wallet?.address || "")
+      url.searchParams.append("wallet_address", wallet?.address ?? "")
       url.searchParams.append("comment_id", commentId)
 
       const res = await fetch(url.toString(), {
@@ -33,8 +34,8 @@ const useDeleteUpVoteMutation = () => {
 
       return handleApiResponse(res)
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.recentComments })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.recentComments })
     },
   })
 }

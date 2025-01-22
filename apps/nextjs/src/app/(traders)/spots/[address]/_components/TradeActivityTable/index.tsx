@@ -17,18 +17,20 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { ChainKeys } from "~/types/chains"
-import { cn } from "~/utils"
+import { ChainKeys } from "@shotgun/constants/chains"
+import { cn } from "@shotgun/utils"
+
+import { TokenAction } from "../../../types"
 import SpotDetailsSheet from "../TokenPerformanceTable/SpotDetailsSheet"
 import { columns } from "./columns"
 import data from "./mockdata.json"
 
-export type TempTokenAction = {
+export type TempTokenActionA = {
   name: string
   chain: ChainKeys
   image: string
-  unrealized_pnl: number
-  realized_pnl: number
+  unrealized_pnl: number | null
+  realized_pnl: number | null
   holdings: number
   buy_amount: number
   avg_buy_price: number
@@ -40,7 +42,7 @@ export type TempTokenAction = {
 
 const TradeActivityTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedSpot, setSelectedSpot] = useState<TempTokenAction | null>(null)
+  const [selectedSpot, setSelectedSpot] = useState<TempTokenActionA | null>(null)
 
   const [{ page, pageSize }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -48,8 +50,8 @@ const TradeActivityTable = () => {
     spotAddress: parseAsString,
   })
 
-  const table = useReactTable<TempTokenAction>({
-    data: data as TempTokenAction[],
+  const table = useReactTable<TempTokenActionA>({
+    data: data as TempTokenActionA[],
     columns,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
@@ -58,7 +60,7 @@ const TradeActivityTable = () => {
 
   const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    spot: TempTokenAction
+    spot: TempTokenActionA
   ) => {
     e.stopPropagation()
 
@@ -131,14 +133,14 @@ const TradeActivityTable = () => {
         page={page}
         pageSize={pageSize}
         isLoading={false}
-        total={data?.length}
+        total={data.length}
         hasData={Boolean(data)}
         setParams={setParams}
       />
 
       {selectedSpot && (
         <SpotDetailsSheet
-          spot={selectedSpot as any}
+          spot={selectedSpot as unknown as TokenAction} //TODO
           isOpen={isDialogOpen}
           onClose={handleDialogClose}
         />

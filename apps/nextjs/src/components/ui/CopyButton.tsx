@@ -5,7 +5,8 @@
 import { MouseEvent, useState } from "react"
 import { Check, Copy } from "lucide-react"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
+
 import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip"
 
 type Props = {

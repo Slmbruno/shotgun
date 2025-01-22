@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react"
 
-import { cn } from "../../utils"
+import { cn } from "@shotgun/utils"
+
 import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip"
 
 interface Props {

@@ -4,9 +4,10 @@ import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
 import { TradesSortType } from "~/app/orders/components/OrdersTable"
 
+import { SortDir, Trade } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { ProtocolKeys } from "../../../constants/protocols"
-import { SortDir, Trade } from "../../../types"
-import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
 
 interface ApiResponse {

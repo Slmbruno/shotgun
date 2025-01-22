@@ -16,8 +16,9 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { SortDir } from "~/types"
-import { cn } from "~/utils"
+import { SortDir } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { Spot } from "../../../types"
 import { columns } from "./columns"
 

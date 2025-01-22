@@ -4,9 +4,10 @@ import React from "react"
 
 import { useCurrencyFormatter } from "../../../../hooks"
 
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { ProtocolKeys } from "../../../../constants/protocols"
-import { cn } from "../../../../utils"
-import { formatPercentage } from "../../../../utils/format"
 import { OIEntry } from "../../types"
 
 type Props = {

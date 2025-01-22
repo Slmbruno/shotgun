@@ -46,7 +46,9 @@ export const getBalances = (tokens: WalletToken[], integrations: WalletIntegrati
       amount
     )
 
-    tokenBalances[balanceId] = balances[balanceId]
+    if (balances[balanceId]) {
+      tokenBalances[balanceId] = balances[balanceId]
+    }
   })
 
   integrations.forEach(({ integration, wallet, balances: intBalances, nft_balances }) => {

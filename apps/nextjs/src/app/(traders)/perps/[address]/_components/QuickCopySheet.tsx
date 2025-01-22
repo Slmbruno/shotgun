@@ -6,8 +6,9 @@ import { Button, Input, Switch } from "~/components/ui"
 import { DialogFooter } from "~/components/ui/Dialog"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/Sheet"
 
+import { TraderStats } from "@shotgun/types"
+
 import { Spot } from "~/app/(traders)/spots/types"
-import { TraderStats } from "~/types"
 
 type Props = {
   data?: TraderStats | Spot

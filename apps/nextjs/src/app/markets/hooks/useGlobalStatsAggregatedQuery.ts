@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
+import { AggregationType, MarketGlobalStats } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { ProtocolKeys } from "../../../constants/protocols"
-import { AggregationType, MarketGlobalStats } from "../../../types"
-import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
 
 export type GlobalStatsQueryArgs = {

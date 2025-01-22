@@ -29,12 +29,14 @@ import { Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip } from "~/components/ui/Tooltip"
 
+import { Tier, TradeStatus } from "@shotgun/types"
+import { cn, getEllapsedTime } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import { envEnabledProtocols, PROTOCOLS } from "~/constants/protocols"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
-import { Tier } from "~/types"
-import { cn, copyClipboard, getEllapsedTime } from "~/utils"
-import { formatAddress } from "~/utils/format"
+import { copyClipboard } from "~/utils"
 import { getTraderTag } from "./utils"
 
 const navItems: BottomMenuRoute[] = [
@@ -81,7 +83,9 @@ const TraderPage = () => {
   useEffect(() => {
     if (!isLoading && tableData) {
       setActiveTab(
-        tableData.filter((e) => e.status === "OPEN").length > 0 ? "Open Orders" : "Order History"
+        tableData.filter((e) => e.status === TradeStatus.OPEN).length > 0
+          ? "Open Orders"
+          : "Order History"
       )
     }
   }, [isLoading, tableData])

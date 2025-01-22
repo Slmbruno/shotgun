@@ -2,8 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse from "@shotgun/utils/api"
+
 import { useAccountStore } from "~/stores"
-import handleApiResponse from "~/utils/api"
 import { queryKeys } from "../queryKeys"
 import { FavoritesList } from "../types"
 
@@ -13,13 +14,13 @@ type InputArgs = {
 }
 
 const useDeleteUserFromListMutation = () => {
-  const ownerAddress = useAccountStore((s) => s.wallet?.address || "")
+  const ownerAddress = useAccountStore((s) => s.wallet?.address ?? "")
 
   const queryClient = useQueryClient()
 
   const queryKey = queryKeys.userLists(ownerAddress)
 
-  return useMutation<FavoritesList[], any, InputArgs, FavoritesList[]>({
+  return useMutation<FavoritesList[], unknown, InputArgs, FavoritesList[]>({
     mutationFn: async ({ listId, userAddress }) => {
       const url = new URL(`${apiBaseUrl}/favorites/delete-favorite-user-from-list`)
 
@@ -65,8 +66,8 @@ const useDeleteUserFromListMutation = () => {
     onError: (err, data, context) => {
       queryClient.setQueryData(queryKey, context)
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey })
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey })
     },
   })
 }

@@ -3,8 +3,9 @@ import { createColumnHelper } from "@tanstack/react-table"
 import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 
-import { getTimeDifference } from "~/utils"
-import { formatAddress } from "~/utils/format"
+import { getTimeDifference } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import { Copier } from "."
 import CopyTradeActionsCell from "./CopyTradeActionsCell"
 

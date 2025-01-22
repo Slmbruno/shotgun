@@ -35,10 +35,11 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+
 import { ProtocolKeys } from "~/constants/protocols"
 import { useAccountStore, useSettingsStore } from "~/stores"
-import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "~/types"
-import { cn } from "~/utils"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },

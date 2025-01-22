@@ -2,17 +2,15 @@ import { useMemo } from "react"
 import { ScrollView, View } from "react-native"
 import { Crown } from "lucide-react-native"
 
-import { useCurrencyFormatter } from "~/hooks"
+import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
 
 import { Text } from "~/components/ui/text"
 
-import { AvgTraderStats } from "~/app/types"
-import { cn } from "~/utils"
-import { formatAmount, formatPercentage } from "~/utils/format"
+import type { AvgTraderStats, AvgTraderStatsKeys } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
-export type AvgTraderStatsKeys = keyof AvgTraderStats
-
-const comparisonLabelMap: { [key in AvgTraderStatsKeys]?: string } = {
+const comparisonLabelMap: Partial<Record<AvgTraderStatsKeys, string>> = {
   avg_win_rate: "Win Rate",
   avg_volume: "Volume",
   avg_leverage: "Leverage",
@@ -62,10 +60,13 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
   }) => {
     const { formatCurrency } = useCurrencyFormatter()
 
-    if (!longStats || !shortStats || longStats.length === 0 || shortStats.length === 0) return null
+    if (!longStats || longStats.length === 0 || shortStats.length === 0) return null
 
-    const long = longVol ?? Number(longStats[0][name])
-    const short = shortVol ?? Number(shortStats[0][name])
+    //TODO
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    const long = longVol ?? Number(longStats[0]?.[name])
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    const short = shortVol ?? Number(shortStats[0]?.[name])
 
     return (
       <View
@@ -90,7 +91,10 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
         </Text>
 
         <Text className="w-[125px] py-3 text-center capitalize text-text-secondary">
-          {title ?? comparisonLabelMap[name]}
+          {
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+            title ?? comparisonLabelMap[name]
+          }
         </Text>
 
         <Text className="flex-1 items-center">

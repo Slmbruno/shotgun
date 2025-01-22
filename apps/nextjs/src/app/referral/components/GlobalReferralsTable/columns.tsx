@@ -3,8 +3,8 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { TraderCell } from "~/components/tableCells"
 import VolumeCell from "~/components/tableCells/VolumeCell"
 
-import { ReferralStats } from "~/types"
-import { formatAmount } from "~/utils/format"
+import { ReferralStats } from "@shotgun/types"
+import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<ReferralStats>()
 

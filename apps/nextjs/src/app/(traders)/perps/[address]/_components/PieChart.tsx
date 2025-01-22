@@ -8,8 +8,8 @@ import { useCurrencyFormatter } from "~/hooks"
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
 
-import { cn } from "~/utils"
-import { formatAmount, formatPercentage } from "~/utils/format"
+import { cn } from "@shotgun/utils"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 // Initialize the variable pie module
 if (typeof Highcharts === "object") {

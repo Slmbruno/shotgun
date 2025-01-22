@@ -3,8 +3,9 @@ import { toast } from "sonner"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+
 import { useAccountStore } from "~/stores"
-import handleApiResponse, { ApiError } from "~/utils/api"
 
 // TODO
 const getCookieValue = (): string | undefined => {
@@ -35,8 +36,8 @@ const useCreateUserMutation = () => {
     mutationFn: async ({ address }) => {
       const url = new URL(`${apiBaseUrl}/user_account/new_user_account`)
 
-      url.searchParams.append("login_id", address ?? (wallet?.address || ""))
-      url.searchParams.append("wallet_address", address ?? (wallet?.address || ""))
+      url.searchParams.append("login_id", (address || wallet?.address) ?? "")
+      url.searchParams.append("wallet_address", (address || wallet?.address) ?? "")
 
       const referralCode = getCookieValue()
 

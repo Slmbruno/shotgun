@@ -2,8 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+
 import { useAccountStore } from "~/stores"
-import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../queryKeys"
 import { FavoritesList } from "../types"
 
@@ -16,7 +17,7 @@ const useDeleteListMutation = () => {
 
   const wallet = useAccountStore((s) => s.wallet)
 
-  const queryKey = queryKeys.userLists(wallet?.address || "")
+  const queryKey = queryKeys.userLists(wallet?.address ?? "")
 
   return useMutation<unknown, ApiError, InputArgs, FavoritesList[]>({
     mutationFn: async ({ listId }) => {
@@ -53,8 +54,8 @@ const useDeleteListMutation = () => {
     onError: (err, data, context) => {
       queryClient.setQueryData(queryKey, context)
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey })
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey })
     },
   })
 }

@@ -2,9 +2,9 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { ChainKeys } from "~/constants/chains"
-import { ProtocolKeys } from "~/constants/protocols"
-import { CurrencyKeys } from "~/types/currencies"
+import { ChainKeys } from "@shotgun/constants/chains"
+import { ProtocolKeys } from "@shotgun/constants/protocols"
+import { CurrencyKeys } from "@shotgun/types/currencies"
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
 

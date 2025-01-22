@@ -5,9 +5,10 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 
+import { formatAmount } from "@shotgun/utils/format"
+import { TimeSeriesPoint } from "@shotgun/utils/timeSeries"
+
 import { defaultChartOptions } from "../../../constants/charts"
-import { formatAmount } from "../../../utils/format"
-import { TimeSeriesPoint } from "../../../utils/timeSeries"
 import { ReferralSeriesData } from "../page"
 
 if (typeof Highcharts === "object") {
@@ -95,7 +96,10 @@ const Chart = ({ data }: Props) => {
           pointsContent += `
             <div style="display: flex; align-items: center; gap: 16px; justify-content: space-between;">
               <div style="display: flex; align-items: center; gap: 4px; justify-content: space-between;">
-                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 2px; background-color: ${point.series.color};"></span>
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 2px; background-color: ${
+                  // eslint-disable-next-line @typescript-eslint/no-base-to-string, @typescript-eslint/restrict-template-expressions
+                  point.series.color
+                };"></span>
 
                 <p style="color: #ECEFF6; font-size: 0.875rem;">
                   ${point.series.name}:

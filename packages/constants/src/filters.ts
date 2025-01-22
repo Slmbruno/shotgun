@@ -1,4 +1,4 @@
-import { FilterKey, FilterType, TraderStatsFilter } from "~/app/types"
+import { FilterKey, FilterType, TraderStatsFilter } from "@shotgun/types"
 
 enum FILTER_SYMBOL {
   DAY = "d",
@@ -15,9 +15,7 @@ export type Filter = TraderStatsFilter & {
   common?: boolean
 }
 
-export type Filters = {
-  [key in FilterKey]?: Filter
-}
+export type Filters = Partial<Record<FilterKey, Filter>>
 
 export const FILTER_DEFAULTS: Filters = {
   [FilterKey.FIRST_OPEN_TRADE]: {

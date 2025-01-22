@@ -1,4 +1,4 @@
-import { CurrencyKeys } from "../types/currencies"
+import { CurrencyKeys } from "@shotgun/types/currencies"
 
 interface CurrencyBaseInfo {
   key: CurrencyKeys

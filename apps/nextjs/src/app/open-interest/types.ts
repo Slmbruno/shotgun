@@ -1,5 +1,6 @@
+import { MarketToken } from "@shotgun/types"
+
 import { ProtocolKeys } from "../../constants/protocols"
-import { MarketToken } from "../../types"
 
 type OIStats = Partial<Record<ProtocolKeys, { value: number; change_24h: number }>>
 

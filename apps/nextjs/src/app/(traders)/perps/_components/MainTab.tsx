@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
 
 interface Props<T> {
   activeTab: T

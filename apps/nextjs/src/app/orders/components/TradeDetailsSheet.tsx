@@ -10,12 +10,13 @@ import { Image, Separator, UnderlineTab } from "../../../components/ui"
 import { Sheet, SheetContent, SheetTitle } from "../../../components/ui/Sheet"
 import LiquidationBar from "~/components/LiquidationBar"
 
-import { TimeSeriesEvents } from "~/types/timeSeries"
+import { Trade, TradeStatus } from "@shotgun/types"
+import { TimeSeriesEvents } from "@shotgun/types/timeSeries"
+import { cn, getTimeDifference } from "@shotgun/utils"
+import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { TimeSeriesMap } from "@shotgun/utils/timeSeries"
+
 import { PROTOCOLS } from "../../../constants/protocols"
-import { Trade, TradeStatus } from "../../../types"
-import { cn, getTimeDifference } from "../../../utils"
-import { formatAddress, formatAmount, formatPercentage } from "../../../utils/format"
-import { TimeSeriesMap } from "../../../utils/timeSeries"
 import TradeActionsTable from "./TradeActionsTable"
 import TradeChart from "./TradeChart"
 

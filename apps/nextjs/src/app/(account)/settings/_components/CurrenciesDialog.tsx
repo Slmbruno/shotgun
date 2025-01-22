@@ -15,9 +15,10 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
+import { cn } from "@shotgun/utils"
+
 import type { Currency } from "~/hooks/useCurrenciesApi"
 import { CURRENCIES } from "~/constants/currencies"
-import { cn } from "~/utils"
 
 interface Props {
   selectedCurrency: Currency | null

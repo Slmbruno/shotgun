@@ -5,8 +5,9 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Bell, HelpCircle, LucideIcon, ReceiptText, Settings, User, Wallet } from "lucide-react"
 
+import { cn } from "@shotgun/utils"
+
 import { env } from "~/env"
-import { cn } from "~/utils"
 
 const notificationsItems = [
   {

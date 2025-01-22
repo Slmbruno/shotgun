@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "../../../../components/ui/Dialog"
 
-import { copyClipboard } from "../../../../utils"
+import { copyClipboard } from "~/utils"
 
 interface Props {
   id: string
@@ -38,7 +38,7 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
           className="w-full"
         > */}
-          <div className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-secondary text-sm hover:text-text">
+          <div className="bg-secondary flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm hover:text-text">
             <Twitter className="hover:text-text" size={16} />
             Share on Twitter
           </div>

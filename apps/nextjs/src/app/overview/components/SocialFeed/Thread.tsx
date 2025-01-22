@@ -8,7 +8,8 @@ import { useDateFormatter } from "~/hooks"
 import Identicon from "~/components/Identicon"
 import { TableCell, TableRow } from "~/components/ui/Table"
 
-import { formatAddress } from "~/utils/format"
+import { formatAddress } from "@shotgun/utils/format"
+
 import VoteButtons from "../VoteButtons"
 import ThreadDialog from "./ThreadDialog"
 import { Comment } from "./types"

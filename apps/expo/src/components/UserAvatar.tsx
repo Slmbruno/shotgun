@@ -1,8 +1,9 @@
 import { View } from "react-native"
 import { User } from "lucide-react-native"
 
+import { cn } from "@shotgun/utils"
+
 import useAccountStore from "~/stores/useAccountStore"
-import { cn } from "~/utils"
 import Identicon from "./Identicon"
 
 type Props = {

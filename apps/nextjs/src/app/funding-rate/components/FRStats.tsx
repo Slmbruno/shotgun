@@ -5,10 +5,11 @@ import useFRRankingQuery, { FRRanking } from "../hooks/useFRRankingQuery"
 
 import { Image, Skeleton } from "../../../components/ui"
 
+import { ExchangeType } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
-import { ExchangeType } from "../../../types"
-import { cn } from "../../../utils"
-import { formatPercentage } from "../../../utils/format"
 
 const StatsCard = ({
   title,

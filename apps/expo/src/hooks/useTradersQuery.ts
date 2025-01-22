@@ -1,12 +1,13 @@
+import { Filter } from "react-native-svg"
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
-import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "~/app/types"
-import { Filter } from "~/constants/filters"
-import { ProtocolKeys } from "~/constants/protocols"
+import { ProtocolKeys } from "@shotgun/constants/protocols"
+import { Pagination, SortDir, Tier, TierStatsKeys, TraderStats } from "@shotgun/types"
+import handleApiResponse from "@shotgun/utils/api"
+
+import { env } from "~/env"
 import { useSettingsStore } from "~/stores"
-import handleApiResponse from "~/utils/api"
 import { queryKeys } from "./queryKeys"
-import { apiBaseUrl } from "./useCurrenciesApi"
 
 interface ApiResponse {
   response: TraderStats[]
@@ -20,7 +21,7 @@ type QueryArgs = {
   page: number
   limit: number
   offset: number
-  sortBy: StatsKeys | null
+  sortBy: TierStatsKeys | null
   sortDir: SortDir
   filters: Filter[]
   protocols: ProtocolKeys[]
@@ -45,7 +46,7 @@ const useTradersQuery = (args: QueryArgs, queryOptions?: Partial<UseQueryOptions
       args.hasOpenTrade
     ),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/tier_stats`)
+      const url = new URL(`${env.NEXT_PUBLIC_API_PATH}/traders/tier_stats`)
 
       url.searchParams.append("tier", args.tier)
       url.searchParams.append("sort_direction", args.sortDir)
@@ -73,8 +74,7 @@ const useTradersQuery = (args: QueryArgs, queryOptions?: Partial<UseQueryOptions
         }),
       })
 
-      console.log("res", res)
-      return handleApiResponse(res).then((data) => {
+      return handleApiResponse<ApiResponse>(res).then((data) => {
         if (data.has_next && !pagination[args.page + 1]) {
           setPagination(data.pagination)
         }

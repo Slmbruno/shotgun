@@ -3,7 +3,8 @@ import { toast } from "sonner"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
-import handleApiResponse from "../../../utils/api"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { queryKeys } from "../constants/queryKeys"
 
 type InputArgs = {
@@ -22,8 +23,8 @@ const useDeleteProposalMutation = () => {
       return handleApiResponse(res)
     },
     onError: () => toast("There was an error deleting this proposal"),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.proposalsAdmin })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.proposalsAdmin })
       toast("Proposal successfully deleted")
     },
   })

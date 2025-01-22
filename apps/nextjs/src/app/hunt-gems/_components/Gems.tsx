@@ -8,8 +8,9 @@ import { useCurrencyFormatter } from "~/hooks"
 import { Button, Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { formatAmount } from "@shotgun/utils/format"
+
 import { calculateTimeElapsed } from "~/app/token-discovery/TokensTable/columns"
-import { formatAmount } from "~/utils/format"
 import { Gem } from "../types"
 
 type Props = {

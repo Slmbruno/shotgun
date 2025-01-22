@@ -1,12 +1,13 @@
 import { Pressable, View } from "react-native"
 import { Link } from "expo-router"
 
-import { useCurrencyFormatter } from "~/hooks"
+import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
 
-import { TraderStats } from "~/app/types"
+import type { TraderStats } from "@shotgun/types"
+import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
+import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+
 import useAccountStore from "~/stores/useAccountStore"
-import { cn, getEllapsedTime, getTimeDifference } from "~/utils"
-import { formatAddress, formatAmount, formatPercentage } from "~/utils/format"
 import { Text } from "./ui/text"
 import UserAvatar from "./UserAvatar"
 
@@ -57,7 +58,7 @@ const TraderCard = ({ data }: Props) => {
 
           {lastSeenTraders[data.wallet_address] && (
             <Text className="absolute left-1/2 -translate-x-1/2 text-xs text-primary">
-              Last seen {getEllapsedTime(lastSeenTraders[data.wallet_address])}
+              Last seen {getEllapsedTime(lastSeenTraders[data.wallet_address] ?? 0)}
             </Text>
           )}
 

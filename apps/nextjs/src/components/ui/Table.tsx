@@ -3,10 +3,11 @@ import { flexRender, Header } from "@tanstack/react-table"
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
 import { SetValues } from "nuqs"
 
+import { SortDir } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatAmount } from "@shotgun/utils/format"
+
 import { useSettingsStore } from "~/stores"
-import { SortDir } from "~/types"
-import { formatAmount } from "~/utils/format"
-import { cn } from "../../utils"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./Select"
 import Skeleton from "./Skeleton"
 
@@ -61,6 +62,7 @@ type TableHeadProps<T> = {
   sortDir?: SortDir
 } & React.ThHTMLAttributes<HTMLTableCellElement>
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
   ({ className, sortBy, sortDir, header, ...props }, ref) => {
     const isBeingSorted = header.column.getCanSort() && sortBy === header.id
@@ -82,7 +84,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
             {isBeingSorted && (
               <div
                 className={cn("transition-transform duration-200", {
-                  "rotate-180": isBeingSorted && sortDir === "asc",
+                  "rotate-180": sortDir === SortDir.ASC,
                 })}
               >
                 <ChevronDown size={12} className="stroke-primary" />
@@ -112,6 +114,7 @@ type Props = {
   page: number
   hasData: boolean
   isLoading: boolean
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   setParams: SetValues<any>
   showTotal?: boolean
   label?: string

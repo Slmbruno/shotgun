@@ -14,9 +14,10 @@ import Identicon from "~/components/Identicon"
 import { Button, TextArea } from "~/components/ui"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 
+import { cn } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import { useAccountStore } from "~/stores"
-import { cn } from "~/utils"
-import { formatAddress } from "~/utils/format"
 import VoteButtons from "../VoteButtons"
 import Reply from "./Reply"
 import { Comment } from "./types"

@@ -32,13 +32,15 @@ import Loader from "~/components/Loader"
 import { Button, Skeleton, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { Tier, TradeStatus } from "@shotgun/types"
+import { cn, getEllapsedTime } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
 import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
+import { copyClipboard } from "~/utils"
 import { envEnabledProtocols, PROTOCOLS } from "../../../constants/protocols"
-import { Tier } from "../../../types"
-import { cn, copyClipboard, getEllapsedTime } from "../../../utils"
-import { formatAddress } from "../../../utils/format"
 
 const spotTabs = [
   "Copy Trade",
@@ -101,7 +103,7 @@ const MyWalletPage = () => {
   useEffect(() => {
     if (!isLoading && tableData) {
       setActiveTab(
-        tableData.filter((e) => e.status === "OPEN").length > 0
+        tableData.filter((e) => e.status === TradeStatus.OPEN).length > 0
           ? "Open Orders"
           : "Copy Trade Activity"
       )

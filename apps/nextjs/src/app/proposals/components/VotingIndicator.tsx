@@ -4,9 +4,10 @@ import { toast } from "sonner"
 
 import { useAddVoteMutation, useDeleteVoteMutation } from "../hooks"
 
+import { cn } from "@shotgun/utils"
+import { abbreviate } from "@shotgun/utils/format"
+
 import { useAccountStore } from "../../../stores"
-import { cn } from "../../../utils"
-import { abbreviate } from "../../../utils/format"
 import { queryKeys } from "../constants/queryKeys"
 import { Proposal } from "../types"
 

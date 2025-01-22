@@ -12,8 +12,9 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
+import { cn } from "@shotgun/utils"
+
 import { useAccountStore } from "~/stores"
-import { cn } from "~/utils"
 
 const FlashBuyDialog = () => {
   const flashBuy = useAccountStore((s) => s.flashBuy)

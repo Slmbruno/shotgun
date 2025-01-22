@@ -2,14 +2,16 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import { Image } from "~/components/ui"
 
-import { cn } from "~/utils"
+import { cn } from "@shotgun/utils"
 
-const columnHelper = createColumnHelper<any>()
+import { TempTokenAction } from "."
+
+const columnHelper = createColumnHelper<TempTokenAction>()
 
 export const columns = [
   columnHelper.display({
     header: "Token",
-    cell: ({}) => (
+    cell: () => (
       <div className="flex items-center gap-2">
         <Image alt="" src={""} className="size-8 rounded-full border border-border" />
         <p className="font-bold">Farmscape</p>
@@ -33,18 +35,18 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Time",
-    cell: ({}) => <p>56 min ago</p>,
+    cell: () => <p>56 min ago</p>,
   }),
   columnHelper.display({
     header: "Amount",
-    cell: ({}) => <p className="text-green-300">0.1 SOL</p>,
+    cell: () => <p className="text-green-300">0.1 SOL</p>,
   }),
   columnHelper.display({
     header: "Failure Reason",
-    cell: ({}) => <p className="text-red-300">Insufficient</p>,
+    cell: () => <p className="text-red-300">Insufficient</p>,
   }),
   columnHelper.display({
     header: "CopyTrade Hash",
-    cell: ({}) => <p>--/--</p>,
+    cell: () => <p>--/--</p>,
   }),
 ]

@@ -16,8 +16,9 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
+import { cn } from "@shotgun/utils"
+
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
-import { cn } from "~/utils"
 import FilterRow from "./FiltersRow"
 
 interface Props {
@@ -46,7 +47,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
     setActiveProtocols(selectedProtocols)
   }
 
-  const tokenItems = Object.values(data || {}).map((t) => ({ ...t, key: t.denom }))
+  const tokenItems = Object.values(data ?? {}).map((t) => ({ ...t, key: t.denom }))
 
   return (
     <Dialog>

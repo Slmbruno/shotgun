@@ -7,10 +7,11 @@ import noData from "highcharts/modules/no-data-to-display"
 import { useCurrencyFormatter } from "../hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
+import { TimeSeriesEvent } from "@shotgun/types/timeSeries"
+import { formatPercentage } from "@shotgun/utils/format"
+import { TimeSeriesMap } from "@shotgun/utils/timeSeries"
+
 import { defaultChartOptions, zoomingOptions } from "../constants/charts"
-import { TimeSeriesEvent } from "../types/timeSeries"
-import { formatPercentage } from "../utils/format"
-import { TimeSeriesMap } from "../utils/timeSeries"
 
 if (typeof Highcharts === "object") {
   AnnotationsFactory(Highcharts)

@@ -3,8 +3,9 @@ import { toast } from "sonner"
 
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+
 import { useAccountStore } from "~/stores"
-import handleApiResponse, { ApiError } from "~/utils/api"
 import { queryKeys } from "../queryKeys"
 
 type InputArgs = {
@@ -22,7 +23,7 @@ const useAddCommentMutation = () => {
     mutationFn: async ({ comment, parentComment }) => {
       const url = new URL(`${apiBaseUrl}/user_account/new_comment`)
 
-      url.searchParams.append("wallet_address", wallet?.address || "")
+      url.searchParams.append("wallet_address", wallet?.address ?? "")
       url.searchParams.append("comment", comment)
       if (parentComment) url.searchParams.append("parent_comment", parentComment)
 
@@ -36,8 +37,8 @@ const useAddCommentMutation = () => {
 
       return handleApiResponse(res)
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.recentComments })
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.recentComments })
       toast("Comment created successfully")
     },
   })

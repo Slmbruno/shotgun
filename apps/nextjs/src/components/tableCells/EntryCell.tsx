@@ -5,7 +5,8 @@ import { Row } from "@tanstack/react-table"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
 
-import { Trade } from "../../types"
+import { Trade } from "@shotgun/types"
+
 import { Image } from "../ui"
 
 interface Props {

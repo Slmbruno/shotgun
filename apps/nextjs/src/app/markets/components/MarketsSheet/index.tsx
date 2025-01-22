@@ -11,10 +11,11 @@ import { Image, ImagesStack, Separator, TabButton } from "../../../../components
 import { Sheet, SheetContent } from "../../../../components/ui/Sheet"
 import { OrdersTable } from "~/app/orders/components"
 
+import { MarketGlobalStats, SortDir } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
+
 import { PROTOCOLS } from "../../../../constants/protocols"
-import { MarketGlobalStats, SortDir } from "../../../../types"
-import { cn } from "../../../../utils"
-import { formatPercentage } from "../../../../utils/format"
 import BullsVSBearsCard from "./BullsVSBearsCard"
 import FundingRates from "./FundingRates"
 import OIStatsCards from "./OIStatsCards"

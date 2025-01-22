@@ -2,16 +2,22 @@ import { useQueries } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
 
+import { Tier } from "@shotgun/types"
+import { TimeSeriesEvents, TimeSeriesResponse } from "@shotgun/types/timeSeries"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { ProtocolKeys } from "../../../constants/protocols"
-import { Tier } from "../../../types"
-import { EventsTimeSeries } from "../../../types/timeSeries"
-import handleApiResponse from "../../../utils/api"
 import { queryKeys } from "../queryKeys"
+
+type ApiResponse = {
+  events: TimeSeriesEvents
+  timeseries: TimeSeriesResponse
+}
 
 export type FRTimeSeriesByTokenArgs = {
   tier: Tier
   tokens: string[]
-  protocol: ProtocolKeys
+  protocol?: ProtocolKeys
 }
 
 const useFRTimeSeriesByTokenQuery = (args: FRTimeSeriesByTokenArgs) => {
@@ -28,7 +34,7 @@ const useFRTimeSeriesByTokenQuery = (args: FRTimeSeriesByTokenArgs) => {
         const res = await fetch(url.toString())
 
         return {
-          data: (await handleApiResponse(res)) as EventsTimeSeries | undefined,
+          data: await handleApiResponse<ApiResponse>(res),
           name: token,
         }
       },

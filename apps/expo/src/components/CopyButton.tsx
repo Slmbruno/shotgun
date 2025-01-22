@@ -6,7 +6,7 @@ import * as Clipboard from "expo-clipboard"
 
 import { Check } from "~/lib/icons/Check"
 import { Copy } from "~/lib/icons/Copy"
-import { cn } from "~/utils"
+import { cn } from "~/lib/utils"
 
 type Props = {
   text: string
@@ -20,8 +20,8 @@ const CopyButton = ({ text, size = 16 }: Props) => {
     await Clipboard.setStringAsync(text)
   }
 
-  const handleCopy = () => {
-    copyToClipboard()
+  const handleCopy = async () => {
+    await copyToClipboard()
     setCopied(true)
     setTimeout(() => setCopied(false), 500)
   }

@@ -4,7 +4,8 @@ import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Comment } from "../components/SocialFeed/types"
 
-import handleApiResponse from "~/utils/api"
+import handleApiResponse from "@shotgun/utils/api"
+
 import { queryKeys } from "../queryKeys"
 
 const useGetRecentCommentsQuery = () => {

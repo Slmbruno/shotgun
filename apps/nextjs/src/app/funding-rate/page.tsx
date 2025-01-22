@@ -23,9 +23,10 @@ import FundingRateTable from "./components/FundingRateTable"
 import Heatmap from "./components/Heatmap"
 import Loader from "~/components/Loader"
 
+import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { mapSeriesData } from "@shotgun/utils/timeSeries"
+
 import { allProtocols, ProtocolKeys } from "../../constants/protocols"
-import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "../../types"
-import { mapSeriesData } from "../../utils/timeSeries"
 
 const daysArray = [1, 7, 14, 30, 90, 180, 360] as const
 type Days = (typeof daysArray)[number]
@@ -46,7 +47,7 @@ function FundingRate() {
   const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
 
   const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery({ tier, token, protocols })
-
+  console.log(frTimeSeriesQuery.data)
   const seriesData = useMemo(() => {
     const filteredData = frTimeSeriesQuery.data.filter(
       (entry) => Object.keys(entry.data?.timeseries ?? {}).length > 0
