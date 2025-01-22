@@ -1,11 +1,10 @@
 import React from "react"
 import { Row } from "@tanstack/react-table"
+import { Lock } from "lucide-react"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
 
 import { Trade } from "@shotgun/types"
-
-import { DebtIcon } from "../Icons"
 
 interface Props {
   row: Row<Trade>
@@ -22,7 +21,7 @@ const DebtCell = ({ row }: Props) => {
         <p>{formatCurrency(row.original.collateral, { abbreviate: true })}</p>
         <p className="pl-1">{row.original.leverage.toFixed(1)}x</p>
         <div className="flex items-center gap-1 pl-1">
-          <DebtIcon className="shrink-0" />
+          <Lock size={12} className="shrink-0" />
           <p>{formatCurrency(row.original.size, { abbreviate: true })}</p>
         </div>
       </div>
