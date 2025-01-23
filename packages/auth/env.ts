@@ -10,7 +10,6 @@ export const env = createEnv({
    * This way you can ensure the app isn't built with invalid env vars.
    */
   client: {
-    NEXT_PUBLIC_BASE_URL: z.string().url(),
     NEXT_PUBLIC_PULSAR_BASE_URL: z.string().url(),
 
     NEXT_PUBLIC_API_PATH: z.string().url(),
@@ -21,7 +20,6 @@ export const env = createEnv({
    * For them to be exposed to the client, prefix them with `NEXT_PUBLIC_`.
    */
   experimental__runtimeEnv: {
-    NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
     NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
 
     NEXT_PUBLIC_API_PATH: process.env.NEXT_PUBLIC_API_PATH,

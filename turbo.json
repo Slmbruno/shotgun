@@ -46,7 +46,6 @@
     }
   },
   "globalEnv": [
-    "NEXT_PUBLIC_BASE_URL",
     "NEXT_PUBLIC_PULSAR_BASE_URL",
     "NEXT_PUBLIC_API_PATH",
     "NEXT_PUBLIC_PULSAR_API_PATH"

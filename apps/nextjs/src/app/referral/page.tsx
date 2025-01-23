@@ -23,8 +23,6 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Tier, tierLabelMap } from "@shotgun/types"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { env } from "~/env"
-
 const GraphCard = ({
   title,
   subtitle,
@@ -131,9 +129,7 @@ const Referral = () => {
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
   }, [referralTimeSeriesQuery.data])
 
-  const baseUrl = env.NEXT_PUBLIC_BASE_URL
-
-  const referralLink = `${baseUrl}?referral=${userAccountQuery.data?.referral_link ?? ""}`
+  const referralLink = `?referral=${userAccountQuery.data?.referral_link ?? ""}`
 
   return (
     <div className="mx-auto flex w-full max-w-container flex-col lg:py-10">
