@@ -8,9 +8,8 @@ export function middleware(req: NextRequest) {
 
   const currReferralCookie = req.cookies.get("referral")
 
-  // Check if the request path is "/"
   if (url.pathname === "/") {
-    url.pathname = "/traders" // Redirect to "/traders"
+    url.pathname = "/PERPS"
     return NextResponse.redirect(url)
   }
 

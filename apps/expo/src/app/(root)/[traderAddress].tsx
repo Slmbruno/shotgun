@@ -15,10 +15,9 @@ import { Text } from "~/components/ui/text"
 
 import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
-import { getEllapsedTime, getTimeDifference } from "@shotgun/utils"
+import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatPercentage } from "@shotgun/utils/format"
 
-import { cn } from "~/lib/utils"
 import useAccountStore from "~/stores/useAccountStore"
 
 interface WrapperProps {

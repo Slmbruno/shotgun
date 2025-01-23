@@ -4,9 +4,10 @@ import { useState } from "react"
 import { Pressable, View } from "react-native"
 import * as Clipboard from "expo-clipboard"
 
+import { cn } from "@shotgun/utils"
+
 import { Check } from "~/lib/icons/Check"
 import { Copy } from "~/lib/icons/Copy"
-import { cn } from "~/lib/utils"
 
 type Props = {
   text: string

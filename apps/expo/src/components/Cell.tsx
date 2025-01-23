@@ -4,9 +4,9 @@ import React from "react"
 
 import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
 
+import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { cn } from "~/lib/utils"
 import { Text } from "./ui/text"
 
 interface Props {

@@ -5,8 +5,10 @@
     "jsx": "preserve",
     "baseUrl": ".",
     "paths": {
-      "~/*": ["./src/*"]
+      "~/*": ["./src/*"],
+      "@shotgun/utils": ["../../packages/utils/src/index.ts"] // TODO???????
     },
+
     "plugins": [{ "name": "next" }],
     "module": "esnext"
   },
