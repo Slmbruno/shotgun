@@ -5,9 +5,9 @@ import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { Pagination, SortDir, Tier, TierStatsKeys, TraderStats } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { env } from "~/env"
 import { useSettingsStore } from "~/stores"
 import { queryKeys } from "./queryKeys"
+import { apiBaseUrl } from "./useCurrenciesApi"
 
 interface ApiResponse {
   response: TraderStats[]
@@ -46,7 +46,7 @@ const useTradersQuery = (args: QueryArgs, queryOptions?: Partial<UseQueryOptions
       args.hasOpenTrade
     ),
     queryFn: async () => {
-      const url = new URL(`${env.NEXT_PUBLIC_API_PATH}/traders/tier_stats`)
+      const url = new URL(`${apiBaseUrl}/traders/tier_stats`)
 
       url.searchParams.append("tier", args.tier)
       url.searchParams.append("sort_direction", args.sortDir)

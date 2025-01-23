@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss"
+import { fontFamily } from "tailwindcss/defaultTheme"
 
 export default {
   darkMode: ["class"],
@@ -11,9 +12,13 @@ export default {
         container: "1330px",
         sidebar: "240px",
       },
-      fontFamily: {
-        sans: ["var(--font-geist-sans)"],
-        mono: ["var(--font-geist-mono)"],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["var(--font-geist-sans)", ...fontFamily.sans],
+            mono: ["var(--font-geist-mono)", ...fontFamily.mono],
+          },
+        },
       },
       colors: {
         accent: {
