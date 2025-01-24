@@ -28,11 +28,20 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
   if (flashBuy) {
     if (isBeingCopied)
       return (
-        <QuickCopySheet data={data}>
-          <div className="mx-auto w-20 gap-2 rounded-md border border-white/10 bg-[#C7CDDA]/5 py-[5px] text-center text-[#C7CDDA] hover:bg-[#C7CDDA]/10">
+        <>
+          <button
+            onClick={() => setIsOpen(true)}
+            className="mx-auto w-20 gap-2 rounded-md border border-white/10 bg-[#C7CDDA]/5 py-[5px] text-center text-[#C7CDDA] hover:bg-[#C7CDDA]/10"
+          >
             Edit
-          </div>
-        </QuickCopySheet>
+          </button>
+          <CopierSheet
+            isOpen={isOpen}
+            defaultTab="Settings"
+            copierAddress={data.wallet_address}
+            onClose={() => setIsOpen(false)}
+          />
+        </>
       )
 
     return (

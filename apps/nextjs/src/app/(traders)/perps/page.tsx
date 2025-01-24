@@ -18,7 +18,7 @@ import { useIsDesktop } from "~/hooks"
 
 import { FiltersMenu, TraderInsights, TradersTable } from "./_components"
 import CopiersTable from "./_components/CopiersTable"
-import FlashBuyDialog from "./_components/FlashBuyDialog"
+import FlashBuyDialog from "./_components/FlashBuySheet"
 import MainTab from "./_components/MainTab"
 import ProtocolsDialog from "./_components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./_components/TraderCard"

@@ -18,7 +18,7 @@ import { useGetFavorites, useGetUserLists } from "./_hooks"
 import useFavoritesTraderInsightsQuery from "./_hooks/useFavoritesTraderInsightsQuery"
 
 import { TraderInsights } from "../perps/_components"
-import FlashBuyDialog from "../perps/_components/FlashBuyDialog"
+import FlashBuyDialog from "../perps/_components/FlashBuySheet"
 import ProtocolsDialog from "../perps/_components/ProtocolsDialog"
 import TradersTable, { sortByArray } from "../perps/_components/TradersTable"
 import SpotsTable from "../spots/_components/SpotsTable"

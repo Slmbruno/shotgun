@@ -3,26 +3,18 @@ import { Settings, Zap } from "lucide-react"
 
 import CopyTradeForm from "../[address]/_components/CopyTradeForm"
 import { Button } from "~/components/ui"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "~/components/ui/Dialog"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/Sheet"
 
 import { cn } from "@shotgun/utils"
 
 import { useAccountStore } from "~/stores"
 
-const FlashBuyDialog = () => {
+const FlashBuySheet = () => {
   const flashBuy = useAccountStore((s) => s.flashBuy)
   const { toggleFlashBuy } = useAccountStore((s) => s.actions)
 
   return (
-    <Dialog>
+    <Sheet>
       <div className="inline-flex -space-x-px divide-x divide-white/5 rounded-lg rtl:space-x-reverse">
         <Button
           size="sm"
@@ -34,10 +26,10 @@ const FlashBuyDialog = () => {
           )}
         >
           <Zap size={16} className={cn("stroke-[#E4B765]", { "fill-[#E4B765]": flashBuy })} />
-          Quick Copy
+          Flash Copy
         </Button>
 
-        <DialogTrigger asChild>
+        <SheetTrigger asChild>
           <Button
             variant="ghost"
             className={cn(
@@ -47,25 +39,16 @@ const FlashBuyDialog = () => {
           >
             <Settings size={16} className="shrink-0 stroke-white" />
           </Button>
-        </DialogTrigger>
+        </SheetTrigger>
       </div>
 
-      <DialogContent className="!max-w-[1000px]">
-        <DialogHeader>
-          <DialogTitle>Flash Buy Settings</DialogTitle>
-        </DialogHeader>
+      <SheetContent className="flex h-full flex-col">
+        <SheetTitle>Flash Buy Settings</SheetTitle>
 
         <CopyTradeForm />
-
-        <DialogFooter>
-          <DialogClose className="flex gap-2">
-            <Button variant="outline">Cancel / Discard</Button>
-            <Button>Save</Button>
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      </SheetContent>
+    </Sheet>
   )
 }
 
-export default FlashBuyDialog
+export default FlashBuySheet

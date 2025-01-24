@@ -176,8 +176,8 @@ const SpotChart = ({
           const { label1, label2 } = getLabels()
 
           const resetLabels = () => {
-            if (label1 && label2) {
-              const lastPoint = chart.series[0]?.data[
+            if (label1 && label2 && chart.series[0]) {
+              const lastPoint = chart.series[0].data[
                 chart.series[0].data.length - 1
               ] as Highcharts.Point & TimeSeriesPoint
 
@@ -231,7 +231,8 @@ const SpotChart = ({
     series: data.map((line, index) => {
       const color = line.color ?? defaultColor
 
-      const fillColorStart = Highcharts.color(color).setOpacity(0.1).get() as string
+      // eslint-disable-next-line @typescript-eslint/no-base-to-string
+      const fillColorStart = Highcharts.color(color).setOpacity(0.1).get().toString()
       // const fillColorEnd = Highcharts.color(color).setOpacity(0).get().toString()
 
       return {

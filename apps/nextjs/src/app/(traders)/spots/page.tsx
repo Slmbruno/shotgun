@@ -9,7 +9,7 @@ import { useSpotStatsQuery } from "./_hooks"
 
 import { FiltersMenu } from "../perps/_components"
 import CopiersTable from "../perps/_components/CopiersTable"
-import FlashBuyDialog from "../perps/_components/FlashBuyDialog"
+import FlashBuyDialog from "../perps/_components/FlashBuySheet"
 import MainTab from "../perps/_components/MainTab"
 import QuickCopySheet from "../perps/[address]/_components/QuickCopySheet"
 import SpotsTable, { sortByArray } from "./_components/SpotsTable"
