@@ -8,6 +8,7 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import CopyTradeActionsCell from "~/app/(traders)/perps/_components/CopiersTable/CopyTradeActionsCell"
 import MainTab from "~/app/(traders)/perps/_components/MainTab"
+import CopyTradeForm from "~/app/(traders)/perps/[address]/_components/CopyTradeForm"
 import Identicon from "~/components/Identicon"
 import CopyButton from "~/components/ui/CopyButton"
 import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"
@@ -15,7 +16,7 @@ import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"
 import ActivityTable from "./ActivityTable"
 import CopyTradeFailedTable from "./CopyTradeFailedTable"
 
-const tabs = ["activity", "copy trade failed", "filter list"] as const
+const tabs = ["activity", "copy trade failed", "Settings"] as const
 
 interface Props {
   isOpen: boolean
@@ -90,7 +91,7 @@ const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
               tabs={[
                 { label: "Acitvity", value: "activity" },
                 { label: "Copy Trade Failed (1)", value: "copy trade failed" },
-                { label: "Filter List", value: "filter list" },
+                { label: "Settings", value: "Settings" },
               ]}
             />
 
@@ -99,7 +100,7 @@ const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
             ) : copyTradeTab === "copy trade failed" ? (
               <CopyTradeFailedTable />
             ) : (
-              <></>
+              <CopyTradeForm />
             )}
           </div>
         </div>

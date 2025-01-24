@@ -5,7 +5,11 @@ import { toast } from "sonner"
 import QuickCopySheet from "../../[address]/_components/QuickCopySheet"
 import { Button } from "~/components/ui"
 
-const CopyTradeActionsCell = () => {
+type Props = {
+  edit?: boolean
+}
+
+const CopyTradeActionsCell = ({ edit = true }: Props) => {
   const [isPaused, setIsPaused] = useState(false)
   const [isStopped, setIsStopped] = useState(false)
 
@@ -27,11 +31,13 @@ const CopyTradeActionsCell = () => {
         {isPaused ? <Play size={16} className="stroke-primary" /> : <Pause size={16} />}
       </Button>
 
-      <QuickCopySheet>
-        <Button variant="outline" className="w-full gap-2" size="sm">
-          <Edit size={16} />
-        </Button>
-      </QuickCopySheet>
+      {edit && (
+        <QuickCopySheet>
+          <Button variant="outline" className="w-full gap-2" size="sm">
+            <Edit size={16} />
+          </Button>
+        </QuickCopySheet>
+      )}
 
       <Button
         variant="destructive"

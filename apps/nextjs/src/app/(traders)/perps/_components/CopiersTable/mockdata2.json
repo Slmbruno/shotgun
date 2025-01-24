@@ -14,6 +14,7 @@
   {
     "address": "0xf3f8b56cbc5671bd91efa0f44eac681f7c75bb13",
     "roi": 2.67,
+    "name": "Degen",
     "pnl": 402080,
     "win_rate": 87,
     "orders": 33,
@@ -32,6 +33,7 @@
     "bought": 454325,
     "sold": 462114,
     "roi": 30.24,
+    "name": "Johnnnny",
     "address": "0xfab10aa58bf87a3499bd5b603af8c442fc48cbac",
     "pnl": 117410.52,
     "txs_sent": 3,

@@ -35,9 +35,11 @@ const WalletsDropdown = () => {
         onClick={() => router.push(`/my-wallet/${wallets[Number(selectedIndex)]?.address}`)}
         className="flex h-9 w-32 items-center gap-2 rounded-none pl-2 shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
       >
-        <Identicon size={16} string={wallets[Number(selectedIndex)]?.address ?? ""} />
-
-        {activeWallet?.name ?? formatAddress(activeWallet?.address ?? "")}
+        <Identicon size={24} string={wallets[Number(selectedIndex)]?.address ?? ""} />
+        <div className="text-start">
+          {activeWallet?.name ?? formatAddress(activeWallet?.address ?? "")}
+          <p className="text-xs text-text-secondary">$4215.21</p>
+        </div>
       </button>
 
       <DropdownMenu>

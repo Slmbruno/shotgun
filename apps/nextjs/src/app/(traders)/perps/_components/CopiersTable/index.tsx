@@ -31,6 +31,7 @@ export type Copier = {
   bought: number
   sold: number
   address: string
+  name?: string
   txs_sent: number
   roi: number
   pnl: number
