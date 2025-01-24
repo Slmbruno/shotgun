@@ -4,8 +4,8 @@ import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { Pagination, SortDir, Tier, TierStatsKeys, TraderStats } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
+import { useSettingsStore } from "@shotgun/zustand"
 
-import { useSettingsStore } from "~/stores"
 import { queryKeys } from "./queryKeys"
 import { apiBaseUrl } from "./useCurrenciesApi"
 

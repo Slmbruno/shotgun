@@ -18,8 +18,11 @@ const config = withTurborepoManagedCache(
 // https://github.com/expo/expo/issues/26926
 config.resolver.unstable_enablePackageExports = true
 
-module.exports = config
+// Resolve import.meta error
+// https://github.com/pmndrs/zustand/discussions/1967
+config.resolver.unstable_conditionNames = ["require", "default"]
 
+module.exports = config
 /**
  * Add the monorepo paths to the Metro config.
  * This allows Metro to resolve modules from the monorepo.

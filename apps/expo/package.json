@@ -34,6 +34,7 @@
     "@shotgun/constants": "workspace:*",
     "@shotgun/types": "workspace:*",
     "@shotgun/utils": "workspace:*",
+    "@shotgun/zustand": "workspace:*",
     "@t3-oss/env-nextjs": "^0.11.1",
     "@tanstack/react-query": "^5.64.1",
     "@tanstack/react-table": "^8.20.6",

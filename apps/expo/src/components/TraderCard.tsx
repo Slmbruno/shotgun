@@ -6,8 +6,8 @@ import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
 import type { TraderStats } from "@shotgun/types"
 import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
-import useAccountStore from "~/stores/useAccountStore"
 import { Text } from "./ui/text"
 import UserAvatar from "./UserAvatar"
 

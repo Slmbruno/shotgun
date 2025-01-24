@@ -17,8 +17,7 @@ import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
 import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatPercentage } from "@shotgun/utils/format"
-
-import useAccountStore from "~/stores/useAccountStore"
+import { useAccountStore } from "@shotgun/zustand"
 
 interface WrapperProps {
   children: React.ReactNode
