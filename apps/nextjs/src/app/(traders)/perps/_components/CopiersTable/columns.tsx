@@ -59,6 +59,6 @@ export const columns = [
   }),
   columnHelper.display({
     id: "Actions",
-    cell: () => <CopyTradeActionsCell />,
+    cell: ({ row }) => <CopyTradeActionsCell address={row.original.address} />,
   }),
 ]

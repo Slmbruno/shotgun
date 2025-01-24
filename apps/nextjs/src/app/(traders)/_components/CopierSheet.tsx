@@ -22,17 +22,24 @@ interface Props {
   isOpen: boolean
   onClose: () => void
   copierAddress: string
+  defaultTab?: (typeof tabs)[number]
 }
 
-const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
+const CopierSheet = ({ isOpen, onClose, copierAddress, defaultTab = "activity" }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const [{ copyTradeTab }, setParams] = useQueryStates({
-    copyTradeTab: parseAsStringLiteral(tabs).withDefault("activity"),
+    copyTradeTab: parseAsStringLiteral(tabs).withDefault(defaultTab),
   })
 
   return (
-    <Sheet open={isOpen} onOpenChange={onClose}>
+    <Sheet
+      open={isOpen}
+      onOpenChange={async () => {
+        onClose()
+        await setParams({ copyTradeTab: null })
+      }}
+    >
       <SheetContent className="h-[92%] lg:h-full">
         <div className="flex size-full flex-col">
           <SheetTitle>Copy Trade Details</SheetTitle>
@@ -56,7 +63,7 @@ const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
               </div>
 
               <div>
-                <CopyTradeActionsCell />
+                <CopyTradeActionsCell edit={false} address={copierAddress} />
               </div>
             </div>
 
@@ -84,9 +91,9 @@ const CopierSheet = ({ isOpen, onClose, copierAddress }: Props) => {
             </div>
 
             <MainTab
+              className="w-fit p-4"
               role="copy-trade-sheet-switch"
               activeTab={copyTradeTab}
-              className="w-fit p-4"
               onChange={(val) => setParams({ copyTradeTab: val })}
               tabs={[
                 { label: "Acitvity", value: "activity" },

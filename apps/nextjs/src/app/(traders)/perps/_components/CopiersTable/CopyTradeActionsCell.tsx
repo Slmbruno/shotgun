@@ -2,16 +2,18 @@ import React, { useState } from "react"
 import { Edit, Pause, Play, X } from "lucide-react"
 import { toast } from "sonner"
 
-import QuickCopySheet from "../../[address]/_components/QuickCopySheet"
+import CopierSheet from "~/app/(traders)/_components/CopierSheet"
 import { Button } from "~/components/ui"
 
 type Props = {
   edit?: boolean
+  address: string
 }
 
-const CopyTradeActionsCell = ({ edit = true }: Props) => {
+const CopyTradeActionsCell = ({ edit = true, address }: Props) => {
   const [isPaused, setIsPaused] = useState(false)
   const [isStopped, setIsStopped] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
 
   if (isStopped) {
     return <p className="w-full text-center text-text-muted">Canceled</p>
@@ -32,11 +34,23 @@ const CopyTradeActionsCell = ({ edit = true }: Props) => {
       </Button>
 
       {edit && (
-        <QuickCopySheet>
-          <Button variant="outline" className="w-full gap-2" size="sm">
+        <>
+          <Button
+            variant="outline"
+            className="w-full gap-2"
+            size="sm"
+            onClick={() => setIsOpen(true)}
+          >
             <Edit size={16} />
           </Button>
-        </QuickCopySheet>
+
+          <CopierSheet
+            isOpen={isOpen}
+            onClose={() => setIsOpen(!isOpen)}
+            copierAddress={address}
+            defaultTab="Settings"
+          />
+        </>
       )}
 
       <Button

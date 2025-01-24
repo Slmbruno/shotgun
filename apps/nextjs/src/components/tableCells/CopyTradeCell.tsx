@@ -2,6 +2,7 @@ import React, { useState } from "react"
 import { Edit, Zap } from "lucide-react"
 import { toast } from "sonner"
 
+import CopierSheet from "~/app/(traders)/_components/CopierSheet"
 import QuickCopySheet from "~/app/(traders)/perps/[address]/_components/QuickCopySheet"
 
 import { TraderStats } from "@shotgun/types"
@@ -11,6 +12,7 @@ import { useAccountStore } from "~/stores"
 
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
   const [isCopying, setIsCopying] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
 
   const flashBuy = useAccountStore((s) => s.flashBuy)
 
@@ -50,11 +52,21 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
 
   if (isBeingCopied)
     return (
-      <QuickCopySheet data={data}>
-        <button className="mx-auto flex w-20 items-center justify-center gap-1 rounded-md bg-[#5A5C65]/5 py-[5px] text-center text-[#5A5C65] hover:bg-[#5A5C65]/10">
+      <>
+        <button
+          className="mx-auto flex w-20 items-center justify-center gap-1 rounded-md bg-[#5A5C65]/5 py-[5px] text-center text-[#5A5C65] hover:bg-[#5A5C65]/10"
+          onClick={() => setIsOpen(true)}
+        >
           <Edit size={12} /> Copying
         </button>
-      </QuickCopySheet>
+
+        <CopierSheet
+          isOpen={isOpen}
+          defaultTab="Settings"
+          copierAddress={data.wallet_address}
+          onClose={() => setIsOpen(false)}
+        />
+      </>
     )
 
   return (
