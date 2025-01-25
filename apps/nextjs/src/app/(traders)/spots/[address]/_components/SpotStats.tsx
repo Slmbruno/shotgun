@@ -1,18 +1,18 @@
 import React from "react"
 
-import { useSpotAddressStatsQuery } from "../../_hooks"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import PortfolioStats from "~/app/(traders)/perps/[address]/_components/PortfolioStats"
 import RankStats from "~/app/(traders)/perps/[address]/_components/RankStats"
+import StatsCarousel from "~/app/(traders)/perps/[address]/_components/StatsCarousel"
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
-import { ChainKeys } from "@shotgun/constants/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { ProtocolKeys } from "~/constants/protocols"
+import data from "./mockdata.json"
 import tierData from "./mockdata2.json"
 
 interface WrapperProps {
@@ -26,13 +26,11 @@ const Wrapper = ({ children, className = "" }: WrapperProps) => (
 
 interface Props {
   traderAddress: string
+  protocol: ProtocolKeys | null
 }
 
-const SpotStats = ({ traderAddress }: Props) => {
-  const spotAddressStatsQuery = useSpotAddressStatsQuery({
-    address: traderAddress,
-    chain: ChainKeys.SOLANA,
-  })
+const SpotStats = ({ traderAddress, protocol }: Props) => {
+  const spotAddressStatsQuery = { data: data, isLoading: false }
   // const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, Tier.ALL_TIME) //TODO: remove
   const tierStatsQuery = { data: tierData, isLoading: false }
 
@@ -46,7 +44,7 @@ const SpotStats = ({ traderAddress }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
+            <Cell className="font-bold" value={22176} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Realised PnL</p>
@@ -57,7 +55,7 @@ const SpotStats = ({ traderAddress }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell className="font-bold" value={undefined} />
+            <Cell className="font-bold" value={12633} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Unrealised PnL</p>
@@ -68,12 +66,7 @@ const SpotStats = ({ traderAddress }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell
-              percentage
-              className="font-bold"
-              colorCoded={false}
-              value={spotAddressStatsQuery.data?.roi}
-            />
+            <Cell percentage className="font-bold" colorCoded={false} value={173.8} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Realized ROI</p>
@@ -84,12 +77,7 @@ const SpotStats = ({ traderAddress }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell
-              percentage
-              colorCoded={false}
-              className="font-bold"
-              value={spotAddressStatsQuery.data?.roi}
-            />
+            <Cell percentage colorCoded={false} className="font-bold" value={105.4} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Unrealized ROI</p>
@@ -100,7 +88,7 @@ const SpotStats = ({ traderAddress }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.win_rate} />
+            <Cell percentage className="font-bold" value={71.4} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Win Rate</p>
@@ -112,9 +100,9 @@ const SpotStats = ({ traderAddress }: Props) => {
             <Skeleton className="flex h-8 w-32" />
           ) : (
             <p className="font-bold">
-              {Number(spotAddressStatsQuery.data?.total_trades)}{" "}
+              {31}{" "}
               <span className="text-xs font-normal text-[#80C69A]">
-                --/-- / <span className="font-normal text-[#E57070]">--/--</span>
+                {20} / <span className="font-normal text-[#E57070]">{11}</span>
               </span>
             </p>
           )}
@@ -124,9 +112,11 @@ const SpotStats = ({ traderAddress }: Props) => {
 
       <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4">
         {isDesktop ? (
-          <RankStats traderAddress={""} protocol={ProtocolKeys.BINANCE} />
+          <RankStats protocol={protocol} traderAddress={traderAddress} />
         ) : (
-          <div>{/* <StatsCarousel traderAddress={traderAddress} /> */}</div>
+          <div>
+            <StatsCarousel protocol={protocol} traderAddress={traderAddress} />
+          </div>
         )}
       </Wrapper>
 

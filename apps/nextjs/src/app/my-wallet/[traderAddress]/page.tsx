@@ -147,7 +147,7 @@ const MyWalletPage = () => {
       return <CopiersTable />
     }
     if (activeTab === "Token Performance") {
-      return <TokenPerformanceTable address={traderAddress} />
+      return <TokenPerformanceTable />
     }
 
     if (activeTab === "Trader Activity") {
@@ -307,7 +307,7 @@ const MyWalletPage = () => {
       {perpsTab === "Perps" ? (
         <TraderStats traderAddress={traderAddress} protocol={protocol} />
       ) : (
-        <SpotStats traderAddress={traderAddress} />
+        <SpotStats traderAddress={traderAddress} protocol={protocol} />
       )}
 
       <div className="flex items-center justify-between">

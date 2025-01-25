@@ -11,6 +11,7 @@ export type Spot = {
 
 export type TokenAction = {
   wallet_address: string
+  name: string
   token: {
     chain: ChainKeys
     token_address: string

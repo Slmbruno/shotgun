@@ -25,20 +25,19 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore, useSettingsStore } from "~/stores"
 import { Spot } from "../../types"
 import { columns } from "./columns"
-
-// import data from "./mockdata.json"
+import data from "./mockdata.json"
 
 export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
 
 type SortType = (typeof sortByArray)[number]
 
 type Props = {
-  tableData?: Spot[]
+  // tableData?: Spot[]
   mockData?: Spot[]
   isLoading: boolean
 }
 
-const SpotsTable = ({ tableData, isLoading, mockData }: Props) => {
+const SpotsTable = ({ mockData, isLoading }: Props) => {
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
@@ -61,13 +60,13 @@ const SpotsTable = ({ tableData, isLoading, mockData }: Props) => {
 
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
 
-  const data = useMemo(() => {
-    if (isLoading) {
-      return Array(pageSize).fill({}) as Spot[]
-    }
+  // const data = useMemo(() => {
+  //   if (isLoading) {
+  //     return Array(pageSize).fill({}) as Spot[]
+  //   }
 
-    return tableData ?? []
-  }, [isLoading, pageSize, tableData])
+  //   return tableData ?? []
+  // }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
     () =>

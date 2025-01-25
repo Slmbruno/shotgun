@@ -15,7 +15,7 @@ import { TimeSeriesEvents } from "@shotgun/types/timeSeries"
 import { formatAddress } from "@shotgun/utils/format"
 import { TimeSeriesMap } from "@shotgun/utils/timeSeries"
 
-import { TokenAction } from "../../../types"
+import { TempTokenAction } from "."
 import SpotChart from "../SpotChart"
 import SpotHistoryTable from "../SpotHistoryTable"
 
@@ -27,7 +27,7 @@ const tabs = ["Trade Details", "Trade History"] as const
 type Tab = (typeof tabs)[number]
 
 interface Props {
-  spot: TokenAction
+  spot: TempTokenAction
   isOpen: boolean
   onClose: () => void
 }
@@ -80,9 +80,9 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
             <Image
               alt=""
               className="size-6 rounded-full border border-border"
-              src={spot.token.image}
+              src="https://s2.coinmarketcap.com/static/img/coins/64x64/34078.png"
             />
-            <p className="text-base">{spot.token.denom}</p>
+            <p className="text-base">{spot.name}</p>
           </div>
 
           <SpotChart data={timeSeriesData} isLoading={isLoading} eventsData={timeSeriesEvents} />

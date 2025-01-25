@@ -14,10 +14,11 @@ import {
   OctagonX,
   Share2,
 } from "lucide-react"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useSpotAddressStatsQuery } from "../_hooks"
 import { useIsDesktop } from "../../../../hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
+import { useTierStatsQuery } from "../../perps/_hooks"
 
 import BottomMenu, { BottomMenuRoute } from "../../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../components/ui/Tooltip"
@@ -31,10 +32,11 @@ import Identicon from "~/components/Identicon"
 import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { ChainKeys } from "@shotgun/constants/chains"
+import { Tier } from "@shotgun/types"
 import { getEllapsedTime } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
+import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
 import { copyClipboard } from "~/utils"
@@ -52,8 +54,6 @@ if (env.NEXT_PUBLIC_DEV_ENV === "true") {
   tabs.push("Trader Stats", "Related Wallets")
 }
 
-const chain = ChainKeys.SOLANA
-
 const SpotTraderPage = () => {
   const [selected, setSelected] = useState("Stats")
   const [activeTab, setActiveTab] = useState<Tab>("Token Performance")
@@ -63,9 +63,12 @@ const SpotTraderPage = () => {
   const isDesktop = useIsDesktop()
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
+  const [protocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
+
+  const aggregatedTierStatsQuery = useTierStatsQuery(address, null, Tier.ALL_TIME)
+  // const spotAddressStatsQuery = useSpotAddressStatsQuery({ address, chain })
 
   const favoritesQuery = useGetFavorites()
-  const spotAddressStatsQuery = useSpotAddressStatsQuery({ address, chain })
 
   const favoriteUser = useMemo(
     () => favoritesQuery.data?.find((t) => t.user_wallet_address === address),
@@ -74,7 +77,7 @@ const SpotTraderPage = () => {
 
   const renderContent = () => {
     if (activeTab === "Token Performance") {
-      return <TokenPerformanceTable address={address} />
+      return <TokenPerformanceTable />
     }
 
     if (activeTab === "Trader Activity") {
@@ -117,7 +120,7 @@ const SpotTraderPage = () => {
               <p className="text-base">{formatAddress(address)}</p>
             )}
 
-            {spotAddressStatsQuery.isLoading ? (
+            {aggregatedTierStatsQuery.isLoading ? (
               <Skeleton className="flex size-4 rounded-full" />
             ) : (
               // getTraderTag(spotAddressStatsQuery.data?.avg_volume || 0)
@@ -175,7 +178,7 @@ const SpotTraderPage = () => {
             {lastSeen[address] && env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
             )}
-            <CopyTradeSheet data={spotAddressStatsQuery.data}>
+            <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
               <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
                 COPY TRADER
               </button>
@@ -183,7 +186,7 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <SpotStats traderAddress={address} />
+        <SpotStats traderAddress={address} protocol={protocol} />
 
         <div className="flex items-center justify-between">
           <MainTab
@@ -233,7 +236,7 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <CopyTradeSheet data={spotAddressStatsQuery.data}>
+        <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
           <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
             COPY TRADER
           </button>
@@ -246,7 +249,7 @@ const SpotTraderPage = () => {
 
       <div className="flex min-h-0 flex-1">
         <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden lg:px-8 lg:py-5">
-          <SpotStats traderAddress={address} />
+          <SpotStats traderAddress={address} protocol={protocol} />
 
           <div className="flex flex-1 flex-col">
             <UnderlineTab

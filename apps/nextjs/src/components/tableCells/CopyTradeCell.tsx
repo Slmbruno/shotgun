@@ -10,22 +10,20 @@ import { TraderStats } from "@shotgun/types"
 import { Spot } from "~/app/(traders)/spots/types"
 import { useAccountStore } from "~/stores"
 
-const addresses = [
-  "87MiK49kyEnLjCYtcJxdkd4ceMBRCCVUm6xjHLNEd32x",
-  "GjH1aRtBMdqk9kipNLEpXjgdgoc3inMPZCvWrJ2eGUNP",
-  "7jgYhKgDz4XXnqV645Y8sHPorx1Tft9z3wat9u38z21Y",
-  "0x63643d4dd9adbe65ace96811a9ec1945cfb0f2c4",
-  "0xf3f8b56cbc5671bd91efa0f44eac681f7c75bb13",
-  "0xfab10aa58bf87a3499bd5b603af8c442fc48cbac",
-]
-
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
   const [isCopying, setIsCopying] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
 
   const flashBuy = useAccountStore((s) => s.flashBuy)
 
-  const isBeingCopied = addresses.includes(data.wallet_address) || isCopying
+  const isBeingCopied =
+    data.wallet_address === "87MiK49kyEnLjCYtcJxdkd4ceMBRCCVUm6xjHLNEd32x" ||
+    data.wallet_address === "GjH1aRtBMdqk9kipNLEpXjgdgoc3inMPZCvWrJ2eGUNP" ||
+    data.wallet_address === "7jgYhKgDz4XXnqV645Y8sHPorx1Tft9z3wat9u38z21Y" ||
+    data.wallet_address === "0x63643d4dd9adbe65ace96811a9ec1945cfb0f2c4" ||
+    data.wallet_address === "0xf3f8b56cbc5671bd91efa0f44eac681f7c75bb13" ||
+    data.wallet_address === "0xfab10aa58bf87a3499bd5b603af8c442fc48cbac" ||
+    isCopying
 
   if (flashBuy) {
     if (isBeingCopied)
