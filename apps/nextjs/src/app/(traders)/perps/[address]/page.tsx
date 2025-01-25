@@ -16,9 +16,9 @@ import { useIsDesktop } from "~/hooks"
 
 import ActivityFeed from "../_components/ActivityFeed"
 import MainTab from "../_components/MainTab"
+import CopyTradeSheet from "./_components/CopyTradeSheet"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import OrdersHistoryTable from "./_components/OrdersHistoryTable"
-import QuickCopySheet from "./_components/QuickCopySheet"
 import RankStats from "./_components/RankStats"
 import TraderStats from "./_components/TraderStats"
 import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButton"
@@ -233,11 +233,11 @@ const TraderPage = () => {
                 </p>
               )}
 
-              <QuickCopySheet data={aggregatedTierStatsQuery.data}>
+              <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
                 <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
                   COPY TRADER
                 </button>
-              </QuickCopySheet>
+              </CopyTradeSheet>
             </div>
           </div>
 

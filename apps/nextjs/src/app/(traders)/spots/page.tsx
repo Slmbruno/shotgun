@@ -11,7 +11,7 @@ import { FiltersMenu } from "../perps/_components"
 import CopiersTable from "../perps/_components/CopiersTable"
 import FlashBuyDialog from "../perps/_components/FlashBuySheet"
 import MainTab from "../perps/_components/MainTab"
-import QuickCopySheet from "../perps/[address]/_components/QuickCopySheet"
+import CopyTradeSheet from "../perps/[address]/_components/CopyTradeSheet"
 import SpotsTable, { sortByArray } from "./_components/SpotsTable"
 import Card from "~/components/Card"
 
@@ -75,11 +75,11 @@ const SpotTradersPage = () => {
         {activeTab === "discovery" ? (
           <FlashBuyDialog />
         ) : (
-          <QuickCopySheet>
+          <CopyTradeSheet>
             <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
               Copy Trader
             </button>
-          </QuickCopySheet>
+          </CopyTradeSheet>
         )}
       </div>
 

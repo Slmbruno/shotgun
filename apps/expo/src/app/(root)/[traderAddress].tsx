@@ -109,7 +109,7 @@ const TraderPage = () => {
         </View>
 
         <View className="flex items-center gap-4">
-          {/* <QuickCopySheet data={aggregatedTierStatsQuery.data}> */}
+          {/* <CopyTradeSheet data={aggregatedTierStatsQuery.data}> */}
           <Button>
             <Text>COPY TRADER</Text>
           </Button>

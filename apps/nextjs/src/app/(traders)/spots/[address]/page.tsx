@@ -22,7 +22,7 @@ import { useGetFavorites } from "../../favorites/_hooks"
 import BottomMenu, { BottomMenuRoute } from "../../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../components/ui/Tooltip"
 import MainTab from "../../perps/_components/MainTab"
-import QuickCopySheet from "../../perps/[address]/_components/QuickCopySheet"
+import CopyTradeSheet from "../../perps/[address]/_components/CopyTradeSheet"
 import SpotStats from "./_components/SpotStats"
 import TokenPerformanceTable from "./_components/TokenPerformanceTable"
 import TradeActivityTable from "./_components/TradeActivityTable"
@@ -175,11 +175,11 @@ const SpotTraderPage = () => {
             {lastSeen[address] && env.NEXT_PUBLIC_DEV_ENV === "true" && (
               <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
             )}
-            <QuickCopySheet data={spotAddressStatsQuery.data}>
+            <CopyTradeSheet data={spotAddressStatsQuery.data}>
               <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
                 COPY TRADER
               </button>
-            </QuickCopySheet>
+            </CopyTradeSheet>
           </div>
         </div>
 
@@ -233,11 +233,11 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <QuickCopySheet data={spotAddressStatsQuery.data}>
+        <CopyTradeSheet data={spotAddressStatsQuery.data}>
           <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
             COPY TRADER
           </button>
-        </QuickCopySheet>
+        </CopyTradeSheet>
       </div>
 
       {lastSeen[address] && (

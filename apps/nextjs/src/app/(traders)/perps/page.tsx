@@ -23,7 +23,7 @@ import MainTab from "./_components/MainTab"
 import ProtocolsDialog from "./_components/ProtocolsDialog"
 import TraderCard, { SkeletonTraderCard } from "./_components/TraderCard"
 import { sortByArray } from "./_components/TradersTable"
-import QuickCopySheet from "./[address]/_components/QuickCopySheet"
+import CopyTradeSheet from "./[address]/_components/CopyTradeSheet"
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
 import Card from "~/components/Card"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
@@ -122,11 +122,11 @@ const Traders = () => {
           {activeTab === "discovery" ? (
             <FlashBuyDialog />
           ) : (
-            <QuickCopySheet>
+            <CopyTradeSheet>
               <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
                 Copy Trader
               </button>
-            </QuickCopySheet>
+            </CopyTradeSheet>
           )}
         </div>
 

@@ -43,7 +43,10 @@ const FlashBuySheet = () => {
       </div>
 
       <SheetContent className="flex h-full flex-col">
-        <SheetTitle>Flash Buy Settings</SheetTitle>
+        <SheetTitle className="flex items-center gap-2 bg-white/[0.02] font-bold">
+          <Zap size={16} className="fill-[#E4B765] stroke-[#E4B765]" />
+          Flash Buy Settings
+        </SheetTitle>
 
         <CopyTradeForm />
       </SheetContent>

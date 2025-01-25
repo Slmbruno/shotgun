@@ -20,9 +20,9 @@ import WalletSettingsSheet from "~/app/(account)/manage-wallets/_components/Wall
 import { ActivityFeed } from "~/app/(traders)/perps/_components"
 import CopiersTable from "~/app/(traders)/perps/_components/CopiersTable"
 import MainTab from "~/app/(traders)/perps/_components/MainTab"
+import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import OpenOrdersTable from "~/app/(traders)/perps/[address]/_components/OpenOrdersTable"
 import OrdersHistoryTable from "~/app/(traders)/perps/[address]/_components/OrdersHistoryTable"
-import QuickCopySheet from "~/app/(traders)/perps/[address]/_components/QuickCopySheet"
 import TraderStats from "~/app/(traders)/perps/[address]/_components/TraderStats"
 import SpotStats from "~/app/(traders)/spots/[address]/_components/SpotStats"
 import TokenPerformanceTable from "~/app/(traders)/spots/[address]/_components/TokenPerformanceTable"
@@ -296,11 +296,11 @@ const MyWalletPage = () => {
             </p>
           )}
 
-          <QuickCopySheet>
+          <CopyTradeSheet>
             <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
               {myWallet ? "Create Copy Trade" : "COPY TRADER"}
             </button>
-          </QuickCopySheet>
+          </CopyTradeSheet>
         </div>
       </div>
 
