@@ -56,8 +56,9 @@ const CopiersTable = () => {
     useCallback(
       () => ({
         "Open Positions": !isSpot,
+        "Copied By": pathname.includes("copy-trading"),
       }),
-      [isSpot]
+      [isSpot, pathname]
     )
   )
 
