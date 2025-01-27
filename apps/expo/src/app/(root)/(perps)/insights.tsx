@@ -3,7 +3,7 @@ import { TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { Filter, SortDesc } from "lucide-react-native"
 
-import useTraderInsightsQuery from "~/hooks/useTraderInsightsQuery"
+import { useTraderInsightsQuery } from "@shotgun/hooks/perps"
 
 import Header from "~/components/Header"
 import TradersComparison from "~/components/TradersComparison"

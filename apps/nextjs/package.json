@@ -18,6 +18,7 @@
     "@hookform/resolvers": "^3.9.1",
     "@shotgun/auth": "workspace:*",
     "@shotgun/constants": "workspace:*",
+    "@shotgun/hooks": "workspace:*",
     "@shotgun/types": "workspace:*",
     "@shotgun/ui": "workspace:*",
     "@shotgun/utils": "workspace:*",

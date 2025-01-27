@@ -8,7 +8,8 @@ import { Edit, OctagonX, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
-import { useTierStatsQuery, useTraderActivityFeedQuery } from "~/app/(traders)/perps/_hooks"
+import { useTierStatsQuery } from "@shotgun/hooks/perps"
+import { useTraderActivityFeedQuery } from "~/app/(traders)/perps/_hooks"
 import { useTraderTradesQuery } from "~/app/orders/hooks"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"

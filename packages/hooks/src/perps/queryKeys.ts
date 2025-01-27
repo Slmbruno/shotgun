@@ -1,5 +1,4 @@
-import { Filter } from "react-native-svg"
-
+import { Filter } from "@shotgun/constants/filters"
 import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { SortDir, StatsKeys, Tier } from "@shotgun/types"
 

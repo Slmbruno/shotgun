@@ -13,9 +13,9 @@ import {
 } from "nuqs"
 
 import { useIsDesktop } from "../../../hooks"
-import { useTradersQuery } from "../perps/_hooks"
 import { useGetFavorites, useGetUserLists } from "./_hooks"
 import useFavoritesTraderInsightsQuery from "./_hooks/useFavoritesTraderInsightsQuery"
+import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import { TraderInsights } from "../perps/_components"
 import FlashBuyDialog from "../perps/_components/FlashBuySheet"

@@ -17,10 +17,7 @@ type TabIconProps = {
 const TabIcon = ({ focused, Icon, title }: TabIconProps) => (
   <View className="mt-3 flex-1 items-center">
     <View>
-      <Icon
-        color={focused ? "blue" : "white"}
-        className={cn("size-6", focused ? "stroke-primary" : "stroke-text-secondary")}
-      />
+      <Icon className={cn("size-6", focused ? "stroke-primary" : "stroke-text-secondary")} />
     </View>
     <Text
       className={cn(

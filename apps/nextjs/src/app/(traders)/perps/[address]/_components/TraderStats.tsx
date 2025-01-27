@@ -1,6 +1,7 @@
 import React, { useMemo } from "react"
 
-import { useTierStatsQuery, useTraderTimeSeries } from "../../_hooks"
+import { useTraderTimeSeries } from "../../_hooks"
+import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import LineChart from "~/components/LineChart"

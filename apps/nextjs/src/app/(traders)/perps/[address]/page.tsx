@@ -9,8 +9,9 @@ import { TooltipContent, TooltipTrigger } from "@radix-ui/react-tooltip"
 import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useTierStatsQuery, useTraderActivityFeedQuery } from "../_hooks"
+import { useTraderActivityFeedQuery } from "../_hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
+import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useTraderTradesQuery } from "~/app/orders/hooks"
 import { useIsDesktop } from "~/hooks"
 

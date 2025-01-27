@@ -31,7 +31,7 @@ const CopyButton = ({ text, size = 16 }: Props) => {
     <View className="relative">
       <Pressable
         onPress={handleCopy}
-        className="focus-visible:outline-ring/70 rounded-e-lg border border-transparent text-[#5A5C65] outline-offset-2 transition-colors hover:text-text-secondary focus-visible:text-text focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed"
+        className="focus-visible:outline-ring/70 rounded-e-lg border border-transparent text-[#5A5C65] outline-offset-2 transition-colors focus-visible:text-text focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed"
       >
         <View
           className={cn("transition-all", copied ? "scale-100 opacity-100" : "scale-0 opacity-0")}

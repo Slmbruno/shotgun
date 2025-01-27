@@ -3,7 +3,7 @@ import { FlatList, TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { Filter, SortDesc } from "lucide-react-native"
 
-import useTradersQuery from "~/hooks/useTradersQuery"
+import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import Header from "~/components/Header"
 import TraderCard from "~/components/TraderCard"

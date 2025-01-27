@@ -13,7 +13,7 @@ const Text = React.forwardRef<TextRef, SlottableTextProps>(
     const Component = asChild ? Slot.Text : RNText
     return (
       <Component
-        className={cn("web:select-text text-base text-white", textClass, className)}
+        className={cn("text-base text-white", textClass, className)}
         ref={ref}
         {...props}
       />

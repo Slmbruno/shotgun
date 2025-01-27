@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { ScrollView, View } from "react-native"
 import { Crown } from "lucide-react-native"
 
-import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Text } from "~/components/ui/text"
 

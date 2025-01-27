@@ -1,7 +1,7 @@
 import { Pressable, View } from "react-native"
 import { Link } from "expo-router"
 
-import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import type { TraderStats } from "@shotgun/types"
 import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"

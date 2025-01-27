@@ -13,7 +13,7 @@ import {
 } from "nuqs"
 
 import { useGetFavorites } from "../favorites/_hooks"
-import { useTraderInsightsQuery, useTradersQuery } from "./_hooks"
+import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
 import { useIsDesktop } from "~/hooks"
 
 import { FiltersMenu, TraderInsights, TradersTable } from "./_components"

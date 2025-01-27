@@ -4,7 +4,7 @@ import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useTradersQuery } from "~/app/(traders)/perps/_hooks"
+import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import { Skeleton } from "~/components/ui"
 import {

@@ -4,8 +4,8 @@ import { SafeAreaView } from "react-native-safe-area-context"
 import { RouteProp, useRoute } from "@react-navigation/native"
 import { Edit } from "lucide-react-native"
 
-import useCurrencyFormatter from "~/hooks/useCurrencyFormatter"
-import useTierStatsQuery from "~/hooks/useTierStatsQuery"
+import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
 import Cell from "~/components/Cell"
 import CopyButton from "~/components/CopyButton"
@@ -72,7 +72,7 @@ const TraderPage = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button onClick={() => copyClipboard(window.location.href)}>
-                    <Share2 size={16} className="stroke-white/30 group-hover:stroke-text" />
+                    <Share2 size={16} className="stroke-white/30 " />
                   </button>
                 </TooltipTrigger>
 
@@ -81,7 +81,7 @@ const TraderPage = () => {
                 </TooltipContent>
               </Tooltip> */}
           <TouchableOpacity>
-            <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
+            <Edit size={16} className="stroke-white/30" />
           </TouchableOpacity>
           {/* <View className="relative flex items-center">
                 {availableProtocols.map((entry, index) => (
@@ -98,7 +98,7 @@ const TraderPage = () => {
                       height={28}
                       src={PROTOCOLS[entry].image}
                       className={cn(
-                        'size-6 shrink-0 rounded-full bg-black transition-all hover:scale-110',
+                        'size-6 shrink-0 rounded-full bg-black transition-all',
                         protocol === entry ? 'border-primary' : 'border-border',
                         { '-ml-2': index > 0 }
                       )}

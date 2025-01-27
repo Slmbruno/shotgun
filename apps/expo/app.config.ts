@@ -8,7 +8,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   version: "0.1.0",
   orientation: "portrait",
   newArchEnabled: true,
-
   icon: "./assets/images/icon.png",
   userInterfaceStyle: "automatic",
   splash: {

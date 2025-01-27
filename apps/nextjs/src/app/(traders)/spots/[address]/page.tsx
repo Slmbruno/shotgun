@@ -18,7 +18,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../../hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
-import { useTierStatsQuery } from "../../perps/_hooks"
+import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
 import BottomMenu, { BottomMenuRoute } from "../../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../components/ui/Tooltip"

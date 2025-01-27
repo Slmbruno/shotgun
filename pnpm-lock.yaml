@@ -90,6 +90,9 @@ importers:
       '@shotgun/constants':
         specifier: workspace:*
         version: link:../../packages/constants
+      '@shotgun/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@shotgun/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -277,6 +280,9 @@ importers:
       '@shotgun/constants':
         specifier: workspace:*
         version: link:../../packages/constants
+      '@shotgun/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@shotgun/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -492,6 +498,58 @@ importers:
       '@shotgun/types':
         specifier: workspace:*
         version: link:../types
+      '@t3-oss/env-nextjs':
+        specifier: ^0.11.1
+        version: 0.11.1(typescript@5.7.3)(zod@3.24.1)
+      next:
+        specifier: ^14.2.15
+        version: 14.2.23(@babel/core@7.26.7)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      next-auth:
+        specifier: 5.0.0-beta.25
+        version: 5.0.0-beta.25(next@14.2.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: catalog:react18
+        version: 18.3.1
+      react-dom:
+        specifier: catalog:react18
+        version: 18.3.1(react@18.3.1)
+      zod:
+        specifier: 'catalog:'
+        version: 3.24.1
+    devDependencies:
+      '@shotgun/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint
+      '@shotgun/prettier-config':
+        specifier: workspace:*
+        version: link:../../tooling/prettier
+      '@shotgun/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      eslint:
+        specifier: 'catalog:'
+        version: 9.19.0(jiti@1.21.7)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.4.2
+      typescript:
+        specifier: 'catalog:'
+        version: 5.7.3
+
+  packages/hooks:
+    dependencies:
+      '@shotgun/constants':
+        specifier: workspace:*
+        version: link:../constants
+      '@shotgun/types':
+        specifier: workspace:*
+        version: link:../types
+      '@shotgun/utils':
+        specifier: workspace:*
+        version: link:../utils
+      '@shotgun/zustand':
+        specifier: workspace:*
+        version: link:../zustand
       '@t3-oss/env-nextjs':
         specifier: ^0.11.1
         version: 0.11.1(typescript@5.7.3)(zod@3.24.1)

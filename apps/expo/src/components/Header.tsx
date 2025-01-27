@@ -7,12 +7,11 @@ import { Text } from "./ui/text"
 
 const Header = () => {
   return (
-    <View className="relative flex-row items-center justify-between p-4">
+    <View className="flex-row items-center justify-between p-4">
       <Menu />
-
-      <Text className="absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-1/2">
-        PERPS TRADERS
-      </Text>
+      <View className="absolute left-0 right-0 items-center">
+        <Text className="">PERPS TRADERS</Text>
+      </View>
 
       <View className="flex-row gap-3">
         <Search color="white" />

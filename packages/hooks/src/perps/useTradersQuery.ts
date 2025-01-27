@@ -1,13 +1,12 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
+import { Filter } from "@shotgun/constants/filters"
+import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
+import { useSettingsStore } from "@shotgun/zustand"
 
-import { Filter } from "~/constants/filters"
-import { ProtocolKeys } from "~/constants/protocols"
-import { useSettingsStore } from "~/stores"
+import { apiBaseUrl } from "../useCurrenciesApi"
 import { queryKeys } from "./queryKeys"
 
 interface ApiResponse {
