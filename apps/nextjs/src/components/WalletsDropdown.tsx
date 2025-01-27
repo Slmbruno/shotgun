@@ -29,6 +29,8 @@ const WalletsDropdown = () => {
 
   const activeWallet = wallets[Number(selectedIndex)]
 
+  console.log("activeWallet", activeWallet)
+  console.log("naem", formatAddress(activeWallet?.address ?? ""))
   return (
     <div className="inline-flex -space-x-px divide-x divide-white/10 rounded-lg border border-white/10 shadow-sm rtl:space-x-reverse">
       <button
@@ -37,7 +39,7 @@ const WalletsDropdown = () => {
       >
         <Identicon size={24} string={wallets[Number(selectedIndex)]?.address ?? ""} />
         <div className="text-start">
-          {activeWallet?.name ?? formatAddress(activeWallet?.address ?? "")}
+          {activeWallet?.name ? activeWallet.name : formatAddress(activeWallet?.address ?? "")}
           <p className="text-xs text-text-secondary">$4215.21</p>
         </div>
       </button>

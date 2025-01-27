@@ -3,7 +3,7 @@
 import React, { useCallback, useState } from "react"
 import { usePathname } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsInteger, useQueryStates } from "nuqs"
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useColumnVisibility } from "~/hooks"
 
@@ -39,26 +39,30 @@ export type Copier = {
   realized: number
   last_active: number
 }
+const tabs = ["perps", "spots"] as const //TODO duplicated
 
 const CopiersTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<string | null>(null)
 
-  const [{ page }, setParams] = useQueryStates({
+  const [{ page, activeTab }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
+    activeTab: parseAsStringLiteral(tabs).withDefault("perps"),
   })
   const pathname = usePathname()
+
+  const isSpot = pathname.includes("spots") || activeTab === "spots"
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
-        "Open Positions": !pathname.includes("spots"),
+        "Open Positions": !isSpot,
       }),
-      [pathname]
+      [isSpot]
     )
   )
 
   const table = useReactTable<Copier>({
-    data: pathname.includes("spots") ? spotData : perpsData,
+    data: isSpot ? spotData : perpsData,
     columns,
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,

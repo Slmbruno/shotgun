@@ -56,16 +56,18 @@ const CopyTradeForm = ({ address }: Props) => {
     }
   }
 
+  // save in local storage the last trade settings and amount user preferred.
+  // so that user does not have to change it everytime he starts a
+  // new copy and just edits something specific
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="size-full overflow-auto px-6">
-        {address && (
-          <div className="space-y-3 py-4">
-            <p>Copy From</p>
-            <Input value={address} className="shrink-0" />
-            <p className="text-text-muted underline">Import multiple wallets</p>
-          </div>
-        )}
+        <div className="space-y-3 py-4">
+          <p>Copy From</p>
+          <Input value={address} className="shrink-0" />
+          <p className="text-text-muted underline">Import multiple wallets</p>
+        </div>
 
         <div className="space-y-3 py-4">
           <TabSwitch

@@ -5,7 +5,7 @@ import React, { useMemo, useState } from "react"
 import { Currency } from "~/hooks/useCurrenciesApi"
 
 import CurrenciesDialog from "./_components/CurrenciesDialog"
-import { Button, Switch } from "~/components/ui"
+import { Button, Input, Switch } from "~/components/ui"
 import {
   Select,
   SelectContent,
@@ -130,6 +130,20 @@ const GeneralSettingsPage = () => {
 
         <div className="flex items-center justify-between">
           <p>Notifications</p>
+          <Switch defaultChecked />
+        </div>
+
+        <div className="mt-8 flex justify-between">
+          <p className="text-base font-semibold">Gloabl Trade Settings</p>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <p>Slippage</p>
+          <Input className="w-20" value={50} prefix="%" />
+        </div>
+
+        <div className="flex items-center justify-between">
+          <p>MEV protection</p>
           <Switch defaultChecked />
         </div>
 

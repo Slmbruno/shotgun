@@ -87,9 +87,9 @@ const SpotTradersPage = () => {
         {activeTab === "discovery" ? (
           <FlashBuyDialog />
         ) : (
-          <CopyTradeSheet>
+          <CopyTradeSheet title="Create Copy Trade">
             <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
-              Copy Trader
+              Create Copy Trade
             </button>
           </CopyTradeSheet>
         )}

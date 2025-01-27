@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Plus } from "lucide-react"
+import { Import, Plus } from "lucide-react"
 
 import WalletConnectDialog from "./_components/WalletConnectDialog"
 import WalletRow from "./_components/WalletRow"
@@ -30,14 +30,23 @@ const ManageWallets = () => {
         </div>
       </section>
 
-      {wallets.length > 0 && (
+      <div className="ml-8 mt-8 flex items-center gap-4">
+        {wallets.length > 0 && (
+          <button
+            onClick={() => setShowConnectOptions(true)}
+            className="flex items-center gap-1 rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10"
+          >
+            Create Wallet <Plus size={16} />
+          </button>
+        )}
+        or
         <button
           onClick={() => setShowConnectOptions(true)}
-          className="mt-4 flex items-center gap-1 p-3"
+          className="flex items-center gap-1 rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10"
         >
-          Add Wallet <Plus />
+          Import Wallet <Import size={16} />
         </button>
-      )}
+      </div>
 
       {(wallets.length === 0 || showConnectOptions) && (
         <section className="rounded-3xl p-8">

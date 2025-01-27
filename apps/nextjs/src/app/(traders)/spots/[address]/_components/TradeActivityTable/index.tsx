@@ -20,7 +20,7 @@ import {
 import { ChainKeys } from "@shotgun/constants/chains"
 import { cn } from "@shotgun/utils"
 
-import { TokenAction } from "../../../types"
+import { TempTokenAction } from "../TokenPerformanceTable"
 import SpotDetailsSheet from "../TokenPerformanceTable/SpotDetailsSheet"
 import { columns } from "./columns"
 import data from "./mockdata.json"
@@ -140,7 +140,7 @@ const TradeActivityTable = () => {
 
       {selectedSpot && (
         <SpotDetailsSheet
-          spot={selectedSpot as unknown as TokenAction} //TODO
+          spot={selectedSpot as unknown as TempTokenAction} //TODO
           isOpen={isDialogOpen}
           onClose={handleDialogClose}
         />
