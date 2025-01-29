@@ -141,7 +141,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name }: 
     setIsOpen(false)
   }
 
-  // Close popover on container scroll
+  // TODO: Close popover on container scroll
   useEffect(() => {
     if (!tableContainerRef?.current || !isOpen) return
 

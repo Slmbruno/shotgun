@@ -44,10 +44,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     "expo-router",
+    // ["expo-asset", { assets: ["./assets/images"] }],
     [
       "expo-splash-screen",
       {
-        image: "./assets/images/splash-icon.png",
+        image: "./assets",
         imageWidth: 200,
         resizeMode: "contain",
         backgroundColor: "#ffffff",

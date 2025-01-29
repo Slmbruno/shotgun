@@ -5,7 +5,6 @@
   "type": "module",
   "exports": {
     ".": {
-      "react-server": "./src/index.rsc.ts",
       "default": "./src/index.ts"
     },
     "./perps": "./src/perps/index.ts"
@@ -24,9 +23,8 @@
     "@shotgun/zustand": "workspace:*",
     "@t3-oss/env-nextjs": "^0.11.1",
     "next": "^14.2.15",
-    "next-auth": "5.0.0-beta.25",
-    "react": "catalog:react18",
-    "react-dom": "catalog:react18",
+    "react": "catalog:react19",
+    "react-dom": "catalog:react19",
     "zod": "catalog:"
   },
   "devDependencies": {

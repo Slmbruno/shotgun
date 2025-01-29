@@ -21,8 +21,8 @@ export const TableContainerProvider = ({
   tableContainerRef: React.RefObject<HTMLDivElement>
 }) => {
   return (
-    <TableContainerContext.Provider value={tableContainerRef}>
+    <TableContainerContext value={tableContainerRef}>
       <Table>{children}</Table>
-    </TableContainerContext.Provider>
+    </TableContainerContext>
   )
 }

@@ -29,8 +29,6 @@ const WalletsDropdown = () => {
 
   const activeWallet = wallets[Number(selectedIndex)]
 
-  console.log("activeWallet", activeWallet)
-  console.log("naem", formatAddress(activeWallet?.address ?? ""))
   return (
     <div className="inline-flex -space-x-px divide-x divide-white/10 rounded-lg border border-white/10 shadow-sm rtl:space-x-reverse">
       <button

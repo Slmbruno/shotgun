@@ -6,8 +6,8 @@ import { Filter, SortDesc } from "lucide-react-native"
 import { useTraderInsightsQuery } from "@shotgun/hooks/perps"
 
 import Header from "~/components/Header"
-import TradersComparison from "~/components/TradersComparison"
 import { Text } from "~/components/ui/text"
+import TradersComparison from "~/Traders/components/TradersComparison"
 
 import { Tier } from "@shotgun/types"
 import { formatPercentage } from "@shotgun/utils/format"

@@ -1,13 +1,14 @@
 import { useState } from "react"
-import { FlatList, TouchableOpacity, View } from "react-native"
+import { TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
+import { FlashList } from "@shopify/flash-list"
 import { Filter, SortDesc } from "lucide-react-native"
 
 import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import Header from "~/components/Header"
-import TraderCard from "~/components/TraderCard"
 import { Text } from "~/components/ui/text"
+import TraderCard from "~/Traders/components/TraderCard"
 
 import { SortDir, Tier } from "@shotgun/types"
 
@@ -53,28 +54,31 @@ const Traders = () => {
         </TouchableOpacity>
       </View>
 
-      {data && (
-        <FlatList
-          data={data.response}
-          className="flex flex-col gap-2 px-4"
-          showsVerticalScrollIndicator={false}
-          keyExtractor={(item) => item.wallet_address}
-          renderItem={({ item }) => <TraderCard data={item} />}
-          ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
-          ListFooterComponent={() => (
-            <View className="flex-row justify-between">
-              {page > 0 && (
+      <View className="flex-1 px-3">
+        {data && (
+          <FlashList
+            data={data.response}
+            className="gap-2"
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(item) => item.wallet_address}
+            renderItem={({ item }) => <TraderCard data={item} />}
+            ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
+            estimatedItemSize={100} //necessary to achieve optimal performance.
+            ListFooterComponent={() => (
+              <View className="flex-row justify-between">
+                {page > 0 && (
+                  <TouchableOpacity onPress={() => {}}>
+                    <Text>Previous</Text>
+                  </TouchableOpacity>
+                )}
                 <TouchableOpacity onPress={() => {}}>
-                  <Text>Previous</Text>
+                  <Text>Next</Text>
                 </TouchableOpacity>
-              )}
-              <TouchableOpacity onPress={() => {}}>
-                <Text>Next</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-        />
-      )}
+              </View>
+            )}
+          />
+        )}
+      </View>
     </SafeAreaView>
   )
 }

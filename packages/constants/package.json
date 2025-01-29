@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist"
+  },
   "exports": {
     ".": {
-      "react-server": "./src/index.rsc.ts",
       "default": "./src/index.ts"
     },
     "./chains": "./src/chains.ts",
@@ -23,13 +26,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shotgun/types": "workspace:*",
-    "@t3-oss/env-nextjs": "^0.11.1",
-    "next": "^14.2.15",
-    "next-auth": "5.0.0-beta.25",
-    "react": "catalog:react18",
-    "react-dom": "catalog:react18",
-    "zod": "catalog:"
+    "@shotgun/types": "workspace:*"
   },
   "devDependencies": {
     "@shotgun/eslint-config": "workspace:*",

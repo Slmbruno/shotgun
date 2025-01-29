@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useMemo, useRef, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
@@ -23,7 +23,6 @@ import { cn } from "@shotgun/utils"
 
 import { useAccountStore, useSettingsStore } from "~/stores"
 import { columns } from "./columns"
-import { TableContainerProvider } from "./context"
 
 export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
 
@@ -80,7 +79,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
     debugTable: true,
   })
 
-  const tableContainerRef = useRef<HTMLDivElement>(null)
+  // const tableContainerRef = useRef<HTMLDivElement>(undefined)
 
   const onHeaderClick = async (headerName: string) => {
     let newSortDir = SortDir.DESC
@@ -160,42 +159,42 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
         </TableHeader>
       </table>
 
-      <TableContainerProvider tableContainerRef={tableContainerRef}>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={(e) => handleRowClick(row.original, e)}
-                className={cn("", {
-                  "bg-gradient-to-r from-white/5 to-white/0":
-                    row.original.wallet_address === wallet?.address,
-                })}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
-                    className={cn({
-                      "w-10 lg:w-12": cell.column.id === "Favorites",
-                      "min-w-28 flex-1": cell.column.id === "Copy",
-                      "w-full": cell.column.id === "Trader Address",
-                      "min-w-[120px] flex-1 justify-end":
-                        cell.column.id !== "Trader Address" &&
-                        cell.column.id !== "Favorites" &&
-                        cell.column.id !== "Copy",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </TableContainerProvider>
+      {/* <TableContainerProvider tableContainerRef={tableContainerRef}> */}
+      <TableBody>
+        {table.getRowModel().rows.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow
+              key={row.id}
+              onClick={(e) => handleRowClick(row.original, e)}
+              className={cn("", {
+                "bg-gradient-to-r from-white/5 to-white/0":
+                  row.original.wallet_address === wallet?.address,
+              })}
+            >
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                  className={cn({
+                    "w-10 lg:w-12": cell.column.id === "Favorites",
+                    "min-w-28 flex-1": cell.column.id === "Copy",
+                    "w-full": cell.column.id === "Trader Address",
+                    "min-w-[120px] flex-1 justify-end":
+                      cell.column.id !== "Trader Address" &&
+                      cell.column.id !== "Favorites" &&
+                      cell.column.id !== "Copy",
+                  })}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback colSpan={columnsData.length} />
+        )}
+      </TableBody>
+      {/* </TableContainerProvider> */}
 
       <TableFooter
         page={page}

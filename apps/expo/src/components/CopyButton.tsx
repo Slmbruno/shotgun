@@ -44,7 +44,7 @@ const CopyButton = ({ text, size = 16 }: Props) => {
             copied ? "scale-0 opacity-0" : "scale-100 opacity-100"
           )}
         >
-          <Copy size={size} strokeWidth={2} />
+          <Copy size={size} strokeWidth={2} className="stroke-white/30" />
         </View>
       </Pressable>
     </View>

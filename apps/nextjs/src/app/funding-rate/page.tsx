@@ -47,7 +47,7 @@ function FundingRate() {
   const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
 
   const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery({ tier, token, protocols })
-  console.log(frTimeSeriesQuery.data)
+
   const seriesData = useMemo(() => {
     const filteredData = frTimeSeriesQuery.data.filter(
       (entry) => Object.keys(entry.data?.timeseries ?? {}).length > 0

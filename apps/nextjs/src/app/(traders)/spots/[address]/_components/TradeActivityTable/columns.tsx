@@ -1,9 +1,9 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Timer } from "lucide-react"
 
-import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
+import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import { Cell } from "~/components/tableCells"
-import { Button, Image } from "~/components/ui"
+import { Image } from "~/components/ui"
 
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
@@ -82,11 +82,7 @@ export const columns = [
     header: "Actions",
     cell: () => (
       <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
-        <CopyTradeSheet>
-          <Button size="sm" variant="outline" className="text-white">
-            Buy / Sell
-          </Button>
-        </CopyTradeSheet>
+        <BuySellDialog />
       </div>
     ),
   }),

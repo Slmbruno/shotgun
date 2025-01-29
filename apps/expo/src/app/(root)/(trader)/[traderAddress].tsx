@@ -1,8 +1,8 @@
-import React from "react"
+import React, { useState } from "react"
 import { TouchableOpacity, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
+import { Image } from "expo-image"
 import { RouteProp, useRoute } from "@react-navigation/native"
-import { Edit } from "lucide-react-native"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
@@ -15,9 +15,15 @@ import { Text } from "~/components/ui/text"
 
 import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
-import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
+import { cn, getEllapsedTime, getTimeDifference, getTraderTag } from "@shotgun/utils"
 import { formatAddress, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { env } from "~/env"
+import { Edit } from "~/lib/icons/Edit"
+
+const blurhash =
+  "|rF?hV%2WCj[ayj[a|j[az_NaeWBj@ayfRayfQfQM{M|azj[azf6fQfQfQIpWXofj[ayj[j[fQayWCoeoeaya}j[ayfQa{oLj?j[WVj[ayayj[fQoff7azayj[ayj[j[ayofayayayj[fQj[ayayj[ayfjj[j[ayjuayj["
 
 interface WrapperProps {
   children: React.ReactNode
@@ -35,31 +41,38 @@ type RootStackParamList = {
 
 type DetailsScreenRouteProp = RouteProp<RootStackParamList, "Trader">
 
+export const envEnabledProtocols = env.EXPO_PUBLIC_ENABLED_PROTOCOLS.split(",") as ProtocolKeys[]
+
 const TraderPage = () => {
   const route = useRoute<DetailsScreenRouteProp>()
   const { traderAddress } = route.params
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
+  const [_, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX) //TODO
   const { formatCurrency } = useCurrencyFormatter()
+  const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
+  const availableProtocols = envEnabledProtocols.filter((entry) =>
+    aggregatedTierStatsQuery.data?.protocols.includes(entry)
+  )
 
-  const tierStatsQuery = useTierStatsQuery(traderAddress, ProtocolKeys.GMX_V2, Tier.ALL_TIME)
+  const tierStatsQuery = useTierStatsQuery(traderAddress, ProtocolKeys.GMX, Tier.ALL_TIME)
+
+  const tag = getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
 
   return (
-    <SafeAreaView className="h-full bg-background">
-      <View className="mb-4 flex-row justify-between gap-20">
+    <SafeAreaView className="h-full bg-background px-3">
+      <View className="mb-4 flex-row justify-between">
         <View className="flex-row items-center gap-3 truncate">
           <Identicon string={traderAddress} size={24} />
 
           <View className="flex items-center gap-2 truncate">
             {/* <p className="truncate text-base">{favoriteUser?.user_name}</Text> */}
-            <Text>({formatAddress(traderAddress)})</Text>
+            <Text>{formatAddress(traderAddress)}</Text>
           </View>
 
-          {/*  {aggregatedTierStatsQuery.isLoading ? (
-                <Skeleton className="flex size-4 rounded-full" />
-              ) : ( */}
-          {/* {getTraderTag(aggregatedTierStatsQuery.data?.avg_volume || 0)} */}
+          {aggregatedTierStatsQuery.isLoading ? <></> : <Text>{tag}</Text>}
+
           <View className="mr-1 h-4 w-px bg-border-secondary" />
           <CopyButton text={traderAddress} />
           {/*
@@ -83,35 +96,37 @@ const TraderPage = () => {
           <TouchableOpacity>
             <Edit size={16} className="stroke-white/30" />
           </TouchableOpacity>
-          {/* <View className="relative flex items-center">
-                {availableProtocols.map((entry, index) => (
-                  <button
-                    key={index}
-                    className="size-6 cursor-pointer disabled:pointer-events-none"
-                    disabled={availableProtocols.length === 1}
-                    onClick={() => setProtocol((prev) => (prev !== entry ? entry : null))}
-                  >
-                    <Image
-                      key={index}
-                      alt="icon"
-                      width={28}
-                      height={28}
-                      src={PROTOCOLS[entry].image}
-                      className={cn(
-                        'size-6 shrink-0 rounded-full bg-black transition-all',
-                        protocol === entry ? 'border-primary' : 'border-border',
-                        { '-ml-2': index > 0 }
-                      )}
-                    />
-                  </button>
-                ))}
-              </View> */}
+
+          <View className="relative items-center">
+            {availableProtocols.map((entry, index) => (
+              <TouchableOpacity
+                key={index}
+                className="flex-1 justify-center"
+                disabled={availableProtocols.length === 1}
+                onPress={() => setProtocol((prev) => (prev !== entry ? entry : null))}
+              >
+                <Image
+                  alt=""
+                  // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
+                  source={require("../../../../assets/images/protocols/GMX_V1-logo.png")}
+                  placeholder={{ blurhash }}
+                  style={{
+                    width: 16,
+                    height: 16,
+                    borderRadius: 9999,
+                    flexShrink: 0,
+                    backgroundColor: "black",
+                  }}
+                />
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
 
         <View className="flex items-center gap-4">
           {/* <CopyTradeSheet data={aggregatedTierStatsQuery.data}> */}
-          <Button>
-            <Text>COPY TRADER</Text>
+          <Button size="sm">
+            <Text className="text-white">Copy</Text>
           </Button>
         </View>
       </View>
@@ -215,16 +230,6 @@ const TraderPage = () => {
           </View>
         </Wrapper>
       </View>
-
-      {/* <MainTab
-            role="trader-tab"
-            className="mb-3 ml-4 w-fit"
-            activeTab={activeTab}
-            onChange={setActiveTab}
-            tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
-          /> */}
-
-      {/* <View className="flex min-h-0 flex-1 gap-6">{renderContent()}</View> */}
     </SafeAreaView>
   )
 }

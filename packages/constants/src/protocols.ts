@@ -1,4 +1,4 @@
-import { ChainKeys } from "./chains"
+import { ChainKeys } from "@shotgun/constants/chains"
 
 // Ordered specifically to match the order of the UI
 export enum ProtocolKeys {

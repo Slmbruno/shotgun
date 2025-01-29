@@ -3,32 +3,17 @@ import { Link } from "expo-router"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
+import { Text } from "~/components/ui/text"
+import UserAvatar from "~/components/UserAvatar"
+
 import type { TraderStats } from "@shotgun/types"
 import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { Text } from "./ui/text"
-import UserAvatar from "./UserAvatar"
-
 type Props = {
   data: TraderStats
 }
-
-// type RootStackParamList = {
-//   Traders: {
-//     tier?: string;
-//     activeTab?: string;
-//     openOrders?: boolean;
-//     protocols?: string[];
-//     pageSize?: number;
-//     sortBy?: string;
-//     sortDir?: string;
-//   };
-//   Trader: {
-//     traderAddress: string;
-//   };
-// };
 
 const TraderCard = ({ data }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()

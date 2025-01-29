@@ -37,7 +37,7 @@ type Tab = {
 }
 
 const tabs: Tab[] = [
-  { name: "index", title: "Perps Traders", Icon: User },
+  { name: "index", title: "Traders", Icon: User },
   { name: "insights", title: "Insights", Icon: Target },
 ]
 

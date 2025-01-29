@@ -1,11 +1,10 @@
 "use client"
 
-import React, { useEffect, useMemo, useRef, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { TableContainerProvider } from "~/app/(traders)/perps/_components/TradersTable/context"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -48,7 +47,7 @@ const SpotsTable = ({ mockData, isLoading }: Props) => {
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
   const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
-  const tableContainerRef = useRef<HTMLDivElement>(null)
+  // const tableContainerRef = useRef<HTMLDivElement>(null)
 
   const [{ page, pageSize, sortBy, sortDir /* favorites */ }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -164,46 +163,46 @@ const SpotsTable = ({ mockData, isLoading }: Props) => {
         </TableHeader>
       </table>
 
-      <TableContainerProvider tableContainerRef={tableContainerRef}>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={(e) => handleRowClick(row.original, e)}
-                className={cn("", {
-                  "bg-gradient-to-r from-white/5 to-white/0":
-                    row.original.wallet_address === wallet?.address,
-                  // "opacity-60":
-                  //   lastSeenTraders[row.original.wallet_address] &&
-                  //   !favorites &&
-                  //   row.original.wallet_address !== wallet?.address,
-                })}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
-                    className={cn({
-                      "min-w-28 flex-1": cell.column.id === "Copy",
-                      "w-10 lg:w-12": cell.column.id === "Favorites",
-                      "w-full": cell.column.id === "Trader Address",
-                      "min-w-36 flex-1 justify-end":
-                        cell.column.id !== "Trader Address" &&
-                        cell.column.id !== "Copy" &&
-                        cell.column.id !== "Favorites",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
-      </TableContainerProvider>
+      {/* <TableContainerProvider tableContainerRef={tableContainerRef}> */}
+      <TableBody>
+        {table.getRowModel().rows.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow
+              key={row.id}
+              onClick={(e) => handleRowClick(row.original, e)}
+              className={cn("", {
+                "bg-gradient-to-r from-white/5 to-white/0":
+                  row.original.wallet_address === wallet?.address,
+                // "opacity-60":
+                //   lastSeenTraders[row.original.wallet_address] &&
+                //   !favorites &&
+                //   row.original.wallet_address !== wallet?.address,
+              })}
+            >
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                  className={cn({
+                    "min-w-28 flex-1": cell.column.id === "Copy",
+                    "w-10 lg:w-12": cell.column.id === "Favorites",
+                    "w-full": cell.column.id === "Trader Address",
+                    "min-w-36 flex-1 justify-end":
+                      cell.column.id !== "Trader Address" &&
+                      cell.column.id !== "Copy" &&
+                      cell.column.id !== "Favorites",
+                  })}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback colSpan={columns.length} />
+        )}
+      </TableBody>
+      {/* </TableContainerProvider> */}
 
       <TableFooter
         page={page}

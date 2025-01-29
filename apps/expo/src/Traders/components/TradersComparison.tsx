@@ -1,5 +1,6 @@
 import { useMemo } from "react"
 import { ScrollView, View } from "react-native"
+import { LinearGradient } from "expo-linear-gradient"
 import { Crown } from "lucide-react-native"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -7,7 +8,6 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { Text } from "~/components/ui/text"
 
 import type { AvgTraderStats, AvgTraderStatsKeys } from "@shotgun/types"
-import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 const comparisonLabelMap: Partial<Record<AvgTraderStatsKeys, string>> = {
@@ -63,57 +63,54 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
     if (!longStats || longStats.length === 0 || shortStats.length === 0) return null
 
     //TODO
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
     const long = longVol ?? Number(longStats[0]?.[name])
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
     const short = shortVol ?? Number(shortStats[0]?.[name])
 
     return (
-      <View
-        className={cn(
-          "flex-row items-center justify-between gap-3 from-[#E4B765]/[0.04] to-white/0 to-[30%]",
-          long > short ? "bg-gradient-to-r" : "bg-gradient-to-l"
-        )}
+      <LinearGradient
+        colors={["rgba(228, 183, 101, 0.04)", "rgba(255, 255, 255, 0)"]}
+        start={{ x: long > short ? 0 : 1, y: 0 }}
+        end={{ x: long > short ? 1 : 0, y: 0 }}
+        style={{ flex: 1, padding: 10 }}
       >
-        <Text className="flex-1 flex-row items-center gap-1 text-right">
-          {long > short && (
-            <View className="pl-4">
-              <Crown size={12} color="yellow" />
-            </View>
-          )}
+        <View className={"flex-1 flex-row items-center justify-between gap-3"}>
+          <Text className="flex-1 flex-row items-center gap-1 text-right">
+            {long > short && (
+              <View className="pl-4">
+                <Crown size={12} color="yellow" />
+              </View>
+            )}
 
-          {percentage
-            ? formatPercentage(long)
-            : currency
-              ? formatCurrency(long, { abbreviate: true })
-              : formatAmount(long, { abbreviate: true })}
-          {leverage ? "x" : ""}
-        </Text>
-
-        <Text className="w-[125px] py-3 text-center capitalize text-text-secondary">
-          {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-            title ?? comparisonLabelMap[name]
-          }
-        </Text>
-
-        <Text className="flex-1 items-center">
-          <Text className="w-full px-2">
             {percentage
-              ? formatPercentage(short)
+              ? formatPercentage(long)
               : currency
-                ? formatCurrency(short, { abbreviate: true })
-                : formatAmount(short, { abbreviate: true })}
+                ? formatCurrency(long, { abbreviate: true })
+                : formatAmount(long, { abbreviate: true })}
             {leverage ? "x" : ""}
           </Text>
 
-          {short > long && (
-            <View className="pl-4">
-              <Crown size={12} color="yellow" />
-            </View>
-          )}
-        </Text>
-      </View>
+          <Text className="w-[125px] py-3 text-center capitalize text-text-secondary">
+            {title ?? comparisonLabelMap[name]}
+          </Text>
+
+          <Text className="flex-1 items-center">
+            <Text className="w-full px-2">
+              {percentage
+                ? formatPercentage(short)
+                : currency
+                  ? formatCurrency(short, { abbreviate: true })
+                  : formatAmount(short, { abbreviate: true })}
+              {leverage ? "x" : ""}
+            </Text>
+
+            {short > long && (
+              <View className="pl-4">
+                <Crown size={12} color="yellow" />
+              </View>
+            )}
+          </Text>
+        </View>
+      </LinearGradient>
     )
   }
 

@@ -3,17 +3,22 @@ import React from "react"
 import ConnectButton from "../../../../components/ConnectButton"
 import {
   Dialog,
+  DialogClose,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "../../../../components/ui/Dialog"
+import { Button } from "~/components/ui"
 
 interface Props {
   onClose: () => void
+  children?: React.ReactNode
 }
 
-const ConnectWalletDialog = ({ onClose }: Props) => {
+//TODO: there is a WalletConeectDialog as well
+const ConnectWalletDialog = ({ children, onClose }: Props) => {
   // const handleConnect = (provider: WalletProvider) => {
   //   if (!provider.isInstalled()) {
   //     window.open(provider.url, '_blank', 'noopener,noreferrer')
@@ -26,18 +31,18 @@ const ConnectWalletDialog = ({ onClose }: Props) => {
 
   return (
     <Dialog onOpenChange={onClose}>
-      <DialogTrigger>
-        <ConnectButton />
-      </DialogTrigger>
+      <DialogTrigger className="w-full">{children ?? <ConnectButton />}</DialogTrigger>
 
-      <DialogContent className="!max-w-[1000px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Connect to Shotgun</DialogTitle>
         </DialogHeader>
-        <div className="mb-10">
-          <p className="mb-4 text-sm text-text-secondary">Select your Wallet Provider</p>
-          <div className="grid grid-cols-2 gap-4">
-            {/* {Object.values(walletProviders).map((provider, index) => (
+        <div className="p-4">
+          <div className="mb-10">
+            <p className="mb-4 text-sm text-text-secondary">Select your Wallet Provider</p>
+            <div className="grid grid-cols-2 gap-4">
+              <ConnectButton />
+              {/* {Object.values(walletProviders).map((provider, index) => (
               <Button
                 variant="outline"
                 key={index}
@@ -50,14 +55,20 @@ const ConnectWalletDialog = ({ onClose }: Props) => {
                 </p>
               </Button>
             ))} */}
+            </div>
+          </div>
+          <div>
+            <p className="mb-1 mt-auto text-xs font-bold text-text-muted">Non-Custodial & Secure</p>
+            <p className="text-xs text-text-muted">
+              You control your funds and private keys. No cross-associating of wallet addresses.
+            </p>
           </div>
         </div>
-        <div>
-          <p className="mb-1 mt-auto text-xs font-bold text-text-muted">Non-Custodial & Secure</p>
-          <p className="text-xs text-text-muted">
-            You control your funds and private keys. No cross-associating of wallet addresses.
-          </p>
-        </div>
+        <DialogFooter>
+          <DialogClose>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   )

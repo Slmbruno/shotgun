@@ -1,8 +1,9 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import { Cell } from "~/components/tableCells"
-import { Button, Image } from "~/components/ui"
+import { Image } from "~/components/ui"
 
 import { formatAmount } from "@shotgun/utils/format"
 
@@ -100,9 +101,7 @@ export const columns = [
     cell: () => (
       <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
         <CopyTradeSheet>
-          <Button size="sm" variant="outline" className="text-white">
-            Buy / Sell
-          </Button>
+          <BuySellDialog />
         </CopyTradeSheet>
       </div>
     ),

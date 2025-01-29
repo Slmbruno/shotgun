@@ -5,11 +5,8 @@
   "type": "module",
   "exports": {
     ".": {
-      "react-server": "./src/index.rsc.ts",
       "default": "./src/index.ts"
-    },
-    "./useAccountStore": "./src/useAccountStore.ts",
-    "./useSettingsStore": "./src/useSettingsStore.ts"
+    }
   },
   "license": "MIT",
   "scripts": {
@@ -21,12 +18,8 @@
   "dependencies": {
     "@shotgun/constants": "workspace:*",
     "@shotgun/types": "workspace:*",
-    "@t3-oss/env-nextjs": "^0.11.1",
-    "next": "^14.2.15",
-    "next-auth": "5.0.0-beta.25",
-    "react": "catalog:react18",
-    "react-dom": "catalog:react18",
-    "zod": "catalog:"
+    "immer": "^10.1.1",
+    "zustand": "catalog:"
   },
   "devDependencies": {
     "@shotgun/eslint-config": "workspace:*",

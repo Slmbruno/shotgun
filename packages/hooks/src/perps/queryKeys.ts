@@ -42,7 +42,11 @@ export const queryKeys = {
     filters,
     traderAddresses,
   ],
-
+  traderTrades: (traderAddress: string, protocol: ProtocolKeys | null) => [
+    "traderTrades",
+    traderAddress,
+    protocol,
+  ],
   traderTimeSeries: (
     traderAddress: string,
     protocol: ProtocolKeys | null,

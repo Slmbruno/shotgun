@@ -6,5 +6,13 @@ import baseConfig from "@shotgun/tailwind-config/native"
 
 export default {
   content: ["./src/**/*.{ts,tsx}"],
-  presets: [baseConfig, nativewind],
+  presets: [
+    baseConfig,
+    nativewind,
+    {
+      corePlugins: {
+        backgroundOpacity: true,
+      },
+    },
+  ],
 } satisfies Config

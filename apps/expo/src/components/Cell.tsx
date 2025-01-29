@@ -34,6 +34,14 @@ const Cell = ({
 
   const numberValue = Number(value)
 
+  const stringValue = percentage
+    ? formatPercentage(numberValue)
+    : formatCurrency(numberValue, {
+        decimalPlaces: decimals,
+        abbreviate: true,
+        precision: precision,
+      })
+
   if (colorCoded)
     return (
       <Text
@@ -46,27 +54,11 @@ const Cell = ({
           className
         )}
       >
-        {percentage
-          ? formatPercentage(numberValue)
-          : formatCurrency(numberValue, {
-              decimalPlaces: decimals,
-              abbreviate: true,
-              precision: precision,
-            })}
+        {stringValue}
       </Text>
     )
 
-  return (
-    <Text className={className}>
-      {percentage
-        ? formatPercentage(numberValue)
-        : formatCurrency(numberValue, {
-            decimalPlaces: decimals,
-            abbreviate: true,
-            precision: precision,
-          })}
-    </Text>
-  )
+  return <Text className={className}>{stringValue}</Text>
 }
 
 export default Cell
