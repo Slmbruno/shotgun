@@ -1,0 +1,42 @@
+[
+  {
+    "denom": "JLP",
+    "maket": "Jupiter Perps",
+    "address": "0x1234567890",
+    "amount": 96.1145,
+    "usd_value": 1345.23,
+    "image": "https://assets.coingecko.com/coins/images/33094/standard/jlp.png?1700631386"
+  },
+  {
+    "denom": "USDC",
+    "maket": "USDC COIN",
+    "address": "efIJDOSNVIUENAWKL",
+    "amount": 187.9414,
+    "usd_value": 1345.23,
+    "image": "https://assets.coingecko.com/coins/images/6319/standard/usdc.png?1696506694"
+  },
+  {
+    "denom": "SOL",
+    "maket": "Solana",
+    "address": "Sol1111111111111112",
+    "amount": 0,
+    "usd_value": 1345.23,
+    "image": "https://assets.coingecko.com/coins/images/4128/standard/solana.png?1718769756"
+  },
+  {
+    "denom": "TRUMP",
+    "maket": "OFFICIAL TRUMP",
+    "address": "6PX843295834765923OFGIPN",
+    "amount": 187.9414,
+    "usd_value": 1345.23,
+    "image": "https://assets.coingecko.com/coins/images/53746/standard/trump.png?1737171561"
+  },
+  {
+    "denom": "Fartcoin",
+    "maket": "Fartcoin",
+    "address": "9BB6N31984759834r9gpump",
+    "amount": 187.9414,
+    "usd_value": 1345.23,
+    "image": "https://assets.coingecko.com/coins/images/50891/standard/fart.jpg?1729503972"
+  }
+]

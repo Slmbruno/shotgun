@@ -1,5 +1,4 @@
 import React, { useState } from "react"
-import { FacebookIcon, GithubIcon, TwitterIcon } from "lucide-react"
 
 import { useIsDesktop } from "../hooks"
 import { useCreateUserMutation, useGetUserAccount } from "~/app/(traders)/favorites/_hooks"
@@ -54,32 +53,13 @@ const ConnectButton = () => {
         <DialogFooter className="flex w-full !justify-center">
           <div className="flex flex-col gap-2">
             <Button variant="outline" onClick={onSubmit}>
-              <p className="me-3 dark:text-white/60">G</p>
               Login with Google
             </Button>
             <Button variant="outline" onClick={onSubmit}>
-              <TwitterIcon
-                className="me-3 text-[#14171a] dark:text-white/60"
-                size={16}
-                aria-hidden="true"
-              />
-              Login with X
+              Login with Apple
             </Button>
             <Button variant="outline" onClick={onSubmit}>
-              <FacebookIcon
-                className="me-3 text-[#1877f2] dark:text-white/60"
-                size={16}
-                aria-hidden="true"
-              />
-              Login with Facebook
-            </Button>
-            <Button variant="outline" onClick={onSubmit}>
-              <GithubIcon
-                className="me-3 text-[#333333] dark:text-white/60"
-                size={16}
-                aria-hidden="true"
-              />
-              Login with GitHub
+              Login Telegram
             </Button>
           </div>
         </DialogFooter>

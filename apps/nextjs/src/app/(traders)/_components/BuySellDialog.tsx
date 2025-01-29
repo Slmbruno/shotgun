@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import { ArrowUpDown, Wallet } from "lucide-react"
 
-import { useCurrencyFormatter, useMarketTokens } from "~/hooks"
+import { useCurrencyFormatter } from "~/hooks"
 
 import { ConnectWalletDialog } from "~/app/proposals/components/Modals"
 import { Button, Input } from "~/components/ui"
@@ -12,21 +12,28 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/Dialog"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select"
 
 import { useAccountStore } from "~/stores"
 import SwapSettingsDialog from "./SwapSettingsDialog"
+import TokenSelectDialog, { BuyToken } from "./TokenSelectDialog"
 
 const BuySellDialog = () => {
-  const { data: tokens } = useMarketTokens()
-  const [sellToken, setSellToken] = useState("SOL")
-  const [buyToken, setBuyToken] = useState("USDC")
+  const [sellToken, setSellToken] = useState<BuyToken>({
+    denom: "SOL",
+    maket: "Solana",
+    address: "Sol1111111111111112",
+    amount: 0,
+    usd_value: 1345.23,
+    image: "https://assets.coingecko.com/coins/images/4128/standard/solana.png?1718769756",
+  })
+  const [buyToken, setBuyToken] = useState<BuyToken>({
+    denom: "USDC",
+    maket: "USDC COIN",
+    address: "efIJDOSNVIUENAWKL",
+    amount: 187.9414,
+    usd_value: 1345.23,
+    image: "https://assets.coingecko.com/coins/images/6319/standard/usdc.png?1696506694",
+  })
   const [sellAmount, setSellAmount] = useState(0)
   const [buyAmount, setBuyAmount] = useState(0)
 
@@ -59,7 +66,7 @@ const BuySellDialog = () => {
                 {wallet && (
                   <div className="flex items-center gap-1">
                     <Wallet className="size-3 stroke-text-secondary" />
-                    <p>0 {sellToken}</p>
+                    <p>0 {sellToken.denom}</p>
 
                     <button className="rounded-sm bg-white/5 px-1 py-0.5 hover:bg-white/10">
                       HALF
@@ -71,19 +78,9 @@ const BuySellDialog = () => {
                 )}
               </div>
 
-              <div className="flex justify-between">
-                <Select value={sellToken} onValueChange={(val) => setSellToken(val)}>
-                  <SelectTrigger size="sm">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.values(tokens ?? {}).map((entry, index) => (
-                      <SelectItem key={index} value={entry.denom}>
-                        {entry.denom}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+              <div className="flex items-center justify-between">
+                <TokenSelectDialog token={sellToken} onSubmit={(token) => setSellToken(token)} />
+
                 <div>
                   <Input
                     type="number"
@@ -119,7 +116,7 @@ const BuySellDialog = () => {
                 {wallet && (
                   <div className="flex items-center gap-1">
                     <Wallet className="size-3 stroke-text-secondary" />
-                    <p>0 {buyToken}</p>
+                    <p>0 {buyToken.denom}</p>
 
                     <button className="rounded-sm bg-white/5 px-1 py-0.5 hover:bg-white/10">
                       HALF
@@ -132,20 +129,7 @@ const BuySellDialog = () => {
               </div>
 
               <div className="flex items-center justify-between">
-                <div className="flex items-center justify-between">
-                  <Select value={buyToken} onValueChange={(val) => setBuyToken(val)}>
-                    <SelectTrigger size="sm">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {Object.values(tokens ?? {}).map((entry, index) => (
-                        <SelectItem key={index} value={entry.denom}>
-                          {entry.denom}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+                <TokenSelectDialog token={buyToken} onSubmit={(token) => setBuyToken(token)} />
 
                 <div>
                   <Input
