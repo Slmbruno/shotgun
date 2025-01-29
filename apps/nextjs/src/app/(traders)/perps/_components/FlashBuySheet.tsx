@@ -48,7 +48,7 @@ const FlashBuySheet = () => {
           Flash Buy Settings
         </SheetTitle>
 
-        <CopyTradeForm />
+        <CopyTradeForm showAddress={false} />
       </SheetContent>
     </Sheet>
   )

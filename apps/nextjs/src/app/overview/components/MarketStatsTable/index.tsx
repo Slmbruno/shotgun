@@ -40,9 +40,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
     aggregateBy: "TOKEN",
   })
 
-  const [{ marketTokenId }, setParams] = useQueryStates({
-    marketTokenId: parseAsString,
-  })
+  const [{ marketTokenId }, setParams] = useQueryStates({ marketTokenId: parseAsString })
 
   const columnsData = useMemo(
     () =>

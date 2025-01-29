@@ -27,11 +27,12 @@ const formSchema = z.object({
 
 type Props = {
   address?: string
+  showAddress?: boolean
 }
 
 const DEFAULTS = [0.01, 0.1, 0.5, 1]
 
-const CopyTradeForm = ({ address }: Props) => {
+const CopyTradeForm = ({ address, showAddress = true }: Props) => {
   const [activeTab, setActiveTab] = useState("Copy Buy/Sells")
   const [buyTab, setBuyTab] = useState<"Amount" | "Percentage" | "Exact">("Amount")
   const [spendingLimits, setSpendingLimits] = useState(false)
@@ -62,11 +63,13 @@ const CopyTradeForm = ({ address }: Props) => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="size-full overflow-auto px-6">
-        <div className="space-y-3 py-4">
-          <p>Copy From</p>
-          <Input value={address} className="shrink-0" />
-          <p className="text-text-muted underline">Import multiple wallets</p>
-        </div>
+        {showAddress && (
+          <div className="space-y-3 py-4">
+            <p>Copy From</p>
+            <Input value={address} className="shrink-0" />
+            <p className="text-text-muted underline">Import multiple wallets</p>
+          </div>
+        )}
 
         <div className="space-y-3 py-4">
           <TabSwitch
