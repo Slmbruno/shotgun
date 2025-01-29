@@ -3,6 +3,13 @@
  * we "need" to type some of the plugins manually :(
  */
 
+declare module "eslint-plugin-react-compiler" {
+  import type { ESLint } from "eslint"
+
+  let plugin: ESLint.Plugin
+  export default plugin
+}
+
 declare module "eslint-plugin-import" {
   import type { Linter, Rule } from "eslint"
 

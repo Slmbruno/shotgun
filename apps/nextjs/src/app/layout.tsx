@@ -3,6 +3,8 @@ import { GeistSans } from "geist/font/sans"
 
 import "./globals.css"
 
+import Script from "next/script"
+
 import AppProvider from "../components/AppProvider"
 
 export const metadata: Metadata = {
@@ -13,6 +15,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${GeistSans.variable}`}>
+      <head>
+        <Script src="//unpkg.com/react-scan/dist/auto.global.js" strategy="beforeInteractive" />
+      </head>
       <body>
         <AppProvider>{children}</AppProvider>
       </body>

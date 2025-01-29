@@ -75,9 +75,3 @@ export function generateData(numDays: number): {
     seriesData,
   }
 }
-
-// Example usage
-const numDays = 90
-const { xAxisCategories, yAxisCategories, seriesData } = generateData(numDays)
-
-export { xAxisCategories, yAxisCategories, seriesData }

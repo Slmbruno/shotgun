@@ -1,4 +1,5 @@
 import reactPlugin from "eslint-plugin-react"
+import reactCompiler from "eslint-plugin-react-compiler"
 
 import hooksPlugin from "eslint-plugin-react-hooks"
 
@@ -9,10 +10,12 @@ export default [
     plugins: {
       react: reactPlugin,
       "react-hooks": hooksPlugin,
+      "react-compiler": reactCompiler,
     },
     rules: {
       ...reactPlugin.configs["jsx-runtime"].rules,
       ...hooksPlugin.configs.recommended.rules,
+      "react-compiler/react-compiler": "error",
     },
     languageOptions: {
       globals: {

@@ -27,6 +27,8 @@ interface Props {
 }
 
 const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Props) => {
+  const { formatCurrency } = useCurrencyFormatter()
+
   const { longStats, shortStats } = useMemo(() => {
     const longStats: AvgTraderStats[] = []
     const shortStats: AvgTraderStats[] = []
@@ -57,8 +59,6 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
     longVol?: number
     shortVol?: number
   }) => {
-    const { formatCurrency } = useCurrencyFormatter()
-
     if (!longStats || longStats.length === 0 || shortStats.length === 0) return null
 
     const long = longVol ?? Number(longStats[0]?.[name])

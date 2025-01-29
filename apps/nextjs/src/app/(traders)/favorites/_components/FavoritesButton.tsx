@@ -66,9 +66,9 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name }: 
     )
   }, [traderAddress, favoritesLists])
 
-  useMemo(() => {
-    setSelectedLists(initialSelectedLists)
-  }, [initialSelectedLists])
+  // useMemo(() => {
+  //   setSelectedLists(initialSelectedLists)
+  // }, [initialSelectedLists])
 
   const hasChanges = useMemo(() => {
     const selectedSet = new Set(selectedLists)

@@ -1,7 +1,16 @@
-import React, { useMemo } from "react"
+import React, { useMemo, useState } from "react"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import heatmap from "highcharts/modules/heatmap"
+
+import { Slider } from "~/components/ui"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
 import { defaultChartOptions } from "~/constants/charts"
 import { generateData } from "../mockdata"
@@ -9,13 +18,13 @@ import { generateData } from "../mockdata"
 if (typeof Highcharts === "object") {
   heatmap(Highcharts)
 }
+const daysArray = [1, 7, 14, 30, 90, 180, 360] as const
+type Days = (typeof daysArray)[number]
 
-type Props = {
-  days: number
-  sliderValue: number
-}
+const Heatmap = () => {
+  const [days, setDays] = useState<Days>(90)
+  const [sliderValue, setSliderValue] = useState(150)
 
-const Heatmap = ({ days, sliderValue }: Props) => {
   const { seriesData, xAxisCategories, yAxisCategories } = useMemo(() => generateData(days), [days])
 
   const options = useMemo(() => {
@@ -84,7 +93,55 @@ const Heatmap = ({ days, sliderValue }: Props) => {
     }
   }, [seriesData, sliderValue, xAxisCategories, yAxisCategories])
 
-  return <HighchartsReact key={sliderValue} highcharts={Highcharts} options={options} />
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <h1 className="hidden text-lg font-semibold lg:mb-6 lg:block lg:text-2xl">Funding Rate</h1>
+
+        <div className="flex gap-5">
+          <div className="mb-3 w-fit">
+            <p className="mb-1">Color Slider</p>
+            <Slider
+              defaultValue={[150]}
+              min={50}
+              max={200}
+              step={1}
+              onValueChange={(val) => setSliderValue(val[0] ?? 0)}
+            />
+            {sliderValue}
+          </div>
+
+          <Select defaultValue="Open Interest">
+            <SelectTrigger className="lg:w-[150px]">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Open Interest">Open Interest</SelectItem>
+              <SelectItem value="Market Cap">Market Cap</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <Select
+            defaultValue={days.toString()}
+            onValueChange={(val) => setDays(Number(val) as Days)}
+          >
+            <SelectTrigger className="lg:w-[150px]">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
+            <SelectContent>
+              {daysArray.map((value) => (
+                <SelectItem key={value} value={value.toString()}>
+                  {value}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <HighchartsReact key={sliderValue} highcharts={Highcharts} options={options} />
+    </>
+  )
 }
 
 export default Heatmap
