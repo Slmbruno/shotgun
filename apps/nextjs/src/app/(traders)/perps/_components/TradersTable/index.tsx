@@ -8,6 +8,7 @@ import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } 
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
+  Table,
   TableBody,
   TableCell,
   TableFallback,
@@ -160,41 +161,43 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
       </table>
 
       {/* <TableContainerProvider tableContainerRef={tableContainerRef}> */}
-      <TableBody>
-        {table.getRowModel().rows.length ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow
-              key={row.id}
-              onClick={(e) => handleRowClick(row.original, e)}
-              className={cn("", {
-                "bg-gradient-to-r from-white/5 to-white/0":
-                  row.original.wallet_address === wallet?.address,
-              })}
-            >
-              {row.getVisibleCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
-                  onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
-                  className={cn({
-                    "w-10 lg:w-12": cell.column.id === "Favorites",
-                    "min-w-28 flex-1": cell.column.id === "Copy",
-                    "w-full": cell.column.id === "Trader Address",
-                    "min-w-[120px] flex-1 justify-end":
-                      cell.column.id !== "Trader Address" &&
-                      cell.column.id !== "Favorites" &&
-                      cell.column.id !== "Copy",
-                  })}
-                >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback colSpan={columnsData.length} />
-        )}
-      </TableBody>
-      {/* </TableContainerProvider> */}
+      <Table>
+        <TableBody>
+          {table.getRowModel().rows.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow
+                key={row.id}
+                onClick={(e) => handleRowClick(row.original, e)}
+                className={cn("", {
+                  "bg-gradient-to-r from-white/5 to-white/0":
+                    row.original.wallet_address === wallet?.address,
+                })}
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                    className={cn({
+                      "w-10 lg:w-12": cell.column.id === "Favorites",
+                      "min-w-28 flex-1": cell.column.id === "Copy",
+                      "w-full": cell.column.id === "Trader Address",
+                      "min-w-[120px] flex-1 justify-end":
+                        cell.column.id !== "Trader Address" &&
+                        cell.column.id !== "Favorites" &&
+                        cell.column.id !== "Copy",
+                    })}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columnsData.length} />
+          )}
+        </TableBody>
+        {/* </TableContainerProvider> */}
+      </Table>
 
       <TableFooter
         page={page}
