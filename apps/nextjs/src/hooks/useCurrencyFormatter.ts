@@ -15,7 +15,7 @@ interface FormatCurrencyOptions {
 const useCurrencyFormatter = () => {
   const { id: currencyId, symbol, key } = useAccountStore((s) => s.currency)
 
-  const prefix = symbol ? symbol : ""
+  const prefix = symbol ?? ""
   const sufix = symbol ? "" : ` ${key}`
 
   const { data } = useCurrenciesApi()
