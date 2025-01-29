@@ -1,7 +1,6 @@
 import { Check } from "lucide-react"
 
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
-import { useTableContainer } from "~/app/(traders)/perps/_components/TradersTable/context"
 
 import { TraderStats } from "@shotgun/types"
 
@@ -15,7 +14,7 @@ type Props = {
 const FavoritesCell = ({ data }: Props) => {
   const wallet = useAccountStore((s) => s.wallet)
 
-  const tableContainerRef = useTableContainer()
+  // const tableContainerRef = useTableContainer()
 
   if (wallet?.address === data.wallet_address)
     return (
@@ -30,7 +29,7 @@ const FavoritesCell = ({ data }: Props) => {
     <FavoritesButton
       size={16}
       traderAddress={data.wallet_address}
-      tableContainerRef={tableContainerRef}
+      // tableContainerRef={tableContainerRef}
     />
   )
 }
