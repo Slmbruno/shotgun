@@ -1,31 +1,22 @@
 import { useState } from "react"
-import { TouchableOpacity, View } from "react-native"
-import { SafeAreaView } from "react-native-safe-area-context"
+import { ScrollView, TouchableOpacity, View } from "react-native"
+import { useHeaderHeight } from "@react-navigation/elements"
 import { FlashList } from "@shopify/flash-list"
-import { Filter, SortDesc } from "lucide-react-native"
+import { SortDesc } from "lucide-react-native"
 
 import { useTradersQuery } from "@shotgun/hooks/perps"
 
-import Header from "~/components/Header"
 import { Text } from "~/components/ui/text"
-import TraderCard from "~/Traders/components/TraderCard"
+import FiltersDialog from "~/Traders/components/FiltersDialog"
 
 import { SortDir, Tier } from "@shotgun/types"
 
-// type RootStackParamList = {
-//   Traders: {
-//     tier?: string;
-//     activeTab?: string;
-//     openOrders?: boolean;
-//     protocols?: string[];
-//     pageSize?: number;
-//     sortBy?: string;
-//     sortDir?: string;
-//   };
-// };
+import TraderCard from "~/Traders/Perps/TraderCard"
 
-const Traders = () => {
+const Perps = () => {
   const [page] = useState(0)
+
+  const headerHeight = useHeaderHeight()
 
   const { data } = useTradersQuery({
     tier: Tier.ALL_TIME,
@@ -41,17 +32,16 @@ const Traders = () => {
   })
 
   return (
-    <SafeAreaView className="h-full bg-background">
-      <Header />
-
+    <ScrollView
+      className="h-full bg-background"
+      contentContainerStyle={{ paddingTop: headerHeight, paddingBottom: 100 }}
+    >
       <View className="mb-3 flex-row justify-end">
         <TouchableOpacity className="p-4">
           <SortDesc color="white" />
         </TouchableOpacity>
 
-        <TouchableOpacity className="p-4">
-          <Filter />
-        </TouchableOpacity>
+        <FiltersDialog />
       </View>
 
       <View className="flex-1 px-3">
@@ -79,8 +69,8 @@ const Traders = () => {
           />
         )}
       </View>
-    </SafeAreaView>
+    </ScrollView>
   )
 }
 
-export default Traders
+export default Perps

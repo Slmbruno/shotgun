@@ -1,11 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
+import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { TraderGeneralStats } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { ProtocolKeys } from "~/constants/protocols"
+import { apiBaseUrl } from "../useCurrenciesApi"
 import { queryKeys } from "./queryKeys"
 
 const useTraderGeneralStatsQuery = (traderAddress: string, protocol: ProtocolKeys | null) =>

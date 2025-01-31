@@ -1,25 +1,42 @@
-import { View } from "react-native"
-import { Menu } from "lucide-react-native"
+import React from "react"
+import { Text, TouchableOpacity, View } from "react-native"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { BlurView } from "expo-blur"
+import { DrawerNavigationProp } from "@react-navigation/drawer"
+import { ParamListBase } from "@react-navigation/native"
 
-import { User } from "~/lib/icons/Icons"
-import { Search } from "~/lib/icons/Search"
-import { Text } from "./ui/text"
+import { Menu } from "../lib/icons/Menu"
+import { Search } from "../lib/icons/Search"
+import Identicon from "./Identicon"
+import { Input } from "./ui/input"
 
-const Header = () => {
+type Props = {
+  navigation: DrawerNavigationProp<ParamListBase, string, undefined>
+}
+
+const Header = ({ navigation }: Props) => {
+  const { top } = useSafeAreaInsets()
+
   return (
-    <View className="flex-row items-center justify-between p-4">
-      <Menu />
-      <View className="absolute left-0 right-0 items-center">
-        <Text className="">PERPS</Text>
-      </View>
+    <BlurView intensity={10} style={{ flex: 1, paddingTop: top, backgroundColor: "#0F1321D9" }}>
+      <View className="h-[60px] flex-row items-center gap-10 px-4">
+        <TouchableOpacity
+          className="items-center justify-center rounded-full"
+          onPress={() => navigation.toggleDrawer()}
+        >
+          <Menu size={32} className="stroke-primary" />
+        </TouchableOpacity>
 
-      <View className="flex-row gap-3">
-        <Search color="white" />
-        <View className="rounded-full border border-primary">
-          <User />
+        <View className="flex-1 flex-row items-center gap-1 rounded-2xl border border-white/5 px-2">
+          <Search size={20} className="stroke-foreground" />
+          <Input className="flex-1 !border-transparent bg-gray-50 bg-transparent" />
         </View>
+
+        <Text>
+          <Identicon string="faewqsd" />
+        </Text>
       </View>
-    </View>
+    </BlurView>
   )
 }
 

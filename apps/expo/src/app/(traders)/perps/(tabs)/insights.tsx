@@ -1,12 +1,11 @@
 import { useMemo } from "react"
-import { TouchableOpacity, View } from "react-native"
-import { SafeAreaView } from "react-native-safe-area-context"
-import { Filter, SortDesc } from "lucide-react-native"
+import { View } from "react-native"
+import { useHeaderHeight } from "@react-navigation/elements"
 
 import { useTraderInsightsQuery } from "@shotgun/hooks/perps"
 
-import Header from "~/components/Header"
 import { Text } from "~/components/ui/text"
+import FiltersDialog from "~/Traders/components/FiltersDialog"
 import TradersComparison from "~/Traders/components/TradersComparison"
 
 import { Tier } from "@shotgun/types"
@@ -14,6 +13,7 @@ import { formatPercentage } from "@shotgun/utils/format"
 
 const Insights = () => {
   const { data } = useTraderInsightsQuery(Tier.ALL_TIME, [], [])
+  const headerHeight = useHeaderHeight()
 
   const { bullOrders, bearOrders, bullSentiment, shortSentiment, longVolume, shortVolume } =
     useMemo(() => {
@@ -42,20 +42,12 @@ const Insights = () => {
     }, [data?.global_stats])
 
   return (
-    <SafeAreaView className="h-full bg-background">
-      <Header />
-
-      <View className="mb-3 flex-row justify-end">
-        <TouchableOpacity className="p-4">
-          <SortDesc color="white" />
-        </TouchableOpacity>
-
-        <TouchableOpacity className="p-4">
-          <Filter />
-        </TouchableOpacity>
+    <View className="h-full bg-background" style={{ paddingTop: headerHeight }}>
+      <View className="flex-row justify-end">
+        <FiltersDialog />
       </View>
 
-      <View className="relative h-full">
+      <View>
         <View className="flex-row items-center justify-between border-t border-border-background p-4">
           <View className="w-full gap-2">
             <View className="flex-row justify-between">
@@ -92,7 +84,7 @@ const Insights = () => {
           shortVolume={shortVolume}
         />
       </View>
-    </SafeAreaView>
+    </View>
   )
 }
 

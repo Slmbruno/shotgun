@@ -3,8 +3,8 @@ import React from "react"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/Sheet"
 
 import { TraderStats } from "@shotgun/types"
+import { Spot } from "@shotgun/types/spots"
 
-import { Spot } from "~/app/(traders)/spots/types"
 import CopyTradeForm from "./CopyTradeForm"
 
 type Props = {

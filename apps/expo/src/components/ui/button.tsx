@@ -29,7 +29,7 @@ const buttonVariants = cva("group flex items-center justify-center rounded-md", 
   },
 })
 
-const buttonTextVariants = cva("native:text-base text-foreground text-sm font-medium", {
+const buttonTextVariants = cva("native:text-base text-sm font-medium text-foreground", {
   variants: {
     variant: {
       default: "text-primary-foreground",

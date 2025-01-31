@@ -7,6 +7,7 @@
     ".": {
       "default": "./src/index.ts"
     },
+    "./spots": "./src/spots/index.ts",
     "./timeSeries": "./src/timeSeries.ts",
     "./currencies": "./src/currencies.ts"
   },

@@ -21,7 +21,7 @@ const HuntGems = () => {
         </div>
 
         <div className="flex w-36 rounded-lg shadow-sm shadow-black/5">
-          <span className="text-muted-foreground -z-10 inline-flex items-center gap-1 rounded-s-lg border border-border bg-background px-3 text-sm">
+          <span className="-z-10 inline-flex items-center gap-1 rounded-s-lg border border-border bg-background px-3 text-sm text-muted-foreground">
             <Zap className="size-3 fill-yellow-400 stroke-yellow-400" />
             BUY
           </span>

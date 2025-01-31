@@ -20,10 +20,10 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
+import { Spot } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
 
 import { useAccountStore, useSettingsStore } from "~/stores"
-import { Spot } from "../../types"
 import { columns } from "./columns"
 import data from "./mockdata.json"
 

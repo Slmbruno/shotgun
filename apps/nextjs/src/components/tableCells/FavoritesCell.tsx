@@ -3,8 +3,8 @@ import { Check } from "lucide-react"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 
 import { TraderStats } from "@shotgun/types"
+import { Spot } from "@shotgun/types/spots"
 
-import { Spot } from "~/app/(traders)/spots/types"
 import { useAccountStore } from "../../stores"
 
 type Props = {

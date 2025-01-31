@@ -7,7 +7,7 @@ import HighchartsReact from "highcharts-react-official"
 import HighchartsMore from "highcharts/highcharts-more"
 import noData from "highcharts/modules/no-data-to-display"
 
-import { useTraderGeneralStatsQuery } from "../../_hooks"
+import { useTraderGeneralStatsQuery } from "@shotgun/hooks/perps"
 
 import Loader from "~/components/Loader"
 

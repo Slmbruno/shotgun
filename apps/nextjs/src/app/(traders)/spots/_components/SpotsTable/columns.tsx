@@ -8,10 +8,10 @@ import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { Spot } from "@shotgun/types/spots"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { env } from "~/env"
-import { Spot } from "../../types"
 
 const columnHelper = createColumnHelper<Spot>()
 

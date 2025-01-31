@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { ChainKeys } from "@shotgun/constants/chains"
+import { TokenAction } from "@shotgun/types/spots"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { queryKeys } from "../queryKeys"
-import { TokenAction } from "../types"
+import { queryKeys } from "./queryKeys"
 import { spotApiBaseUrl } from "./useSpotAddressStatsQuery"
 
 export type SpotTokenActionsQueryArgs = {

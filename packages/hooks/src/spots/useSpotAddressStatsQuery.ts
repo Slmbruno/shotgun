@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { ChainKeys } from "@shotgun/constants/chains"
+import { Spot } from "@shotgun/types/spots"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { queryKeys } from "../queryKeys"
-import { Spot } from "../types"
+import { queryKeys } from "./queryKeys"
 
 export const spotApiBaseUrl = "https://traders-spot.pulsar.finance/v1"
 

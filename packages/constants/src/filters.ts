@@ -9,6 +9,7 @@ enum FILTER_SYMBOL {
   NUMBER = "",
 }
 
+//TODO: types moved to @shotgun/types
 export type Filter = TraderStatsFilter & {
   isActive: boolean
   symbol: FILTER_SYMBOL

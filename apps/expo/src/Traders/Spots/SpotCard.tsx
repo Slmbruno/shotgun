@@ -6,23 +6,23 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { Text } from "~/components/ui/text"
 import UserAvatar from "~/components/UserAvatar"
 
-import type { TraderStats } from "@shotgun/types"
-import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
-import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { Spot } from "@shotgun/types/spots"
+import { cn, getEllapsedTime } from "@shotgun/utils"
+import { formatAddress, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 type Props = {
-  data: TraderStats
+  data: Spot
 }
 
-const TraderCard = ({ data }: Props) => {
+const SpotCard = ({ data }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
   const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
   return (
-    <Link href={`/${data.wallet_address}`} asChild>
+    <Link href={`/(traders)/perps/${data.wallet_address}/stats`} asChild>
       <Pressable
         onPress={() =>
           setLastSeenTraders({
@@ -36,7 +36,7 @@ const TraderCard = ({ data }: Props) => {
       >
         <View className="relative flex-row items-center justify-between bg-white/5 px-3 py-2">
           <View className="flex-row items-center gap-2">
-            <UserAvatar address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
+            <UserAvatar address={data.wallet_address} hasOpenTrade={false} />
 
             <Text className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</Text>
           </View>
@@ -48,9 +48,9 @@ const TraderCard = ({ data }: Props) => {
           )}
 
           <View className="flex-row items-center gap-2">
-            <Text className="text-text-muted">
+            {/* <Text className="text-text-muted">
               Last Trade {getTimeDifference(data.last_closed_trade)}
-            </Text>
+            </Text> */}
             {/* <Separator orientation="vertical" /> */}
             {/* <FavoritesButton traderAddress={data.wallet_address} /> */}
           </View>
@@ -70,10 +70,10 @@ const TraderCard = ({ data }: Props) => {
           <View className="flex-1 gap-0.5">
             <Text className="text-text-secondary">TRADES</Text>
             <Text>
-              {formatAmount(data.trade_count, {
+              {/* {formatAmount(data.trade_count, {
                 abbreviate: true,
                 precision: 1,
-              })}
+              })} */}
             </Text>
           </View>
 
@@ -87,4 +87,4 @@ const TraderCard = ({ data }: Props) => {
   )
 }
 
-export default TraderCard
+export default SpotCard

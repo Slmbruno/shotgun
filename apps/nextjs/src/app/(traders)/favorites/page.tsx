@@ -36,12 +36,12 @@ import {
 } from "~/components/ui/Select"
 
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
+import { Spot } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
 
 import { useAccountStore } from "~/stores"
 import { ProtocolKeys } from "../../../constants/protocols"
 import useSettingsStore from "../../../stores/useSettingsStore"
-import { Spot } from "../spots/types"
 import favoritesData from "./mockdata.json"
 
 const navItems: BottomMenuRoute[] = [

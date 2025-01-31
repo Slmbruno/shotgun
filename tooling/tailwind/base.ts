@@ -22,11 +22,12 @@ export default {
       },
       colors: {
         accent: {
-          DEFAULT: "#C4FFAF",
-          light: "#D9FBCD",
-          dark: "#94C284",
-          hover: "#A6F48B",
-          focus: "#EA1A5F",
+          DEFAULT: "#606B83",
+          foreground: "#A9B0D1",
+        },
+        popover: {
+          DEFAULT: "#0F1321",
+          foreground: "#ECEFF6",
         },
         primary: {
           DEFAULT: "#5C7CED",
@@ -34,7 +35,12 @@ export default {
           dark: "#94C284",
           hover: "#A6F48B",
           focus: "#EA1A5F",
+          foreground: "#ECEFF6",
         },
+        foreground: {
+          DEFAULT: "#ECEFF6",
+        },
+        muted: { foreground: "#A9B0D1" },
         background: {
           DEFAULT: "#0F1321",
           surface: "#181A27",

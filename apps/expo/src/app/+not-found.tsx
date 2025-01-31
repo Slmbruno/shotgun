@@ -7,7 +7,7 @@ const NotFoundScreen = () => {
     <>
       <Stack.Screen options={{ title: "Oops! Not Found" }} />
       <View className="flex-1 items-center justify-center bg-[#25292e]">
-        <Link href="/" className="text-xl underline">
+        <Link href="/(traders)/perps/(tabs)" className="text-xl underline">
           Go back to Home screen!
         </Link>
       </View>
