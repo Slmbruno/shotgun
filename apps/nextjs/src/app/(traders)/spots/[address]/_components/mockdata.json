@@ -9,5 +9,8 @@
   "average_volume": 23,
   "buy_orders": 15,
   "sell_orders": 15,
-  "win_rate": 54.98
+  "win_rate": 71.4,
+  "pnl": 22176,
+  "roi": 173.8,
+  "total_trades": 31
 }

@@ -11,8 +11,6 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Spot } from "@shotgun/types/spots"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { env } from "~/env"
-
 const columnHelper = createColumnHelper<Spot>()
 
 export const columns = [
@@ -58,19 +56,12 @@ export const columns = [
     id: "Copy",
     cell: ({ row }) => <CopyTradeCell data={row.original} />,
   }),
+  columnHelper.display({
+    header: "Unrealized PnL",
+    cell: ({ row }) => <Cell value={row.original.pnl} />,
+  }),
+  columnHelper.display({
+    header: "Unrealized ROI",
+    cell: ({ row }) => <Cell value={row.original.roi} percentage />,
+  }),
 ]
-
-if (env.NEXT_PUBLIC_DEV_ENV === "true") {
-  columns.push(
-    ...[
-      columnHelper.display({
-        header: "Unrealized PnL",
-        cell: ({ row }) => <Cell value={row.original.pnl} />,
-      }),
-      columnHelper.display({
-        header: "Unrealized ROI",
-        cell: ({ row }) => <Cell value={row.original.roi} percentage />,
-      }),
-    ]
-  )
-}

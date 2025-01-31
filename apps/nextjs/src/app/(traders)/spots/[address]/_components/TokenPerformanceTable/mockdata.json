@@ -1,7 +1,10 @@
 [
   {
+    "token": {
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-kNLWzWMSbrtDGHDxeUHxK-Ue6TsLk3GBRe1j31JzSTYleh71",
+      "denom": "AILOLI"
+    },
     "name": "AILOLI",
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-kNLWzWMSbrtDGHDxeUHxK-Ue6TsLk3GBRe1j31JzSTYleh71",
     "address": "wGwKJFjqNpTkcG9W87ghidPD6zJ9gRnnHDtHSPNpump",
     "chain": "SOLANA",
     "unrealized_roi": 94.7,
@@ -10,18 +13,21 @@
     "realized_pnl": null,
     "holdings_usd": 294.6,
     "holdings": 13300000,
-    "buy_amount": 5584.8,
+    "buy_avg": 5584.8,
     "avg_buy_price": 0.0004,
-    "sell_amount": 0,
+    "sell_avg": 0,
     "avg_sell_price": 0,
-    "buy_orders": 1,
-    "sell_orders": 0
+    "number_buys": 1,
+    "number_sells": 0
   },
 
   {
+    "token": {
+      "image": "https://cdn1.cdn-telegram.org/file/VkHqaDtBWzlMAAFsNdTG8FlgtGKBOiP-5uLDtNHBH1h24agcnSfDe9BcIAZsJhQsQNo9DUs-a5K43808qdGcmuWXvzQ0SooI0q3uD3vmjuNS0gc1K--OUVT97JQICFGlpor_GhlsuneH9l6HCGL2TkUIqVxtz3D2nQxPxX-zuRXz-nb7HSkvnktwsfFk2yUGZ4Pln7mMsL500fxoGcbtBErC4SFH7ud70c6BQh6lIJatJvM7yfvVC34GJtgo-7UEnDwH-gaMpZt4oe7Fd2sdtWjNQvWABMniy2C6Zj4zD6RKwHCSLwwfkWqYr_wVC7MQrwAmBYjXHhsMUJjRjR_3LA.jpg",
+      "denom": "Aegis"
+    },
     "name": "Aegis",
     "address": "552wpQEPCdXp2BoHfF6FAwhvhaEeV9zd6FLrtzsjpump",
-    "image": "https://cdn1.cdn-telegram.org/file/VkHqaDtBWzlMAAFsNdTG8FlgtGKBOiP-5uLDtNHBH1h24agcnSfDe9BcIAZsJhQsQNo9DUs-a5K43808qdGcmuWXvzQ0SooI0q3uD3vmjuNS0gc1K--OUVT97JQICFGlpor_GhlsuneH9l6HCGL2TkUIqVxtz3D2nQxPxX-zuRXz-nb7HSkvnktwsfFk2yUGZ4Pln7mMsL500fxoGcbtBErC4SFH7ud70c6BQh6lIJatJvM7yfvVC34GJtgo-7UEnDwH-gaMpZt4oe7Fd2sdtWjNQvWABMniy2C6Zj4zD6RKwHCSLwwfkWqYr_wVC7MQrwAmBYjXHhsMUJjRjR_3LA.jpg",
     "chain": "SOLANA",
     "unrealized_roi": -29.3,
     "unrealized_pnl": -2784.37,
@@ -29,17 +35,20 @@
     "realized_pnl": null,
     "holdings_usd": 6722.63,
     "holdings": 710400,
-    "buy_amount": 9507,
+    "buy_avg": 9507,
     "avg_buy_price": 0.0133,
-    "sell_amount": 0,
+    "sell_avg": 0,
     "avg_sell_price": 0,
-    "buy_orders": 1,
-    "sell_orders": 0
+    "number_buys": 1,
+    "number_sells": 0
   },
   {
+    "token": {
+      "image": "https://www.okx.com/cdn/web3/currency/token/501-DqrcZRHM9JuCUhnLyaWF7rLLjxE5h3MbiG7iferUpump-1.png/type=default_350_0?v=1736510042003",
+      "denom": "CATG"
+    },
     "name": "CATG",
     "address": "wGwKJFjqNpTkcG9W87ghidPD6zJ9gRnnHDtHSPNpump",
-    "image": "https://www.okx.com/cdn/web3/currency/token/501-DqrcZRHM9JuCUhnLyaWF7rLLjxE5h3MbiG7iferUpump-1.png/type=default_350_0?v=1736510042003",
     "chain": "SOLANA",
     "unrealized_roi": null,
     "unrealized_pnl": null,
@@ -47,17 +56,20 @@
     "realized_pnl": 19500,
     "holdings_usd": 0,
     "holdings": 0,
-    "buy_amount": 10300,
+    "buy_avg": 10300,
     "avg_buy_price": 0.0084,
-    "sell_amount": 29700,
+    "sell_avg": 29700,
     "avg_sell_price": 0.0244,
-    "buy_orders": 1,
-    "sell_orders": 4
+    "number_buys": 1,
+    "number_sells": 4
   },
   {
+    "token": {
+      "image": "https://s2.coinmarketcap.com/static/img/coins/64x64/34078.png",
+      "denom": "ELIZA"
+    },
     "name": "ELIZA",
     "address": "5voS9evDjxF589WuEub5i4ti7FWQmZCsAsyD5ucbuRqM",
-    "image": "https://s2.coinmarketcap.com/static/img/coins/64x64/34078.png",
     "chain": "SOLANA",
     "unrealized_roi": -59.3,
     "unrealized_pnl": -6434.34,
@@ -65,17 +77,20 @@
     "realized_pnl": 993.54,
     "holdings_usd": 4408.21,
     "holdings": 95396.01,
-    "buy_amount": 20500,
+    "buy_avg": 20500,
     "avg_buy_price": 0.0834,
-    "sell_amount": 10700,
+    "sell_avg": 10700,
     "avg_sell_price": 0.0708,
-    "buy_orders": 1,
-    "sell_orders": 0
+    "number_buys": 1,
+    "number_sells": 0
   },
   {
+    "token": {
+      "image": "https://s2.coinmarketcap.com/static/img/coins/64x64/35048.png",
+      "denom": "BABYSHARK"
+    },
     "name": "BABYSHARK",
     "address": "8nKP8Vc72pRZB6bhCy8D1UYf6ZjwYT859i6awyinpump",
-    "image": "https://s2.coinmarketcap.com/static/img/coins/64x64/35048.png",
     "chain": "SOLANA",
     "unrealized_roi": 2300,
     "unrealized_pnl": 122300,
@@ -83,17 +98,20 @@
     "realized_pnl": 33100,
     "holdings_usd": 127600,
     "holdings": 2200000,
-    "buy_amount": 31000,
+    "buy_avg": 31000,
     "avg_buy_price": 0.0023,
-    "sell_amount": 48600,
+    "sell_avg": 48600,
     "avg_sell_price": 0.0072,
-    "buy_orders": 2,
-    "sell_orders": 1
+    "number_buys": 2,
+    "number_sells": 1
   },
   {
+    "token": {
+      "image": "https://scontent.flis11-1.fna.fbcdn.net/v/t39.30808-6/301378618_459587446192580_4645244069752661176_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=EPbSW3f7iocQ7kNvgGrR1fG&_nc_oc=AdiF02vKAvflVk_rclmsVK6oO4OQ3bSrvggc8VUTIL5LLj5o14fCwL8DcUun91tvLBmqOZ9ObVpu0udFvRggfMlb&_nc_zt=23&_nc_ht=scontent.flis11-1.fna&_nc_gid=A4wY8AY-l3Eqq1NDFmhZd23&oh=00_AYAIv3Uqgw5gPvw_tpXxrRk4_ywYFqzXou4Oy97qmZUuVw&oe=678AC57E",
+      "denom": "BUZZ"
+    },
     "name": "BUZZ",
     "address": "9DHe3pycTuymFk4H4bbPoAJ4hQrr2kaLDF6J6aAKpump",
-    "image": "https://scontent.flis11-1.fna.fbcdn.net/v/t39.30808-6/301378618_459587446192580_4645244069752661176_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=EPbSW3f7iocQ7kNvgGrR1fG&_nc_oc=AdiF02vKAvflVk_rclmsVK6oO4OQ3bSrvggc8VUTIL5LLj5o14fCwL8DcUun91tvLBmqOZ9ObVpu0udFvRggfMlb&_nc_zt=23&_nc_ht=scontent.flis11-1.fna&_nc_gid=A4wY8AY-l3Eqq1NDFmhZd23&oh=00_AYAIv3Uqgw5gPvw_tpXxrRk4_ywYFqzXou4Oy97qmZUuVw&oe=678AC57E",
     "chain": "SOLANA",
     "unrealized_roi": null,
     "unrealized_pnl": null,
@@ -101,11 +119,11 @@
     "realized_pnl": 2559.14,
     "holdings_usd": 0,
     "holdings": 0,
-    "buy_amount": 2166.23,
+    "buy_avg": 2166.23,
     "avg_buy_price": 0.0559,
-    "sell_amount": 4725.37,
+    "sell_avg": 4725.37,
     "avg_sell_price": 0.0122,
-    "buy_orders": 1,
-    "sell_orders": 2
+    "number_buys": 1,
+    "number_sells": 2
   }
 ]

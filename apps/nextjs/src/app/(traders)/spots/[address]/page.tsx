@@ -19,6 +19,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 import { useIsDesktop } from "../../../../hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
+import { useSpotAddressStatsQuery } from "@shotgun/hooks/spots"
 
 import BottomMenu, { BottomMenuRoute } from "../../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../components/ui/Tooltip"
@@ -28,12 +29,14 @@ import SpotStats from "./_components/SpotStats"
 import TokenPerformanceTable from "./_components/TokenPerformanceTable"
 import TradeActivityTable from "./_components/TradeActivityTable"
 import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButton"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { ChainKeys } from "@shotgun/constants/chains"
 import { Tier } from "@shotgun/types"
-import { getEllapsedTime } from "@shotgun/utils"
+import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { envEnabledProtocols } from "~/constants/protocols"
@@ -66,7 +69,10 @@ const SpotTraderPage = () => {
   const [protocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
   const aggregatedTierStatsQuery = useTierStatsQuery(address, null, Tier.ALL_TIME)
-  // const spotAddressStatsQuery = useSpotAddressStatsQuery({ address, chain })
+  const spotAddressStatsQuery = useSpotAddressStatsQuery({ address, chain: ChainKeys.SOLANA })
+
+  const statsQuery =
+    env.NEXT_PUBLIC_DEV_ENV === "true" ? spotAddressStatsQuery : aggregatedTierStatsQuery
 
   const favoritesQuery = useGetFavorites()
 
@@ -77,7 +83,7 @@ const SpotTraderPage = () => {
 
   const renderContent = () => {
     if (activeTab === "Token Performance") {
-      return <TokenPerformanceTable />
+      return <TokenPerformanceTable address={address} />
     }
 
     if (activeTab === "Trader Activity") {
@@ -120,11 +126,10 @@ const SpotTraderPage = () => {
               <p className="text-base">{formatAddress(address)}</p>
             )}
 
-            {aggregatedTierStatsQuery.isLoading ? (
+            {statsQuery.isLoading ? (
               <Skeleton className="flex size-4 rounded-full" />
             ) : (
-              // getTraderTag(spotAddressStatsQuery.data?.avg_volume || 0)
-              <>--/--</>
+              getTraderTag(statsQuery.data?.avg_volume ?? 0)
             )}
 
             <div className="mr-1 h-4 w-px bg-border-secondary" />
@@ -145,40 +150,41 @@ const SpotTraderPage = () => {
               </TooltipContent>
             </Tooltip>
 
-            {env.NEXT_PUBLIC_DEV_ENV === "true" && (
-              <>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button>
-                      <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
-                    </button>
-                  </TooltipTrigger>
+            <FeatureEnabled featureFlag="DEV_ENV">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button>
+                    <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
+                  </button>
+                </TooltipTrigger>
 
-                  <TooltipContent>
-                    <p>Blacklist</p>
-                  </TooltipContent>
-                </Tooltip>
+                <TooltipContent>
+                  <p>Blacklist</p>
+                </TooltipContent>
+              </Tooltip>
 
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button>
-                      <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
-                    </button>
-                  </TooltipTrigger>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button>
+                    <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
+                  </button>
+                </TooltipTrigger>
 
-                  <TooltipContent>
-                    <p>Edit</p>
-                  </TooltipContent>
-                </Tooltip>
-              </>
-            )}
+                <TooltipContent>
+                  <p>Edit</p>
+                </TooltipContent>
+              </Tooltip>
+            </FeatureEnabled>
           </div>
 
           <div className="flex items-center gap-4">
-            {lastSeen[address] && env.NEXT_PUBLIC_DEV_ENV === "true" && (
-              <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
+            {lastSeen[address] && (
+              <FeatureEnabled featureFlag="DEV_ENV">
+                <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
+              </FeatureEnabled>
             )}
-            <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+
+            <CopyTradeSheet data={statsQuery.data}>
               <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
                 COPY TRADER
               </button>
@@ -236,7 +242,7 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+        <CopyTradeSheet data={statsQuery.data}>
           <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
             COPY TRADER
           </button>

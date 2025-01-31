@@ -1,5 +1,6 @@
 import React from "react"
 
+import { useSpotAddressStatsQuery } from "@shotgun/hooks/spots"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import PortfolioStats from "~/app/(traders)/perps/[address]/_components/PortfolioStats"
@@ -8,11 +9,13 @@ import StatsCarousel from "~/app/(traders)/perps/[address]/_components/StatsCaro
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
+import { ChainKeys } from "@shotgun/constants/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { ProtocolKeys } from "~/constants/protocols"
-import data from "./mockdata.json"
+import { env } from "~/env"
+import mockdata from "./mockdata.json"
 import tierData from "./mockdata2.json"
 
 interface WrapperProps {
@@ -30,9 +33,16 @@ interface Props {
 }
 
 const SpotStats = ({ traderAddress, protocol }: Props) => {
-  const spotAddressStatsQuery = { data: data, isLoading: false }
   // const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, Tier.ALL_TIME) //TODO: remove
   const tierStatsQuery = { data: tierData, isLoading: false }
+
+  const apiQuery = useSpotAddressStatsQuery({
+    address: traderAddress,
+    chain: ChainKeys.SOLANA,
+  })
+
+  const spotAddressStatsQuery =
+    env.NEXT_PUBLIC_DEV_ENV === "true" ? apiQuery : { data: mockdata, isLoading: false }
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
@@ -44,7 +54,8 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell className="font-bold" value={22176} />
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+            <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Realised PnL</p>
@@ -66,7 +77,13 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell percentage className="font-bold" colorCoded={false} value={173.8} />
+            <Cell
+              percentage
+              className="font-bold"
+              colorCoded={false}
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+              value={spotAddressStatsQuery.data?.roi}
+            />
           )}
         </div>
         <p className="text-[#ABAEB9]">Realized ROI</p>
@@ -77,7 +94,13 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell percentage colorCoded={false} className="font-bold" value={105.4} />
+            <Cell
+              percentage
+              colorCoded={false}
+              className="font-bold"
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+              value={spotAddressStatsQuery.data?.roi}
+            />
           )}
         </div>
         <p className="text-[#ABAEB9]">Unrealized ROI</p>
@@ -88,7 +111,7 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            <Cell percentage className="font-bold" value={71.4} />
+            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.win_rate} />
           )}
         </div>
         <p className="text-[#ABAEB9]">Win Rate</p>
@@ -100,9 +123,17 @@ const SpotStats = ({ traderAddress, protocol }: Props) => {
             <Skeleton className="flex h-8 w-32" />
           ) : (
             <p className="font-bold">
-              {31}{" "}
+              {Number(spotAddressStatsQuery.data?.total_trades)}{" "}
               <span className="text-xs font-normal text-[#80C69A]">
-                {20} / <span className="font-normal text-[#E57070]">{11}</span>
+                {env.NEXT_PUBLIC_DEV_ENV === "true" ? (
+                  <>
+                    --/-- / <span className="font-normal text-[#E57070]">--/--</span>
+                  </>
+                ) : (
+                  <>
+                    {20} / <span className="font-normal text-[#E57070]">{11}</span>
+                  </>
+                )}
               </span>
             </p>
           )}

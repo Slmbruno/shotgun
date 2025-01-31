@@ -7,6 +7,7 @@ import { Image } from "~/components/ui"
 
 import { formatAmount } from "@shotgun/utils/format"
 
+import { env } from "~/env"
 import { TempTokenAction } from "."
 
 const columnHelper = createColumnHelper<TempTokenAction>()
@@ -18,11 +19,11 @@ export const columns = [
       <div className="flex items-center gap-2">
         <Image
           alt=""
-          src={row.original.image}
+          src={row.original.token.image}
           className="size-8 rounded-full border border-border"
         />
         <div>
-          <p className="font-bold">{row.original.name}</p>
+          <p className="font-bold">{row.original.token.denom}</p>
           <p className="text-[#C7CDDA]">{row.original.chain}</p>
         </div>
       </div>
@@ -31,14 +32,22 @@ export const columns = [
   columnHelper.display({
     header: "Unrealized PnL",
     cell: ({ row }) => {
-      if (row.original.unrealized_pnl === null && row.original.unrealized_roi === null) {
-        return <p className="text-[#777E8C]">SELL ALL</p>
-      }
+      if (env.NEXT_PUBLIC_DEV_ENV !== "true")
+        if (row.original.unrealized_pnl === null && row.original.unrealized_roi === null) {
+          return <p className="text-[#777E8C]">SELL ALL</p>
+        }
 
       return (
         <div className="text-end">
-          <Cell value={row.original.unrealized_pnl} decimals={2} />
-          <Cell value={row.original.unrealized_roi} percentage className="text-xs" />
+          <Cell
+            value={env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.unrealized_pnl}
+            decimals={2}
+          />
+          <Cell
+            value={env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.unrealized_roi}
+            percentage
+            className="text-xs"
+          />
         </div>
       )
     },
@@ -46,14 +55,19 @@ export const columns = [
   columnHelper.display({
     header: "Realized PnL",
     cell: ({ row }) => {
-      if (row.original.realized_pnl === null && row.original.realized_roi === null) {
-        return <p className="text-[#777E8C]">HODL</p>
-      }
+      if (env.NEXT_PUBLIC_DEV_ENV === "false")
+        if (row.original.realized_pnl === null && row.original.realized_roi === null) {
+          return <p className="text-[#777E8C]">HODL</p>
+        }
 
       return (
         <div className="text-end">
           <Cell value={row.original.realized_pnl} decimals={2} />
-          <Cell value={row.original.realized_roi} percentage className="text-xs" />
+          <Cell
+            value={env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.realized_roi}
+            percentage
+            className="text-xs"
+          />
         </div>
       )
     },
@@ -62,9 +76,15 @@ export const columns = [
     header: "Holdings",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.holdings_usd} decimals={2} />
+        <Cell
+          colorCoded={false}
+          value={env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.holdings_usd}
+          decimals={2}
+        />
         <p className="text-text-muted">
-          {formatAmount(row.original.holdings, { abbreviate: true })}
+          {formatAmount(env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.holdings, {
+            abbreviate: true,
+          })}
         </p>
       </div>
     ),
@@ -73,8 +93,10 @@ export const columns = [
     header: "Buy (Avg.)",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.buy_amount} decimals={2} />
-        <p className="text-text-muted">{row.original.avg_sell_price}</p>
+        <Cell colorCoded={false} value={row.original.buy_avg} decimals={2} />
+        <p className="text-text-muted">
+          {env.NEXT_PUBLIC_DEV_ENV === "true" ? "--/--" : row.original.avg_sell_price}
+        </p>
       </div>
     ),
   }),
@@ -82,7 +104,7 @@ export const columns = [
     header: "Sell (Avg.)",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.sell_amount} decimals={2} />
+        <Cell colorCoded={false} value={row.original.sell_avg} decimals={2} />
         <p className="text-text-muted">{row.original.avg_sell_price}</p>
       </div>
     ),
@@ -91,8 +113,8 @@ export const columns = [
     header: "30d Txs ",
     cell: ({ row }) => (
       <div className="text-text-muted">
-        <span className="text-[#80C69A]">{row.original.buy_orders}</span>/
-        <span className="text-[#E57070]">{row.original.sell_orders}</span>
+        <span className="text-[#80C69A]">{row.original.number_buys}</span>/
+        <span className="text-[#E57070]">{row.original.number_sells}</span>
       </div>
     ),
   }),

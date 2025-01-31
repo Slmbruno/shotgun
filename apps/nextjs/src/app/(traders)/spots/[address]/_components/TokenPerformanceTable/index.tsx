@@ -1,9 +1,12 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
+import { useSpotTokenActionsQuery } from "@shotgun/hooks/spots"
+
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -18,16 +21,19 @@ import {
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "@shotgun/constants/chains"
+import { Token } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
+import { env } from "~/env"
 import { columns } from "./columns"
-import data from "./mockdata.json"
+import mockdata from "./mockdata.json"
 import SpotDetailsSheet from "./SpotDetailsSheet"
 
 export type TempTokenAction = {
   name: string
   image: string
   address: string
+  token: Token
   chain: ChainKeys
   realized_roi: number | null
   realized_pnl: number | null
@@ -35,15 +41,19 @@ export type TempTokenAction = {
   unrealized_pnl: number | null
   holdings_usd: number
   holdings: number
-  buy_amount: number
+  buy_avg: number
   avg_buy_price: number
-  sell_amount: number
+  sell_avg: number
   avg_sell_price: number
-  buy_orders: number
-  sell_orders: number
+  number_buys: number
+  number_sells: number
 }
 
-const TokenPerformanceTable = () => {
+type Props = {
+  address: string
+}
+
+const TokenPerformanceTable = ({ address }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TempTokenAction | null>(null)
 
@@ -53,9 +63,31 @@ const TokenPerformanceTable = () => {
     spotAddress: parseAsString,
   })
 
+  const { data: tableData, isLoading } = useSpotTokenActionsQuery({
+    address,
+    limit: pageSize,
+    offset: page * pageSize,
+  })
+
+  const data = useMemo(() => {
+    if (env.NEXT_PUBLIC_DEV_ENV !== "true") {
+      return mockdata
+    }
+
+    if (isLoading) {
+      return Array(pageSize).fill({}) as TempTokenAction[]
+    }
+
+    return tableData ?? []
+  }, [isLoading, pageSize, tableData])
+
+  const columnsData = useMemo(
+    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    [isLoading]
+  )
   const table = useReactTable<TempTokenAction>({
     data: data as TempTokenAction[],
-    columns,
+    columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,

@@ -1,9 +1,11 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
+
+import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -23,26 +25,24 @@ import { SortDir } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
 
+import { env } from "~/env"
 import { useAccountStore, useSettingsStore } from "~/stores"
 import { columns } from "./columns"
-import data from "./mockdata.json"
 
 export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
 
 type SortType = (typeof sortByArray)[number]
 
 type Props = {
-  // tableData?: Spot[]
-  mockData?: Spot[]
+  tableData?: Spot[]
   isLoading: boolean
 }
 
-const SpotsTable = ({ mockData, isLoading }: Props) => {
+const SpotsTable = ({ tableData, isLoading }: Props) => {
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
   const pagination = useSettingsStore((s) => s.pagination)
-  const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
   const { resetPagination } = useSettingsStore((s) => s.actions)
 
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
@@ -58,15 +58,23 @@ const SpotsTable = ({ mockData, isLoading }: Props) => {
     favorites: parseAsBoolean,
   })
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        "Unrealized PnL": env.NEXT_PUBLIC_DEV_ENV === "true",
+        "Unrealized ROI": env.NEXT_PUBLIC_DEV_ENV === "true",
+      }),
+      []
+    )
+  )
 
-  // const data = useMemo(() => {
-  //   if (isLoading) {
-  //     return Array(pageSize).fill({}) as Spot[]
-  //   }
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(pageSize).fill({}) as Spot[]
+    }
 
-  //   return tableData ?? []
-  // }, [isLoading, pageSize, tableData])
+    return tableData ?? []
+  }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
     () =>
@@ -77,7 +85,7 @@ const SpotsTable = ({ mockData, isLoading }: Props) => {
   )
 
   const table = useReactTable<Spot>({
-    data: mockData ?? data,
+    data,
     columns: columnsData,
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),

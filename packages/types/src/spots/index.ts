@@ -7,6 +7,7 @@ export type Spot = {
   avg_order: number
   total_trades: number
   win_rate: number
+  avg_volume?: number
 }
 
 export type TokenAction = {

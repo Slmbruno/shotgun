@@ -148,7 +148,7 @@ const MyWalletPage = () => {
       return <CopiersTable />
     }
     if (activeTab === "Token Performance") {
-      return <TokenPerformanceTable />
+      return <TokenPerformanceTable address={traderAddress} />
     }
 
     if (activeTab === "Trader Activity") {
