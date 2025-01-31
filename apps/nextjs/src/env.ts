@@ -17,6 +17,7 @@ export const env = createEnv({
     NEXT_PUBLIC_DEV_ENV: z.string(),
     NEXT_PUBLIC_ENABLED_PROTOCOLS: z.string(),
     NEXT_PUBLIC_DISABLED_PAGE: z.string(),
+    NEXT_PUBLIC_QA_TESTING: z.string().optional(),
   },
 
   /**
@@ -33,6 +34,8 @@ export const env = createEnv({
     NEXT_PUBLIC_DEV_ENV: process.env.NEXT_PUBLIC_DEV_ENV,
     NEXT_PUBLIC_ENABLED_PROTOCOLS: process.env.NEXT_PUBLIC_ENABLED_PROTOCOLS,
     NEXT_PUBLIC_DISABLED_PAGE: process.env.NEXT_PUBLIC_DISABLED_PAGE,
+
+    NEXT_PUBLIC_QA_TESTING: process.env.NEXT_PUBLIC_QA_TESTING,
   },
   skipValidation: !!process.env.CI || process.env.npm_lifecycle_event === "lint",
 })

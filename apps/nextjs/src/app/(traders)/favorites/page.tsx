@@ -18,7 +18,7 @@ import useFavoritesTraderInsightsQuery from "./_hooks/useFavoritesTraderInsights
 import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import { TraderInsights } from "../perps/_components"
-import FlashBuyDialog from "../perps/_components/FlashBuySheet"
+import FlashBuySheet from "../perps/_components/FlashBuySheet"
 import ProtocolsDialog from "../perps/_components/ProtocolsDialog"
 import TradersTable, { sortByArray } from "../perps/_components/TradersTable"
 import SpotsTable from "../spots/_components/SpotsTable"
@@ -148,7 +148,7 @@ const FavoritesPage = () => {
               ]}
             />
           </div>
-          <FlashBuyDialog />
+          <FlashBuySheet />
         </div>
 
         <div className="flex min-h-0 flex-1 gap-2">
