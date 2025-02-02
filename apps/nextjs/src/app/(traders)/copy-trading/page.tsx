@@ -63,27 +63,31 @@ const CopyTradingPage = () => {
             ]}
           />
 
-          <Button
-            size="sm"
-            variant="outline"
-            className="gap-2"
-            onClick={() => {
-              toast.success(isPaused ? "Copy Trade Running Smoothly" : "Paused Successfully")
-              setIsPaused(!isPaused)
-            }}
-          >
-            {isPaused ? (
-              <>
-                <Play size={16} className="stroke-primary" />
-                Restart All
-              </>
-            ) : (
-              <>
-                <Pause size={16} />
-                Pause All
-              </>
-            )}
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button size="sm">Create Vault</Button>
+
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-2"
+              onClick={() => {
+                toast.success(isPaused ? "Copy Trade Running Smoothly" : "Paused Successfully")
+                setIsPaused(!isPaused)
+              }}
+            >
+              {isPaused ? (
+                <>
+                  <Play size={16} className="stroke-primary" />
+                  Restart All
+                </>
+              ) : (
+                <>
+                  <Pause size={16} />
+                  Pause All
+                </>
+              )}
+            </Button>
+          </div>
         </div>
 
         <div className="flex min-h-0 flex-1 gap-2">
