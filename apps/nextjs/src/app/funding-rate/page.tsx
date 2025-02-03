@@ -21,6 +21,7 @@ import FRStats from "./components/FRStats"
 import FundingRateChart from "./components/FundingRateChart"
 import FundingRateTable from "./components/FundingRateTable"
 import Heatmap from "./components/Heatmap"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
 
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "@shotgun/types"
@@ -68,7 +69,9 @@ function FundingRate() {
         <title>Funding Rate</title>
       </Head>
 
-      <Heatmap />
+      <FeatureEnabled featureFlag="QA_TESTING">
+        <Heatmap />
+      </FeatureEnabled>
 
       <FundingRateTable
         protocols={protocols}

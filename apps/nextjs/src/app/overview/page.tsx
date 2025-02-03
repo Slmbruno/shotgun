@@ -25,6 +25,7 @@ import {
 import InfoPanel from "./components/InfoPanel"
 import Referrals from "./components/Referrals"
 import AddCommentDialog from "./components/SocialFeed/AddCommentDialog"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import { env } from "~/env"
 import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
@@ -124,7 +125,7 @@ function Overview() {
                   <h2 className="lg: text-base text-text-secondary">Favorites</h2>
                 </div>
                 <Link
-                  href={"/markets"}
+                  href="/markets"
                   className="rounded-[10px] px-2 py-1.5 text-xs text-text-secondary hover:bg-[#222535]"
                 >
                   Show More
@@ -147,7 +148,7 @@ function Overview() {
                   <h2 className="lg: text-base text-text-secondary">Stable Coin Supply</h2>
                 </div>
                 <Link
-                  href={"/markets"}
+                  href="/markets"
                   className="rounded-[10px] px-2 py-1.5 text-xs text-text-secondary hover:bg-[#222535]"
                 >
                   Show More
@@ -166,12 +167,14 @@ function Overview() {
               </div>
             )}
 
-            <div className="col-span-2 flex flex-col gap-3 lg:gap-4">
-              <div className="flex justify-between pl-4 pr-2">
-                <h2 className="lg: text-base">Copiers</h2>
+            <FeatureEnabled featureFlag="QA_TESTING">
+              <div className="col-span-2 flex flex-col gap-3 lg:gap-4">
+                <div className="flex justify-between pl-4 pr-2">
+                  <h2 className="lg: text-base">Copiers</h2>
+                </div>
+                <CopiersTable />
               </div>
-              <CopiersTable />
-            </div>
+            </FeatureEnabled>
           </div>
         </div>
 
