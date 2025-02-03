@@ -8,6 +8,7 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import MainTab from "../(traders)/perps/_components/MainTab"
 import VaultsTable from "./_components/VaultsTable"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Button } from "~/components/ui"
 
@@ -68,10 +69,14 @@ const StrategyCard = ({ vault }: Props) => {
           <p className="font-bold">{vault.runtime}d</p>
         </div>
       </div>
-      <Button>Copy</Button>
+
+      <FeatureEnabled featureFlag="QA_TESTING">
+        <Button>Copy</Button>
+      </FeatureEnabled>
     </div>
   )
 }
+
 const StrategiesPage = () => {
   const [{ activeTab }, setParams] = useQueryStates({
     activeTab: parseAsStringLiteral(tabs).withDefault("allVaults"),

@@ -1,9 +1,11 @@
 "use client"
 
-import React from "react"
+import React, { useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, useQueryStates } from "nuqs"
+
+import { useColumnVisibility } from "~/hooks"
 
 import {
   HeaderTableRow,
@@ -20,6 +22,7 @@ import {
 
 import { cn } from "@shotgun/utils"
 
+import { env } from "~/env"
 import data from "../../mockdata.json"
 import { Vault } from "../../types"
 import { columns } from "./columns"
@@ -30,9 +33,20 @@ const VaultsTable = () => {
   })
 
   const router = useRouter()
+
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        Copy: env.NEXT_PUBLIC_QA_TESTING === "true",
+      }),
+      []
+    )
+  )
   const table = useReactTable<Vault>({
     data,
     columns,
+    state: { columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,

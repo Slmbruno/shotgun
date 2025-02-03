@@ -46,7 +46,7 @@ export const columns = [
     cell: ({ row }) => <Cell value={row.original.tvl} />,
   }),
   columnHelper.display({
-    id: "copy",
+    id: "Copy",
     cell: () => <Button variant="outline">Copy</Button>,
   }),
 ]
