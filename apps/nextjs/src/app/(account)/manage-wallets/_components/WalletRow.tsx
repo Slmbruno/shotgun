@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { Check, Wallet as WalletIcon } from "lucide-react"
 
 import DepositDialog from "../../_components/DepositDialog"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button, Checkbox } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
@@ -59,10 +60,12 @@ const WalletRow = ({ wallet }: Props) => {
           </div>
         </div>
 
-        <div className="flex flex-1 gap-4">
-          <DepositDialog title="Add Funds" variant />
-          <Button variant="outline">Withdraw</Button>
-        </div>
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <div className="flex flex-1 gap-4">
+            <DepositDialog title="Add Funds" variant />
+            <Button variant="outline">Withdraw</Button>
+          </div>
+        </FeatureEnabled>
 
         <div className="flex gap-2">
           <ConfirmationDialog apiKey={wallet.apiKey} />

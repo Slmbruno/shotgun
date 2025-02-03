@@ -16,8 +16,6 @@ type FeatureFlagRule = {
 export const FEATURE_FLAGS = {
   DEV_ENV: env.NEXT_PUBLIC_DEV_ENV === "true",
   QA_TESTING: env.NEXT_PUBLIC_QA_TESTING === "true",
-  // DISABLED_FEATURE: false,
-  // EXPERIMENTAL_FEATURE: false,
   // MULTIPLE_ALLOWANCES: [
   //   { percentageOfUsers: 0.25, userRoles: ["user"] },
   //   { userRoles: ["admin", "tester"] },

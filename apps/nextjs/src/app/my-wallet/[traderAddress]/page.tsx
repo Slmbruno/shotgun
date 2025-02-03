@@ -273,22 +273,24 @@ const MyWalletPage = () => {
         </div>
 
         {myWallet && (
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3">
-              <p className="text-4xl font-bold">{formatCurrency(123.23)}</p>
-              <div className="text-base">
-                <p>Remaining in wallet</p>
-                <p>USDC deposited on Arbitrum</p>
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-3">
+                <p className="text-4xl font-bold">{formatCurrency(123.23)}</p>
+                <div className="text-base">
+                  <p>Remaining in wallet</p>
+                  <p>USDC deposited on Arbitrum</p>
+                </div>
+              </div>
+
+              <div className="flex w-full gap-4">
+                <DepositDialog />
+                <Button className="w-full" variant="outline">
+                  Withdraw
+                </Button>
               </div>
             </div>
-
-            <div className="flex w-full gap-4">
-              <DepositDialog />
-              <Button className="w-full" variant="outline">
-                Withdraw
-              </Button>
-            </div>
-          </div>
+          </FeatureEnabled>
         )}
 
         <div className="flex items-center gap-4">

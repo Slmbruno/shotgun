@@ -9,6 +9,7 @@ import { useCurrencyFormatter } from "~/hooks"
 import CopyTradeActionsCell from "~/app/(traders)/perps/_components/CopiersTable/CopyTradeActionsCell"
 import MainTab from "~/app/(traders)/perps/_components/MainTab"
 import CopyTradeForm from "~/app/(traders)/perps/[address]/_components/CopyTradeForm"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import CopyButton from "~/components/ui/CopyButton"
 import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"
@@ -63,7 +64,9 @@ const CopierSheet = ({ isOpen, onClose, copierAddress, defaultTab = "activity" }
               </div>
 
               <div>
-                <CopyTradeActionsCell edit={false} address={copierAddress} />
+                <FeatureEnabled featureFlag="QA_TESTING">
+                  <CopyTradeActionsCell edit={false} address={copierAddress} />
+                </FeatureEnabled>
               </div>
             </div>
 

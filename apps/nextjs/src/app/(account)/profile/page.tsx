@@ -91,6 +91,7 @@ const ProfilePage = () => {
                 </Button>
               </div>
             </div>
+
             <Card title="Asset Breakdown">
               <div className="flex justify-between px-4 py-2">
                 <p>{formatAmount(wallet.balance)}</p>
@@ -99,6 +100,7 @@ const ProfilePage = () => {
                 </p>
               </div>
             </Card>
+
             <Card title="My Wallets">
               {wallets.map((entry) => (
                 <div key={entry.apiKey} className="flex justify-between px-4 py-2">
