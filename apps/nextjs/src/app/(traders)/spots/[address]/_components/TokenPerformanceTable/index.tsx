@@ -1,10 +1,11 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useCallback, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
 import { useSpotTokenActionsQuery } from "@shotgun/hooks/spots"
+import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -69,6 +70,10 @@ const TokenPerformanceTable = ({ address }: Props) => {
     offset: page * pageSize,
   })
 
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
+  )
+
   const data = useMemo(() => {
     if (env.NEXT_PUBLIC_DEV_ENV !== "true") {
       return mockdata
@@ -88,6 +93,8 @@ const TokenPerformanceTable = ({ address }: Props) => {
   const table = useReactTable<TempTokenAction>({
     data: data as TempTokenAction[],
     columns: columnsData,
+    state: { columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,

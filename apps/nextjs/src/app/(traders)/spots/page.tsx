@@ -15,6 +15,7 @@ import CopyTradeSheet from "../perps/[address]/_components/CopyTradeSheet"
 import SpotsTable, { sortByArray } from "./_components/SpotsTable"
 import mockdata from "./_components/SpotsTable/mockdata.json"
 import Card from "~/components/Card"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import { ChainKeys } from "@shotgun/constants/chains"
 import { SortDir } from "@shotgun/types"
@@ -73,15 +74,17 @@ const SpotTradersPage = () => {
           ]}
         />
 
-        {activeTab === "discovery" ? (
-          <FlashBuyDialog />
-        ) : (
-          <CopyTradeSheet title="Create Copy Trade">
-            <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
-              Create Copy Trade
-            </button>
-          </CopyTradeSheet>
-        )}
+        <FeatureEnabled featureFlag="QA_TESTING">
+          {activeTab === "discovery" ? (
+            <FlashBuyDialog />
+          ) : (
+            <CopyTradeSheet title="Create Copy Trade">
+              <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
+                Create Copy Trade
+              </button>
+            </CopyTradeSheet>
+          )}
+        </FeatureEnabled>
       </div>
 
       <div className="flex min-h-0 flex-1 gap-2">

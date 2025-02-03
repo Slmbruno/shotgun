@@ -184,11 +184,13 @@ const SpotTraderPage = () => {
               </FeatureEnabled>
             )}
 
-            <CopyTradeSheet data={statsQuery.data}>
-              <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-                COPY TRADER
-              </button>
-            </CopyTradeSheet>
+            <FeatureEnabled featureFlag="QA_TESTING">
+              <CopyTradeSheet data={statsQuery.data}>
+                <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+                  COPY TRADER
+                </button>
+              </CopyTradeSheet>
+            </FeatureEnabled>
           </div>
         </div>
 

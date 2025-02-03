@@ -28,6 +28,7 @@ import TraderStats from "~/app/(traders)/perps/[address]/_components/TraderStats
 import SpotStats from "~/app/(traders)/spots/[address]/_components/SpotStats"
 import TokenPerformanceTable from "~/app/(traders)/spots/[address]/_components/TokenPerformanceTable"
 import TradeActivityTable from "~/app/(traders)/spots/[address]/_components/TradeActivityTable"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import Loader from "~/components/Loader"
 import { Button, Skeleton, TabSwitch } from "~/components/ui"
@@ -297,11 +298,13 @@ const MyWalletPage = () => {
             </p>
           )}
 
-          <CopyTradeSheet>
-            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-              {myWallet ? "Create Copy Trade" : "COPY TRADER"}
-            </button>
-          </CopyTradeSheet>
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <CopyTradeSheet>
+              <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+                {myWallet ? "Create Copy Trade" : "COPY TRADER"}
+              </button>
+            </CopyTradeSheet>
+          </FeatureEnabled>
         </div>
       </div>
 

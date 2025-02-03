@@ -17,6 +17,7 @@ import { useIsDesktop } from "~/hooks"
 
 import CopiersTable from "../perps/_components/CopiersTable"
 import MainTab from "../perps/_components/MainTab"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"
 
 import { ProtocolKeys } from "~/constants/protocols"
@@ -63,31 +64,33 @@ const CopyTradingPage = () => {
             ]}
           />
 
-          <div className="flex items-center gap-2">
-            <Button size="sm">Create Vault</Button>
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <div className="flex items-center gap-2">
+              <Button size="sm">Create Vault</Button>
 
-            <Button
-              size="sm"
-              variant="outline"
-              className="gap-2"
-              onClick={() => {
-                toast.success(isPaused ? "Copy Trade Running Smoothly" : "Paused Successfully")
-                setIsPaused(!isPaused)
-              }}
-            >
-              {isPaused ? (
-                <>
-                  <Play size={16} className="stroke-primary" />
-                  Restart All
-                </>
-              ) : (
-                <>
-                  <Pause size={16} />
-                  Pause All
-                </>
-              )}
-            </Button>
-          </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="gap-2"
+                onClick={() => {
+                  toast.success(isPaused ? "Copy Trade Running Smoothly" : "Paused Successfully")
+                  setIsPaused(!isPaused)
+                }}
+              >
+                {isPaused ? (
+                  <>
+                    <Play size={16} className="stroke-primary" />
+                    Restart All
+                  </>
+                ) : (
+                  <>
+                    <Pause size={16} />
+                    Pause All
+                  </>
+                )}
+              </Button>
+            </div>
+          </FeatureEnabled>
         </div>
 
         <div className="flex min-h-0 flex-1 gap-2">

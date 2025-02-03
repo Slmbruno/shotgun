@@ -23,6 +23,7 @@ import {
 
 import { cn } from "@shotgun/utils"
 
+import { env } from "~/env"
 import { columns } from "./columns"
 import spotData from "./mockdata.json"
 import perpsData from "./mockdata2.json"
@@ -57,6 +58,7 @@ const CopiersTable = () => {
       () => ({
         "Open Positions": !isSpot,
         "Copied By": pathname.includes("copy-trading"),
+        Actions: env.NEXT_PUBLIC_QA_TESTING === "true",
       }),
       [isSpot, pathname]
     )

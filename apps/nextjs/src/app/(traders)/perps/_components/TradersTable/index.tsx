@@ -1,9 +1,11 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { flexRender, getCoreRowModel, useReactTable, VisibilityState } from "@tanstack/react-table"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
+
+import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -22,6 +24,7 @@ import {
 import { SortDir, TraderStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
+import { env } from "~/env"
 import { useAccountStore, useSettingsStore } from "~/stores"
 import { columns } from "./columns"
 
@@ -53,7 +56,15 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(initialVisibility)
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        ...initialVisibility,
+        Copy: env.NEXT_PUBLIC_QA_TESTING === "true",
+      }),
+      [initialVisibility]
+    )
+  )
 
   const data = useMemo(() => {
     if (isLoading) {

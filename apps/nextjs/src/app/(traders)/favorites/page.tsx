@@ -36,7 +36,6 @@ import {
 } from "~/components/ui/Select"
 
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
-import { Spot } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
 
 import { useAccountStore } from "~/stores"
@@ -148,6 +147,7 @@ const FavoritesPage = () => {
               ]}
             />
           </div>
+
           <FlashBuySheet />
         </div>
 
@@ -155,7 +155,7 @@ const FavoritesPage = () => {
           {perpsTab === "Perps" ? (
             <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
           ) : (
-            <SpotsTable mockData={favoritesData as Spot[]} isLoading={false} />
+            <SpotsTable tableData={favoritesData} isLoading={false} />
           )}
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">

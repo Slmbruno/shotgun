@@ -7,6 +7,7 @@ import { useTradeTimeSeries } from "~/app/orders/hooks"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Image, Separator, UnderlineTab } from "~/components/ui"
 import { Sheet, SheetContent } from "~/components/ui/Sheet"
@@ -97,12 +98,9 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               <p className="text-[#C7CDDA]">Unrealized PnL</p>
             </div>
 
-            <BuySellDialog />
-            {/* <CopyTradeSheet>
-              <button className="whitespace-nowrap rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-4 py-[10px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-                Buy / Sell
-              </button>
-            </CopyTradeSheet> */}
+            <FeatureEnabled featureFlag="QA_TESTING">
+              <BuySellDialog />
+            </FeatureEnabled>
           </div>
 
           <UnderlineTab

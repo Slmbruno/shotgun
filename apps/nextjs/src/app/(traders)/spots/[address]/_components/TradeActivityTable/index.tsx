@@ -1,8 +1,10 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useCallback, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
+
+import { useColumnVisibility } from "~/hooks"
 
 import {
   HeaderTableRow,
@@ -20,6 +22,7 @@ import {
 import { ChainKeys } from "@shotgun/constants/chains"
 import { cn } from "@shotgun/utils"
 
+import { env } from "~/env"
 import { TempTokenAction } from "../TokenPerformanceTable"
 import SpotDetailsSheet from "../TokenPerformanceTable/SpotDetailsSheet"
 import { columns } from "./columns"
@@ -49,10 +52,15 @@ const TradeActivityTable = () => {
     pageSize: parseAsInteger.withDefault(20),
     spotAddress: parseAsString,
   })
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
+  )
 
   const table = useReactTable<TempTokenActionA>({
     data: data as TempTokenActionA[],
     columns,
+    state: { columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,
