@@ -23,7 +23,6 @@
     "@shotgun/utils": "workspace:*",
     "@shotgun/zustand": "workspace:*",
     "@t3-oss/env-nextjs": "^0.11.1",
-    "next": "^14.2.15",
     "react": "catalog:react18",
     "react-dom": "catalog:react18",
     "zod": "catalog:"

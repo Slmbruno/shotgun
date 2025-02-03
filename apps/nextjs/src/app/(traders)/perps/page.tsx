@@ -40,6 +40,7 @@ import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
 import { ProtocolKeys } from "~/constants/protocols"
+import { env } from "~/env"
 import { useAccountStore, useSettingsStore } from "~/stores"
 
 const navItems: BottomMenuRoute[] = [
@@ -109,18 +110,18 @@ const Traders = () => {
           <title>Futures Traders</title>
         </Head>
 
-        <div className="flex items-center justify-between">
-          <MainTab
-            activeTab={activeTab}
-            className="ml-4 w-fit"
-            onChange={(val) => setParams({ activeTab: val })}
-            tabs={[
-              { label: "Trader Discovery", value: "discovery" },
-              { label: "Copy Trade", value: "copiers" },
-            ]}
-          />
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <div className="flex items-center justify-between">
+            <MainTab
+              activeTab={activeTab}
+              className="ml-4 w-fit"
+              onChange={(val) => setParams({ activeTab: val })}
+              tabs={[
+                { label: "Trader Discovery", value: "discovery" },
+                { label: "Copy Trade", value: "copiers" },
+              ]}
+            />
 
-          <FeatureEnabled featureFlag="QA_TESTING">
             {activeTab === "discovery" ? (
               <FlashBuyDialog />
             ) : (
@@ -130,11 +131,11 @@ const Traders = () => {
                 </button>
               </CopyTradeSheet>
             )}
-          </FeatureEnabled>
-        </div>
+          </div>
+        </FeatureEnabled>
 
         <div className="flex min-h-0 flex-1 gap-2">
-          {activeTab === "discovery" ? (
+          {env.NEXT_PUBLIC_QA_TESTING !== "true" && activeTab === "discovery" ? (
             <>
               <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
 

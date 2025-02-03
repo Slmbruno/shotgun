@@ -63,18 +63,19 @@ const SpotTradersPage = () => {
       <Head>
         <title>Spot Traders</title>
       </Head>
-      <div className="flex items-center justify-between">
-        <MainTab
-          activeTab={activeTab}
-          className="ml-4 w-fit"
-          onChange={(val) => setParams({ activeTab: val })}
-          tabs={[
-            { label: "Trader Discovery", value: "discovery" },
-            { label: "Copy Trade", value: "copiers" },
-          ]}
-        />
 
-        <FeatureEnabled featureFlag="QA_TESTING">
+      <FeatureEnabled featureFlag="QA_TESTING">
+        <div className="flex items-center justify-between">
+          <MainTab
+            activeTab={activeTab}
+            className="ml-4 w-fit"
+            onChange={(val) => setParams({ activeTab: val })}
+            tabs={[
+              { label: "Trader Discovery", value: "discovery" },
+              { label: "Copy Trade", value: "copiers" },
+            ]}
+          />
+
           {activeTab === "discovery" ? (
             <FlashBuyDialog />
           ) : (
@@ -84,11 +85,11 @@ const SpotTradersPage = () => {
               </button>
             </CopyTradeSheet>
           )}
-        </FeatureEnabled>
-      </div>
+        </div>
+      </FeatureEnabled>
 
       <div className="flex min-h-0 flex-1 gap-2">
-        {activeTab === "discovery" ? (
+        {env.NEXT_PUBLIC_QA_TESTING !== "true" && activeTab === "discovery" ? (
           <SpotsTable
             tableData={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.data : mockdata}
             isLoading={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.isLoading : false}

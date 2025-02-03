@@ -118,6 +118,7 @@ const MyWalletPage = () => {
     if (activeTab === "Copy Trade") {
       return <CopiersTable />
     }
+
     if (activeTab === "Recent PnL") return <RecentPnLTable />
     if (activeTab === "Holdings") return <HoldingsTable />
     if (activeTab === "Activity") return <ActivityTable />
