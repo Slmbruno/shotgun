@@ -8,8 +8,8 @@ import TraderRanksTable from "../../(traders)/perps/[address]/_components/Trader
 import { TabSwitch } from "~/components/ui"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { useAccountStore } from "~/stores"
 
 const tabs = ["pnl", "roi", "win_rate"] as const

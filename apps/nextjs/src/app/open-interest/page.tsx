@@ -1,67 +1,22 @@
 "use client"
 
-import { useMemo } from "react"
 import Head from "next/head"
-import { Loader } from "lucide-react"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
-import { useOITimeSeriesQueries } from "@shotgun/hooks/open-interest"
-
-import { TabButton } from "../../components/ui"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/Select"
-import { ComboboxDemo } from "./components/Combobox"
-import OIChart from "./components/OIChart"
-import OIStats from "./components/OIStats"
-import OpenInterestTable from "./components/OpenInterestTable"
+import OIChart from "./_components/OIChart"
+import OIStats from "./_components/OIStats"
+import OpenInterestTable from "./_components/OpenInterestTable"
 
 import { allProtocols } from "@shotgun/constants/protocols"
-import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
-import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
 function OpenInterest() {
-  const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
+  const [{ protocols, token }, setParams] = useQueryStates({
     token: parseAsString.withDefault("BTC"),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH),
-    secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       allProtocols
     ),
   })
-
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
-
-  const oiTimeSeriesQuery = useOITimeSeriesQueries({
-    protocols,
-    token,
-    side: "BOTH",
-    tier,
-  })
-
-  const tokenPriceTimeSeries = useMemo(() => {
-    return {
-      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
-      name: token + " Price",
-    }
-  }, [tokenPriceTimeSeriesQuery, token])
-
-  const seriesData = useMemo(() => {
-    const filteredData = oiTimeSeriesQuery.data.filter(
-      (entry) => Object.keys(entry?.data.data?.timeseries ?? {}).length > 0
-    )
-
-    return filteredData.map((entry) => ({
-      series: mapSeriesData(entry?.data.data?.timeseries ?? {}),
-      name: entry?.data.protocol,
-    }))
-  }, [oiTimeSeriesQuery.data])
 
   return (
     <div className="relative flex w-full flex-col lg:p-5">
@@ -74,57 +29,9 @@ function OpenInterest() {
         setProtocols={(protocols) => setParams({ protocols })}
       />
 
-      <h1 className="mb-3 mt-5 px-4 text-lg font-semibold lg:mb-7 lg:mt-14 lg:px-0 lg:text-2xl">
-        Stats
-      </h1>
+      <OIStats denom={token} protocols={protocols} />
 
-      <div className="mb-6 flex items-center justify-between px-4 py-3 lg:px-0 lg:py-0">
-        <div className="flex items-center gap-3">
-          {Object.values(ExchangeType).map((tab, index) => (
-            <TabButton
-              secondary
-              key={index}
-              active={secondaryTab === tab}
-              onClick={() => setParams({ secondaryTab: tab })}
-            >
-              {exchangeTypeLabelMap[tab]}
-            </TabButton>
-          ))}
-        </div>
-
-        <ComboboxDemo />
-      </div>
-
-      <OIStats denom={token} exchange={secondaryTab} protocols={protocols} />
-
-      <div className="rounded-2xl border-border-background p-4 lg:mt-8 lg:border">
-        <div className="mb-4 flex justify-between lg:mb-6">
-          <h2 className="lg:text-base">Exchange Futures Open Interest (USD)</h2>
-
-          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger className="lg:w-[150px]">
-              <SelectValue placeholder="Sort By" />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.values(Tier).map((entry) => (
-                <SelectItem key={entry} value={entry}>
-                  {tierLabelMap[entry]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="grid h-80">
-          {oiTimeSeriesQuery.isLoading ? (
-            <div className="grid place-content-center">
-              <Loader />
-            </div>
-          ) : (
-            <OIChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />
-          )}
-        </div>
-      </div>
+      <OIChart token={token} protocols={protocols} />
     </div>
   )
 }

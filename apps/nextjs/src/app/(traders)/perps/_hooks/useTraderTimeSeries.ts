@@ -3,10 +3,10 @@ import { useQuery } from "@tanstack/react-query"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Tier } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { TimeSeriesEvents, TimeSeriesResponse } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { queryKeys } from "./queryKeys"
 
 const useTraderTimeSeries = (

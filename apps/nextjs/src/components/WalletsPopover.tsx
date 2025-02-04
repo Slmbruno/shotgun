@@ -6,7 +6,8 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { PROTOCOLS } from "~/constants/protocols"
+import { PROTOCOLS } from "@shotgun/constants/protocols"
+
 import { useAccountStore } from "~/stores"
 
 const WalletsPopover = () => {

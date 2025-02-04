@@ -11,8 +11,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useTraderActivityFeedQuery } from "../_hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
-import { useTraderTradesQuery } from "~/app/(_qa-testing)/orders/_hooks"
+import { useTierStatsQuery, useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useIsDesktop } from "~/hooks"
 
 import ActivityFeed from "../_components/ActivityFeed"
@@ -30,11 +29,12 @@ import { Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip } from "~/components/ui/Tooltip"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, TradeStatus } from "@shotgun/types"
 import { cn, getEllapsedTime } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { envEnabledProtocols, PROTOCOLS } from "~/constants/protocols"
+import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
 import { copyClipboard } from "~/utils"

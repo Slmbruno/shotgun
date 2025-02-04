@@ -1,16 +1,29 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
+import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
+import { useOITimeSeriesQueries } from "@shotgun/hooks/open-interest"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
+import Loader from "~/components/Loader"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
+
 import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
-import { SeriesMap } from "@shotgun/utils/timeSeries"
+import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
 import { defaultChartOptions } from "../../../constants/charts"
 
@@ -50,17 +63,42 @@ const yAxisOptions = {
 }
 
 type Props = {
-  data: {
-    series: SeriesMap
-    name: ProtocolKeys | undefined
-  }[]
-  tokenPriceSeries: {
-    data: SeriesMap
-    name: string
-  }
+  protocols: ProtocolKeys[]
+  token: string
 }
+const OIChart = ({ protocols, token }: Props) => {
+  const [tier, setTier] = useQueryState(
+    "tier",
+    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH)
+  )
 
-const OIChart = ({ data, tokenPriceSeries }: Props) => {
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
+
+  const oiTimeSeriesQuery = useOITimeSeriesQueries({
+    protocols,
+    token,
+    side: "BOTH",
+    tier,
+  })
+
+  const tokenPriceSeries = useMemo(() => {
+    return {
+      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
+      name: token + " Price",
+    }
+  }, [tokenPriceTimeSeriesQuery, token])
+
+  const data = useMemo(() => {
+    const filteredData = oiTimeSeriesQuery.data.filter(
+      (entry) => Object.keys(entry?.data.data?.timeseries ?? {}).length > 0
+    )
+
+    return filteredData.map((entry) => ({
+      series: mapSeriesData(entry?.data.data?.timeseries ?? {}),
+      name: entry?.data.protocol,
+    }))
+  }, [oiTimeSeriesQuery.data])
+
   const { formatCurrency } = useCurrencyFormatter()
 
   const { maxValue, minValue } = useSeriesMinMax([tokenPriceSeries])
@@ -185,7 +223,36 @@ const OIChart = ({ data, tokenPriceSeries }: Props) => {
     },
   }
 
-  return <HighchartsReact options={options} highcharts={Highcharts} />
+  return (
+    <div className="rounded-2xl border-border-background p-4 lg:mt-8 lg:border">
+      <div className="mb-4 flex justify-between lg:mb-6">
+        <h2 className="lg:text-base">Exchange Futures Open Interest (USD)</h2>
+
+        <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+          <SelectTrigger className="lg:w-[150px]">
+            <SelectValue placeholder="Sort By" />
+          </SelectTrigger>
+          <SelectContent>
+            {Object.values(Tier).map((entry) => (
+              <SelectItem key={entry} value={entry}>
+                {tierLabelMap[entry]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="grid h-80">
+        {oiTimeSeriesQuery.isLoading ? (
+          <div className="grid place-content-center">
+            <Loader />
+          </div>
+        ) : (
+          <HighchartsReact options={options} highcharts={Highcharts} />
+        )}
+      </div>
+    </div>
+  )
 }
 
 export default OIChart

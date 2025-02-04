@@ -10,7 +10,8 @@ import {
 import { Search, Share2, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useDebounce, useIsDesktop } from "../../../../hooks"
+import { useIsDesktop } from "../../../../hooks"
+import { useDebounce } from "@shotgun/hooks"
 import { useFRQuery } from "@shotgun/hooks/funding-rate"
 
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
@@ -23,13 +24,14 @@ import {
   TableWrapper,
 } from "../../../../components/ui/Table"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { FREntry } from "@shotgun/types/funding-rate"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { useSettingsStore } from "~/stores"
 import { copyClipboard } from "~/utils"
-import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
 import ExchangesDialog from "../ExchangesDialog"
 import SearchTokenDialog from "../SearchTokenDialog"
 import FRCell from "./FRCell"

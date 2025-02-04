@@ -8,7 +8,8 @@ import ConnectButton from "../../../components/ConnectButton"
 import { ActivityFeed } from "~/app/(traders)/perps/_components"
 import ExpandableCard from "~/components/ExpandableCard"
 
-import { ProtocolKeys } from "../../../constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
 import { useAccountStore } from "../../../stores"
 import MyOrdersTable from "./MyOrdersTable"
 import Referrals from "./Referrals"

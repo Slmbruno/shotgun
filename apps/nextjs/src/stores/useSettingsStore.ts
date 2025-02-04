@@ -3,10 +3,10 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import { FILTER_DEFAULTS, Filters } from "@shotgun/constants/filters"
 import { FilterKey, Pagination } from "@shotgun/types"
 
 import { env } from "~/env"
-import { FILTER_DEFAULTS, Filters } from "../constants/filters"
 
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,

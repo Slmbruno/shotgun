@@ -13,7 +13,7 @@ import {
 import { useTradesQuery } from "../../_hooks"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
-import FiltersDialog from "~/app/(_qa-testing)/markets/_components/FiltersDialog"
+import { FiltersDialog } from "~/app/(_qa-testing)/markets/_components"
 import PerpsSwitch from "~/components/PerpsSwitch"
 import { Skeleton, TabSwitch } from "~/components/ui"
 import {
@@ -30,9 +30,10 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
+import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 import TradeDetailsSheet from "../TradeDetailsSheet"
 import { columns } from "./columns"

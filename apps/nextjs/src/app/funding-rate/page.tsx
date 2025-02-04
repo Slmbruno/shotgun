@@ -1,65 +1,30 @@
 "use client"
 
-import { useMemo } from "react"
 import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useIsDesktop } from "../../hooks"
-import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
-import { useFRTimeSeriesByProtocolQuery } from "@shotgun/hooks/funding-rate"
 
 import { TabButton } from "../../components/ui"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/Select"
-import { ComboboxDemo } from "../open-interest/components/Combobox"
+import { ComboboxDemo } from "../open-interest/_components/Combobox"
 import FRStats from "./_components/FRStats"
 import FundingRateChart from "./_components/FundingRateChart"
 import FundingRateTable from "./_components/FundingRateTable"
 import Heatmap from "./_components/Heatmap"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import Loader from "~/components/Loader"
 
-import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "@shotgun/types"
-import { mapSeriesData } from "@shotgun/utils/timeSeries"
-
-import { allProtocols, ProtocolKeys } from "../../constants/protocols"
+import { allProtocols } from "@shotgun/constants/protocols"
+import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
 function FundingRate() {
-  const [{ token, tier, protocols, secondaryTab }, setParams] = useQueryStates({
+  const [{ token, protocols, secondaryTab }, setParams] = useQueryStates({
     token: parseAsString.withDefault("BTC"),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH),
     secondaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       allProtocols
     ),
   })
-
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
-
-  const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery({ tier, token, protocols })
-
-  const seriesData = useMemo(() => {
-    const filteredData = frTimeSeriesQuery.data.filter(
-      (entry) => Object.keys(entry.data?.timeseries ?? {}).length > 0
-    )
-
-    return filteredData.map((entry) => ({
-      name: entry.name,
-      series: mapSeriesData(entry.data?.timeseries ?? {}),
-    }))
-  }, [frTimeSeriesQuery.data])
-
-  const tokenPriceTimeSeries = useMemo(() => {
-    return {
-      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
-      name: token + " Price",
-    }
-  }, [tokenPriceTimeSeriesQuery, token])
 
   const isDesktop = useIsDesktop()
 
@@ -104,33 +69,7 @@ function FundingRate() {
       <div className="flex gap-6">
         {isDesktop && <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />}
 
-        <div className="flex h-full w-full flex-col gap-4 rounded-2xl border-border-background p-4 lg:w-[80%] lg:gap-6 lg:border">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base">Funding Rate History</h2>
-            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-              <SelectTrigger className="lg:w-[150px]">
-                <SelectValue placeholder="Sort By" />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.values(Tier).map((entry) => (
-                  <SelectItem key={entry} value={entry}>
-                    {tierLabelMap[entry]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="grid h-[360px]">
-            {frTimeSeriesQuery.isLoading ? (
-              <div className="grid place-content-center">
-                <Loader />
-              </div>
-            ) : (
-              <FundingRateChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />
-            )}
-          </div>
-        </div>
+        <FundingRateChart token={token} protocols={protocols} />
       </div>
     </div>
   )

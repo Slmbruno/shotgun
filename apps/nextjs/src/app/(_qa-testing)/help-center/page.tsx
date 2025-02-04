@@ -12,7 +12,7 @@ import {
   AccordionTrigger,
 } from "~/components/ui/Accordion"
 
-import { SOCIAL_LINKS } from "~/constants/socials"
+import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 
 const Page = () => {
   const [input, setInput] = useState("")

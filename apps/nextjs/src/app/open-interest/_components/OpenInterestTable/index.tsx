@@ -25,13 +25,14 @@ import {
 } from "../../../../components/ui/Table"
 import ExchangesDialog from "../../../funding-rate/_components/ExchangesDialog"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { OIEntry } from "@shotgun/types/open-interest"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { useSettingsStore } from "~/stores"
 import { copyClipboard } from "~/utils"
-import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
 import OICell from "./OICell"
 
 const columnHelper = createColumnHelper<OIEntry>()

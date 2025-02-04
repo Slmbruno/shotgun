@@ -24,9 +24,8 @@ import {
 } from "~/components/ui/Table"
 
 import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatAmount } from "@shotgun/utils/format"
-
-import { ProtocolKeys } from "~/constants/protocols"
 
 const tiers = Object.values(Tier)
 

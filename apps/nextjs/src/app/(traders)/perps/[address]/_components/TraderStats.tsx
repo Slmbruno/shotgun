@@ -10,11 +10,11 @@ import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
 import { Tier } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import PortfolioStats from "./PortfolioStats"
 import RankStats from "./RankStats"
 import StatsCarousel from "./StatsCarousel"

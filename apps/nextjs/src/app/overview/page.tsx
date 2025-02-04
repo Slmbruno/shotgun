@@ -27,8 +27,11 @@ import Referrals from "./_components/Referrals"
 import AddCommentDialog from "./_components/SocialFeed/AddCommentDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
+import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "../../constants/protocols"
 
 const Wrapper = ({
   route,

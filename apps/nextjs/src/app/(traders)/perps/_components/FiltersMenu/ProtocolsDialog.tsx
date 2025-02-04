@@ -14,7 +14,8 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { ProtocolInfo, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
+import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { ProtocolInfo, ProtocolKeys } from "@shotgun/types/protocols"
 
 type Props = {
   items: ProtocolInfo[]

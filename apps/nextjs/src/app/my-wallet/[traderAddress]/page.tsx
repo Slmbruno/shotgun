@@ -8,8 +8,7 @@ import { Edit, OctagonX, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
-import { useTraderTradesQuery } from "~/app/(_qa-testing)/orders/_hooks"
+import { useTierStatsQuery, useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useTraderActivityFeedQuery } from "~/app/(traders)/perps/_hooks"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
@@ -34,15 +33,16 @@ import Loader from "~/components/Loader"
 import { Button, Skeleton, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, TradeStatus } from "@shotgun/types"
 import { cn, getEllapsedTime } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
+import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
 import { copyClipboard } from "~/utils"
-import { envEnabledProtocols, PROTOCOLS } from "../../../constants/protocols"
 
 const spotTabs = [
   "Copy Trade",

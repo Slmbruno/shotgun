@@ -11,11 +11,11 @@ import { Image, ImagesStack, Separator, TabButton } from "../../../../../compone
 import { Sheet, SheetContent } from "../../../../../components/ui/Sheet"
 import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { MarketGlobalStats, SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { PROTOCOLS } from "../../../../../constants/protocols"
 import BullsVSBearsCard from "./BullsVSBearsCard"
 import FundingRates from "./FundingRates"
 import OIStatsCards from "./OIStatsCards"

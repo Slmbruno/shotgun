@@ -10,10 +10,10 @@ import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
 import { ChainKeys } from "@shotgun/types/chains"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { env } from "~/env"
 import mockdata from "./mockdata.json"
 import tierData from "./mockdata2.json"

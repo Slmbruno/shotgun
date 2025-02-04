@@ -2,12 +2,12 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
 
-import { TradesSortType } from "~/app/(_qa-testing)/orders/_components/OrdersTable"
+import { TradesSortType } from "../_components/OrdersTable"
 
 import { SortDir, Trade } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { ProtocolKeys } from "../../../../constants/protocols"
 import { queryKeys } from "./queryKeys"
 
 interface ApiResponse {

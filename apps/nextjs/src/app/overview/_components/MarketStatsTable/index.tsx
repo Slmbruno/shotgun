@@ -6,7 +6,7 @@ import { parseAsString, useQueryStates } from "nuqs" // Assuming nuqs for query 
 
 import { useGlobalStatsAggregatedQuery } from "~/app/(_qa-testing)/markets/_hooks"
 
-import MarketsSheet from "~/app/(_qa-testing)/markets/_components/MarketsSheet"
+import { MarketsSheet } from "~/app/(_qa-testing)/markets/_components"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -21,9 +21,9 @@ import {
 } from "~/components/ui/Table"
 
 import { MarketGlobalStats } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { columns } from "./columns"
 
 type Props = {

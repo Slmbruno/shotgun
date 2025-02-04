@@ -1,10 +1,9 @@
 import React from "react"
 
 import { FREntry } from "@shotgun/types/funding-rate"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
-
-import { ProtocolKeys } from "../../../../constants/protocols"
 
 type Props = {
   data: FREntry

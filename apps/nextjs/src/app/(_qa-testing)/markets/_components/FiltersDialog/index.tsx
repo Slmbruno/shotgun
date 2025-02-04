@@ -16,9 +16,11 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
+import { envEnabledProtocols } from "~/constants/protocols"
 import FilterRow from "./FiltersRow"
 
 interface Props {

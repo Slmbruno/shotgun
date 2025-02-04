@@ -37,9 +37,9 @@ import {
 } from "~/components/ui/Select"
 
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { env } from "~/env"
 import { useAccountStore, useSettingsStore } from "~/stores"
 

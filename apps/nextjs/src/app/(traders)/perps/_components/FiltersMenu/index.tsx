@@ -23,11 +23,12 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { Filter, FILTER_DEFAULTS, Filters } from "@shotgun/constants/filters"
 import { filterTypeLabelMap, SortDir, statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { Filter, FILTER_DEFAULTS, Filters } from "~/constants/filters"
-import { envEnabledProtocols, ProtocolKeys } from "~/constants/protocols"
+import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 import { useSettingsStore } from "~/stores"
 import ProtocolsDropdown from "./ProtocolsDropdown"

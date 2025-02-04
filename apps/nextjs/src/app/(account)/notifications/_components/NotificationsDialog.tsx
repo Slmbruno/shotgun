@@ -19,7 +19,8 @@ import {
 } from "~/components/ui/Dialog"
 import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { ProtocolKeys } from "~/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
 import { useAccountStore } from "~/stores"
 
 const NotificationsDialog = () => {

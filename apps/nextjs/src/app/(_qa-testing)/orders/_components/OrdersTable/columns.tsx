@@ -4,10 +4,10 @@ import { Clock, Skull } from "lucide-react"
 import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade, TradeStatus } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
 
-import { PROTOCOLS } from "~/constants/protocols"
 import OrdersSizeCell from "./OrdersSizeCell"
 
 const columnHelper = createColumnHelper<Trade>()

@@ -19,8 +19,8 @@ import { cn, getEllapsedTime, getTimeDifference, getTraderTag } from "@shotgun/u
 import { formatAddress, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { env } from "~/env"
 import { Edit } from "~/lib/icons/Edit"
+import { envEnabledProtocols } from "../../perps/[address]/stats"
 
 const blurhash =
   "|rF?hV%2WCj[ayj[a|j[az_NaeWBj@ayfRayfQfQM{M|azj[azf6fQfQfQIpWXofj[ayj[j[fQayWCoeoeaya}j[ayfQa{oLj?j[WVj[ayayj[fQoff7azayj[ayj[j[ayofayayayj[fQj[ayayj[ayfjj[j[ayjuayj["
@@ -41,8 +41,6 @@ type RootStackParamList = {
 }
 
 type DetailsScreenRouteProp = RouteProp<RootStackParamList, "Trader">
-
-export const envEnabledProtocols = env.EXPO_PUBLIC_ENABLED_PROTOCOLS.split(",") as ProtocolKeys[]
 
 const TraderPage = () => {
   const route = useRoute<DetailsScreenRouteProp>()

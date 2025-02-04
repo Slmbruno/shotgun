@@ -1,10 +1,11 @@
 import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
 import { useOIRankingQuery } from "@shotgun/hooks/open-interest"
 
-import { Image, Skeleton } from "../../../components/ui"
+import { Image, Skeleton, TabButton } from "../../../components/ui"
 import {
   Carousel,
   CarouselContent,
@@ -15,11 +16,13 @@ import {
 } from "../../../components/ui/Carousel"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { ExchangeType } from "@shotgun/types"
+import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { OIRanking } from "@shotgun/types/open-interest"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
+
+import { ComboboxDemo } from "./Combobox"
 
 const StatsCard = ({
   title,
@@ -92,11 +95,15 @@ const StatsCard = ({
 
 type Props = {
   denom: string
-  exchange: ExchangeType
   protocols: ProtocolKeys[]
 }
 
-const OIStats = ({ denom, exchange, protocols }: Props) => {
+const OIStats = ({ denom, protocols }: Props) => {
+  const [exchange, setExchange] = useQueryState(
+    "exchange",
+    parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH)
+  )
+
   const highestOIQuery = useOIRankingQuery({
     exchange,
     protocols,
@@ -147,6 +154,27 @@ const OIStats = ({ denom, exchange, protocols }: Props) => {
 
   return (
     <>
+      <h1 className="mb-3 mt-5 px-4 text-lg font-semibold lg:mb-7 lg:mt-14 lg:px-0 lg:text-2xl">
+        Stats
+      </h1>
+
+      <div className="mb-6 flex items-center justify-between px-4 py-3 lg:px-0 lg:py-0">
+        <div className="flex items-center gap-3">
+          {Object.values(ExchangeType).map((tab, index) => (
+            <TabButton
+              secondary
+              key={index}
+              active={exchange === tab}
+              onClick={() => setExchange(tab)}
+            >
+              {exchangeTypeLabelMap[tab]}
+            </TabButton>
+          ))}
+        </div>
+
+        <ComboboxDemo />
+      </div>
+
       <Carousel
         opts={{ loop: true }}
         // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}

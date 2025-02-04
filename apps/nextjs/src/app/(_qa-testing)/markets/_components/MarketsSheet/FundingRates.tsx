@@ -31,12 +31,12 @@ import {
 } from "../../../../../components/ui/Select"
 import FundingRateChart from "../../../../funding-rate/_components/FundingRateChart"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { AggregationType, Tier, tierLabelMap } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
-
-import { ProtocolKeys, PROTOCOLS } from "../../../../../constants/protocols"
 
 const ITEMS_PER_SLIDE = 5
 

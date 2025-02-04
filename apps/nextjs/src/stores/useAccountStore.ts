@@ -5,8 +5,8 @@ import { immer } from "zustand/middleware/immer"
 
 import { ChainKeys } from "@shotgun/types/chains"
 import { CurrencyKeys } from "@shotgun/types/currencies"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { env } from "~/env"
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60

@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { DEFI_KEYS, FIAT_KEYS } from "@shotgun/constants/currencies"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 
 import { env } from "~/env"
-import { DEFI_KEYS, FIAT_KEYS } from "../constants/currencies"
 import { queryKeys } from "../constants/queryKeys"
 
 export interface Currency {

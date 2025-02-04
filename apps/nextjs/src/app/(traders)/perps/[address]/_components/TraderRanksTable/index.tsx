@@ -3,7 +3,7 @@
 import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { TraderRank } from "../../../../../(_qa-testing)/trader-leaderboard/_hooks/useTraderRankQuery"
+import { TraderRank } from "~/app/(_qa-testing)/trader-leaderboard/_hooks/useTraderRankQuery"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"

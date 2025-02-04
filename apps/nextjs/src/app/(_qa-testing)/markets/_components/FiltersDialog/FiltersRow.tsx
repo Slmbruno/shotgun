@@ -2,9 +2,8 @@ import { useMemo, useState } from "react"
 
 import { Image, Input, OverflowTooltip, Switch } from "~/components/ui"
 
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
-
-import { ProtocolKeys } from "~/constants/protocols"
 
 type Item<T> = {
   key: T

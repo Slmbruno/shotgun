@@ -12,10 +12,10 @@ import { useTraderGeneralStatsQuery } from "@shotgun/hooks/perps"
 import Loader from "~/components/Loader"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { defaultChartOptions } from "~/constants/charts"
-import { ProtocolKeys } from "~/constants/protocols"
 
 if (typeof Highcharts === "object") {
   HighchartsMore(Highcharts)

@@ -5,7 +5,10 @@ import { Check, ChevronDown } from "lucide-react"
 import { Button } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { envEnabledProtocols, ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
+import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
+import { envEnabledProtocols } from "~/constants/protocols"
 
 type Props = {
   selectedProtocols: ProtocolKeys[]

@@ -5,10 +5,9 @@ import React from "react"
 import { useCurrencyFormatter } from "../../../../hooks"
 
 import { OIEntry } from "@shotgun/types/open-interest"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
-
-import { ProtocolKeys } from "../../../../constants/protocols"
 
 type Props = {
   data: OIEntry

@@ -14,7 +14,8 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { CURRENCIES, FIAT_CURRENCIES } from "~/constants/currencies"
+import { CURRENCIES, FIAT_CURRENCIES } from "@shotgun/constants/currencies"
+
 import useAccountStore, { DateFormat } from "~/stores/useAccountStore"
 
 const dateFormatLabelMap: Partial<Record<DateFormat, string>> = {

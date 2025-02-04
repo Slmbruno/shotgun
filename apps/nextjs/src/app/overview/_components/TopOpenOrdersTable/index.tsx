@@ -27,9 +27,9 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const

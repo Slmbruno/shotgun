@@ -1,6 +1,7 @@
 import React from "react"
 
-import { ProtocolKeys } from "~/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
 import PolarChart from "./PolarChart"
 
 type Props = {

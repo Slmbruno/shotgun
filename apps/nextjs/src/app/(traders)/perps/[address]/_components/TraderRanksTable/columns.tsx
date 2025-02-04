@@ -2,7 +2,7 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { TraderRank } from "../../../../../(_qa-testing)/trader-leaderboard/_hooks/useTraderRankQuery"
+import { TraderRank } from "~/app/(_qa-testing)/trader-leaderboard/_hooks/useTraderRankQuery"
 
 import UserAvatar from "../../../_components/UserAvatar"
 import { Cell } from "~/components/tableCells"

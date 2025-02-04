@@ -15,7 +15,8 @@ import {
 } from "../../../components/ui/Dialog"
 import FilterRow from "~/app/(_qa-testing)/markets/_components/FiltersDialog/FiltersRow"
 
-import { allProtocols, ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
+import { allProtocols, PROTOCOLS } from "@shotgun/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
 type Props = {
   setProtocols: (protocols: ProtocolKeys[]) => void

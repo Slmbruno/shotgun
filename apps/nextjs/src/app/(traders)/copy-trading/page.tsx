@@ -20,7 +20,8 @@ import MainTab from "../perps/_components/MainTab"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"
 
-import { ProtocolKeys } from "~/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
 import { useAccountStore } from "~/stores"
 
 const tabs = ["perps", "spots"] as const

@@ -5,10 +5,9 @@ import { createColumnHelper } from "@tanstack/react-table"
 import SentimentCell from "~/components/tableCells/SentimentCell"
 import { Image, ImagesStack } from "~/components/ui"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { MarketGlobalStats } from "@shotgun/types"
 import { formatAmount } from "@shotgun/utils/format"
-
-import { PROTOCOLS } from "~/constants/protocols"
 
 const columnHelper = createColumnHelper<MarketGlobalStats>()
 

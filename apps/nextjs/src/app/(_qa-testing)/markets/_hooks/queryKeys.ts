@@ -1,6 +1,6 @@
 import { AggregationType } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { FRByTokensAndProtocolsArgs } from "./useFundingRateByTokensAndProtocols"
 import { GlobalStatsQueryArgs } from "./useGlobalStatsAggregatedQuery"
 import { OIByTokensAndProtocolsArgs } from "./useOpenInterestByTokensAndProtocols"

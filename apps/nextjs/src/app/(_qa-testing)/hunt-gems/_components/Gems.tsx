@@ -5,7 +5,7 @@ import { Filter, Globe, Pill, Telescope, Twitter, Zap } from "lucide-react"
 
 import { useCurrencyFormatter } from "~/hooks"
 
-import { calculateTimeElapsed } from "~/app/(_qa-testing)/token-discovery/_components/TokensTable/columns"
+import { calculateTimeElapsed } from "../../token-discovery/_components/TokensTable/columns"
 import { Button, Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 

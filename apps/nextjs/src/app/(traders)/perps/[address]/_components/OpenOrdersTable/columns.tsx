@@ -4,11 +4,10 @@ import LiquidationBar from "~/components/LiquidationBar"
 import { Cell, EntryCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
-
-import { PROTOCOLS } from "~/constants/protocols"
 
 const columnHelper = createColumnHelper<Trade>()
 

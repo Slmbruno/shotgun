@@ -5,10 +5,9 @@ import { useCurrencyFormatter } from "../../../../../hooks"
 
 import { Image } from "../../../../../components/ui"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
-
-import { PROTOCOLS } from "../../../../../constants/protocols"
 
 type Props = {
   data: OIByTokensAndProtocols

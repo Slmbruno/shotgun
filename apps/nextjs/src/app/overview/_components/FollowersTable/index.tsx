@@ -20,9 +20,9 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Tier, TraderStats } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 5

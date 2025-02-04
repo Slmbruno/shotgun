@@ -1,4 +1,4 @@
-import { ProtocolKeys } from "./protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
 export const queryKeys = {
   getAllCurrencies: ["getAllCurrencies"],

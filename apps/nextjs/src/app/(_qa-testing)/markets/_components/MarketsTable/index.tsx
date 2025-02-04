@@ -22,10 +22,11 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { MarketGlobalStats } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { ProtocolKeys, PROTOCOLS } from "~/constants/protocols"
 import FiltersDialog from "../FiltersDialog"
 import MarketsSheet from "../MarketsSheet"
 import { columns } from "./columns"

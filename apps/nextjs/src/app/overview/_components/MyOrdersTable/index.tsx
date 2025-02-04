@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
-import { useTraderTradesQuery } from "~/app/(_qa-testing)/orders/_hooks"
+import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
 
 import { TradeDetailsSheet } from "~/app/(_qa-testing)/orders/_components"
@@ -21,9 +21,9 @@ import {
 } from "~/components/ui/Table"
 
 import { Trade, TradeStatus } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { useAccountStore } from "~/stores"
 import { columns } from "./columns"
 

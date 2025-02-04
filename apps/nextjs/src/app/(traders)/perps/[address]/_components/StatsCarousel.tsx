@@ -7,7 +7,8 @@ import {
   CarouselPrevious,
 } from "~/components/ui/Carousel"
 
-import { ProtocolKeys } from "~/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
 import PortfolioStats from "./PortfolioStats"
 import RankStats from "./RankStats"
 

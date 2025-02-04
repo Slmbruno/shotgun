@@ -1,18 +1,32 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
+import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
+import { useFRTimeSeriesByProtocolQuery } from "@shotgun/hooks/funding-rate"
 import { useCurrencyFormatter } from "~/hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
+import Loader from "~/components/Loader"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
+
+import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { Tier, tierLabelMap } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatPercentage } from "@shotgun/utils/format"
-import { SeriesMap } from "@shotgun/utils/timeSeries"
+import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
 import { defaultChartOptions } from "../../../constants/charts"
-import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)
@@ -26,17 +40,38 @@ const yAxisOptions = {
 }
 
 type Props = {
-  data: {
-    series: SeriesMap
-    name: ProtocolKeys | string | undefined
-  }[]
-  tokenPriceSeries: {
-    data: SeriesMap
-    name: string
-  }
+  token: string
+  protocols: ProtocolKeys[]
 }
 
-const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
+const FundingRateChart = ({ token, protocols }: Props) => {
+  const [tier, setTier] = useQueryState(
+    "tier",
+    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH)
+  )
+
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
+
+  const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery({ tier, token, protocols })
+
+  const data = useMemo(() => {
+    const filteredData = frTimeSeriesQuery.data.filter(
+      (entry) => Object.keys(entry.data?.timeseries ?? {}).length > 0
+    )
+
+    return filteredData.map((entry) => ({
+      name: entry.name,
+      series: mapSeriesData(entry.data?.timeseries ?? {}),
+    }))
+  }, [frTimeSeriesQuery.data])
+
+  const tokenPriceSeries = useMemo(() => {
+    return {
+      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
+      name: token + " Price",
+    }
+  }, [tokenPriceTimeSeriesQuery, token])
+
   const { formatCurrency } = useCurrencyFormatter()
 
   const { maxValue, minValue } = useSeriesMinMax([tokenPriceSeries])
@@ -165,7 +200,35 @@ const FundingRateChart = ({ data, tokenPriceSeries }: Props) => {
     },
   }
 
-  return <HighchartsReact options={options} highcharts={Highcharts} />
+  return (
+    <div className="flex h-full w-full flex-col gap-4 rounded-2xl border-border-background p-4 lg:w-[80%] lg:gap-6 lg:border">
+      <div className="flex items-center justify-between">
+        <h2 className="text-base">Funding Rate History</h2>
+        <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+          <SelectTrigger className="lg:w-[150px]">
+            <SelectValue placeholder="Sort By" />
+          </SelectTrigger>
+          <SelectContent>
+            {Object.values(Tier).map((entry) => (
+              <SelectItem key={entry} value={entry}>
+                {tierLabelMap[entry]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="grid h-[360px]">
+        {frTimeSeriesQuery.isLoading ? (
+          <div className="grid place-content-center">
+            <Loader />
+          </div>
+        ) : (
+          <HighchartsReact options={options} highcharts={Highcharts} />
+        )}
+      </div>
+    </div>
+  )
 }
 
 export default FundingRateChart

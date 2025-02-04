@@ -36,17 +36,16 @@ import {
 } from "~/components/ui/Select"
 
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { useAccountStore } from "~/stores"
-import { ProtocolKeys } from "../../../constants/protocols"
 import useSettingsStore from "../../../stores/useSettingsStore"
 import favoritesData from "./mockdata.json"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },
   { text: "Insights", Icon: Crosshair },
-  // { text: 'Feed', Icon: Radio },
 ]
 
 const tabs = ["discovery", "copiers"] as const
