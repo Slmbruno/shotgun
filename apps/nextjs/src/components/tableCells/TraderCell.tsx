@@ -4,10 +4,10 @@ import React from "react"
 
 import { useIsDesktop } from "../../hooks"
 
+import { UserReferralStats } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { UserReferralStats } from "~/app/referral/types"
 import { copyClipboard } from "~/utils"
 import Identicon from "../Identicon"
 

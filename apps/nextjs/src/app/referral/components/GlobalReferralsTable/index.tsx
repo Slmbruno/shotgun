@@ -4,7 +4,7 @@ import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useGlobalLeaderboardQuery } from "../../hooks"
+import { useGlobalLeaderboardQuery } from "@shotgun/hooks/referrals"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"

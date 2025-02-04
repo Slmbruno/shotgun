@@ -1,4 +1,4 @@
-import { ChainKeys } from "@shotgun/constants/chains"
+import { ChainKeys } from "@shotgun/types/chains"
 import { ProtocolInfo, ProtocolKeys } from "@shotgun/types/protocols"
 
 export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {

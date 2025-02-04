@@ -9,8 +9,8 @@ import { useSpotStatsQuery } from "@shotgun/hooks/spots"
 import { Text } from "~/components/ui/text"
 import FiltersDialog from "~/Traders/components/FiltersDialog"
 
-import { ChainKeys } from "@shotgun/constants/chains"
 import { SortDir } from "@shotgun/types"
+import { ChainKeys } from "@shotgun/types/chains"
 import { useSettingsStore } from "@shotgun/zustand"
 
 import SpotCard from "~/Traders/Spots/SpotCard"

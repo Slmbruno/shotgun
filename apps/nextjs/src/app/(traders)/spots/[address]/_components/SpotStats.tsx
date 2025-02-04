@@ -9,7 +9,7 @@ import StatsCarousel from "~/app/(traders)/perps/[address]/_components/StatsCaro
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
-import { ChainKeys } from "@shotgun/constants/chains"
+import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 

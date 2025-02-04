@@ -1,4 +1,4 @@
-import { ChainKeys } from "@shotgun/constants/chains"
+import { ChainKeys } from "@shotgun/types/chains"
 import { TimeSeriesResponse } from "@shotgun/types/timeSeries"
 
 export type WalletChain = {

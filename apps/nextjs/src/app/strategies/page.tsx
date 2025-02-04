@@ -81,6 +81,7 @@ const StrategiesPage = () => {
   const [{ activeTab }, setParams] = useQueryStates({
     activeTab: parseAsStringLiteral(tabs).withDefault("allVaults"),
   })
+
   return (
     <div className="flex size-full flex-col gap-6 px-6 pb-6 pt-2">
       <section>

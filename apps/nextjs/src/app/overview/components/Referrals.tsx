@@ -1,8 +1,8 @@
 import React from "react"
 
 import { useCurrencyFormatter } from "../../../hooks"
-import useReferralStatsQuery from "../../referral/hooks/useReferralStatsQuery"
-import { useGetUserAccount } from "~/app/(traders)/favorites/_hooks"
+import { useGetUserAccountQuery } from "@shotgun/hooks/account"
+import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
 
 import ConnectButton from "../../../components/ConnectButton"
 import { Separator, Skeleton } from "../../../components/ui"
@@ -14,7 +14,7 @@ const Referrals = () => {
   const wallet = useAccountStore((s) => s.wallet)
 
   const referralQuery = useReferralStatsQuery()
-  const userAccountQuery = useGetUserAccount()
+  const userAccountQuery = useGetUserAccountQuery()
 
   const { formatCurrency } = useCurrencyFormatter()
 

@@ -7,3 +7,11 @@ export type UserReferralStats = {
   total_volume: number
   total_points: number
 }
+
+export const referralsSorting = [
+  "total_orders",
+  "total_points",
+  "total_users",
+  "total_volume",
+] as const
+export type ReferralsSorting = (typeof referralsSorting)[number]

@@ -34,8 +34,8 @@ import Identicon from "~/components/Identicon"
 import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { ChainKeys } from "@shotgun/constants/chains"
 import { Tier } from "@shotgun/types"
+import { ChainKeys } from "@shotgun/types/chains"
 import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 

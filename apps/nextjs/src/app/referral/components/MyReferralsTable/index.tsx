@@ -4,7 +4,7 @@ import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useUserLeaderboardQuery } from "../../hooks"
+import { useUserLeaderboardQuery } from "@shotgun/hooks/referrals"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -22,9 +22,9 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
+import { UserReferralStats } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
 
-import { UserReferralStats } from "../../types"
 import { columns } from "./columns"
 
 const sorting = ["total_orders", "total_points", "total_users", "total_volume"] as const

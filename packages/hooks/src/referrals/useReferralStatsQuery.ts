@@ -1,28 +1,24 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
 import { ReferralStats } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { useAccountStore } from "../../../stores"
-import { queryKeys } from "../queryKeys"
+import { apiBaseUrl } from "../useCurrenciesApi"
+import { queryKeys } from "./queryKeys"
 
-const useReferralStatsQuery = () => {
-  const wallet = useAccountStore((s) => s.wallet)
-
+const useReferralStatsQuery = (address?: string) => {
   return useQuery<ReferralStats>({
-    queryKey: queryKeys.referralStats(wallet?.address ?? ""),
+    queryKey: queryKeys.referralStats(address ?? ""),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/referrals/user_total_referral_stats`)
 
-      url.searchParams.append("user_address", wallet?.address ?? "")
+      url.searchParams.append("user_address", address ?? "")
 
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(wallet),
+    enabled: Boolean(address),
   })
 }
 

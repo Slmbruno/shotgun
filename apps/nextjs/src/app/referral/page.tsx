@@ -4,8 +4,8 @@ import { useMemo, useState } from "react"
 import Head from "next/head"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useGetUserAccount } from "../(traders)/favorites/_hooks"
-import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "./hooks"
+import { useGetUserAccountQuery } from "@shotgun/hooks/account"
+import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "@shotgun/hooks/referrals"
 
 import { Separator, Skeleton, TabButton } from "../../components/ui"
 import {
@@ -86,7 +86,7 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
 
-  const userAccountQuery = useGetUserAccount()
+  const userAccountQuery = useGetUserAccountQuery()
   const referralStatsQuery = useReferralStatsQuery()
   const referralTimeSeriesQuery = useReferralTimeSeriesQuery(tier)
 

@@ -15,7 +15,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { ChainKeys } from "@shotgun/constants/chains"
+import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 
 import { columns } from "./columns"

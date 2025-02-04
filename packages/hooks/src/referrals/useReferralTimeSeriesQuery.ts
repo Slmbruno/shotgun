@@ -1,12 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
 import { Tier } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { useAccountStore } from "../../../stores"
-import { queryKeys } from "../queryKeys"
+import { apiBaseUrl } from "../useCurrenciesApi"
+import { queryKeys } from "./queryKeys"
 
 type ReferralTimeSeries = {
   date: number
@@ -29,22 +27,20 @@ type ReferralTimeSeries = {
   t2_total_points: number
 }
 
-const useReferralTimeSeriesQuery = (tier: Tier) => {
-  const wallet = useAccountStore((s) => s.wallet)
-
+const useReferralTimeSeriesQuery = (tier: Tier, address?: string) => {
   return useQuery<ReferralTimeSeries[]>({
-    queryKey: queryKeys.referralTimeSeries(wallet?.address ?? "", tier),
+    queryKey: queryKeys.referralTimeSeries(address ?? "", tier),
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/referrals/user_referral_stats_timeseries`)
 
-      url.searchParams.append("user_address", wallet?.address ?? "")
+      url.searchParams.append("user_address", address ?? "")
       url.searchParams.append("tier", tier)
 
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(wallet),
+    enabled: Boolean(address),
   })
 }
 

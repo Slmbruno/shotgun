@@ -10,7 +10,9 @@
     "./perps": "./src/perps/index.ts",
     "./spots": "./src/spots/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",
-    "./open-interest": "./src/open-interest/index.ts"
+    "./open-interest": "./src/open-interest/index.ts",
+    "./account": "./src/account/index.ts",
+    "./referrals": "./src/referrals/index.ts"
   },
   "license": "MIT",
   "scripts": {
@@ -22,12 +24,7 @@
   "dependencies": {
     "@shotgun/constants": "workspace:*",
     "@shotgun/types": "workspace:*",
-    "@shotgun/utils": "workspace:*",
-    "@shotgun/zustand": "workspace:*",
-    "@t3-oss/env-nextjs": "^0.11.1",
-    "react": "catalog:react18",
-    "react-dom": "catalog:react18",
-    "zod": "catalog:"
+    "@shotgun/utils": "workspace:*"
   },
   "devDependencies": {
     "@shotgun/eslint-config": "workspace:*",

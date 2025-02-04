@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ChainKeys } from "@shotgun/constants/chains"
+import { ChainKeys } from "@shotgun/types/chains"
 import { TokenAction } from "@shotgun/types/spots"
 import handleApiResponse from "@shotgun/utils/api"
 

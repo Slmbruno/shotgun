@@ -1,7 +1,8 @@
 import React, { useState } from "react"
 
 import { useIsDesktop } from "../hooks"
-import { useCreateUserMutation, useGetUserAccount } from "~/app/(traders)/favorites/_hooks"
+import { useGetUserAccountQuery } from "@shotgun/hooks/account"
+import { useCreateUserMutation } from "~/app/(traders)/favorites/_hooks"
 
 import { useAccountStore } from "../stores"
 import { Button } from "./ui"
@@ -21,7 +22,7 @@ const ConnectButton = () => {
 
   const isDesktop = useIsDesktop()
 
-  const { data: userAccountData } = useGetUserAccount(address)
+  const { data: userAccountData } = useGetUserAccountQuery(address)
   const { mutateAsync: ceateUserMutation } = useCreateUserMutation()
 
   const onSubmit = async () => {

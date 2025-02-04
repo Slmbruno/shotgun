@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 
-import { ChainKeys } from "@shotgun/constants/chains"
+import { ChainKeys } from "@shotgun/types/chains"
 
 import {
   BalanceType,

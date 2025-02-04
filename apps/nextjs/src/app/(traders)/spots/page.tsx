@@ -17,8 +17,8 @@ import mockdata from "./_components/SpotsTable/mockdata.json"
 import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
-import { ChainKeys } from "@shotgun/constants/chains"
 import { SortDir } from "@shotgun/types"
+import { ChainKeys } from "@shotgun/types/chains"
 
 import { env } from "~/env"
 import { useAccountStore, useSettingsStore } from "~/stores"

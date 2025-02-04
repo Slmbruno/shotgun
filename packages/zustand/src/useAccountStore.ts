@@ -2,7 +2,7 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { ChainKeys } from "@shotgun/constants/chains"
+import { ChainKeys } from "@shotgun/types/chains"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
