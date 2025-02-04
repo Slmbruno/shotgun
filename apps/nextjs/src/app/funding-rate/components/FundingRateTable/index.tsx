@@ -11,8 +11,7 @@ import { Search, Share2, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useDebounce, useIsDesktop } from "../../../../hooks"
-import { useFRQuery } from "../../hooks"
-import { FREntry } from "../../hooks/useFRQuery"
+import { useFRQuery } from "@shotgun/hooks/funding-rate"
 
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import {
@@ -25,6 +24,7 @@ import {
 } from "../../../../components/ui/Table"
 
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
+import { FREntry } from "@shotgun/types/funding-rate"
 import { cn } from "@shotgun/utils"
 
 import { useSettingsStore } from "~/stores"

@@ -6,12 +6,12 @@ import { chunk } from "lodash" // Lodash for chunking arrays
 import { Loader } from "lucide-react"
 
 import { useIsDesktop } from "../../../../hooks"
+import { useFundingRateByTokensAndProtocols } from "../../hooks"
+import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import {
   useFRTimeSeriesByProtocolQuery,
   useFRTimeSeriesByTokenQuery,
-} from "../../../funding-rate/hooks"
-import { useFundingRateByTokensAndProtocols } from "../../hooks"
-import useTokenPriceTimeSeriesQuery from "~/app/open-interest/hooks/useTokenPriceTimeSeriesQuery"
+} from "@shotgun/hooks/funding-rate"
 
 import { Image } from "../../../../components/ui"
 import {

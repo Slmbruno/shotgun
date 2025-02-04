@@ -12,7 +12,7 @@ const buttonVariants = cva("group flex items-center justify-center rounded-md", 
     variant: {
       default: "bg-primary active:opacity-90",
       destructive: "bg-destructive active:opacity-90",
-      outline: "border-input border bg-background active:bg-accent",
+      outline: "border border-white/30 bg-background active:bg-accent",
       secondary: "bg-secondary active:opacity-80",
       ghost: "active:bg-accent",
     },

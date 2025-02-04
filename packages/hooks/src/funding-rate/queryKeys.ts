@@ -1,7 +1,7 @@
-import { FRArgs } from "./hooks/useFRQuery"
-import { FRRankingArgs } from "./hooks/useFRRankingQuery"
-import { FRTimeSeriesByProtocolArgs } from "./hooks/useFRTimeSeriesByProtocolQuery"
-import { FRTimeSeriesByTokenArgs } from "./hooks/useFRTimeSeriesByTokenQuery"
+import { FRArgs } from "./useFRQuery"
+import { FRRankingArgs } from "./useFRRankingQuery"
+import { FRTimeSeriesByProtocolArgs } from "./useFRTimeSeriesByProtocolQuery"
+import { FRTimeSeriesByTokenArgs } from "./useFRTimeSeriesByTokenQuery"
 
 export const queryKeys = {
   fundingRate: (args: FRArgs, favorites: string[]) => ["funding-rate", args, favorites],

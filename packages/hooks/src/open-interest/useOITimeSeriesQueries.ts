@@ -1,14 +1,13 @@
 import { useQueries } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
 import { Tier } from "@shotgun/types"
+import { Side } from "@shotgun/types/open-interest"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { EventsTimeSeries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { ProtocolKeys } from "../../../constants/protocols"
-import { queryKeys } from "../queryKeys"
-import { Side } from "../types"
+import { apiBaseUrl } from "../useCurrenciesApi"
+import { queryKeys } from "./queryKeys"
 
 export type OITimeSeriesArgs = {
   protocols: ProtocolKeys[]

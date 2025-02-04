@@ -1,6 +1,6 @@
-import { MarketToken } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { ProtocolKeys } from "../../constants/protocols"
+import { MarketToken } from ".."
 
 type OIStats = Partial<Record<ProtocolKeys, { value: number; change_24h: number }>>
 
@@ -10,3 +10,5 @@ export type OIEntry = {
 }
 
 export type Side = "SHORT" | "LONG" | "BOTH"
+
+export type OIRanking = Record<ProtocolKeys, { value: number; change_24h: number | null }>

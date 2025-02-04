@@ -1,4 +1,4 @@
-import { ChainKeys } from "../../../constants/src/chains" //TODO check path
+import { ChainKeys } from "@shotgun/constants/chains"
 
 export type Spot = {
   wallet_address: string

@@ -7,7 +7,8 @@ import { Button } from "~/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover"
 import { Text } from "~/components/ui/text"
 
-import { ProtocolKeys, PROTOCOLS } from "@shotgun/constants/protocols"
+import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { envEnabledProtocols } from "~/app/(traders)/perps/[address]/stats"
 import { Check } from "~/lib/icons/Check"
@@ -56,12 +57,13 @@ const ProtocolsPopover = ({ selectedProtocols, setSelectedProtocols }: Props) =>
           className="w-[274px] border border-border p-1"
           insets={contentInsets}
         >
-          {envEnabledProtocols.map((entry) => (
+          {envEnabledProtocols.map((entry, index) => (
             <Pressable
+              key={index}
               className="relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-none hover:bg-hover-secondary hover:text-white lg:text-sm"
-              key={entry}
               onPress={() =>
                 setSelectedProtocols((prev) =>
+                  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                   prev.includes(entry) ? prev.filter((e) => e !== entry) : [...prev, entry]
                 )
               }

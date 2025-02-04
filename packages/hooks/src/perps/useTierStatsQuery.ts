@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { Tier, TraderStats } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { apiBaseUrl } from "../useCurrenciesApi"

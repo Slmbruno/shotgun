@@ -1,56 +1,5 @@
 import { ChainKeys } from "@shotgun/constants/chains"
-
-// Ordered specifically to match the order of the UI
-export enum ProtocolKeys {
-  GMX_V2 = "GMX_V2",
-  KWENTA = "KWENTA",
-  HTX = "HTX",
-  OKX = "OKX",
-  DYDX = "DYDX",
-  GATE = "GATE",
-  BINGX = "BINGX",
-  BYBIT = "BYBIT",
-  BITGET = "BITGET",
-  BITMEX = "BITMEX",
-  KRAKEN = "KRAKEN",
-  BINANCE = "BINANCE",
-  COINBASE = "COINBASE",
-  CRYPTO_COM = "CRYPTO.COM",
-  VERTEX = "VERTEX",
-  COINEX = "COINEX",
-  GMX = "GMX",
-  DERIBIT = "DERIBIT",
-  CME = "CME",
-  BITFINEX = "BITFINEX",
-}
-
-export const allProtocols = Object.values(ProtocolKeys) as ProtocolKeys[]
-
-export interface ProtocolInfoBase {
-  key: ProtocolKeys
-  name: string
-  chainName: string
-  image: string
-  explorer?: string
-  noOI?: boolean
-  noFR?: boolean
-  wallet?: boolean
-}
-
-export interface ProtocolInfoWithWallet extends ProtocolInfoBase {
-  wallet: true
-  urls: {
-    help: string
-    createApi: string
-  }
-}
-
-export interface ProtocolInfoWithoutWallet extends ProtocolInfoBase {
-  wallet?: false
-  urls?: never
-}
-
-export type ProtocolInfo = ProtocolInfoWithWallet | ProtocolInfoWithoutWallet
+import { ProtocolInfo, ProtocolKeys } from "@shotgun/types/protocols"
 
 export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.GMX]: {
@@ -223,3 +172,5 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     image: "/protocols/BITFINEX-logo.png",
   },
 }
+
+export const allProtocols = Object.values(ProtocolKeys) as ProtocolKeys[]

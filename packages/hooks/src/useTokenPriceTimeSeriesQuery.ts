@@ -1,12 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
 import { Tier } from "@shotgun/types"
 import { EventsTimeSeries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { queryKeys } from "../queryKeys"
+import { apiBaseUrl } from "./useCurrenciesApi"
 
 type ApiResponse = EventsTimeSeries
 
@@ -17,7 +15,7 @@ export type TokenPriceTimeSeriesArgs = {
 
 const useTokenPriceTimeSeriesQuery = (args: TokenPriceTimeSeriesArgs) => {
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.tokenPriceTimeSeries(args),
+    queryKey: [args, "tokenPriceTimeSeries"],
     queryFn: async () => {
       const url = new URL(`${apiBaseUrl}/tokens/price-timeseries`)
 

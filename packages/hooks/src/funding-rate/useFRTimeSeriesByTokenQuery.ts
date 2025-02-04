@@ -1,44 +1,43 @@
 import { useQueries } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
 import { Tier } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { TimeSeriesEvents, TimeSeriesResponse } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { ProtocolKeys } from "../../../constants/protocols"
-import { queryKeys } from "../queryKeys"
+import { apiBaseUrl } from "../useCurrenciesApi"
+import { queryKeys } from "./queryKeys"
 
 type ApiResponse = {
   events: TimeSeriesEvents
   timeseries: TimeSeriesResponse
 }
 
-export type FRTimeSeriesByProtocolArgs = {
+export type FRTimeSeriesByTokenArgs = {
   tier: Tier
-  token: string | null
-  protocols: ProtocolKeys[]
+  tokens: string[]
+  protocol?: ProtocolKeys
 }
 
-const useFRTimeSeriesByProtocolQuery = (args: FRTimeSeriesByProtocolArgs) => {
+const useFRTimeSeriesByTokenQuery = (args: FRTimeSeriesByTokenArgs) => {
   return useQueries({
-    queries: args.protocols.slice(0, 10).map((protocol) => ({
-      queryKey: queryKeys.fundingRateTimeSeriesByProtocol({ ...args, protocols: [protocol] }),
+    queries: args.tokens.slice(0, 10).map((token) => ({
+      queryKey: queryKeys.fundingRateTimeSeriesByToken({ ...args, tokens: [token] }),
       queryFn: async () => {
         const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)
 
+        url.searchParams.append("token", token)
         url.searchParams.append("tier", args.tier)
-        url.searchParams.append("protocol", protocol)
-        args.token && url.searchParams.append("token", args.token)
+        args.protocol && url.searchParams.append("protocol", args.protocol)
 
         const res = await fetch(url.toString())
 
         return {
           data: await handleApiResponse<ApiResponse>(res),
-          name: protocol,
+          name: token,
         }
       },
-      enabled: Boolean(args.token),
+      enabled: Boolean(args.protocol),
     })),
     combine: (res) => ({
       isLoading: res.some((query) => query.isLoading),
@@ -46,4 +45,4 @@ const useFRTimeSeriesByProtocolQuery = (args: FRTimeSeriesByProtocolArgs) => {
     }),
   })
 }
-export default useFRTimeSeriesByProtocolQuery
+export default useFRTimeSeriesByTokenQuery

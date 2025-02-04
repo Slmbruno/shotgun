@@ -1,13 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
 import { ExchangeType } from "@shotgun/types"
+import { OIRanking, Side } from "@shotgun/types/open-interest"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { ProtocolKeys } from "../../../constants/protocols"
-import { queryKeys } from "../queryKeys"
-import { Side } from "../types"
+import { apiBaseUrl } from "../useCurrenciesApi"
+import { queryKeys } from "./queryKeys"
 
 export type OIRankingArgs = {
   denom: string | null
@@ -18,8 +17,6 @@ export type OIRankingArgs = {
   protocols: ProtocolKeys[]
 }
 
-export type OIRanking = Record<ProtocolKeys, { value: number; change_24h: number | null }> //todo
-
 const useOIRankingQuery = (args: OIRankingArgs) => {
   return useQuery<OIRanking>({
     queryKey: queryKeys.openInterestRanking(args),
@@ -27,10 +24,11 @@ const useOIRankingQuery = (args: OIRankingArgs) => {
       const url = new URL(`${apiBaseUrl}/open-interest/ranking`)
 
       url.searchParams.append("token", args.denom?.toString() ?? "")
-      url.searchParams.append("ranking", args.ranking.toString())
+      url.searchParams.append("ranking", args.ranking)
       url.searchParams.append("side", args.side)
       url.searchParams.append("by_24h", args.by_24h.toString())
-      url.searchParams.append("exchange", args.exchange.toString())
+      url.searchParams.append("exchange", args.exchange)
+
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
       const res = await fetch(url.toString())

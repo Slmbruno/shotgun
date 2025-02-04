@@ -11,8 +11,8 @@ import { Search, Settings, Share2, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useIsDesktop } from "../../../../hooks"
-import useDebounce from "../../../../hooks/useDebounce"
-import { useOIQuery } from "../../hooks"
+import { useDebounce } from "@shotgun/hooks"
+import { useOIQuery } from "@shotgun/hooks/open-interest"
 
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import {
@@ -26,12 +26,12 @@ import {
 import ExchangesDialog from "../../../funding-rate/components/ExchangesDialog"
 
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
+import { OIEntry } from "@shotgun/types/open-interest"
 import { cn } from "@shotgun/utils"
 
 import { useSettingsStore } from "~/stores"
 import { copyClipboard } from "~/utils"
 import { ProtocolKeys, PROTOCOLS } from "../../../../constants/protocols"
-import { OIEntry } from "../../types"
 import OICell from "./OICell"
 
 const columnHelper = createColumnHelper<OIEntry>()
@@ -144,6 +144,8 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
   return (
     <>
+      <h1 className="hidden text-lg font-semibold lg:mb-6 lg:block lg:text-2xl">Open Interest</h1>
+
       <div className="flex items-center justify-between p-3 lg:mb-5 lg:p-0">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (

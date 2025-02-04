@@ -4,11 +4,11 @@ import React from "react"
 
 import { useCurrencyFormatter } from "../../../../hooks"
 
+import { OIEntry } from "@shotgun/types/open-interest"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { ProtocolKeys } from "../../../../constants/protocols"
-import { OIEntry } from "../../types"
 
 type Props = {
   data: OIEntry
@@ -32,12 +32,12 @@ const OICell = ({ data, protocol }: Props) => {
   return (
     <div
       className={cn("w-full px-3 py-2 text-end", {
-        "bg-[#336D4A] bg-opacity-25": change_24h > 0,
-        "bg-[#58DB88] bg-opacity-30": change_24h > 10,
-        "bg-[#56FC93] bg-opacity-35": change_24h > 20,
-        "bg-[#7B2A2A] bg-opacity-25": change_24h < 0,
-        "bg-[#AB3434] bg-opacity-30": change_24h < -10,
-        "bg-[#F44747] bg-opacity-35": change_24h < -20,
+        "bg-[#336D4A]/25": change_24h > 0,
+        "bg-[#58DB88]/30": change_24h > 10,
+        "bg-[#56FC93]/35": change_24h > 20,
+        "bg-[#7B2A2A]/25": change_24h < 0,
+        "bg-[#AB3434]/30": change_24h < -10,
+        "bg-[#F44747]/35": change_24h < -20,
       })}
     >
       <p className="">{formatCurrency(value, { abbreviate: true })}</p>

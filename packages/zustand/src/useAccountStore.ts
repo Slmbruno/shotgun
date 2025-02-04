@@ -3,8 +3,8 @@ import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
 import { ChainKeys } from "@shotgun/constants/chains"
-import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { CurrencyKeys } from "@shotgun/types/currencies"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
 

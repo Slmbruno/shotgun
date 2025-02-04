@@ -5,8 +5,8 @@ import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useIsDesktop } from "../../hooks"
-import useTokenPriceTimeSeriesQuery from "../open-interest/hooks/useTokenPriceTimeSeriesQuery"
-import { useFRTimeSeriesByProtocolQuery } from "./hooks"
+import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
+import { useFRTimeSeriesByProtocolQuery } from "@shotgun/hooks/funding-rate"
 
 import { TabButton } from "../../components/ui"
 import {

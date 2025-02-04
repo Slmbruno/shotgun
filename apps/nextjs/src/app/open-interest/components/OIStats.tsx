@@ -2,7 +2,7 @@ import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
-import useOIRankingQuery, { OIRanking } from "../hooks/useOIRankingQuery"
+import { useOIRankingQuery } from "@shotgun/hooks/open-interest"
 
 import { Image, Skeleton } from "../../../components/ui"
 import {
@@ -14,11 +14,12 @@ import {
   CarouselPrevious,
 } from "../../../components/ui/Carousel"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ExchangeType } from "@shotgun/types"
+import { OIRanking } from "@shotgun/types/open-interest"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
-
-import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
 
 const StatsCard = ({
   title,
@@ -28,7 +29,6 @@ const StatsCard = ({
   title: string
   query: UseQueryResult<OIRanking, Error>
   percentage?: boolean
-  isLoading?: boolean
 }) => {
   const { formatCurrency } = useCurrencyFormatter()
 

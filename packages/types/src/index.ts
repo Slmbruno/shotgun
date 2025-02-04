@@ -1,4 +1,4 @@
-import { ProtocolKeys } from "../../constants/src/protocols"
+import { ProtocolKeys } from "./protocols"
 
 export type ActivityFeed = {
   wallet_address: string

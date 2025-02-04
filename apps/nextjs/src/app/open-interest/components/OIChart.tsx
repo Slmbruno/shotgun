@@ -8,10 +8,11 @@ import noData from "highcharts/modules/no-data-to-display"
 import { useCurrencyFormatter } from "../../../hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { SeriesMap } from "@shotgun/utils/timeSeries"
 
+import { ProtocolKeys } from "~/constants/protocols"
 import { defaultChartOptions } from "../../../constants/charts"
-import { ProtocolKeys, PROTOCOLS } from "../../../constants/protocols"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)

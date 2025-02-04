@@ -5,8 +5,8 @@ import Head from "next/head"
 import { Loader } from "lucide-react"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useOITimeSeriesQueries } from "./hooks"
-import useTokenPriceTimeSeriesQuery from "./hooks/useTokenPriceTimeSeriesQuery"
+import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
+import { useOITimeSeriesQueries } from "@shotgun/hooks/open-interest"
 
 import { TabButton } from "../../components/ui"
 import {
@@ -68,8 +68,6 @@ function OpenInterest() {
       <Head>
         <title>Open Interest</title>
       </Head>
-
-      <h1 className="hidden: text-lg font-semibold lg:mb-6 lg:block lg:text-2xl">Open Interest</h1>
 
       <OpenInterestTable
         protocols={protocols}

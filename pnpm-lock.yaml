@@ -568,6 +568,10 @@ importers:
         version: 5.7.3
 
   packages/types:
+    dependencies:
+      '@shotgun/constants':
+        specifier: workspace:*
+        version: link:../constants
     devDependencies:
       '@shotgun/eslint-config':
         specifier: workspace:*

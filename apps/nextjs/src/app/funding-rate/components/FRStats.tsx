@@ -1,11 +1,12 @@
 import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
-import useFRRankingQuery, { FRRanking } from "../hooks/useFRRankingQuery"
+import { useFRRankingQuery } from "@shotgun/hooks/funding-rate"
 
 import { Image, Skeleton } from "../../../components/ui"
 
 import { ExchangeType } from "@shotgun/types"
+import { FRRanking } from "@shotgun/types/funding-rate"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 

@@ -18,8 +18,8 @@ import { Switch } from "~/components/ui/switch"
 import { Text } from "~/components/ui/text"
 
 import { Filter, FILTER_DEFAULTS, Filters } from "@shotgun/constants/filters"
-import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 

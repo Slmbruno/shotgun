@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
 import { parseAsString, useQueryState } from "nuqs"
 
-import { useMarketTokens } from "../../../hooks"
+import { useMarketTokens } from "~/hooks"
 
 import { Button, Image } from "../../../components/ui"
 import {

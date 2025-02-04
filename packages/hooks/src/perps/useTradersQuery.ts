@@ -1,8 +1,8 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Filter } from "@shotgun/constants/filters"
-import { ProtocolKeys } from "@shotgun/constants/protocols"
 import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useSettingsStore } from "@shotgun/zustand"
 

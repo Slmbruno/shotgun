@@ -1,12 +1,11 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
 import { ExchangeType } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { ProtocolKeys } from "../../../constants/protocols"
-import { queryKeys } from "../queryKeys"
+import { apiBaseUrl } from "../useCurrenciesApi"
+import { queryKeys } from "./queryKeys"
 
 export type FRRankingArgs = {
   denom: string | null

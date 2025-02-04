@@ -1,4 +1,4 @@
-import { ProtocolKeys } from "@shotgun/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
 const ProtocolAddressMatcher: Partial<Record<ProtocolKeys, RegExp>> = {
   [ProtocolKeys.BINANCE]: /^[a-zA-Z0-9]{64}-[a-zA-Z0-9]{64}$/,

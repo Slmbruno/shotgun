@@ -1,42 +1,39 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
-import { ExchangeType, MarketToken } from "@shotgun/types"
+import { ExchangeType } from "@shotgun/types"
+import { OIEntry, Side } from "@shotgun/types/open-interest"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
+import { useSettingsStore } from "@shotgun/zustand"
 
-import { useSettingsStore } from "~/stores"
-import { ProtocolKeys } from "../../../constants/protocols"
-import { queryKeys } from "../queryKeys"
-
-export type FREntry = {
-  token: MarketToken
-  stats: Partial<Record<ProtocolKeys, number>>
-}
-
-export type FRArgs = {
-  offset: number
-  limit: number
-  exchange: ExchangeType
-  protocols: ProtocolKeys[]
-  tokenFilter?: string
-}
+import { apiBaseUrl } from "../useCurrenciesApi"
+import { queryKeys } from "./queryKeys"
 
 type ApiResponse = {
-  data: FREntry[]
+  data: OIEntry[]
   total: number
 }
 
-const useFRQuery = (args: FRArgs) => {
-  const favorites = useSettingsStore((s) => s.favorites.fr)
+export type OIArgs = {
+  offset: number
+  limit: number
+  tokenFilter: string
+  side: Side
+  exchange: ExchangeType
+  protocols: ProtocolKeys[]
+}
+
+const useOIQuery = (args: OIArgs) => {
+  const favorites = useSettingsStore((s) => s.favorites.oi)
 
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.fundingRate(args, favorites),
+    queryKey: queryKeys.openInterest(args, favorites),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/funding-rate`)
+      const url = new URL(`${apiBaseUrl}/open-interest`)
 
       url.searchParams.append("offset", args.offset.toString())
       url.searchParams.append("limit", args.limit.toString())
+      url.searchParams.append("side", args.side.toString())
       url.searchParams.append("exchange", args.exchange.toString())
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
       favorites.forEach((token) => url.searchParams.append("fav_tokens", token))
@@ -50,4 +47,4 @@ const useFRQuery = (args: FRArgs) => {
   })
 }
 
-export default useFRQuery
+export default useOIQuery

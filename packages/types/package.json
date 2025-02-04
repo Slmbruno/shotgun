@@ -8,7 +8,10 @@
       "default": "./src/index.ts"
     },
     "./spots": "./src/spots/index.ts",
+    "./open-interest": "./src/open-interest/index.ts",
+    "./funding-rate": "./src/funding-rate/index.ts",
     "./timeSeries": "./src/timeSeries.ts",
+    "./protocols": "./src/protocols.ts",
     "./currencies": "./src/currencies.ts"
   },
   "license": "MIT",

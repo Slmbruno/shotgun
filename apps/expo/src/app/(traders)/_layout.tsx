@@ -30,6 +30,34 @@ export default function RootLayout() {
           title: "Spots",
         }}
       />
+      <Drawer.Screen
+        name="referrals/index"
+        options={{
+          drawerLabel: "Referrals",
+          title: "Referrals",
+        }}
+      />
+      <Drawer.Screen
+        name="funding-rate/index"
+        options={{
+          drawerLabel: "Funding Rate",
+          title: "Funding Rate",
+        }}
+      />
+      <Drawer.Screen
+        name="open-interest/index"
+        options={{
+          drawerLabel: "Open Interest",
+          title: "Open Interest",
+        }}
+      />
+      <Drawer.Screen
+        name="strategies/index"
+        options={{
+          drawerLabel: "Strategies",
+          title: "Strategies",
+        }}
+      />
     </Drawer>
   )
 }
