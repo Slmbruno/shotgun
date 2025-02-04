@@ -21,10 +21,10 @@ import OIChart from "./components/OIChart"
 import OIStats from "./components/OIStats"
 import OpenInterestTable from "./components/OpenInterestTable"
 
+import { allProtocols } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
-
-import { allProtocols, ProtocolKeys } from "../../constants/protocols"
 
 function OpenInterest() {
   const [{ tier, protocols, secondaryTab, token }, setParams] = useQueryStates({
