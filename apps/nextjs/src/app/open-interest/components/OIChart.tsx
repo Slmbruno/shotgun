@@ -9,9 +9,9 @@ import { useCurrencyFormatter } from "../../../hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { SeriesMap } from "@shotgun/utils/timeSeries"
 
-import { ProtocolKeys } from "~/constants/protocols"
 import { defaultChartOptions } from "../../../constants/charts"
 
 if (typeof Highcharts === "object") {
