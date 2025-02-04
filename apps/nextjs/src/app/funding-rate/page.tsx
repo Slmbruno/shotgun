@@ -17,10 +17,10 @@ import {
   SelectValue,
 } from "../../components/ui/Select"
 import { ComboboxDemo } from "../open-interest/components/Combobox"
-import FRStats from "./components/FRStats"
-import FundingRateChart from "./components/FundingRateChart"
-import FundingRateTable from "./components/FundingRateTable"
-import Heatmap from "./components/Heatmap"
+import FRStats from "./_components/FRStats"
+import FundingRateChart from "./_components/FundingRateChart"
+import FundingRateTable from "./_components/FundingRateTable"
+import Heatmap from "./_components/Heatmap"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
 

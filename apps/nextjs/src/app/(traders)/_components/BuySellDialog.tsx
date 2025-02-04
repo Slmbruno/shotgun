@@ -3,7 +3,7 @@ import { ArrowUpDown, Wallet } from "lucide-react"
 
 import { useCurrencyFormatter } from "~/hooks"
 
-import { ConnectWalletDialog } from "~/app/proposals/components/Modals"
+import { ConnectWalletDialog } from "~/app/(_qa-testing)/proposals/_components/Modals"
 import { Button, Input } from "~/components/ui"
 import {
   Dialog,

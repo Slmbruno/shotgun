@@ -21,6 +21,7 @@
     "@shotgun/types": "workspace:*",
     "@shotgun/ui": "workspace:*",
     "@shotgun/utils": "workspace:*",
+    "@shotgun/zustand": "workspace:*",
     "@t3-oss/env-nextjs": "^0.11.1",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-table": "^8.20.6",

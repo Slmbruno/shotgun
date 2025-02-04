@@ -4,10 +4,10 @@ import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsString, useQueryStates } from "nuqs"
 
-import { useTraderTradesQuery } from "~/app/orders/hooks"
+import { useTraderTradesQuery } from "~/app/(_qa-testing)/orders/_hooks"
 import { useColumnVisibility } from "~/hooks"
 
-import { TradeDetailsSheet } from "~/app/orders/components"
+import { TradeDetailsSheet } from "~/app/(_qa-testing)/orders/_components"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,

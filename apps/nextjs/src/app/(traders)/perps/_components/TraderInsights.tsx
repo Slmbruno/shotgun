@@ -2,7 +2,7 @@
 
 import React, { useMemo } from "react"
 
-import TradersComparison from "~/app/markets/components/MarketsSheet/TradersComparison"
+import TradersComparison from "~/app/(_qa-testing)/markets/_components/MarketsSheet/TradersComparison"
 import { Skeleton } from "~/components/ui"
 
 import { TraderInsights as TraderInsightsType } from "@shotgun/types"

@@ -23,7 +23,7 @@ import {
   TableHeader,
   TableWrapper,
 } from "../../../../components/ui/Table"
-import ExchangesDialog from "../../../funding-rate/components/ExchangesDialog"
+import ExchangesDialog from "../../../funding-rate/_components/ExchangesDialog"
 
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { OIEntry } from "@shotgun/types/open-interest"

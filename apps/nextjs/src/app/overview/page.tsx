@@ -7,7 +7,7 @@ import { Book, Radio, User } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../hooks"
-import useGlobalActivityFeedQuery from "./hooks/useGlobalActivityFeedQuery"
+import useGlobalActivityFeedQuery from "./_hooks/useGlobalActivityFeedQuery"
 
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import PerpsSwitch from "../../components/PerpsSwitch"
@@ -21,10 +21,10 @@ import {
   MyOrdersTable,
   SocialFeed,
   TopOpenOrdersTable,
-} from "./components"
-import InfoPanel from "./components/InfoPanel"
-import Referrals from "./components/Referrals"
-import AddCommentDialog from "./components/SocialFeed/AddCommentDialog"
+} from "./_components"
+import InfoPanel from "./_components/InfoPanel"
+import Referrals from "./_components/Referrals"
+import AddCommentDialog from "./_components/SocialFeed/AddCommentDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import { env } from "~/env"

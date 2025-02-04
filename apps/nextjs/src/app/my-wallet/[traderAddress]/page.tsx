@@ -9,8 +9,8 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
+import { useTraderTradesQuery } from "~/app/(_qa-testing)/orders/_hooks"
 import { useTraderActivityFeedQuery } from "~/app/(traders)/perps/_hooks"
-import { useTraderTradesQuery } from "~/app/orders/hooks"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import ActivityTable from "./_components/ActivityTable"

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 
-import FilterRow from "~/app/markets/components/FiltersDialog/FiltersRow"
+import FilterRow from "~/app/(_qa-testing)/markets/_components/FiltersDialog/FiltersRow"
 import { Button, Image } from "~/components/ui"
 import {
   Dialog,

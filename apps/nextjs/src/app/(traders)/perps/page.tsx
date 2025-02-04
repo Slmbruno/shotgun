@@ -46,7 +46,6 @@ import { useAccountStore, useSettingsStore } from "~/stores"
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },
   { text: "Insights", Icon: Crosshair },
-  // { text: 'Feed', Icon: Radio },
 ]
 
 const tabs = ["discovery", "copiers"] as const
@@ -107,7 +106,7 @@ const Traders = () => {
     return (
       <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
         <Head>
-          <title>Futures Traders</title>
+          <title>Perps Traders</title>
         </Head>
 
         <FeatureEnabled featureFlag="QA_TESTING">
@@ -163,7 +162,7 @@ const Traders = () => {
   return (
     <div className="flex size-full flex-col">
       <Head>
-        <title>Traders</title>
+        <title>Perps Traders</title>
       </Head>
 
       <div className="flex items-center justify-between border-b border-border-background px-3 py-[10px]">

@@ -12,7 +12,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 import { useTraderActivityFeedQuery } from "../_hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
-import { useTraderTradesQuery } from "~/app/orders/hooks"
+import { useTraderTradesQuery } from "~/app/(_qa-testing)/orders/_hooks"
 import { useIsDesktop } from "~/hooks"
 
 import ActivityFeed from "../_components/ActivityFeed"

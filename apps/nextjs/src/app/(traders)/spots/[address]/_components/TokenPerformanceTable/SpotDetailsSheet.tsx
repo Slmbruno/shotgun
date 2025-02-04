@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react"
 import { ArrowUpRight, Clock, FileText } from "lucide-react"
 
-import { useTradeTimeSeries } from "~/app/orders/hooks"
+import { useTradeTimeSeries } from "~/app/(_qa-testing)/orders/_hooks"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"

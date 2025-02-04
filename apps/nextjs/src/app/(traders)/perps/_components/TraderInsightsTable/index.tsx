@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { TradeDetailsSheet } from "~/app/orders/components"
+import { TradeDetailsSheet } from "~/app/(_qa-testing)/orders/_components"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
