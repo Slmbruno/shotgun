@@ -89,13 +89,13 @@ const SpotTradersPage = () => {
       </FeatureEnabled>
 
       <div className="flex min-h-0 flex-1 gap-2">
-        {env.NEXT_PUBLIC_QA_TESTING !== "true" && activeTab === "discovery" ? (
+        {activeTab === "discovery" ? (
           <SpotsTable
             tableData={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.data : mockdata}
             isLoading={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.isLoading : false}
           />
         ) : (
-          <CopiersTable />
+          env.NEXT_PUBLIC_QA_TESTING === "true" && <CopiersTable />
         )}
 
         {activeTab === "discovery" && <SidePanel />}

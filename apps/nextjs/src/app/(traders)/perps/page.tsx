@@ -135,7 +135,7 @@ const Traders = () => {
         </FeatureEnabled>
 
         <div className="flex min-h-0 flex-1 gap-2">
-          {env.NEXT_PUBLIC_QA_TESTING !== "true" && activeTab === "discovery" ? (
+          {activeTab === "discovery" ? (
             <>
               <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
 
@@ -153,7 +153,7 @@ const Traders = () => {
               </div>
             </>
           ) : (
-            <CopiersTable />
+            env.NEXT_PUBLIC_QA_TESTING === "true" && <CopiersTable />
           )}
         </div>
       </div>
