@@ -11,7 +11,7 @@ import FiltersDialog from "~/Traders/components/FiltersDialog"
 
 import { SortDir } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { useSettingsStore } from "@shotgun/zustand"
+import { useSpotsStore } from "@shotgun/zustand"
 
 import SpotCard from "~/Traders/Spots/SpotCard"
 
@@ -21,7 +21,7 @@ const Spots = () => {
 
   const headerHeight = useHeaderHeight()
 
-  const filters = useSettingsStore((s) => s.spotFilters)
+  const filters = useSpotsStore((s) => s.filters)
 
   const { data } = useSpotStatsQuery({
     chain: ChainKeys.SOLANA,

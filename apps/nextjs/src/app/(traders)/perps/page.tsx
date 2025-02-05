@@ -36,12 +36,14 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
+import { usePerpsStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
-import { useAccountStore, useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },
@@ -70,8 +72,10 @@ const Traders = () => {
   const isDesktop = useIsDesktop()
 
   const wallet = useAccountStore((s) => s.wallet)
-  const filters = useSettingsStore((s) => s.filters)
   const { cleanupLastSeen } = useAccountStore((s) => s.actions)
+
+  const filters = usePerpsStore((s) => s.filters)
+  const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
   const { data: favorites } = useGetFavorites()
 
@@ -140,7 +144,12 @@ const Traders = () => {
 
               <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
                 <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
-                  <FiltersMenu />
+                  <FiltersMenu
+                    defaults={PERPS_FILTERS_DEFAULTS}
+                    filters={filters}
+                    setFilters={setFilters}
+                    resetPagination={resetPagination}
+                  />
                 </Card>
 
                 <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>

@@ -57,7 +57,7 @@ export type Wallet = {
   name?: string
 }
 
-export interface AccountState {
+export interface AccountStoreState {
   username: string | null
   wallet: ConnectedWallet
   wallets: Wallet[]
@@ -69,25 +69,29 @@ export interface AccountState {
   actions: Actions
 }
 
-const useAccountStore = create<AccountState>()(
+const initialState: Omit<AccountStoreState, "actions"> = {
+  username: null,
+  wallet: null,
+  wallets: [],
+  dateFormat: DateFormat.EN_GB,
+  currency: {
+    id: null,
+    key: CurrencyKeys.USD,
+    symbol: "$",
+  },
+  favorites: {
+    fr: [],
+    oi: [],
+  },
+  flashBuy: false,
+  lastSeenTraders: {},
+}
+
+const useAccountStore = create<AccountStoreState>()(
   devtools(
     persist(
       immer((set, get) => ({
-        username: null,
-        wallet: null,
-        wallets: [],
-        dateFormat: DateFormat.EN_GB,
-        currency: {
-          id: null,
-          key: CurrencyKeys.USD,
-          symbol: "$",
-        },
-        favorites: {
-          fr: [],
-          oi: [],
-        },
-        flashBuy: false,
-        lastSeenTraders: {},
+        ...initialState,
         actions: {
           addWallet(apiKey, protocolKey, address, name) {
             const newWallet = {

@@ -4,7 +4,7 @@ import { Filter } from "@shotgun/constants/filters"
 import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
-import { useSettingsStore } from "@shotgun/zustand"
+import { usePerpsStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "../useCurrenciesApi"
 import { queryKeys } from "./queryKeys"
@@ -30,8 +30,8 @@ type QueryArgs = {
 }
 
 const useTradersQuery = (args: QueryArgs, queryOptions?: Partial<UseQueryOptions<ApiResponse>>) => {
-  const pagination = useSettingsStore((s) => s.pagination)
-  const { setPagination } = useSettingsStore((s) => s.actions)
+  const pagination = usePerpsStore((s) => s.pagination)
+  const { setPagination } = usePerpsStore((s) => s.actions)
 
   return useQuery<ApiResponse>({
     queryKey: queryKeys.traders(

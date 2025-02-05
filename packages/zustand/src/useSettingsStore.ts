@@ -3,9 +3,6 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { FILTER_DEFAULTS, Filters } from "@shotgun/constants/filters"
-import { FilterKey, Pagination } from "@shotgun/types"
-
 const initialGlobalColumnVisibility: VisibilityState = {
   total_gain: false,
   total_loss: false,
@@ -29,46 +26,23 @@ const initialGlobalColumnVisibility: VisibilityState = {
 }
 
 interface Actions {
-  setFilters: (filters: Filters) => void
-  resetFilters: () => void
-
   toggleGlobalColumnVisibility: (option: string) => void
-
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
-
-  resetPagination: () => void
-  setPagination: (pagination: Pagination) => void
 }
 
 export interface SettingsState {
-  filters: Filters
-  spotFilters: Filters
-
   globalColumnVisibility: VisibilityState
   favorites: {
     fr: string[]
     oi: string[]
   }
-  pagination: Pagination[]
   actions: Actions
-}
-
-const initialFiltersState = {
-  [FilterKey.FIRST_OPEN_TRADE]: FILTER_DEFAULTS[FilterKey.FIRST_OPEN_TRADE],
-  [FilterKey.AVG_VOLUME]: FILTER_DEFAULTS[FilterKey.AVG_VOLUME],
-  [FilterKey.TRADE_COUNT]: FILTER_DEFAULTS[FilterKey.TRADE_COUNT],
-  [FilterKey.WIN_RATE]: FILTER_DEFAULTS[FilterKey.WIN_RATE],
 }
 
 const useSettingsStore = create<SettingsState>()(
   devtools(
     immer((set, get) => ({
-      wallet: null,
-      filters: initialFiltersState,
-      spotFilters: [],
-
-      devMode: false,
       globalColumnVisibility: initialGlobalColumnVisibility,
       favorites: {
         fr: [],
@@ -76,22 +50,6 @@ const useSettingsStore = create<SettingsState>()(
       },
       pagination: [[]],
       actions: {
-        resetPagination: () => {
-          set({ pagination: [[]] }, false, `resetPagination`)
-        },
-        setPagination: (pagination) => {
-          set(
-            (state) => ({ ...state, pagination: [...state.pagination, pagination] }),
-            false,
-            `setPagination`
-          )
-        },
-        resetFilters: () => {
-          set((state) => ({ ...state, filters: initialFiltersState }), false, `resetFilters`)
-        },
-        setFilters: (newFilters) => {
-          set({ filters: newFilters }, false, `setFilters`)
-        },
         toggleFRFavorite: (denom: string) => {
           set(
             (state) => ({

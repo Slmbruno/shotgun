@@ -17,11 +17,13 @@ import mockdata from "./_components/SpotsTable/mockdata.json"
 import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
+import { SPOTS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { SortDir } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
+import { useSpotsStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
-import { useAccountStore, useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 
 const tabs = ["discovery", "copiers"] as const
 
@@ -34,7 +36,9 @@ const SpotTradersPage = () => {
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const filters = useSettingsStore((s) => s.spotFilters)
+  const filters = useSpotsStore((s) => s.filters)
+  const { setFilters, resetPagination } = useSpotsStore((s) => s.actions)
+
   const { cleanupLastSeen } = useAccountStore((s) => s.actions)
 
   const spotsQuery = useSpotStatsQuery({
@@ -49,14 +53,6 @@ const SpotTradersPage = () => {
   useEffect(() => {
     cleanupLastSeen()
   }, [cleanupLastSeen])
-
-  const SidePanel = () => (
-    <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-      <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
-        <FiltersMenu />
-      </Card>
-    </div>
-  )
 
   return (
     <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
@@ -90,15 +86,26 @@ const SpotTradersPage = () => {
 
       <div className="flex min-h-0 flex-1 gap-2">
         {activeTab === "discovery" ? (
-          <SpotsTable
-            tableData={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.data : mockdata}
-            isLoading={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.isLoading : false}
-          />
+          <>
+            <SpotsTable
+              tableData={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.data : mockdata}
+              isLoading={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.isLoading : false}
+            />
+
+            <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
+              <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
+                <FiltersMenu
+                  filters={filters}
+                  setFilters={setFilters}
+                  resetPagination={resetPagination}
+                  defaults={SPOTS_FILTERS_DEFAULTS}
+                />
+              </Card>
+            </div>
+          </>
         ) : (
           env.NEXT_PUBLIC_QA_TESTING === "true" && <CopiersTable />
         )}
-
-        {activeTab === "discovery" && <SidePanel />}
       </div>
     </div>
   )

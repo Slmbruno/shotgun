@@ -7,7 +7,6 @@ import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { useSettingsStore } from "~/stores"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./Select"
 import Skeleton from "./Skeleton"
 
@@ -119,6 +118,7 @@ type Props = {
   showTotal?: boolean
   label?: string
   classname?: string
+  resetPagination?: () => void
 }
 
 const TableFooter = React.forwardRef<
@@ -136,14 +136,13 @@ const TableFooter = React.forwardRef<
       isLoading,
       showTotal = true,
       showPageSize = true,
+      resetPagination,
       setParams,
       ...props
     },
     ref
   ) => {
     const pageNumberIs0 = !hasData || total === 0
-
-    const { resetPagination } = useSettingsStore((s) => s.actions)
 
     return (
       <div
@@ -170,7 +169,7 @@ const TableFooter = React.forwardRef<
                 disabled={pageNumberIs0}
                 defaultValue={String(pageSize)}
                 onValueChange={async (val) => {
-                  resetPagination()
+                  resetPagination && resetPagination()
                   await setParams({ page: 0, pageSize: Number(val) })
                 }}
               >

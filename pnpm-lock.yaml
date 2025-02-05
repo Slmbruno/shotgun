@@ -535,6 +535,9 @@ importers:
       '@shotgun/utils':
         specifier: workspace:*
         version: link:../utils
+      '@shotgun/zustand':
+        specifier: workspace:*
+        version: link:../zustand
     devDependencies:
       '@shotgun/eslint-config':
         specifier: workspace:*

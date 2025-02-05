@@ -21,14 +21,14 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { Filter, FILTER_DEFAULTS } from "@shotgun/constants/filters"
+import { Filter, PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { FilterKey, statsKeysLabelMap } from "@shotgun/types"
 
 type Props = {
   activeFiltersState: [Filter[], React.Dispatch<React.SetStateAction<Filter[]>>]
 }
 
-const availableFilters = Object.keys(FILTER_DEFAULTS) as FilterKey[]
+const availableFilters = Object.keys(PERPS_FILTERS_DEFAULTS) as FilterKey[]
 
 const AddFilterDialog = ({ activeFiltersState }: Props) => {
   const [sortBy, setSortBy] = useState("Alphabetically")
@@ -47,7 +47,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
 
   const onSubmit = () => {
     const newFilters = selectedFilters
-      .map((filter) => FILTER_DEFAULTS[filter])
+      .map((filter) => PERPS_FILTERS_DEFAULTS[filter])
       .filter((e) => e !== undefined)
 
     setActiveFilters((prev) => [...prev, ...newFilters])
@@ -91,8 +91,8 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
                 return a.localeCompare(b)
               }
 
-              const isACommon = FILTER_DEFAULTS[a]?.common
-              const isBCommon = FILTER_DEFAULTS[b]?.common
+              const isACommon = PERPS_FILTERS_DEFAULTS[a]?.common
+              const isBCommon = PERPS_FILTERS_DEFAULTS[b]?.common
 
               if (isACommon && !isBCommon) {
                 return -1
@@ -110,7 +110,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
               >
                 <div className="flex items-center gap-3">
                   <p>{statsKeysLabelMap[entry]}</p>
-                  {FILTER_DEFAULTS[entry]?.common && (
+                  {PERPS_FILTERS_DEFAULTS[entry]?.common && (
                     <p className="text-text-muted">(Most Common)</p>
                   )}
                 </div>

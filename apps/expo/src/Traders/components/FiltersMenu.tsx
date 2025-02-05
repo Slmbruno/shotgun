@@ -17,11 +17,10 @@ import {
 import { Switch } from "~/components/ui/switch"
 import { Text } from "~/components/ui/text"
 
-import { Filter, FILTER_DEFAULTS, Filters } from "@shotgun/constants/filters"
-import { statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { Filter, Filters, PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { FilterKey, statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
-import { useSettingsStore } from "@shotgun/zustand"
 
 import { envEnabledProtocols } from "~/app/(traders)/perps/[address]/stats"
 import ProtocolsPopover from "./ProtocolsPopover"
@@ -29,15 +28,16 @@ import ProtocolsPopover from "./ProtocolsPopover"
 type Props = {
   modal?: boolean
   onSubmit?: () => void
+  filters: Partial<Record<FilterKey, Filter>>
+  setFilters: (filters: Filters) => void
+  resetPagination: () => void
 }
 
-const FiltersMenu = ({ /* modal = false, */ onSubmit }: Props) => {
+const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) => {
   const [openOrders, setOpenOrders] = useState(false)
   const [tier, setTier] = useState<Tier>(Tier.ALL_TIME)
   const [protocols, setProtocols] = useState<ProtocolKeys[]>(envEnabledProtocols)
   const pathname = usePathname()
-  const filters = useSettingsStore((s) => s.filters)
-  const { setFilters, resetPagination } = useSettingsStore((s) => s.actions)
 
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
@@ -46,7 +46,7 @@ const FiltersMenu = ({ /* modal = false, */ onSubmit }: Props) => {
   const filterState = useMemo(
     () =>
       Object.values(filters).concat(
-        Object.values(FILTER_DEFAULTS).filter((entry) => !filters[entry.filter])
+        Object.values(PERPS_FILTERS_DEFAULTS).filter((entry) => !filters[entry.filter])
       ),
     [filters]
   )
@@ -219,7 +219,7 @@ const FilterItem = ({
     <View className="w-full flex-row gap-4 py-2">
       <View className="flex-1 flex-row items-center gap-3">
         <Checkbox
-          checked={filter.isActive}
+          checked={filter.isActive ?? false}
           className="p-2 hover:!bg-inherit"
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />

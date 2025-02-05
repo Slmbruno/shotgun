@@ -38,9 +38,9 @@ import {
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
+import { usePerpsStore } from "@shotgun/zustand"
 
 import { useAccountStore } from "~/stores"
-import useSettingsStore from "../../../stores/useSettingsStore"
 import favoritesData from "./mockdata.json"
 
 const navItems: BottomMenuRoute[] = [
@@ -73,7 +73,8 @@ const FavoritesPage = () => {
   const isDesktop = useIsDesktop()
 
   const wallet = useAccountStore((s) => s.wallet)
-  const filters = useSettingsStore((s) => s.filters)
+  const filters = usePerpsStore((s) => s.filters)
+
   const { cleanupLastSeen } = useAccountStore((s) => s.actions)
 
   const { data: favorites } = useGetFavorites()

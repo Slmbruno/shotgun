@@ -3,13 +3,17 @@
 import React, { useState } from "react"
 import { Filter } from "lucide-react"
 
+import FiltersMenu from "../../_components/FiltersMenu"
 import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/Dialog"
 
-import FiltersMenu from "./FiltersMenu"
+import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { usePerpsStore } from "@shotgun/zustand"
 
-//TOD0: DUPLICATED NAME
 const ProtocolsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
+
+  const filters = usePerpsStore((s) => s.filters)
+  const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -18,7 +22,14 @@ const ProtocolsDialog = () => {
       </DialogTrigger>
 
       <DialogContent className="!size-full">
-        <FiltersMenu modal onSubmit={() => setIsOpen(false)} />
+        <FiltersMenu
+          modal
+          filters={filters}
+          setFilters={setFilters}
+          onSubmit={() => setIsOpen(false)}
+          defaults={PERPS_FILTERS_DEFAULTS}
+          resetPagination={resetPagination}
+        />
       </DialogContent>
     </Dialog>
   )

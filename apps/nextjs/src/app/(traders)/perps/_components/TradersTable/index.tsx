@@ -23,6 +23,7 @@ import {
 
 import { SortDir, TraderStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
+import { usePerpsStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
 import { useAccountStore, useSettingsStore } from "~/stores"
@@ -40,11 +41,12 @@ type Props = {
 const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const router = useRouter()
 
-  const wallet = useAccountStore((s) => s.wallet)
-  const pagination = useSettingsStore((s) => s.pagination)
   const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
-  const { resetPagination } = useSettingsStore((s) => s.actions)
 
+  const pagination = usePerpsStore((s) => s.pagination)
+  const { resetPagination } = usePerpsStore((s) => s.actions)
+
+  const wallet = useAccountStore((s) => s.wallet)
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
   const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 

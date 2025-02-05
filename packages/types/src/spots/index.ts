@@ -9,7 +9,6 @@ export type Spot = {
   win_rate: number
   avg_volume?: number
 }
-
 export type TokenAction = {
   wallet_address: string
   name: string

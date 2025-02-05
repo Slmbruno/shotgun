@@ -10,10 +10,15 @@ import {
   DialogTrigger,
 } from "~/components/ui/dialog"
 
+import { usePerpsStore } from "@shotgun/zustand"
+
 import { Filter } from "~/lib/icons/Filter"
 import FiltersMenu from "./FiltersMenu"
 
 const FiltersDialog = () => {
+  const filters = usePerpsStore((s) => s.filters)
+  const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -30,7 +35,7 @@ const FiltersDialog = () => {
           </DialogDescription>
         </DialogHeader>
 
-        <FiltersMenu />
+        <FiltersMenu filters={filters} resetPagination={resetPagination} setFilters={setFilters} />
       </DialogContent>
     </Dialog>
   )

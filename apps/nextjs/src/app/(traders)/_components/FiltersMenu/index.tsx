@@ -13,7 +13,7 @@ import {
 
 import { useIsDesktop } from "~/hooks"
 
-import { Button, Checkbox, Input, Switch } from "~/components/ui"
+import { Button, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import {
   Select,
@@ -23,22 +23,31 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { Filter, FILTER_DEFAULTS, Filters } from "@shotgun/constants/filters"
-import { filterTypeLabelMap, SortDir, statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { Filter, Filters } from "@shotgun/constants/filters"
+import { FilterKey, SortDir, Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
-import { cn } from "@shotgun/utils"
 
 import { envEnabledProtocols } from "~/constants/protocols"
-import { env } from "~/env"
-import { useSettingsStore } from "~/stores"
+import FilterItem from "./FilterItem"
 import ProtocolsDropdown from "./ProtocolsDropdown"
 
 type Props = {
   modal?: boolean
   onSubmit?: () => void
+  filters: Partial<Record<FilterKey, Filter>>
+  setFilters: (filters: Filters) => void
+  resetPagination: () => void
+  defaults: Partial<Record<FilterKey, Filter>>
 }
 
-const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
+const FiltersMenu = ({
+  filters,
+  modal,
+  resetPagination,
+  setFilters,
+  onSubmit,
+  defaults,
+}: Props) => {
   const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     openOrders: parseAsBoolean.withDefault(false),
@@ -49,21 +58,19 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const filters = useSettingsStore((s) => s.filters)
-  const { setFilters, resetPagination } = useSettingsStore((s) => s.actions)
-
-  const pathname = usePathname()
-  const isDesktop = useIsDesktop()
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
 
+  const pathname = usePathname()
+  const isDesktop = useIsDesktop()
+
   const filterState = useMemo(
     () =>
       Object.values(filters).concat(
-        Object.values(FILTER_DEFAULTS).filter((entry) => !filters[entry.filter])
+        Object.values(defaults).filter((entry) => !filters[entry.filter])
       ),
-    [filters]
+    [filters, defaults]
   )
 
   const [activeFilters, setActiveFilters] = useState(filterState)
@@ -106,10 +113,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
       const newFilters = [...prevFilters]
 
       if (newFilters[index]) {
-        newFilters[index] = {
-          ...newFilters[index],
-          [field]: newValue,
-        }
+        newFilters[index] = { ...newFilters[index], [field]: newValue }
       }
 
       return newFilters
@@ -126,6 +130,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
     )
 
     resetPagination()
+
     await setParams({
       page: 0,
       openOrders: isOpenOrders,
@@ -146,7 +151,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
       )}
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        {(env.NEXT_PUBLIC_DEV_ENV === "true" || !pathname.includes("spots")) && (
+        {!pathname.includes("spots") && (
           <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
             <p>Open Orders</p>
 
@@ -181,7 +186,7 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
           </div>
         </div>
 
-        {(env.NEXT_PUBLIC_DEV_ENV === "true" || !pathname.includes("spots")) && (
+        {!pathname.includes("spots") && (
           <div className="flex w-full items-center gap-4 px-4 py-2">
             <p className="flex-1">Protocols</p>
 
@@ -217,59 +222,6 @@ const FiltersMenu = ({ modal = false, onSubmit }: Props) => {
         >
           Save
         </Button>
-      </div>
-    </div>
-  )
-}
-
-const FilterItem = ({
-  filter,
-  index,
-  onUpdate,
-  onSubmit,
-}: {
-  filter: Filter
-  index: number
-  onUpdate: (index: number, field: keyof Filter, newValue: boolean | number | string) => void
-  onRemove: (index: number) => void
-  onSubmit: () => void
-}) => {
-  const [inputValue, setInputValue] = useState(String(filter.value))
-  const pathname = usePathname()
-  return (
-    <div className="flex w-full gap-4 px-4 py-2">
-      <div className="flex flex-1 items-center gap-3">
-        <Checkbox
-          checked={filter.isActive}
-          className="p-2 hover:!bg-inherit"
-          onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
-        />
-        <p className={cn(filter.isActive ? "" : "opacity-50")}>
-          {pathname.includes("spots") && statsKeysLabelMap[filter.filter] === "Avg. Vol"
-            ? "Avg. Order"
-            : statsKeysLabelMap[filter.filter]}
-        </p>
-      </div>
-
-      <div className="flex flex-1 items-center gap-2">
-        <Input
-          className="w-full"
-          value={inputValue}
-          disabled={!filter.isActive}
-          inputClassname="text-right"
-          sufix={filter.symbol}
-          prefix={filterTypeLabelMap[filter.type]}
-          onChange={(e) => {
-            setInputValue(e.target.value)
-            onUpdate(index, "value", Number(e.target.value))
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault() // Prevent default behavior (e.g., newline in textarea)
-              onSubmit() // Trigger the form submission
-            }
-          }}
-        />
       </div>
     </div>
   )

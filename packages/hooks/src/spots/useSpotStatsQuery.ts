@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { Filter } from "@shotgun/constants/filters"
-import { SortDir, StatsKeys } from "@shotgun/types"
+import { SortDir } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { Spot } from "@shotgun/types/spots"
 import handleApiResponse from "@shotgun/utils/api"
@@ -13,7 +13,7 @@ export type SpotQueryArgs = {
   chain: ChainKeys
   limit: number
   offset: number
-  sortBy: StatsKeys | null
+  sortBy: "pnl" | "roi" | "wins" | null
   sortDir: SortDir
   filters: Filter[]
 }
@@ -36,7 +36,17 @@ const useSpotStatsQuery = (args: SpotQueryArgs) => {
           accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(args.filters),
+        body: JSON.stringify(
+          args.filters.reduce((acc, entry) => {
+            acc.push({
+              filter: entry.filter,
+              symbol: entry.symbol,
+              type: entry.type,
+              value: entry.value,
+            })
+            return acc
+          }, [] as Filter[])
+        ),
       })
 
       return handleApiResponse(res)

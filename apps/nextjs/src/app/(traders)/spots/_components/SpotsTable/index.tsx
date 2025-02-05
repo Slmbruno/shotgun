@@ -24,12 +24,13 @@ import {
 import { SortDir } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
+import { useSpotsStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
-import { useAccountStore, useSettingsStore } from "~/stores"
+import { useAccountStore } from "~/stores"
 import { columns } from "./columns"
 
-export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
+export const sortByArray = ["roi", "pnl", "wins"] as const
 
 type SortType = (typeof sortByArray)[number]
 
@@ -42,8 +43,8 @@ const SpotsTable = ({ tableData, isLoading }: Props) => {
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
-  const pagination = useSettingsStore((s) => s.pagination)
-  const { resetPagination } = useSettingsStore((s) => s.actions)
+  const pagination = useSpotsStore((s) => s.pagination)
+  const { resetPagination } = useSpotsStore((s) => s.actions)
 
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
   const { setLastSeenTraders } = useAccountStore((s) => s.actions)

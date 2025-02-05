@@ -24,7 +24,8 @@
   "dependencies": {
     "@shotgun/constants": "workspace:*",
     "@shotgun/types": "workspace:*",
-    "@shotgun/utils": "workspace:*"
+    "@shotgun/utils": "workspace:*",
+    "@shotgun/zustand": "workspace:*"
   },
   "devDependencies": {
     "@shotgun/eslint-config": "workspace:*",
