@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import Head from "next/head"
 import { Filter } from "lucide-react"
-import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
+import { parseAsInteger, parseAsStringEnum, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useSpotStatsQuery } from "@shotgun/hooks/spots"
 
@@ -18,7 +18,7 @@ import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import { SPOTS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { SortDir } from "@shotgun/types"
+import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { useSpotsStore } from "@shotgun/zustand"
 
@@ -28,10 +28,11 @@ import { useAccountStore } from "~/stores"
 const tabs = ["discovery", "copiers"] as const
 
 const SpotTradersPage = () => {
-  const [{ activeTab, sortBy, sortDir, page, pageSize }, setParams] = useQueryStates({
+  const [{ activeTab, tier, sortBy, sortDir, page, pageSize }, setParams] = useQueryStates({
     activeTab: parseAsStringLiteral(tabs).withDefault("discovery"),
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK),
+    pageSize: parseAsInteger.withDefault(30),
     sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
@@ -46,6 +47,7 @@ const SpotTradersPage = () => {
     limit: pageSize,
     offset: pageSize * page,
     sortBy,
+    tier,
     sortDir,
     filters: Object.values(filters).filter((filter) => filter.isActive),
   })

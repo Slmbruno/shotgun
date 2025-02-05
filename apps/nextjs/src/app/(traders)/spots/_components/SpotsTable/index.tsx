@@ -52,8 +52,9 @@ const SpotsTable = ({ tableData, isLoading }: Props) => {
   // const tableContainerRef = useRef<HTMLDivElement>(null)
 
   const [{ page, pageSize, sortBy, sortDir /* favorites */ }, setParams] = useQueryStates({
+    // TODO: DUPLICATED =>  pass to props & check similar files
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
+    pageSize: parseAsInteger.withDefault(30),
     sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
     favorites: parseAsBoolean,

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { Filter } from "@shotgun/constants/filters"
-import { SortDir } from "@shotgun/types"
+import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { Spot } from "@shotgun/types/spots"
 import handleApiResponse from "@shotgun/utils/api"
@@ -13,6 +13,7 @@ export type SpotQueryArgs = {
   chain: ChainKeys
   limit: number
   offset: number
+  tier: Tier
   sortBy: "pnl" | "roi" | "wins" | null
   sortDir: SortDir
   filters: Filter[]
@@ -25,6 +26,7 @@ const useSpotStatsQuery = (args: SpotQueryArgs) => {
       const url = new URL(`${spotApiBaseUrl}/spot/stats`)
 
       url.searchParams.append("chain", args.chain)
+      url.searchParams.append("tier", args.tier)
       url.searchParams.append("limit", args.limit.toString())
       url.searchParams.append("offset", args.offset.toString())
       url.searchParams.append("sort_direction", args.sortDir)

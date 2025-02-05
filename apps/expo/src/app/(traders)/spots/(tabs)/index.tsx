@@ -9,7 +9,7 @@ import { useSpotStatsQuery } from "@shotgun/hooks/spots"
 import { Text } from "~/components/ui/text"
 import FiltersDialog from "~/Traders/components/FiltersDialog"
 
-import { SortDir } from "@shotgun/types"
+import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { useSpotsStore } from "@shotgun/zustand"
 
@@ -28,6 +28,7 @@ const Spots = () => {
     limit: PAGE_SIZE,
     offset: PAGE_SIZE * page,
     sortBy: "pnl",
+    tier: Tier.WEEK,
     sortDir: SortDir.DESC,
     filters: Object.values(filters).filter((filter) => filter.isActive),
   })

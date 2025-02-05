@@ -28,6 +28,7 @@ import { FilterKey, SortDir, Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { envEnabledProtocols } from "~/constants/protocols"
+import { env } from "~/env"
 import FilterItem from "./FilterItem"
 import ProtocolsDropdown from "./ProtocolsDropdown"
 
@@ -176,11 +177,17 @@ const FiltersMenu = ({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {Object.values(Tier).map((entry) => (
-                  <SelectItem key={entry} value={entry}>
-                    {tierLabelMap[entry]}
-                  </SelectItem>
-                ))}
+                {Object.values(Tier).map(
+                  (entry) =>
+                    env.NEXT_PUBLIC_DEV_ENV !== "true" ||
+                    (entry !== Tier.ALL_TIME &&
+                      entry !== Tier.TWO_WEEKS &&
+                      entry !== Tier.TWO_MONTHS && (
+                        <SelectItem key={entry} value={entry}>
+                          {tierLabelMap[entry]}
+                        </SelectItem>
+                      ))
+                )}
               </SelectContent>
             </Select>
           </div>
