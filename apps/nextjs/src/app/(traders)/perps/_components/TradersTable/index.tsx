@@ -107,6 +107,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
     }
 
     resetPagination()
+
     await setParams({
       page: 0,
       sortBy: headerName as SortType,
@@ -156,13 +157,13 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
                   sortDir={sortDir}
                   onClick={() => onHeaderClick(header.id)}
                   className={cn({
-                    "w-10 lg:w-12": header.id === "Favorites",
                     "min-w-28 flex-1": header.id === "Copy",
+                    "w-10 lg:w-12": header.id === "Favorites",
                     "w-full": header.id === "Trader Address",
                     "min-w-[120px] flex-1 justify-end":
                       header.id !== "Trader Address" &&
-                      header.id !== "Favorites" &&
-                      header.id !== "Copy",
+                      header.id !== "Copy" &&
+                      header.id !== "Favorites",
                   })}
                 />
               ))}

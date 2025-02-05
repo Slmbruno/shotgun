@@ -32,11 +32,11 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.display({
+  columnHelper.accessor("pnl", {
     header: "PnL",
     cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
-  columnHelper.display({
+  columnHelper.accessor("roi", {
     header: "ROI",
     cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
@@ -48,7 +48,7 @@ export const columns = [
     header: "Trades",
     cell: ({ row }) => <p>{row.original.total_trades}</p>,
   }),
-  columnHelper.display({
+  columnHelper.accessor("win_rate", {
     header: "Win Rate",
     cell: ({ row }) => <Cell percentage colorCoded={false} value={row.original.win_rate} />,
   }),

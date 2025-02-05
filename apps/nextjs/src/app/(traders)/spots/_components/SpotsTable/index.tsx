@@ -108,6 +108,7 @@ const SpotsTable = ({ tableData, isLoading }: Props) => {
     }
 
     resetPagination()
+
     await setParams({
       page: 0,
       sortBy: headerName as SortType,
