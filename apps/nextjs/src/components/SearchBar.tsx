@@ -4,7 +4,8 @@ import { Search, X } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
 import { useClickOutside } from "../hooks"
-import { useTraderSearchMutation } from "../hooks/queries"
+import { useTraderSearchMutation } from "@shotgun/hooks/perps"
+import { useSpotSearchMutation } from "@shotgun/hooks/spots"
 
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -28,38 +29,44 @@ const SearchBar = () => {
   const inputRef = useRef<HTMLInputElement>(null)
   const searchBarRef = useRef<HTMLDivElement>(null)
 
-  const { mutateAsync } = useTraderSearchMutation()
+  const { mutateAsync: mutatePerp } = useTraderSearchMutation()
+  const { mutateAsync: mutateSpot } = useSpotSearchMutation()
 
   const filteredHistory = useMemo(
     () => history.filter((address) => address.includes(query)),
     [history, query]
   )
 
+  const onSuccess = () => {
+    if (!history.includes(query)) {
+      setHistory((prev) => [query, ...prev])
+    }
+    setQuery("")
+    setIsHistoryVisible(false)
+  }
+
   const onSubmit = async (query: string) => {
     if (query === "") return
 
-    await mutateAsync(
-      { address: query },
-      {
-        onSuccess: (data) => {
-          if (!history.includes(query)) {
-            setHistory((prev) => [query, ...prev])
-          }
+    const perp = await mutatePerp({ address: query })
+    const spot = await mutateSpot({ address: query })
 
-          setQuery("")
-          setIsHistoryVisible(false)
+    if (perp && !spot) {
+      router.push("/perps/" + query)
+      onSuccess()
+      return
+    }
+    if (!perp && spot) {
+      router.push("/spots/" + query)
+      onSuccess()
 
-          const traderChoice = data[0]
+      return
+    }
 
-          if (traderChoice) {
-            setShowTraderChoiceDialog(traderChoice)
-          }
-        },
-        onError: () => {
-          setIsValid(false)
-        },
-      }
-    )
+    if (perp && spot) {
+      setShowTraderChoiceDialog(perp)
+      return
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -141,27 +148,30 @@ const SearchBar = () => {
           </div>
         )}
       </div>
+
       <Dialog open={Boolean(showTraderChoiceDialog)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Choose</DialogTitle>
+            <DialogTitle>What are you seraching for?</DialogTitle>
           </DialogHeader>
 
           <DialogFooter>
             <Button
               className="w-full"
               onClick={() => {
-                router.push(`/traders/${showTraderChoiceDialog}`)
+                router.push(`/perps/${showTraderChoiceDialog}`)
                 setShowTraderChoiceDialog("")
+                onSuccess()
               }}
             >
-              Futures
+              Perps
             </Button>
             <Button
               className="w-full"
               onClick={() => {
-                router.push(`/spot-traders/${showTraderChoiceDialog}`)
+                router.push(`/spots/${showTraderChoiceDialog}`)
                 setShowTraderChoiceDialog("")
+                onSuccess()
               }}
             >
               Spot

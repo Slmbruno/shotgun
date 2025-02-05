@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import { Search } from "lucide-react"
 
-import { useTraderSearchMutation } from "../hooks/queries"
+import { useTraderSearchMutation } from "@shotgun/hooks/perps"
 import { useIsDesktop } from "~/hooks"
 
 import { Button, Input } from "./ui"
