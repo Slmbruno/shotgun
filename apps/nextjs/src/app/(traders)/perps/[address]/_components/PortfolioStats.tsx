@@ -9,6 +9,7 @@ import { useCurrencyFormatter } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 
+import { ChainKeys } from "@shotgun/types/chains"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { env } from "~/env"
@@ -16,12 +17,13 @@ import PieChart from "./PieChart"
 
 type Props = {
   traderAddress: string
+  chain: ChainKeys
 }
 
-const PortfolioStats = ({ traderAddress }: Props) => {
+const PortfolioStats = ({ traderAddress, chain }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const pulsarApiQuery = usePulsarApi(traderAddress)
+  const pulsarApiQuery = usePulsarApi(traderAddress, chain)
 
   const totalAssets = useBalances(
     pulsarApiQuery.data?.tokens.stats ?? [],

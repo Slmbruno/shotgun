@@ -33,13 +33,19 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Button, Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
-import { Tier } from "@shotgun/types"
+import { Tier, tierLabelMap } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
 import { copyClipboard } from "~/utils"
@@ -58,6 +64,11 @@ if (env.NEXT_PUBLIC_DEV_ENV === "true") {
 }
 
 const SpotTraderPage = () => {
+  const [tier, setTier] = useQueryState(
+    "tier",
+    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK)
+  )
+
   const [selected, setSelected] = useState("Stats")
   const [activeTab, setActiveTab] = useState<Tab>("Token Performance")
 
@@ -66,10 +77,12 @@ const SpotTraderPage = () => {
   const isDesktop = useIsDesktop()
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
-  const [protocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
-
-  const aggregatedTierStatsQuery = useTierStatsQuery(address, null, Tier.ALL_TIME)
-  const spotAddressStatsQuery = useSpotAddressStatsQuery({ address, chain: ChainKeys.SOLANA })
+  const aggregatedTierStatsQuery = useTierStatsQuery(
+    env.NEXT_PUBLIC_DEV_ENV === "true" ? "" : address,
+    null,
+    tier
+  )
+  const spotAddressStatsQuery = useSpotAddressStatsQuery({ address, tier, chain: ChainKeys.SOLANA })
 
   const statsQuery =
     env.NEXT_PUBLIC_DEV_ENV === "true" ? spotAddressStatsQuery : aggregatedTierStatsQuery
@@ -112,9 +125,7 @@ const SpotTraderPage = () => {
             >
               <ArrowLeft className="size-6" />
             </Link>
-
             <Identicon string={address} size={24} />
-
             {favoritesQuery.isLoading ? (
               <Skeleton className="h-8 w-40" />
             ) : favoriteUser ? (
@@ -125,19 +136,14 @@ const SpotTraderPage = () => {
             ) : (
               <p className="text-base">{formatAddress(address)}</p>
             )}
-
             {statsQuery.isLoading ? (
               <Skeleton className="flex size-4 rounded-full" />
             ) : (
               getTraderTag(statsQuery.data?.avg_volume ?? 0)
             )}
-
             <div className="mr-1 h-4 w-px bg-border-secondary" />
-
             <CopyButton text={address} size={16} />
-
             <FavoritesButton size={16} traderAddress={address} name={favoriteUser?.user_name} />
-
             <Tooltip>
               <TooltipTrigger asChild>
                 <button onClick={() => copyClipboard(window.location.href)}>
@@ -149,7 +155,6 @@ const SpotTraderPage = () => {
                 <p>Share</p>
               </TooltipContent>
             </Tooltip>
-
             <FeatureEnabled featureFlag="DEV_ENV">
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -175,6 +180,21 @@ const SpotTraderPage = () => {
                 </TooltipContent>
               </Tooltip>
             </FeatureEnabled>
+
+            <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+              <SelectTrigger size="sm" className="lg:w-24">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Tier)
+                  .filter((tier) => tier === Tier.WEEK || tier === Tier.MONTH)
+                  .map((entry) => (
+                    <SelectItem key={entry} value={entry}>
+                      {tierLabelMap[entry]}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="flex items-center gap-4">
@@ -194,7 +214,7 @@ const SpotTraderPage = () => {
           </div>
         </div>
 
-        <SpotStats traderAddress={address} protocol={protocol} />
+        <SpotStats address={address} protocol={null} tier={tier} />
 
         <div className="flex items-center justify-between">
           <MainTab
@@ -257,7 +277,7 @@ const SpotTraderPage = () => {
 
       <div className="flex min-h-0 flex-1">
         <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden lg:px-8 lg:py-5">
-          <SpotStats traderAddress={address} protocol={protocol} />
+          <SpotStats address={address} protocol={null} tier={tier} />
 
           <div className="flex flex-1 flex-col">
             <UnderlineTab

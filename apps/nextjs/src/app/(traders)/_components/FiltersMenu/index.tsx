@@ -49,10 +49,14 @@ const FiltersMenu = ({
   onSubmit,
   defaults,
 }: Props) => {
+  const pathname = usePathname()
+
   const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     openOrders: parseAsBoolean.withDefault(false),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(
+      env.NEXT_PUBLIC_DEV_ENV === "true" && pathname.includes("spot") ? Tier.WEEK : Tier.ALL_TIME
+    ),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       envEnabledProtocols
     ),
@@ -63,7 +67,6 @@ const FiltersMenu = ({
   const [selectedTier, setSelectedTier] = useState(tier)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
 
-  const pathname = usePathname()
   const isDesktop = useIsDesktop()
 
   const filterState = useMemo(
@@ -179,14 +182,14 @@ const FiltersMenu = ({
               <SelectContent>
                 {Object.values(Tier).map(
                   (entry) =>
-                    env.NEXT_PUBLIC_DEV_ENV !== "true" ||
-                    (entry !== Tier.ALL_TIME &&
-                      entry !== Tier.TWO_WEEKS &&
-                      entry !== Tier.TWO_MONTHS && (
-                        <SelectItem key={entry} value={entry}>
-                          {tierLabelMap[entry]}
-                        </SelectItem>
-                      ))
+                    (!pathname.includes("spots") ||
+                      env.NEXT_PUBLIC_DEV_ENV !== "true" ||
+                      (pathname.includes("spots") &&
+                        (entry === Tier.WEEK || entry === Tier.MONTH))) && (
+                      <SelectItem key={entry} value={entry}>
+                        {tierLabelMap[entry]}
+                      </SelectItem>
+                    )
                 )}
               </SelectContent>
             </Select>

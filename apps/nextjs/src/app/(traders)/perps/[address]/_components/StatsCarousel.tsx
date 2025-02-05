@@ -7,6 +7,7 @@ import {
   CarouselPrevious,
 } from "~/components/ui/Carousel"
 
+import { ChainKeys } from "@shotgun/types/chains"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import PortfolioStats from "./PortfolioStats"
@@ -28,7 +29,7 @@ const StatsCarousel = ({ protocol, traderAddress }: Props) => (
       </CarouselItem>
 
       <CarouselItem>
-        <PortfolioStats traderAddress={traderAddress} />
+        <PortfolioStats traderAddress={traderAddress} chain={ChainKeys.ARBITRUM} />
       </CarouselItem>
     </CarouselContent>
 

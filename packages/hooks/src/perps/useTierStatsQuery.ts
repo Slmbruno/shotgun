@@ -23,6 +23,7 @@ const useTierStatsQuery = (traderAddress: string, protocol: ProtocolKeys | null,
 
       return handleApiResponse(res)
     },
+    enabled: !!traderAddress,
   })
 }
 

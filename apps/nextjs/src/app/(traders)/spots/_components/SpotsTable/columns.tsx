@@ -36,8 +36,16 @@ export const columns = [
     header: "PnL",
     cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
+  columnHelper.display({
+    header: "Unrealized PnL",
+    cell: ({ row }) => <Cell value={row.original.pnl} />,
+  }),
   columnHelper.accessor("roi", {
     header: "ROI",
+    cell: ({ row }) => <Cell value={row.original.roi} percentage />,
+  }),
+  columnHelper.display({
+    header: "Unrealized ROI",
     cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
   columnHelper.display({
@@ -55,13 +63,5 @@ export const columns = [
   columnHelper.display({
     id: "Copy",
     cell: ({ row }) => <CopyTradeCell data={row.original} />,
-  }),
-  columnHelper.display({
-    header: "Unrealized PnL",
-    cell: ({ row }) => <Cell value={row.original.pnl} />,
-  }),
-  columnHelper.display({
-    header: "Unrealized ROI",
-    cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
 ]

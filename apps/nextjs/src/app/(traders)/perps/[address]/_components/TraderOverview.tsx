@@ -10,6 +10,7 @@ import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
 import { Tier } from "@shotgun/types"
+import { ChainKeys } from "@shotgun/types/chains"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -31,11 +32,12 @@ const Wrapper = ({ children, className = "" }: WrapperProps) => (
 interface Props {
   traderAddress: string
   protocol: ProtocolKeys | null
+  tier: Tier
 }
 
-const TraderStats = ({ traderAddress, protocol }: Props) => {
-  const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, Tier.ALL_TIME)
-  const timeSeriesQuery = useTraderTimeSeries(traderAddress, protocol, Tier.ALL_TIME, 7)
+const TraderOverview = ({ traderAddress, protocol, tier }: Props) => {
+  const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, tier)
+  const timeSeriesQuery = useTraderTimeSeries(traderAddress, protocol, tier, 7)
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
@@ -127,7 +129,7 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
 
       {isDesktop && (
         <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4 lg:col-span-3">
-          <PortfolioStats traderAddress={traderAddress} />
+          <PortfolioStats traderAddress={traderAddress} chain={ChainKeys.ARBITRUM} />
         </Wrapper>
       )}
 
@@ -198,4 +200,4 @@ const TraderStats = ({ traderAddress, protocol }: Props) => {
   )
 }
 
-export default TraderStats
+export default TraderOverview

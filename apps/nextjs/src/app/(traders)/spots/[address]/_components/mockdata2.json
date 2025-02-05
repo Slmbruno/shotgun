@@ -19,6 +19,7 @@
   "win_loss_ratio": 0,
   "pnl_ratio": 0,
   "order_pos_ratio": 0,
+  "avg_order": 0,
   "profit_factor": 0,
   "avg_leverage": 14,
   "min_leverage": 0,

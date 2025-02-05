@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { TooltipContent, TooltipTrigger } from "@radix-ui/react-tooltip"
 import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } from "lucide-react"
-import { parseAsStringEnum, useQueryState } from "nuqs"
+import { parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useTraderActivityFeedQuery } from "../_hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
@@ -20,17 +20,25 @@ import CopyTradeSheet from "./_components/CopyTradeSheet"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import OrdersHistoryTable from "./_components/OrdersHistoryTable"
 import RankStats from "./_components/RankStats"
-import TraderStats from "./_components/TraderStats"
+import TraderStats from "./_components/TraderOverview"
 import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButton"
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import Loader from "~/components/Loader"
 import { Skeleton, UnderlineTab } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 import { Tooltip } from "~/components/ui/Tooltip"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { Tier, TradeStatus } from "@shotgun/types"
+import { Tier, tierLabelMap, TradeStatus } from "@shotgun/types"
 import { cn, getEllapsedTime } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -58,7 +66,10 @@ const TraderPage = () => {
   const [selected, setSelected] = useState("Stats")
   const [activeTab, setActiveTab] = useState<Tab | null>(null)
 
-  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
+  const [{ protocol, tier }, setParams] = useQueryStates({
+    protocol: parseAsStringEnum(envEnabledProtocols),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
+  })
 
   const isDesktop = useIsDesktop()
 
@@ -175,32 +186,30 @@ const TraderPage = () => {
                 </TooltipContent>
               </Tooltip>
 
-              {env.NEXT_PUBLIC_DEV_ENV === "true" && (
-                <>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button>
-                        <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
-                      </button>
-                    </TooltipTrigger>
+              <FeatureEnabled featureFlag="DEV_ENV">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button>
+                      <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
+                    </button>
+                  </TooltipTrigger>
 
-                    <TooltipContent>
-                      <p>Blacklist</p>
-                    </TooltipContent>
-                  </Tooltip>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button>
-                        <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
-                      </button>
-                    </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Blacklist</p>
+                  </TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button>
+                      <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
+                    </button>
+                  </TooltipTrigger>
 
-                    <TooltipContent>
-                      <p>Edit</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </>
-              )}
+                  <TooltipContent>
+                    <p>Edit</p>
+                  </TooltipContent>
+                </Tooltip>
+              </FeatureEnabled>
 
               <div className="relative flex items-center">
                 {availableProtocols.map((entry, index) => (
@@ -208,7 +217,7 @@ const TraderPage = () => {
                     key={index}
                     className="size-6 cursor-pointer disabled:pointer-events-none"
                     disabled={availableProtocols.length === 1}
-                    onClick={() => setProtocol((prev) => (prev !== entry ? entry : null))}
+                    onClick={() => setParams({ protocol: protocol ? entry : null })}
                   >
                     <Image
                       key={index}
@@ -225,13 +234,28 @@ const TraderPage = () => {
                   </button>
                 ))}
               </div>
+
+              <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+                <SelectTrigger size="sm" className="lg:w-24">
+                  <SelectValue placeholder="Sort By" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.values(Tier).map((entry) => (
+                    <SelectItem key={entry} value={entry}>
+                      {tierLabelMap[entry]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="flex items-center gap-4">
-              {lastSeen[address] && env.NEXT_PUBLIC_DEV_ENV === "true" && (
-                <p className="text-nowrap text-text-muted">
-                  Last seen {getEllapsedTime(lastSeen[address])}
-                </p>
+              {lastSeen[address] && (
+                <FeatureEnabled featureFlag="DEV_ENV">
+                  <p className="text-nowrap text-text-muted">
+                    Last seen {getEllapsedTime(lastSeen[address])}
+                  </p>
+                </FeatureEnabled>
               )}
 
               <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
@@ -242,7 +266,7 @@ const TraderPage = () => {
             </div>
           </div>
 
-          <TraderStats traderAddress={address} protocol={protocol} />
+          <TraderStats traderAddress={address} protocol={protocol} tier={tier} />
 
           <MainTab
             role="trader-tab"
@@ -303,7 +327,7 @@ const TraderPage = () => {
       <div className="flex min-h-0 flex-1">
         {selected === "Stats" ? (
           <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden lg:px-8 lg:py-5">
-            <TraderStats traderAddress={address} protocol={protocol} />
+            <TraderStats traderAddress={address} protocol={protocol} tier={tier} />
 
             <div className="flex flex-1 flex-col">
               <UnderlineTab

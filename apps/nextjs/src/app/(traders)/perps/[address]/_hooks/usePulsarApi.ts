@@ -11,14 +11,14 @@ interface PortfolioData {
   integrations: { stats: WalletIntegration[] }
 }
 
-export const usePulsarApi = (address: string) => {
+export const usePulsarApi = (address: string, chain: ChainKeys) => {
   return useQuery<PortfolioData>({
     queryKey: ["pulsarApi", address],
 
     queryFn: async () => {
       const url = new URL(`${env.NEXT_PUBLIC_PULSAR_API_PATH}/wallet/${address}/balances`)
 
-      url.searchParams.append("chain", ChainKeys.ARBITRUM)
+      url.searchParams.append("chain", chain)
 
       const res = await fetch(url.toString())
 
