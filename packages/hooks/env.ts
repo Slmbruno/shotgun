@@ -4,6 +4,7 @@ import { z } from "zod"
 
 export const env = createEnv({
   extends: [vercel()],
+  server: {},
   client: {
     NEXT_PUBLIC_API_PATH: z.string().url(),
     NEXT_PUBLIC_PULSAR_BASE_URL: z.string().url(),
