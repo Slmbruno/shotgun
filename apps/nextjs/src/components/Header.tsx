@@ -84,7 +84,11 @@ const Header = () => {
 
         <nav className="custom-scrollbar scrollbar-hide mx-8 flex h-full items-center gap-2 overflow-auto">
           {navItems
-            .filter((e) => !env.NEXT_PUBLIC_DISABLED_PAGE.split(",").includes(e.text))
+            .filter((e) =>
+              env.NEXT_PUBLIC_DISABLED_PAGE
+                ? !env.NEXT_PUBLIC_DISABLED_PAGE.split(",").includes(e.text)
+                : true
+            )
             .map((item, idx) => (
               <NavItem key={idx} nav={item} />
             ))}
