@@ -6,7 +6,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { EventsTimeSeries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type OITimeSeriesArgs = {

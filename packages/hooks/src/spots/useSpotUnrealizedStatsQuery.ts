@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/react-query"
 import { ChainKeys } from "@shotgun/types/chains"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { spotApiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
-import { spotApiBaseUrl } from "./useSpotAddressStatsQuery"
 
 export type SpotUnrealizedStatsQueryArgs = {
   address: string

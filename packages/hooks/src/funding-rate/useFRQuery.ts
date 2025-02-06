@@ -5,7 +5,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useSettingsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type FREntry = {

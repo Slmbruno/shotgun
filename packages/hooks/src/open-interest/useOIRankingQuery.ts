@@ -5,7 +5,7 @@ import { OIRanking, Side } from "@shotgun/types/open-interest"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type OIRankingArgs = {

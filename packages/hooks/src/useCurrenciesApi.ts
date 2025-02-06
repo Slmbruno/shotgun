@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query"
 import { DEFI_KEYS, FIAT_KEYS } from "@shotgun/constants/currencies"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 
+import { apiBaseUrl } from "./constants"
+
 export interface Currency {
   currency_id: string
   name: string
@@ -10,9 +12,6 @@ export interface Currency {
   image: string
   price: number
 }
-
-//TODO
-export const apiBaseUrl = "https://test-dev.pulsar.finance/v1"
 
 export type CurrencyData = Record<CurrencyKeys, Currency>
 

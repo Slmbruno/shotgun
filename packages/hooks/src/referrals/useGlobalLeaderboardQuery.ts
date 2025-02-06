@@ -4,7 +4,7 @@ import { ReferralStats, SortDir } from "@shotgun/types"
 import { ReferralsSorting } from "@shotgun/types/referrals"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 type ApiResponse = {

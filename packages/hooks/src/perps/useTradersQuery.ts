@@ -6,7 +6,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { usePerpsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 interface ApiResponse {

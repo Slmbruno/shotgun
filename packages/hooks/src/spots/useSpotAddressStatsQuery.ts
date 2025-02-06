@@ -5,9 +5,8 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { Spot } from "@shotgun/types/spots"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { spotApiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
-
-export const spotApiBaseUrl = "https://traders-spot.pulsar.finance/v1"
 
 export type SpotAddressStatsQueryArgs = {
   address: string

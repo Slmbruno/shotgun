@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { Tier } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 type ReferralTimeSeries = {

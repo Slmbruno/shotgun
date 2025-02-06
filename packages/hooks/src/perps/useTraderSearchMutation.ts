@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query"
 
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { apiBaseUrl } from "../constants"
 
 const useTraderSearchMutation = () => {
   return useMutation<string | null, unknown, { address: string }>({

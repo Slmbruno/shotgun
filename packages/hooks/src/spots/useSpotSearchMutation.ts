@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query"
 
 import handleApiResponse from "@shotgun/utils/api"
 
-import { spotApiBaseUrl } from "./useSpotAddressStatsQuery"
+import { spotApiBaseUrl } from "../constants"
 
 const useSpotSearchMutation = () => {
   return useMutation<string | null, unknown, { address: string }>({

@@ -4,7 +4,7 @@ import { Tier } from "@shotgun/types"
 import { EventsTimeSeries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "./useCurrenciesApi"
+import { apiBaseUrl } from "./constants"
 
 type ApiResponse = EventsTimeSeries
 
