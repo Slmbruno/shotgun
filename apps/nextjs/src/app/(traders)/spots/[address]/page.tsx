@@ -4,16 +4,7 @@ import React, { useMemo, useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import {
-  ArrowLeft,
-  Award,
-  Book,
-  ChartNoAxesColumn,
-  Edit,
-  Filter,
-  OctagonX,
-  Share2,
-} from "lucide-react"
+import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, Filter, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useIsDesktop } from "../../../../hooks"
@@ -21,6 +12,7 @@ import { useGetFavorites } from "../../favorites/_hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useSpotAddressStatsQuery } from "@shotgun/hooks/spots"
 
+import TraderOptions from "../../_components/TraderOptions"
 import BottomMenu, { BottomMenuRoute } from "../../../../components/BottomMenu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../components/ui/Tooltip"
 import MainTab from "../../perps/_components/MainTab"
@@ -125,7 +117,9 @@ const SpotTraderPage = () => {
             >
               <ArrowLeft className="size-6" />
             </Link>
+
             <Identicon string={address} size={24} />
+
             {favoritesQuery.isLoading ? (
               <Skeleton className="h-8 w-40" />
             ) : favoriteUser ? (
@@ -141,9 +135,13 @@ const SpotTraderPage = () => {
             ) : (
               getTraderTag(statsQuery.data?.avg_volume ?? 0)
             )}
+
             <div className="mr-1 h-4 w-px bg-border-secondary" />
+
             <CopyButton text={address} size={16} />
+
             <FavoritesButton size={16} traderAddress={address} name={favoriteUser?.user_name} />
+
             <Tooltip>
               <TooltipTrigger asChild>
                 <button onClick={() => copyClipboard(window.location.href)}>
@@ -155,19 +153,8 @@ const SpotTraderPage = () => {
                 <p>Share</p>
               </TooltipContent>
             </Tooltip>
+
             <FeatureEnabled featureFlag="DEV_ENV">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button>
-                    <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
-                  </button>
-                </TooltipTrigger>
-
-                <TooltipContent>
-                  <p>Blacklist</p>
-                </TooltipContent>
-              </Tooltip>
-
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button>
@@ -180,6 +167,8 @@ const SpotTraderPage = () => {
                 </TooltipContent>
               </Tooltip>
             </FeatureEnabled>
+
+            <TraderOptions />
 
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
               <SelectTrigger size="sm" className="lg:w-24">

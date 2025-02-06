@@ -30,14 +30,14 @@ const Wrapper = ({ children, className = "" }: WrapperProps) => (
 )
 
 interface Props {
-  traderAddress: string
+  address: string
   protocol: ProtocolKeys | null
   tier: Tier
 }
 
-const TraderOverview = ({ traderAddress, protocol, tier }: Props) => {
-  const tierStatsQuery = useTierStatsQuery(traderAddress, protocol, tier)
-  const timeSeriesQuery = useTraderTimeSeries(traderAddress, protocol, tier, 7)
+const TraderOverview = ({ address, protocol, tier }: Props) => {
+  const tierStatsQuery = useTierStatsQuery(address, protocol, tier)
+  const timeSeriesQuery = useTraderTimeSeries(address, protocol, tier, 7)
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
@@ -119,17 +119,17 @@ const TraderOverview = ({ traderAddress, protocol, tier }: Props) => {
 
       <Wrapper className="relative col-span-2 row-span-3 flex flex-col lg:order-3 lg:col-span-3">
         {isDesktop ? (
-          <RankStats protocol={protocol} traderAddress={traderAddress} />
+          <RankStats protocol={protocol} traderAddress={address} />
         ) : (
           <div>
-            <StatsCarousel protocol={protocol} traderAddress={traderAddress} />
+            <StatsCarousel protocol={protocol} traderAddress={address} />
           </div>
         )}
       </Wrapper>
 
       {isDesktop && (
         <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4 lg:col-span-3">
-          <PortfolioStats traderAddress={traderAddress} chain={ChainKeys.ARBITRUM} />
+          <PortfolioStats traderAddress={address} chain={ChainKeys.ARBITRUM} />
         </Wrapper>
       )}
 

@@ -6,7 +6,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import { TooltipContent, TooltipTrigger } from "@radix-ui/react-tooltip"
-import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, OctagonX, Share2 } from "lucide-react"
+import { ArrowLeft, Award, Book, ChartNoAxesColumn, Edit, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useTraderActivityFeedQuery } from "../_hooks"
@@ -16,6 +16,7 @@ import { useIsDesktop } from "~/hooks"
 
 import ActivityFeed from "../_components/ActivityFeed"
 import MainTab from "../_components/MainTab"
+import TraderOptions from "../../_components/TraderOptions"
 import CopyTradeSheet from "./_components/CopyTradeSheet"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import OrdersHistoryTable from "./_components/OrdersHistoryTable"
@@ -190,17 +191,6 @@ const TraderPage = () => {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button>
-                      <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
-                    </button>
-                  </TooltipTrigger>
-
-                  <TooltipContent>
-                    <p>Blacklist</p>
-                  </TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button>
                       <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
                     </button>
                   </TooltipTrigger>
@@ -210,6 +200,8 @@ const TraderPage = () => {
                   </TooltipContent>
                 </Tooltip>
               </FeatureEnabled>
+
+              <TraderOptions />
 
               <div className="relative flex items-center">
                 {availableProtocols.map((entry, index) => (
@@ -266,7 +258,7 @@ const TraderPage = () => {
             </div>
           </div>
 
-          <TraderStats traderAddress={address} protocol={protocol} tier={tier} />
+          <TraderStats address={address} protocol={protocol} tier={tier} />
 
           <MainTab
             role="trader-tab"
@@ -327,7 +319,7 @@ const TraderPage = () => {
       <div className="flex min-h-0 flex-1">
         {selected === "Stats" ? (
           <div className="custom-scrollbar flex h-full min-w-0 flex-1 flex-col overflow-x-hidden lg:px-8 lg:py-5">
-            <TraderStats traderAddress={address} protocol={protocol} tier={tier} />
+            <TraderStats address={address} protocol={protocol} tier={tier} />
 
             <div className="flex flex-1 flex-col">
               <UnderlineTab

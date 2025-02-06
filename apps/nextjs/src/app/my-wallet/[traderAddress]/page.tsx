@@ -5,7 +5,7 @@ import Head from "next/head"
 import Image from "next/image"
 import { useParams } from "next/navigation"
 import { Edit, OctagonX, Share2 } from "lucide-react"
-import { parseAsStringEnum, useQueryState } from "nuqs"
+import { parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
 import { useTierStatsQuery, useTraderTradesQuery } from "@shotgun/hooks/perps"
@@ -32,9 +32,16 @@ import Identicon from "~/components/Identicon"
 import Loader from "~/components/Loader"
 import { Button, Skeleton, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { Tier, TradeStatus } from "@shotgun/types"
+import { Tier, tierLabelMap, TradeStatus } from "@shotgun/types"
 import { cn, getEllapsedTime } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -78,7 +85,10 @@ const MyWalletPage = () => {
 
   const [activeTab, setActiveTab] = useState<PerpTab | SpotTab | null>(null)
 
-  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
+  const [{ protocol, tier }, setParams] = useQueryStates({
+    protocol: parseAsStringEnum(envEnabledProtocols),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK),
+  })
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
@@ -221,7 +231,7 @@ const MyWalletPage = () => {
 
             <WalletSettingsSheet />
 
-            {env.NEXT_PUBLIC_DEV_ENV === "true" && (
+            <FeatureEnabled featureFlag="DEV_ENV">
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button>
@@ -233,15 +243,16 @@ const MyWalletPage = () => {
                   <p>Blacklist</p>
                 </TooltipContent>
               </Tooltip>
-            )}
+            </FeatureEnabled>
 
             <div className="relative flex items-center">
               {availableProtocols.map((entry, index) => (
                 <button
                   key={index}
                   className="size-6 cursor-pointer disabled:pointer-events-none"
+                  name="size-6 cursor-pointer disabled:pointer-events-none"
                   disabled={availableProtocols.length === 1}
-                  onClick={() => setProtocol((prev) => (prev !== entry ? entry : null))}
+                  onClick={() => setParams({ protocol: protocol !== entry ? entry : null })}
                 >
                   <Image
                     key={index}
@@ -258,6 +269,19 @@ const MyWalletPage = () => {
                 </button>
               ))}
             </div>
+
+            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+              <SelectTrigger size="sm" className="lg:w-24">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Tier).map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="mt-4 w-fit">
@@ -312,9 +336,9 @@ const MyWalletPage = () => {
       </div>
 
       {perpsTab === "Perps" ? (
-        <TraderStats traderAddress={traderAddress} protocol={protocol} />
+        <TraderStats address={traderAddress} protocol={protocol} tier={tier} />
       ) : (
-        <SpotStats traderAddress={traderAddress} protocol={protocol} />
+        <SpotStats address={traderAddress} protocol={protocol} tier={tier} />
       )}
 
       <div className="flex items-center justify-between">
