@@ -3,6 +3,7 @@ import { SortDir, StatsKeys, Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 export const queryKeys = {
+  tradeActions: (id: string, limit: number, offset: number) => ["tradeActions", id, limit, offset],
   traderInsights: (protocols: ProtocolKeys[] | null, tier: Tier | null, filters: Filter[]) => [
     "traderInsights",
     protocols,

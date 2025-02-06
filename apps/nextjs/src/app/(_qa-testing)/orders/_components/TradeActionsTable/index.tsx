@@ -1,9 +1,9 @@
 "use client"
 
-import { useCallback, useMemo } from "react"
+import { useCallback, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useTradeQuery } from "../../_hooks"
+import { useTradeActionsQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
 import { Skeleton } from "../../../../../components/ui"
@@ -23,11 +23,15 @@ import { cn } from "@shotgun/utils"
 
 import { columns } from "./columns"
 
+const PAGE_SIZE = 10
+
 interface Props {
   tradeId: string
 }
 
 const TradeActionsTable = ({ tradeId }: Props) => {
+  const [page] = useState(0)
+
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -40,14 +44,14 @@ const TradeActionsTable = ({ tradeId }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useTradeQuery(tradeId)
+  const { data: tableData, isLoading } = useTradeActionsQuery(tradeId, PAGE_SIZE, PAGE_SIZE * page)
 
   const data = useMemo(() => {
     if (isLoading) {
       return Array(3).fill({}) as TradeAction[]
     }
 
-    return tableData?.actions.sort((a, b) => b.block_time - a.block_time) ?? []
+    return tableData?.response.sort((a, b) => b.block_time - a.block_time) ?? []
   }, [isLoading, tableData])
 
   const columnsData = useMemo(

@@ -295,7 +295,6 @@ export enum TradeStatus {
 export type AggregationType = "TOKEN" | "PROTOCOL"
 
 export interface Trade {
-  actions: TradeAction[]
   average_price: number
   close_block_number: number
   close_block_time: number
@@ -325,7 +324,7 @@ export interface Trade {
 }
 
 export interface TradeAction {
-  average_price: null
+  average_price: number
   block_number: number
   block_time: number
   collateral_delta: number
@@ -338,10 +337,10 @@ export interface TradeAction {
   is_open: boolean
   leverage: number
   price: number
-  realised_pnl: null
   size_delta: number
   tx_hash: string
   type: "INCREASE" | "DECREASE" | "LIQUIDATE" | "MODIFY_COLLATERAL"
+  wallet_address: string
 }
 
 export interface TraderInsights {

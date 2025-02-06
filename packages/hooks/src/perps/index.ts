@@ -1,6 +1,7 @@
 export { default as useTradersQuery } from "./useTradersQuery"
 export { default as useTierStatsQuery } from "./useTierStatsQuery"
 export { default as useTraderTradesQuery } from "./useTraderTradesQuery"
+export { default as useTradeActionsQuery } from "./useTradeActionsQuery"
 export { default as useTraderInsightsQuery } from "./useTraderInsightsQuery"
 export { default as useTraderSearchMutation } from "./useTraderSearchMutation"
 export { default as useTraderGeneralStatsQuery } from "./useTraderGeneralStatsQuery"
