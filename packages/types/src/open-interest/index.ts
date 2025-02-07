@@ -1,11 +1,11 @@
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { MarketToken } from ".."
+import { PerpToken } from ".."
 
 type OIStats = Partial<Record<ProtocolKeys, { value: number; change_24h: number }>>
 
 export type OIEntry = {
-  token: MarketToken
+  token: PerpToken
   stats: OIStats
 }
 

@@ -35,11 +35,11 @@ export const sortByArray = ["roi", "pnl", "wins"] as const
 type SortType = (typeof sortByArray)[number]
 
 type Props = {
-  tableData?: Spot[]
+  data?: { response: Spot[]; total: number }
   isLoading: boolean
 }
 
-const SpotsTable = ({ tableData, isLoading }: Props) => {
+const SpotsTable = ({ data, isLoading }: Props) => {
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
@@ -71,13 +71,13 @@ const SpotsTable = ({ tableData, isLoading }: Props) => {
     )
   )
 
-  const data = useMemo(() => {
+  const tableData = useMemo(() => {
     if (isLoading) {
       return Array(pageSize).fill({}) as Spot[]
     }
 
-    return tableData ?? []
-  }, [isLoading, pageSize, tableData])
+    return data?.response ?? []
+  }, [isLoading, pageSize, data])
 
   const columnsData = useMemo(
     () =>
@@ -88,7 +88,7 @@ const SpotsTable = ({ tableData, isLoading }: Props) => {
   )
 
   const table = useReactTable<Spot>({
-    data,
+    data: tableData,
     columns: columnsData,
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
@@ -223,7 +223,7 @@ const SpotsTable = ({ tableData, isLoading }: Props) => {
         page={page}
         pageSize={pageSize}
         isLoading={false}
-        total={168392}
+        total={data?.total}
         hasData={true}
         setParams={setParams}
       />

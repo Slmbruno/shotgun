@@ -20,7 +20,7 @@ export type SpotQueryArgs = {
 }
 
 const useSpotStatsQuery = (args: SpotQueryArgs) => {
-  return useQuery<Spot[]>({
+  return useQuery<{ response: Spot[]; total: number }>({
     queryKey: queryKeys.spots(args),
     queryFn: async () => {
       const url = new URL(`${spotApiBaseUrl}/spot/stats`)

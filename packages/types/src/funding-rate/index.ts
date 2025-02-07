@@ -1,8 +1,8 @@
-import { MarketToken } from ".."
+import { PerpToken } from ".."
 import { ProtocolKeys } from "../protocols"
 
 export type FREntry = {
-  token: MarketToken
+  token: PerpToken
   stats: Partial<Record<ProtocolKeys, number>>
 }
 

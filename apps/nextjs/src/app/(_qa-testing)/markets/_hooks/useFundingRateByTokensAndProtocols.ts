@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
 
-import { AggregationType, Token } from "@shotgun/types"
+import { AggregationType, PerpToken } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -20,7 +20,7 @@ type FRByProtocols = {
 
 type FRByTokens = {
   aggregate_by: "TOKEN"
-  token: Token
+  token: PerpToken
 } & FRByTokensAndProtocolsBase
 
 export type FRByTokensAndProtocols = FRByTokens | FRByProtocols

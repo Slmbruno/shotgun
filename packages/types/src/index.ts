@@ -1,9 +1,8 @@
-import { ChainKeys } from "./chains"
 import { ProtocolKeys } from "./protocols"
 
 export type ActivityFeed = {
   wallet_address: string
-  index_token: MarketToken
+  index_token: PerpToken
   collateral_token: string
   tx_hash: string
   size_delta: number
@@ -91,7 +90,7 @@ export const tierLabelMap = {
   [Tier.ALL_TIME]: "All Time",
 }
 
-export interface MarketToken {
+export interface PerpToken {
   denom: string
   id: string
   image: string | null
@@ -209,23 +208,16 @@ type GlobalStatsBase = {
   short_total_colateral: number
 }
 
-export type Token = {
-  denom: string
-  image: string
-  chain: ChainKeys
-  token_address: string
-}
-
 type MarketGlobalTokenStats = {
   aggregate_by: "TOKEN"
-  token: Token
+  token: PerpToken
   protocols: ProtocolKeys[]
   avg_funding_rate: number
 } & GlobalStatsBase
 
 type MarketGlobalProtocolStats = {
   aggregate_by: "PROTOCOL"
-  tokens: Token[]
+  tokens: PerpToken[]
   protocol: ProtocolKeys
 } & GlobalStatsBase
 
@@ -307,7 +299,7 @@ export interface Trade {
   fee: number
   funding: number
   id: string
-  index_token: MarketToken
+  index_token: PerpToken
   is_long: boolean
   is_win: boolean
   leverage: number

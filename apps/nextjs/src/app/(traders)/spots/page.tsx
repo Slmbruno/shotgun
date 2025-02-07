@@ -90,7 +90,7 @@ const SpotTradersPage = () => {
         {activeTab === "discovery" ? (
           <>
             <SpotsTable
-              tableData={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.data : mockdata}
+              data={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.data : mockdata}
               isLoading={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.isLoading : false}
             />
 

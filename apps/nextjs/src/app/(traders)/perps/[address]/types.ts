@@ -12,7 +12,7 @@ interface ExtendedInformation {
   url_learn_more: string
 }
 
-export interface Token {
+export interface PulsarToken {
   addresses: TokenAddress
   denom: string
   extended_information: ExtendedInformation
@@ -26,7 +26,7 @@ export interface Token {
 type TokenAddress = Record<ChainKeys, { type: string; value: string }>
 
 export interface WalletToken {
-  token: Token
+  token: PulsarToken
   balance: string
   usd_value: string
   wallet: WalletChain
@@ -61,7 +61,7 @@ export interface NFTCollection {
   stats: {
     price_timeseries: TimeSeriesResponse
   }
-  token: Token
+  token: PulsarToken
   unknown_volume: boolean
   volume: string
   volume_usd: string
@@ -79,7 +79,7 @@ export interface NFTItem {
   price: string
   rank: string
   rarity_score: string
-  token: Token
+  token: PulsarToken
   token_id: string
   traits: Record<string, string>
   traits_hash: string
@@ -137,7 +137,7 @@ interface BaseBalance<T extends BalanceType | NFTBalanceType> {
 }
 
 interface Balance extends BaseBalance<BalanceType> {
-  token: Token
+  token: PulsarToken
 }
 
 interface NFTBalance extends BaseBalance<NFTBalanceType> {
@@ -198,7 +198,7 @@ interface Apy {
 interface Stats {
   apy: Apy | null
   tvl: Tvl
-  breakdown: Token[]
+  breakdown: PulsarToken[]
   borrow_stats: { min_collateral_rate: string } | null
   airdrop_stats: { latest_round: string }
   staking_stats: StakingStats | null
@@ -218,7 +218,7 @@ interface MultiplierStats {
 }
 
 interface TokenApr {
-  token: Token
+  token: PulsarToken
   apr: string
 }
 
@@ -243,7 +243,7 @@ interface Tvl {
 }
 
 interface TvlToken {
-  token: Token
+  token: PulsarToken
   amount: string
   usd_value: string
 }
@@ -278,8 +278,8 @@ interface BorrowStats {
 }
 
 interface OrderBookStats {
-  base_token: Token
-  quote_token: Token
+  base_token: PulsarToken
+  quote_token: PulsarToken
   order_type: OrderType
   limit_price: string
   order_creation_timestamp: number

@@ -6,7 +6,7 @@ import {
   BalanceType,
   IntegrationType,
   NFTBalanceType,
-  Token,
+  PulsarToken,
   WalletChain,
   WalletIntegration,
   WalletToken,
@@ -54,7 +54,7 @@ const useAllocation = (walletTokens: WalletToken[], integrationsArray: WalletInt
 
       const processToken = (
         type: IntegrationType | "TOKEN",
-        token: Token,
+        token: PulsarToken,
         balance: string,
         usd_value: string,
         wallet: WalletChain,

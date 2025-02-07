@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ExchangeType, MarketToken } from "@shotgun/types"
+import { ExchangeType, PerpToken } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useSettingsStore } from "@shotgun/zustand"
@@ -9,7 +9,7 @@ import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type FREntry = {
-  token: MarketToken
+  token: PerpToken
   stats: Partial<Record<ProtocolKeys, number>>
 }
 

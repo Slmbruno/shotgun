@@ -155,7 +155,7 @@ const FavoritesPage = () => {
           {perpsTab === "Perps" ? (
             <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
           ) : (
-            <SpotsTable tableData={favoritesData} isLoading={false} />
+            <SpotsTable data={favoritesData} isLoading={false} />
           )}
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">

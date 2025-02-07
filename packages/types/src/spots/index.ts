@@ -1,4 +1,12 @@
-import { Token } from ".."
+import { ChainKeys } from "../chains"
+
+export type SpotToken = {
+  denom: string
+  name: string
+  image: string
+  chain: ChainKeys
+  token_address: string
+}
 
 export type Spot = {
   wallet_address: string
@@ -9,9 +17,10 @@ export type Spot = {
   win_rate: number
   avg_volume?: number
 }
+
 export type TokenAction = {
   wallet_address: string
-  token: Token
+  token: SpotToken
   realized_pnl: number | null
   realized_roi: number | null
   unrealized_pnl: number | null
