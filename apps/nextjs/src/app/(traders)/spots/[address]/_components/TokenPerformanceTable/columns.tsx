@@ -72,7 +72,7 @@ export const columns = [
     header: "Buy (Avg.)",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.buy_avg} decimals={2} />
+        <Cell colorCoded={false} value={row.original.buy_avg_amount} decimals={2} />
         <p className="text-text-muted">{row.original.buy_avg_price}</p>
       </div>
     ),
@@ -81,7 +81,7 @@ export const columns = [
     header: "Sell (Avg.)",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.sell_avg} decimals={2} />
+        <Cell colorCoded={false} value={row.original.sell_avg_amount} decimals={2} />
         <p className="text-text-muted">{row.original.sell_avg_price}</p>
       </div>
     ),

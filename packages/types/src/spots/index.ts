@@ -25,8 +25,8 @@ export type TokenAction = {
   realized_roi: number
   unrealized_pnl: number
   unrealized_roi: number
-  buy_avg: number
-  sell_avg: number
+  buy_avg_amount: number
+  sell_avg_amount: number
   number_buys: number
   number_sells: number
   moonshot: boolean
