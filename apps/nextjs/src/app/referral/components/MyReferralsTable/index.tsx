@@ -6,6 +6,7 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useUserLeaderboardQuery } from "@shotgun/hooks/referrals"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -50,12 +51,12 @@ const MyReferralsTable = () => {
     )
   )
 
-  const { data: tableData, isLoading } = useUserLeaderboardQuery(
+  const { data: tableData, isLoading } = useUserLeaderboardQuery(apiBaseUrl, {
     sortBy,
     sortDir,
-    pageSize * page,
-    pageSize
-  )
+    limit: pageSize,
+    offset: pageSize * page,
+  })
 
   const data = useMemo(
     () => (isLoading ? (Array(20).fill({}) as UserReferralStats[]) : (tableData?.response ?? [])),

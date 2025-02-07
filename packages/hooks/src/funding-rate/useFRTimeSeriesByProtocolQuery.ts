@@ -5,7 +5,6 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { TimeSeriesEvents, TimeSeriesResponse } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 type ApiResponse = {
@@ -19,12 +18,12 @@ export type FRTimeSeriesByProtocolArgs = {
   protocols: ProtocolKeys[]
 }
 
-const useFRTimeSeriesByProtocolQuery = (args: FRTimeSeriesByProtocolArgs) => {
+const useFRTimeSeriesByProtocolQuery = (baseUrl: string, args: FRTimeSeriesByProtocolArgs) => {
   return useQueries({
     queries: args.protocols.slice(0, 10).map((protocol) => ({
       queryKey: queryKeys.fundingRateTimeSeriesByProtocol({ ...args, protocols: [protocol] }),
       queryFn: async () => {
-        const url = new URL(`${apiBaseUrl}/funding-rate/timeseries`)
+        const url = new URL(`${baseUrl}/funding-rate/timeseries`)
 
         url.searchParams.append("tier", args.tier)
         url.searchParams.append("protocol", protocol)

@@ -24,6 +24,7 @@ import {
 import { TokenAction } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
 
+import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
 import mockdata from "./mockdata.json"
@@ -43,7 +44,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
     spotAddress: parseAsString,
   })
 
-  const { data: tableData, isLoading } = useSpotTokenActionsQuery({
+  const { data: tableData, isLoading } = useSpotTokenActionsQuery(spotApiBaseUrl, {
     address,
     limit: pageSize,
     offset: page * pageSize,

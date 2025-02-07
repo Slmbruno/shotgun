@@ -4,7 +4,6 @@ import { ReferralStats, SortDir } from "@shotgun/types"
 import { ReferralsSorting } from "@shotgun/types/referrals"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 type ApiResponse = {
@@ -12,21 +11,23 @@ type ApiResponse = {
   total: number
 }
 
-const useGlobalLeaderboardQuery = (
-  sortBy: ReferralsSorting,
-  sortDir: SortDir,
-  offset: number,
+export type GlobalLeaderboardArgs = {
+  sortBy: ReferralsSorting
+  sortDir: SortDir
+  offset: number
   limit: number
-) => {
-  return useQuery<ApiResponse>({
-    queryKey: queryKeys.globalLeaderboard(sortBy, sortDir, offset, limit),
-    queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/referrals/global_leaderboard`)
+}
 
-      url.searchParams.append("sort_by", sortBy)
-      url.searchParams.append("sort_direction", sortDir)
-      url.searchParams.append("offset", offset.toString())
-      url.searchParams.append("limit", limit.toString())
+const useGlobalLeaderboardQuery = (baseUrl: string, args: GlobalLeaderboardArgs) => {
+  return useQuery<ApiResponse>({
+    queryKey: queryKeys.globalLeaderboard(args),
+    queryFn: async () => {
+      const url = new URL(`${baseUrl}/referrals/global_leaderboard`)
+
+      url.searchParams.append("sort_by", args.sortBy)
+      url.searchParams.append("sort_direction", args.sortDir)
+      url.searchParams.append("offset", args.offset.toString())
+      url.searchParams.append("limit", args.limit.toString())
 
       const res = await fetch(url.toString())
 

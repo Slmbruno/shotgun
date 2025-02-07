@@ -37,11 +37,11 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
   const [openOrders, setOpenOrders] = useState(false)
   const [tier, setTier] = useState<Tier>(Tier.ALL_TIME)
   const [protocols, setProtocols] = useState<ProtocolKeys[]>(envEnabledProtocols)
-  const pathname = usePathname()
-
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
+
+  const pathname = usePathname()
 
   const filterState = useMemo(
     () =>

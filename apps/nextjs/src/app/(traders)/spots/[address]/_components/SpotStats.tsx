@@ -15,6 +15,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
+import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import mockdata from "./mockdata.json"
 import tierData from "./mockdata2.json"
@@ -39,8 +40,15 @@ const isDev = env.NEXT_PUBLIC_DEV_ENV === "true"
 const SpotStats = ({ address, protocol, tier }: Props) => {
   const tierStatsQuery = { data: tierData, isLoading: false }
 
-  const apiQuery = useSpotAddressStatsQuery({ address, chain: ChainKeys.SOLANA, tier })
-  const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery({ address, chain: ChainKeys.SOLANA })
+  const apiQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
+    address,
+    chain: ChainKeys.SOLANA,
+    tier,
+  })
+  const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
+    address,
+    chain: ChainKeys.SOLANA,
+  })
 
   const spotAddressStatsQuery = isDev ? apiQuery : { data: mockdata, isLoading: false }
 

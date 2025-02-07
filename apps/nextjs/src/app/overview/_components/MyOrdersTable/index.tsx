@@ -6,6 +6,7 @@ import { parseAsStringLiteral, useQueryState } from "nuqs"
 
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { TradeDetailsSheet } from "~/app/(_qa-testing)/orders/_components"
 import { Skeleton } from "~/components/ui"
@@ -52,7 +53,10 @@ const MyOrdersTable = ({ protocol }: Props) => {
 
   const wallet = useAccountStore((s) => s.wallet)
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(wallet?.address ?? "", protocol)
+  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, {
+    address: wallet?.address ?? "",
+    protocol,
+  })
 
   const { openingPositions, closedPositions } = useMemo(() => {
     const openingPositions: Trade[] = []

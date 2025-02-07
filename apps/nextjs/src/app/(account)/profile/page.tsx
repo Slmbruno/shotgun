@@ -6,6 +6,7 @@ import { ArrowUpRight, CheckCircle, CircleOff } from "lucide-react"
 
 import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
 import { useCurrencyFormatter } from "~/hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import DepositDialog from "../_components/DepositDialog"
 import EditUsernameDialog from "../_components/EditUsernameDialog"
@@ -49,7 +50,7 @@ const ProfilePage = () => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const referralStatsQuery = useReferralStatsQuery()
+  const referralStatsQuery = useReferralStatsQuery(apiBaseUrl)
 
   if (!wallet) {
     return <p>Connect a Wallet</p>

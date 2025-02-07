@@ -2,25 +2,21 @@ import { Filter } from "@shotgun/constants/filters"
 import { SortDir, StatsKeys, Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
+import { TierStatsQueryArgs } from "./useTierStatsQuery"
+import { TradeActionQueryArgs } from "./useTradeActionsQuery"
+import { TraderGeneralStatsQueryArgs } from "./useTraderGeneralStatsQuery"
+import { TraderInsightsQueryArgs } from "./useTraderInsightsQuery"
+import { TraderTradesQueryArgs } from "./useTraderTradesQuery"
+
 export const queryKeys = {
-  tradeActions: (id: string, limit: number, offset: number) => ["tradeActions", id, limit, offset],
-  traderInsights: (protocols: ProtocolKeys[] | null, tier: Tier | null, filters: Filter[]) => [
-    "traderInsights",
-    protocols,
-    tier,
-    filters,
-  ],
+  tradeActions: (args: TradeActionQueryArgs) => ["tradeActions", args],
+  traderInsights: (args: TraderInsightsQueryArgs) => ["traderInsights", args],
   traderActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
     "traderActivityFeed",
     limit,
     protocol,
   ],
-  traderTierStats: (traderAddress: string, tier: Tier, protocol: ProtocolKeys | null) => [
-    "traderTierStats",
-    traderAddress,
-    tier,
-    protocol,
-  ],
+  tierStats: (args: TierStatsQueryArgs) => ["tierStats", args],
   traders: (
     tier: Tier,
     sortBy: StatsKeys | null,
@@ -43,21 +39,12 @@ export const queryKeys = {
     filters,
     traderAddresses,
   ],
-  traderTrades: (traderAddress: string, protocol: ProtocolKeys | null) => [
-    "traderTrades",
-    traderAddress,
-    protocol,
-  ],
+  traderTrades: (args: TraderTradesQueryArgs) => ["traderTrades", args],
   traderTimeSeries: (
     traderAddress: string,
     protocol: ProtocolKeys | null,
     tier: Tier,
     max_datapoints: number
   ) => ["traderTimeseries", traderAddress, protocol, tier, max_datapoints],
-
-  traderGeneralStats: (traderAddress: string, protocol: ProtocolKeys | null) => [
-    "traderGeneralStats",
-    traderAddress,
-    protocol,
-  ],
+  traderGeneralStats: (args: TraderGeneralStatsQueryArgs) => ["traderGeneralStats", args],
 }

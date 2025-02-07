@@ -15,6 +15,8 @@ import { Text } from "~/components/ui/text"
 import { Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
+import { apiBaseUrl } from "~/constants"
+
 type Props = {
   token: string
   protocols: ProtocolKeys[]
@@ -23,7 +25,7 @@ type Props = {
 const OIChart = ({ token, protocols }: Props) => {
   const [tier, setTier] = useState(Tier.MONTH)
 
-  const oiTimeSeriesQuery = useOITimeSeriesQueries({
+  const oiTimeSeriesQuery = useOITimeSeriesQueries(apiBaseUrl, {
     protocols,
     token,
     side: "BOTH",

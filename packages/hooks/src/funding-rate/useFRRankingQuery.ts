@@ -4,7 +4,6 @@ import { ExchangeType } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type FRRankingArgs = {
@@ -17,11 +16,11 @@ export type FRRankingArgs = {
 
 export type FRRanking = Record<ProtocolKeys, number | null>
 
-const useFRRankingQuery = (args: FRRankingArgs) => {
+const useFRRankingQuery = (baseUrl: string, args: FRRankingArgs) => {
   return useQuery<FRRanking>({
     queryKey: queryKeys.fundingRateRanking(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/funding-rate/ranking`)
+      const url = new URL(`${baseUrl}/funding-rate/ranking`)
 
       url.searchParams.append("token", args.denom ?? "")
       url.searchParams.append("limit", args.limit.toString())

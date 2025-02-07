@@ -5,7 +5,6 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { Spot } from "@shotgun/types/spots"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { spotApiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type SpotAddressStatsQueryArgs = {
@@ -14,11 +13,11 @@ export type SpotAddressStatsQueryArgs = {
   tier: Tier
 }
 
-const useSpotAddressStatsQuery = (args: SpotAddressStatsQueryArgs) => {
+const useSpotAddressStatsQuery = (baseUrl: string, args: SpotAddressStatsQueryArgs) => {
   return useQuery<Spot>({
     queryKey: queryKeys.spotAddressStats(args),
     queryFn: async () => {
-      const url = new URL(`${spotApiBaseUrl}/spot/${args.address}/stats`)
+      const url = new URL(`${baseUrl}/spot/${args.address}/stats`)
 
       url.searchParams.append("chain", args.chain)
       url.searchParams.append("tier", args.tier)

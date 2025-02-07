@@ -15,10 +15,10 @@ import Chart from "~/Traders/components/PolarChart"
 
 import { Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
-import { cn, getEllapsedTime, getTimeDifference, getTraderTag } from "@shotgun/utils"
+import { cn, getTimeDifference, getTraderTag } from "@shotgun/utils"
 import { formatAddress, formatPercentage } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
+import { apiBaseUrl } from "~/constants"
 import { Edit } from "~/lib/icons/Edit"
 import { envEnabledProtocols } from "../../perps/[address]/stats"
 
@@ -36,7 +36,7 @@ const Wrapper = ({ children, className = "" }: WrapperProps) => (
 
 type RootStackParamList = {
   Trader: {
-    traderAddress: string
+    address: string
   }
 }
 
@@ -45,37 +45,44 @@ type DetailsScreenRouteProp = RouteProp<RootStackParamList, "Trader">
 const TraderPage = () => {
   const route = useRoute<DetailsScreenRouteProp>()
 
-  const { traderAddress } = route.params
+  const { address } = route.params
   const headerHeight = useHeaderHeight()
-
-  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
   const [_, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX) //TODO
   const { formatCurrency } = useCurrencyFormatter()
-  const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
+
+  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+    address,
+    protocol: null,
+    tier: Tier.ALL_TIME,
+  })
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStatsQuery.data?.protocols.includes(entry)
   )
 
-  const tierStatsQuery = useTierStatsQuery(traderAddress, ProtocolKeys.GMX, Tier.ALL_TIME)
+  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+    address,
+    protocol: ProtocolKeys.GMX,
+    tier: Tier.ALL_TIME,
+  })
 
   const tag = getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
 
   return (
     <ScrollView style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
       <View className="mb-4 flex-row items-center gap-3 truncate">
-        <Identicon string={traderAddress} size={24} />
+        <Identicon string={address} size={24} />
 
         <View className="flex items-center gap-2 truncate">
           {/* <p className="truncate text-base">{favoriteUser?.user_name}</Text> */}
-          <Text>{formatAddress(traderAddress)}</Text>
+          <Text>{formatAddress(address)}</Text>
         </View>
 
         {aggregatedTierStatsQuery.isLoading ? <></> : <Text>{tag}</Text>}
 
         <View className="mr-1 h-4 w-px bg-border-secondary" />
 
-        <CopyButton text={traderAddress} />
+        <CopyButton text={address} />
 
         {/* <FavoritesButton
                 size={16}
@@ -124,12 +131,6 @@ const TraderPage = () => {
           ))}
         </View>
       </View>
-
-      {lastSeen[traderAddress] && (
-        <Text className="text-nowrap text-text-muted">
-          Last seen {getEllapsedTime(lastSeen[traderAddress])}
-        </Text>
-      )}
 
       <View className="gap-2">
         <View className="flex-row flex-wrap gap-2">

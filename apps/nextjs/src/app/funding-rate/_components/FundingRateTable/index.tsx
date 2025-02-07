@@ -13,6 +13,7 @@ import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 import { useIsDesktop } from "../../../../hooks"
 import { useDebounce } from "@shotgun/hooks"
 import { useFRQuery } from "@shotgun/hooks/funding-rate"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import {
@@ -58,7 +59,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
   const favorites = useSettingsStore((s) => s.favorites.fr)
   const { toggleFRFavorite } = useSettingsStore((s) => s.actions)
 
-  const { data: tableData, isLoading } = useFRQuery({
+  const { data: tableData, isLoading } = useFRQuery(apiBaseUrl, {
     exchange: primaryTab,
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,

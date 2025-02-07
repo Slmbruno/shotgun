@@ -6,6 +6,7 @@ import { parseAsString, useQueryStates } from "nuqs"
 
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { TradeDetailsSheet } from "~/app/(_qa-testing)/orders/_components"
 import { columns } from "~/app/(_qa-testing)/orders/_components/OrdersTable/columns"
@@ -54,7 +55,7 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
+  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, { address, protocol })
 
   const data = useMemo(() => {
     if (isLoading) {

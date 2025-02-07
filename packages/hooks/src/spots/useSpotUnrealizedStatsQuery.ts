@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query"
 import { ChainKeys } from "@shotgun/types/chains"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { spotApiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type SpotUnrealizedStatsQueryArgs = {
@@ -11,11 +10,11 @@ export type SpotUnrealizedStatsQueryArgs = {
   chain: ChainKeys
 }
 
-const useSpotUnrealizedStatsQuery = (args: SpotUnrealizedStatsQueryArgs) => {
+const useSpotUnrealizedStatsQuery = (baseUrl: string, args: SpotUnrealizedStatsQueryArgs) => {
   return useQuery<{ unrealized_pnl: number; unrealized_roi: number; moonshots: number }>({
     queryKey: queryKeys.spotUnrealizedStats(args),
     queryFn: async () => {
-      const url = new URL(`${spotApiBaseUrl}/spot/unrealized_stats`)
+      const url = new URL(`${baseUrl}/spot/unrealized_stats`)
 
       url.searchParams.append("chain", args.chain)
       url.searchParams.append("wallet_address", args.address)

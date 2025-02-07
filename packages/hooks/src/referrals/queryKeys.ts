@@ -1,24 +1,10 @@
-import { SortDir, Tier } from "@shotgun/types"
-import { ReferralsSorting } from "@shotgun/types/referrals"
+import { GlobalLeaderboardArgs } from "./useGlobalLeaderboardQuery"
+import { ReferralTimeSeriesQueryArgs } from "./useReferralTimeSeriesQuery"
+import { UserReferralStatsArgs } from "./useUserLeaderboardQuery"
 
 export const queryKeys = {
   referralStats: (wallet_address: string) => ["referralStats", wallet_address],
-  referralTimeSeries: (wallet_address: string, tier: Tier) => [
-    "referralTimeSeries",
-    wallet_address,
-    tier,
-  ],
-  globalLeaderboard: (
-    sortBy: ReferralsSorting,
-    sortDir: SortDir,
-    offset: number,
-    limit: number
-  ) => ["globalLeaderboard", sortBy, sortDir, offset, limit],
-  userLeaderboard: (
-    user_address: string,
-    sortBy: ReferralsSorting,
-    sortDir: SortDir,
-    offset: number,
-    limit: number
-  ) => ["userLeaderboard", user_address, sortBy, sortDir, offset, limit],
+  referralTimeSeries: (args: ReferralTimeSeriesQueryArgs) => ["referralTimeSeries", args],
+  globalLeaderboard: (args: GlobalLeaderboardArgs) => ["globalLeaderboard", args],
+  userLeaderboard: (args: UserReferralStatsArgs) => ["userLeaderboard", args],
 }

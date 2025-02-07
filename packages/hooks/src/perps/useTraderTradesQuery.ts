@@ -4,18 +4,20 @@ import { Trade } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
-const useTraderTradesQuery = (traderAddress: string, protocol: ProtocolKeys | null) => {
-  return useQuery<Trade[]>({
-    queryKey: queryKeys.traderTrades(traderAddress, protocol),
-    queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/trades`)
+export type TraderTradesQueryArgs = {
+  address: string
+  protocol: ProtocolKeys | null
+}
 
-      if (protocol) {
-        url.searchParams.append("protocol", protocol)
-      }
+const useTraderTradesQuery = (baseUrl: string, args: TraderTradesQueryArgs) => {
+  return useQuery<Trade[]>({
+    queryKey: queryKeys.traderTrades(args),
+    queryFn: async () => {
+      const url = new URL(`${baseUrl}/traders/${args.address}/trades`)
+
+      args.protocol && url.searchParams.append("protocol", args.protocol)
 
       const res = await fetch(url.toString())
 

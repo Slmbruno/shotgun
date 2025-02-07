@@ -13,6 +13,7 @@ import { useTraderActivityFeedQuery } from "../_hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
 import { useTierStatsQuery, useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useIsDesktop } from "~/hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import ActivityFeed from "../_components/ActivityFeed"
 import MainTab from "../_components/MainTab"
@@ -80,7 +81,11 @@ const TraderPage = () => {
 
   const favoritesQuery = useGetFavorites()
   const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
-  const aggregatedTierStatsQuery = useTierStatsQuery(address, null, Tier.ALL_TIME)
+  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+    address,
+    protocol: null,
+    tier: Tier.ALL_TIME,
+  })
 
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStatsQuery.data?.protocols.includes(entry)
@@ -91,7 +96,7 @@ const TraderPage = () => {
     [favoritesQuery.data, address]
   )
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(address, protocol)
+  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, { address, protocol })
 
   useEffect(() => {
     if (!isLoading && tableData) {

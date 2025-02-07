@@ -9,6 +9,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 import { useCurrencyFormatter } from "../../../hooks"
 import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import { useOITimeSeriesQueries } from "@shotgun/hooks/open-interest"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import Loader from "~/components/Loader"
@@ -72,9 +73,9 @@ const OIChart = ({ protocols, token }: Props) => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH)
   )
 
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token, tier })
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
 
-  const oiTimeSeriesQuery = useOITimeSeriesQueries({
+  const oiTimeSeriesQuery = useOITimeSeriesQueries(apiBaseUrl, {
     protocols,
     token,
     side: "BOTH",

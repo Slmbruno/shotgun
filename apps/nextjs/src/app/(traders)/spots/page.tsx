@@ -6,6 +6,7 @@ import { Filter } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useSpotStatsQuery } from "@shotgun/hooks/spots"
+import { spotApiBaseUrl } from "node_modules/@shotgun/hooks/src/constants"
 
 import { FiltersMenu } from "../perps/_components"
 import CopiersTable from "../perps/_components/CopiersTable"
@@ -42,7 +43,7 @@ const SpotTradersPage = () => {
 
   const { cleanupLastSeen } = useAccountStore((s) => s.actions)
 
-  const spotsQuery = useSpotStatsQuery({
+  const spotsQuery = useSpotStatsQuery(spotApiBaseUrl, {
     chain: ChainKeys.SOLANA,
     limit: pageSize,
     offset: pageSize * page,

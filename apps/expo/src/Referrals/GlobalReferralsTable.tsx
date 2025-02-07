@@ -22,6 +22,8 @@ import { ReferralsSorting } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
+import { apiBaseUrl } from "~/constants"
+
 const PAGE_SIZE = 20
 const MIN_COLUMN_WIDTHS = [120, 120, 120, 120, 120, 120]
 
@@ -34,7 +36,12 @@ const GlobalReferralsTable = () => {
   const insets = useSafeAreaInsets()
   const { width } = useWindowDimensions()
 
-  const { data: tableData } = useGlobalLeaderboardQuery(sortBy, sortDir, pageSize * page, pageSize)
+  const { data: tableData } = useGlobalLeaderboardQuery(apiBaseUrl, {
+    sortBy,
+    sortDir,
+    limit: pageSize,
+    offset: pageSize * page,
+  })
 
   const data = useMemo(() => tableData?.response ?? [], [tableData])
 

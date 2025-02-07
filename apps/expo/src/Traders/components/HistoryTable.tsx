@@ -22,6 +22,7 @@ import { Text } from "~/components/ui/text"
 import { TradeStatus } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
 
+import { apiBaseUrl } from "~/constants"
 import { Clock } from "~/lib/icons/Clock"
 import { Skull } from "~/lib/icons/Skull"
 
@@ -32,9 +33,9 @@ interface Props {
 const HistoryTable = ({ address }: Props) => {
   const insets = useSafeAreaInsets()
   const { width } = useWindowDimensions()
-
-  const { data: tableData } = useTraderTradesQuery(address, null)
   const { formatCurrency } = useCurrencyFormatter()
+
+  const { data: tableData } = useTraderTradesQuery(apiBaseUrl, { address, protocol: null })
 
   const data = useMemo(() => {
     return tableData?.filter((e) => e.status === TradeStatus.CLOSE) ?? []

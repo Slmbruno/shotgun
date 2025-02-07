@@ -5,7 +5,6 @@ import { OIRanking, Side } from "@shotgun/types/open-interest"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type OIRankingArgs = {
@@ -17,11 +16,11 @@ export type OIRankingArgs = {
   protocols: ProtocolKeys[]
 }
 
-const useOIRankingQuery = (args: OIRankingArgs) => {
+const useOIRankingQuery = (baseUrl: string, args: OIRankingArgs) => {
   return useQuery<OIRanking>({
     queryKey: queryKeys.openInterestRanking(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/open-interest/ranking`)
+      const url = new URL(`${baseUrl}/open-interest/ranking`)
 
       url.searchParams.append("token", args.denom?.toString() ?? "")
       url.searchParams.append("ranking", args.ranking)

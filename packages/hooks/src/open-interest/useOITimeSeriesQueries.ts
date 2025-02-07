@@ -6,7 +6,6 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { EventsTimeSeries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type OITimeSeriesArgs = {
@@ -16,12 +15,12 @@ export type OITimeSeriesArgs = {
   tier: Tier
 }
 
-const useOITimeSeriesQueries = (args: OITimeSeriesArgs) => {
+const useOITimeSeriesQueries = (baseUrl: string, args: OITimeSeriesArgs) => {
   return useQueries({
     queries: args.protocols.map((protocol) => ({
       queryKey: queryKeys.openInterestTimeSeries({ ...args, protocols: [protocol] }),
       queryFn: async () => {
-        const url = new URL(`${apiBaseUrl}/open-interest/timeseries`)
+        const url = new URL(`${baseUrl}/open-interest/timeseries`)
 
         url.searchParams.append("protocol", protocol.toString())
         url.searchParams.append("token", args.token.toString())

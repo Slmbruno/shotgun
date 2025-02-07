@@ -11,6 +11,7 @@ import { useIsDesktop } from "../../../../hooks"
 import { useGetFavorites } from "../../favorites/_hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useSpotAddressStatsQuery } from "@shotgun/hooks/spots"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import TraderOptions from "../../_components/TraderOptions"
 import BottomMenu, { BottomMenuRoute } from "../../../../components/BottomMenu"
@@ -38,6 +39,7 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
+import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
 import { copyClipboard } from "~/utils"
@@ -69,12 +71,18 @@ const SpotTraderPage = () => {
   const isDesktop = useIsDesktop()
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
-  const aggregatedTierStatsQuery = useTierStatsQuery(
-    env.NEXT_PUBLIC_DEV_ENV === "true" ? "" : address,
-    null,
-    tier
-  )
-  const spotAddressStatsQuery = useSpotAddressStatsQuery({ address, tier, chain: ChainKeys.SOLANA })
+
+  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+    address: env.NEXT_PUBLIC_DEV_ENV === "true" ? "" : address,
+    protocol: null,
+    tier,
+  })
+
+  const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
+    address,
+    tier,
+    chain: ChainKeys.SOLANA,
+  })
 
   const statsQuery =
     env.NEXT_PUBLIC_DEV_ENV === "true" ? spotAddressStatsQuery : aggregatedTierStatsQuery

@@ -5,7 +5,6 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useSettingsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 export type FREntry = {
@@ -26,13 +25,13 @@ type ApiResponse = {
   total: number
 }
 
-const useFRQuery = (args: FRArgs) => {
+const useFRQuery = (baseUrl: string, args: FRArgs) => {
   const favorites = useSettingsStore((s) => s.favorites.fr)
 
   return useQuery<ApiResponse>({
     queryKey: queryKeys.fundingRate(args, favorites),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/funding-rate`)
+      const url = new URL(`${baseUrl}/funding-rate`)
 
       url.searchParams.append("offset", args.offset.toString())
       url.searchParams.append("limit", args.limit.toString())

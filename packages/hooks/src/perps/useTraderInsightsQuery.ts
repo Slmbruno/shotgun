@@ -5,24 +5,28 @@ import { Tier, TraderInsights } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
+export type TraderInsightsQueryArgs = {
+  tier: Tier
+  protocols: ProtocolKeys[]
+  filters: Filter[]
+}
+
 const useTraderInsightsQuery = (
-  tier: Tier,
-  protocols: ProtocolKeys[],
-  filters: Filter[],
+  baseUrl: string,
+  args: TraderInsightsQueryArgs,
   queryOptions?: Partial<UseQueryOptions<TraderInsights>>
 ) => {
   return useQuery<TraderInsights>({
-    queryKey: queryKeys.traderInsights(protocols, tier, filters),
+    queryKey: queryKeys.traderInsights(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/insights`)
+      const url = new URL(`${baseUrl}/traders/insights`)
 
-      url.searchParams.append("tier", tier)
+      url.searchParams.append("tier", args.tier)
       url.searchParams.append("open_trades_limit", "10")
       url.searchParams.append("activity_feed_limit", "10")
-      protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
+      args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
       const res = await fetch(url.toString(), {
         method: "POST",
@@ -30,7 +34,7 @@ const useTraderInsightsQuery = (
           accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(filters),
+        body: JSON.stringify(args.filters),
       })
 
       return handleApiResponse(res)

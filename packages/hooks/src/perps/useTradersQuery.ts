@@ -6,7 +6,6 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { usePerpsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 interface ApiResponse {
@@ -29,7 +28,11 @@ type QueryArgs = {
   traderAddresses?: string[]
 }
 
-const useTradersQuery = (args: QueryArgs, queryOptions?: Partial<UseQueryOptions<ApiResponse>>) => {
+const useTradersQuery = (
+  baseUrl: string,
+  args: QueryArgs,
+  queryOptions?: Partial<UseQueryOptions<ApiResponse>>
+) => {
   const pagination = usePerpsStore((s) => s.pagination)
   const { setPagination } = usePerpsStore((s) => s.actions)
 
@@ -46,7 +49,7 @@ const useTradersQuery = (args: QueryArgs, queryOptions?: Partial<UseQueryOptions
       args.hasOpenTrade
     ),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/tier_stats`)
+      const url = new URL(`${baseUrl}/traders/tier_stats`)
 
       url.searchParams.append("tier", args.tier)
       url.searchParams.append("sort_direction", args.sortDir)

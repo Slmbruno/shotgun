@@ -4,26 +4,28 @@ import { Tier, TraderStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
-const useTierStatsQuery = (traderAddress: string, protocol: ProtocolKeys | null, tier: Tier) => {
+export type TierStatsQueryArgs = {
+  address: string
+  tier: Tier
+  protocol: ProtocolKeys | null
+}
+
+const useTierStatsQuery = (baseUrl: string, args: TierStatsQueryArgs) => {
   return useQuery<TraderStats>({
-    queryKey: queryKeys.traderTierStats(traderAddress, tier, protocol),
+    queryKey: queryKeys.tierStats(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/tier_stats`)
+      const url = new URL(`${baseUrl}/traders/${args.address}/tier_stats`)
 
-      if (protocol) {
-        url.searchParams.append("protocol", protocol)
-      }
-
-      url.searchParams.append("tier", tier)
+      args.protocol && url.searchParams.append("protocol", args.protocol)
+      url.searchParams.append("tier", args.tier)
 
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
-    enabled: !!traderAddress,
+    enabled: !!args.address,
   })
 }
 

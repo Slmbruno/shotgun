@@ -2,6 +2,7 @@ import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
 import { useFRRankingQuery } from "@shotgun/hooks/funding-rate"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Image, Skeleton } from "../../../components/ui"
 
@@ -72,7 +73,7 @@ type Props = {
 }
 
 const FRStats = ({ denom, exchange, protocols }: Props) => {
-  const highestFRQuery = useFRRankingQuery({
+  const highestFRQuery = useFRRankingQuery(apiBaseUrl, {
     protocols,
     exchange,
     denom,
@@ -80,7 +81,7 @@ const FRStats = ({ denom, exchange, protocols }: Props) => {
     limit: 5,
   })
 
-  const lowestFRQuery = useFRRankingQuery({
+  const lowestFRQuery = useFRRankingQuery(apiBaseUrl, {
     protocols,
     exchange,
     denom,

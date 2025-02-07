@@ -15,6 +15,7 @@ import {
 import { useGetFavorites } from "../favorites/_hooks"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
 import { useIsDesktop } from "~/hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { FiltersMenu, TraderInsights, TradersTable } from "./_components"
 import CopiersTable from "./_components/CopiersTable"
@@ -80,6 +81,7 @@ const Traders = () => {
   const { data: favorites } = useGetFavorites()
 
   const tradersQuery = useTradersQuery(
+    apiBaseUrl,
     {
       tier,
       page,
@@ -96,9 +98,8 @@ const Traders = () => {
   )
 
   const traderInsightsQuery = useTraderInsightsQuery(
-    tier,
-    protocols,
-    Object.values(filters).filter((filter) => filter.isActive),
+    apiBaseUrl,
+    { tier, protocols, filters: Object.values(filters).filter((filter) => filter.isActive) },
     { enabled: activeTab === "discovery" }
   )
 

@@ -6,7 +6,6 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useSettingsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 type ApiResponse = {
@@ -23,13 +22,13 @@ export type OIArgs = {
   protocols: ProtocolKeys[]
 }
 
-const useOIQuery = (args: OIArgs) => {
+const useOIQuery = (baseUrl: string, args: OIArgs) => {
   const favorites = useSettingsStore((s) => s.favorites.oi)
 
   return useQuery<ApiResponse>({
     queryKey: queryKeys.openInterest(args, favorites),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/open-interest`)
+      const url = new URL(`${baseUrl}/open-interest`)
 
       url.searchParams.append("offset", args.offset.toString())
       url.searchParams.append("limit", args.limit.toString())

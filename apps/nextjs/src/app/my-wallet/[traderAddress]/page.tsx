@@ -10,6 +10,7 @@ import { parseAsStringEnum, useQueryStates } from "nuqs"
 import { useCurrencyFormatter } from "../../../hooks"
 import { useTierStatsQuery, useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useTraderActivityFeedQuery } from "~/app/(traders)/perps/_hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
 import ActivityTable from "./_components/ActivityTable"
@@ -95,13 +96,20 @@ const MyWalletPage = () => {
   const { traderAddress } = useParams<{ traderAddress: string }>()
 
   const activityFeedQuery = useTraderActivityFeedQuery(traderAddress, 10, protocol)
-  const aggregatedTierStatsQuery = useTierStatsQuery(traderAddress, null, Tier.ALL_TIME)
+  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+    address: traderAddress,
+    protocol: null,
+    tier: Tier.ALL_TIME,
+  })
 
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStatsQuery.data?.protocols.includes(entry)
   )
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(traderAddress, protocol)
+  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, {
+    address: traderAddress,
+    protocol,
+  })
 
   const wallets = useAccountStore((s) => s.wallets)
 

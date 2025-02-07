@@ -11,8 +11,15 @@ import TradersComparison from "~/Traders/components/TradersComparison"
 import { Tier } from "@shotgun/types"
 import { formatPercentage } from "@shotgun/utils/format"
 
+import { apiBaseUrl } from "~/constants"
+
 const Insights = () => {
-  const { data } = useTraderInsightsQuery(Tier.ALL_TIME, [], [])
+  const { data } = useTraderInsightsQuery(apiBaseUrl, {
+    tier: Tier.ALL_TIME,
+    filters: [],
+    protocols: [],
+  })
+
   const headerHeight = useHeaderHeight()
 
   const { bullOrders, bearOrders, bullSentiment, shortSentiment, longVolume, shortVolume } =

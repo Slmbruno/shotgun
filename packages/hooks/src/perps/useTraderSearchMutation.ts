@@ -2,12 +2,10 @@ import { useMutation } from "@tanstack/react-query"
 
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
-
-const useTraderSearchMutation = () => {
+const useTraderSearchMutation = (baseUrl: string) => {
   return useMutation<string | null, unknown, { address: string }>({
     mutationFn: async ({ address }) => {
-      const url = new URL(`${apiBaseUrl}/traders/search-traders`)
+      const url = new URL(`${baseUrl}/traders/search-traders`)
 
       url.searchParams.append("wallet_address", address.toString())
 

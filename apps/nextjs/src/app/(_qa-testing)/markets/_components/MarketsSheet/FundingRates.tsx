@@ -38,6 +38,8 @@ import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
+import { apiBaseUrl } from "~/constants"
+
 const ITEMS_PER_SLIDE = 5
 
 type Props = {
@@ -57,12 +59,12 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     aggregateBy,
   })
 
-  const frTimeSeriesByProtocolQuery = useFRTimeSeriesByProtocolQuery({
+  const frTimeSeriesByProtocolQuery = useFRTimeSeriesByProtocolQuery(apiBaseUrl, {
     tier,
     protocols,
     token: tokens[0] ?? "",
   })
-  const frTimeSeriesByTokenQuery = useFRTimeSeriesByTokenQuery({
+  const frTimeSeriesByTokenQuery = useFRTimeSeriesByTokenQuery(apiBaseUrl, {
     tier,
     tokens,
     protocol: protocols[0],
@@ -84,7 +86,10 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     }
   }, [aggregateBy, frTimeSeriesByProtocolQuery, frTimeSeriesByTokenQuery])
 
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery({ token: tokens[0] ?? "", tier })
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, {
+    token: tokens[0] ?? "",
+    tier,
+  })
 
   const tokenPriceTimeSeries = useMemo(() => {
     return {

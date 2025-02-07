@@ -16,6 +16,7 @@ import { useIsDesktop } from "../../../hooks"
 import { useGetFavorites, useGetUserLists } from "./_hooks"
 import useFavoritesTraderInsightsQuery from "./_hooks/useFavoritesTraderInsightsQuery"
 import { useTradersQuery } from "@shotgun/hooks/perps"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { TraderInsights } from "../perps/_components"
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
@@ -101,6 +102,7 @@ const FavoritesPage = () => {
   }, [favorites, selectedList])
 
   const tradersQuery = useTradersQuery(
+    apiBaseUrl,
     {
       tier,
       page,

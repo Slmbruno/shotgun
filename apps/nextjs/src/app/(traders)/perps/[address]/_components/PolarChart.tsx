@@ -15,6 +15,7 @@ import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatPercentage } from "@shotgun/utils/format"
 
+import { apiBaseUrl } from "~/constants"
 import { defaultChartOptions } from "~/constants/charts"
 
 if (typeof Highcharts === "object") {
@@ -28,8 +29,12 @@ type Props = {
 }
 
 const PolarChart = ({ traderAddress, protocol }: Props) => {
-  const generalStatsQuery = useTraderGeneralStatsQuery(traderAddress, protocol)
   const pathname = usePathname()
+
+  const generalStatsQuery = useTraderGeneralStatsQuery(apiBaseUrl, {
+    address: traderAddress,
+    protocol,
+  })
 
   const data = useMemo(() => {
     const isSpot = pathname.includes("spots")

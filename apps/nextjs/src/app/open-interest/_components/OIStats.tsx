@@ -4,6 +4,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
 import { useOIRankingQuery } from "@shotgun/hooks/open-interest"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Image, Skeleton, TabButton } from "../../../components/ui"
 import {
@@ -104,7 +105,7 @@ const OIStats = ({ denom, protocols }: Props) => {
     parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH)
   )
 
-  const highestOIQuery = useOIRankingQuery({
+  const highestOIQuery = useOIRankingQuery(apiBaseUrl, {
     exchange,
     protocols,
     denom,
@@ -113,7 +114,7 @@ const OIStats = ({ denom, protocols }: Props) => {
     side: "BOTH",
   })
 
-  const lowestOIQuery = useOIRankingQuery({
+  const lowestOIQuery = useOIRankingQuery(apiBaseUrl, {
     exchange,
     protocols,
     denom,
@@ -122,7 +123,7 @@ const OIStats = ({ denom, protocols }: Props) => {
     side: "BOTH",
   })
 
-  const highestOI24hQuery = useOIRankingQuery({
+  const highestOI24hQuery = useOIRankingQuery(apiBaseUrl, {
     exchange,
     protocols,
     denom,
@@ -131,7 +132,7 @@ const OIStats = ({ denom, protocols }: Props) => {
     side: "BOTH",
   })
 
-  const lowestOI24hQuery = useOIRankingQuery({
+  const lowestOI24hQuery = useOIRankingQuery(apiBaseUrl, {
     exchange,
     protocols,
     denom,

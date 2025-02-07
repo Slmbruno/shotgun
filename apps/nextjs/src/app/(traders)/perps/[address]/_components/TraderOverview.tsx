@@ -3,6 +3,7 @@ import React, { useMemo } from "react"
 import { useTraderTimeSeries } from "../../_hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import LineChart from "~/components/LineChart"
 import Loader from "~/components/Loader"
@@ -36,7 +37,8 @@ interface Props {
 }
 
 const TraderOverview = ({ address, protocol, tier }: Props) => {
-  const tierStatsQuery = useTierStatsQuery(address, protocol, tier)
+  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol, tier })
+
   const timeSeriesQuery = useTraderTimeSeries(address, protocol, tier, 7)
 
   const isDesktop = useIsDesktop()

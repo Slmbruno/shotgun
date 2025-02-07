@@ -2,15 +2,14 @@ import { createEnv } from "@t3-oss/env-nextjs"
 import { vercel } from "@t3-oss/env-nextjs/presets"
 import { z } from "zod"
 
-import { env as hooksEnv } from "@shotgun/hooks/env"
-
 export const env = createEnv({
-  extends: [hooksEnv, vercel()],
-  shared: {
-    NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-  },
-  server: {},
+  extends: [vercel()],
+  shared: { NODE_ENV: z.enum(["development", "production", "test"]).default("development") },
   client: {
+    NEXT_PUBLIC_API_PATH: z.string().url(),
+    NEXT_PUBLIC_PULSAR_BASE_URL: z.string().url(),
+    NEXT_PUBLIC_PULSAR_API_PATH: z.string().url(),
+
     NEXT_PUBLIC_ENABLED_PROTOCOLS: z.string(),
     NEXT_PUBLIC_DEV_ENV: z.string().optional(),
     NEXT_PUBLIC_QA_TESTING: z.string().optional(),
@@ -18,6 +17,11 @@ export const env = createEnv({
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
+
+    NEXT_PUBLIC_API_PATH: process.env.NEXT_PUBLIC_API_PATH,
+    NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
+    NEXT_PUBLIC_PULSAR_API_PATH: process.env.NEXT_PUBLIC_PULSAR_API_PATH,
+
     NEXT_PUBLIC_DEV_ENV: process.env.NEXT_PUBLIC_DEV_ENV,
     NEXT_PUBLIC_QA_TESTING: process.env.NEXT_PUBLIC_QA_TESTING,
     NEXT_PUBLIC_DISABLED_PAGE: process.env.NEXT_PUBLIC_DISABLED_PAGE,

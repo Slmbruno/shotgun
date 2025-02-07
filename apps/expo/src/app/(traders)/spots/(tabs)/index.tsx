@@ -13,6 +13,7 @@ import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { useSpotsStore } from "@shotgun/zustand"
 
+import { spotApiBaseUrl } from "~/constants"
 import SpotCard from "~/Traders/Spots/SpotCard"
 
 const PAGE_SIZE = 20
@@ -23,7 +24,7 @@ const Spots = () => {
 
   const filters = useSpotsStore((s) => s.filters)
 
-  const { data } = useSpotStatsQuery({
+  const { data } = useSpotStatsQuery(spotApiBaseUrl, {
     chain: ChainKeys.SOLANA,
     limit: PAGE_SIZE,
     offset: PAGE_SIZE * page,
@@ -47,7 +48,7 @@ const Spots = () => {
       </View>
 
       <FlashList
-        data={data}
+        data={data?.response}
         className="flex-1 gap-2 px-3"
         showsVerticalScrollIndicator={false}
         keyExtractor={(item) => item.wallet_address}

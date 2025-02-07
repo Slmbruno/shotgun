@@ -13,6 +13,7 @@ import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 import { useIsDesktop } from "../../../../hooks"
 import { useDebounce } from "@shotgun/hooks"
 import { useOIQuery } from "@shotgun/hooks/open-interest"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import {
@@ -58,7 +59,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const favorites = useSettingsStore((s) => s.favorites.oi)
   const { toggleOIFavorite } = useSettingsStore((s) => s.actions)
 
-  const { data: tableData, isLoading } = useOIQuery({
+  const { data: tableData, isLoading } = useOIQuery(apiBaseUrl, {
     exchange: primaryTab,
     protocols,
     side: "BOTH",

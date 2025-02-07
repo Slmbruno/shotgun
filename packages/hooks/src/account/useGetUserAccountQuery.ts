@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query"
 
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 type ApiResponse = {
@@ -11,19 +10,24 @@ type ApiResponse = {
   referral_link: string
 }
 
-const useGetUserAccountQuery = (address?: string, newAddress?: string) => {
-  return useQuery<ApiResponse>({
-    queryKey: queryKeys.userAccount(address),
-    queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/user_account/get_account_by_wallet_address`)
+export type GetUserAccountQueryArgs = {
+  address?: string
+  newAddress?: string
+}
 
-      url.searchParams.append("wallet_address", newAddress ?? address ?? "")
+const useGetUserAccountQuery = (baseUrl: string, args: GetUserAccountQueryArgs) => {
+  return useQuery<ApiResponse>({
+    queryKey: queryKeys.userAccount(args),
+    queryFn: async () => {
+      const url = new URL(`${baseUrl}/user_account/get_account_by_wallet_address`)
+
+      url.searchParams.append("wallet_address", args.newAddress ?? args.address ?? "")
 
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(newAddress ?? address),
+    enabled: Boolean(args.newAddress ?? args.address),
   })
 }
 

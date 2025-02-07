@@ -4,8 +4,6 @@ import { Tier } from "@shotgun/types"
 import { EventsTimeSeries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "./constants"
-
 type ApiResponse = EventsTimeSeries
 
 export type TokenPriceTimeSeriesArgs = {
@@ -13,11 +11,11 @@ export type TokenPriceTimeSeriesArgs = {
   tier: Tier
 }
 
-const useTokenPriceTimeSeriesQuery = (args: TokenPriceTimeSeriesArgs) => {
+const useTokenPriceTimeSeriesQuery = (baseUrl: string, args: TokenPriceTimeSeriesArgs) => {
   return useQuery<ApiResponse>({
     queryKey: [args, "tokenPriceTimeSeries"],
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/tokens/price-timeseries`)
+      const url = new URL(`${baseUrl}/tokens/price-timeseries`)
 
       url.searchParams.append("token", args.token)
       url.searchParams.append("tier", args.tier.toString())

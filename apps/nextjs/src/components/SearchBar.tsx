@@ -10,6 +10,7 @@ import { useSpotSearchMutation } from "@shotgun/hooks/spots"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
+import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
 import Identicon from "./Identicon"
 import { Button, Input } from "./ui"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "./ui/Dialog"
@@ -29,8 +30,8 @@ const SearchBar = () => {
   const inputRef = useRef<HTMLInputElement>(null)
   const searchBarRef = useRef<HTMLDivElement>(null)
 
-  const { mutateAsync: mutatePerp } = useTraderSearchMutation()
-  const { mutateAsync: mutateSpot } = useSpotSearchMutation()
+  const { mutateAsync: mutatePerp } = useTraderSearchMutation(apiBaseUrl)
+  const { mutateAsync: mutateSpot } = useSpotSearchMutation(spotApiBaseUrl)
 
   const filteredHistory = useMemo(
     () => history.filter((address) => address.includes(query)),

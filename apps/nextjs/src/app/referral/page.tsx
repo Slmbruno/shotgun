@@ -6,6 +6,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "@shotgun/hooks/referrals"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Separator, Skeleton, TabButton } from "../../components/ui"
 import {
@@ -86,9 +87,9 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
 
-  const userAccountQuery = useGetUserAccountQuery()
-  const referralStatsQuery = useReferralStatsQuery()
-  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(tier)
+  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl, {})
+  const referralStatsQuery = useReferralStatsQuery(apiBaseUrl)
+  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(apiBaseUrl, { tier })
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []

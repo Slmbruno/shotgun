@@ -15,7 +15,7 @@ export const columns = [
       <div className="flex items-center gap-3 truncate">
         {row.original.aggregate_by === "TOKEN" && (
           <>
-            <Image alt="" src={row.original.token.image || ""} className="size-6 rounded-full" />
+            <Image alt="" src={row.original.token.image ?? ""} className="size-6 rounded-full" />
             <p className="truncate">{row.original.token.denom}</p>
           </>
         )}

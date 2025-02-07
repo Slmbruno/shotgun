@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query"
 import { Tier } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "../constants"
 import { queryKeys } from "./queryKeys"
 
 type ReferralTimeSeries = {
@@ -27,20 +26,25 @@ type ReferralTimeSeries = {
   t2_total_points: number
 }
 
-const useReferralTimeSeriesQuery = (tier: Tier, address?: string) => {
-  return useQuery<ReferralTimeSeries[]>({
-    queryKey: queryKeys.referralTimeSeries(address ?? "", tier),
-    queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/referrals/user_referral_stats_timeseries`)
+export type ReferralTimeSeriesQueryArgs = {
+  tier: Tier
+  address?: string
+}
 
-      url.searchParams.append("user_address", address ?? "")
-      url.searchParams.append("tier", tier)
+const useReferralTimeSeriesQuery = (baseUrl: string, args: ReferralTimeSeriesQueryArgs) => {
+  return useQuery<ReferralTimeSeries[]>({
+    queryKey: queryKeys.referralTimeSeries(args),
+    queryFn: async () => {
+      const url = new URL(`${baseUrl}/referrals/user_referral_stats_timeseries`)
+
+      url.searchParams.append("user_address", args.address ?? "")
+      url.searchParams.append("tier", args.tier)
 
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(address),
+    enabled: Boolean(args.address),
   })
 }
 

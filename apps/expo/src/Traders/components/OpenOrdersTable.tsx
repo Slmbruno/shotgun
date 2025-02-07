@@ -24,6 +24,8 @@ import { TradeStatus } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { apiBaseUrl } from "~/constants"
+
 interface Props {
   address: string
 }
@@ -31,7 +33,7 @@ interface Props {
 const MIN_COLUMN_WIDTHS = [80, 80, 80, 80, 80, 80]
 
 const OpenOrdersTable = ({ address }: Props) => {
-  const { data: tableData } = useTraderTradesQuery(address, null)
+  const { data: tableData } = useTraderTradesQuery(apiBaseUrl, { address, protocol: null })
 
   const data = useMemo(() => {
     return tableData?.filter((e) => e.status === TradeStatus.OPEN) ?? []

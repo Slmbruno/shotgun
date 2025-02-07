@@ -11,6 +11,7 @@ import FiltersDialog from "~/Traders/components/FiltersDialog"
 
 import { SortDir, Tier } from "@shotgun/types"
 
+import { apiBaseUrl } from "~/constants"
 import TraderCard from "~/Traders/Perps/TraderCard"
 
 const Perps = () => {
@@ -18,7 +19,7 @@ const Perps = () => {
 
   const headerHeight = useHeaderHeight()
 
-  const { data } = useTradersQuery({
+  const { data } = useTradersQuery(apiBaseUrl, {
     tier: Tier.ALL_TIME,
     page,
     sortBy: "pnl",

@@ -6,6 +6,7 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useGlobalLeaderboardQuery } from "@shotgun/hooks/referrals"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -52,12 +53,12 @@ const GlobalReferralsTable = () => {
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const { data: tableData, isLoading } = useGlobalLeaderboardQuery(
+  const { data: tableData, isLoading } = useGlobalLeaderboardQuery(apiBaseUrl, {
     sortBy,
     sortDir,
-    pageSize * page,
-    pageSize
-  )
+    limit: pageSize,
+    offset: pageSize * page,
+  })
 
   const data = useMemo(() => {
     if (isLoading) {

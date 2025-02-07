@@ -21,6 +21,7 @@ import {
 import { SortDir, TradeAction } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
+import { apiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 10
@@ -44,7 +45,11 @@ const TradeActionsTable = ({ tradeId }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useTradeActionsQuery(tradeId, PAGE_SIZE, PAGE_SIZE * page)
+  const { data: tableData, isLoading } = useTradeActionsQuery(apiBaseUrl, {
+    id: tradeId,
+    limit: PAGE_SIZE,
+    offset: PAGE_SIZE * page,
+  })
 
   const data = useMemo(() => {
     if (isLoading) {

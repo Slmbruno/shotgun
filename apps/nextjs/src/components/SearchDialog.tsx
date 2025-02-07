@@ -4,6 +4,7 @@ import { Search } from "lucide-react"
 import { useTraderSearchMutation } from "@shotgun/hooks/perps"
 import { useIsDesktop } from "~/hooks"
 
+import { apiBaseUrl } from "~/constants"
 import { Button, Input } from "./ui"
 import {
   Dialog,
@@ -20,7 +21,7 @@ const SearchDialog = () => {
 
   const isDesktop = useIsDesktop()
 
-  const { mutate } = useTraderSearchMutation()
+  const { mutate } = useTraderSearchMutation(apiBaseUrl)
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()

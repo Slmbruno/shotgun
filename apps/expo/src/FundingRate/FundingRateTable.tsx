@@ -28,6 +28,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
+import { apiBaseUrl } from "~/constants"
 import { Share2 } from "../lib/icons/Share2"
 import { Star } from "../lib/icons/Star"
 import FRCell from "./FRCell"
@@ -57,7 +58,7 @@ const FundingRateTable = () => {
   const favorites = useSettingsStore((s) => s.favorites.fr)
   const { toggleFRFavorite } = useSettingsStore((s) => s.actions)
 
-  const { data: tableData } = useFRQuery({
+  const { data: tableData } = useFRQuery(apiBaseUrl, {
     exchange: primaryTab,
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,
