@@ -63,7 +63,7 @@ export const columns = [
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.holdings_in_usd} decimals={2} />
         <p className="text-text-muted">
-          {formatAmount(row.original.holdings, { abbreviate: true })}
+          {formatAmount(row.original.holdings_amount, { abbreviate: true })}
         </p>
       </div>
     ),
@@ -73,7 +73,12 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.buy_avg_amount} decimals={2} />
-        <p className="text-text-muted">{row.original.buy_avg_price}</p>
+        <Cell
+          colorCoded={false}
+          value={row.original.buy_avg_price}
+          decimals={2}
+          className="text-text-muted"
+        />
       </div>
     ),
   }),
@@ -82,7 +87,12 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.sell_avg_amount} decimals={2} />
-        <p className="text-text-muted">{row.original.sell_avg_price}</p>
+        <Cell
+          colorCoded={false}
+          value={row.original.sell_avg_price}
+          decimals={2}
+          className="text-text-muted"
+        />
       </div>
     ),
   }),
@@ -90,8 +100,8 @@ export const columns = [
     header: "30d Txs ",
     cell: ({ row }) => (
       <div className="text-text-muted">
-        <span className="text-[#80C69A]">{row.original.number_buys}</span>/
-        <span className="text-[#E57070]">{row.original.number_sells}</span>
+        <span className="text-[#80C69A]">{formatAmount(row.original.number_buys)}</span>/
+        <span className="text-[#E57070]">{formatAmount(row.original.number_sells)}</span>
       </div>
     ),
   }),

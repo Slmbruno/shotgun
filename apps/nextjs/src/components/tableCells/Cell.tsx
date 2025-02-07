@@ -2,7 +2,7 @@
 
 import React from "react"
 
-import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
+import { useCurrencyFormatter } from "../../hooks"
 
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -24,15 +24,17 @@ const Cell = ({
   decimals = 0,
   precision = 2,
 }: Props) => {
-  const isDesktop = useIsDesktop()
-
   const { formatCurrency } = useCurrencyFormatter()
 
-  if (!value && value !== 0) {
+  if (value !== 0 && !value) {
     return <p className={cn("text-text-muted", className)}>--/--</p>
   }
 
   const numberValue = Number(value)
+
+  const formatedVal = percentage
+    ? formatPercentage(numberValue)
+    : formatCurrency(numberValue, { decimalPlaces: decimals, abbreviate: true, precision })
 
   if (colorCoded)
     return (
@@ -46,27 +48,11 @@ const Cell = ({
           className
         )}
       >
-        {percentage
-          ? formatPercentage(numberValue)
-          : formatCurrency(numberValue, {
-              decimalPlaces: decimals,
-              abbreviate: true,
-              precision: precision,
-            })}
+        {formatedVal}
       </p>
     )
 
-  return (
-    <p className={className}>
-      {percentage
-        ? formatPercentage(numberValue)
-        : formatCurrency(numberValue, {
-            decimalPlaces: decimals,
-            abbreviate: !isDesktop,
-            precision: precision,
-          })}
-    </p>
-  )
+  return <p className={className}>{formatedVal}</p>
 }
 
 export default Cell
