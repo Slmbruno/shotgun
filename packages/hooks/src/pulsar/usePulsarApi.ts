@@ -1,22 +1,20 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { ChainKeys } from "@shotgun/types/chains"
+import { WalletIntegration, WalletToken } from "@shotgun/types/pulsar"
 import handleApiResponse from "@shotgun/utils/api"
-
-import { env } from "~/env"
-import { WalletIntegration, WalletToken } from "../types"
 
 interface PortfolioData {
   tokens: { stats: WalletToken[] }
   integrations: { stats: WalletIntegration[] }
 }
 
-export const usePulsarApi = (address: string, chain: ChainKeys) => {
+export const usePulsarApi = (baseUrl: string, address: string, chain: ChainKeys) => {
   return useQuery<PortfolioData>({
     queryKey: ["pulsarApi", address],
 
     queryFn: async () => {
-      const url = new URL(`${env.NEXT_PUBLIC_PULSAR_API_PATH}/wallet/${address}/balances`)
+      const url = new URL(`${baseUrl}/wallet/${address}/balances`)
 
       url.searchParams.append("chain", chain)
 

@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 
-import { BalanceType, NFTBalanceType, WalletIntegration, WalletToken } from "../types"
+import { BalanceType, NFTBalanceType, WalletIntegration, WalletToken } from "@shotgun/types/pulsar"
 
 export enum AdditionalBalanceStateType {
   NFT = "NFT",

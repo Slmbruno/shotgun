@@ -8,6 +8,7 @@
       "default": "./src/index.ts"
     },
     "./spots": "./src/spots/index.ts",
+    "./pulsar": "./src/pulsar/index.ts",
     "./open-interest": "./src/open-interest/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",
     "./referrals": "./src/referrals/index.ts",

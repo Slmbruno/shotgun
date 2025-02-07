@@ -2,9 +2,7 @@ import React from "react"
 import { Separator } from "@radix-ui/react-separator"
 import { ArrowUpRight } from "lucide-react"
 
-import useAllocation from "../_hooks/useAllocation"
-import useBalances from "../_hooks/useBalances"
-import usePulsarApi from "../_hooks/usePulsarApi"
+import { useAllocation, useBalances, usePulsarApi } from "@shotgun/hooks/pulsar"
 import { useCurrencyFormatter } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -23,7 +21,7 @@ type Props = {
 const PortfolioStats = ({ traderAddress, chain }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const pulsarApiQuery = usePulsarApi(traderAddress, chain)
+  const pulsarApiQuery = usePulsarApi(env.NEXT_PUBLIC_PULSAR_API_PATH, traderAddress, chain)
 
   const totalAssets = useBalances(
     pulsarApiQuery.data?.tokens.stats ?? [],

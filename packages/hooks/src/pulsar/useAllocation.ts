@@ -1,7 +1,6 @@
 import { useMemo } from "react"
 
 import { ChainKeys } from "@shotgun/types/chains"
-
 import {
   BalanceType,
   IntegrationType,
@@ -10,7 +9,8 @@ import {
   WalletChain,
   WalletIntegration,
   WalletToken,
-} from "../types"
+} from "@shotgun/types/pulsar"
+
 import { BalanceStateType } from "./useBalances"
 
 export interface Allocation {
