@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo } from "react"
+import React, { useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
@@ -43,7 +43,6 @@ const SpotsTable = ({ data, isLoading }: Props) => {
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
-  const pagination = useSpotsStore((s) => s.pagination)
   const { resetPagination } = useSpotsStore((s) => s.actions)
 
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
@@ -54,7 +53,7 @@ const SpotsTable = ({ data, isLoading }: Props) => {
   const [{ page, pageSize, sortBy, sortDir /* favorites */ }, setParams] = useQueryStates({
     // TODO: DUPLICATED =>  pass to props & check similar files
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(30),
+    pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
     favorites: parseAsBoolean,
@@ -117,18 +116,6 @@ const SpotsTable = ({ data, isLoading }: Props) => {
       sortDir: newSortDir,
     })
   }
-
-  useEffect(() => {
-    const updateParams = async () => {
-      if (page > 0 && !pagination[page]) {
-        await setParams({ page: 0 })
-      }
-    }
-
-    updateParams().catch((error) => {
-      console.error("Failed to update params:", error)
-    })
-  }, [page, pagination, setParams])
 
   const handleRowClick = (row: Spot, event: React.MouseEvent) => {
     if (isLoading) return
@@ -222,9 +209,9 @@ const SpotsTable = ({ data, isLoading }: Props) => {
       <TableFooter
         page={page}
         pageSize={pageSize}
-        isLoading={false}
+        isLoading={isLoading}
         total={data?.total}
-        hasData={true}
+        hasData={Boolean(tableData)}
         setParams={setParams}
       />
     </TableWrapper>
