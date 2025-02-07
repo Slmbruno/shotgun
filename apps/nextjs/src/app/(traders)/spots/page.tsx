@@ -6,7 +6,6 @@ import { Filter } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useSpotStatsQuery } from "@shotgun/hooks/spots"
-import { spotApiBaseUrl } from "node_modules/@shotgun/hooks/src/constants"
 
 import { FiltersMenu } from "../perps/_components"
 import CopiersTable from "../perps/_components/CopiersTable"
@@ -23,6 +22,7 @@ import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { useSpotsStore } from "@shotgun/zustand"
 
+import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
 
