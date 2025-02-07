@@ -8,8 +8,6 @@ import { Image } from "~/components/ui"
 import { TokenAction } from "@shotgun/types/spots"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { env } from "~/env"
-
 const columnHelper = createColumnHelper<TokenAction>()
 
 export const columns = [
@@ -32,10 +30,9 @@ export const columns = [
   columnHelper.display({
     header: "Unrealized PnL",
     cell: ({ row }) => {
-      if (env.NEXT_PUBLIC_DEV_ENV !== "true")
-        if (row.original.unrealized_pnl === null && row.original.unrealized_roi === null) {
-          return <p className="text-[#777E8C]">SELL ALL</p>
-        }
+      if (row.original.unrealized_pnl === 0 && row.original.unrealized_roi === 0) {
+        return <p className="text-[#777E8C]">SELL ALL</p>
+      }
 
       return (
         <div className="text-end">
@@ -48,10 +45,9 @@ export const columns = [
   columnHelper.display({
     header: "Realized PnL",
     cell: ({ row }) => {
-      if (env.NEXT_PUBLIC_DEV_ENV !== "true")
-        if (row.original.realized_pnl === null && row.original.realized_roi === null) {
-          return <p className="text-[#777E8C]">HODL</p>
-        }
+      if (row.original.realized_pnl === 0 && row.original.realized_roi === 0) {
+        return <p className="text-[#777E8C]">HODL</p>
+      }
 
       return (
         <div className="text-end">

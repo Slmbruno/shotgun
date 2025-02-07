@@ -21,10 +21,10 @@ export type Spot = {
 export type TokenAction = {
   wallet_address: string
   token: SpotToken
-  realized_pnl: number | null
-  realized_roi: number | null
-  unrealized_pnl: number | null
-  unrealized_roi: number | null
+  realized_pnl: number
+  realized_roi: number
+  unrealized_pnl: number
+  unrealized_roi: number
   buy_avg: number
   sell_avg: number
   number_buys: number
