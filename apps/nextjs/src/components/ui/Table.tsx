@@ -146,7 +146,7 @@ const TableFooter = React.forwardRef<
       pageSize === 20 ? ["20", "50", "100"] : [pageSize.toString(), "20", "50", "100"]
 
     const pageNumberIs0 = !hasData || total === 0
-    console.log(pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize))
+
     return (
       <div
         ref={ref}

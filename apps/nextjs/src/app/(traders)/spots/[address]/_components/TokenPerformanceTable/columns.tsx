@@ -100,8 +100,13 @@ export const columns = [
     header: "30d Txs ",
     cell: ({ row }) => (
       <div className="text-text-muted">
-        <span className="text-[#80C69A]">{formatAmount(row.original.number_buys)}</span>/
-        <span className="text-[#E57070]">{formatAmount(row.original.number_sells)}</span>
+        <span className="text-[#80C69A]">
+          {formatAmount(row.original.number_buys, { decimals: 0 })}
+        </span>
+        /
+        <span className="text-[#E57070]">
+          {formatAmount(row.original.number_sells, { decimals: 0 })}
+        </span>
       </div>
     ),
   }),
