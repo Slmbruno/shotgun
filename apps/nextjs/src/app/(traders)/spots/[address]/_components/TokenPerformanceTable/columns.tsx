@@ -77,9 +77,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.buy_avg} decimals={2} />
-        <p className="text-text-muted">
-          {env.NEXT_PUBLIC_DEV_ENV === "true" ? "--/--" : row.original.avg_buy_price}
-        </p>
+        <p className="text-text-muted">{row.original.buy_avg_price}</p>
       </div>
     ),
   }),
@@ -88,9 +86,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.sell_avg} decimals={2} />
-        <p className="text-text-muted">
-          {env.NEXT_PUBLIC_DEV_ENV === "true" ? "--/--" : row.original.avg_sell_price}
-        </p>
+        <p className="text-text-muted">{row.original.sell_avg_price}</p>
       </div>
     ),
   }),
