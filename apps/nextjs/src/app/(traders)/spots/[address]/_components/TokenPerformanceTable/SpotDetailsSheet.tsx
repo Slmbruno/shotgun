@@ -10,13 +10,14 @@ import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Image, Separator, UnderlineTab } from "~/components/ui"
-import { Sheet, SheetContent } from "~/components/ui/Sheet"
+import { DialogTitle } from "~/components/ui/Dialog"
+import { Sheet, SheetContent, SheetDescription, SheetHeader } from "~/components/ui/Sheet"
 
+import { TokenAction } from "@shotgun/types/spots"
 import { TimeSeriesEvents } from "@shotgun/types/timeSeries"
 import { formatAddress } from "@shotgun/utils/format"
 import { TimeSeriesMap } from "@shotgun/utils/timeSeries"
 
-import { TempTokenAction } from "."
 import SpotChart from "../SpotChart"
 import SpotHistoryTable from "../SpotHistoryTable"
 
@@ -28,7 +29,7 @@ const tabs = ["Trade Details", "Trade History"] as const
 type Tab = (typeof tabs)[number]
 
 interface Props {
-  spot: TempTokenAction
+  spot: TokenAction
   isOpen: boolean
   onClose: () => void
 }
@@ -76,6 +77,11 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
+        <SheetHeader>
+          <DialogTitle />
+          <SheetDescription />
+        </SheetHeader>
+
         <div className="flex size-full flex-col">
           <div className="flex items-center gap-2 border-y border-border-background p-4">
             <Image
@@ -83,7 +89,7 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               className="size-6 rounded-full border border-border"
               src="https://s2.coinmarketcap.com/static/img/coins/64x64/34078.png"
             />
-            <p className="text-base">{spot.name}</p>
+            <p className="text-base">{spot.token.denom}</p>
           </div>
 
           <SpotChart data={timeSeriesData} isLoading={isLoading} eventsData={timeSeriesEvents} />

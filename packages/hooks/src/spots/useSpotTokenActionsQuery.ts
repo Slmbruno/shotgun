@@ -14,7 +14,7 @@ export type SpotTokenActionsQueryArgs = {
 }
 
 const useSpotTokenActionsQuery = (args: SpotTokenActionsQueryArgs) => {
-  return useQuery<TokenAction[]>({
+  return useQuery<{ response: TokenAction[]; total: number }>({
     queryKey: queryKeys.spotTokenActions(args),
     queryFn: async () => {
       const url = new URL(`${spotApiBaseUrl}/spot/${args.address}/token_actions`)

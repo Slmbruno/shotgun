@@ -1,3 +1,4 @@
+import { ChainKeys } from "./chains"
 import { ProtocolKeys } from "./protocols"
 
 export type ActivityFeed = {
@@ -98,6 +99,7 @@ export interface MarketToken {
   price: number | null
   price_24h_change: number
 }
+
 export type AvgTraderStatsKeys = keyof AvgTraderStats
 
 export interface AvgTraderStats {
@@ -208,9 +210,10 @@ type GlobalStatsBase = {
 }
 
 export type Token = {
-  name: string
   denom: string
   image: string
+  chain: ChainKeys
+  token_address: string
 }
 
 type MarketGlobalTokenStats = {

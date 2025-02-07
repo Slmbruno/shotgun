@@ -142,6 +142,9 @@ const TableFooter = React.forwardRef<
     },
     ref
   ) => {
+    const pageSizes =
+      pageSize === 20 ? ["20", "50", "100"] : [pageSize.toString(), "50", "100", "200"]
+
     const pageNumberIs0 = !hasData || total === 0
 
     return (
@@ -177,7 +180,7 @@ const TableFooter = React.forwardRef<
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {["20", "50", "100"].map((entry) => (
+                  {pageSizes.map((entry) => (
                     <SelectItem key={entry} value={entry}>
                       {entry}
                     </SelectItem>

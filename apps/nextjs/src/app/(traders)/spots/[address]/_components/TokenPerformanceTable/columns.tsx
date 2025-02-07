@@ -5,12 +5,12 @@ import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTrad
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
+import { TokenAction } from "@shotgun/types/spots"
 import { formatAmount } from "@shotgun/utils/format"
 
 import { env } from "~/env"
-import { TempTokenAction } from "."
 
-const columnHelper = createColumnHelper<TempTokenAction>()
+const columnHelper = createColumnHelper<TokenAction>()
 
 export const columns = [
   columnHelper.display({
@@ -24,7 +24,7 @@ export const columns = [
         />
         <div>
           <p className="font-bold">{row.original.token.denom}</p>
-          <p className="text-[#C7CDDA]">{row.original.chain}</p>
+          <p className="text-[#C7CDDA]">{row.original.token.chain}</p>
         </div>
       </div>
     ),
@@ -39,15 +39,8 @@ export const columns = [
 
       return (
         <div className="text-end">
-          <Cell
-            value={env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.unrealized_pnl}
-            decimals={2}
-          />
-          <Cell
-            value={env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.unrealized_roi}
-            percentage
-            className="text-xs"
-          />
+          <Cell value={row.original.unrealized_pnl} decimals={2} />
+          <Cell value={row.original.unrealized_roi} percentage className="text-xs" />
         </div>
       )
     },
@@ -55,7 +48,7 @@ export const columns = [
   columnHelper.display({
     header: "Realized PnL",
     cell: ({ row }) => {
-      if (env.NEXT_PUBLIC_DEV_ENV === "false")
+      if (env.NEXT_PUBLIC_DEV_ENV !== "true")
         if (row.original.realized_pnl === null && row.original.realized_roi === null) {
           return <p className="text-[#777E8C]">HODL</p>
         }
@@ -63,11 +56,7 @@ export const columns = [
       return (
         <div className="text-end">
           <Cell value={row.original.realized_pnl} decimals={2} />
-          <Cell
-            value={env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.realized_roi}
-            percentage
-            className="text-xs"
-          />
+          <Cell value={row.original.realized_roi} percentage className="text-xs" />
         </div>
       )
     },
@@ -95,7 +84,7 @@ export const columns = [
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.buy_avg} decimals={2} />
         <p className="text-text-muted">
-          {env.NEXT_PUBLIC_DEV_ENV === "true" ? "--/--" : row.original.avg_sell_price}
+          {env.NEXT_PUBLIC_DEV_ENV === "true" ? "--/--" : row.original.avg_buy_price}
         </p>
       </div>
     ),
@@ -105,7 +94,9 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.sell_avg} decimals={2} />
-        <p className="text-text-muted">{row.original.avg_sell_price}</p>
+        <p className="text-text-muted">
+          {env.NEXT_PUBLIC_DEV_ENV === "true" ? "--/--" : row.original.avg_sell_price}
+        </p>
       </div>
     ),
   }),

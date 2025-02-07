@@ -21,8 +21,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { Token } from "@shotgun/types"
-import { ChainKeys } from "@shotgun/types/chains"
+import { TokenAction } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
 
 import { env } from "~/env"
@@ -30,37 +29,17 @@ import { columns } from "./columns"
 import mockdata from "./mockdata.json"
 import SpotDetailsSheet from "./SpotDetailsSheet"
 
-export type TempTokenAction = {
-  name: string
-  image: string
-  address: string
-  token: Token
-  chain: ChainKeys
-  realized_roi: number | null
-  realized_pnl: number | null
-  unrealized_roi: number | null
-  unrealized_pnl: number | null
-  holdings_usd: number
-  holdings: number
-  buy_avg: number
-  avg_buy_price: number
-  sell_avg: number
-  avg_sell_price: number
-  number_buys: number
-  number_sells: number
-}
-
 type Props = {
   address: string
 }
 
 const TokenPerformanceTable = ({ address }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedSpot, setSelectedSpot] = useState<TempTokenAction | null>(null)
+  const [selectedSpot, setSelectedSpot] = useState<TokenAction | null>(null)
 
   const [{ page, pageSize }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
+    pageSize: parseAsInteger.withDefault(5),
     spotAddress: parseAsString,
   })
 
@@ -74,24 +53,27 @@ const TokenPerformanceTable = ({ address }: Props) => {
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
   )
 
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
   const data = useMemo(() => {
     if (env.NEXT_PUBLIC_DEV_ENV !== "true") {
-      return mockdata
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+      return mockdata.response
     }
 
     if (isLoading) {
-      return Array(pageSize).fill({}) as TempTokenAction[]
+      return Array(pageSize).fill({}) as TokenAction[]
     }
 
-    return tableData ?? []
+    return tableData?.response ?? []
   }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
     () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
     [isLoading]
   )
-  const table = useReactTable<TempTokenAction>({
-    data: data as TempTokenAction[],
+
+  const table = useReactTable<TokenAction>({
+    data: data as TokenAction[],
     columns: columnsData,
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,
@@ -102,15 +84,15 @@ const TokenPerformanceTable = ({ address }: Props) => {
 
   const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    spot: TempTokenAction
+    spot: TokenAction
   ) => {
     e.stopPropagation()
 
-    // if (isLoading) return
+    if (isLoading) return
 
     setSelectedSpot(spot)
     setIsDialogOpen(true)
-    await setParams({ spotAddress: spot.address })
+    await setParams({ spotAddress: spot.token.token_address })
   }
 
   const handleDialogClose = async () => {
@@ -165,7 +147,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
         page={page}
         pageSize={pageSize}
         isLoading={false}
-        total={data.length}
+        total={tableData?.total}
         hasData={Boolean(data)}
         setParams={setParams}
       />
