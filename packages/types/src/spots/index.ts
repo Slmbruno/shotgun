@@ -30,9 +30,9 @@ export type TokenAction = {
   number_buys: number
   number_sells: number
   moonshot: boolean
+  holdings: number
+  holdings_in_usd: number
 
-  holdings_usd?: number
-  holdings?: number
   avg_buy_price?: number
   avg_sell_price?: number
 }

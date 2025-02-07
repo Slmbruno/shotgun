@@ -65,15 +65,9 @@ export const columns = [
     header: "Holdings",
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell
-          colorCoded={false}
-          value={env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.holdings_usd}
-          decimals={2}
-        />
+        <Cell colorCoded={false} value={row.original.holdings_in_usd} decimals={2} />
         <p className="text-text-muted">
-          {formatAmount(env.NEXT_PUBLIC_DEV_ENV === "true" ? undefined : row.original.holdings, {
-            abbreviate: true,
-          })}
+          {formatAmount(row.original.holdings, { abbreviate: true })}
         </p>
       </div>
     ),
