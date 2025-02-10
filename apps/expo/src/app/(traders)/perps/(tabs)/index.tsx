@@ -27,7 +27,7 @@ const Perps = () => {
     protocols: [],
     traderAddresses: [],
     limit: 20,
-    offset: 20,
+    offset: 0,
     hasOpenTrade: false,
     filters: [],
   })

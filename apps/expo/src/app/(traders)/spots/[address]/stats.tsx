@@ -11,7 +11,7 @@ import Cell from "~/components/Cell"
 import CopyButton from "~/components/CopyButton"
 import Identicon from "~/components/Identicon"
 import { Text } from "~/components/ui/text"
-import Chart from "~/Traders/components/PolarChart"
+import Chart from "~/Traders/components/RadarChart"
 
 import { Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -48,7 +48,7 @@ const TraderPage = () => {
   const { address } = route.params
   const headerHeight = useHeaderHeight()
 
-  const [_, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX) //TODO
+  const [protocol, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX)
   const { formatCurrency } = useCurrencyFormatter()
 
   const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
@@ -179,7 +179,7 @@ const TraderPage = () => {
 
         <Wrapper className="relative col-span-2 row-span-3 flex flex-col">
           <Text>Rank Stats</Text>
-          <Chart /* protocol={protocol} traderAddress={traderAddress} */ />
+          <Chart protocol={protocol} address={address} />
         </Wrapper>
 
         <Wrapper className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-2">

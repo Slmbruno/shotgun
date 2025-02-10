@@ -1,6 +1,7 @@
 import React, { useState } from "react"
 import { ScrollView, TouchableOpacity, View } from "react-native"
 import { Image } from "expo-image"
+import { Link } from "expo-router"
 import { useHeaderHeight } from "@react-navigation/elements"
 import { RouteProp, useRoute } from "@react-navigation/native"
 
@@ -10,9 +11,8 @@ import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import Cell from "~/components/Cell"
 import CopyButton from "~/components/CopyButton"
 import Identicon from "~/components/Identicon"
-import { Button } from "~/components/ui/button"
 import { Text } from "~/components/ui/text"
-import Chart from "~/Traders/components/PolarChart"
+import Chart from "~/Traders/components/RadarChart"
 
 import { Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -21,6 +21,7 @@ import { formatAddress, formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
 import { env } from "~/env"
+import { ChevronLeft } from "~/lib/icons/ChevronLeft"
 import { Edit } from "~/lib/icons/Edit"
 
 const blurhash =
@@ -46,7 +47,7 @@ type DetailsScreenRouteProp = RouteProp<RootStackParamList, "Trader">
 export const envEnabledProtocols = env.EXPO_PUBLIC_ENABLED_PROTOCOLS.split(",") as ProtocolKeys[]
 
 const TraderPage = () => {
-  const [_, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX) //TODO
+  const [protocol, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX) //TODO
 
   const route = useRoute<DetailsScreenRouteProp>()
 
@@ -76,22 +77,24 @@ const TraderPage = () => {
 
   return (
     <ScrollView style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
-      <View className="mb-4 flex-row justify-between">
-        <View className="flex-row items-center gap-3 truncate">
-          <Identicon string={address} size={24} />
+      <View className="mb-4 flex-row items-center gap-3 truncate">
+        <Link href="/(traders)/perps/(tabs)" replace>
+          <ChevronLeft /> {/* //TODO */}
+        </Link>
+        <Identicon string={address} size={24} />
 
-          <View className="flex items-center gap-2 truncate">
-            {/* <p className="truncate text-base">{favoriteUser?.user_name}</Text> */}
-            <Text>{formatAddress(address)}</Text>
-          </View>
+        <View className="flex items-center gap-2 truncate">
+          {/* <p className="truncate text-base">{favoriteUser?.user_name}</Text> */}
+          <Text>{formatAddress(address)}</Text>
+        </View>
 
-          {aggregatedTierStatsQuery.isLoading ? <></> : <Text>{tag}</Text>}
+        {aggregatedTierStatsQuery.isLoading ? <></> : <Text>{tag}</Text>}
 
-          <View className="mr-1 h-4 w-px bg-border-secondary" />
+        <View className="mr-1 h-4 w-px bg-border-secondary" />
 
-          <CopyButton text={address} />
+        <CopyButton text={address} />
 
-          {/* <FavoritesButton
+        {/* <FavoritesButton
                 size={16}
                 traderAddress={traderAddress}
                 name={favoriteUser?.user_name}
@@ -109,41 +112,33 @@ const TraderPage = () => {
                 </TooltipContent>
               </Tooltip> */}
 
-          <TouchableOpacity>
-            <Edit size={16} className="stroke-white/30" />
-          </TouchableOpacity>
+        <TouchableOpacity>
+          <Edit size={16} className="stroke-white/30" />
+        </TouchableOpacity>
 
-          <View className="relative items-center">
-            {availableProtocols.map((entry, index) => (
-              <TouchableOpacity
-                key={index}
-                className="flex-1 justify-center"
-                disabled={availableProtocols.length === 1}
-                onPress={() => setProtocol((prev) => (prev !== entry ? entry : null))}
-              >
-                <Image
-                  alt=""
-                  // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
-                  source={require("~/../assets/images/protocols/GMX_V1-logo.png")}
-                  placeholder={{ blurhash }}
-                  style={{
-                    width: 16,
-                    height: 16,
-                    borderRadius: 9999,
-                    flexShrink: 0,
-                    backgroundColor: "black",
-                  }}
-                />
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        <View className="flex items-center gap-4">
-          {/* <CopyTradeSheet data={aggregatedTierStatsQuery.data}> */}
-          <Button size="sm">
-            <Text className="text-white">Copy</Text>
-          </Button>
+        <View className="relative items-center">
+          {availableProtocols.map((entry, index) => (
+            <TouchableOpacity
+              key={index}
+              className="flex-1 justify-center"
+              disabled={availableProtocols.length === 1}
+              onPress={() => setProtocol((prev) => (prev !== entry ? entry : null))}
+            >
+              <Image
+                alt=""
+                // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
+                source={require("~/../assets/images/protocols/GMX_V1-logo.png")}
+                placeholder={{ blurhash }}
+                style={{
+                  width: 16,
+                  height: 16,
+                  borderRadius: 9999,
+                  flexShrink: 0,
+                  backgroundColor: "black",
+                }}
+              />
+            </TouchableOpacity>
+          ))}
         </View>
       </View>
 
@@ -193,7 +188,7 @@ const TraderPage = () => {
 
         <Wrapper className="relative col-span-2 row-span-3 flex flex-col">
           <Text>Rank Stats</Text>
-          <Chart /* protocol={protocol} traderAddress={traderAddress} */ />
+          <Chart protocol={protocol} address={address} />
         </Wrapper>
 
         <Wrapper className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-2">

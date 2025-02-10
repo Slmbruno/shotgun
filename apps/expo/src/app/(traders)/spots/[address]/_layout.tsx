@@ -4,8 +4,8 @@ import { LucideIcon } from "lucide-react-native"
 
 import TabIcon from "~/components/TabIcon"
 
-import { Book } from "~/lib/icons/Book"
-import { BookOpen } from "~/lib/icons/BookOpen"
+// import { Book } from "~/lib/icons/Book"
+// import { BookOpen } from "~/lib/icons/BookOpen"
 import { User } from "~/lib/icons/Icons"
 
 type Tab = {
@@ -16,8 +16,8 @@ type Tab = {
 
 const tabs: Tab[] = [
   { name: "stats", title: "Stats", Icon: User },
-  { name: "open-orders", title: "Open Orders", Icon: BookOpen },
-  { name: "history", title: "History", Icon: Book },
+  // { name: "open-orders", title: "Open Orders", Icon: BookOpen },
+  // { name: "history", title: "History", Icon: Book },
 ]
 
 const TabsLayout = () => {
