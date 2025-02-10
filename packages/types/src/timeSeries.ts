@@ -38,3 +38,18 @@ export type TimeSeriesEvent = {
 }
 
 export type TimeSeriesEvents = Record<string, TimeSeriesEvent>
+
+export type TimeSeriesPoint = {
+  x: number
+  y: number | null
+  value?: number | null
+  color?: string
+}
+
+export type TimeSeriesMap = {
+  data: TimeSeriesPoint[]
+  color?: string
+  identifier?: string
+}[]
+
+export type SeriesMap = TimeSeriesPoint[]

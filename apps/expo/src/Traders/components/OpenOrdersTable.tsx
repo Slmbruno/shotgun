@@ -1,8 +1,9 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React, { useMemo, useRef, useState } from "react"
 import { ScrollView, useWindowDimensions } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { BottomSheetModal } from "@gorhom/bottom-sheet"
 import { FlashList } from "@shopify/flash-list"
 
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
@@ -20,11 +21,12 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
-import { TradeStatus } from "@shotgun/types"
+import { Trade, TradeStatus } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
+import TradeBottomSheetModal from "./TradeBottomSheetModal"
 
 interface Props {
   address: string
@@ -33,7 +35,15 @@ interface Props {
 const MIN_COLUMN_WIDTHS = [80, 80, 80, 80, 80, 80]
 
 const OpenOrdersTable = ({ address }: Props) => {
-  const { data: tableData } = useTraderTradesQuery(apiBaseUrl, { address, protocol: null })
+  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, {
+    address,
+    protocol: null,
+  })
+
+  const sheetRef = useRef<BottomSheetModal>(null)
+  const handlePresentModalPress = () => {
+    sheetRef.current?.present()
+  }
 
   const data = useMemo(() => {
     return tableData?.filter((e) => e.status === TradeStatus.OPEN) ?? []
@@ -48,6 +58,8 @@ const OpenOrdersTable = ({ address }: Props) => {
       return evenWidth > minWidth ? evenWidth : minWidth
     })
   }, [width])
+
+  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
   return (
     <ScrollView horizontal bounces={false} showsHorizontalScrollIndicator={false}>
@@ -85,7 +97,16 @@ const OpenOrdersTable = ({ address }: Props) => {
             showsVerticalScrollIndicator={false}
             renderItem={({ item: trade }) => {
               return (
-                <TableRow key={trade.id} className={cn("active:bg-secondary items-center")}>
+                <TableRow
+                  onPress={() => {
+                    if (isLoading) return
+
+                    setSelectedTrade(trade)
+                    handlePresentModalPress()
+                  }}
+                  key={trade.id}
+                  className={cn("active:bg-secondary items-center")}
+                >
                   <TableCell style={{ width: columnWidths[0] }}>
                     <Text
                       className={cn(
@@ -121,6 +142,8 @@ const OpenOrdersTable = ({ address }: Props) => {
           />
         </TableBody>
       </Table>
+
+      <TradeBottomSheetModal ref={sheetRef} trade={selectedTrade} />
     </ScrollView>
   )
 }

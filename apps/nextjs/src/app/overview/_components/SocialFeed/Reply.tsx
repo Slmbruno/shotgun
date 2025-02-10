@@ -2,7 +2,7 @@ import React, { useState } from "react"
 import { MessageSquare } from "lucide-react"
 import { toast } from "sonner"
 
-import { useDateFormatter } from "~/hooks"
+import { useDateFormatter } from "@shotgun/hooks"
 
 import Identicon from "~/components/Identicon"
 

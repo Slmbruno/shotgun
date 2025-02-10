@@ -3,8 +3,8 @@
 import React, { useMemo, useState } from "react"
 import { ArrowUpRight, Clock, FileText } from "lucide-react"
 
-import { useTradeTimeSeries } from "../_hooks"
 import { useCurrencyFormatter, useIsDesktop } from "../../../../hooks"
+import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 
 import { Image, Separator, UnderlineTab } from "../../../../components/ui"
 import { Sheet, SheetContent, SheetTitle } from "../../../../components/ui/Sheet"
@@ -12,11 +12,11 @@ import LiquidationBar from "~/components/LiquidationBar"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade, TradeStatus } from "@shotgun/types"
-import { TimeSeriesEvents } from "@shotgun/types/timeSeries"
+import { TimeSeriesEvents, TimeSeriesMap } from "@shotgun/types/timeSeries"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
-import { TimeSeriesMap } from "@shotgun/utils/timeSeries"
 
+import { apiBaseUrl } from "~/constants"
 import TradeActionsTable from "./TradeActionsTable"
 import TradeChart from "./TradeChart"
 
@@ -39,7 +39,7 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data, isLoading } = useTradeTimeSeries(trade.id)
+  const { data, isLoading } = useTradeTimeSeries(apiBaseUrl, { tradeId: trade.id })
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
     if (isLoading || !data)

@@ -7,7 +7,7 @@ import { SortDesc } from "lucide-react-native"
 import { useSpotStatsQuery } from "@shotgun/hooks/spots"
 
 import { Text } from "~/components/ui/text"
-import FiltersDialog from "~/Traders/components/FiltersDialog"
+import FiltersBottomSheet from "~/Traders/components/FiltersBottomSheet"
 
 import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
@@ -44,7 +44,7 @@ const Spots = () => {
           <SortDesc color="white" />
         </TouchableOpacity>
 
-        <FiltersDialog />
+        <FiltersBottomSheet />
       </View>
 
       <FlashList

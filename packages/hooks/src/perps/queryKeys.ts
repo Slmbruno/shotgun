@@ -7,6 +7,7 @@ import { TradeActionQueryArgs } from "./useTradeActionsQuery"
 import { TraderGeneralStatsQueryArgs } from "./useTraderGeneralStatsQuery"
 import { TraderInsightsQueryArgs } from "./useTraderInsightsQuery"
 import { TraderTradesQueryArgs } from "./useTraderTradesQuery"
+import { TradeTimeSeriesArgs } from "./useTradeTimeSeries"
 
 export const queryKeys = {
   tradeActions: (args: TradeActionQueryArgs) => ["tradeActions", args],
@@ -47,4 +48,5 @@ export const queryKeys = {
     max_datapoints: number
   ) => ["traderTimeseries", traderAddress, protocol, tier, max_datapoints],
   traderGeneralStats: (args: TraderGeneralStatsQueryArgs) => ["traderGeneralStats", args],
+  tradeTimeseries: (args: TradeTimeSeriesArgs) => ["tradeTimeseries", args],
 }

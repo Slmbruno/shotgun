@@ -7,9 +7,8 @@ import noData from "highcharts/modules/no-data-to-display"
 import { useCurrencyFormatter } from "../hooks"
 import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
-import { TimeSeriesEvent } from "@shotgun/types/timeSeries"
+import { TimeSeriesEvent, TimeSeriesMap } from "@shotgun/types/timeSeries"
 import { formatPercentage } from "@shotgun/utils/format"
-import { TimeSeriesMap } from "@shotgun/utils/timeSeries"
 
 import { defaultChartOptions, zoomingOptions } from "../constants/charts"
 

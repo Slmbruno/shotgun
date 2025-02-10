@@ -1,6 +1,7 @@
 import React from "react"
 
-import { useDateFormatter, useIsDesktop, useTimeFormat } from "../../hooks"
+import { useDateFormatter, useTimeFormatter } from "@shotgun/hooks"
+import { useIsDesktop } from "~/hooks"
 
 import { Separator } from "../ui"
 
@@ -12,7 +13,7 @@ const TimeCell = ({ timestamp }: Props) => {
   const isDesktop = useIsDesktop()
 
   const formatDate = useDateFormatter()
-  const formatTime = useTimeFormat()
+  const formatTime = useTimeFormatter()
 
   if (isDesktop)
     return (

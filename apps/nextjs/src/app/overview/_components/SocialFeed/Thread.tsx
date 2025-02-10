@@ -3,7 +3,7 @@
 import React, { useState } from "react"
 import { MessageSquare } from "lucide-react"
 
-import { useDateFormatter } from "~/hooks"
+import { useDateFormatter } from "@shotgun/hooks"
 
 import Identicon from "~/components/Identicon"
 import { TableCell, TableRow } from "~/components/ui/Table"

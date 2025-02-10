@@ -8,7 +8,7 @@ import { toast } from "sonner"
 import { z } from "zod"
 
 import useAddCommentListMutation from "../../_hooks/useAddCommentMutation"
-import { useDateFormatter } from "~/hooks"
+import { useDateFormatter } from "@shotgun/hooks"
 
 import Identicon from "~/components/Identicon"
 import { Button, TextArea } from "~/components/ui"

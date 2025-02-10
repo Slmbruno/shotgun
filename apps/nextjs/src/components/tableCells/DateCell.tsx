@@ -1,6 +1,6 @@
 import React from "react"
 
-import { useDateFormatter } from "../../hooks"
+import { useDateFormatter } from "@shotgun/hooks"
 
 interface Props {
   timestamp: number

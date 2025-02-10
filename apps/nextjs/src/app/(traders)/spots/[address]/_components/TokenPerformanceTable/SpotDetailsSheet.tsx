@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react"
 import { ArrowUpRight, Clock, FileText } from "lucide-react"
 
-import { useTradeTimeSeries } from "~/app/(_qa-testing)/orders/_hooks"
+import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
@@ -14,10 +14,10 @@ import { DialogTitle } from "~/components/ui/Dialog"
 import { Sheet, SheetContent, SheetDescription, SheetHeader } from "~/components/ui/Sheet"
 
 import { TokenAction } from "@shotgun/types/spots"
-import { TimeSeriesEvents } from "@shotgun/types/timeSeries"
+import { TimeSeriesEvents, TimeSeriesMap } from "@shotgun/types/timeSeries"
 import { formatAddress } from "@shotgun/utils/format"
-import { TimeSeriesMap } from "@shotgun/utils/timeSeries"
 
+import { apiBaseUrl } from "~/constants"
 import SpotChart from "../SpotChart"
 import SpotHistoryTable from "../SpotHistoryTable"
 
@@ -40,9 +40,10 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data, isLoading } = useTradeTimeSeries(
-    "0x48202a51c0d5d81b3ebed55016408a0e0a0afaae_ARBITRUM_address_0xfa7f8980b0f1e64a2062791cc3b0871572f1f7f0_True__278891538"
-  )
+  const { data, isLoading } = useTradeTimeSeries(apiBaseUrl, {
+    tradeId:
+      "0x48202a51c0d5d81b3ebed55016408a0e0a0afaae_ARBITRUM_address_0xfa7f8980b0f1e64a2062791cc3b0871572f1f7f0_True__278891538",
+  })
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
     if (isLoading || !data)

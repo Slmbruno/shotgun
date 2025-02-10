@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 
-import { TimeSeriesMap, TimeSeriesPoint } from "@shotgun/utils/timeSeries"
+import { TimeSeriesMap, TimeSeriesPoint } from "@shotgun/types/timeSeries"
 
 const useSeriesMinMax = (data: TimeSeriesMap) => {
   return useMemo(() => {

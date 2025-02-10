@@ -10,10 +10,9 @@ import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 import Loader from "~/components/Loader"
 
 import { TradeStatus } from "@shotgun/types"
-import { TimeSeriesEvent } from "@shotgun/types/timeSeries"
+import { TimeSeriesEvent, TimeSeriesMap, TimeSeriesPoint } from "@shotgun/types/timeSeries"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
-import { TimeSeriesMap, TimeSeriesPoint } from "@shotgun/utils/timeSeries"
 
 import { defaultChartOptions, zoomingOptions } from "../../../../constants/charts"
 

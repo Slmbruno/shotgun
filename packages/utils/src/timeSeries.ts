@@ -1,17 +1,9 @@
-import { TimeSeriesEntry, TimeSeriesResponse } from "@shotgun/types/timeSeries"
-
-export type TimeSeriesPoint = {
-  x: number
-  y: number | null
-  value?: number | null
-  color?: string
-}
-
-export type TimeSeriesMap = {
-  data: TimeSeriesPoint[]
-  color?: string
-  identifier?: string
-}[]
+import {
+  SeriesMap,
+  TimeSeriesEntry,
+  TimeSeriesMap,
+  TimeSeriesResponse,
+} from "@shotgun/types/timeSeries"
 
 export const mapTimeSeriesData = (data: TimeSeriesEntry[]): TimeSeriesMap => {
   const timeSeriesData = data.map((entry) => ({
@@ -21,8 +13,6 @@ export const mapTimeSeriesData = (data: TimeSeriesEntry[]): TimeSeriesMap => {
 
   return [{ data: timeSeriesData }]
 }
-
-export type SeriesMap = TimeSeriesPoint[]
 
 export const mapSeriesData = (data: TimeSeriesResponse): SeriesMap => {
   const seriesData = Object.entries(data).map(([timestamp, value]) => ({

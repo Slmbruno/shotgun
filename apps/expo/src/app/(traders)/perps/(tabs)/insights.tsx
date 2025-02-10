@@ -5,7 +5,7 @@ import { useHeaderHeight } from "@react-navigation/elements"
 import { useTraderInsightsQuery } from "@shotgun/hooks/perps"
 
 import { Text } from "~/components/ui/text"
-import FiltersDialog from "~/Traders/components/FiltersDialog"
+import FiltersBottomSheet from "~/Traders/components/FiltersBottomSheet"
 import TradersComparison from "~/Traders/components/TradersComparison"
 
 import { Tier } from "@shotgun/types"
@@ -51,7 +51,7 @@ const Insights = () => {
   return (
     <View className="h-full bg-background" style={{ paddingTop: headerHeight }}>
       <View className="flex-row justify-end">
-        <FiltersDialog />
+        <FiltersBottomSheet />
       </View>
 
       <View>

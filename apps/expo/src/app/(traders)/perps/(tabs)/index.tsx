@@ -7,7 +7,7 @@ import { SortDesc } from "lucide-react-native"
 import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import { Text } from "~/components/ui/text"
-import FiltersDialog from "~/Traders/components/FiltersDialog"
+import FiltersBottomSheet from "~/Traders/components/FiltersBottomSheet"
 
 import { SortDir, Tier } from "@shotgun/types"
 
@@ -42,7 +42,7 @@ const Perps = () => {
           <SortDesc color="white" />
         </TouchableOpacity>
 
-        <FiltersDialog />
+        <FiltersBottomSheet />
       </View>
 
       <View className="flex-1 px-3">
