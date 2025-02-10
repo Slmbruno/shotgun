@@ -13,7 +13,7 @@ export type TokenPriceTimeSeriesArgs = {
 
 const useTokenPriceTimeSeriesQuery = (baseUrl: string, args: TokenPriceTimeSeriesArgs) => {
   return useQuery<ApiResponse>({
-    queryKey: [args, "tokenPriceTimeSeries"],
+    queryKey: ["tokenPriceTimeSeries", args],
     queryFn: async () => {
       const url = new URL(`${baseUrl}/tokens/price-timeseries`)
 

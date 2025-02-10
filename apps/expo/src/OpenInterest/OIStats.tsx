@@ -72,11 +72,15 @@ const OIStats = ({ denom, protocols }: Props) => {
         {/* <ComboboxDemo /> */}
       </View>
 
-      <View className="gap-8">
-        <StatsCard title="Highest OI" query={highestOIQuery} />
-        <StatsCard title="Lowest OI" query={lowestOIQuery} />
-        <StatsCard title="Highest OI 24h %" query={highestOI24hQuery} percentage />
-        <StatsCard title="Lowest OI 24h %" query={lowestOI24hQuery} percentage />
+      <View className="gap-8 px-4">
+        <View className="flex-row gap-8">
+          <StatsCard title="Highest OI" query={highestOIQuery} />
+          <StatsCard title="Lowest OI" query={lowestOIQuery} />
+        </View>
+        <View className="flex-row gap-8">
+          <StatsCard title="Highest OI 24h %" query={highestOI24hQuery} percentage />
+          <StatsCard title="Lowest OI 24h %" query={lowestOI24hQuery} percentage />
+        </View>
       </View>
 
       {/* <Carousel

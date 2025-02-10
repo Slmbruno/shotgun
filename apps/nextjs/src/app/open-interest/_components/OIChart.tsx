@@ -72,6 +72,7 @@ const OIChart = ({ protocols, token }: Props) => {
     "tier",
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH)
   )
+  const { formatCurrency } = useCurrencyFormatter()
 
   const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
 
@@ -99,8 +100,6 @@ const OIChart = ({ protocols, token }: Props) => {
       name: entry?.data.protocol,
     }))
   }, [oiTimeSeriesQuery.data])
-
-  const { formatCurrency } = useCurrencyFormatter()
 
   const { maxValue, minValue } = useSeriesMinMax([tokenPriceSeries])
 
