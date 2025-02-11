@@ -209,6 +209,7 @@ const FavoritesPage = () => {
             <PopoverTrigger className="p-2">
               <SortDescIcon size={16} />
             </PopoverTrigger>
+
             <PopoverContent align="end">
               {sortByArray.map((entry) => (
                 <button

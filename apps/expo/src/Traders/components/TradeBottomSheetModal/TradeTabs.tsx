@@ -29,6 +29,7 @@ type Props = {
 
 const TradeTabs = ({ trade }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
+
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
@@ -37,10 +38,7 @@ const TradeTabs = ({ trade }: Props) => {
         activeTab={activeTab}
         className="px-4"
         onChange={setActiveTab}
-        tabs={tabs.map((tab) => ({
-          value: tab,
-          label: tab,
-        }))}
+        tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
       />
 
       {activeTab === "Trade History" ? (

@@ -1,6 +1,8 @@
 import React from "react"
 import { View } from "react-native"
 
+import { Text } from "~/components/ui/text"
+
 import { TradeAction } from "@shotgun/types"
 
 import { ArrowDown } from "~/lib/icons/ArrowDown"
@@ -22,18 +24,18 @@ const ActionsCell = ({ action }: Props) => {
           <>
             <Square size={12} className="stroke-text-muted" />
 
-            <p className="capitalize">{action.type.toLowerCase()}</p>
+            <Text className="capitalize">{action.type.toLowerCase()}</Text>
           </>
         ) : action.type === "MODIFY_COLLATERAL" ? (
           <>
             <RefreshCcw size={12} className="stroke-text-muted" />
 
-            <p className="capitalize">{action.type.toLowerCase()}</p>
+            <Text className="capitalize">{action.type.toLowerCase()}</Text>
           </>
         ) : (
           <>
             <X size={12} className="stroke-text-muted" />
-            <p className="capitalize">Close</p>
+            <Text className="capitalize">Close</Text>
           </>
         )}
       </View>
@@ -44,7 +46,7 @@ const ActionsCell = ({ action }: Props) => {
     return (
       <View className="flex items-center gap-2">
         <Circle size={12} className="stroke-text-muted" />
-        <p className="capitalize">Open</p>
+        <Text className="capitalize">Open</Text>
       </View>
     )
 
@@ -58,7 +60,7 @@ const ActionsCell = ({ action }: Props) => {
         <RefreshCcw size={12} className="stroke-[#777E8C]" />
       )}
 
-      <p className="capitalize">{action.type.replaceAll("_", " ").toLowerCase()}</p>
+      <Text className="capitalize">{action.type.replaceAll("_", " ").toLowerCase()}</Text>
     </View>
   )
 }

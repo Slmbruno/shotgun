@@ -28,9 +28,12 @@ const TradeBottomSheetModal = forwardRef<BottomSheetModal, Props>(({ trade }, re
       ref={ref}
       snapPoints={["70%"]}
       enableDynamicSizing={false}
+      // handleStyle={{ backgroundColor: "#181A27" }}
+      // handleIndicatorStyle={{ backgroundColor: "#ffffff" }}
+      // backgroundStyle={{ backgroundColor: "#0f1321" }}
       onChange={handleSheetChanges}
     >
-      <BottomSheetView className="flex-1 bg-background">
+      <BottomSheetView className="flex-1">
         <View className="size-full">
           <Text className="p-4">Trade Details</Text>
 
