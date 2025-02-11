@@ -216,9 +216,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
 
       <div className="grid h-[360px]">
         {frTimeSeriesQuery.isLoading ? (
-          <div className="grid place-content-center">
-            <Loader />
-          </div>
+          <Loader contained />
         ) : (
           <HighchartsReact options={options} highcharts={Highcharts} />
         )}

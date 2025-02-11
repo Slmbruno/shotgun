@@ -25,7 +25,7 @@ type Props = {
 }
 
 const OIStats = ({ denom, protocols }: Props) => {
-  const [exchange, setExchange] = useState<ExchangeType>(ExchangeType.BOTH)
+  const [exchange, setExchange] = useState(ExchangeType.BOTH)
 
   const queryArgs = { exchange, protocols, denom, side: "BOTH" as Side }
 
@@ -69,7 +69,7 @@ const OIStats = ({ denom, protocols }: Props) => {
           ))}
         </View>
 
-        {/* <ComboboxDemo /> */}
+        {/* <Combobox /> */}
       </View>
 
       <View className="gap-8 px-4">

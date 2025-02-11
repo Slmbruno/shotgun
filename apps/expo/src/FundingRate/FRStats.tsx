@@ -59,7 +59,7 @@ const FRStats = ({ denom, protocols }: Props) => {
           ))}
         </View>
 
-        {/* <ComboboxDemo /> */}
+        {/* <Combobox /> */}
       </View>
 
       <View className="flex-row gap-4">

@@ -27,12 +27,12 @@ const Spinner = ({ size = 50 }: SpinnerProps) => (
 
 interface Props {
   size?: number
-  content?: boolean
+  contained?: boolean
   className?: string
 }
 
-const Loader = ({ content = false, size, className = "" }: Props) => {
-  if (content) {
+const Loader = ({ contained = false, size, className = "" }: Props) => {
+  if (contained) {
     return (
       <div id="loader" className="grid size-full place-content-center">
         <Spinner size={size} />

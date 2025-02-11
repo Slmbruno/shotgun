@@ -110,7 +110,7 @@ const TraderPage = () => {
 
   const renderContent = () => {
     if (!activeTab) {
-      return <Loader className="grid size-full place-content-center" />
+      return <Loader contained />
     }
 
     if (activeTab === "Open Orders") {

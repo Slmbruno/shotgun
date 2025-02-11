@@ -40,7 +40,7 @@ const GraphCard = ({
     <p className="mb-4 text-xs text-text-secondary lg:mb-6 lg:text-sm">{subtitle}</p>
 
     <div className="grid h-[400px] place-content-center">
-      {isLoading ? <Loader /> : <>{children}</>}
+      {isLoading ? <Loader contained /> : <>{children}</>}
     </div>
   </div>
 )

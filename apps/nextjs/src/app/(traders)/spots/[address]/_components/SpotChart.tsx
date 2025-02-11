@@ -380,9 +380,7 @@ const SpotChart = ({
           </p>
         </div>
       ) : isLoading ? (
-        <div className="grid h-full place-content-center">
-          <Loader />
-        </div>
+        <Loader contained />
       ) : (
         <HighchartsReact highcharts={Highcharts} options={options} />
       )}

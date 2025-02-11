@@ -65,7 +65,7 @@ const TraderOverview = ({ address, protocol, tier }: Props) => {
 
         <div className="grid h-10 w-1/4 place-content-center">
           {timeSeriesQuery.isLoading ? (
-            <Loader size={24} />
+            <Loader contained />
           ) : (
             <LineChart data={timeSeriesData} axes={false} zoom={false} />
           )}

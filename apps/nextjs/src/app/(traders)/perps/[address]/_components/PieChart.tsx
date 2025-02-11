@@ -99,7 +99,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
     <div className="mt-4 flex flex-1 gap-3">
       <div className="relative my-auto grid size-[106px]">
         {isLoading ? (
-          <Loader content />
+          <Loader contained />
         ) : (
           <HighchartsReact highcharts={Highcharts} options={options} />
         )}

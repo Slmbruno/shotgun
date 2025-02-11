@@ -130,7 +130,7 @@ const MyWalletPage = () => {
   }, [isLoading, tableData])
 
   const renderPerpsContent = () => {
-    if (!activeTab) return <Loader className="grid size-full place-content-center" />
+    if (!activeTab) return <Loader contained />
 
     if (activeTab === "Copy Trade") {
       return <CopiersTable />

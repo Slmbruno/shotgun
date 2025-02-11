@@ -1,8 +1,6 @@
-"use client"
-
-import React, { useMemo } from "react"
+import React, { useMemo, useRef } from "react"
 import Highcharts from "highcharts"
-import HighchartsReact from "highcharts-react-official"
+import HighchartsReact, { HighchartsReactRefObject } from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
@@ -66,21 +64,18 @@ type Props = {
   protocols: ProtocolKeys[]
   token: string
 }
+
 const OIChart = ({ protocols, token }: Props) => {
+  const chartComponentRef = useRef<HighchartsReactRefObject>(null)
+
   const [tier, setTier] = useQueryState(
     "tier",
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH)
   )
   const { formatCurrency } = useCurrencyFormatter()
 
+  const oiTimeSeriesQuery = useOITimeSeriesQueries(apiBaseUrl, { protocols, token, tier })
   const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
-
-  const oiTimeSeriesQuery = useOITimeSeriesQueries(apiBaseUrl, {
-    protocols,
-    token,
-    side: "BOTH",
-    tier,
-  })
 
   const tokenPriceSeries = useMemo(() => {
     return {
@@ -102,101 +97,87 @@ const OIChart = ({ protocols, token }: Props) => {
 
   const { maxValue, minValue } = useSeriesMinMax([tokenPriceSeries])
 
-  const options: Highcharts.Options = {
-    ...defaultChartOptions,
-    chart: {
-      ...defaultChartOptions.chart,
-      type: "column",
-    },
-    legend: {
-      ...defaultChartOptions.legend,
-      enabled: true,
-      useHTML: true,
-      // symbolHeight: 0,
-      // symbolWidth: 0,
-      // padding: 10,
-      itemStyle: {
-        ...defaultChartOptions.legend?.itemStyle,
-        // padding: "8px",
-      },
-      // labelFormatter: function () {
-      //   const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
+  const options: Highcharts.Options = useMemo(
+    () => ({
+      ...defaultChartOptions,
+      chart: { ...defaultChartOptions.chart, type: "column" },
+      legend: {
+        ...defaultChartOptions.legend,
+        enabled: true,
+        useHTML: true,
+        // labelFormatter: function () {
+        //   const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
 
-      //   return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-      //               <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
-      //               <p style="margin: 0px;">${protocolInfo.name}</p>
-      //             </div>`
-      // },
-    },
-    xAxis: {
-      type: "datetime",
-      crosshair: true,
-      labels: { style: { color: "#A9B0D1" } },
-      dateTimeLabelFormats: { day: "%d %b" },
-    },
-    yAxis: [
-      { ...yAxisOptions },
-      {
-        ...yAxisOptions,
-        opposite: true,
-        min: minValue,
-        max: maxValue,
+        //   return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+        //               <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
+        //               <p style="margin: 0px;">${protocolInfo.name}</p>
+        //             </div>`
+        // },
       },
-    ],
-    series: [
-      ...data.map((entry, index) => ({
-        type: "column" as const,
-        color: COLORS[index % COLORS.length],
-        stack: 0,
-        marker: { enabled: false },
-        data: entry.series,
-        name: entry.name,
-        yAxis: 0,
-      })),
-      {
-        ...tokenPriceSeries,
-        type: "line" as const,
-        color: "#C4FFAF",
-        marker: { enabled: false },
-        yAxis: 1,
-        lineWidth: 1,
+      xAxis: {
+        type: "datetime",
+        crosshair: true,
+        labels: { style: { color: "#A9B0D1" } },
+        dateTimeLabelFormats: { day: "%d %b" },
       },
-    ],
-    plotOptions: {
-      column: {
-        stacking: "normal",
-        borderRadius: 0,
-        borderWidth: 0,
+      yAxis: [
+        { ...yAxisOptions },
+        { ...yAxisOptions, opposite: true, min: minValue, max: maxValue },
+      ],
+      series: [
+        ...data.map((entry, index) => ({
+          type: "column" as const,
+          color: COLORS[index % COLORS.length],
+          stack: 0,
+          marker: { enabled: false },
+          data: entry.series,
+          name: entry.name,
+          yAxis: 0,
+        })),
+        {
+          ...tokenPriceSeries,
+          type: "line" as const,
+          color: "#C4FFAF",
+          marker: { enabled: false },
+          yAxis: 1,
+          lineWidth: 1,
+        },
+      ],
+      plotOptions: {
+        column: {
+          stacking: "normal",
+          borderRadius: 0,
+          borderWidth: 0,
+        },
       },
-    },
-    tooltip: {
-      ...defaultChartOptions.tooltip,
-      formatter: function (this: Highcharts.TooltipFormatterContextObject) {
-        if (!this.points) return ""
+      tooltip: {
+        ...defaultChartOptions.tooltip,
+        formatter: function (this: Highcharts.TooltipFormatterContextObject) {
+          if (!this.points) return ""
 
-        let content = ""
-        let cummulativeValue = 0
+          let content = ""
+          let cummulativeValue = 0
 
-        const header = `
+          const header = `
                 <p style="color: #606B83; margin-bottom: 4px;">
                   ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                 </p>`
 
-        this.points.forEach((point, index) => {
-          const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
+          this.points.forEach((point, index) => {
+            const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
 
-          let name = point.series.name
-          let color = point.series.color
+            let name = point.series.name
+            let color = point.series.color
 
-          if (!point.series.name.includes("Price")) {
-            name = protocolInfo.name
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
-            color = COLORS[index % COLORS.length]
-          }
+            if (!point.series.name.includes("Price")) {
+              name = protocolInfo.name
+              // eslint-disable-next-line @typescript-eslint/no-unused-vars
+              color = COLORS[index % COLORS.length]
+            }
 
-          cummulativeValue += Number(point.y)
+            cummulativeValue += Number(point.y)
 
-          content += `
+            content += `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px;">
             
                 <div style="display: flex; align-items: center; gap: 4px;">
@@ -209,21 +190,23 @@ const OIChart = ({ protocols, token }: Props) => {
 
                 <p>${formatCurrency(Number(point.y), { abbreviate: true })}</p>
             </div>`
-        })
+          })
 
-        const footer = `
+          const footer = `
               <div style="margin-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 24px;">
                 <p>Total</p>
                 <p>${formatCurrency(cummulativeValue, { abbreviate: true })}</p>
                </div>`
 
-        return header + content + footer
+          return header + content + footer
+        },
       },
-    },
-  }
+    }),
+    [data, formatCurrency, maxValue, minValue, tokenPriceSeries]
+  )
 
   return (
-    <div className="rounded-2xl border-border-background p-4 lg:mt-8 lg:border">
+    <div className="rounded-2xl border-border-background p-4 lg:border">
       <div className="mb-4 flex justify-between lg:mb-6">
         <h2 className="lg:text-base">Exchange Futures Open Interest (USD)</h2>
 
@@ -231,6 +214,7 @@ const OIChart = ({ protocols, token }: Props) => {
           <SelectTrigger className="lg:w-[150px]">
             <SelectValue placeholder="Sort By" />
           </SelectTrigger>
+
           <SelectContent>
             {Object.values(Tier).map((entry) => (
               <SelectItem key={entry} value={entry}>
@@ -242,12 +226,10 @@ const OIChart = ({ protocols, token }: Props) => {
       </div>
 
       <div className="grid h-80">
-        {oiTimeSeriesQuery.isLoading ? (
-          <div className="grid place-content-center">
-            <Loader />
-          </div>
+        {oiTimeSeriesQuery.isLoading || tokenPriceTimeSeriesQuery.isLoading ? (
+          <Loader contained />
         ) : (
-          <HighchartsReact options={options} highcharts={Highcharts} />
+          <HighchartsReact ref={chartComponentRef} options={options} highcharts={Highcharts} />
         )}
       </div>
     </div>

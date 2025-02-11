@@ -163,7 +163,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
   return (
     <div className="relative m-auto grid size-56 place-content-center">
       {generalStatsQuery.isLoading ? (
-        <Loader />
+        <Loader contained />
       ) : (
         <HighchartsReact options={options} highcharts={Highcharts} />
       )}

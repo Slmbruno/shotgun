@@ -3,8 +3,8 @@
 import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { OIStats } from "./_components"
 import OIChart from "./_components/OIChart"
-import OIStats from "./_components/OIStats"
 import OpenInterestTable from "./_components/OpenInterestTable"
 
 import { allProtocols } from "@shotgun/constants/protocols"

@@ -21,12 +21,14 @@ import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl } from "~/constants"
 
-export const ComboboxDemo = () => {
+const Combobox = () => {
   const [selectedToken, setSelectedToken] = useQueryState("token", parseAsString.withDefault("BTC"))
 
   const [open, setOpen] = useState(false)
 
   const { data: tokens } = useMarketTokens(apiBaseUrl)
+
+  const token = Object.values(tokens ?? {}).find((token) => token.denom === selectedToken)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -39,15 +41,8 @@ export const ComboboxDemo = () => {
         >
           {selectedToken ? (
             <div className="flex items-center gap-2">
-              <Image
-                src={
-                  Object.values(tokens ?? {}).find((token) => token.denom === selectedToken)
-                    ?.image ?? ""
-                }
-                alt=""
-                className="size-3 rounded-full"
-              />
-              {Object.values(tokens ?? {}).find((token) => token.denom === selectedToken)?.denom}
+              <Image src={token?.image ?? ""} alt="" className="size-3 rounded-full" />
+              {token?.denom}
             </div>
           ) : (
             "Select a token..."
@@ -92,3 +87,5 @@ export const ComboboxDemo = () => {
     </Popover>
   )
 }
+
+export default Combobox

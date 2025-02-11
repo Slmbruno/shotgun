@@ -6,7 +6,7 @@ import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from
 import { useIsDesktop } from "../../hooks"
 
 import { TabButton } from "../../components/ui"
-import { ComboboxDemo } from "../open-interest/_components/Combobox"
+import Combobox from "../open-interest/_components/Combobox"
 import FRStats from "./_components/FRStats"
 import FundingRateChart from "./_components/FundingRateChart"
 import FundingRateTable from "./_components/FundingRateTable"
@@ -61,7 +61,7 @@ function FundingRate() {
           ))}
         </div>
 
-        <ComboboxDemo />
+        <Combobox />
       </div>
 
       {!isDesktop && <FRStats denom={token} exchange={secondaryTab} protocols={protocols} />}
