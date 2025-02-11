@@ -6,10 +6,9 @@ import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
+import { useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import { useFRTimeSeriesByProtocolQuery } from "@shotgun/hooks/funding-rate"
 import { useCurrencyFormatter } from "~/hooks"
-import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import Loader from "~/components/Loader"
 import {
@@ -56,11 +55,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
   const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery(apiBaseUrl, { tier, token, protocols })
 
   const data = useMemo(() => {
-    const filteredData = frTimeSeriesQuery.data.filter(
-      (entry) => Object.keys(entry.data?.timeseries ?? {}).length > 0
-    )
-
-    return filteredData.map((entry) => ({
+    return frTimeSeriesQuery.data.map((entry) => ({
       name: entry.name,
       series: mapSeriesData(entry.data?.timeseries ?? {}),
     }))

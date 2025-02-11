@@ -1,4 +1,5 @@
 import { useMemo } from "react"
+import { ActivityIndicator } from "react-native"
 import { GridSectionConfig, RadarChart } from "react-native-gifted-charts"
 import { usePathname } from "expo-router"
 
@@ -23,15 +24,15 @@ type Props = {
 
 const Chart = ({ address, protocol }: Props) => {
   const pathname = usePathname()
-  const generalStatsQuery = useTraderGeneralStatsQuery(apiBaseUrl, { address, protocol })
+  const { data, isLoading } = useTraderGeneralStatsQuery(apiBaseUrl, { address, protocol })
 
   // TODO: repeated
   const { labels, values } = useMemo(() => {
     const isSpot = pathname.includes("spot")
 
-    if (!generalStatsQuery.data) return { labels: [], values: [] }
+    if (!data) return { labels: [], values: [] }
 
-    const totalTraders = isSpot ? 1000 : generalStatsQuery.data.trader_comparisons.total_traders
+    const totalTraders = isSpot ? 1000 : data.trader_comparisons.total_traders
 
     function calcPercentage(val: number) {
       if (val === 0) return val
@@ -54,7 +55,7 @@ const Chart = ({ address, protocol }: Props) => {
       return { labels, values }
     }
 
-    const filteredEntries = Object.entries(generalStatsQuery.data.trader_comparisons).filter(
+    const filteredEntries = Object.entries(data.trader_comparisons).filter(
       (e) => e[0] !== "total_traders" && e[0] !== "win_rate" && e[0] !== "profit_rate"
     )
 
@@ -62,7 +63,11 @@ const Chart = ({ address, protocol }: Props) => {
     const values = filteredEntries.map(([, value]) => calcPercentage(Number(value)))
 
     return { labels, values }
-  }, [generalStatsQuery.data, pathname])
+  }, [data, pathname])
+
+  if (isLoading) {
+    return <ActivityIndicator size="large" color="#5C7CED" />
+  }
 
   return (
     <RadarChart

@@ -11,21 +11,23 @@ import { queryKeys } from "./queryKeys"
 export type OITimeSeriesArgs = {
   protocols: ProtocolKeys[]
   token: string
-  side: Side
   tier: Tier
+  side?: Side
 }
 
 const useOITimeSeriesQueries = (baseUrl: string, args: OITimeSeriesArgs) => {
+  const { protocols, token, tier, side = "BOTH" } = args
+
   return useQueries({
-    queries: args.protocols.map((protocol) => ({
+    queries: protocols.map((protocol) => ({
       queryKey: queryKeys.openInterestTimeSeries({ ...args, protocols: [protocol] }),
       queryFn: async () => {
         const url = new URL(`${baseUrl}/open-interest/timeseries`)
 
         url.searchParams.append("protocol", protocol.toString())
-        url.searchParams.append("token", args.token.toString())
-        url.searchParams.append("tier", args.tier.toString())
-        url.searchParams.append("side", args.side)
+        url.searchParams.append("token", token.toString())
+        url.searchParams.append("tier", tier.toString())
+        url.searchParams.append("side", side)
 
         const res = await fetch(url.toString())
 
@@ -50,7 +52,9 @@ const useOITimeSeriesQueries = (baseUrl: string, args: OITimeSeriesArgs) => {
 
       return {
         isLoading: res.some((query) => query.isLoading),
-        data: combinedData,
+        data: combinedData.filter(
+          (entry) => Object.keys(entry?.data.data?.timeseries ?? {}).length > 0
+        ),
       }
     },
   })

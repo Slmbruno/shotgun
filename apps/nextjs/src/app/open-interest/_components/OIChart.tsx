@@ -7,10 +7,9 @@ import noData from "highcharts/modules/no-data-to-display"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "../../../hooks"
-import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
+import { useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import { useOITimeSeriesQueries } from "@shotgun/hooks/open-interest"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import Loader from "~/components/Loader"
 import {

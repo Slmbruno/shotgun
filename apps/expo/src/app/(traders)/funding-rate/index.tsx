@@ -7,13 +7,14 @@ import { useHeaderHeight } from "@react-navigation/elements"
 import { allProtocols } from "@shotgun/constants/protocols"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import FRHistory from "~/FundingRate/FRHistory"
+import FRChart from "~/FundingRate/FRChart"
 import FRStats from "~/FundingRate/FRStats"
 import FundingRateTable from "~/FundingRate/FundingRateTable"
 
 function FundingRate() {
-  const [protocols] = useState<ProtocolKeys[]>(allProtocols)
   const [token] = useState<string>("BTC")
+  const [protocols] = useState<ProtocolKeys[]>(allProtocols)
+
   const headerHeight = useHeaderHeight()
 
   return (
@@ -25,7 +26,7 @@ function FundingRate() {
 
       <FRStats denom={token} protocols={protocols} />
 
-      <FRHistory />
+      <FRChart token={token} protocols={protocols} />
     </ScrollView>
   )
 }

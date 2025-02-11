@@ -6,8 +6,8 @@ import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 import { LucideProps } from "lucide-react"
 
+import { useSeriesMinMax } from "@shotgun/hooks"
 import { useCurrencyFormatter } from "~/hooks"
-import useSeriesMinMax from "~/hooks/useSeriesMinMax"
 
 import Loader from "~/components/Loader"
 

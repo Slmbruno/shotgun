@@ -40,7 +40,9 @@ const useFRTimeSeriesByProtocolQuery = (baseUrl: string, args: FRTimeSeriesByPro
     })),
     combine: (res) => ({
       isLoading: res.some((query) => query.isLoading),
-      data: res.map((query) => ({ ...query.data })),
+      data: res
+        .map((query) => ({ ...query.data }))
+        .filter((entry) => Object.keys(entry.data?.timeseries ?? {}).length > 0),
     }),
   })
 }

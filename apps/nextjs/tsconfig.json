@@ -12,12 +12,6 @@
     "plugins": [{ "name": "next" }],
     "module": "esnext"
   },
-  "include": [
-    ".",
-    ".next/types/**/*.ts",
-    "../../packages/hooks/src/perps/useTradeTimeSeries.ts",
-    "../../packages/hooks/src/useDateFormatter.ts",
-    "../../packages/hooks/src/useTimeFormatter.ts"
-  ],
+  "include": [".", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]
 }

@@ -1,5 +1,5 @@
 import React, { useMemo } from "react"
-import { View } from "react-native"
+import { ActivityIndicator, View } from "react-native"
 import { LineChart } from "react-native-gifted-charts"
 
 import { useTradeTimeSeries } from "@shotgun/hooks/perps"
@@ -98,7 +98,9 @@ const TradeTimeSeries = ({ trade }: Props) => {
           </Text>
         </View>
       ) : isLoading ? (
-        <View className="h-full items-center">{/* <Loader /> */}</View>
+        <View className="h-full items-center">
+          <ActivityIndicator size="large" color="#5C7CED" />
+        </View>
       ) : (
         <LineChart
           isAnimated

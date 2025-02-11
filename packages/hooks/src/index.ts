@@ -1,4 +1,5 @@
 export { default as useDebounce } from "./useDebounce"
+export { default as useSeriesMinMax } from "./useSeriesMinMax"
 export { default as useDateFormatter } from "./useDateFormatter"
 export { default as useTimeFormatter } from "./useTimeFormatter"
 export { default as useCurrenciesApi } from "./useCurrenciesApi"

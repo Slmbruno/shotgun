@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react"
-import { ScrollView, View } from "react-native"
+import { ActivityIndicator, ScrollView, View } from "react-native"
 import { useHeaderHeight } from "@react-navigation/elements"
 
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
@@ -41,7 +41,9 @@ const GraphCard = ({
     <Text className="mb-2">{title}</Text>
     <Text className="mb-4 text-xs text-text-secondary">{subtitle}</Text>
 
-    <View className="h-[400px]">{isLoading ? <>{/* <Loader /> */} </> : <>{children}</>}</View>
+    <View className="h-[400px]">
+      {isLoading ? <ActivityIndicator size="large" color="#5C7CED" /> : <>{children}</>}
+    </View>
   </View>
 )
 

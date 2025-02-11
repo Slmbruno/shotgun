@@ -5,7 +5,7 @@ import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 
 import { useCurrencyFormatter } from "../hooks"
-import useSeriesMinMax from "~/hooks/useSeriesMinMax"
+import { useSeriesMinMax } from "@shotgun/hooks"
 
 import { TimeSeriesEvent, TimeSeriesMap } from "@shotgun/types/timeSeries"
 import { formatPercentage } from "@shotgun/utils/format"
