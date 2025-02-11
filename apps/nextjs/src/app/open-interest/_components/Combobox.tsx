@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
 import { parseAsString, useQueryState } from "nuqs"
 
-import { useMarketTokens } from "~/hooks"
+import { useMarketTokens } from "@shotgun/hooks"
 
 import { Button, Image } from "../../../components/ui"
 import {
@@ -19,12 +19,14 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/
 
 import { cn } from "@shotgun/utils"
 
-export const ComboboxDemo = () => {
-  const [open, setOpen] = useState(false)
+import { apiBaseUrl } from "~/constants"
 
+export const ComboboxDemo = () => {
   const [selectedToken, setSelectedToken] = useQueryState("token", parseAsString.withDefault("BTC"))
 
-  const { data: tokens } = useMarketTokens()
+  const [open, setOpen] = useState(false)
+
+  const { data: tokens } = useMarketTokens(apiBaseUrl)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

@@ -20,7 +20,7 @@ export const mobileColumns = [
           <>
             <Image
               alt=""
-              src={row.original.token.image || ""}
+              src={row.original.token.image ?? ""}
               className="size-4 shrink-0 rounded-full border border-border-secondary"
             />
             <p>{row.original.token.denom}</p>
@@ -48,7 +48,10 @@ export const mobileColumns = [
             images={row.original.protocols.map((entry) => PROTOCOLS[entry].image)}
           />
         ) : (
-          <ImagesStack className="mt-1" images={row.original.tokens.map((token) => token.image)} />
+          <ImagesStack
+            className="mt-1"
+            images={row.original.tokens.map((token) => token.image ?? "")}
+          />
         )}
       </div>
     ),

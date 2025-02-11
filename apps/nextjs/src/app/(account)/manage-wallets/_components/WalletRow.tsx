@@ -34,6 +34,7 @@ const WalletRow = ({ wallet }: Props) => {
           <Checkbox />
         )}
       </div>
+
       <div className="flex flex-1 cursor-pointer items-center justify-between gap-12 rounded-xl border border-border-secondary p-4 hover:bg-white/[0.02]">
         <div className="flex flex-1 items-center gap-3">
           <button onClick={() => router.push(`/my-wallet/${wallet.address}`)}>

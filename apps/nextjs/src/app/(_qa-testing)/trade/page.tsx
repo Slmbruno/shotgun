@@ -4,7 +4,8 @@ import { useState } from "react"
 import Head from "next/head"
 import { Settings } from "lucide-react"
 
-import { useCurrencyFormatter, useIsDesktop, useMarketTokens } from "../../../hooks"
+import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
+import { useMarketTokens } from "@shotgun/hooks"
 
 import ConnectButton from "../../../components/ConnectButton"
 import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../../components/ui"
@@ -14,6 +15,7 @@ import { StockChart } from "./_components"
 
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
+import { apiBaseUrl } from "~/constants"
 import { useAccountStore } from "../../../stores"
 
 const tabs = ["Routes", "Order Book"] as const
@@ -32,7 +34,7 @@ function Trade() {
 
   const isDesktop = useIsDesktop()
 
-  const { data: tokens } = useMarketTokens()
+  const { data: tokens } = useMarketTokens(apiBaseUrl)
   const { formatCurrency } = useCurrencyFormatter()
 
   const wallet = useAccountStore((s) => s.wallet)

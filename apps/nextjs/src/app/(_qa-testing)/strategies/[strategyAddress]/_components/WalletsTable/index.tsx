@@ -19,7 +19,7 @@ import {
 
 import { cn } from "@shotgun/utils"
 
-import { StrategyWallet } from "~/app/strategies/types"
+import { StrategyWallet } from "../../../types"
 import { columns } from "./columns"
 import data from "./mockdata.json"
 

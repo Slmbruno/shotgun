@@ -7,27 +7,27 @@ import { useParams } from "next/navigation"
 import { Edit, OctagonX, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useCurrencyFormatter } from "../../../hooks"
+import { useCurrencyFormatter } from "../../../../hooks"
 import { useTierStatsQuery, useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useTraderActivityFeedQuery } from "~/app/(traders)/perps/_hooks"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "../../../components/ui/Tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../components/ui/Tooltip"
+import { ActivityFeed } from "../../perps/_components"
+import CopiersTable from "../../perps/_components/CopiersTable"
+import MainTab from "../../perps/_components/MainTab"
+import CopyTradeSheet from "../../perps/[address]/_components/CopyTradeSheet"
+import OpenOrdersTable from "../../perps/[address]/_components/OpenOrdersTable"
+import OrdersHistoryTable from "../../perps/[address]/_components/OrdersHistoryTable"
+import TraderOverview from "../../perps/[address]/_components/TraderOverview"
+import SpotStats from "../../spots/[address]/_components/SpotStats"
+import TokenPerformanceTable from "../../spots/[address]/_components/TokenPerformanceTable"
+import TradeActivityTable from "../../spots/[address]/_components/TradeActivityTable"
 import ActivityTable from "./_components/ActivityTable"
 import HoldingsTable from "./_components/HoldingsTable"
 import RecentPnLTable from "./_components/RecentPnLTable"
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
 import WalletSettingsSheet from "~/app/(account)/manage-wallets/_components/WalletSettingsSheet"
-import { ActivityFeed } from "~/app/(traders)/perps/_components"
-import CopiersTable from "~/app/(traders)/perps/_components/CopiersTable"
-import MainTab from "~/app/(traders)/perps/_components/MainTab"
-import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
-import OpenOrdersTable from "~/app/(traders)/perps/[address]/_components/OpenOrdersTable"
-import OrdersHistoryTable from "~/app/(traders)/perps/[address]/_components/OrdersHistoryTable"
-import TraderStats from "~/app/(traders)/perps/[address]/_components/TraderOverview"
-import SpotStats from "~/app/(traders)/spots/[address]/_components/SpotStats"
-import TokenPerformanceTable from "~/app/(traders)/spots/[address]/_components/TokenPerformanceTable"
-import TradeActivityTable from "~/app/(traders)/spots/[address]/_components/TradeActivityTable"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import Loader from "~/components/Loader"
@@ -43,10 +43,9 @@ import {
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, tierLabelMap, TradeStatus } from "@shotgun/types"
-import { cn, getEllapsedTime } from "@shotgun/utils"
+import { cn, getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
 import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 import { useAccountStore } from "~/stores"
@@ -344,7 +343,7 @@ const MyWalletPage = () => {
       </div>
 
       {perpsTab === "Perps" ? (
-        <TraderStats address={traderAddress} protocol={protocol} tier={tier} />
+        <TraderOverview address={traderAddress} protocol={protocol} tier={tier} />
       ) : (
         <SpotStats address={traderAddress} protocol={protocol} tier={tier} />
       )}

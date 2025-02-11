@@ -1,5 +1,4 @@
 export { default as useIsDesktop } from "./useIsDesktop"
-export { default as useMarketTokens } from "./queries/useMarketTokens"
 export { default as useClickOutside } from "./useClickOutside"
 export { default as useCurrenciesApi } from "./useCurrenciesApi"
 export { default as useColumnVisibility } from "./useColumnVisibility"

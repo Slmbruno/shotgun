@@ -84,7 +84,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
               alt=""
               src={
                 data.aggregate_by === "TOKEN"
-                  ? data.token.image || ""
+                  ? (data.token.image ?? "")
                   : PROTOCOLS[data.protocol].image
               }
               className="size-14 shrink-0 rounded-full border border-border-secondary"
@@ -98,7 +98,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
                 images={
                   data.aggregate_by === "TOKEN"
                     ? data.protocols.map((entry) => PROTOCOLS[entry].image)
-                    : data.tokens.map((token) => token.image)
+                    : data.tokens.map((token) => token.image ?? "")
                 }
               />
             </div>

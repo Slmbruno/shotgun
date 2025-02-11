@@ -63,8 +63,8 @@ const FundingRateChart = ({ token, protocols }: Props) => {
 
   const tokenPriceSeries = useMemo(() => {
     return {
-      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
       name: token + " Price",
+      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
     }
   }, [tokenPriceTimeSeriesQuery, token])
 

@@ -3,7 +3,8 @@
 import React, { useState } from "react"
 import { Filter } from "lucide-react"
 
-import { useIsDesktop, useMarketTokens } from "~/hooks"
+import { useMarketTokens } from "@shotgun/hooks"
+import { useIsDesktop } from "~/hooks"
 
 import { Button } from "~/components/ui"
 import {
@@ -20,6 +21,7 @@ import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
+import { apiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
 import FilterRow from "./FiltersRow"
 
@@ -42,7 +44,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
   const [selectedTokens, setSelectedTokens] = useState(activeTokens)
   const [selectedProtocols, setSelectedProtocols] = useState(activeProtocols)
 
-  const { data } = useMarketTokens()
+  const { data } = useMarketTokens(apiBaseUrl)
 
   const onSubmit = () => {
     setActiveTokens(selectedTokens)

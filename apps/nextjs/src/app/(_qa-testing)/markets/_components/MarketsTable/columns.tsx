@@ -21,7 +21,7 @@ export const columns = [
           <>
             <Image
               alt=""
-              src={row.original.token.image || ""}
+              src={row.original.token.image ?? ""}
               className="size-6 shrink-0 rounded-full border border-border-secondary"
             />
             <div>
@@ -43,7 +43,7 @@ export const columns = [
               <p>{PROTOCOLS[row.original.protocol].name}</p>
               <ImagesStack
                 className="mt-1"
-                images={row.original.tokens.map((token) => token.image)}
+                images={row.original.tokens.map((token) => token.image ?? "")}
               />
             </div>
           </>

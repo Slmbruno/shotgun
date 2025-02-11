@@ -7,7 +7,7 @@ import CopyButton from "~/components/ui/CopyButton"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
-import { StrategyWallet } from "~/app/strategies/types"
+import { StrategyWallet } from "../../../types"
 
 const columnHelper = createColumnHelper<StrategyWallet>()
 

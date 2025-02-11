@@ -3,14 +3,13 @@ import { useQuery } from "@tanstack/react-query"
 import { PerpToken } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { queryKeys } from "../../constants/queryKeys"
-import { apiBaseUrl } from "../useCurrenciesApi"
+import { queryKeys } from "./queryKeys"
 
-const useMarketTokens = () => {
+const useMarketTokens = (baseUrl: string) => {
   return useQuery<Record<string, PerpToken>>({
     queryKey: queryKeys.marketTokens,
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/tokens/market`)
+      const url = new URL(`${baseUrl}/tokens/market`)
 
       const res = await fetch(url.toString())
 

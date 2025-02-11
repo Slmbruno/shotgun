@@ -1,17 +1,10 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import { chunk } from "lodash" // Lodash for chunking arrays
-
-import { Loader } from "lucide-react"
 
 import { useFundingRateByTokensAndProtocols } from "../../_hooks"
 import { useIsDesktop } from "../../../../../hooks"
-import { useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
-import {
-  useFRTimeSeriesByProtocolQuery,
-  useFRTimeSeriesByTokenQuery,
-} from "@shotgun/hooks/funding-rate"
 
 import { Image } from "../../../../../components/ui"
 import {
@@ -29,16 +22,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../../components/ui/Select"
-import FundingRateChart from "../../../../funding-rate/_components/FundingRateChart"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { AggregationType, Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
-import { mapSeriesData } from "@shotgun/utils/timeSeries"
-
-import { apiBaseUrl } from "~/constants"
 
 const ITEMS_PER_SLIDE = 5
 
@@ -59,44 +48,44 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     aggregateBy,
   })
 
-  const frTimeSeriesByProtocolQuery = useFRTimeSeriesByProtocolQuery(apiBaseUrl, {
-    tier,
-    protocols,
-    token: tokens[0] ?? "",
-  })
-  const frTimeSeriesByTokenQuery = useFRTimeSeriesByTokenQuery(apiBaseUrl, {
-    tier,
-    tokens,
-    protocol: protocols[0],
-  })
+  // const frTimeSeriesByProtocolQuery = useFRTimeSeriesByProtocolQuery(apiBaseUrl, {
+  //   tier,
+  //   protocols,
+  //   token: tokens[0] ?? "",
+  // })
+  // const frTimeSeriesByTokenQuery = useFRTimeSeriesByTokenQuery(apiBaseUrl, {
+  //   tier,
+  //   tokens,
+  //   protocol: protocols[0],
+  // })
 
-  const { data: seriesData, isSeriesLoading } = useMemo(() => {
-    const dataSelected =
-      aggregateBy === "PROTOCOL" ? frTimeSeriesByProtocolQuery : frTimeSeriesByTokenQuery
+  // const { data: seriesData, isSeriesLoading } = useMemo(() => {
+  //   const dataSelected =
+  //     aggregateBy === "PROTOCOL" ? frTimeSeriesByProtocolQuery : frTimeSeriesByTokenQuery
 
-    return {
-      data: dataSelected.data.map((entry) => ({
-        name: entry.name,
-        series: mapSeriesData(entry.data?.timeseries ?? {}),
-      })),
-      isSeriesLoading:
-        aggregateBy === "PROTOCOL"
-          ? frTimeSeriesByProtocolQuery.isLoading
-          : frTimeSeriesByTokenQuery.isLoading,
-    }
-  }, [aggregateBy, frTimeSeriesByProtocolQuery, frTimeSeriesByTokenQuery])
+  //   return {
+  //     data: dataSelected.data.map((entry) => ({
+  //       name: entry.name,
+  //       series: mapSeriesData(entry.data?.timeseries ?? {}),
+  //     })),
+  //     isSeriesLoading:
+  //       aggregateBy === "PROTOCOL"
+  //         ? frTimeSeriesByProtocolQuery.isLoading
+  //         : frTimeSeriesByTokenQuery.isLoading,
+  //   }
+  // }, [aggregateBy, frTimeSeriesByProtocolQuery, frTimeSeriesByTokenQuery])
 
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, {
-    token: tokens[0] ?? "",
-    tier,
-  })
+  // const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, {
+  //   token: tokens[0] ?? "",
+  //   tier,
+  // })
 
-  const tokenPriceTimeSeries = useMemo(() => {
-    return {
-      data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
-      name: tokens[0] + " Price",
-    }
-  }, [tokenPriceTimeSeriesQuery.data?.timeseries, tokens])
+  // const tokenPriceTimeSeries = useMemo(() => {
+  //   return {
+  //     data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
+  //     name: tokens[0] + " Price",
+  //   }
+  // }, [tokenPriceTimeSeriesQuery.data?.timeseries, tokens])
 
   return (
     <>
@@ -120,7 +109,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                           <>
                             <Image
                               alt=""
-                              src={entry.token.image}
+                              src={entry.token.image ?? ""}
                               className="size-4 shrink-0 rounded-full border border-border-secondary"
                             />
                             <p className="text-text-secondary">{entry.token.denom}</p>
@@ -197,13 +186,13 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
           </Select>
         </div>
 
-        {isSeriesLoading ? (
+        {/* {isSeriesLoading ? (
           <div className="grid place-content-center">
             <Loader />
           </div>
         ) : (
-          <FundingRateChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />
-        )}
+         <FundingRateChart data={seriesData} tokenPriceSeries={tokenPriceTimeSeries} />
+        )} */}
       </div>
     </>
   )

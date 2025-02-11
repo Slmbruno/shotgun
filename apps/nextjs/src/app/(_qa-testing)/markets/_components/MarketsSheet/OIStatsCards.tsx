@@ -43,7 +43,7 @@ const OIStatsCards = ({ data, className }: Props) => {
           ) : (
             <>
               <Image
-                src={data.token.image}
+                src={data.token.image ?? ""}
                 alt=""
                 className="size-4 rounded-full border border-border"
               />
