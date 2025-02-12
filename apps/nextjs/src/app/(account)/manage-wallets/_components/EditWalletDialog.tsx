@@ -1,6 +1,7 @@
 import React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Edit } from "lucide-react"
+import { Wallet } from "node_modules/@shotgun/zustand/src/useAccountStore"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -24,7 +25,6 @@ import {
 } from "~/components/ui/Form"
 
 import { useAccountStore } from "@shotgun/zustand"
-import { Wallet } from "@shotgun/zustand/useAccountStore"
 
 const formSchema = z.object({ name: z.string().min(1, { message: "Required" }) })
 

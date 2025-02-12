@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
+import useAccountStore, { DateFormat } from "node_modules/@shotgun/zustand/src/useAccountStore"
 
 import { Currency } from "~/hooks/useCurrenciesApi"
 
@@ -15,7 +16,6 @@ import {
 } from "~/components/ui/Select"
 
 import { CURRENCIES, FIAT_CURRENCIES } from "@shotgun/constants/currencies"
-import useAccountStore, { DateFormat } from "@shotgun/zustand/useAccountStore"
 
 const dateFormatLabelMap: Partial<Record<DateFormat, string>> = {
   [DateFormat.EN_GB]: "DD / MM / YYYY",
