@@ -26,13 +26,13 @@ import { formatPercentage } from "@shotgun/utils/format"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
 import { apiBaseUrl } from "~/constants"
-import { defaultChartOptions } from "../../../constants/charts"
+import { defaultChartOptions } from "../../../../constants/charts"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)
 }
 
-const yAxisOptions = {
+const Y_AXIS_OPTIONS = {
   allowDecimals: true,
   title: { text: "" },
   gridLineColor: "#2D3247",
@@ -50,16 +50,19 @@ const FundingRateChart = ({ token, protocols }: Props) => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.MONTH)
   )
 
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
+  const { formatCurrency } = useCurrencyFormatter()
 
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
   const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery(apiBaseUrl, { tier, token, protocols })
 
-  const data = useMemo(() => {
-    return frTimeSeriesQuery.data.map((entry) => ({
-      name: entry.name,
-      series: mapSeriesData(entry.data?.timeseries ?? {}),
-    }))
-  }, [frTimeSeriesQuery.data])
+  const data = useMemo(
+    () =>
+      frTimeSeriesQuery.data.map((entry) => ({
+        name: entry.name,
+        series: mapSeriesData(entry.data?.timeseries ?? {}),
+      })),
+    [frTimeSeriesQuery.data]
+  )
 
   const tokenPriceSeries = useMemo(() => {
     return {
@@ -67,8 +70,6 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       data: mapSeriesData(tokenPriceTimeSeriesQuery.data?.timeseries ?? {}),
     }
   }, [tokenPriceTimeSeriesQuery, token])
-
-  const { formatCurrency } = useCurrencyFormatter()
 
   const { maxValue, minValue } = useSeriesMinMax([tokenPriceSeries])
 
@@ -82,15 +83,9 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       dateTimeLabelFormats: { day: "%d %b" },
     },
     yAxis: [
-      { ...yAxisOptions, labels: { ...yAxisOptions.labels, format: "{value}%" } },
-      {
-        ...yAxisOptions,
-        opposite: true,
-        min: minValue,
-        max: maxValue,
-      },
+      { ...Y_AXIS_OPTIONS, labels: { ...Y_AXIS_OPTIONS.labels, format: "{value}%" } },
+      { ...Y_AXIS_OPTIONS, opposite: true, min: minValue, max: maxValue },
     ],
-
     legend: {
       ...defaultChartOptions.legend,
       enabled: true,
@@ -125,15 +120,8 @@ const FundingRateChart = ({ token, protocols }: Props) => {
         data: entry.series,
         name: entry.name,
         zones: [
-          {
-            value: 0,
-            color: "#E57070",
-            borderColor: "#E57070",
-          },
-          {
-            color: "#99B78E",
-            borderColor: "#99B78E",
-          },
+          { value: 0, color: "#E57070", borderColor: "#E57070" },
+          { color: "#99B78E", borderColor: "#99B78E" },
         ],
       })),
       {
@@ -146,11 +134,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       },
     ],
     plotOptions: {
-      column: {
-        stacking: "normal",
-        borderWidth: 0,
-        borderRadius: 0,
-      },
+      column: { stacking: "normal", borderWidth: 0, borderRadius: 0 },
     },
     tooltip: {
       ...defaultChartOptions.tooltip,
@@ -197,13 +181,14 @@ const FundingRateChart = ({ token, protocols }: Props) => {
   }
 
   return (
-    <div className="flex h-full w-full flex-col gap-4 rounded-2xl border-border-background p-4 lg:w-[80%] lg:gap-6 lg:border">
+    <div className="flex flex-col gap-4 rounded-2xl border-border-background p-4 lg:w-full lg:gap-6 lg:border">
       <div className="flex items-center justify-between">
         <h2 className="text-base">Funding Rate History</h2>
         <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
           <SelectTrigger className="lg:w-[150px]">
             <SelectValue placeholder="Sort By" />
           </SelectTrigger>
+
           <SelectContent>
             {Object.values(Tier).map((entry) => (
               <SelectItem key={entry} value={entry}>
@@ -214,7 +199,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
         </Select>
       </div>
 
-      <div className="grid h-[360px]">
+      <div className="grid h-full">
         {frTimeSeriesQuery.isLoading ? (
           <Loader contained />
         ) : (

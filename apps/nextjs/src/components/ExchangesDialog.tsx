@@ -3,7 +3,12 @@
 import React, { useState } from "react"
 import { Settings } from "lucide-react"
 
-import { Button } from "../../../components/ui"
+import FilterRow from "~/app/(_qa-testing)/markets/_components/FiltersDialog/FiltersRow"
+
+import { allProtocols, PROTOCOLS } from "@shotgun/constants/protocols"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
+import { Button } from "./ui"
 import {
   Dialog,
   DialogClose,
@@ -12,11 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "../../../components/ui/Dialog"
-import FilterRow from "~/app/(_qa-testing)/markets/_components/FiltersDialog/FiltersRow"
-
-import { allProtocols, PROTOCOLS } from "@shotgun/constants/protocols"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+} from "./ui/Dialog"
 
 type Props = {
   setProtocols: (protocols: ProtocolKeys[]) => void

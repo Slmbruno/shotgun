@@ -15,6 +15,8 @@ import { useDebounce } from "@shotgun/hooks"
 import { useFRQuery } from "@shotgun/hooks/funding-rate"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import ExchangesDialog from "../../../../components/ExchangesDialog"
+import SearchTokenDialog from "../../../../components/SearchTokenDialog"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import {
   HeaderTableRow,
@@ -33,8 +35,6 @@ import { cn } from "@shotgun/utils"
 
 import { useSettingsStore } from "~/stores"
 import { copyClipboard } from "~/utils"
-import ExchangesDialog from "../ExchangesDialog"
-import SearchTokenDialog from "../SearchTokenDialog"
 import FRCell from "./FRCell"
 
 const columnHelper = createColumnHelper<FREntry>()

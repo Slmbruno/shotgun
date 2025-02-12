@@ -13,6 +13,7 @@ import { useDebounce } from "@shotgun/hooks"
 import { useOIQuery } from "@shotgun/hooks/open-interest"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import ExchangesDialog from "../../../../components/ExchangesDialog"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
 import {
   HeaderTableRow,
@@ -22,7 +23,6 @@ import {
   TableHeader,
   TableWrapper,
 } from "../../../../components/ui/Table"
-import ExchangesDialog from "../../../funding-rate/_components/ExchangesDialog"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"

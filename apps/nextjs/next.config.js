@@ -1,11 +1,11 @@
 import { fileURLToPath } from "url"
-import type { NextConfig } from "next"
 import createJiti from "jiti"
 
 // Import env files to validate at build time. Use jiti so we can load .ts files in here.
 createJiti(fileURLToPath(import.meta.url))("./src/env")
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   /** Enables hot reloading for local packages without a build step */
