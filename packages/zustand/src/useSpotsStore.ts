@@ -51,7 +51,7 @@ const useSpotsStore = create<SpotsStoreState>()(
       },
     })),
     {
-      name: "Settings",
+      name: "shotgun-spots",
       // enabled: env.NODE_ENV === "development",
       trace: true,
     }

@@ -60,7 +60,7 @@ const useSettingsStore = create<SettingsStoreState>()(
       },
     })),
     {
-      name: "Settings",
+      name: "shotgun-settings",
       // enabled: env.NODE_ENV === "development",
       trace: true,
     }

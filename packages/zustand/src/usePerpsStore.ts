@@ -52,7 +52,7 @@ const usePerpsStore = create<PerpsStoreState>()(
       },
     })),
     {
-      name: "Settings",
+      name: "shotgun-perps",
       // enabled: env.NODE_ENV === "development",
       trace: true,
     }
