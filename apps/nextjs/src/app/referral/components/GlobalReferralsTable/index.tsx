@@ -24,8 +24,8 @@ import {
 
 import { ReferralStats, SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import { columns } from "./columns"
 
 const sorting = ["total_orders", "total_points", "total_users", "total_volume"] as const

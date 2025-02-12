@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation"
 import { ChevronDown, Plus } from "lucide-react"
 
 import { formatAddress } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import Identicon from "./Identicon"
 import { Button } from "./ui"
 import {

@@ -15,14 +15,13 @@ import { toast } from "sonner"
 
 import { useIsDesktop } from "~/hooks"
 
+import MainTab from "../../../components/MainTab"
 import CopiersTable from "../perps/_components/CopiersTable"
-import MainTab from "../perps/_components/MainTab"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const tabs = ["perps", "spots"] as const
 

@@ -12,10 +12,10 @@ import { useTierStatsQuery, useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useTraderActivityFeedQuery } from "~/app/(traders)/perps/_hooks"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
+import MainTab from "../../../../components/MainTab"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../components/ui/Tooltip"
 import { ActivityFeed } from "../../perps/_components"
 import CopiersTable from "../../perps/_components/CopiersTable"
-import MainTab from "../../perps/_components/MainTab"
 import CopyTradeSheet from "../../perps/[address]/_components/CopyTradeSheet"
 import OpenOrdersTable from "../../perps/[address]/_components/OpenOrdersTable"
 import OrdersHistoryTable from "../../perps/[address]/_components/OrdersHistoryTable"
@@ -45,10 +45,10 @@ import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, tierLabelMap, TradeStatus } from "@shotgun/types"
 import { cn, getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
-import { useAccountStore } from "~/stores"
 import { copyClipboard } from "~/utils"
 
 const spotTabs = [

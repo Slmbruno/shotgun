@@ -23,10 +23,9 @@ import {
 
 import { SortDir, TraderStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
-import { usePerpsStore } from "@shotgun/zustand"
+import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
-import { useAccountStore, useSettingsStore } from "~/stores"
 import { columns } from "./columns"
 
 export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
@@ -40,8 +39,6 @@ type Props = {
 
 const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const router = useRouter()
-
-  const initialVisibility = useSettingsStore((s) => s.globalColumnVisibility)
 
   const pagination = usePerpsStore((s) => s.pagination)
   const { resetPagination } = usePerpsStore((s) => s.actions)
@@ -59,13 +56,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(
-      () => ({
-        ...initialVisibility,
-        Copy: env.NEXT_PUBLIC_QA_TESTING === "true",
-      }),
-      [initialVisibility]
-    )
+    useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
   )
 
   const data = useMemo(() => {
@@ -79,7 +70,7 @@ const TradersTable = ({ data: tableData, isLoading }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-8 w-full" /> }))
         : columns,
     [isLoading]
   )

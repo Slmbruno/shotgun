@@ -3,7 +3,8 @@ import { DialogClose } from "@radix-ui/react-dialog"
 
 import { useIsDesktop } from "~/hooks"
 
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
+
 import { Button } from "./ui"
 import {
   Dialog,

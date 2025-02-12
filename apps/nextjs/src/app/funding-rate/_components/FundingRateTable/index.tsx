@@ -32,8 +32,8 @@ import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { FREntry } from "@shotgun/types/funding-rate"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
+import { useSettingsStore } from "@shotgun/zustand"
 
-import { useSettingsStore } from "~/stores"
 import { copyClipboard } from "~/utils"
 import FRCell from "./FRCell"
 

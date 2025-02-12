@@ -14,9 +14,9 @@ import { OrdersTable } from "../orders/_components"
 import { StockChart } from "./_components"
 
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
-import { useAccountStore } from "../../../stores"
 
 const tabs = ["Routes", "Order Book"] as const
 type Tab = (typeof tabs)[number]

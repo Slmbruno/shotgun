@@ -3,8 +3,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import { queryKeys } from "../queryKeys"
 
 type InputArgs = {

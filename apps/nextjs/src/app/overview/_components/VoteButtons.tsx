@@ -4,7 +4,8 @@ import { toast } from "sonner"
 
 import { useAddUpVoteMutation, useDeleteUpVoteMutation } from "../_hooks"
 
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
+
 import { Comment } from "./SocialFeed/types"
 
 type Props = {

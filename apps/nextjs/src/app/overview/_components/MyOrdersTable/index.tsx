@@ -24,8 +24,8 @@ import {
 import { Trade, TradeStatus } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import { columns } from "./columns"
 
 type Props = {

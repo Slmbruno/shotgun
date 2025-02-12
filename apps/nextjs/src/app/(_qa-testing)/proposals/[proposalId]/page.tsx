@@ -10,7 +10,7 @@ import { useAddVoteMutation, useDeleteVoteMutation, useProposalQuery } from "../
 
 import { Layout, SkeletonThread, Thread } from "../_components"
 
-import { useAccountStore } from "../../../../stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 // interface Props {
 //   lastPage?: string

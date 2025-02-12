@@ -9,8 +9,8 @@ import { ActivityFeed } from "~/app/(traders)/perps/_components"
 import ExpandableCard from "~/components/ExpandableCard"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "../../../stores"
 import MyOrdersTable from "./MyOrdersTable"
 import Referrals from "./Referrals"
 

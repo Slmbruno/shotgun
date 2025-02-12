@@ -4,8 +4,8 @@ import { toast } from "sonner"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import { queryKeys } from "../queryKeys"
 
 type InputArgs = {

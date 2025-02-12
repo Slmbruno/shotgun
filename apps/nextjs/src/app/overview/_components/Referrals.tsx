@@ -9,7 +9,7 @@ import ConnectButton from "../../../components/ConnectButton"
 import { Separator, Skeleton } from "../../../components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const Referrals = () => {
   const wallet = useAccountStore((s) => s.wallet)

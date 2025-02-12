@@ -10,8 +10,8 @@ import { Button, Checkbox } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { formatAddress } from "@shotgun/utils/format"
+import useAccountStore, { Wallet } from "@shotgun/zustand/useAccountStore"
 
-import useAccountStore, { Wallet } from "~/stores/useAccountStore"
 import ConfirmationDialog from "./ConfirmationDialog"
 import EditWalletDialog from "./EditWalletDialog"
 import WalletSettingsSheet from "./WalletSettingsSheet"

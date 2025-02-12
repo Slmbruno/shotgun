@@ -3,8 +3,8 @@ import { useMutation } from "@tanstack/react-query"
 import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
 
 import handleApiResponse from "@shotgun/utils/api"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "../../../../stores"
 import { ProposalCategory } from "../types"
 
 interface Input {

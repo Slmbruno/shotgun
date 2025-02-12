@@ -9,8 +9,7 @@ import { TabSwitch } from "~/components/ui"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const tabs = ["pnl", "roi", "win_rate"] as const
 export type LeaderboardTab = (typeof tabs)[number]

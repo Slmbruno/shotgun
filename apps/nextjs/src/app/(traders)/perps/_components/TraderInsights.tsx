@@ -1,24 +1,26 @@
-"use client"
-
 import React, { useMemo } from "react"
+
+import usePerpsParams from "../_hooks/usePerpsParams"
+import { useTraderInsightsQuery } from "@shotgun/hooks/perps"
 
 import TradersComparison from "~/app/(_qa-testing)/markets/_components/MarketsSheet/TradersComparison"
 import { Skeleton } from "~/components/ui"
 
-import { TraderInsights as TraderInsightsType } from "@shotgun/types"
 import { formatPercentage } from "@shotgun/utils/format"
+import { usePerpsStore } from "@shotgun/zustand"
 
-// const tabs = ["Sentiment", "Breakdown"] as const
-// type Tab = (typeof tabs)[number]
+import { apiBaseUrl } from "~/constants"
 
-type Props = {
-  tableData?: TraderInsightsType
-  isLoading: boolean
-}
+const TraderInsights = () => {
+  const [{ tier, activeTab, protocols }] = usePerpsParams()
 
-const TraderInsights = ({ tableData, isLoading }: Props) => {
-  // const [activeTab, setActiveTab] = useState<Tab>("Sentiment")
-  // const [activeLayout, setActiveLayout] = useState<"table" | "treemap">("table")
+  const filters = usePerpsStore((s) => s.filters)
+
+  const { data, isLoading } = useTraderInsightsQuery(
+    apiBaseUrl,
+    { tier, protocols, filters: Object.values(filters).filter((filter) => filter.isActive) },
+    { enabled: activeTab === "discovery" }
+  )
 
   const { bullOrders, bearOrders, bullSentiment, shortSentiment, longVolume, shortVolume } =
     useMemo(() => {
@@ -27,7 +29,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
       let shortVolume = 0
       let longVolume = 0
 
-      tableData?.global_stats.forEach((entry) => {
+      data?.global_stats.forEach((entry) => {
         shortVolume += entry.short_total_volume
         longVolume += entry.long_total_volume
         bullOrders += entry.long_total_count
@@ -44,7 +46,7 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
         bullOrders,
         bearOrders,
       }
-    }, [tableData?.global_stats])
+    }, [data?.global_stats])
 
   return (
     <div className="relative flex h-full flex-col">
@@ -94,53 +96,12 @@ const TraderInsights = ({ tableData, isLoading }: Props) => {
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
         <TradersComparison
-          data={tableData?.avg_stats}
+          data={data?.avg_stats}
           header={false}
           longVolume={longVolume}
           shortVolume={shortVolume}
         />
       </div>
-
-      {/*   <div className="flex items-center justify-between p-3">
-       
-        <div className="flex gap-2">
-          {tabs.map((tab) => (
-            <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
-              {tab}
-            </TabButton>
-          ))}
-        </div>
-
-            {activeTab === "Top Open Orders" && isDesktop && (
-          <TabSwitch
-            size="small"
-            role="trader_insights_table"
-            activeTab={activeLayout}
-            onChange={setActiveLayout}
-            tabs={[
-              { label: "", value: "table", Icon: Table },
-              { label: "", value: "treemap", Icon: Layout },
-            ]}
-          />
-        )} 
-      </div>
-
-      { /* activeTab !== "Top Open Orders" && activeTab === "Sentiment" &&  */}
-
-      {/* activeTab === "Top Open Orders" ? (
-        <>
-          {activeLayout === "table" ? (
-            <TraderInsightsTable tableData={tableData?.open_trades} isLoading={isLoading} />
-          ) : (
-            <TreeMapChart data={tableData?.open_trades} />
-          )}
-        </>
-      ) :activeTab === "Sentiment" ? (
-          <SentimentTable tableData={tableData?.global_stats} isLoading={isLoading} />
-        ) : (
-          
-        )
-     */}
     </div>
   )
 }

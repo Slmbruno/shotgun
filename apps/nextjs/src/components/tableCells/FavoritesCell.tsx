@@ -4,8 +4,7 @@ import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 
 import { TraderStats } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spots"
-
-import { useAccountStore } from "../../stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 type Props = {
   data: TraderStats | Spot

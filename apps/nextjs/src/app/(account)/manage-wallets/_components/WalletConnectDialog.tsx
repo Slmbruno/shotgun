@@ -27,8 +27,7 @@ import PasswordInput from "~/components/ui/PasswordInput"
 
 import { ProtocolInfo, ProtocolKeys } from "@shotgun/types/protocols"
 import { requiresPassphrase, validateAddress } from "@shotgun/utils/wallets"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const formSchema = z.object({
   apiKey: z.string().min(1, { message: "Required" }),

@@ -14,8 +14,8 @@ import { DialogTrigger } from "~/components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import { FavoritesList } from "../../types"
 import AddListDialog from "./AddListDialog"
 import EditListDialog from "./EditListDialog"

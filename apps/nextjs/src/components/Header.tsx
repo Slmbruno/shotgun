@@ -10,9 +10,9 @@ import { useIsDesktop } from "../hooks"
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
-import { useAccountStore } from "~/stores"
 import AccountMenu from "./AccountMenu"
 import SearchBar from "./SearchBar"
 import SearchDialog from "./SearchDialog"

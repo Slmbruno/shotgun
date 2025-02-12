@@ -6,8 +6,8 @@ import { Filter } from "@shotgun/constants/filters"
 import { Tier, TraderInsights } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import { queryKeys } from "../queryKeys"
 
 const useFavoritesTraderInsightsQuery = (

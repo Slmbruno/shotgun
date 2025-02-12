@@ -17,7 +17,8 @@ import {
 } from "../../../../../components/ui/Select"
 import { TabButton } from "~/components/ui"
 
-import { useAccountStore } from "../../../../../stores"
+import { useAccountStore } from "@shotgun/zustand"
+
 import { ProposalSorting, ProposalStatus } from "../../types"
 import {
   categoryPathLabelMap,

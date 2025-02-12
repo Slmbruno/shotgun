@@ -15,8 +15,7 @@ import Identicon from "~/components/Identicon"
 import { Button, Skeleton, Switch } from "~/components/ui"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 //TODO: duplicated
 const StatsCard = ({

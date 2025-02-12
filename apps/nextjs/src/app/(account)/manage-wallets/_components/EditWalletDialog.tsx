@@ -23,8 +23,8 @@ import {
   FormMessage,
 } from "~/components/ui/Form"
 
-import { useAccountStore } from "~/stores"
-import { Wallet } from "~/stores/useAccountStore"
+import { useAccountStore } from "@shotgun/zustand"
+import { Wallet } from "@shotgun/zustand/useAccountStore"
 
 const formSchema = z.object({ name: z.string().min(1, { message: "Required" }) })
 

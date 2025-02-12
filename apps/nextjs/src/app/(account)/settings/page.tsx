@@ -15,8 +15,7 @@ import {
 } from "~/components/ui/Select"
 
 import { CURRENCIES, FIAT_CURRENCIES } from "@shotgun/constants/currencies"
-
-import useAccountStore, { DateFormat } from "~/stores/useAccountStore"
+import useAccountStore, { DateFormat } from "@shotgun/zustand/useAccountStore"
 
 const dateFormatLabelMap: Partial<Record<DateFormat, string>> = {
   [DateFormat.EN_GB]: "DD / MM / YYYY",

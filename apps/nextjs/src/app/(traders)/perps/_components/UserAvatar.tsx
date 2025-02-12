@@ -6,8 +6,7 @@ import { useIsDesktop } from "~/hooks"
 import Identicon from "~/components/Identicon"
 
 import { cn } from "@shotgun/utils"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 type Props = {
   address: string

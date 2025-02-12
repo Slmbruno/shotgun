@@ -23,8 +23,8 @@ import {
 import CopyButton from "~/components/ui/CopyButton"
 
 import { formatAddress } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "../../../../../stores"
 import { ProposalCategory } from "../../types"
 import { categoryLabelMap } from "../../utils"
 import ShareProposalDialog from "./ShareProposalDialog"

@@ -22,8 +22,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import { FavoritesList } from "../types"
 import AddListDialog from "./FavoritesMenu/AddListDialog"
 import RemoveFavoriteDialog from "./FavoritesMenu/RemoveFavoriteDialog"

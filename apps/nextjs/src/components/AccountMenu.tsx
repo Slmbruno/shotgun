@@ -2,8 +2,9 @@ import React, { useState } from "react"
 import Link from "next/link"
 import { Crown, HelpCircle, LogOut, Settings, Star, User, UserPlus, Wallet } from "lucide-react"
 
+import { useAccountStore } from "@shotgun/zustand"
+
 import { env } from "~/env"
-import { useAccountStore } from "~/stores"
 import ConnectButton from "./ConnectButton"
 import LogoutDialog from "./LogoutDialog"
 import {

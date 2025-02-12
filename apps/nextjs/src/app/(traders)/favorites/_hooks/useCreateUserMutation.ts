@@ -4,8 +4,7 @@ import { toast } from "sonner"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 // TODO
 const getCookieValue = (): string | undefined => {

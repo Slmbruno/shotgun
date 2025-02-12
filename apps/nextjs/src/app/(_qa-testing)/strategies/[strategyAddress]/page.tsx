@@ -8,8 +8,8 @@ import { parseAsStringLiteral, useQueryStates } from "nuqs"
 import { useCurrencyFormatter } from "~/hooks"
 
 import WalletsTable from "./_components/WalletsTable"
-import MainTab from "~/app/(traders)/perps/_components/MainTab"
 import Identicon from "~/components/Identicon"
+import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
 
 import { cn } from "@shotgun/utils"

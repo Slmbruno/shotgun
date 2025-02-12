@@ -13,7 +13,8 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
+
 import SwapSettingsDialog from "./SwapSettingsDialog"
 import TokenSelectDialog, { BuyToken } from "./TokenSelectDialog"
 

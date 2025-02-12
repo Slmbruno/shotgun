@@ -15,8 +15,8 @@ import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import TraderOptions from "../../_components/TraderOptions"
 import BottomMenu, { BottomMenuRoute } from "../../../../components/BottomMenu"
+import MainTab from "../../../../components/MainTab"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../../../components/ui/Tooltip"
-import MainTab from "../../perps/_components/MainTab"
 import CopyTradeSheet from "../../perps/[address]/_components/CopyTradeSheet"
 import SpotStats from "./_components/SpotStats"
 import TokenPerformanceTable from "./_components/TokenPerformanceTable"
@@ -38,10 +38,10 @@ import { Tier, tierLabelMap } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import { useAccountStore } from "~/stores"
 import { copyClipboard } from "~/utils"
 
 const navItems: BottomMenuRoute[] = [

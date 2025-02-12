@@ -2,7 +2,8 @@ import React from "react"
 
 import { useCreateUserMutation, useGetUserAccount } from "~/app/(traders)/favorites/_hooks"
 
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
+
 import { Button } from "../ui"
 import {
   Dialog,

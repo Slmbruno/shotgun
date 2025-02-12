@@ -7,8 +7,7 @@ import WalletConnectDialog from "./_components/WalletConnectDialog"
 import WalletRow from "./_components/WalletRow"
 
 import { allProtocols, PROTOCOLS } from "@shotgun/constants/protocols"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const protocols = allProtocols.filter((protocol) => PROTOCOLS[protocol].wallet)
 

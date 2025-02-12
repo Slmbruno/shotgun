@@ -1,38 +1,13 @@
-import { VisibilityState } from "@tanstack/react-table"
 import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-const initialGlobalColumnVisibility: VisibilityState = {
-  total_gain: false,
-  total_loss: false,
-  last_closed_trade: false,
-  min_roi: false,
-  max_roi: false,
-  wins: false,
-  losses: false,
-  win_loss_ratio: false,
-  order_pos_ratio: false,
-  pnl_ratio: false,
-  profit_factor: false,
-  profit_rate: false,
-  min_leverage: false,
-  max_leverage: false,
-  avg_duration: false,
-  avg_leverage: false,
-  min_duration: false,
-  max_duration: false,
-  max_drawdown_pnl: false,
-}
-
 interface Actions {
-  toggleGlobalColumnVisibility: (option: string) => void
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
 }
 
-export interface SettingsState {
-  globalColumnVisibility: VisibilityState
+export interface SettingsStoreState {
   favorites: {
     fr: string[]
     oi: string[]
@@ -40,15 +15,17 @@ export interface SettingsState {
   actions: Actions
 }
 
-const useSettingsStore = create<SettingsState>()(
+const initialState: Omit<SettingsStoreState, "actions"> = {
+  favorites: {
+    fr: [],
+    oi: [],
+  },
+}
+
+const useSettingsStore = create<SettingsStoreState>()(
   devtools(
-    immer((set, get) => ({
-      globalColumnVisibility: initialGlobalColumnVisibility,
-      favorites: {
-        fr: [],
-        oi: [],
-      },
-      pagination: [[]],
+    immer((set) => ({
+      ...initialState,
       actions: {
         toggleFRFavorite: (denom: string) => {
           set(
@@ -78,25 +55,6 @@ const useSettingsStore = create<SettingsState>()(
             }),
             false,
             `toggleOIFavorite: ${denom}`
-          )
-        },
-        toggleGlobalColumnVisibility: (option: string) => {
-          const prevVisibilityState = { ...get().globalColumnVisibility }
-
-          const prevOptionState = prevVisibilityState[option]
-
-          let updatedOptions: VisibilityState = {}
-
-          if (prevOptionState === undefined) {
-            updatedOptions = { ...prevVisibilityState, [option]: false }
-          } else {
-            updatedOptions = { ...prevVisibilityState, [option]: !prevOptionState }
-          }
-
-          set(
-            { globalColumnVisibility: updatedOptions },
-            false,
-            `toggleGlobalColumnVisibility: ${option}`
           )
         },
       },

@@ -17,7 +17,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const FormSchema = z.object({
   name: z.string().min(1, { message: "Required" }),

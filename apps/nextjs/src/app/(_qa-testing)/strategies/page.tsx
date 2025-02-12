@@ -7,9 +7,9 @@ import { parseAsStringLiteral, useQueryStates } from "nuqs"
 import { useCurrencyFormatter } from "~/hooks"
 
 import VaultsTable from "./_components/VaultsTable"
-import MainTab from "~/app/(traders)/perps/_components/MainTab"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
+import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
 
 import { cn } from "@shotgun/utils"

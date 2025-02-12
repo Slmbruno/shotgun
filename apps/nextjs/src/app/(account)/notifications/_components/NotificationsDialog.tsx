@@ -20,8 +20,7 @@ import {
 import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)

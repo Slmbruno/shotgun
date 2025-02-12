@@ -12,7 +12,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 type Props = {
   apiKey: string

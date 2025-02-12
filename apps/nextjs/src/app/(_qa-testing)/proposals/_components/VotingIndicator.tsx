@@ -7,8 +7,8 @@ import { queryKeys } from "../_hooks/queryKeys"
 
 import { cn } from "@shotgun/utils"
 import { abbreviate } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "../../../../stores"
 import { Proposal } from "../types"
 
 interface WrapperProps {

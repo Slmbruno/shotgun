@@ -39,9 +39,8 @@ import {
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
-import { usePerpsStore } from "@shotgun/zustand"
+import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import favoritesData from "./mockdata.json"
 
 const navItems: BottomMenuRoute[] = [

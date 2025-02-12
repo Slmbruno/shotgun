@@ -7,8 +7,7 @@ import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTrad
 
 import { TraderStats } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spots"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
   const [isCopying, setIsCopying] = useState(false)

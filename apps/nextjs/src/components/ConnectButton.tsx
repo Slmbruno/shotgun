@@ -4,8 +4,9 @@ import { useIsDesktop } from "../hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useCreateUserMutation } from "~/app/(traders)/favorites/_hooks"
 
+import { useAccountStore } from "@shotgun/zustand"
+
 import { apiBaseUrl } from "~/constants"
-import { useAccountStore } from "../stores"
 import { Button } from "./ui"
 import {
   Dialog,

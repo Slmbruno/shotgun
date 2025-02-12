@@ -24,10 +24,9 @@ import {
 import { SortDir } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
-import { useSpotsStore } from "@shotgun/zustand"
+import { useAccountStore, useSpotsStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
-import { useAccountStore } from "~/stores"
 import { columns } from "./columns"
 
 export const sortByArray = ["roi", "pnl", "wins"] as const

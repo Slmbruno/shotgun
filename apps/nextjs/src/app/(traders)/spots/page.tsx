@@ -7,10 +7,10 @@ import { parseAsInteger, parseAsStringEnum, parseAsStringLiteral, useQueryStates
 
 import { useSpotStatsQuery } from "@shotgun/hooks/spots"
 
+import MainTab from "../../../components/MainTab"
 import { FiltersMenu } from "../perps/_components"
 import CopiersTable from "../perps/_components/CopiersTable"
 import FlashBuyDialog from "../perps/_components/FlashBuySheet"
-import MainTab from "../perps/_components/MainTab"
 import CopyTradeSheet from "../perps/[address]/_components/CopyTradeSheet"
 import SpotsTable, { sortByArray } from "./_components/SpotsTable"
 import mockdata from "./_components/SpotsTable/mockdata.json"
@@ -20,11 +20,10 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { SPOTS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { useSpotsStore } from "@shotgun/zustand"
+import { useAccountStore, useSpotsStore } from "@shotgun/zustand"
 
 import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import { useAccountStore } from "~/stores"
 
 const tabs = ["discovery", "copiers"] as const
 

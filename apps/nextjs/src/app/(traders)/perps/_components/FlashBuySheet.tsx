@@ -7,8 +7,7 @@ import { Button } from "~/components/ui"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/Sheet"
 
 import { cn } from "@shotgun/utils"
-
-import { useAccountStore } from "~/stores"
+import { useAccountStore } from "@shotgun/zustand"
 
 const FlashBuySheet = () => {
   const flashBuy = useAccountStore((s) => s.flashBuy)

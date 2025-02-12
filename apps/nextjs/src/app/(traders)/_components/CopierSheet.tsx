@@ -7,10 +7,10 @@ import { parseAsStringLiteral, useQueryStates } from "nuqs"
 import { useCurrencyFormatter } from "~/hooks"
 
 import CopyTradeActionsCell from "~/app/(traders)/perps/_components/CopiersTable/CopyTradeActionsCell"
-import MainTab from "~/app/(traders)/perps/_components/MainTab"
 import CopyTradeForm from "~/app/(traders)/perps/[address]/_components/CopyTradeForm"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
+import MainTab from "~/components/MainTab"
 import CopyButton from "~/components/ui/CopyButton"
 import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"
 

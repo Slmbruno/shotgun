@@ -29,8 +29,8 @@ import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { OIEntry } from "@shotgun/types/open-interest"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
+import { useSettingsStore } from "@shotgun/zustand"
 
-import { useSettingsStore } from "~/stores"
 import { copyClipboard } from "~/utils"
 import OICell from "./OICell"
 

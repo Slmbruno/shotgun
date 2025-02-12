@@ -16,8 +16,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/u
 
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import VoteButtons from "../VoteButtons"
 import Reply from "./Reply"
 import { Comment } from "./types"

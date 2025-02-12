@@ -9,8 +9,8 @@ import { Separator, Skeleton } from "~/components/ui"
 import { TraderStats } from "@shotgun/types"
 import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
-import { useAccountStore } from "~/stores"
 import { copyClipboard } from "~/utils"
 import UserAvatar from "./UserAvatar"
 
