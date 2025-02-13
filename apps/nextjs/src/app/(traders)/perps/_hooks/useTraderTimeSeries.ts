@@ -19,7 +19,7 @@ const useTraderTimeSeries = (
     queryKey: queryKeys.traderTimeSeries(traderAddress, protocol, tier, max_datapoints),
 
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/perps/${traderAddress}/timeseries`)
+      const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/timeseries`)
 
       if (protocol) {
         url.searchParams.append("protocol", protocol)
