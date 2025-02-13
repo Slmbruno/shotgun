@@ -8,6 +8,7 @@ import { FlashList } from "@shopify/flash-list"
 
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 
+import TradeBottomSheetModal from "../components/TradeBottomSheetModal"
 import Cell from "~/components/Cell"
 import EntryCell from "~/components/EntryCell"
 import LiquidationBar from "~/components/LiquidationBar"
@@ -26,7 +27,6 @@ import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
-import TradeBottomSheetModal from "./TradeBottomSheetModal"
 
 interface Props {
   address: string

@@ -22,7 +22,7 @@ const SpotCard = ({ data }: Props) => {
   const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
   return (
-    <Link href={`/(traders)/perps/${data.wallet_address}/stats`} asChild>
+    <Link href={`/(traders)/spots/${data.wallet_address}/stats`} asChild>
       <Pressable
         onPress={() =>
           setLastSeenTraders({

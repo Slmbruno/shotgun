@@ -1,29 +1,25 @@
-import React, { useState } from "react"
+import React from "react"
 import { ScrollView, TouchableOpacity, View } from "react-native"
-import { Image } from "expo-image"
+import { Link } from "expo-router"
 import { useHeaderHeight } from "@react-navigation/elements"
 import { RouteProp, useRoute } from "@react-navigation/native"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
+import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spots"
 
 import Cell from "~/components/Cell"
 import CopyButton from "~/components/CopyButton"
 import Identicon from "~/components/Identicon"
 import { Text } from "~/components/ui/text"
-import Chart from "~/Traders/components/RadarChart"
 
 import { Tier } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
-import { cn, getTimeDifference, getTraderTag } from "@shotgun/utils"
-import { formatAddress, formatPercentage } from "@shotgun/utils/format"
+import { ChainKeys } from "@shotgun/types/chains"
+import { cn, getTraderTag } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { spotApiBaseUrl } from "~/constants"
+import { ChevronLeft } from "~/lib/icons/ChevronLeft"
 import { Edit } from "~/lib/icons/Edit"
-import { envEnabledProtocols } from "../../perps/[address]/stats"
-
-const blurhash =
-  "|rF?hV%2WCj[ayj[a|j[az_NaeWBj@ayfRayfQfQM{M|azj[azf6fQfQfQIpWXofj[ayj[j[fQayWCoeoeaya}j[ayfQa{oLj?j[WVj[ayayj[fQoff7azayj[ayj[j[ayofayayayj[fQj[ayayj[ayfjj[j[ayjuayj["
 
 interface WrapperProps {
   children: React.ReactNode
@@ -42,35 +38,33 @@ type RootStackParamList = {
 
 type DetailsScreenRouteProp = RouteProp<RootStackParamList, "Trader">
 
-const TraderPage = () => {
+const SpotPage = () => {
   const route = useRoute<DetailsScreenRouteProp>()
 
   const { address } = route.params
   const headerHeight = useHeaderHeight()
 
-  const [protocol, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX)
   const { formatCurrency } = useCurrencyFormatter()
 
-  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+  const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
-    protocol: null,
-    tier: Tier.ALL_TIME,
+    chain: ChainKeys.SOLANA,
+    tier: Tier.WEEK,
   })
-  const availableProtocols = envEnabledProtocols.filter((entry) =>
-    aggregatedTierStatsQuery.data?.protocols.includes(entry)
-  )
-
-  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+  const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
     address,
-    protocol: ProtocolKeys.GMX,
-    tier: Tier.ALL_TIME,
+    chain: ChainKeys.SOLANA,
   })
 
-  const tag = getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
+  const tag = getTraderTag(spotAddressStatsQuery.data?.avg_volume ?? 0)
 
   return (
     <ScrollView style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
       <View className="mb-4 flex-row items-center gap-3 truncate">
+        <Link href="/(traders)/spots/(tabs)" replace>
+          <ChevronLeft /> {/* //TODO */}
+        </Link>
+
         <Identicon string={address} size={24} />
 
         <View className="flex items-center gap-2 truncate">
@@ -78,7 +72,7 @@ const TraderPage = () => {
           <Text>{formatAddress(address)}</Text>
         </View>
 
-        {aggregatedTierStatsQuery.isLoading ? <></> : <Text>{tag}</Text>}
+        {spotAddressStatsQuery.isLoading ? <></> : <Text>{tag}</Text>}
 
         <View className="mr-1 h-4 w-px bg-border-secondary" />
 
@@ -105,125 +99,90 @@ const TraderPage = () => {
         <TouchableOpacity>
           <Edit size={16} className="stroke-white/30" />
         </TouchableOpacity>
-
-        <View className="relative items-center">
-          {availableProtocols.map((entry, index) => (
-            <TouchableOpacity
-              key={index}
-              className="flex-1 justify-center"
-              disabled={availableProtocols.length === 1}
-              onPress={() => setProtocol((prev) => (prev !== entry ? entry : null))}
-            >
-              <Image
-                alt=""
-                // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
-                source={require("~/../assets/images/protocols/GMX_V1-logo.png")}
-                placeholder={{ blurhash }}
-                style={{
-                  width: 16,
-                  height: 16,
-                  flexShrink: 0,
-                  borderRadius: 9999,
-                  backgroundColor: "black",
-                }}
-              />
-            </TouchableOpacity>
-          ))}
-        </View>
       </View>
 
       <View className="gap-2">
         <View className="flex-row flex-wrap gap-2">
           <Wrapper className="flex-1 flex-row items-center justify-between gap-1">
             <View className="gap-1">
-              <Cell className="!font-bold" value={tierStatsQuery.data?.pnl} />
+              <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
               <Text className="text-[#ABAEB9]">Realized PnL</Text>
             </View>
-
-            <View className="grid h-10 w-1/4 place-content-center">
-              {/* <LineChart data={timeSeriesData} axes={false} zoom={false} /> */}
-            </View>
           </Wrapper>
-
           <Wrapper className="flex-1 space-y-1">
-            <Cell percentage className="font-bold" value={tierStatsQuery.data?.roi} />
-            <Text className="text-[#ABAEB9]">Realized ROI</Text>
+            <Cell className="font-bold" value={spotUnrealizedStatsQuery.data?.unrealized_pnl} />
+            <Text className="text-[#ABAEB9]">Unrealized PnL</Text>
           </Wrapper>
         </View>
-
         <View className="flex-row flex-wrap gap-2">
           <Wrapper className="flex-1 space-y-1">
             <Cell
               percentage
               className="font-bold"
-              value={
-                tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
-                  ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
-                  : null
-              }
+              colorCoded={false}
+              value={spotAddressStatsQuery.data?.roi}
             />
+            <Text className="text-[#ABAEB9]">Real. ROI</Text>
+          </Wrapper>
+          <Wrapper className="flex-1 space-y-1">
+            <Cell
+              percentage
+              colorCoded={false}
+              className="font-bold"
+              value={spotUnrealizedStatsQuery.data?.unrealized_roi}
+            />
+            <Text className="text-[#ABAEB9]">Unr. ROI</Text>
+          </Wrapper>
+        </View>
+
+        <View className="flex-row flex-wrap gap-2">
+          <Wrapper className="flex-1 space-y-1">
+            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.win_rate} />
             <Text className="text-[#ABAEB9]">Win Rate</Text>
           </Wrapper>
 
           <Wrapper className="flex-1 space-y-1">
             <Text className="font-bold">
-              {tierStatsQuery.data?.trade_count ? (
-                tierStatsQuery.data.trade_count
-              ) : (
-                <Text className="text-text-muted">--/--</Text>
-              )}
+              {Number(spotAddressStatsQuery.data?.total_trades)}{" "}
+              <Text className="text-xs font-normal text-[#80C69A]">
+                --/-- / <Text className="font-normal text-[#E57070]">--/--</Text>
+              </Text>
             </Text>
             <Text className="text-[#ABAEB9]">Total Orders</Text>
           </Wrapper>
         </View>
 
-        <Wrapper className="relative col-span-2 row-span-3 flex flex-col">
-          <Text>Rank Stats</Text>
-          <Chart protocol={protocol} address={address} />
-        </Wrapper>
-
-        <Wrapper className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-2">
+        <Wrapper className="gap-x-6 gap-y-2">
           <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
             <Text className="whitespace-nowrap text-[#ABAEB9]">Last Trade</Text>
-
-            {tierStatsQuery.data?.first_open_trade ? (
-              <Text>{getTimeDifference(tierStatsQuery.data.last_closed_trade)}</Text>
-            ) : (
-              <Text className="text-text-muted">--/--</Text>
-            )}
+            <Text></Text>
           </View>
-          <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
-            <Text className="text-[#ABAEB9]">Avg. Leverage</Text>
 
-            <Text>{tierStatsQuery.data?.avg_leverage}x</Text>
+          <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
+            <Text className="text-[#ABAEB9]">Moonshots</Text>
+            <Text>{spotUnrealizedStatsQuery.data?.moonshots}</Text>
           </View>
-          <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
-            <Text className="text-[#ABAEB9]">Avg. Volume</Text>
 
+          <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
+            <Text className="text-[#ABAEB9]">Avg. Order</Text>
             <Text>
-              {formatCurrency(tierStatsQuery.data?.avg_volume ?? null, { abbreviate: true })}
+              {formatCurrency(spotAddressStatsQuery.data?.avg_order ?? null, { abbreviate: true })}
             </Text>
           </View>
+
           <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
             <Text className="text-[#ABAEB9]">Runtime</Text>
-
-            <Text>
-              {tierStatsQuery.data?.first_open_trade ? (
-                getTimeDifference(tierStatsQuery.data.first_open_trade)
-              ) : (
-                <Text className="text-text-muted">--/--</Text>
-              )}
-            </Text>
+            <Text></Text>
           </View>
+
           <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
             <Text className="text-[#ABAEB9]">Profit Rate</Text>
-
-            <Text>{formatPercentage(tierStatsQuery.data?.profit_rate)}</Text>
+            <Text></Text>
           </View>
+
           <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
             <Text className="text-[#ABAEB9]">Followers</Text>
-
-            <Text>{tierStatsQuery.data?.number_followers}</Text>
+            <Text></Text>
           </View>
         </Wrapper>
       </View>
@@ -231,4 +190,4 @@ const TraderPage = () => {
   )
 }
 
-export default TraderPage
+export default SpotPage

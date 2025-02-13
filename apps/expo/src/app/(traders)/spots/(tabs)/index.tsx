@@ -2,23 +2,31 @@ import { useState } from "react"
 import { ScrollView, TouchableOpacity, View } from "react-native"
 import { useHeaderHeight } from "@react-navigation/elements"
 import { FlashList } from "@shopify/flash-list"
-import { SortDesc } from "lucide-react-native"
+import { Check, SortDesc } from "lucide-react-native"
 
 import { useSpotStatsQuery } from "@shotgun/hooks/spots"
 
+import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover"
 import { Text } from "~/components/ui/text"
 import FiltersBottomSheet from "~/Traders/components/FiltersBottomSheet"
 
-import { SortDir, Tier } from "@shotgun/types"
+import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
+import { cn } from "@shotgun/utils"
 import { useSpotsStore } from "@shotgun/zustand"
 
 import { spotApiBaseUrl } from "~/constants"
 import SpotCard from "~/Traders/Spots/SpotCard"
 
+export const sortByArray = ["roi", "pnl", "wins"] as const
+
+type SortType = (typeof sortByArray)[number]
+
 const PAGE_SIZE = 20
+
 const Spots = () => {
   const [page] = useState(0)
+  const [sortBy, setSortBy] = useState<SortType>("pnl")
 
   const headerHeight = useHeaderHeight()
 
@@ -40,9 +48,28 @@ const Spots = () => {
       contentContainerStyle={{ paddingTop: headerHeight, paddingBottom: 100 }}
     >
       <View className="mb-3 flex-row justify-end">
-        <TouchableOpacity className="p-4">
-          <SortDesc color="white" />
-        </TouchableOpacity>
+        <Popover>
+          <PopoverTrigger className="p-4">
+            <SortDesc color="white" />
+          </PopoverTrigger>
+
+          <PopoverContent align="end">
+            {sortByArray.map((entry) => (
+              <TouchableOpacity
+                key={entry}
+                onPress={() => setSortBy(entry)}
+                className={cn(
+                  "relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-none focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50 lg:text-sm"
+                )}
+              >
+                <Text>Highest {statsKeysLabelMap[entry as TierStatsKeys]}</Text>
+                <Text className="absolute right-2 flex size-3.5 items-center justify-center">
+                  {sortBy === entry && <Check className="size-4 stroke-primary" />}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </PopoverContent>
+        </Popover>
 
         <FiltersBottomSheet />
       </View>

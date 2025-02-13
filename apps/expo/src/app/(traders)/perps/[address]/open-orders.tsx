@@ -2,7 +2,7 @@ import React from "react"
 import { View } from "react-native"
 import { useHeaderHeight } from "@react-navigation/elements"
 
-import OpenOrdersTable from "~/Traders/components/OpenOrdersTable"
+import OpenOrdersTable from "~/Traders/Perps/OpenOrdersTable"
 
 const OpenOrdersPage = () => {
   const headerHeight = useHeaderHeight()

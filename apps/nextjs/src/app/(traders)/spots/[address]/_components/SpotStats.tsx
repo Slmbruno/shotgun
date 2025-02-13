@@ -62,7 +62,6 @@ const SpotStats = ({ address, protocol, tier }: Props) => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
             <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
           )}
         </div>
@@ -92,7 +91,6 @@ const SpotStats = ({ address, protocol, tier }: Props) => {
               percentage
               className="font-bold"
               colorCoded={false}
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
               value={spotAddressStatsQuery.data?.roi}
             />
           )}
@@ -109,7 +107,6 @@ const SpotStats = ({ address, protocol, tier }: Props) => {
               percentage
               colorCoded={false}
               className="font-bold"
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
               value={
                 isDev
                   ? spotUnrealizedStatsQuery.data?.unrealized_roi
