@@ -52,6 +52,7 @@ const TradeActivityTable = () => {
     pageSize: parseAsInteger.withDefault(20),
     spotAddress: parseAsString,
   })
+
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
   )

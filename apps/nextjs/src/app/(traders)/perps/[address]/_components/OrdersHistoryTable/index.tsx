@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsString, useQueryStates } from "nuqs"
 
+import usePerpTraderParams from "../../_hooks/usePerpTraderParams"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
@@ -24,19 +25,19 @@ import {
 } from "~/components/ui/Table"
 
 import { Trade, TradeStatus } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { env } from "~/env"
 
 interface Props {
   address: string
-  protocol: ProtocolKeys | null
 }
 
-const OrdersHistoryTable = ({ address, protocol }: Props) => {
+const OrdersHistoryTable = ({ address }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
+
+  const [{ protocol }] = usePerpTraderParams()
 
   const [{ closedTradeId }, setParams] = useQueryStates({ closedTradeId: parseAsString })
 

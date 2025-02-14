@@ -32,7 +32,7 @@ type AssetIndicatorProps = {
 }
 
 const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
-  <div className="flex w-full items-center justify-between gap-2 text-xs">
+  <div className="flex w-full items-center justify-between gap-2 whitespace-nowrap text-xs">
     <div className="flex items-center truncate">
       <div
         className="h-0.5 w-2 shrink-0 rounded-full"

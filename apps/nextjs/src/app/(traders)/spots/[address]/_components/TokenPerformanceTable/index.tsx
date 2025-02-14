@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo, useState } from "react"
+import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
@@ -30,13 +31,11 @@ import { columns } from "./columns"
 import mockdata from "./mockdata.json"
 import SpotDetailsSheet from "./SpotDetailsSheet"
 
-type Props = {
-  address: string
-}
-
-const TokenPerformanceTable = ({ address }: Props) => {
+const TokenPerformanceTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TokenAction | null>(null)
+
+  const { address } = useParams<{ address: string }>()
 
   const [{ page, pageSize }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -54,10 +53,8 @@ const TokenPerformanceTable = ({ address }: Props) => {
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
   )
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
   const data = useMemo(() => {
     if (env.NEXT_PUBLIC_DEV_ENV !== "true") {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
       return mockdata.response
     }
 
@@ -69,7 +66,10 @@ const TokenPerformanceTable = ({ address }: Props) => {
   }, [isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
-    () => (isLoading ? columns.map((col) => ({ ...col, cell: () => <Skeleton /> })) : columns),
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-full" /> }))
+        : columns,
     [isLoading]
   )
 

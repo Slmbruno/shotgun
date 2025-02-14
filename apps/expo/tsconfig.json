@@ -10,17 +10,6 @@
     "checkJs": false,
     "moduleSuffixes": [".ios", ".android", ".native", ""]
   },
-  "include": [
-    "src",
-    "*.ts",
-    "*.js",
-    ".expo/types/**/*.ts",
-    "expo-env.d.ts",
-    "nativewind-env.d.ts",
-    "../../packages/constants",
-    "../nextjs/src/lib/featureFlags.ts",
-    "../nextjs/src/lib/getUser.ts",
-    "../nextjs/src/lib/murmurhash.ts"
-  ],
+  "include": ["src", "*.ts", "*.js", ".expo/types/**/*.ts", "expo-env.d.ts", "nativewind-env.d.ts"],
   "exclude": ["node_modules"]
 }

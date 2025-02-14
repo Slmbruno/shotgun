@@ -18,7 +18,6 @@ export const columns = [
     id: "timer",
     cell: () => <p className="text-text-secondary">1D</p>,
   }),
-
   columnHelper.display({
     header: "Type",
     cell: ({ row }) => (

@@ -261,7 +261,7 @@ function Overview() {
         ) : selected === "Referrals" ? (
           <Referrals />
         ) : (
-          <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
+          <ActivityFeed query={activityFeedQuery} />
         )}
       </div>
 

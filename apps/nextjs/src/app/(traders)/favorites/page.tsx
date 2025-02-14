@@ -168,10 +168,7 @@ const FavoritesPage = () => {
               className="min-h-0 flex-1"
               Icon={Compass}
             >
-              <TraderInsights
-                tableData={favoritesTraderInsightsQuery.data}
-                isLoading={favoritesTraderInsightsQuery.isLoading}
-              />
+              <TraderInsights query={favoritesTraderInsightsQuery} />
             </Card>
           </div>
         </div>

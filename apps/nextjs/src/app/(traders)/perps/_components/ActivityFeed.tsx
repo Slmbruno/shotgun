@@ -1,4 +1,5 @@
 import React from "react"
+import { UseQueryResult } from "@tanstack/react-query"
 
 import { useCurrencyFormatter } from "~/hooks"
 
@@ -9,12 +10,13 @@ import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 type Props = {
-  data?: ActivityFeedI[]
-  isLoading: boolean
+  query: UseQueryResult<ActivityFeedI[], Error>
   className?: string
 }
 
-const ActivityFeed = ({ data, isLoading, className = "" }: Props) => {
+const ActivityFeed = ({ query, className = "" }: Props) => {
+  const { data, isLoading } = query
+
   const { formatCurrency } = useCurrencyFormatter()
 
   if (isLoading)

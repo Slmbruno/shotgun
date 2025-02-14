@@ -1,26 +1,18 @@
 import React, { useMemo } from "react"
-
-import usePerpsParams from "../_hooks/usePerpsParams"
-import { useTraderInsightsQuery } from "@shotgun/hooks/perps"
+import { UseQueryResult } from "@tanstack/react-query"
 
 import TradersComparison from "~/app/(_qa-testing)/markets/_components/MarketsSheet/TradersComparison"
 import { Skeleton } from "~/components/ui"
 
+import { TraderInsights as TraderInsightsI } from "@shotgun/types"
 import { formatPercentage } from "@shotgun/utils/format"
-import { usePerpsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
+type Props = {
+  query: UseQueryResult<TraderInsightsI, Error>
+}
 
-const TraderInsights = () => {
-  const [{ tier, activeTab, protocols }] = usePerpsParams()
-
-  const filters = usePerpsStore((s) => s.filters)
-
-  const { data, isLoading } = useTraderInsightsQuery(
-    apiBaseUrl,
-    { tier, protocols, filters: Object.values(filters).filter((filter) => filter.isActive) },
-    { enabled: activeTab === "discovery" }
-  )
+const TraderInsights = ({ query }: Props) => {
+  const { data, isLoading } = query
 
   const { bullOrders, bearOrders, bullSentiment, shortSentiment, longVolume, shortVolume } =
     useMemo(() => {

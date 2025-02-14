@@ -1,5 +1,9 @@
-import React from "react"
+"use client"
 
+import React from "react"
+import { useParams } from "next/navigation"
+
+import useSpotTraderParams from "../_hooks/useSpotTraderParams"
 import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spots"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
@@ -9,7 +13,6 @@ import StatsCarousel from "~/app/(traders)/perps/[address]/_components/StatsCaro
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
-import { Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
@@ -29,38 +32,30 @@ const Wrapper = ({ children, className = "" }: WrapperProps) => (
   <div className={cn("flex-1 rounded-xl bg-white/[0.02] px-4 py-3", className)}>{children}</div>
 )
 
-interface Props {
-  address: string
-  protocol: ProtocolKeys | null
-  tier: Tier
-}
-
 const isDev = env.NEXT_PUBLIC_DEV_ENV === "true"
 
-const SpotStats = ({ address, protocol, tier }: Props) => {
+const chain = ChainKeys.SOLANA
+
+const SpotTraderOverview = () => {
   const tierStatsQuery = { data: tierData, isLoading: false }
+  const { address } = useParams<{ address: string }>()
 
-  const apiQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
-    address,
-    chain: ChainKeys.SOLANA,
-    tier,
-  })
-  const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
-    address,
-    chain: ChainKeys.SOLANA,
-  })
-
-  const spotAddressStatsQuery = isDev ? apiQuery : { data: mockdata, isLoading: false }
+  const [{ tier }] = useSpotTraderParams()
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
+
+  const apiQuery = useSpotAddressStatsQuery(spotApiBaseUrl, { address, chain, tier })
+  const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, { address, chain })
+
+  const spotAddressStatsQuery = isDev ? apiQuery : { data: mockdata, isLoading: false }
 
   return (
     <div className="grid w-full grid-cols-2 gap-3 p-3 lg:mb-8 lg:grid-cols-7 lg:gap-2 lg:p-0">
       <Wrapper className="space-y-1">
         <div>
           {spotAddressStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
           )}
@@ -71,7 +66,7 @@ const SpotStats = ({ address, protocol, tier }: Props) => {
       <Wrapper className="space-y-1">
         <div>
           {spotUnrealizedStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell
               className="font-bold"
@@ -158,11 +153,11 @@ const SpotStats = ({ address, protocol, tier }: Props) => {
           isDev ? (
             <></>
           ) : (
-            <RankStats protocol={protocol} traderAddress={address} />
+            <RankStats protocol={ProtocolKeys.GMX} traderAddress={address} />
           )
         ) : (
           <div>
-            <StatsCarousel protocol={protocol} traderAddress={address} />
+            <StatsCarousel protocol={ProtocolKeys.GMX} traderAddress={address} />
           </div>
         )}
       </Wrapper>
@@ -191,6 +186,7 @@ const SpotStats = ({ address, protocol, tier }: Props) => {
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-[#ABAEB9]">Moonshots</p>
+
           {spotUnrealizedStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
@@ -210,6 +206,7 @@ const SpotStats = ({ address, protocol, tier }: Props) => {
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-[#ABAEB9]">Runtime</p>
+
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
@@ -250,4 +247,4 @@ const SpotStats = ({ address, protocol, tier }: Props) => {
   )
 }
 
-export default SpotStats
+export default SpotTraderOverview

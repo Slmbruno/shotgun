@@ -1,5 +1,9 @@
-import React, { useMemo } from "react"
+"use client"
 
+import React, { useMemo } from "react"
+import { useParams } from "next/navigation"
+
+import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTraderTimeSeries } from "../../_hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
@@ -10,9 +14,7 @@ import Loader from "~/components/Loader"
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
-import { Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
@@ -30,19 +32,16 @@ const Wrapper = ({ children, className = "" }: WrapperProps) => (
   <div className={cn("flex-1 rounded-xl bg-white/[0.02] px-4 py-3", className)}>{children}</div>
 )
 
-interface Props {
-  address: string
-  protocol: ProtocolKeys | null
-  tier: Tier
-}
+const PerpTraderOverview = () => {
+  const [{ protocol, tier }] = usePerpTraderParams()
 
-const TraderOverview = ({ address, protocol, tier }: Props) => {
-  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol, tier })
-
-  const timeSeriesQuery = useTraderTimeSeries(address, protocol, tier, 7)
+  const { address } = useParams<{ address: string }>()
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
+
+  const timeSeriesQuery = useTraderTimeSeries(address, protocol, tier, 7)
+  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol, tier })
 
   const timeSeriesData = useMemo(() => {
     if (timeSeriesQuery.isLoading || !timeSeriesQuery.data) return []
@@ -202,4 +201,4 @@ const TraderOverview = ({ address, protocol, tier }: Props) => {
   )
 }
 
-export default TraderOverview
+export default PerpTraderOverview

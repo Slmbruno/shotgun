@@ -49,7 +49,7 @@ const NotificationsDialog = () => {
             </Link> */}
           </header>
 
-          <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
+          <ActivityFeed query={activityFeedQuery} />
         </PopoverContent>
       </Popover>
     )

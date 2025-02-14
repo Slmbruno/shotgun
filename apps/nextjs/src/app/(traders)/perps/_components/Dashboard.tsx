@@ -4,7 +4,7 @@ import React, { useState } from "react"
 import { Compass, Crosshair, Filter, User } from "lucide-react"
 
 import usePerpsParams from "../_hooks/usePerpsParams"
-import { useTradersQuery } from "@shotgun/hooks/perps"
+import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
 import { useIsDesktop } from "~/hooks"
 
 import FiltersMenu from "../../_components/FiltersMenu"
@@ -59,6 +59,12 @@ const Dashboard = () => {
     { enabled: Boolean(activeTab === "discovery") }
   )
 
+  const traderInsightsQuery = useTraderInsightsQuery(
+    apiBaseUrl,
+    { tier, protocols, filters: Object.values(filters).filter((filter) => filter.isActive) },
+    { enabled: activeTab === "discovery" }
+  )
+
   if (isDesktop)
     return (
       <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
@@ -102,7 +108,7 @@ const Dashboard = () => {
                 </Card>
 
                 <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
-                  <TraderInsights />
+                  <TraderInsights query={traderInsightsQuery} />
                 </Card>
               </div>
             </>
@@ -133,7 +139,7 @@ const Dashboard = () => {
               ))}
         </div>
       ) : (
-        <TraderInsights />
+        <TraderInsights query={traderInsightsQuery} />
       )}
 
       <BottomMenu navItems={navItems} initialState={[bottomTab, setBottomTab]} />

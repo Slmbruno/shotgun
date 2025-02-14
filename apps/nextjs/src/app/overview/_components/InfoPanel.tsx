@@ -41,7 +41,7 @@ const InfoPanel = ({ protocol }: Props) => {
       </ExpandableCard>
 
       <ExpandableCard title="My Activity Feed">
-        <ActivityFeed data={activityFeedQuery.data} isLoading={activityFeedQuery.isLoading} />
+        <ActivityFeed query={activityFeedQuery} />
       </ExpandableCard>
     </div>
   )
