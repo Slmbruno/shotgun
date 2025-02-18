@@ -28,8 +28,8 @@ const MainTab = <T extends string | null>({
           key={index}
           onClick={() => onChange(tab.value)}
           className={cn(
-            "relative grid w-full cursor-pointer place-content-center whitespace-nowrap py-2 font-semibold",
-            activeTab === tab.value ? "pointer-events-none" : "text-[#C7CDDA]"
+            "relative grid w-full cursor-pointer place-content-center whitespace-nowrap py-2",
+            activeTab === tab.value ? "pointer-events-none" : "text-muted-foreground"
           )}
         >
           {tab.label}
@@ -38,7 +38,7 @@ const MainTab = <T extends string | null>({
             <motion.span
               layoutId={role ?? "underline-tab"}
               transition={{ duration: 0.3 }}
-              className={cn("absolute inset-x-0 bottom-0 z-10 h-0.5 rounded-sm bg-primary")}
+              className={cn("absolute inset-x-0 bottom-0 z-10 h-0.5 rounded-sm bg-white")}
             />
           )}
         </div>

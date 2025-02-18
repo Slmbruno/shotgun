@@ -1,9 +1,9 @@
 import React from "react"
 import { Metadata } from "next"
 
+import PerpTraderHeader from "./_components/PerpTraderHeader"
 import PerpTraderOverview from "./_components/PerpTraderOverview"
 import PerpTraderTabs from "./_components/PerpTraderTabs"
-import TraderHeader from "./_components/TraderHeader"
 
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const PerpTraderPage = () => {
   return (
     <div className="flex size-full flex-col lg:gap-6 lg:p-6">
-      <TraderHeader />
+      <PerpTraderHeader />
 
       <PerpTraderOverview />
 

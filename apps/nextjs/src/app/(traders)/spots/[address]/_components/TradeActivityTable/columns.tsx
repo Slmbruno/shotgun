@@ -1,35 +1,28 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Timer } from "lucide-react"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
-import { cn } from "@shotgun/utils"
+import { TradeActivity } from "@shotgun/types/spots"
+import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { TempTokenActionA } from "."
-
-const columnHelper = createColumnHelper<TempTokenActionA>()
+const columnHelper = createColumnHelper<TradeActivity>()
 
 export const columns = [
-  columnHelper.display({
-    header: () => <Timer size={12} />,
-    id: "timer",
-    cell: () => <p className="text-text-secondary">1D</p>,
-  }),
   columnHelper.display({
     header: "Type",
     cell: ({ row }) => (
       <div
         className={cn(
           "w-full rounded-full px-1.5 py-0.5 text-center font-bold",
-          row.original.buy_orders > row.original.sell_orders
+          row.original.action_type === "BUY"
             ? "bg-[#60CA8B]/10 text-[#60CA8B]"
             : "bg-[#E9595C]/10 text-[#E9595C]"
         )}
       >
-        {row.original.buy_orders > row.original.sell_orders ? "BUY" : "SELL"}
+        {row.original.action_type}
       </div>
     ),
   }),
@@ -39,42 +32,29 @@ export const columns = [
       <div className="flex items-center gap-2">
         <Image
           alt=""
-          src={row.original.image}
+          src={row.original.token.image}
           className="size-8 rounded-full border border-border"
         />
-        <p className="font-bold">{row.original.name}</p>
+        <p className="font-bold">{row.original.token.denom}</p>
       </div>
     ),
   }),
   columnHelper.display({
     header: "Total USD",
-    cell: ({ row }) => (
-      <Cell
-        value={
-          row.original.buy_orders > row.original.sell_orders
-            ? row.original.buy_amount
-            : row.original.sell_amount
-        }
-        colorCoded={false}
-      />
-    ),
+    cell: ({ row }) => <Cell value={row.original.amount * row.original.price} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "Token Amount",
-    cell: ({ row }) => <p>{formatAmount(row.original.holdings, { abbreviate: true })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
   columnHelper.display({
     header: "Price",
+    cell: ({ row }) => <Cell value={row.original.price} precision={5} colorCoded={false} />,
+  }),
+  columnHelper.display({
+    header: "Time",
     cell: ({ row }) => (
-      <Cell
-        value={
-          row.original.buy_orders > row.original.sell_orders
-            ? row.original.avg_buy_price
-            : row.original.avg_sell_price
-        }
-        precision={5}
-        colorCoded={false}
-      />
+      <p className="text-text-secondary">{getTimeDifference(row.original.block_time)}</p>
     ),
   }),
   columnHelper.display({

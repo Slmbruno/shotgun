@@ -8,7 +8,7 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import Identicon from "./Identicon"
-import { Button } from "./ui"
+import { Button, Separator } from "./ui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,51 +33,64 @@ const WalletsDropdown = () => {
     <div className="inline-flex -space-x-px divide-x divide-white/10 rounded-lg border border-white/10 shadow-sm rtl:space-x-reverse">
       <button
         onClick={() => router.push(`/my-wallet/${wallets[Number(selectedIndex)]?.address}`)}
-        className="flex h-9 w-32 items-center gap-2 rounded-none pl-2 shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
+        className="flex h-10 items-center gap-2 whitespace-nowrap rounded-none px-4 shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
       >
-        <Identicon size={24} string={wallets[Number(selectedIndex)]?.address ?? ""} />
-        <div className="text-start">
+        <Identicon size={16} string={wallets[Number(selectedIndex)]?.address ?? ""} />
+        <p className="text-base font-medium">
           {activeWallet?.name ? activeWallet.name : formatAddress(activeWallet?.address ?? "")}
-          <p className="text-xs text-text-secondary">$4215.21</p>
-        </div>
+          <span className="mx-2 text-muted-foreground">·</span>
+          102 SOL
+        </p>
       </button>
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button
             aria-label="Options"
-            className="grid size-9 place-content-center rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
+            className="grid size-10 place-content-center rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
           >
             <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
           </button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent
-          className="max-w-64 md:max-w-xs"
-          side="bottom"
-          sideOffset={4}
-          align="end"
-        >
+        <DropdownMenuContent className="w-72 md:max-w-xs" side="bottom" sideOffset={4} align="end">
           <DropdownMenuRadioGroup value={selectedIndex} onValueChange={setSelectedIndex}>
+            <p className="p-1.5 font-semibold">Select Executing Wallet</p>
+
+            <Separator />
+
             {wallets.map((option, index) => (
               <DropdownMenuRadioItem
                 key={option.name}
                 value={String(index)}
-                className="items-start [&>span]:pt-1.5"
+                className="items-center"
               >
-                <div className="flex items-center gap-2">
-                  <Identicon size={16} string={option.address} />
-                  <span className="text-sm font-medium">
-                    {option.name ?? formatAddress(option.address)}
-                  </span>
+                <div className="flex w-full items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Identicon size={32} string={option.address} />
+                    <div>
+                      <p className="font-medium">
+                        {option.name !== "" ? option.name : formatAddress(option.address)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {formatAddress(option.address)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-muted-foreground">102 SOL</p>
                 </div>
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>
 
+          <Separator />
+
           <button
-            onClick={() => router.push("/manage-wallets")}
-            className="items-start [&>span]:pt-1.5"
+            onClick={() => {
+              router.push("/settings?tab=wallet-management")
+            }}
+            className="items-start p-1.5"
           >
             <div className="flex items-center gap-2">
               <Plus size={16} />

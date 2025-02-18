@@ -10,7 +10,6 @@ import { useIsDesktop } from "../hooks"
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
 import { cn } from "@shotgun/utils"
-import { useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
 import AccountMenu from "./AccountMenu"
@@ -25,9 +24,10 @@ export const navItems: NavigationRoute[] = [
   { text: "Perps Traders", route: "/perps" },
   { text: "Spot Traders", route: "/spots" },
   { text: "Orders", route: "/orders" },
-  { text: "Copy Trading", route: "/copy-trading" },
+  { text: "Copy Trade", route: "/copy-trade" },
   { text: "Markets", route: "/markets" },
   { text: "Referral", route: "/referral" },
+  { text: "Swap", route: "/swap" },
   { text: "Liquidations", route: "/liquidations" },
   { text: "Token Discovery", route: "/token-discovery" },
   { text: "Hunt Gems", route: "/hunt-gems" },
@@ -73,8 +73,6 @@ const Header = () => {
   const pathname = usePathname()
   const isDesktop = useIsDesktop()
 
-  const wallet = useAccountStore((s) => s.wallet)
-
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center px-6">
@@ -99,7 +97,7 @@ const Header = () => {
 
           <div className="h-5 w-px bg-border-secondary" />
 
-          {wallet && <WalletsDropdown />}
+          <WalletsDropdown />
 
           <NotificationsDialog />
 

@@ -40,12 +40,12 @@ const items: {
 }[] = [
   {
     title: "Manage Wallets",
-    url: "/manage-wallets",
+    url: "/settings?tab=wallet-management",
     icon: Wallet,
   },
   {
     title: "Account Settings",
-    url: "/settings",
+    url: "/settings?tab=account",
     icon: Settings,
   },
   {

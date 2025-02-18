@@ -7,11 +7,8 @@ import { parseAsInteger, parseAsStringEnum, parseAsStringLiteral, useQueryStates
 
 import { useSpotStatsQuery } from "@shotgun/hooks/spots"
 
-import MainTab from "../../../components/MainTab"
 import { FiltersMenu } from "../perps/_components"
-import CopiersTable from "../perps/_components/CopiersTable"
-import FlashBuyDialog from "../perps/_components/FlashBuySheet"
-import CopyTradeSheet from "../perps/[address]/_components/CopyTradeSheet"
+import FlashBuySheet from "../perps/_components/FlashBuySheet"
 import SpotsTable, { sortByArray } from "./_components/SpotsTable"
 import mockdata from "./_components/SpotsTable/mockdata.json"
 import Card from "~/components/Card"
@@ -25,11 +22,8 @@ import { useAccountStore, useSpotsStore } from "@shotgun/zustand"
 import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 
-const tabs = ["discovery", "copiers"] as const
-
 const SpotTradersPage = () => {
-  const [{ activeTab, tier, sortBy, sortDir, page, pageSize }, setParams] = useQueryStates({
-    activeTab: parseAsStringLiteral(tabs).withDefault("discovery"),
+  const [{ tier, sortBy, sortDir, page, pageSize }] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK),
     pageSize: parseAsInteger.withDefault(30),
@@ -64,50 +58,27 @@ const SpotTradersPage = () => {
 
       <FeatureEnabled featureFlag="QA_TESTING">
         <div className="flex items-center justify-between">
-          <MainTab
-            activeTab={activeTab}
-            className="ml-4 w-fit"
-            onChange={(val) => setParams({ activeTab: val })}
-            tabs={[
-              { label: "Trader Discovery", value: "discovery" },
-              { label: "Copy Trade", value: "copiers" },
-            ]}
-          />
-
-          {activeTab === "discovery" ? (
-            <FlashBuyDialog />
-          ) : (
-            <CopyTradeSheet title="Create Copy Trade">
-              <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
-                Create Copy Trade
-              </button>
-            </CopyTradeSheet>
-          )}
+          <h2 className="text-base font-semibold text-[#C7CDDA]">Trader Discovery</h2>
+          <FlashBuySheet />
         </div>
       </FeatureEnabled>
 
       <div className="flex min-h-0 flex-1 gap-2">
-        {activeTab === "discovery" ? (
-          <>
-            <SpotsTable
-              data={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.data : mockdata}
-              isLoading={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.isLoading : false}
-            />
+        <SpotsTable
+          data={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.data : mockdata}
+          isLoading={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotsQuery.isLoading : false}
+        />
 
-            <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-              <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
-                <FiltersMenu
-                  filters={filters}
-                  setFilters={setFilters}
-                  resetPagination={resetPagination}
-                  defaults={SPOTS_FILTERS_DEFAULTS}
-                />
-              </Card>
-            </div>
-          </>
-        ) : (
-          env.NEXT_PUBLIC_QA_TESTING === "true" && <CopiersTable />
-        )}
+        <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
+          <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
+            <FiltersMenu
+              filters={filters}
+              setFilters={setFilters}
+              resetPagination={resetPagination}
+              defaults={SPOTS_FILTERS_DEFAULTS}
+            />
+          </Card>
+        </div>
       </div>
     </div>
   )

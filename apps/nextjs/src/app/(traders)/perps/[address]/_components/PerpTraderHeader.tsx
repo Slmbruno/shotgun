@@ -1,8 +1,9 @@
 "use client"
 
 import React, { useMemo } from "react"
+import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Edit, Link, Share2 } from "lucide-react"
+import { ArrowLeft, Edit, Share2 } from "lucide-react"
 import { parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
@@ -73,18 +74,23 @@ const TraderHeader = () => {
             <ArrowLeft className="size-5" />
           </Link>
 
-          <Identicon string={address} size={24} />
+          <div className="flex items-center gap-2">
+            <Identicon string={address} size={32} />
 
-          {favoritesQuery.isLoading ? (
-            <Skeleton className="h-8 w-40" />
-          ) : favoriteUser ? (
-            <div className="flex items-center gap-2 truncate">
-              <p className="truncate text-base">{favoriteUser.user_name}</p>
-              <p className="text-xs text-[#777E8C]">({formatAddress(address)})</p>
+            <div className="flex flex-col truncate">
+              {favoritesQuery.isLoading ? (
+                <Skeleton className="h-5 w-24" />
+              ) : (
+                <p className="truncate">
+                  {favoriteUser ? favoriteUser.user_name : formatAddress(address)}
+                </p>
+              )}
+              <div className="flex items-center gap-1">
+                <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+                <CopyButton text={address} size={12} />
+              </div>
             </div>
-          ) : (
-            <p className="text-base">{formatAddress(address)}</p>
-          )}
+          </div>
 
           {aggregatedTierStatsQuery.isLoading ? (
             <Skeleton className="flex size-4 rounded-full" />
@@ -92,15 +98,13 @@ const TraderHeader = () => {
             getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
           )}
 
-          <div className="mr-1 h-4 w-px bg-border-secondary" />
-
-          <CopyButton text={address} size={16} />
+          <div className="h-4 w-px bg-border-secondary" />
 
           <FavoritesButton size={16} traderAddress={address} name={favoriteUser?.user_name} />
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={() => copyClipboard(window.location.href)}>
+              <button onClick={() => copyClipboard(window.location.href)} className="p-1">
                 <Share2 size={16} className="stroke-white/30 group-hover:stroke-text" />
               </button>
             </TooltipTrigger>
@@ -110,10 +114,10 @@ const TraderHeader = () => {
             </TooltipContent>
           </Tooltip>
 
-          <FeatureEnabled featureFlag="DEV_ENV">
+          <FeatureEnabled featureFlag="QA_TESTING">
             <Tooltip>
               <TooltipTrigger asChild>
-                <button>
+                <button className="p-1">
                   <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
                 </button>
               </TooltipTrigger>
@@ -125,6 +129,8 @@ const TraderHeader = () => {
           </FeatureEnabled>
 
           <TraderOptions />
+
+          <div className="h-4 w-px bg-border-secondary" />
 
           <div className="relative flex items-center">
             {availableProtocols.map((entry, index) => (
@@ -165,17 +171,17 @@ const TraderHeader = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          {lastSeen[address] && (
-            <FeatureEnabled featureFlag="DEV_ENV">
+          <FeatureEnabled featureFlag="DEV_ENV">
+            {lastSeen[address] && (
               <p className="text-nowrap text-text-muted">
                 Last seen {getEllapsedTime(lastSeen[address])}
               </p>
-            </FeatureEnabled>
-          )}
+            )}
+          </FeatureEnabled>
 
           <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
             <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-              COPY TRADER
+              Copy Trader
             </button>
           </CopyTradeSheet>
         </div>

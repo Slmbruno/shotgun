@@ -12,5 +12,7 @@
   "win_rate": 71.4,
   "pnl": 22176,
   "roi": 173.8,
+  "runtime": 1,
+  "last_trader": 1234234,
   "total_trades": 31
 }

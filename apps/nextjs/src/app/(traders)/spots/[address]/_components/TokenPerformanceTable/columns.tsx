@@ -4,6 +4,7 @@ import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
+import CopyButton from "~/components/ui/CopyButton"
 
 import { TokenAction } from "@shotgun/types/spots"
 import { formatAmount } from "@shotgun/utils/format"
@@ -21,7 +22,11 @@ export const columns = [
           className="size-8 rounded-full border border-border"
         />
         <div>
-          <p className="font-bold">{row.original.token.denom}</p>
+          <div className="flex items-center gap-1">
+            <p className="font-bold">{row.original.token.denom}</p>
+            <CopyButton size={12} text={row.original.token.token_address} />
+          </div>
+
           <p className="text-[#C7CDDA]">{row.original.token.chain}</p>
         </div>
       </div>
@@ -101,11 +106,11 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-text-muted">
         <span className="text-[#80C69A]">
-          {formatAmount(row.original.number_buys, { decimals: 0 })}
+          {formatAmount(row.original.thirty_day_txs.buy, { decimals: 0 })}
         </span>
         /
         <span className="text-[#E57070]">
-          {formatAmount(row.original.number_sells, { decimals: 0 })}
+          {formatAmount(row.original.thirty_day_txs.sell, { decimals: 0 })}
         </span>
       </div>
     ),

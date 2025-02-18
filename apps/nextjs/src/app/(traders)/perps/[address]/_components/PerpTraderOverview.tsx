@@ -50,11 +50,11 @@ const PerpTraderOverview = () => {
   }, [timeSeriesQuery.data, timeSeriesQuery.isLoading])
 
   return (
-    <div className="grid w-full grid-cols-2 gap-2 p-3 lg:mb-8 lg:grid-cols-10 lg:p-0">
+    <div className="grid w-full grid-cols-2 gap-2 p-3 lg:mb-8 lg:grid-cols-12 lg:p-0">
       <Wrapper className="flex items-center justify-between gap-1 lg:col-span-2">
         <div className="flex flex-col gap-1">
           {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell className="!font-bold" value={tierStatsQuery.data?.pnl} />
           )}
@@ -74,7 +74,7 @@ const PerpTraderOverview = () => {
       <Wrapper className="space-y-1 lg:order-5 lg:col-span-2">
         <div>
           {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell percentage className="font-bold" value={tierStatsQuery.data?.roi} />
           )}
@@ -85,7 +85,7 @@ const PerpTraderOverview = () => {
       <Wrapper className="space-y-1 lg:order-2 lg:col-span-2">
         <div>
           {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell
               percentage
@@ -104,7 +104,7 @@ const PerpTraderOverview = () => {
       <Wrapper className="space-y-1 lg:order-6 lg:col-span-2">
         <div>
           {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <p className="font-bold">
               {tierStatsQuery.data?.trade_count ? (
@@ -118,7 +118,7 @@ const PerpTraderOverview = () => {
         <p className="text-[#ABAEB9]">Total Orders</p>
       </Wrapper>
 
-      <Wrapper className="relative col-span-2 row-span-3 flex flex-col lg:order-3 lg:col-span-3">
+      <Wrapper className="relative col-span-2 row-span-3 flex flex-col lg:order-3 lg:col-span-4">
         {isDesktop ? (
           <RankStats protocol={protocol} traderAddress={address} />
         ) : (
@@ -129,7 +129,7 @@ const PerpTraderOverview = () => {
       </Wrapper>
 
       {isDesktop && (
-        <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4 lg:col-span-3">
+        <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4 lg:col-span-4">
           <PortfolioStats traderAddress={address} chain={ChainKeys.ARBITRUM} />
         </Wrapper>
       )}

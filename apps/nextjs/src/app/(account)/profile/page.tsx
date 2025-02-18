@@ -10,9 +10,10 @@ import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import DepositDialog from "../_components/DepositDialog"
 import EditUsernameDialog from "../_components/EditUsernameDialog"
+import WithdrawDialog from "../_components/WithdrawDialog"
 import Card from "~/components/Card"
 import Identicon from "~/components/Identicon"
-import { Button, Skeleton, Switch } from "~/components/ui"
+import { Skeleton, Switch } from "~/components/ui"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -86,9 +87,7 @@ const ProfilePage = () => {
 
               <div className="flex w-full gap-4">
                 <DepositDialog />
-                <Button className="w-full" variant="outline">
-                  Withdraw
-                </Button>
+                <WithdrawDialog />
               </div>
             </div>
 

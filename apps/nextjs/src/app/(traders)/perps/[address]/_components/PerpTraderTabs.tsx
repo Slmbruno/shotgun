@@ -2,20 +2,17 @@
 
 import React, { useEffect, useMemo, useState } from "react"
 import { useParams, usePathname } from "next/navigation"
-import { Filter } from "lucide-react"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTraderActivityFeedQuery } from "../../_hooks"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 
 import { ActivityFeed } from "../../_components"
-import CopiersTable from "../../_components/CopiersTable"
 import ActivityTable from "~/app/(traders)/_components/ActivityTable"
 import HoldingsTable from "~/app/(traders)/my-wallet/[address]/_components/HoldingsTable"
 import RecentPnLTable from "~/app/(traders)/my-wallet/[address]/_components/RecentPnLTable"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
-import { Button } from "~/components/ui"
 
 import { TradeStatus } from "@shotgun/types"
 
@@ -38,15 +35,7 @@ const PerpTraderTabs = () => {
     const tabs = ["Open Orders", "Closed Orders"]
 
     if (pathname.includes("my-wallet")) {
-      tabs.push(
-        "Copy Trade",
-        "Copy Trade Activity",
-        "Recent PnL",
-        "Holdings",
-        "Activity",
-        "Deposit / Widthrawal",
-        "Transaction History"
-      )
+      tabs.push("Recent PnL", "Holdings", "Activity", "Deposit / Withdrawal", "Transaction History")
     }
 
     if (env.NEXT_PUBLIC_DEV_ENV === "true") {
@@ -71,8 +60,6 @@ const PerpTraderTabs = () => {
     }
 
     switch (activeTab) {
-      case "Copy Trade":
-        return <CopiersTable />
       case "Recent PnL":
         return <RecentPnLTable />
       case "Holdings":
@@ -95,21 +82,14 @@ const PerpTraderTabs = () => {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between">
-        <MainTab
-          role="perp-trader-tab"
-          className="mb-3 ml-4 w-fit"
-          activeTab={activeTab}
-          onChange={setActiveTab}
-          tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
-        />
-
-        <Button variant="outline" size="sm" className="gap-2">
-          <Filter size={16} className="stroke-text-secondary" />
-          Filters
-        </Button>
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <MainTab
+        role="perp-trader-tab"
+        className="ml-4 w-fit"
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+      />
 
       {renderSelectedTab()}
     </div>

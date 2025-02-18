@@ -14,14 +14,12 @@ type Props = {
   children: React.ReactNode
 }
 
-const CopyTradeSheet = ({ data, children, title = "Copy Trade" }: Props) => {
+const CopyTradeSheet = ({ data, children, title = "Copy Trader" }: Props) => {
   return (
     <Sheet>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="flex flex-col">
-        <SheetTitle className="flex items-center gap-2 bg-white/[0.02] font-bold">
-          {title}
-        </SheetTitle>
+        <SheetTitle className="flex items-center gap-2 font-bold">{title}</SheetTitle>
 
         <CopyTradeForm address={data?.wallet_address} />
       </SheetContent>

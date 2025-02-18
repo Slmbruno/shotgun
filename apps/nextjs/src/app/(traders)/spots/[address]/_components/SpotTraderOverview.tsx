@@ -8,20 +8,16 @@ import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import PortfolioStats from "~/app/(traders)/perps/[address]/_components/PortfolioStats"
-import RankStats from "~/app/(traders)/perps/[address]/_components/RankStats"
-import StatsCarousel from "~/app/(traders)/perps/[address]/_components/StatsCarousel"
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
 import { ChainKeys } from "@shotgun/types/chains"
-import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import mockdata from "./mockdata.json"
-import tierData from "./mockdata2.json"
 
 interface WrapperProps {
   children: React.ReactNode
@@ -37,7 +33,6 @@ const isDev = env.NEXT_PUBLIC_DEV_ENV === "true"
 const chain = ChainKeys.SOLANA
 
 const SpotTraderOverview = () => {
-  const tierStatsQuery = { data: tierData, isLoading: false }
   const { address } = useParams<{ address: string }>()
 
   const [{ tier }] = useSpotTraderParams()
@@ -51,7 +46,7 @@ const SpotTraderOverview = () => {
   const spotAddressStatsQuery = isDev ? apiQuery : { data: mockdata, isLoading: false }
 
   return (
-    <div className="grid w-full grid-cols-2 gap-3 p-3 lg:mb-8 lg:grid-cols-7 lg:gap-2 lg:p-0">
+    <div className="grid w-full grid-cols-2 gap-3 p-3 lg:mb-8 lg:grid-cols-9 lg:gap-2 lg:p-0">
       <Wrapper className="space-y-1">
         <div>
           {spotAddressStatsQuery.isLoading ? (
@@ -80,7 +75,7 @@ const SpotTraderOverview = () => {
       <Wrapper className="space-y-1 lg:order-6">
         <div>
           {spotAddressStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell
               percentage
@@ -96,7 +91,7 @@ const SpotTraderOverview = () => {
       <Wrapper className="space-y-1 lg:order-7">
         <div>
           {spotUnrealizedStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell
               percentage
@@ -115,8 +110,8 @@ const SpotTraderOverview = () => {
 
       <Wrapper className="space-y-1">
         <div>
-          {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+          {spotAddressStatsQuery.isLoading ? (
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.win_rate} />
           )}
@@ -127,7 +122,7 @@ const SpotTraderOverview = () => {
       <Wrapper className="space-y-1 lg:order-8">
         <div>
           {spotAddressStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
+            <Skeleton className="flex h-5 w-32" />
           ) : (
             <p className="font-bold">
               {Number(spotAddressStatsQuery.data?.total_trades)}{" "}
@@ -148,22 +143,13 @@ const SpotTraderOverview = () => {
         <p className="text-[#ABAEB9]">Total Orders</p>
       </Wrapper>
 
-      <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-4">
-        {isDesktop ? (
-          isDev ? (
-            <></>
-          ) : (
-            <RankStats protocol={ProtocolKeys.GMX} traderAddress={address} />
-          )
-        ) : (
-          <div>
-            <StatsCarousel protocol={ProtocolKeys.GMX} traderAddress={address} />
-          </div>
-        )}
+      <Wrapper className="col-span-3 row-span-3 grid place-content-center text-center lg:order-4">
+        <p>Number of Copiers</p>
+        <p className="text-4xl">56</p>
       </Wrapper>
 
       {isDesktop && (
-        <Wrapper className="col-span-2 row-span-3 flex flex-col lg:order-5">
+        <Wrapper className="col-span-3 row-span-3 flex flex-col lg:order-5">
           <PortfolioStats
             traderAddress={"0x4b711234ff5e444024afe00437f1e60dbcd2386a"}
             chain={ChainKeys.SOLANA}
@@ -175,12 +161,10 @@ const SpotTraderOverview = () => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="whitespace-nowrap text-[#ABAEB9]">Last Trade</p>
 
-          {tierStatsQuery.isLoading ? (
+          {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
-          ) : tierStatsQuery.data.first_open_trade ? (
-            <p>{isDev ? "" : "1d"}</p>
           ) : (
-            <span className="text-text-muted">--/--</span>
+            <p>{isDev ? getTimeDifference(apiQuery.data?.last_trade ?? 0) : "1d"}</p>
           )}
         </div>
 
@@ -197,7 +181,7 @@ const SpotTraderOverview = () => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-[#ABAEB9]">Avg. Order</p>
 
-          {tierStatsQuery.isLoading ? (
+          {apiQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
             <p>{formatCurrency(isDev ? apiQuery.data?.avg_order : 4449.2)}</p>
@@ -207,15 +191,15 @@ const SpotTraderOverview = () => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-[#ABAEB9]">Runtime</p>
 
-          {tierStatsQuery.isLoading ? (
+          {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
             <p>
-              {tierStatsQuery.data.first_open_trade ? (
+              {spotAddressStatsQuery.data ? (
                 isDev ? (
-                  ""
+                  getTimeDifference(apiQuery.data?.runtime ?? 0)
                 ) : (
-                  getTimeDifference(tierStatsQuery.data.first_open_trade)
+                  <p>13d</p>
                 )
               ) : (
                 <span className="text-text-muted">--/--</span>
@@ -226,20 +210,20 @@ const SpotTraderOverview = () => {
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-[#ABAEB9]">Profit Rate</p>
-          {tierStatsQuery.isLoading ? (
+          {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
-            <p>{isDev ? "" : formatPercentage(tierStatsQuery.data.profit_rate)}</p>
+            <p>{isDev ? "" : formatPercentage(40)}</p>
           )}
         </div>
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-[#ABAEB9]">Followers</p>
 
-          {tierStatsQuery.isLoading ? (
+          {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
-            <p>{isDev ? "" : tierStatsQuery.data.number_followers}</p>
+            <p>{isDev ? "" : 2}</p>
           )}
         </div>
       </Wrapper>

@@ -1,21 +1,22 @@
 "use client"
 
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowDown, ArrowUp, Circle, RefreshCcw, Square, X } from "lucide-react"
+import { ArrowDown, ArrowUp, Circle, Clock, RefreshCcw, Square, X } from "lucide-react"
 
 import { Cell } from "../../../../../components/tableCells"
-import TransactionCell from "../../../../../components/tableCells/TransactionCell"
 
 import { TradeAction } from "@shotgun/types"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeAction>()
 
 export const columns = [
   columnHelper.display({
-    header: "Time",
+    id: "block_time",
+    header: () => <Clock size={12} className="stroke-text-muted" />,
     enableSorting: true,
-    cell: ({ row }) => <TransactionCell action={row.original} />,
+    cell: ({ row }) => <div>{getTimeDifference(row.original.block_time)}</div>,
   }),
   columnHelper.display({
     header: "Action",

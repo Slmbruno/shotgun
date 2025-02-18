@@ -8,8 +8,6 @@ import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
 import { useIsDesktop } from "~/hooks"
 
 import FiltersMenu from "../../_components/FiltersMenu"
-import MainTab from "../../../../components/MainTab"
-import CopyTradeSheet from "../[address]/_components/CopyTradeSheet"
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
 import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -18,7 +16,6 @@ import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { usePerpsStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
-import CopiersTable from "./CopiersTable"
 import FlashBuySheet from "./FlashBuySheet"
 import ProtocolsDialog from "./ProtocolsDialog"
 import SortPopover from "./SortPopover"
@@ -34,89 +31,59 @@ const navItems: BottomMenuRoute[] = [
 const Dashboard = () => {
   const [bottomTab, setBottomTab] = useState("Futures Traders")
 
-  const [{ tier, activeTab, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
-    usePerpsParams()
+  const [{ tier, openOrders, protocols, sortBy, sortDir, page, pageSize }] = usePerpsParams()
 
   const isDesktop = useIsDesktop()
 
   const filters = usePerpsStore((s) => s.filters)
   const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
-  const tradersQuery = useTradersQuery(
-    apiBaseUrl,
-    {
-      tier,
-      page,
-      sortBy,
-      sortDir,
-      protocols,
-      traderAddresses: [],
-      limit: pageSize,
-      offset: pageSize * page,
-      hasOpenTrade: openOrders,
-      filters: Object.values(filters).filter((filter) => filter.isActive),
-    },
-    { enabled: Boolean(activeTab === "discovery") }
-  )
+  const tradersQuery = useTradersQuery(apiBaseUrl, {
+    tier,
+    page,
+    sortBy,
+    sortDir,
+    protocols,
+    traderAddresses: [],
+    limit: pageSize,
+    offset: pageSize * page,
+    hasOpenTrade: openOrders,
+    filters: Object.values(filters).filter((filter) => filter.isActive),
+  })
 
-  const traderInsightsQuery = useTraderInsightsQuery(
-    apiBaseUrl,
-    { tier, protocols, filters: Object.values(filters).filter((filter) => filter.isActive) },
-    { enabled: activeTab === "discovery" }
-  )
+  const traderInsightsQuery = useTraderInsightsQuery(apiBaseUrl, {
+    tier,
+    protocols,
+    filters: Object.values(filters).filter((filter) => filter.isActive),
+  })
 
   if (isDesktop)
     return (
       <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
         <FeatureEnabled featureFlag="QA_TESTING">
           <div className="flex items-center justify-between">
-            <MainTab
-              activeTab={activeTab}
-              className="ml-4 w-fit"
-              onChange={(val) => setParams({ activeTab: val })}
-              tabs={[
-                { label: "Trader Discovery", value: "discovery" },
-                { label: "Copy Trade", value: "copiers" },
-              ]}
-            />
-
-            {activeTab === "discovery" ? (
-              <FlashBuySheet />
-            ) : (
-              <CopyTradeSheet title="Create Copy Trade">
-                <button className="flex items-center gap-2 rounded-md border border-[#7C95F0] px-2 py-1 text-[#7C95F0]">
-                  Create Copy Trade
-                </button>
-              </CopyTradeSheet>
-            )}
+            <h2 className="text-base font-semibold text-[#C7CDDA]">Trader Discovery</h2>
+            <FlashBuySheet />
           </div>
         </FeatureEnabled>
 
         <div className="flex min-h-0 flex-1 gap-2">
-          {activeTab === "discovery" ? (
-            <>
-              <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
+          <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
 
-              <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-                <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
-                  <FiltersMenu
-                    defaults={PERPS_FILTERS_DEFAULTS}
-                    filters={filters}
-                    setFilters={setFilters}
-                    resetPagination={resetPagination}
-                  />
-                </Card>
+          <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
+            <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
+              <FiltersMenu
+                defaults={PERPS_FILTERS_DEFAULTS}
+                filters={filters}
+                setFilters={setFilters}
+                resetPagination={resetPagination}
+              />
+            </Card>
 
-                <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
-                  <TraderInsights query={traderInsightsQuery} />
-                </Card>
-              </div>
-            </>
-          ) : (
-            <FeatureEnabled featureFlag="QA_TESTING">
-              <CopiersTable />
-            </FeatureEnabled>
-          )}
+            <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
+              <TraderInsights query={traderInsightsQuery} />
+            </Card>
+          </div>
         </div>
       </div>
     )

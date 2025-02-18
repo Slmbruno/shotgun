@@ -1,11 +1,14 @@
 "use client"
 
-import React, { useCallback, useState } from "react"
+import React, { useCallback, useMemo, useState } from "react"
+import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
+import { useTradeActivityQuery } from "@shotgun/hooks/spots"
 import { useColumnVisibility } from "~/hooks"
 
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -20,32 +23,20 @@ import {
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "@shotgun/types/chains"
-import { TokenAction } from "@shotgun/types/spots"
+import { TokenAction, TradeActivity } from "@shotgun/types/spots"
 import { cn } from "@shotgun/utils"
 
+import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import SpotDetailsSheet from "../TokenPerformanceTable/SpotDetailsSheet"
 import { columns } from "./columns"
-import data from "./mockdata.json"
-
-export type TempTokenActionA = {
-  name: string
-  chain: ChainKeys
-  image: string
-  unrealized_pnl: number | null
-  realized_pnl: number | null
-  holdings: number
-  buy_amount: number
-  avg_buy_price: number
-  avg_sell_price: number
-  sell_amount: number
-  buy_orders: number
-  sell_orders: number
-}
+import mockdata from "./mockdata.json"
 
 const TradeActivityTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedSpot, setSelectedSpot] = useState<TempTokenActionA | null>(null)
+  const [selectedSpot, setSelectedSpot] = useState<TradeActivity | null>(null)
+
+  const { address } = useParams<{ address: string }>()
 
   const [{ page, pageSize }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -54,12 +45,43 @@ const TradeActivityTable = () => {
   })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
+    useCallback(
+      () => ({
+        Actions: env.NEXT_PUBLIC_QA_TESTING === "true",
+      }),
+      []
+    )
+  )
+  const { data: apiData, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
+    chain: ChainKeys.SOLANA,
+    limit: page,
+    offset: pageSize,
+    walletAddress: address,
+  })
+
+  const data = useMemo(() => {
+    if (env.NEXT_PUBLIC_DEV_ENV !== "true") {
+      return mockdata as unknown as TradeActivity[]
+    }
+
+    if (isLoading) {
+      return Array(pageSize).fill({}) as TradeActivity[]
+    }
+
+    return apiData ?? []
+  }, [apiData, isLoading, pageSize])
+
+  const columnsData = useMemo(
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-8 w-full" /> }))
+        : columns,
+    [isLoading]
   )
 
-  const table = useReactTable<TempTokenActionA>({
-    data: data as TempTokenActionA[],
-    columns,
+  const table = useReactTable<TradeActivity>({
+    data,
+    columns: columnsData,
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
@@ -69,15 +91,15 @@ const TradeActivityTable = () => {
 
   const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    spot: TempTokenActionA
+    spot: TradeActivity
   ) => {
     e.stopPropagation()
 
-    // if (isLoading) return
+    if (isLoading) return
 
     setSelectedSpot(spot)
     setIsDialogOpen(true)
-    await setParams({ spotAddress: spot.name })
+    await setParams({ spotAddress: spot.token.token_address })
   }
 
   const handleDialogClose = async () => {

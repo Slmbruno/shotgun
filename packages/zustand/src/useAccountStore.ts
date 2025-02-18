@@ -2,6 +2,7 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -48,14 +49,6 @@ type ConnectedWallet = {
   balance: number
   createdAt: number
 } | null
-
-export type Wallet = {
-  apiKey: string
-  protocolKey: ProtocolKeys
-  createdAt: number
-  address: string
-  name?: string
-}
 
 export interface AccountStoreState {
   username: string | null

@@ -2,7 +2,6 @@ import { ChainKeys } from "../chains"
 
 export type SpotToken = {
   denom: string
-  name: string
   image: string
   chain: ChainKeys
   token_address: string
@@ -15,6 +14,8 @@ export type Spot = {
   avg_order: number
   total_trades: number
   win_rate: number
+  runtime: number
+  last_trade: number
   avg_volume?: number
 }
 
@@ -34,4 +35,19 @@ export type TokenAction = {
   holdings_in_usd: number
   buy_avg_price: number
   sell_avg_price: number
+  thirty_day_txs: {
+    buy: number
+    sell: number
+  }
+}
+
+export type TradeActivity = {
+  chain: ChainKeys
+  wallet_address: string
+  token: SpotToken
+  block_number: number
+  block_time: number
+  action_type: string
+  amount: number
+  price: number
 }

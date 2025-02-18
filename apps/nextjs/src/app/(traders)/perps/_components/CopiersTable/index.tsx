@@ -57,7 +57,7 @@ const CopiersTable = () => {
     useCallback(
       () => ({
         "Open Positions": !isSpot,
-        "Copied By": pathname.includes("copy-trading"),
+        "Copied By": pathname.includes("copy-trade"),
         Actions: env.NEXT_PUBLIC_QA_TESTING === "true",
       }),
       [isSpot, pathname]
@@ -148,7 +148,7 @@ const CopiersTable = () => {
       {selectedTrade && (
         <CopierSheet
           key={selectedTrade}
-          copierAddress={selectedTrade}
+          address={selectedTrade}
           isOpen={isDialogOpen}
           onClose={() => setIsDialogOpen(false)}
         />

@@ -79,7 +79,7 @@ const SpotDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
         <SheetHeader>
-          <DialogTitle />
+          <DialogTitle>Trade Details</DialogTitle>
           <SheetDescription />
         </SheetHeader>
 

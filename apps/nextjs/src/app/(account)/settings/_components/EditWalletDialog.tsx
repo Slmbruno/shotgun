@@ -1,7 +1,6 @@
 import React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Edit } from "lucide-react"
-import { Wallet } from "node_modules/@shotgun/zustand/src/useAccountStore"
+import { Pen } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -24,6 +23,7 @@ import {
   FormMessage,
 } from "~/components/ui/Form"
 
+import { Wallet } from "@shotgun/types/account"
 import { useAccountStore } from "@shotgun/zustand"
 
 const formSchema = z.object({ name: z.string().min(1, { message: "Required" }) })
@@ -50,8 +50,8 @@ const EditWalletDialog = ({ wallet }: Props) => {
 
   return (
     <Dialog>
-      <DialogTrigger className="grid place-content-center p-1">
-        <Edit size={12} />
+      <DialogTrigger>
+        <Pen size={16} />
       </DialogTrigger>
 
       <DialogContent>

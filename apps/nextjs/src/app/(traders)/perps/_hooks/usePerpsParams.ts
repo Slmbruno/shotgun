@@ -12,12 +12,9 @@ import { sortByArray } from "../_components/TradersTable"
 import { SortDir, Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
-const tabs = ["discovery", "copiers"] as const
-
 const usePerpsParams = () => {
   return useQueryStates({
     listIdx: parseAsInteger,
-    activeTab: parseAsStringLiteral(tabs).withDefault("discovery"),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),

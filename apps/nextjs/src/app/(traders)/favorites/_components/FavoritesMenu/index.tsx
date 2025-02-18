@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import { useMutationState } from "@tanstack/react-query"
-import { Edit, Ellipsis, Plus, Trash2 } from "lucide-react"
+import { Ellipsis, Pen, Plus, Trash2 } from "lucide-react"
 import { parseAsInteger, useQueryState } from "nuqs"
 
 import { useDeleteListMutation, useGetUserLists } from "../../_hooks"
@@ -46,8 +46,8 @@ const FavoritesMenu = () => {
       <AddListDialog>
         <DialogTrigger asChild className="w-full">
           <button className="flex w-full items-center gap-3 border-y border-border-background px-4 py-[10px]">
-            <Plus size={16} className="stroke-primary" />
-            <p className="font-semibold text-primary">Add List</p>
+            <Plus size={16} />
+            <p className="font-medium">Create new list</p>
           </button>
         </DialogTrigger>
       </AddListDialog>
@@ -143,7 +143,7 @@ function List({ list, index, className }: ListProps) {
                 onClick={(e) => e.stopPropagation()}
                 className="flex w-full items-center gap-2 p-3 text-text-secondary hover:text-white"
               >
-                <Edit size={16} />
+                <Pen size={16} />
                 <p>Rename</p>
               </DialogTrigger>
             </EditListDialog>
@@ -155,7 +155,7 @@ function List({ list, index, className }: ListProps) {
               }}
               className="flex items-center gap-2 p-3 text-text-secondary hover:text-white"
             >
-              <Trash2 size={16} />
+              <Trash2 size={16} className="stroke-[#EB7678]" />
               <p>Delete</p>
             </button>
           </div>

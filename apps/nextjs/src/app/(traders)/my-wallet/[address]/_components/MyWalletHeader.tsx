@@ -1,17 +1,18 @@
 import React, { useMemo } from "react"
 import { useParams } from "next/navigation"
-import { Edit, OctagonX, Share2 } from "lucide-react"
+import { Share2 } from "lucide-react"
 
+import useMyWalletParams from "../_hooks"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import usePerpTraderParams from "~/app/(traders)/perps/[address]/_hooks/usePerpTraderParams"
-import { useCurrencyFormatter } from "~/hooks"
 
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
-import WalletSettingsSheet from "~/app/(account)/manage-wallets/_components/WalletSettingsSheet"
+import WithdrawDialog from "~/app/(account)/_components/WithdrawDialog"
+import WalletSettingsSheet from "~/app/(account)/settings/_components/WalletSettingsSheet"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
-import { Button, Image, Skeleton } from "~/components/ui"
+import { Button, Image, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import {
   Select,
@@ -20,23 +21,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/Select"
-import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, tierLabelMap } from "@shotgun/types"
-import { cn, getEllapsedTime, getTraderTag } from "@shotgun/utils"
+import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
-import { env } from "~/env"
-import { copyClipboard } from "~/utils"
 
 const MyWalletHeader = () => {
+  const [tab, setTab] = useMyWalletParams()
+
   const [{ protocol, tier }, setParams] = usePerpTraderParams()
 
-  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
   const { address } = useParams<{ address: string }>()
 
   const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
@@ -53,101 +52,36 @@ const MyWalletHeader = () => {
 
   const myWallet = useMemo(() => wallets.find((w) => w.address === address), [address, wallets])
 
-  const { formatCurrency } = useCurrencyFormatter()
-
   return (
-    <div className="mb-4 flex items-center justify-between gap-20">
+    <div className="mb-5 flex items-center justify-between gap-20">
       <div>
         <div className="flex items-center gap-3 truncate">
-          <Identicon string={address} size={24} />
+          <div className="flex items-center gap-2 p-2">
+            <Identicon string={address} size={32} />
 
-          <div className="flex items-center gap-2 truncate">
-            <p className="truncate text-base">
-              {/* //TODO */}
-              {myWallet?.name !== "" ? myWallet?.name : formatAddress(myWallet.address || "")}
-            </p>
-            <p className="text-xs text-[#777E8C]">({formatAddress(address)})</p>
+            <div className="flex flex-col truncate">
+              <p className="truncate">{formatAddress(address)}</p>
+              <div className="flex items-center gap-1">
+                <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+                <CopyButton text={address} size={12} />
+              </div>
+            </div>
           </div>
 
-          {aggregatedTierStatsQuery.isLoading ? (
-            <Skeleton className="flex size-4 rounded-full" />
-          ) : (
-            getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
-          )}
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <div className="mr-5">
+              <p className="font-semibold">102 SOL</p>
+              <p className="text-muted-foreground">Wallet Balance · Solana</p>
+            </div>
 
-          <div className="mr-1 h-4 w-px bg-border-secondary" />
-
-          {(env.NEXT_PUBLIC_DEV_ENV === "true" || myWallet) && (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button>
-                  <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
-                </button>
-              </TooltipTrigger>
-
-              <TooltipContent>
-                <p>Edit</p>
-              </TooltipContent>
-            </Tooltip>
-          )}
-
-          <CopyButton text={address} size={16} />
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button onClick={() => copyClipboard(window.location.href)}>
-                <Share2 size={16} className="stroke-white/30 group-hover:stroke-text" />
-              </button>
-            </TooltipTrigger>
-
-            <TooltipContent>
-              <p>Share</p>
-            </TooltipContent>
-          </Tooltip>
-
-          <WalletSettingsSheet />
-
-          <FeatureEnabled featureFlag="DEV_ENV">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button>
-                  <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
-                </button>
-              </TooltipTrigger>
-
-              <TooltipContent>
-                <p>Blacklist</p>
-              </TooltipContent>
-            </Tooltip>
+            <div className="flex gap-4">
+              <DepositDialog />
+              <WithdrawDialog />
+            </div>
           </FeatureEnabled>
 
-          <div className="relative flex items-center">
-            {availableProtocols.map((entry, index) => (
-              <button
-                key={index}
-                className="size-6 cursor-pointer disabled:pointer-events-none"
-                name="size-6 cursor-pointer disabled:pointer-events-none"
-                disabled={availableProtocols.length === 1}
-                onClick={() => setParams({ protocol: protocol !== entry ? entry : null })}
-              >
-                <Image
-                  key={index}
-                  alt="icon"
-                  width={28}
-                  height={28}
-                  src={PROTOCOLS[entry].image}
-                  className={cn(
-                    "size-6 shrink-0 rounded-full bg-black transition-all hover:scale-110",
-                    protocol === entry ? "border-primary" : "border-border",
-                    { "-ml-2": index > 0 }
-                  )}
-                />
-              </button>
-            ))}
-          </div>
-
           <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger size="sm" className="lg:w-24">
+            <SelectTrigger className="lg:w-24">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -158,36 +92,52 @@ const MyWalletHeader = () => {
               ))}
             </SelectContent>
           </Select>
+
+          <TabSwitch
+            role="perps-spot-switch"
+            activeTab={tab}
+            onChange={setTab}
+            tabs={[
+              { value: "Perps", label: "Perps" },
+              { value: "Spot", label: "Spot" },
+            ]}
+          />
+
+          {tab === "Perps" && (
+            <div className="relative flex items-center">
+              {availableProtocols.map((entry, index) => (
+                <button
+                  key={index}
+                  className="size-6 cursor-pointer disabled:pointer-events-none"
+                  name="size-6 cursor-pointer disabled:pointer-events-none"
+                  disabled={availableProtocols.length === 1}
+                  onClick={() => setParams({ protocol: protocol !== entry ? entry : null })}
+                >
+                  <Image
+                    key={index}
+                    alt="icon"
+                    width={28}
+                    height={28}
+                    src={PROTOCOLS[entry].image}
+                    className={cn(
+                      "size-6 shrink-0 rounded-full bg-black transition-all hover:scale-110",
+                      protocol === entry ? "border-primary" : "border-border",
+                      { "-ml-2": index > 0 }
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {myWallet && (
-        <FeatureEnabled featureFlag="QA_TESTING">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3">
-              <p className="text-4xl font-bold">{formatCurrency(123.23)}</p>
-              <div className="text-base">
-                <p>Remaining in wallet</p>
-                <p>USDC deposited on Arbitrum</p>
-              </div>
-            </div>
-
-            <div className="flex w-full gap-4">
-              <DepositDialog />
-              <Button className="w-full" variant="outline">
-                Withdraw
-              </Button>
-            </div>
-          </div>
-        </FeatureEnabled>
-      )}
-
       <div className="flex items-center gap-4">
-        {lastSeen[address] && env.NEXT_PUBLIC_DEV_ENV === "true" && (
-          <p className="text-nowrap text-text-muted">
-            Last seen {getEllapsedTime(lastSeen[address])}
-          </p>
-        )}
+        {myWallet && <WalletSettingsSheet wallet={myWallet} title />}
+
+        <Button variant="outline" className="gap-2">
+          <Share2 className="size-4" /> Share
+        </Button>
 
         <FeatureEnabled featureFlag="QA_TESTING">
           <CopyTradeSheet>

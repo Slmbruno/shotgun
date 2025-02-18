@@ -22,6 +22,7 @@ export const usePulsarApi = (baseUrl: string, address: string, chain: ChainKeys)
 
       return handleApiResponse(res)
     },
+    retry: 0, // TODO
   })
 }
 

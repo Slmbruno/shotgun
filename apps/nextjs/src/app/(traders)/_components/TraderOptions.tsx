@@ -7,7 +7,7 @@ const TraderOptions = () => {
   return (
     <FeatureEnabled featureFlag="QA_TESTING">
       <Popover>
-        <PopoverTrigger>
+        <PopoverTrigger className="p-1">
           <Ellipsis size={16} className="stroke-white/30 group-hover:stroke-text" />
         </PopoverTrigger>
 

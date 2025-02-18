@@ -18,9 +18,7 @@ const DepositDialog = ({ title, variant }: { title?: string; variant?: boolean }
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant={variant ? "outline" : "default"} className="w-full">
-          {title ?? "Deposit"}
-        </Button>
+        <Button variant={variant ? "outline" : "default"}>{title ?? "Deposit"}</Button>
       </DialogTrigger>
 
       <DialogContent>

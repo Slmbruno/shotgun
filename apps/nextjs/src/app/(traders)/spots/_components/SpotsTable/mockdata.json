@@ -8,6 +8,8 @@
       "total_trades": 31,
       "wins": 20,
       "losses": 11,
+      "runtime": 1243,
+      "last_trade": 2222,
       "avg_order": 4449.2
     },
     {
@@ -17,6 +19,8 @@
       "win_rate": 83.3,
       "total_trades": 25,
       "wins": 10,
+      "runtime": 1243,
+      "last_trade": 2222,
       "losses": 15,
       "avg_order": 90.5
     },
@@ -26,6 +30,8 @@
       "pnl": 2117.4,
       "win_rate": 100,
       "total_trades": 13,
+      "runtime": 1243,
+      "last_trade": 2222,
       "wins": 2,
       "losses": 11,
       "avg_order": 280.4
@@ -37,6 +43,8 @@
       "pnl": 21000,
       "win_rate": 66.7,
       "total_trades": 131,
+      "runtime": 1243,
+      "last_trade": 2222,
       "wins": 63,
       "losses": 68,
       "avg_order": 479.5
@@ -48,6 +56,8 @@
       "win_rate": 60,
       "total_trades": 21,
       "wins": 14,
+      "runtime": 1243,
+      "last_trade": 2222,
       "losses": 7,
       "avg_order": 992
     },
@@ -56,6 +66,8 @@
       "roi": -4.8,
       "pnl": -96.4,
       "win_rate": 87,
+      "runtime": 1243,
+      "last_trade": 2222,
       "total_trades": 33,
       "wins": 13,
       "losses": 20,
@@ -68,6 +80,8 @@
       "win_rate": 67.02,
       "total_trades": 255,
       "wins": 98,
+      "runtime": 1243,
+      "last_trade": 2222,
       "losses": 157,
       "avg_order": 1990.6
     },
@@ -79,6 +93,8 @@
       "total_trades": 2,
       "wins": 1,
       "losses": 1,
+      "runtime": 1243,
+      "last_trade": 2222,
       "avg_order": 128.5
     },
     {
@@ -87,6 +103,8 @@
       "pnl": 444.6,
       "win_rate": 100,
       "total_trades": 21,
+      "runtime": 1243,
+      "last_trade": 2222,
       "wins": 15,
       "losses": 6,
       "avg_order": 213.8
@@ -97,6 +115,8 @@
       "pnl": 23500,
       "win_rate": 58.8,
       "total_trades": 103,
+      "runtime": 1243,
+      "last_trade": 2222,
       "wins": 69,
       "losses": 34,
       "avg_order": 698.6
@@ -106,6 +126,8 @@
       "roi": 175.1,
       "pnl": 5480.9,
       "win_rate": 68.8,
+      "runtime": 1243,
+      "last_trade": 2222,
       "total_trades": 52,
       "wins": 21,
       "losses": 31,
@@ -116,6 +138,8 @@
       "roi": 174.2,
       "pnl": 11934,
       "win_rate": 92.3,
+      "runtime": 1243,
+      "last_trade": 2222,
       "total_trades": 31,
       "wins": 13,
       "losses": 18,
@@ -128,6 +152,8 @@
       "win_rate": 81.5,
       "total_trades": 93,
       "wins": 73,
+      "runtime": 1243,
+      "last_trade": 2222,
       "losses": 20,
       "avg_order": 185.1
     },
@@ -138,6 +164,8 @@
       "win_rate": 63.9,
       "total_trades": 309,
       "wins": 183,
+      "runtime": 1243,
+      "last_trade": 2222,
       "losses": 126,
       "avg_order": 195.1
     },
@@ -147,6 +175,8 @@
       "pnl": 17832,
       "win_rate": 54.1,
       "total_trades": 223,
+      "runtime": 1243,
+      "last_trade": 2222,
       "wins": 94,
       "losses": 129,
       "avg_order": 272.1

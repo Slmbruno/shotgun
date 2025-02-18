@@ -1,5 +1,6 @@
 export { default as useSpotStatsQuery } from "./useSpotStatsQuery"
 export { default as useSpotSearchMutation } from "./useSpotSearchMutation"
+export { default as useTradeActivityQuery } from "./useTradeActivityQuery"
 export { default as useSpotAddressStatsQuery } from "./useSpotAddressStatsQuery"
 export { default as useSpotTokenActionsQuery } from "./useSpotTokenActionsQuery"
 export { default as useSpotUnrealizedStatsQuery } from "./useSpotUnrealizedStatsQuery"

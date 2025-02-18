@@ -1,5 +1,3 @@
-import Head from "next/head"
-
 import Dashboard from "./_components/Dashboard"
 
 export const metadata = {
@@ -9,10 +7,6 @@ export const metadata = {
 const Perps = () => {
   return (
     <div className="flex size-full flex-col">
-      <Head>
-        <title>Perps Traders</title>
-      </Head>
-
       <Dashboard />
     </div>
   )

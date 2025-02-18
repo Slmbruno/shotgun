@@ -37,7 +37,7 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
           <CopierSheet
             isOpen={isOpen}
             defaultTab="Settings"
-            copierAddress={data.wallet_address}
+            address={data.wallet_address}
             onClose={() => setIsOpen(false)}
           />
         </>
@@ -71,7 +71,7 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
         <CopierSheet
           isOpen={isOpen}
           defaultTab="Settings"
-          copierAddress={data.wallet_address}
+          address={data.wallet_address}
           onClose={() => setIsOpen(false)}
         />
       </>

@@ -47,7 +47,7 @@ const CopyTradeActionsCell = ({ edit = true, address }: Props) => {
           <CopierSheet
             isOpen={isOpen}
             onClose={() => setIsOpen(!isOpen)}
-            copierAddress={address}
+            address={address}
             defaultTab="Settings"
           />
         </>

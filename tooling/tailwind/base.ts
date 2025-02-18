@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       spacing: {
-        header: "52px",
+        header: "64px",
         "mobile-header": "48px",
         container: "1330px",
         sidebar: "240px",
@@ -40,7 +40,7 @@ export default {
         foreground: {
           DEFAULT: "#ECEFF6",
         },
-        muted: { foreground: "#A9B0D1" },
+        muted: { foreground: "#A1A1AA" },
         background: {
           DEFAULT: "#0F1321",
           surface: "#181A27",

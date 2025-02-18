@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Edit, HelpCircle } from "lucide-react"
+import { ChevronUp, HelpCircle } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
@@ -33,6 +33,7 @@ type Props = {
 const DEFAULTS = [0.01, 0.1, 0.5, 1]
 
 const CopyTradeForm = ({ address, showAddress = true }: Props) => {
+  const [showExtendedOptions, setShowExtendedOptions] = useState(false)
   const [activeTab, setActiveTab] = useState("Copy Buy/Sells")
   const [buyTab, setBuyTab] = useState<"Amount" | "Percentage" | "Exact">("Amount")
   const [spendingLimits, setSpendingLimits] = useState(false)
@@ -210,26 +211,50 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
       </form>
 
       <div className="w-full px-4">
-        <div className="flex justify-between">
-          <div className="flex items-center gap-1">
+        <div className="flex items-center justify-between">
+          <div className="flex gap-4">
             <p className="text-text-muted">
-              Slippage <span className="text-white underline">AUTO</span>
+              Slippage <span className="text-white">AUTO</span>
             </p>
-            <Edit size={12} />
-          </div>
-          <div className="flex items-center gap-1">
             <p className="text-text-muted">
-              PRIO <span className="text-white underline">AUTO</span>
+              PRIO <span className="text-white">AUTO</span>
             </p>
-            <Edit size={12} />
-          </div>
-          <div className="flex items-center gap-1">
             <p className="text-text-muted">
-              MEV <span className="text-white underline">AUTO</span>
+              MEV <span className="text-white">AUTO</span>
             </p>
-            <Edit size={12} />
           </div>
+
+          <button onClick={() => setShowExtendedOptions(!showExtendedOptions)}>
+            <ChevronUp />
+          </button>
         </div>
+
+        {showExtendedOptions && (
+          <div className="mt-4 space-y-2">
+            <div className="flex justify-between">
+              <p className="text-muted-foreground">Slippage</p>
+
+              <div className="flex gap-2">
+                <Button variant="outline">Auto</Button>
+                <Input value={0} sufix="%" />
+              </div>
+            </div>
+
+            <div className="flex justify-between">
+              <p className="text-muted-foreground">Priority Fee (SOL)</p>
+
+              <div className="flex gap-2">
+                <Button variant="outline">x12</Button>
+                <Input value={0} sufix="SOL" />
+              </div>
+            </div>
+
+            <div className="flex justify-between">
+              <p className="text-muted-foreground">Trailing Stop Loss</p>
+              <Switch />
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="w-full p-4">

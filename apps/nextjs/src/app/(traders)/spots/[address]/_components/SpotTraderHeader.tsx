@@ -1,8 +1,9 @@
 "use client"
 
 import React, { useMemo } from "react"
+import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ArrowLeft, Edit, Link, Share2 } from "lucide-react"
+import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
 import useSpotTraderParams from "../_hooks/useSpotTraderParams"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
@@ -51,6 +52,7 @@ const SpotTraderHeader = () => {
     protocol: null,
     tier,
   })
+
   const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
     tier,
@@ -71,23 +73,29 @@ const SpotTraderHeader = () => {
         <div className="flex items-center gap-4">
           <Link
             href="/spots"
-            className="flex cursor-pointer items-center gap-3 text-text-secondary hover:text-text"
+            className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
           >
-            <ArrowLeft className="size-6" />
+            <ArrowLeft className="size-5" />
           </Link>
 
-          <Identicon string={address} size={24} />
+          <div className="flex items-center gap-2">
+            <Identicon string={address} size={32} />
 
-          {favoritesQuery.isLoading ? (
-            <Skeleton className="h-8 w-40" />
-          ) : favoriteUser ? (
-            <div className="flex items-end gap-2 truncate">
-              <p className="truncate text-base">{favoriteUser.user_name}</p>
-              <p className="text-xs text-[#777E8C]">({formatAddress(address)})</p>
+            <div className="flex flex-col truncate">
+              {favoritesQuery.isLoading ? (
+                <Skeleton className="h-5 w-24" />
+              ) : (
+                <p className="truncate">
+                  {favoriteUser ? favoriteUser.user_name : formatAddress(address)}
+                </p>
+              )}
+              <div className="flex items-center gap-1">
+                <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+                <CopyButton text={address} size={12} />
+              </div>
             </div>
-          ) : (
-            <p className="text-base">{formatAddress(address)}</p>
-          )}
+          </div>
+
           {statsQuery.isLoading ? (
             <Skeleton className="flex size-4 rounded-full" />
           ) : (
@@ -95,8 +103,6 @@ const SpotTraderHeader = () => {
           )}
 
           <div className="mr-1 h-4 w-px bg-border-secondary" />
-
-          <CopyButton text={address} size={16} />
 
           <FavoritesButton size={16} traderAddress={address} name={favoriteUser?.user_name} />
 

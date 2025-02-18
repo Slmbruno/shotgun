@@ -1,12 +1,13 @@
 import * as React from "react"
 import { flexRender, Header } from "@tanstack/react-table"
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronDown, ChevronLeft, ChevronRight, Filter } from "lucide-react"
 import { SetValues } from "nuqs"
 
 import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { Popover, PopoverContent, PopoverTrigger } from "./Popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./Select"
 import Skeleton from "./Skeleton"
 
@@ -89,7 +90,17 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                 <ChevronDown size={12} className="stroke-primary" />
               </div>
             )}
+
             {flexRender(header.column.columnDef.header, header.getContext())}
+
+            {isBeingSorted && (
+              <Popover>
+                <PopoverTrigger>
+                  <Filter size={12} className="stroke-text-muted hover:stroke-white" />
+                </PopoverTrigger>
+                <PopoverContent>Popover</PopoverContent>
+              </Popover>
+            )}
           </>
         )}
       </th>

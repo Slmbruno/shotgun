@@ -32,8 +32,10 @@ const NotificationsDialog = () => {
   if (wallet) {
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
-        <PopoverTrigger onClick={(e) => e.stopPropagation()} className="grid place-content-center">
-          <Bell size={16} className="shrink-0" />
+        <PopoverTrigger onClick={(e) => e.stopPropagation()} asChild>
+          <Button variant="outline" size="icon" className="!size-10">
+            <Bell size={16} className="shrink-0" />
+          </Button>
         </PopoverTrigger>
 
         <PopoverContent align="end" className="!w-96 text-destructive-focus">
