@@ -13,7 +13,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
       <div
         // TODO fix height calculation
-        style={{ height: `calc(100dvh - ${isDesktop ? 52 : 48}px)` }}
+        style={{ height: `calc(100dvh - ${isDesktop ? 64 : 48}px)` }}
         className="relative mt-mobile-header w-full overflow-auto lg:mt-header"
       >
         {children}
