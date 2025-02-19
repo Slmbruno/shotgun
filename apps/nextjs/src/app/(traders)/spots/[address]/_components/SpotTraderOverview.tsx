@@ -199,7 +199,7 @@ const SpotTraderOverview = () => {
                 isDev ? (
                   getTimeDifference(apiQuery.data?.runtime ?? 0)
                 ) : (
-                  <p>13d</p>
+                  <span>13d</span>
                 )
               ) : (
                 <span className="text-text-muted">--/--</span>

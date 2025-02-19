@@ -48,7 +48,6 @@ const TokenPerformanceTable = () => {
     limit: pageSize,
     offset: page * pageSize,
   })
-  console.log(tableData)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])

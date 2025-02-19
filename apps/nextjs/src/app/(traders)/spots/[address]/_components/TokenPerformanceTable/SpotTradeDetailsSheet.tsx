@@ -164,7 +164,7 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                   <span className="text-xs text-muted-foreground">
                     {isDev
                       ? `(${formatAmount(spot.buy_amount, { abbreviate: true })} ${spot.token.denom}) `
-                      : "443.7k ELIZA"}
+                      : "(443.7k ELIZA) "}
                   </span>
                   {formatCurrency(isDev ? spot.buy_amount * spot.buy_avg_price : 20500, {
                     abbreviate: true,
