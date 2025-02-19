@@ -47,8 +47,8 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
 
   // const { data: tradeDetails } = useSpotTradeDetailsQuery(spotApiBaseUrl, {
   //   chain: ChainKeys.SOLANA,
-  //   tokenAddress: spot.wallet_address,
-  //   walletAddress: spot.token.token_address,
+  //   tokenAddress: spot.token.token_address,
+  //   walletAddress: spot.wallet_address,
   // })
 
   const { data, isLoading } = useTradeTimeSeries(apiBaseUrl, {
