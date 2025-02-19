@@ -35,7 +35,7 @@ import { cn } from "@shotgun/utils"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
-import TradeDetailsSheet from "../TradeDetailsSheet"
+import TradeDetailsSheet from "../PerpsTradeDetailsSheet"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const

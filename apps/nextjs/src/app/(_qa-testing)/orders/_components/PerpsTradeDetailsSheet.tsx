@@ -33,7 +33,7 @@ interface Props {
   onClose: () => void
 }
 
-const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
+const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
 
   const isDesktop = useIsDesktop()
@@ -244,4 +244,4 @@ const TradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   )
 }
 
-export default TradeDetailsSheet
+export default PerpsTradeDetailsSheet

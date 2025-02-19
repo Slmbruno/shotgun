@@ -28,7 +28,7 @@ import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import SpotDetailsSheet from "../TokenPerformanceTable/SpotDetailsSheet"
+import SpotTradeDetailsSheet from "../TokenPerformanceTable/SpotTradeDetailsSheet"
 import { columns } from "./columns"
 import mockdata from "./mockdata.json"
 
@@ -54,8 +54,8 @@ const TradeActivityTable = () => {
   )
   const { data: apiData, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     chain: ChainKeys.SOLANA,
-    limit: page,
-    offset: pageSize,
+    offset: page,
+    limit: pageSize,
     walletAddress: address,
   })
 
@@ -170,7 +170,7 @@ const TradeActivityTable = () => {
       />
 
       {selectedSpot && (
-        <SpotDetailsSheet
+        <SpotTradeDetailsSheet
           spot={selectedSpot as unknown as TokenAction} //TODO
           isOpen={isDialogOpen}
           onClose={handleDialogClose}

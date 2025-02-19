@@ -26,6 +26,8 @@ export type TokenAction = {
   realized_roi: number
   unrealized_pnl: number
   unrealized_roi: number
+  buy_amount: number
+  sell_amount: number
   buy_avg_amount: number
   sell_avg_amount: number
   number_buys: number
@@ -35,6 +37,7 @@ export type TokenAction = {
   holdings_in_usd: number
   buy_avg_price: number
   sell_avg_price: number
+  first_action_timestamp: number
   thirty_day_txs: {
     buy: number
     sell: number

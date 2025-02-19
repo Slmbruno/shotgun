@@ -290,6 +290,7 @@ export enum TradeStatus {
 export type AggregationType = "TOKEN" | "PROTOCOL"
 
 export interface Trade {
+  wallet_address: string
   average_price: number
   close_block_number: number
   close_block_time: number
@@ -315,7 +316,6 @@ export interface Trade {
   roi: number
   size: number
   status: TradeStatus
-  wallet_address: string
 }
 
 export interface TradeAction {

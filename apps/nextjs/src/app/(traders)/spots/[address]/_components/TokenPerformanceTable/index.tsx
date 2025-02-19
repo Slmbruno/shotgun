@@ -29,7 +29,7 @@ import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
 import mockdata from "./mockdata.json"
-import SpotDetailsSheet from "./SpotDetailsSheet"
+import SpotTradeDetailsSheet from "./SpotTradeDetailsSheet"
 
 const TokenPerformanceTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
@@ -48,6 +48,7 @@ const TokenPerformanceTable = () => {
     limit: pageSize,
     offset: page * pageSize,
   })
+  console.log(tableData)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
@@ -154,7 +155,11 @@ const TokenPerformanceTable = () => {
       />
 
       {selectedSpot && (
-        <SpotDetailsSheet spot={selectedSpot} isOpen={isDialogOpen} onClose={handleDialogClose} />
+        <SpotTradeDetailsSheet
+          spot={selectedSpot}
+          isOpen={isDialogOpen}
+          onClose={handleDialogClose}
+        />
       )}
     </TableWrapper>
   )
