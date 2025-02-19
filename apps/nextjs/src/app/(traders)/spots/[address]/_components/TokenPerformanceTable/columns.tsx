@@ -9,6 +9,8 @@ import CopyButton from "~/components/ui/CopyButton"
 import { TokenAction } from "@shotgun/types/spots"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { env } from "~/env"
+
 const columnHelper = createColumnHelper<TokenAction>()
 
 export const columns = [
@@ -106,11 +108,21 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-text-muted">
         <span className="text-[#80C69A]">
-          {formatAmount(row.original.thirty_day_txs.buy, { decimals: 0 })}
+          {formatAmount(
+            env.NEXT_PUBLIC_DEV_ENV === "true"
+              ? row.original.thirty_day_txs.buy
+              : row.original.number_buys,
+            { decimals: 0 }
+          )}
         </span>
         /
         <span className="text-[#E57070]">
-          {formatAmount(row.original.thirty_day_txs.sell, { decimals: 0 })}
+          {formatAmount(
+            env.NEXT_PUBLIC_DEV_ENV === "true"
+              ? row.original.thirty_day_txs.buy
+              : row.original.number_sells,
+            { decimals: 0 }
+          )}
         </span>
       </div>
     ),
