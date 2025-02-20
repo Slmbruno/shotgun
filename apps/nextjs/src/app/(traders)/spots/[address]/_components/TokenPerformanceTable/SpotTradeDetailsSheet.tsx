@@ -234,7 +234,9 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               </Wrapper>
 
               <Wrapper>
-                <p className="text-muted-foreground">Transaction Ratio (30d)</p>
+                <p className="text-muted-foreground">
+                  Transaction Ratio <span className="text-red-400">(30d)</span>
+                </p>
                 {isDev ? (
                   <p className="text-[#80C69A]">
                     {spot.thirty_day_txs.buy} /{" "}

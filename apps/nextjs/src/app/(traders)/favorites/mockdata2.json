@@ -1,0 +1,127 @@
+[
+  {
+    "token": {
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-kNLWzWMSbrtDGHDxeUHxK-Ue6TsLk3GBRe1j31JzSTYleh71",
+      "chain": "SOLANA",
+      "token_address": "wGwKJFjqNpTkcG9W87ghidPD6zJ9gRnnHDtHSPNpump",
+      "denom": "AILOLI"
+    },
+    "unrealized_roi": 94.7,
+    "unrealized_pnl": 5290.2,
+    "realized_roi": 0,
+    "realized_pnl": 0,
+    "holdings_in_usd": 294.6,
+    "holdings": 13300000,
+    "buy_avg_amount": 5584.8,
+    "buy_avg_price": 0.0004,
+    "sell_avg_amount": 0,
+    "sell_avg_price": 0,
+    "number_buys": 1,
+    "number_sells": 0
+  },
+
+  {
+    "token": {
+      "image": "https://cdn1.cdn-telegram.org/file/VkHqaDtBWzlMAAFsNdTG8FlgtGKBOiP-5uLDtNHBH1h24agcnSfDe9BcIAZsJhQsQNo9DUs-a5K43808qdGcmuWXvzQ0SooI0q3uD3vmjuNS0gc1K--OUVT97JQICFGlpor_GhlsuneH9l6HCGL2TkUIqVxtz3D2nQxPxX-zuRXz-nb7HSkvnktwsfFk2yUGZ4Pln7mMsL500fxoGcbtBErC4SFH7ud70c6BQh6lIJatJvM7yfvVC34GJtgo-7UEnDwH-gaMpZt4oe7Fd2sdtWjNQvWABMniy2C6Zj4zD6RKwHCSLwwfkWqYr_wVC7MQrwAmBYjXHhsMUJjRjR_3LA.jpg",
+      "chain": "SOLANA",
+      "token_address": "552wpQEPCdXp2BoHfF6FAwhvhaEeV9zd6FLrtzsjpump",
+      "denom": "Aegis"
+    },
+    "unrealized_roi": -29.3,
+    "unrealized_pnl": -2784.37,
+    "realized_roi": 0,
+    "realized_pnl": 0,
+    "holdings_in_usd": 6722.63,
+    "holdings": 710400,
+    "buy_avg_amount": 9507,
+    "buy_avg_price": 0.0133,
+    "sell_avg_amount": 0,
+    "sell_avg_price": 0,
+    "number_buys": 1,
+    "number_sells": 0
+  },
+  {
+    "token": {
+      "image": "https://www.okx.com/cdn/web3/currency/token/501-DqrcZRHM9JuCUhnLyaWF7rLLjxE5h3MbiG7iferUpump-1.png/type=default_350_0?v=1736510042003",
+      "token_address": "wGwKJFjqNpTkcG9W87ghidPD6zJ9gRnnHDtHSPNpump",
+      "chain": "SOLANA",
+      "denom": "CATG"
+    },
+    "address": "wGwKJFjqNpTkcG9W87ghidPD6zJ9gRnnHDtHSPNpump",
+    "unrealized_roi": 0,
+    "unrealized_pnl": 0,
+    "realized_roi": 189.2,
+    "realized_pnl": 19500,
+    "holdings_in_usd": 0,
+    "holdings": 0,
+    "buy_avg_amount": 10300,
+    "buy_avg_price": 0.0084,
+    "sell_avg_amount": 29700,
+    "sell_avg_price": 0.0244,
+    "number_buys": 1,
+    "number_sells": 4
+  },
+  {
+    "token": {
+      "image": "https://s2.coinmarketcap.com/static/img/coins/64x64/34078.png",
+      "token_address": "5voS9evDjxF589WuEub5i4ti7FWQmZCsAsyD5ucbuRqM",
+      "chain": "SOLANA",
+      "denom": "ELIZA"
+    },
+    "name": "ELIZA",
+    "unrealized_roi": -59.3,
+    "unrealized_pnl": -6434.34,
+    "realized_roi": 10.3,
+    "realized_pnl": 993.54,
+    "holdings_in_usd": 4408.21,
+    "holdings": 95396.01,
+    "buy_avg_amount": 20500,
+    "buy_avg_price": 0.0834,
+    "sell_avg_amount": 10700,
+    "sell_avg_price": 0.0708,
+    "number_buys": 1,
+    "number_sells": 0
+  },
+  {
+    "token": {
+      "image": "https://s2.coinmarketcap.com/static/img/coins/64x64/35048.png",
+      "chain": "SOLANA",
+      "token_address": "8nKP8Vc72pRZB6bhCy8D1UYf6ZjwYT859i6awyinpump",
+      "denom": "BABYSHARK"
+    },
+    "name": "BABYSHARK",
+    "unrealized_roi": 2300,
+    "unrealized_pnl": 122300,
+    "realized_roi": 214,
+    "realized_pnl": 33100,
+    "holdings_in_usd": 127600,
+    "holdings": 2200000,
+    "buy_avg_amount": 31000,
+    "buy_avg_price": 0.0023,
+    "sell_avg_amount": 48600,
+    "sell_avg_price": 0.0072,
+    "number_buys": 2,
+    "number_sells": 1
+  },
+  {
+    "token": {
+      "image": "https://scontent.flis11-1.fna.fbcdn.net/v/t39.30808-6/301378618_459587446192580_4645244069752661176_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=EPbSW3f7iocQ7kNvgGrR1fG&_nc_oc=AdiF02vKAvflVk_rclmsVK6oO4OQ3bSrvggc8VUTIL5LLj5o14fCwL8DcUun91tvLBmqOZ9ObVpu0udFvRggfMlb&_nc_zt=23&_nc_ht=scontent.flis11-1.fna&_nc_gid=A4wY8AY-l3Eqq1NDFmhZd23&oh=00_AYAIv3Uqgw5gPvw_tpXxrRk4_ywYFqzXou4Oy97qmZUuVw&oe=678AC57E",
+      "token_address": "9DHe3pycTuymFk4H4bbPoAJ4hQrr2kaLDF6J6aAKpump",
+      "chain": "SOLANA",
+      "denom": "BUZZ"
+    },
+    "name": "BUZZ",
+    "unrealized_roi": 0,
+    "unrealized_pnl": 0,
+    "realized_roi": 19500,
+    "realized_pnl": 2559.14,
+    "holdings_in_usd": 0,
+    "holdings": 0,
+    "buy_avg_amount": 2166.23,
+    "buy_avg_price": 0.0559,
+    "sell_avg_amount": 4725.37,
+    "sell_avg_price": 0.0122,
+    "number_buys": 1,
+    "number_sells": 2
+  }
+]

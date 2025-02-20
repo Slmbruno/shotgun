@@ -15,6 +15,7 @@ import {
 import { useIsDesktop } from "../../../hooks"
 import { useGetFavorites, useGetUserLists } from "./_hooks"
 import useFavoritesTraderInsightsQuery from "./_hooks/useFavoritesTraderInsightsQuery"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useTradersQuery } from "@shotgun/hooks/perps"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
@@ -26,7 +27,7 @@ import SpotsTable from "../spots/_components/SpotsTable"
 import { FavoritesMenu } from "./_components"
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
 import Card from "~/components/Card"
-import { TabSwitch } from "~/components/ui"
+import { Image, TabSwitch } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
@@ -42,6 +43,7 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 
 import favoritesData from "./mockdata.json"
+import mockdata from "./mockdata2.json"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },
@@ -71,6 +73,8 @@ const FavoritesPage = () => {
   })
 
   const isDesktop = useIsDesktop()
+
+  const { formatCurrency } = useCurrencyFormatter()
 
   const wallet = useAccountStore((s) => s.wallet)
   const filters = usePerpsStore((s) => s.filters)
@@ -163,13 +167,27 @@ const FavoritesPage = () => {
             <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
               <FavoritesMenu />
             </Card>
-            <Card
-              title={perpsTab === "Perps" ? "Insights" : "Top Buys (7d)"}
-              className="min-h-0 flex-1"
-              Icon={Compass}
-            >
-              <TraderInsights query={favoritesTraderInsightsQuery} />
-            </Card>
+            {perpsTab === "Perps" ? (
+              <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
+                <TraderInsights query={favoritesTraderInsightsQuery} />
+              </Card>
+            ) : (
+              <Card title="Top Buys (7d)" className="min-h-0 flex-1" Icon={Compass}>
+                {mockdata.map((token) => (
+                  <div className="flex justify-between px-4 py-2">
+                    <div className="flex items-center gap-3">
+                      <Image className="size-5 rounded-full" src={token.token.image} />
+                      <p>{token.token.denom}</p>
+                    </div>
+
+                    <div className="text-end">
+                      <p>{formatCurrency(token.buy_avg_amount)}</p>
+                      <p className="text-muted-foreground">251 Traders</p>
+                    </div>
+                  </div>
+                ))}
+              </Card>
+            )}
           </div>
         </div>
       </div>
