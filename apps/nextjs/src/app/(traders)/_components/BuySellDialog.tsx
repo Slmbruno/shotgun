@@ -21,7 +21,7 @@ const BuySellDialog = () => {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle></DialogTitle>
+          <DialogTitle className="hidden" />
         </DialogHeader>
 
         <Swap />

@@ -66,8 +66,8 @@ const Swap = () => {
     setSellToken(buyToken)
   }
   return (
-    <div className="w-[500px] rounded-xl bg-white/5 p-4">
-      <div className="flex items-center justify-between">
+    <div className="w-full max-w-lg rounded-sm bg-white/5 p-4">
+      <div className="flex items-start justify-between">
         <div className="flex items-center gap-4">
           <MainTab
             activeTab={tab}
@@ -82,7 +82,7 @@ const Swap = () => {
           {tab === "manual" && <SwapSettingsDialog />}
         </div>
 
-        <button className="p-1">
+        <button className="mr-8 p-1.5">
           <RefreshCcw className="size-4 stroke-muted-foreground" />
         </button>
       </div>
