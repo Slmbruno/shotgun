@@ -10,7 +10,15 @@ import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 import PortfolioStats from "~/app/(traders)/perps/[address]/_components/PortfolioStats"
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
+import { Tier, tierLabelMap } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -35,7 +43,7 @@ const chain = ChainKeys.SOLANA
 const SpotTraderOverview = () => {
   const { address } = useParams<{ address: string }>()
 
-  const [{ tier }] = useSpotTraderParams()
+  const [{ tier }, setParams] = useSpotTraderParams()
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
@@ -48,13 +56,29 @@ const SpotTraderOverview = () => {
   return (
     <div className="grid w-full grid-cols-2 gap-3 p-3 lg:mb-8 lg:grid-cols-9 lg:gap-2 lg:p-0">
       <Wrapper className="space-y-1">
-        <div>
+        <div className="flex justify-between">
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
           )}
+
+          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+            <SelectTrigger size="sm" className="lg:w-20">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.values(Tier)
+                .filter((tier) => tier === Tier.WEEK || tier === Tier.MONTH)
+                .map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+            </SelectContent>
+          </Select>
         </div>
+
         <p className="text-[#ABAEB9]">Realised PnL</p>
       </Wrapper>
 

@@ -13,7 +13,15 @@ import LineChart from "~/components/LineChart"
 import Loader from "~/components/Loader"
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
+import { Tier, tierLabelMap } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -33,7 +41,7 @@ const Wrapper = ({ children, className = "" }: WrapperProps) => (
 )
 
 const PerpTraderOverview = () => {
-  const [{ protocol, tier }] = usePerpTraderParams()
+  const [{ protocol, tier }, setParams] = usePerpTraderParams()
 
   const { address } = useParams<{ address: string }>()
 
@@ -83,21 +91,37 @@ const PerpTraderOverview = () => {
       </Wrapper>
 
       <Wrapper className="space-y-1 lg:order-2 lg:col-span-2">
-        <div>
-          {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-32" />
-          ) : (
-            <Cell
-              percentage
-              className="font-bold"
-              value={
-                tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
-                  ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
-                  : null
-              }
-            />
-          )}
+        <div className="flex justify-between">
+          <div>
+            {tierStatsQuery.isLoading ? (
+              <Skeleton className="flex h-5 w-32" />
+            ) : (
+              <Cell
+                percentage
+                className="font-bold"
+                value={
+                  tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
+                    ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
+                    : null
+                }
+              />
+            )}
+          </div>
+
+          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+            <SelectTrigger size="sm" className="lg:w-24">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.values(Tier).map((entry) => (
+                <SelectItem key={entry} value={entry}>
+                  {tierLabelMap[entry]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
+
         <p className="text-[#ABAEB9]">Win Rate</p>
       </Wrapper>
 

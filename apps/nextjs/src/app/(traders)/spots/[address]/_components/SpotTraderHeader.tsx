@@ -18,16 +18,8 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { Tier, tierLabelMap } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -38,9 +30,8 @@ import { env } from "~/env"
 import { copyClipboard } from "~/utils"
 
 const SpotTraderHeader = () => {
-  const [{ tier }, setParams] = useSpotTraderParams()
-
   const { address } = useParams<{ address: string }>()
+  const [{ tier }] = useSpotTraderParams()
 
   const isDesktop = useIsDesktop()
 
@@ -133,21 +124,6 @@ const SpotTraderHeader = () => {
           </FeatureEnabled>
 
           <TraderOptions />
-
-          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger size="sm" className="lg:w-24">
-              <SelectValue placeholder="Sort By" />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.values(Tier)
-                .filter((tier) => tier === Tier.WEEK || tier === Tier.MONTH)
-                .map((entry) => (
-                  <SelectItem key={entry} value={entry}>
-                    {tierLabelMap[entry]}
-                  </SelectItem>
-                ))}
-            </SelectContent>
-          </Select>
         </div>
 
         <div className="flex items-center gap-4">

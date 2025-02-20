@@ -68,25 +68,26 @@ const Swap = () => {
   return (
     <div className="w-[500px] rounded-xl bg-white/5 p-4">
       <div className="flex items-center justify-between">
-        <MainTab
-          activeTab={tab}
-          className="mb-3 w-fit"
-          onChange={(val) => setTab(val)}
-          tabs={[
-            { label: "Auto", value: "auto" },
-            { label: "Manual", value: "myVaults" },
-          ]}
-        />
+        <div className="flex items-center gap-4">
+          <MainTab
+            activeTab={tab}
+            className="mb-3 w-fit"
+            onChange={(val) => setTab(val)}
+            tabs={[
+              { label: "Auto", value: "auto" },
+              { label: "Manual", value: "manual" },
+            ]}
+          />
 
-        <div className="flex gap-4">
-          <SwapSettingsDialog />
-          <button className="p-1">
-            <RefreshCcw className="size-4 stroke-muted-foreground" />
-          </button>
+          {tab === "manual" && <SwapSettingsDialog />}
         </div>
+
+        <button className="p-1">
+          <RefreshCcw className="size-4 stroke-muted-foreground" />
+        </button>
       </div>
 
-      <div className="relative flex flex-col gap-2">
+      <div className="relative mb-4 flex flex-col gap-2">
         <section className="rounded-md bg-white/[0.02] p-4">
           <div className="mb-3 flex items-center justify-between">
             <p className="font font-semibold">Selling</p>

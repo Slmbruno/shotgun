@@ -13,7 +13,7 @@ import {
 
 import { useIsDesktop } from "~/hooks"
 
-import { Button, Switch } from "~/components/ui"
+import { Button, Separator, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import {
   Select,
@@ -31,6 +31,7 @@ import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 import FilterItem from "./FilterItem"
 import ProtocolsDropdown from "./ProtocolsDropdown"
+import SpotFilter from "./SpotFilter"
 
 type Props = {
   modal?: boolean
@@ -221,6 +222,10 @@ const FiltersMenu = ({
             />
           ))}
         </form>
+
+        <Separator />
+
+        {pathname.includes("spots") && <SpotFilter />}
       </div>
 
       <div className="bottom-0 flex gap-6 border-t border-white/5 p-4">

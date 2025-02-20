@@ -4,8 +4,8 @@ import React, { useMemo } from "react"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
-import { parseAsStringEnum, useQueryStates } from "nuqs"
 
+import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useGetFavorites } from "~/app/(traders)/favorites/_hooks"
 import { useIsDesktop } from "~/hooks"
@@ -16,17 +16,10 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Image, Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { Tier, tierLabelMap } from "@shotgun/types"
+import { Tier } from "@shotgun/types"
 import { cn, getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -36,11 +29,8 @@ import { envEnabledProtocols } from "~/constants/protocols"
 import { copyClipboard } from "~/utils"
 import CopyTradeSheet from "./CopyTradeSheet"
 
-const TraderHeader = () => {
-  const [{ protocol, tier }, setParams] = useQueryStates({
-    protocol: parseAsStringEnum(envEnabledProtocols),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
-  })
+const PerpTraderHeader = () => {
+  const [{ protocol }, setParams] = usePerpTraderParams()
 
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
   const { address } = useParams<{ address: string }>()
@@ -155,19 +145,6 @@ const TraderHeader = () => {
               </button>
             ))}
           </div>
-
-          <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-            <SelectTrigger size="sm" className="lg:w-24">
-              <SelectValue placeholder="Sort By" />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.values(Tier).map((entry) => (
-                <SelectItem key={entry} value={entry}>
-                  {tierLabelMap[entry]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
 
         <div className="flex items-center gap-4">
@@ -229,4 +206,4 @@ const TraderHeader = () => {
   )
 }
 
-export default TraderHeader
+export default PerpTraderHeader
