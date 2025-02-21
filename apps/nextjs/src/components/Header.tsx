@@ -22,7 +22,7 @@ export const navItems: NavigationRoute[] = [
   { text: "Overview", route: "/overview" },
   { text: "Trade", route: "/trade" },
   { text: "Perps Traders", route: "/perps" },
-  { text: "Spot Traders", route: "/spots" },
+  { text: "Spot Traders", route: "/spot" },
   { text: "Orders", route: "/orders" },
   { text: "Copy Trade", route: "/copy-trade" },
   { text: "Markets", route: "/markets" },

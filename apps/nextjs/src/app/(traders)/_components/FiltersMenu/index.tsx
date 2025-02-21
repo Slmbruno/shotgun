@@ -156,7 +156,7 @@ const FiltersMenu = ({
       )}
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        {!pathname.includes("spots") && (
+        {!pathname.includes("spot") && (
           <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
             <p>Open Orders</p>
 
@@ -183,9 +183,9 @@ const FiltersMenu = ({
               <SelectContent>
                 {Object.values(Tier).map(
                   (entry) =>
-                    (!pathname.includes("spots") ||
+                    (!pathname.includes("spot") ||
                       env.NEXT_PUBLIC_DEV_ENV !== "true" ||
-                      (pathname.includes("spots") &&
+                      (pathname.includes("spot") &&
                         (entry === Tier.WEEK || entry === Tier.MONTH))) && (
                       <SelectItem key={entry} value={entry}>
                         {tierLabelMap[entry]}
@@ -197,7 +197,7 @@ const FiltersMenu = ({
           </div>
         </div>
 
-        {!pathname.includes("spots") && (
+        {!pathname.includes("spot") && (
           <div className="flex w-full items-center gap-4 px-4 py-2">
             <p className="flex-1">Protocols</p>
 
@@ -225,7 +225,7 @@ const FiltersMenu = ({
 
         <Separator />
 
-        {pathname.includes("spots") && <SpotFilter />}
+        {pathname.includes("spot") && <SpotFilter />}
       </div>
 
       <div className="bottom-0 flex gap-6 border-t border-white/5 p-4">

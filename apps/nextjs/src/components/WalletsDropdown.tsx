@@ -8,7 +8,7 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import Identicon from "./Identicon"
-import { Button, Separator } from "./ui"
+import { Separator } from "./ui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,7 +24,7 @@ const WalletsDropdown = () => {
   const wallets = useAccountStore((s) => s.wallets)
 
   if (wallets.length === 0) {
-    return <Button>Connect</Button>
+    return <></>
   }
 
   const activeWallet = wallets[Number(selectedIndex)]

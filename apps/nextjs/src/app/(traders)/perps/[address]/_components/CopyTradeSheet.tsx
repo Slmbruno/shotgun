@@ -3,7 +3,7 @@ import React from "react"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/Sheet"
 
 import { TraderStats } from "@shotgun/types"
-import { Spot } from "@shotgun/types/spots"
+import { Spot } from "@shotgun/types/spot"
 
 import CopyTradeForm from "./CopyTradeForm"
 

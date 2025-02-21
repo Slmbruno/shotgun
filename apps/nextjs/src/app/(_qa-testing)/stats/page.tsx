@@ -72,7 +72,7 @@ function Referral() {
         </GraphCard>
 
         <GraphCard
-          title="Number of Perp Trades"
+          title="Number of Perps Trades"
           subtitle="The daily vs cumulative trading volume on Vertex."
         >
           {/* <Chart /> */}

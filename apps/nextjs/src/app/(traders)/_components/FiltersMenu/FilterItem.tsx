@@ -29,7 +29,7 @@ const FilterItem = ({ filter, index, onUpdate, onSubmit }: Props) => {
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
         <p className={cn(filter.isActive ? "" : "opacity-50")}>
-          {pathname.includes("spots") && statsKeysLabelMap[filter.filter] === "Avg. Vol"
+          {pathname.includes("spot") && statsKeysLabelMap[filter.filter] === "Avg. Vol"
             ? "Avg. Order"
             : statsKeysLabelMap[filter.filter]}
         </p>

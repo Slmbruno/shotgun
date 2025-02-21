@@ -24,10 +24,10 @@ export default function RootLayout() {
         }}
       />
       <Drawer.Screen
-        name="spots"
+        name="Spot"
         options={{
-          drawerLabel: "Spots",
-          title: "Spots",
+          drawerLabel: "Spot",
+          title: "Spot",
         }}
       />
       <Drawer.Screen

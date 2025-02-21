@@ -4,18 +4,17 @@ import React from "react"
 import { ArrowBigLeftDash } from "lucide-react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useCurrencyFormatter } from "~/hooks"
-
-import CopyTradeActionsCell from "~/app/(traders)/perps/_components/CopiersTable/CopyTradeActionsCell"
+import TraderActivityTable from "../spot/[address]/_components/TraderActivityTable"
+import CopyTradeActionsCell from "~/app/(_qa-testing)/copy-trade/_components/CopiersTable/CopyTradeActionsCell"
 import CopyTradeForm from "~/app/(traders)/perps/[address]/_components/CopyTradeForm"
 import Identicon from "~/components/Identicon"
 import MainTab from "~/components/MainTab"
+import { Cell } from "~/components/tableCells"
 import CopyButton from "~/components/ui/CopyButton"
 import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"
 
 import { formatAddress } from "@shotgun/utils/format"
 
-import ActivityTable from "./ActivityTable"
 import CopyTradeFailedTable from "./CopyTradeFailedTable"
 
 const tabs = ["activity", "copy trade failed", "Settings"] as const
@@ -28,8 +27,6 @@ interface Props {
 }
 
 const CopierSheet = ({ isOpen, onClose, address, defaultTab = "activity" }: Props) => {
-  const { formatCurrency } = useCurrencyFormatter()
-
   const [{ copyTradeTab }, setParams] = useQueryStates({
     copyTradeTab: parseAsStringLiteral(tabs).withDefault(defaultTab),
   })
@@ -80,20 +77,23 @@ const CopierSheet = ({ isOpen, onClose, address, defaultTab = "activity" }: Prop
 
             <div className="mt-8 grid grid-cols-4 gap-2 rounded-xl">
               <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                <p className="text-text-muted">Realized Profit</p>
-                <p className="text-text-secondary">{formatCurrency(5239)}</p>
+                <p className="text-muted-foreground">Realized Profit</p>
+                <Cell value={5239} />
               </div>
               <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                <p className="text-text-muted">Unrealized Profit</p>
-                <p className="text-text-secondary">{formatCurrency(5239)}</p>
+                <p className="text-muted-foreground">Unrealized Profit</p>
+                <Cell value={5239} />
               </div>
               <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                <p className="text-text-muted">Transactions</p>
-                <p className="text-text-secondary">{10 / 20}</p>
+                <p className="text-muted-foreground">Transactions</p>
+                <p className="text-text-secondary">
+                  <span className="text-green-300">10</span> /{" "}
+                  <span className="text-red-300">20</span>
+                </p>
               </div>
               <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                <p className="text-text-muted">Age</p>
-                <p className="text-text-secondary">1h</p>
+                <p className="text-muted-foreground">Age</p>
+                <p>1h</p>
               </div>
             </div>
           </div>
@@ -101,7 +101,7 @@ const CopierSheet = ({ isOpen, onClose, address, defaultTab = "activity" }: Prop
           <div className="flex-1">
             <MainTab
               role="copy-trade-sheet-tab"
-              className="my-4"
+              className="my-4 border-b border-white/10"
               activeTab={copyTradeTab}
               onChange={(val) => setParams({ copyTradeTab: val })}
               tabs={[
@@ -112,7 +112,7 @@ const CopierSheet = ({ isOpen, onClose, address, defaultTab = "activity" }: Prop
             />
 
             {copyTradeTab === "activity" ? (
-              <ActivityTable />
+              <TraderActivityTable />
             ) : copyTradeTab === "copy trade failed" ? (
               <CopyTradeFailedTable />
             ) : (

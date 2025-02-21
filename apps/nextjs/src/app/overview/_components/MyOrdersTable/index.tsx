@@ -8,7 +8,7 @@ import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
-import { TradeDetailsSheet } from "~/app/(_qa-testing)/orders/_components"
+import PerpsTradeDetailsSheet from "~/app/(traders)/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -174,7 +174,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
       </Table>
 
       {selectedTrade && (
-        <TradeDetailsSheet
+        <PerpsTradeDetailsSheet
           key={selectedTrade.id}
           trade={selectedTrade}
           isOpen={isDialogOpen}

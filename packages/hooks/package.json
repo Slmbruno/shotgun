@@ -10,7 +10,7 @@
     "./env": "./env.ts",
     "./pulsar": "./src/pulsar/index.ts",
     "./perps": "./src/perps/index.ts",
-    "./spots": "./src/spots/index.ts",
+    "./spot": "./src/spot/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",
     "./open-interest": "./src/open-interest/index.ts",
     "./account": "./src/account/index.ts",

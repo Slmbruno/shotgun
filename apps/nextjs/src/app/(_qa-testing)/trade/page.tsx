@@ -61,7 +61,7 @@ function Trade() {
           </div>
 
           <div className="flex shrink-0 items-center gap-6 overflow-hidden border-y border-border-background px-5 py-[10px]">
-            <Button variant="outline">ETH - PERP</Button>
+            <Button variant="outline">ETH - PERPS</Button>
             <p>
               <span className="text-text-secondary">Price: </span>
               {formatCurrency(3604.543)}

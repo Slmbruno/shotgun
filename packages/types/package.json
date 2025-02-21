@@ -8,7 +8,7 @@
       "default": "./src/index.ts"
     },
     "./account": "./src/account.ts",
-    "./spots": "./src/spots/index.ts",
+    "./spot": "./src/spot/index.ts",
     "./pulsar": "./src/pulsar/index.ts",
     "./open-interest": "./src/open-interest/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",

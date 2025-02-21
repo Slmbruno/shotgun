@@ -10,9 +10,9 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import { useTradesQuery } from "~/app/(_qa-testing)/orders/_hooks"
+import { useTradesQuery } from "@shotgun/hooks/perps"
 
-import { TradeDetailsSheet } from "~/app/(_qa-testing)/orders/_components"
+import PerpsTradeDetailsSheet from "~/app/(traders)/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -30,6 +30,7 @@ import { SortDir, Trade } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
+import { apiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const
@@ -52,15 +53,15 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
     tradeId: parseAsString,
   })
 
-  const { data: tableData, isLoading } = useTradesQuery(
-    [],
-    protocol ? [protocol] : [],
+  const { data: tableData, isLoading } = useTradesQuery(apiBaseUrl, {
+    tokens: [],
+    protocols: protocol ? [protocol] : [],
     isOpen,
     sortBy,
     sortDir,
-    pageSize,
-    pageSize * page
-  )
+    limit: pageSize,
+    offset: pageSize * page,
+  })
 
   const data = useMemo(() => {
     if (isLoading) {
@@ -161,7 +162,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
       </Table>
 
       {selectedTrade && (
-        <TradeDetailsSheet
+        <PerpsTradeDetailsSheet
           key={selectedTrade.id}
           trade={selectedTrade}
           isOpen={isDialogOpen}

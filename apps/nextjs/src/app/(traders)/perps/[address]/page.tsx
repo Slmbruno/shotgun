@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const address = (await params).address
 
   return {
-    title: `Perp Trader ${formatAddress(address)}`,
+    title: `Perps Trader ${formatAddress(address)}`,
   }
 }
 

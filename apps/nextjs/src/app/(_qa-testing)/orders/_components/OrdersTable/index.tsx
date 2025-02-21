@@ -10,9 +10,10 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import { useTradesQuery } from "../../_hooks"
+import { useTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
+import TradeDetailsSheet from "../../../../(traders)/perps/_components/PerpsTradeDetailsSheet"
 import { FiltersDialog } from "~/app/(_qa-testing)/markets/_components"
 import PerpsSwitch from "~/components/PerpsSwitch"
 import { Skeleton, TabSwitch } from "~/components/ui"
@@ -33,9 +34,9 @@ import { SortDir, Trade } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
+import { apiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
-import TradeDetailsSheet from "../PerpsTradeDetailsSheet"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const
@@ -81,15 +82,15 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     )
   )
 
-  const { data: tableData, isLoading } = useTradesQuery(
-    selectedTokens,
-    selectedProtocols.length === 0 ? envEnabledProtocols : selectedProtocols,
+  const { data: tableData, isLoading } = useTradesQuery(apiBaseUrl, {
+    tokens: selectedTokens,
+    protocols: selectedProtocols.length === 0 ? envEnabledProtocols : selectedProtocols,
     isOpen,
     sortBy,
     sortDir,
-    pageSize,
-    pageSize * page
-  )
+    limit: pageSize,
+    offset: pageSize * page,
+  })
 
   const data = useMemo(() => {
     if (isLoading) {

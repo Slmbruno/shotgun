@@ -8,7 +8,6 @@ import { useTraderActivityFeedQuery } from "../../_hooks"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 
 import { ActivityFeed } from "../../_components"
-import ActivityTable from "~/app/(traders)/_components/ActivityTable"
 import HoldingsTable from "~/app/(traders)/my-wallet/[address]/_components/HoldingsTable"
 import RecentPnLTable from "~/app/(traders)/my-wallet/[address]/_components/RecentPnLTable"
 import Loader from "~/components/Loader"
@@ -35,7 +34,7 @@ const PerpTraderTabs = () => {
     const tabs = ["Open Orders", "Closed Orders"]
 
     if (pathname.includes("my-wallet")) {
-      tabs.push("Recent PnL", "Holdings", "Activity", "Deposit / Withdrawal", "Transaction History")
+      tabs.push("Recent PnL", "Holdings", "Deposit / Withdrawal", "Transaction History")
     }
 
     if (env.NEXT_PUBLIC_DEV_ENV === "true") {
@@ -64,8 +63,6 @@ const PerpTraderTabs = () => {
         return <RecentPnLTable />
       case "Holdings":
         return <HoldingsTable />
-      case "Activity":
-        return <ActivityTable />
       case "Open Orders":
         return <OpenOrdersTable address={address} protocol={protocol} />
       case "Closed Orders":
@@ -84,7 +81,7 @@ const PerpTraderTabs = () => {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <MainTab
-        role="perp-trader-tab"
+        role="perps-trader-tab"
         className="ml-4 w-fit"
         activeTab={activeTab}
         onChange={setActiveTab}

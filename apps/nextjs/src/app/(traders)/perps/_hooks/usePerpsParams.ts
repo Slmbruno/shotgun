@@ -7,7 +7,7 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import { sortByArray } from "../_components/TradersTable"
+import { sortByArray } from "../_components/PerpsTable"
 
 import { SortDir, Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"

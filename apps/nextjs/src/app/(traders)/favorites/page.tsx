@@ -21,13 +21,14 @@ import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { TraderInsights } from "../perps/_components"
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
+import PerpsTable, { sortByArray } from "../perps/_components/PerpsTable"
 import ProtocolsDialog from "../perps/_components/ProtocolsDialog"
-import TradersTable, { sortByArray } from "../perps/_components/TradersTable"
-import SpotsTable from "../spots/_components/SpotsTable"
+import SpotTable from "../spot/_components/SpotTable"
 import { FavoritesMenu } from "./_components"
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
 import Card from "~/components/Card"
-import { Image, TabSwitch } from "~/components/ui"
+import MainTab from "~/components/MainTab"
+import { Image } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
@@ -55,7 +56,7 @@ const tabs = ["discovery", "copiers"] as const
 const FavoritesPage = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [selected, setSelected] = useState("Futures Traders")
-  const [perpsTab, setPerpsTab] = useState<"Perps" | "Spot">("Perps")
+  const [perpsTab, setPerpsTab] = useState<"perps-favorites" | "spot-favorites">("perps-favorites")
 
   const [
     { tier, listIdx, activeTab, openOrders, protocols, sortBy, sortDir, page, pageSize },
@@ -140,34 +141,32 @@ const FavoritesPage = () => {
         </Head>
 
         <div className="flex items-center justify-between px-4">
-          <div className="flex items-center gap-3">
-            <p className="text-base">Favorite Traders</p>
-            <TabSwitch
-              role="perps"
-              activeTab={perpsTab}
-              onChange={setPerpsTab}
-              tabs={[
-                { value: "Perps", label: "Perps" },
-                { value: "Spot", label: "Spot" },
-              ]}
-            />
-          </div>
+          <MainTab
+            role="trade-sheet-tab"
+            className="mt-2"
+            activeTab={perpsTab}
+            onChange={setPerpsTab}
+            tabs={[
+              { label: "Perps Favorites", value: "perps-favorites" },
+              { label: "Spot Favorites", value: "spot-favorites" },
+            ]}
+          />
 
           <FlashBuySheet />
         </div>
 
         <div className="flex min-h-0 flex-1 gap-2">
-          {perpsTab === "Perps" ? (
-            <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
+          {perpsTab === "perps-favorites" ? (
+            <PerpsTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
           ) : (
-            <SpotsTable data={favoritesData} isLoading={false} />
+            <SpotTable data={favoritesData} isLoading={false} />
           )}
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
             <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
               <FavoritesMenu />
             </Card>
-            {perpsTab === "Perps" ? (
+            {perpsTab === "perps-favorites" ? (
               <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
                 <TraderInsights query={favoritesTraderInsightsQuery} />
               </Card>

@@ -6,8 +6,8 @@ import useMyWalletParams from "./_hooks"
 
 import PerpOverview from "../../perps/[address]/_components/PerpTraderOverview"
 import PerpTraderTabs from "../../perps/[address]/_components/PerpTraderTabs"
-import SpotTraderOverview from "../../spots/[address]/_components/SpotTraderOverview"
-import SpotTraderTabs from "../../spots/[address]/_components/SpotTraderTabs"
+import SpotTraderOverview from "../../spot/[address]/_components/SpotTraderOverview"
+import SpotTraderTabs from "../../spot/[address]/_components/SpotTraderTabs"
 import MyWalletHeader from "./_components/MyWalletHeader"
 
 const MyWalletPage = () => {

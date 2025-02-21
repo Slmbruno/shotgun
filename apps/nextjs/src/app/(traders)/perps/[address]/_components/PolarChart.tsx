@@ -37,7 +37,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
   })
 
   const data = useMemo(() => {
-    const isSpot = pathname.includes("spots")
+    const isSpot = pathname.includes("spot")
 
     if (!generalStatsQuery.data) return []
 

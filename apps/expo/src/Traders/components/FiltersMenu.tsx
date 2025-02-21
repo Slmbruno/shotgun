@@ -129,7 +129,7 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
   return (
     <ScrollView className="h-full">
       <View>
-        {!pathname.includes("spots") && (
+        {!pathname.includes("spot") && (
           <View className="w-full flex-row items-center justify-between gap-4">
             <Text>Open Orders</Text>
 
@@ -164,7 +164,7 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
           </View>
         </View>
 
-        {!pathname.includes("spots") && (
+        {!pathname.includes("spot") && (
           <View className="gap-42 w-full flex-row items-center">
             <Text className="flex-1">Protocols</Text>
 
@@ -224,7 +224,7 @@ const FilterItem = ({
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
         <Text className={cn(filter.isActive ? "" : "opacity-50")}>
-          {pathname.includes("spots") && statsKeysLabelMap[filter.filter] === "Avg. Vol"
+          {pathname.includes("spot") && statsKeysLabelMap[filter.filter] === "Avg. Vol"
             ? "Avg. Order"
             : statsKeysLabelMap[filter.filter]}
         </Text>

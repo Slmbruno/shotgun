@@ -5,7 +5,7 @@ import useLocalStorageState from "use-local-storage-state"
 
 import { useClickOutside } from "../hooks"
 import { useTraderSearchMutation } from "@shotgun/hooks/perps"
-import { useSpotSearchMutation } from "@shotgun/hooks/spots"
+import { useSpotSearchMutation } from "@shotgun/hooks/spot"
 
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -49,23 +49,23 @@ const SearchBar = () => {
   const onSubmit = async (query: string) => {
     if (query === "") return
 
-    const perp = await mutatePerp({ address: query })
+    const perps = await mutatePerp({ address: query })
     const spot = await mutateSpot({ address: query })
 
-    if (perp && !spot) {
+    if (perps && !spot) {
       router.push("/perps/" + query)
       onSuccess()
       return
     }
-    if (!perp && spot) {
-      router.push("/spots/" + query)
+    if (!perps && spot) {
+      router.push("/spot/" + query)
       onSuccess()
 
       return
     }
 
-    if (perp && spot) {
-      setShowTraderChoiceDialog(perp)
+    if (perps && spot) {
+      setShowTraderChoiceDialog(perps)
       return
     }
   }
@@ -170,7 +170,7 @@ const SearchBar = () => {
             <Button
               className="w-full"
               onClick={() => {
-                router.push(`/spots/${showTraderChoiceDialog}`)
+                router.push(`/spot/${showTraderChoiceDialog}`)
                 setShowTraderChoiceDialog("")
                 onSuccess()
               }}

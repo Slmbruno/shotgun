@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react"
 
 import { useAvgTraderStatsAggregatedQuery, useOpenInterestByTokensAndProtocols } from "../../_hooks"
 import { useCurrencyFormatter, useIsDesktop } from "../../../../../hooks"
-import { useTradesQuery } from "~/app/(_qa-testing)/orders/_hooks"
+import { useTradesQuery } from "@shotgun/hooks/perps"
 
 import TreeMapChart from "../../../../../components/TreeMapChart"
 import { Image, ImagesStack, Separator, TabButton } from "../../../../../components/ui"
@@ -16,6 +16,7 @@ import { MarketGlobalStats, SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
+import { apiBaseUrl } from "~/constants"
 import BullsVSBearsCard from "./BullsVSBearsCard"
 import FundingRates from "./FundingRates"
 import OIStatsCards from "./OIStatsCards"
@@ -59,15 +60,15 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
     aggregateBy: data.aggregate_by === "PROTOCOL" ? "TOKEN" : "PROTOCOL",
   })
 
-  const { data: tradesData } = useTradesQuery(
+  const { data: tradesData } = useTradesQuery(apiBaseUrl, {
     tokens,
     protocols,
-    true,
-    "size",
-    SortDir.DESC,
-    isDesktop ? 10 : 5,
-    0
-  )
+    isOpen: true,
+    sortBy: "size",
+    sortDir: SortDir.DESC,
+    limit: isDesktop ? 10 : 5,
+    offset: 0,
+  })
 
   const { data: traderComparisonData } = useAvgTraderStatsAggregatedQuery(
     tokens,

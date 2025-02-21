@@ -153,7 +153,7 @@ export const PERPS_FILTERS_DEFAULTS: Filters = {
   // },
 }
 
-export const SPOTS_FILTERS_DEFAULTS: Filters = {
+export const spot_FILTERS_DEFAULTS: Filters = {
   [FilterKey.FIRST_OPEN_TRADE]: {
     filter: FilterKey.FIRST_OPEN_TRADE,
     type: FilterType.GREATER_THAN_EQUALS,

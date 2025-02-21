@@ -13,8 +13,8 @@ import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
 import PerpsSwitch from "../../components/PerpsSwitch"
 import { Image } from "../../components/ui"
 import * as Select from "../../components/ui/Select"
+import CopiersTable from "../(_qa-testing)/copy-trade/_components/CopiersTable"
 import { ActivityFeed } from "../(traders)/perps/_components"
-import CopiersTable from "../(traders)/perps/_components/CopiersTable"
 import {
   FollowersTable,
   MarketStatsTable,

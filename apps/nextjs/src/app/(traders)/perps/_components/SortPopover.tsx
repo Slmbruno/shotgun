@@ -7,7 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
 
-import { sortByArray } from "./TradersTable"
+import { sortByArray } from "./PerpsTable"
 
 const SortPopover = () => {
   const [isOpen, setIsOpen] = useState(false)

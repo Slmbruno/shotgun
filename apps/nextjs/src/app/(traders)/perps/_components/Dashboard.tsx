@@ -17,11 +17,11 @@ import { usePerpsStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 import FlashBuySheet from "./FlashBuySheet"
+import PerpsTable from "./PerpsTable"
 import ProtocolsDialog from "./ProtocolsDialog"
 import SortPopover from "./SortPopover"
 import TraderCard, { SkeletonTraderCard } from "./TraderCard"
 import TraderInsights from "./TraderInsights"
-import TradersTable from "./TradersTable"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },
@@ -68,7 +68,7 @@ const Dashboard = () => {
         </FeatureEnabled>
 
         <div className="flex min-h-0 flex-1 gap-2">
-          <TradersTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
+          <PerpsTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
             <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>

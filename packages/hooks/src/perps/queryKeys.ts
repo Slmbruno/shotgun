@@ -4,12 +4,16 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { TierStatsQueryArgs } from "./useTierStatsQuery"
 import { TradeActionQueryArgs } from "./useTradeActionsQuery"
+import { TradeQueryArgs } from "./useTradeQuery"
 import { TraderGeneralStatsQueryArgs } from "./useTraderGeneralStatsQuery"
 import { TraderInsightsQueryArgs } from "./useTraderInsightsQuery"
 import { TraderTradesQueryArgs } from "./useTraderTradesQuery"
+import { TradesQueryArgs } from "./useTradesQuery"
 import { TradeTimeSeriesArgs } from "./useTradeTimeSeries"
 
 export const queryKeys = {
+  trade: (args: TradeQueryArgs) => ["trade", args],
+  trades: (args: TradesQueryArgs) => ["trades", args],
   tradeActions: (args: TradeActionQueryArgs) => ["tradeActions", args],
   traderInsights: (args: TraderInsightsQueryArgs) => ["traderInsights", args],
   traderActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [

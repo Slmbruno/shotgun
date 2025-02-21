@@ -13,8 +13,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/DropdownMenu"
 
@@ -35,12 +33,11 @@ const AccountMenu = () => {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent className="w-56" align="end">
-          <DropdownMenuLabel>
-            <p className="mb-2">My Account</p>
-            <p className="font-normal text-muted-foreground">shotgun@fun.com</p>
-          </DropdownMenuLabel>
-
-          <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link href="/settings">
+              <span>Account Settings</span>
+            </Link>
+          </DropdownMenuItem>
 
           <DropdownMenuGroup>
             <DropdownMenuItem asChild>
@@ -69,21 +66,6 @@ const AccountMenu = () => {
               </Link>
             </DropdownMenuItem>
           </DropdownMenuGroup>
-
-          <DropdownMenuSeparator />
-
-          <DropdownMenuItem asChild>
-            <Link href="/settings">
-              <span>Settings</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/help-center">
-              <span>Support</span>
-            </Link>
-          </DropdownMenuItem>
-
-          <DropdownMenuSeparator />
 
           <DropdownMenuItem onClick={() => setIsLogoutDialogOpen(true)}>
             <span>Log out</span>

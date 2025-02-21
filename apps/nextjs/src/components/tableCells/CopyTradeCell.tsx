@@ -6,7 +6,7 @@ import CopierSheet from "~/app/(traders)/_components/CopierSheet"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 
 import { TraderStats } from "@shotgun/types"
-import { Spot } from "@shotgun/types/spots"
+import { Spot } from "@shotgun/types/spot"
 import { useAccountStore } from "@shotgun/zustand"
 
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
