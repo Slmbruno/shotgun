@@ -166,7 +166,7 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                       ? `(${formatAmount(spot.buy_amount, { abbreviate: true })} ${spot.token.denom}) `
                       : "(443.7k ELIZA) "}
                   </span>
-                  {formatCurrency(isDev ? spot.buy_amount * spot.buy_avg_price : 20500, {
+                  {formatCurrency(isDev ? spot.buy_amount * spot.avg_buy_price : 20500, {
                     abbreviate: true,
                   })}
                 </p>
@@ -179,7 +179,7 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                     <span className="text-xs text-muted-foreground">
                       ({formatAmount(spot.sell_amount, { abbreviate: true })} {spot.token.denom}){" "}
                     </span>
-                    {formatCurrency(spot.sell_amount * spot.sell_avg_price, { abbreviate: true })}
+                    {formatCurrency(spot.sell_amount * spot.avg_sell_price, { abbreviate: true })}
                   </p>
                 ) : (
                   <p>
@@ -192,8 +192,8 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                 <p className="text-muted-foreground">Avg BUY / SELL Price</p>
                 {isDev ? (
                   <p>
-                    {formatCurrency(spot.buy_avg_price, { precision: 3 })} /{" "}
-                    <span>{formatCurrency(spot.sell_avg_price, { precision: 3 })}</span>
+                    {formatCurrency(spot.avg_buy_price, { precision: 3 })} /{" "}
+                    <span>{formatCurrency(spot.avg_sell_price, { precision: 3 })}</span>
                   </p>
                 ) : (
                   <p>
@@ -206,8 +206,8 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                 <p className="text-muted-foreground">Avg BUY / SELL Amount</p>
                 {isDev ? (
                   <p>
-                    {formatCurrency(spot.buy_avg_amount)} /{" "}
-                    <span>{formatCurrency(spot.sell_avg_amount)}</span>
+                    {formatCurrency(spot.avg_buy_amount)} /{" "}
+                    <span>{formatCurrency(spot.avg_sell_amount)}</span>
                   </p>
                 ) : (
                   <p>
@@ -260,7 +260,7 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                 <p className="text-muted-foreground">First Entry: Price / Market Cap</p>
                 {isDev ? (
                   <p>
-                    {formatCurrency(undefined, { precision: 3 })} /{" "}
+                    {formatCurrency(spot.first_entry_price, { precision: 3 })} /{" "}
                     {formatCurrency(undefined, { abbreviate: true })}
                   </p>
                 ) : (
@@ -275,12 +275,17 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
 
                 {isDev ? (
                   <p>
-                    <span className="text-[#C7CDDA]">-- / -- {spot.token.denom} </span>
-                    {formatCurrency(undefined, { abbreviate: true })}
+                    <span className="text-muted-foreground">
+                      {formatAmount(spot.first_entry_size, {
+                        abbreviate: true,
+                      })}{" "}
+                      {spot.token.denom}{" "}
+                    </span>
+                    {formatCurrency(spot.first_entry_size * spot.first_entry_price)}
                   </p>
                 ) : (
                   <p>
-                    <span className="text-[#C7CDDA]">443.7k ELIZA </span>
+                    <span className="text-muted-foreground">443.7k ELIZA </span>
                     {formatCurrency(20500, { abbreviate: true })}
                   </p>
                 )}

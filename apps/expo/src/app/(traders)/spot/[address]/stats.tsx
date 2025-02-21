@@ -56,7 +56,7 @@ const SpotPage = () => {
     chain: ChainKeys.SOLANA,
   })
 
-  const tag = getTraderTag(spotAddressStatsQuery.data?.avg_volume ?? 0)
+  const tag = getTraderTag(spotAddressStatsQuery.data?.avg_order ?? 0)
 
   return (
     <ScrollView style={{ marginTop: headerHeight }} className="h-full bg-background p-3">

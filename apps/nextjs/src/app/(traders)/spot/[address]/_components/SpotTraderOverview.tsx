@@ -148,20 +148,20 @@ const SpotTraderOverview = () => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
-            <p className="font-bold">
-              {Number(spotAddressStatsQuery.data?.total_trades)}{" "}
-              <span className="text-xs font-normal text-[#80C69A]">
-                {isDev ? (
-                  <>
-                    --/-- / <span className="font-normal text-[#E57070]">--/--</span>
-                  </>
-                ) : (
-                  <>
-                    {20} / <span className="font-normal text-[#E57070]">{11}</span>
-                  </>
-                )}
-              </span>
-            </p>
+            <div className="flex items-end gap-2">
+              <p className="font-bold">{Number(spotAddressStatsQuery.data?.total_trades)} </p>
+              {isDev ? (
+                <p className="text-muted-foreground">
+                  <span className="text-[#80C69A]">{apiQuery.data?.number_buys}</span>
+                  {" / "}
+                  <span className="text-[#E57070]"> {apiQuery.data?.number_sells}</span>
+                </p>
+              ) : (
+                <>
+                  {20} / <span className="font-normal text-[#E57070]">{11}</span>
+                </>
+              )}
+            </div>
           )}
         </div>
         <p className="text-[#ABAEB9]">Total Orders</p>
@@ -237,7 +237,7 @@ const SpotTraderOverview = () => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
-            <p>{isDev ? "" : formatPercentage(40)}</p>
+            <p>{formatPercentage(isDev ? apiQuery.data?.profit_rate : 40)}</p>
           )}
         </div>
 

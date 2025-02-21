@@ -153,10 +153,10 @@ const TokenPerformanceTable = ({ address }: Props) => {
                   </TableCell>
                   <TableCell style={{ width: columnWidths[4] }}>
                     <View className="text-end">
-                      <Cell colorCoded={false} value={spot.buy_avg_amount} decimals={2} />
+                      <Cell colorCoded={false} value={spot.avg_buy_amount} decimals={2} />
                       <Cell
                         colorCoded={false}
-                        value={spot.buy_avg_price}
+                        value={spot.avg_buy_price}
                         decimals={2}
                         className="text-text-muted"
                       />
@@ -164,10 +164,10 @@ const TokenPerformanceTable = ({ address }: Props) => {
                   </TableCell>
                   <TableCell style={{ width: columnWidths[5] }}>
                     <View className="text-end">
-                      <Cell colorCoded={false} value={spot.sell_avg_amount} decimals={2} />
+                      <Cell colorCoded={false} value={spot.avg_sell_amount} decimals={2} />
                       <Cell
                         colorCoded={false}
-                        value={spot.sell_avg_price}
+                        value={spot.avg_sell_price}
                         decimals={2}
                         className="text-text-muted"
                       />

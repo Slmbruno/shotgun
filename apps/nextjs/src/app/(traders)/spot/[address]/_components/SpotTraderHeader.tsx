@@ -90,7 +90,7 @@ const SpotTraderHeader = () => {
           {statsQuery.isLoading ? (
             <Skeleton className="flex size-4 rounded-full" />
           ) : (
-            getTraderTag(statsQuery.data?.avg_volume ?? 0)
+            getTraderTag(spotAddressStatsQuery.data?.avg_order ?? 0)
           )}
 
           <div className="mr-1 h-4 w-px bg-border-secondary" />

@@ -1,36 +1,36 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import { Filter } from "@shotgun/constants/filters"
 import { Tier, TraderInsights } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "../queryKeys"
 
-const useFavoritesTraderInsightsQuery = (
-  tier: Tier,
-  protocols: ProtocolKeys[],
-  filters: Filter[],
-  listId: string | null,
+export type FavoritesTraderInsightsQueryArgs = {
+  tier: Tier
+  filters: Filter[]
+  listId: string | null
   queryOptions?: Partial<UseQueryOptions<TraderInsights>>
+}
+const useFavoritesTraderInsightsQuery = (
+  baseUrl: string,
+  args: FavoritesTraderInsightsQueryArgs
 ) => {
-  const wallet = useAccountStore((s) => s.wallet)
+  const { tier, filters, listId, queryOptions } = args
 
-  const ownerAddress = wallet?.address
+  const ownerAddress = useAccountStore((s) => s.wallet?.address)
 
   return useQuery<TraderInsights>({
-    queryKey: queryKeys.favoritesTraderInsights(protocols, tier, filters, listId),
+    queryKey: queryKeys.favoritesTraderInsights(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/favorites/insights`)
+      const url = new URL(`${baseUrl}/favorites/insights`)
 
       url.searchParams.append("tier", tier)
-      ownerAddress && url.searchParams.append("owner_address", ownerAddress)
       url.searchParams.append("open_trades_limit", "10")
       url.searchParams.append("activity_feed_limit", "10")
       listId && url.searchParams.append("list_id", listId)
+      ownerAddress && url.searchParams.append("owner_address", ownerAddress)
 
       const res = await fetch(url.toString(), {
         method: "POST",
@@ -43,6 +43,7 @@ const useFavoritesTraderInsightsQuery = (
 
       return handleApiResponse(res)
     },
+    enabled: Boolean(ownerAddress),
     ...queryOptions,
   })
 }

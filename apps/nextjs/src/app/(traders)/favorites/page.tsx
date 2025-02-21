@@ -62,7 +62,7 @@ const FavoritesPage = () => {
     { tier, listIdx, activeTab, openOrders, protocols, sortBy, sortDir, page, pageSize },
     setParams,
   ] = useQueryStates({
-    listIdx: parseAsInteger,
+    listIdx: parseAsInteger.withDefault(0),
     activeTab: parseAsStringLiteral(tabs).withDefault("discovery"),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),
@@ -86,11 +86,11 @@ const FavoritesPage = () => {
   const { data: favoritesLists } = useGetUserLists()
 
   const selectedList = useMemo(() => {
-    if (!favoritesLists || favoritesLists.length === 0 || listIdx === null) {
+    if (!favoritesLists || favoritesLists.length === 0 || listIdx === 0) {
       return null
     }
 
-    return favoritesLists[listIdx]
+    return favoritesLists[listIdx - 1] //TODO: fix favorites index based search
   }, [favoritesLists, listIdx])
 
   //   TODO: do this directly???
@@ -122,12 +122,11 @@ const FavoritesPage = () => {
     { enabled: Boolean(activeTab === "discovery" || favorites) }
   )
 
-  const favoritesTraderInsightsQuery = useFavoritesTraderInsightsQuery(
+  const favoritesTraderInsightsQuery = useFavoritesTraderInsightsQuery(apiBaseUrl, {
     tier,
-    protocols,
-    Object.values(filters).filter((filter) => filter.isActive),
-    selectedList?.id ?? null
-  )
+    filters: Object.values(filters).filter((filter) => filter.isActive),
+    listId: selectedList?.id ?? null,
+  })
 
   useEffect(() => {
     cleanupLastSeen()
@@ -147,8 +146,14 @@ const FavoritesPage = () => {
             activeTab={perpsTab}
             onChange={setPerpsTab}
             tabs={[
-              { label: "Perps Favorites", value: "perps-favorites" },
-              { label: "Spot Favorites", value: "spot-favorites" },
+              {
+                label: `Perps Favorites${selectedList ? ` (${selectedList.favorite_list_name})` : ""}`,
+                value: "perps-favorites",
+              },
+              {
+                label: `Spot Favorites${selectedList ? ` (${selectedList.favorite_list_name})` : ""}`,
+                value: "spot-favorites",
+              },
             ]}
           />
 
@@ -157,7 +162,7 @@ const FavoritesPage = () => {
 
         <div className="flex min-h-0 flex-1 gap-2">
           {perpsTab === "perps-favorites" ? (
-            <PerpsTable data={tradersQuery.data} isLoading={tradersQuery.isPending} />
+            <PerpsTable query={tradersQuery} />
           ) : (
             <SpotTable data={favoritesData} isLoading={false} />
           )}

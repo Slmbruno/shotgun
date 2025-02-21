@@ -10,7 +10,10 @@
       "losses": 15,
       "avg_order": 90.5,
       "runtime": 1243,
+      "number_buys": 2,
+      "number_sells": 2,
       "last_trade": 2222,
+      "profit_rate": 45,
       "avg_volume": 0
     },
     {
@@ -23,7 +26,10 @@
       "losses": 11,
       "avg_order": 4449.2,
       "runtime": 1243,
+      "number_buys": 2,
+      "number_sells": 2,
       "last_trade": 2222,
+      "profit_rate": 45,
       "avg_volume": 0
     },
     {
@@ -35,6 +41,9 @@
       "wins": 13,
       "losses": 20,
       "runtime": 1243,
+      "number_buys": 2,
+      "profit_rate": 45,
+      "number_sells": 2,
       "last_trade": 2222,
       "avg_order": 985.9,
       "avg_volume": 0

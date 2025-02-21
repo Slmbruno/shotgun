@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo } from "react"
 import { useRouter } from "next/navigation"
+import { UseQueryResult } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
@@ -21,7 +22,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { SortDir, TraderStats } from "@shotgun/types"
+import { Pagination, SortDir, TraderStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 
@@ -33,11 +34,20 @@ export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
 type SortType = (typeof sortByArray)[number]
 
 type Props = {
-  data?: { response: TraderStats[]; total: number }
-  isLoading: boolean
+  query: UseQueryResult<
+    {
+      response: TraderStats[]
+      total: number
+      pagination: Pagination
+      has_next: boolean
+    },
+    Error
+  >
 }
 
-const PerpsTable = ({ data: tableData, isLoading }: Props) => {
+const PerpsTable = ({ query }: Props) => {
+  const { data: tableData, isLoading } = query
+
   const router = useRouter()
 
   const pagination = usePerpsStore((s) => s.pagination)

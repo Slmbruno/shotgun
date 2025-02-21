@@ -158,9 +158,7 @@ const useAccountStore = create<AccountStoreState>()(
             )
           },
           disconnect() {
-            // toast.info("Wallet disconnected");
-
-            set((state) => ({ ...state, wallet: null }), false, `disconnect`)
+            set(() => initialState, false, `disconnect`)
           },
           formatDate(format) {
             set({ dateFormat: format }, false, `formatDate (${format})`)

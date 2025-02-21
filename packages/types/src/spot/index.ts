@@ -12,11 +12,13 @@ export type Spot = {
   pnl: number
   roi: number
   avg_order: number
+  number_buys: number
+  number_sells: number
   total_trades: number
   win_rate: number
   runtime: number
   last_trade: number
-  avg_volume?: number
+  profit_rate: number
 }
 
 export type TokenAction = {
@@ -28,15 +30,17 @@ export type TokenAction = {
   unrealized_roi: number
   buy_amount: number
   sell_amount: number
-  buy_avg_amount: number
-  sell_avg_amount: number
+  avg_buy_amount: number
+  avg_sell_amount: number
   number_buys: number
   number_sells: number
   moonshot: boolean
   holdings_amount: number
   holdings_in_usd: number
-  buy_avg_price: number
-  sell_avg_price: number
+  avg_buy_price: number
+  avg_sell_price: number
+  first_entry_size: number
+  first_entry_price: number
   first_action_timestamp: number
   thirty_day_txs: {
     buy: number

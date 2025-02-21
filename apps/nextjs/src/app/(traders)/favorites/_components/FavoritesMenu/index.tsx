@@ -5,7 +5,7 @@ import { useMutationState } from "@tanstack/react-query"
 import { Ellipsis, Pen, Plus, Trash2 } from "lucide-react"
 import { parseAsInteger, useQueryState } from "nuqs"
 
-import { useDeleteListMutation, useGetUserLists } from "../../_hooks"
+import { useDeleteListMutation, useGetFavorites, useGetUserLists } from "../../_hooks"
 import { AddFavoritesMutationInputArgs } from "../../_hooks/useCreateListMutation"
 import { UpdateFavoritesListMutationInputArgs } from "../../_hooks/useUpdateListMutation"
 
@@ -27,6 +27,7 @@ const Indicator = () => (
 const FavoritesMenu = () => {
   const wallet = useAccountStore((s) => s.wallet)
 
+  const { data: favorites } = useGetFavorites()
   const { data: userLists } = useGetUserLists()
 
   const variables = useMutationState<AddFavoritesMutationInputArgs>({
@@ -52,13 +53,23 @@ const FavoritesMenu = () => {
         </DialogTrigger>
       </AddListDialog>
 
+      <List
+        index={0}
+        list={{
+          id: "All",
+          favorite_users_list: favorites?.map((e) => e.user_wallet_address) ?? [], // TODO check
+          favorite_list_name: "All",
+          owner_wallet_address: wallet.address,
+        }}
+      />
+
       <div className="custom-scrollbar overflow-auto">
-        {userLists?.map((list, index) => <List key={list.id} list={list} index={index} />)}
+        {userLists?.map((list, index) => <List key={list.id} list={list} index={index + 1} />)}
 
         {variables.length > 0 && (
           <List
             className="opacity-50"
-            index={(userLists?.length ?? 0) + 1}
+            index={userLists?.length ? userLists.length + 1 : 1}
             list={{
               id: "",
               favorite_users_list: [],
@@ -80,7 +91,7 @@ type ListProps = {
 
 function List({ list, index, className }: ListProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger)
+  const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
 
   const deleteListMutation = useDeleteListMutation()
 
