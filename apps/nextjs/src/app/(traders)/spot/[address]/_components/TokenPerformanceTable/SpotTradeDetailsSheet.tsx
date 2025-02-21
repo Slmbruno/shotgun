@@ -218,7 +218,7 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
 
               <Separator className="my-1.5" />
 
-              <Wrapper>
+              {/* <Wrapper>
                 <p className="text-muted-foreground">Avg BUY / SELL Market Cap</p>
                 {isDev ? (
                   <p>
@@ -231,7 +231,7 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                     <span>{formatCurrency(47000000, { abbreviate: true })}</span>
                   </p>
                 )}
-              </Wrapper>
+              </Wrapper> */}
 
               <Wrapper>
                 <p className="text-muted-foreground">
@@ -250,24 +250,22 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
               </Wrapper>
 
               <Wrapper>
-                <p className="text-muted-foreground">Current Balance</p>
-                {isDev ? <p>{formatCurrency(undefined)}</p> : <p>{formatCurrency(4408.21)}</p>}
+                <p className="text-muted-foreground">Holdings</p>
+                {isDev ? (
+                  <p>{formatCurrency(spot.holdings_in_usd)}</p>
+                ) : (
+                  <p>{formatCurrency(4408.21)}</p>
+                )}
               </Wrapper>
 
               <Separator className="my-1.5" />
 
               <Wrapper>
-                <p className="text-muted-foreground">First Entry: Price / Market Cap</p>
+                <p className="text-muted-foreground">First Entry: Price</p>
                 {isDev ? (
-                  <p>
-                    {formatCurrency(spot.first_entry_price, { precision: 3 })} /{" "}
-                    {formatCurrency(undefined, { abbreviate: true })}
-                  </p>
+                  <p>{formatCurrency(spot.first_entry_price, { precision: 3 })}</p>
                 ) : (
-                  <p>
-                    {formatCurrency(0.0834, { precision: 3 })} /{" "}
-                    {formatCurrency(50300000, { abbreviate: true })}
-                  </p>
+                  <p>{formatCurrency(0.0834, { precision: 3 })}</p>
                 )}
               </Wrapper>
               <Wrapper>
@@ -297,6 +295,7 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                 <p className="text-muted-foreground">Duration</p>
                 {isDev ? <p>{getTimeDifference(spot.first_action_timestamp)}</p> : <p>3h</p>}
               </Wrapper>
+
               <Wrapper>
                 <p className="text-muted-foreground">Trader</p>
                 <a
