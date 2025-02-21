@@ -1,9 +1,12 @@
 import { createColumnHelper } from "@tanstack/react-table"
+import { Filter } from "lucide-react"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
+import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
-import { Image } from "~/components/ui"
+import { Button, Image, Input, Separator } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
+import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { TokenAction } from "@shotgun/types/spot"
 import { formatAmount } from "@shotgun/utils/format"
@@ -13,8 +16,34 @@ import { env } from "~/env"
 const columnHelper = createColumnHelper<TokenAction>()
 
 export const columns = [
-  columnHelper.display({
-    header: "Token",
+  columnHelper.accessor("token.token_address", {
+    id: "Token",
+    header: () => (
+      <div className="flex items-center gap-1">
+        <p>Token</p>
+
+        <Popover>
+          <PopoverTrigger>
+            <Filter size={12} className="stroke-text-muted hover:stroke-white" />
+          </PopoverTrigger>
+
+          <PopoverContent className="p-3">
+            <Input placeholder="Search for Token or Token Address" value="" />
+
+            <Separator className="my-2" />
+
+            <div className="flex gap-4">
+              <Button size="sm" className="w-full" variant="outline">
+                Reset
+              </Button>
+              <Button size="sm" className="w-full">
+                Search
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>
+      </div>
+    ),
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
         <Image
@@ -33,8 +62,15 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.display({
-    header: "Unrealized PnL",
+  columnHelper.accessor("unrealized_pnl", {
+    id: "Unrealized PnL",
+    header: () => (
+      <div className="flex items-center gap-1">
+        <p>Unrealized PnL</p>
+
+        <MinMaxPopver />
+      </div>
+    ),
     cell: ({ row }) => {
       if (row.original.unrealized_pnl === 0 && row.original.unrealized_roi === 0) {
         return <p className="text-[#777E8C]">SELL ALL</p>
@@ -48,8 +84,14 @@ export const columns = [
       )
     },
   }),
-  columnHelper.display({
-    header: "Realized PnL",
+  columnHelper.accessor("realized_pnl", {
+    id: "Realized PnL",
+    header: () => (
+      <div className="flex items-center gap-1">
+        <p>Realized PnL</p>
+        <MinMaxPopver />
+      </div>
+    ),
     cell: ({ row }) => {
       if (row.original.realized_pnl === 0 && row.original.realized_roi === 0) {
         return <p className="text-[#777E8C]">HODL</p>
@@ -63,8 +105,14 @@ export const columns = [
       )
     },
   }),
-  columnHelper.display({
-    header: "Holdings",
+  columnHelper.accessor("holdings_in_usd", {
+    id: "Holdings",
+    header: () => (
+      <div className="flex items-center gap-1">
+        <p>Holdings</p>
+        <MinMaxPopver />
+      </div>
+    ),
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.holdings_in_usd} decimals={2} />
@@ -74,8 +122,14 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.display({
-    header: "Buy (Avg.)",
+  columnHelper.accessor("avg_buy_amount", {
+    id: "Buy (Avg.)",
+    header: () => (
+      <div className="flex items-center gap-1">
+        <p>Buy (Avg.)</p>
+        <MinMaxPopver />
+      </div>
+    ),
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.avg_buy_amount} decimals={2} />
@@ -88,8 +142,14 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.display({
-    header: "Sell (Avg.)",
+  columnHelper.accessor("avg_sell_amount", {
+    id: "Sell (Avg.)",
+    header: () => (
+      <div className="flex items-center gap-1">
+        <p>Sell (Avg.)</p>
+        <MinMaxPopver />
+      </div>
+    ),
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.avg_sell_amount} decimals={2} />
@@ -102,8 +162,14 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.display({
-    header: "30d Txs ",
+  columnHelper.accessor("thirty_day_txs.buy", {
+    id: "30d Txs",
+    header: () => (
+      <div className="flex items-center gap-1">
+        <p>30d Txs</p>
+        <MinMaxPopver />
+      </div>
+    ),
     cell: ({ row }) => (
       <div className="text-text-muted">
         <span className="text-[#80C69A]">
