@@ -35,12 +35,7 @@ type SortType = (typeof sortByArray)[number]
 
 type Props = {
   query: UseQueryResult<
-    {
-      response: TraderStats[]
-      total: number
-      pagination: Pagination
-      has_next: boolean
-    },
+    { response: TraderStats[]; total: number; pagination: Pagination; has_next: boolean },
     Error
   >
 }
