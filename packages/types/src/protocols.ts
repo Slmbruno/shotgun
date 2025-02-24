@@ -4,7 +4,7 @@ export enum ProtocolKeys {
   HTX = "HTX",
   OKX = "OKX",
   DYDX = "DYDX",
-  GATE = "GATE",
+  GATE = "GATE.IO",
   BINGX = "BINGX",
   BYBIT = "BYBIT",
   BITGET = "BITGET",
