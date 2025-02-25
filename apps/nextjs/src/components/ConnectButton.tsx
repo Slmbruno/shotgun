@@ -18,7 +18,7 @@ import {
 } from "./ui/Dialog"
 
 const ConnectButton = () => {
-  const [address] = useState("")
+  const [address] = useState("0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0")
 
   const { connect } = useAccountStore((s) => s.actions)
 
