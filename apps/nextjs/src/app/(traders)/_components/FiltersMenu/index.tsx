@@ -13,6 +13,7 @@ import {
 
 import { useIsDesktop } from "~/hooks"
 
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button, Separator, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import {
@@ -225,7 +226,9 @@ const FiltersMenu = ({
 
         <Separator />
 
-        {pathname.includes("spot") && <SpotFilter />}
+        <FeatureEnabled featureFlag="QA_TESTING">
+          {pathname.includes("spot") && <SpotFilter />}
+        </FeatureEnabled>
       </div>
 
       <div className="bottom-0 flex gap-6 border-t border-white/5 p-4">

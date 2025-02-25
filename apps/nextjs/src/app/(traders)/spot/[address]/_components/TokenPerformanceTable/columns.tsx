@@ -2,6 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Filter } from "lucide-react"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator } from "~/components/ui"
@@ -22,26 +23,28 @@ export const columns = [
       <div className="flex items-center gap-1">
         <p>Token</p>
 
-        <Popover>
-          <PopoverTrigger>
-            <Filter size={12} className="stroke-text-muted hover:stroke-white" />
-          </PopoverTrigger>
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <Popover>
+            <PopoverTrigger>
+              <Filter size={12} className="stroke-text-muted hover:stroke-white" />
+            </PopoverTrigger>
 
-          <PopoverContent className="p-3">
-            <Input placeholder="Search for Token" value="" />
+            <PopoverContent className="p-3">
+              <Input placeholder="Search for Token" value="" />
 
-            <Separator className="my-2" />
+              <Separator className="my-2" />
 
-            <div className="flex gap-4">
-              <Button size="sm" className="w-full" variant="outline">
-                Reset
-              </Button>
-              <Button size="sm" className="w-full">
-                Search
-              </Button>
-            </div>
-          </PopoverContent>
-        </Popover>
+              <div className="flex gap-4">
+                <Button size="sm" className="w-full" variant="outline">
+                  Reset
+                </Button>
+                <Button size="sm" className="w-full">
+                  Search
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
+        </FeatureEnabled>
       </div>
     ),
     cell: ({ row }) => (
