@@ -196,7 +196,7 @@ const TableFooter = React.forwardRef<
             <button
               onClick={() => setParams({ page: page - 1 })}
               disabled={page + 1 === 1 || pageNumberIs0}
-              className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
+              className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-muted-foreground"
             >
               <ChevronLeft size={20} />
             </button>
@@ -215,7 +215,7 @@ const TableFooter = React.forwardRef<
             <button
               onClick={() => setParams({ page: page + 1 })}
               disabled={pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize)}
-              className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-text-muted"
+              className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-muted-foreground"
             >
               <ChevronRight size={20} />
             </button>
@@ -275,7 +275,7 @@ const TableFallback = React.forwardRef<
   React.HTMLAttributes<HTMLTableRowElement> & { colSpan: number; text?: string }
 >(({ colSpan, className, text, ...props }, ref) => (
   <tr ref={ref} className={cn("grid h-full place-content-center", className)} {...props}>
-    <td colSpan={colSpan} className="text-base text-text-muted">
+    <td colSpan={colSpan} className="text-base text-muted-foreground">
       {text ?? "No results found."}
     </td>
   </tr>

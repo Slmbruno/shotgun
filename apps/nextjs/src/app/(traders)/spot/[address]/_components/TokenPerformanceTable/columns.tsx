@@ -28,7 +28,7 @@ export const columns = [
           </PopoverTrigger>
 
           <PopoverContent className="p-3">
-            <Input placeholder="Search for Token or Token Address" value="" />
+            <Input placeholder="Search for Token" value="" />
 
             <Separator className="my-2" />
 
@@ -64,13 +64,7 @@ export const columns = [
   }),
   columnHelper.accessor("unrealized_pnl", {
     id: "Unrealized PnL",
-    header: () => (
-      <div className="flex items-center gap-1">
-        <p>Unrealized PnL</p>
-
-        <MinMaxPopver />
-      </div>
-    ),
+    header: () => <MinMaxPopver title="Unrealized PnL" />,
     cell: ({ row }) => {
       if (row.original.unrealized_pnl === 0 && row.original.unrealized_roi === 0) {
         return <p className="text-[#777E8C]">SELL ALL</p>
@@ -86,12 +80,8 @@ export const columns = [
   }),
   columnHelper.accessor("realized_pnl", {
     id: "Realized PnL",
-    header: () => (
-      <div className="flex items-center gap-1">
-        <p>Realized PnL</p>
-        <MinMaxPopver />
-      </div>
-    ),
+    header: () => <MinMaxPopver title="Realized PnL" />,
+
     cell: ({ row }) => {
       if (row.original.realized_pnl === 0 && row.original.realized_roi === 0) {
         return <p className="text-[#777E8C]">HODL</p>
@@ -107,16 +97,11 @@ export const columns = [
   }),
   columnHelper.accessor("holdings_in_usd", {
     id: "Holdings",
-    header: () => (
-      <div className="flex items-center gap-1">
-        <p>Holdings</p>
-        <MinMaxPopver />
-      </div>
-    ),
+    header: () => <MinMaxPopver title="Holdings" />,
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.holdings_in_usd} decimals={2} />
-        <p className="text-text-muted">
+        <p className="text-muted-foreground">
           {formatAmount(row.original.holdings_amount, { abbreviate: true })}
         </p>
       </div>
@@ -124,12 +109,7 @@ export const columns = [
   }),
   columnHelper.accessor("avg_buy_amount", {
     id: "Buy (Avg.)",
-    header: () => (
-      <div className="flex items-center gap-1">
-        <p>Buy (Avg.)</p>
-        <MinMaxPopver />
-      </div>
-    ),
+    header: () => <MinMaxPopver title="Buy (Avg.)" />,
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.avg_buy_amount} decimals={2} />
@@ -137,19 +117,14 @@ export const columns = [
           colorCoded={false}
           value={row.original.avg_buy_price}
           decimals={2}
-          className="text-text-muted"
+          className="text-muted-foreground"
         />
       </div>
     ),
   }),
   columnHelper.accessor("avg_sell_amount", {
     id: "Sell (Avg.)",
-    header: () => (
-      <div className="flex items-center gap-1">
-        <p>Sell (Avg.)</p>
-        <MinMaxPopver />
-      </div>
-    ),
+    header: () => <MinMaxPopver title="Sell (Avg.)" />,
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.avg_sell_amount} decimals={2} />
@@ -157,21 +132,16 @@ export const columns = [
           colorCoded={false}
           value={row.original.avg_sell_price}
           decimals={2}
-          className="text-text-muted"
+          className="text-muted-foreground"
         />
       </div>
     ),
   }),
   columnHelper.accessor("thirty_day_txs.buy", {
     id: "30d Txs",
-    header: () => (
-      <div className="flex items-center gap-1">
-        <p>30d Txs</p>
-        <MinMaxPopver />
-      </div>
-    ),
+    header: () => <MinMaxPopver title="30d Txs" />,
     cell: ({ row }) => (
-      <div className="text-text-muted">
+      <div className="text-muted-foreground">
         <span className="text-[#80C69A]">
           {formatAmount(
             env.NEXT_PUBLIC_DEV_ENV === "true"
@@ -195,7 +165,10 @@ export const columns = [
   columnHelper.display({
     header: "Actions",
     cell: () => (
-      <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="flex items-center gap-3 text-muted-foreground"
+        onClick={(e) => e.stopPropagation()}
+      >
         <BuySellDialog />
       </div>
     ),

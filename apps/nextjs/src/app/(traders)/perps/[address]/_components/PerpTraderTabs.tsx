@@ -71,7 +71,7 @@ const PerpTraderTabs = () => {
         return <ActivityFeed query={activityFeedQuery} className="rounded-lg bg-white/[0.02]" />
       default:
         return (
-          <div className="grid size-full place-content-center rounded-lg bg-white/[0.02] text-text-muted">
+          <div className="grid size-full place-content-center rounded-lg bg-white/[0.02] text-muted-foreground">
             Unavailable
           </div>
         )

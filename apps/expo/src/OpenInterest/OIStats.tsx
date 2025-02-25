@@ -164,7 +164,7 @@ function StatsCard({
 
                     <Text
                       className={cn({
-                        "text-text-muted": value === null,
+                        "text-muted-foreground": value === null,
                         "text-[#80C69A]": value && value > 0,
                         "text-[#E57070]": value && value < 0,
                       })}

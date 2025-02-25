@@ -98,7 +98,7 @@ const PerpTraderStats = () => {
                 {tierStatsQuery.data?.trade_count ? (
                   tierStatsQuery.data.trade_count
                 ) : (
-                  <span className="text-text-muted">--/--</span>
+                  <span className="text-muted-foreground">--/--</span>
                 )}
               </p>
             )}

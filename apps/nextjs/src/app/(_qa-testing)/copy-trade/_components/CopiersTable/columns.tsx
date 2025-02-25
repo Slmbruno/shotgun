@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
 import Identicon from "~/components/Identicon"
+import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
@@ -43,28 +44,31 @@ export const columns = [
       </Badge>
     ),
   }),
-  columnHelper.display({
-    header: "ROI",
+  columnHelper.accessor("roi", {
+    header: () => <MinMaxPopver title="ROI" />,
     cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
-  columnHelper.display({
-    header: "PnL",
+  columnHelper.accessor("pnl", {
+    header: () => <MinMaxPopver title="PnL" />,
+
     cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
-  columnHelper.display({
-    header: "Bought",
+  columnHelper.accessor("bought", {
+    header: () => <MinMaxPopver title="Bought" />,
     cell: ({ row }) => (
       <div className="text-end">
         <Cell value={row.original.bought} colorCoded={false} />
       </div>
     ),
   }),
-  columnHelper.display({
-    header: "Sold",
+  columnHelper.accessor("sold", {
+    header: () => <MinMaxPopver title="Sold" />,
     cell: ({ row }) => <Cell value={row.original.sold} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: "Tracking Txs",
+    id: "Tracking Txs",
+    header: () => <MinMaxPopver title="Tracking Txs" />,
+
     cell: ({ row }) => (
       <p className="text-green-300">
         {row.original.txs_sent} / <span className="text-red-300">{row.original.txs_received}</span>
@@ -75,8 +79,8 @@ export const columns = [
     header: "Last Trade",
     cell: ({ row }) => <p>{getTimeDifference(row.original.last_active)}</p>,
   }),
-  columnHelper.display({
-    header: "Open Orders",
+  columnHelper.accessor("open_pos", {
+    header: () => <MinMaxPopver title="Open Orders" />,
     cell: ({ row }) => <p>{row.original.open_pos}</p>,
   }),
   columnHelper.display({
@@ -85,6 +89,6 @@ export const columns = [
   }),
   columnHelper.display({
     id: "Actions",
-    cell: ({ row }) => <CopyTradeActionsCell address={row.original.address} />,
+    cell: () => <CopyTradeActionsCell />,
   }),
 ]

@@ -35,7 +35,7 @@ const Thread = ({ comment }: Props) => {
           </div>
           <div>
             <p>{formatAddress(comment.wallet_address)}</p>
-            <p className="text-text-muted">{formatDate(Number(comment.timestamp))}</p>
+            <p className="text-muted-foreground">{formatDate(Number(comment.timestamp))}</p>
           </div>
         </div>
 

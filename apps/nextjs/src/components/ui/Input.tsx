@@ -59,7 +59,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
         ref={ref}
         disabled={disabled}
         className={cn(
-          "block size-full truncate bg-transparent px-3 outline-none placeholder:text-[#5A5C65] focus-within:placeholder:text-text-muted",
+          "block size-full truncate bg-transparent px-3 outline-none placeholder:text-[#5A5C65] focus-within:placeholder:text-muted-foreground",
           inputClassname
         )}
         placeholder={placeholder}

@@ -130,7 +130,7 @@ const TradeTabs = ({ trade }: Props) => {
               <Text className="text-[#5689D6] underline">
                 {formatAddress(trade.wallet_address)}
               </Text>
-              <ArrowUpRight className="size-3 text-text-muted" />
+              <ArrowUpRight className="size-3 text-muted-foreground" />
             </Link>
           </Wrapper>
         </ScrollView>

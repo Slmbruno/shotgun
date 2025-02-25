@@ -176,7 +176,7 @@ function Trade() {
                 <Slider defaultValue={[33]} max={100} step={1} />
 
                 <div className="mt-1 flex justify-between">
-                  <p className="text-xs text-text-muted">0x</p>
+                  <p className="text-xs text-muted-foreground">0x</p>
                   <p className="text-xs text-primary">50x</p>
                 </div>
               </div>

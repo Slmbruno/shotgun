@@ -31,7 +31,7 @@ export const columns = [
   }),
   columnHelper.display({
     id: "block_time",
-    header: () => <Clock size={12} className="stroke-text-muted" />,
+    header: () => <Clock size={12} className="stroke-muted-foreground" />,
     enableSorting: true,
     cell: ({ row }) => <div>{getTimeDifference(row.original.block_time)}</div>,
   }),
@@ -43,19 +43,19 @@ export const columns = [
           <div className="flex items-center gap-2">
             {row.original.type === "LIQUIDATE" ? (
               <>
-                <Square size={12} className="stroke-text-muted" />
+                <Square size={12} className="stroke-muted-foreground" />
 
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
               </>
             ) : row.original.type === "MODIFY_COLLATERAL" ? (
               <>
-                <RefreshCcw size={12} className="stroke-text-muted" />
+                <RefreshCcw size={12} className="stroke-muted-foreground" />
 
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
               </>
             ) : (
               <>
-                <X size={12} className="stroke-text-muted" />
+                <X size={12} className="stroke-muted-foreground" />
                 <p className="capitalize">Close</p>
               </>
             )}
@@ -66,7 +66,7 @@ export const columns = [
       if (row.original.is_open)
         return (
           <div className="flex items-center gap-2">
-            <Circle size={12} className="stroke-text-muted" />
+            <Circle size={12} className="stroke-muted-foreground" />
             <p className="capitalize">Open</p>
           </div>
         )

@@ -41,7 +41,7 @@ const ActivityFeed = ({ query, className = "" }: Props) => {
   if (data?.length === 0) {
     return (
       <div className="grid size-full place-content-center">
-        <p className="text-base text-text-muted">No Activity Found</p>
+        <p className="text-base text-muted-foreground">No Activity Found</p>
       </div>
     )
   }
@@ -55,7 +55,7 @@ const ActivityFeed = ({ query, className = "" }: Props) => {
     >
       {data?.map((entry, index) => (
         <div key={index} className="flex shrink-0 items-center gap-4 truncate p-2">
-          <p className="w-8 text-text-muted">{getTimeDifference(entry.block_time)}</p>
+          <p className="w-8 text-muted-foreground">{getTimeDifference(entry.block_time)}</p>
           <p className="text-wrap text-text-secondary">
             {formatAddress(entry.wallet_address)} {entry.type.toLowerCase()}{" "}
             {formatCurrency(entry.size_delta, { abbreviate: true })} {entry.index_token.denom}{" "}

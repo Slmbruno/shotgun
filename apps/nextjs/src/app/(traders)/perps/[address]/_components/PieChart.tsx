@@ -106,8 +106,8 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
 
         {isLoading ? null : data.length === 0 ? (
           <Overlay>
-            <p className="mb-1 font-semibold text-text-muted">N / A</p>
-            <p className="text-xs text-text-muted">N / A</p>
+            <p className="mb-1 font-semibold text-muted-foreground">N / A</p>
+            <p className="text-xs text-muted-foreground">N / A</p>
           </Overlay>
         ) : (
           <>

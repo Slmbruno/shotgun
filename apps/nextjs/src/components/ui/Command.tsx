@@ -74,7 +74,7 @@ const CommandEmpty = React.forwardRef<
 >((props, ref) => (
   <CommandPrimitive.Empty
     ref={ref}
-    className="py-6 text-center text-sm text-text-muted"
+    className="py-6 text-center text-sm text-muted-foreground"
     {...props}
   />
 ))

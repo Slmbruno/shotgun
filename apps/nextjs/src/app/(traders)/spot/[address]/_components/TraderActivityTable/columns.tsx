@@ -2,6 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import Identicon from "~/components/Identicon"
+import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
@@ -57,16 +58,19 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.display({
-    header: "Total USD",
+  columnHelper.accessor("amount", {
+    id: "Total USD",
+    header: () => <MinMaxPopver title="Total USD" />,
     cell: ({ row }) => <Cell value={row.original.amount * row.original.price} colorCoded={false} />,
   }),
-  columnHelper.display({
-    header: "Token Amount",
+  columnHelper.accessor("amount", {
+    id: "Token Amount",
+    header: () => <MinMaxPopver title="Token Amount" />,
     cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
-  columnHelper.display({
-    header: "Price",
+  columnHelper.accessor("price", {
+    id: "Price",
+    header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} precision={5} colorCoded={false} />,
   }),
   columnHelper.display({
@@ -79,7 +83,10 @@ export const columns = [
   columnHelper.display({
     header: "Actions",
     cell: () => (
-      <div className="flex items-center gap-3 text-text-muted" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="flex items-center gap-3 text-muted-foreground"
+        onClick={(e) => e.stopPropagation()}
+      >
         <BuySellDialog />
       </div>
     ),

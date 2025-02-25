@@ -150,7 +150,7 @@ const FundingRateTable = () => {
                               "mr-1 size-3",
                               favorites.includes(item.token.denom)
                                 ? "stroke-primary"
-                                : "stroke-text-muted"
+                                : "stroke-muted-foreground"
                             )}
                             size={16}
                           />

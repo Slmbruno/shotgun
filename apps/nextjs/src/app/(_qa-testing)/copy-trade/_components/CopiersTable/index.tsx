@@ -8,6 +8,7 @@ import { parseAsInteger, useQueryStates } from "nuqs"
 import { useColumnVisibility } from "~/hooks"
 
 import CopierSheet from "~/app/(traders)/_components/CopierSheet"
+import { getTradeType } from "~/components/tableCells/CopyTradeCell"
 import {
   HeaderTableRow,
   Table,
@@ -38,13 +39,13 @@ export type Copier = {
   txs_received: number
   realized: number
   last_active: number
-  type: string // TODO : remove
+  type: "PERPS" | "SPOT" // TODO : remove
   open_pos?: number // TODO : remove
 }
 
 const CopiersTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedTrade, setSelectedTrade] = useState<string | null>(null)
+  const [selectedTrade, setSelectedTrade] = useState<Copier | null>(null)
 
   const [{ page }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -62,6 +63,8 @@ const CopiersTable = () => {
   )
 
   const table = useReactTable<Copier>({
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-expect-error
     data: mockdata,
     columns,
     state: { columnVisibility },
@@ -71,17 +74,15 @@ const CopiersTable = () => {
     manualPagination: true,
   })
 
-  const handleRowClick = (
-    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    address: string
-  ) => {
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, copier: Copier) => {
     e.stopPropagation()
 
     // if (isLoading) return
 
-    setSelectedTrade(address)
+    setSelectedTrade(copier)
     setIsDialogOpen(true)
   }
+
   return (
     <TableWrapper>
       <table>
@@ -109,8 +110,7 @@ const CopiersTable = () => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original.address)}>
-                {/* <TableRow key={row.id} onClick={() => router.push(`/copier/${row.original.address}`)}> */}
+              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
@@ -144,8 +144,9 @@ const CopiersTable = () => {
 
       {selectedTrade && (
         <CopierSheet
-          key={selectedTrade}
-          address={selectedTrade}
+          key={selectedTrade.address}
+          address={selectedTrade.address}
+          type={getTradeType(selectedTrade)}
           isOpen={isDialogOpen}
           onClose={() => setIsDialogOpen(false)}
         />

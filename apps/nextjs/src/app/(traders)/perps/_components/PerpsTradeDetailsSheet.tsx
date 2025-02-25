@@ -105,7 +105,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                     ? "bg-[#60CA8B]"
                     : trade.status === TradeStatus.LIQUIDATED
                       ? "bg-[#E9595C]"
-                      : "bg-text-muted"
+                      : "bg-muted-foreground"
                 )}
               />
               <p
@@ -115,7 +115,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                     ? "text-[#60CA8B]"
                     : trade.status === TradeStatus.LIQUIDATED
                       ? "text-[#E9595C]"
-                      : "text-text-muted"
+                      : "text-muted-foreground"
                 )}
               >
                 {trade.status === TradeStatus.OPEN
@@ -228,7 +228,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                     className="size-4 rounded-full border border-border"
                   />
                   <p className="text-[#5689D6] underline">{formatAddress(trade.wallet_address)}</p>
-                  <ArrowUpRight className="size-3 text-text-muted" />
+                  <ArrowUpRight className="size-3 text-muted-foreground" />
                 </a>
               </Wrapper>
             </div>

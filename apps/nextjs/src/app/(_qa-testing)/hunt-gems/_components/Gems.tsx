@@ -64,21 +64,21 @@ function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
               rel="noopener,noreferer"
               href={`https://pump.fun/coin/${data.baseAsset.id}`}
             >
-              <Pill className="size-3 stroke-text-muted" />
+              <Pill className="size-3 stroke-muted-foreground" />
             </a>
             {data.baseAsset.twitter && (
               <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.twitter}>
-                <Twitter className="size-3 stroke-text-muted" />
+                <Twitter className="size-3 stroke-muted-foreground" />
               </a>
             )}
             {data.baseAsset.telegram && (
               <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.telegram}>
-                <Telescope className="size-3 stroke-text-muted" />
+                <Telescope className="size-3 stroke-muted-foreground" />
               </a>
             )}
             {data.baseAsset.website && (
               <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.website}>
-                <Globe className="size-3 stroke-text-muted" />
+                <Globe className="size-3 stroke-muted-foreground" />
               </a>
             )}
           </div>

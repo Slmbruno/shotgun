@@ -11,7 +11,7 @@ const columnHelper = createColumnHelper<ReferralStats>()
 export const columns = [
   columnHelper.display({
     header: "#",
-    cell: ({ row }) => <p className="text-text-muted">{row.index}</p>,
+    cell: ({ row }) => <p className="text-muted-foreground">{row.index}</p>,
   }),
   columnHelper.display({
     header: "Address",

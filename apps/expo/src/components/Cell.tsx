@@ -29,7 +29,7 @@ const Cell = ({
   const { formatCurrency } = useCurrencyFormatter()
 
   if (!value && value !== 0) {
-    return <Text className={cn("text-text-muted", className)}>--/--</Text>
+    return <Text className={cn("text-muted-foreground", className)}>--/--</Text>
   }
 
   const numberValue = Number(value)
@@ -48,7 +48,7 @@ const Cell = ({
         className={cn(
           {
             ["text-[#E34F52]"]: numberValue < 0,
-            ["text-text-muted"]: numberValue === 0,
+            ["text-muted-foreground"]: numberValue === 0,
             ["text-[#60CA8B]"]: numberValue > 0,
           },
           className

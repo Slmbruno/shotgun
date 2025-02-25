@@ -108,7 +108,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
                 ))}
               </div>
 
-              <div className="flex justify-between text-text-muted">
+              <div className="flex justify-between text-muted-foreground">
                 <p>=$0 (0 SOL)</p>
                 <p>Bal: (0 SOL)</p>
               </div>
@@ -140,7 +140,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
                 ))}
               </div>
 
-              <div className="flex justify-between text-text-muted">
+              <div className="flex justify-between text-muted-foreground">
                 <p>=$0 (0 SOL)</p>
                 <p>Bal: (0 SOL)</p>
               </div>
@@ -213,13 +213,13 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
       <div className="w-full px-4">
         <div className="flex items-center justify-between">
           <div className="flex gap-4">
-            <p className="text-text-muted">
+            <p className="text-muted-foreground">
               Slippage <span className="text-white">AUTO</span>
             </p>
-            <p className="text-text-muted">
+            <p className="text-muted-foreground">
               PRIO <span className="text-white">AUTO</span>
             </p>
-            <p className="text-text-muted">
+            <p className="text-muted-foreground">
               MEV <span className="text-white">AUTO</span>
             </p>
           </div>

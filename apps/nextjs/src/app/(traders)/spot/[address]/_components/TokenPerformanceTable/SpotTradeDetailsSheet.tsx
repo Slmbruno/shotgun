@@ -1,25 +1,23 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 
-import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import MainTab from "~/components/MainTab"
+import { Cell } from "~/components/tableCells"
 import { Image, Separator } from "~/components/ui"
 import { DialogTitle } from "~/components/ui/Dialog"
 import { Sheet, SheetContent, SheetDescription, SheetHeader } from "~/components/ui/Sheet"
 
 import { TokenAction } from "@shotgun/types/spot"
-import { TimeSeriesEvents, TimeSeriesMap } from "@shotgun/types/timeSeries"
 import { getTimeDifference } from "@shotgun/utils"
-import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import SpotChart from "../SpotChart"
 import SpotHistoryTable from "../SpotHistoryTable"
@@ -40,51 +38,10 @@ interface Props {
 const isDev = env.NEXT_PUBLIC_DEV_ENV === "true"
 
 const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
-  const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
+  const [activeTab, setActiveTab] = useState<Tab>("Trade Details") //TODO: QUERYSTATE
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
-
-  // const { data: tradeDetails } = useSpotTradeDetailsQuery(spotApiBaseUrl, {
-  //   chain: ChainKeys.SOLANA,
-  //   tokenAddress: spot.token.token_address,
-  //   walletAddress: spot.wallet_address,
-  // })
-
-  const { data, isLoading } = useTradeTimeSeries(apiBaseUrl, {
-    tradeId:
-      "0x48202a51c0d5d81b3ebed55016408a0e0a0afaae_ARBITRUM_address_0xfa7f8980b0f1e64a2062791cc3b0871572f1f7f0_True__278891538",
-  })
-
-  const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
-    if (isLoading || !data)
-      return {
-        timeSeriesData: [],
-        timeSeriesEvents: [],
-      }
-
-    const mapSeriesData = (data: Record<string, { pnl: number; roi: number }>): TimeSeriesMap => {
-      const timeSeriesData = Object.entries(data).map((entry) => ({
-        x: new Date(Number(entry[0]) * 1000).getTime(),
-        y: entry[1].pnl,
-        value: entry[1].roi,
-      }))
-
-      return [{ data: timeSeriesData }]
-    }
-
-    const mapEventData = (events: TimeSeriesEvents) =>
-      Object.entries(events).map(([timestamp, entry]) => ({
-        x: timestamp,
-        y: data.timeseries[timestamp]?.pnl ?? 0, //TODO: check
-        stats: entry,
-      }))
-
-    return {
-      timeSeriesData: mapSeriesData(data.timeseries),
-      timeSeriesEvents: mapEventData(data.events),
-    }
-  }, [data, isLoading])
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
@@ -108,18 +65,16 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
             <p className="text-base">{spot.token.denom}</p>
           </div>
 
-          <SpotChart
-            data={isDev ? [] : timeSeriesData}
-            isLoading={isLoading}
-            eventsData={isDev ? [] : timeSeriesEvents}
-          />
+          <SpotChart data={spot} />
 
           <div className="flex w-full gap-4 p-4">
             <div className="w-full">
               {isDev ? (
                 <p className="text-base font-bold text-[#80C69A]">
-                  {formatCurrency(spot.unrealized_pnl)}{" "}
-                  <span className="text-xs font-normal">{formatPercentage(spot.realized_roi)}</span>
+                  <Cell value={spot.realized_pnl} />
+                  <span className="text-xs font-normal">
+                    <Cell value={spot.realized_roi} percentage />
+                  </span>
                 </p>
               ) : (
                 <p className="text-base font-bold text-[#80C69A]">+$993.54 (10,32%)</p>
@@ -131,9 +86,9 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
             <div className="w-full">
               {isDev ? (
                 <p className="text-base font-bold text-red-500">
-                  {formatCurrency(spot.unrealized_pnl)}{" "}
+                  <Cell value={spot.unrealized_pnl} />
                   <span className="text-xs font-normal">
-                    {formatPercentage(spot.unrealized_roi)}
+                    <Cell value={spot.unrealized_roi} percentage />
                   </span>
                 </p>
               ) : (
@@ -314,7 +269,7 @@ const SpotTradeDetailsSheet = ({ spot, isOpen, onClose }: Props) => {
                       isDev ? spot.wallet_address : "AtvnQYaJto2DGu5y583rTNzrFxt9fsz8LWR4piK2MHSz"
                     )}
                   </p>
-                  <ArrowUpRight className="size-3 text-text-muted" />
+                  <ArrowUpRight className="size-3 text-muted-foreground" />
                 </a>
               </Wrapper>
             </div>

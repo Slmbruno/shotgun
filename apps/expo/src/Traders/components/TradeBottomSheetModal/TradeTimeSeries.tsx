@@ -93,7 +93,7 @@ const TradeTimeSeries = ({ trade }: Props) => {
 
       {!hasEnoughData ? (
         <View className="grid h-full place-content-center">
-          <Text className="text-center text-text-muted">
+          <Text className="text-center text-muted-foreground">
             Trade timeseries will be available in {waitTimeInMinutes} minutes
           </Text>
         </View>

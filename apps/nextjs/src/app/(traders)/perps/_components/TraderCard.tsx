@@ -99,7 +99,9 @@ const TraderCard = ({ data }: Props) => {
         </div>
 
         <div className="flex items-center gap-2">
-          <p className="text-text-muted">Last Trade {getTimeDifference(data.last_closed_trade)}</p>
+          <p className="text-muted-foreground">
+            Last Trade {getTimeDifference(data.last_closed_trade)}
+          </p>
           <Separator orientation="vertical" />
           <FavoritesButton traderAddress={data.wallet_address} />
         </div>

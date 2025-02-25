@@ -10,7 +10,7 @@ const columnHelper = createColumnHelper<TraderStats>()
 export const columns = [
   columnHelper.display({
     header: "#",
-    cell: ({ row }) => <p className="text-text-muted">{row.index + 1}</p>,
+    cell: ({ row }) => <p className="text-muted-foreground">{row.index + 1}</p>,
   }),
   columnHelper.display({
     header: "Trader",

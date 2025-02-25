@@ -361,7 +361,7 @@ const TradeChart = ({
 
       {!hasEnoughData ? (
         <div className="grid h-full place-content-center">
-          <p className="text-center text-text-muted">
+          <p className="text-center text-muted-foreground">
             Trade timeseries will be available in {waitTimeInMinutes} minutes
           </p>
         </div>

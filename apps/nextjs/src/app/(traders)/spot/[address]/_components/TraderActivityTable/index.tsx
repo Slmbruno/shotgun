@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo, useState } from "react"
-import { useParams, usePathname } from "next/navigation"
+import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
@@ -36,8 +36,6 @@ const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TradeActivity | null>(null)
 
-  const pathname = usePathname()
-
   const { address } = useParams<{ address: string }>()
 
   const [{ page, pageSize }, setParams] = useQueryStates({
@@ -52,7 +50,7 @@ const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
         Trader: trader,
         Actions: env.NEXT_PUBLIC_QA_TESTING === "true",
       }),
-      [pathname, trader]
+      [trader]
     )
   )
 

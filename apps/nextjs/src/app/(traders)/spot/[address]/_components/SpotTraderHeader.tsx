@@ -129,7 +129,9 @@ const SpotTraderHeader = () => {
         <div className="flex items-center gap-4">
           {lastSeen[address] && (
             <FeatureEnabled featureFlag="DEV_ENV">
-              <p className="text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
+              <p className="text-muted-foreground">
+                Last seen {getEllapsedTime(lastSeen[address])}
+              </p>
             </FeatureEnabled>
           )}
 
@@ -169,7 +171,7 @@ const SpotTraderHeader = () => {
       </div>
 
       {lastSeen[address] && (
-        <p className="ml-4 text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
+        <p className="ml-4 text-muted-foreground">Last seen {getEllapsedTime(lastSeen[address])}</p>
       )}
     </div>
   )

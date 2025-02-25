@@ -25,7 +25,7 @@ const OICell = ({ data, protocol }: Props) => {
   if (!openInterest)
     return (
       <View className={cn("size-full flex-row items-center justify-end px-3 py-2")}>
-        <Text className="text-text-muted">--/--</Text>
+        <Text className="text-muted-foreground">--/--</Text>
       </View>
     )
 
@@ -47,7 +47,7 @@ const OICell = ({ data, protocol }: Props) => {
         className={cn("text-xs font-semibold", {
           "text-[#80C69A]": change_24h > 0,
           "text-[#E57070]": change_24h < 0,
-          "text-text-muted": !change_24h,
+          "text-muted-foreground": !change_24h,
         })}
       >
         {formatPercentage(change_24h)}

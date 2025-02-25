@@ -65,21 +65,21 @@ export const columns = [
               rel="noopener,noreferer"
               href={`https://pump.fun/coin/${row.original.baseAsset.id}`}
             >
-              <Pill className="size-3 stroke-text-muted" />
+              <Pill className="size-3 stroke-muted-foreground" />
             </a>
             {row.original.baseAsset.twitter && (
               <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.twitter}>
-                <Twitter className="size-3 stroke-text-muted" />
+                <Twitter className="size-3 stroke-muted-foreground" />
               </a>
             )}
             {row.original.baseAsset.telegram && (
               <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.telegram}>
-                <Telescope className="size-3 stroke-text-muted" />
+                <Telescope className="size-3 stroke-muted-foreground" />
               </a>
             )}
             {row.original.baseAsset.website && (
               <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.website}>
-                <Globe className="size-3 stroke-text-muted" />
+                <Globe className="size-3 stroke-muted-foreground" />
               </a>
             )}
           </div>

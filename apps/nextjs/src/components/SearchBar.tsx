@@ -110,7 +110,7 @@ const SearchBar = () => {
 
         {isHistoryVisible && filteredHistory.length > 0 && (
           <div className="rounded-x-xl absolute z-40 flex w-full flex-col gap-[6px] rounded-b-xl border border-border-secondary border-t-transparent bg-background p-2 shadow-[0px_4px_4px_0px_rgba(0,_0,_0,_0.30),_0px_8px__12px_6px_rgba(0,_0,_0,_0.15)]">
-            <div className="mx-[10px] flex items-center gap-1 text-text-muted">
+            <div className="mx-[10px] flex items-center gap-1 text-muted-foreground">
               <p>Previous Searches:</p>
             </div>
 

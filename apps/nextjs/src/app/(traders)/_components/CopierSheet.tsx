@@ -10,6 +10,7 @@ import CopyTradeForm from "~/app/(traders)/perps/[address]/_components/CopyTrade
 import Identicon from "~/components/Identicon"
 import MainTab from "~/components/MainTab"
 import { Cell } from "~/components/tableCells"
+import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"
 
@@ -23,10 +24,11 @@ interface Props {
   isOpen: boolean
   onClose: () => void
   address: string
+  type: "PERPS" | "SPOT"
   defaultTab?: (typeof tabs)[number]
 }
 
-const CopierSheet = ({ isOpen, onClose, address, defaultTab = "activity" }: Props) => {
+const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }: Props) => {
   const [{ copyTradeTab }, setParams] = useQueryStates({
     copyTradeTab: parseAsStringLiteral(tabs).withDefault(defaultTab),
   })
@@ -70,8 +72,18 @@ const CopierSheet = ({ isOpen, onClose, address, defaultTab = "activity" }: Prop
                 </div>
               </div>
 
+              <Badge
+                className={
+                  type === "PERPS"
+                    ? "bg-[#AB99DE14] text-[#AB99DE]"
+                    : "bg-[#E9998614] text-[#E99986]"
+                }
+              >
+                {type}
+              </Badge>
+
               <div>
-                <CopyTradeActionsCell edit={false} address={address} />
+                <CopyTradeActionsCell />
               </div>
             </div>
 

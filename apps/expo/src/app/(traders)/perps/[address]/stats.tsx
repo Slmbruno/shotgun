@@ -169,7 +169,7 @@ const TraderPage = () => {
               {tierStatsQuery.data?.trade_count ? (
                 tierStatsQuery.data.trade_count
               ) : (
-                <Text className="text-text-muted">--/--</Text>
+                <Text className="text-muted-foreground">--/--</Text>
               )}
             </Text>
             <Text className="text-[#ABAEB9]">Total Orders</Text>
@@ -188,7 +188,7 @@ const TraderPage = () => {
             {tierStatsQuery.data?.first_open_trade ? (
               <Text>{getTimeDifference(tierStatsQuery.data.last_closed_trade)}</Text>
             ) : (
-              <Text className="text-text-muted">--/--</Text>
+              <Text className="text-muted-foreground">--/--</Text>
             )}
           </View>
           <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
@@ -210,7 +210,7 @@ const TraderPage = () => {
               {tierStatsQuery.data?.first_open_trade ? (
                 getTimeDifference(tierStatsQuery.data.first_open_trade)
               ) : (
-                <Text className="text-text-muted">--/--</Text>
+                <Text className="text-muted-foreground">--/--</Text>
               )}
             </Text>
           </View>

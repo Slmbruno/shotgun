@@ -172,7 +172,7 @@ const MarketsTable = () => {
               prefix={<Search size={16} className="stroke-text-secondary" />}
               value={inputValue}
               className="w-[300px] bg-transparent"
-              inputClassname="!placeholder:text-text-muted"
+              inputClassname="!placeholder:text-muted-foreground"
               placeholder={`Search for ${activeTab === "tokens" ? "token" : "protocol"}`}
               onChange={(e) => setInputValue(e.target.value)}
             />

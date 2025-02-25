@@ -45,7 +45,7 @@ export const columns = [
   columnHelper.display({
     header: "Amount",
     cell: () => (
-      <div className="text-end text-text-muted">
+      <div className="text-end text-muted-foreground">
         <Cell value={1000000} />
       </div>
     ),

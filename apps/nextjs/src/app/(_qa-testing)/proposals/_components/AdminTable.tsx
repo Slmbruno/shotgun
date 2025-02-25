@@ -68,7 +68,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
             ))}
         </div>
       ) : (
-        <p className="flex h-full w-full items-center justify-center rounded-2xl p-4 text-center text-base text-text-muted">{`There are no Proposals "${title}"`}</p>
+        <p className="flex h-full w-full items-center justify-center rounded-2xl p-4 text-center text-base text-muted-foreground">{`There are no Proposals "${title}"`}</p>
       )}
     </div>
   )

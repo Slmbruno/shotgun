@@ -27,12 +27,12 @@ const Cell = ({
   const { formatCurrency } = useCurrencyFormatter()
 
   if (value !== 0 && !value) {
-    return <p className={cn("text-text-muted", className)}>--/--</p>
+    return <p className={cn("text-muted-foreground", className)}>--/--</p>
   }
 
   const numberValue = Number(value)
 
-  const formatedVal = percentage
+  const formattedVal = percentage
     ? formatPercentage(numberValue)
     : formatCurrency(numberValue, { decimalPlaces: decimals, abbreviate: true, precision })
 
@@ -42,17 +42,17 @@ const Cell = ({
         className={cn(
           {
             ["text-[#E34F52]"]: numberValue < 0,
-            ["text-text-muted"]: numberValue === 0,
+            ["text-muted-foreground"]: numberValue === 0,
             ["text-[#60CA8B]"]: numberValue > 0,
           },
           className
         )}
       >
-        {formatedVal}
+        {formattedVal}
       </p>
     )
 
-  return <p className={className}>{formatedVal}</p>
+  return <p className={className}>{formattedVal}</p>
 }
 
 export default Cell

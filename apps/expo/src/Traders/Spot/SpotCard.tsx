@@ -48,7 +48,7 @@ const SpotCard = ({ data }: Props) => {
           )}
 
           <View className="flex-row items-center gap-2">
-            {/* <Text className="text-text-muted">
+            {/* <Text className="text-muted-foreground">
               Last Trade {getTimeDifference(data.last_closed_trade)}
             </Text> */}
             {/* <Separator orientation="vertical" /> */}

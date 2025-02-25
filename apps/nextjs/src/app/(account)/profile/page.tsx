@@ -95,7 +95,7 @@ const ProfilePage = () => {
               <div className="flex justify-between px-4 py-2">
                 <p>{formatAmount(wallet.balance)}</p>
                 <p className="text-text-secondary">
-                  USDC <span className="text-text-muted">on Arbitrum</span>
+                  USDC <span className="text-muted-foreground">on Arbitrum</span>
                 </p>
               </div>
             </Card>

@@ -76,7 +76,7 @@ const TraderStatsTable = ({ protocol }: Props) => {
                 {isLoading ? (
                   <Skeleton />
                 ) : !tierData ? (
-                  <p className="text-text-muted">--/--</p>
+                  <p className="text-muted-foreground">--/--</p>
                 ) : standard ? (
                   <>
                     {duration ? (

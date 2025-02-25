@@ -150,7 +150,7 @@ const PerpTraderHeader = () => {
         <div className="flex items-center gap-4">
           <FeatureEnabled featureFlag="DEV_ENV">
             {lastSeen[address] && (
-              <p className="text-nowrap text-text-muted">
+              <p className="text-nowrap text-muted-foreground">
                 Last seen {getEllapsedTime(lastSeen[address])}
               </p>
             )}
@@ -200,7 +200,7 @@ const PerpTraderHeader = () => {
       </div>
 
       {lastSeen[address] && (
-        <p className="ml-4 text-text-muted">Last seen {getEllapsedTime(lastSeen[address])}</p>
+        <p className="ml-4 text-muted-foreground">Last seen {getEllapsedTime(lastSeen[address])}</p>
       )}
     </div>
   )

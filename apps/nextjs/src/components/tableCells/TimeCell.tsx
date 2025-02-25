@@ -19,7 +19,7 @@ const TimeCell = ({ timestamp }: Props) => {
     return (
       <div>
         <p className="mb-0.5 text-text-secondary">{formatDate(timestamp)}</p>
-        <p className="text-xs text-text-muted">{formatTime(timestamp)}</p>
+        <p className="text-xs text-muted-foreground">{formatTime(timestamp)}</p>
       </div>
     )
 
@@ -29,7 +29,7 @@ const TimeCell = ({ timestamp }: Props) => {
 
       <Separator orientation="vertical" className="h-3" />
 
-      <p className="text-xs text-text-muted">{formatTime(timestamp)}</p>
+      <p className="text-xs text-muted-foreground">{formatTime(timestamp)}</p>
     </div>
   )
 }

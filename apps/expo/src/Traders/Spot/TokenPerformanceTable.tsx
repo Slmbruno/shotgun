@@ -146,7 +146,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
                   <TableCell style={{ width: columnWidths[3] }}>
                     <View className="text-end">
                       <Cell colorCoded={false} value={spot.holdings_in_usd} decimals={2} />
-                      <Text className="text-text-muted">
+                      <Text className="text-muted-foreground">
                         {formatAmount(spot.holdings_amount, { abbreviate: true })}
                       </Text>
                     </View>
@@ -158,7 +158,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
                         colorCoded={false}
                         value={spot.avg_buy_price}
                         decimals={2}
-                        className="text-text-muted"
+                        className="text-muted-foreground"
                       />
                     </View>
                   </TableCell>
@@ -169,12 +169,12 @@ const TokenPerformanceTable = ({ address }: Props) => {
                         colorCoded={false}
                         value={spot.avg_sell_price}
                         decimals={2}
-                        className="text-text-muted"
+                        className="text-muted-foreground"
                       />
                     </View>
                   </TableCell>
                   <TableCell>
-                    <View className="flex-row text-text-muted">
+                    <View className="flex-row text-muted-foreground">
                       <Text className="text-[#80C69A]">
                         {formatAmount(spot.number_buys, { decimals: 0 })}
                       </Text>

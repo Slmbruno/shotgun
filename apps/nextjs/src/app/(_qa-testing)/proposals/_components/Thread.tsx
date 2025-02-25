@@ -43,7 +43,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
         </div>
 
         <div>
-          <div className="flex items-center gap-8 text-text-muted">
+          <div className="flex items-center gap-8 text-muted-foreground">
             {/* <Tooltip title="Share"> */}
             <button className="hover:text-text">
               <Share2

@@ -22,19 +22,19 @@ const ActionsCell = ({ action }: Props) => {
       <View className="flex items-center gap-2">
         {action.type === "LIQUIDATE" ? (
           <>
-            <Square size={12} className="stroke-text-muted" />
+            <Square size={12} className="stroke-muted-foreground" />
 
             <Text className="capitalize">{action.type.toLowerCase()}</Text>
           </>
         ) : action.type === "MODIFY_COLLATERAL" ? (
           <>
-            <RefreshCcw size={12} className="stroke-text-muted" />
+            <RefreshCcw size={12} className="stroke-muted-foreground" />
 
             <Text className="capitalize">{action.type.toLowerCase()}</Text>
           </>
         ) : (
           <>
-            <X size={12} className="stroke-text-muted" />
+            <X size={12} className="stroke-muted-foreground" />
             <Text className="capitalize">Close</Text>
           </>
         )}
@@ -45,7 +45,7 @@ const ActionsCell = ({ action }: Props) => {
   if (action.is_open)
     return (
       <View className="flex items-center gap-2">
-        <Circle size={12} className="stroke-text-muted" />
+        <Circle size={12} className="stroke-muted-foreground" />
         <Text className="capitalize">Open</Text>
       </View>
     )

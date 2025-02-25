@@ -27,7 +27,7 @@ const TransactionCell = ({ action }: Props) => {
         ":",
         "h"
       )}
-      <ArrowUpRight className="size-3 text-text-muted" />
+      <ArrowUpRight className="size-3 text-muted-foreground" />
     </a>
   )
 }

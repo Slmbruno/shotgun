@@ -192,7 +192,7 @@ const SpotTraderStats = () => {
                   <span>13d</span>
                 )
               ) : (
-                <span className="text-text-muted">--/--</span>
+                <span className="text-muted-foreground">--/--</span>
               )}
             </p>
           )}

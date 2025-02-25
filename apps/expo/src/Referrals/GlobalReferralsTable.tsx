@@ -92,7 +92,7 @@ const GlobalReferralsTable = () => {
               return (
                 <TableRow className={cn("active:bg-secondary items-center")}>
                   <TableCell style={{ width: columnWidths[0] }} className="!p-0">
-                    <Text className="text-text-muted">{index}</Text>
+                    <Text className="text-muted-foreground">{index}</Text>
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[1] }}>

@@ -111,7 +111,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props) => {
                 <div className="flex items-center gap-3">
                   <p>{statsKeysLabelMap[entry]}</p>
                   {PERPS_FILTERS_DEFAULTS[entry]?.common && (
-                    <p className="text-text-muted">(Most Common)</p>
+                    <p className="text-muted-foreground">(Most Common)</p>
                   )}
                 </div>
 

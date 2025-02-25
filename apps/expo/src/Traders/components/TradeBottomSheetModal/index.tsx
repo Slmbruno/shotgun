@@ -66,7 +66,7 @@ const TradeBottomSheetModal = forwardRef<BottomSheetModal, Props>(({ trade }, re
                     ? "bg-[#60CA8B]"
                     : trade.status === TradeStatus.LIQUIDATED
                       ? "bg-[#E9595C]"
-                      : "bg-text-muted"
+                      : "bg-muted-foreground"
                 )}
               />
               <Text
@@ -76,7 +76,7 @@ const TradeBottomSheetModal = forwardRef<BottomSheetModal, Props>(({ trade }, re
                     ? "text-[#60CA8B]"
                     : trade.status === TradeStatus.LIQUIDATED
                       ? "text-[#E9595C]"
-                      : "text-text-muted"
+                      : "text-muted-foreground"
                 )}
               >
                 {trade.status === TradeStatus.OPEN

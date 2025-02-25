@@ -2,12 +2,19 @@ import React, { useState } from "react"
 import { Edit, Zap } from "lucide-react"
 import { toast } from "sonner"
 
+import { Copier } from "~/app/(_qa-testing)/copy-trade/_components/CopiersTable"
 import CopierSheet from "~/app/(traders)/_components/CopierSheet"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 
 import { TraderStats } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spot"
 import { useAccountStore } from "@shotgun/zustand"
+
+export const getTradeType = (data: Spot | TraderStats | Copier): "SPOT" | "PERPS" => {
+  if ("type" in data) return data.type
+
+  return "number_buys" in data ? "SPOT" : "PERPS"
+}
 
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
   const [isCopying, setIsCopying] = useState(false)
@@ -34,8 +41,10 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
           >
             Edit
           </button>
+
           <CopierSheet
             isOpen={isOpen}
+            type={getTradeType(data)}
             defaultTab="Settings"
             address={data.wallet_address}
             onClose={() => setIsOpen(false)}
@@ -71,6 +80,7 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
         <CopierSheet
           isOpen={isOpen}
           defaultTab="Settings"
+          type={getTradeType(data)}
           address={data.wallet_address}
           onClose={() => setIsOpen(false)}
         />

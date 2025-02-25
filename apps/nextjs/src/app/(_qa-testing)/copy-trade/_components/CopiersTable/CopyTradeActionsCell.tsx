@@ -1,20 +1,19 @@
 import React, { useState } from "react"
-import { AlertTriangle, Edit, Ellipsis, Pause, Play, X } from "lucide-react"
+import { AlertTriangle, Ellipsis, Pause, Play } from "lucide-react"
 import { toast } from "sonner"
 
-import CopierSheet from "~/app/(traders)/_components/CopierSheet"
 import { Button } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-type Props = {
-  edit?: boolean
-  address: string
-}
+// type Props = {
+//   edit?: boolean
+//   address: string
+// }
 
-const CopyTradeActionsCell = ({ edit = true, address }: Props) => {
+const CopyTradeActionsCell = () => {
   const [isPaused, setIsPaused] = useState(false)
-  const [isStopped, setIsStopped] = useState(false)
-  const [isOpen, setIsOpen] = useState(false)
+  const [isStopped] = useState(false)
+  // const [isOpen, setIsOpen] = useState(false)
 
   const renderContent = () => {
     if (isStopped) {
@@ -86,38 +85,38 @@ const CopyTradeActionsCell = ({ edit = true, address }: Props) => {
     </div>
   )
 
-  return (
-    <div className="flex w-full gap-4" onClick={(e) => e.stopPropagation()}>
-      {edit && (
-        <>
-          <Button
-            variant="outline"
-            className="w-full gap-2"
-            size="sm"
-            onClick={() => setIsOpen(true)}
-          >
-            <Edit size={16} />
-          </Button>
+  // return (
+  //   <div className="flex w-full gap-4" onClick={(e) => e.stopPropagation()}>
+  //     {edit && (
+  //       <>
+  //         <Button
+  //           variant="outline"
+  //           className="w-full gap-2"
+  //           size="sm"
+  //           onClick={() => setIsOpen(true)}
+  //         >
+  //           <Edit size={16} />
+  //         </Button>
 
-          <CopierSheet
-            isOpen={isOpen}
-            onClose={() => setIsOpen(!isOpen)}
-            address={address}
-            defaultTab="Settings"
-          />
-        </>
-      )}
+  //         <CopierSheet
+  //           isOpen={isOpen}
+  //           onClose={() => setIsOpen(!isOpen)}
+  //           address={address}
+  //           defaultTab="Settings"
+  //         />
+  //       </>
+  //     )}
 
-      <Button
-        variant="destructive"
-        className="w-full gap-2"
-        size="sm"
-        onClick={() => setIsStopped(true)}
-      >
-        <X size={16} />
-      </Button>
-    </div>
-  )
+  //     <Button
+  //       variant="destructive"
+  //       className="w-full gap-2"
+  //       size="sm"
+  //       onClick={() => setIsStopped(true)}
+  //     >
+  //       <X size={16} />
+  //     </Button>
+  //   </div>
+  // )
 }
 
 export default CopyTradeActionsCell
