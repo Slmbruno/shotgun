@@ -54,7 +54,7 @@ export type TradeActivity = {
   token: SpotToken
   block_number: number
   block_time: number
-  action_type: string
+  action_type: "BUY" | "SELL"
   amount: number
   price: number
 }

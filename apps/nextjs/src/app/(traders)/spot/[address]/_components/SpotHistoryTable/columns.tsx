@@ -5,24 +5,25 @@ import { ArrowUpRight, Clock } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
 
-import { Spot } from "@shotgun/types/spot"
+import { TradeActivity } from "@shotgun/types/spot"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
-const columnHelper = createColumnHelper<Spot>()
+const columnHelper = createColumnHelper<TradeActivity>()
 
 export const columns = [
   columnHelper.display({
     header: () => <Clock className="size-4" />,
     id: "time",
     enableSorting: true,
-    cell: () => <p>3h</p>,
+    cell: ({ row }) => <p>{getTimeDifference(row.original.block_time)}</p>,
   }),
   columnHelper.display({
     header: "Action",
-    cell: () => {
+    cell: ({ row }) => {
       return (
         <>
-          {Math.random() > 0.5 ? (
+          {row.original.action_type === "BUY" ? (
             <p className="flex w-full shrink-0 items-center justify-between gap-1 rounded-full bg-[#80C69A]/10 px-2 py-0.5 text-xs text-[#80C69A]">
               BUY <ArrowUpRight size={12} className="stroke-[#80C69A]" />
             </p>
@@ -37,14 +38,16 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Total USD",
-    cell: () => <p>{formatAmount(800000, { abbreviate: true })}</p>,
+    cell: ({ row }) => (
+      <p>{formatAmount(row.original.amount * row.original.price, { abbreviate: true })}</p>
+    ),
   }),
   columnHelper.display({
     header: "Token Amount",
-    cell: () => <p>{formatAmount(800000, { abbreviate: true })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
   columnHelper.display({
     header: "Price",
-    cell: () => <Cell value={0.023} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),
 ]

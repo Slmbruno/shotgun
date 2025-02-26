@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { ChainKeys } from "@shotgun/types/chains"
-import { TradeActivity } from "@shotgun/types/spot"
+import { TokenAction } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
@@ -15,7 +15,7 @@ export type SpotTradeDetailsQueryArgs = {
 const useSpotTradeDetailsQuery = (baseUrl: string, args: SpotTradeDetailsQueryArgs) => {
   const { chain, tokenAddress, walletAddress } = args
 
-  return useQuery<TradeActivity[]>({
+  return useQuery<TokenAction>({
     queryKey: queryKeys.spotTradeDetails(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/spot/get_trade_details`)

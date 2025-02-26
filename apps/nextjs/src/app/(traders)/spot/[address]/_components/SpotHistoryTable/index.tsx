@@ -1,10 +1,12 @@
 "use client"
 
-import { useCallback } from "react"
+import { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
+import { useTradeActivityQuery } from "@shotgun/hooks/spot"
 import { useColumnVisibility, useIsDesktop } from "~/hooks"
 
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -17,21 +19,51 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
-import { Spot } from "@shotgun/types/spot"
+import { ChainKeys } from "@shotgun/types/chains"
+import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
+import { spotApiBaseUrl } from "~/constants"
+import { env } from "~/env"
 import { columns } from "./columns"
 
-const SpotHistoryTable = () => {
+type Props = {
+  walletAddress: string
+  tokenAddress: string
+}
+const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   const isDesktop = useIsDesktop()
+
+  const { data: tableData, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
+    walletAddress,
+    tokenAddress,
+    chain: ChainKeys.SOLANA,
+    offset: 0,
+    limit: 20,
+  })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ "Size Delta": isDesktop, "Market Price": isDesktop }), [isDesktop])
   )
 
-  const table = useReactTable<Spot>({
-    data: Array.from({ length: 6 }),
-    columns,
+  const columnsData = useMemo(
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-full" /> }))
+        : columns,
+    [isLoading]
+  )
+  const data = useMemo(() => {
+    if (env.NEXT_PUBLIC_DEV_ENV !== "true" || isLoading) {
+      return Array(5).fill({}) as TradeActivity[]
+    }
+
+    return tableData ?? []
+  }, [isLoading, tableData])
+
+  const table = useReactTable<TradeActivity>({
+    data,
+    columns: columnsData,
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),

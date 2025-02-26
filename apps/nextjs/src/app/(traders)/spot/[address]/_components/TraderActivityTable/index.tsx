@@ -23,7 +23,7 @@ import {
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "@shotgun/types/chains"
-import { TokenAction, TradeActivity } from "@shotgun/types/spot"
+import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
@@ -175,7 +175,7 @@ const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
 
       {selectedSpot && (
         <SpotTradeDetailsSheet
-          spot={selectedSpot as unknown as TokenAction} //TODO
+          tokenAddress={selectedSpot.token.token_address}
           isOpen={isDialogOpen}
           onClose={handleDialogClose}
         />
