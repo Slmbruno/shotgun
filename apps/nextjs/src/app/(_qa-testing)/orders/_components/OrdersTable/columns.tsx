@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Clock, Skull } from "lucide-react"
 
+import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
@@ -54,31 +55,31 @@ export const columns = [
     cell: ({ row }) => <EntryCell row={row} />,
   }),
   columnHelper.accessor("size", {
-    header: "Size",
+    header: () => <MinMaxPopver title="Size" />,
     cell: ({ row }) => <OrdersSizeCell data={row.original} />,
   }),
   columnHelper.accessor("leverage", {
-    header: "Leverage",
+    header: () => <MinMaxPopver title="Leverage" />,
     cell: ({ row }) => <p>{row.original.leverage.toFixed(1)}x</p>,
   }),
   columnHelper.display({
     header: "Liq. Price",
     cell: ({ row }) => <LiquidationCell data={row.original} />,
   }),
-  columnHelper.display({
-    header: "Avg. Price",
+  columnHelper.accessor("average_price", {
+    header: () => <MinMaxPopver title="Avg. Price" />,
     cell: ({ row }) => <Cell value={row.original.average_price} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "Paid Fees",
     cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} decimals={2} />,
   }),
-  columnHelper.display({
-    header: "Unr. PnL",
+  columnHelper.accessor("unrealised_pnl", {
+    header: () => <MinMaxPopver title="Unr. PnL" />,
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} decimals={2} />,
   }),
-  columnHelper.display({
-    header: "PnL",
+  columnHelper.accessor("realised_pnl", {
+    header: () => <MinMaxPopver title="PnL" />,
     cell: ({ row }) => (
       <div className="flex items-center gap-1 lg:gap-3">
         {row.original.status === TradeStatus.LIQUIDATED && (

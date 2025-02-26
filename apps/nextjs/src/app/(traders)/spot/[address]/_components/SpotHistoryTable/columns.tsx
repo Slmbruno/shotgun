@@ -3,6 +3,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowUpRight, Clock } from "lucide-react"
 
+import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
 
 import { TradeActivity } from "@shotgun/types/spot"
@@ -36,18 +37,18 @@ export const columns = [
       )
     },
   }),
-  columnHelper.display({
-    header: "Total USD",
+  columnHelper.accessor("amount", {
+    header: () => <MinMaxPopver title="Total USD" />,
     cell: ({ row }) => (
       <p>{formatAmount(row.original.amount * row.original.price, { abbreviate: true })}</p>
     ),
   }),
-  columnHelper.display({
-    header: "Token Amount",
+  columnHelper.accessor("amount", {
+    header: () => <MinMaxPopver title="Token Amount" />,
     cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
-  columnHelper.display({
-    header: "Price",
+  columnHelper.accessor("price", {
+    header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),
 ]

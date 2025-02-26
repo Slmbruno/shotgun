@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
 import LiquidationBar from "~/components/LiquidationBar"
+import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, EntryCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
@@ -32,27 +33,23 @@ export const columns = [
   columnHelper.display({
     header: "Protocol",
     cell: ({ row }) => (
-      <Image
-        className="size-4 rounded-full"
-        alt=""
-        src={PROTOCOLS[row.original.protocol].image}
-      ></Image>
+      <Image className="size-4 rounded-full" alt="" src={PROTOCOLS[row.original.protocol].image} />
     ),
   }),
   columnHelper.accessor("size", {
-    header: "Size",
+    header: () => <MinMaxPopver title="Size" />,
     cell: ({ row }) => <Cell value={row.original.size} colorCoded={false} />,
   }),
-  columnHelper.display({
-    header: "Leverage",
+  columnHelper.accessor("leverage", {
+    header: () => <MinMaxPopver title="Leverage" />,
     cell: ({ row }) => <p>{formatAmount(row.original.leverage, { precision: 1 })}x</p>,
   }),
   columnHelper.display({
     header: "Health",
     cell: ({ row }) => <LiquidationBar data={row.original} />,
   }),
-  columnHelper.display({
-    header: "Unr. PnL",
+  columnHelper.accessor("unrealised_pnl", {
+    header: () => <MinMaxPopver title="Unr. PnL" />,
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} decimals={2} />,
   }),
 ]

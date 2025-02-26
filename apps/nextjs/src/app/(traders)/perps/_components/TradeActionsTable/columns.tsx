@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, Circle, Clock, RefreshCcw, Square, X } from "lucide
 
 import { Cell } from "../../../../../components/tableCells"
 import Identicon from "~/components/Identicon"
+import MinMaxPopver from "~/components/MinMaxPopver"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { TradeAction } from "@shotgun/types"
@@ -86,20 +87,20 @@ export const columns = [
       )
     },
   }),
-  columnHelper.display({
-    header: "Coll. Delta",
+  columnHelper.accessor("collateral_delta", {
+    header: () => <MinMaxPopver title="Coll. Delta" />,
     cell: ({ row }) => <p>{formatAmount(row.original.collateral_delta, { signal: true })}</p>,
   }),
-  columnHelper.display({
-    header: "Size Delta",
+  columnHelper.accessor("size_delta", {
+    header: () => <MinMaxPopver title="Size Delta" />,
     cell: ({ row }) => <p>{formatAmount(row.original.collateral_delta, { signal: true })}</p>,
   }),
   columnHelper.display({
     header: "Copied By",
     cell: () => <Identicon string="0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0" />,
   }),
-  columnHelper.display({
-    header: "Market Price",
+  columnHelper.accessor("price", {
+    header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),
 ]
