@@ -145,7 +145,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
           {activeTab === "Trade Details" ? (
             <div className="custom-scrollbar overflow-auto px-4 py-2">
               <Wrapper>
-                <p className="text-[#ABAEB9]">Current Price ({trade.index_token.denom})</p>
+                <p className="text-muted-foreground">Current Price ({trade.index_token.denom})</p>
                 <div className="flex gap-1">
                   <p
                     className={cn(
@@ -161,7 +161,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
               {trade.status === TradeStatus.OPEN && (
                 <Wrapper>
-                  <p className="whitespace-nowrap text-[#ABAEB9]">Liquidation Price</p>
+                  <p className="whitespace-nowrap text-muted-foreground">Liquidation Price</p>
                   <div className="flex items-center gap-1">
                     <LiquidationBar data={trade} />
                     <Separator orientation="vertical" />
@@ -170,36 +170,40 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 </Wrapper>
               )}
               <Wrapper>
-                <p className="text-[#ABAEB9]">Entry Price</p>
-                {/* <p>{formatCurrency(trade.actions[0]?.price, { precision: 2 })}</p> */}
+                <p className="text-muted-foreground">Entry Price</p>
+                {/* <p>{formatCurrency(trade.e, { precision: 2 })}</p> */}
               </Wrapper>
+
               <Wrapper>
-                <p className="text-[#ABAEB9]">Average Price</p>
+                <p className="text-muted-foreground">Average Price</p>
                 <p>{formatCurrency(trade.average_price, { precision: 2 })}</p>
               </Wrapper>
 
               <Separator className="my-1.5" />
 
               <Wrapper>
-                <p className="text-[#ABAEB9]">Total Size</p>
+                <p className="text-muted-foreground">Total Size</p>
                 <p>{formatCurrency(trade.size)}</p>
               </Wrapper>
+
               <Wrapper>
-                <p className="text-[#ABAEB9]">Leverage</p>
+                <p className="text-muted-foreground">Leverage</p>
                 <p>{formatAmount(trade.leverage)}x</p>
               </Wrapper>
+
               <Wrapper>
-                <p className="text-[#ABAEB9]">Collateral</p>
+                <p className="text-muted-foreground">Collateral</p>
                 <p>{formatCurrency(trade.collateral)}</p>
               </Wrapper>
+
               <Wrapper>
-                <p className="text-[#ABAEB9]">Fees</p>
+                <p className="text-muted-foreground">Fees</p>
                 <p className="text-[#E9595C]">{formatCurrency(trade.fee)}</p>
               </Wrapper>
 
               {!!trade.funding && (
                 <Wrapper>
-                  <p className="text-[#ABAEB9]">Funding</p>
+                  <p className="text-muted-foreground">Funding</p>
                   <p className={cn(trade.funding > 0 ? "text-[#60CA8B]" : "text-[#E9595C]")}>
                     {formatCurrency(trade.funding)}
                   </p>
@@ -209,12 +213,12 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <Separator className="my-1.5" />
 
               <Wrapper>
-                <p className="text-[#ABAEB9]">Duration</p>
+                <p className="text-muted-foreground">Duration</p>
                 <p>{getTimeDifference(trade.open_block_time)}</p>
               </Wrapper>
 
               <Wrapper>
-                <p className="text-[#ABAEB9]">Trader</p>
+                <p className="text-muted-foreground">Trader</p>
 
                 <a
                   href={`/perps/${trade.wallet_address}`}

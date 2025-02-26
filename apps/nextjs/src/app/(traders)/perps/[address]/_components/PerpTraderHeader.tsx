@@ -1,8 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
-import Link from "next/link"
-import { useParams } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
@@ -36,6 +35,7 @@ const PerpTraderHeader = () => {
   const { address } = useParams<{ address: string }>()
 
   const isDesktop = useIsDesktop()
+  const router = useRouter()
 
   const favoritesQuery = useGetFavorites()
   const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
@@ -57,12 +57,13 @@ const PerpTraderHeader = () => {
     return (
       <div className="mb-4 flex items-center justify-between gap-20">
         <div className="flex items-center gap-3 truncate">
-          <Link
-            href="/perps"
+          <button
+            // href="/perps"
+            onClick={() => router.back()}
             className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
           >
             <ArrowLeft className="size-5" />
-          </Link>
+          </button>
 
           <div className="flex items-center gap-2">
             <Identicon string={address} size={32} />

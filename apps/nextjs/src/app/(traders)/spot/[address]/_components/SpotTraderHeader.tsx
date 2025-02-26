@@ -1,8 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
-import Link from "next/link"
-import { useParams } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
 import useSpotTraderParams from "../_hooks/useSpotTraderParams"
@@ -35,8 +34,8 @@ const SpotTraderHeader = () => {
 
   const isDesktop = useIsDesktop()
 
+  const router = useRouter()
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
-
   const favoritesQuery = useGetFavorites()
   const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
     address: env.NEXT_PUBLIC_DEV_ENV === "true" ? "" : address,
@@ -62,12 +61,13 @@ const SpotTraderHeader = () => {
     return (
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link
-            href="/spot"
+          <button
+            // href="/spot"
+            onClick={() => router.back()}
             className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
           >
             <ArrowLeft className="size-5" />
-          </Link>
+          </button>
 
           <div className="flex items-center gap-2">
             <Identicon string={address} size={32} />

@@ -119,15 +119,22 @@ const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "Token" ? "flex-[2]" : "flex-1", {
-                    ["w-12"]: header.id === "Time",
-                    ["w-24"]: header.id === "Type",
-                    ["justify-end"]:
-                      header.id !== "Token" &&
-                      header.id !== "Time" &&
-                      header.id !== "Type" &&
-                      header.id !== "Trader",
-                  })}
+                  className={cn(
+                    header.id === "Time"
+                      ? "w-12"
+                      : header.id === "Type"
+                        ? "w-24"
+                        : header.id === "Token"
+                          ? "flex-[2]"
+                          : "flex-1",
+                    {
+                      ["justify-end"]:
+                        header.id !== "Token" &&
+                        header.id !== "Time" &&
+                        header.id !== "Type" &&
+                        header.id !== "Trader",
+                    }
+                  )}
                 />
               ))}
             </HeaderTableRow>
@@ -143,15 +150,22 @@ const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "Token" ? "flex-[2]" : "flex-1", {
-                      ["w-12"]: cell.column.id === "Time",
-                      ["w-24"]: cell.column.id === "Type",
-                      ["justify-end"]:
-                        cell.column.id !== "Token" &&
-                        cell.column.id !== "Time" &&
-                        cell.column.id !== "Type" &&
-                        cell.column.id !== "Trader",
-                    })}
+                    className={cn(
+                      cell.column.id === "Time"
+                        ? "w-12"
+                        : cell.column.id === "Type"
+                          ? "w-24"
+                          : cell.column.id === "Token"
+                            ? "flex-[2]"
+                            : "flex-1",
+                      {
+                        ["justify-end"]:
+                          cell.column.id !== "Token" &&
+                          cell.column.id !== "Time" &&
+                          cell.column.id !== "Type" &&
+                          cell.column.id !== "Trader",
+                      }
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
@@ -175,6 +189,7 @@ const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
 
       {selectedSpot && (
         <SpotTradeDetailsSheet
+          key={selectedSpot.token.token_address}
           tokenAddress={selectedSpot.token.token_address}
           isOpen={isDialogOpen}
           onClose={handleDialogClose}

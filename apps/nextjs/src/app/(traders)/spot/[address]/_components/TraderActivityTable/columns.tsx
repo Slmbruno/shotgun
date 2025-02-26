@@ -1,4 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
+import { Clock } from "lucide-react"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import Identicon from "~/components/Identicon"
@@ -14,6 +15,13 @@ import { formatAddress, formatAmount } from "@shotgun/utils/format"
 const columnHelper = createColumnHelper<TradeActivity>()
 
 export const columns = [
+  columnHelper.display({
+    id: "Time",
+    header: () => <Clock className="stroke-muted-foreground" />,
+    cell: ({ row }) => (
+      <p className="text-text-secondary">{getTimeDifference(row.original.block_time)}</p>
+    ),
+  }),
   columnHelper.display({
     header: "Trader",
     cell: ({ row }) => (
@@ -73,13 +81,6 @@ export const columns = [
     header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} precision={5} colorCoded={false} />,
   }),
-  columnHelper.display({
-    header: "Time",
-    cell: ({ row }) => (
-      <p className="text-text-secondary">{getTimeDifference(row.original.block_time)}</p>
-    ),
-  }),
-
   columnHelper.display({
     header: "Actions",
     cell: () => (

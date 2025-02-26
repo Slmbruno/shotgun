@@ -155,6 +155,7 @@ const TokenPerformanceTable = () => {
 
       {selectedSpot && (
         <SpotTradeDetailsSheet
+          key={selectedSpot.token.token_address}
           tokenAddress={selectedSpot.token.token_address}
           isOpen={isDialogOpen}
           onClose={handleDialogClose}

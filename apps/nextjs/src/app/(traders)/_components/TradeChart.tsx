@@ -121,7 +121,7 @@ const TradeChart = ({
                 <div style="position: relative; display: grid; place-content: center;">
                     <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${entry.stats.event_key === "INCREASE" ? "#51B8774D" : "#E152524D"}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
                     <p style="color: white; font-size: 12px; zIndex: 1;">
-                        ${entry.stats.event_key === "INCREASE" ? "B" : "S"}
+                        ${entry.stats.event_key === "INCREASE" ? "I" : "D"}
                     </p>
                 </div>
             `,

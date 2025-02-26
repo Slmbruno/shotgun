@@ -13,6 +13,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import type { Trade } from "@shotgun/types"
@@ -63,7 +64,7 @@ const PerpsInsightsTable = ({ tableData, isLoading }: Props) => {
   }
 
   return (
-    <>
+    <TableWrapper>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -102,7 +103,7 @@ const PerpsInsightsTable = ({ tableData, isLoading }: Props) => {
           onClose={() => setIsDialogOpen(false)}
         />
       )}
-    </>
+    </TableWrapper>
   )
 }
 
