@@ -8,7 +8,7 @@ export const metadata = {
 
 const SwapPage = () => {
   return (
-    <div className="mt-[20%] flex justify-center">
+    <div className="grid size-full place-content-center justify-center">
       <Swap />
     </div>
   )

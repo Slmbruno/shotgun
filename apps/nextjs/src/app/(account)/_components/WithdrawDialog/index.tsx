@@ -41,7 +41,7 @@ const formSchema = z.object({
     .refine((address) => /^([1-9A-HJ-NP-Za-km-z]{32,44})$/.test(address), "Invalid Solana address"),
 })
 
-const WithdrawDialog = () => {
+const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [isWithdrawing, setIsWithdrawing] = useState(false)
   const [amount, setAmount] = useState(0)
@@ -224,6 +224,7 @@ const WithdrawDialog = () => {
                           disabled={isValidating}
                           sufix={
                             <WalletSelectPopover
+                              walletAddress={wallet.address}
                               onSubmit={(wallet) => {
                                 setSelectedWallet(wallet)
                                 form.setValue("address", wallet.address || "")

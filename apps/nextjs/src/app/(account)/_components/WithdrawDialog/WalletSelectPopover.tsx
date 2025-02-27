@@ -9,10 +9,11 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 type Props = {
+  walletAddress: string
   onSubmit: (wallet: Wallet) => void
 }
 
-const WalletSelectPopover = ({ onSubmit }: Props) => {
+const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
   const wallets = useAccountStore((s) => s.wallets)
@@ -25,29 +26,31 @@ const WalletSelectPopover = ({ onSubmit }: Props) => {
 
       <PopoverContent align="end" alignOffset={-12} className="w-[478px]">
         <div className="flex flex-col p-1">
-          {wallets.map((wallet) => (
-            <button
-              className="flex items-center justify-between p-2 hover:bg-white/5"
-              key={wallet.address}
-              onClick={() => {
-                onSubmit(wallet)
-                setIsOpen(false)
-              }}
-            >
-              <div className="flex items-center gap-2">
-                <Identicon string={wallet.address} />
+          {wallets
+            .filter((wallet) => wallet.address !== walletAddress)
+            .map((wallet) => (
+              <button
+                className="flex items-center justify-between p-2 hover:bg-white/5"
+                key={wallet.address}
+                onClick={() => {
+                  onSubmit(wallet)
+                  setIsOpen(false)
+                }}
+              >
+                <div className="flex items-center gap-2">
+                  <Identicon string={wallet.address} />
 
-                <div>
-                  <p className="font-medium">
-                    {wallet.name !== "" ? wallet.name : formatAddress(wallet.address)}
-                  </p>
-                  <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
+                  <div>
+                    <p className="font-medium">
+                      {wallet.name !== "" ? wallet.name : formatAddress(wallet.address)}
+                    </p>
+                    <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
+                  </div>
                 </div>
-              </div>
 
-              <p className="text-muted-foreground">0 SOL</p>
-            </button>
-          ))}
+                <p className="text-muted-foreground">0 SOL</p>
+              </button>
+            ))}
         </div>
       </PopoverContent>
     </Popover>

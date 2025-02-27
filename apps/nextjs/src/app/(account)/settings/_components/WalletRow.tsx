@@ -71,7 +71,7 @@ const WalletRow = ({ wallet }: Props) => {
       <FeatureEnabled featureFlag="QA_TESTING">
         <div className="flex flex-1 items-center justify-end gap-4">
           <DepositDialog title="Deposit" variant />
-          <WithdrawDialog />
+          <WithdrawDialog wallet={wallet} />
           <WalletSettingsSheet wallet={wallet} />
         </div>
       </FeatureEnabled>

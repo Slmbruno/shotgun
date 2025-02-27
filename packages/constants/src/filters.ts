@@ -105,13 +105,6 @@ export const PERPS_FILTERS_DEFAULTS: Filters = {
 }
 
 export const SPOT_FILTERS_DEFAULTS: Filters = {
-  [FilterKey.FIRST_OPEN_TRADE]: {
-    filter: FilterKey.FIRST_OPEN_TRADE,
-    type: FilterType.GREATER_THAN_EQUALS,
-    isActive: false,
-    value: 10,
-    symbol: FILTER_SYMBOL.DAY,
-  },
   [FilterKey.TRADE_COUNT]: {
     filter: FilterKey.TRADE_COUNT,
     type: FilterType.GREATER_THAN_EQUALS,

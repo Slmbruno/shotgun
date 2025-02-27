@@ -83,7 +83,7 @@ const useAccountStore = create<AccountStoreState>()(
               name,
               apiKey,
               address,
-              custodial: true,
+              custodial: false,
               balance: 23,
               createdAt: Date.now(),
             }
@@ -137,6 +137,7 @@ const useAccountStore = create<AccountStoreState>()(
               name: "",
               apiKey: "",
               balance: 103,
+              custodial: true,
               address: newAddress,
               createdAt: Date.now(),
             }
