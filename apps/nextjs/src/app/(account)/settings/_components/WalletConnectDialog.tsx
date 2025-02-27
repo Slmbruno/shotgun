@@ -43,6 +43,7 @@ type Props = {
   protocol: ProtocolInfo
 }
 
+// TODO: deprecated
 const WalletConnectDialog = ({ protocol }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -84,7 +85,7 @@ const WalletConnectDialog = ({ protocol }: Props) => {
         return
       }
 
-      addWallet(data.apiKey, protocol.key, validatedAddress, data.walletName)
+      addWallet(data.apiKey, validatedAddress, data.walletName)
       setIsOpen(false)
     } catch (error) {
       console.error("Form submission error", error)
