@@ -39,7 +39,7 @@ const WalletRow = ({ wallet }: Props) => {
       <RadioGroupItem value={wallet.address} id={wallet.address} />
 
       <div className="flex items-center gap-3">
-        <button onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
+        <div onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
           <div className="flex items-center gap-2">
             <Identicon string={wallet.address} size={40} />
 
@@ -57,22 +57,21 @@ const WalletRow = ({ wallet }: Props) => {
               </div>
             </div>
           </div>
-        </button>
+        </div>
       </div>
 
       <div>
         <p className="text-muted-foreground">Balance</p>
-        <p className="text-xl font-semibold">0.73 SOL</p>
+        <p className="text-xl font-semibold">{wallet.balance} SOL</p>
         <p className="text-muted-foreground">$123.23</p>
       </div>
 
-      <Badge variant="outline">Custodial</Badge>
+      <Badge variant="outline">{wallet.custodial ? "Custodial" : "Non-Custodial"}</Badge>
 
       <FeatureEnabled featureFlag="QA_TESTING">
         <div className="flex flex-1 items-center justify-end gap-4">
           <DepositDialog title="Deposit" variant />
           <WithdrawDialog />
-          {/* <ConfirmationDialog apiKey={wallet.apiKey} /> */}
           <WalletSettingsSheet wallet={wallet} />
         </div>
       </FeatureEnabled>

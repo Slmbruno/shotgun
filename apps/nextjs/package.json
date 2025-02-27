@@ -27,6 +27,7 @@
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-table": "^8.20.6",
     "@tanstack/react-virtual": "^3.11.2",
+    "bs58": "^6.0.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
     "date-fns": "^4.1.0",

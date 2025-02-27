@@ -2,7 +2,7 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { Filters, spot_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { Filters, SPOT_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { FilterKey, Pagination } from "@shotgun/types"
 
 type Actions = {
@@ -20,9 +20,9 @@ export type SpotStoreState = {
 
 const initialState: Omit<SpotStoreState, "actions"> = {
   filters: {
-    [FilterKey.PNL]: spot_FILTERS_DEFAULTS[FilterKey.PNL],
-    [FilterKey.ROI]: spot_FILTERS_DEFAULTS[FilterKey.ROI],
-    [FilterKey.WIN_RATE]: spot_FILTERS_DEFAULTS[FilterKey.WIN_RATE],
+    [FilterKey.PNL]: SPOT_FILTERS_DEFAULTS[FilterKey.PNL],
+    [FilterKey.ROI]: SPOT_FILTERS_DEFAULTS[FilterKey.ROI],
+    [FilterKey.WIN_RATE]: SPOT_FILTERS_DEFAULTS[FilterKey.WIN_RATE],
   },
   pagination: [[]],
 }

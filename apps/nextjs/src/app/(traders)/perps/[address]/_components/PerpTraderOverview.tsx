@@ -21,7 +21,7 @@ const PerpTraderOverview = () => {
   const isDesktop = useIsDesktop()
 
   return (
-    <div className="grid w-full grid-cols-2 gap-2 p-3 lg:mb-8 lg:grid-cols-3 lg:p-0">
+    <div className="grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
       <div className="rounded-xl bg-white/[0.02] px-4 py-3">
         <PerpTraderStats />
       </div>

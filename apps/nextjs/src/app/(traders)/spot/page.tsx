@@ -14,7 +14,7 @@ import mockdata from "./_components/SpotTable/mockdata.json"
 import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
-import { spot_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { SPOT_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { useAccountStore, useSpotStore } from "@shotgun/zustand"
@@ -75,7 +75,7 @@ const SpotTradersPage = () => {
               filters={filters}
               setFilters={setFilters}
               resetPagination={resetPagination}
-              defaults={spot_FILTERS_DEFAULTS}
+              defaults={SPOT_FILTERS_DEFAULTS}
             />
           </Card>
         </div>

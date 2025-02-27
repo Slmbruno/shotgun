@@ -16,7 +16,7 @@ const Wrapper = ({ error, children, className, size, disabled }: WrapperProps) =
   <div
     className={cn(
       "flex items-center rounded-xl border text-base font-medium lg:text-sm",
-      size === "large" ? "h-12" : size === "small" ? "h-8" : "h-9",
+      size === "large" ? "h-10" : size === "small" ? "h-8" : "h-9",
       error
         ? "border-destructive focus-within:border-destructive"
         : "border-border focus-within:border-text",

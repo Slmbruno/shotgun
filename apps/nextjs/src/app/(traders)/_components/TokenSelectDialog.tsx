@@ -6,14 +6,10 @@ import { useCurrencyFormatter } from "~/hooks"
 import { Button, Image, Input } from "~/components/ui"
 import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/Dialog"
 
+import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import tokens from "./mockdata.json"
-
-type Props = {
-  token: BuyToken
-  onSubmit: (token: BuyToken) => void
-}
 
 export type BuyToken = {
   denom: string
@@ -24,17 +20,30 @@ export type BuyToken = {
   image: string
 }
 
-const TokenSelectDialog = ({ token, onSubmit }: Props) => {
+type Props = {
+  className?: string
+  token: BuyToken
+  onSubmit: (token: BuyToken) => void
+}
+
+const TokenSelectDialog = ({ token, className = "", onSubmit }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger className="flex items-center gap-3 rounded-lg border border-white/5 px-4 py-2">
-        <Image src={token.image} alt="" className="size-6 shrink-0 rounded-full" />
+      <DialogTrigger
+        className={cn(
+          "flex items-center justify-between gap-3 rounded-lg border border-white/5 px-4 py-2",
+          className
+        )}
+      >
+        <div className="flex items-center gap-2">
+          <Image src={token.image} alt="" className="size-6 shrink-0 rounded-full" />
 
-        {token.denom}
+          {token.denom}
+        </div>
         <ChevronDown className="size-4 stroke-muted-foreground" />
       </DialogTrigger>
 

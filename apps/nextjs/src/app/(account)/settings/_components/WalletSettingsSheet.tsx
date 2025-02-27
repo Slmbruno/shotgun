@@ -23,7 +23,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
 
   return (
     <Sheet>
-      <SheetTrigger className="grid place-content-center p-1">
+      <SheetTrigger asChild>
         <Button size={title ? "default" : "icon"} variant="outline" className="gap-2">
           <Settings size={16} /> {title && "Wallet Settings"}
         </Button>

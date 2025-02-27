@@ -1,24 +1,36 @@
 "use client"
 
-import React, { useState } from "react"
-import { Import, Plus } from "lucide-react"
+import React from "react"
+import { Plus } from "lucide-react"
 
 import { Button } from "~/components/ui"
 import { RadioGroup } from "~/components/ui/RadioGroup"
 
-import { allProtocols, PROTOCOLS } from "@shotgun/constants/protocols"
 import { useAccountStore } from "@shotgun/zustand"
 
-import WalletConnectDialog from "./WalletConnectDialog"
+import ImportWalletDialog from "./ImportWalletDialog"
 import WalletRow from "./WalletRow"
 
-const protocols = allProtocols.filter((protocol) => PROTOCOLS[protocol].wallet)
+function generateAddress() {
+  const chars = "abcdef0123456789" // Hex-like characters
+  let middle = ""
+
+  // Generate 20 random characters (since "0x" and "tg" take up 4 characters)
+  for (let i = 0; i < 20; i++) {
+    middle += chars[Math.floor(Math.random() * chars.length)]
+  }
+
+  return `0x${middle}tg`
+}
 
 const ManageWallets = () => {
-  const [showConnectOptions, setShowConnectOptions] = useState(false)
-
   const wallets = useAccountStore((s) => s.wallets)
   const mainWallet = useAccountStore((s) => s.wallet)
+  const { addWallet } = useAccountStore((s) => s.actions)
+
+  const createWallet = () => {
+    addWallet(generateAddress(), generateAddress(), `My Wallet ${wallets.length}`)
+  }
 
   return (
     <section className="flex flex-col">
@@ -31,13 +43,11 @@ const ManageWallets = () => {
         </div>
 
         <div className="flex gap-4">
-          <Button variant="outline" className="gap-2" onClick={() => setShowConnectOptions(true)}>
+          <Button variant="outline" className="gap-2" onClick={createWallet}>
             <Plus size={16} /> Create Wallet
           </Button>
 
-          <Button variant="outline" className="gap-2" onClick={() => setShowConnectOptions(true)}>
-            <Import size={16} /> Import Wallet
-          </Button>
+          <ImportWalletDialog />
         </div>
       </div>
 
@@ -47,19 +57,6 @@ const ManageWallets = () => {
             <WalletRow key={wallet.apiKey} wallet={wallet} />
           ))}
         </RadioGroup>
-      )}
-
-      {(wallets.length === 0 || showConnectOptions) && (
-        <section className="rounded-3xl p-8">
-          {wallets.length === 0 && (
-            <h2 className="mb-12 text-center text-xl">Connect your first wallet API</h2>
-          )}
-          <div className="flex flex-wrap justify-center gap-8">
-            {protocols.map((protocol) => (
-              <WalletConnectDialog key={protocol} protocol={PROTOCOLS[protocol]} />
-            ))}
-          </div>
-        </section>
       )}
     </section>
   )

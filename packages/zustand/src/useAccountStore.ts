@@ -3,9 +3,7 @@ import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
 import { Wallet } from "@shotgun/types/account"
-import { ChainKeys } from "@shotgun/types/chains"
 import { CurrencyKeys } from "@shotgun/types/currencies"
-import { ProtocolKeys } from "@shotgun/types/protocols"
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
 
@@ -39,20 +37,14 @@ interface Actions {
   setLastSeenTraders: (lastSeenTraders: LastSeen) => void
   cleanupLastSeen: () => void
 
-  addWallet: (apiKey: string, protocolKey: ProtocolKeys, adress: string, name?: string) => void
+  addWallet: (apiKey: string, adress: string, name?: string) => void
   updateWallet: (wallet: Wallet) => void
   deleteWallet: (apiKey: string) => void
 }
 
-type ConnectedWallet = {
-  address: string
-  balance: number
-  createdAt: number
-} | null
-
 export interface AccountStoreState {
   username: string | null
-  wallet: ConnectedWallet
+  wallet: Wallet | null
   wallets: Wallet[]
   dateFormat: DateFormat
   flashBuy: boolean // TODO: is this something we want to persist????
@@ -86,12 +78,13 @@ const useAccountStore = create<AccountStoreState>()(
       immer((set, get) => ({
         ...initialState,
         actions: {
-          addWallet(apiKey, protocolKey, address, name) {
-            const newWallet = {
+          addWallet(apiKey, address, name) {
+            const newWallet: Wallet = {
               name,
               apiKey,
-              protocolKey,
               address,
+              custodial: true,
+              balance: 23,
               createdAt: Date.now(),
             }
 
@@ -140,13 +133,14 @@ const useAccountStore = create<AccountStoreState>()(
             set({ currency: newCurrency }, false, `updateCurrency (${newCurrency.id})`)
           },
           connect(newAddress) {
-            const wallet = {
+            const wallet: Wallet = {
               name: "",
               apiKey: "",
-              protocolKey: ChainKeys.ARBITRUM,
+              balance: 103,
               address: newAddress,
               createdAt: Date.now(),
             }
+
             set(
               (state) => ({
                 ...state,
