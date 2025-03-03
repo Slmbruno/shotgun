@@ -38,6 +38,9 @@ const MyWalletHeader = () => {
 
   const { address } = useParams<{ address: string }>()
 
+  const wallets = useAccountStore((s) => s.wallets)
+  const myWallet = useMemo(() => wallets.find((w) => w.address === address), [address, wallets])
+
   const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
     address,
     protocol: null,
@@ -47,10 +50,6 @@ const MyWalletHeader = () => {
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStatsQuery.data?.protocols.includes(entry)
   )
-
-  const wallets = useAccountStore((s) => s.wallets)
-
-  const myWallet = useMemo(() => wallets.find((w) => w.address === address), [address, wallets])
 
   return (
     <div className="mb-5 flex items-center justify-between gap-20">
@@ -76,7 +75,7 @@ const MyWalletHeader = () => {
 
             <div className="flex gap-4">
               <DepositDialog />
-              <WithdrawDialog />
+              {myWallet && <WithdrawDialog wallet={myWallet} />}
             </div>
           </FeatureEnabled>
 

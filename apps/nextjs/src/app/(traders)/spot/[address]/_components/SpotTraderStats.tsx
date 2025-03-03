@@ -23,7 +23,6 @@ import { formatPercentage } from "@shotgun/utils/format"
 
 import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import mockdata from "./mockdata.json"
 
 const isDev = env.NEXT_PUBLIC_DEV_ENV === "true"
 
@@ -35,10 +34,8 @@ const SpotTraderStats = () => {
   const [{ tier }, setParams] = useSpotTraderParams()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const apiQuery = useSpotAddressStatsQuery(spotApiBaseUrl, { address, chain, tier })
+  const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, { address, chain, tier })
   const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, { address, chain })
-
-  const spotAddressStatsQuery = isDev ? apiQuery : { data: mockdata, isLoading: false }
 
   return (
     <>
@@ -121,9 +118,14 @@ const SpotTraderStats = () => {
                 <p className="font-bold">{Number(spotAddressStatsQuery.data?.total_trades)} </p>
                 {isDev ? (
                   <p className="text-muted-foreground">
-                    <span className="text-[#80C69A]">{apiQuery.data?.number_buys}</span>
+                    <span className="text-[#80C69A]">
+                      {spotAddressStatsQuery.data?.number_buys}
+                    </span>
                     {" / "}
-                    <span className="text-[#E57070]"> {apiQuery.data?.number_sells}</span>
+                    <span className="text-[#E57070]">
+                      {" "}
+                      {spotAddressStatsQuery.data?.number_sells}
+                    </span>
                   </p>
                 ) : (
                   <p className="text-muted-foreground">
@@ -155,7 +157,7 @@ const SpotTraderStats = () => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
-            <p>{isDev ? getTimeDifference(apiQuery.data?.last_trade ?? 0) : "1d"}</p>
+            <p>{isDev ? getTimeDifference(spotAddressStatsQuery.data?.last_trade ?? 0) : "1d"}</p>
           )}
         </div>
 
@@ -172,10 +174,10 @@ const SpotTraderStats = () => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">Avg. Order</p>
 
-          {apiQuery.isLoading ? (
+          {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
-            <p>{formatCurrency(isDev ? apiQuery.data?.avg_order : 4449.2)}</p>
+            <p>{formatCurrency(isDev ? spotAddressStatsQuery.data?.avg_order : 4449.2)}</p>
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
@@ -187,7 +189,7 @@ const SpotTraderStats = () => {
             <p>
               {spotAddressStatsQuery.data ? (
                 isDev ? (
-                  getTimeDifference(apiQuery.data?.runtime ?? 0)
+                  getTimeDifference(spotAddressStatsQuery.data.runtime)
                 ) : (
                   <span>13d</span>
                 )
@@ -203,7 +205,7 @@ const SpotTraderStats = () => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
-            <p>{formatPercentage(isDev ? apiQuery.data?.profit_rate : 40)}</p>
+            <p>{formatPercentage(isDev ? spotAddressStatsQuery.data?.profit_rate : 40)}</p>
           )}
         </div>
 

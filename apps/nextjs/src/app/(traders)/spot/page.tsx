@@ -10,7 +10,6 @@ import { useSpotStatsQuery } from "@shotgun/hooks/spot"
 import FiltersMenu from "../_components/FiltersMenu"
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
 import SpotTable, { sortByArray } from "./_components/SpotTable"
-import mockdata from "./_components/SpotTable/mockdata.json"
 import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
@@ -20,7 +19,6 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { useAccountStore, useSpotStore } from "@shotgun/zustand"
 
 import { spotApiBaseUrl } from "~/constants"
-import { env } from "~/env"
 
 const SpotTradersPage = () => {
   const [{ tier, sortBy, sortDir, page, pageSize }] = useQueryStates({
@@ -64,10 +62,7 @@ const SpotTradersPage = () => {
       </FeatureEnabled>
 
       <div className="flex min-h-0 flex-1 gap-2">
-        <SpotTable
-          data={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotQuery.data : mockdata}
-          isLoading={env.NEXT_PUBLIC_DEV_ENV === "true" ? spotQuery.isLoading : false}
-        />
+        <SpotTable data={spotQuery.data} isLoading={spotQuery.isLoading} />
 
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
           <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>

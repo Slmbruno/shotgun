@@ -30,9 +30,12 @@ import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import SpotTradeDetailsSheet from "../TokenPerformanceTable/SpotTradeDetailsSheet"
 import { columns } from "./columns"
-import mockdata from "./mockdata.json"
 
-const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
+type Props = {
+  trader?: boolean
+}
+
+const TraderActivityTable = ({ trader = false }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TradeActivity | null>(null)
 
@@ -54,7 +57,7 @@ const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
     )
   )
 
-  const { data: apiData, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
+  const { data: tableData, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     chain: ChainKeys.SOLANA,
     offset: page,
     limit: pageSize,
@@ -62,16 +65,12 @@ const TraderActivityTable = ({ trader = false }: { trader?: boolean }) => {
   })
 
   const data = useMemo(() => {
-    if (env.NEXT_PUBLIC_DEV_ENV !== "true") {
-      return mockdata as unknown as TradeActivity[]
-    }
-
     if (isLoading) {
       return Array(pageSize).fill({}) as TradeActivity[]
     }
 
-    return apiData ?? []
-  }, [apiData, isLoading, pageSize])
+    return tableData ?? []
+  }, [tableData, isLoading, pageSize])
 
   const columnsData = useMemo(
     () =>

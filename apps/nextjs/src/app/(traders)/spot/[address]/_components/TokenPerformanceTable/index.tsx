@@ -28,7 +28,6 @@ import { cn } from "@shotgun/utils"
 import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
-import mockdata from "./mockdata.json"
 import SpotTradeDetailsSheet from "./SpotTradeDetailsSheet"
 
 const TokenPerformanceTable = () => {
@@ -54,10 +53,6 @@ const TokenPerformanceTable = () => {
   )
 
   const data = useMemo(() => {
-    if (env.NEXT_PUBLIC_DEV_ENV !== "true") {
-      return mockdata.response
-    }
-
     if (isLoading) {
       return Array(pageSize).fill({}) as TokenAction[]
     }
@@ -74,7 +69,7 @@ const TokenPerformanceTable = () => {
   )
 
   const table = useReactTable<TokenAction>({
-    data: data as TokenAction[],
+    data,
     columns: columnsData,
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,

@@ -59,14 +59,7 @@ const SpotTable = ({ data, isLoading }: Props) => {
   })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(
-      () => ({
-        "Unrealized PnL": env.NEXT_PUBLIC_DEV_ENV === "true",
-        "Unrealized ROI": env.NEXT_PUBLIC_DEV_ENV === "true",
-        Copy: env.NEXT_PUBLIC_QA_TESTING === "true",
-      }),
-      []
-    )
+    useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
   )
 
   const tableData = useMemo(() => {

@@ -8,8 +8,6 @@ import { useTraderActivityFeedQuery } from "../../_hooks"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 
 import { ActivityFeed } from "../../_components"
-import HoldingsTable from "~/app/(traders)/my-wallet/[address]/_components/HoldingsTable"
-import RecentPnLTable from "~/app/(traders)/my-wallet/[address]/_components/RecentPnLTable"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
 
@@ -34,7 +32,7 @@ const PerpTraderTabs = () => {
     const tabs = ["Open Orders", "Closed Orders"]
 
     if (pathname.includes("my-wallet")) {
-      tabs.push("Recent PnL", "Holdings", "Deposit / Withdrawal", "Transaction History")
+      tabs.push("Deposit / Withdrawal", "Transaction History")
     }
 
     if (env.NEXT_PUBLIC_DEV_ENV === "true") {
@@ -59,10 +57,6 @@ const PerpTraderTabs = () => {
     }
 
     switch (activeTab) {
-      case "Recent PnL":
-        return <RecentPnLTable />
-      case "Holdings":
-        return <HoldingsTable />
       case "Open Orders":
         return <OpenOrdersTable address={address} protocol={protocol} />
       case "Closed Orders":
