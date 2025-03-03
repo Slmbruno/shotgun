@@ -2,10 +2,10 @@ import { parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { Tier } from "@shotgun/types"
 
-const useSpotTraderParams = () => {
+const useSpotQueryState = () => {
   return useQueryStates({
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK),
   })
 }
 
-export default useSpotTraderParams
+export default useSpotQueryState

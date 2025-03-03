@@ -4,8 +4,7 @@ import React, { useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
-import useSpotTraderParams from "../_hooks/useSpotTraderParams"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
+import useSpotQueryState from "../_hooks/useSpotQueryState"
 import { useSpotAddressStatsQuery } from "@shotgun/hooks/spot"
 import { useGetFavorites } from "~/app/(traders)/favorites/_hooks"
 import { useIsDesktop } from "~/hooks"
@@ -24,24 +23,18 @@ import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
-import { env } from "~/env"
+import { spotApiBaseUrl } from "~/constants"
 import { copyClipboard } from "~/utils"
 
 const SpotTraderHeader = () => {
+  const [{ tier }] = useSpotQueryState()
   const { address } = useParams<{ address: string }>()
-  const [{ tier }] = useSpotTraderParams()
 
   const isDesktop = useIsDesktop()
 
   const router = useRouter()
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
   const favoritesQuery = useGetFavorites()
-  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
-    address: env.NEXT_PUBLIC_DEV_ENV === "true" ? "" : address,
-    protocol: null,
-    tier,
-  })
 
   const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
@@ -53,9 +46,6 @@ const SpotTraderHeader = () => {
     () => favoritesQuery.data?.find((t) => t.user_wallet_address === address),
     [address, favoritesQuery.data]
   )
-
-  const statsQuery =
-    env.NEXT_PUBLIC_DEV_ENV === "true" ? spotAddressStatsQuery : aggregatedTierStatsQuery
 
   if (isDesktop)
     return (
@@ -87,7 +77,7 @@ const SpotTraderHeader = () => {
             </div>
           </div>
 
-          {statsQuery.isLoading ? (
+          {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex size-4 rounded-full" />
           ) : (
             getTraderTag(spotAddressStatsQuery.data?.avg_order ?? 0)
@@ -136,7 +126,7 @@ const SpotTraderHeader = () => {
           )}
 
           <FeatureEnabled featureFlag="QA_TESTING">
-            <CopyTradeSheet data={statsQuery.data}>
+            <CopyTradeSheet data={spotAddressStatsQuery.data}>
               <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
                 COPY TRADER
               </button>

@@ -1,7 +1,7 @@
 import React from "react"
 import { useParams } from "next/navigation"
 
-import useSpotTraderParams from "../_hooks/useSpotTraderParams"
+import useSpotQueryState from "../_hooks/useSpotQueryState"
 import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
 import { useCurrencyFormatter } from "~/hooks"
 
@@ -28,12 +28,12 @@ const chain = ChainKeys.SOLANA
 const SpotTraderStats = () => {
   const { address } = useParams<{ address: string }>()
 
-  const [{ tier }, setParams] = useSpotTraderParams()
+  const [{ tier }, setParams] = useSpotQueryState()
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, { address, chain, tier })
-  const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, { address, chain })
+  const statsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, { address, chain, tier })
+  const unrStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, { address, chain })
 
   return (
     <>
@@ -58,20 +58,20 @@ const SpotTraderStats = () => {
 
       <div className="mb-4 mt-3 flex justify-between">
         <div className="flex gap-2">
-          {spotAddressStatsQuery.isLoading ? (
+          {statsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
-            <Cell className="text-3xl font-bold" value={spotAddressStatsQuery.data?.pnl} />
+            <Cell className="text-3xl font-bold" value={statsQuery.data?.pnl} />
           )}
 
           <Badge
             className={cn("rounded-full", {
-              ["bg-[#E34F52]/10 text-[#E34F52]"]: Number(spotAddressStatsQuery.data?.roi) < 0,
-              ["bg-muted-foreground/10"]: Number(spotAddressStatsQuery.data?.roi) === 0,
-              ["bg-[#60CA8B]/10 text-[#60CA8B]"]: Number(spotAddressStatsQuery.data?.roi) > 0,
+              ["bg-[#E34F52]/10 text-[#E34F52]"]: Number(statsQuery.data?.roi) < 0,
+              ["bg-muted-foreground/10"]: Number(statsQuery.data?.roi) === 0,
+              ["bg-[#60CA8B]/10 text-[#60CA8B]"]: Number(statsQuery.data?.roi) > 0,
             })}
           >
-            ROI: <Cell className="font-bold" value={spotAddressStatsQuery.data?.roi} percentage />
+            ROI: <Cell className="font-bold" value={statsQuery.data?.roi} percentage />
           </Badge>
         </div>
       </div>
@@ -79,45 +79,35 @@ const SpotTraderStats = () => {
         <div>
           <p className="text-muted-foreground">UNR PNL</p>
 
-          {spotUnrealizedStatsQuery.isLoading ? (
+          {unrStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
-            <Cell className="font-bold" value={spotUnrealizedStatsQuery.data?.unrealized_pnl} />
+            <Cell className="font-bold" value={unrStatsQuery.data?.unrealized_pnl} />
           )}
         </div>
 
         <div>
           <p className="text-muted-foreground">UNR ROI</p>
 
-          {spotUnrealizedStatsQuery.isLoading ? (
+          {unrStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
-            <Cell
-              percentage
-              className="font-bold"
-              value={spotUnrealizedStatsQuery.data?.unrealized_roi}
-            />
+            <Cell percentage className="font-bold" value={unrStatsQuery.data?.unrealized_roi} />
           )}
         </div>
 
         <div>
           <div>
             <p className="text-muted-foreground">TRADES</p>
-            {spotAddressStatsQuery.isLoading ? (
+            {statsQuery.isLoading ? (
               <Skeleton className="flex h-5 w-32" />
             ) : (
               <div className="flex items-end">
-                <p className="pr-2 font-bold">
-                  {Number(spotAddressStatsQuery.data?.total_trades)}{" "}
-                </p>
-                (
+                <p className="pr-2 font-bold">{Number(statsQuery.data?.total_trades)} </p>(
                 <p className="text-muted-foreground">
-                  <span className="text-[#80C69A]">{spotAddressStatsQuery.data?.number_buys}</span>
+                  <span className="text-[#80C69A]">{statsQuery.data?.number_buys}</span>
                   {" / "}
-                  <span className="text-[#E57070]">
-                    {" "}
-                    {spotAddressStatsQuery.data?.number_sells}
-                  </span>
+                  <span className="text-[#E57070]"> {statsQuery.data?.number_sells}</span>
                 </p>
                 )
               </div>
@@ -128,10 +118,10 @@ const SpotTraderStats = () => {
         <div>
           <p className="text-muted-foreground">WIN RATE</p>
 
-          {spotAddressStatsQuery.isLoading ? (
+          {statsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
-            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.win_rate} />
+            <Cell percentage className="font-bold" value={statsQuery.data?.win_rate} />
           )}
         </div>
       </div>
@@ -140,41 +130,41 @@ const SpotTraderStats = () => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="whitespace-nowrap text-muted-foreground">Last Trade</p>
 
-          {spotAddressStatsQuery.isLoading ? (
+          {statsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
-            <p>{getTimeDifference(spotAddressStatsQuery.data?.last_trade ?? 0)}</p>
+            <p>{getTimeDifference(statsQuery.data?.last_trade ?? 0)}</p>
           )}
         </div>
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">Moonshots</p>
 
-          {spotUnrealizedStatsQuery.isLoading ? (
+          {unrStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
-            <p>{spotUnrealizedStatsQuery.data?.moonshots}</p>
+            <p>{unrStatsQuery.data?.moonshots}</p>
           )}
         </div>
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">Avg. Order</p>
 
-          {spotAddressStatsQuery.isLoading ? (
+          {statsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
-            <p>{formatCurrency(spotAddressStatsQuery.data?.avg_order)}</p>
+            <p>{formatCurrency(statsQuery.data?.avg_order)}</p>
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">Runtime</p>
 
-          {spotAddressStatsQuery.isLoading ? (
+          {statsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
             <p>
-              {spotAddressStatsQuery.data ? (
-                getTimeDifference(spotAddressStatsQuery.data.runtime)
+              {statsQuery.data ? (
+                getTimeDifference(statsQuery.data.runtime)
               ) : (
                 <span className="text-muted-foreground">--/--</span>
               )}
@@ -184,17 +174,17 @@ const SpotTraderStats = () => {
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">Profit Rate</p>
-          {spotAddressStatsQuery.isLoading ? (
+          {statsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
-            <p>{formatPercentage(spotAddressStatsQuery.data?.profit_rate)}</p>
+            <p>{formatPercentage(statsQuery.data?.profit_rate)}</p>
           )}
         </div>
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">Followers</p>
 
-          {spotAddressStatsQuery.isLoading ? <Skeleton className="h-4 w-14" /> : <p>{""}</p>}
+          {statsQuery.isLoading ? <Skeleton className="h-4 w-14" /> : <p>{""}</p>}
         </div>
       </div>
     </>
