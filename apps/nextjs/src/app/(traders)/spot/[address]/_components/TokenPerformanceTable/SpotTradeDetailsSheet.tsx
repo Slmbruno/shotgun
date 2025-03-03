@@ -21,7 +21,6 @@ import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { spotApiBaseUrl } from "~/constants"
-import { env } from "~/env"
 import SpotChart from "../SpotChart"
 import SpotHistoryTable from "../SpotHistoryTable"
 
@@ -37,8 +36,6 @@ interface Props {
   isOpen: boolean
   onClose: () => void
 }
-
-const isDev = env.NEXT_PUBLIC_DEV_ENV === "true"
 
 const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
@@ -67,43 +64,35 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
             <Image
               alt=""
               className="size-6 rounded-full border border-border"
-              src={
-                isDev && spot
-                  ? spot.token.image
-                  : "https://s2.coinmarketcap.com/static/img/coins/64x64/34078.png"
-              }
+              src={spot?.token.image ?? ""}
             />
-            <p className="text-base">{isDev && spot ? spot.token.denom : "SOL"}</p>
+            <p className="text-base">{spot?.token.denom}</p>
           </div>
 
           {spot && <SpotChart data={spot} />}
 
           <div className="flex w-full gap-4 p-4">
             <div className="w-full">
-              {isDev && spot ? (
+              {spot && (
                 <p className="text-base font-bold text-[#80C69A]">
                   <Cell value={spot.realized_pnl} />
                   <span className="text-xs font-normal">
                     <Cell value={spot.realized_roi} percentage />
                   </span>
                 </p>
-              ) : (
-                <p className="text-base font-bold text-[#80C69A]">+$993.54 (10,32%)</p>
               )}
 
               <p className="text-muted-foreground">Realized PnL</p>
             </div>
 
             <div className="w-full">
-              {isDev && spot ? (
+              {spot && (
                 <p className="text-base font-bold text-red-500">
                   <Cell value={spot.unrealized_pnl} />
                   <span className="text-xs font-normal">
                     <Cell value={spot.unrealized_roi} percentage />
                   </span>
                 </p>
-              ) : (
-                <p className="text-base font-bold text-red-500">-$6435.3 (-159,3%)</p>
               )}
               <p className="text-muted-foreground">Unrealized PnL</p>
             </div>
@@ -128,56 +117,44 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                 <p className="text-muted-foreground">Bought</p>
                 <p>
                   <span className="text-xs text-muted-foreground">
-                    {isDev && spot
-                      ? `(${formatAmount(spot.buy_amount, { abbreviate: true })} ${spot.token.denom}) `
-                      : "(443.7k ELIZA) "}
+                    {spot &&
+                      `(${formatAmount(spot.buy_amount, { abbreviate: true })} ${spot.token.denom})`}
                   </span>
-                  {formatCurrency(isDev && spot ? spot.buy_amount * spot.avg_buy_price : 20500, {
+                  {formatCurrency(spot ? spot.buy_amount * spot.avg_buy_price : 0, {
                     abbreviate: true,
                   })}
                 </p>
               </Wrapper>
+
               <Wrapper>
                 <p className="text-muted-foreground">Sold</p>
 
-                {isDev && spot ? (
+                {spot && (
                   <p>
                     <span className="text-xs text-muted-foreground">
                       ({formatAmount(spot.sell_amount, { abbreviate: true })} {spot.token.denom}){" "}
                     </span>
                     {formatCurrency(spot.sell_amount * spot.avg_sell_price, { abbreviate: true })}
                   </p>
-                ) : (
-                  <p>
-                    <span className="text-xs text-muted-foreground">(231.5K ELIZA) </span>
-                    {formatCurrency(10700, { abbreviate: true })}
-                  </p>
                 )}
               </Wrapper>
+
               <Wrapper>
                 <p className="text-muted-foreground">Avg BUY / SELL Price</p>
-                {isDev && spot ? (
+                {spot && (
                   <p>
                     {formatCurrency(spot.avg_buy_price, { precision: 3 })} /{" "}
                     <span>{formatCurrency(spot.avg_sell_price, { precision: 3 })}</span>
                   </p>
-                ) : (
-                  <p>
-                    {formatCurrency(0.0834, { precision: 3 })} /{" "}
-                    <span>{formatCurrency(0.07081, { precision: 3 })}</span>
-                  </p>
                 )}
               </Wrapper>
+
               <Wrapper>
                 <p className="text-muted-foreground">Avg BUY / SELL Amount</p>
-                {isDev && spot ? (
+                {spot && (
                   <p>
                     {formatCurrency(spot.avg_buy_amount)} /{" "}
                     <span>{formatCurrency(spot.avg_sell_amount)}</span>
-                  </p>
-                ) : (
-                  <p>
-                    {formatCurrency(1709.7)} / <span>{formatCurrency(757.56)}</span>
                   </p>
                 )}
               </Wrapper>
@@ -204,41 +181,29 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                   Transaction Ratio <span className="text-red-400">(30d)</span>
                 </p>
 
-                {isDev && spot ? (
+                {spot && (
                   <p className="text-[#80C69A]">
                     {spot.thirty_day_txs.buy} /{" "}
                     <span className="text-[#E57070]">{spot.thirty_day_txs.sell}</span>
-                  </p>
-                ) : (
-                  <p className="text-[#80C69A]">
-                    1 / <span className="text-[#E57070]">0</span>
                   </p>
                 )}
               </Wrapper>
 
               <Wrapper>
                 <p className="text-muted-foreground">Holdings</p>
-                {isDev && spot ? (
-                  <p>{formatCurrency(spot.holdings_in_usd)}</p>
-                ) : (
-                  <p>{formatCurrency(4408.21)}</p>
-                )}
+                {spot && <p>{formatCurrency(spot.holdings_in_usd)}</p>}
               </Wrapper>
 
               <Separator className="my-1.5" />
 
               <Wrapper>
                 <p className="text-muted-foreground">First Entry: Price</p>
-                {isDev && spot ? (
-                  <p>{formatCurrency(spot.first_entry_price, { precision: 3 })}</p>
-                ) : (
-                  <p>{formatCurrency(0.0834, { precision: 3 })}</p>
-                )}
+                {spot && <p>{formatCurrency(spot.first_entry_price, { precision: 3 })}</p>}
               </Wrapper>
               <Wrapper>
                 <p className="text-muted-foreground">First Entry: Size</p>
 
-                {isDev && spot ? (
+                {spot && (
                   <p>
                     <span className="text-muted-foreground">
                       {formatAmount(spot.first_entry_size, {
@@ -248,11 +213,6 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                     </span>
                     {formatCurrency(spot.first_entry_size * spot.first_entry_price)}
                   </p>
-                ) : (
-                  <p>
-                    <span className="text-muted-foreground">443.7k ELIZA </span>
-                    {formatCurrency(20500, { abbreviate: true })}
-                  </p>
                 )}
               </Wrapper>
 
@@ -260,11 +220,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
               <Wrapper>
                 <p className="text-muted-foreground">Duration</p>
-                {isDev && spot ? (
-                  <p>{getTimeDifference(spot.first_action_timestamp)}</p>
-                ) : (
-                  <p>3h</p>
-                )}
+                {spot && <p>{getTimeDifference(spot.first_action_timestamp)}</p>}
               </Wrapper>
 
               <Wrapper>
@@ -274,20 +230,9 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                   rel="noopener noreferrer"
                   className="group flex items-center gap-1 lg:gap-2"
                 >
-                  <Identicon
-                    size={16}
-                    string={
-                      isDev && spot
-                        ? spot.wallet_address
-                        : "AtvnQYaJto2DGu5y583rTNzrFxt9fsz8LWR4piK2MHSz"
-                    }
-                  />
+                  <Identicon size={16} string={spot?.wallet_address ?? ""} />
                   <p className="text-[#5689D6] underline">
-                    {formatAddress(
-                      isDev && spot
-                        ? spot.wallet_address
-                        : "AtvnQYaJto2DGu5y583rTNzrFxt9fsz8LWR4piK2MHSz"
-                    )}
+                    {formatAddress(spot?.wallet_address ?? "")}
                   </p>
                   <ArrowUpRight className="size-3 text-muted-foreground" />
                 </a>
