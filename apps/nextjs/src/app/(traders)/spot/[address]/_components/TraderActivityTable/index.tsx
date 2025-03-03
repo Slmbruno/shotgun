@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useMemo, useState } from "react"
+import React, { useCallback, useMemo } from "react"
 import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
@@ -28,7 +28,6 @@ import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import SpotTradeDetailsSheet from "../TokenPerformanceTable/SpotTradeDetailsSheet"
 import { columns } from "./columns"
 
 type Props = {
@@ -36,9 +35,6 @@ type Props = {
 }
 
 const TraderActivityTable = ({ trader = false }: Props) => {
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedSpot, setSelectedSpot] = useState<TradeActivity | null>(null)
-
   const { address } = useParams<{ address: string }>()
 
   const [{ page, pageSize }, setParams] = useQueryStates({
@@ -90,24 +86,6 @@ const TraderActivityTable = ({ trader = false }: Props) => {
     manualPagination: true,
   })
 
-  const handleRowClick = async (
-    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    spot: TradeActivity
-  ) => {
-    e.stopPropagation()
-
-    if (isLoading) return
-
-    setSelectedSpot(spot)
-    setIsDialogOpen(true)
-    await setParams({ spotAddress: spot.token.token_address })
-  }
-
-  const handleDialogClose = async () => {
-    setIsDialogOpen(false)
-    await setParams({ spotAddress: null })
-  }
-
   return (
     <TableWrapper>
       <table>
@@ -145,7 +123,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+              <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
@@ -185,15 +163,6 @@ const TraderActivityTable = ({ trader = false }: Props) => {
         hasData={Boolean(data)}
         setParams={setParams}
       />
-
-      {selectedSpot && (
-        <SpotTradeDetailsSheet
-          key={selectedSpot.token.token_address}
-          tokenAddress={selectedSpot.token.token_address}
-          isOpen={isDialogOpen}
-          onClose={handleDialogClose}
-        />
-      )}
     </TableWrapper>
   )
 }
