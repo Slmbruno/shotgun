@@ -6,6 +6,7 @@ export const env = createEnv({
   server: {},
   client: {
     EXPO_PUBLIC_API_PATH: z.string().url(),
+    EXPO_PUBLIC_SPOT_API_PATH: z.string().url(),
     EXPO_PUBLIC_DEV_ENV: z.string().optional(),
     EXPO_PUBLIC_DISABLED_PAGE: z.string().optional(),
     EXPO_PUBLIC_ENABLED_PROTOCOLS: z.string(),
