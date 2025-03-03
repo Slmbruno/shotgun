@@ -24,7 +24,6 @@ import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
-import { env } from "~/env"
 import { columns } from "./columns"
 
 type Props = {
@@ -54,7 +53,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
     [isLoading]
   )
   const data = useMemo(() => {
-    if (env.NEXT_PUBLIC_DEV_ENV !== "true" || isLoading) {
+    if (isLoading) {
       return Array(5).fill({}) as TradeActivity[]
     }
 
