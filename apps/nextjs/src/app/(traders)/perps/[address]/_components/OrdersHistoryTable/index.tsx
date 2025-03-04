@@ -27,6 +27,7 @@ import {
 import { Trade, TradeStatus } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 
 interface Props {
@@ -37,10 +38,10 @@ const OrdersHistoryTable = ({ address }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
+  const isDesktop = useIsDesktop()
   const [{ protocol }] = usePerpTraderParams()
 
   const [{ closedTradeId }, setParams] = useQueryStates({ closedTradeId: parseAsString })
-
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
@@ -48,11 +49,13 @@ const OrdersHistoryTable = ({ address }: Props) => {
         leverage: false,
         "Paid Fees": false,
         PnL: true,
-        "Unr. PnL": false,
+        unrealised_pnl: false,
         "Liq. Price": false,
-        Protocols: env.NEXT_PUBLIC_DEV_ENV === "true",
+        Protocol: env.NEXT_PUBLIC_DEV_ENV === "true" && isDesktop,
+        size: isDesktop,
+        average_price: isDesktop,
       }),
-      []
+      [isDesktop]
     )
   )
 
@@ -125,7 +128,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
                   header={header}
                   className={cn(
                     header.id === "Type"
-                      ? "w-24 shrink-0"
+                      ? "w-12 shrink-0 lg:w-24"
                       : header.id === "open_block_time"
                         ? "w-12"
                         : "flex-1",
@@ -150,13 +153,11 @@ const OrdersHistoryTable = ({ address }: Props) => {
                     key={cell.id}
                     className={cn(
                       cell.column.id === "Type"
-                        ? "w-24 shrink-0"
+                        ? "w-12 shrink-0 lg:w-24"
                         : cell.column.id === "open_block_time"
                           ? "w-12"
                           : "flex-1",
-                      {
-                        ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader",
-                      }
+                      { ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader" }
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

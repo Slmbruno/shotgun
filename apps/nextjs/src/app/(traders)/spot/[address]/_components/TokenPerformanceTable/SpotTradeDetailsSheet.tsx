@@ -5,7 +5,7 @@ import { useParams } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 
 import { useSpotTradeDetailsQuery } from "@shotgun/hooks/spot"
-import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
+import { useCurrencyFormatter } from "~/hooks"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -21,6 +21,7 @@ import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { spotApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import SpotChart from "../SpotChart"
 import SpotHistoryTable from "../SpotHistoryTable"
 

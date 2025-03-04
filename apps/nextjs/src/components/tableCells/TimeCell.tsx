@@ -1,8 +1,8 @@
 import React from "react"
 
 import { useDateFormatter, useTimeFormatter } from "@shotgun/hooks"
-import { useIsDesktop } from "~/hooks"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Separator } from "../ui"
 
 type Props = {

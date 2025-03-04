@@ -2,12 +2,11 @@
 
 import React from "react"
 
-import { useIsDesktop } from "~/hooks"
-
 import PortfolioStats from "~/app/(traders)/perps/[address]/_components/PortfolioStats"
 
 import { ChainKeys } from "@shotgun/types/chains"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import SpotTraderStats from "./SpotTraderStats"
 
 const SpotTraderOverview = () => {

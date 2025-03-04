@@ -2,9 +2,9 @@ import React, { useState } from "react"
 import { Search } from "lucide-react"
 
 import { useTraderSearchMutation } from "@shotgun/hooks/perps"
-import { useIsDesktop } from "~/hooks"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Button, Input } from "./ui"
 import {
   Dialog,
@@ -37,10 +37,8 @@ const SearchDialog = () => {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <div className="px-2">
-          <Search size={16} />
-        </div>
+      <DialogTrigger className="grid place-content-center p-1">
+        <Search size={16} />
       </DialogTrigger>
 
       <DialogContent onOpenAutoFocus={(e) => !isDesktop && e.preventDefault()}>

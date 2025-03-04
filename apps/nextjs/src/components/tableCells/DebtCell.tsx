@@ -2,9 +2,11 @@ import React from "react"
 import { Row } from "@tanstack/react-table"
 import { Lock } from "lucide-react"
 
-import { useCurrencyFormatter, useIsDesktop } from "../../hooks"
+import { useCurrencyFormatter } from "../../hooks"
 
 import { Trade } from "@shotgun/types"
+
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 interface Props {
   row: Row<Trade>

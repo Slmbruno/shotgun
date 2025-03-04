@@ -8,7 +8,7 @@ export default {
     extend: {
       spacing: {
         header: "64px",
-        "mobile-header": "48px",
+        "mobile-header": "56px",
         container: "1330px",
         sidebar: "240px",
       },

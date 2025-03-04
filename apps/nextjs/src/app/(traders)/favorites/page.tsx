@@ -4,13 +4,12 @@ import { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import { Check, Crosshair, SortDescIcon, User } from "lucide-react"
 
-import { useIsDesktop } from "../../../hooks"
 import { useGetUserLists } from "./_hooks"
 import useFavoritesQueryState from "./_hooks/useFavoritesQueryState"
 
+import FiltersSheet from "../perps/_components/FiltersSheet"
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
 import { sortByArray } from "../perps/_components/PerpsTable"
-import ProtocolsDialog from "../perps/_components/ProtocolsDialog"
 import PerpsFavorites from "./_components/PerpsFavorites"
 import SpotFavorites from "./_components/SpotFavorites"
 import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
@@ -27,6 +26,8 @@ import {
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const navItems: BottomMenuRoute[] = [
   { text: "Futures Traders", Icon: User },
@@ -134,7 +135,7 @@ const FavoritesPage = () => {
                 </PopoverContent>
               </Popover>
 
-              <ProtocolsDialog />
+              <FiltersSheet />
             </div>
           </div>
 

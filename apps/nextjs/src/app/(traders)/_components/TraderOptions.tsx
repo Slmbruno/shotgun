@@ -1,4 +1,4 @@
-import { Ellipsis, Eye, OctagonX } from "lucide-react"
+import { EllipsisVertical, Eye, OctagonX } from "lucide-react"
 
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
@@ -8,7 +8,7 @@ const TraderOptions = () => {
     <FeatureEnabled featureFlag="QA_TESTING">
       <Popover>
         <PopoverTrigger className="p-1">
-          <Ellipsis size={16} className="stroke-white/30 group-hover:stroke-text" />
+          <EllipsisVertical size={16} className="stroke-white/30 group-hover:stroke-text" />
         </PopoverTrigger>
 
         <PopoverContent align="end">

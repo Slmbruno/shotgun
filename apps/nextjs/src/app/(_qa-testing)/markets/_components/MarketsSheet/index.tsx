@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react"
 
 import { useAvgTraderStatsAggregatedQuery, useOpenInterestByTokensAndProtocols } from "../../_hooks"
-import { useCurrencyFormatter, useIsDesktop } from "../../../../../hooks"
+import { useCurrencyFormatter } from "../../../../../hooks"
 import { useTradesQuery } from "@shotgun/hooks/perps"
 
 import TreeMapChart from "../../../../../components/TreeMapChart"
@@ -17,6 +17,7 @@ import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import BullsVSBearsCard from "./BullsVSBearsCard"
 import FundingRates from "./FundingRates"
 import OIStatsCards from "./OIStatsCards"

@@ -1,37 +1,44 @@
 "use client"
 
-import React, { useState } from "react"
-import { Compass, Crosshair, Filter, User } from "lucide-react"
+import React from "react"
+import { Compass, Filter, Sparkles, Zap } from "lucide-react"
 
 import usePerpsParams from "../_hooks/usePerpsParams"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
-import { useIsDesktop } from "~/hooks"
 
 import FiltersMenu from "../../_components/FiltersMenu"
-import BottomMenu, { BottomMenuRoute } from "~/components/BottomMenu"
 import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "~/components/ui/Drawer"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { usePerpsStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import FiltersSheet from "./FiltersSheet"
 import FlashBuySheet from "./FlashBuySheet"
 import PerpsTable from "./PerpsTable"
-import ProtocolsDialog from "./ProtocolsDialog"
-import SortPopover from "./SortPopover"
+import SortDrawer from "./SortDrawer"
 import TraderCard, { SkeletonTraderCard } from "./TraderCard"
 import TraderInsights from "./TraderInsights"
 
-const navItems: BottomMenuRoute[] = [
-  { text: "Futures Traders", Icon: User },
-  { text: "Insights", Icon: Crosshair },
-]
-
 const Dashboard = () => {
-  const [bottomTab, setBottomTab] = useState("Futures Traders")
-
-  const [{ tier, openOrders, protocols, sortBy, sortDir, page, pageSize }] = usePerpsParams()
+  const [{ tab, tier, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
+    usePerpsParams()
 
   const isDesktop = useIsDesktop()
 
@@ -90,26 +97,51 @@ const Dashboard = () => {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex items-center justify-end border-b border-border-background px-3 py-[10px]">
+      <div className="flex items-center justify-between border-b border-border-background p-2 lg:p-0">
+        <Select
+          defaultValue={tab}
+          onValueChange={(val) => setParams({ tab: val as "discovery" | "favorites" })}
+        >
+          <SelectTrigger size="sm" className="border-none">
+            <SelectValue placeholder="Sort by" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="discovery">Discovery</SelectItem>
+            <SelectItem value="favorites">Favorites</SelectItem>
+          </SelectContent>
+        </Select>
+
         <div className="flex">
-          <SortPopover />
-          <ProtocolsDialog />
+          <Drawer>
+            <DrawerTrigger className="p-2">
+              <Sparkles size={16} />
+            </DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader>
+                <Sparkles size={20} />
+                <DrawerTitle>Insights</DrawerTitle>
+              </DrawerHeader>
+
+              <TraderInsights query={traderInsightsQuery} />
+            </DrawerContent>
+          </Drawer>
+
+          <div className="p-2">
+            <Zap size={16} />
+          </div>
+
+          <SortDrawer />
+          <FiltersSheet />
         </div>
       </div>
 
-      {bottomTab === "Futures Traders" ? (
-        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-3">
-          {tradersQuery.isLoading
-            ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
-            : tradersQuery.data?.response.map((trader, index) => (
-                <TraderCard key={index} data={trader} />
-              ))}
-        </div>
-      ) : (
-        <TraderInsights query={traderInsightsQuery} />
-      )}
-
-      <BottomMenu navItems={navItems} initialState={[bottomTab, setBottomTab]} />
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
+        {tradersQuery.isLoading
+          ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
+          : tradersQuery.data?.response.map((trader, index) => (
+              <TraderCard key={index} data={trader} />
+            ))}
+      </div>
     </div>
   )
 }

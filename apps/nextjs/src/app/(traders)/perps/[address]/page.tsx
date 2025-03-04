@@ -23,9 +23,7 @@ const PerpTraderPage = () => {
   return (
     <div className="flex size-full flex-col lg:gap-6 lg:p-6">
       <PerpTraderHeader />
-
       <PerpTraderOverview />
-
       <PerpTraderTabs />
     </div>
   )

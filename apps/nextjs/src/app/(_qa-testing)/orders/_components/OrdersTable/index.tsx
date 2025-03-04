@@ -11,7 +11,7 @@ import {
 } from "nuqs"
 
 import { useTradesQuery } from "@shotgun/hooks/perps"
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import TradeDetailsSheet from "../../../../(traders)/perps/_components/PerpsTradeDetailsSheet"
 import { FiltersDialog } from "~/app/(_qa-testing)/markets/_components"
@@ -36,6 +36,7 @@ import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 

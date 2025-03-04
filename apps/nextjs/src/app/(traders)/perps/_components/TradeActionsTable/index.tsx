@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useTradeActionsQuery } from "@shotgun/hooks/perps"
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -23,6 +23,7 @@ import { SortDir, TradeAction } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 10

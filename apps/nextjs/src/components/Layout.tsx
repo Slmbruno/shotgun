@@ -1,7 +1,6 @@
 import React from "react"
 
-import { useIsDesktop } from "../hooks"
-
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import Header from "./Header"
 
 const Layout = ({ children }: { children: React.ReactNode }) => {

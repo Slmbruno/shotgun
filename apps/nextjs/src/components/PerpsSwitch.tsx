@@ -2,8 +2,7 @@
 
 import React, { useState } from "react"
 
-import { useIsDesktop } from "../hooks"
-
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { TabSwitch } from "./ui"
 
 const PerpsSwitch = () => {

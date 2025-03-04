@@ -6,7 +6,7 @@ import { Search } from "lucide-react"
 import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useGlobalStatsAggregatedQuery } from "../../_hooks"
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import PerpsSwitch from "~/components/PerpsSwitch"
 import { Input, Skeleton, TabSwitch } from "~/components/ui"
@@ -27,6 +27,7 @@ import { MarketGlobalStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FiltersDialog from "../FiltersDialog"
 import MarketsSheet from "../MarketsSheet"
 import { columns } from "./columns"

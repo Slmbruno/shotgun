@@ -32,7 +32,10 @@ const TableWrapper = ({
   className?: string
 }) => (
   <div
-    className={cn("flex size-full flex-col overflow-auto rounded-2xl bg-white/[0.02]", className)}
+    className={cn(
+      "flex size-full flex-col overflow-auto rounded-2xl lg:bg-white/[0.02]",
+      className
+    )}
   >
     {children}
   </div>
@@ -232,7 +235,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "flex w-full cursor-pointer border-b border-white/5 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
+        "flex w-full cursor-pointer border-white/5 lg:border-b [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
         className
       )}
       {...props}

@@ -1,8 +1,8 @@
 import { ChainKeys } from "../chains"
 
 export type SpotToken = {
-  denom: string
-  image: string
+  denom: string | null
+  image: string | null
   chain: ChainKeys
   token_address: string
 }

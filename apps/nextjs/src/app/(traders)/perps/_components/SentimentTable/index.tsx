@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -18,6 +18,7 @@ import {
 import { MarketGlobalStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
 type Props = {

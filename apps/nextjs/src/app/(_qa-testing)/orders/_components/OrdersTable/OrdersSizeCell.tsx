@@ -1,10 +1,12 @@
 import React from "react"
 
-import { useCurrencyFormatter, useIsDesktop } from "~/hooks"
+import { useCurrencyFormatter } from "~/hooks"
 
 import { SizeCell } from "~/components/tableCells"
 
 import { Trade } from "@shotgun/types"
+
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 type Props = {
   data: Trade

@@ -1,7 +1,6 @@
 import React from "react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useIsDesktop } from "../../../../hooks"
 import { useOIRankingQuery } from "@shotgun/hooks/open-interest"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
@@ -19,6 +18,7 @@ import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { Side } from "@shotgun/types/open-interest"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import Combobox from "../Combobox"
 import StatsGroup from "./StatsGroup"
 

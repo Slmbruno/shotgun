@@ -7,9 +7,10 @@ import { Image } from "~/components/ui"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade, TradeStatus } from "@shotgun/types"
-import { cn, getTimeDifference } from "@shotgun/utils"
+import { getTimeDifference } from "@shotgun/utils"
 
 import OrdersSizeCell from "./OrdersSizeCell"
+import TypeCell from "./TypeCell"
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -23,27 +24,12 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Type",
-    cell: ({ row }) => (
-      <div
-        className={cn(
-          "w-full rounded-full px-1.5 py-0.5 text-center font-bold",
-          row.original.is_long ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
-        )}
-      >
-        {row.original.is_long ? "LONG" : "SHORT"}
-      </div>
-    ),
+    cell: ({ row }) => <TypeCell data={row.original} />,
   }),
   columnHelper.display({
     header: "Protocol",
     cell: ({ row }) => (
-      <div>
-        <Image
-          className="size-4 rounded-full"
-          alt=""
-          src={PROTOCOLS[row.original.protocol].image}
-        ></Image>
-      </div>
+      <Image className="size-4 rounded-full" alt="" src={PROTOCOLS[row.original.protocol].image} />
     ),
   }),
   columnHelper.display({

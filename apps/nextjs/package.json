@@ -49,6 +49,7 @@
     "superjson": "2.2.1",
     "use-local-storage-state": "^19.5.0",
     "uuid": "^10.0.0",
+    "vaul": "^1.1.2",
     "zod": "catalog:",
     "zustand": "catalog:"
   },

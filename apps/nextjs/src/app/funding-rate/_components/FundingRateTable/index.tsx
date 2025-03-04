@@ -10,7 +10,6 @@ import {
 import { Search, Share2, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { useIsDesktop } from "../../../../hooks"
 import { useDebounce } from "@shotgun/hooks"
 import { useFRQuery } from "@shotgun/hooks/funding-rate"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
@@ -34,6 +33,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import FRCell from "./FRCell"
 

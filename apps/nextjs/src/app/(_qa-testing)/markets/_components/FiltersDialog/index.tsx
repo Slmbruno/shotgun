@@ -4,7 +4,6 @@ import React, { useState } from "react"
 import { Filter } from "lucide-react"
 
 import { useMarketTokens } from "@shotgun/hooks"
-import { useIsDesktop } from "~/hooks"
 
 import { Button } from "~/components/ui"
 import {
@@ -23,6 +22,7 @@ import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FilterRow from "./FiltersRow"
 
 interface Props {

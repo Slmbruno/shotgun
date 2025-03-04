@@ -4,7 +4,7 @@ import { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useTradeActivityQuery } from "@shotgun/hooks/spot"
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -24,6 +24,7 @@ import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
 type Props = {

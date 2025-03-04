@@ -11,8 +11,6 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import { useIsDesktop } from "~/hooks"
-
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button, Separator, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
@@ -29,6 +27,7 @@ import { FilterKey, SortDir, Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { envEnabledProtocols } from "~/constants/protocols"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import FilterItem from "./FilterItem"
 import ProtocolsDropdown from "./ProtocolsDropdown"

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 
-import { useCurrencyFormatter, useIsDesktop } from "../../../../hooks"
+import { useCurrencyFormatter } from "../../../../hooks"
 import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 
 import TradeChart from "../../_components/TradeChart"
@@ -19,6 +19,7 @@ import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import TradeActionsTable from "./TradeActionsTable"
 
 const Wrapper = ({ children }: { children: React.ReactNode }) => (

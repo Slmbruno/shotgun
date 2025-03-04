@@ -7,7 +7,6 @@ import { ArrowLeft, Edit, Share2 } from "lucide-react"
 import useSpotQueryState from "../_hooks/useSpotQueryState"
 import { useSpotAddressStatsQuery } from "@shotgun/hooks/spot"
 import { useGetFavorites } from "~/app/(traders)/favorites/_hooks"
-import { useIsDesktop } from "~/hooks"
 
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
@@ -24,6 +23,7 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { spotApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 
 const SpotTraderHeader = () => {

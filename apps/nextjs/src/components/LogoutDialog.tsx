@@ -1,10 +1,9 @@
 import React from "react"
 import { DialogClose } from "@radix-ui/react-dialog"
 
-import { useIsDesktop } from "~/hooks"
-
 import { useAccountStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Button } from "./ui"
 import {
   Dialog,

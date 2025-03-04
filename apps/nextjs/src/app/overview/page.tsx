@@ -6,7 +6,6 @@ import Link from "next/link"
 import { Book, Radio, User } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useIsDesktop } from "../../hooks"
 import useGlobalActivityFeedQuery from "./_hooks/useGlobalActivityFeedQuery"
 
 import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
@@ -31,6 +30,7 @@ import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { envEnabledProtocols } from "~/constants/protocols"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 
 const Wrapper = ({

@@ -3,6 +3,7 @@
 import { Suspense } from "react"
 
 import Loading from "~/app/loading"
+import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "../context/TanstackQueryClientProvider"
 import Layout from "./Layout"
 import { Toaster } from "./ui/Sonner"
@@ -18,9 +19,11 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
           </div>
         }
       >
-        <TooltipProvider delayDuration={0}>
-          <Layout>{children}</Layout>
-        </TooltipProvider>
+        <ScreenWidthProvider>
+          <TooltipProvider delayDuration={0}>
+            <Layout>{children}</Layout>
+          </TooltipProvider>
+        </ScreenWidthProvider>
         <Toaster
           richColors
           toastOptions={

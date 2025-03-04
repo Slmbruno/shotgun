@@ -5,7 +5,7 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useGlobalLeaderboardQuery } from "@shotgun/hooks/referrals"
-import { useColumnVisibility, useIsDesktop } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Skeleton } from "~/components/ui"
@@ -26,6 +26,7 @@ import { ReferralStats, SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
 const sorting = ["total_orders", "total_points", "total_users", "total_volume"] as const

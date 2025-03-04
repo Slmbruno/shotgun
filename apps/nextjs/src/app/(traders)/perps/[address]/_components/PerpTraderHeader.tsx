@@ -7,13 +7,12 @@ import { ArrowLeft, Edit, Share2 } from "lucide-react"
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useGetFavorites } from "~/app/(traders)/favorites/_hooks"
-import { useIsDesktop } from "~/hooks"
 
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
-import { Image, Skeleton } from "~/components/ui"
+import { Image, Skeleton, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -25,6 +24,7 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import CopyTradeSheet from "./CopyTradeSheet"
 
@@ -157,52 +157,69 @@ const PerpTraderHeader = () => {
             )}
           </FeatureEnabled>
 
-          <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
-            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-              Copy Trader
-            </button>
-          </CopyTradeSheet>
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+              <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+                Copy Trader
+              </button>
+            </CopyTradeSheet>
+          </FeatureEnabled>
         </div>
       </div>
     )
 
   return (
-    <div className="flex justify-between px-3 pb-1 pt-4">
-      <div className="flex items-center">
+    <div>
+      <div className="flex justify-between px-3 py-4">
         <div className="flex items-center">
-          <Identicon
-            size={24}
-            string={address}
-            className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
-          />
+          <div className="flex items-center gap-2">
+            <Identicon string={address} size={32} />
 
-          <p className="ml-2">{formatAddress(address)}</p>
-        </div>
+            <div className="flex flex-col truncate">
+              <div className="flex items-center gap-1">
+                {favoritesQuery.isLoading ? (
+                  <Skeleton className="h-5 w-24" />
+                ) : (
+                  <p className="truncate">
+                    {favoriteUser ? favoriteUser.user_name : formatAddress(address)}
+                  </p>
+                )}
 
-        <div className="flex items-center gap-3">
-          <div className="grid size-6 place-content-center rounded-full">
-            {aggregatedTierStatsQuery.isLoading ? (
-              <Skeleton className="flex size-6" />
-            ) : (
-              getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
-            )}
+                <div className="grid size-6 place-content-center rounded-full">
+                  {aggregatedTierStatsQuery.isLoading ? (
+                    <Skeleton className="flex size-6" />
+                  ) : (
+                    getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1">
+                <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+                <CopyButton text={address} size={12} />
+              </div>
+            </div>
           </div>
 
-          <div className="h-3 w-px bg-white/5" />
-
-          <CopyButton text={address} size={16} />
-
-          <FavoritesButton size={16} traderAddress={address} />
-
-          <button onClick={() => copyClipboard(window.location.href)} className="p-1">
-            <Share2 size={16} className="stroke-text-muted group-hover:stroke-text" />
-          </button>
+          <TraderOptions />
         </div>
+
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+              Copy Trader
+            </button>
+          </CopyTradeSheet>
+        </FeatureEnabled>
       </div>
 
-      {lastSeen[address] && (
-        <p className="ml-4 text-muted-foreground">Last seen {getEllapsedTime(lastSeen[address])}</p>
-      )}
+      <div className="px-3 py-1">
+        <TabSwitch
+          activeTab={availableProtocols[0] ?? ""} // todo
+          onChange={() => {}}
+          tabs={availableProtocols.map((entry) => ({ label: PROTOCOLS[entry].name, value: entry }))}
+        />
+      </div>
     </div>
   )
 }

@@ -1,12 +1,12 @@
 import React, { useState } from "react"
 
-import { useIsDesktop } from "../hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useCreateUserMutation } from "~/app/(traders)/favorites/_hooks"
 
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Button } from "./ui"
 import {
   Dialog,

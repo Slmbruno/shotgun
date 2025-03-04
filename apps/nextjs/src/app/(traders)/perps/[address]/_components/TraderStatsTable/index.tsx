@@ -3,7 +3,6 @@ import { useParams } from "next/navigation"
 import { Table } from "lucide-react"
 
 import { useTierStatsQueries } from "../../../_hooks"
-import { useIsDesktop } from "~/hooks"
 
 import { Cell, DurationCell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
@@ -26,6 +25,8 @@ import {
 import { statsKeysLabelMap, Tier, tierLabelMap, TierStatsKeys } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatAmount } from "@shotgun/utils/format"
+
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const tiers = Object.values(Tier)
 

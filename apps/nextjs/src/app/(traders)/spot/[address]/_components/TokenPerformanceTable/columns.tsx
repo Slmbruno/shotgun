@@ -10,7 +10,7 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { TokenAction } from "@shotgun/types/spot"
-import { formatAmount } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { env } from "~/env"
 
@@ -51,12 +51,14 @@ export const columns = [
       <div className="flex items-center gap-2">
         <Image
           alt=""
-          src={row.original.token.image}
+          src={row.original.token.image ?? ""}
           className="size-8 rounded-full border border-border"
         />
         <div>
           <div className="flex items-center gap-1">
-            <p className="font-bold">{row.original.token.denom}</p>
+            <p className="font-bold">
+              {row.original.token.denom ?? formatAddress(row.original.token.token_address)}
+            </p>
             <CopyButton size={12} text={row.original.token.token_address} />
           </div>
 

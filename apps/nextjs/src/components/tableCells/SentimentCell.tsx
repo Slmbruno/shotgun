@@ -2,11 +2,11 @@
 
 import React from "react"
 
-import { useIsDesktop } from "../../hooks"
-
 import { MarketGlobalStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
+
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 interface Props {
   data: MarketGlobalStats

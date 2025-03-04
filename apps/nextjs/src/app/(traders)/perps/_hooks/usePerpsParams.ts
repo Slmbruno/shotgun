@@ -14,6 +14,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 
 const usePerpsParams = () => {
   return useQueryStates({
+    tab: parseAsStringLiteral(["discovery", "favorites"]).withDefault("discovery"),
     listIdx: parseAsInteger,
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),

@@ -3,11 +3,10 @@ import { motion } from "framer-motion"
 import { ChevronUp, LucideIcon } from "lucide-react"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
-import { useIsDesktop } from "~/hooks"
-
 import { TradeStatus } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { TabSwitch } from "./ui"
 
 type Props = {

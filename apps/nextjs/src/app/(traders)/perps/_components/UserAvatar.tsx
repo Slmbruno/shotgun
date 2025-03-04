@@ -1,12 +1,12 @@
 import React from "react"
 import { User } from "lucide-react"
 
-import { useIsDesktop } from "~/hooks"
-
 import Identicon from "~/components/Identicon"
 
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 type Props = {
   address: string

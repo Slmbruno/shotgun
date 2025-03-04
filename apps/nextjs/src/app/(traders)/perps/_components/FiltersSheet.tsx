@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/Dialog"
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { usePerpsStore } from "@shotgun/zustand"
 
-const ProtocolsDialog = () => {
+const FiltersSheet = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   const filters = usePerpsStore((s) => s.filters)
@@ -35,4 +35,4 @@ const ProtocolsDialog = () => {
   )
 }
 
-export default ProtocolsDialog
+export default FiltersSheet

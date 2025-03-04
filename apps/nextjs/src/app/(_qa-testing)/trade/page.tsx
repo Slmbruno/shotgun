@@ -4,7 +4,7 @@ import { useState } from "react"
 import Head from "next/head"
 import { Settings } from "lucide-react"
 
-import { useCurrencyFormatter, useIsDesktop } from "../../../hooks"
+import { useCurrencyFormatter } from "../../../hooks"
 import { useMarketTokens } from "@shotgun/hooks"
 
 import ConnectButton from "../../../components/ConnectButton"
@@ -17,6 +17,7 @@ import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const tabs = ["Routes", "Order Book"] as const
 type Tab = (typeof tabs)[number]

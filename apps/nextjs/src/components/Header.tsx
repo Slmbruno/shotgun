@@ -5,12 +5,11 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
 
-import { useIsDesktop } from "../hooks"
-
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
 import { cn } from "@shotgun/utils"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import AccountMenu from "./AccountMenu"
 import SearchBar from "./SearchBar"
@@ -70,7 +69,6 @@ export interface NavigationRoute {
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const pathname = usePathname()
   const isDesktop = useIsDesktop()
 
   if (isDesktop) {
@@ -108,11 +106,12 @@ const Header = () => {
   }
 
   return (
-    <div className="fixed top-0 z-20 mx-auto flex h-mobile-header w-full items-center justify-between border-b border-border-background bg-background px-4 py-3">
+    <div className="fixed top-0 z-20 mx-auto flex h-mobile-header w-full items-center justify-between bg-background px-4 py-3">
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
-        <SheetTrigger className="text-lg font-semibold text-primary">
-          <Menu />
+        <SheetTrigger className="grid place-content-center p-1">
+          <Menu className="size-4" />
         </SheetTrigger>
+
         <SheetContent side="left" className="!w-80">
           <SheetHeader>
             <SheetTitle className="text-lg font-semibold text-primary">Shotgun</SheetTitle>
@@ -126,9 +125,9 @@ const Header = () => {
         </SheetContent>
       </Sheet>
 
-      <p className="absolute left-1/2 -translate-x-1/2 text-base">
-        {pathname.split("/")[1]?.toUpperCase()}
-      </p>
+      <div className="absolute-center text-base">
+        <WalletsDropdown />
+      </div>
 
       <div className="flex items-center gap-3">
         <SearchDialog />

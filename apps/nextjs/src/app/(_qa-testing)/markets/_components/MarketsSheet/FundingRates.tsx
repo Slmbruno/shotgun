@@ -4,7 +4,6 @@ import React, { useState } from "react"
 import { chunk } from "lodash" // Lodash for chunking arrays
 
 import { useFundingRateByTokensAndProtocols } from "../../_hooks"
-import { useIsDesktop } from "../../../../../hooks"
 
 import { Image } from "../../../../../components/ui"
 import {
@@ -28,6 +27,8 @@ import { AggregationType, Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
+
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const ITEMS_PER_SLIDE = 5
 

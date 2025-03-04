@@ -29,7 +29,7 @@ const PerpTraderTabs = () => {
   const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
 
   const tabs = useMemo(() => {
-    const tabs = ["Open Orders", "Closed Orders"]
+    const tabs = ["Open Orders", "Order History"]
 
     if (pathname.includes("my-wallet")) {
       tabs.push("Deposit / Withdrawal", "Transaction History")
@@ -48,7 +48,7 @@ const PerpTraderTabs = () => {
 
     const openOrdersExist = tradesQuery.data.some((e) => e.status === TradeStatus.OPEN)
 
-    setActiveTab(openOrdersExist ? "Open Orders" : "Closed Orders")
+    setActiveTab(openOrdersExist ? "Open Orders" : "Order History")
   }, [tradesQuery.data, tradesQuery.isLoading])
 
   const renderSelectedTab = () => {
@@ -59,7 +59,7 @@ const PerpTraderTabs = () => {
     switch (activeTab) {
       case "Open Orders":
         return <OpenOrdersTable address={address} protocol={protocol} />
-      case "Closed Orders":
+      case "Order History":
         return <OrdersHistoryTable address={address} />
       case "Activity Feed":
         return <ActivityFeed query={activityFeedQuery} className="rounded-lg bg-white/[0.02]" />
@@ -76,7 +76,7 @@ const PerpTraderTabs = () => {
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <MainTab
         role="perps-trader-tab"
-        className="ml-4 w-fit"
+        className="border-b border-white/[0.05] lg:ml-4 lg:w-fit"
         activeTab={activeTab}
         onChange={setActiveTab}
         tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
