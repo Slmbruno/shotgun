@@ -22,6 +22,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
 import { env } from "~/env"
@@ -39,7 +40,7 @@ export type Copier = {
   txs_received: number
   realized: number
   last_active: number
-  type: "PERPS" | "SPOT" // TODO : remove
+  type: TraderType
   open_pos?: number // TODO : remove
 }
 

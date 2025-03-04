@@ -3,48 +3,37 @@
 import { useMemo } from "react"
 import { Compass, Star } from "lucide-react"
 
-import { useGetFavorites, useGetUserLists } from "../_hooks"
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
-import useFavoritesTraderInsightsQuery from "../_hooks/useFavoritesTraderInsightsQuery"
+import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
 import { useTradersQuery } from "@shotgun/hooks/perps"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
-import { PerpsTable, TraderInsights } from "../../perps/_components"
+import { PerpsTable } from "../../perps/_components"
 import Card from "~/components/Card"
 
+import { TraderType } from "@shotgun/types"
 import { usePerpsStore } from "@shotgun/zustand"
 
+import { shotgunApiBaseUrl } from "~/constants"
+import { env } from "~/env"
 import FavoritesMenu from "./FavoritesMenu"
 
+const url = String(env.NEXT_PUBLIC_SHOTGUN_API_PATH)
+
 const PerpsFavorites = () => {
-  const [{ tier, listIdx, openOrders, protocols, sortBy, sortDir, page, pageSize }] =
-    useFavoritesQueryState()
+  const [{ tier, listIdx, protocols, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
 
   const filters = usePerpsStore((s) => s.filters)
 
-  const { data: favorites } = useGetFavorites()
-  const { data: favoritesLists } = useGetUserLists()
+  const { data: favorites } = useGetAllFavoritesQuery(url, { type: TraderType.PERPS })
+  const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
 
-  const selectedList = useMemo(() => {
-    if (!favoritesLists || favoritesLists.length === 0 || listIdx === 0) {
-      return null
-    }
-
-    return favoritesLists[listIdx - 1] //TODO: fix favorites index based search
-  }, [favoritesLists, listIdx])
-
-  //   TODO: do this directly???
   const traderAddresses = useMemo(() => {
-    const favoriteAddressesList = new Set<string>()
-    if (selectedList) {
-      selectedList.favorite_users_list.forEach((address) => favoriteAddressesList.add(address))
-    } else {
-      favorites?.forEach((list) => favoriteAddressesList.add(list.user_wallet_address))
-    }
+    const selectedList = lists?.[listIdx - 1] ?? null
 
-    return Array.from(favoriteAddressesList)
-  }, [favorites, selectedList])
-  console.log(traderAddresses)
+    return selectedList ? selectedList.favorites : favorites?.map((list) => list.wallet)
+  }, [favorites, listIdx, lists])
+
   const tradersQuery = useTradersQuery(
     apiBaseUrl,
     {
@@ -56,17 +45,17 @@ const PerpsFavorites = () => {
       traderAddresses,
       limit: pageSize,
       offset: pageSize * page,
-      hasOpenTrade: openOrders,
+      // hasOpenTrade: openOrders,
       filters: Object.values(filters).filter((filter) => filter.isActive),
     },
     { enabled: Boolean(favorites) }
   )
 
-  const insightsQuery = useFavoritesTraderInsightsQuery(apiBaseUrl, {
-    tier,
-    filters: Object.values(filters).filter((filter) => filter.isActive),
-    listId: selectedList?.id ?? null,
-  })
+  // const insightsQuery = useFavoritesTraderInsightsQuery(apiBaseUrl, {
+  //   tier,
+  //   filters: Object.values(filters).filter((filter) => filter.isActive),
+  //   listId: selectedList?._id ?? null,
+  // })
 
   return (
     <div className="flex min-h-0 flex-1 gap-2">
@@ -74,7 +63,7 @@ const PerpsFavorites = () => {
         query={
           // traderAddresses.length > 0 ?
           tradersQuery
-          // : { ...tradersQuery, data: { response: [], total: 0, has_next: false, pagination: [] } }
+          // { ...tradersQuery, data: { response: data, total: 0, has_next: false, pagination: [] } }
         }
       />
 
@@ -84,7 +73,8 @@ const PerpsFavorites = () => {
         </Card>
 
         <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
-          <TraderInsights query={insightsQuery} />
+          <></>
+          {/* <TraderInsights query={{ data: [] as TraderInsights[], isLoading: false }} /> */}
         </Card>
       </div>
     </div>

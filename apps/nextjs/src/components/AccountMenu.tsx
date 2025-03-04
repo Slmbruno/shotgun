@@ -1,12 +1,12 @@
 import React, { useState } from "react"
 import Link from "next/link"
-import { User2 } from "lucide-react"
 
 import { useAccountStore } from "@shotgun/zustand"
 
-import { env } from "~/env"
 import ConnectButton from "./ConnectButton"
+import { FeatureEnabled } from "./FeatureEnabled"
 import LogoutDialog from "./LogoutDialog"
+import { Button, Image } from "./ui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,14 +18,18 @@ import {
 const AccountMenu = () => {
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false)
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const profile = useAccountStore((s) => s.profile)
 
-  if (!wallet) return <ConnectButton />
+  if (!profile) {
+    return <ConnectButton />
+  }
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="p-1">
-        <User2 size={16} className="shrink-0" />
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="icon" className="!size-10 !p-0">
+          <Image src={profile.profile_pic} className="size-full shrink-0 rounded-md p-px" />
+        </Button>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-56" align="end">
@@ -48,13 +52,13 @@ const AccountMenu = () => {
             </Link>
           </DropdownMenuItem>
 
-          {env.NEXT_PUBLIC_DEV_ENV === "true" && (
+          <FeatureEnabled featureFlag="DEV_ENV">
             <DropdownMenuItem asChild>
               <Link href="/subscriptions">
                 <span>Subscriptions</span>
               </Link>
             </DropdownMenuItem>
-          )}
+          </FeatureEnabled>
 
           <DropdownMenuItem asChild>
             <Link href="/referral">

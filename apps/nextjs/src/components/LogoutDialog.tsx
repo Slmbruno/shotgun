@@ -1,8 +1,7 @@
 import React from "react"
 import { DialogClose } from "@radix-ui/react-dialog"
 
-import { useAccountStore } from "@shotgun/zustand"
-
+import { useAuth } from "~/context/AuthContext"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Button } from "./ui"
 import {
@@ -20,9 +19,9 @@ type Props = {
 }
 
 const LogoutDialog = ({ open, onOpenChange }: Props) => {
-  const isDesktop = useIsDesktop()
+  const { logout } = useAuth()
 
-  const { disconnect } = useAccountStore((s) => s.actions)
+  const isDesktop = useIsDesktop()
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -36,7 +35,7 @@ const LogoutDialog = ({ open, onOpenChange }: Props) => {
 
         <DialogFooter className="border-none">
           <DialogClose asChild>
-            <Button variant="destructive" onClick={() => disconnect()}>
+            <Button variant="destructive" onClick={logout}>
               Logout
             </Button>
           </DialogClose>

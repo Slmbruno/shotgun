@@ -6,14 +6,14 @@ import { Copier } from "~/app/(_qa-testing)/copy-trade/_components/CopiersTable"
 import CopierSheet from "~/app/(traders)/_components/CopierSheet"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 
-import { TraderStats } from "@shotgun/types"
+import { TraderStats, TraderType } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spot"
 import { useAccountStore } from "@shotgun/zustand"
 
-export const getTradeType = (data: Spot | TraderStats | Copier): "SPOT" | "PERPS" => {
+export const getTradeType = (data: Spot | TraderStats | Copier): TraderType => {
   if ("type" in data) return data.type
 
-  return "number_buys" in data ? "SPOT" : "PERPS"
+  return "number_buys" in data ? TraderType.SPOT : TraderType.PERPS
 }
 
 const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {

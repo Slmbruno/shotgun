@@ -11,6 +11,7 @@
     "./pulsar": "./src/pulsar/index.ts",
     "./perps": "./src/perps/index.ts",
     "./spot": "./src/spot/index.ts",
+    "./favorites": "./src/favorites/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",
     "./open-interest": "./src/open-interest/index.ts",
     "./account": "./src/account/index.ts",

@@ -6,6 +6,7 @@ import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { TraderType } from "@shotgun/types"
 import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -35,7 +36,7 @@ export const columns = [
     cell: ({ row }) => (
       <Badge
         className={
-          row.original.type === "PERPS"
+          row.original.type === TraderType.PERPS
             ? "bg-[#AB99DE14] text-[#AB99DE]"
             : "bg-[#E9998614] text-[#E99986]"
         }

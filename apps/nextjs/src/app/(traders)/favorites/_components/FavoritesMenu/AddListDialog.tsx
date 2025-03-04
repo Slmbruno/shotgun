@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import { useCreateListMutation } from "../../_hooks"
+import { useCreateListMutation } from "@shotgun/hooks/favorites"
 
 import { Button, Input } from "~/components/ui"
 import {
@@ -16,6 +16,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/Dialog"
+
+import { TraderType } from "@shotgun/types"
+
+import { shotgunApiBaseUrl } from "~/constants"
 
 const FormSchema = z.object({
   name: z.string().min(1, { message: "Required" }),
@@ -33,10 +37,13 @@ const AddListDialog = ({ children }: Props) => {
     formState: { errors, isSubmitting },
   } = useForm<Form>({ resolver: zodResolver(FormSchema), defaultValues: { name: "" } })
 
-  const createListMutation = useCreateListMutation()
+  const createListMutation = useCreateListMutation(shotgunApiBaseUrl)
 
   const onSubmit = (data: Form) => {
-    createListMutation.mutate({ name: data.name })
+    createListMutation.mutate({
+      name: data.name,
+      type: TraderType.PERPS, //TODO
+    })
   }
 
   return (

@@ -5,18 +5,23 @@ import { useMutationState } from "@tanstack/react-query"
 import { Ellipsis, Pen, Plus, Trash2 } from "lucide-react"
 import { parseAsInteger, useQueryState } from "nuqs"
 
-import { useDeleteListMutation, useGetFavorites, useGetUserLists } from "../../_hooks"
-import { AddFavoritesMutationInputArgs } from "../../_hooks/useCreateListMutation"
-import { UpdateFavoritesListMutationInputArgs } from "../../_hooks/useUpdateListMutation"
+import useFavoritesQueryState from "../../_hooks/useFavoritesQueryState"
+import {
+  useDeleteListMutation,
+  useGetAllFavoritesQuery,
+  useGetAllListsQuery,
+} from "@shotgun/hooks/favorites"
 
 import ConnectButton from "~/components/ConnectButton"
 import { DialogTrigger } from "~/components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
+import { TraderType } from "@shotgun/types"
+import { FavoritesList } from "@shotgun/types/favorites"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { FavoritesList } from "../../types"
+import { shotgunApiBaseUrl } from "~/constants"
 import AddListDialog from "./AddListDialog"
 import EditListDialog from "./EditListDialog"
 
@@ -25,17 +30,20 @@ const Indicator = () => (
 )
 
 const FavoritesMenu = () => {
-  const wallet = useAccountStore((s) => s.wallet)
+  const [{ traderType }] = useFavoritesQueryState()
 
-  const { data: favorites } = useGetFavorites()
-  const { data: userLists } = useGetUserLists()
+  const profile = useAccountStore((s) => s.profile)
 
-  const variables = useMutationState<AddFavoritesMutationInputArgs>({
-    filters: { mutationKey: ["addFavoritesListMutation"], status: "pending" },
-    select: (mutation) => mutation.state.variables as AddFavoritesMutationInputArgs,
+  const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type: traderType })
+  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: traderType })
+
+  // TODO
+  const variables = useMutationState<FavoritesList>({
+    filters: { mutationKey: ["createList"], status: "pending" },
+    select: (mutation) => mutation.state.variables as FavoritesList,
   })
 
-  if (!wallet)
+  if (!profile)
     return (
       <div className="grid h-full place-content-center border-t border-border-background">
         <ConnectButton />
@@ -56,25 +64,25 @@ const FavoritesMenu = () => {
       <List
         index={0}
         list={{
-          id: "All",
-          favorite_users_list: favorites?.map((e) => e.user_wallet_address) ?? [], // TODO check
-          favorite_list_name: "All",
-          owner_wallet_address: wallet.address,
+          _id: "All",
+          name: "All",
+          type: TraderType.PERPS, // TODO
+          favorites: favorites?.map((e) => e.wallet) ?? [], // TODO check
         }}
       />
 
       <div className="custom-scrollbar overflow-auto">
-        {userLists?.map((list, index) => <List key={list.id} list={list} index={index + 1} />)}
+        {lists?.map((list, index) => <List key={list._id} list={list} index={index + 1} />)}
 
         {variables.length > 0 && (
           <List
             className="opacity-50"
-            index={userLists?.length ? userLists.length + 1 : 1}
+            index={lists?.length ? lists.length + 1 : 1}
             list={{
-              id: "",
-              favorite_users_list: [],
-              favorite_list_name: variables[0]?.name ?? "",
-              owner_wallet_address: wallet.address,
+              _id: variables[0]?._id ?? "",
+              favorites: [],
+              type: TraderType.PERPS, //TODO
+              name: variables[0]?.name ?? "",
             }}
           />
         )}
@@ -93,11 +101,11 @@ function List({ list, index, className }: ListProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
 
-  const deleteListMutation = useDeleteListMutation()
+  const deleteListMutation = useDeleteListMutation(shotgunApiBaseUrl)
 
   const handleClick = () => {
     deleteListMutation.mutate(
-      { listId: list.id },
+      { id: list._id },
       {
         onSuccess: () => {
           if (listIdx === index) {
@@ -108,12 +116,13 @@ function List({ list, index, className }: ListProps) {
     )
   }
 
-  const variables = useMutationState<UpdateFavoritesListMutationInputArgs>({
+  //TODO
+  const variables = useMutationState<FavoritesList>({
     filters: { mutationKey: ["updateFavoritesListMutation"], status: "pending" },
-    select: (mutation) => mutation.state.variables as UpdateFavoritesListMutationInputArgs,
+    select: (mutation) => mutation.state.variables as FavoritesList,
   })
 
-  const isUpdating = variables.length > 0 && variables[0]?.listId === list.id
+  const isUpdating = variables.length > 0 && variables[0]?._id === list._id
 
   return (
     <div
@@ -131,10 +140,10 @@ function List({ list, index, className }: ListProps) {
 
       <div className="space-y-1">
         <p className={cn("text-[#C7CDDA]", isUpdating ? "opacity-50" : "")}>
-          {isUpdating ? variables[0]?.name : list.favorite_list_name}
+          {isUpdating ? variables[0]?.name : list.name}
         </p>
         <p className="text-[#777E8C]">
-          {list.favorite_users_list.length} Trader{list.favorite_users_list.length === 1 ? "" : "s"}
+          {list.favorites.length} Trader{list.favorites.length === 1 ? "" : "s"}
         </p>
       </div>
 
@@ -145,11 +154,7 @@ function List({ list, index, className }: ListProps) {
 
         <PopoverContent align="end" className="!p-0">
           <div className="flex flex-col">
-            <EditListDialog
-              listId={list.id}
-              name={list.favorite_list_name}
-              onSubmitClick={() => setIsOpen(false)}
-            >
+            <EditListDialog id={list._id} name={list.name} onSubmitClick={() => setIsOpen(false)}>
               <DialogTrigger
                 onClick={(e) => e.stopPropagation()}
                 className="flex w-full items-center gap-2 p-3 text-text-secondary hover:text-white"

@@ -7,6 +7,15 @@ import { CurrencyKeys } from "@shotgun/types/currencies"
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
 
+export type UserProfile = {
+  _id: string
+  email: string
+  name: string
+  profile_pic: string
+  created_at: number
+  last_logged_at: number
+}
+
 interface CurrencyInfo {
   id: string | null
   key: CurrencyKeys
@@ -22,6 +31,9 @@ export enum DateFormat {
 type LastSeen = Record<string, number>
 
 interface Actions {
+  setProfile: (profile: UserProfile | null) => void
+  setAuthToken: (token: string | null) => void
+
   formatDate: (format: DateFormat) => void
 
   setUsername: (username: string) => void
@@ -43,6 +55,8 @@ interface Actions {
 }
 
 export interface AccountStoreState {
+  profile: UserProfile | null
+  authToken: string | null
   username: string | null
   wallet: Wallet | null
   wallets: Wallet[]
@@ -55,6 +69,8 @@ export interface AccountStoreState {
 }
 
 const initialState: Omit<AccountStoreState, "actions"> = {
+  profile: null,
+  authToken: null,
   username: null,
   wallet: null,
   wallets: [],
@@ -78,6 +94,8 @@ const useAccountStore = create<AccountStoreState>()(
       immer((set, get) => ({
         ...initialState,
         actions: {
+          setProfile: (profile) => set({ profile }),
+          setAuthToken: (authToken) => set({ authToken }),
           addWallet(apiKey, address, name) {
             const newWallet: Wallet = {
               name,

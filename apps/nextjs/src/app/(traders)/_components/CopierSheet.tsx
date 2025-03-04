@@ -14,6 +14,7 @@ import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"
 
+import { TraderType } from "@shotgun/types"
 import { formatAddress } from "@shotgun/utils/format"
 
 import CopyTradeFailedTable from "./CopyTradeFailedTable"
@@ -24,7 +25,7 @@ interface Props {
   isOpen: boolean
   onClose: () => void
   address: string
-  type: "PERPS" | "SPOT"
+  type: TraderType
   defaultTab?: (typeof tabs)[number]
 }
 
@@ -74,7 +75,7 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
 
               <Badge
                 className={
-                  type === "PERPS"
+                  type === TraderType.PERPS
                     ? "bg-[#AB99DE14] text-[#AB99DE]"
                     : "bg-[#E9998614] text-[#E99986]"
                 }

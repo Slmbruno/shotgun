@@ -1,36 +1,33 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
+import { FavoritesList } from "@shotgun/types/favorites"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { queryKeys } from "../queryKeys"
-import { FavoritesList } from "../types"
-
 type InputArgs = {
-  listId: string
-  userAddress: string
+  id: string
+  favorite_id: string
 }
 
-const useDeleteUserFromListMutation = () => {
-  const ownerAddress = useAccountStore((s) => s.wallet?.address ?? "")
+const useRemoveFromListMutation = (baseUrl: string) => {
+  const authToken = useAccountStore((s) => s.authToken)
 
-  const queryClient = useQueryClient()
+  // const queryClient = useQueryClient()
 
-  const queryKey = queryKeys.userLists(ownerAddress)
+  // const queryKey = queryKeys.userLists(ownerAddress)
 
   return useMutation<FavoritesList[], unknown, InputArgs, FavoritesList[]>({
-    mutationFn: async ({ listId, userAddress }) => {
-      const url = new URL(`${apiBaseUrl}/favorites/delete-favorite-user-from-list`)
-
-      url.searchParams.append("list_id", listId)
-      url.searchParams.append("owner_address", ownerAddress)
-      url.searchParams.append("favorite_address", userAddress)
+    mutationFn: async ({ id, favorite_id }) => {
+      const url = new URL(`${baseUrl}/favorites/lists/${id}/delete-favorite`)
 
       const res = await fetch(url.toString(), {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify({ favorite_id }),
       })
 
       return handleApiResponse(res)
@@ -63,13 +60,13 @@ const useDeleteUserFromListMutation = () => {
     //   return previous
     // },
     // If the mutation fails, use the context returned from onMutate to roll back
-    onError: (err, data, context) => {
-      queryClient.setQueryData(queryKey, context)
-    },
-    onSettled: async () => {
-      await queryClient.invalidateQueries({ queryKey })
-    },
+    // onError: (err, data, context) => {
+    //   queryClient.setQueryData(queryKey, context)
+    // },
+    // onSettled: async () => {
+    //   await queryClient.invalidateQueries({ queryKey })
+    // },
   })
 }
 
-export default useDeleteUserFromListMutation
+export default useRemoveFromListMutation

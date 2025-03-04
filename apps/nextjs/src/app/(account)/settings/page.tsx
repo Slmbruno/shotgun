@@ -34,11 +34,13 @@ const GeneralSettingsPage = () => {
     tab: parseAsStringLiteral(tabs).withDefault("account"),
   })
 
+  const profile = useAccountStore((s) => s.profile)
   const dateFormatState = useAccountStore((s) => s.dateFormat)
   const { formatDate, updateCurrency } = useAccountStore((s) => s.actions)
 
   const [dateFormat, setDateFormat] = useState(dateFormatState)
   const currency = useAccountStore((s) => s.currency)
+
   const [selectedCurrency, setSelectedCurrency] = useState<Currency>({
     currency_id: currency.id ?? "",
     name: currency.key,
@@ -78,7 +80,6 @@ const GeneralSettingsPage = () => {
       })
     }
   }
-
   return (
     <>
       <div className="mb-6 w-full border-b border-white/[0.05]">
@@ -184,7 +185,7 @@ const GeneralSettingsPage = () => {
                   <p className="whitespace-nowrap font-semibold">Email</p>
                   <div className="flex items-center gap-2">
                     <Image className="size-4" src="/Google.png" />
-                    <p className="text-muted-foreground">shotgun@fun.com</p>
+                    <p className="text-muted-foreground">{profile?.email}</p>
                   </div>
                 </div>
 

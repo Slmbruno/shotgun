@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import { useUpdateListMutation } from "../../_hooks"
+import { useUpdateListMutation } from "@shotgun/hooks/favorites"
 
 import { Button, Input } from "~/components/ui"
 import {
@@ -17,20 +17,23 @@ import {
   DialogTitle,
 } from "~/components/ui/Dialog"
 
+import { shotgunApiBaseUrl } from "~/constants"
+
 const FormSchema = z.object({
   name: z.string().min(1, { message: "Required" }),
 })
 type Form = z.infer<typeof FormSchema>
 
 type Props = {
-  listId: string
+  id: string
   name: string
   children: React.ReactNode
   onSubmitClick: () => void
 }
 
-const EditListDialog = ({ listId, children, name, onSubmitClick }: Props) => {
+const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
+
   const {
     register,
     handleSubmit,
@@ -40,17 +43,10 @@ const EditListDialog = ({ listId, children, name, onSubmitClick }: Props) => {
     defaultValues: { name: name },
   })
 
-  const updateListMutation = useUpdateListMutation()
+  const updateListMutation = useUpdateListMutation(shotgunApiBaseUrl)
 
   const onSubmit = (data: Form) => {
-    updateListMutation.mutate(
-      { listId: listId, name: data.name },
-      {
-        onSettled: () => {
-          setIsOpen(false)
-        },
-      }
-    )
+    updateListMutation.mutate({ id, name: data.name }, { onSettled: () => setIsOpen(false) })
 
     onSubmitClick()
   }

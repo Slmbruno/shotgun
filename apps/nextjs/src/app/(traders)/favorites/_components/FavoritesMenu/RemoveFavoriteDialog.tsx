@@ -1,7 +1,7 @@
 import React from "react"
 import { Trash } from "lucide-react"
 
-import { useDeleteUserMutation } from "../../_hooks"
+import { useDeleteFavoriteMutation } from "@shotgun/hooks/favorites"
 
 import { Button } from "~/components/ui"
 import {
@@ -14,14 +14,17 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { FavoritesList } from "../../types"
+import { FavoritesList } from "@shotgun/types/favorites"
+
+import { shotgunApiBaseUrl } from "~/constants"
 
 type Props = {
+  id: string
   lists: FavoritesList[]
-  address: string
 }
-const RemoveFavoriteDialog = ({ lists, address }: Props) => {
-  const deleteUserMutation = useDeleteUserMutation()
+
+const RemoveFavoriteDialog = ({ lists, id }: Props) => {
+  const deleteFavoriteMutation = useDeleteFavoriteMutation(shotgunApiBaseUrl)
 
   return (
     <Dialog>
@@ -45,8 +48,8 @@ const RemoveFavoriteDialog = ({ lists, address }: Props) => {
             <>
               <p className="mb-2 mt-4">This will also remove the user from the following lists:</p>
               {lists.map((list) => (
-                <p key={list.id} className="p-2 text-muted-foreground">
-                  - {list.favorite_list_name}
+                <p key={list._id} className="p-2 text-muted-foreground">
+                  - {list.name}
                 </p>
               ))}
             </>
@@ -58,9 +61,7 @@ const RemoveFavoriteDialog = ({ lists, address }: Props) => {
             <Button variant="outline">Cancel</Button>
           </DialogClose>
           <DialogClose>
-            <Button onClick={() => deleteUserMutation.mutate({ userAddress: address })}>
-              Remove
-            </Button>
+            <Button onClick={() => deleteFavoriteMutation.mutate({ id })}>Remove</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

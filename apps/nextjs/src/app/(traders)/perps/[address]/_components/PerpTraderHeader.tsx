@@ -5,8 +5,8 @@ import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
+import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
-import { useGetFavorites } from "~/app/(traders)/favorites/_hooks"
 
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
@@ -17,12 +17,12 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { Tier } from "@shotgun/types"
+import { Tier, TraderType } from "@shotgun/types"
 import { cn, getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
+import { apiBaseUrl, shotgunApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
@@ -37,7 +37,7 @@ const PerpTraderHeader = () => {
   const isDesktop = useIsDesktop()
   const router = useRouter()
 
-  const favoritesQuery = useGetFavorites()
+  const favoritesQuery = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
   const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
     address,
     protocol: null,
@@ -49,7 +49,7 @@ const PerpTraderHeader = () => {
   )
 
   const favoriteUser = useMemo(
-    () => favoritesQuery.data?.find((t) => t.user_wallet_address === address),
+    () => favoritesQuery.data?.find((t) => t.wallet === address),
     [address, favoritesQuery.data]
   )
 
@@ -73,7 +73,7 @@ const PerpTraderHeader = () => {
                 <Skeleton className="h-5 w-24" />
               ) : (
                 <p className="truncate">
-                  {favoriteUser ? favoriteUser.user_name : formatAddress(address)}
+                  {favoriteUser ? favoriteUser.name : formatAddress(address)}
                 </p>
               )}
               <div className="flex items-center gap-1">
@@ -91,7 +91,12 @@ const PerpTraderHeader = () => {
 
           <div className="h-4 w-px bg-border-secondary" />
 
-          <FavoritesButton size={16} traderAddress={address} name={favoriteUser?.user_name} />
+          <FavoritesButton
+            size={16}
+            traderAddress={address}
+            name={favoriteUser?.name}
+            type={TraderType.PERPS}
+          />
 
           <Tooltip>
             <TooltipTrigger asChild>
@@ -181,7 +186,7 @@ const PerpTraderHeader = () => {
                   <Skeleton className="h-5 w-24" />
                 ) : (
                   <p className="truncate">
-                    {favoriteUser ? favoriteUser.user_name : formatAddress(address)}
+                    {favoriteUser ? favoriteUser.name : formatAddress(address)}
                   </p>
                 )}
 

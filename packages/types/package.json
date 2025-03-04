@@ -13,6 +13,7 @@
     "./open-interest": "./src/open-interest/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",
     "./referrals": "./src/referrals/index.ts",
+    "./favorites": "./src/favorites/index.ts",
     "./chains": "./src/chains.ts",
     "./timeSeries": "./src/timeSeries.ts",
     "./protocols": "./src/protocols.ts",

@@ -1,5 +1,10 @@
 import { ProtocolKeys } from "./protocols"
 
+export enum TraderType {
+  PERPS = "PERPS",
+  SPOT = "SPOT",
+}
+
 export type ActivityFeed = {
   wallet_address: string
   index_token: PerpToken

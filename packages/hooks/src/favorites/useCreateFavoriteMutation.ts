@@ -1,36 +1,36 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
+import { Favorite } from "@shotgun/types/favorites"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { queryKeys } from "../queryKeys"
-import { Favorite } from "../types"
-
 type InputArgs = {
-  userAddress: string
+  address: string
+  type: "SPOT" | "PERPS"
   name?: string
 }
 
-const useCreateFavoriteUserMutation = () => {
-  const ownerAddress = useAccountStore((s) => s.wallet?.address ?? "")
+const useCreateFavoriteMutation = (baseUrl: string) => {
+  const authToken = useAccountStore((s) => s.authToken)
 
-  const queryClient = useQueryClient()
+  //   const queryClient = useQueryClient()
 
-  const queryKey = queryKeys.favoritesLists(ownerAddress)
+  //   const queryKey = queryKeys.favoritesLists(ownerAddress)
 
   return useMutation<Favorite, unknown, InputArgs>({
-    mutationFn: async ({ userAddress, name }) => {
-      const url = new URL(`${apiBaseUrl}/favorites/create-new-favorite-user`)
+    mutationFn: async ({ address, name, type }) => {
+      const url = new URL(`${baseUrl}/favorites/create`)
 
-      url.searchParams.append("user_address", userAddress)
-      url.searchParams.append("owner_address", ownerAddress)
-      name && url.searchParams.append("user_name", name)
+      const favoriteUser: Omit<Favorite, "_id"> = { wallet: address, name, type }
 
       const res = await fetch(url.toString(), {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify(favoriteUser),
       })
 
       return handleApiResponse(res)
@@ -63,13 +63,13 @@ const useCreateFavoriteUserMutation = () => {
     //   return previous
     // },
     // If the mutation fails, use the context returned from onMutate to roll back
-    onError: (err, data, context) => {
-      queryClient.setQueryData(queryKey, context)
-    },
-    onSettled: async () => {
-      await queryClient.invalidateQueries({ queryKey })
-    },
+    // onError: (err, data, context) => {
+    //   queryClient.setQueryData(queryKey, context)
+    // },
+    // onSettled: async () => {
+    //   await queryClient.invalidateQueries({ queryKey })
+    // },
   })
 }
 
-export default useCreateFavoriteUserMutation
+export default useCreateFavoriteMutation

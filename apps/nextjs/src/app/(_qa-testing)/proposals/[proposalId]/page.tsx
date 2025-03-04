@@ -22,7 +22,7 @@ const ProposalPage = (/* { lastPage }: Props */) => {
 
   const proposalId = params.proposalId as string
 
-  const connectedWallet = useAccountStore((s) => s.wallet)
+  const profile = useAccountStore((s) => s.profile)
 
   const { data: proposalData, isLoading } = useProposalQuery(proposalId)
 
@@ -33,7 +33,7 @@ const ProposalPage = (/* { lastPage }: Props */) => {
   const description = proposalData?.description
 
   const handleVoteClick = (id: string) => {
-    if (!connectedWallet) {
+    if (!profile) {
       toast.info("Connect a wallet to proceed!")
       return
     }

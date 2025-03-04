@@ -5,8 +5,8 @@ import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
 import useSpotQueryState from "../_hooks/useSpotQueryState"
+import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useSpotAddressStatsQuery } from "@shotgun/hooks/spot"
-import { useGetFavorites } from "~/app/(traders)/favorites/_hooks"
 
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
@@ -17,12 +17,13 @@ import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { spotApiBaseUrl } from "~/constants"
+import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 
@@ -34,7 +35,7 @@ const SpotTraderHeader = () => {
 
   const router = useRouter()
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
-  const favoritesQuery = useGetFavorites()
+  const favoritesQuery = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
 
   const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
@@ -43,7 +44,7 @@ const SpotTraderHeader = () => {
   })
 
   const favoriteUser = useMemo(
-    () => favoritesQuery.data?.find((t) => t.user_wallet_address === address),
+    () => favoritesQuery.data?.find((t) => t.wallet === address),
     [address, favoritesQuery.data]
   )
 
@@ -67,7 +68,7 @@ const SpotTraderHeader = () => {
                 <Skeleton className="h-5 w-24" />
               ) : (
                 <p className="truncate">
-                  {favoriteUser ? favoriteUser.user_name : formatAddress(address)}
+                  {favoriteUser ? favoriteUser.name : formatAddress(address)}
                 </p>
               )}
               <div className="flex items-center gap-1">
@@ -85,7 +86,12 @@ const SpotTraderHeader = () => {
 
           <div className="mr-1 h-4 w-px bg-border-secondary" />
 
-          <FavoritesButton size={16} traderAddress={address} name={favoriteUser?.user_name} />
+          <FavoritesButton
+            size={16}
+            traderAddress={address}
+            name={favoriteUser?.name}
+            type={TraderType.SPOT}
+          />
 
           <Tooltip>
             <TooltipTrigger asChild>
@@ -152,7 +158,7 @@ const SpotTraderHeader = () => {
         <div className="flex items-center gap-3">
           <CopyButton text={address} size={16} />
 
-          <FavoritesButton size={16} traderAddress={address} />
+          <FavoritesButton size={16} traderAddress={address} type={TraderType.SPOT} />
 
           <button onClick={() => copyClipboard(window.location.href)}>
             <Share2 size={16} className="stroke-text-muted group-hover:stroke-text" />

@@ -70,7 +70,7 @@ const TraderCard = ({ data }: Props) => {
             <p className="truncate">{formatAddress(data.wallet_address)}</p>
           </button>
           <p>{getTraderTag(data.avg_volume)}</p>
-          <FavoritesButton traderAddress={data.wallet_address} size={12} />
+          <FavoritesButton traderAddress={data.wallet_address} size={12} type="PERPS" />
         </div>
 
         <p className="text-muted-foreground">
