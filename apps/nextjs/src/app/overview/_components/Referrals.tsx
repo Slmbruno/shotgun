@@ -11,11 +11,13 @@ import CopyButton from "~/components/ui/CopyButton"
 
 import { useAccountStore } from "@shotgun/zustand"
 
+import { shotgunApiBaseUrl } from "~/constants"
+
 const Referrals = () => {
   const wallet = useAccountStore((s) => s.wallet)
 
   const referralQuery = useReferralStatsQuery(apiBaseUrl)
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl, {})
+  const userAccountQuery = useGetUserAccountQuery(shotgunApiBaseUrl)
 
   const { formatCurrency } = useCurrencyFormatter()
 

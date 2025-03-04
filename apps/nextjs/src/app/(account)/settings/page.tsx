@@ -5,6 +5,7 @@ import { Edit } from "lucide-react"
 import useAccountStore, { DateFormat } from "node_modules/@shotgun/zustand/src/useAccountStore"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
+import { useUpdateUserSettingsMutation } from "@shotgun/hooks/account"
 import { Currency } from "~/hooks/useCurrenciesApi"
 
 import CurrenciesDialog from "./_components/CurrenciesDialog"
@@ -22,11 +23,14 @@ import {
 
 import { CURRENCIES, FIAT_CURRENCIES } from "@shotgun/constants/currencies"
 
+import { shotgunApiBaseUrl } from "~/constants"
+
 const dateFormatLabelMap: Partial<Record<DateFormat, string>> = {
   [DateFormat.EN_GB]: "DD / MM / YYYY",
   [DateFormat.EN_US]: "MM / DD / YYYY",
   [DateFormat.EN_ZA]: "YYYY / MM / DD",
 }
+
 const tabs = ["account", "wallet-management"] as const
 
 const GeneralSettingsPage = () => {
@@ -37,6 +41,8 @@ const GeneralSettingsPage = () => {
   const profile = useAccountStore((s) => s.profile)
   const dateFormatState = useAccountStore((s) => s.dateFormat)
   const { formatDate, updateCurrency } = useAccountStore((s) => s.actions)
+
+  const { mutate: updateSettings } = useUpdateUserSettingsMutation(shotgunApiBaseUrl)
 
   const [dateFormat, setDateFormat] = useState(dateFormatState)
   const currency = useAccountStore((s) => s.currency)
@@ -49,7 +55,7 @@ const GeneralSettingsPage = () => {
     price: 1,
   })
 
-  //TODO
+  // TODO
   const { changedDateFormat, changedCurrency } = useMemo(() => {
     let isSettingsChanged = false
 
@@ -79,7 +85,10 @@ const GeneralSettingsPage = () => {
         symbol: fiat?.symbol,
       })
     }
+
+    updateSettings({ settings: JSON.stringify({ dateFormat, currency }) })
   }
+
   return (
     <>
       <div className="mb-6 w-full border-b border-white/[0.05]">
@@ -138,7 +147,7 @@ const GeneralSettingsPage = () => {
                 </div>
 
                 <CurrenciesDialog
-                  onSubmit={handleSubmit}
+                  onSubmit={() => {}}
                   onChange={(currency: Currency) => setSelectedCurrency(currency)}
                   selectedCurrency={selectedCurrency}
                 />
@@ -180,32 +189,20 @@ const GeneralSettingsPage = () => {
             </div>
 
             <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Email</p>
-                  <div className="flex items-center gap-2">
-                    <Image className="size-4" src="/Google.png" />
-                    <p className="text-muted-foreground">{profile?.email}</p>
-                  </div>
+              <div className="space-y-2">
+                <p className="whitespace-nowrap font-semibold">Email</p>
+                <div className="flex items-center gap-2">
+                  <Image className="size-4" src="/Google.png" />
+                  <p className="text-muted-foreground">{profile?.email}</p>
                 </div>
-
-                <button className="flex items-center gap-2">
-                  <Edit className="size-4" /> Edit
-                </button>
               </div>
 
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Linked Telegram</p>
-                  <div className="flex items-center gap-2">
-                    <Image className="size-4" src="/Telegram.png" />
-                    <p className="text-muted-foreground">Shotgun.fun</p>
-                  </div>
+              <div className="space-y-2">
+                <p className="whitespace-nowrap font-semibold">Linked Telegram</p>
+                <div className="flex items-center gap-2">
+                  <Image className="size-4" src="/Telegram.png" />
+                  <p className="text-muted-foreground">Shotgun.fun</p>
                 </div>
-
-                <button className="flex items-center gap-2">
-                  <Edit className="size-4" /> Edit
-                </button>
               </div>
 
               <div className="flex items-center justify-between">
@@ -260,6 +257,12 @@ const GeneralSettingsPage = () => {
               </div>
             </div>
           </section>
+
+          {(changedCurrency || changedDateFormat) && (
+            <div className="mt-8 flex justify-end">
+              <Button onClick={handleSubmit}>Save Preferences</Button>
+            </div>
+          )}
         </>
       ) : (
         <ManageWallets />

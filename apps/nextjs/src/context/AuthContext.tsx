@@ -2,19 +2,11 @@ import React, { createContext, ReactNode, useContext, useEffect } from "react"
 import * as auth0 from "auth0-js"
 import { toast } from "sonner"
 
+import { UserProfile } from "@shotgun/types/account"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
-
-export type UserProfile = {
-  _id: string
-  email: string
-  name: string
-  profile_pic: string
-  created_at: number
-  last_logged_at: number
-}
 
 interface AuthContextType {
   login: () => void
@@ -43,6 +35,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const login = () => {
     webAuth.authorize({
+      prompt: "login",
       audience: String(env.NEXT_PUBLIC_AUTH0_AUDIENCE),
       state: JSON.stringify({ origin: window.location.origin }),
     })

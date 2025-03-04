@@ -2,19 +2,10 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { Wallet } from "@shotgun/types/account"
+import { UserProfile, Wallet } from "@shotgun/types/account"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
-
-export type UserProfile = {
-  _id: string
-  email: string
-  name: string
-  profile_pic: string
-  created_at: number
-  last_logged_at: number
-}
 
 interface CurrencyInfo {
   id: string | null

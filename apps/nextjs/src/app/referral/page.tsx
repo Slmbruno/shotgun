@@ -24,6 +24,8 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Tier, tierLabelMap } from "@shotgun/types"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { shotgunApiBaseUrl } from "~/constants"
+
 const GraphCard = ({
   title,
   subtitle,
@@ -87,8 +89,8 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
 
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl, {})
   const referralStatsQuery = useReferralStatsQuery(apiBaseUrl)
+  const userAccountQuery = useGetUserAccountQuery(shotgunApiBaseUrl)
   const referralTimeSeriesQuery = useReferralTimeSeriesQuery(apiBaseUrl, { tier })
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {

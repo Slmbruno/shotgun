@@ -14,8 +14,8 @@ import { TooltipProvider } from "./ui/Tooltip"
 
 const AppProvider = ({ children }: { children: React.ReactNode }) => {
   return (
-    <AuthProvider>
-      <TanstackQueryClientProvider>
+    <TanstackQueryClientProvider>
+      <AuthProvider>
         <Suspense //TODO: CHECK
           fallback={
             <div className="grid h-screen w-screen place-content-center">
@@ -43,8 +43,8 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
             }
           />
         </Suspense>
-      </TanstackQueryClientProvider>
-    </AuthProvider>
+      </AuthProvider>
+    </TanstackQueryClientProvider>
   )
 }
 

@@ -19,7 +19,6 @@ import { Text } from "~/components/ui/text"
 
 import { Tier, tierLabelMap } from "@shotgun/types"
 import { formatAmount } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 import GlobalReferralsTable from "~/Referrals/GlobalReferralsTable"
@@ -88,12 +87,10 @@ const Referral = () => {
 
   const headerHeight = useHeaderHeight()
 
-  const wallet = useAccountStore((s) => s.wallet)
-
   const referralStatsQuery = useReferralStatsQuery(apiBaseUrl)
   const referralTimeSeriesQuery = useReferralTimeSeriesQuery(apiBaseUrl, { tier })
 
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl, { newAddress: wallet?.address })
+  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []
