@@ -9,7 +9,12 @@ interface PortfolioData {
   integrations: { stats: WalletIntegration[] }
 }
 
-export const usePulsarApi = (baseUrl: string, address: string, chain: ChainKeys) => {
+export const usePulsarApi = (
+  baseUrl: string,
+  address: string,
+  chain: ChainKeys,
+  authToken?: string
+) => {
   return useQuery<PortfolioData>({
     queryKey: ["pulsarApi", address],
 
@@ -17,12 +22,12 @@ export const usePulsarApi = (baseUrl: string, address: string, chain: ChainKeys)
       const url = new URL(`${baseUrl}/wallet/${address}/balances`)
 
       url.searchParams.append("chain", chain)
+      authToken && url.searchParams.append("auth_token", authToken)
 
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)
     },
-    retry: 0, // TODO
   })
 }
 

@@ -21,7 +21,12 @@ type Props = {
 const PortfolioStats = ({ traderAddress, chain }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const pulsarApiQuery = usePulsarApi(env.NEXT_PUBLIC_PULSAR_API_PATH, traderAddress, chain)
+  const pulsarApiQuery = usePulsarApi(
+    env.NEXT_PUBLIC_PULSAR_API_PATH,
+    traderAddress,
+    chain,
+    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN
+  )
 
   const totalAssets = useBalances(
     pulsarApiQuery.data?.tokens.stats ?? [],

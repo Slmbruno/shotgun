@@ -13,6 +13,8 @@ export const env = createEnv({
     NEXT_PUBLIC_SPOT_API_PATH: z.string().url(),
     NEXT_PUBLIC_SHOTGUN_API_PATH: z.string().url(),
 
+    NEXT_PUBLIC_PULSAR_AUTH_TOKEN: z.string().optional(),
+
     NEXT_PUBLIC_AUTH0_DOMAIN: z.string(),
     NEXT_PUBLIC_AUTH0_CLIENT_ID: z.string(),
     NEXT_PUBLIC_AUTH0_AUDIENCE: z.string().url(),
@@ -25,6 +27,8 @@ export const env = createEnv({
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
+
+    NEXT_PUBLIC_PULSAR_AUTH_TOKEN: process.env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN,
 
     NEXT_PUBLIC_API_PATH: process.env.NEXT_PUBLIC_API_PATH,
     NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
