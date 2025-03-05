@@ -222,7 +222,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <p className="text-muted-foreground">Trader</p>
 
                 <a
-                  href={`/perps/${trade.wallet_address}`}
+                  href={`https://arbiscan.io/address/${trade.wallet_address}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-1 lg:gap-2"

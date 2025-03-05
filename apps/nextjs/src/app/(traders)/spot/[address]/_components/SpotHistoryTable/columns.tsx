@@ -25,13 +25,23 @@ export const columns = [
       return (
         <>
           {row.original.action_type === "BUY" ? (
-            <p className="flex w-full shrink-0 items-center justify-between gap-1 rounded-full bg-[#80C69A]/10 px-2 py-0.5 text-xs text-[#80C69A]">
+            <a
+              href={`https://solscan.io/tx/${row.original.block_number}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full shrink-0 items-center justify-between gap-1 rounded-full bg-[#80C69A]/10 px-2 py-0.5 text-xs text-[#80C69A]"
+            >
               BUY <ArrowUpRight size={12} className="stroke-[#80C69A]" />
-            </p>
+            </a>
           ) : (
-            <p className="flex w-full items-center justify-between gap-1 rounded-full bg-[#E57070]/10 px-2 py-0.5 text-xs text-[#E57070]">
+            <a
+              href={`https://solscan.io/tx/${row.original.block_number}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-between gap-1 rounded-full bg-[#E57070]/10 px-2 py-0.5 text-xs text-[#E57070]"
+            >
               SELL <ArrowUpRight size={12} className="stroke-[#E57070]" />
-            </p>
+            </a>
           )}
         </>
       )

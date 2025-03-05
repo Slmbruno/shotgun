@@ -212,6 +212,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
               <Wrapper>
                 <p className="text-muted-foreground">Trader</p>
                 <a
+                  href={`https://solscan.io/account/${spot?.wallet_address}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-1 lg:gap-2"
