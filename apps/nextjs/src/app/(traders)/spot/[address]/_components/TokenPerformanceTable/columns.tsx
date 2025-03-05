@@ -114,11 +114,7 @@ export const columns = [
     header: () => <MinMaxPopver title="Buy (Avg.)" />,
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell
-          colorCoded={false}
-          value={row.original.avg_buy_amount * row.original.avg_buy_price}
-          decimals={2}
-        />
+        <p>{formatAmount(row.original.avg_buy_amount, { abbreviate: true })}</p>
         <Cell
           colorCoded={false}
           value={row.original.avg_buy_price}
@@ -133,11 +129,7 @@ export const columns = [
     header: () => <MinMaxPopver title="Sell (Avg.)" />,
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell
-          colorCoded={false}
-          value={row.original.avg_sell_amount * row.original.avg_sell_price}
-          decimals={2}
-        />
+        <p>{formatAmount(row.original.avg_sell_amount, { abbreviate: true })}</p>
         <Cell
           colorCoded={false}
           value={row.original.avg_sell_price}
