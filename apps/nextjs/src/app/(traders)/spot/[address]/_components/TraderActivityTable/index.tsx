@@ -15,7 +15,6 @@ import {
   TableBody,
   TableCell,
   TableFallback,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -37,7 +36,7 @@ type Props = {
 const TraderActivityTable = ({ trader = false }: Props) => {
   const { address } = useParams<{ address: string }>()
 
-  const [{ page, pageSize }, setParams] = useQueryStates({
+  const [{ page, pageSize }] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     spotAddress: parseAsString,
@@ -154,15 +153,6 @@ const TraderActivityTable = ({ trader = false }: Props) => {
           )}
         </TableBody>
       </Table>
-
-      <TableFooter
-        page={page}
-        pageSize={pageSize}
-        isLoading={false}
-        total={data.length}
-        hasData={Boolean(data)}
-        setParams={setParams}
-      />
     </TableWrapper>
   )
 }
