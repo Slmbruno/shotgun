@@ -16,7 +16,7 @@ import {
 } from "~/components/ui/Command"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { PerpToken } from "@shotgun/types"
+import { PerpToken } from "@shotgun/types/perps"
 
 import { apiBaseUrl } from "~/constants"
 import TokenFilter from "./TokenFilter"

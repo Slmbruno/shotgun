@@ -1,14 +1,15 @@
-import { Filter } from "@shotgun/constants/filters"
 import { SortDir, StatsKeys, Tier } from "@shotgun/types"
+import { Filter } from "@shotgun/types/filters"
+import { PerpsFilterKey } from "@shotgun/types/perps"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
+//TODO: cleanup
 export const queryKeys = {
-  traderInsights: (protocols: ProtocolKeys[] | null, tier: Tier | null, filters: Filter[]) => [
-    "traderInsights",
-    protocols,
-    tier,
-    filters,
-  ],
+  traderInsights: (
+    protocols: ProtocolKeys[] | null,
+    tier: Tier | null,
+    filters: Filter<PerpsFilterKey>[]
+  ) => ["traderInsights", protocols, tier, filters],
   traderActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
     "traderActivityFeed",
     limit,
@@ -27,7 +28,7 @@ export const queryKeys = {
     offset: number,
     limit: number,
     selectedProtocols: ProtocolKeys[],
-    filters: Filter[],
+    filters: Filter<PerpsFilterKey>[],
     traderAddresses?: string[],
     hasOpenTrade?: boolean
   ) => [

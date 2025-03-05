@@ -39,7 +39,7 @@ const Spot = () => {
     sortBy: "pnl",
     tier: Tier.WEEK,
     sortDir: SortDir.DESC,
-    filters: Object.values(filters).filter((filter) => filter.isActive),
+    filters,
   })
 
   return (

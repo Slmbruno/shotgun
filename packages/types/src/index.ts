@@ -1,3 +1,4 @@
+import { PerpToken } from "./perps"
 import { ProtocolKeys } from "./protocols"
 
 export enum TraderType {
@@ -59,26 +60,6 @@ export enum SortDir {
   DESC = "desc",
 }
 
-export enum FilterType {
-  GREATER_THAN = "GT",
-  GREATER_THAN_EQUALS = "GTE",
-  LOWER_THAN = "LT",
-  LOWER_THAN_EQUALS = "LTE",
-}
-
-export const filterTypeLabelMap = {
-  [FilterType.GREATER_THAN]: ">",
-  [FilterType.GREATER_THAN_EQUALS]: "≥",
-  [FilterType.LOWER_THAN]: "<",
-  [FilterType.LOWER_THAN_EQUALS]: "≤",
-}
-
-export type TraderStatsFilter = {
-  filter: FilterKey
-  type: FilterType
-  value: number
-}
-
 export enum Tier {
   WEEK = "7d",
   TWO_WEEKS = "14d",
@@ -93,15 +74,6 @@ export const tierLabelMap = {
   [Tier.MONTH]: "30 d",
   [Tier.TWO_MONTHS]: "60 d",
   [Tier.ALL_TIME]: "All Time",
-}
-
-export interface PerpToken {
-  denom: string
-  id: string
-  image: string | null
-  name: string
-  price: number | null
-  price_24h_change: number
 }
 
 export type AvgTraderStatsKeys = keyof AvgTraderStats
@@ -169,38 +141,6 @@ export type TraderStats = {
   first_open_trade: number
   last_closed_trade: number
   has_open_trade: boolean
-}
-
-export enum FilterKey {
-  // trader & tier specific
-  PNL = "pnl",
-  TOTAL_GAIN = "total_gain",
-  TOTAL_LOSS = "total_loss",
-  AVG_VOLUME = "avg_volume",
-  ROI = "roi",
-  MIN_ROI = "min_roi",
-  MAX_ROI = "max_roi",
-  TRADE_COUNT = "trade_count",
-  WINS = "wins",
-  LOSSES = "losses",
-  WIN_RATE = "win_rate",
-  PROFIT_RATE = "profit_rate",
-  WIN_LOSS_RATIO = "win_loss_ratio",
-  ORDER_POS_RATIO = "order_pos_ratio",
-  PNL_RATIO = "pnl_ratio",
-  PROFIT_FACTOR = "profit_factor",
-  AVG_LEVERAGE = "avg_leverage",
-  MIN_LEVERAGE = "min_leverage",
-  MAX_LEVERAGE = "max_leverage",
-  AVG_DURATION = "avg_duration",
-  MIN_DURATION = "min_duration",
-  MAX_DURATION = "max_duration",
-  MAX_DRAWDOWN = "max_drawdown",
-  MAX_DRAWDOWN_PNL = "max_drawdown_pnl",
-
-  // trader specific
-  FIRST_OPEN_TRADE = "first_open_trade",
-  LAST_CLOSED_TRADE = "last_closed_trade",
 }
 
 type GlobalStatsBase = {

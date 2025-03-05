@@ -1,7 +1,8 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
-import { Filter } from "@shotgun/constants/filters"
 import { Pagination, SortDir, Tier, TraderStats } from "@shotgun/types"
+import { Filters } from "@shotgun/types/filters"
+import { PerpsFilterKey } from "@shotgun/types/perps"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { usePerpsStore } from "@shotgun/zustand"
@@ -22,7 +23,7 @@ export type TradersQueryArgs = {
   offset: number
   sortBy: string // StatsKeys
   sortDir: SortDir
-  filters: Filter[]
+  filters: Filters<PerpsFilterKey>
   protocols: ProtocolKeys[]
   hasOpenTrade?: boolean
   traderAddresses?: string[]
@@ -63,7 +64,7 @@ const useTradersQuery = (
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          stats_filters: args.filters,
+          stats_filters: Object.values(args.filters).filter((filter) => filter.isActive),
           pagination: pagination[args.page],
         }),
       })

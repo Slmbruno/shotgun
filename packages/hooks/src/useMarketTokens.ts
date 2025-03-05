@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { PerpToken } from "@shotgun/types"
+import { PerpToken } from "@shotgun/types/perps"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"

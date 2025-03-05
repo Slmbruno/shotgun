@@ -32,7 +32,7 @@ const SpotTradersPage = () => {
     sortBy,
     tier: Tier.WEEK,
     sortDir,
-    filters: Object.values(filters).filter((filter) => filter.isActive),
+    filters,
     traderAddresses: undefined,
   })
 

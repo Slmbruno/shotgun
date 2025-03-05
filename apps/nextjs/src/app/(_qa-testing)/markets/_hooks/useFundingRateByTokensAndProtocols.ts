@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query"
 
 import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
 
-import { AggregationType, PerpToken } from "@shotgun/types"
+import { AggregationType } from "@shotgun/types"
+import { PerpToken } from "@shotgun/types/perps"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 

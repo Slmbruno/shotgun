@@ -38,7 +38,7 @@ const Perps = () => {
     limit: 20,
     offset: 0,
     hasOpenTrade: false,
-    filters: [],
+    filters: {},
   })
 
   return (

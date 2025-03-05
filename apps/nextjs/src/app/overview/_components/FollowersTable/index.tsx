@@ -44,7 +44,7 @@ const FollowersTable = ({ protocol }: Props) => {
     traderAddresses: [],
     limit: PAGE_SIZE,
     offset: 0,
-    filters: [],
+    filters: {},
   })
 
   const data = useMemo(() => {

@@ -55,7 +55,7 @@ const Dashboard = () => {
     limit: pageSize,
     offset: pageSize * page,
     hasOpenTrade: openOrders,
-    filters: Object.values(filters).filter((filter) => filter.isActive),
+    filters,
   })
 
   const traderInsightsQuery = useTraderInsightsQuery(apiBaseUrl, {

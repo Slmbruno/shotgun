@@ -46,7 +46,7 @@ const PerpsFavorites = () => {
       traderAddresses,
       limit: pageSize,
       offset: pageSize * page,
-      filters: Object.values(filters).filter((filter) => filter.isActive),
+      filters,
     },
     { enabled: Boolean(favorites) }
   )

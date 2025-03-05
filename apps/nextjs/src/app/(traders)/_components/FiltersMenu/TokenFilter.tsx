@@ -3,7 +3,7 @@ import { ChevronUp } from "lucide-react"
 
 import { Image, Input } from "~/components/ui"
 
-import { PerpToken } from "@shotgun/types"
+import { PerpToken } from "@shotgun/types/perps"
 
 import { DatePicker } from "./DatePicker"
 

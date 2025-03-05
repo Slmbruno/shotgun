@@ -9,6 +9,8 @@
     },
     "./account": "./src/account.ts",
     "./spot": "./src/spot/index.ts",
+    "./perps": "./src/perps/index.ts",
+    "./filters": "./src/filters.ts",
     "./pulsar": "./src/pulsar/index.ts",
     "./open-interest": "./src/open-interest/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",

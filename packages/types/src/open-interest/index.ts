@@ -1,6 +1,6 @@
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { PerpToken } from ".."
+import { PerpToken } from "../perps"
 
 type OIStats = Partial<Record<ProtocolKeys, { value: number; change_24h: number }>>
 

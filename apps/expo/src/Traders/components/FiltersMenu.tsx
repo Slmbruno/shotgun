@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react"
 import { ScrollView, View } from "react-native"
 import { usePathname } from "expo-router"
+import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
 
 import { Button } from "~/components/ui/button"
 import { Checkbox } from "~/components/ui/checkbox"
@@ -17,9 +18,11 @@ import {
 import { Switch } from "~/components/ui/switch"
 import { Text } from "~/components/ui/text"
 
-import { Filter, Filters, PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { FilterKey, statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { Filter, Filters } from "@shotgun/types/filters"
 import { ProtocolKeys } from "@shotgun/types/protocols"
+import { SpotFilterKey, spotFilterMap } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { envEnabledProtocols } from "~/app/(traders)/perps/[address]/stats"
@@ -28,8 +31,8 @@ import ProtocolsPopover from "./ProtocolsPopover"
 type Props = {
   modal?: boolean
   onSubmit?: () => void
-  filters: Partial<Record<FilterKey, Filter>>
-  setFilters: (filters: Filters) => void
+  filters: Partial<Record<PerpsFilterKey, Filter<PerpsFilterKey>>>
+  setFilters: (filters: Filters<PerpsFilterKey>) => void
   resetPagination: () => void
 }
 
@@ -54,7 +57,10 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
   const [activeFilters, setActiveFilters] = useState(filterState)
 
   const hasChanged = useMemo(() => {
-    const deepCompareFilters = (arr1: Filter[], arr2: Filter[]) => {
+    const deepCompareFilters = (
+      arr1: Filter<PerpsFilterKey | SpotFilterKey>[],
+      arr2: Filter<PerpsFilterKey | SpotFilterKey>[]
+    ) => {
       return JSON.stringify(arr1) === JSON.stringify(arr2)
     }
 
@@ -84,7 +90,7 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
 
   const handleFilterUpdate = (
     index: number,
-    field: keyof Filter,
+    field: keyof Filter<PerpsFilterKey | SpotFilterKey>,
     newValue: boolean | number | string
   ) => {
     setActiveFilters((prevFilters) => {
@@ -107,7 +113,10 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
 
   const onSubmitClick = () => {
     setFilters(
-      activeFilters.reduce((acc, entry) => ({ ...acc, [entry.filter]: entry }), {} as Filters)
+      activeFilters.reduce(
+        (acc, entry) => ({ ...acc, [entry.filter]: entry }),
+        {} as Filters<PerpsFilterKey>
+      )
     )
 
     resetPagination()
@@ -177,7 +186,6 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
           </View>
         )}
 
-        {/* <form onSubmit={onSubmitClick}> */}
         {activeFilters.map((entry, index) => (
           <FilterItem
             key={entry.filter}
@@ -188,7 +196,6 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
             onSubmit={onSubmitClick}
           />
         ))}
-        {/* </form> */}
       </View>
 
       <View className="bottom-0 flex-row gap-6 border-t border-white/5 p-4">
@@ -200,17 +207,15 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
   )
 }
 
-const FilterItem = ({
-  filter,
-  index,
-  onUpdate,
-}: {
-  filter: Filter
+type ItemProps<T extends PerpsFilterKey | SpotFilterKey> = {
+  filter: Filter<T>
   index: number
-  onUpdate: (index: number, field: keyof Filter, newValue: boolean | number | string) => void
+  onUpdate: (index: number, field: keyof Filter<T>, newValue: boolean | number | string) => void
   onRemove: (index: number) => void
   onSubmit: () => void
-}) => {
+}
+
+const FilterItem = ({ filter, index, onUpdate }: ItemProps<PerpsFilterKey | SpotFilterKey>) => {
   const [inputValue, setInputValue] = useState(String(filter.value))
 
   const pathname = usePathname()
@@ -224,9 +229,9 @@ const FilterItem = ({
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
         <Text className={cn(filter.isActive ? "" : "opacity-50")}>
-          {pathname.includes("spot") && statsKeysLabelMap[filter.filter] === "Avg. Vol"
-            ? "Avg. Order"
-            : statsKeysLabelMap[filter.filter]}
+          {pathname.includes("spot")
+            ? spotFilterMap[filter.filter as SpotFilterKey]
+            : statsKeysLabelMap[filter.filter as PerpsFilterKey]}
         </Text>
       </View>
 

@@ -2,8 +2,8 @@ import React, { useState } from "react"
 import { Check, SortDescIcon } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
+import { perpsSortArray } from "../../perps/_hooks/usePerpsQueryState"
 
-import { sortByArray } from "../../perps/_components/PerpsTable"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
@@ -21,7 +21,7 @@ const SortingPopover = () => {
       </PopoverTrigger>
 
       <PopoverContent align="end">
-        {sortByArray.map((entry) => (
+        {perpsSortArray.map((entry) => (
           <button
             onClick={async () => {
               await setParams({ sortBy: entry })

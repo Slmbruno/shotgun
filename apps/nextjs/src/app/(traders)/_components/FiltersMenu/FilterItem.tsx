@@ -1,21 +1,29 @@
 import { useState } from "react"
 import { usePathname } from "next/navigation"
+import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
 
 import { Checkbox, Input } from "~/components/ui"
 
-import { Filter } from "@shotgun/constants/filters"
-import { filterTypeLabelMap, statsKeysLabelMap } from "@shotgun/types"
+import { filterTypeLabelMap } from "@shotgun/constants/filters"
+import { statsKeysLabelMap } from "@shotgun/types"
+import { Filter } from "@shotgun/types/filters"
+import { SpotFilterKey, spotFilterMap } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
-type Props = {
-  filter: Filter
+type Props<T extends PerpsFilterKey | SpotFilterKey> = {
+  filter: Filter<T>
   index: number
-  onUpdate: (index: number, field: keyof Filter, newValue: boolean | number | string) => void
+  onUpdate: (index: number, field: keyof Filter<T>, newValue: boolean | number | string) => void
   onRemove: (index: number) => void
   onSubmit: () => void
 }
 
-const FilterItem = ({ filter, index, onUpdate, onSubmit }: Props) => {
+const FilterItem = ({
+  filter,
+  index,
+  onUpdate,
+  onSubmit,
+}: Props<PerpsFilterKey | SpotFilterKey>) => {
   const [inputValue, setInputValue] = useState(String(filter.value))
 
   const pathname = usePathname()
@@ -29,9 +37,9 @@ const FilterItem = ({ filter, index, onUpdate, onSubmit }: Props) => {
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
         <p className={cn(filter.isActive ? "" : "opacity-50")}>
-          {pathname.includes("spot") && statsKeysLabelMap[filter.filter] === "Avg. Vol"
-            ? "Avg. Order"
-            : statsKeysLabelMap[filter.filter]}
+          {pathname.includes("spot")
+            ? spotFilterMap[filter.filter as SpotFilterKey]
+            : statsKeysLabelMap[filter.filter as PerpsFilterKey]}
         </p>
       </div>
 

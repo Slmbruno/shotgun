@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { Filter } from "@shotgun/constants/filters"
 import { SortDir, Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { Spot } from "@shotgun/types/spot"
+import { Filters } from "@shotgun/types/filters"
+import { Spot, SpotFilterKey } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
@@ -15,7 +15,7 @@ export type SpotQueryArgs = {
   tier: Tier
   sortBy: string
   sortDir: SortDir
-  filters: Filter[]
+  filters: Filters<SpotFilterKey>
   traderAddresses?: string[]
 }
 
@@ -44,18 +44,7 @@ const useSpotsQuery = (baseUrl: string, args: SpotQueryArgs) => {
           accept: "application/json",
           "Content-Type": "application/json",
         },
-        // body: JSON.stringify(
-        // args.filters.reduce((acc, entry) => {
-        //   acc.push({
-        //     filter: entry.filter,
-        //     symbol: entry.symbol,
-        //     type: entry.type,
-        //     value: entry.value,
-        //   })
-        //   return acc
-        // }, [] as Filter[])
-
-        // ),
+        body: JSON.stringify(Object.values(args.filters)),
       })
 
       return handleApiResponse(res)

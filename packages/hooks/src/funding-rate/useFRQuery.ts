@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ExchangeType, PerpToken } from "@shotgun/types"
+import { ExchangeType } from "@shotgun/types"
+import { PerpToken } from "@shotgun/types/perps"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useSettingsStore } from "@shotgun/zustand"

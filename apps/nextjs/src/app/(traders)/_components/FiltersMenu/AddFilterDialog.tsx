@@ -21,21 +21,24 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { Filter, PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { FilterKey, statsKeysLabelMap } from "@shotgun/types"
+import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { statsKeysLabelMap } from "@shotgun/types"
+import { Filter } from "@shotgun/types/filters"
+import { PerpsFilterKey } from "@shotgun/types/perps"
+import { SpotFilterKey } from "@shotgun/types/spot"
 
-type Props = {
-  activeFiltersState: [Filter[], React.Dispatch<React.SetStateAction<Filter[]>>]
+type Props<T extends PerpsFilterKey | SpotFilterKey> = {
+  activeFiltersState: [Filter<T>[], React.Dispatch<React.SetStateAction<Filter<T>[]>>]
 }
 
-const availableFilters = Object.keys(PERPS_FILTERS_DEFAULTS) as FilterKey[]
+const availableFilters = Object.keys(PERPS_FILTERS_DEFAULTS) as PerpsFilterKey[]
 
-const AddFilterDialog = ({ activeFiltersState }: Props) => {
+const AddFilterDialog = ({ activeFiltersState }: Props<PerpsFilterKey | SpotFilterKey>) => {
   const [sortBy, setSortBy] = useState("Alphabetically")
   const [activeFilters, setActiveFilters] = activeFiltersState
-  const [selectedFilters, setSelectedFilters] = useState<FilterKey[]>([])
+  const [selectedFilters, setSelectedFilters] = useState<PerpsFilterKey[]>([])
 
-  const handleItemToggle = (key: FilterKey) => {
+  const handleItemToggle = (key: PerpsFilterKey) => {
     setSelectedFilters((prev) => {
       if (prev.includes(key)) {
         return prev.filter((entry) => entry !== key)

@@ -2,27 +2,30 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { Filters, SPOT_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { FilterKey, Pagination } from "@shotgun/types"
+import { SPOT_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { Pagination } from "@shotgun/types"
+import { Filters } from "@shotgun/types/filters"
+import { SpotFilterKey } from "@shotgun/types/spot"
 
 type Actions = {
-  setFilters: (filters: Filters) => void
+  setFilters: (filters: Filters<SpotFilterKey>) => void
   resetFilters: () => void
+
   setPagination: (pagination: Pagination) => void
   resetPagination: () => void
 }
 
 export type SpotStoreState = {
-  filters: Filters
+  filters: Filters<SpotFilterKey>
   pagination: Pagination[]
   actions: Actions
 }
 
 const initialState: Omit<SpotStoreState, "actions"> = {
   filters: {
-    [FilterKey.PNL]: SPOT_FILTERS_DEFAULTS[FilterKey.PNL],
-    [FilterKey.ROI]: SPOT_FILTERS_DEFAULTS[FilterKey.ROI],
-    [FilterKey.WIN_RATE]: SPOT_FILTERS_DEFAULTS[FilterKey.WIN_RATE],
+    [SpotFilterKey.PNL]: SPOT_FILTERS_DEFAULTS[SpotFilterKey.PNL],
+    [SpotFilterKey.ROI]: SPOT_FILTERS_DEFAULTS[SpotFilterKey.ROI],
+    [SpotFilterKey.WIN_RATE]: SPOT_FILTERS_DEFAULTS[SpotFilterKey.WIN_RATE],
   },
   pagination: [[]],
 }
@@ -43,7 +46,7 @@ const useSpotStore = create<SpotStoreState>()(
           )
         },
         resetFilters: () => {
-          set((state) => ({ ...state, filters: initialState.filters }), false, `resetFilters`)
+          set({ filters: initialState.filters }, false, `resetFilters`)
         },
         setFilters: (newFilters) => {
           set({ filters: newFilters }, false, `setFilters`)

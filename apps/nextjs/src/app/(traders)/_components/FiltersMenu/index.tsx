@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react"
 import { usePathname } from "next/navigation"
+import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -22,9 +23,10 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { Filter, Filters } from "@shotgun/constants/filters"
-import { FilterKey, SortDir, Tier, tierLabelMap } from "@shotgun/types"
+import { SortDir, Tier, tierLabelMap } from "@shotgun/types"
+import { Filter, Filters } from "@shotgun/types/filters"
 import { ProtocolKeys } from "@shotgun/types/protocols"
+import { SpotFilterKey } from "@shotgun/types/spot"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -33,30 +35,33 @@ import FilterItem from "./FilterItem"
 import ProtocolsDropdown from "./ProtocolsDropdown"
 import SpotFilter from "./SpotFilter"
 
-type Props = {
+type Props<T extends PerpsFilterKey | SpotFilterKey> = {
   modal?: boolean
   onSubmit?: () => void
-  filters: Partial<Record<FilterKey, Filter>>
-  setFilters: (filters: Filters) => void
+
+  filters: Filters<T>
+  defaults: Filters<T>
+  setFilters: (filters: Filters<T>) => void
+
   resetPagination: () => void
-  defaults: Partial<Record<FilterKey, Filter>>
 }
 
-const FiltersMenu = ({
+const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   filters,
   modal,
   resetPagination,
   setFilters,
   onSubmit,
   defaults,
-}: Props) => {
+}: Props<T>) => {
   const pathname = usePathname()
 
   const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
+    // TODO
     page: parseAsInteger.withDefault(0),
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(
-      env.NEXT_PUBLIC_DEV_ENV === "true" && pathname.includes("spot") ? Tier.WEEK : Tier.ALL_TIME
+      pathname.includes("spot") ? Tier.WEEK : Tier.ALL_TIME
     ),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       envEnabledProtocols
@@ -70,18 +75,22 @@ const FiltersMenu = ({
 
   const isDesktop = useIsDesktop()
 
-  const filterState = useMemo(
+  const filterState: Filter<T>[] = useMemo(
     () =>
       Object.values(filters).concat(
-        Object.values(defaults).filter((entry) => !filters[entry.filter])
-      ),
+        Object.values(defaults).filter((entry) => {
+          const filter = entry as Filter<T>
+
+          return !filters[filter.filter]
+        })
+      ) as Filter<T>[],
     [filters, defaults]
   )
 
   const [activeFilters, setActiveFilters] = useState(filterState)
 
   const hasChanged = useMemo(() => {
-    const deepCompareFilters = (arr1: Filter[], arr2: Filter[]) => {
+    const deepCompareFilters = (arr1: Filter<T>[], arr2: Filter<T>[]) => {
       return JSON.stringify(arr1) === JSON.stringify(arr2)
     }
 
@@ -111,7 +120,7 @@ const FiltersMenu = ({
 
   const handleFilterUpdate = (
     index: number,
-    field: keyof Filter,
+    field: keyof Filter<T>,
     newValue: boolean | number | string
   ) => {
     setActiveFilters((prevFilters) => {
@@ -131,7 +140,7 @@ const FiltersMenu = ({
 
   const onSubmitClick = async () => {
     setFilters(
-      activeFilters.reduce((acc, entry) => ({ ...acc, [entry.filter]: entry }), {} as Filters)
+      activeFilters.reduce((acc, entry) => ({ ...acc, [entry.filter]: entry }), {} as Filters<T>)
     )
 
     resetPagination()

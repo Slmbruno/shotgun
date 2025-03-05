@@ -58,3 +58,21 @@ export type TradeActivity = {
   amount: number
   price: number
 }
+
+export enum SpotFilterKey {
+  PNL = "pnl",
+  ROI = "roi",
+  WIN_RATE = "win_rate",
+  AVG_ORDER = "avg_order",
+  TOTAL_TRADES = "total_trades",
+  LAST_ACTION_TIMESTAMP = "last_action_timestamp",
+}
+
+export const spotFilterMap: Record<SpotFilterKey, string> = {
+  [SpotFilterKey.PNL]: "PnL",
+  [SpotFilterKey.ROI]: "ROI",
+  [SpotFilterKey.WIN_RATE]: "Win Rate",
+  [SpotFilterKey.AVG_ORDER]: "Avg. Order",
+  [SpotFilterKey.TOTAL_TRADES]: "Total Trades",
+  [SpotFilterKey.LAST_ACTION_TIMESTAMP]: "Last Trade",
+}

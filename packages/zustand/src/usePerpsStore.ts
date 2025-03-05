@@ -2,28 +2,32 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { Filters, PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { FilterKey, Pagination } from "@shotgun/types"
+import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { Pagination } from "@shotgun/types"
+import { Filters } from "@shotgun/types/filters"
+
+import { PerpsFilterKey } from "../../types/src/perps"
 
 type Actions = {
-  setFilters: (filters: Filters) => void
+  setFilters: (filters: Filters<PerpsFilterKey>) => void
   resetFilters: () => void
+
   setPagination: (pagination: Pagination) => void
   resetPagination: () => void
 }
 
 export type PerpsStoreState = {
-  filters: Filters
+  filters: Filters<PerpsFilterKey>
   pagination: Pagination[]
   actions: Actions
 }
 
 const initialState: Omit<PerpsStoreState, "actions"> = {
   filters: {
-    [FilterKey.FIRST_OPEN_TRADE]: PERPS_FILTERS_DEFAULTS[FilterKey.FIRST_OPEN_TRADE],
-    [FilterKey.AVG_VOLUME]: PERPS_FILTERS_DEFAULTS[FilterKey.AVG_VOLUME],
-    [FilterKey.TRADE_COUNT]: PERPS_FILTERS_DEFAULTS[FilterKey.TRADE_COUNT],
-    [FilterKey.WIN_RATE]: PERPS_FILTERS_DEFAULTS[FilterKey.WIN_RATE],
+    [PerpsFilterKey.FIRST_OPEN_TRADE]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.FIRST_OPEN_TRADE],
+    [PerpsFilterKey.AVG_VOLUME]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.AVG_VOLUME],
+    [PerpsFilterKey.TRADE_COUNT]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.TRADE_COUNT],
+    [PerpsFilterKey.WIN_RATE]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.WIN_RATE],
   },
   pagination: [[]],
 }

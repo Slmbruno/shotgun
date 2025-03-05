@@ -1,4 +1,4 @@
-import { PerpToken } from ".."
+import { PerpToken } from "../perps"
 import { ProtocolKeys } from "../protocols"
 
 export type FREntry = {
