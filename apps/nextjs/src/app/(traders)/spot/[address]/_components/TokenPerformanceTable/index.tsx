@@ -38,7 +38,7 @@ const TokenPerformanceTable = () => {
 
   const [{ page, pageSize }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(5),
+    pageSize: parseAsInteger.withDefault(20),
     spotAddress: parseAsString,
   })
 
@@ -142,6 +142,7 @@ const TokenPerformanceTable = () => {
       <TableFooter
         page={page}
         pageSize={pageSize}
+        label="Tokens found"
         isLoading={false}
         total={tableData?.total}
         hasData={Boolean(data)}
