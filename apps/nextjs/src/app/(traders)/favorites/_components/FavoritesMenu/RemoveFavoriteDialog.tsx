@@ -14,17 +14,19 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
+import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 
 import { shotgunApiBaseUrl } from "~/constants"
 
 type Props = {
   id: string
+  type: TraderType
   lists: FavoritesList[]
 }
 
-const RemoveFavoriteDialog = ({ lists, id }: Props) => {
-  const deleteFavoriteMutation = useDeleteFavoriteMutation(shotgunApiBaseUrl)
+const RemoveFavoriteDialog = ({ lists, id, type }: Props) => {
+  const deleteFavoriteMutation = useDeleteFavoriteMutation(shotgunApiBaseUrl, { type })
 
   return (
     <Dialog>

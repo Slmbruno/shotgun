@@ -82,11 +82,8 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
   }
 
   const handleWithdraw = () => {
-    console.log(confirmation)
-
     if (!confirmation) {
       setConfirmation(true)
-      console.log("click")
       return
     }
 

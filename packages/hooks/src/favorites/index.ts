@@ -10,3 +10,5 @@ export { default as useDeleteListMutation } from "./useDeleteListMutation"
 
 export { default as useAddToListMutation } from "./useAddToListMutation"
 export { default as useRemoveFromListMutation } from "./useRemoveFromListMutation"
+
+export { default as useFavoritesInsightsQuery } from "./useFavoritesInsightsQuery"

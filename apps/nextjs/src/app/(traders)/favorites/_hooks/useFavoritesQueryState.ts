@@ -1,15 +1,18 @@
 import {
   parseAsArrayOf,
   parseAsInteger,
+  parseAsString,
   parseAsStringEnum,
   parseAsStringLiteral,
   useQueryStates,
 } from "nuqs"
 
-import { sortByArray } from "../../perps/_components/PerpsTable"
-
 import { SortDir, Tier, TraderType } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
+
+// type SortOptions = PerpsSortType | SpotSortType
+
+// const sortOptions: SortOptions[] = perpsSortArray.concat(spotSortArray)
 
 const useFavoritesQueryState = () => {
   return useQueryStates({
@@ -18,7 +21,7 @@ const useFavoritesQueryState = () => {
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
+    sortBy: parseAsString.withDefault("pnl"), //TODO
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
     traderType: parseAsStringLiteral(Object.values(TraderType)).withDefault(TraderType.PERPS),
   })

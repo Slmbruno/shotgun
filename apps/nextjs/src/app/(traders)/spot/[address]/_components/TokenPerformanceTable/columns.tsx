@@ -12,8 +12,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 import { TokenAction } from "@shotgun/types/spot"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
-import { env } from "~/env"
-
 const columnHelper = createColumnHelper<TokenAction>()
 
 export const columns = [
@@ -86,7 +84,6 @@ export const columns = [
   columnHelper.accessor("realized_pnl", {
     id: "Realized PnL",
     header: () => <MinMaxPopver title="Realized PnL" />,
-
     cell: ({ row }) => {
       if (row.original.realized_pnl === 0 && row.original.realized_roi === 0) {
         return <p className="text-[#777E8C]">HODL</p>
@@ -117,7 +114,11 @@ export const columns = [
     header: () => <MinMaxPopver title="Buy (Avg.)" />,
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.avg_buy_amount} decimals={2} />
+        <Cell
+          colorCoded={false}
+          value={row.original.avg_buy_amount * row.original.avg_buy_price}
+          decimals={2}
+        />
         <Cell
           colorCoded={false}
           value={row.original.avg_buy_price}
@@ -132,7 +133,11 @@ export const columns = [
     header: () => <MinMaxPopver title="Sell (Avg.)" />,
     cell: ({ row }) => (
       <div className="text-end">
-        <Cell colorCoded={false} value={row.original.avg_sell_amount} decimals={2} />
+        <Cell
+          colorCoded={false}
+          value={row.original.avg_sell_amount * row.original.avg_sell_price}
+          decimals={2}
+        />
         <Cell
           colorCoded={false}
           value={row.original.avg_sell_price}
@@ -148,21 +153,11 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-muted-foreground">
         <span className="text-[#80C69A]">
-          {formatAmount(
-            env.NEXT_PUBLIC_DEV_ENV === "true"
-              ? row.original.thirty_day_txs.buy
-              : row.original.number_buys,
-            { decimals: 0 }
-          )}
+          {formatAmount(row.original.thirty_day_txs.buy, { decimals: 0 })}
         </span>
         /
         <span className="text-[#E57070]">
-          {formatAmount(
-            env.NEXT_PUBLIC_DEV_ENV === "true"
-              ? row.original.thirty_day_txs.buy
-              : row.original.number_sells,
-            { decimals: 0 }
-          )}
+          {formatAmount(row.original.thirty_day_txs.buy, { decimals: 0 })}
         </span>
       </div>
     ),

@@ -2,9 +2,10 @@
 
 import React, { useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
+import { UseQueryResult } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
+import useSpotQueryState, { SpotSortType } from "../../_hooks/useSpotQueryState"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -29,34 +30,24 @@ import { useAccountStore, useSpotStore } from "@shotgun/zustand"
 import { env } from "~/env"
 import { columns } from "./columns"
 
-export const sortByArray = ["roi", "pnl", "wins"] as const
-
-type SortType = (typeof sortByArray)[number]
-
 type Props = {
-  data?: { response: Spot[]; total: number }
-  isLoading: boolean
+  query: UseQueryResult<{ response: Spot[]; total: number }, Error>
 }
 
-const SpotTable = ({ data, isLoading }: Props) => {
+const SpotTable = ({ query }: Props) => {
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = useSpotQueryState()
+
+  const { data, isLoading } = query
+
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
   const { resetPagination } = useSpotStore((s) => s.actions)
 
-  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
-  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
+  // const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
+  // const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
   // const tableContainerRef = useRef<HTMLDivElement>(null)
-
-  const [{ page, pageSize, sortBy, sortDir /* favorites */ }, setParams] = useQueryStates({
-    // TODO: DUPLICATED =>  pass to props & check similar files
-    page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-    favorites: parseAsBoolean,
-  })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
@@ -102,11 +93,7 @@ const SpotTable = ({ data, isLoading }: Props) => {
 
     resetPagination()
 
-    await setParams({
-      page: 0,
-      sortBy: headerName as SortType,
-      sortDir: newSortDir,
-    })
+    await setParams({ page: 0, sortBy: headerName as SpotSortType, sortDir: newSortDir })
   }
 
   const handleRowClick = (row: Spot, event: React.MouseEvent) => {
@@ -122,7 +109,7 @@ const SpotTable = ({ data, isLoading }: Props) => {
       router.push(url)
     }
 
-    setLastSeenTraders({ ...lastSeenTraders, [row.wallet_address]: Date.now() / 1000 })
+    // setLastSeenTraders({ ...lastSeenTraders, [row.wallet_address]: Date.now() / 1000 })
   }
 
   return (

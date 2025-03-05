@@ -1,52 +1,46 @@
 "use client"
 
-import { useEffect } from "react"
 import Head from "next/head"
 import { Filter } from "lucide-react"
-import { parseAsInteger, parseAsStringEnum, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useSpotStatsQuery } from "@shotgun/hooks/spot"
+import useSpotQueryState from "./_hooks/useSpotQueryState"
+import { useSpotsQuery } from "@shotgun/hooks/spot"
 
 import FiltersMenu from "../_components/FiltersMenu"
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
-import SpotTable, { sortByArray } from "./_components/SpotTable"
+import SpotTable from "./_components/SpotTable"
 import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import { SPOT_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { SortDir, Tier } from "@shotgun/types"
+import { Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { useAccountStore, useSpotStore } from "@shotgun/zustand"
+import { useSpotStore } from "@shotgun/zustand"
 
 import { spotApiBaseUrl } from "~/constants"
 
 const SpotTradersPage = () => {
-  const [{ tier, sortBy, sortDir, page, pageSize }] = useQueryStates({
-    page: parseAsInteger.withDefault(0),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK),
-    pageSize: parseAsInteger.withDefault(30),
-    sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-  })
+  const [{ sortBy, sortDir, page, pageSize }] = useSpotQueryState()
 
   const filters = useSpotStore((s) => s.filters)
   const { setFilters, resetPagination } = useSpotStore((s) => s.actions)
 
-  const { cleanupLastSeen } = useAccountStore((s) => s.actions)
-
-  const spotQuery = useSpotStatsQuery(spotApiBaseUrl, {
+  const spotQuery = useSpotsQuery(spotApiBaseUrl, {
     chain: ChainKeys.SOLANA,
     limit: pageSize,
     offset: pageSize * page,
     sortBy,
-    tier,
+    tier: Tier.WEEK,
     sortDir,
     filters: Object.values(filters).filter((filter) => filter.isActive),
+    traderAddresses: undefined,
   })
 
-  useEffect(() => {
-    cleanupLastSeen()
-  }, [cleanupLastSeen])
+  // const { cleanupLastSeen } = useAccountStore((s) => s.actions)
+
+  // useEffect(() => {
+  //   cleanupLastSeen()
+  // }, [cleanupLastSeen])
 
   return (
     <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
@@ -56,13 +50,13 @@ const SpotTradersPage = () => {
 
       <FeatureEnabled featureFlag="QA_TESTING">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-[#C7CDDA]">Trader Discovery</h2>
+          <h2 className="text-base font-semibold text-muted-foreground">Trader Discovery</h2>
           <FlashBuySheet />
         </div>
       </FeatureEnabled>
 
       <div className="flex min-h-0 flex-1 gap-2">
-        <SpotTable data={spotQuery.data} isLoading={spotQuery.isLoading} />
+        <SpotTable query={spotQuery} />
 
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
           <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>

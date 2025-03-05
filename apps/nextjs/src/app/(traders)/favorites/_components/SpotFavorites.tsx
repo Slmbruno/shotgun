@@ -1,23 +1,55 @@
 "use client"
 
+import { useMemo } from "react"
 import { Compass, Star } from "lucide-react"
 
+import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
+import { useSpotsQuery } from "@shotgun/hooks/spot"
 
 import SpotTable from "../../spot/_components/SpotTable"
 import Card from "~/components/Card"
 import { Image } from "~/components/ui"
 
-import mockdata from "../mockdata.json"
+import { Tier, TraderType } from "@shotgun/types"
+import { ChainKeys } from "@shotgun/types/chains"
+import { useSpotStore } from "@shotgun/zustand"
+
+import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
 import mockdata2 from "../mockdata2.json"
 import FavoritesMenu from "./FavoritesMenu"
 
 const SpotFavorites = () => {
+  const [{ listIdx, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
+
+  const filters = useSpotStore((s) => s.filters)
+
   const { formatCurrency } = useCurrencyFormatter()
+
+  const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
+  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
+
+  const traderAddresses = useMemo(() => {
+    const selectedList = lists?.[listIdx - 1] ?? null
+
+    return selectedList ? selectedList.favorites : favorites?.map((list) => list.wallet)
+  }, [favorites, listIdx, lists])
+
+  const spotsQuery = useSpotsQuery(spotApiBaseUrl, {
+    chain: ChainKeys.SOLANA,
+    limit: pageSize,
+    offset: pageSize * page,
+    sortBy,
+    tier: Tier.WEEK,
+    sortDir,
+    filters: Object.values(filters).filter((filter) => filter.isActive),
+    traderAddresses,
+  })
 
   return (
     <div className="flex min-h-0 flex-1 gap-2">
-      <SpotTable data={mockdata} isLoading={false} />
+      <SpotTable query={spotsQuery} />
 
       <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
         <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>

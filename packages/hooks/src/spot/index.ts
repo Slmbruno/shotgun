@@ -1,4 +1,4 @@
-export { default as useSpotStatsQuery } from "./useSpotStatsQuery"
+export { default as useSpotsQuery } from "./useSpotsQuery"
 export { default as useSpotSearchMutation } from "./useSpotSearchMutation"
 export { default as useTradeActivityQuery } from "./useTradeActivityQuery"
 export { default as useSpotTradeDetailsQuery } from "./useSpotTradeDetailsQuery"

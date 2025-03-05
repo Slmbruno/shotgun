@@ -4,7 +4,7 @@ import { useHeaderHeight } from "@react-navigation/elements"
 import { FlashList } from "@shopify/flash-list"
 import { Check, SortDesc } from "lucide-react-native"
 
-import { useSpotStatsQuery } from "@shotgun/hooks/spot"
+import { useSpotsQuery } from "@shotgun/hooks/spot"
 
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover"
 import { Text } from "~/components/ui/text"
@@ -32,7 +32,7 @@ const Spot = () => {
 
   const filters = useSpotStore((s) => s.filters)
 
-  const { data } = useSpotStatsQuery(spotApiBaseUrl, {
+  const { data } = useSpotsQuery(spotApiBaseUrl, {
     chain: ChainKeys.SOLANA,
     limit: PAGE_SIZE,
     offset: PAGE_SIZE * page,

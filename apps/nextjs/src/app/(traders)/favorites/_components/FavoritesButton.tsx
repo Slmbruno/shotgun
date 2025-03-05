@@ -20,6 +20,7 @@ import { DialogTrigger } from "~/components/ui/Dialog"
 import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -33,7 +34,7 @@ type Props = {
   traderAddress: string
   name?: string
   size?: number
-  type: "PERPS" | "SPOT"
+  type: TraderType
   tableContainerRef?: React.RefObject<HTMLDivElement>
 }
 
@@ -45,7 +46,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name, ty
 
   const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type })
   const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type })
-  const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(shotgunApiBaseUrl)
+  const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(shotgunApiBaseUrl, { type })
 
   const updateUserMutation = useUpdateFavoriteMutation(shotgunApiBaseUrl)
   const addUserToListMutation = useAddToListMutation(shotgunApiBaseUrl)
@@ -64,10 +65,6 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name, ty
       lists?.filter((list) => list.favorites.includes(traderAddress)).map((list) => list._id) ?? []
     )
   }, [traderAddress, lists])
-
-  // useMemo(() => {
-  //   setSelectedLists(initialSelectedLists)
-  // }, [initialSelectedLists])
 
   const hasChanges = useMemo(() => {
     const selectedSet = new Set(selectedLists)
@@ -98,7 +95,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name, ty
       return
     }
 
-    createFavoriteMutation({ address: traderAddress, type })
+    createFavoriteMutation({ address: traderAddress })
   }
 
   const handleClick = (
@@ -244,6 +241,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name, ty
           {user && (
             <RemoveFavoriteDialog
               id={user._id}
+              type={type}
               lists={lists?.filter((e) => e.favorites.includes(traderAddress)) ?? []}
             />
           )}

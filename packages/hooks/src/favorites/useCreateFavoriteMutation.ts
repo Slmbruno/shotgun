@@ -1,24 +1,25 @@
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 
+import { TraderType } from "@shotgun/types"
 import { Favorite } from "@shotgun/types/favorites"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { queryKeys } from "./queryKeys"
+
 type InputArgs = {
   address: string
-  type: "SPOT" | "PERPS"
   name?: string
 }
 
-const useCreateFavoriteMutation = (baseUrl: string) => {
+const useCreateFavoriteMutation = (baseUrl: string, { type }: { type: TraderType }) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  //   const queryClient = useQueryClient()
-
-  //   const queryKey = queryKeys.favoritesLists(ownerAddress)
+  const queryClient = useQueryClient()
+  const queryKey = queryKeys.allFavorites({ type })
 
   return useMutation<Favorite, unknown, InputArgs>({
-    mutationFn: async ({ address, name, type }) => {
+    mutationFn: async ({ address, name }) => {
       const url = new URL(`${baseUrl}/favorites/create`)
 
       const favoriteUser: Omit<Favorite, "_id"> = { wallet: address, name, type }
@@ -36,7 +37,9 @@ const useCreateFavoriteMutation = (baseUrl: string) => {
       return handleApiResponse(res)
     },
     //TODO
-    // onMutate: async ({ listId, userAddress }) => {
+    // onMutate: async ({ address, name, type }) => {
+    //   const queryKey = queryKeys.allLists({ type })
+
     //   // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
     //   await queryClient.cancelQueries({ queryKey })
 
@@ -47,13 +50,6 @@ const useCreateFavoriteMutation = (baseUrl: string) => {
     //     // Optimistically update to the new value
     //     queryClient.setQueryData<FavoritesList[]>(queryKey, (old) =>
     //       old?.map((list) => {
-    //         if (list.id === listId) {
-    //           return {
-    //             ...list,
-    //             list_users: [...list.list_users, userAddress],
-    //           }
-    //         }
-
     //         return list
     //       })
     //     )
@@ -63,12 +59,12 @@ const useCreateFavoriteMutation = (baseUrl: string) => {
     //   return previous
     // },
     // If the mutation fails, use the context returned from onMutate to roll back
-    // onError: (err, data, context) => {
-    //   queryClient.setQueryData(queryKey, context)
-    // },
-    // onSettled: async () => {
-    //   await queryClient.invalidateQueries({ queryKey })
-    // },
+    onError: (err, data, context) => {
+      queryClient.setQueryData(queryKey, context)
+    },
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey })
+    },
   })
 }
 

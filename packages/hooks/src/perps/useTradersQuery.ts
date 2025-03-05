@@ -1,7 +1,7 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Filter } from "@shotgun/constants/filters"
-import { Pagination, SortDir, StatsKeys, Tier, TraderStats } from "@shotgun/types"
+import { Pagination, SortDir, Tier, TraderStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { usePerpsStore } from "@shotgun/zustand"
@@ -15,12 +15,12 @@ interface ApiResponse {
   has_next: boolean
 }
 
-type QueryArgs = {
+export type TradersQueryArgs = {
   tier: Tier
   page: number
   limit: number
   offset: number
-  sortBy: StatsKeys | null
+  sortBy: string // StatsKeys
   sortDir: SortDir
   filters: Filter[]
   protocols: ProtocolKeys[]
@@ -30,33 +30,24 @@ type QueryArgs = {
 
 const useTradersQuery = (
   baseUrl: string,
-  args: QueryArgs,
+  args: TradersQueryArgs,
   queryOptions?: Partial<UseQueryOptions<ApiResponse>>
 ) => {
   const pagination = usePerpsStore((s) => s.pagination)
   const { setPagination } = usePerpsStore((s) => s.actions)
 
   return useQuery<ApiResponse>({
-    queryKey: queryKeys.traders(
-      args.tier,
-      args.sortBy,
-      args.sortDir,
-      args.offset,
-      args.limit,
-      args.protocols,
-      args.filters,
-      args.traderAddresses,
-      args.hasOpenTrade
-    ),
+    queryKey: queryKeys.traders(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/traders/tier_stats`)
 
       url.searchParams.append("tier", args.tier)
       url.searchParams.append("sort_direction", args.sortDir)
       url.searchParams.append("limit", args.limit.toString())
+      url.searchParams.append("sort_by", args.sortBy)
+
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
-      args.sortBy && url.searchParams.append("sort_by", args.sortBy)
       args.hasOpenTrade && url.searchParams.append("has_open_trade", args.hasOpenTrade.toString())
 
       if (args.traderAddresses && args.traderAddresses.length > 0) {

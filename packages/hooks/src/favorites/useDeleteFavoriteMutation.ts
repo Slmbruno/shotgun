@@ -1,17 +1,21 @@
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 
+import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { queryKeys } from "./queryKeys"
 
 type InputArgs = {
   id: string
 }
 
-const useDeleteFavoriteMutation = (baseUrl: string) => {
-  // const queryClient = useQueryClient()
-
+const useDeleteFavoriteMutation = (baseUrl: string, { type }: { type: TraderType }) => {
   const authToken = useAccountStore((s) => s.authToken)
+
+  const queryClient = useQueryClient()
+  const queryKey = queryKeys.allFavorites({ type })
 
   return useMutation<unknown, ApiError, InputArgs, FavoritesList[]>({
     mutationFn: async ({ id }) => {
@@ -28,9 +32,9 @@ const useDeleteFavoriteMutation = (baseUrl: string) => {
 
       return handleApiResponse(res)
     },
-    // onSettled: async () => {
-    //   await queryClient.invalidateQueries({ queryKey: queryKeys.userLists(ownerAddress) })
-    // },
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey })
+    },
   })
 }
 

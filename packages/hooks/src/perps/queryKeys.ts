@@ -1,5 +1,4 @@
-import { Filter } from "@shotgun/constants/filters"
-import { SortDir, StatsKeys, Tier } from "@shotgun/types"
+import { Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { TierStatsQueryArgs } from "./useTierStatsQuery"
@@ -7,6 +6,7 @@ import { TradeActionQueryArgs } from "./useTradeActionsQuery"
 import { TradeQueryArgs } from "./useTradeQuery"
 import { TraderGeneralStatsQueryArgs } from "./useTraderGeneralStatsQuery"
 import { TraderInsightsQueryArgs } from "./useTraderInsightsQuery"
+import { TradersQueryArgs } from "./useTradersQuery"
 import { TraderTradesQueryArgs } from "./useTraderTradesQuery"
 import { TradesQueryArgs } from "./useTradesQuery"
 import { TradeTimeSeriesArgs } from "./useTradeTimeSeries"
@@ -21,29 +21,8 @@ export const queryKeys = {
     limit,
     protocol,
   ],
+  traders: (args: TradersQueryArgs) => ["traders", args],
   tierStats: (args: TierStatsQueryArgs) => ["tierStats", args],
-  traders: (
-    tier: Tier,
-    sortBy: StatsKeys | null,
-    sortDir: SortDir,
-    offset: number,
-    limit: number,
-    selectedProtocols: ProtocolKeys[],
-    filters: Filter[],
-    traderAddresses?: string[],
-    hasOpenTrade?: boolean
-  ) => [
-    "traders",
-    tier,
-    sortBy,
-    sortDir,
-    offset,
-    limit,
-    hasOpenTrade,
-    selectedProtocols,
-    filters,
-    traderAddresses,
-  ],
   traderTrades: (args: TraderTradesQueryArgs) => ["traderTrades", args],
   traderTimeSeries: (
     traderAddress: string,

@@ -13,8 +13,6 @@ export interface Currency {
 
 export type CurrencyData = Record<CurrencyKeys, Currency>
 
-const apiBaseUrl = "https://test-dev.pulsar.finance/v1" //TODO
-
 type CurrencyType = "fiat_currencies" | "defi_currencies"
 
 type APICurrencyModel = Record<CurrencyType, CurrencyData>
@@ -23,7 +21,7 @@ const useCurrenciesApi = () => {
   return useQuery({
     queryKey: ["getAllCurrencies"],
     queryFn: async () => {
-      const res = await fetch(`${apiBaseUrl}/currency/all`)
+      const res = await fetch("https://api.pulsar.finance/v1/currency/all")
       const currencies = (await res.json()) as APICurrencyModel
 
       const fiatCurrencies = currencies.fiat_currencies

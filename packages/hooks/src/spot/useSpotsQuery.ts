@@ -13,12 +13,13 @@ export type SpotQueryArgs = {
   limit: number
   offset: number
   tier: Tier
-  sortBy: "pnl" | "roi" | "wins" | null
+  sortBy: string
   sortDir: SortDir
   filters: Filter[]
+  traderAddresses?: string[]
 }
 
-const useSpotStatsQuery = (baseUrl: string, args: SpotQueryArgs) => {
+const useSpotsQuery = (baseUrl: string, args: SpotQueryArgs) => {
   return useQuery<{ response: Spot[]; total: number }>({
     queryKey: queryKeys.spot(args),
     queryFn: async () => {
@@ -31,23 +32,30 @@ const useSpotStatsQuery = (baseUrl: string, args: SpotQueryArgs) => {
       url.searchParams.append("sort_direction", args.sortDir)
       args.sortBy && url.searchParams.append("sort_by", args.sortBy)
 
+      if (args.traderAddresses && args.traderAddresses.length > 0) {
+        args.traderAddresses.forEach((address) =>
+          url.searchParams.append("traders_address_list", address)
+        )
+      }
+
       const res = await fetch(url.toString(), {
         method: "POST",
         headers: {
           accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(
-          args.filters.reduce((acc, entry) => {
-            acc.push({
-              filter: entry.filter,
-              symbol: entry.symbol,
-              type: entry.type,
-              value: entry.value,
-            })
-            return acc
-          }, [] as Filter[])
-        ),
+        // body: JSON.stringify(
+        // args.filters.reduce((acc, entry) => {
+        //   acc.push({
+        //     filter: entry.filter,
+        //     symbol: entry.symbol,
+        //     type: entry.type,
+        //     value: entry.value,
+        //   })
+        //   return acc
+        // }, [] as Filter[])
+
+        // ),
       })
 
       return handleApiResponse(res)
@@ -55,4 +63,4 @@ const useSpotStatsQuery = (baseUrl: string, args: SpotQueryArgs) => {
   })
 }
 
-export default useSpotStatsQuery
+export default useSpotsQuery

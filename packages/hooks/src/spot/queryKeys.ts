@@ -1,5 +1,5 @@
 import { SpotAddressStatsQueryArgs } from "./useSpotAddressStatsQuery"
-import { SpotQueryArgs } from "./useSpotStatsQuery"
+import { SpotQueryArgs } from "./useSpotsQuery"
 import { SpotTokenActionsQueryArgs } from "./useSpotTokenActionsQuery"
 import { SpotTradeDetailsQueryArgs } from "./useSpotTradeDetailsQuery"
 import { SpotUnrealizedStatsQueryArgs } from "./useSpotUnrealizedStatsQuery"

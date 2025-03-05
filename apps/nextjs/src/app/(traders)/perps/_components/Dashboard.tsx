@@ -3,7 +3,7 @@
 import React from "react"
 import { Compass, Filter, Sparkles, Zap } from "lucide-react"
 
-import usePerpsParams from "../_hooks/usePerpsParams"
+import usePerpsQueryState from "../_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
 
 import FiltersMenu from "../../_components/FiltersMenu"
@@ -38,7 +38,7 @@ import TraderInsights from "./TraderInsights"
 
 const Dashboard = () => {
   const [{ tab, tier, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
-    usePerpsParams()
+    usePerpsQueryState()
 
   const isDesktop = useIsDesktop()
 

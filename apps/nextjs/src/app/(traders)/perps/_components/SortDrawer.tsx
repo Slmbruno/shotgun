@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import { SortDescIcon } from "lucide-react"
 
-import usePerpsParams from "../_hooks/usePerpsParams"
+import usePerpsQueryState, { perpsSortArray } from "../_hooks/usePerpsQueryState"
 
 import {
   Drawer,
@@ -15,12 +15,10 @@ import { RadioGroup, RadioGroupItem } from "~/components/ui/RadioGroup"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
 
-import { sortByArray } from "./PerpsTable"
-
 const SortDrawer = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const [{ sortBy }, setParams] = usePerpsParams()
+  const [{ sortBy }, setParams] = usePerpsQueryState()
 
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
@@ -35,7 +33,7 @@ const SortDrawer = () => {
         </DrawerHeader>
 
         <RadioGroup className="flex flex-col gap-6 px-4 py-6" defaultValue={sortBy}>
-          {sortByArray.map((entry) => (
+          {perpsSortArray.map((entry) => (
             <div className="flex items-center space-x-2">
               <RadioGroupItem
                 key={entry}

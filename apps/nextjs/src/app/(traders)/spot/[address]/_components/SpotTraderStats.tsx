@@ -1,7 +1,7 @@
 import React from "react"
 import { useParams } from "next/navigation"
 
-import useSpotQueryState from "../_hooks/useSpotQueryState"
+import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
 import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
 import { useCurrencyFormatter } from "~/hooks"
 
@@ -23,17 +23,22 @@ import { formatPercentage } from "@shotgun/utils/format"
 
 import { spotApiBaseUrl } from "~/constants"
 
-const chain = ChainKeys.SOLANA
-
 const SpotTraderStats = () => {
   const { address } = useParams<{ address: string }>()
 
-  const [{ tier }, setParams] = useSpotQueryState()
+  const [{ tier }, setParams] = useSpotAddressQueryState()
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const statsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, { address, chain, tier })
-  const unrStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, { address, chain })
+  const statsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
+    address,
+    chain: ChainKeys.SOLANA,
+    tier,
+  })
+  const unrStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
+    address,
+    chain: ChainKeys.SOLANA,
+  })
 
   return (
     <>

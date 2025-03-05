@@ -4,8 +4,8 @@ import React, { useCallback, useEffect, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { UseQueryResult } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
+import usePerpsQueryState, { PerpsSortType } from "../../_hooks/usePerpsQueryState"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -29,10 +29,6 @@ import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 import { env } from "~/env"
 import { columns } from "./columns"
 
-export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
-
-type SortType = (typeof sortByArray)[number]
-
 type Props = {
   query: UseQueryResult<
     { response: TraderStats[]; total: number; pagination: Pagination; has_next: boolean },
@@ -41,6 +37,8 @@ type Props = {
 }
 
 const PerpsTable = ({ query }: Props) => {
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = usePerpsQueryState()
+
   const { data: tableData, isLoading } = query
 
   const router = useRouter()
@@ -51,14 +49,6 @@ const PerpsTable = ({ query }: Props) => {
   const wallet = useAccountStore((s) => s.wallet)
   const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
   const { setLastSeenTraders } = useAccountStore((s) => s.actions)
-
-  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
-    page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
-    favorites: parseAsBoolean,
-    sortBy: parseAsStringLiteral(sortByArray).withDefault("pnl"),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-  })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
@@ -106,11 +96,7 @@ const PerpsTable = ({ query }: Props) => {
 
     resetPagination()
 
-    await setParams({
-      page: 0,
-      sortBy: headerName as SortType,
-      sortDir: newSortDir,
-    })
+    await setParams({ page: 0, sortBy: headerName as PerpsSortType, sortDir: newSortDir })
   }
 
   useEffect(() => {

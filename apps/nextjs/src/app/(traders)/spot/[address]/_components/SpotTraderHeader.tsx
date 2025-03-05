@@ -4,7 +4,7 @@ import React, { useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
-import useSpotQueryState from "../_hooks/useSpotQueryState"
+import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useSpotAddressStatsQuery } from "@shotgun/hooks/spot"
 
@@ -28,7 +28,7 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 
 const SpotTraderHeader = () => {
-  const [{ tier }] = useSpotQueryState()
+  const [{ tier }] = useSpotAddressQueryState()
   const { address } = useParams<{ address: string }>()
 
   const isDesktop = useIsDesktop()
