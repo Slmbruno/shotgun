@@ -2,6 +2,7 @@ import React from "react"
 import { useParams } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
+import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import { useCurrencyFormatter } from "~/hooks"
 
@@ -16,11 +17,11 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { Tier, tierLabelMap } from "@shotgun/types"
+import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { apiBaseUrl, shotgunApiBaseUrl } from "~/constants"
 import PnLTimeSeries from "./PnLTimeSeries"
 
 const PerpTraderStats = () => {
@@ -31,6 +32,10 @@ const PerpTraderStats = () => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const tierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol, tier })
+  const followersQuery = useFollowersCountQuery(shotgunApiBaseUrl, {
+    type: TraderType.PERPS,
+    wallet: address,
+  })
 
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <div className="flex items-center justify-between gap-4 whitespace-nowrap">
@@ -135,7 +140,7 @@ const PerpTraderStats = () => {
           {getTimeDifference(tierStatsQuery.data?.first_open_trade)}
         </Wrapper>
         <Wrapper title="Profit Rate">{formatPercentage(tierStatsQuery.data?.profit_rate)}</Wrapper>
-        <Wrapper title="Followers">{tierStatsQuery.data?.number_followers}</Wrapper>
+        <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
       </div>
     </>
   )

@@ -16,7 +16,7 @@ import Chart from "~/Traders/components/RadarChart"
 
 import { Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
-import { cn, getTimeDifference, getTraderTag } from "@shotgun/utils"
+import { cn, getPerpsTag, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
@@ -63,7 +63,7 @@ const TraderPage = () => {
     aggregatedTierStatsQuery.data?.protocols.includes(entry)
   )
 
-  const tag = getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
+  const tag = getPerpsTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
 
   return (
     <ScrollView style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
@@ -71,6 +71,7 @@ const TraderPage = () => {
         <Link href="/(traders)/perps/(tabs)" replace>
           <ChevronLeft /> {/* //TODO */}
         </Link>
+
         <Identicon string={address} size={24} />
 
         <View className="flex items-center gap-2 truncate">
@@ -102,6 +103,7 @@ const TraderPage = () => {
                 </TooltipContent>
               </Tooltip> */}
 
+        {}
         <TouchableOpacity>
           <Edit size={16} className="stroke-white/30" />
         </TouchableOpacity>

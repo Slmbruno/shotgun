@@ -2,6 +2,7 @@ import React from "react"
 import { useParams } from "next/navigation"
 
 import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
+import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
 import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
 import { useCurrencyFormatter } from "~/hooks"
 
@@ -16,12 +17,12 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { Tier, tierLabelMap } from "@shotgun/types"
+import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { spotApiBaseUrl } from "~/constants"
+import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
 
 const SpotTraderStats = () => {
   const { address } = useParams<{ address: string }>()
@@ -38,6 +39,10 @@ const SpotTraderStats = () => {
   const unrStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
     address,
     chain: ChainKeys.SOLANA,
+  })
+  const followersQuery = useFollowersCountQuery(shotgunApiBaseUrl, {
+    type: TraderType.SPOT,
+    wallet: address,
   })
 
   return (
@@ -189,7 +194,11 @@ const SpotTraderStats = () => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">Followers</p>
 
-          {statsQuery.isLoading ? <Skeleton className="h-4 w-14" /> : <p>{""}</p>}
+          {followersQuery.isLoading ? (
+            <Skeleton className="h-4 w-14" />
+          ) : (
+            <p>{followersQuery.data?.count}</p>
+          )}
         </div>
       </div>
     </>

@@ -9,9 +9,8 @@ import FavoritesCell from "~/components/tableCells/FavoritesCell"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { Spot } from "@shotgun/types/spot"
+import { getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
-
-import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
 
 const columnHelper = createColumnHelper<Spot>()
 
@@ -29,7 +28,7 @@ export const columns = [
         <div className="flex items-center gap-1 lg:gap-2">
           <p>{formatAddress(row.original.wallet_address, 3)}</p>
 
-          <p>{getTraderTag(row.original.avg_order)}</p>
+          <p>{getSpotTag(row.original.avg_order)}</p>
 
           <CopyButton text={row.original.wallet_address} size={12} />
         </div>

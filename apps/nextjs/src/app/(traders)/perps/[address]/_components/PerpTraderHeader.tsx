@@ -2,10 +2,10 @@
 
 import React, { useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ArrowLeft, Edit, Share2 } from "lucide-react"
+import { ArrowLeft, Share2 } from "lucide-react"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
-import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
+import { useGetAllFavoritesQuery, useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
@@ -14,11 +14,12 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Image, Skeleton, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
+import InlineEditableText from "~/components/ui/InlineEditableText"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, TraderType } from "@shotgun/types"
-import { cn, getEllapsedTime, getTraderTag } from "@shotgun/utils"
+import { cn, getEllapsedTime, getPerpsTag, getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -31,21 +32,25 @@ import CopyTradeSheet from "./CopyTradeSheet"
 const PerpTraderHeader = () => {
   const [{ protocol }, setParams] = usePerpTraderParams()
 
-  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
   const { address } = useParams<{ address: string }>()
 
-  const isDesktop = useIsDesktop()
-  const router = useRouter()
+  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
+  const router = useRouter()
+  const isDesktop = useIsDesktop()
+
+  const { mutate: updateFavorite } = useUpdateFavoriteMutation(shotgunApiBaseUrl)
   const favoritesQuery = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
-  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+
+  const perpsStatsQuery = useTierStatsQuery(apiBaseUrl, {
     address,
     protocol: null,
     tier: Tier.ALL_TIME,
   })
 
-  const availableProtocols = envEnabledProtocols.filter((entry) =>
-    aggregatedTierStatsQuery.data?.protocols.includes(entry)
+  const availableProtocols = useMemo(
+    () => envEnabledProtocols.filter((entry) => perpsStatsQuery.data?.protocols.includes(entry)),
+    [perpsStatsQuery.data?.protocols]
   )
 
   const favoriteUser = useMemo(
@@ -71,11 +76,15 @@ const PerpTraderHeader = () => {
             <div className="flex flex-col truncate">
               {favoritesQuery.isLoading ? (
                 <Skeleton className="h-5 w-24" />
+              ) : favoriteUser ? (
+                <InlineEditableText
+                  text={favoriteUser.name ?? formatAddress(address)}
+                  onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
+                />
               ) : (
-                <p className="truncate">
-                  {favoriteUser ? favoriteUser.name : formatAddress(address)}
-                </p>
+                <p className="truncate">{formatAddress(address)}</p>
               )}
+
               <div className="flex items-center gap-1">
                 <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
                 <CopyButton text={address} size={12} />
@@ -83,10 +92,10 @@ const PerpTraderHeader = () => {
             </div>
           </div>
 
-          {aggregatedTierStatsQuery.isLoading ? (
+          {perpsStatsQuery.isLoading ? (
             <Skeleton className="flex size-4 rounded-full" />
           ) : (
-            getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
+            getSpotTag(perpsStatsQuery.data?.avg_volume ?? 0)
           )}
 
           <div className="h-4 w-px bg-border-secondary" />
@@ -109,20 +118,6 @@ const PerpTraderHeader = () => {
               <p>Share</p>
             </TooltipContent>
           </Tooltip>
-
-          <FeatureEnabled featureFlag="QA_TESTING">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button className="p-1">
-                  <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
-                </button>
-              </TooltipTrigger>
-
-              <TooltipContent>
-                <p>Edit</p>
-              </TooltipContent>
-            </Tooltip>
-          </FeatureEnabled>
 
           <TraderOptions />
 
@@ -163,7 +158,7 @@ const PerpTraderHeader = () => {
           </FeatureEnabled>
 
           <FeatureEnabled featureFlag="QA_TESTING">
-            <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+            <CopyTradeSheet data={perpsStatsQuery.data}>
               <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
                 Copy Trader
               </button>
@@ -191,10 +186,10 @@ const PerpTraderHeader = () => {
                 )}
 
                 <div className="grid size-6 place-content-center rounded-full">
-                  {aggregatedTierStatsQuery.isLoading ? (
+                  {perpsStatsQuery.isLoading ? (
                     <Skeleton className="flex size-6" />
                   ) : (
-                    getTraderTag(aggregatedTierStatsQuery.data?.avg_volume ?? 0)
+                    getPerpsTag(perpsStatsQuery.data?.avg_volume ?? 0)
                   )}
                 </div>
               </div>
@@ -210,7 +205,7 @@ const PerpTraderHeader = () => {
         </div>
 
         <FeatureEnabled featureFlag="QA_TESTING">
-          <CopyTradeSheet data={aggregatedTierStatsQuery.data}>
+          <CopyTradeSheet data={perpsStatsQuery.data}>
             <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
               Copy Trader
             </button>

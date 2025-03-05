@@ -34,7 +34,6 @@ const InlineEditableText = ({ text, onUpdate }: Props) => {
     <div className="flex items-center gap-2">
       {isEditing ? (
         <input
-          type="text"
           autoFocus
           value={name}
           onBlur={handleSave}

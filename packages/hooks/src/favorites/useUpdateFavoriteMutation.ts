@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { Favorite } from "@shotgun/types/favorites"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
@@ -10,7 +10,7 @@ export type UpdateFavoritesMutationArgs = {
 }
 
 const useUpdateFavoriteMutation = (baseUrl: string) => {
-  //   const queryClient = useQueryClient()
+  const queryClient = useQueryClient()
   const authToken = useAccountStore((s) => s.authToken)
 
   return useMutation<Favorite, ApiError, UpdateFavoritesMutationArgs>({
@@ -44,6 +44,9 @@ const useUpdateFavoriteMutation = (baseUrl: string) => {
     //     }),
     //   ])
     // },
+    onSettled: async () => {
+      await queryClient.invalidateQueries({})
+    },
   })
 }
 

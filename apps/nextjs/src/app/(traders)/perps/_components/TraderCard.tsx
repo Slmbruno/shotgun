@@ -7,8 +7,8 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
-import { TraderStats } from "@shotgun/types"
-import { getTimeDifference, getTraderTag } from "@shotgun/utils"
+import { TraderStats, TraderType } from "@shotgun/types"
+import { getPerpsTag, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -69,8 +69,8 @@ const TraderCard = ({ data }: Props) => {
           >
             <p className="truncate">{formatAddress(data.wallet_address)}</p>
           </button>
-          <p>{getTraderTag(data.avg_volume)}</p>
-          <FavoritesButton traderAddress={data.wallet_address} size={12} type="PERPS" />
+          <p>{getPerpsTag(data.avg_volume)}</p>
+          <FavoritesButton traderAddress={data.wallet_address} size={12} type={TraderType.PERPS} />
         </div>
 
         <p className="text-muted-foreground">

@@ -154,28 +154,13 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                 <p className="text-muted-foreground">Avg BUY / SELL Amount</p>
                 {spot && (
                   <p>
-                    {formatCurrency(spot.avg_buy_amount)} /{" "}
-                    <span>{formatCurrency(spot.avg_sell_amount)}</span>
+                    {formatAmount(spot.avg_buy_amount)} /{" "}
+                    <span>{formatAmount(spot.avg_sell_amount)}</span>
                   </p>
                 )}
               </Wrapper>
 
               <Separator className="my-1.5" />
-
-              {/* <Wrapper>
-                <p className="text-muted-foreground">Avg BUY / SELL Market Cap</p>
-                {isDev ? (
-                  <p>
-                    {formatCurrency(undefined, { abbreviate: true })} /{" "}
-                    <span>{formatCurrency(undefined, { abbreviate: true })}</span>
-                  </p>
-                ) : (
-                  <p>
-                    {formatCurrency(50300000, { abbreviate: true })} /{" "}
-                    <span>{formatCurrency(47000000, { abbreviate: true })}</span>
-                  </p>
-                )}
-              </Wrapper> */}
 
               <Wrapper>
                 <p className="text-muted-foreground">

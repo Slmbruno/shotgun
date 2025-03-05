@@ -5,10 +5,9 @@ import React from "react"
 import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 
 import { TraderStats } from "@shotgun/types"
-import { cn } from "@shotgun/utils"
+import { cn, getPerpsTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { getTraderTag } from "~/app/(traders)/perps/[address]/utils"
 import CopyButton from "../ui/CopyButton"
 
 type Props = {
@@ -34,7 +33,7 @@ const AccountCell = ({ data, size }: Props) => {
           {formatAddress(data.wallet_address, 3)}
         </p>
 
-        <p>{getTraderTag(data.avg_volume)}</p>
+        <p>{getPerpsTag(data.avg_volume)}</p>
 
         <CopyButton text={data.wallet_address} size={12} />
       </div>

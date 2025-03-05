@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
 import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
-import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
+import { useGetAllFavoritesQuery, useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
 import { useSpotAddressStatsQuery } from "@shotgun/hooks/spot"
 
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
@@ -15,11 +15,12 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
+import InlineEditableText from "~/components/ui/InlineEditableText"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { getEllapsedTime, getTraderTag } from "@shotgun/utils"
+import { getEllapsedTime, getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -29,14 +30,16 @@ import { copyClipboard } from "~/utils"
 
 const SpotTraderHeader = () => {
   const [{ tier }] = useSpotAddressQueryState()
+
   const { address } = useParams<{ address: string }>()
 
+  const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const router = useRouter()
   const lastSeen = useAccountStore((s) => s.lastSeenTraders)
-  const favoritesQuery = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
 
+  const { mutate: updateFavorite } = useUpdateFavoriteMutation(shotgunApiBaseUrl)
+  const favoritesQuery = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
   const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
     tier,
@@ -66,11 +69,15 @@ const SpotTraderHeader = () => {
             <div className="flex flex-col truncate">
               {favoritesQuery.isLoading ? (
                 <Skeleton className="h-5 w-24" />
+              ) : favoriteUser ? (
+                <InlineEditableText
+                  text={favoriteUser.name ?? formatAddress(address)}
+                  onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
+                />
               ) : (
-                <p className="truncate">
-                  {favoriteUser ? favoriteUser.name : formatAddress(address)}
-                </p>
+                <p className="truncate">{formatAddress(address)}</p>
               )}
+
               <div className="flex items-center gap-1">
                 <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
                 <CopyButton text={address} size={12} />
@@ -81,7 +88,7 @@ const SpotTraderHeader = () => {
           {spotAddressStatsQuery.isLoading ? (
             <Skeleton className="flex size-4 rounded-full" />
           ) : (
-            getTraderTag(spotAddressStatsQuery.data?.avg_order ?? 0)
+            getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)
           )}
 
           <div className="mr-1 h-4 w-px bg-border-secondary" />

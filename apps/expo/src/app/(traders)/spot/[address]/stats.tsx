@@ -14,7 +14,7 @@ import { Text } from "~/components/ui/text"
 
 import { Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { cn, getTraderTag } from "@shotgun/utils"
+import { cn, getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { spotApiBaseUrl } from "~/constants"
@@ -56,7 +56,7 @@ const SpotPage = () => {
     chain: ChainKeys.SOLANA,
   })
 
-  const tag = getTraderTag(spotAddressStatsQuery.data?.avg_order ?? 0)
+  const tag = getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)
 
   return (
     <ScrollView style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
