@@ -47,8 +47,7 @@ const SpotTraderTabs = () => {
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <MainTab
         role="spot-trader-tab"
-        color="bg-primary"
-        className="ml-4 w-fit"
+        className="border-b border-white/[0.05] lg:ml-4 lg:w-fit"
         activeTab={activeTab}
         onChange={setActiveTab}
         tabs={tabs.map((tab) => ({ value: tab, label: tab }))}

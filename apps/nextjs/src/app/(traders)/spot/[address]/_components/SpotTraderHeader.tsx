@@ -48,7 +48,7 @@ const SpotTraderHeader = () => {
     [address, favoritesQuery.data]
   )
 
-  if (isDesktop)
+  if (isDesktop) {
     return (
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-4">
@@ -135,28 +135,50 @@ const SpotTraderHeader = () => {
         </FeatureEnabled>
       </div>
     )
+  }
 
   return (
-    <div className="flex items-center px-3 pb-1 pt-4">
+    <div className="flex justify-between px-3 py-4">
       <div className="flex items-center">
-        <Identicon
-          size={24}
-          string={address}
-          className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
-        />
+        <div className="flex items-center gap-2">
+          <Identicon string={address} size={32} />
 
-        <p className="ml-2">{formatAddress(address)}</p>
+          <div className="flex flex-col truncate">
+            <div className="flex items-center gap-1">
+              {favoritesQuery.isLoading ? (
+                <Skeleton className="h-5 w-24" />
+              ) : (
+                <p className="truncate">
+                  {favoriteUser ? favoriteUser.name : formatAddress(address)}
+                </p>
+              )}
+
+              <div className="grid size-6 place-content-center rounded-full">
+                {spotAddressStatsQuery.isLoading ? (
+                  <Skeleton className="flex size-6" />
+                ) : (
+                  getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)
+                )}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+              <CopyButton text={address} size={12} />
+            </div>
+          </div>
+        </div>
+
+        <TraderOptions />
       </div>
 
-      <div className="flex items-center gap-3">
-        <CopyButton text={address} size={16} />
-
-        <FavoritesButton size={16} traderAddress={address} type={TraderType.SPOT} />
-
-        <button onClick={() => copyClipboard(window.location.href)}>
-          <Share2 size={16} className="stroke-text-muted group-hover:stroke-text" />
-        </button>
-      </div>
+      <FeatureEnabled featureFlag="QA_TESTING">
+        <CopyTradeSheet data={spotAddressStatsQuery.data}>
+          <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+            Copy Trader
+          </button>
+        </CopyTradeSheet>
+      </FeatureEnabled>
     </div>
   )
 }

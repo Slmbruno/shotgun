@@ -125,57 +125,47 @@ const PerpTraderHeader = () => {
     )
 
   return (
-    <div>
-      <div className="flex justify-between px-3 py-4">
-        <div className="flex items-center">
-          <div className="flex items-center gap-2">
-            <Identicon string={address} size={32} />
+    <div className="flex justify-between px-3 py-4">
+      <div className="flex items-center">
+        <div className="flex items-center gap-2">
+          <Identicon string={address} size={32} />
 
-            <div className="flex flex-col truncate">
-              <div className="flex items-center gap-1">
-                {favoritesQuery.isLoading ? (
-                  <Skeleton className="h-5 w-24" />
+          <div className="flex flex-col truncate">
+            <div className="flex items-center gap-1">
+              {favoritesQuery.isLoading ? (
+                <Skeleton className="h-5 w-24" />
+              ) : (
+                <p className="truncate">
+                  {favoriteUser ? favoriteUser.name : formatAddress(address)}
+                </p>
+              )}
+
+              <div className="grid size-6 place-content-center rounded-full">
+                {perpsStatsQuery.isLoading ? (
+                  <Skeleton className="flex size-6" />
                 ) : (
-                  <p className="truncate">
-                    {favoriteUser ? favoriteUser.name : formatAddress(address)}
-                  </p>
+                  getPerpsTag(perpsStatsQuery.data?.avg_volume ?? 0)
                 )}
-
-                <div className="grid size-6 place-content-center rounded-full">
-                  {perpsStatsQuery.isLoading ? (
-                    <Skeleton className="flex size-6" />
-                  ) : (
-                    getPerpsTag(perpsStatsQuery.data?.avg_volume ?? 0)
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1">
-                <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
-                <CopyButton text={address} size={12} />
               </div>
             </div>
-          </div>
 
-          <TraderOptions />
+            <div className="flex items-center gap-1">
+              <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+              <CopyButton text={address} size={12} />
+            </div>
+          </div>
         </div>
 
-        <FeatureEnabled featureFlag="QA_TESTING">
-          <CopyTradeSheet data={perpsStatsQuery.data}>
-            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-              Copy Trader
-            </button>
-          </CopyTradeSheet>
-        </FeatureEnabled>
+        <TraderOptions />
       </div>
 
-      {/* <div className="px-3 py-1">
-        <TabSwitch
-          activeTab={availableProtocols[0] ?? ""} // todo
-          onChange={() => {}}
-          tabs={availableProtocols.map((entry) => ({ label: PROTOCOLS[entry].name, value: entry }))}
-        />
-      </div> */}
+      <FeatureEnabled featureFlag="QA_TESTING">
+        <CopyTradeSheet data={perpsStatsQuery.data}>
+          <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+            Copy Trader
+          </button>
+        </CopyTradeSheet>
+      </FeatureEnabled>
     </div>
   )
 }

@@ -93,7 +93,7 @@ export const columns = [
   }),
   columnHelper.accessor("size_delta", {
     header: () => <MinMaxPopver title="Size Delta" />,
-    cell: ({ row }) => <p>{formatAmount(row.original.collateral_delta, { signal: true })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.size_delta, { signal: true })}</p>,
   }),
   columnHelper.display({
     header: "Copied By",
