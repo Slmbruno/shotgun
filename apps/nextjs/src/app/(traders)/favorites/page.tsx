@@ -14,12 +14,6 @@ import { TraderType } from "@shotgun/types"
 const FavoritesPage = () => {
   const [{ traderType }, setParams] = useFavoritesQueryState()
 
-  // const { cleanupLastSeen } = useAccountStore((s) => s.actions)
-
-  // useEffect(() => {
-  //   cleanupLastSeen()
-  // }, [cleanupLastSeen])
-
   return (
     <div className="flex size-full flex-col lg:gap-3 lg:px-6 lg:pb-6 lg:pt-2">
       <Head>
@@ -42,11 +36,6 @@ const FavoritesPage = () => {
       </div>
 
       {traderType === TraderType.PERPS ? <PerpsFavorites /> : <SpotFavorites />}
-
-      {/* <div className="flex">
-        <SortingPopover />
-        <FiltersSheet />
-      </div> */}
     </div>
   )
 }

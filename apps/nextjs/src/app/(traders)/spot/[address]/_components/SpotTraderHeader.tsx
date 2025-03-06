@@ -20,9 +20,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { getEllapsedTime, getSpotTag } from "@shotgun/utils"
+import { getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
 import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -35,8 +34,6 @@ const SpotTraderHeader = () => {
 
   const router = useRouter()
   const isDesktop = useIsDesktop()
-
-  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
   const { mutate: updateFavorite } = useUpdateFavoriteMutation(shotgunApiBaseUrl)
   const favoritesQuery = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
@@ -129,53 +126,37 @@ const SpotTraderHeader = () => {
           <TraderOptions />
         </div>
 
-        <div className="flex items-center gap-4">
-          {lastSeen[address] && (
-            <FeatureEnabled featureFlag="DEV_ENV">
-              <p className="text-muted-foreground">
-                Last seen {getEllapsedTime(lastSeen[address])}
-              </p>
-            </FeatureEnabled>
-          )}
-
-          <FeatureEnabled featureFlag="QA_TESTING">
-            <CopyTradeSheet data={spotAddressStatsQuery.data}>
-              <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-                COPY TRADER
-              </button>
-            </CopyTradeSheet>
-          </FeatureEnabled>
-        </div>
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <CopyTradeSheet data={spotAddressStatsQuery.data}>
+            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+              COPY TRADER
+            </button>
+          </CopyTradeSheet>
+        </FeatureEnabled>
       </div>
     )
 
   return (
-    <div className="flex justify-between px-3 pb-1 pt-4">
+    <div className="flex items-center px-3 pb-1 pt-4">
       <div className="flex items-center">
-        <div className="flex items-center">
-          <Identicon
-            size={24}
-            string={address}
-            className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
-          />
+        <Identicon
+          size={24}
+          string={address}
+          className="grid size-10 place-items-center overflow-hidden rounded-full border-[2px] border-border-secondary"
+        />
 
-          <p className="ml-2">{formatAddress(address)}</p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <CopyButton text={address} size={16} />
-
-          <FavoritesButton size={16} traderAddress={address} type={TraderType.SPOT} />
-
-          <button onClick={() => copyClipboard(window.location.href)}>
-            <Share2 size={16} className="stroke-text-muted group-hover:stroke-text" />
-          </button>
-        </div>
+        <p className="ml-2">{formatAddress(address)}</p>
       </div>
 
-      {lastSeen[address] && (
-        <p className="ml-4 text-muted-foreground">Last seen {getEllapsedTime(lastSeen[address])}</p>
-      )}
+      <div className="flex items-center gap-3">
+        <CopyButton text={address} size={16} />
+
+        <FavoritesButton size={16} traderAddress={address} type={TraderType.SPOT} />
+
+        <button onClick={() => copyClipboard(window.location.href)}>
+          <Share2 size={16} className="stroke-text-muted group-hover:stroke-text" />
+        </button>
+      </div>
     </div>
   )
 }

@@ -10,7 +10,6 @@ import { Skeleton } from "~/components/ui"
 import { TraderStats, TraderType } from "@shotgun/types"
 import { getPerpsTag, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
 import { copyClipboard } from "~/utils"
 import UserAvatar from "./UserAvatar"
@@ -43,20 +42,15 @@ type Props = {
 const TraderCard = ({ data }: Props) => {
   const router = useRouter()
 
-  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
-  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
-
   const handleRowClick = () => {
     const url = `/perps/${data.wallet_address}?protocol=${data.protocol}`
 
     router.push(url)
-
-    setLastSeenTraders({ ...lastSeenTraders, [data.wallet_address]: Date.now() / 1000 })
   }
 
   return (
-    <div className="flex items-center border-b border-white/5">
-      <div className="flex w-full flex-col truncate px-2 py-2.5" onClick={handleRowClick}>
+    <div className="flex items-center border-b border-white/5" onClick={handleRowClick}>
+      <div className="flex flex-1 flex-col truncate px-2 py-2.5">
         <div className="flex items-center gap-1">
           <UserAvatar size={16} address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
 
@@ -78,9 +72,9 @@ const TraderCard = ({ data }: Props) => {
         </p>
       </div>
 
-      <div className="flex w-full flex-col gap-0.5 truncate px-2 py-2.5">
-        <div className="flex gap-2">
-          <p className="whitespace-nowrap text-muted-foreground">TRADES</p>
+      <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">TRADES</p>
           <div className="flex gap-1">
             <p>
               {formatAmount(data.trade_count, { abbreviate: true, precision: 1 })}{" "}
@@ -89,26 +83,26 @@ const TraderCard = ({ data }: Props) => {
           </div>
         </div>
 
-        <div className="flex gap-2">
-          <p className="whitespace-nowrap text-muted-foreground">WIN RATE</p>
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">WIN RATE</p>
           <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
         </div>
       </div>
 
-      <div className="flex w-full flex-col gap-0.5 truncate px-2 py-2.5">
-        <div className="flex gap-2">
-          <p className="whitespace-nowrap text-muted-foreground">ROI</p>
+      <div className="flex flex-1 flex-col gap-0.5 truncate px-2 py-2.5">
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">ROI</p>
           <Cell value={data.roi} percentage decimals={0} />
         </div>
 
-        <div className="flex gap-2">
-          <p className="whitespace-nowrap text-muted-foreground">PnL</p>
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">PnL</p>
           <Cell value={data.pnl} />
         </div>
       </div>
 
       <FeatureEnabled featureFlag="QA_TESTING">
-        <div className="flex w-[50%] flex-col gap-0.5 truncate px-2 py-2.5">
+        <div className="flex w-9 flex-col gap-0.5 truncate px-2 py-2.5">
           <Zap size={16} className="mx-auto" />
         </div>
       </FeatureEnabled>

@@ -3,16 +3,16 @@ import { useParams } from "next/navigation"
 import { Share2 } from "lucide-react"
 
 import useMyWalletParams from "../_hooks"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
 import usePerpTraderParams from "~/app/(traders)/perps/[address]/_hooks/usePerpTraderParams"
 
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
 import WithdrawDialog from "~/app/(account)/_components/WithdrawDialog"
 import WalletSettingsSheet from "~/app/(account)/settings/_components/WalletSettingsSheet"
+import ProtocolToggle from "~/app/(traders)/favorites/_components/ProtocolToggle"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
-import { Button, Image, TabSwitch } from "~/components/ui"
+import { Button, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import {
   Select,
@@ -22,34 +22,18 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, tierLabelMap } from "@shotgun/types"
-import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
-import { envEnabledProtocols } from "~/constants/protocols"
-
 const MyWalletHeader = () => {
   const [tab, setTab] = useMyWalletParams()
-
-  const [{ protocol, tier }, setParams] = usePerpTraderParams()
+  const [{ tier }, setParams] = usePerpTraderParams()
 
   const { address } = useParams<{ address: string }>()
 
   const wallets = useAccountStore((s) => s.wallets)
   const myWallet = useMemo(() => wallets.find((w) => w.address === address), [address, wallets])
-
-  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
-    address,
-    protocol: null,
-    tier: Tier.ALL_TIME,
-  })
-
-  const availableProtocols = envEnabledProtocols.filter((entry) =>
-    aggregatedTierStatsQuery.data?.protocols.includes(entry)
-  )
 
   return (
     <div className="mb-5 flex items-center justify-between gap-20">
@@ -102,32 +86,7 @@ const MyWalletHeader = () => {
             ]}
           />
 
-          {tab === "Perps" && (
-            <div className="relative flex items-center">
-              {availableProtocols.map((entry, index) => (
-                <button
-                  key={index}
-                  className="size-6 cursor-pointer disabled:pointer-events-none"
-                  name="size-6 cursor-pointer disabled:pointer-events-none"
-                  disabled={availableProtocols.length === 1}
-                  onClick={() => setParams({ protocol: protocol !== entry ? entry : null })}
-                >
-                  <Image
-                    key={index}
-                    alt="icon"
-                    width={28}
-                    height={28}
-                    src={PROTOCOLS[entry].image}
-                    className={cn(
-                      "size-6 shrink-0 rounded-full bg-black transition-all hover:scale-110",
-                      protocol === entry ? "border-primary" : "border-border",
-                      { "-ml-2": index > 0 }
-                    )}
-                  />
-                </button>
-              ))}
-            </div>
-          )}
+          {tab === "Perps" && <ProtocolToggle />}
         </div>
       </div>
 

@@ -131,7 +131,13 @@ const Dashboard = () => {
           </div>
 
           <SortDrawer />
-          <FiltersSheet />
+
+          <FiltersSheet
+            filters={filters}
+            setFilters={setFilters}
+            resetPagination={resetPagination}
+            defaults={PERPS_FILTERS_DEFAULTS}
+          />
         </div>
       </div>
 

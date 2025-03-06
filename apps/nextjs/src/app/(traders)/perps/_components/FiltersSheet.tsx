@@ -6,14 +6,25 @@ import { Filter } from "lucide-react"
 import FiltersMenu from "../../_components/FiltersMenu"
 import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/Dialog"
 
-import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { usePerpsStore } from "@shotgun/zustand"
+import { Filters } from "@shotgun/types/filters"
+import { PerpsFilterKey } from "@shotgun/types/perps"
+import { SpotFilterKey } from "@shotgun/types/spot"
 
-const FiltersSheet = () => {
+type Props<T extends PerpsFilterKey | SpotFilterKey> = {
+  filters: Filters<T>
+  defaults: Filters<T>
+  setFilters: (filters: Filters<T>) => void
+
+  resetPagination: () => void
+}
+
+const FiltersSheet = <T extends PerpsFilterKey | SpotFilterKey>({
+  filters,
+  setFilters,
+  resetPagination,
+  defaults,
+}: Props<T>) => {
   const [isOpen, setIsOpen] = useState(false)
-
-  const filters = usePerpsStore((s) => s.filters)
-  const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -27,7 +38,7 @@ const FiltersSheet = () => {
           filters={filters}
           setFilters={setFilters}
           onSubmit={() => setIsOpen(false)}
-          defaults={PERPS_FILTERS_DEFAULTS}
+          defaults={defaults}
           resetPagination={resetPagination}
         />
       </DialogContent>

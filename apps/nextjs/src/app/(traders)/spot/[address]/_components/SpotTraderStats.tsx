@@ -1,5 +1,4 @@
 import React from "react"
-import { useParams } from "next/navigation"
 
 import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
@@ -24,9 +23,7 @@ import { formatPercentage } from "@shotgun/utils/format"
 
 import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
 
-const SpotTraderStats = () => {
-  const { address } = useParams<{ address: string }>()
-
+const SpotTraderStats = ({ address }: { address: string }) => {
   const [{ tier }, setParams] = useSpotAddressQueryState()
 
   const { formatCurrency } = useCurrencyFormatter()

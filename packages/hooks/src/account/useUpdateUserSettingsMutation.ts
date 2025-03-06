@@ -10,10 +10,12 @@ export type UpdateUserSettingsMutationArgs = {
 
 const useUpdateUserSettingsMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
+
   const queryClient = useQueryClient()
+
   return useMutation<UserProfile, ApiError, UpdateUserSettingsMutationArgs>({
     mutationFn: async ({ settings }) => {
-      const url = new URL(`${baseUrl}/users/update`)
+      const url = new URL(`${baseUrl}/users/me/update`)
 
       const res = await fetch(url.toString(), {
         method: "PUT",

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import Head from "next/head"
 import { Pause, Play } from "lucide-react"
 import {
@@ -23,7 +23,6 @@ import { Button } from "~/components/ui"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
-import { useAccountStore } from "@shotgun/zustand"
 
 const tabs = ["copy-trade", "perps-activity", "spot-activity"] as const
 
@@ -38,12 +37,6 @@ const CopyTradingPage = () => {
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
   })
-
-  const { cleanupLastSeen } = useAccountStore((s) => s.actions)
-
-  useEffect(() => {
-    cleanupLastSeen()
-  }, [cleanupLastSeen])
 
   return (
     <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">

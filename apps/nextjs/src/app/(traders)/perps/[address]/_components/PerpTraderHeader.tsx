@@ -4,37 +4,30 @@ import React, { useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Share2 } from "lucide-react"
 
-import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useGetAllFavoritesQuery, useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
+import ProtocolToggle from "~/app/(traders)/favorites/_components/ProtocolToggle"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
-import { Image, Skeleton, TabSwitch } from "~/components/ui"
+import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import InlineEditableText from "~/components/ui/InlineEditableText"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, TraderType } from "@shotgun/types"
-import { cn, getEllapsedTime, getPerpsTag, getSpotTag } from "@shotgun/utils"
+import { getPerpsTag, getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl, shotgunApiBaseUrl } from "~/constants"
-import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import CopyTradeSheet from "./CopyTradeSheet"
 
 const PerpTraderHeader = () => {
-  const [{ protocol }, setParams] = usePerpTraderParams()
-
   const { address } = useParams<{ address: string }>()
-
-  const lastSeen = useAccountStore((s) => s.lastSeenTraders)
 
   const router = useRouter()
   const isDesktop = useIsDesktop()
@@ -47,11 +40,6 @@ const PerpTraderHeader = () => {
     protocol: null,
     tier: Tier.ALL_TIME,
   })
-
-  const availableProtocols = useMemo(
-    () => envEnabledProtocols.filter((entry) => perpsStatsQuery.data?.protocols.includes(entry)),
-    [perpsStatsQuery.data?.protocols]
-  )
 
   const favoriteUser = useMemo(
     () => favoritesQuery.data?.find((t) => t.wallet === address),
@@ -123,48 +111,16 @@ const PerpTraderHeader = () => {
 
           <div className="h-4 w-px bg-border-secondary" />
 
-          <div className="relative flex items-center">
-            {availableProtocols.map((entry, index) => (
-              <button
-                key={index}
-                className="size-6 cursor-pointer disabled:pointer-events-none"
-                disabled={availableProtocols.length === 1}
-                onClick={() => setParams({ protocol: protocol ? entry : null })}
-              >
-                <Image
-                  key={index}
-                  alt="icon"
-                  width={28}
-                  height={28}
-                  src={PROTOCOLS[entry].image}
-                  className={cn(
-                    "size-6 shrink-0 rounded-full bg-black transition-all hover:scale-110",
-                    protocol === entry ? "border-primary" : "border-border",
-                    { "-ml-2": index > 0 }
-                  )}
-                />
-              </button>
-            ))}
-          </div>
+          <ProtocolToggle />
         </div>
 
-        <div className="flex items-center gap-4">
-          <FeatureEnabled featureFlag="DEV_ENV">
-            {lastSeen[address] && (
-              <p className="text-nowrap text-muted-foreground">
-                Last seen {getEllapsedTime(lastSeen[address])}
-              </p>
-            )}
-          </FeatureEnabled>
-
-          <FeatureEnabled featureFlag="QA_TESTING">
-            <CopyTradeSheet data={perpsStatsQuery.data}>
-              <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-                Copy Trader
-              </button>
-            </CopyTradeSheet>
-          </FeatureEnabled>
-        </div>
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <CopyTradeSheet data={perpsStatsQuery.data}>
+            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+              Copy Trader
+            </button>
+          </CopyTradeSheet>
+        </FeatureEnabled>
       </div>
     )
 
@@ -213,13 +169,13 @@ const PerpTraderHeader = () => {
         </FeatureEnabled>
       </div>
 
-      <div className="px-3 py-1">
+      {/* <div className="px-3 py-1">
         <TabSwitch
           activeTab={availableProtocols[0] ?? ""} // todo
           onChange={() => {}}
           tabs={availableProtocols.map((entry) => ({ label: PROTOCOLS[entry].name, value: entry }))}
         />
-      </div>
+      </div> */}
     </div>
   )
 }

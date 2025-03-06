@@ -44,7 +44,7 @@ const useSpotsQuery = (baseUrl: string, args: SpotQueryArgs) => {
           accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(Object.values(args.filters)),
+        body: JSON.stringify(Object.values(args.filters).filter((filter) => filter.isActive)),
       })
 
       return handleApiResponse(res)

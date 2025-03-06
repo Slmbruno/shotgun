@@ -44,8 +44,8 @@ const SpotTable = ({ query }: Props) => {
   const wallet = useAccountStore((s) => s.wallet)
   const { resetPagination } = useSpotStore((s) => s.actions)
 
-  // const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
-  // const { setLastSeenTraders } = useAccountStore((s) => s.actions)
+  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
+  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
 
   // const tableContainerRef = useRef<HTMLDivElement>(null)
 
@@ -109,7 +109,7 @@ const SpotTable = ({ query }: Props) => {
       router.push(url)
     }
 
-    // setLastSeenTraders({ ...lastSeenTraders, [row.wallet_address]: Date.now() / 1000 })
+    setLastSeenTraders({ ...lastSeenTraders, [row.wallet_address]: Date.now() / 1000 })
   }
 
   return (

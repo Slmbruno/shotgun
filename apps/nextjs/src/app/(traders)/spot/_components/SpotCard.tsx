@@ -1,0 +1,112 @@
+import React from "react"
+import { useRouter } from "next/navigation"
+import { Zap } from "lucide-react"
+
+import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButton"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
+import Identicon from "~/components/Identicon"
+import { Cell } from "~/components/tableCells"
+import { Skeleton } from "~/components/ui"
+
+import { TraderType } from "@shotgun/types"
+import { Spot } from "@shotgun/types/spot"
+import { getSpotTag, getTimeDifference } from "@shotgun/utils"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
+
+import { copyClipboard } from "~/utils"
+
+export const SkeletonSpotCard = () => (
+  <div className="flex items-center border-b border-white/5">
+    <div className="flex w-full flex-col gap-0.5 truncate px-2 py-2.5">
+      <Skeleton className="h-10 w-full" />
+    </div>
+
+    <div className="flex w-full flex-col gap-0.5 truncate px-2 py-2.5">
+      <Skeleton className="h-10 w-full" />
+    </div>
+    <div className="flex w-full flex-col gap-0.5 truncate px-2 py-2.5">
+      <Skeleton className="h-10 w-full" />
+    </div>
+
+    <FeatureEnabled featureFlag="QA_TESTING">
+      <div className="flex w-[50%] flex-col gap-0.5 truncate px-2 py-2.5">
+        <Skeleton className="h-10 w-full" />
+      </div>
+    </FeatureEnabled>
+  </div>
+)
+
+type Props = {
+  data: Spot
+}
+
+const SpotCard = ({ data }: Props) => {
+  const router = useRouter()
+
+  const handleRowClick = () => {
+    const url = `/spot/${data.wallet_address}`
+
+    router.push(url)
+  }
+
+  return (
+    <div className="flex items-center border-b border-white/5" onClick={handleRowClick}>
+      <div className="flex flex-1 flex-col truncate px-2 py-2.5">
+        <div className="flex items-center gap-1">
+          <Identicon size={16} string={data.wallet_address} />
+
+          <button
+            className="group flex items-center gap-1 truncate lg:gap-2"
+            onClick={(e) => {
+              e.stopPropagation()
+              copyClipboard(data.wallet_address)
+            }}
+          >
+            <p className="truncate">{formatAddress(data.wallet_address)}</p>
+          </button>
+          <p>{getSpotTag(data.avg_order)}</p>
+          <FavoritesButton traderAddress={data.wallet_address} size={12} type={TraderType.PERPS} />
+        </div>
+
+        <p className="text-muted-foreground">Traded {getTimeDifference(data.last_trade)} ago</p>
+      </div>
+
+      <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">AVG ORDER</p>
+          <p>{formatAmount(data.avg_order, { abbreviate: true })}</p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">WIN RATE</p>
+          <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
+          <p>
+            <span className="text-xs text-muted-foreground">
+              {data.number_buys + "/" + data.number_sells}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-0.5 truncate px-2 py-2.5">
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">ROI</p>
+          <Cell value={data.roi} percentage decimals={0} />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">PnL</p>
+          <Cell value={data.pnl} />
+        </div>
+      </div>
+
+      <FeatureEnabled featureFlag="QA_TESTING">
+        <div className="flex w-9 flex-col gap-0.5 truncate px-2 py-2.5">
+          <Zap size={16} className="mx-auto" />
+        </div>
+      </FeatureEnabled>
+    </div>
+  )
+}
+
+export default SpotCard

@@ -30,7 +30,6 @@ import { SpotFilterKey } from "@shotgun/types/spot"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
 import FilterItem from "./FilterItem"
 import ProtocolsDropdown from "./ProtocolsDropdown"
 import SpotFilter from "./SpotFilter"
@@ -56,13 +55,13 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
 }: Props<T>) => {
   const pathname = usePathname()
 
+  const isSpot = pathname.includes("spot")
+
   const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
     // TODO
     page: parseAsInteger.withDefault(0),
     openOrders: parseAsBoolean.withDefault(false),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(
-      pathname.includes("spot") ? Tier.WEEK : Tier.ALL_TIME
-    ),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(isSpot ? Tier.WEEK : Tier.ALL_TIME),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       envEnabledProtocols
     ),
@@ -165,7 +164,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
       )}
 
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
-        {!pathname.includes("spot") && (
+        {!isSpot && (
           <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
             <p>Open Orders</p>
 
@@ -192,10 +191,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
               <SelectContent>
                 {Object.values(Tier).map(
                   (entry) =>
-                    (!pathname.includes("spot") ||
-                      env.NEXT_PUBLIC_DEV_ENV !== "true" ||
-                      (pathname.includes("spot") &&
-                        (entry === Tier.WEEK || entry === Tier.MONTH))) && (
+                    (!isSpot || entry === Tier.WEEK || entry === Tier.MONTH) && (
                       <SelectItem key={entry} value={entry}>
                         {tierLabelMap[entry]}
                       </SelectItem>
@@ -206,7 +202,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           </div>
         </div>
 
-        {!pathname.includes("spot") && (
+        {!isSpot && (
           <div className="flex w-full items-center gap-4 px-4 py-2">
             <p className="flex-1">Protocols</p>
 
@@ -234,9 +230,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
 
         <Separator />
 
-        <FeatureEnabled featureFlag="QA_TESTING">
-          {pathname.includes("spot") && <SpotFilter />}
-        </FeatureEnabled>
+        <FeatureEnabled featureFlag="QA_TESTING">{isSpot && <SpotFilter />}</FeatureEnabled>
       </div>
 
       <div className="bottom-0 flex gap-6 border-t border-white/5 p-4">

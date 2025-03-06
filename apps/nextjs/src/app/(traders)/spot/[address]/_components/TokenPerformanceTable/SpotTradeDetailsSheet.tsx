@@ -67,7 +67,11 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
               className="size-6 rounded-full border border-border"
               src={spot?.token.image ?? ""}
             />
-            <p className="text-base">{spot?.token.denom}</p>
+            {spot && (
+              <p className="text-base">
+                {spot.token.denom ?? formatAddress(spot.token.token_address)}
+              </p>
+            )}
           </div>
 
           {spot && <SpotChart data={spot} />}
@@ -119,7 +123,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                 <p>
                   <span className="text-xs text-muted-foreground">
                     {spot &&
-                      `(${formatAmount(spot.buy_amount, { abbreviate: true })} ${spot.token.denom})`}
+                      `(${formatAmount(spot.buy_amount, { abbreviate: true })} ${spot.token.denom ?? formatAddress(spot.token.token_address)}) `}
                   </span>
                   {formatCurrency(spot ? spot.buy_amount * spot.avg_buy_price : 0, {
                     abbreviate: true,
@@ -133,7 +137,8 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                 {spot && (
                   <p>
                     <span className="text-xs text-muted-foreground">
-                      ({formatAmount(spot.sell_amount, { abbreviate: true })} {spot.token.denom}){" "}
+                      ({formatAmount(spot.sell_amount, { abbreviate: true })}{" "}
+                      {spot.token.denom ?? formatAddress(spot.token.token_address)}){" "}
                     </span>
                     {formatCurrency(spot.sell_amount * spot.avg_sell_price, { abbreviate: true })}
                   </p>
@@ -141,12 +146,12 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
               </Wrapper>
 
               <Wrapper>
-                <p>Avg BUY Price</p>
+                <p className="text-muted-foreground">Avg BUY Price</p>
                 {spot && <p>{formatCurrency(spot.avg_buy_price, { precision: 3 })}</p>}
               </Wrapper>
 
               <Wrapper>
-                <p>Avg SELL Price</p>
+                <p className="text-muted-foreground">Avg SELL Price</p>
                 {spot && <p>{formatCurrency(spot.avg_sell_price, { precision: 3 })}</p>}
               </Wrapper>
 

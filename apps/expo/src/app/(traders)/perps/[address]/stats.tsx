@@ -47,7 +47,6 @@ type DetailsScreenRouteProp = RouteProp<RootStackParamList, "Trader">
 export const envEnabledProtocols = env.EXPO_PUBLIC_ENABLED_PROTOCOLS.split(",") as ProtocolKeys[]
 
 const TraderPage = () => {
-  const [tier] = useState(Tier.ALL_TIME)
   const [protocol, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX) //TODO
 
   const { address } = useRoute<DetailsScreenRouteProp>().params
@@ -55,9 +54,13 @@ const TraderPage = () => {
   const headerHeight = useHeaderHeight()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol: null, tier })
+  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+    address,
+    protocol: null,
+    tier: Tier.ALL_TIME,
+  })
 
-  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol, tier })
+  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol, tier: Tier.ALL_TIME })
 
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStatsQuery.data?.protocols.includes(entry)

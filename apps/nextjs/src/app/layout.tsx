@@ -6,8 +6,7 @@ import "./globals.css"
 import Script from "next/script"
 
 import AppProvider from "../components/AppProvider"
-
-import { env } from "~/env"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 export const metadata: Metadata = {
   title: "Shotgun",
@@ -18,9 +17,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${GeistSans.variable}`}>
       <head>
-        {env.NODE_ENV === "development" && (
+        <FeatureEnabled featureFlag="DEV_ENV">
           <Script src="//unpkg.com/react-scan/dist/auto.global.js" strategy="beforeInteractive" />
-        )}
+        </FeatureEnabled>
       </head>
       <body>
         <AppProvider>{children}</AppProvider>
