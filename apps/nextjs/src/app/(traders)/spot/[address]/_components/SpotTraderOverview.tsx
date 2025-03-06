@@ -36,6 +36,13 @@ const SpotTraderOverview = () => {
             <p className="text-4xl">56</p>
           </div>
         </div>
+
+        <div className="rounded-xl bg-white/[0.02] p-4">
+          <PortfolioStats
+            traderAddress={"0x4b711234ff5e444024afe00437f1e60dbcd2386a"}
+            chain={ChainKeys.SOLANA}
+          />
+        </div>
       </div>
     )
   }
