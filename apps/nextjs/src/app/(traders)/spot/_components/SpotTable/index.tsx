@@ -6,6 +6,7 @@ import { UseQueryResult } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import useSpotQueryState, { SpotSortType } from "../../_hooks/useSpotQueryState"
+import { useSaveSeenWalletMutation } from "@shotgun/hooks/account"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -27,6 +28,7 @@ import { Spot } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, useSpotStore } from "@shotgun/zustand"
 
+import { shotgunApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
 
@@ -44,8 +46,7 @@ const SpotTable = ({ query }: Props) => {
   const wallet = useAccountStore((s) => s.wallet)
   const { resetPagination } = useSpotStore((s) => s.actions)
 
-  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
-  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
+  const { mutate: markAsSeen } = useSaveSeenWalletMutation(shotgunApiBaseUrl)
 
   // const tableContainerRef = useRef<HTMLDivElement>(null)
 
@@ -109,7 +110,7 @@ const SpotTable = ({ query }: Props) => {
       router.push(url)
     }
 
-    setLastSeenTraders({ ...lastSeenTraders, [row.wallet_address]: Date.now() / 1000 })
+    markAsSeen({ wallet: row.wallet_address })
   }
 
   return (
@@ -129,11 +130,9 @@ const SpotTable = ({ query }: Props) => {
                   className={cn({
                     "min-w-28 flex-1": header.id === "Copy",
                     "w-10 lg:w-12": header.id === "Favorites",
-                    "w-full": header.id === "Trader Address",
+                    "w-full": header.id === "Trader",
                     "min-w-36 flex-1 justify-end":
-                      header.id !== "Trader Address" &&
-                      header.id !== "Copy" &&
-                      header.id !== "Favorites",
+                      header.id !== "Trader" && header.id !== "Copy" && header.id !== "Favorites",
                   })}
                 />
               ))}
@@ -150,13 +149,9 @@ const SpotTable = ({ query }: Props) => {
               <TableRow
                 key={row.id}
                 onClick={(e) => handleRowClick(row.original, e)}
-                className={cn("", {
+                className={cn({
                   "bg-gradient-to-r from-white/5 to-white/0":
                     row.original.wallet_address === wallet?.address,
-                  // "opacity-60":
-                  //   lastSeenTraders[row.original.wallet_address] &&
-                  //   !favorites &&
-                  //   row.original.wallet_address !== wallet?.address,
                 })}
               >
                 {row.getVisibleCells().map((cell) => (
@@ -166,9 +161,9 @@ const SpotTable = ({ query }: Props) => {
                     className={cn({
                       "min-w-28 flex-1": cell.column.id === "Copy",
                       "w-10 lg:w-12": cell.column.id === "Favorites",
-                      "w-full": cell.column.id === "Trader Address",
+                      "w-full": cell.column.id === "Trader",
                       "min-w-36 flex-1 justify-end":
-                        cell.column.id !== "Trader Address" &&
+                        cell.column.id !== "Trader" &&
                         cell.column.id !== "Copy" &&
                         cell.column.id !== "Favorites",
                     })}

@@ -52,7 +52,7 @@ export const SPOT_FILTERS_DEFAULTS: Filters<SpotFilterKey> = {
     filter: SpotFilterKey.ROI,
     type: FilterType.GREATER_THAN_EQUALS,
     isActive: true,
-    value: 5,
+    value: 30,
     symbol: FILTER_SYMBOL.PERCENTAGE,
   },
 }

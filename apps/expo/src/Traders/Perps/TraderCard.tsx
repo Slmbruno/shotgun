@@ -7,9 +7,8 @@ import { Text } from "~/components/ui/text"
 import UserAvatar from "~/components/UserAvatar"
 
 import type { TraderStats } from "@shotgun/types"
-import { cn, getEllapsedTime, getTimeDifference } from "@shotgun/utils"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
 type Props = {
   data: TraderStats
@@ -18,21 +17,16 @@ type Props = {
 const TraderCard = ({ data }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
-  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
+  // const seenTraders = useAccountStore((s) => s.seenTraders)
+  // const { markAsSeen } = useAccountStore((s) => s.actions)
 
   return (
     <Link href={`/(traders)/perps/${data.wallet_address}/stats`} asChild>
       <Pressable
-        onPress={() =>
-          setLastSeenTraders({
-            ...lastSeenTraders,
-            [data.wallet_address]: Date.now() / 1000,
-          })
-        }
-        className={cn("flex-1 rounded-lg", {
-          "opacity-60": lastSeenTraders[data.wallet_address],
-        })}
+      // onPress={() => markAsSeen(data.wallet_address)}
+      // className={cn("flex-1 rounded-lg", {
+      //   "opacity-60": seenTraders.has(data.wallet_address),
+      // })}
       >
         <View className="relative flex-row items-center justify-between bg-white/5 px-3 py-2">
           <View className="flex-row items-center gap-2">
@@ -40,12 +34,6 @@ const TraderCard = ({ data }: Props) => {
 
             <Text className="text-[#5689D6] underline">{formatAddress(data.wallet_address)}</Text>
           </View>
-
-          {lastSeenTraders[data.wallet_address] && (
-            <Text className="absolute left-1/2 -translate-x-1/2 text-xs text-primary">
-              Last seen {getEllapsedTime(lastSeenTraders[data.wallet_address] ?? 0)}
-            </Text>
-          )}
 
           <View className="flex-row items-center gap-2">
             <Text className="text-muted-foreground">

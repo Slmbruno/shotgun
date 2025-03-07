@@ -6,6 +6,7 @@ import { UseQueryResult } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import usePerpsQueryState, { PerpsSortType } from "../../_hooks/usePerpsQueryState"
+import { useSaveSeenWalletMutation } from "@shotgun/hooks/account"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -26,6 +27,7 @@ import { Pagination, SortDir, TraderStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 
+import { shotgunApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
 
@@ -39,16 +41,14 @@ type Props = {
 const PerpsTable = ({ query }: Props) => {
   const [{ page, pageSize, sortBy, sortDir }, setParams] = usePerpsQueryState()
 
-  const { data: tableData, isLoading } = query
-
   const router = useRouter()
 
+  const wallet = useAccountStore((s) => s.wallet)
   const pagination = usePerpsStore((s) => s.pagination)
   const { resetPagination } = usePerpsStore((s) => s.actions)
 
-  const wallet = useAccountStore((s) => s.wallet)
-  const lastSeenTraders = useAccountStore((s) => s.lastSeenTraders)
-  const { setLastSeenTraders } = useAccountStore((s) => s.actions)
+  const { data: tableData, isLoading } = query
+  const { mutate: markAsSeen } = useSaveSeenWalletMutation(shotgunApiBaseUrl)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
@@ -124,7 +124,7 @@ const PerpsTable = ({ query }: Props) => {
       router.push(url)
     }
 
-    setLastSeenTraders({ ...lastSeenTraders, [row.wallet_address]: Date.now() / 1000 })
+    markAsSeen({ wallet: row.wallet_address })
   }
 
   return (
@@ -143,11 +143,9 @@ const PerpsTable = ({ query }: Props) => {
                   className={cn({
                     "min-w-28 flex-1": header.id === "Copy",
                     "w-10 lg:w-12": header.id === "Favorites",
-                    "w-full": header.id === "Trader Address",
+                    "w-full": header.id === "Trader",
                     "min-w-[120px] flex-1 justify-end":
-                      header.id !== "Trader Address" &&
-                      header.id !== "Copy" &&
-                      header.id !== "Favorites",
+                      header.id !== "Trader" && header.id !== "Copy" && header.id !== "Favorites",
                   })}
                 />
               ))}
@@ -176,9 +174,9 @@ const PerpsTable = ({ query }: Props) => {
                     className={cn({
                       "w-10 lg:w-12": cell.column.id === "Favorites",
                       "min-w-28 flex-1": cell.column.id === "Copy",
-                      "w-full": cell.column.id === "Trader Address",
+                      "w-full": cell.column.id === "Trader",
                       "min-w-[120px] flex-1 justify-end":
-                        cell.column.id !== "Trader Address" &&
+                        cell.column.id !== "Trader" &&
                         cell.column.id !== "Favorites" &&
                         cell.column.id !== "Copy",
                     })}

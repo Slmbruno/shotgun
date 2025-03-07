@@ -14,7 +14,6 @@ import { Image } from "~/components/ui"
 
 import { Tier, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { useSpotStore } from "@shotgun/zustand"
 
 import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
 import mockdata2 from "../mockdata2.json"
@@ -22,8 +21,6 @@ import FavoritesMenu from "./FavoritesMenu"
 
 const SpotFavorites = () => {
   const [{ listIdx, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
-
-  const filters = useSpotStore((s) => s.filters)
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -43,7 +40,7 @@ const SpotFavorites = () => {
     sortBy,
     tier: Tier.WEEK,
     sortDir,
-    filters,
+    filters: {},
     traderAddresses,
   })
 

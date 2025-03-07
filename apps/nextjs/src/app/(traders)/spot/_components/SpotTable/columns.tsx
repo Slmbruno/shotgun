@@ -2,15 +2,13 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 import { Cell } from "~/components/tableCells"
 import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
-import CopyButton from "~/components/ui/CopyButton"
 
 import { Spot } from "@shotgun/types/spot"
-import { getSpotTag } from "@shotgun/utils"
-import { formatAddress } from "@shotgun/utils/format"
+
+import SpotCell from "./SpotCell"
 
 const columnHelper = createColumnHelper<Spot>()
 
@@ -20,20 +18,8 @@ export const columns = [
     cell: ({ row }) => <FavoritesCell data={row.original} />,
   }),
   columnHelper.display({
-    header: "Trader Address",
-    cell: ({ row }) => (
-      <div className="relative flex items-center gap-3">
-        <UserAvatar address={row.original.wallet_address} hasOpenTrade={false} />
-
-        <div className="flex items-center gap-1 lg:gap-2">
-          <p>{formatAddress(row.original.wallet_address, 3)}</p>
-
-          <p>{getSpotTag(row.original.avg_order)}</p>
-
-          <CopyButton text={row.original.wallet_address} size={12} />
-        </div>
-      </div>
-    ),
+    header: "Trader",
+    cell: ({ row }) => <SpotCell data={row.original} />,
   }),
   columnHelper.accessor("pnl", {
     header: "PnL",

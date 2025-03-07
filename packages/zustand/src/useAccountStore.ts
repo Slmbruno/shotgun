@@ -1,3 +1,4 @@
+import { enableMapSet } from "immer"
 import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
@@ -5,7 +6,7 @@ import { immer } from "zustand/middleware/immer"
 import { UserProfile, Wallet } from "@shotgun/types/account"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 
-const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60
+enableMapSet()
 
 interface CurrencyInfo {
   id: string | null
@@ -18,8 +19,6 @@ export enum DateFormat {
   EN_US = "en-US",
   EN_ZA = "en-ZA",
 }
-
-type LastSeen = Record<string, number>
 
 interface Actions {
   setProfile: (profile: UserProfile | null) => void
@@ -37,9 +36,6 @@ interface Actions {
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
 
-  setLastSeenTraders: (lastSeenTraders: LastSeen) => void
-  cleanupLastSeen: () => void
-
   addWallet: (apiKey: string, adress: string, name?: string) => void
   updateWallet: (wallet: Wallet) => void
   deleteWallet: (apiKey: string) => void
@@ -55,7 +51,6 @@ export interface AccountStoreState {
   flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
   favorites: { fr: string[]; oi: string[] }
-  lastSeenTraders: LastSeen
   actions: Actions
 }
 
@@ -76,7 +71,6 @@ const initialState: Omit<AccountStoreState, "actions"> = {
     oi: [],
   },
   flashBuy: false,
-  lastSeenTraders: {},
 }
 
 const useAccountStore = create<AccountStoreState>()(
@@ -120,23 +114,6 @@ const useAccountStore = create<AccountStoreState>()(
           },
           setUsername(username) {
             set({ username }, false, `setUsername`)
-          },
-          setLastSeenTraders(lastSeenTraders) {
-            set({ lastSeenTraders }, false, `setLastSeenTraders`)
-          },
-          cleanupLastSeen() {
-            // TODO : find better solution
-            const currentTime = Date.now() / 1000
-
-            set((state) => ({
-              lastSeenTraders: Object.fromEntries(
-                Object.entries(state.lastSeenTraders).filter(([_, timestamp]) => {
-                  const dif = currentTime - timestamp
-
-                  return dif <= SEVEN_DAYS_IN_SECONDS
-                })
-              ),
-            }))
           },
           updateCurrency(newCurrency) {
             set({ currency: newCurrency }, false, `updateCurrency (${newCurrency.id})`)

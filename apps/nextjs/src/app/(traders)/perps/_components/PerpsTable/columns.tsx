@@ -17,7 +17,7 @@ export const columns = [
     cell: ({ row }) => <FavoritesCell data={row.original} />,
   }),
   columnHelper.display({
-    header: "Trader Address",
+    header: "Trader",
     cell: ({ row }) => <AccountCell data={row.original} />,
   }),
   columnHelper.accessor("pnl", {

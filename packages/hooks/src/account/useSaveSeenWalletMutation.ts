@@ -12,7 +12,7 @@ const useSaveSeenWalletMutation = (baseUrl: string) => {
     { wallet: string }
   >({
     mutationFn: async ({ wallet }) => {
-      const url = new URL(`${baseUrl}/users/me/seen_wallets`)
+      const url = new URL(`${baseUrl}/users/me/seen-wallets`)
 
       const res = await fetch(url.toString(), {
         method: "POST",

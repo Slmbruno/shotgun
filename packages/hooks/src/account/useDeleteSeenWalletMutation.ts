@@ -3,12 +3,12 @@ import { useMutation } from "@tanstack/react-query"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
-const useSaveSeenWalletMutation = (baseUrl: string) => {
+const useDeleteSeenWalletMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
   return useMutation<{ success: boolean }, ApiError, { wallet: string }>({
     mutationFn: async ({ wallet }) => {
-      const url = new URL(`${baseUrl}/users/me/seen_wallets`)
+      const url = new URL(`${baseUrl}/users/me/seen-wallets`)
 
       const res = await fetch(url.toString(), {
         method: "DELETE",
@@ -25,4 +25,4 @@ const useSaveSeenWalletMutation = (baseUrl: string) => {
   })
 }
 
-export default useSaveSeenWalletMutation
+export default useDeleteSeenWalletMutation
