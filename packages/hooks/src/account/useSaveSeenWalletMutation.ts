@@ -6,6 +6,7 @@ import { useAccountStore } from "@shotgun/zustand"
 const useSaveSeenWalletMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
+  //TODO: optimistic update
   return useMutation<
     { _id: string; user_id: string; wallet: string },
     ApiError,

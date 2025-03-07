@@ -54,176 +54,177 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
+      <SheetContent
+        side={isDesktop ? "right" : "bottom"}
+        className="flex h-[92%] flex-col lg:h-full"
+      >
         <SheetHeader>
           <DialogTitle>Trade Details</DialogTitle>
           <SheetDescription />
         </SheetHeader>
 
-        <div className="flex size-full flex-col">
-          <div className="flex items-center gap-2 border-y border-border-background p-4">
-            <Image
-              alt=""
-              className="size-6 rounded-full border border-border"
-              src={spot?.token.image ?? ""}
-            />
-            {spot && (
-              <p className="text-base">
-                {spot.token.denom ?? formatAddress(spot.token.token_address)}
-              </p>
-            )}
-          </div>
-
-          {spot && <SpotChart data={spot} />}
-
-          <div className="flex w-full gap-4 p-4">
-            <div className="w-full">
-              {spot && (
-                <p className="text-base font-bold text-[#80C69A]">
-                  <Cell value={spot.realized_pnl} />
-                  <span className="text-xs font-normal">
-                    <Cell value={spot.realized_roi} percentage />
-                  </span>
-                </p>
-              )}
-
-              <p className="text-muted-foreground">Realized PnL</p>
-            </div>
-
-            <div className="w-full">
-              {spot && (
-                <p className="text-base font-bold text-red-500">
-                  <Cell value={spot.unrealized_pnl} />
-                  <span className="text-xs font-normal">
-                    <Cell value={spot.unrealized_roi} percentage />
-                  </span>
-                </p>
-              )}
-              <p className="text-muted-foreground">Unrealized PnL</p>
-            </div>
-
-            <FeatureEnabled featureFlag="QA_TESTING">
-              <BuySellDialog />
-            </FeatureEnabled>
-          </div>
-
-          <MainTab
-            role="trade-sheet-tab"
-            color="bg-primary"
-            className="mt-2"
-            activeTab={activeTab}
-            onChange={setActiveTab}
-            tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+        <div className="flex items-center gap-2 border-y border-border-background p-4">
+          <Image
+            alt=""
+            className="size-6 rounded-full border border-border"
+            src={spot?.token.image ?? ""}
           />
-
-          {activeTab === "Trade Details" ? (
-            <div className="custom-scrollbar overflow-auto border-t border-border-background px-4 py-2">
-              <Wrapper>
-                <p className="text-muted-foreground">Bought</p>
-                <p>
-                  <span className="text-xs text-muted-foreground">
-                    {spot &&
-                      `(${formatAmount(spot.buy_amount, { abbreviate: true })} ${spot.token.denom ?? formatAddress(spot.token.token_address)}) `}
-                  </span>
-                  {formatCurrency(spot ? spot.buy_amount * spot.avg_buy_price : 0, {
-                    abbreviate: true,
-                  })}
-                </p>
-              </Wrapper>
-
-              <Wrapper>
-                <p className="text-muted-foreground">Sold</p>
-
-                {spot && (
-                  <p>
-                    <span className="text-xs text-muted-foreground">
-                      ({formatAmount(spot.sell_amount, { abbreviate: true })}{" "}
-                      {spot.token.denom ?? formatAddress(spot.token.token_address)}){" "}
-                    </span>
-                    {formatCurrency(spot.sell_amount * spot.avg_sell_price, { abbreviate: true })}
-                  </p>
-                )}
-              </Wrapper>
-
-              <Wrapper>
-                <p className="text-muted-foreground">Avg BUY Price</p>
-                {spot && <p>{formatCurrency(spot.avg_buy_price, { precision: 3 })}</p>}
-              </Wrapper>
-
-              <Wrapper>
-                <p className="text-muted-foreground">Avg SELL Price</p>
-                {spot && <p>{formatCurrency(spot.avg_sell_price, { precision: 3 })}</p>}
-              </Wrapper>
-
-              <Separator className="my-1.5" />
-
-              <Wrapper>
-                <p className="text-muted-foreground">
-                  Transaction Ratio <span className="text-red-400">(30d)</span>
-                </p>
-
-                {spot && (
-                  <p className="text-[#80C69A]">
-                    {spot.thirty_day_txs.buy} /{" "}
-                    <span className="text-[#E57070]">{spot.thirty_day_txs.sell}</span>
-                  </p>
-                )}
-              </Wrapper>
-
-              <Wrapper>
-                <p className="text-muted-foreground">Holdings</p>
-                {spot && <p>{formatCurrency(spot.holdings_in_usd)}</p>}
-              </Wrapper>
-
-              <Separator className="my-1.5" />
-
-              <Wrapper>
-                <p className="text-muted-foreground">First Entry: Price</p>
-                {spot && <p>{formatCurrency(spot.first_entry_price, { precision: 3 })}</p>}
-              </Wrapper>
-              <Wrapper>
-                <p className="text-muted-foreground">First Entry: Size</p>
-
-                {spot && (
-                  <p>
-                    <span className="text-muted-foreground">
-                      {formatAmount(spot.first_entry_size, {
-                        abbreviate: true,
-                      })}{" "}
-                      {spot.token.denom}{" "}
-                    </span>
-                    {formatCurrency(spot.first_entry_size * spot.first_entry_price)}
-                  </p>
-                )}
-              </Wrapper>
-
-              <Separator className="my-1.5" />
-
-              <Wrapper>
-                <p className="text-muted-foreground">Duration</p>
-                {spot && <p>{getTimeDifference(spot.first_action_timestamp)}</p>}
-              </Wrapper>
-
-              <Wrapper>
-                <p className="text-muted-foreground">Trader</p>
-                <a
-                  href={`https://solscan.io/account/${spot?.wallet_address}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-1 lg:gap-2"
-                >
-                  <Identicon size={16} string={spot?.wallet_address ?? ""} />
-                  <p className="text-[#5689D6] underline">
-                    {formatAddress(spot?.wallet_address ?? "")}
-                  </p>
-                  <ArrowUpRight className="size-3 text-muted-foreground" />
-                </a>
-              </Wrapper>
-            </div>
-          ) : (
-            <SpotHistoryTable tokenAddress={tokenAddress} walletAddress={walletAddress} />
+          {spot && (
+            <p className="text-base">
+              {spot.token.denom ?? formatAddress(spot.token.token_address)}
+            </p>
           )}
         </div>
+
+        {spot && <SpotChart data={spot} />}
+
+        <div className="flex w-full gap-4 p-4">
+          <div className="w-full">
+            {spot && (
+              <p className="text-base font-bold text-[#80C69A]">
+                <Cell value={spot.realized_pnl} />
+                <span className="text-xs font-normal">
+                  <Cell value={spot.realized_roi} percentage />
+                </span>
+              </p>
+            )}
+
+            <p className="text-muted-foreground">Realized PnL</p>
+          </div>
+
+          <div className="w-full">
+            {spot && (
+              <p className="text-base font-bold text-red-500">
+                <Cell value={spot.unrealized_pnl} />
+                <span className="text-xs font-normal">
+                  <Cell value={spot.unrealized_roi} percentage />
+                </span>
+              </p>
+            )}
+            <p className="text-muted-foreground">Unrealized PnL</p>
+          </div>
+
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <BuySellDialog />
+          </FeatureEnabled>
+        </div>
+
+        <MainTab
+          role="trade-sheet-tab"
+          color="bg-primary"
+          className="border-b border-border-background"
+          activeTab={activeTab}
+          onChange={setActiveTab}
+          tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+        />
+
+        {activeTab === "Trade Details" ? (
+          <div className="custom-scrollbar overflow-auto px-4 py-2">
+            <Wrapper>
+              <p className="text-muted-foreground">Bought</p>
+              <p>
+                <span className="text-xs text-muted-foreground">
+                  {spot &&
+                    `(${formatAmount(spot.buy_amount, { abbreviate: true })} ${spot.token.denom ?? formatAddress(spot.token.token_address)}) `}
+                </span>
+                {formatCurrency(spot ? spot.buy_amount * spot.avg_buy_price : 0, {
+                  abbreviate: true,
+                })}
+              </p>
+            </Wrapper>
+
+            <Wrapper>
+              <p className="text-muted-foreground">Sold</p>
+
+              {spot && (
+                <p>
+                  <span className="text-xs text-muted-foreground">
+                    ({formatAmount(spot.sell_amount, { abbreviate: true })}{" "}
+                    {spot.token.denom ?? formatAddress(spot.token.token_address)}){" "}
+                  </span>
+                  {formatCurrency(spot.sell_amount * spot.avg_sell_price, { abbreviate: true })}
+                </p>
+              )}
+            </Wrapper>
+
+            <Wrapper>
+              <p className="text-muted-foreground">Avg BUY Price</p>
+              {spot && <p>{formatCurrency(spot.avg_buy_price, { precision: 3 })}</p>}
+            </Wrapper>
+
+            <Wrapper>
+              <p className="text-muted-foreground">Avg SELL Price</p>
+              {spot && <p>{formatCurrency(spot.avg_sell_price, { precision: 3 })}</p>}
+            </Wrapper>
+
+            <Separator className="my-1.5" />
+
+            <Wrapper>
+              <p className="text-muted-foreground">
+                Transaction Ratio <span className="text-red-400">(30d)</span>
+              </p>
+
+              {spot && (
+                <p className="text-[#80C69A]">
+                  {spot.thirty_day_txs.buy} /{" "}
+                  <span className="text-[#E57070]">{spot.thirty_day_txs.sell}</span>
+                </p>
+              )}
+            </Wrapper>
+
+            <Wrapper>
+              <p className="text-muted-foreground">Holdings</p>
+              {spot && <p>{formatCurrency(spot.holdings_in_usd)}</p>}
+            </Wrapper>
+
+            <Separator className="my-1.5" />
+
+            <Wrapper>
+              <p className="text-muted-foreground">First Entry: Price</p>
+              {spot && <p>{formatCurrency(spot.first_entry_price, { precision: 3 })}</p>}
+            </Wrapper>
+            <Wrapper>
+              <p className="text-muted-foreground">First Entry: Size</p>
+
+              {spot && (
+                <p>
+                  <span className="text-muted-foreground">
+                    {formatAmount(spot.first_entry_size, {
+                      abbreviate: true,
+                    })}{" "}
+                    {spot.token.denom}{" "}
+                  </span>
+                  {formatCurrency(spot.first_entry_size * spot.first_entry_price)}
+                </p>
+              )}
+            </Wrapper>
+
+            <Separator className="my-1.5" />
+
+            <Wrapper>
+              <p className="text-muted-foreground">Duration</p>
+              {spot && <p>{getTimeDifference(spot.first_action_timestamp)}</p>}
+            </Wrapper>
+
+            <Wrapper>
+              <p className="text-muted-foreground">Trader</p>
+              <a
+                href={`https://solscan.io/account/${spot?.wallet_address}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-1 lg:gap-2"
+              >
+                <Identicon size={16} string={spot?.wallet_address ?? ""} />
+                <p className="text-[#5689D6] underline">
+                  {formatAddress(spot?.wallet_address ?? "")}
+                </p>
+                <ArrowUpRight className="size-3 text-muted-foreground" />
+              </a>
+            </Wrapper>
+          </div>
+        ) : (
+          <SpotHistoryTable tokenAddress={tokenAddress} walletAddress={walletAddress} />
+        )}
       </SheetContent>
     </Sheet>
   )

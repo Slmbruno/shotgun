@@ -6,6 +6,7 @@ import { useAccountStore } from "@shotgun/zustand"
 const useDeleteSeenWalletMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
+  //TODO: optimistic update
   return useMutation<{ success: boolean }, ApiError, { wallet: string }>({
     mutationFn: async ({ wallet }) => {
       const url = new URL(`${baseUrl}/users/me/seen-wallets`)

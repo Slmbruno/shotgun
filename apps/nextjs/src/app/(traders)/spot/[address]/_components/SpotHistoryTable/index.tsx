@@ -1,15 +1,16 @@
 "use client"
 
-import { useCallback, useMemo } from "react"
+import { useCallback, useEffect, useMemo, useRef } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { useVirtualizer } from "@tanstack/react-virtual"
 
 import { useTradeActivityQuery } from "@shotgun/hooks/spot"
 import { useColumnVisibility } from "~/hooks"
 
+import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
-  Table,
   TableBody,
   TableCell,
   TableFallback,
@@ -31,14 +32,16 @@ type Props = {
   walletAddress: string
   tokenAddress: string
 }
+
 const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
+  const tableContainerRef = useRef<HTMLDivElement>(null)
+
   const isDesktop = useIsDesktop()
 
-  const { data: tableData, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
+  const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     walletAddress,
     tokenAddress,
     chain: ChainKeys.SOLANA,
-    offset: 0,
     limit: 20,
   })
 
@@ -53,16 +56,34 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
         : columns,
     [isLoading]
   )
-  const data = useMemo(() => {
+  const flatData = useMemo(() => {
     if (isLoading) {
       return Array(5).fill({}) as TradeActivity[]
     }
 
-    return tableData ?? []
-  }, [isLoading, tableData])
+    return (data?.pages.flatMap((page) => page) ?? []) as TradeActivity[]
+  }, [data?.pages, isLoading])
+
+  //called on scroll and possibly on mount to fetch more data as the user scrolls and reaches bottom of table
+  const fetchMoreOnBottomReached = useCallback(
+    (containerRefElement?: HTMLDivElement | null) => {
+      if (containerRefElement) {
+        const { scrollHeight, scrollTop, clientHeight } = containerRefElement
+        //once the user has scrolled within 500px of the bottom of the table, fetch more data if we can
+        if (scrollHeight - scrollTop - clientHeight < 500 && !isFetching) {
+          void fetchNextPage()
+        }
+      }
+    },
+    [fetchNextPage, isFetching]
+  )
+  //a check on mount and after a fetch to see if the table is already scrolled to the bottom and immediately needs to fetch more data
+  useEffect(() => {
+    fetchMoreOnBottomReached(tableContainerRef.current)
+  }, [fetchMoreOnBottomReached])
 
   const table = useReactTable<TradeActivity>({
-    data,
+    data: flatData,
     columns: columnsData,
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,
@@ -71,9 +92,23 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
     manualPagination: true,
   })
 
+  const { rows } = table.getRowModel()
+
+  const rowVirtualizer = useVirtualizer({
+    count: rows.length,
+    estimateSize: () => 52, //estimate row height for accurate scrollbar dragging
+    getScrollElement: () => tableContainerRef.current,
+    //measure dynamic row height, except in firefox because it measures table border height incorrectly
+    measureElement:
+      typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
+        ? (element) => element.getBoundingClientRect().height
+        : undefined,
+    overscan: 5,
+  })
+
   return (
-    <>
-      <table>
+    <div className="custom-scrollbar size-full overflow-auto">
+      <table className="w-full">
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
@@ -96,36 +131,56 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
         </TableHeader>
       </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      cell.column.id === "time"
-                        ? "w-12"
-                        : cell.column.id === "Action"
-                          ? "w-24"
-                          : "flex-1",
-                      {
-                        ["justify-end"]: cell.column.id !== "time" && cell.column.id !== "Action",
-                      }
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
-      </Table>
-    </>
+      <div
+        onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
+        ref={tableContainerRef}
+        className={cn("custom-scrollbar relative size-full")}
+      >
+        <table className={cn("size-full caption-bottom border-collapse")}>
+          <TableBody
+            style={{
+              display: "grid",
+              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
+            }}
+          >
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn(
+                        cell.column.id === "time"
+                          ? "w-12"
+                          : cell.column.id === "Action"
+                            ? "w-24"
+                            : "flex-1",
+                        {
+                          ["justify-end"]: cell.column.id !== "time" && cell.column.id !== "Action",
+                        }
+                      )}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableFallback colSpan={columns.length} />
+            )}
+          </TableBody>
+        </table>
+
+        {isFetching && (
+          <div className="grid h-12 w-full place-content-center">
+            <div className="flex items-center gap-3">
+              <p>Loading trades</p>
+              <Loader size={16} />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
   )
 }
 
