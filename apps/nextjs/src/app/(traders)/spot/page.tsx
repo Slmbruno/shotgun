@@ -46,12 +46,6 @@ const SpotTradersPage = () => {
     traderAddresses: undefined,
   })
 
-  // const { cleanupLastSeen } = useAccountStore((s) => s.actions)
-
-  // useEffect(() => {
-  //   cleanupLastSeen()
-  // }, [cleanupLastSeen])
-
   if (isDesktop)
     return (
       <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">

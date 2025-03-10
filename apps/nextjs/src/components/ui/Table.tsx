@@ -211,7 +211,11 @@ const TableFooter = React.forwardRef<
             ) : (
               <p>
                 {pageNumberIs0 ? 0 : page + 1}
-                <span className="text-[#C7CDDA]">/{Math.ceil((total ?? 0) / pageSize)}</span>
+
+                <span className="text-muted-foreground">
+                  {" / "}
+                  {formatAmount(Math.ceil((total ?? 0) / pageSize), { decimals: 0 })}
+                </span>
               </p>
             )}
 

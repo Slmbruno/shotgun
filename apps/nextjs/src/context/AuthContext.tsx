@@ -36,6 +36,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = () => {
     webAuth.authorize({
       prompt: "login",
+      connection: "google-oauth2", // Enforce Google login
       audience: String(env.NEXT_PUBLIC_AUTH0_AUDIENCE),
       state: JSON.stringify({ origin: window.location.origin }),
     })

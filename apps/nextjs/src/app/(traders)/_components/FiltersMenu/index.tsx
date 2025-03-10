@@ -228,9 +228,14 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           ))}
         </form>
 
-        <Separator />
-
-        <FeatureEnabled featureFlag="QA_TESTING">{isSpot && <SpotFilter />}</FeatureEnabled>
+        <FeatureEnabled featureFlag="QA_TESTING">
+          {isSpot && (
+            <>
+              <Separator />
+              <SpotFilter />
+            </>
+          )}
+        </FeatureEnabled>
       </div>
 
       <div className="bottom-0 flex gap-6 border-t border-white/5 p-4">
