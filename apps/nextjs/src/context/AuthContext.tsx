@@ -97,7 +97,7 @@ async function fetchUser(
 
   const res = await fetch(url.toString(), {
     headers: {
-      "content-type": "application/json",
+      "Content-Type": "application/json",
       Authorization: `Bearer ${accessToken}`,
     },
   })
