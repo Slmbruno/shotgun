@@ -80,7 +80,7 @@ const Header = () => {
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center px-6">
-        <Link href="/overview" className="text-lg font-semibold">
+        <Link href="/perps" className="text-lg font-semibold">
           SHOTGUN
         </Link>
 
