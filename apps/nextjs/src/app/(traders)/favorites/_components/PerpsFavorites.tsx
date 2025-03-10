@@ -13,21 +13,25 @@ import { useTradersQuery } from "@shotgun/hooks/perps"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { PerpsTable, TraderInsights } from "../../perps/_components"
+import TraderCard, { SkeletonTraderCard } from "../../perps/_components/TraderCard"
 import Card from "~/components/Card"
 
 import { TraderType } from "@shotgun/types"
 import { usePerpsStore } from "@shotgun/zustand"
 
 import { shotgunApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FavoritesMenu from "./FavoritesMenu"
 
 const PerpsFavorites = () => {
   const [{ tier, listIdx, protocols, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
 
+  const isDesktop = useIsDesktop()
+
   const filters = usePerpsStore((s) => s.filters)
 
-  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
   const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
+  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
 
   const traderAddresses = useMemo(() => {
     const selectedList = lists?.[listIdx - 1] ?? null
@@ -54,23 +58,35 @@ const PerpsFavorites = () => {
   const insightsQuery = useFavoritesInsightsQuery(apiBaseUrl, {
     tier,
     traderAddresses,
-    open_trades_limit: 5,
-    activity_feed_limit: 5,
+    open_trades_limit: 10,
+    activity_feed_limit: 10,
   })
 
   return (
     <div className="flex min-h-0 flex-1 gap-2">
-      <PerpsTable query={tradersQuery} />
+      {isDesktop ? (
+        <PerpsTable query={tradersQuery} />
+      ) : (
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
+          {tradersQuery.isLoading
+            ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
+            : tradersQuery.data?.response.map((trader, index) => (
+                <TraderCard key={index} data={trader} />
+              ))}
+        </div>
+      )}
 
-      <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-        <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
-          <FavoritesMenu />
-        </Card>
+      {isDesktop && (
+        <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
+          <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
+            <FavoritesMenu />
+          </Card>
 
-        <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
-          <TraderInsights query={insightsQuery} />
-        </Card>
-      </div>
+          <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
+            <TraderInsights query={insightsQuery} />
+          </Card>
+        </div>
+      )}
     </div>
   )
 }

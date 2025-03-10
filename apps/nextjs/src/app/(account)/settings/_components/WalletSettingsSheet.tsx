@@ -29,7 +29,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
         </Button>
       </SheetTrigger>
 
-      <SheetContent className="flex h-[92%] flex-col lg:h-full">
+      <SheetContent className="flex w-full flex-col lg:w-3/4">
         <DialogHeader className="border-none">
           <DialogTitle>Wallet Settings</DialogTitle>
         </DialogHeader>
@@ -47,7 +47,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
 
               <div className="flex items-center gap-2">
                 <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
-                <CopyButton text={wallet.address} />
+                <CopyButton text={wallet.address} size={12} />
               </div>
             </div>
           </div>
@@ -137,15 +137,17 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
         </div>
 
         <DialogFooter className="border-none">
-          <DialogClose asChild>
-            <Button className="w-full" variant="outline">
-              Cancel
-            </Button>
-          </DialogClose>
+          <div className="flex items-center gap-4">
+            <DialogClose asChild>
+              <Button className="w-full" variant="outline">
+                Cancel
+              </Button>
+            </DialogClose>
 
-          <DialogClose asChild>
-            <Button className="w-full">Save</Button>
-          </DialogClose>
+            <DialogClose asChild>
+              <Button className="w-full">Save</Button>
+            </DialogClose>
+          </div>
         </DialogFooter>
       </SheetContent>
     </Sheet>

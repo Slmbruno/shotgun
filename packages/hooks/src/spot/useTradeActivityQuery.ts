@@ -7,7 +7,7 @@ import { queryKeys } from "./queryKeys"
 
 export type TradeActivityQueryArgs = {
   chain: ChainKeys
-  walletAddress: string
+  walletAddress?: string
   limit: number
   tokenAddress?: string
 }
@@ -23,7 +23,8 @@ const useTradeActivityQuery = (baseUrl: string, args: TradeActivityQueryArgs) =>
       url.searchParams.append("chain", chain)
       url.searchParams.append("limit", limit.toString())
       url.searchParams.append("offset", (pageParam * limit).toString())
-      url.searchParams.append("wallet_address", walletAddress)
+
+      walletAddress && url.searchParams.append("wallet_address", walletAddress)
 
       if (tokenAddress) {
         url.searchParams.append("token_address", tokenAddress)
@@ -36,6 +37,7 @@ const useTradeActivityQuery = (baseUrl: string, args: TradeActivityQueryArgs) =>
     initialPageParam: 0,
     getNextPageParam: (_lastGroup, groups) => groups.length,
     placeholderData: keepPreviousData,
+    enabled: !!walletAddress,
   })
 }
 

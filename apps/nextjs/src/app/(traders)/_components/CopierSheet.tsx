@@ -17,6 +17,7 @@ import { Sheet, SheetContent, SheetTitle } from "~/components/ui/Sheet"
 import { TraderType } from "@shotgun/types"
 import { formatAddress } from "@shotgun/utils/format"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import CopyTradeFailedTable from "./CopyTradeFailedTable"
 
 const tabs = ["activity", "copy trade failed", "Settings"] as const
@@ -34,6 +35,8 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
     copyTradeTab: parseAsStringLiteral(tabs).withDefault(defaultTab),
   })
 
+  const isDesktop = useIsDesktop()
+
   return (
     <Sheet
       open={isOpen}
@@ -42,13 +45,94 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
         await setParams({ copyTradeTab: null })
       }}
     >
-      <SheetContent className="h-[92%] lg:h-full">
+      <SheetContent className="w-full lg:w-3/4">
         <SheetTitle>Copy Trade Details</SheetTitle>
 
         <div className="flex size-full flex-col">
-          <div className="px-6 pb-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-5">
+          {isDesktop ? (
+            <div className="px-6 pb-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-5">
+                  <div className="flex items-center gap-2 p-2">
+                    <Identicon string={address} size={32} />
+
+                    <div className="flex flex-col truncate">
+                      <p className="truncate">{formatAddress(address)}</p>
+                      <div className="flex items-center gap-1">
+                        <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+                        <CopyButton text={address} size={12} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <ArrowBigLeftDash size={16} className="stroke-muted-foreground" />
+
+                  <div className="">
+                    <div className="flex items-center gap-1">
+                      <Identicon string={address} size={16} />
+                      <p className="truncate">{formatAddress(address)}</p>
+                    </div>
+
+                    <p className="text-muted-foreground">Wallet CopyTrading</p>
+                  </div>
+                </div>
+
+                <Badge
+                  className={
+                    type === TraderType.PERPS
+                      ? "bg-[#AB99DE14] text-[#AB99DE]"
+                      : "bg-[#E9998614] text-[#E99986]"
+                  }
+                >
+                  {type}
+                </Badge>
+
+                <div>
+                  <CopyTradeActionsCell />
+                </div>
+              </div>
+
+              <div className="mt-8 grid grid-cols-4 gap-2 rounded-xl">
+                <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
+                  <p className="text-muted-foreground">Realized Profit</p>
+                  <Cell value={5239} />
+                </div>
+                <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
+                  <p className="text-muted-foreground">Unrealized Profit</p>
+                  <Cell value={5239} />
+                </div>
+                <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
+                  <p className="text-muted-foreground">Transactions</p>
+                  <p className="text-text-secondary">
+                    <span className="text-green-300">10</span> /{" "}
+                    <span className="text-red-300">20</span>
+                  </p>
+                </div>
+                <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
+                  <p className="text-muted-foreground">Age</p>
+                  <p>1h</p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-5 px-4">
+              <div className="flex items-center justify-between">
+                <Badge
+                  className={
+                    type === TraderType.PERPS
+                      ? "bg-[#AB99DE14] text-[#AB99DE]"
+                      : "bg-[#E9998614] text-[#E99986]"
+                  }
+                >
+                  {type}
+                </Badge>
+
+                <div>
+                  <CopyTradeActionsCell />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 p-2">
                   <Identicon string={address} size={32} />
 
@@ -73,43 +157,29 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
                 </div>
               </div>
 
-              <Badge
-                className={
-                  type === TraderType.PERPS
-                    ? "bg-[#AB99DE14] text-[#AB99DE]"
-                    : "bg-[#E9998614] text-[#E99986]"
-                }
-              >
-                {type}
-              </Badge>
-
-              <div>
-                <CopyTradeActionsCell />
+              <div className="grid grid-cols-4 gap-2 rounded-xl">
+                <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
+                  <p className="text-muted-foreground">Rea. Profit</p>
+                  <Cell value={5239} />
+                </div>
+                <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
+                  <p className="text-muted-foreground">Unr. Profit</p>
+                  <Cell value={5239} />
+                </div>
+                <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
+                  <p className="text-muted-foreground">Txs</p>
+                  <p className="text-text-secondary">
+                    <span className="text-green-300">10</span> /{" "}
+                    <span className="text-red-300">20</span>
+                  </p>
+                </div>
+                <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
+                  <p className="text-muted-foreground">Age</p>
+                  <p>1h</p>
+                </div>
               </div>
             </div>
-
-            <div className="mt-8 grid grid-cols-4 gap-2 rounded-xl">
-              <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                <p className="text-muted-foreground">Realized Profit</p>
-                <Cell value={5239} />
-              </div>
-              <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                <p className="text-muted-foreground">Unrealized Profit</p>
-                <Cell value={5239} />
-              </div>
-              <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                <p className="text-muted-foreground">Transactions</p>
-                <p className="text-text-secondary">
-                  <span className="text-green-300">10</span> /{" "}
-                  <span className="text-red-300">20</span>
-                </p>
-              </div>
-              <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                <p className="text-muted-foreground">Age</p>
-                <p>1h</p>
-              </div>
-            </div>
-          </div>
+          )}
 
           <div className="flex-1">
             <MainTab
@@ -125,7 +195,7 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
             />
 
             {copyTradeTab === "activity" ? (
-              <TraderActivityTable />
+              <TraderActivityTable address={address} />
             ) : copyTradeTab === "copy trade failed" ? (
               <CopyTradeFailedTable />
             ) : (

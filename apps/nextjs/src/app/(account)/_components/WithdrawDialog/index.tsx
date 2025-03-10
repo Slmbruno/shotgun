@@ -165,7 +165,9 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline">Withdraw</Button>
+        <Button className="w-full" variant="outline">
+          Withdraw
+        </Button>
       </DialogTrigger>
 
       <DialogContent>

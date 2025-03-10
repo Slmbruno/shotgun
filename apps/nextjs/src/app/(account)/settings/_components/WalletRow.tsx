@@ -17,6 +17,7 @@ import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import WalletSettingsSheet from "./WalletSettingsSheet"
 
 type Props = {
@@ -25,56 +26,115 @@ type Props = {
 
 const WalletRow = ({ wallet }: Props) => {
   const router = useRouter()
+  const isDesktop = useIsDesktop()
 
   const mainWallet = useAccountStore((s) => s.wallet)
   const { updateWallet } = useAccountStore((s) => s.actions)
 
+  if (isDesktop) {
+    return (
+      <div
+        className={cn(
+          "flex flex-1 cursor-pointer items-center justify-between gap-12 rounded-xl border p-4 hover:bg-white/[0.02]",
+          wallet.address === mainWallet?.address ? "border-white" : "border-border-secondary"
+        )}
+      >
+        <RadioGroupItem value={wallet.address} id={wallet.address} />
+
+        <div className="flex items-center gap-3">
+          <div onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
+            <div className="flex items-center gap-2">
+              <Identicon string={wallet.address} size={40} />
+
+              <div onClick={(e) => e.stopPropagation()}>
+                <InlineEditableText
+                  text={
+                    wallet.name && wallet.name !== "" ? wallet.name : formatAddress(wallet.address)
+                  }
+                  onUpdate={(name) => updateWallet({ ...wallet, name })}
+                />
+
+                <div className="flex items-center gap-2">
+                  <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
+                  <CopyButton text={wallet.address} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p className="text-muted-foreground">Balance</p>
+          <p className="text-xl font-semibold">{wallet.balance} SOL</p>
+          <p className="text-muted-foreground">$123.23</p>
+        </div>
+
+        <Badge variant="outline">{wallet.custodial ? "Custodial" : "Non-Custodial"}</Badge>
+
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <div className="flex flex-1 items-center justify-end gap-4">
+            <DepositDialog title="Deposit" variant />
+            <WithdrawDialog wallet={wallet} />
+            <WalletSettingsSheet wallet={wallet} />
+          </div>
+        </FeatureEnabled>
+      </div>
+    )
+  }
+
   return (
     <div
       className={cn(
-        "flex flex-1 cursor-pointer items-center justify-between gap-12 rounded-xl border p-4 hover:bg-white/[0.02]",
+        "flex flex-1 cursor-pointer gap-3 rounded-xl border p-4 hover:bg-white/[0.02]",
         wallet.address === mainWallet?.address ? "border-white" : "border-border-secondary"
       )}
     >
       <RadioGroupItem value={wallet.address} id={wallet.address} />
 
-      <div className="flex items-center gap-3">
-        <div onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
-          <div className="flex items-center gap-2">
-            <Identicon string={wallet.address} size={40} />
+      <div className="w-full">
+        <div className="flex justify-between">
+          <div onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
+            <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+              <Identicon string={wallet.address} size={16} />
 
-            <div onClick={(e) => e.stopPropagation()}>
               <InlineEditableText
                 text={
                   wallet.name && wallet.name !== "" ? wallet.name : formatAddress(wallet.address)
                 }
                 onUpdate={(name) => updateWallet({ ...wallet, name })}
               />
-
-              <div className="flex items-center gap-2">
-                <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
-                <CopyButton text={wallet.address} />
-              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
+              <CopyButton text={wallet.address} size={12} />
             </div>
           </div>
+
+          <Badge
+            variant="outline"
+            className="size-fit border-muted-foreground text-muted-foreground"
+          >
+            {wallet.custodial ? "Custodial" : "Non-Custodial"}
+          </Badge>
         </div>
-      </div>
 
-      <div>
-        <p className="text-muted-foreground">Balance</p>
-        <p className="text-xl font-semibold">{wallet.balance} SOL</p>
-        <p className="text-muted-foreground">$123.23</p>
-      </div>
+        <div className="mb-4 mt-3 flex justify-between">
+          <p className="text-muted-foreground">Balance:</p>
 
-      <Badge variant="outline">{wallet.custodial ? "Custodial" : "Non-Custodial"}</Badge>
-
-      <FeatureEnabled featureFlag="QA_TESTING">
-        <div className="flex flex-1 items-center justify-end gap-4">
-          <DepositDialog title="Deposit" variant />
-          <WithdrawDialog wallet={wallet} />
-          <WalletSettingsSheet wallet={wallet} />
+          <div className="flex items-center gap-1">
+            <p className="text-xs text-muted-foreground">($123.23)</p>
+            <p className="font-semibold">{wallet.balance} SOL</p>
+          </div>
         </div>
-      </FeatureEnabled>
+
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <div className="flex flex-1 items-center gap-2">
+            <DepositDialog title="Deposit" variant />
+            <WithdrawDialog wallet={wallet} />
+            <WalletSettingsSheet wallet={wallet} />
+          </div>
+        </FeatureEnabled>
+      </div>
     </div>
   )
 }

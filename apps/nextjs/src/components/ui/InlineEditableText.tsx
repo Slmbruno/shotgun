@@ -42,7 +42,7 @@ const InlineEditableText = ({ text, onUpdate }: Props) => {
           className="rounded bg-transparent focus:outline-none"
         />
       ) : (
-        <p>{text}</p>
+        <p className="leading-none">{text}</p>
       )}
 
       <button onClick={() => setIsEditing(true)}>

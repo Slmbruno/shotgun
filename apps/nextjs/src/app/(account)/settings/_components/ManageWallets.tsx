@@ -33,17 +33,17 @@ const ManageWallets = () => {
   }
 
   return (
-    <section className="flex flex-col">
-      <div className="flex items-center justify-between">
-        <div className="mb-7">
-          <h2 className="text-xl font-semibold">Wallet Management</h2>
+    <section className="flex flex-col gap-6 lg:gap-0">
+      <div className="flex flex-col justify-between lg:flex-row lg:items-center">
+        <div className="mb-7 space-y-1">
+          <h2 className="font-semibold lg:text-xl">Wallet Management</h2>
           <p className="text-muted-foreground">
             You can add components to your app by upgrading to the next plan.{" "}
           </p>
         </div>
 
         <div className="flex gap-4">
-          <Button variant="outline" className="gap-2" onClick={createWallet}>
+          <Button variant="outline" className="w-full gap-2" onClick={createWallet}>
             <Plus size={16} /> Create Wallet
           </Button>
 
@@ -51,8 +51,8 @@ const ManageWallets = () => {
         </div>
       </div>
 
-      {mainWallet && (
-        <RadioGroup className="flex flex-col gap-2" defaultValue={mainWallet.address}>
+      {wallets.length > 0 && (
+        <RadioGroup className="flex flex-col gap-2" defaultValue={mainWallet?.address}>
           {wallets.map((wallet) => (
             <WalletRow key={wallet.apiKey} wallet={wallet} />
           ))}

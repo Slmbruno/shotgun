@@ -26,15 +26,15 @@ const SortDrawer = () => {
         <SortDescIcon size={16} />
       </DrawerTrigger>
 
-      <DrawerContent>
+      <DrawerContent className="h-[75dvh]">
         <DrawerHeader>
           <SortDescIcon size={20} />
           <DrawerTitle>Sort by</DrawerTitle>
         </DrawerHeader>
 
         <RadioGroup className="flex flex-col gap-6 px-4 py-6" defaultValue={sortBy}>
-          {perpsSortArray.map((entry) => (
-            <div className="flex items-center space-x-2">
+          {perpsSortArray.map((entry, index) => (
+            <div key={index} className="flex items-center space-x-2">
               <RadioGroupItem
                 key={entry}
                 id={entry}

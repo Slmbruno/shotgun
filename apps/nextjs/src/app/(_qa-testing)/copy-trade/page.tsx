@@ -39,15 +39,15 @@ const CopyTradingPage = () => {
   })
 
   return (
-    <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
+    <div className="flex size-full flex-col gap-3 lg:px-6 lg:pb-6 lg:pt-2">
       <Head>
         <title>Copy Trade</title>
       </Head>
 
-      <div className="flex items-center justify-between">
+      <div className="flex w-full flex-col-reverse justify-between lg:flex-row lg:items-center">
         <MainTab
           activeTab={activeTab}
-          className="ml-4 w-fit"
+          className="border-b border-border lg:ml-4 lg:w-fit"
           onChange={(val) => setParams({ activeTab: val })}
           tabs={[
             { label: "CopyTrade", value: "copy-trade" },
@@ -57,11 +57,11 @@ const CopyTradingPage = () => {
         />
 
         <FeatureEnabled featureFlag="QA_TESTING">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col-reverse items-center gap-2 p-4 lg:flex-row lg:p-0">
             <Button
               size="sm"
               variant="outline"
-              className="gap-2"
+              className="w-full gap-2"
               onClick={() => {
                 toast.success(isPaused ? "Copy Trade Running Smoothly" : "Paused Successfully")
                 setIsPaused(!isPaused)
@@ -80,15 +80,20 @@ const CopyTradingPage = () => {
               )}
             </Button>
 
-            <CopyTradeSheet>
-              <Button size="sm" variant="outline" className="border-primary/50 text-primary">
-                Create Copy Trade
+            <div className="flex w-full gap-2">
+              <CopyTradeSheet>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-full border-primary/50 text-primary"
+                >
+                  Create Copy Trade
+                </Button>
+              </CopyTradeSheet>
+              <Button size="sm" variant="outline" className="w-full border-primary/50 text-primary">
+                Create Vault
               </Button>
-            </CopyTradeSheet>
-
-            <Button size="sm" variant="outline" className="border-primary/50 text-primary">
-              Create Vault
-            </Button>
+            </div>
           </div>
         </FeatureEnabled>
       </div>

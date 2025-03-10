@@ -64,7 +64,7 @@ const ImportWalletDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" className="gap-2">
+        <Button variant="outline" className="w-full gap-2">
           <Import size={16} /> Import Wallet
         </Button>
       </DialogTrigger>

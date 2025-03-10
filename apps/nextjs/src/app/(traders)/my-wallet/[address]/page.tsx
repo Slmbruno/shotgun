@@ -14,7 +14,7 @@ const MyWalletPage = () => {
   const [tab] = useMyWalletParams()
 
   return (
-    <div className="flex size-full flex-col p-6">
+    <div className="flex size-full flex-col lg:p-6">
       <MyWalletHeader />
 
       {tab === "Perps" ? (

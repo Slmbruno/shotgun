@@ -90,11 +90,11 @@ const GeneralSettingsPage = () => {
   }
 
   return (
-    <>
-      <div className="mb-6 w-full border-b border-white/[0.05]">
+    <div className="flex size-full flex-col">
+      <div className="w-full border-b border-white/[0.05]">
         <MainTab
           activeTab={tab}
-          className="w-fit text-base"
+          className="text-base lg:w-fit"
           onChange={(val) => setParams({ tab: val })}
           tabs={[
             { label: "Account", value: "account" },
@@ -103,171 +103,173 @@ const GeneralSettingsPage = () => {
         />
       </div>
 
-      {tab === "account" ? (
-        <>
-          <section className="flex flex-col">
-            <div className="mb-7">
-              <h2 className="text-xl font-semibold">General Preferences</h2>
-              <p className="text-muted-foreground">
-                General notifications keep you updated on key account events and activities.
-              </p>
-            </div>
-
-            <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Date Format</p>
-                  <p className="text-muted-foreground">{dateFormatLabelMap[dateFormat]}</p>
-                </div>
-
-                <Select
-                  defaultValue={dateFormat}
-                  onValueChange={(val) => setDateFormat(val as DateFormat)}
-                >
-                  <SelectTrigger size="sm">
-                    <SelectValue placeholder="Sort By" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.values(DateFormat).map((entry) => (
-                      <SelectItem key={entry} value={entry}>
-                        {dateFormatLabelMap[entry]}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+      <div className="px-3 py-6">
+        {tab === "account" ? (
+          <>
+            <section className="flex flex-col">
+              <div className="mb-7">
+                <h2 className="text-xl font-semibold">General Preferences</h2>
+                <p className="text-muted-foreground">
+                  General notifications keep you updated on key account events and activities.
+                </p>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <div className="space-y-2">
+                    <p className="whitespace-nowrap font-semibold">Date Format</p>
+                    <p className="text-muted-foreground">{dateFormatLabelMap[dateFormat]}</p>
+                  </div>
+
+                  <Select
+                    defaultValue={dateFormat}
+                    onValueChange={(val) => setDateFormat(val as DateFormat)}
+                  >
+                    <SelectTrigger size="sm">
+                      <SelectValue placeholder="Sort By" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Object.values(DateFormat).map((entry) => (
+                        <SelectItem key={entry} value={entry}>
+                          {dateFormatLabelMap[entry]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="space-y-2">
+                    <p className="whitespace-nowrap font-semibold">Currency</p>
+                    <div className="flex items-center gap-2">
+                      <Image className="size-4" src={CURRENCIES[currency.key]?.image} />
+                      <p className="text-muted-foreground">{currency.key}</p>
+                    </div>
+                  </div>
+
+                  <CurrenciesDialog
+                    onSubmit={() => {}}
+                    onChange={(currency: Currency) => setSelectedCurrency(currency)}
+                    selectedCurrency={selectedCurrency}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="space-y-2">
+                    <p className="whitespace-nowrap font-semibold">Language</p>
+                    <div className="flex items-center gap-2">
+                      <Image className="size-4" src={undefined} />
+                      <p className="text-muted-foreground">EN</p>
+                    </div>
+                  </div>
+
+                  <button className="flex items-center gap-2">
+                    <Edit className="size-4" /> Edit
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="space-y-2">
+                    <p className="whitespace-nowrap font-semibold">Theme</p>
+                    <p className="text-muted-foreground">Dark</p>
+                  </div>
+
+                  <Switch />
+                </div>
+              </div>
+            </section>
+
+            <Separator className="my-6" />
+
+            <section className="flex flex-col">
+              <div className="mb-7">
+                <h2 className="text-xl font-semibold">Account Credentials</h2>
+                <p className="text-muted-foreground">
+                  Update your password to keep your account secure.
+                </p>
+              </div>
+
+              <div className="space-y-5">
                 <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Currency</p>
+                  <p className="whitespace-nowrap font-semibold">Email</p>
                   <div className="flex items-center gap-2">
-                    <Image className="size-4" src={CURRENCIES[currency.key]?.image} />
-                    <p className="text-muted-foreground">{currency.key}</p>
+                    <Image className="size-4" src="/Google.png" />
+                    <p className="text-muted-foreground">{profile?.email}</p>
                   </div>
                 </div>
 
-                <CurrenciesDialog
-                  onSubmit={() => {}}
-                  onChange={(currency: Currency) => setSelectedCurrency(currency)}
-                  selectedCurrency={selectedCurrency}
-                />
-              </div>
-
-              <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Language</p>
+                  <p className="whitespace-nowrap font-semibold">Linked Telegram</p>
                   <div className="flex items-center gap-2">
-                    <Image className="size-4" src={undefined} />
-                    <p className="text-muted-foreground">EN</p>
+                    <Image className="size-4" src="/Telegram.png" />
+                    <p className="text-muted-foreground">Shotgun.fun</p>
                   </div>
                 </div>
 
-                <button className="flex items-center gap-2">
-                  <Edit className="size-4" /> Edit
-                </button>
-              </div>
+                <div className="flex items-center justify-between">
+                  <div className="space-y-2">
+                    <p className="whitespace-nowrap font-semibold">Referral Link</p>
+                    <p className="text-muted-foreground">91834yfhc183d.shotgun</p>
+                  </div>
 
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Theme</p>
-                  <p className="text-muted-foreground">Dark</p>
+                  <CopyButton text={"91834yfhc183d.shotgun"} />
                 </div>
 
-                <Switch />
-              </div>
-            </div>
-          </section>
-
-          <Separator className="my-6" />
-
-          <section className="flex flex-col">
-            <div className="mb-7">
-              <h2 className="text-xl font-semibold">Account Credentials</h2>
-              <p className="text-muted-foreground">
-                Update your password to keep your account secure.
-              </p>
-            </div>
-
-            <div className="space-y-5">
-              <div className="space-y-2">
-                <p className="whitespace-nowrap font-semibold">Email</p>
-                <div className="flex items-center gap-2">
-                  <Image className="size-4" src="/Google.png" />
-                  <p className="text-muted-foreground">{profile?.email}</p>
+                <div className="flex items-center justify-between">
+                  <p className="whitespace-nowrap font-semibold">Notifications</p>
+                  <Switch defaultChecked />
                 </div>
               </div>
+            </section>
 
-              <div className="space-y-2">
-                <p className="whitespace-nowrap font-semibold">Linked Telegram</p>
-                <div className="flex items-center gap-2">
-                  <Image className="size-4" src="/Telegram.png" />
-                  <p className="text-muted-foreground">Shotgun.fun</p>
+            <Separator className="my-6" />
+
+            <section className="flex flex-col">
+              <div className="mb-7">
+                <h2 className="text-xl font-semibold">Global Trade Settings</h2>
+                <p className="text-muted-foreground">
+                  General notifications keep you updated on key account events and activities.
+                </p>
+              </div>
+
+              <div className="space-y-5">
+                <div className="mt-8 flex justify-between">
+                  <p className="text-base font-semibold">Global Trade Settings</p>
                 </div>
-              </div>
+                <div className="flex items-center justify-between">
+                  <div className="space-y-2">
+                    <p className="whitespace-nowrap font-semibold">Slippage</p>
+                    <p className="text-muted-foreground"></p>
+                  </div>
 
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Referral Link</p>
-                  <p className="text-muted-foreground">91834yfhc183d.shotgun</p>
-                </div>
-
-                <CopyButton text={"91834yfhc183d.shotgun"} />
-              </div>
-
-              <div className="flex items-center justify-between">
-                <p className="whitespace-nowrap font-semibold">Notifications</p>
-                <Switch defaultChecked />
-              </div>
-            </div>
-          </section>
-
-          <Separator className="my-6" />
-
-          <section className="flex flex-col">
-            <div className="mb-7">
-              <h2 className="text-xl font-semibold">Global Trade Settings</h2>
-              <p className="text-muted-foreground">
-                General notifications keep you updated on key account events and activities.
-              </p>
-            </div>
-
-            <div className="space-y-5">
-              <div className="mt-8 flex justify-between">
-                <p className="text-base font-semibold">Global Trade Settings</p>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Slippage</p>
-                  <p className="text-muted-foreground"></p>
+                  <div className="flex gap-2">
+                    <Button variant="outline">Auto</Button>
+                    <Input value={0} sufix="%" className="w-24" />
+                  </div>
                 </div>
 
-                <div className="flex gap-2">
-                  <Button variant="outline">Auto</Button>
-                  <Input value={0} sufix="%" className="w-24" />
+                <div className="flex items-center justify-between">
+                  <div className="space-y-2">
+                    <p className="whitespace-nowrap font-semibold">MEV</p>
+                    <p className="text-muted-foreground">OFF</p>
+                  </div>
+
+                  <Switch />
                 </div>
               </div>
+            </section>
 
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">MEV</p>
-                  <p className="text-muted-foreground">OFF</p>
-                </div>
-
-                <Switch />
+            {(changedCurrency || changedDateFormat) && (
+              <div className="mt-8 flex justify-end">
+                <Button onClick={handleSubmit}>Save Preferences</Button>
               </div>
-            </div>
-          </section>
-
-          {(changedCurrency || changedDateFormat) && (
-            <div className="mt-8 flex justify-end">
-              <Button onClick={handleSubmit}>Save Preferences</Button>
-            </div>
-          )}
-        </>
-      ) : (
-        <ManageWallets />
-      )}
-    </>
+            )}
+          </>
+        ) : (
+          <ManageWallets />
+        )}
+      </div>
+    </div>
   )
 }
 export default GeneralSettingsPage

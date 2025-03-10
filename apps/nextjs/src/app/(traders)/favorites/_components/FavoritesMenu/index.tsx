@@ -51,7 +51,7 @@ const FavoritesMenu = () => {
     )
 
   return (
-    <div className="flex h-full w-full flex-col">
+    <div className="mt-14 flex h-full w-full flex-col lg:mt-0">
       <AddListDialog>
         <DialogTrigger asChild className="w-full">
           <button className="flex w-full items-center gap-3 border-y border-border-background px-4 py-[10px]">

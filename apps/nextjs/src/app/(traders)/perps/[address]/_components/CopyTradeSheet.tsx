@@ -18,7 +18,7 @@ const CopyTradeSheet = ({ data, children, title = "Copy Trader" }: Props) => {
   return (
     <Sheet>
       <SheetTrigger asChild>{children}</SheetTrigger>
-      <SheetContent className="flex flex-col">
+      <SheetContent className="flex w-full flex-col lg:w-3/4">
         <SheetTitle className="flex items-center gap-2 font-bold">{title}</SheetTitle>
 
         <CopyTradeForm address={data?.wallet_address} />

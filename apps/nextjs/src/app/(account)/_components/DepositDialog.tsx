@@ -15,13 +15,20 @@ import {
 
 import { useAccountStore } from "@shotgun/zustand"
 
-const DepositDialog = ({ title, variant }: { title?: string; variant?: boolean }) => {
+type Props = {
+  title?: string
+  variant?: boolean
+}
+
+const DepositDialog = ({ title, variant }: Props) => {
   const wallet = useAccountStore((s) => s.wallet)
 
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant={variant ? "outline" : "default"}>{title ?? "Deposit"}</Button>
+        <Button className="w-full" variant={variant ? "outline" : "default"}>
+          {title ?? "Deposit"}
+        </Button>
       </DialogTrigger>
 
       <DialogContent>

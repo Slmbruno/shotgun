@@ -1,21 +1,16 @@
 "use client"
 
 import React from "react"
-import { Compass, Filter, Sparkles, Zap } from "lucide-react"
+import { Compass, Filter, Zap } from "lucide-react"
 
 import usePerpsQueryState from "../_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
 
 import FiltersMenu from "../../_components/FiltersMenu"
+import FavoritesSheet from "../../favorites/_components/FavoritesSheet"
+import PerpsFavorites from "../../favorites/_components/PerpsFavorites"
 import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "~/components/ui/Drawer"
 import {
   Select,
   SelectContent,
@@ -31,6 +26,7 @@ import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FiltersSheet from "./FiltersSheet"
 import FlashBuySheet from "./FlashBuySheet"
+import InsightsDrawer from "./InsightsDrawer"
 import PerpsTable from "./PerpsTable"
 import SortDrawer from "./SortDrawer"
 import TraderCard, { SkeletonTraderCard } from "./TraderCard"
@@ -102,8 +98,8 @@ const Dashboard = () => {
           defaultValue={tab}
           onValueChange={(val) => setParams({ tab: val as "discovery" | "favorites" })}
         >
-          <SelectTrigger size="sm" className="border-none">
-            <SelectValue placeholder="Sort by" />
+          <SelectTrigger size="sm" className="!border-none">
+            <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="discovery">Discovery</SelectItem>
@@ -112,19 +108,7 @@ const Dashboard = () => {
         </Select>
 
         <div className="flex">
-          <Drawer>
-            <DrawerTrigger className="p-2">
-              <Sparkles size={16} />
-            </DrawerTrigger>
-            <DrawerContent>
-              <DrawerHeader>
-                <Sparkles size={20} />
-                <DrawerTitle>Insights</DrawerTitle>
-              </DrawerHeader>
-
-              <TraderInsights query={traderInsightsQuery} />
-            </DrawerContent>
-          </Drawer>
+          <InsightsDrawer />
 
           <div className="p-2">
             <Zap size={16} />
@@ -132,21 +116,31 @@ const Dashboard = () => {
 
           <SortDrawer />
 
-          <FiltersSheet
-            filters={filters}
-            setFilters={setFilters}
-            resetPagination={resetPagination}
-            defaults={PERPS_FILTERS_DEFAULTS}
-          />
+          {tab === "favorites" ? (
+            <FavoritesSheet />
+          ) : (
+            <FiltersSheet
+              filters={filters}
+              setFilters={setFilters}
+              resetPagination={resetPagination}
+              defaults={PERPS_FILTERS_DEFAULTS}
+            />
+          )}
         </div>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
-        {tradersQuery.isLoading
-          ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
-          : tradersQuery.data?.response.map((trader, index) => (
-              <TraderCard key={index} data={trader} />
-            ))}
+        {tab === "favorites" ? (
+          <PerpsFavorites />
+        ) : (
+          <>
+            {tradersQuery.isLoading
+              ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
+              : tradersQuery.data?.response.map((trader, index) => (
+                  <TraderCard key={index} data={trader} />
+                ))}
+          </>
+        )}
       </div>
     </div>
   )

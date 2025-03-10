@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef } from "react"
-import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
@@ -23,17 +22,19 @@ import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 
 type Props = {
   trader?: boolean
+  address?: string
 }
 
-const TraderActivityTable = ({ trader = false }: Props) => {
-  const tableContainerRef = useRef<HTMLDivElement>(null)
+const TraderActivityTable = ({ address, trader = false }: Props) => {
+  const isDesktop = useIsDesktop()
 
-  const { address } = useParams<{ address: string }>()
+  const tableContainerRef = useRef<HTMLDivElement>(null)
 
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     chain: ChainKeys.SOLANA,
@@ -67,7 +68,6 @@ const TraderActivityTable = ({ trader = false }: Props) => {
         : columns,
     [isLoading]
   )
-
   //called on scroll and possibly on mount to fetch more data as the user scrolls and reaches bottom of table
   const fetchMoreOnBottomReached = useCallback(
     (containerRefElement?: HTMLDivElement | null) => {
@@ -75,7 +75,10 @@ const TraderActivityTable = ({ trader = false }: Props) => {
         const { scrollHeight, scrollTop, clientHeight } = containerRefElement
         //once the user has scrolled within 500px of the bottom of the table, fetch more data if we can
         if (scrollHeight - scrollTop - clientHeight < 500 && !isFetching) {
-          void fetchNextPage()
+          if (isDesktop) {
+            // TODO
+            void fetchNextPage()
+          }
         }
       }
     },
@@ -147,7 +150,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
       <div
         onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
         ref={tableContainerRef}
-        className={cn("custom-scrollbar relative size-full overflow-auto")}
+        className={cn("relative size-full")}
       >
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody

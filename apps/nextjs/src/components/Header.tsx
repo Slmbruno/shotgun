@@ -17,7 +17,12 @@ import SearchDialog from "./SearchDialog"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/Sheet"
 import WalletsDropdown from "./WalletsDropdown"
 
-export const navItems: NavigationRoute[] = [
+type NavigationRoute = {
+  text: string
+  route: string
+}
+
+const navItems: NavigationRoute[] = [
   { text: "Overview", route: "/overview" },
   { text: "Trade", route: "/trade" },
   { text: "Perps Traders", route: "/perps" },
@@ -61,15 +66,16 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
   )
 }
 
-export interface NavigationRoute {
-  text: string
-  route: string
-}
-
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   const isDesktop = useIsDesktop()
+
+  const filteredNavItems = navItems.filter((e) =>
+    env.NEXT_PUBLIC_DISABLED_PAGE
+      ? !env.NEXT_PUBLIC_DISABLED_PAGE.split(",").includes(e.text)
+      : true
+  )
 
   if (isDesktop) {
     return (
@@ -79,26 +85,16 @@ const Header = () => {
         </Link>
 
         <nav className="custom-scrollbar scrollbar-hide mx-8 flex h-full items-center gap-2 overflow-auto">
-          {navItems
-            .filter((e) =>
-              env.NEXT_PUBLIC_DISABLED_PAGE
-                ? !env.NEXT_PUBLIC_DISABLED_PAGE.split(",").includes(e.text)
-                : true
-            )
-            .map((item, idx) => (
-              <NavItem key={idx} nav={item} />
-            ))}
+          {filteredNavItems.map((item, idx) => (
+            <NavItem key={idx} nav={item} />
+          ))}
         </nav>
 
         <div className="ml-auto flex items-center gap-4">
           <SearchBar />
-
           <div className="h-5 w-px bg-border-secondary" />
-
           <WalletsDropdown />
-
           <NotificationsDialog />
-
           <AccountMenu />
         </div>
       </header>
@@ -118,7 +114,7 @@ const Header = () => {
           </SheetHeader>
 
           <div className="custom-scrollbar flex flex-col overflow-auto">
-            {navItems.map((item, idx) => (
+            {filteredNavItems.map((item, idx) => (
               <NavItem key={idx} nav={item} onClick={() => setIsOpen(false)} />
             ))}
           </div>
@@ -131,7 +127,6 @@ const Header = () => {
 
       <div className="flex items-center gap-3">
         <SearchDialog />
-
         <AccountMenu />
       </div>
     </div>

@@ -59,7 +59,12 @@ const WalletsDropdown = () => {
           </button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent className="w-72 md:max-w-xs" side="bottom" sideOffset={4} align="end">
+        <DropdownMenuContent
+          className="ml-[20%] w-72 md:max-w-xs lg:ml-0"
+          side="bottom"
+          sideOffset={4}
+          align="end"
+        >
           <DropdownMenuRadioGroup value={selectedIndex} onValueChange={setSelectedIndex}>
             <p className="p-1.5 font-semibold">Select Executing Wallet</p>
 
