@@ -3,6 +3,7 @@ import Link from "next/link"
 
 import { useAccountStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import ConnectButton from "./ConnectButton"
 import { FeatureEnabled } from "./FeatureEnabled"
 import LogoutDialog from "./LogoutDialog"
@@ -17,6 +18,8 @@ import {
 
 const AccountMenu = () => {
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false)
+
+  const isDesktop = useIsDesktop()
 
   const profile = useAccountStore((s) => s.profile)
 
@@ -40,11 +43,13 @@ const AccountMenu = () => {
         </DropdownMenuItem>
 
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href="/favorites">
-              <span>Favorites</span>
-            </Link>
-          </DropdownMenuItem>
+          {isDesktop && (
+            <DropdownMenuItem asChild>
+              <Link href="/favorites">
+                <span>Favorites</span>
+              </Link>
+            </DropdownMenuItem>
+          )}
 
           <DropdownMenuItem asChild>
             <Link href="/settings?tab=wallet-management">

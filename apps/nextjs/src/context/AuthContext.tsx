@@ -1,3 +1,5 @@
+"use client"
+
 import React, { createContext, ReactNode, useContext, useEffect } from "react"
 import * as auth0 from "auth0-js"
 import { toast } from "sonner"

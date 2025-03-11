@@ -76,12 +76,11 @@ const PerpTraderTabs = () => {
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <MainTab
         role="perps-trader-tab"
-        className="border-b border-white/[0.05] lg:ml-4 lg:w-fit"
+        className="scrollbar-hide overflow-scroll border-b border-white/[0.05] lg:ml-4 lg:w-fit"
         activeTab={activeTab}
         onChange={setActiveTab}
         tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
       />
-
       {renderSelectedTab()}
     </div>
   )

@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { Compass, Filter, Zap } from "lucide-react"
+import { Compass, Filter } from "lucide-react"
 
 import usePerpsQueryState from "../_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
@@ -112,9 +112,7 @@ const Dashboard = () => {
           <InsightsDrawer />
 
           <FeatureEnabled featureFlag="QA_TESTING">
-            <div className="p-2">
-              <Zap size={16} />
-            </div>
+            <FlashBuySheet />
           </FeatureEnabled>
 
           <SortDrawer />

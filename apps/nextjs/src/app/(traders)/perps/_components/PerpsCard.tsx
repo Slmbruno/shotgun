@@ -1,6 +1,5 @@
 import React from "react"
 import { useRouter } from "next/navigation"
-import { Zap } from "lucide-react"
 
 import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButton"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -12,6 +11,7 @@ import { getPerpsTag, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { copyClipboard } from "~/utils"
+import CopyTradeButton from "./CopyTradeButton"
 import UserAvatar from "./UserAvatar"
 
 export const SkeletonTraderCard = () => (
@@ -75,18 +75,15 @@ const PerpsCard = ({ data }: Props) => {
       <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
           <p className="whitespace-nowrap text-xs text-muted-foreground">AVG VOL</p>
-          <div className="flex gap-1"></div>
+          <div className="flex gap-1">{formatAmount(data.avg_volume, { abbreviate: true })}</div>
         </div>
 
         <div className="flex items-center gap-2">
           <p className="whitespace-nowrap text-xs text-muted-foreground">WIN RATE</p>
 
-          <div className="flex">
+          <div className="flex items-center gap-1">
             <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
-            <p>
-              {formatAmount(data.trade_count, { abbreviate: true, precision: 1 })}{" "}
-              <span className="text-xs text-muted-foreground">{data.wins + "/" + data.losses}</span>
-            </p>
+            <p className="text-xs text-muted-foreground">{data.wins + "/" + data.losses}</p>
           </div>
         </div>
       </div>
@@ -104,9 +101,7 @@ const PerpsCard = ({ data }: Props) => {
       </div>
 
       <FeatureEnabled featureFlag="QA_TESTING">
-        <div className="flex w-9 flex-col gap-0.5 truncate px-2 py-2.5">
-          <Zap size={16} className="mx-auto" />
-        </div>
+        <CopyTradeButton data={data} />
       </FeatureEnabled>
     </div>
   )

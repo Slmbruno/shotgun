@@ -9,52 +9,64 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/S
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+
 const FlashBuySheet = () => {
   const flashBuy = useAccountStore((s) => s.flashBuy)
   const { toggleFlashBuy } = useAccountStore((s) => s.actions)
+  const isDesktop = useIsDesktop()
 
-  return (
-    <FeatureEnabled featureFlag="QA_TESTING">
-      <Sheet>
-        <div className="inline-flex -space-x-px divide-x divide-white/5 rounded-lg rtl:space-x-reverse">
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={toggleFlashBuy}
-            className={cn(
-              "flex gap-2 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10",
-              flashBuy ? "bg-[#E4B765]/5 text-[#E4B765]" : "!bg-white/[0.02] hover:!bg-white/[0.04]"
-            )}
-          >
-            <Zap size={16} className={cn("stroke-[#E4B765]", { "fill-[#E4B765]": flashBuy })} />
-            Flash Copy
-          </Button>
-
-          <SheetTrigger asChild>
+  if (isDesktop)
+    return (
+      <FeatureEnabled featureFlag="QA_TESTING">
+        <Sheet>
+          <div className="inline-flex -space-x-px divide-x divide-white/5 rounded-lg rtl:space-x-reverse">
             <Button
+              size="sm"
               variant="ghost"
+              onClick={toggleFlashBuy}
               className={cn(
-                "size-8 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10",
+                "flex gap-2 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10",
                 flashBuy
                   ? "bg-[#E4B765]/5 text-[#E4B765]"
                   : "!bg-white/[0.02] hover:!bg-white/[0.04]"
               )}
             >
-              <Settings size={16} className="shrink-0 stroke-white" />
+              <Zap size={16} className={cn("stroke-[#E4B765]", { "fill-[#E4B765]": flashBuy })} />
+              Flash Copy
             </Button>
-          </SheetTrigger>
-        </div>
 
-        <SheetContent className="flex h-full flex-col">
-          <SheetTitle className="flex items-center gap-2 bg-white/[0.02] font-bold">
-            <Zap size={16} className="fill-[#E4B765] stroke-[#E4B765]" />
-            Flash Buy Settings
-          </SheetTitle>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                className={cn(
+                  "size-8 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10",
+                  flashBuy
+                    ? "bg-[#E4B765]/5 text-[#E4B765]"
+                    : "!bg-white/[0.02] hover:!bg-white/[0.04]"
+                )}
+              >
+                <Settings size={16} className="shrink-0 stroke-white" />
+              </Button>
+            </SheetTrigger>
+          </div>
 
-          <CopyTradeForm showAddress={false} />
-        </SheetContent>
-      </Sheet>
-    </FeatureEnabled>
+          <SheetContent className="flex h-full flex-col">
+            <SheetTitle className="flex items-center gap-2 bg-white/[0.02] font-bold">
+              <Zap size={16} className="fill-[#E4B765] stroke-[#E4B765]" />
+              Flash Buy Settings
+            </SheetTitle>
+
+            <CopyTradeForm showAddress={false} />
+          </SheetContent>
+        </Sheet>
+      </FeatureEnabled>
+    )
+
+  return (
+    <button onClick={toggleFlashBuy} className={cn("p-2", flashBuy ? "text-[#E4B765]" : "")}>
+      <Zap size={16} className={cn("stroke-[#E4B765]", { "fill-[#E4B765]": flashBuy })} />
+    </button>
   )
 }
 
