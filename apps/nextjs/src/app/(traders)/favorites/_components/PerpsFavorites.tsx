@@ -13,7 +13,7 @@ import { useTradersQuery } from "@shotgun/hooks/perps"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { PerpsTable, TraderInsights } from "../../perps/_components"
-import TraderCard, { SkeletonTraderCard } from "../../perps/_components/TraderCard"
+import PerpsCard, { SkeletonTraderCard } from "../../perps/_components/PerpsCard"
 import Card from "~/components/Card"
 
 import { TraderType } from "@shotgun/types"
@@ -71,7 +71,7 @@ const PerpsFavorites = () => {
           {tradersQuery.isLoading
             ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
             : tradersQuery.data?.response.map((trader, index) => (
-                <TraderCard key={index} data={trader} />
+                <PerpsCard key={index} data={trader} />
               ))}
         </div>
       )}

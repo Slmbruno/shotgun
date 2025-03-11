@@ -58,22 +58,22 @@ export function getEllapsedTime(timestamp: number): string {
   }
 }
 
-export function getPerpsTag(vol: number, description?: boolean) {
+export function getPerpsTag(vol: number) {
   if (vol > 500_000) {
-    return `🐋${description ? " WHALE" : ""}`
+    return `🐋`
   } else if (vol > 100_000) {
-    return `🦈${description ? " SHARK" : ""}`
+    return `🦈`
   }
 
-  return `🐟${description ? " FISH" : ""}`
+  return `🐟`
 }
 
-export function getSpotTag(vol: number, description?: boolean) {
+export function getSpotTag(vol: number) {
   if (vol > 100_000) {
-    return `🐋${description ? " WHALE" : ""}`
+    return `🐋`
   } else if (vol > 1_000) {
-    return `🦈${description ? " SHARK" : ""}`
+    return `🦈`
   }
 
-  return `🐟${description ? " FISH" : ""}`
+  return `🐟`
 }

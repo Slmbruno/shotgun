@@ -47,7 +47,7 @@ const TokenSelectDialog = ({ token, className = "", onSubmit }: Props) => {
         <ChevronDown className="size-4 stroke-muted-foreground" />
       </DialogTrigger>
 
-      <DialogContent className="h-[40%]">
+      <DialogContent className="h-[70%]">
         <div className="p-4">
           <Input
             className="w-full border-none hover:bg-transparent"

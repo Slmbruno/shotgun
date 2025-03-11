@@ -39,7 +39,7 @@ type Props = {
   data: TraderStats
 }
 
-const TraderCard = ({ data }: Props) => {
+const PerpsCard = ({ data }: Props) => {
   const router = useRouter()
 
   const handleRowClick = () => {
@@ -63,7 +63,7 @@ const TraderCard = ({ data }: Props) => {
           >
             <p className="truncate">{formatAddress(data.wallet_address)}</p>
           </button>
-          <p>{getPerpsTag(data.avg_volume)}</p>
+          <p className="text-[9px] leading-none">{getPerpsTag(data.avg_volume)}</p>
           <FavoritesButton traderAddress={data.wallet_address} size={12} type={TraderType.PERPS} />
         </div>
 
@@ -110,4 +110,4 @@ const TraderCard = ({ data }: Props) => {
   )
 }
 
-export default TraderCard
+export default PerpsCard

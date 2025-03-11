@@ -73,7 +73,7 @@ const WalletRow = ({ wallet }: Props) => {
 
         <FeatureEnabled featureFlag="QA_TESTING">
           <div className="flex flex-1 items-center justify-end gap-4">
-            <DepositDialog title="Deposit" variant />
+            <DepositDialog title="Deposit" variant address={wallet.address} />
             <WithdrawDialog wallet={wallet} />
             <WalletSettingsSheet wallet={wallet} />
           </div>
@@ -118,7 +118,7 @@ const WalletRow = ({ wallet }: Props) => {
           </Badge>
         </div>
 
-        <div className="mb-4 mt-3 flex justify-between">
+        <div className="mt-3 flex justify-between">
           <p className="text-muted-foreground">Balance:</p>
 
           <div className="flex items-center gap-1">
@@ -128,8 +128,8 @@ const WalletRow = ({ wallet }: Props) => {
         </div>
 
         <FeatureEnabled featureFlag="QA_TESTING">
-          <div className="flex flex-1 items-center gap-2">
-            <DepositDialog title="Deposit" variant />
+          <div className="mt-4 flex flex-1 items-center gap-2">
+            <DepositDialog title="Deposit" variant address={wallet.address} />
             <WithdrawDialog wallet={wallet} />
             <WalletSettingsSheet wallet={wallet} />
           </div>

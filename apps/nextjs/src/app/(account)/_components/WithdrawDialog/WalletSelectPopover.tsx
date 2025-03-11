@@ -24,7 +24,7 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
         <ChevronsUpDown size={20} />
       </PopoverTrigger>
 
-      <PopoverContent align="end" alignOffset={-12} className="w-[478px]">
+      <PopoverContent align="end" alignOffset={-12}>
         <div className="flex flex-col p-1">
           {wallets
             .filter((wallet) => wallet.address !== walletAddress)

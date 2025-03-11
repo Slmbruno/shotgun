@@ -5,11 +5,7 @@ export const metadata = {
 }
 
 const Perps = () => {
-  return (
-    <div className="flex size-full flex-col">
-      <Dashboard />
-    </div>
-  )
+  return <Dashboard />
 }
 
 export default Perps

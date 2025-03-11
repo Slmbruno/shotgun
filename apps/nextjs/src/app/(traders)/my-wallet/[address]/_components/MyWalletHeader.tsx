@@ -65,10 +65,12 @@ const MyWalletHeader = () => {
                 <p className="text-muted-foreground">Wallet Balance · Solana</p>
               </div>
 
-              <div className="flex gap-4">
-                <DepositDialog />
-                {myWallet && <WithdrawDialog wallet={myWallet} />}
-              </div>
+              {myWallet && (
+                <div className="flex gap-4">
+                  <DepositDialog address={myWallet.address} />
+                  <WithdrawDialog wallet={myWallet} />
+                </div>
+              )}
             </FeatureEnabled>
 
             <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
@@ -164,8 +166,12 @@ const MyWalletHeader = () => {
 
       {showAdvancedView && (
         <div className="flex justify-between gap-4 p-3">
-          <DepositDialog />
-          {myWallet && <WithdrawDialog wallet={myWallet} />}
+          {myWallet && (
+            <>
+              <DepositDialog address={myWallet.address} />
+              <WithdrawDialog wallet={myWallet} />
+            </>
+          )}
         </div>
       )}
 

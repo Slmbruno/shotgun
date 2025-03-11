@@ -86,7 +86,7 @@ const ProfilePage = () => {
               </div>
 
               <div className="flex w-full gap-4">
-                <DepositDialog />
+                <DepositDialog address={wallet.address} />
                 <WithdrawDialog wallet={wallet} />
               </div>
             </div>

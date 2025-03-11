@@ -27,9 +27,9 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FiltersSheet from "./FiltersSheet"
 import FlashBuySheet from "./FlashBuySheet"
 import InsightsDrawer from "./InsightsDrawer"
+import PerpsCard, { SkeletonTraderCard } from "./PerpsCard"
 import PerpsTable from "./PerpsTable"
 import SortDrawer from "./SortDrawer"
-import TraderCard, { SkeletonTraderCard } from "./TraderCard"
 import TraderInsights from "./TraderInsights"
 
 const Dashboard = () => {
@@ -60,7 +60,7 @@ const Dashboard = () => {
     filters: Object.values(filters).filter((filter) => filter.isActive),
   })
 
-  if (isDesktop)
+  if (isDesktop) {
     return (
       <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
         <FeatureEnabled featureFlag="QA_TESTING">
@@ -90,6 +90,7 @@ const Dashboard = () => {
         </div>
       </div>
     )
+  }
 
   return (
     <div className="flex size-full flex-col">
@@ -102,17 +103,19 @@ const Dashboard = () => {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="discovery">Discovery</SelectItem>
-            <SelectItem value="favorites">Favorites</SelectItem>
+            <SelectItem value="discovery">Perps Discovery</SelectItem>
+            <SelectItem value="favorites">Perps Favorites</SelectItem>
           </SelectContent>
         </Select>
 
         <div className="flex">
           <InsightsDrawer />
 
-          <div className="p-2">
-            <Zap size={16} />
-          </div>
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <div className="p-2">
+              <Zap size={16} />
+            </div>
+          </FeatureEnabled>
 
           <SortDrawer />
 
@@ -137,7 +140,7 @@ const Dashboard = () => {
             {tradersQuery.isLoading
               ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
               : tradersQuery.data?.response.map((trader, index) => (
-                  <TraderCard key={index} data={trader} />
+                  <PerpsCard key={index} data={trader} />
                 ))}
           </>
         )}

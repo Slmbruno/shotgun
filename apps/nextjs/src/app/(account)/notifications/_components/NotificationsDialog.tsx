@@ -4,7 +4,7 @@ import React, { useState } from "react"
 import { Popover } from "@radix-ui/react-popover"
 import { Bell } from "lucide-react"
 
-import { useGlobalActivityFeedQuery } from "~/app/overview/_hooks"
+import { useGlobalActivityFeedQuery } from "~/app/(_qa-testing)/overview/_hooks"
 
 import { ActivityFeed } from "~/app/(traders)/perps/_components"
 import { Button } from "~/components/ui"

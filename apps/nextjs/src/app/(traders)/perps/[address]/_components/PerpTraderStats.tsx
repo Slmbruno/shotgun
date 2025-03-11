@@ -88,12 +88,12 @@ const PerpTraderStats = () => {
 
       <div className="flex justify-between">
         <div>
-          <p className="text-[#ABAEB9]">AVG. SIZE</p>
+          <p className="text-muted-foreground">AVG. SIZE</p>
           <div></div>
         </div>
 
         <div>
-          <p className="text-[#ABAEB9]">TRADES</p>
+          <p className="text-muted-foreground">TRADES</p>
 
           <div>
             {tierStatsQuery.isLoading ? (
@@ -111,7 +111,7 @@ const PerpTraderStats = () => {
         </div>
 
         <div>
-          <p className="text-[#ABAEB9]">WIN RATE</p>
+          <p className="text-muted-foreground">WIN RATE</p>
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (

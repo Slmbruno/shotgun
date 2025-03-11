@@ -13,16 +13,13 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { useAccountStore } from "@shotgun/zustand"
-
 type Props = {
   title?: string
   variant?: boolean
+  address: string
 }
 
-const DepositDialog = ({ title, variant }: Props) => {
-  const wallet = useAccountStore((s) => s.wallet)
-
+const DepositDialog = ({ address, title, variant }: Props) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -70,8 +67,8 @@ const DepositDialog = ({ title, variant }: Props) => {
 
           <div className="w-full px-4 pb-4">
             <Button variant="outline" className="w-full gap-4">
-              {wallet?.address}
-              <CopyButton text={wallet?.address ?? ""} />
+              {address}
+              <CopyButton text={address} />
             </Button>
           </div>
         </div>

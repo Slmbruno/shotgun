@@ -1,11 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../hooks/useCurrenciesApi"
-
 import { ActivityFeed } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { apiBaseUrl } from "~/constants"
 import { queryKeys } from "../queryKeys"
 
 const useGlobalActivityFeedQuery = (

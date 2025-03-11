@@ -46,7 +46,7 @@ const SpotTradersPage = () => {
     traderAddresses: undefined,
   })
 
-  if (isDesktop)
+  if (isDesktop) {
     return (
       <div className="flex size-full flex-col gap-3 px-6 pb-6 pt-2">
         <FeatureEnabled featureFlag="QA_TESTING">
@@ -72,6 +72,7 @@ const SpotTradersPage = () => {
         </div>
       </div>
     )
+  }
 
   return (
     <div className="flex size-full flex-col">
@@ -84,17 +85,20 @@ const SpotTradersPage = () => {
             <SelectValue placeholder="Sort by" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="discovery">Discovery</SelectItem>
-            <SelectItem value="favorites">Favorites</SelectItem>
+            <SelectItem value="discovery">Spot Discovery</SelectItem>
+            <SelectItem value="favorites">Spot Favorites</SelectItem>
           </SelectContent>
         </Select>
 
         <div className="flex">
-          <div className="p-2">
-            <Zap size={16} />
-          </div>
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <div className="p-2">
+              <Zap size={16} />
+            </div>
+          </FeatureEnabled>
 
           {/* <SortDrawer /> */}
+
           <FiltersSheet
             filters={filters}
             setFilters={setFilters}
