@@ -4,8 +4,7 @@ import HighchartsReact, { HighchartsReactRefObject } from "highcharts-react-offi
 import noData from "highcharts/modules/no-data-to-display"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useCurrencyFormatter } from "../../../hooks"
-import { useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
+import { useCurrencyFormatter, useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import { useOITimeSeriesQueries } from "@shotgun/hooks/open-interest"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 

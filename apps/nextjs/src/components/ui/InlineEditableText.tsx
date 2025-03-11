@@ -1,10 +1,11 @@
 import { useState } from "react"
-import { Edit } from "lucide-react" // Ensure you have Lucide installed or replace with your icon
+import { Pen } from "lucide-react" // Ensure you have Lucide installed or replace with your icon
 
 type Props = {
   text: string
   onUpdate: (name: string) => void
 }
+
 const InlineEditableText = ({ text, onUpdate }: Props) => {
   const [name, setName] = useState(text)
   const [isEditing, setIsEditing] = useState(false)
@@ -46,7 +47,7 @@ const InlineEditableText = ({ text, onUpdate }: Props) => {
       )}
 
       <button onClick={() => setIsEditing(true)}>
-        <Edit size={16} className="stroke-muted-foreground hover:stroke-white" />
+        <Pen size={16} className="stroke-muted-foreground hover:stroke-white" />
       </button>
     </div>
   )

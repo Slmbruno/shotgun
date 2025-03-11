@@ -1,7 +1,7 @@
 import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Skeleton } from "~/components/ui"
 

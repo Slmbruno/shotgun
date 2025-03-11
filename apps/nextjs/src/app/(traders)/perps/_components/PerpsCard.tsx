@@ -74,18 +74,20 @@ const PerpsCard = ({ data }: Props) => {
 
       <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
-          <p className="whitespace-nowrap text-xs text-muted-foreground">TRADES</p>
-          <div className="flex gap-1">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">AVG VOL</p>
+          <div className="flex gap-1"></div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-xs text-muted-foreground">WIN RATE</p>
+
+          <div className="flex">
+            <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
             <p>
               {formatAmount(data.trade_count, { abbreviate: true, precision: 1 })}{" "}
               <span className="text-xs text-muted-foreground">{data.wins + "/" + data.losses}</span>
             </p>
           </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <p className="whitespace-nowrap text-xs text-muted-foreground">WIN RATE</p>
-          <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
         </div>
       </div>
 

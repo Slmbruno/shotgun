@@ -3,8 +3,8 @@ import { useParams } from "next/navigation"
 import { ChevronUp, EllipsisVertical, Share2 } from "lucide-react"
 
 import useMyWalletParams from "../_hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import usePerpTraderParams from "~/app/(traders)/perps/[address]/_hooks/usePerpTraderParams"
-import { useCurrencyFormatter } from "~/hooks"
 
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
 import WithdrawDialog from "~/app/(account)/_components/WithdrawDialog"

@@ -4,8 +4,8 @@ import React, { useState } from "react"
 import { useParams } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useSpotTradeDetailsQuery } from "@shotgun/hooks/spot"
-import { useCurrencyFormatter } from "~/hooks"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"

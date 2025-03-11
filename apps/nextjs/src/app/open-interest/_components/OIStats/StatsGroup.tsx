@@ -1,6 +1,6 @@
 import { UseQueryResult } from "@tanstack/react-query"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Image, Skeleton } from "~/components/ui"
 

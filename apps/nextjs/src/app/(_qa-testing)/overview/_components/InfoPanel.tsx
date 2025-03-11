@@ -4,8 +4,8 @@ import React from "react"
 
 import useGlobalActivityFeedQuery from "../_hooks/useGlobalActivityFeedQuery"
 
-import ConnectButton from "../../../components/ConnectButton"
 import { ActivityFeed } from "~/app/(traders)/perps/_components"
+import ConnectButton from "~/components/ConnectButton"
 import ExpandableCard from "~/components/ExpandableCard"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"

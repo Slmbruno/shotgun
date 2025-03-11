@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import TokenSelectDialog, { BuyToken } from "~/app/(traders)/_components/TokenSelectDialog"
 import Loader from "~/components/Loader"

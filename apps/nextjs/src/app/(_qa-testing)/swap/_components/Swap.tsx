@@ -11,7 +11,7 @@ import {
   Wallet,
 } from "lucide-react"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { ConnectWalletDialog } from "../../proposals/_components/Modals"
 import TokenSelectDialog, { BuyToken } from "~/app/(traders)/_components/TokenSelectDialog"

@@ -5,9 +5,8 @@ import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useSeriesMinMax } from "@shotgun/hooks"
+import { useCurrencyFormatter, useSeriesMinMax } from "@shotgun/hooks"
 import { useSpotTradeDetailsTimeSeriesQuery } from "@shotgun/hooks/spot"
-import { useCurrencyFormatter } from "~/hooks"
 
 import Loader from "~/components/Loader"
 import { TabSwitch } from "~/components/ui"

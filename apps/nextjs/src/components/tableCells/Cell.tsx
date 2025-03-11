@@ -2,7 +2,7 @@
 
 import React from "react"
 
-import { useCurrencyFormatter } from "../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"

@@ -2,7 +2,7 @@
 
 import React from "react"
 
-import { useCurrencyFormatter } from "../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Trade } from "@shotgun/types"
 

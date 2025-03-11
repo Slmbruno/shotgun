@@ -2,8 +2,8 @@ import React from "react"
 import { Separator } from "@radix-ui/react-separator"
 import { ArrowUpRight } from "lucide-react"
 
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useAllocation, useBalances, usePulsarApi } from "@shotgun/hooks/pulsar"
-import { useCurrencyFormatter } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 

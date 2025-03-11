@@ -1,12 +1,12 @@
 import React from "react"
 
-import { useCurrencyFormatter } from "../../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
-import ConnectButton from "../../../components/ConnectButton"
-import { Separator, Skeleton } from "../../../components/ui"
+import ConnectButton from "~/components/ConnectButton"
+import { Separator, Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { useAccountStore } from "@shotgun/zustand"

@@ -4,7 +4,7 @@ import React from "react"
 import { Users } from "lucide-react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import VaultsTable from "./_components/VaultsTable"
 import { FeatureEnabled } from "~/components/FeatureEnabled"

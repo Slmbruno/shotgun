@@ -2,7 +2,7 @@ import React from "react"
 import { Row } from "@tanstack/react-table"
 import { Lock } from "lucide-react"
 
-import { useCurrencyFormatter } from "../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Trade } from "@shotgun/types"
 

@@ -4,8 +4,8 @@ import React from "react"
 import Link from "next/link"
 import { ArrowUpRight, CheckCircle, CircleOff } from "lucide-react"
 
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
-import { useCurrencyFormatter } from "~/hooks"
 import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import DepositDialog from "../_components/DepositDialog"

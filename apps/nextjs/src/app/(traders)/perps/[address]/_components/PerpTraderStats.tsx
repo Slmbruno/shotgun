@@ -2,9 +2,9 @@ import React from "react"
 import { useParams } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
-import { useCurrencyFormatter } from "~/hooks"
 
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
@@ -19,7 +19,7 @@ import {
 
 import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
-import { formatPercentage } from "@shotgun/utils/format"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl, shotgunApiBaseUrl } from "~/constants"
 import PnLTimeSeries from "./PnLTimeSeries"
@@ -88,8 +88,8 @@ const PerpTraderStats = () => {
 
       <div className="flex justify-between">
         <div>
-          <p className="text-muted-foreground">AVG. SIZE</p>
-          <div></div>
+          <p className="text-muted-foreground">AVG. VOL</p>
+          <div>{formatAmount(tierStatsQuery.data?.avg_volume, { abbreviate: true })}</div>
         </div>
 
         <div>
@@ -135,7 +135,9 @@ const PerpTraderStats = () => {
           {getTimeDifference(tierStatsQuery.data?.last_closed_trade)}
         </Wrapper>
         <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
-        <Wrapper title="Avg. Volume">{formatCurrency(tierStatsQuery.data?.avg_volume)}</Wrapper>
+        <Wrapper title="Avg. Volume">
+          {formatCurrency(tierStatsQuery.data?.avg_volume ?? 0)}
+        </Wrapper>
         <Wrapper title="Runtime">
           {getTimeDifference(tierStatsQuery.data?.first_open_trade)}
         </Wrapper>

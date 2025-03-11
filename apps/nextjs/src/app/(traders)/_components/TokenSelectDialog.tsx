@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import { ChevronDown, Search, Verified } from "lucide-react"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Button, Image, Input } from "~/components/ui"
 import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/Dialog"

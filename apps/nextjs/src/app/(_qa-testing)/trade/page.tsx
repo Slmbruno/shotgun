@@ -4,8 +4,7 @@ import { useState } from "react"
 import Head from "next/head"
 import { Settings } from "lucide-react"
 
-import { useCurrencyFormatter } from "../../../hooks"
-import { useMarketTokens } from "@shotgun/hooks"
+import { useCurrencyFormatter, useMarketTokens } from "@shotgun/hooks"
 
 import ConnectButton from "../../../components/ConnectButton"
 import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../../components/ui"

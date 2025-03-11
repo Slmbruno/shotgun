@@ -3,7 +3,7 @@
 import React from "react"
 import { Skull } from "lucide-react"
 
-import { useCurrencyFormatter } from "../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Trade, TradeStatus } from "@shotgun/types"
 

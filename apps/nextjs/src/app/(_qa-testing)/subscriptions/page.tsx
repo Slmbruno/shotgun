@@ -3,7 +3,7 @@
 import React, { useState } from "react"
 import { CheckCircle } from "lucide-react"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Button, TabSwitch } from "~/components/ui"
 

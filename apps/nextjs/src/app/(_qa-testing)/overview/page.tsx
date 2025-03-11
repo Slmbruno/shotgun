@@ -3,17 +3,11 @@
 import { useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
-import { Book, Radio, User } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import useGlobalActivityFeedQuery from "./_hooks/useGlobalActivityFeedQuery"
 
-import BottomMenu, { BottomMenuRoute } from "../../components/BottomMenu"
-import PerpsSwitch from "../../components/PerpsSwitch"
-import { Image } from "../../components/ui"
-import * as Select from "../../components/ui/Select"
-import CopiersTable from "../(_qa-testing)/copy-trade/_components/CopiersTable"
-import { ActivityFeed } from "../(traders)/perps/_components"
+import CopiersTable from "../copy-trade/_components/CopiersTable"
 import {
   FollowersTable,
   MarketStatsTable,
@@ -24,7 +18,18 @@ import {
 import InfoPanel from "./_components/InfoPanel"
 import Referrals from "./_components/Referrals"
 import AddCommentDialog from "./_components/SocialFeed/AddCommentDialog"
+import { ActivityFeed } from "~/app/(traders)/perps/_components"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
+import PerpsSwitch from "~/components/PerpsSwitch"
+import { Image } from "~/components/ui"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -56,15 +61,8 @@ const Wrapper = ({
   </div>
 )
 
-const navItems: BottomMenuRoute[] = [
-  { text: "Overview", Icon: User },
-  { text: "My Orders", Icon: Book },
-  { text: "Referrals", Icon: Radio },
-  { text: "Feed", Icon: Radio },
-]
-
 function Overview() {
-  const [selected, setSelected] = useState("Overview")
+  const [selected] = useState("Overview")
   const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
   const isDesktop = useIsDesktop()
@@ -84,21 +82,21 @@ function Overview() {
               <h1 className="text-2xl">Overview</h1>
 
               {env.NEXT_PUBLIC_DEV_ENV === "true" && (
-                <Select.Select
+                <Select
                   value={protocol ?? "All"}
                   onValueChange={(val: ProtocolKeys | "All") =>
                     setProtocol(val === "All" ? null : val)
                   }
                 >
-                  <Select.SelectTrigger size="sm" className="lg:w-28">
-                    <Select.SelectValue />
-                  </Select.SelectTrigger>
-                  <Select.SelectContent>
-                    <Select.SelectGroup>
-                      <Select.SelectItem value="All">All</Select.SelectItem>
+                  <SelectTrigger size="sm" className="lg:w-28">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="All">All</SelectItem>
 
                       {envEnabledProtocols.map((entry, idx) => (
-                        <Select.SelectItem value={entry} key={idx}>
+                        <SelectItem value={entry} key={idx}>
                           <div className="flex items-center gap-2">
                             <Image
                               alt=""
@@ -109,11 +107,11 @@ function Overview() {
                             />
                             {PROTOCOLS[entry].name}
                           </div>
-                        </Select.SelectItem>
+                        </SelectItem>
                       ))}
-                    </Select.SelectGroup>
-                  </Select.SelectContent>
-                </Select.Select>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
               )}
             </div>
 
@@ -198,13 +196,13 @@ function Overview() {
             <div className="mb-4 flex items-center justify-between px-4 py-3">
               <PerpsSwitch />
 
-              <Select.Select
+              <Select
                 value={protocol ?? "All"}
                 onValueChange={(val: ProtocolKeys | "All") =>
                   setProtocol(val === "All" ? null : val)
                 }
               >
-                <Select.SelectTrigger size="sm" className="lg:w-28">
+                <SelectTrigger size="sm" className="lg:w-28">
                   <div className="flex items-center gap-2">
                     {protocol && (
                       <Image
@@ -213,12 +211,12 @@ function Overview() {
                         className="size-4 shrink-0 rounded-full"
                       />
                     )}
-                    <Select.SelectValue />
+                    <SelectValue />
                   </div>
-                </Select.SelectTrigger>
-                <Select.SelectContent>
-                  <Select.SelectGroup>
-                    <Select.SelectItem value="All">All Protocols</Select.SelectItem>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="All">All Protocols</SelectItem>
 
                     {envEnabledProtocols.map((entry, idx) => (
                       <div key={idx} className="flex items-center gap-2">
@@ -227,12 +225,12 @@ function Overview() {
                           src={PROTOCOLS[entry].image}
                           className="size-4 shrink-0 rounded-full"
                         />
-                        <Select.SelectItem value={entry}>{PROTOCOLS[entry].name}</Select.SelectItem>
+                        <SelectItem value={entry}>{PROTOCOLS[entry].name}</SelectItem>
                       </div>
                     ))}
-                  </Select.SelectGroup>
-                </Select.SelectContent>
-              </Select.Select>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="grid grid-cols-1 gap-x-7 gap-y-6 xl:grid-cols-2">
@@ -264,8 +262,6 @@ function Overview() {
           <ActivityFeed query={activityFeedQuery} />
         )}
       </div>
-
-      <BottomMenu navItems={navItems} initialState={[selected, setSelected]} />
     </div>
   )
 }

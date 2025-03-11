@@ -3,7 +3,7 @@
 import React from "react"
 import { Filter, Globe, Pill, Telescope, Twitter, Zap } from "lucide-react"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { calculateTimeElapsed } from "../../token-discovery/_components/TokensTable/columns"
 import { Button, Image } from "~/components/ui"

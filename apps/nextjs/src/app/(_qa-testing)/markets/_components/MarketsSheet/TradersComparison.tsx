@@ -1,7 +1,7 @@
 import React, { useMemo } from "react"
 import { Crown } from "lucide-react"
 
-import { useCurrencyFormatter } from "../../../../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { AvgTraderStats, AvgTraderStatsKeys } from "@shotgun/types"
 import { cn } from "@shotgun/utils"

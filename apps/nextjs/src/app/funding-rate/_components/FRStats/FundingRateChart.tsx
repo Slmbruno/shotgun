@@ -6,9 +6,8 @@ import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
+import { useCurrencyFormatter, useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import { useFRTimeSeriesByProtocolQuery } from "@shotgun/hooks/funding-rate"
-import { useCurrencyFormatter } from "~/hooks"
 
 import Loader from "~/components/Loader"
 import {

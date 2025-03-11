@@ -2,7 +2,7 @@
 
 import React from "react"
 
-import { useCurrencyFormatter } from "../../../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { OIEntry } from "@shotgun/types/open-interest"
 import { ProtocolKeys } from "@shotgun/types/protocols"

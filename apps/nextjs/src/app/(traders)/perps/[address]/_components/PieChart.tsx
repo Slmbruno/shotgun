@@ -3,7 +3,7 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import variablePie from "highcharts/modules/variable-pie"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"

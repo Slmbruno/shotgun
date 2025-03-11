@@ -4,8 +4,7 @@ import HighchartsReact from "highcharts-react-official"
 import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 
-import { useCurrencyFormatter } from "../hooks"
-import { useSeriesMinMax } from "@shotgun/hooks"
+import { useCurrencyFormatter, useSeriesMinMax } from "@shotgun/hooks"
 
 import { TimeSeriesEvent, TimeSeriesMap } from "@shotgun/types/timeSeries"
 import { formatPercentage } from "@shotgun/utils/format"

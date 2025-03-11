@@ -1,9 +1,9 @@
 import React from "react"
 
 import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
 import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
-import { useCurrencyFormatter } from "~/hooks"
 
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
@@ -160,7 +160,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           {statsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-full" />
           ) : (
-            <p>{formatCurrency(statsQuery.data?.avg_order)}</p>
+            <p>{formatCurrency(statsQuery.data?.avg_order ?? 0)}</p>
           )}
         </div>
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">

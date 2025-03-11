@@ -1,7 +1,7 @@
 import React from "react"
 
 import { OIByTokensAndProtocols } from "../../_hooks/useOpenInterestByTokensAndProtocols"
-import { useCurrencyFormatter } from "../../../../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Image } from "../../../../../components/ui"
 

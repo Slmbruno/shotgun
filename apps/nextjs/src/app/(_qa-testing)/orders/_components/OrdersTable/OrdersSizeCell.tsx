@@ -1,6 +1,6 @@
 import React from "react"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { SizeCell } from "~/components/tableCells"
 

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useCurrencyFormatter } from "~/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import WalletsTable from "./_components/WalletsTable"
 import Identicon from "~/components/Identicon"

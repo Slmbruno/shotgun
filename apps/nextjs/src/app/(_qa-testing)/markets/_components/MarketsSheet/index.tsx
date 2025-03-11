@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react"
 
 import { useAvgTraderStatsAggregatedQuery, useOpenInterestByTokensAndProtocols } from "../../_hooks"
-import { useCurrencyFormatter } from "../../../../../hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useTradesQuery } from "@shotgun/hooks/perps"
 
 import TreeMapChart from "../../../../../components/TreeMapChart"
