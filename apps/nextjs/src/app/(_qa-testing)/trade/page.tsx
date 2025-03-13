@@ -15,7 +15,7 @@ import { StockChart } from "./_components"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const tabs = ["Routes", "Order Book"] as const
@@ -34,7 +34,7 @@ function Trade() {
 
   const isDesktop = useIsDesktop()
 
-  const { data: tokens } = useMarketTokens(apiBaseUrl)
+  const { data: tokens } = useMarketTokens(perpsApiBaseUrl)
   const { formatCurrency } = useCurrencyFormatter()
 
   const wallet = useAccountStore((s) => s.wallet)

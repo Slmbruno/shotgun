@@ -26,7 +26,7 @@ import { Trade, TradeStatus } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 interface Props {
   address: string
@@ -35,7 +35,7 @@ interface Props {
 const MIN_COLUMN_WIDTHS = [80, 80, 80, 80, 80, 80]
 
 const OpenOrdersTable = ({ address }: Props) => {
-  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
     address,
     protocol: null,
   })

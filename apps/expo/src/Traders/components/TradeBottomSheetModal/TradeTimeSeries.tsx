@@ -9,14 +9,14 @@ import { Text } from "~/components/ui/text"
 import { Trade, TradeStatus } from "@shotgun/types"
 import { TimeSeriesEvents, TimeSeriesMap } from "@shotgun/types/timeSeries"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   trade: Trade
 }
 
 const TradeTimeSeries = ({ trade }: Props) => {
-  const { data, isLoading } = useTradeTimeSeries(apiBaseUrl, { tradeId: trade.id })
+  const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, { tradeId: trade.id })
 
   const { timeSeriesData } = useMemo(() => {
     if (isLoading || !data)

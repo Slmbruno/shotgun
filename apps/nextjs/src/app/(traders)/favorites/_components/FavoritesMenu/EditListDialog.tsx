@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "~/components/ui/Dialog"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 
 const FormSchema = z.object({
   name: z.string().min(1, { message: "Required" }),
@@ -43,7 +43,7 @@ const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
     defaultValues: { name: name },
   })
 
-  const updateListMutation = useUpdateListMutation(shotgunApiBaseUrl)
+  const updateListMutation = useUpdateListMutation(apiBaseUrl)
 
   const onSubmit = (data: Form) => {
     updateListMutation.mutate({ id, name: data.name }, { onSettled: () => setIsOpen(false) })

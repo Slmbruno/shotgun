@@ -24,7 +24,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatPercentage } from "@shotgun/utils/format"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { defaultChartOptions } from "../../../../constants/charts"
 
 if (typeof Highcharts === "object") {
@@ -51,8 +51,12 @@ const FundingRateChart = ({ token, protocols }: Props) => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
-  const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery(apiBaseUrl, { tier, token, protocols })
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(perpsApiBaseUrl, { token, tier })
+  const frTimeSeriesQuery = useFRTimeSeriesByProtocolQuery(perpsApiBaseUrl, {
+    tier,
+    token,
+    protocols,
+  })
 
   const data = useMemo(
     () =>

@@ -10,7 +10,6 @@ import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useDebounce } from "@shotgun/hooks"
 import { useOIQuery } from "@shotgun/hooks/open-interest"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import ExchangesDialog from "../../../../components/ExchangesDialog"
 import { Button, Image, Input, Skeleton, TabButton } from "../../../../components/ui"
@@ -30,6 +29,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import OICell from "./OICell"
@@ -57,7 +57,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const favorites = useSettingsStore((s) => s.favorites.oi)
   const { toggleOIFavorite } = useSettingsStore((s) => s.actions)
 
-  const { data: tableData, isLoading } = useOIQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useOIQuery(perpsApiBaseUrl, {
     exchange: primaryTab,
     protocols,
     side: "BOTH",

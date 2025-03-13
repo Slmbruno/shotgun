@@ -19,14 +19,14 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/
 
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 const Combobox = () => {
   const [selectedToken, setSelectedToken] = useQueryState("token", parseAsString.withDefault("BTC"))
 
   const [open, setOpen] = useState(false)
 
-  const { data: tokens } = useMarketTokens(apiBaseUrl)
+  const { data: tokens } = useMarketTokens(perpsApiBaseUrl)
 
   const token = Object.values(tokens ?? {}).find((token) => token.denom === selectedToken)
 

@@ -18,7 +18,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 
 import { PerpToken } from "@shotgun/types/perps"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import TokenFilter from "./TokenFilter"
 
 const SpotFilter = () => {
@@ -26,7 +26,7 @@ const SpotFilter = () => {
 
   const [open, setOpen] = useState(false)
 
-  const { data: tokens } = useMarketTokens(apiBaseUrl)
+  const { data: tokens } = useMarketTokens(perpsApiBaseUrl)
 
   return (
     <div>

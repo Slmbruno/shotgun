@@ -10,7 +10,7 @@ import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
 
 const ProtocolToggle = () => {
@@ -18,7 +18,7 @@ const ProtocolToggle = () => {
 
   const [{ protocol }, setParams] = usePerpTraderParams()
 
-  const perpsStatsQuery = useTierStatsQuery(apiBaseUrl, {
+  const perpsStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
     address,
     protocol: null,
     tier: Tier.ALL_TIME,

@@ -6,7 +6,6 @@ import { parseAsString, useQueryStates } from "nuqs"
 
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import PerpsTradeDetailsSheet from "../../../_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
@@ -26,6 +25,7 @@ import { Trade, TradeStatus } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
 
@@ -40,7 +40,10 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
 
   const [{ openTradeId }, setParams] = useQueryStates({ openTradeId: parseAsString })
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, { address, protocol })
+  const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
+    address,
+    protocol,
+  })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(

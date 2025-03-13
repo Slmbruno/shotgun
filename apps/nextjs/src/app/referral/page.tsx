@@ -6,7 +6,6 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "@shotgun/hooks/referrals"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Separator, Skeleton, TabButton } from "../../components/ui"
 import {
@@ -24,7 +23,7 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Tier, tierLabelMap } from "@shotgun/types"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 
 const GraphCard = ({
   title,
@@ -89,9 +88,9 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
 
-  const referralStatsQuery = useReferralStatsQuery(apiBaseUrl)
-  const userAccountQuery = useGetUserAccountQuery(shotgunApiBaseUrl)
-  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(apiBaseUrl, { tier })
+  const referralStatsQuery = useReferralStatsQuery(perpsApiBaseUrl)
+  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
+  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(perpsApiBaseUrl, { tier })
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []

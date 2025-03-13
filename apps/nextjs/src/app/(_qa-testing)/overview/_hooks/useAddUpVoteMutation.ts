@@ -1,10 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "../queryKeys"
 
 type InputArgs = {
@@ -19,7 +18,7 @@ const useAddUpVoteMutation = () => {
 
   return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ commentId }) => {
-      const url = new URL(`${apiBaseUrl}/user_account/add-upvote`)
+      const url = new URL(`${perpsApiBaseUrl}/user_account/add-upvote`)
 
       url.searchParams.append("wallet_address", wallet?.address ?? "")
       url.searchParams.append("comment_id", commentId)

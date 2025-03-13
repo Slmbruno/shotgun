@@ -1,11 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import { AggregationType, MarketGlobalStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "./queryKeys"
 
 export type GlobalStatsQueryArgs = {
@@ -18,7 +17,7 @@ const useGlobalStatsAggregatedQuery = (args: GlobalStatsQueryArgs) => {
   return useQuery<MarketGlobalStats[]>({
     queryKey: queryKeys.globalStatsAggregated(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/markets/global_stats_aggregated`)
+      const url = new URL(`${perpsApiBaseUrl}/markets/global_stats_aggregated`)
 
       url.searchParams.append("aggregate_by", args.aggregateBy.toString() || "")
       args.tokens.forEach((protocol) => url.searchParams.append("tokens", protocol))

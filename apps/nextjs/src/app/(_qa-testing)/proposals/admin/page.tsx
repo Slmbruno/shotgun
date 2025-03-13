@@ -55,7 +55,7 @@ export default ProposalsAdminPage
 // }) => {
 //   const token = query.a
 
-//   const authData = await fetch(`${apiBaseUrl}/users/admin/${token}`)
+//   const authData = await fetch(`${perpsApiBaseUrl}/users/admin/${token}`)
 //     .then((res) => {
 //       if (!res.ok) return null
 

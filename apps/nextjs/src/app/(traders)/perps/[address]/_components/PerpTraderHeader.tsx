@@ -21,7 +21,7 @@ import { Tier, TraderType } from "@shotgun/types"
 import { getPerpsTag, getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { apiBaseUrl, shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import CopyTradeSheet from "./CopyTradeSheet"
@@ -32,10 +32,10 @@ const PerpTraderHeader = () => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const { mutate: updateFavorite } = useUpdateFavoriteMutation(shotgunApiBaseUrl)
-  const favoritesQuery = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
+  const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl)
+  const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
-  const perpsStatsQuery = useTierStatsQuery(apiBaseUrl, {
+  const perpsStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
     address,
     protocol: null,
     tier: Tier.ALL_TIME,
@@ -134,10 +134,13 @@ const PerpTraderHeader = () => {
             <div className="flex items-center gap-1">
               {favoritesQuery.isLoading ? (
                 <Skeleton className="h-5 w-24" />
+              ) : favoriteUser ? (
+                <InlineEditableText
+                  text={favoriteUser.name ?? formatAddress(address)}
+                  onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
+                />
               ) : (
-                <p className="truncate">
-                  {favoriteUser ? favoriteUser.name : formatAddress(address)}
-                </p>
+                <p className="truncate">{formatAddress(address)}</p>
               )}
 
               <div className="grid size-6 place-content-center rounded-full">

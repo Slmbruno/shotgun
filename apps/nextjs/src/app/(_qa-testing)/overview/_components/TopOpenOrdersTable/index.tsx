@@ -30,7 +30,7 @@ import { SortDir, Trade } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const
@@ -53,7 +53,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
     tradeId: parseAsString,
   })
 
-  const { data: tableData, isLoading } = useTradesQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useTradesQuery(perpsApiBaseUrl, {
     tokens: [],
     protocols: protocol ? [protocol] : [],
     isOpen,

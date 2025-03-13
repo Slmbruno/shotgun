@@ -8,7 +8,7 @@ import { useTraderGeneralStatsQuery } from "@shotgun/hooks/perps"
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 const gridSection: GridSectionConfig = {
   stroke: "#21263D",
@@ -24,7 +24,7 @@ type Props = {
 
 const Chart = ({ address, protocol }: Props) => {
   const pathname = usePathname()
-  const { data, isLoading } = useTraderGeneralStatsQuery(apiBaseUrl, { address, protocol })
+  const { data, isLoading } = useTraderGeneralStatsQuery(perpsApiBaseUrl, { address, protocol })
 
   // TODO: repeated
   const { labels, values } = useMemo(() => {

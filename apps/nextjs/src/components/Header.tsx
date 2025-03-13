@@ -12,6 +12,7 @@ import { cn } from "@shotgun/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import AccountMenu from "./AccountMenu"
+import { FeatureEnabled } from "./FeatureEnabled"
 import SearchBar from "./SearchBar"
 import SearchDialog from "./SearchDialog"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/Sheet"
@@ -92,9 +93,14 @@ const Header = () => {
 
         <div className="ml-auto flex items-center gap-4">
           <SearchBar />
+
           <div className="h-5 w-px bg-border-secondary" />
+
           <WalletsDropdown />
-          <NotificationsDialog />
+
+          <FeatureEnabled featureFlag="DEV_ENV">
+            <NotificationsDialog />
+          </FeatureEnabled>
           <AccountMenu />
         </div>
       </header>

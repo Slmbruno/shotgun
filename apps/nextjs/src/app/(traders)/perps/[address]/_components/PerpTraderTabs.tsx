@@ -13,7 +13,7 @@ import MainTab from "~/components/MainTab"
 
 import { TradeStatus } from "@shotgun/types"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import OpenOrdersTable from "./OpenOrdersTable"
 import OrdersHistoryTable from "./OrdersHistoryTable"
@@ -25,7 +25,7 @@ const PerpTraderTabs = () => {
   const { address } = useParams<{ address: string }>()
   const [{ protocol }] = usePerpTraderParams()
 
-  const tradesQuery = useTraderTradesQuery(apiBaseUrl, { address, protocol })
+  const tradesQuery = useTraderTradesQuery(perpsApiBaseUrl, { address, protocol })
   const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
 
   const tabs = useMemo(() => {

@@ -6,7 +6,6 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useGlobalLeaderboardQuery } from "@shotgun/hooks/referrals"
 import { useColumnVisibility } from "~/hooks"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -26,6 +25,7 @@ import { ReferralStats, SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
@@ -54,7 +54,7 @@ const GlobalReferralsTable = () => {
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const { data: tableData, isLoading } = useGlobalLeaderboardQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useGlobalLeaderboardQuery(perpsApiBaseUrl, {
     sortBy,
     sortDir,
     limit: pageSize,

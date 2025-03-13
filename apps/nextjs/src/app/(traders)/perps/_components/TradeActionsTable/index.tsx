@@ -22,7 +22,7 @@ import {
 import { SortDir, TradeAction } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
@@ -50,7 +50,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useTradeActionsQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useTradeActionsQuery(perpsApiBaseUrl, {
     id: tradeId,
     limit: PAGE_SIZE,
     offset: PAGE_SIZE * page,

@@ -4,7 +4,7 @@ import { ActivityFeed } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "../queryKeys"
 
 const useGlobalActivityFeedQuery = (
@@ -15,7 +15,7 @@ const useGlobalActivityFeedQuery = (
   return useQuery<ActivityFeed[]>({
     queryKey: queryKeys.globalActivityFeed(limit, protocol),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/global-activity-feed`)
+      const url = new URL(`${perpsApiBaseUrl}/global-activity-feed`)
 
       url.searchParams.append("limit", limit.toString())
       if (protocol) url.searchParams.append("protocol", protocol)

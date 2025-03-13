@@ -12,7 +12,6 @@ import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useDebounce } from "@shotgun/hooks"
 import { useFRQuery } from "@shotgun/hooks/funding-rate"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import ExchangesDialog from "../../../../components/ExchangesDialog"
 import SearchTokenDialog from "../../../../components/SearchTokenDialog"
@@ -33,6 +32,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import FRCell from "./FRCell"
@@ -59,7 +59,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
   const favorites = useSettingsStore((s) => s.favorites.fr)
   const { toggleFRFavorite } = useSettingsStore((s) => s.actions)
 
-  const { data: tableData, isLoading } = useFRQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useFRQuery(perpsApiBaseUrl, {
     exchange: primaryTab,
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,

@@ -19,7 +19,7 @@ import { Trade } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import ActionsCell from "./ActionsCell"
 import TimeCell from "./TimeCell"
 
@@ -32,7 +32,7 @@ interface Props {
 
 const TradeActionsTable = ({ trade }: Props) => {
   const [page] = useState(0)
-  const { data: tableData } = useTradeActionsQuery(apiBaseUrl, {
+  const { data: tableData } = useTradeActionsQuery(perpsApiBaseUrl, {
     id: trade.id,
     limit: PAGE_SIZE,
     offset: PAGE_SIZE * page,

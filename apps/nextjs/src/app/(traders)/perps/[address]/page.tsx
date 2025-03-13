@@ -14,9 +14,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const address = (await params).address
 
-  return {
-    title: `Perps Trader ${formatAddress(address)}`,
-  }
+  return { title: `Perps Trader ${formatAddress(address)}` }
 }
 
 const PerpTraderPage = () => {

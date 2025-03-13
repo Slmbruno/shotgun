@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { Proposal, ProposalSorting, ProposalStatus } from "../types"
 import { queryKeys } from "./queryKeys"
 
@@ -19,7 +18,7 @@ const useProposalsQuery = (args: Args) => {
   return useQuery<Proposal[]>({
     queryKey: queryKeys.adminProposalsSorted(args.status, args.sortingMode),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/proposals`)
+      const url = new URL(`${perpsApiBaseUrl}/proposals`)
 
       wallet && url.searchParams.append("wallet_address", wallet.address)
 

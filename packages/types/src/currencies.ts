@@ -29,3 +29,11 @@ export enum CurrencyKeys {
   KUJI = "KUJI",
   OSMO = "OSMO",
 }
+
+export type Currency = {
+  currency_id: string
+  name: string
+  denom: CurrencyKeys
+  image: string
+  price: number
+}

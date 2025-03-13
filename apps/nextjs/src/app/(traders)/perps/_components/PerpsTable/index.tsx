@@ -27,7 +27,7 @@ import { Pagination, SortDir, TraderStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
 
@@ -48,7 +48,7 @@ const PerpsTable = ({ query }: Props) => {
   const { resetPagination } = usePerpsStore((s) => s.actions)
 
   const { data: tableData, isLoading } = query
-  const { mutate: markAsSeen } = useSaveSeenWalletMutation(shotgunApiBaseUrl)
+  const { mutate: markAsSeen } = useSaveSeenWalletMutation(apiBaseUrl)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])

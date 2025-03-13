@@ -47,7 +47,7 @@ const InlineEditableText = ({ text, onUpdate }: Props) => {
       )}
 
       <button onClick={() => setIsEditing(true)}>
-        <Pen size={16} className="stroke-muted-foreground hover:stroke-white" />
+        <Pen size={12} className="stroke-muted-foreground hover:stroke-white" />
       </button>
     </div>
   )

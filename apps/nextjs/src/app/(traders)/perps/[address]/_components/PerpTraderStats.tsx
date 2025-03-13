@@ -21,7 +21,7 @@ import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
-import { apiBaseUrl, shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import PnLTimeSeries from "./PnLTimeSeries"
 
 const PerpTraderStats = () => {
@@ -31,8 +31,8 @@ const PerpTraderStats = () => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol, tier })
-  const followersQuery = useFollowersCountQuery(shotgunApiBaseUrl, {
+  const tierStatsQuery = useTierStatsQuery(perpsApiBaseUrl, { address, protocol, tier })
+  const followersQuery = useFollowersCountQuery(apiBaseUrl, {
     type: TraderType.PERPS,
     wallet: address,
   })

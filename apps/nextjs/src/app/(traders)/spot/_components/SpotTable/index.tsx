@@ -28,7 +28,7 @@ import { Spot } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, useSpotStore } from "@shotgun/zustand"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
 
@@ -46,7 +46,7 @@ const SpotTable = ({ query }: Props) => {
   const wallet = useAccountStore((s) => s.wallet)
   const { resetPagination } = useSpotStore((s) => s.actions)
 
-  const { mutate: markAsSeen } = useSaveSeenWalletMutation(shotgunApiBaseUrl)
+  const { mutate: markAsSeen } = useSaveSeenWalletMutation(apiBaseUrl)
 
   // const tableContainerRef = useRef<HTMLDivElement>(null)
 

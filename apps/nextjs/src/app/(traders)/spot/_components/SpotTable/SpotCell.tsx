@@ -9,14 +9,14 @@ import { Spot } from "@shotgun/types/spot"
 import { cn, getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 
 type Props = {
   data: Spot
 }
 
 const SpotCell = ({ data }: Props) => {
-  const seenTraders = useGetSeenWalletsQuery(shotgunApiBaseUrl)
+  const seenTraders = useGetSeenWalletsQuery(apiBaseUrl)
 
   return (
     <div className="relative flex items-center gap-3">

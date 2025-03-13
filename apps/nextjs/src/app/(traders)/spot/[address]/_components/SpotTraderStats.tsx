@@ -21,7 +21,7 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
+import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
 
 const SpotTraderStats = ({ address }: { address: string }) => {
   const [{ tier }, setParams] = useSpotAddressQueryState()
@@ -37,7 +37,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
     address,
     chain: ChainKeys.SOLANA,
   })
-  const followersQuery = useFollowersCountQuery(shotgunApiBaseUrl, {
+  const followersQuery = useFollowersCountQuery(apiBaseUrl, {
     type: TraderType.SPOT,
     wallet: address,
   })

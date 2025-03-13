@@ -1,19 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { DEFI_KEYS, FIAT_KEYS } from "@shotgun/constants/currencies"
-import { CurrencyKeys } from "@shotgun/types/currencies"
-
-export interface Currency {
-  currency_id: string
-  name: string
-  denom: CurrencyKeys
-  image: string
-  price: number
-}
-
-export type CurrencyData = Record<CurrencyKeys, Currency>
+import { Currency, CurrencyKeys } from "@shotgun/types/currencies"
 
 type CurrencyType = "fiat_currencies" | "defi_currencies"
+type CurrencyData = Record<CurrencyKeys, Currency>
 
 type APICurrencyModel = Record<CurrencyType, CurrencyData>
 

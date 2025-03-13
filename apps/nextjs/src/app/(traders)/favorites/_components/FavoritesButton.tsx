@@ -26,7 +26,7 @@ import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import AddListDialog from "./FavoritesMenu/AddListDialog"
 import RemoveFavoriteDialog from "./FavoritesMenu/RemoveFavoriteDialog"
 
@@ -44,13 +44,13 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name, ty
   const [inputValue, setInputValue] = useState("")
   const [selectedLists, setSelectedLists] = useState<string[]>([])
 
-  const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type })
-  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type })
-  const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(shotgunApiBaseUrl, { type })
+  const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type })
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
+  const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(apiBaseUrl, { type })
 
-  const updateUserMutation = useUpdateFavoriteMutation(shotgunApiBaseUrl)
-  const addUserToListMutation = useAddToListMutation(shotgunApiBaseUrl)
-  const deleteUserFromListMutation = useRemoveFromListMutation(shotgunApiBaseUrl)
+  const updateUserMutation = useUpdateFavoriteMutation(apiBaseUrl)
+  const addUserToListMutation = useAddToListMutation(apiBaseUrl)
+  const deleteUserFromListMutation = useRemoveFromListMutation(apiBaseUrl)
 
   const profile = useAccountStore((s) => s.profile)
 

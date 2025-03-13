@@ -6,7 +6,6 @@ import { parseAsStringLiteral, useQueryState } from "nuqs"
 
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import PerpsTradeDetailsSheet from "~/app/(traders)/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
@@ -26,6 +25,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 type Props = {
@@ -53,7 +53,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
 
   const wallet = useAccountStore((s) => s.wallet)
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
     address: wallet?.address ?? "",
     protocol,
   })

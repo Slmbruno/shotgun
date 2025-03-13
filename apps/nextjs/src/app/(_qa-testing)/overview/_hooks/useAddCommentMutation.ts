@@ -1,11 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "../queryKeys"
 
 type InputArgs = {
@@ -21,7 +20,7 @@ const useAddCommentMutation = () => {
 
   return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ comment, parentComment }) => {
-      const url = new URL(`${apiBaseUrl}/user_account/new_comment`)
+      const url = new URL(`${perpsApiBaseUrl}/user_account/new_comment`)
 
       url.searchParams.append("wallet_address", wallet?.address ?? "")
       url.searchParams.append("comment", comment)

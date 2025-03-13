@@ -2,7 +2,6 @@ import React from "react"
 import { parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useFRRankingQuery } from "@shotgun/hooks/funding-rate"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { TabButton } from "../../../../components/ui"
 import Combobox from "~/app/open-interest/_components/Combobox"
@@ -10,6 +9,7 @@ import Combobox from "~/app/open-interest/_components/Combobox"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
+import { perpsApiBaseUrl } from "~/constants"
 import StatsGroup from "./StatsGroup"
 
 type Props = {
@@ -24,8 +24,8 @@ const FRStats = ({ denom, protocols }: Props) => {
 
   const queryArgs = { protocols, exchange, denom, limit: 5 }
 
-  const lowestFRQuery = useFRRankingQuery(apiBaseUrl, { ...queryArgs, ranking: "LOWEST" })
-  const highestFRQuery = useFRRankingQuery(apiBaseUrl, { ...queryArgs, ranking: "HIGHEST" })
+  const lowestFRQuery = useFRRankingQuery(perpsApiBaseUrl, { ...queryArgs, ranking: "LOWEST" })
+  const highestFRQuery = useFRRankingQuery(perpsApiBaseUrl, { ...queryArgs, ranking: "HIGHEST" })
 
   return (
     <div className="flex flex-col">

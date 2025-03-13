@@ -30,7 +30,7 @@ import {
 import { SortDir, Trade } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const
@@ -49,7 +49,7 @@ const PerpsActivityTable = () => {
     tradeId: parseAsString,
   })
 
-  const { data: tableData, isLoading } = useTradesQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useTradesQuery(perpsApiBaseUrl, {
     tokens: [],
     protocols: [],
     isOpen,

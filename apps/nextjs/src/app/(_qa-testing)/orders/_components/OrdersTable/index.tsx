@@ -34,7 +34,7 @@ import { SortDir, Trade } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
@@ -83,7 +83,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     )
   )
 
-  const { data: tableData, isLoading } = useTradesQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useTradesQuery(perpsApiBaseUrl, {
     tokens: selectedTokens,
     protocols: selectedProtocols.length === 0 ? envEnabledProtocols : selectedProtocols,
     isOpen,

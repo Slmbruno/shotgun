@@ -10,7 +10,7 @@ import { TraderStats } from "@shotgun/types"
 import { cn, getPerpsTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import CopyButton from "../ui/CopyButton"
 
 type Props = {
@@ -19,7 +19,7 @@ type Props = {
 }
 
 const AccountCell = ({ data, size }: Props) => {
-  const seenTraders = useGetSeenWalletsQuery(shotgunApiBaseUrl)
+  const seenTraders = useGetSeenWalletsQuery(apiBaseUrl)
 
   return (
     <div className="relative flex items-center gap-3">

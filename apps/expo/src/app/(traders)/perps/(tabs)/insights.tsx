@@ -11,10 +11,10 @@ import TradersComparison from "~/Traders/components/TradersComparison"
 import { Tier } from "@shotgun/types"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 const Insights = () => {
-  const { data } = useTraderInsightsQuery(apiBaseUrl, {
+  const { data } = useTraderInsightsQuery(perpsApiBaseUrl, {
     tier: Tier.ALL_TIME,
     filters: [],
     protocols: [],

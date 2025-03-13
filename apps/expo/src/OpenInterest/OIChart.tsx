@@ -17,7 +17,7 @@ import { Text } from "~/components/ui/text"
 import { Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 const COLORS = [
   "#FAA0A0",
@@ -50,8 +50,8 @@ type Props = {
 const OIChart = ({ token, protocols }: Props) => {
   const [tier, setTier] = useState(Tier.MONTH)
 
-  const timeSeriesQuery = useOITimeSeriesQueries(apiBaseUrl, { protocols, token, tier })
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
+  const timeSeriesQuery = useOITimeSeriesQueries(perpsApiBaseUrl, { protocols, token, tier })
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(perpsApiBaseUrl, { token, tier })
 
   const stackData = useMemo<stackDataItem[]>(() => {
     const stackData: Record<string, stackDataItem> = {}

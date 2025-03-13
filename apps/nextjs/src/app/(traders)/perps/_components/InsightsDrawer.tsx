@@ -21,7 +21,7 @@ import {
 import { TraderType } from "@shotgun/types"
 import { usePerpsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl, shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import TraderInsights from "./TraderInsights"
 
 const InsightsDrawer = () => {
@@ -30,14 +30,14 @@ const InsightsDrawer = () => {
 
   const filters = usePerpsStore((s) => s.filters)
 
-  const traderInsightsQuery = useTraderInsightsQuery(apiBaseUrl, {
+  const traderInsightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, {
     tier,
     protocols,
     filters: Object.values(filters).filter((filter) => filter.isActive),
   })
 
-  const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
-  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
+  const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.PERPS })
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
   const traderAddresses = useMemo(() => {
     const selectedList = lists?.[listIdx - 1] ?? null
@@ -45,7 +45,7 @@ const InsightsDrawer = () => {
     return selectedList ? selectedList.favorites : favorites?.map((list) => list.wallet)
   }, [favorites, listIdx, lists])
 
-  const favoritesInsights = useFavoritesInsightsQuery(apiBaseUrl, {
+  const favoritesInsights = useFavoritesInsightsQuery(perpsApiBaseUrl, {
     tier,
     traderAddresses,
     open_trades_limit: 10,

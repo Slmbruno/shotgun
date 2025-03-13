@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { perpsApiBaseUrl } from "~/constants"
 
 export type TraderRank = {
   position: number
@@ -24,7 +24,7 @@ export const useTraderRankQuery = (protocol: ProtocolKeys | null, limit: number)
   return useQuery<Response>({
     queryKey: ["traderRank", address, protocol, limit],
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/${address}/rank`)
+      const url = new URL(`${perpsApiBaseUrl}/traders/${address}/rank`)
 
       protocol && url.searchParams.append("protocol", protocol)
       url.searchParams.append("limit", limit.toString())

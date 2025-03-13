@@ -1,10 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import handleApiResponse from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "./queryKeys"
 
 type InputArgs = {
@@ -16,7 +15,7 @@ const useDeleteProposalMutation = () => {
 
   return useMutation<unknown, unknown, InputArgs>({
     mutationFn: async ({ proposalId, authToken }) => {
-      const url = `${apiBaseUrl}/proposals/${proposalId}?auth_token=${authToken}`
+      const url = `${perpsApiBaseUrl}/proposals/${proposalId}?auth_token=${authToken}`
 
       const res = await fetch(url, { method: "DELETE" })
 

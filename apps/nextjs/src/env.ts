@@ -6,20 +6,23 @@ export const env = createEnv({
   extends: [vercel()],
   shared: { NODE_ENV: z.enum(["development", "production", "test"]).default("development") },
   client: {
-    NEXT_PUBLIC_API_PATH: z.string().url(),
+    // Pulsar
     NEXT_PUBLIC_PULSAR_BASE_URL: z.string().url(),
     NEXT_PUBLIC_PULSAR_API_PATH: z.string().url(),
-
-    NEXT_PUBLIC_SPOT_API_PATH: z.string().url(),
-    NEXT_PUBLIC_SHOTGUN_API_PATH: z.string().url(),
-
     NEXT_PUBLIC_PULSAR_AUTH_TOKEN: z.string().optional(),
 
+    // API paths
+    NEXT_PUBLIC_API_PATH: z.string().url(),
+    NEXT_PUBLIC_SPOT_API_PATH: z.string().url(),
+    NEXT_PUBLIC_PERPS_API_PATH: z.string().url(),
+
+    // Auth0
     NEXT_PUBLIC_AUTH0_DOMAIN: z.string(),
     NEXT_PUBLIC_AUTH0_CLIENT_ID: z.string(),
     NEXT_PUBLIC_AUTH0_AUDIENCE: z.string().url(),
     NEXT_PUBLIC_AUTH0_CALLBACK_URL: z.string().url(),
 
+    // Feature flags
     NEXT_PUBLIC_ENABLED_PROTOCOLS: z.string(),
     NEXT_PUBLIC_DEV_ENV: z.string().optional(),
     NEXT_PUBLIC_QA_TESTING: z.string().optional(),
@@ -28,14 +31,13 @@ export const env = createEnv({
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
 
+    NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
+    NEXT_PUBLIC_PULSAR_API_PATH: process.env.NEXT_PUBLIC_PULSAR_API_PATH,
     NEXT_PUBLIC_PULSAR_AUTH_TOKEN: process.env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN,
 
     NEXT_PUBLIC_API_PATH: process.env.NEXT_PUBLIC_API_PATH,
-    NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
-    NEXT_PUBLIC_PULSAR_API_PATH: process.env.NEXT_PUBLIC_PULSAR_API_PATH,
-
     NEXT_PUBLIC_SPOT_API_PATH: process.env.NEXT_PUBLIC_SPOT_API_PATH,
-    NEXT_PUBLIC_SHOTGUN_API_PATH: process.env.NEXT_PUBLIC_SHOTGUN_API_PATH,
+    NEXT_PUBLIC_PERPS_API_PATH: process.env.NEXT_PUBLIC_PERPS_API_PATH,
 
     NEXT_PUBLIC_AUTH0_DOMAIN: process.env.NEXT_PUBLIC_AUTH0_DOMAIN,
     NEXT_PUBLIC_AUTH0_AUDIENCE: process.env.NEXT_PUBLIC_AUTH0_AUDIENCE,

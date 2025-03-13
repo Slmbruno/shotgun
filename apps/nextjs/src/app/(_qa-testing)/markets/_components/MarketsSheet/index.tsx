@@ -16,7 +16,7 @@ import { MarketGlobalStats, SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import BullsVSBearsCard from "./BullsVSBearsCard"
 import FundingRates from "./FundingRates"
@@ -61,7 +61,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
     aggregateBy: data.aggregate_by === "PROTOCOL" ? "TOKEN" : "PROTOCOL",
   })
 
-  const { data: tradesData } = useTradesQuery(apiBaseUrl, {
+  const { data: tradesData } = useTradesQuery(perpsApiBaseUrl, {
     tokens,
     protocols,
     isOpen: true,

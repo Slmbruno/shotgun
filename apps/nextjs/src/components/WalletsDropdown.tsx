@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ChevronDown, Plus } from "lucide-react"
 
@@ -22,8 +23,9 @@ const WalletsDropdown = () => {
 
   const router = useRouter()
   const wallets = useAccountStore((s) => s.wallets)
+  const profile = useAccountStore((s) => s.profile)
 
-  if (wallets.length === 0) {
+  if (wallets.length === 0 || !profile) {
     return <></>
   }
 
@@ -97,17 +99,13 @@ const WalletsDropdown = () => {
 
           <Separator />
 
-          <button
-            onClick={() => {
-              router.push("/settings?tab=wallet-management")
-            }}
-            className="items-start p-1.5"
+          <Link
+            href="/settings?tab=wallet-management"
+            className="flex cursor-pointer items-center gap-2 p-1.5"
           >
-            <div className="flex items-center gap-2">
-              <Plus size={16} />
-              <span className="text-sm font-medium">Add Wallet</span>
-            </div>
-          </button>
+            <Plus size={16} />
+            <span className="text-sm font-medium">Add Wallet</span>
+          </Link>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

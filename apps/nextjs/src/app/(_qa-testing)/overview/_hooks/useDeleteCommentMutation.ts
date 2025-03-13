@@ -1,10 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "../queryKeys"
 
 type InputArgs = {
@@ -17,7 +16,7 @@ const useDeleteCommentMutation = () => {
 
   return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ commentId }) => {
-      const url = new URL(`${apiBaseUrl}/user_account/delete_comment`)
+      const url = new URL(`${perpsApiBaseUrl}/user_account/delete_comment`)
 
       url.searchParams.append("comment_id", commentId)
 

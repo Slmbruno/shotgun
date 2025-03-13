@@ -23,7 +23,7 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
+import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 
@@ -35,8 +35,8 @@ const SpotTraderHeader = () => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const { mutate: updateFavorite } = useUpdateFavoriteMutation(shotgunApiBaseUrl)
-  const favoritesQuery = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
+  const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl)
+  const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
   const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
     tier,

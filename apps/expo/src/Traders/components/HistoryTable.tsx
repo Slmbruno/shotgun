@@ -22,7 +22,7 @@ import { Text } from "~/components/ui/text"
 import { TradeStatus } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { Clock } from "~/lib/icons/Clock"
 import { Skull } from "~/lib/icons/Skull"
 
@@ -35,7 +35,7 @@ const HistoryTable = ({ address }: Props) => {
   const { width } = useWindowDimensions()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: tableData } = useTraderTradesQuery(apiBaseUrl, { address, protocol: null })
+  const { data: tableData } = useTraderTradesQuery(perpsApiBaseUrl, { address, protocol: null })
 
   const data = useMemo(() => {
     return tableData?.filter((e) => e.status === TradeStatus.CLOSE) ?? []

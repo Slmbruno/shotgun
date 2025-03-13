@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { ProposalsGlobalStats } from "../types"
 import { queryKeys } from "./queryKeys"
 
@@ -14,7 +13,7 @@ const useProposalsGlobalStatsQuery = () => {
   return useQuery<ProposalsGlobalStats>({
     queryKey: queryKeys.proposalGlobalStats,
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/proposals-global-stats`)
+      const url = new URL(`${perpsApiBaseUrl}/proposals-global-stats`)
 
       wallet && url.searchParams.append("wallet_address", wallet.address)
 

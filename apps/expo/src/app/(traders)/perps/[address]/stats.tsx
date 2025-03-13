@@ -19,7 +19,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getPerpsTag, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatPercentage } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { ChevronLeft } from "~/lib/icons/ChevronLeft"
 import { Edit } from "~/lib/icons/Edit"
@@ -54,13 +54,17 @@ const TraderPage = () => {
   const headerHeight = useHeaderHeight()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const aggregatedTierStatsQuery = useTierStatsQuery(apiBaseUrl, {
+  const aggregatedTierStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
     address,
     protocol: null,
     tier: Tier.ALL_TIME,
   })
 
-  const tierStatsQuery = useTierStatsQuery(apiBaseUrl, { address, protocol, tier: Tier.ALL_TIME })
+  const tierStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
+    address,
+    protocol,
+    tier: Tier.ALL_TIME,
+  })
 
   const availableProtocols = envEnabledProtocols.filter((entry) =>
     aggregatedTierStatsQuery.data?.protocols.includes(entry)

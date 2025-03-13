@@ -22,7 +22,7 @@ import { ReferralsSorting } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 const PAGE_SIZE = 20
 const MIN_COLUMN_WIDTHS = [120, 120, 120, 120]
@@ -36,7 +36,7 @@ const MyReferralsTable = () => {
   const insets = useSafeAreaInsets()
   const { width } = useWindowDimensions()
 
-  const { data: tableData } = useUserLeaderboardQuery(apiBaseUrl, {
+  const { data: tableData } = useUserLeaderboardQuery(perpsApiBaseUrl, {
     sortBy,
     sortDir,
     limit: pageSize,

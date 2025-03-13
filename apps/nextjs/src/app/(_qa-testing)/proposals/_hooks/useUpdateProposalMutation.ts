@@ -1,10 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import handleApiResponse from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { Proposal } from "../types"
 import { queryKeys } from "./queryKeys"
 
@@ -14,7 +13,7 @@ const useUpdateProposalMutation = (proposalId: string, authToken?: string) => {
   return useMutation({
     mutationKey: queryKeys.updateProposal(proposalId),
     mutationFn: async (proposal: Proposal) => {
-      const url = new URL(`${apiBaseUrl}/proposals/${proposal.id}`)
+      const url = new URL(`${perpsApiBaseUrl}/proposals/${proposal.id}`)
 
       authToken && url.searchParams.append("auth_token", authToken)
 

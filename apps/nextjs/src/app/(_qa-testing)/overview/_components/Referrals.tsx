@@ -3,7 +3,6 @@ import React from "react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import ConnectButton from "~/components/ConnectButton"
 import { Separator, Skeleton } from "~/components/ui"
@@ -11,13 +10,13 @@ import CopyButton from "~/components/ui/CopyButton"
 
 import { useAccountStore } from "@shotgun/zustand"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 
 const Referrals = () => {
   const wallet = useAccountStore((s) => s.wallet)
 
-  const referralQuery = useReferralStatsQuery(apiBaseUrl)
-  const userAccountQuery = useGetUserAccountQuery(shotgunApiBaseUrl)
+  const referralQuery = useReferralStatsQuery(perpsApiBaseUrl)
+  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   const { formatCurrency } = useCurrencyFormatter()
 

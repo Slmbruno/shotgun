@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { Proposal } from "../types"
 import { queryKeys } from "./queryKeys"
 
@@ -14,7 +13,7 @@ const useProposalQuery = (id: string) => {
   return useQuery<Proposal>({
     queryKey: queryKeys.proposal(id),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/proposals/${id}`)
+      const url = new URL(`${perpsApiBaseUrl}/proposals/${id}`)
 
       if (wallet) url.searchParams.append("wallet_address", wallet.address.toString())
 

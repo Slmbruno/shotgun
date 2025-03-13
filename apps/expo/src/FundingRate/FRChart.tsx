@@ -18,7 +18,7 @@ import { Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { TimeSeriesResponse } from "@shotgun/types/timeSeries"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   token: string
@@ -28,8 +28,12 @@ type Props = {
 const FRChart = ({ token, protocols }: Props) => {
   const [tier, setTier] = useState(Tier.MONTH)
 
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
-  const timeSeriesQuery = useFRTimeSeriesByProtocolQuery(apiBaseUrl, { tier, token, protocols })
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(perpsApiBaseUrl, { token, tier })
+  const timeSeriesQuery = useFRTimeSeriesByProtocolQuery(perpsApiBaseUrl, {
+    tier,
+    token,
+    protocols,
+  })
 
   const stackData = useMemo<stackDataItem[]>(() => {
     const stackData: Record<string, stackDataItem> = {}

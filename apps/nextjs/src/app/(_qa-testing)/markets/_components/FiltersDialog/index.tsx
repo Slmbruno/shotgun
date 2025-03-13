@@ -20,7 +20,7 @@ import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FilterRow from "./FiltersRow"
@@ -44,7 +44,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
   const [selectedTokens, setSelectedTokens] = useState(activeTokens)
   const [selectedProtocols, setSelectedProtocols] = useState(activeProtocols)
 
-  const { data } = useMarketTokens(apiBaseUrl)
+  const { data } = useMarketTokens(perpsApiBaseUrl)
 
   const onSubmit = () => {
     setActiveTokens(selectedTokens)

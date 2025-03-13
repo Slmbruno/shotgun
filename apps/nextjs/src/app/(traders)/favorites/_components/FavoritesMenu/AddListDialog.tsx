@@ -19,7 +19,7 @@ import {
 
 import { TraderType } from "@shotgun/types"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 
 const FormSchema = z.object({
   name: z.string().min(1, { message: "Required" }),
@@ -37,7 +37,7 @@ const AddListDialog = ({ children }: Props) => {
     formState: { errors, isSubmitting },
   } = useForm<Form>({ resolver: zodResolver(FormSchema), defaultValues: { name: "" } })
 
-  const createListMutation = useCreateListMutation(shotgunApiBaseUrl)
+  const createListMutation = useCreateListMutation(apiBaseUrl)
 
   const onSubmit = (data: Form) => {
     createListMutation.mutate({

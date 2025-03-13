@@ -6,7 +6,6 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useUserLeaderboardQuery } from "@shotgun/hooks/referrals"
 import { useColumnVisibility } from "~/hooks"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -26,6 +25,7 @@ import { SortDir } from "@shotgun/types"
 import { UserReferralStats } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
@@ -52,7 +52,7 @@ const MyReferralsTable = () => {
     )
   )
 
-  const { data: tableData, isLoading } = useUserLeaderboardQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useUserLeaderboardQuery(perpsApiBaseUrl, {
     sortBy,
     sortDir,
     limit: pageSize,

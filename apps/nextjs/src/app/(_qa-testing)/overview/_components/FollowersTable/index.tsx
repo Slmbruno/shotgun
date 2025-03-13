@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useTradersQuery } from "@shotgun/hooks/perps"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -24,6 +23,7 @@ import { SortDir, Tier, TraderStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 5
@@ -35,7 +35,7 @@ type Props = {
 const FollowersTable = ({ protocol }: Props) => {
   const router = useRouter()
 
-  const { data: tableData, isLoading } = useTradersQuery(apiBaseUrl, {
+  const { data: tableData, isLoading } = useTradersQuery(perpsApiBaseUrl, {
     tier: Tier.ALL_TIME,
     page: 0,
     sortBy: "number_followers",

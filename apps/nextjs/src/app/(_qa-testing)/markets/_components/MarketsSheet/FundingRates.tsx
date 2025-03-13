@@ -49,12 +49,12 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     aggregateBy,
   })
 
-  // const frTimeSeriesByProtocolQuery = useFRTimeSeriesByProtocolQuery(apiBaseUrl, {
+  // const frTimeSeriesByProtocolQuery = useFRTimeSeriesByProtocolQuery(perpsApiBaseUrl, {
   //   tier,
   //   protocols,
   //   token: tokens[0] ?? "",
   // })
-  // const frTimeSeriesByTokenQuery = useFRTimeSeriesByTokenQuery(apiBaseUrl, {
+  // const frTimeSeriesByTokenQuery = useFRTimeSeriesByTokenQuery(perpsApiBaseUrl, {
   //   tier,
   //   tokens,
   //   protocol: protocols[0],
@@ -76,7 +76,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
   //   }
   // }, [aggregateBy, frTimeSeriesByProtocolQuery, frTimeSeriesByTokenQuery])
 
-  // const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, {
+  // const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(perpsApiBaseUrl, {
   //   token: tokens[0] ?? "",
   //   tier,
   // })

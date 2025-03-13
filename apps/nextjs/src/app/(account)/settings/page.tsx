@@ -6,7 +6,6 @@ import useAccountStore, { DateFormat } from "node_modules/@shotgun/zustand/src/u
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useUpdateUserSettingsMutation } from "@shotgun/hooks/account"
-import { Currency } from "~/hooks/useCurrenciesApi"
 
 import CurrenciesDialog from "./_components/CurrenciesDialog"
 import ManageWallets from "./_components/ManageWallets"
@@ -22,8 +21,9 @@ import {
 } from "~/components/ui/Select"
 
 import { CURRENCIES, FIAT_CURRENCIES } from "@shotgun/constants/currencies"
+import { Currency } from "@shotgun/types/currencies"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 
 const dateFormatLabelMap: Partial<Record<DateFormat, string>> = {
   [DateFormat.EN_GB]: "DD / MM / YYYY",
@@ -42,7 +42,7 @@ const GeneralSettingsPage = () => {
   const dateFormatState = useAccountStore((s) => s.dateFormat)
   const { formatDate, updateCurrency } = useAccountStore((s) => s.actions)
 
-  const { mutate: updateSettings } = useUpdateUserSettingsMutation(shotgunApiBaseUrl)
+  const { mutate: updateSettings } = useUpdateUserSettingsMutation(apiBaseUrl)
 
   const [dateFormat, setDateFormat] = useState(dateFormatState)
   const currency = useAccountStore((s) => s.currency)

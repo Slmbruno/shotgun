@@ -22,7 +22,7 @@ import {
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { usePerpsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FiltersSheet from "./FiltersSheet"
 import FlashBuySheet from "./FlashBuySheet"
@@ -41,7 +41,7 @@ const Dashboard = () => {
   const filters = usePerpsStore((s) => s.filters)
   const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
-  const tradersQuery = useTradersQuery(apiBaseUrl, {
+  const tradersQuery = useTradersQuery(perpsApiBaseUrl, {
     tier,
     page,
     sortBy,
@@ -54,7 +54,7 @@ const Dashboard = () => {
     filters,
   })
 
-  const traderInsightsQuery = useTraderInsightsQuery(apiBaseUrl, {
+  const traderInsightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, {
     tier,
     protocols,
     filters: Object.values(filters).filter((filter) => filter.isActive),

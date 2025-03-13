@@ -15,7 +15,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   denom: string
@@ -25,7 +25,7 @@ type Props = {
 const FRStats = ({ denom, protocols }: Props) => {
   const [exchange, setExchange] = useState<ExchangeType>(ExchangeType.BOTH)
 
-  const highestFRQuery = useFRRankingQuery(apiBaseUrl, {
+  const highestFRQuery = useFRRankingQuery(perpsApiBaseUrl, {
     protocols,
     exchange,
     denom,
@@ -33,7 +33,7 @@ const FRStats = ({ denom, protocols }: Props) => {
     limit: 5,
   })
 
-  const lowestFRQuery = useFRRankingQuery(apiBaseUrl, {
+  const lowestFRQuery = useFRRankingQuery(perpsApiBaseUrl, {
     protocols,
     exchange,
     denom,

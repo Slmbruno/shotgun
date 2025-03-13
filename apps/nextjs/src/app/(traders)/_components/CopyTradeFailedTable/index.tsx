@@ -34,6 +34,7 @@ export type TempTokenAction = {
   buy_orders: number
   sell_orders: number
 }
+
 const CopyTradeFailedTable = () => {
   const table = useReactTable<TempTokenAction>({
     data: data as TempTokenAction[],

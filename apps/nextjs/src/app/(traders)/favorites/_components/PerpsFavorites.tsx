@@ -10,7 +10,6 @@ import {
   useGetAllListsQuery,
 } from "@shotgun/hooks/favorites"
 import { useTradersQuery } from "@shotgun/hooks/perps"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { PerpsTable, TraderInsights } from "../../perps/_components"
 import PerpsCard, { SkeletonTraderCard } from "../../perps/_components/PerpsCard"
@@ -19,7 +18,7 @@ import Card from "~/components/Card"
 import { TraderType } from "@shotgun/types"
 import { usePerpsStore } from "@shotgun/zustand"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FavoritesMenu from "./FavoritesMenu"
 
@@ -30,8 +29,8 @@ const PerpsFavorites = () => {
 
   const filters = usePerpsStore((s) => s.filters)
 
-  const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
-  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.PERPS })
+  const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.PERPS })
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
   const traderAddresses = useMemo(() => {
     const selectedList = lists?.[listIdx - 1] ?? null
@@ -40,7 +39,7 @@ const PerpsFavorites = () => {
   }, [favorites, listIdx, lists])
 
   const tradersQuery = useTradersQuery(
-    apiBaseUrl,
+    perpsApiBaseUrl,
     {
       tier,
       page,
@@ -55,7 +54,7 @@ const PerpsFavorites = () => {
     { enabled: Boolean(favorites) }
   )
 
-  const insightsQuery = useFavoritesInsightsQuery(apiBaseUrl, {
+  const insightsQuery = useFavoritesInsightsQuery(perpsApiBaseUrl, {
     tier,
     traderAddresses,
     open_trades_limit: 10,

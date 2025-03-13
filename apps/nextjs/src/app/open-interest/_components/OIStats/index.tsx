@@ -2,7 +2,6 @@ import React from "react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useOIRankingQuery } from "@shotgun/hooks/open-interest"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import { TabButton } from "../../../../components/ui"
 import {
@@ -18,6 +17,7 @@ import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { Side } from "@shotgun/types/open-interest"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import Combobox from "../Combobox"
 import StatsGroup from "./StatsGroup"
@@ -37,22 +37,22 @@ const OIStats = ({ denom, protocols }: Props) => {
 
   const isDesktop = useIsDesktop()
 
-  const highestOIQuery = useOIRankingQuery(apiBaseUrl, {
+  const highestOIQuery = useOIRankingQuery(perpsApiBaseUrl, {
     ...queryArgs,
     by_24h: false,
     ranking: "HIGHEST",
   })
-  const lowestOIQuery = useOIRankingQuery(apiBaseUrl, {
+  const lowestOIQuery = useOIRankingQuery(perpsApiBaseUrl, {
     ...queryArgs,
     by_24h: false,
     ranking: "LOWEST",
   })
-  const highestOI24hQuery = useOIRankingQuery(apiBaseUrl, {
+  const highestOI24hQuery = useOIRankingQuery(perpsApiBaseUrl, {
     ...queryArgs,
     by_24h: true,
     ranking: "HIGHEST",
   })
-  const lowestOI24hQuery = useOIRankingQuery(apiBaseUrl, {
+  const lowestOI24hQuery = useOIRankingQuery(perpsApiBaseUrl, {
     ...queryArgs,
     by_24h: true,
     ranking: "LOWEST",

@@ -1,11 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
 import { ActivityFeed } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "./queryKeys"
 
 const useTraderActivityFeedQuery = (
@@ -17,7 +16,7 @@ const useTraderActivityFeedQuery = (
   return useQuery<ActivityFeed[]>({
     queryKey: queryKeys.traderActivityFeed(limit, protocol),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/traders/${walletAddress}/activity-feed`)
+      const url = new URL(`${perpsApiBaseUrl}/traders/${walletAddress}/activity-feed`)
 
       url.searchParams.append("limit", limit.toString())
       protocol && url.searchParams.append("protocol", protocol)

@@ -1,11 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import { AggregationType, AvgTraderStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "./queryKeys"
 
 const useAvgTraderStatsAggregatedQuery = (
@@ -16,7 +15,7 @@ const useAvgTraderStatsAggregatedQuery = (
   return useQuery<AvgTraderStats[]>({
     queryKey: queryKeys.avgTraderStatsAggregated(aggregateBy, protocols, tokens),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/markets/avg_trader_stats_aggregated`)
+      const url = new URL(`${perpsApiBaseUrl}/markets/avg_trader_stats_aggregated`)
 
       url.searchParams.append("aggregate_by", aggregateBy.toString() || "")
       tokens.forEach((protocol) => url.searchParams.append("tokens", protocol))

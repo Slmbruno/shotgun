@@ -7,7 +7,6 @@ import { parseAsString, useQueryStates } from "nuqs"
 import usePerpTraderParams from "../../_hooks/usePerpTraderParams"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import PerpsTradeDetailsSheet from "../../../_components/PerpsTradeDetailsSheet"
 import { columns } from "~/app/(_qa-testing)/orders/_components/OrdersTable/columns"
@@ -27,6 +26,7 @@ import {
 import { Trade, TradeStatus } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 
@@ -59,7 +59,10 @@ const OrdersHistoryTable = ({ address }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(apiBaseUrl, { address, protocol })
+  const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
+    address,
+    protocol,
+  })
 
   const data = useMemo(() => {
     if (isLoading) {
@@ -132,9 +135,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
                       : header.id === "open_block_time"
                         ? "w-12"
                         : "flex-1",
-                    {
-                      ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
-                    }
+                    { ["justify-end"]: header.id !== "Entry" && header.id !== "Trader" }
                   )}
                 />
               ))}

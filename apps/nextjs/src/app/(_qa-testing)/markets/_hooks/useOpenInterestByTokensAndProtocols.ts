@@ -1,12 +1,11 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import { AggregationType } from "@shotgun/types"
 import { PerpToken } from "@shotgun/types/perps"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "./queryKeys"
 
 type OIByTokensAndProtocolsBase = {
@@ -39,7 +38,7 @@ const useOpenInterestByTokensAndProtocols = (args: OIByTokensAndProtocolsArgs) =
   return useQuery<OIByTokensAndProtocols[]>({
     queryKey: queryKeys.oiByTokensAndProtocols(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/open-interest/by-tokens-and-protocols`)
+      const url = new URL(`${perpsApiBaseUrl}/open-interest/by-tokens-and-protocols`)
 
       url.searchParams.append("aggregate_by", args.aggregateBy.toString())
 

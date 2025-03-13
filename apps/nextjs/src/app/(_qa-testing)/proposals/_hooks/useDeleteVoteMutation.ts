@@ -1,10 +1,9 @@
 import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { Proposal } from "../types"
 import { queryKeys } from "./queryKeys"
 
@@ -20,7 +19,7 @@ function useDeleteVoteMutation() {
 
   return useMutation<Proposal, unknown, InputArgs, Proposal | Proposal[]>({
     mutationFn: async ({ proposalId }) => {
-      const url = new URL(`${apiBaseUrl}/proposals/${proposalId}/vote`)
+      const url = new URL(`${perpsApiBaseUrl}/proposals/${proposalId}/vote`)
 
       if (connectedWallet) {
         url.searchParams.append("wallet_address", connectedWallet.address.toString())

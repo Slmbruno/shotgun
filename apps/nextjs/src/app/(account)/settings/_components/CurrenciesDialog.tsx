@@ -1,7 +1,7 @@
 import React from "react"
 import Image from "next/image"
 
-import { useCurrenciesApi } from "~/hooks"
+import { useCurrenciesApi } from "@shotgun/hooks"
 
 import Loader from "~/components/Loader"
 import { Button } from "~/components/ui"
@@ -16,9 +16,8 @@ import {
 } from "~/components/ui/Dialog"
 
 import { CURRENCIES } from "@shotgun/constants/currencies"
+import { Currency } from "@shotgun/types/currencies"
 import { cn } from "@shotgun/utils"
-
-import type { Currency } from "~/hooks/useCurrenciesApi"
 
 interface Props {
   selectedCurrency: Currency | null

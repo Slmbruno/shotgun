@@ -22,7 +22,7 @@ const usePerpsQueryState = () => {
     openOrders: parseAsBoolean.withDefault(false),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault([]),
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
+    pageSize: parseAsInteger.withDefault(50),
     sortBy: parseAsString.withDefault("pnl"), //TODO
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })

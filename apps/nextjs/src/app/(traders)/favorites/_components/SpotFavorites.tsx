@@ -15,7 +15,7 @@ import { Image } from "~/components/ui"
 import { Tier, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 
-import { shotgunApiBaseUrl, spotApiBaseUrl } from "~/constants"
+import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
 import mockdata2 from "../mockdata2.json"
 import FavoritesMenu from "./FavoritesMenu"
 
@@ -24,8 +24,8 @@ const SpotFavorites = () => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
-  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: TraderType.SPOT })
+  const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.SPOT })
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
 
   const traderAddresses = useMemo(() => {
     const selectedList = lists?.[listIdx - 1] ?? null

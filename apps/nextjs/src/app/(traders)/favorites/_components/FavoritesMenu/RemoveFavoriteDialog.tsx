@@ -17,7 +17,7 @@ import {
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 
 type Props = {
   id: string
@@ -26,7 +26,7 @@ type Props = {
 }
 
 const RemoveFavoriteDialog = ({ lists, id, type }: Props) => {
-  const deleteFavoriteMutation = useDeleteFavoriteMutation(shotgunApiBaseUrl, { type })
+  const deleteFavoriteMutation = useDeleteFavoriteMutation(apiBaseUrl, { type })
 
   return (
     <Dialog>

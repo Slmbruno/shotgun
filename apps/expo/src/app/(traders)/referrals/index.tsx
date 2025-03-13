@@ -20,7 +20,7 @@ import { Text } from "~/components/ui/text"
 import { Tier, tierLabelMap } from "@shotgun/types"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import GlobalReferralsTable from "~/Referrals/GlobalReferralsTable"
 import MyReferralsTable from "~/Referrals/MyReferralsTable"
 import ReferralsChart from "~/Referrals/ReferralsChart"
@@ -87,10 +87,10 @@ const Referral = () => {
 
   const headerHeight = useHeaderHeight()
 
-  const referralStatsQuery = useReferralStatsQuery(apiBaseUrl)
-  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(apiBaseUrl, { tier })
+  const referralStatsQuery = useReferralStatsQuery(perpsApiBaseUrl)
+  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(perpsApiBaseUrl, { tier })
 
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
+  const userAccountQuery = useGetUserAccountQuery(perpsApiBaseUrl)
 
   const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
     const usersTimeSeries: ReferralSeriesData[] = []

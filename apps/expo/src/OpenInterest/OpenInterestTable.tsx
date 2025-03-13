@@ -28,7 +28,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { Share2 } from "../lib/icons/Share2"
 import { Star } from "../lib/icons/Star"
 import OICell from "./OICell"
@@ -53,7 +53,7 @@ const OpenInterestTable = () => {
   const favorites = useSettingsStore((s) => s.favorites.fr)
   const { toggleFRFavorite } = useSettingsStore((s) => s.actions)
 
-  const { data: tableData } = useOIQuery(apiBaseUrl, {
+  const { data: tableData } = useOIQuery(perpsApiBaseUrl, {
     exchange: primaryTab,
     protocols,
     side: "BOTH",

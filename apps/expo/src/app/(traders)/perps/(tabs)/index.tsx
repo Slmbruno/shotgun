@@ -14,7 +14,7 @@ import FiltersBottomSheet from "~/Traders/components/FiltersBottomSheet"
 import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import TraderCard from "~/Traders/Perps/TraderCard"
 
 export const sortByArray = ["roi", "pnl", "trade_count", "win_rate"] as const
@@ -28,7 +28,7 @@ const Perps = () => {
 
   const headerHeight = useHeaderHeight()
 
-  const { data, isLoading } = useTradersQuery(apiBaseUrl, {
+  const { data, isLoading } = useTradersQuery(perpsApiBaseUrl, {
     tier,
     page,
     sortBy,

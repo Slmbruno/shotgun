@@ -17,7 +17,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   denom: string
@@ -29,23 +29,23 @@ const OIStats = ({ denom, protocols }: Props) => {
 
   const queryArgs = { exchange, protocols, denom, side: "BOTH" as Side }
 
-  const highestOIQuery = useOIRankingQuery(apiBaseUrl, {
+  const highestOIQuery = useOIRankingQuery(perpsApiBaseUrl, {
     ...queryArgs,
     by_24h: false,
     ranking: "HIGHEST",
   })
-  const lowestOIQuery = useOIRankingQuery(apiBaseUrl, {
+  const lowestOIQuery = useOIRankingQuery(perpsApiBaseUrl, {
     ...queryArgs,
     by_24h: false,
     ranking: "LOWEST",
   })
 
-  const highestOI24hQuery = useOIRankingQuery(apiBaseUrl, {
+  const highestOI24hQuery = useOIRankingQuery(perpsApiBaseUrl, {
     ...queryArgs,
     by_24h: true,
     ranking: "HIGHEST",
   })
-  const lowestOI24hQuery = useOIRankingQuery(apiBaseUrl, {
+  const lowestOI24hQuery = useOIRankingQuery(perpsApiBaseUrl, {
     ...queryArgs,
     by_24h: true,
     ranking: "LOWEST",

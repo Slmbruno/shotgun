@@ -1,11 +1,10 @@
 import { useQueries } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
-
 import { Tier, TierStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "./queryKeys"
 
 const useTierStatsQueries = (traderAddress: string, protocol: ProtocolKeys | null) => {
@@ -13,7 +12,7 @@ const useTierStatsQueries = (traderAddress: string, protocol: ProtocolKeys | nul
     queries: Object.values(Tier).map((tier) => ({
       queryKey: queryKeys.traderTierStats(traderAddress, tier, protocol),
       queryFn: async () => {
-        const url = new URL(`${apiBaseUrl}/traders/${traderAddress}/tier_stats`)
+        const url = new URL(`${perpsApiBaseUrl}/traders/${traderAddress}/tier_stats`)
 
         if (protocol) {
           url.searchParams.append("protocol", protocol)

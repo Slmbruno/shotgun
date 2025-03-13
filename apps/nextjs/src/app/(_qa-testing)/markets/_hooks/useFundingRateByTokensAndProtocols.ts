@@ -1,12 +1,11 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { apiBaseUrl } from "../../../../hooks/useCurrenciesApi"
-
 import { AggregationType } from "@shotgun/types"
 import { PerpToken } from "@shotgun/types/perps"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { queryKeys } from "./queryKeys"
 
 type FRByTokensAndProtocolsBase = {
@@ -36,7 +35,7 @@ const useFundingRateByTokensAndProtocols = (args: FRByTokensAndProtocolsArgs) =>
   return useQuery<FRByTokensAndProtocols[]>({
     queryKey: queryKeys.frByTokensAndProtocols(args),
     queryFn: async () => {
-      const url = new URL(`${apiBaseUrl}/funding-rate/by-tokens-and-protocols`)
+      const url = new URL(`${perpsApiBaseUrl}/funding-rate/by-tokens-and-protocols`)
 
       url.searchParams.append("aggregate_by", args.aggregateBy.toString() || "")
 

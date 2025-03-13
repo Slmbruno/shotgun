@@ -21,7 +21,7 @@ import { FavoritesList } from "@shotgun/types/favorites"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { shotgunApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import AddListDialog from "./AddListDialog"
 import EditListDialog from "./EditListDialog"
 
@@ -34,8 +34,8 @@ const FavoritesMenu = () => {
 
   const profile = useAccountStore((s) => s.profile)
 
-  const { data: lists } = useGetAllListsQuery(shotgunApiBaseUrl, { type: traderType })
-  const { data: favorites } = useGetAllFavoritesQuery(shotgunApiBaseUrl, { type: traderType })
+  const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: traderType })
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: traderType })
 
   // TODO
   const variables = useMutationState<FavoritesList>({
@@ -101,7 +101,7 @@ function List({ list, index, className }: ListProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
 
-  const deleteListMutation = useDeleteListMutation(shotgunApiBaseUrl)
+  const deleteListMutation = useDeleteListMutation(apiBaseUrl)
 
   const handleClick = () => {
     deleteListMutation.mutate(

@@ -6,7 +6,6 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter, useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import { useOITimeSeriesQueries } from "@shotgun/hooks/open-interest"
-import { apiBaseUrl } from "~/hooks/useCurrenciesApi"
 
 import Loader from "~/components/Loader"
 import {
@@ -22,6 +21,7 @@ import { Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { defaultChartOptions } from "../../../constants/charts"
 
 if (typeof Highcharts === "object") {
@@ -73,8 +73,8 @@ const OIChart = ({ protocols, token }: Props) => {
   )
   const { formatCurrency } = useCurrencyFormatter()
 
-  const oiTimeSeriesQuery = useOITimeSeriesQueries(apiBaseUrl, { protocols, token, tier })
-  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(apiBaseUrl, { token, tier })
+  const oiTimeSeriesQuery = useOITimeSeriesQueries(perpsApiBaseUrl, { protocols, token, tier })
+  const tokenPriceTimeSeriesQuery = useTokenPriceTimeSeriesQuery(perpsApiBaseUrl, { token, tier })
 
   const tokenPriceSeries = useMemo(() => {
     return {

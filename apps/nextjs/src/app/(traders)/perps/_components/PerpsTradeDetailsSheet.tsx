@@ -18,7 +18,7 @@ import { TimeSeriesEvents, TimeSeriesMap } from "@shotgun/types/timeSeries"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import TradeActionsTable from "./TradeActionsTable"
 
@@ -41,7 +41,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data, isLoading } = useTradeTimeSeries(apiBaseUrl, { tradeId: trade.id })
+  const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, { tradeId: trade.id })
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
     if (isLoading || !data)
