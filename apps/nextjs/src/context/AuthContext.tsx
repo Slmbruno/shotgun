@@ -96,7 +96,7 @@ async function fetchUser(
   profile: UserProfile | null,
   logout: () => void
 ): Promise<UserProfile | null> {
-  const url = new URL(`${env.NEXT_PUBLIC_SHOTGUN_API_PATH}/users/me`)
+  const url = new URL(`${env.NEXT_PUBLIC_API_PATH}/users/me`)
 
   const res = await fetch(url.toString(), {
     headers: {

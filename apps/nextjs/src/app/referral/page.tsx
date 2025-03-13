@@ -131,7 +131,7 @@ const Referral = () => {
     return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
   }, [referralTimeSeriesQuery.data])
 
-  const referralLink = `?referral=${userAccountQuery.data?.referral_link ?? ""}`
+  const referralLink = `${window.location.origin}?referral=${userAccountQuery.data?.referral_link ?? ""}`
 
   return (
     <div className="mx-auto flex w-full max-w-container flex-col lg:py-10">
