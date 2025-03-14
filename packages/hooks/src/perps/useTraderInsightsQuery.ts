@@ -11,7 +11,7 @@ import { queryKeys } from "./queryKeys"
 export type TraderInsightsQueryArgs = {
   tier: Tier
   protocols: ProtocolKeys[]
-  filters: Filter<PerpsFilterKey>[]
+  filters: Partial<Record<PerpsFilterKey, Filter<PerpsFilterKey>>>
 }
 
 const useTraderInsightsQuery = (
@@ -35,7 +35,7 @@ const useTraderInsightsQuery = (
           accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(args.filters),
+        body: JSON.stringify(Object.values(args.filters).filter((filter) => filter.isActive)),
       })
 
       return handleApiResponse(res)

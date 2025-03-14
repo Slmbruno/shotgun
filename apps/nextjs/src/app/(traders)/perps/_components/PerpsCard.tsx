@@ -23,6 +23,7 @@ export const SkeletonTraderCard = () => (
     <div className="flex w-full flex-col gap-0.5 truncate px-2 py-2.5">
       <Skeleton className="h-10 w-full" />
     </div>
+
     <div className="flex w-full flex-col gap-0.5 truncate px-2 py-2.5">
       <Skeleton className="h-10 w-full" />
     </div>

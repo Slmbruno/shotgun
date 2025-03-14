@@ -26,6 +26,7 @@ import { TokenAction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 import SpotTradeDetailsSheet from "./SpotTradeDetailsSheet"
@@ -33,6 +34,8 @@ import SpotTradeDetailsSheet from "./SpotTradeDetailsSheet"
 const TokenPerformanceTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TokenAction | null>(null)
+
+  const isDesktop = useIsDesktop()
 
   const { address } = useParams<{ address: string }>()
 
@@ -96,49 +99,43 @@ const TokenPerformanceTable = () => {
     await setParams({ spotAddress: null })
   }
 
-  return (
-    <TableWrapper>
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn(header.id === "Token" ? "flex-[2]" : "flex-1", {
-                    ["justify-end"]: header.id !== "Token",
-                  })}
-                />
-              ))}
-            </HeaderTableRow>
+  const generateClassName = (id: string) =>
+    cn(id === "Token" ? "sticky left-0 flex-[2] shrink-0 bg-background lg:bg-inherit" : "flex-1", {
+      "justify-end": id !== "Token",
+    })
+
+  const renderTableHeader = () => (
+    <TableHeader>
+      {table.getHeaderGroups().map((headerGroup) => (
+        <HeaderTableRow key={headerGroup.id}>
+          {headerGroup.headers.map((header) => (
+            <TableHead key={header.id} header={header} className={generateClassName(header.id)} />
           ))}
-        </TableHeader>
-      </table>
+        </HeaderTableRow>
+      ))}
+    </TableHeader>
+  )
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(cell.column.id === "Token" ? "flex-[2]" : "flex-1", {
-                      ["justify-end"]: cell.column.id !== "Token",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback text="No Open Orders" colSpan={columns.length} />
-          )}
-        </TableBody>
-      </Table>
+  const renderTableBody = () => (
+    <TableBody>
+      {table.getRowModel().rows.length ? (
+        table.getRowModel().rows.map((row) => (
+          <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+            {row.getVisibleCells().map((cell) => (
+              <TableCell key={cell.id} className={generateClassName(cell.column.id)}>
+                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+              </TableCell>
+            ))}
+          </TableRow>
+        ))
+      ) : (
+        <TableFallback text="No Open Orders" colSpan={columns.length} />
+      )}
+    </TableBody>
+  )
 
+  const renderTableFooter = () => (
+    <>
       <TableFooter
         page={page}
         pageSize={pageSize}
@@ -157,6 +154,26 @@ const TokenPerformanceTable = () => {
           onClose={handleDialogClose}
         />
       )}
+    </>
+  )
+
+  if (isDesktop)
+    return (
+      <TableWrapper>
+        <table>{renderTableHeader()}</table>
+        <Table>{renderTableBody()}</Table>
+
+        {renderTableFooter()}
+      </TableWrapper>
+    )
+
+  return (
+    <TableWrapper>
+      <Table>
+        {renderTableHeader()}
+        {renderTableBody()}
+      </Table>
+      {renderTableFooter()}
     </TableWrapper>
   )
 }

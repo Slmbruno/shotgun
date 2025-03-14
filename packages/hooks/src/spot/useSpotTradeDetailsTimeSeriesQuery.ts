@@ -22,11 +22,9 @@ const useSpotTradeDetailsTimeSeriesQuery = (baseUrl: string, args: SpotTradeDeta
   }>({
     queryKey: queryKeys.spotTradeDetails(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/spot/trade_details/timeseries`)
+      const url = new URL(`${baseUrl}/spot/${walletAddress}/token/${tokenAddress}/timeseries`)
 
       url.searchParams.append("chain", chain)
-      url.searchParams.append("token_address", tokenAddress)
-      url.searchParams.append("wallet_address", walletAddress)
       url.searchParams.append("tier", tier)
 
       const res = await fetch(url.toString())

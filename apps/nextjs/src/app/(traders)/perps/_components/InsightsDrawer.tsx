@@ -33,7 +33,7 @@ const InsightsDrawer = () => {
   const traderInsightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, {
     tier,
     protocols,
-    filters: Object.values(filters).filter((filter) => filter.isActive),
+    filters,
   })
 
   const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.PERPS })

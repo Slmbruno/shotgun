@@ -10,6 +10,24 @@ import { formatAmount } from "@shotgun/utils/format"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./Select"
 import Skeleton from "./Skeleton"
 
+const TableWrapper = ({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode
+  className?: string
+}) => (
+  <div
+    className={cn(
+      "flex size-full flex-col overflow-auto lg:rounded-2xl lg:bg-white/[0.02]",
+      className
+    )}
+  >
+    {children}
+  </div>
+)
+TableWrapper.displayName = "TableWrapper"
+
 const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement> & { wrapperClassname?: string }
@@ -23,24 +41,6 @@ const Table = React.forwardRef<
   </div>
 ))
 Table.displayName = "Table"
-
-const TableWrapper = ({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode
-  className?: string
-}) => (
-  <div
-    className={cn(
-      "flex size-full flex-col overflow-auto rounded-2xl lg:bg-white/[0.02]",
-      className
-    )}
-  >
-    {children}
-  </div>
-)
-Table.displayName = "TableWrapper"
 
 const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
@@ -146,8 +146,8 @@ const TableFooter = React.forwardRef<
     },
     ref
   ) => {
-    const pageSizes =
-      pageSize === 20 ? ["20", "50", "100"] : [pageSize.toString(), "20", "50", "100"]
+    const sizes = ["20", "50", "100"]
+    const pageSizes = sizes.includes(pageSize.toString()) ? sizes : [pageSize.toString(), ...sizes]
 
     const pageNumberIs0 = !hasData || total === 0
 
@@ -251,7 +251,9 @@ TableRow.displayName = "TableRow"
 const HeaderTableRow = React.forwardRef<
   HTMLTableRowElement,
   React.HTMLAttributes<HTMLTableRowElement>
->(({ className, ...props }, ref) => <tr ref={ref} className={cn("flex", className)} {...props} />)
+>(({ className, ...props }, ref) => (
+  <tr ref={ref} className={cn("flex w-full", className)} {...props} />
+))
 HeaderTableRow.displayName = "HeaderTableRow"
 
 const TableCell = React.forwardRef<

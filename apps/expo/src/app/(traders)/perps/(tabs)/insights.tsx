@@ -16,7 +16,7 @@ import { perpsApiBaseUrl } from "~/constants"
 const Insights = () => {
   const { data } = useTraderInsightsQuery(perpsApiBaseUrl, {
     tier: Tier.ALL_TIME,
-    filters: [],
+    filters: {},
     protocols: [],
   })
 

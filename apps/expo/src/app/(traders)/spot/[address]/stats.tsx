@@ -51,9 +51,11 @@ const SpotPage = () => {
     chain: ChainKeys.SOLANA,
     tier: Tier.WEEK,
   })
+
   const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
     address,
     chain: ChainKeys.SOLANA,
+    tier: Tier.WEEK,
   })
 
   const tag = getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)

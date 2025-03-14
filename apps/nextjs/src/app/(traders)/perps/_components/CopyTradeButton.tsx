@@ -73,7 +73,7 @@ const CopyTradeButton = ({ data }: { data: Spot | TraderStats }) => {
 
   return (
     <CopyTradeSheet data={data}>
-      <Button variant="ghost">
+      <Button variant="ghost" onClick={(e) => e.stopPropagation()}>
         <Zap size={16} />
       </Button>
     </CopyTradeSheet>

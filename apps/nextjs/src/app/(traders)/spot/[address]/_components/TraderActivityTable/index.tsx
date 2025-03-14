@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef } from "react"
+import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
@@ -28,18 +29,18 @@ import { columns } from "./columns"
 
 type Props = {
   trader?: boolean
-  address?: string
 }
 
-const TraderActivityTable = ({ address, trader = false }: Props) => {
+const TraderActivityTable = ({ trader = false }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const tableContainerRef = useRef<HTMLDivElement>(null)
+  const address = useParams<{ address: string }>().address
 
+  const tableContainerRef = useRef<HTMLDivElement>(null)
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
+    walletAddress: address,
     chain: ChainKeys.SOLANA,
     limit: 20,
-    walletAddress: address,
   })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -82,7 +83,7 @@ const TraderActivityTable = ({ address, trader = false }: Props) => {
         }
       }
     },
-    [fetchNextPage, isFetching]
+    [fetchNextPage, isDesktop, isFetching]
   )
 
   //a check on mount and after a fetch to see if the table is already scrolled to the bottom and immediately needs to fetch more data
@@ -148,14 +149,14 @@ const TraderActivityTable = ({ address, trader = false }: Props) => {
       </table>
 
       <div
-        onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
         ref={tableContainerRef}
-        className={cn("relative size-full")}
+        className={cn("relative size-full overflow-auto")}
+        onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
       >
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody
+            className="grid"
             style={{
-              display: "grid",
               height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
             }}
           >
@@ -167,8 +168,8 @@ const TraderActivityTable = ({ address, trader = false }: Props) => {
                   key={row.id}
                   data-index={virtualRow.index} //needed for dynamic row height measurement
                   ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                  className="absolute"
                   style={{
-                    position: "absolute",
                     transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
                   }}
                 >

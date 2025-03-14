@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
@@ -82,7 +83,7 @@ const Header = () => {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center px-6">
         <Link href="/perps" className="text-lg font-semibold">
-          SHOTGUN
+          <Image src="/Logo-Shotgun.png" width={140} height={80} alt="" />
         </Link>
 
         <nav className="custom-scrollbar scrollbar-hide mx-8 flex h-full items-center gap-2 overflow-auto">
@@ -108,7 +109,7 @@ const Header = () => {
   }
 
   return (
-    <div className="fixed top-0 z-20 mx-auto flex h-mobile-header w-full items-center justify-between bg-background px-4 py-3">
+    <div className="fixed top-0 z-20 mx-auto flex h-mobile-header w-full items-center justify-between border-b border-border-background px-4 py-3">
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger className="grid place-content-center p-1">
           <Menu className="size-4" />

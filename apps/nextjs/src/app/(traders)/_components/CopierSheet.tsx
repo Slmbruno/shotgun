@@ -181,7 +181,7 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
             </div>
           )}
 
-          <div className="flex-1">
+          <div className="min-h-0 flex-1">
             <MainTab
               role="copy-trade-sheet-tab"
               className="my-4 border-b border-white/10"
@@ -195,7 +195,7 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
             />
 
             {copyTradeTab === "activity" ? (
-              <TraderActivityTable address={address} />
+              <TraderActivityTable />
             ) : copyTradeTab === "copy trade failed" ? (
               <CopyTradeFailedTable />
             ) : (

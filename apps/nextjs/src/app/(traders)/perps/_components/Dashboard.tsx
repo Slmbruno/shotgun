@@ -41,7 +41,8 @@ const Dashboard = () => {
   const filters = usePerpsStore((s) => s.filters)
   const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
-  const tradersQuery = useTradersQuery(perpsApiBaseUrl, {
+  const insightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, { tier, protocols, filters })
+  const perpsQuery = useTradersQuery(perpsApiBaseUrl, {
     tier,
     page,
     sortBy,
@@ -52,12 +53,6 @@ const Dashboard = () => {
     offset: pageSize * page,
     hasOpenTrade: openOrders,
     filters,
-  })
-
-  const traderInsightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, {
-    tier,
-    protocols,
-    filters: Object.values(filters).filter((filter) => filter.isActive),
   })
 
   if (isDesktop) {
@@ -71,7 +66,7 @@ const Dashboard = () => {
         </FeatureEnabled>
 
         <div className="flex min-h-0 flex-1 gap-2">
-          <PerpsTable query={tradersQuery} />
+          <PerpsTable query={perpsQuery} />
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
             <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
@@ -84,7 +79,7 @@ const Dashboard = () => {
             </Card>
 
             <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
-              <TraderInsights query={traderInsightsQuery} />
+              <TraderInsights query={insightsQuery} />
             </Card>
           </div>
         </div>
@@ -135,9 +130,9 @@ const Dashboard = () => {
           <PerpsFavorites />
         ) : (
           <>
-            {tradersQuery.isLoading
+            {perpsQuery.isLoading
               ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
-              : tradersQuery.data?.response.map((trader, index) => (
+              : perpsQuery.data?.response.map((trader, index) => (
                   <PerpsCard key={index} data={trader} />
                 ))}
           </>

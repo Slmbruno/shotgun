@@ -4,6 +4,7 @@ import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
 import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
+import useSpotAvailableTiersQuery from "node_modules/@shotgun/hooks/src/spot/useSpotAvailableTiersQuery"
 
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
@@ -28,15 +29,23 @@ const SpotTraderStats = ({ address }: { address: string }) => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
+  const availableTiers = useSpotAvailableTiersQuery(spotApiBaseUrl, {
+    address,
+    chain: ChainKeys.SOLANA,
+  })
+
   const statsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
     chain: ChainKeys.SOLANA,
     tier,
   })
+
   const unrStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
     address,
     chain: ChainKeys.SOLANA,
+    tier,
   })
+
   const followersQuery = useFollowersCountQuery(apiBaseUrl, {
     type: TraderType.SPOT,
     wallet: address,
@@ -47,18 +56,20 @@ const SpotTraderStats = ({ address }: { address: string }) => {
       <div className="flex justify-between">
         <p className="font-semibold">Realised PnL</p>
 
-        <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
+        <Select
+          disabled={availableTiers.isLoading}
+          defaultValue={tier}
+          onValueChange={(val) => setParams({ tier: val as Tier })}
+        >
           <SelectTrigger size="sm" className="lg:w-20">
-            <SelectValue placeholder="Sort By" />
+            <SelectValue placeholder="Tier" />
           </SelectTrigger>
           <SelectContent>
-            {Object.values(Tier)
-              .filter((tier) => tier === Tier.WEEK || tier === Tier.MONTH)
-              .map((entry) => (
-                <SelectItem key={entry} value={entry}>
-                  {tierLabelMap[entry]}
-                </SelectItem>
-              ))}
+            {availableTiers.data?.map((entry) => (
+              <SelectItem key={entry} value={entry}>
+                {tierLabelMap[entry]}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>

@@ -18,11 +18,11 @@ const useSpotTradeDetailsQuery = (baseUrl: string, args: SpotTradeDetailsQueryAr
   return useQuery<TokenAction>({
     queryKey: queryKeys.spotTradeDetails(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/spot/get_trade_details`)
+      const url = new URL(
+        `${baseUrl}/spot/${walletAddress}/token/${tokenAddress}/get_trade_details`
+      )
 
       url.searchParams.append("chain", chain)
-      url.searchParams.append("token_address", tokenAddress)
-      url.searchParams.append("wallet_address", walletAddress)
 
       const res = await fetch(url.toString())
 
