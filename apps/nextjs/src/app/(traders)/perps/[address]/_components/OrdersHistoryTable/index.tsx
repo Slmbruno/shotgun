@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsString, useQueryStates } from "nuqs"
 
 import usePerpTraderParams from "../../_hooks/usePerpTraderParams"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
@@ -17,13 +16,14 @@ import {
   TableBody,
   TableCell,
   TableFallback,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { Trade, TradeStatus } from "@shotgun/types"
+import { SortDir, Trade, TradeStatus } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -35,13 +35,13 @@ interface Props {
 }
 
 const OrdersHistoryTable = ({ address }: Props) => {
+  const [{ protocol, closedTradeId, page, pageSize }, setParams] = usePerpTraderParams()
+
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
   const isDesktop = useIsDesktop()
-  const [{ protocol }] = usePerpTraderParams()
 
-  const [{ closedTradeId }, setParams] = useQueryStates({ closedTradeId: parseAsString })
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
@@ -62,6 +62,10 @@ const OrdersHistoryTable = ({ address }: Props) => {
   const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
     address,
     protocol,
+    isOpen: false,
+    limit: pageSize,
+    offset: page * pageSize,
+    sortDir: SortDir.DESC,
   })
 
   const data = useMemo(() => {
@@ -69,7 +73,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
       return Array(10).fill({}) as Trade[]
     }
 
-    return tableData?.filter((e) => e.status === TradeStatus.CLOSE) ?? []
+    return tableData?.response.filter((e) => e.status === TradeStatus.CLOSE) ?? []
   }, [isLoading, tableData])
 
   const columnsData = useMemo(
@@ -93,7 +97,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
   useEffect(() => {
     if (!closedTradeId || !tableData) return
 
-    const trade = tableData.find((trade) => trade.id === closedTradeId)
+    const trade = tableData.response.find((trade) => trade.id === closedTradeId)
 
     if (trade) {
       setSelectedTrade(trade)
@@ -171,6 +175,16 @@ const OrdersHistoryTable = ({ address }: Props) => {
           )}
         </TableBody>
       </Table>
+
+      <TableFooter
+        page={page}
+        pageSize={pageSize}
+        isLoading={isLoading}
+        total={tableData?.total}
+        hasData={Boolean(tableData)}
+        setParams={setParams}
+        label="Orders"
+      />
 
       {selectedTrade && (
         <PerpsTradeDetailsSheet

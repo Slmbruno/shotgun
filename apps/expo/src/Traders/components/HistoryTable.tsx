@@ -19,7 +19,7 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
-import { TradeStatus } from "@shotgun/types"
+import { SortDir, TradeStatus } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -35,10 +35,17 @@ const HistoryTable = ({ address }: Props) => {
   const { width } = useWindowDimensions()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: tableData } = useTraderTradesQuery(perpsApiBaseUrl, { address, protocol: null })
+  const { data: tableData } = useTraderTradesQuery(perpsApiBaseUrl, {
+    address,
+    protocol: null,
+    isOpen: false,
+    sortDir: SortDir.DESC,
+    limit: 20,
+    offset: 0,
+  })
 
   const data = useMemo(() => {
-    return tableData?.filter((e) => e.status === TradeStatus.CLOSE) ?? []
+    return tableData?.response.filter((e) => e.status === TradeStatus.CLOSE) ?? []
   }, [tableData])
 
   const columnWidths = useMemo(() => {

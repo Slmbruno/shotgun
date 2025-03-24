@@ -172,7 +172,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               )}
               <Wrapper>
                 <p className="text-muted-foreground">Entry Price</p>
-                {/* <p>{formatCurrency(trade.e, { precision: 2 })}</p> */}
+                <p>{formatCurrency(trade.entry_price, { precision: 2 })}</p>
               </Wrapper>
 
               <Wrapper>

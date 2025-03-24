@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsString, useQueryStates } from "nuqs"
+import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
@@ -15,13 +15,14 @@ import {
   TableBody,
   TableCell,
   TableFallback,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { Trade, TradeStatus } from "@shotgun/types"
+import { SortDir, Trade, TradeStatus } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
@@ -38,11 +39,19 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
-  const [{ openTradeId }, setParams] = useQueryStates({ openTradeId: parseAsString })
+  const [{ openTradeId, page, pageSize }, setParams] = useQueryStates({
+    openTradeId: parseAsString,
+    page: parseAsInteger.withDefault(0),
+    pageSize: parseAsInteger.withDefault(20),
+  })
 
   const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
     address,
     protocol,
+    isOpen: true,
+    sortDir: SortDir.DESC,
+    limit: pageSize,
+    offset: page * pageSize,
   })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -59,7 +68,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
       return Array(10).fill({}) as Trade[]
     }
 
-    return tableData?.filter((e) => e.status === TradeStatus.OPEN) ?? []
+    return tableData?.response.filter((e) => e.status === TradeStatus.OPEN) ?? []
   }, [isLoading, tableData])
 
   const columnsData = useMemo(
@@ -84,7 +93,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
   useEffect(() => {
     if (!openTradeId || !tableData) return
 
-    const trade = tableData.find((trade) => trade.id === openTradeId)
+    const trade = tableData.response.find((trade) => trade.id === openTradeId)
 
     if (trade) {
       setSelectedTrade(trade)
@@ -166,7 +175,15 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
           )}
         </TableBody>
       </Table>
-
+      <TableFooter
+        page={page}
+        pageSize={pageSize}
+        isLoading={isLoading}
+        total={tableData?.total}
+        hasData={Boolean(tableData)}
+        setParams={setParams}
+        label="Orders"
+      />
       {selectedTrade && (
         <PerpsTradeDetailsSheet
           key={selectedTrade.id}

@@ -11,7 +11,7 @@ import { ActivityFeed } from "../../_components"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
 
-import { TradeStatus } from "@shotgun/types"
+import { SortDir } from "@shotgun/types"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { env } from "~/env"
@@ -19,13 +19,23 @@ import OpenOrdersTable from "./OpenOrdersTable"
 import OrdersHistoryTable from "./OrdersHistoryTable"
 
 const PerpTraderTabs = () => {
+  const [{ protocol, page, pageSize }, setParams] = usePerpTraderParams()
+
   const [activeTab, setActiveTab] = useState<string | null>(null)
 
   const pathname = usePathname()
   const { address } = useParams<{ address: string }>()
-  const [{ protocol }] = usePerpTraderParams()
 
-  const tradesQuery = useTraderTradesQuery(perpsApiBaseUrl, { address, protocol })
+  // TODO: find a better way to decide which tab is opened by default
+  const openTradesQuery = useTraderTradesQuery(perpsApiBaseUrl, {
+    address,
+    protocol,
+    isOpen: true,
+    limit: pageSize,
+    offset: page * pageSize,
+    sortDir: SortDir.DESC,
+  })
+
   const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
 
   const tabs = useMemo(() => {
@@ -42,14 +52,16 @@ const PerpTraderTabs = () => {
     return tabs
   }, [pathname])
 
-  // TODO - this is a temporary solution to set the active tab based on the data
   useEffect(() => {
-    if (tradesQuery.isLoading || !tradesQuery.data) return
+    if (!openTradesQuery.data) return
 
-    const openOrdersExist = tradesQuery.data.some((e) => e.status === TradeStatus.OPEN)
+    const shouldBeOpenOrders = openTradesQuery.data.total > 0
+    const targetTab = shouldBeOpenOrders ? "Open Orders" : "Order History"
 
-    setActiveTab(openOrdersExist ? "Open Orders" : "Order History")
-  }, [tradesQuery.data, tradesQuery.isLoading])
+    if (activeTab !== targetTab) {
+      setActiveTab(targetTab)
+    }
+  }, [openTradesQuery.data, activeTab])
 
   const renderSelectedTab = () => {
     if (!activeTab) {
@@ -79,8 +91,10 @@ const PerpTraderTabs = () => {
         className="scrollbar-hide overflow-scroll border-b border-white/[0.05] lg:ml-4 lg:w-fit"
         activeTab={activeTab}
         onChange={setActiveTab}
+        onClick={async () => await setParams({ page: 0, pageSize: 20 })}
         tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
       />
+
       {renderSelectedTab()}
     </div>
   )

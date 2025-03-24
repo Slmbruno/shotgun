@@ -1,6 +1,7 @@
 import { Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
+import { PerpsAvailableTiersQueryArgs } from "./usePerpsAvailableTiersQuery"
 import { TierStatsQueryArgs } from "./useTierStatsQuery"
 import { TradeActionQueryArgs } from "./useTradeActionsQuery"
 import { TradeQueryArgs } from "./useTradeQuery"
@@ -21,6 +22,7 @@ export const queryKeys = {
     limit,
     protocol,
   ],
+  availableTiers: (args: PerpsAvailableTiersQueryArgs) => ["availableTiers", args],
   traders: (args: TradersQueryArgs) => ["traders", args],
   tierStats: (args: TierStatsQueryArgs) => ["tierStats", args],
   traderTrades: (args: TraderTradesQueryArgs) => ["traderTrades", args],

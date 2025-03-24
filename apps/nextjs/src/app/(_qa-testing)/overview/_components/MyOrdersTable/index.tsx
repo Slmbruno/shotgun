@@ -20,7 +20,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { Trade, TradeStatus } from "@shotgun/types"
+import { SortDir, Trade, TradeStatus } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
@@ -56,15 +56,23 @@ const MyOrdersTable = ({ protocol }: Props) => {
   const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
     address: wallet?.address ?? "",
     protocol,
+    isOpen: activeTab === TradeStatus.OPEN,
+    offset: 0,
+    sortDir: SortDir.DESC,
+    limit: 20,
   })
 
   const { openingPositions, closedPositions } = useMemo(() => {
     const openingPositions: Trade[] = []
     const closedPositions: Trade[] = []
 
-    tableData?.filter((e) =>
-      e.status === TradeStatus.OPEN ? openingPositions.push(e) : closedPositions.push(e)
-    )
+    tableData?.response.forEach((trade: Trade) => {
+      if (trade.status === TradeStatus.OPEN) {
+        openingPositions.push(trade)
+      } else {
+        closedPositions.push(trade)
+      }
+    })
 
     return { openingPositions, closedPositions }
   }, [tableData])

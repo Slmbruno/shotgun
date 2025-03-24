@@ -31,6 +31,11 @@ import { env } from "~/env"
 import { columns } from "./columns"
 import SpotTradeDetailsSheet from "./SpotTradeDetailsSheet"
 
+const generateClassName = (id: string) =>
+  cn(id === "Token" ? "sticky left-0 flex-[2] shrink-0 bg-background lg:bg-inherit" : "flex-1", {
+    "justify-end": id !== "Token",
+  })
+
 const TokenPerformanceTable = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<TokenAction | null>(null)
@@ -56,20 +61,18 @@ const TokenPerformanceTable = () => {
   )
 
   const data = useMemo(() => {
-    if (isLoading) {
-      return Array(pageSize).fill({}) as TokenAction[]
-    }
+    if (isLoading) return Array(pageSize).fill({}) as TokenAction[]
 
-    return tableData?.response ?? []
+    if (!tableData) return []
+
+    return tableData.response
   }, [isLoading, pageSize, tableData])
 
-  const columnsData = useMemo(
-    () =>
-      isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-full" /> }))
-        : columns,
-    [isLoading]
-  )
+  const columnsData = useMemo(() => {
+    if (!isLoading) return columns
+
+    return columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-full" /> }))
+  }, [isLoading])
 
   const table = useReactTable<TokenAction>({
     data,
@@ -81,28 +84,27 @@ const TokenPerformanceTable = () => {
     manualPagination: true,
   })
 
+  const rows = table.getRowModel().rows
+
   const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
     spot: TokenAction
   ) => {
     e.stopPropagation()
-
     if (isLoading) return
 
     setSelectedSpot(spot)
     setIsDialogOpen(true)
-    await setParams({ spotAddress: spot.token.token_address })
+
+    if (spot.token.token_address !== address) {
+      await setParams({ spotAddress: spot.token.token_address })
+    }
   }
 
   const handleDialogClose = async () => {
     setIsDialogOpen(false)
     await setParams({ spotAddress: null })
   }
-
-  const generateClassName = (id: string) =>
-    cn(id === "Token" ? "sticky left-0 flex-[2] shrink-0 bg-background lg:bg-inherit" : "flex-1", {
-      "justify-end": id !== "Token",
-    })
 
   const renderTableHeader = () => (
     <TableHeader>
@@ -118,8 +120,8 @@ const TokenPerformanceTable = () => {
 
   const renderTableBody = () => (
     <TableBody>
-      {table.getRowModel().rows.length ? (
-        table.getRowModel().rows.map((row) => (
+      {rows.length > 0 ? (
+        rows.map((row) => (
           <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
             {row.getVisibleCells().map((cell) => (
               <TableCell key={cell.id} className={generateClassName(cell.column.id)}>

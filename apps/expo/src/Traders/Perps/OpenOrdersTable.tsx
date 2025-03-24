@@ -22,7 +22,7 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
-import { Trade, TradeStatus } from "@shotgun/types"
+import { SortDir, Trade, TradeStatus } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
@@ -38,6 +38,10 @@ const OpenOrdersTable = ({ address }: Props) => {
   const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
     address,
     protocol: null,
+    isOpen: true,
+    sortDir: SortDir.DESC,
+    limit: 20,
+    offset: 0,
   })
 
   const sheetRef = useRef<BottomSheetModal>(null)
@@ -46,7 +50,7 @@ const OpenOrdersTable = ({ address }: Props) => {
   }
 
   const data = useMemo(() => {
-    return tableData?.filter((e) => e.status === TradeStatus.OPEN) ?? []
+    return tableData?.response.filter((e) => e.status === TradeStatus.OPEN) ?? []
   }, [tableData])
 
   const { width } = useWindowDimensions()

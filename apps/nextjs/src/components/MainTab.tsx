@@ -8,6 +8,7 @@ interface Props<T> {
   activeTab: T
   tabs: { value: T; label: string }[]
   onChange: (tab: T) => void
+  onClick?: () => void
   role?: string
   color?: string
   className?: string
@@ -18,6 +19,7 @@ const MainTab = <T extends string | null>({
   tabs,
   activeTab,
   role,
+  onClick,
   onChange,
   className = "",
 }: Props<T>) => {
@@ -26,7 +28,10 @@ const MainTab = <T extends string | null>({
       {tabs.map((tab, index) => (
         <div
           key={index}
-          onClick={() => onChange(tab.value)}
+          onClick={() => {
+            onChange(tab.value)
+            onClick && onClick()
+          }}
           className={cn(
             "relative grid w-full cursor-pointer place-content-center whitespace-nowrap py-2",
             activeTab === tab.value ? "pointer-events-none" : "text-muted-foreground"

@@ -242,6 +242,7 @@ export interface Trade {
   collateral: number
   collateral_token: string
   duration_in_second: number
+  entry_price: number
   fee: number
   funding: number
   id: string

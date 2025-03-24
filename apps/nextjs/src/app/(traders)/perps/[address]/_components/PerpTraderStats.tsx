@@ -4,7 +4,7 @@ import { useParams } from "next/navigation"
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
+import { usePerpsAvailableTiersQuery, useTierStatsQuery } from "@shotgun/hooks/perps"
 
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
@@ -31,6 +31,11 @@ const PerpTraderStats = () => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
+  const availableTiers = usePerpsAvailableTiersQuery(perpsApiBaseUrl, {
+    address,
+    protocol,
+  })
+
   const tierStatsQuery = useTierStatsQuery(perpsApiBaseUrl, { address, protocol, tier })
   const followersQuery = useFollowersCountQuery(apiBaseUrl, {
     type: TraderType.PERPS,
@@ -50,12 +55,16 @@ const PerpTraderStats = () => {
       <div className="flex justify-between">
         <p className="font-semibold">Realised PnL</p>
 
-        <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-          <SelectTrigger size="sm" className="lg:w-24">
-            <SelectValue placeholder="Sort By" />
+        <Select
+          disabled={availableTiers.isLoading}
+          defaultValue={tier}
+          onValueChange={(val) => setParams({ tier: val as Tier })}
+        >
+          <SelectTrigger size="sm" className="lg:w-20">
+            <SelectValue placeholder="Tier" />
           </SelectTrigger>
           <SelectContent>
-            {Object.values(Tier).map((entry) => (
+            {availableTiers.data?.map((entry) => (
               <SelectItem key={entry} value={entry}>
                 {tierLabelMap[entry]}
               </SelectItem>
