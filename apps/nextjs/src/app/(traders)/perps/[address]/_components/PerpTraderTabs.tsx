@@ -58,10 +58,8 @@ const PerpTraderTabs = () => {
     const shouldBeOpenOrders = openTradesQuery.data.total > 0
     const targetTab = shouldBeOpenOrders ? "Open Orders" : "Order History"
 
-    if (activeTab !== targetTab) {
-      setActiveTab(targetTab)
-    }
-  }, [openTradesQuery.data, activeTab])
+    setActiveTab(targetTab)
+  }, [openTradesQuery.data])
 
   const renderSelectedTab = () => {
     if (!activeTab) {
@@ -91,7 +89,7 @@ const PerpTraderTabs = () => {
         className="scrollbar-hide overflow-scroll border-b border-white/[0.05] lg:ml-4 lg:w-fit"
         activeTab={activeTab}
         onChange={setActiveTab}
-        onClick={async () => await setParams({ page: 0, pageSize: 20 })}
+        onClick={() => void setParams({ page: 0, pageSize: 20 })}
         tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
       />
 
