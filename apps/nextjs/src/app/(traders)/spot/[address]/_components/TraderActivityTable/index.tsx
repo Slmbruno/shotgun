@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef } from "react"
+import React, { useCallback, useMemo, useRef } from "react"
 import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
@@ -69,6 +69,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
         : columns,
     [isLoading]
   )
+
   //called on scroll and possibly on mount to fetch more data as the user scrolls and reaches bottom of table
   const fetchMoreOnBottomReached = useCallback(
     (containerRefElement?: HTMLDivElement | null) => {
@@ -85,11 +86,6 @@ const TraderActivityTable = ({ trader = false }: Props) => {
     },
     [fetchNextPage, isDesktop, isFetching]
   )
-
-  //a check on mount and after a fetch to see if the table is already scrolled to the bottom and immediately needs to fetch more data
-  useEffect(() => {
-    fetchMoreOnBottomReached(tableContainerRef.current)
-  }, [fetchMoreOnBottomReached])
 
   const table = useReactTable<TradeActivity>({
     data: flatData,
