@@ -1,10 +1,8 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { DateCell, TraderCell } from "~/components/tableCells"
 import VolumeCell from "~/components/tableCells/VolumeCell"
 
 import { UserReferralStats } from "@shotgun/types/referrals"
-import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<UserReferralStats>()
@@ -12,30 +10,30 @@ const columnHelper = createColumnHelper<UserReferralStats>()
 export const columns = [
   columnHelper.display({
     header: "Address",
-    cell: ({ row }) => <TraderCell data={row.original} />,
+    // cell: ({ row }) => <TraderCell data={row.original} />,
   }),
   columnHelper.display({
     header: "Tier",
-    cell: ({ row }) => (
-      <div
-        className={cn(
-          "text-los grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 capitalize",
-          row.original.tier.includes("1")
-            ? "bg-primary bg-opacity-5 text-primary"
-            : "bg-yellow-400 bg-opacity-5 text-yellow-500"
-        )}
-      >
-        {row.original.tier.replace("_", " ")}
-      </div>
-    ),
+    // cell: ({ row }) => (
+    //   <div
+    //     className={cn(
+    //       "text-los grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 capitalize",
+    //       row.original.tier.includes("1")
+    //         ? "bg-primary bg-opacity-5 text-primary"
+    //         : "bg-yellow-400 bg-opacity-5 text-yellow-500"
+    //     )}
+    //   >
+    //     {row.original.tier.replace("_", " ")}
+    //   </div>
+    // ),
   }),
   columnHelper.display({
     header: "Date Registered",
-    cell: ({ row }) => <DateCell timestamp={Number(row.original.date_registered)} />,
+    // cell: ({ row }) => <DateCell timestamp={Number(row.original.date_registered)} />,
   }),
   columnHelper.display({
     header: "Users",
-    cell: ({ row }) => <p>{row.original.total_users}</p>,
+    cell: ({ row }) => <p>{row.original.user_registered}</p>,
   }),
 
   columnHelper.display({
@@ -49,7 +47,7 @@ export const columns = [
   columnHelper.display({
     header: "Points",
     cell: ({ row }) => (
-      <p>{formatAmount(row.original.total_points, { decimals: 0, abbreviate: true })}</p>
+      <p>{formatAmount(row.original.total_fees, { decimals: 0, abbreviate: true })}</p>
     ),
   }),
 ]

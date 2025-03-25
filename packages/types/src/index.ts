@@ -29,13 +29,6 @@ export type ActivityFeed = {
   realised_pnl: number | null
 }
 
-export type ReferralStats = {
-  users_registered: number
-  total_orders: number
-  total_volume: number
-  total_fees: number
-}
-
 export enum ExchangeType {
   BOTH = "BOTH",
   DEX = "DEX",

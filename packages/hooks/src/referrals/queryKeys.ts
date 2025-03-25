@@ -23,4 +23,5 @@ export const queryKeys = {
     "userTotalFeesTimeSeries",
     args,
   ],
+  affiliateInfo: () => ["affiliateInfo"],
 }

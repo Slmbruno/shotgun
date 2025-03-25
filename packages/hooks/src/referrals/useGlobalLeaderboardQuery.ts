@@ -1,16 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ReferralStats } from "@shotgun/types"
-import { ReferralsSorting } from "@shotgun/types/referrals"
+import { ReferralsSorting, ReferralStats } from "@shotgun/types/referrals"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
-
-type ApiResponse = {
-  response: ReferralStats[]
-  total: number
-}
 
 export type GlobalLeaderboardArgs = {
   sortBy: ReferralsSorting
@@ -21,7 +15,7 @@ export type GlobalLeaderboardArgs = {
 const useGlobalLeaderboardQuery = (baseUrl: string, args: GlobalLeaderboardArgs) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<ApiResponse>({
+  return useQuery<ReferralStats[]>({
     queryKey: queryKeys.globalLeaderboard(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/affiliates/stats/global_leaderboard`)

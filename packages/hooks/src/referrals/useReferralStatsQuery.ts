@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ReferralStats } from "@shotgun/types"
+import { ReferralStats } from "@shotgun/types/referrals"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 

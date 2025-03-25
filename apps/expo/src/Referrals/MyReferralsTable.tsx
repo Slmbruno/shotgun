@@ -19,7 +19,7 @@ import { Text } from "~/components/ui/text"
 
 import { ReferralsSorting } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
-import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { spotApiBaseUrl } from "~/constants"
 
@@ -40,7 +40,7 @@ const MyReferralsTable = () => {
     offset: pageSize * page,
   })
 
-  const data = useMemo(() => tableData?.response ?? [], [tableData])
+  const data = useMemo(() => tableData ?? [], [tableData])
 
   const columnWidths = useMemo(() => {
     return MIN_COLUMN_WIDTHS.map((minWidth) => {
@@ -82,7 +82,7 @@ const MyReferralsTable = () => {
               return (
                 <TableRow className={cn("active:bg-secondary items-center")}>
                   <TableCell style={{ width: columnWidths[0] }}>
-                    <Text className="text-[#5689D6] underline">
+                    {/* <Text className="text-[#5689D6] underline">
                       {formatAddress(item.wallet_address, 2)}
                     </Text>
                     {item.tier && (
@@ -94,11 +94,11 @@ const MyReferralsTable = () => {
                       >
                         {item.tier.replace("_", " ")}
                       </Text>
-                    )}
+                    )} */}
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[1] }}>
-                    <Text>{item.total_users}</Text>
+                    <Text>{item.user_registered}</Text>
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[2] }}>
@@ -109,9 +109,7 @@ const MyReferralsTable = () => {
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[3] }}>
-                    <Text>
-                      {formatAmount(item.total_points, { decimals: 0, abbreviate: true })}
-                    </Text>
+                    <Text>{formatAmount(item.total_fees, { decimals: 0, abbreviate: true })}</Text>
                   </TableCell>
                 </TableRow>
               )

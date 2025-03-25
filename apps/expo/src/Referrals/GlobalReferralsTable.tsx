@@ -40,7 +40,7 @@ const GlobalReferralsTable = () => {
     offset: pageSize * page,
   })
 
-  const data = useMemo(() => tableData?.response ?? [], [tableData])
+  const data = useMemo(() => tableData ?? [], [tableData])
 
   const columnWidths = useMemo(() => {
     return MIN_COLUMN_WIDTHS.map((minWidth) => {

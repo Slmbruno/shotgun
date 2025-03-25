@@ -21,7 +21,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { ReferralStats } from "@shotgun/types"
+import { ReferralStats } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl } from "~/constants"
@@ -62,7 +62,7 @@ const GlobalReferralsTable = () => {
       return Array(20).fill({}) as ReferralStats[]
     }
 
-    return tableData?.response ?? []
+    return tableData ?? []
   }, [isLoading, tableData])
 
   const columnsData = useMemo(
@@ -72,7 +72,7 @@ const GlobalReferralsTable = () => {
         : columns,
     [isLoading]
   )
-
+  console.log(data)
   const table = useReactTable<ReferralStats>({
     data,
     columns: columnsData,
@@ -144,7 +144,8 @@ const GlobalReferralsTable = () => {
         page={page}
         pageSize={pageSize}
         isLoading={isLoading}
-        total={tableData?.total}
+        //TODO: get total from api
+        total={0}
         hasData={Boolean(tableData)}
         setParams={setParams}
       />

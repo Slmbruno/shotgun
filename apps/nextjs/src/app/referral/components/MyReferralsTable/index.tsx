@@ -57,7 +57,7 @@ const MyReferralsTable = () => {
   })
 
   const data = useMemo(
-    () => (isLoading ? (Array(20).fill({}) as UserReferralStats[]) : (tableData?.response ?? [])),
+    () => (isLoading ? (Array(20).fill({}) as UserReferralStats[]) : (tableData ?? [])),
     [isLoading, tableData]
   )
 
@@ -134,7 +134,8 @@ const MyReferralsTable = () => {
         page={page}
         pageSize={pageSize}
         isLoading={isLoading}
-        total={tableData?.total}
+        //TODO: get total from api
+        total={0}
         hasData={Boolean(tableData)}
         setParams={setParams}
       />

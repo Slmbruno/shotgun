@@ -6,11 +6,6 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
 
-type ApiResponse = {
-  response: UserReferralStats[]
-  total: number
-}
-
 export type UserReferralStatsArgs = {
   sortBy: ReferralsSorting
   offset: number
@@ -20,7 +15,7 @@ export type UserReferralStatsArgs = {
 const useUserLeaderboardQuery = (baseUrl: string, args: UserReferralStatsArgs) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<ApiResponse>({
+  return useQuery<UserReferralStats[]>({
     queryKey: queryKeys.userLeaderboard(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/affiliates/me/stats/user_leaderboard`)

@@ -3,7 +3,6 @@
 import React from "react"
 
 import { UserReferralStats } from "@shotgun/types/referrals"
-import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -41,13 +40,13 @@ const TraderCell = ({ data }: Props) => {
     >
       <p className="text-[#5689D6] underline">{formatAddress(data.wallet_address, 2)}</p>
 
-      {data.tier && (
+      {/* {data.tier && (
         <div
           className={cn("capitalize", data.tier.includes("1") ? "text-primary" : "text-yellow-500")}
         >
           {data.tier.replace("_", " ")}
         </div>
-      )}
+      )} */}
     </button>
   )
 }
