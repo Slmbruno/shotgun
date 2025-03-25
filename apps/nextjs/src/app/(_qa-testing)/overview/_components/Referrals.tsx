@@ -6,7 +6,6 @@ import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
 
 import ConnectButton from "~/components/ConnectButton"
 import { Separator, Skeleton } from "~/components/ui"
-import CopyButton from "~/components/ui/CopyButton"
 
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -32,11 +31,11 @@ const Referrals = () => {
                 <Skeleton className="h-6 w-60" />
               ) : (
                 <p className="truncate text-xs text-text-secondary lg:text-base">
-                  {userAccountQuery.data?.referral_link}
+                  {/* {userAccountQuery.data?.refferal_link} */}
                 </p>
               )}
 
-              <CopyButton text={userAccountQuery.data?.referral_link ?? ""} />
+              {/* <CopyButton text={userAccountQuery.data?.referral_link ?? ""} /> */}
             </div>
           </div>
 
@@ -49,7 +48,7 @@ const Referrals = () => {
 
           <div className="flex justify-between border-r border-border-background p-3">
             <p className="text-text-secondary">Users</p>
-            <p>{referralQuery.data?.total_users}</p>
+            <p>{referralQuery.data?.users_registered}</p>
           </div>
 
           <div className="flex justify-between border-r border-border-background p-3">

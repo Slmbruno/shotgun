@@ -1,20 +1,15 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { UserProfile } from "@shotgun/types/account"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
 
-type ApiResponse = {
-  id: string
-  login_id: string
-  referral_link: string
-}
-
 const useGetUserAccountQuery = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<ApiResponse>({
+  return useQuery<UserProfile>({
     queryKey: queryKeys.userAccount(),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/users/me`)

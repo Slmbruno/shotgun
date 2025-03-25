@@ -1,10 +1,26 @@
 import { GlobalLeaderboardArgs } from "./useGlobalLeaderboardQuery"
-import { ReferralTimeSeriesQueryArgs } from "./useReferralTimeSeriesQuery"
 import { UserReferralStatsArgs } from "./useUserLeaderboardQuery"
+import { ReferralTimeSeriesQueryArgs } from "./useUserRegistersTimeSeriesQuery"
+import { UserTotalFeesTimeSeriesQueryArgs } from "./useUserTotalFeesTimeSeriesQuery"
+import { UserTotalVolumeTimeSeriesQueryArgs } from "./useUserTotalVolumeTimeSeriesQuery"
+import { UserTransactionsTimeSeriesQueryArgs } from "./useUserTransactionsTimeSeriesQuery"
 
 export const queryKeys = {
-  referralStats: (wallet_address: string) => ["referralStats", wallet_address],
+  affiliate: () => ["affiliate"],
+  referralStats: () => ["referralStats"],
   referralTimeSeries: (args: ReferralTimeSeriesQueryArgs) => ["referralTimeSeries", args],
   globalLeaderboard: (args: GlobalLeaderboardArgs) => ["globalLeaderboard", args],
   userLeaderboard: (args: UserReferralStatsArgs) => ["userLeaderboard", args],
+  userTransactionsTimeSeries: (args: UserTransactionsTimeSeriesQueryArgs) => [
+    "userTransactionsTimeSeries",
+    args,
+  ],
+  userTotalVolumeTimeSeries: (args: UserTotalVolumeTimeSeriesQueryArgs) => [
+    "userTotalVolumeTimeSeries",
+    args,
+  ],
+  userTotalFeesTimeSeries: (args: UserTotalFeesTimeSeriesQueryArgs) => [
+    "userTotalFeesTimeSeries",
+    args,
+  ],
 }

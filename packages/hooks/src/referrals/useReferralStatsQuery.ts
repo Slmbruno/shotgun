@@ -2,22 +2,29 @@ import { useQuery } from "@tanstack/react-query"
 
 import { ReferralStats } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
 
-const useReferralStatsQuery = (baseUrl: string, address?: string) => {
+const useReferralStatsQuery = (baseUrl: string) => {
+  const authToken = useAccountStore((s) => s.authToken)
+
   return useQuery<ReferralStats>({
-    queryKey: queryKeys.referralStats(address ?? ""),
+    queryKey: queryKeys.referralStats(),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/referrals/user_total_referral_stats`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/user_total_stats`)
 
-      url.searchParams.append("user_address", address ?? "")
-
-      const res = await fetch(url.toString())
+      const res = await fetch(url.toString(), {
+        headers: {
+          accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      })
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(address),
+    enabled: !!authToken,
   })
 }
 

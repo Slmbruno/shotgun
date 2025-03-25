@@ -1,11 +1,10 @@
-import React, { useMemo, useState } from "react"
-import { ActivityIndicator, ScrollView, View } from "react-native"
+import React, { useState } from "react"
+import { ScrollView, View } from "react-native"
 import { useHeaderHeight } from "@react-navigation/elements"
 
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
-import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "@shotgun/hooks/referrals"
+import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
 
-import CopyButton from "~/components/CopyButton"
 import TabButton from "~/components/TabButton"
 import {
   Select,
@@ -23,28 +22,27 @@ import { formatAmount } from "@shotgun/utils/format"
 import { perpsApiBaseUrl } from "~/constants"
 import GlobalReferralsTable from "~/Referrals/GlobalReferralsTable"
 import MyReferralsTable from "~/Referrals/MyReferralsTable"
-import ReferralsChart from "~/Referrals/ReferralsChart"
 
-const GraphCard = ({
-  title,
-  subtitle,
-  isLoading,
-  children,
-}: {
-  title: string
-  isLoading: boolean
-  subtitle: string
-  children?: React.ReactNode
-}) => (
-  <View className="rounded-2xl border-border-background p-4">
-    <Text className="mb-2">{title}</Text>
-    <Text className="mb-4 text-xs text-text-secondary">{subtitle}</Text>
+// const GraphCard = ({
+//   title,
+//   subtitle,
+//   isLoading,
+//   children,
+// }: {
+//   title: string
+//   isLoading: boolean
+//   subtitle: string
+//   children?: React.ReactNode
+// }) => (
+//   <View className="rounded-2xl border-border-background p-4">
+//     <Text className="mb-2">{title}</Text>
+//     <Text className="mb-4 text-xs text-text-secondary">{subtitle}</Text>
 
-    <View className="h-[400px]">
-      {isLoading ? <ActivityIndicator size="large" color="#5C7CED" /> : <>{children}</>}
-    </View>
-  </View>
-)
+//     <View className="h-[400px]">
+//       {isLoading ? <ActivityIndicator size="large" color="#5C7CED" /> : <>{children}</>}
+//     </View>
+//   </View>
+// )
 
 const StatsCard = ({
   title,
@@ -88,50 +86,11 @@ const Referral = () => {
   const headerHeight = useHeaderHeight()
 
   const referralStatsQuery = useReferralStatsQuery(perpsApiBaseUrl)
-  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(perpsApiBaseUrl, { tier })
+  // const referralTimeSeriesQuery = useReferralTimeSeriesQuery(perpsApiBaseUrl, { tier })
 
   const userAccountQuery = useGetUserAccountQuery(perpsApiBaseUrl)
 
-  const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
-    const usersTimeSeries: ReferralSeriesData[] = []
-    const ordersTimeSeries: ReferralSeriesData[] = []
-    const volumeTimeSeries: ReferralSeriesData[] = []
-    const pointsTimeSeries: ReferralSeriesData[] = []
-
-    referralTimeSeriesQuery.data?.forEach((entry) => {
-      usersTimeSeries.push({
-        date: entry.date,
-        tier1: entry.t1_daily_users,
-        tier2: entry.t2_daily_users,
-        total: entry.t1_total_users + entry.t2_total_users,
-      })
-
-      ordersTimeSeries.push({
-        date: entry.date,
-        tier1: entry.t1_daily_orders,
-        tier2: entry.t2_daily_orders,
-        total: entry.t1_total_orders + entry.t2_total_orders,
-      })
-
-      volumeTimeSeries.push({
-        date: entry.date,
-        tier1: entry.t1_daily_volume,
-        tier2: entry.t2_daily_volume,
-        total: entry.t1_total_volume + entry.t2_total_volume,
-      })
-
-      pointsTimeSeries.push({
-        date: entry.date,
-        tier1: entry.t1_daily_points,
-        tier2: entry.t2_daily_points,
-        total: entry.t1_total_points + entry.t2_total_points,
-      })
-    })
-
-    return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
-  }, [referralTimeSeriesQuery.data])
-
-  const referralLink = `?referral=${userAccountQuery.data?.referral_link ?? ""}`
+  // const referralLink = `?referral_code=${userAccountQuery.data?.referral_link ?? ""}`
 
   return (
     <ScrollView
@@ -155,10 +114,10 @@ const Referral = () => {
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <Text className="truncate text-xs text-text-secondary">{referralLink}</Text>
+                <Text className="truncate text-xs text-text-secondary"></Text>
               )}
 
-              <CopyButton text={referralLink} />
+              {/* <CopyButton text={referralLink} /> */}
             </View>
           </View>
         </View>
@@ -170,7 +129,7 @@ const Referral = () => {
         <View className="gap-6">
           <StatsCard
             title="Users Registered"
-            value={referralStatsQuery.data?.total_users}
+            value={referralStatsQuery.data?.users_registered}
             isLoading={referralStatsQuery.isLoading}
           />
           <StatsCard
@@ -187,7 +146,7 @@ const Referral = () => {
           <StatsCard
             format
             title="Total Earnings"
-            value={referralStatsQuery.data?.total_points}
+            value={referralStatsQuery.data?.total_fees}
             isLoading={referralStatsQuery.isLoading}
           />
         </View>
@@ -212,14 +171,14 @@ const Referral = () => {
       </View>
 
       <View>
-        <GraphCard
+        {/* <GraphCard
           title="Users Registered"
           isLoading={referralTimeSeriesQuery.isLoading}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={usersTimeSeries} />
-        </GraphCard>
-
+        </GraphCard> */}
+        {/* 
         <GraphCard
           title="Total Orders"
           isLoading={referralTimeSeriesQuery.isLoading}
@@ -242,7 +201,7 @@ const Referral = () => {
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         >
           <ReferralsChart data={pointsTimeSeries} />
-        </GraphCard>
+        </GraphCard> */}
       </View>
 
       <View className="flex-row gap-2 p-4">

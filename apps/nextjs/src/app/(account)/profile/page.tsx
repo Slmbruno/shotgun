@@ -138,7 +138,7 @@ const ProfilePage = () => {
               <div className="grid grid-cols-2 gap-6">
                 <StatsCard
                   title="Users Registered"
-                  value={referralStatsQuery.data?.total_users}
+                  value={referralStatsQuery.data?.users_registered}
                   isLoading={referralStatsQuery.isLoading}
                 />
                 <StatsCard
@@ -155,7 +155,7 @@ const ProfilePage = () => {
                 <StatsCard
                   format
                   title="Total Earnings"
-                  value={referralStatsQuery.data?.total_points}
+                  value={referralStatsQuery.data?.total_fees}
                   isLoading={referralStatsQuery.isLoading}
                 />
               </div>

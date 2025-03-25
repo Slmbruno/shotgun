@@ -30,11 +30,10 @@ export type ActivityFeed = {
 }
 
 export type ReferralStats = {
-  wallet_address: string
-  total_users: number
+  users_registered: number
   total_orders: number
   total_volume: number
-  total_points: number
+  total_fees: number
 }
 
 export enum ExchangeType {

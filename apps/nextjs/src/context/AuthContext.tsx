@@ -36,11 +36,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const { setProfile, setAuthToken } = useAccountStore((s) => s.actions)
 
   const login = () => {
+    const params = new URLSearchParams(window.location.search)
+    const referralCode = params.get("referral_code")
+
     webAuth.authorize({
       prompt: "login",
       connection: "google-oauth2", // Enforce Google login
       audience: String(env.NEXT_PUBLIC_AUTH0_AUDIENCE),
-      state: JSON.stringify({ origin: window.location.origin }),
+      state: JSON.stringify({ origin: window.location.origin, referral_code: referralCode }),
     })
   }
 

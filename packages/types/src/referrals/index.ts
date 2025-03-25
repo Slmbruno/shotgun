@@ -14,4 +14,7 @@ export const referralsSorting = [
   "total_users",
   "total_volume",
 ] as const
+
 export type ReferralsSorting = (typeof referralsSorting)[number]
+
+export type ReferralTimeSeries = Record<string, { first_tier: number; second_tier: number }>

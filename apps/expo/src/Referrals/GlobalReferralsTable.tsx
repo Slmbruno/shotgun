@@ -17,10 +17,9 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
-import { SortDir } from "@shotgun/types"
 import { ReferralsSorting } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
-import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { perpsApiBaseUrl } from "~/constants"
 
@@ -30,7 +29,6 @@ const MIN_COLUMN_WIDTHS = [120, 120, 120, 120, 120, 120]
 const GlobalReferralsTable = () => {
   const [page] = useState(0)
   const [pageSize] = useState(PAGE_SIZE)
-  const [sortDir] = useState(SortDir.DESC)
   const [sortBy] = useState<ReferralsSorting>("total_orders")
 
   const insets = useSafeAreaInsets()
@@ -38,7 +36,6 @@ const GlobalReferralsTable = () => {
 
   const { data: tableData } = useGlobalLeaderboardQuery(perpsApiBaseUrl, {
     sortBy,
-    sortDir,
     limit: pageSize,
     offset: pageSize * page,
   })
@@ -97,12 +94,12 @@ const GlobalReferralsTable = () => {
 
                   <TableCell style={{ width: columnWidths[1] }}>
                     <Text className="text-[#5689D6] underline">
-                      {formatAddress(item.wallet_address, 2)}
+                      {/* {formatAddress(item.wallet_address, 2)} */}
                     </Text>
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[2] }}>
-                    <Text>{item.total_users}</Text>
+                    <Text>{item.users_registered}</Text>
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[3] }}>
@@ -117,9 +114,7 @@ const GlobalReferralsTable = () => {
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[3] }}>
-                    <Text>
-                      {formatAmount(item.total_points, { decimals: 0, abbreviate: true })}
-                    </Text>
+                    <Text>{formatAmount(item.total_fees, { decimals: 0, abbreviate: true })}</Text>
                   </TableCell>
                 </TableRow>
               )

@@ -62,7 +62,7 @@ const OIStatsCards = ({ data, className }: Props) => {
         <div className="h-full rounded-3xl bg-[#539A67]" style={{ width: `${longPercentage}%` }} />
       </div>
 
-      <div className="text-xxs mb-1 flex w-full items-center justify-between lg:text-sm">
+      <div className="mb-1 flex w-full items-center justify-between text-xxs lg:text-sm">
         <p className="text-muted-foreground">{formatAmount(long_orders, { decimals: 0 })} Orders</p>
 
         <p>{formatCurrency(long_volume + short_volume, { decimalPlaces: 0 })} </p>

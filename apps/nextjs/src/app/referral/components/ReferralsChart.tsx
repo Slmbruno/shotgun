@@ -5,18 +5,18 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 
+import { ReferralTimeSeries } from "@shotgun/types/referrals"
 import { TimeSeriesPoint } from "@shotgun/types/timeSeries"
 import { formatAmount } from "@shotgun/utils/format"
 
 import { defaultChartOptions } from "../../../constants/charts"
-import { ReferralSeriesData } from "../page"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)
 }
 
 type Props = {
-  data: ReferralSeriesData[]
+  data: ReferralTimeSeries[] | undefined
 }
 
 const Chart = ({ data }: Props) => {
@@ -25,10 +25,10 @@ const Chart = ({ data }: Props) => {
     const tier2Series: TimeSeriesPoint[] = []
     const cummulativeSeries: TimeSeriesPoint[] = []
 
-    data.forEach((e) => {
-      tier1Series.push({ x: e.date, y: e.tier1 })
-      tier2Series.push({ x: e.date, y: e.tier2 })
-      cummulativeSeries.push({ x: e.date, y: e.total })
+    Object.entries(data ?? []).forEach(([timestamp, { first_tier, second_tier }]) => {
+      tier1Series.push({ x: Number(timestamp), y: Number(first_tier) })
+      tier2Series.push({ x: Number(timestamp), y: Number(second_tier) })
+      cummulativeSeries.push({ x: Number(timestamp), y: Number(first_tier) + Number(second_tier) })
     })
 
     return { tier1Series, tier2Series, cummulativeSeries }

@@ -17,12 +17,11 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
-import { SortDir } from "@shotgun/types"
 import { ReferralsSorting } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
-import { perpsApiBaseUrl } from "~/constants"
+import { spotApiBaseUrl } from "~/constants"
 
 const PAGE_SIZE = 20
 const MIN_COLUMN_WIDTHS = [120, 120, 120, 120]
@@ -30,15 +29,13 @@ const MIN_COLUMN_WIDTHS = [120, 120, 120, 120]
 const MyReferralsTable = () => {
   const [page] = useState(0)
   const [pageSize] = useState(PAGE_SIZE)
-  const [sortDir] = useState(SortDir.DESC)
   const [sortBy] = useState<ReferralsSorting>("total_orders")
 
   const insets = useSafeAreaInsets()
   const { width } = useWindowDimensions()
 
-  const { data: tableData } = useUserLeaderboardQuery(perpsApiBaseUrl, {
+  const { data: tableData } = useUserLeaderboardQuery(spotApiBaseUrl, {
     sortBy,
-    sortDir,
     limit: pageSize,
     offset: pageSize * page,
   })

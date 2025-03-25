@@ -21,11 +21,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { ReferralStats, SortDir } from "@shotgun/types"
+import { ReferralStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
-import { useAccountStore } from "@shotgun/zustand"
 
-import { perpsApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
@@ -33,7 +32,6 @@ const sorting = ["total_orders", "total_points", "total_users", "total_volume"] 
 export type ReferralsSorting = (typeof sorting)[number]
 
 const GlobalReferralsTable = () => {
-  const wallet = useAccountStore((s) => s.wallet)
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -47,16 +45,14 @@ const GlobalReferralsTable = () => {
     )
   )
 
-  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
+  const [{ page, pageSize, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(sorting).withDefault("total_orders"),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const { data: tableData, isLoading } = useGlobalLeaderboardQuery(perpsApiBaseUrl, {
+  const { data: tableData, isLoading } = useGlobalLeaderboardQuery(apiBaseUrl, {
     sortBy,
-    sortDir,
     limit: pageSize,
     offset: pageSize * page,
   })
@@ -117,13 +113,7 @@ const GlobalReferralsTable = () => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                className={cn({
-                  ["bg-gradient-to-r from-white/5 to-white/0"]:
-                    row.original.wallet_address === wallet?.address,
-                })}
-              >
+              <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}

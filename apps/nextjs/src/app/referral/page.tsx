@@ -1,11 +1,18 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import Head from "next/head"
+import { UseQueryResult } from "@tanstack/react-query"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useGetUserAccountQuery } from "@shotgun/hooks/account"
-import { useReferralStatsQuery, useReferralTimeSeriesQuery } from "@shotgun/hooks/referrals"
+import {
+  useAffiliateQuery,
+  useReferralStatsQuery,
+  useUserRegistersTimeSeriesQuery,
+  useUserTotalFeesTimeSeriesQuery,
+  useUserTotalVolumeTimeSeriesQuery,
+  useUserTransactionsTimeSeriesQuery,
+} from "@shotgun/hooks/referrals"
 
 import { Separator, Skeleton, TabButton } from "../../components/ui"
 import {
@@ -21,27 +28,26 @@ import Loader from "~/components/Loader"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { Tier, tierLabelMap } from "@shotgun/types"
+import { ReferralTimeSeries } from "@shotgun/types/referrals"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 
 const GraphCard = ({
   title,
   subtitle,
-  isLoading,
-  children,
+  query,
 }: {
   title: string
-  isLoading: boolean
+  query: UseQueryResult<ReferralTimeSeries[], Error>
   subtitle: string
-  children?: React.ReactNode
 }) => (
   <div className="flex flex-col rounded-2xl border-border-background p-4 lg:border">
     <h2 className="mb-2 lg:text-base">{title}</h2>
     <p className="mb-4 text-xs text-text-secondary lg:mb-6 lg:text-sm">{subtitle}</p>
 
     <div className="grid h-[400px] place-content-center">
-      {isLoading ? <Loader contained /> : <>{children}</>}
+      {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
     </div>
   </div>
 )
@@ -73,14 +79,7 @@ const StatsCard = ({
 const tabs = ["Global Referral System", "My Referrals"] as const
 type Tab = (typeof tabs)[number]
 
-export type ReferralSeriesData = {
-  date: number
-  tier1: number
-  tier2: number
-  total: number
-}
-
-const Referral = () => {
+const ReferralPage = () => {
   const [activeTab, setActiveTab] = useState<Tab>("Global Referral System")
 
   const [tier, setTier] = useQueryState(
@@ -88,55 +87,19 @@ const Referral = () => {
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
 
-  const referralStatsQuery = useReferralStatsQuery(perpsApiBaseUrl)
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
-  const referralTimeSeriesQuery = useReferralTimeSeriesQuery(perpsApiBaseUrl, { tier })
+  const affiliateQuery = useAffiliateQuery(apiBaseUrl)
+  const userTotalStatsQuery = useReferralStatsQuery(apiBaseUrl)
+  const usersTimeSeriesQuery = useUserRegistersTimeSeriesQuery(apiBaseUrl, { tier })
+  const ordersTimeSeriesQuery = useUserTransactionsTimeSeriesQuery(apiBaseUrl, { tier })
+  const volumeTimeSeriesQuery = useUserTotalVolumeTimeSeriesQuery(apiBaseUrl, { tier })
+  const pointsTimeSeriesQuery = useUserTotalFeesTimeSeriesQuery(apiBaseUrl, { tier })
 
-  const { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries } = useMemo(() => {
-    const usersTimeSeries: ReferralSeriesData[] = []
-    const ordersTimeSeries: ReferralSeriesData[] = []
-    const volumeTimeSeries: ReferralSeriesData[] = []
-    const pointsTimeSeries: ReferralSeriesData[] = []
-
-    referralTimeSeriesQuery.data?.forEach((entry) => {
-      usersTimeSeries.push({
-        date: entry.date,
-        tier1: entry.t1_daily_users,
-        tier2: entry.t2_daily_users,
-        total: entry.t1_total_users + entry.t2_total_users,
-      })
-
-      ordersTimeSeries.push({
-        date: entry.date,
-        tier1: entry.t1_daily_orders,
-        tier2: entry.t2_daily_orders,
-        total: entry.t1_total_orders + entry.t2_total_orders,
-      })
-
-      volumeTimeSeries.push({
-        date: entry.date,
-        tier1: entry.t1_daily_volume,
-        tier2: entry.t2_daily_volume,
-        total: entry.t1_total_volume + entry.t2_total_volume,
-      })
-
-      pointsTimeSeries.push({
-        date: entry.date,
-        tier1: entry.t1_daily_points,
-        tier2: entry.t2_daily_points,
-        total: entry.t1_total_points + entry.t2_total_points,
-      })
-    })
-
-    return { usersTimeSeries, ordersTimeSeries, volumeTimeSeries, pointsTimeSeries }
-  }, [referralTimeSeriesQuery.data])
-
-  const referralLink = `${window.location.origin}?referral=${userAccountQuery.data?.referral_link ?? ""}`
+  const referralLink = `${window.location.origin}?referral_code=${affiliateQuery.data?.affiliate_code ?? ""}`
 
   return (
     <div className="mx-auto flex w-full max-w-container flex-col lg:py-10">
       <Head>
-        <title>Traders</title>
+        <title>Referrals</title>
       </Head>
 
       <div className="lg_gap-6 flex flex-col justify-between lg:mb-12 lg:flex-row">
@@ -155,7 +118,7 @@ const Referral = () => {
             <p className="mb-3 text-xs lg:text-base">Share your referral link:</p>
 
             <div className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-[10px] hover:bg-white/5">
-              {userAccountQuery.isLoading ? (
+              {affiliateQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
                 <p className="truncate text-xs text-text-secondary lg:text-base">{referralLink}</p>
@@ -173,25 +136,25 @@ const Referral = () => {
         <div className="grid grid-cols-2 gap-6 lg:mb-6 lg:grid-cols-4">
           <StatsCard
             title="Users Registered"
-            value={referralStatsQuery.data?.total_users}
-            isLoading={referralStatsQuery.isLoading}
+            value={userTotalStatsQuery.data?.users_registered}
+            isLoading={userTotalStatsQuery.isLoading}
           />
           <StatsCard
             title="Total Orders"
-            value={referralStatsQuery.data?.total_orders}
-            isLoading={referralStatsQuery.isLoading}
+            value={userTotalStatsQuery.data?.total_orders}
+            isLoading={userTotalStatsQuery.isLoading}
           />
           <StatsCard
             format
             title="Total Volume"
-            value={referralStatsQuery.data?.total_volume}
-            isLoading={referralStatsQuery.isLoading}
+            value={userTotalStatsQuery.data?.total_volume}
+            isLoading={userTotalStatsQuery.isLoading}
           />
           <StatsCard
             format
-            title="Total Earnings"
-            value={referralStatsQuery.data?.total_points}
-            isLoading={referralStatsQuery.isLoading}
+            title="Total Fees"
+            value={userTotalStatsQuery.data?.total_fees}
+            isLoading={userTotalStatsQuery.isLoading}
           />
         </div>
       </div>
@@ -214,39 +177,27 @@ const Referral = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-6">
         <GraphCard
           title="Users Registered"
-          isLoading={referralTimeSeriesQuery.isLoading}
+          query={usersTimeSeriesQuery}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        >
-          <ReferralsChart data={usersTimeSeries} />
-        </GraphCard>
-
+        />
         <GraphCard
           title="Total Orders"
-          isLoading={referralTimeSeriesQuery.isLoading}
+          query={ordersTimeSeriesQuery}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        >
-          <ReferralsChart data={ordersTimeSeries} />
-        </GraphCard>
-
+        />
         <GraphCard
           title="Total Volume"
-          isLoading={referralTimeSeriesQuery.isLoading}
+          query={volumeTimeSeriesQuery}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        >
-          <ReferralsChart data={volumeTimeSeries} />
-        </GraphCard>
-
+        />
         <GraphCard
           title="Total Earnings/Points"
-          isLoading={referralTimeSeriesQuery.isLoading}
+          query={pointsTimeSeriesQuery}
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        >
-          <ReferralsChart data={pointsTimeSeries} />
-        </GraphCard>
+        />
       </div>
 
       <Separator className="lg:my-10" />
-      {/* <div className="h-px w-full flex-1 bg-border-background lg:my-10" /> */}
 
       <div className="flex gap-2 p-4 lg:mb-5 lg:p-0">
         {tabs.map((tab) => (
@@ -261,4 +212,4 @@ const Referral = () => {
   )
 }
 
-export default Referral
+export default ReferralPage

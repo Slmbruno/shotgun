@@ -10,7 +10,12 @@ export type Wallet = {
 export type UserProfile = {
   _id: string
   email: string
+  execution: {
+    user_id: string
+    organization_id: string
+  }
   name: string
+  settings: string
   profile_pic: string
   created_at: number
   last_logged_at: number

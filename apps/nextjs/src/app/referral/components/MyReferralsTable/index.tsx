@@ -21,22 +21,20 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { SortDir } from "@shotgun/types"
 import { UserReferralStats } from "@shotgun/types/referrals"
 import { cn } from "@shotgun/utils"
 
-import { perpsApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
 const sorting = ["total_orders", "total_points", "total_users", "total_volume"] as const
 
 const MyReferralsTable = () => {
-  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
+  const [{ page, pageSize, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsStringLiteral(sorting).withDefault("total_orders"),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
   const isDesktop = useIsDesktop()
@@ -52,9 +50,8 @@ const MyReferralsTable = () => {
     )
   )
 
-  const { data: tableData, isLoading } = useUserLeaderboardQuery(perpsApiBaseUrl, {
+  const { data: tableData, isLoading } = useUserLeaderboardQuery(apiBaseUrl, {
     sortBy,
-    sortDir,
     limit: pageSize,
     offset: pageSize * page,
   })
