@@ -6,6 +6,9 @@ export default {
   content: ["src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      fontSize: {
+        xxs: "10px",
+      },
       spacing: {
         header: "64px",
         "mobile-header": "56px",

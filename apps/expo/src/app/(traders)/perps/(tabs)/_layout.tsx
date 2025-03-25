@@ -1,63 +1,58 @@
-import { BlurView } from "expo-blur"
-import { Tabs } from "expo-router"
-import { LucideIcon } from "lucide-react-native"
+import { Stack } from "expo-router"
 
-import TabIcon from "~/components/TabIcon"
+// type Tab = {
+//   name: string
+//   title: string
+//   Icon: LucideIcon
+// }
 
-import { Target, User } from "~/lib/icons/Icons"
-
-type Tab = {
-  name: string
-  title: string
-  Icon: LucideIcon
-}
-
-const tabs: Tab[] = [
-  { name: "index", title: "Perps", Icon: User },
-  { name: "insights", title: "Insights", Icon: Target },
-]
+// const tabs: Tab[] = [
+//   { name: "index", title: "Perps", Icon: User },
+//   { name: "insights", title: "Insights", Icon: Target },
+// ]
 
 const TabsLayout = () => {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarShowLabel: false,
-        tabBarBackground: () => (
-          <BlurView intensity={10} style={{ flex: 1, backgroundColor: "#0F1321D9" }} />
-        ),
-        tabBarStyle: {
-          backgroundColor: "transparent",
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          elevation: 0,
-          borderTopWidth: 0,
-        },
-      }}
-    >
-      {tabs.map((tab, index) => (
-        <Tabs.Screen
-          name={tab.name}
-          key={index}
-          options={{
-            title: tab.title,
-            tabBarIcon: ({ focused }) => (
-              <TabIcon Icon={tab.Icon} title={tab.title} focused={focused} />
-            ),
-          }}
-        />
-      ))}
+    <Stack screenOptions={{ headerShown: false }} />
+    // <Tabs
+    //   screenOptions={{
+    //     headerShown: false,
+    //     tabBarShowLabel: false,
+    //     tabBarBackground: () => (
+    //       <BlurView intensity={10} style={{ flex: 1, backgroundColor: "#0F1321D9" }} />
+    //     ),
+    //     tabBarStyle: {
+    //       backgroundColor: "transparent",
+    //       position: "absolute",
+    //       bottom: 0,
+    //       left: 0,
+    //       right: 0,
+    //       elevation: 0,
+    //       borderTopWidth: 0,
+    //     },
+    //   }}
+    // >
+    //   {tabs.map((tab, index) => (
+    //     <Tabs.Screen
+    //       name={tab.name}
+    //       key={index}
+    //       options={{
+    //         title: tab.title,
+    //         tabBarIcon: ({ focused }) => (
+    //           <TabIcon Icon={tab.Icon} title={tab.title} focused={focused} />
+    //         ),
+    //       }}
+    //     />
+    //   ))}
 
-      <Tabs.Screen
-        name={"[address]"}
-        options={{
-          href: null,
-          headerShown: false,
-        }}
-      />
-    </Tabs>
+    //   <Tabs.Screen
+    //     name={"[address]"}
+    //     options={{
+    //       href: null,
+    //       headerShown: false,
+    //     }}
+    //   />
+    // </Tabs>
   )
 }
 

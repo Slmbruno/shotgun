@@ -23,7 +23,7 @@ const FiltersBottomSheet = () => {
   return (
     <>
       <TouchableOpacity onPress={() => handlePresentModalPress()} className="p-4">
-        <Filter className="stroke-primary" />
+        <Filter size={16} className="stroke-white" />
       </TouchableOpacity>
 
       <BottomSheetModal

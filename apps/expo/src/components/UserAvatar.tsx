@@ -18,12 +18,10 @@ const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
   const finalSize = size ?? 20
 
   return (
-    <View className="relative grid" style={{ width: finalSize, height: finalSize }}>
+    <View style={{ width: finalSize, height: finalSize }} className="relative">
       <View
         style={{ width: finalSize, height: finalSize }}
-        className={cn("grid shrink-0 place-items-center overflow-hidden rounded-full", {
-          "bg-primary": isMyWalet,
-        })}
+        className={cn("items-center justify-center rounded-full", { "bg-primary": isMyWalet })}
       >
         {isMyWalet ? (
           <User size={finalSize / 2} className="stroke-background" />

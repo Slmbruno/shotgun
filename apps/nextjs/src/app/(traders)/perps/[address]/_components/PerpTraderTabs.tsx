@@ -72,10 +72,10 @@ const PerpTraderTabs = () => {
       case "Order History":
         return <OrdersHistoryTable address={address} />
       case "Activity Feed":
-        return <ActivityFeed query={activityFeedQuery} className="rounded-lg bg-white/[0.02]" />
+        return <ActivityFeed query={activityFeedQuery} className="bg-white/2 rounded-lg" />
       default:
         return (
-          <div className="grid size-full place-content-center rounded-lg bg-white/[0.02] text-muted-foreground">
+          <div className="bg-white/2 flex h-full w-full items-center justify-center rounded-lg text-muted-foreground">
             Unavailable
           </div>
         )
@@ -86,7 +86,7 @@ const PerpTraderTabs = () => {
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <MainTab
         role="perps-trader-tab"
-        className="scrollbar-hide overflow-scroll border-b border-white/[0.05] lg:ml-4 lg:w-fit"
+        className="flex-1 overflow-scroll border-b border-white/5 lg:ml-4 lg:w-fit"
         activeTab={activeTab}
         onChange={setActiveTab}
         onClick={() => void setParams({ page: 0, pageSize: 20 })}
