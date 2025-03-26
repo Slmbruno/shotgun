@@ -86,7 +86,7 @@ const PerpTraderTabs = () => {
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <MainTab
         role="perps-trader-tab"
-        className="flex-1 overflow-scroll border-b border-white/5 lg:ml-4 lg:w-fit"
+        className="w-full overflow-scroll border-b border-white/5 lg:ml-4 lg:w-fit lg:overflow-hidden"
         activeTab={activeTab}
         onChange={setActiveTab}
         onClick={() => void setParams({ page: 0, pageSize: 20 })}
