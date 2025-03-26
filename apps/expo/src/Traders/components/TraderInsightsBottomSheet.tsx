@@ -1,6 +1,8 @@
 import React, { useCallback, useRef } from "react"
-import { TouchableOpacity } from "react-native"
+import { TouchableOpacity, View } from "react-native"
 import { BottomSheetModal, BottomSheetView } from "@gorhom/bottom-sheet"
+
+import { Text } from "~/components/ui/text"
 
 import { Sparkles } from "~/lib/icons/Sparkles"
 import TraderInsights from "./TraderInsights"
@@ -27,7 +29,11 @@ const TraderInsightsBottomSheet = () => {
         enableDynamicSizing={false}
         onChange={handleSheetChanges}
       >
-        <BottomSheetView className="flex-1 bg-background p-4">
+        <BottomSheetView className="flex-1 bg-background">
+          <View className="flex-row items-center gap-2 p-4">
+            <Sparkles size={16} className="stroke-white" />
+            <Text className="text-lg font-bold">Insights</Text>
+          </View>
           <TraderInsights />
         </BottomSheetView>
       </BottomSheetModal>

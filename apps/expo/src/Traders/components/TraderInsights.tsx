@@ -7,7 +7,7 @@ import { Skeleton } from "~/components/ui/skeleton"
 import { Text } from "~/components/ui/text"
 
 import { Tier } from "@shotgun/types"
-import { formatPercentage } from "@shotgun/utils/format"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 import { perpsApiBaseUrl } from "~/constants"
 import TradersComparison from "./TradersComparison"
@@ -36,12 +36,12 @@ const TraderInsights = () => {
       const totalOrders = bullOrders + bearOrders
 
       return {
-        bullSentiment: (bullOrders / totalOrders) * 100,
-        shortSentiment: (bearOrders / totalOrders) * 100,
-        shortVolume,
-        longVolume,
         bullOrders,
         bearOrders,
+        longVolume,
+        shortVolume,
+        bullSentiment: (bullOrders / totalOrders) * 100,
+        shortSentiment: (bearOrders / totalOrders) * 100,
       }
     }, [data?.global_stats])
 
@@ -78,10 +78,20 @@ const TraderInsights = () => {
 
           <View className="flex-row justify-between">
             <Text className="flex-row items-center gap-1 text-[#777E8C]">
-              {isLoading ? <Skeleton className="h-4 w-12" /> : bullOrders} Open Orders
+              {isLoading ? (
+                <Skeleton className="h-4 w-12" />
+              ) : (
+                formatAmount(bullOrders, { decimals: 0 })
+              )}{" "}
+              Open Orders
             </Text>
             <Text className="flex-row items-center gap-1 text-[#777E8C]">
-              {isLoading ? <Skeleton className="h-4 w-12" /> : bearOrders} Open Orders
+              {isLoading ? (
+                <Skeleton className="h-4 w-12" />
+              ) : (
+                formatAmount(bearOrders, { decimals: 0 })
+              )}{" "}
+              Open Orders
             </Text>
           </View>
         </View>
