@@ -18,7 +18,7 @@ const useUserLeaderboardQuery = (baseUrl: string, args: UserReferralStatsArgs) =
   return useQuery<UserReferralStats[]>({
     queryKey: queryKeys.userLeaderboard(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user_leaderboard`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/user-leaderboard`)
 
       url.searchParams.append("sort_by", args.sortBy)
       url.searchParams.append("offset", args.offset.toString())

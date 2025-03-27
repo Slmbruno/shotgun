@@ -17,7 +17,7 @@ const useUserRegistersTimeSeriesQuery = (baseUrl: string, args: ReferralTimeSeri
   return useQuery<ReferralTimeSeries[]>({
     queryKey: queryKeys.referralTimeSeries(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user_registers`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/user-registers`)
 
       url.searchParams.append("tier", args.tier)
 

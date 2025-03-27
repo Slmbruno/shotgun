@@ -18,7 +18,7 @@ const useGlobalLeaderboardQuery = (baseUrl: string, args: GlobalLeaderboardArgs)
   return useQuery<ReferralStats[]>({
     queryKey: queryKeys.globalLeaderboard(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/stats/global_leaderboard`)
+      const url = new URL(`${baseUrl}/affiliates/stats/global-leaderboard`)
 
       url.searchParams.append("sort_by", args.sortBy)
       url.searchParams.append("offset", args.offset.toString())

@@ -12,7 +12,7 @@ const useReferralStatsQuery = (baseUrl: string) => {
   return useQuery<ReferralStats>({
     queryKey: queryKeys.referralStats(),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user_total_stats`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/user-total-stats`)
 
       const res = await fetch(url.toString(), {
         headers: {

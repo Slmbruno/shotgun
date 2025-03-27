@@ -20,7 +20,7 @@ const useUserTotalFeesTimeSeriesQuery = (
   return useQuery<ReferralTimeSeries[]>({
     queryKey: queryKeys.userTotalFeesTimeSeries(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user_total_fees`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/user-total-fees`)
 
       url.searchParams.append("tier", args.tier)
 

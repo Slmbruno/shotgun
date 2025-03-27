@@ -5,7 +5,7 @@ import TradersComparison from "~/app/(_qa-testing)/markets/_components/MarketsSh
 import { Skeleton } from "~/components/ui"
 
 import { TraderInsights as TraderInsightsI } from "@shotgun/types"
-import { formatPercentage } from "@shotgun/utils/format"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 type Props = {
   query: UseQueryResult<TraderInsightsI, Error>
@@ -14,34 +14,48 @@ type Props = {
 const TraderInsights = ({ query }: Props) => {
   const { data, isLoading } = query
 
-  const { bullOrders, bearOrders, bullSentiment, shortSentiment, longVolume, shortVolume } =
-    useMemo(() => {
-      let bullOrders = 0
-      let bearOrders = 0
-      let shortVolume = 0
-      let longVolume = 0
+  const {
+    hasData,
+    bullOrders,
+    bearOrders,
+    bullSentiment,
+    shortSentiment,
+    longVolume,
+    shortVolume,
+  } = useMemo(() => {
+    let bullOrders = 0
+    let bearOrders = 0
+    let shortVolume = 0
+    let longVolume = 0
 
-      data?.global_stats.forEach((entry) => {
-        shortVolume += entry.short_total_volume
-        longVolume += entry.long_total_volume
-        bullOrders += entry.long_total_count
-        bearOrders += entry.short_total_count
-      })
+    data?.global_stats.forEach((entry) => {
+      shortVolume += entry.short_total_volume
+      longVolume += entry.long_total_volume
+      bullOrders += entry.long_total_count
+      bearOrders += entry.short_total_count
+    })
 
-      const totalOrders = bullOrders + bearOrders
+    const totalOrders = bullOrders + bearOrders
 
-      return {
-        bullSentiment: (bullOrders / totalOrders) * 100,
-        shortSentiment: (bearOrders / totalOrders) * 100,
-        shortVolume,
-        longVolume,
-        bullOrders,
-        bearOrders,
-      }
-    }, [data?.global_stats])
+    return {
+      hasData: data && data.global_stats.length > 0,
+      bullSentiment: (bullOrders / totalOrders) * 100,
+      shortSentiment: (bearOrders / totalOrders) * 100,
+      shortVolume,
+      longVolume,
+      bullOrders,
+      bearOrders,
+    }
+  }, [data])
 
   return (
     <div className="relative flex h-full flex-col">
+      {!hasData && (
+        <div className="absolute inset-0 grid size-full place-content-center bg-[#131727]/90 backdrop-blur-sm">
+          No data found
+        </div>
+      )}
+
       <div className="flex items-center justify-between border-t border-border-background p-4">
         <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
@@ -77,10 +91,20 @@ const TraderInsights = ({ query }: Props) => {
 
           <div className="flex justify-between">
             <div className="flex items-center gap-1 text-[#777E8C]">
-              {isLoading ? <Skeleton className="h-4 w-12" /> : bullOrders} Open Orders
+              {isLoading ? (
+                <Skeleton className="h-4 w-12" />
+              ) : (
+                formatAmount(bullOrders, { decimals: 0 })
+              )}{" "}
+              Open Orders
             </div>
             <div className="flex items-center gap-1 text-[#777E8C]">
-              {isLoading ? <Skeleton className="h-4 w-12" /> : bearOrders} Open Orders
+              {isLoading ? (
+                <Skeleton className="h-4 w-12" />
+              ) : (
+                formatAmount(bearOrders, { decimals: 0 })
+              )}{" "}
+              Open Orders
             </div>
           </div>
         </div>

@@ -13,6 +13,7 @@ type Props = {
   sortBy: PerpsSortType
   onPress: (sortBy: PerpsSortType) => void
 }
+
 const SortBottomSheet = ({ sortBy, onPress }: Props) => {
   const sheetRef = useRef<BottomSheetModal>(null)
 

@@ -20,7 +20,7 @@ const useUserTotalVolumeTimeSeriesQuery = (
   return useQuery<ReferralTimeSeries[]>({
     queryKey: queryKeys.userTotalVolumeTimeSeries(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user_total_volume`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/user-total-volume`)
 
       url.searchParams.append("tier", args.tier)
 
