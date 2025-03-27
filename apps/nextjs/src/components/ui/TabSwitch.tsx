@@ -17,6 +17,7 @@ interface Props<T> {
   variant?: "default" | "secondary"
   className?: string
   pillClassname?: string
+  buttonClassName?: string
   role?: string
   onChange: (tab: T) => void
 }
@@ -27,6 +28,7 @@ const TabSwitch = <T extends string>({
   onChange,
   className = "",
   pillClassname = "",
+  buttonClassName = "",
   size = "medium",
   variant = "default",
   role = "switch",
@@ -61,7 +63,8 @@ const TabSwitch = <T extends string>({
               "rounded-md px-1": size === "small",
               "rounded-lg px-2": size === "medium",
               "rounded-lg px-3": size === "large",
-            }
+            },
+            buttonClassName
           )}
         >
           <span className="relative z-10">{tab.Icon ? <tab.Icon size={16} /> : tab.label}</span>

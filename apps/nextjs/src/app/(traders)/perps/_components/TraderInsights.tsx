@@ -50,9 +50,9 @@ const TraderInsights = ({ query }: Props) => {
 
   return (
     <div className="relative flex h-full flex-col">
-      {!hasData && (
-        <div className="absolute inset-0 grid size-full place-content-center bg-[#131727]/90 backdrop-blur-sm">
-          No data found
+      {!isLoading && !hasData && (
+        <div className="absolute inset-0 grid size-full place-content-center bg-[#131727]/90 text-xs text-muted-foreground backdrop-blur-sm">
+          No data found, please try other filters.
         </div>
       )}
 

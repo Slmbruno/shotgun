@@ -9,12 +9,12 @@ import { Separator, Skeleton } from "~/components/ui"
 
 import { useAccountStore } from "@shotgun/zustand"
 
-import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 
 const Referrals = () => {
   const wallet = useAccountStore((s) => s.wallet)
 
-  const referralQuery = useReferralStatsQuery(perpsApiBaseUrl)
+  const referralQuery = useReferralStatsQuery(apiBaseUrl)
   const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   const { formatCurrency } = useCurrencyFormatter()

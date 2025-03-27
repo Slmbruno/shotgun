@@ -17,7 +17,7 @@ import { Skeleton, Switch } from "~/components/ui"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { perpsApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 
 //TODO: duplicated
 const StatsCard = ({
@@ -51,7 +51,7 @@ const ProfilePage = () => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const referralStatsQuery = useReferralStatsQuery(perpsApiBaseUrl)
+  const referralStatsQuery = useReferralStatsQuery(apiBaseUrl)
 
   if (!wallet) {
     return <p>Connect a Wallet</p>
