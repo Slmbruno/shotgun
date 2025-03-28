@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef } from "react"
+import { useCallback, useMemo, useRef } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
@@ -13,10 +13,10 @@ import {
   HeaderTableRow,
   TableBody,
   TableCell,
-  TableFallback,
   TableHead,
   TableHeader,
   TableRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
@@ -58,7 +58,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   )
   const flatData = useMemo(() => {
     if (isLoading) {
-      return Array(5).fill({}) as TradeActivity[]
+      return Array(20).fill({}) as TradeActivity[]
     }
 
     return (data?.pages.flatMap((page) => page) ?? []) as TradeActivity[]
@@ -70,17 +70,18 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
       if (containerRefElement) {
         const { scrollHeight, scrollTop, clientHeight } = containerRefElement
         //once the user has scrolled within 500px of the bottom of the table, fetch more data if we can
-        if (scrollHeight - scrollTop - clientHeight < 500 && !isFetching) {
+        if (scrollHeight - scrollTop - clientHeight < 300 && !isFetching) {
           void fetchNextPage()
         }
       }
     },
     [fetchNextPage, isFetching]
   )
+
   //a check on mount and after a fetch to see if the table is already scrolled to the bottom and immediately needs to fetch more data
-  useEffect(() => {
-    fetchMoreOnBottomReached(tableContainerRef.current)
-  }, [fetchMoreOnBottomReached])
+  // useEffect(() => {
+  //   fetchMoreOnBottomReached(tableContainerRef.current)
+  // }, [fetchMoreOnBottomReached])
 
   const table = useReactTable<TradeActivity>({
     data: flatData,
@@ -96,7 +97,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 52, //estimate row height for accurate scrollbar dragging
+    estimateSize: () => 40, //estimate row height for accurate scrollbar dragging
     getScrollElement: () => tableContainerRef.current,
     //measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
@@ -107,8 +108,57 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   })
 
   return (
-    <div className="custom-scrollbar size-full overflow-auto">
-      <table className="w-full">
+    // <div className="custom-scrollbar size-full overflow-auto">
+    //   <table className="w-full">
+    //     <TableHeader>
+    //       {table.getHeaderGroups().map((headerGroup) => (
+    //         <HeaderTableRow key={headerGroup.id}>
+    //           {headerGroup.headers.map((header) => (
+    //
+    //           ))}
+    //         </HeaderTableRow>
+    //       ))}
+    //     </TableHeader>
+    //   </table>
+
+    //   <div
+    //     onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
+    //     ref={tableContainerRef}
+    //     className={cn("custom-scrollbar relative size-full")}
+    //   >
+    //     <table className={cn("size-full caption-bottom border-collapse")}>
+    //       <TableBody
+    //         style={{
+    //           display: "grid",
+    //           height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
+    //         }}
+    //       >
+    //         {table.getRowModel().rows.length ? (
+    //           table.getRowModel().rows.map((row) => (
+    //             <TableRow key={row.id}>
+    //               {row.getVisibleCells().map((cell) => (
+    //
+    //               ))}
+    //             </TableRow>
+    //           ))
+    //         ) : (
+    //           <TableFallback colSpan={columns.length} />
+    //         )}
+    //       </TableBody>
+    //     </table>
+
+    //     {isFetching && (
+    //       <div className="grid h-12 w-full place-content-center">
+    //         <div className="flex items-center gap-3">
+    //           <p>Loading trades</p>
+    //           <Loader size={16} />
+    //         </div>
+    //       </div>
+    //     )}
+    //   </div>
+    // </div>
+    <TableWrapper className="">
+      <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
@@ -120,9 +170,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
                   sortBy="Time"
                   className={cn(
                     header.id === "time" ? "w-12" : header.id === "Action" ? "w-20" : "flex-1",
-                    {
-                      ["justify-end"]: header.id !== "time" && header.id !== "Action",
-                    }
+                    { "justify-end": header.id !== "time" && header.id !== "Action" }
                   )}
                 />
               ))}
@@ -132,42 +180,52 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
       </table>
 
       <div
-        onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
         ref={tableContainerRef}
-        className={cn("custom-scrollbar relative size-full")}
+        className={cn("relative size-full overflow-auto")}
+        onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
       >
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody
+            className="grid"
             style={{
-              display: "grid",
               height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
             }}
           >
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      className={cn(
-                        cell.column.id === "time"
-                          ? "w-12"
-                          : cell.column.id === "Action"
-                            ? "w-24"
-                            : "flex-1",
-                        {
-                          ["justify-end"]: cell.column.id !== "time" && cell.column.id !== "Action",
-                        }
-                      )}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
+            {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+              const row = rows[virtualRow.index]!
+
+              return (
+                <TableRow
+                  key={row.id}
+                  data-index={virtualRow.index} //needed for dynamic row height measurement
+                  ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                  className="absolute"
+                  style={{
+                    transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
+                  }}
+                >
+                  {row.getVisibleCells().map((cell) => {
+                    return (
+                      <TableCell
+                        key={cell.id}
+                        className={cn(
+                          cell.column.id === "time"
+                            ? "w-12"
+                            : cell.column.id === "Action"
+                              ? "w-24"
+                              : "flex-1",
+                          {
+                            "justify-end": cell.column.id !== "time" && cell.column.id !== "Action",
+                          }
+                        )}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    )
+                  })}
                 </TableRow>
-              ))
-            ) : (
-              <TableFallback colSpan={columns.length} />
-            )}
+              )
+            })}
           </TableBody>
         </table>
 
@@ -180,7 +238,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
           </div>
         )}
       </div>
-    </div>
+    </TableWrapper>
   )
 }
 

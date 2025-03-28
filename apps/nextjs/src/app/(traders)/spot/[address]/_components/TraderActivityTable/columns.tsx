@@ -92,4 +92,12 @@ export const columns = [
       </div>
     ),
   }),
+  columnHelper.display({
+    id: "hash",
+    cell: ({ row }) => (
+      <a href={`https://solscan.io/token/${row.original.token.token_address}`} target="_blank">
+        <Image src="/solscan.svg" alt="Solscan" width={16} height={16} />
+      </a>
+    ),
+  }),
 ]

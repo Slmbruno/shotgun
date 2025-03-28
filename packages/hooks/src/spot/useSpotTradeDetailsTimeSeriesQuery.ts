@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
@@ -13,13 +13,19 @@ export type SpotTradeDetailsQueryArgs = {
   tier: Tier
 }
 
-const useSpotTradeDetailsTimeSeriesQuery = (baseUrl: string, args: SpotTradeDetailsQueryArgs) => {
+type Response = {
+  timeseries: Record<string, number>
+  events: Record<string, { number_buys: number; number_sells: number }>
+}
+
+const useSpotTradeDetailsTimeSeriesQuery = (
+  baseUrl: string,
+  args: SpotTradeDetailsQueryArgs,
+  queryOptions?: Partial<UseQueryOptions<Response>>
+) => {
   const { chain, tokenAddress, walletAddress, tier } = args
 
-  return useQuery<{
-    timeseries: Record<string, number>
-    events: Record<string, { number_buys: number; number_sells: number }>
-  }>({
+  return useQuery<Response>({
     queryKey: queryKeys.spotTradeDetails(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/spot/${walletAddress}/token/${tokenAddress}/timeseries`)
@@ -31,6 +37,7 @@ const useSpotTradeDetailsTimeSeriesQuery = (baseUrl: string, args: SpotTradeDeta
 
       return handleApiResponse(res)
     },
+    ...queryOptions,
   })
 }
 

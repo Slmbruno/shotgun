@@ -1,4 +1,5 @@
 import React, { useMemo } from "react"
+import { UseQueryResult } from "@tanstack/react-query"
 import Highcharts, { AnnotationsOptions } from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import AnnotationsFactory from "highcharts/modules/annotations"
@@ -26,21 +27,25 @@ if (typeof Highcharts === "object") {
 }
 
 interface Props {
-  data: TokenAction
+  query: UseQueryResult<TokenAction, Error>
 }
 
-const SpotChart = ({ data: spot }: Props) => {
+const SpotChart = ({ query }: Props) => {
   const [tier, setTier] = useQueryState(
     "tier",
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK)
   )
 
-  const { data, isLoading } = useSpotTradeDetailsTimeSeriesQuery(spotApiBaseUrl, {
-    chain: ChainKeys.SOLANA,
-    tokenAddress: spot.token.token_address,
-    walletAddress: spot.wallet_address,
-    tier,
-  })
+  const { data, isLoading } = useSpotTradeDetailsTimeSeriesQuery(
+    spotApiBaseUrl,
+    {
+      chain: ChainKeys.SOLANA,
+      tokenAddress: query.data?.token.token_address ?? "",
+      walletAddress: query.data?.wallet_address ?? "",
+      tier,
+    },
+    { enabled: !!query.data }
+  )
 
   const { timeSeriesData, eventsData } = useMemo(() => {
     if (isLoading || !data)

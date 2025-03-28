@@ -24,6 +24,7 @@ import {
 } from "~/components/ui/Select"
 
 import { Tier, tierLabelMap } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -58,7 +59,6 @@ const MyWalletHeader = () => {
                 </div>
               </div>
             </div>
-
             <FeatureEnabled featureFlag="QA_TESTING">
               <div className="mr-5">
                 <p className="font-semibold">102 SOL</p>
@@ -72,7 +72,6 @@ const MyWalletHeader = () => {
                 </div>
               )}
             </FeatureEnabled>
-
             <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
               <SelectTrigger className="lg:w-24">
                 <SelectValue placeholder="Sort By" />
@@ -85,7 +84,6 @@ const MyWalletHeader = () => {
                 ))}
               </SelectContent>
             </Select>
-
             <TabSwitch
               role="perps-spot-switch"
               activeTab={tab}
@@ -95,8 +93,8 @@ const MyWalletHeader = () => {
                 { value: "Spot", label: "Spot" },
               ]}
             />
-
-            {tab === "Perps" && <ProtocolToggle />}
+            {/* //TODO: remove this once we have a way to get the available protocols */}
+            {tab === "Perps" && <ProtocolToggle availableProtocols={[ProtocolKeys.KWENTA]} />}{" "}
           </div>
         </div>
 
@@ -138,7 +136,8 @@ const MyWalletHeader = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          {tab === "Perps" && <ProtocolToggle />}
+          {/* TODO: remove this once we have a way to get the available protocols */}
+          {tab === "Perps" && <ProtocolToggle availableProtocols={[ProtocolKeys.KWENTA]} />}
           {myWallet && <WalletSettingsSheet wallet={myWallet} />}
           <FeatureEnabled featureFlag="QA_TESTING">
             <CopyTradeSheet>

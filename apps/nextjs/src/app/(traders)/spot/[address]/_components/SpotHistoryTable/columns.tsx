@@ -5,6 +5,7 @@ import { ArrowUpRight, Clock } from "lucide-react"
 
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
+import { Image } from "~/components/ui"
 
 import { TradeActivity } from "@shotgun/types/spot"
 import { getTimeDifference } from "@shotgun/utils"
@@ -60,5 +61,13 @@ export const columns = [
   columnHelper.accessor("price", {
     header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
+  }),
+  columnHelper.display({
+    id: "hash",
+    cell: ({ row }) => (
+      <a href={`https://solscan.io/token/${row.original.token.token_address}`} target="_blank">
+        <Image src="/solscan.svg" alt="Solscan" width={16} height={16} />
+      </a>
+    ),
   }),
 ]

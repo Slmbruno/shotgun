@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useEffect, useMemo } from "react"
 import { useParams, usePathname } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
@@ -19,9 +19,7 @@ import OpenOrdersTable from "./OpenOrdersTable"
 import OrdersHistoryTable from "./OrdersHistoryTable"
 
 const PerpTraderTabs = () => {
-  const [{ protocol, page, pageSize }, setParams] = usePerpTraderParams()
-
-  const [activeTab, setActiveTab] = useState<string | null>(null)
+  const [{ protocol, page, pageSize, tab }, setParams] = usePerpTraderParams()
 
   const pathname = usePathname()
   const { address } = useParams<{ address: string }>()
@@ -36,8 +34,7 @@ const PerpTraderTabs = () => {
     sortDir: SortDir.DESC,
   })
 
-  const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
-
+  //TODO: duplicated
   const tabs = useMemo(() => {
     const tabs = ["Open Orders", "Order History"]
 
@@ -51,22 +48,23 @@ const PerpTraderTabs = () => {
 
     return tabs
   }, [pathname])
+  const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
 
   useEffect(() => {
-    if (!openTradesQuery.data) return
+    if (!openTradesQuery.data || tab !== null) return
 
     const shouldBeOpenOrders = openTradesQuery.data.total > 0
     const targetTab = shouldBeOpenOrders ? "Open Orders" : "Order History"
 
-    setActiveTab(targetTab)
+    void setParams({ tab: targetTab })
   }, [openTradesQuery.data])
 
   const renderSelectedTab = () => {
-    if (!activeTab) {
+    if (!tab) {
       return <Loader contained />
     }
 
-    switch (activeTab) {
+    switch (tab) {
       case "Open Orders":
         return <OpenOrdersTable address={address} protocol={protocol} />
       case "Order History":
@@ -87,8 +85,8 @@ const PerpTraderTabs = () => {
       <MainTab
         role="perps-trader-tab"
         className="w-full overflow-scroll border-b border-white/5 lg:ml-4 lg:w-fit lg:overflow-hidden"
-        activeTab={activeTab}
-        onChange={setActiveTab}
+        activeTab={tab}
+        onChange={(tab) => void setParams({ tab })}
         onClick={() => void setParams({ page: 0, pageSize: 20 })}
         tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
       />

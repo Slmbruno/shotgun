@@ -72,7 +72,6 @@ const GlobalReferralsTable = () => {
         : columns,
     [isLoading]
   )
-  console.log(data)
 
   const table = useReactTable<ReferralStats>({
     data,
