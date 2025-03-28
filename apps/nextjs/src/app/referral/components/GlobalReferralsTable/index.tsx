@@ -62,7 +62,7 @@ const GlobalReferralsTable = () => {
       return Array(20).fill({}) as ReferralStats[]
     }
 
-    return tableData ?? []
+    return tableData?.data ?? []
   }, [isLoading, tableData])
 
   const columnsData = useMemo(
@@ -73,6 +73,7 @@ const GlobalReferralsTable = () => {
     [isLoading]
   )
   console.log(data)
+
   const table = useReactTable<ReferralStats>({
     data,
     columns: columnsData,

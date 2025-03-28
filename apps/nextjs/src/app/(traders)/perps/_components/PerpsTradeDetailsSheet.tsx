@@ -219,7 +219,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               </Wrapper>
 
               <Wrapper>
-                <p className="text-muted-foreground">Trader</p>
+                <p className="text-muted-foreground">Token</p>
 
                 <a
                   href={`https://arbiscan.io/address/${trade.wallet_address}`}

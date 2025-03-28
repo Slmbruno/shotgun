@@ -57,7 +57,7 @@ const MyReferralsTable = () => {
   })
 
   const data = useMemo(
-    () => (isLoading ? (Array(20).fill({}) as UserReferralStats[]) : (tableData ?? [])),
+    () => (isLoading ? (Array(20).fill({}) as UserReferralStats[]) : (tableData?.data ?? [])),
     [isLoading, tableData]
   )
 

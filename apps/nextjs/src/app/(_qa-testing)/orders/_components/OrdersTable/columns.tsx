@@ -10,7 +10,6 @@ import { Trade, TradeStatus } from "@shotgun/types"
 import { getTimeDifference } from "@shotgun/utils"
 
 import OrdersSizeCell from "./OrdersSizeCell"
-import TypeCell from "./TypeCell"
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -19,17 +18,7 @@ export const columns = [
     header: () => <Clock size={12} className="shrink-0" />,
     enableSorting: true,
     cell: ({ row }) => (
-      <p className="text-text-secondary">{getTimeDifference(row.original.open_block_time)}</p>
-    ),
-  }),
-  columnHelper.display({
-    header: "Type",
-    cell: ({ row }) => <TypeCell data={row.original} />,
-  }),
-  columnHelper.display({
-    header: "Protocol",
-    cell: ({ row }) => (
-      <Image className="size-4 rounded-full" alt="" src={PROTOCOLS[row.original.protocol].image} />
+      <p className="text-muted-foreground">{getTimeDifference(row.original.open_block_time)}</p>
     ),
   }),
   columnHelper.display({
@@ -39,6 +28,12 @@ export const columns = [
   columnHelper.display({
     header: "Entry",
     cell: ({ row }) => <EntryCell row={row} />,
+  }),
+  columnHelper.display({
+    header: "Protocol",
+    cell: ({ row }) => (
+      <Image className="size-4 rounded-full" alt="" src={PROTOCOLS[row.original.protocol].image} />
+    ),
   }),
   columnHelper.accessor("size", {
     header: () => <MinMaxPopver title="Size" />,

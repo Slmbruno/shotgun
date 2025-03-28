@@ -130,13 +130,14 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                   key={header.id}
                   header={header}
                   className={cn(
-                    header.id === "Type"
-                      ? "w-24 shrink-0"
-                      : header.id === "Entry"
-                        ? "w-full"
+                    header.id === "Entry"
+                      ? "w-full"
+                      : header.id === "open_block_time"
+                        ? "w-12"
                         : "min-w-32 flex-1",
                     {
-                      ["justify-end"]: header.id !== "Entry" && header.id !== "Type",
+                      ["justify-end"]:
+                        header.id !== "Entry" && header.id !== "Protocol" && header.id !== "Type",
                     }
                   )}
                 />
@@ -155,13 +156,16 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      cell.column.id === "Type"
-                        ? "w-24 shrink-0"
-                        : cell.column.id === "Entry"
-                          ? "w-full"
+                      cell.column.id === "Entry"
+                        ? "w-full"
+                        : cell.column.id === "open_block_time"
+                          ? "w-12"
                           : "min-w-32 flex-1",
                       {
-                        ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Type",
+                        ["justify-end"]:
+                          cell.column.id !== "Entry" &&
+                          cell.column.id !== "Protocol" &&
+                          cell.column.id !== "Type",
                       }
                     )}
                   >

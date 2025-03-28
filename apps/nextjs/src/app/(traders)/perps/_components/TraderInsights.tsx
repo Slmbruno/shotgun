@@ -2,6 +2,7 @@ import React, { useMemo } from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
 import TradersComparison from "~/app/(_qa-testing)/markets/_components/MarketsSheet/TradersComparison"
+import NoDataOverlay from "~/components/NoDataOverlay"
 import { Skeleton } from "~/components/ui"
 
 import { TraderInsights as TraderInsightsI } from "@shotgun/types"
@@ -51,9 +52,7 @@ const TraderInsights = ({ query }: Props) => {
   return (
     <div className="relative flex h-full flex-col">
       {!isLoading && !hasData && (
-        <div className="absolute inset-0 grid size-full place-content-center bg-[#131727]/90 text-xs text-muted-foreground backdrop-blur-sm">
-          No data found, please try other filters.
-        </div>
+        <NoDataOverlay message="No data found, please try other filters." />
       )}
 
       <div className="flex items-center justify-between border-t border-border-background p-4">

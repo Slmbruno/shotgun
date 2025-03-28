@@ -7,6 +7,7 @@ import noData from "highcharts/modules/no-data-to-display"
 import { useCurrencyFormatter, useSeriesMinMax } from "@shotgun/hooks"
 
 import Loader from "~/components/Loader"
+import NoDataOverlay from "~/components/NoDataOverlay"
 
 import { TradeStatus } from "@shotgun/types"
 import { TimeSeriesEvent, TimeSeriesMap, TimeSeriesPoint } from "@shotgun/types/timeSeries"
@@ -359,11 +360,9 @@ const TradeChart = ({
       </div>
 
       {!hasEnoughData ? (
-        <div className="grid h-full place-content-center">
-          <p className="text-center text-muted-foreground">
-            Trade timeseries will be available in {waitTimeInMinutes} minutes
-          </p>
-        </div>
+        <NoDataOverlay
+          message={`Trade timeseries will be available in ${waitTimeInMinutes} minutes`}
+        />
       ) : isLoading ? (
         <div className="grid h-full place-content-center">
           <Loader />

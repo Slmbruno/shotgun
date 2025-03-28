@@ -1,4 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
+import { Clock } from "lucide-react"
 
 import LiquidationBar from "~/components/LiquidationBar"
 import MinMaxPopver from "~/components/MinMaxPopver"
@@ -7,23 +8,17 @@ import { Image } from "~/components/ui"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade } from "@shotgun/types"
-import { cn } from "@shotgun/utils"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
-  columnHelper.display({
-    header: "Type",
+  columnHelper.accessor("open_block_time", {
+    header: () => <Clock size={12} className="shrink-0" />,
+    enableSorting: true,
     cell: ({ row }) => (
-      <div
-        className={cn(
-          "w-full rounded-full px-1.5 py-0.5 text-center font-bold",
-          row.original.is_long ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
-        )}
-      >
-        {row.original.is_long ? "LONG" : "SHORT"}
-      </div>
+      <p className="text-muted-foreground">{getTimeDifference(row.original.open_block_time)}</p>
     ),
   }),
   columnHelper.display({

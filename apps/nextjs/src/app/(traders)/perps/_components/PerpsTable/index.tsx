@@ -116,7 +116,7 @@ const PerpsTable = ({ query }: Props) => {
 
     const isCtrlClick = event.ctrlKey || event.metaKey
 
-    const url = `/perps/${row.wallet_address}?protocol=${row.protocol}`
+    const url = `/perps/${row.wallet_address}`
 
     if (isCtrlClick) {
       window.open(url, "_blank")

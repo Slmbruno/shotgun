@@ -1,9 +1,10 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import { useParams } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
+import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
 import {
   Carousel,
@@ -14,8 +15,12 @@ import {
   CarouselPrevious,
 } from "~/components/ui/Carousel"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 
+import { perpsApiBaseUrl } from "~/constants"
+import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import PerpTraderStats from "./PerpTraderStats"
 import PortfolioStats from "./PortfolioStats"
@@ -28,6 +33,25 @@ const PerpTraderOverview = () => {
 
   const isDesktop = useIsDesktop()
 
+  const perpsAllTimeStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
+    address,
+    protocol: null,
+    tier: Tier.ALL_TIME,
+  })
+
+  const availableChains = useMemo(() => {
+    const availableProtocols = envEnabledProtocols.filter((entry) =>
+      perpsAllTimeStatsQuery.data?.protocols.includes(entry)
+    )
+
+    // TODO: pass all available chains
+    if (availableProtocols[0]) {
+      return PROTOCOLS[availableProtocols[0]].chain ?? ChainKeys.ARBITRUM
+    }
+
+    return ChainKeys.ARBITRUM // TODO: remove default
+  }, [perpsAllTimeStatsQuery.data?.protocols])
+
   if (isDesktop) {
     return (
       <div className="grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
@@ -39,8 +63,8 @@ const PerpTraderOverview = () => {
           <RankStats protocol={protocol} traderAddress={address} />
         </div>
 
-        <div className="flex flex-col rounded-xl bg-white/[0.02] px-4 py-3">
-          <PortfolioStats traderAddress={address} chain={ChainKeys.ARBITRUM} />
+        <div className="relative flex flex-col overflow-hidden rounded-xl bg-white/[0.02] px-4 py-3">
+          <PortfolioStats traderAddress={address} chain={availableChains} />
         </div>
       </div>
     )
@@ -63,7 +87,7 @@ const PerpTraderOverview = () => {
           </CarouselItem>
 
           <CarouselItem>
-            <PortfolioStats traderAddress={address} chain={ChainKeys.ARBITRUM} />
+            <PortfolioStats traderAddress={address} chain={availableChains} />
           </CarouselItem>
         </CarouselContent>
 

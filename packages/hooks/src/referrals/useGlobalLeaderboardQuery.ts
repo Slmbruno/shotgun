@@ -15,7 +15,7 @@ export type GlobalLeaderboardArgs = {
 const useGlobalLeaderboardQuery = (baseUrl: string, args: GlobalLeaderboardArgs) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<ReferralStats[]>({
+  return useQuery<{ data: ReferralStats[]; total: number }>({
     queryKey: queryKeys.globalLeaderboard(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/affiliates/stats/global-leaderboard`)

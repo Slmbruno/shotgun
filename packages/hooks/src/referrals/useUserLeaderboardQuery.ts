@@ -15,7 +15,7 @@ export type UserReferralStatsArgs = {
 const useUserLeaderboardQuery = (baseUrl: string, args: UserReferralStatsArgs) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<UserReferralStats[]>({
+  return useQuery<{ data: UserReferralStats[]; total: number }>({
     queryKey: queryKeys.userLeaderboard(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/affiliates/me/stats/user-leaderboard`)

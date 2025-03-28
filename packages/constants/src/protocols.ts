@@ -5,6 +5,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.GMX]: {
     key: ProtocolKeys.GMX,
     name: "Gmx",
+    chain: ChainKeys.ARBITRUM,
     chainName: ChainKeys.ARBITRUM,
     image: "/protocols/GMX_V1-logo.png",
     explorer: "https://arbiscan.io/tx/",
@@ -13,6 +14,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.GMX_V2]: {
     key: ProtocolKeys.GMX_V2,
     name: "Gmx v2",
+    chain: ChainKeys.ARBITRUM,
     chainName: ChainKeys.ARBITRUM,
     image: "/protocols/GMX_V2-logo.png",
     explorer: "https://arbiscan.io/tx/",
@@ -20,6 +22,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.KWENTA]: {
     key: ProtocolKeys.KWENTA,
     name: "Kwenta",
+    chain: ChainKeys.OPTIMISM,
     chainName: ChainKeys.OPTIMISM,
     image: "/protocols/K-logo.png",
     explorer: "https://optimistic.etherscan.io/tx/",

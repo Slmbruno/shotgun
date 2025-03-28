@@ -210,7 +210,10 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                           ? "flex-1 lg:flex-[2]"
                           : "flex-1",
                       {
-                        ["justify-end"]: header.id !== "Entry" && header.id !== "Trader",
+                        ["justify-end"]:
+                          header.id !== "Entry" &&
+                          header.id !== "Protocol" &&
+                          header.id !== "Trader",
                       }
                     )}
                   />
@@ -236,7 +239,9 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                             : "flex-1",
                         {
                           ["justify-end"]:
-                            cell.column.id !== "Entry" && cell.column.id !== "Trader",
+                            cell.column.id !== "Protocol" &&
+                            cell.column.id !== "Entry" &&
+                            cell.column.id !== "Trader",
                         }
                       )}
                     >

@@ -22,6 +22,7 @@ import { getPerpsTag, getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
+import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import CopyTradeSheet from "./CopyTradeSheet"
@@ -35,11 +36,17 @@ const PerpTraderHeader = () => {
   const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl)
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
-  const perpsStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
+  const perpsAllTimeStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
     address,
     protocol: null,
     tier: Tier.ALL_TIME,
   })
+
+  const availableProtocols = useMemo(
+    () =>
+      envEnabledProtocols.filter((entry) => perpsAllTimeStatsQuery.data?.protocols.includes(entry)),
+    [perpsAllTimeStatsQuery.data?.protocols]
+  )
 
   const favoriteUser = useMemo(
     () => favoritesQuery.data?.find((t) => t.wallet === address),
@@ -80,10 +87,10 @@ const PerpTraderHeader = () => {
             </div>
           </div>
 
-          {perpsStatsQuery.isLoading ? (
+          {perpsAllTimeStatsQuery.isLoading ? (
             <Skeleton className="flex size-4 rounded-full" />
           ) : (
-            getSpotTag(perpsStatsQuery.data?.avg_volume ?? 0)
+            getSpotTag(perpsAllTimeStatsQuery.data?.avg_volume ?? 0)
           )}
 
           <div className="h-4 w-px bg-border-secondary" />
@@ -111,11 +118,11 @@ const PerpTraderHeader = () => {
 
           <div className="h-4 w-px bg-border-secondary" />
 
-          <ProtocolToggle />
+          <ProtocolToggle availableProtocols={availableProtocols} />
         </div>
 
         <FeatureEnabled featureFlag="QA_TESTING">
-          <CopyTradeSheet data={perpsStatsQuery.data}>
+          <CopyTradeSheet data={perpsAllTimeStatsQuery.data}>
             <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
               Copy Trader
             </button>
@@ -144,10 +151,10 @@ const PerpTraderHeader = () => {
               )}
 
               <div className="grid size-6 place-content-center rounded-full">
-                {perpsStatsQuery.isLoading ? (
+                {perpsAllTimeStatsQuery.isLoading ? (
                   <Skeleton className="flex size-6" />
                 ) : (
-                  getPerpsTag(perpsStatsQuery.data?.avg_volume ?? 0)
+                  getPerpsTag(perpsAllTimeStatsQuery.data?.avg_volume ?? 0)
                 )}
               </div>
             </div>
@@ -163,7 +170,7 @@ const PerpTraderHeader = () => {
       </div>
 
       <FeatureEnabled featureFlag="QA_TESTING">
-        <CopyTradeSheet data={perpsStatsQuery.data}>
+        <CopyTradeSheet data={perpsAllTimeStatsQuery.data}>
           <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
             Copy Trader
           </button>

@@ -6,6 +6,7 @@ import variablePie from "highcharts/modules/variable-pie"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import Loader from "~/components/Loader"
+import NoDataOverlay from "~/components/NoDataOverlay"
 import { Skeleton } from "~/components/ui"
 
 import { cn } from "@shotgun/utils"
@@ -95,8 +96,12 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
     ],
   }
 
+  if (data.length === 0 && !isLoading) {
+    return <NoDataOverlay />
+  }
+
   return (
-    <div className="mt-4 flex flex-1 gap-3">
+    <div className="relative mt-4 flex flex-1 gap-3">
       <div className="relative my-auto grid size-[106px]">
         {isLoading ? (
           <Loader contained />
@@ -126,24 +131,33 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
       </div>
 
       <div className="my-auto grid h-fit w-full flex-[2] grid-cols-2 justify-center gap-x-3 gap-y-2">
-        {isLoading
-          ? Array.from({ length: 6 }).map((_, index) => (
-              <Skeleton key={index} className="flex h-4 w-full" />
-            ))
-          : data.length === 0
-            ? Array(6 - data.length)
-                .fill({})
-                .map((_, index) => <AssetIndicator key={index} />)
-            : data.map((asset, index) => (
-                <AssetIndicator
-                  key={index}
-                  label={asset.label}
-                  color={COLORS[index]}
-                  percentage={formatPercentage((Number(asset.y) / totalValue) * 100, {
-                    precision: 2,
-                  })}
-                />
+        {isLoading ? (
+          Array.from({ length: 6 }).map((_, index) => (
+            <Skeleton key={index} className="flex h-4 w-full" />
+          ))
+        ) : data.length === 0 ? (
+          <>
+            {Array(6 - data.length)
+              .fill({})
+              .map((_, index) => (
+                <AssetIndicator key={index} />
               ))}
+          </>
+        ) : (
+          data.map((asset, index) => (
+            <AssetIndicator
+              key={index}
+              label={asset.label}
+              color={COLORS[index]}
+              percentage={formatPercentage(
+                Number(asset.y) !== 0 ? (Number(asset.y) / totalValue) * 100 : 0,
+                {
+                  precision: 2,
+                }
+              )}
+            />
+          ))
+        )}
       </div>
     </div>
   )

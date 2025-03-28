@@ -28,7 +28,7 @@ const PortfolioStats = ({ traderAddress, chain }: Props) => {
     env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN
   )
 
-  const totalAssets = useBalances(
+  const { totalAssets, totalTokens } = useBalances(
     pulsarApiQuery.data?.tokens.stats ?? [],
     pulsarApiQuery.data?.integrations.stats ?? []
   )
@@ -41,11 +41,14 @@ const PortfolioStats = ({ traderAddress, chain }: Props) => {
   return (
     <>
       <div className="mb-2 flex items-center justify-between whitespace-nowrap font-bold">
-        <p>Portfolio Balance</p>
+        <p>
+          Portfolio Balance{" "}
+          <span className="text-xs font-normal text-muted-foreground"> on {chain}</span>
+        </p>
         {pulsarApiQuery.isLoading ? (
           <Skeleton className="h-4 w-14" />
         ) : (
-          <p>{formatCurrency(totalAssets.totalAssets)}</p>
+          <p>{formatCurrency(totalAssets)}</p>
         )}
       </div>
 
@@ -58,12 +61,12 @@ const PortfolioStats = ({ traderAddress, chain }: Props) => {
           <p className="text-[#ABAEB9]">
             <span className="mr-2 text-[#777E8C]">
               (
-              {formatPercentage((totalAssets.totalTokens / totalAssets.totalAssets) * 100, {
+              {formatPercentage(totalTokens !== 0 ? (totalTokens / totalAssets) * 100 : 0, {
                 precision: 2,
               })}
               )
             </span>
-            {formatCurrency(totalAssets.totalTokens)}
+            {formatCurrency(totalTokens)}
           </p>
         )}
       </div>
@@ -78,13 +81,16 @@ const PortfolioStats = ({ traderAddress, chain }: Props) => {
             <span className="mr-2 text-[#777E8C]">
               (
               {formatPercentage(
-                ((totalAssets.totalAssets - totalAssets.totalTokens) / totalAssets.totalAssets) *
-                  100,
-                { precision: 2 }
+                totalAssets - totalTokens !== 0
+                  ? ((totalAssets - totalTokens) / totalAssets) * 100
+                  : 0,
+                {
+                  precision: 2,
+                }
               )}
               )
             </span>
-            {formatCurrency(totalAssets.totalAssets - totalAssets.totalTokens)}
+            {formatCurrency(totalAssets - totalTokens)}
           </p>
         )}
       </div>

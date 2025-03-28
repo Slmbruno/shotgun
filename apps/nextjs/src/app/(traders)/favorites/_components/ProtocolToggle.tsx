@@ -1,35 +1,23 @@
-import React, { useMemo } from "react"
-import { useParams } from "next/navigation"
+import React from "react"
 
 import usePerpTraderParams from "../../perps/[address]/_hooks/usePerpTraderParams"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
-import { TabSwitch } from "~/components/ui"
+import { Image, TabSwitch } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { Tier } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
-import { perpsApiBaseUrl } from "~/constants"
-import { envEnabledProtocols } from "~/constants/protocols"
-
-const ProtocolToggle = () => {
-  const { address } = useParams<{ address: string }>()
-
+const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKeys[] }) => {
   const [{ protocol }, setParams] = usePerpTraderParams()
 
-  const perpsStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
-    address,
-    protocol: null,
-    tier: Tier.ALL_TIME,
-  })
-
-  const availableProtocols = useMemo(
-    () => envEnabledProtocols.filter((entry) => perpsStatsQuery.data?.protocols.includes(entry)),
-    [perpsStatsQuery.data?.protocols]
-  )
-
-  if (availableProtocols.length === 1) {
-    return null
+  if (availableProtocols.length === 1 && availableProtocols[0]) {
+    return (
+      <Badge className="flex items-center gap-2 bg-white/5 py-2">
+        <Image className="size-3" src={PROTOCOLS[availableProtocols[0]].image}></Image>
+        {PROTOCOLS[availableProtocols[0]].name}
+      </Badge>
+    )
   }
 
   return (

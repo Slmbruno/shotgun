@@ -83,6 +83,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
         : columns,
     [isLoading]
   )
+
   const table = useReactTable<Trade>({
     data,
     columns: columnsData,
@@ -133,14 +134,10 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(
-                    header.id === "Type"
-                      ? "w-12 shrink-0 lg:w-24"
-                      : header.id === "open_block_time"
-                        ? "w-12"
-                        : "flex-1",
-                    { ["justify-end"]: header.id !== "Entry" && header.id !== "Trader" }
-                  )}
+                  className={cn(header.id === "open_block_time" ? "w-12" : "flex-1", {
+                    ["justify-end"]:
+                      header.id !== "Entry" && header.id !== "Protocol" && header.id !== "Trader",
+                  })}
                 />
               ))}
             </HeaderTableRow>
@@ -156,14 +153,12 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(
-                      cell.column.id === "Type"
-                        ? "w-12 shrink-0 lg:w-24"
-                        : cell.column.id === "open_block_time"
-                          ? "w-12"
-                          : "flex-1",
-                      { ["justify-end"]: cell.column.id !== "Entry" && cell.column.id !== "Trader" }
-                    )}
+                    className={cn(cell.column.id === "open_block_time" ? "w-12" : "flex-1", {
+                      ["justify-end"]:
+                        cell.column.id !== "Entry" &&
+                        cell.column.id !== "Protocol" &&
+                        cell.column.id !== "Trader",
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>

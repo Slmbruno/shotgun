@@ -16,7 +16,7 @@ export const usePulsarApi = (
   authToken?: string
 ) => {
   return useQuery<PortfolioData>({
-    queryKey: ["pulsarApi", address],
+    queryKey: ["pulsarApi", address, chain],
 
     queryFn: async () => {
       const url = new URL(`${baseUrl}/wallet/${address}/balances`)
