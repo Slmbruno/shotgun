@@ -27,7 +27,7 @@ interface Props {
   eventsData?: {
     x: string
     y: number
-    stats: TimeSeriesEvent
+    stats: TimeSeriesEvent[]
   }[]
   isLoading: boolean
   axes?: boolean
@@ -101,28 +101,22 @@ const TradeChart = ({
           y: entry.y,
         },
         useHTML: true,
-        // format: `
-        //      <div style="display: flex; flex-direction: column; align-items: center; color: white; font-size: 12px; gap: 2px;">
-        //           <p style="color: #606B83; font-size: 0.875rem;">${formatCurrency(entry.stats.event_data.size_delta)}</p>
-        //           <div style="width: 16px; height: 16px">
-        //             ${
-        //               entry.stats.event_key === 'INCREASE'
-        //                 ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        //                             <path d="M8 13V3M3 8l5-5 5 5"/>
-        //                           </svg>`
-        //                 : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#606B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        //                             <path d="M8 3v10M3 8l5 5 5-5"/>
-        //                           </svg>`
-        //             }
-        //           </div>
-        //       </div>
-        //     `,
         format: `
                 <div style="position: relative; display: grid; place-content: center;">
-                    <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${entry.stats.event_key === "INCREASE" ? "#51B8774D" : "#E152524D"}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
-                    <p style="color: white; font-size: 12px; zIndex: 1;">
-                        ${entry.stats.event_key === "INCREASE" ? "I" : "D"}
-                    </p>
+                   <div style="display: flex; flex-direction: column; margin: 0; padding: 0;">
+                    ${entry.stats
+                      .map(
+                        (event, index) => `
+                      <div style="position: relative; width: 20px; height: 20px; margin: 0; ${index > 0 ? "margin-top: 4px;" : ""}">
+                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${event.event_key === "INCREASE" ? "#51B8774D" : "#E152524D"}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
+                        <div style="position: relative; display: grid; place-content: center; height: 100%;">
+                          <p style="color: white; font-size: 12px; z-index: 1;">${event.event_key === "INCREASE" ? "I" : "D"}</p>
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
                 </div>
             `,
       })),
