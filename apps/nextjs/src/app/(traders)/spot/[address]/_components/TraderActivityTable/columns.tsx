@@ -1,26 +1,23 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Clock } from "lucide-react"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
 import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
-import { Cell } from "~/components/tableCells"
+import { Cell, DateCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { TradeActivity } from "@shotgun/types/spot"
-import { cn, getTimeDifference } from "@shotgun/utils"
+import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeActivity>()
 
 export const columns = [
   columnHelper.display({
-    id: "Time",
-    header: () => <Clock className="stroke-muted-foreground" />,
-    cell: ({ row }) => (
-      <p className="text-text-secondary">{getTimeDifference(row.original.block_time)}</p>
-    ),
+    header: "Date",
+    enableSorting: true,
+    cell: ({ row }) => <DateCell timestamp={row.original.block_time} />,
   }),
   columnHelper.display({
     header: "Trader",
@@ -58,7 +55,7 @@ export const columns = [
       <div className="flex items-center gap-2">
         <Image
           alt=""
-          src={row.original.token.image ?? ""}
+          src={row.original.token.image ?? undefined}
           className="size-8 rounded-full border border-border"
         />
         <p className="font-bold">{row.original.token.denom}</p>

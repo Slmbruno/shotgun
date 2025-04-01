@@ -53,7 +53,12 @@ const PerpsCard = ({ data }: Props) => {
     <div className="flex items-center border-b border-white/5" onClick={handleRowClick}>
       <div className="flex flex-1 flex-col truncate px-2 py-2.5">
         <div className="flex items-center gap-1">
-          <UserAvatar size={16} address={data.wallet_address} hasOpenTrade={data.has_open_trade} />
+          <UserAvatar
+            size={16}
+            volume={data.avg_volume}
+            address={data.wallet_address}
+            hasOpenTrade={data.has_open_trade}
+          />
 
           <button
             className="group flex items-center gap-1 truncate lg:gap-2"

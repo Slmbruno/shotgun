@@ -42,7 +42,7 @@ const RemoveFavoriteDialog = ({ lists, id, type }: Props) => {
         </DialogHeader>
 
         <div className="p-4">
-          <p className="text-text-secondary">
+          <p className="text-muted-foreground">
             Are you sure you want to remove this user from your favorite users?
           </p>
 

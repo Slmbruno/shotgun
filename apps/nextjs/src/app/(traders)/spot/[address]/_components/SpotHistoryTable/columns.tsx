@@ -1,24 +1,22 @@
 "use client"
 
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowUpRight, Clock } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 import MinMaxPopver from "~/components/MinMaxPopver"
-import { Cell } from "~/components/tableCells"
+import { Cell, DateCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
 import { TradeActivity } from "@shotgun/types/spot"
-import { getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeActivity>()
 
 export const columns = [
   columnHelper.display({
-    header: () => <Clock className="size-4" />,
-    id: "time",
+    id: "Date",
     enableSorting: true,
-    cell: ({ row }) => <p>{getTimeDifference(row.original.block_time)}</p>,
+    cell: ({ row }) => <DateCell timestamp={row.original.block_time} />,
   }),
   columnHelper.display({
     header: "Action",

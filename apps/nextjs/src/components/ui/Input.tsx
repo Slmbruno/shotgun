@@ -15,7 +15,7 @@ interface WrapperProps {
 const Wrapper = ({ error, children, className, size, disabled }: WrapperProps) => (
   <div
     className={cn(
-      "flex items-center rounded-xl border text-base font-medium lg:text-sm",
+      "flex items-center rounded-md border text-base font-medium lg:text-sm",
       size === "large" ? "h-10" : size === "small" ? "h-8" : "h-9",
       error
         ? "border-destructive focus-within:border-destructive"
@@ -66,7 +66,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
         {...otherProps}
       />
 
-      {sufix && <span className="mr-3 text-[#5A5C65]">{sufix}</span>}
+      {sufix && <span className="mr-3 text-muted-foreground">{sufix}</span>}
     </Wrapper>
   )
 })

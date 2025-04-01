@@ -21,7 +21,7 @@ const TokenFilter = ({ token }: Props) => {
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-center gap-3">
-          <Image src={token.image ?? ""} alt="" className="size-5 rounded-full" />
+          <Image src={token.image ?? undefined} alt="" className="size-5 rounded-full" />
           <p>{token.denom}</p>
         </div>
 

@@ -22,7 +22,7 @@ const PnLTimeSeries = () => {
   }, [timeSeriesQuery.data, timeSeriesQuery.isLoading])
 
   return (
-    <div className="grid h-10 w-1/4 place-content-center">
+    <div className="grid h-8 w-[72px] place-content-center">
       {timeSeriesQuery.isLoading ? (
         <Loader contained />
       ) : (

@@ -6,7 +6,7 @@ interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallback?: string
 }
 
-const Image = ({ fallback = "/", src, ...restProps }: ImageProps) => {
+const Image = ({ fallback = "/ShotgunFun_Icon_40x40.png", src, ...restProps }: ImageProps) => {
   return (
     <img
       {...restProps}

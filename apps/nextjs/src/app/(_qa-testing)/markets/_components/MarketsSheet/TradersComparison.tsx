@@ -68,14 +68,16 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
       <div
         className={cn(
           className,
-          "flex w-full items-center from-[#E4B765]/[0.04] to-white/0 to-[30%]",
-          long > short ? "bg-gradient-to-r" : "bg-gradient-to-l"
+          "flex w-full items-center",
+          long > short
+            ? "bg-[linear-gradient(90deg,rgba(255,255,255,0.02)_0%,rgba(25,24,46,0)_100%)]"
+            : "bg-[linear-gradient(90deg,rgba(25,24,46,0)_0%,rgba(255,255,255,0.02)_100%)]"
         )}
       >
         <div className="flex size-full items-center text-right">
           {long > short && (
             <span className="pl-4">
-              <Crown size={12} className="shrink-0 stroke-[#E4B765]" />
+              <Crown size={12} className="shrink-0 stroke-primary" />
             </span>
           )}
 
@@ -89,7 +91,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
           </p>
         </div>
 
-        <p className="my-auto grid w-[125px] shrink-0 place-content-center py-3 capitalize text-text-secondary">
+        <p className="my-auto grid w-[125px] shrink-0 place-content-center py-3 capitalize text-muted-foreground">
           {title ?? comparisonLabelMap[name]}
         </p>
 
@@ -105,7 +107,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
 
           {short > long && (
             <span className="pr-4">
-              <Crown size={12} className="shrink-0 stroke-[#E4B765]" />
+              <Crown size={12} className="shrink-0 stroke-primary" />
             </span>
           )}
         </div>
@@ -117,9 +119,9 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
     <>
       {header && (
         <div className="ixtems-center flex w-full border-y border-border-background font-semibold">
-          <div className="flex w-full items-center justify-end p-2 text-[#51B877]">BULLS</div>
+          <div className="flex w-full items-center justify-end p-2 text-[#94EEB9]">BULLS</div>
           <div className="my-auto grid w-[125px] shrink-0 py-3" />
-          <div className="flex w-full items-center p-2 text-[#E15252]">BEARS</div>
+          <div className="flex w-full items-center p-2 text-[#F47180]">BEARS</div>
         </div>
       )}
 

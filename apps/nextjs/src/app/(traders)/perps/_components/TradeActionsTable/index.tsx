@@ -1,8 +1,9 @@
 "use client"
 
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useMemo } from "react"
 import { usePathname } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { parseAsInteger, useQueryStates } from "nuqs"
 
 import { useTradeActionsQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
@@ -14,6 +15,7 @@ import {
   TableBody,
   TableCell,
   TableFallback,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -33,7 +35,10 @@ interface Props {
 }
 
 const TradeActionsTable = ({ tradeId }: Props) => {
-  const [page] = useState(0)
+  const [{ page }, setParams] = useQueryStates({
+    //todo
+    page: parseAsInteger.withDefault(0),
+  })
 
   const isDesktop = useIsDesktop()
   const pathname = usePathname()
@@ -91,7 +96,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                   header={header}
                   sortDir={SortDir.DESC}
                   sortBy="Time"
-                  className={cn("flex-1", {
+                  className={cn(header.id === "Tx" ? "w-12" : "flex-1", {
                     ["justify-end"]:
                       header.id === "Size Delta" ||
                       header.id === "Coll. Delta" ||
@@ -112,7 +117,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn("flex-1", {
+                    className={cn(cell.column.id === "Tx" ? "w-12" : "flex-1", {
                       ["justify-end"]:
                         cell.column.id === "Size Delta" ||
                         cell.column.id === "Coll. Delta" ||
@@ -129,6 +134,15 @@ const TradeActionsTable = ({ tradeId }: Props) => {
           )}
         </TableBody>
       </Table>
+
+      <TableFooter
+        setParams={setParams}
+        page={page}
+        pageSize={PAGE_SIZE}
+        isLoading={isLoading}
+        total={tableData?.total}
+        hasData={Boolean(tableData)}
+      />
     </>
   )
 }

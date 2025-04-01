@@ -15,7 +15,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Entry",
-    cell: ({ row }) => <EntryCell row={row} />,
+    cell: ({ row }) => <EntryCell trade={row.original} />,
   }),
   columnHelper.display({
     header: "Size",

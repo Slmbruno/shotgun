@@ -20,7 +20,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableWrapper,
 } from "~/components/ui/Table"
 
 import { SortDir, Trade, TradeStatus } from "@shotgun/types"
@@ -125,7 +124,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
   }
 
   return (
-    <TableWrapper>
+    <>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -134,9 +133,13 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "open_block_time" ? "w-12" : "flex-1", {
+                  className={cn(header.id === "open_block_time" ? "w-36" : "min-w-36 flex-1", {
                     ["justify-end"]:
-                      header.id !== "Entry" && header.id !== "Protocol" && header.id !== "Trader",
+                      header.id !== "Entry" &&
+                      header.id !== "Entry" &&
+                      header.id !== "Protocol" &&
+                      header.id !== "Trader" &&
+                      header.id !== "open_block_time",
                   })}
                 />
               ))}
@@ -153,12 +156,16 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "open_block_time" ? "w-12" : "flex-1", {
-                      ["justify-end"]:
-                        cell.column.id !== "Entry" &&
-                        cell.column.id !== "Protocol" &&
-                        cell.column.id !== "Trader",
-                    })}
+                    className={cn(
+                      cell.column.id === "open_block_time" ? "w-36" : "min-w-36 flex-1",
+                      {
+                        ["justify-end"]:
+                          cell.column.id !== "Entry" &&
+                          cell.column.id !== "Protocol" &&
+                          cell.column.id !== "Trader" &&
+                          cell.column.id !== "open_block_time",
+                      }
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
@@ -189,7 +196,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
           onClose={handleDialogClose}
         />
       )}
-    </TableWrapper>
+    </>
   )
 }
 

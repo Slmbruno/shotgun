@@ -56,7 +56,7 @@ const ActivityFeed = ({ query, className = "" }: Props) => {
       {data?.map((entry, index) => (
         <div key={index} className="flex shrink-0 items-center gap-4 truncate p-2">
           <p className="w-8 text-muted-foreground">{getTimeDifference(entry.block_time)}</p>
-          <p className="text-wrap text-text-secondary">
+          <p className="text-wrap text-muted-foreground">
             {formatAddress(entry.wallet_address)} {entry.type.toLowerCase()}{" "}
             {formatCurrency(entry.size_delta, { abbreviate: true })} {entry.index_token.denom}{" "}
             {entry.is_long ? "LONG" : "SHORT"} on {entry.protocol}

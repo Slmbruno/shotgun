@@ -1,15 +1,25 @@
 "use client"
 
+import Image from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowDown, ArrowUp, Circle, Clock, RefreshCcw, Square, X } from "lucide-react"
+import {
+  ArrowBigDown,
+  ArrowBigUp,
+  ArrowRightLeft,
+  Circle,
+  RefreshCcw,
+  Square,
+  X,
+} from "lucide-react"
 
-import { Cell } from "../../../../../components/tableCells"
+import { Cell, DateCell } from "../../../../../components/tableCells"
 import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
+import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { TradeAction } from "@shotgun/types"
-import { getTimeDifference } from "@shotgun/utils"
+import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeAction>()
@@ -31,59 +41,68 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    id: "block_time",
-    header: () => <Clock size={12} className="stroke-muted-foreground" />,
+    header: "Date",
     enableSorting: true,
-    cell: ({ row }) => <div>{getTimeDifference(row.original.block_time)}</div>,
+    cell: ({ row }) => <DateCell timestamp={row.original.block_time} />,
   }),
   columnHelper.display({
     header: "Action",
     cell: ({ row }) => {
       if (row.original.is_close) {
         return (
-          <div className="flex items-center gap-2">
+          <Badge
+            className={cn("gap-0.5", {
+              "bg-[#E9595C]/10 text-[#E9595C]": row.original.type === "LIQUIDATE",
+              "bg-[#94EEB9]/10 text-[#94EEB9]": row.original.type === "MODIFY_COLLATERAL",
+              "bg-white/[0.03]":
+                row.original.type !== "LIQUIDATE" && row.original.type !== "MODIFY_COLLATERAL",
+            })}
+          >
             {row.original.type === "LIQUIDATE" ? (
-              <>
-                <Square size={12} className="stroke-muted-foreground" />
-
+              <Badge>
+                <Square size={12} />
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
-              </>
+              </Badge>
             ) : row.original.type === "MODIFY_COLLATERAL" ? (
               <>
-                <RefreshCcw size={12} className="stroke-muted-foreground" />
-
+                <ArrowRightLeft size={12} />
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
               </>
             ) : (
               <>
-                <X size={12} className="stroke-muted-foreground" />
+                <X size={12} />
                 <p className="capitalize">Close</p>
               </>
             )}
-          </div>
+          </Badge>
         )
       }
 
       if (row.original.is_open)
         return (
-          <div className="flex items-center gap-2">
-            <Circle size={12} className="stroke-muted-foreground" />
+          <Badge className="gap-0.5 bg-white/[0.03]">
+            <Circle size={12} />
             <p className="capitalize">Open</p>
-          </div>
+          </Badge>
         )
 
       return (
-        <div className="flex items-center gap-2">
+        <Badge
+          className={cn("gap-0.5", {
+            "bg-[#E9595C]/10 text-[#E9595C]": row.original.type === "DECREASE",
+            "bg-[#94EEB9]/10 text-[#94EEB9]": row.original.type === "INCREASE",
+          })}
+        >
           {row.original.type === "DECREASE" ? (
-            <ArrowDown size={12} className="stroke-[#E9595C]" />
+            <ArrowBigDown size={12} />
           ) : row.original.type === "INCREASE" ? (
-            <ArrowUp size={12} className="stroke-[#60CA8B]" />
+            <ArrowBigUp size={12} />
           ) : (
-            <RefreshCcw size={12} className="stroke-[#777E8C]" />
+            <RefreshCcw size={12} />
           )}
 
           <p className="capitalize">{row.original.type.replaceAll("_", " ").toLowerCase()}</p>
-        </div>
+        </Badge>
       )
     },
   }),
@@ -102,5 +121,14 @@ export const columns = [
   columnHelper.accessor("price", {
     header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
+  }),
+  columnHelper.display({
+    header: "Tx",
+    cell: ({ row }) => (
+      // TODO: add solscan, arbiscan, etc.
+      <a href={`https://arbiscan.io/tx/${row.original.tx_hash}`} target="_blank">
+        <Image src="/Solscan.svg" alt="Solscan" width={16} height={16} />
+      </a>
+    ),
   }),
 ]

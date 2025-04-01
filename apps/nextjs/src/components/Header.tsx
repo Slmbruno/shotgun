@@ -32,7 +32,7 @@ const navItems: NavigationRoute[] = [
   { text: "Orders", route: "/orders" },
   { text: "Copy Trade", route: "/copy-trade" },
   { text: "Markets", route: "/markets" },
-  { text: "Referral", route: "/referral" },
+  { text: "Referrals", route: "/referrals" },
   { text: "Swap", route: "/swap" },
   { text: "Liquidations", route: "/liquidations" },
   { text: "Token Discovery", route: "/token-discovery" },
@@ -50,16 +50,14 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
   const pathname = usePathname()
 
   return (
-    <div className="flex h-full items-center px-[10px] py-1.5">
+    <div className="flex h-full items-center py-1.5">
       <Link
         passHref
         href={nav.route}
         onClick={onClick}
         className={cn(
           "cursor-pointer whitespace-nowrap transition-colors",
-          pathname.includes(nav.route)
-            ? "font-semibold"
-            : "text-[#ABAEB9] hover:text-text-secondary"
+          pathname.includes(nav.route) ? "text-white" : "text-muted-foreground hover:text-white"
         )}
       >
         {nav.text}
@@ -83,19 +81,17 @@ const Header = () => {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center px-6">
         <Link href="/perps" className="text-lg font-semibold">
-          <Image src="/Logo-Shotgun.png" width={140} height={80} alt="" />
+          <Image src="/ShotgunFun_Logo_White_300.png" width={140} height={80} alt="" />
         </Link>
 
-        <nav className="custom-scrollbar scrollbar-hide mx-8 flex h-full items-center gap-2 overflow-auto">
+        <nav className="custom-scrollbar scrollbar-hide mx-7 flex h-full items-center gap-4 overflow-auto">
           {filteredNavItems.map((item, idx) => (
             <NavItem key={idx} nav={item} />
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-4">
+        <div className="ml-auto flex items-center gap-2">
           <SearchBar />
-
-          <div className="h-5 w-px bg-border-secondary" />
 
           <WalletsDropdown />
 

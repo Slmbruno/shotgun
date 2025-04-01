@@ -1,13 +1,18 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Clock, Skull } from "lucide-react"
+import { Skull } from "lucide-react"
 
 import MinMaxPopver from "~/components/MinMaxPopver"
-import { Cell, EntryCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
+import {
+  Cell,
+  DateCell,
+  EntryCell,
+  LiquidationCell,
+  TraderAddressCell,
+} from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade, TradeStatus } from "@shotgun/types"
-import { getTimeDifference } from "@shotgun/utils"
 
 import OrdersSizeCell from "./OrdersSizeCell"
 
@@ -15,19 +20,18 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("open_block_time", {
-    header: () => <Clock size={12} className="shrink-0" />,
+    header: "Date",
     enableSorting: true,
-    cell: ({ row }) => (
-      <p className="text-muted-foreground">{getTimeDifference(row.original.open_block_time)}</p>
-    ),
+    cell: ({ row }) => <DateCell timestamp={row.original.open_block_time} />,
   }),
+
   columnHelper.display({
     header: "Trader",
     cell: ({ row }) => <TraderAddressCell data={row.original} image />,
   }),
   columnHelper.display({
     header: "Entry",
-    cell: ({ row }) => <EntryCell row={row} />,
+    cell: ({ row }) => <EntryCell trade={row.original} />,
   }),
   columnHelper.display({
     header: "Protocol",

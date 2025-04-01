@@ -36,7 +36,7 @@ const TabSwitch = <T extends string>({
   return (
     <div
       className={cn(
-        "relative flex gap-1 border border-border-secondary bg-background p-0.5 text-center",
+        "relative flex gap-1 border border-white/[0.03] bg-white/5 p-0.5 text-center",
         {
           "h-7 rounded-md": size === "small",
           "h-9 rounded-[10px]": size === "medium",
@@ -54,7 +54,7 @@ const TabSwitch = <T extends string>({
           }}
           className={cn(
             "relative grid w-full place-content-center whitespace-nowrap transition",
-            activeTab === tab.value ? "text-primary" : "text-text-secondary",
+            activeTab === tab.value ? "text-primary" : "text-muted-foreground",
             {
               "hover:bg-hover": variant === "default" && activeTab !== tab.value,
               "hover:bg-hover-secondary": variant === "secondary" && activeTab !== tab.value,

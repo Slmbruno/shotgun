@@ -32,10 +32,10 @@ const WalletsDropdown = () => {
   const activeWallet = wallets[Number(selectedIndex)]
 
   return (
-    <div className="inline-flex -space-x-px divide-white/10 rounded-lg border-white/10 shadow-sm lg:divide-x lg:border rtl:space-x-reverse">
+    <div className="inline-flex h-9 -space-x-px divide-white/10 rounded-lg border-white/10 shadow-sm lg:divide-x lg:border rtl:space-x-reverse">
       <button
         onClick={() => router.push(`/my-wallet/${wallets[Number(selectedIndex)]?.address}`)}
-        className="flex h-10 items-center gap-2 whitespace-nowrap rounded-none px-4 shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
+        className="flex items-center gap-2 whitespace-nowrap rounded-none px-4 shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
       >
         <Identicon size={16} string={wallets[Number(selectedIndex)]?.address ?? ""} />
 
@@ -55,7 +55,7 @@ const WalletsDropdown = () => {
         <DropdownMenuTrigger asChild>
           <button
             aria-label="Options"
-            className="grid place-content-center rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10 lg:size-10"
+            className="grid place-content-center rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10 lg:size-[34px]"
           >
             <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
           </button>

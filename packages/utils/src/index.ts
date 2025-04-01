@@ -60,20 +60,20 @@ export function getEllapsedTime(timestamp: number): string {
 
 export function getPerpsTag(vol: number) {
   if (vol > 500_000) {
-    return `🐋`
+    return "/Whale1.png"
   } else if (vol > 100_000) {
-    return `🦈`
+    return "/Shark1.png"
   }
 
-  return `🐟`
+  return "/Fish1.png"
 }
 
 export function getSpotTag(vol: number) {
   if (vol > 100_000) {
-    return `🐋`
+    return "/Whale1.png"
   } else if (vol > 1_000) {
-    return `🦈`
+    return "/Shark1.png"
   }
 
-  return `🐟`
+  return "/Fish1.png"
 }

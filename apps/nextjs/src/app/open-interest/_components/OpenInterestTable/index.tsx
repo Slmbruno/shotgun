@@ -94,7 +94,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
             <Image
               alt=""
-              src={row.original.token.image ?? ""}
+              src={row.original.token.image ?? undefined}
               className="size-4 rounded-full border border-border"
             />
             <p>{row.original.token.denom}</p>
@@ -144,13 +144,12 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
   return (
     <>
-      <h1 className="hidden text-lg font-semibold lg:mb-6 lg:block lg:text-2xl">Open Interest</h1>
-
-      <div className="flex items-center justify-between p-3 lg:mb-5 lg:p-0">
+      <div className="mb-3 flex items-center justify-between p-3 lg:mb-5 lg:p-0">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
               key={index}
+              secondary
               active={primaryTab === tab}
               onClick={() => setParams({ primaryTab: tab })}
             >
@@ -181,11 +180,11 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
             </>
           ) : (
             <>
-              <Button variant="outline" size="icon" className="grid place-content-center">
+              <Button variant="outline" size="icon">
                 <Search className="size-3 lg:size-4" />
               </Button>
 
-              <Button variant="outline" size="icon" className="grid place-content-center">
+              <Button variant="outline" size="icon">
                 <Settings className="size-3 lg:size-4" />
               </Button>
             </>
@@ -204,7 +203,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                       key={header.id}
                       colSpan={header.colSpan}
                       className={cn(
-                        "flex min-w-[136px] flex-1 truncate px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
+                        "flex min-w-[136px] flex-1 truncate px-3 py-1.5 font-normal text-muted-foreground lg:px-3 lg:py-2 lg:leading-none",
                         { ["justify-end"]: header.id !== "Token" }
                       )}
                     >
@@ -235,7 +234,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                         key={cell.id}
                         className={cn("flex min-w-[136px] flex-1 items-center truncate", {
                           ["justify-end"]: cell.column.id !== "Token",
-                          "border-t border-border-background": index > 0,
+                          "border-t border-white/[0.03]": index > 0,
                         })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

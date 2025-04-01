@@ -24,27 +24,29 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
       >
         <Button
           variant="outline"
-          className="flex h-9 w-full items-center justify-end rounded-[10px] border border-border px-2"
+          className="flex h-9 w-full items-center justify-between rounded-md border border-border bg-[#20253C] px-2"
         >
-          {selectedProtocols.map((entry) => (
-            <Image
-              key={entry}
-              alt=""
-              width={16}
-              height={16}
-              src={PROTOCOLS[entry].image}
-              className="size-4 rounded-full border border-border"
-            />
-          ))}
+          <div className="flex items-center">
+            {selectedProtocols.map((entry) => (
+              <Image
+                key={entry}
+                alt=""
+                width={16}
+                height={16}
+                src={PROTOCOLS[entry].image}
+                className="size-4 rounded-full border border-border"
+              />
+            ))}
+          </div>
 
-          <ChevronDown className="mx-1 size-4 stroke-text-secondary transition-transform" />
+          <ChevronDown className="mx-1 size-4 stroke-muted-foreground transition-transform" />
         </Button>
       </PopoverTrigger>
 
       <PopoverContent align="end" className="w-[274px] border border-border p-1">
         {envEnabledProtocols.map((entry) => (
           <button
-            className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-none hover:bg-hover-secondary hover:text-white lg:text-sm"
+            className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-muted-foreground outline-none hover:bg-hover-secondary hover:text-white lg:text-sm"
             key={entry}
             onClick={() =>
               setSelectedProtocols((prev) =>

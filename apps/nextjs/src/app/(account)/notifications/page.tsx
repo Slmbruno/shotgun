@@ -130,7 +130,7 @@ const NotificationsPage = () => {
       </section>
 
       <section className="flex items-center justify-between p-4">
-        <p className="text-text-secondary">
+        <p className="text-muted-foreground">
           By unlinking Shotgun to your telegram account you’ll stop receiving notifications through
           telegram.
         </p>

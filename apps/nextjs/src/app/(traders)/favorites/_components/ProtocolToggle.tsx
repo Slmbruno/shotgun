@@ -21,19 +21,17 @@ const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKe
   }
 
   return (
-    <div className="flex items-center">
-      <TabSwitch
-        activeTab={protocol ?? "All"}
-        onChange={async (protocol) =>
-          await setParams({ protocol: protocol === "All" ? null : protocol })
-        }
-        buttonClassName="w-24"
-        tabs={[
-          { label: "All", value: "All" },
-          ...availableProtocols.map((tab) => ({ label: PROTOCOLS[tab].name, value: tab })),
-        ]}
-      />
-    </div>
+    <TabSwitch
+      activeTab={protocol ?? "All"}
+      onChange={async (protocol) =>
+        await setParams({ protocol: protocol === "All" ? null : protocol })
+      }
+      buttonClassName="w-24"
+      tabs={[
+        { label: "All", value: "All" },
+        ...availableProtocols.map((tab) => ({ label: PROTOCOLS[tab].name, value: tab })),
+      ]}
+    />
   )
 }
 

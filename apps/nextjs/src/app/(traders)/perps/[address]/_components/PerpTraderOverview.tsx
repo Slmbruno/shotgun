@@ -26,6 +26,14 @@ import PerpTraderStats from "./PerpTraderStats"
 import PortfolioStats from "./PortfolioStats"
 import RankStats from "./RankStats"
 
+const Card = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <div className="relative flex flex-col overflow-hidden rounded-xl border border-white/[0.03] bg-white/[0.02] px-4 py-3">
+      {children}
+    </div>
+  )
+}
+
 const PerpTraderOverview = () => {
   const [{ protocol }] = usePerpTraderParams()
 
@@ -54,18 +62,18 @@ const PerpTraderOverview = () => {
 
   if (isDesktop) {
     return (
-      <div className="grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
-        <div className="rounded-xl bg-white/[0.02] px-4 py-3">
+      <div className="mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
+        <Card>
           <PerpTraderStats />
-        </div>
+        </Card>
 
-        <div className="relative flex flex-col rounded-xl bg-white/[0.02] px-4 py-3">
+        <Card>
           <RankStats protocol={protocol} traderAddress={address} />
-        </div>
+        </Card>
 
-        <div className="relative flex flex-col overflow-hidden rounded-xl bg-white/[0.02] px-4 py-3">
+        <Card>
           <PortfolioStats traderAddress={address} chain={availableChains} />
-        </div>
+        </Card>
       </div>
     )
   }

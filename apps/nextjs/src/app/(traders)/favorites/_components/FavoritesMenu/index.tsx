@@ -157,7 +157,7 @@ function List({ list, index, className }: ListProps) {
             <EditListDialog id={list._id} name={list.name} onSubmitClick={() => setIsOpen(false)}>
               <DialogTrigger
                 onClick={(e) => e.stopPropagation()}
-                className="flex w-full items-center gap-2 p-3 text-text-secondary hover:text-white"
+                className="flex w-full items-center gap-2 p-3 text-muted-foreground hover:text-white"
               >
                 <Pen size={16} />
                 <p>Rename</p>
@@ -169,7 +169,7 @@ function List({ list, index, className }: ListProps) {
                 e.stopPropagation()
                 handleClick()
               }}
-              className="flex items-center gap-2 p-3 text-text-secondary hover:text-white"
+              className="flex items-center gap-2 p-3 text-muted-foreground hover:text-white"
             >
               <Trash2 size={16} className="stroke-[#EB7678]" />
               <p>Delete</p>

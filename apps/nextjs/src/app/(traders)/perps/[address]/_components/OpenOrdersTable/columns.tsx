@@ -1,29 +1,25 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Clock } from "lucide-react"
 
 import LiquidationBar from "~/components/LiquidationBar"
 import MinMaxPopver from "~/components/MinMaxPopver"
-import { Cell, EntryCell } from "~/components/tableCells"
+import { Cell, DateCell, EntryCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade } from "@shotgun/types"
-import { getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("open_block_time", {
-    header: () => <Clock size={12} className="shrink-0" />,
+    header: "Date",
     enableSorting: true,
-    cell: ({ row }) => (
-      <p className="text-muted-foreground">{getTimeDifference(row.original.open_block_time)}</p>
-    ),
+    cell: ({ row }) => <DateCell timestamp={row.original.open_block_time} />,
   }),
   columnHelper.display({
     header: "Entry",
-    cell: ({ row }) => <EntryCell row={row} />,
+    cell: ({ row }) => <EntryCell trade={row.original} />,
   }),
   columnHelper.display({
     header: "Protocol",

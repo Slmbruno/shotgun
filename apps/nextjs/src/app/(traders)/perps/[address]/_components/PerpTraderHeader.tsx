@@ -7,6 +7,7 @@ import { ArrowLeft, Share2 } from "lucide-react"
 import { useGetAllFavoritesQuery, useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
+import UserAvatar from "../../_components/UserAvatar"
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 import ProtocolToggle from "~/app/(traders)/favorites/_components/ProtocolToggle"
@@ -18,7 +19,7 @@ import InlineEditableText from "~/components/ui/InlineEditableText"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Tier, TraderType } from "@shotgun/types"
-import { getPerpsTag, getSpotTag } from "@shotgun/utils"
+import { getPerpsTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
@@ -55,18 +56,27 @@ const PerpTraderHeader = () => {
 
   if (isDesktop)
     return (
-      <div className="mb-4 flex items-center justify-between gap-20">
+      <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3 truncate">
           <button
             // href="/perps"
             onClick={() => router.back()}
-            className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
+            className="flex cursor-pointer items-center gap-3 text-muted-foreground hover:text-white"
           >
             <ArrowLeft className="size-5" />
           </button>
 
           <div className="flex items-center gap-2">
-            <Identicon string={address} size={32} />
+            {perpsAllTimeStatsQuery.isLoading ? (
+              <Skeleton className="flex size-10 rounded-full" />
+            ) : (
+              <UserAvatar
+                size={32}
+                address={address}
+                volume={perpsAllTimeStatsQuery.data?.avg_volume ?? 0} // TODO: remove this
+                hasOpenTrade={perpsAllTimeStatsQuery.data?.has_open_trade ?? false}
+              />
+            )}
 
             <div className="flex flex-col truncate">
               {favoritesQuery.isLoading ? (
@@ -81,22 +91,17 @@ const PerpTraderHeader = () => {
               )}
 
               <div className="flex items-center gap-1">
-                <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+                <p className="text-xs text-muted-foreground">{formatAddress(address)}</p>
                 <CopyButton text={address} size={12} />
               </div>
             </div>
           </div>
 
-          {perpsAllTimeStatsQuery.isLoading ? (
-            <Skeleton className="flex size-4 rounded-full" />
-          ) : (
-            getSpotTag(perpsAllTimeStatsQuery.data?.avg_volume ?? 0)
-          )}
-
-          <div className="h-4 w-px bg-border-secondary" />
+          <div className="h-4 w-px bg-white/[0.03]" />
 
           <FavoritesButton
             size={16}
+            variant="muted"
             traderAddress={address}
             name={favoriteUser?.name}
             type={TraderType.PERPS}
@@ -105,7 +110,7 @@ const PerpTraderHeader = () => {
           <Tooltip>
             <TooltipTrigger asChild>
               <button onClick={() => copyClipboard(window.location.href)} className="p-1">
-                <Share2 size={16} className="stroke-white/30 group-hover:stroke-text" />
+                <Share2 size={16} className="stroke-muted-foreground group-hover:stroke-text" />
               </button>
             </TooltipTrigger>
 
@@ -116,7 +121,7 @@ const PerpTraderHeader = () => {
 
           <TraderOptions />
 
-          <div className="h-4 w-px bg-border-secondary" />
+          <div className="h-4 w-px bg-white/[0.03]" />
 
           <ProtocolToggle availableProtocols={availableProtocols} />
         </div>
@@ -160,7 +165,7 @@ const PerpTraderHeader = () => {
             </div>
 
             <div className="flex items-center gap-1">
-              <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+              <p className="text-xs text-muted-foreground">{formatAddress(address)}</p>
               <CopyButton text={address} size={12} />
             </div>
           </div>

@@ -41,7 +41,7 @@ const Combobox = () => {
         >
           {selectedToken ? (
             <div className="flex items-center gap-2">
-              <Image src={token?.image ?? ""} alt="" className="size-3 rounded-full" />
+              <Image src={token?.image ?? undefined} alt="" className="size-3 rounded-full" />
               {token?.denom}
             </div>
           ) : (
@@ -68,7 +68,7 @@ const Combobox = () => {
                   className="justify-between"
                 >
                   <div className="flex items-center gap-2">
-                    <Image src={token.image ?? ""} alt="" className="size-3 rounded-full" />
+                    <Image src={token.image ?? undefined} alt="" className="size-3 rounded-full" />
                     {token.denom}
                   </div>
 

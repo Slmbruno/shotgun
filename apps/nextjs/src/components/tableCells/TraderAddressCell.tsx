@@ -54,7 +54,7 @@ const TraderAddressCell = ({ data, image }: Props) => {
             className="size-3 shrink-0 rounded-full border border-background-surface2"
           />
         )}
-        <p className="text-text-secondary">{PROTOCOLS[data.protocol].name}</p>
+        <p className="text-muted-foreground">{PROTOCOLS[data.protocol].name}</p>
       </div>
     </button>
   )

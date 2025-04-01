@@ -95,7 +95,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
 
             <Image
               alt=""
-              src={row.original.token.image ?? ""}
+              src={row.original.token.image ?? undefined}
               className="size-4 rounded-full border border-border"
             />
             <p>{row.original.token.denom}</p>
@@ -188,7 +188,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                       key={header.id}
                       colSpan={header.colSpan}
                       className={cn(
-                        "flex min-w-[136px] flex-1 px-3 py-1.5 font-normal text-text-secondary lg:px-3 lg:py-2 lg:leading-none",
+                        "flex min-w-[136px] flex-1 px-3 py-1.5 font-normal text-muted-foreground lg:px-3 lg:py-2 lg:leading-none",
                         { ["justify-end"]: header.id !== "Token" }
                       )}
                     >

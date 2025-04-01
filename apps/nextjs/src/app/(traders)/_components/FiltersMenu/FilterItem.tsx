@@ -36,7 +36,7 @@ const FilterItem = ({
           className="p-2 hover:!bg-inherit"
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
-        <p className={cn(filter.isActive ? "" : "opacity-50")}>
+        <p className={cn("text-muted-foreground")}>
           {pathname.includes("spot")
             ? spotFilterMap[filter.filter as SpotFilterKey]
             : statsKeysLabelMap[filter.filter as PerpsFilterKey]}
@@ -45,10 +45,10 @@ const FilterItem = ({
 
       <div className="flex flex-1 items-center gap-2">
         <Input
-          className="w-full"
+          className="w-full bg-[#20253C]"
           value={inputValue}
           disabled={!filter.isActive}
-          inputClassname="text-right"
+          inputClassname="text-right text-muted-foreground"
           sufix={filter.symbol}
           prefix={filterTypeLabelMap[filter.type]}
           onChange={(e) => {

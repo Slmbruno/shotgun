@@ -99,10 +99,10 @@ const SearchBar = () => {
             value={query}
             error={!isValid}
             onChange={(e) => handleChange(e)}
-            placeholder={"Search for an address"}
+            placeholder="Search for an address"
             onFocus={() => setIsHistoryVisible(true)}
             prefix={<Search size={16} className="stroke-text-secondary" />}
-            className={cn("w-[230px] bg-[#1E2034]", {
+            className={cn("w-[230px] !border-none bg-[#1E2034]", {
               "!rounded-b-none": isHistoryVisible && filteredHistory.length > 0,
             })}
           />
@@ -130,7 +130,7 @@ const SearchBar = () => {
                       <Identicon string={address} size={20} />
                     </div>
                     <div>
-                      <p className="text-sm text-text-secondary">{formatAddress(address)}</p>
+                      <p className="text-sm text-muted-foreground">{formatAddress(address)}</p>
                     </div>
                   </div>
 

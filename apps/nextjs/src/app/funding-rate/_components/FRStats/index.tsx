@@ -28,7 +28,7 @@ const FRStats = ({ denom, protocols }: Props) => {
   const highestFRQuery = useFRRankingQuery(perpsApiBaseUrl, { ...queryArgs, ranking: "HIGHEST" })
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-1 flex-col">
       <h1 className="mb-4 text-lg font-semibold lg:text-2xl">Funding Rate Stats</h1>
 
       <div className="flex items-center justify-between px-4 lg:mb-6 lg:px-0">

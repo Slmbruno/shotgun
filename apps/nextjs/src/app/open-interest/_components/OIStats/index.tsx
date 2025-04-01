@@ -60,7 +60,7 @@ const OIStats = ({ denom, protocols }: Props) => {
 
   if (isDesktop)
     return (
-      <div className="flex flex-wrap gap-6">
+      <div className="grid flex-1 grid-cols-2 gap-2">
         <StatsGroup title="Highest OI" query={highestOIQuery} />
         <StatsGroup title="Lowest OI" query={lowestOIQuery} />
         <StatsGroup title="Highest OI 24h change" query={highestOI24hQuery} percentage />

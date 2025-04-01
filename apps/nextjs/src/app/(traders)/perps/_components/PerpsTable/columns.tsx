@@ -24,22 +24,28 @@ export const columns = [
     header: statsKeysLabelMap.pnl,
     cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
-  columnHelper.accessor("avg_volume", {
-    header: statsKeysLabelMap.avg_volume,
-    cell: ({ row }) => <Cell colorCoded={false} value={row.original.avg_volume} />,
-  }),
   columnHelper.accessor("roi", {
     header: statsKeysLabelMap.roi,
     cell: ({ row }) => <Cell percentage value={row.original.roi} />,
   }),
+  columnHelper.accessor("avg_volume", {
+    header: statsKeysLabelMap.avg_volume,
+    cell: ({ row }) => <Cell colorCoded={false} value={row.original.avg_volume} />,
+  }),
   columnHelper.accessor("trade_count", {
     header: statsKeysLabelMap.trade_count,
-    cell: ({ row }) => <p>{row.original.trade_count}</p>,
+    cell: ({ row }) => <p className="text-muted-foreground">{row.original.trade_count}</p>,
   }),
   columnHelper.accessor("win_rate", {
     header: statsKeysLabelMap.win_rate,
     cell: ({ row }) => (
-      <Cell percentage colorCoded={false} value={row.original.win_rate} decimals={1} />
+      <Cell
+        percentage
+        colorCoded={false}
+        value={row.original.win_rate}
+        decimals={1}
+        className="!text-muted-foreground"
+      />
     ),
   }),
   columnHelper.display({

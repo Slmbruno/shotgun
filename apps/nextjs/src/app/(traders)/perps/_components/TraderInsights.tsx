@@ -55,25 +55,25 @@ const TraderInsights = ({ query }: Props) => {
         <NoDataOverlay message="No data found, please try other filters." />
       )}
 
-      <div className="flex items-center justify-between border-t border-border-background p-4">
+      <div className="flex items-center justify-between border-b border-white/[0.03] p-4">
         <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
-            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-[#60CA8B]">
+            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-[#94EEB9]">
               BULLS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span className="text-text">
+                <span className="text-white">
                   {formatPercentage(bullSentiment, { decimals: 0 })}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-[#E34F52]">
+            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-[#F47180]">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span className="text-text">
+                <span className="text-white">
                   {formatPercentage(shortSentiment, { decimals: 0 })}
                 </span>
               )}{" "}
@@ -81,15 +81,15 @@ const TraderInsights = ({ query }: Props) => {
             </div>
           </div>
 
-          <div className="flex h-2 w-full gap-1 rounded-sm bg-[#E34F52]">
+          <div className="flex h-2 w-full gap-1 rounded-sm bg-[#F47180]">
             <div
-              className="h-full rounded-sm bg-[#60CA8B]"
+              className="h-full rounded-sm bg-[#94EEB9]"
               style={{ width: `${bullSentiment}%` }}
             />
           </div>
 
           <div className="flex justify-between">
-            <div className="flex items-center gap-1 text-[#777E8C]">
+            <div className="flex items-center gap-1 text-muted-foreground">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
@@ -97,7 +97,7 @@ const TraderInsights = ({ query }: Props) => {
               )}{" "}
               Open Orders
             </div>
-            <div className="flex items-center gap-1 text-[#777E8C]">
+            <div className="flex items-center gap-1 text-muted-foreground">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (

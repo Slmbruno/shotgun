@@ -30,16 +30,16 @@ function FundingRate() {
         <Heatmap />
       </FeatureEnabled>
 
-      <FundingRateTable
-        protocols={protocols}
-        setProtocols={(protocols) => setParams({ protocols })}
-      />
-
       <div className="mt-5 flex flex-col gap-6 lg:flex-row">
         <FRStats denom={token} protocols={protocols} />
 
         <FundingRateChart token={token} protocols={protocols} />
       </div>
+
+      <FundingRateTable
+        protocols={protocols}
+        setProtocols={(protocols) => setParams({ protocols })}
+      />
     </div>
   )
 }

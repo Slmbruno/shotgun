@@ -66,8 +66,8 @@ const AccountMenu = () => {
           </FeatureEnabled>
 
           <DropdownMenuItem asChild>
-            <Link href="/referral">
-              <span>Referral</span>
+            <Link href="/referrals">
+              <span>Referrals</span>
             </Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>

@@ -161,7 +161,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
   }
 
   return (
-    <div className="relative m-auto grid size-56 place-content-center">
+    <div className="relative m-auto grid size-36 place-content-center">
       {generalStatsQuery.isLoading ? (
         <Loader contained />
       ) : (

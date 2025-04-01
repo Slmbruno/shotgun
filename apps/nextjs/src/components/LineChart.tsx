@@ -45,7 +45,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
     ...defaultChartOptions,
     chart: {
       ...defaultChartOptions.chart,
-      type: "areaspline",
+      type: "line",
       marginLeft: 0,
       marginRight: 0,
       marginBottom: axes ? 20 : 0,
@@ -59,7 +59,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
 
       return {
         ...line,
-        type: "areaspline",
+        type: "line",
         id: line.identifier ?? "",
         data: line.data,
         color,

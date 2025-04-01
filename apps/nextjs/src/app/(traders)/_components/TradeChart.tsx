@@ -5,15 +5,17 @@ import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 
 import { useCurrencyFormatter, useSeriesMinMax } from "@shotgun/hooks"
+import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 
 import Loader from "~/components/Loader"
 import NoDataOverlay from "~/components/NoDataOverlay"
 
-import { TradeStatus } from "@shotgun/types"
-import { TimeSeriesEvent, TimeSeriesMap, TimeSeriesPoint } from "@shotgun/types/timeSeries"
+import { Trade, TradeStatus } from "@shotgun/types"
+import { TimeSeriesEvents, TimeSeriesMap, TimeSeriesPoint } from "@shotgun/types/timeSeries"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
+import { perpsApiBaseUrl } from "~/constants"
 import { defaultChartOptions, zoomingOptions } from "../../../constants/charts"
 
 if (typeof Highcharts === "object") {
@@ -22,41 +24,58 @@ if (typeof Highcharts === "object") {
 }
 
 interface Props {
-  data: TimeSeriesMap
-  tradeStatus: TradeStatus
-  eventsData?: {
-    x: string
-    y: number
-    stats: TimeSeriesEvent[]
-  }[]
-  isLoading: boolean
+  trade: Trade
   axes?: boolean
   zoom?: boolean
   displayTooltip?: boolean
 }
 
-const TradeChart = ({
-  data,
-  tradeStatus,
-  eventsData,
-  axes = true,
-  isLoading,
-  zoom = true,
-  displayTooltip = true,
-}: Props) => {
+const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: Props) => {
+  const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, { tradeId: trade.id })
+
+  const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
+    if (isLoading || !data)
+      return {
+        timeSeriesData: [],
+        timeSeriesEvents: [],
+      }
+
+    const mapSeriesData = (data: Record<string, { pnl: number; roi: number }>): TimeSeriesMap => {
+      const timeSeriesData = Object.entries(data).map((entry) => ({
+        x: new Date(Number(entry[0]) * 1000).getTime(),
+        y: entry[1].pnl,
+        value: entry[1].roi,
+      }))
+
+      return [{ data: timeSeriesData }]
+    }
+
+    const mapEventData = (events: TimeSeriesEvents) =>
+      Object.entries(events).map(([timestamp, entry]) => ({
+        x: timestamp,
+        y: data.timeseries[timestamp]?.pnl ?? 0,
+        stats: entry,
+      }))
+
+    return {
+      timeSeriesData: mapSeriesData(data.timeseries),
+      timeSeriesEvents: mapEventData(data.events),
+    }
+  }, [data, isLoading])
+
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { maxValue, minValue, defaultColor } = useSeriesMinMax(data)
+  const { maxValue, minValue, defaultColor } = useSeriesMinMax(timeSeriesData)
 
   const { waitTimeInMinutes, hasEnoughData } = useMemo(() => {
     let hasEnoughData = true
     let waitTimeInMinutes = 0
 
-    if (data.length === 0) {
+    if (timeSeriesData.length === 0) {
       return { hasEnoughData, waitTimeInMinutes }
     }
 
-    const datapoints = data[0]?.data ?? []
+    const datapoints = timeSeriesData[0]?.data ?? []
 
     if (datapoints.length < 3) {
       hasEnoughData = false
@@ -66,7 +85,7 @@ const TradeChart = ({
       waitTimeInMinutes = remainingDataPoints * 5
     }
 
-    if (tradeStatus !== TradeStatus.OPEN) {
+    if (trade.status !== TradeStatus.OPEN) {
       hasEnoughData = true
     }
 
@@ -74,7 +93,7 @@ const TradeChart = ({
       hasEnoughData,
       waitTimeInMinutes,
     }
-  }, [data, tradeStatus])
+  }, [timeSeriesData, trade.status])
 
   const annotations: AnnotationsOptions[] = [
     {
@@ -93,7 +112,7 @@ const TradeChart = ({
         },
         y: -20,
       },
-      labels: Object.entries(eventsData ?? {}).map(([, entry]) => ({
+      labels: Object.entries(timeSeriesEvents).map(([, entry]) => ({
         point: {
           xAxis: 0,
           yAxis: 0,
@@ -104,7 +123,7 @@ const TradeChart = ({
         format: `
                 <div style="position: relative; display: grid; place-content: center;">
                    <div style="display: flex; flex-direction: column; margin: 0; padding: 0;">
-                    ${entry.stats
+                    ${(entry.stats as unknown as { event_key: string }[])
                       .map(
                         (event, index) => `
                       <div style="position: relative; width: 20px; height: 20px; margin: 0; ${index > 0 ? "margin-top: 4px;" : ""}">
@@ -135,8 +154,10 @@ const TradeChart = ({
   function setLabels(
     label1: HTMLElement,
     label2: HTMLElement,
-    point: Highcharts.Point & TimeSeriesPoint
+    point?: Highcharts.Point & TimeSeriesPoint
   ) {
+    if (!point) return
+
     const percentage = Number(point.value)
 
     label1.innerText = formatCurrency(Number(point.y), { precision: 2 })
@@ -229,7 +250,7 @@ const TradeChart = ({
         },
       },
     },
-    series: data.map((line, index) => {
+    series: timeSeriesData.map((line, index) => {
       const color = line.color ?? defaultColor
 
       // const fillColorStart = Highcharts.color(color).setOpacity(0.1).get() as string
@@ -343,9 +364,9 @@ const TradeChart = ({
   }
 
   return (
-    <div className="relative flex h-60 shrink-0 flex-col border-t border-border-background p-4 lg:h-80 lg:border-none">
+    <div className="border-border-background relative flex h-60 shrink-0 flex-col border-t p-4 lg:h-80 lg:border-none">
       <div>
-        <p className="mb-1">Trade {tradeStatus === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
+        <p className="mb-1">Trade {trade.status === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
 
         <div className="flex items-end gap-2 font-bold">
           <p id="label1"></p>

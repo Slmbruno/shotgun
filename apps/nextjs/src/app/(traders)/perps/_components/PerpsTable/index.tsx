@@ -43,7 +43,7 @@ const PerpsTable = ({ query }: Props) => {
 
   const router = useRouter()
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const authToken = useAccountStore((s) => s.authToken)
   const pagination = usePerpsStore((s) => s.pagination)
   const { resetPagination } = usePerpsStore((s) => s.actions)
 
@@ -65,7 +65,7 @@ const PerpsTable = ({ query }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-8 w-full" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
         : columns,
     [isLoading]
   )
@@ -124,7 +124,9 @@ const PerpsTable = ({ query }: Props) => {
       router.push(url)
     }
 
-    markAsSeen({ wallet: row.wallet_address })
+    if (authToken) {
+      markAsSeen({ wallet: row.wallet_address })
+    }
   }
 
   return (
@@ -142,9 +144,9 @@ const PerpsTable = ({ query }: Props) => {
                   onClick={() => onHeaderClick(header.id)}
                   className={cn({
                     "min-w-28 flex-1": header.id === "Copy",
-                    "w-10 lg:w-12": header.id === "Favorites",
-                    "w-full": header.id === "Trader",
-                    "min-w-[120px] flex-1 justify-end":
+                    "w-6": header.id === "Favorites",
+                    "min-w-[120px] flex-1": header.id !== "Copy" && header.id !== "Favorites",
+                    "justify-end":
                       header.id !== "Trader" && header.id !== "Copy" && header.id !== "Favorites",
                   })}
                 />
@@ -159,26 +161,20 @@ const PerpsTable = ({ query }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={(e) => handleRowClick(row.original, e)}
-                className={cn("", {
-                  "bg-gradient-to-r from-white/5 to-white/0":
-                    row.original.wallet_address === wallet?.address,
-                })}
-              >
+              <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
                     onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                     className={cn({
-                      "w-10 lg:w-12": cell.column.id === "Favorites",
                       "min-w-28 flex-1": cell.column.id === "Copy",
-                      "w-full": cell.column.id === "Trader",
-                      "min-w-[120px] flex-1 justify-end":
+                      "w-6": cell.column.id === "Favorites",
+                      "min-w-[120px] flex-1":
+                        cell.column.id !== "Copy" && cell.column.id !== "Favorites",
+                      "justify-end":
                         cell.column.id !== "Trader" &&
-                        cell.column.id !== "Favorites" &&
-                        cell.column.id !== "Copy",
+                        cell.column.id !== "Copy" &&
+                        cell.column.id !== "Favorites",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

@@ -71,7 +71,7 @@ const ProfilePage = () => {
                   <EditUsernameDialog />
                 </div>
 
-                <h2 className="text-xl text-text-secondary">{formatAddress(wallet.address)}</h2>
+                <h2 className="text-xl text-muted-foreground">{formatAddress(wallet.address)}</h2>
 
                 <p className="text-base text-primary">Standard</p>
               </div>
@@ -95,7 +95,7 @@ const ProfilePage = () => {
             <Card title="Asset Breakdown">
               <div className="flex justify-between px-4 py-2">
                 <p>{formatAmount(wallet.balance)}</p>
-                <p className="text-text-secondary">
+                <p className="text-muted-foreground">
                   USDC <span className="text-muted-foreground">on Arbitrum</span>
                 </p>
               </div>
@@ -105,7 +105,7 @@ const ProfilePage = () => {
               {wallets.map((entry) => (
                 <div key={entry.apiKey} className="flex justify-between px-4 py-2">
                   <p>{entry.name ?? formatAddress(entry.apiKey)}</p>
-                  <p className="text-text-secondary">Enabled</p>
+                  <p className="text-muted-foreground">Enabled</p>
                 </div>
               ))}
             </Card>
@@ -167,11 +167,11 @@ const ProfilePage = () => {
           <Card title="My Subscription" className="flex-1">
             <div className="flex gap-4 px-4 py-6">
               <div className="flex-1 rounded-xl border border-border-secondary p-2 text-base">
-                <p className="mb-2 text-text-secondary">Tier</p>
+                <p className="mb-2 text-muted-foreground">Tier</p>
                 <span className="text-lg text-primary">Standard</span>
               </div>
               <div className="flex-1 rounded-xl border border-border-secondary p-2 text-base">
-                <p className="mb-2 text-text-secondary">Expiry date</p>
+                <p className="mb-2 text-muted-foreground">Expiry date</p>
                 <p>12/01/2025</p>
               </div>
             </div>

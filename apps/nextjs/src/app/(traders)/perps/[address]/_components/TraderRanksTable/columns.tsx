@@ -4,7 +4,6 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import { TraderRank } from "~/app/(_qa-testing)/trader-leaderboard/_hooks/useTraderRankQuery"
 
-import UserAvatar from "../../../_components/UserAvatar"
 import { Cell } from "~/components/tableCells"
 import CopyButton from "~/components/ui/CopyButton"
 
@@ -23,7 +22,7 @@ export const columns = [
     header: "Trader",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <UserAvatar size={16} address={row.original.wallet_address} hasOpenTrade={false} />
+        {/* <UserAvatar size={16} volume={row.original.value+} address={row.original.wallet_address} hasOpenTrade={false} /> */}
         <p>{formatAddress(row.original.wallet_address, 3)}</p>
         <CopyButton text={row.original.wallet_address} size={12} />
       </div>

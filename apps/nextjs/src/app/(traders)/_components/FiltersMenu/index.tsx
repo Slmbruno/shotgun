@@ -166,9 +166,9 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
       <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
         {!isSpot && (
           <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
-            <p>Open Orders</p>
+            <p className="text-muted-foreground">Open Orders</p>
 
-            <div className="grid h-10 place-content-center">
+            <div className="grid h-9 place-content-center">
               <Switch
                 checked={isOpenOrders}
                 onCheckedChange={() => setIsOpenOrders((prev) => !prev)}
@@ -177,15 +177,15 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           </div>
         )}
 
-        <div className="flex w-full items-center gap-4 px-4 py-2">
-          <p className="flex-1">Data Since</p>
+        <div className="flex w-full items-center gap-4 px-4 py-3">
+          <p className="flex-1 text-muted-foreground">Data Since</p>
 
           <div className="flex-1">
             <Select
               defaultValue={selectedTier}
               onValueChange={(val) => setSelectedTier(val as Tier)}
             >
-              <SelectTrigger className="w-full justify-end">
+              <SelectTrigger className="w-full !bg-[#20253C]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -203,8 +203,8 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
         </div>
 
         {!isSpot && (
-          <div className="flex w-full items-center gap-4 px-4 py-2">
-            <p className="flex-1">Protocols</p>
+          <div className="flex w-full items-center gap-4 px-4 py-3">
+            <p className="flex-1 text-muted-foreground">Protocols</p>
 
             <div className="flex-1">
               <ProtocolsDropdown
@@ -243,7 +243,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           type="submit"
           disabled={!hasChanged}
           onClick={onSubmitClick}
-          className="flex-1 !bg-primary"
+          className="flex-1 !bg-[#3E4568]"
         >
           Save
         </Button>

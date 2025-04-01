@@ -37,7 +37,7 @@ const SpotTraderOverview = () => {
           </div>
         </div>
 
-        <div className="rounded-xl bg-white/[0.02] p-4">
+        <div className="relative flex flex-col overflow-hidden rounded-xl bg-white/[0.02] px-4 py-3">
           <PortfolioStats traderAddress={address} chain={ChainKeys.SOLANA} />
         </div>
       </div>

@@ -7,6 +7,15 @@ import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "./Pagination"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./Select"
 import Skeleton from "./Skeleton"
 
@@ -19,7 +28,7 @@ const TableWrapper = ({
 }) => (
   <div
     className={cn(
-      "flex size-full flex-col overflow-auto lg:rounded-2xl lg:bg-white/[0.02]",
+      "flex size-full flex-col overflow-auto border border-white/[0.03] bg-white/[0.02] lg:rounded-md",
       className
     )}
   >
@@ -49,7 +58,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "sticky top-0 z-10 border-b border-white/5 text-xxs lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
+      "sticky top-0 z-10 border-b border-white/[0.03] text-xxs lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
       className
     )}
     {...props}
@@ -74,26 +83,26 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
         ref={ref}
         colSpan={header.colSpan}
         className={cn(
-          "flex w-full items-center gap-1 truncate px-2 py-1.5 font-normal lg:px-4 lg:py-[10px] [&:has([role=checkbox])]:pr-0",
+          "flex w-full items-center gap-1 truncate px-2 py-1.5 text-xs font-normal lg:px-4 lg:py-[10px] [&:has([role=checkbox])]:pr-0",
           header.column.getCanSort() ? "cursor-pointer select-none" : "pointer-events-none",
-          isBeingSorted ? "font-bold" : "text-[#ABAEB9]",
+          isBeingSorted ? "font-semibold text-white" : "text-muted-foreground",
           className
         )}
         {...props}
       >
         {header.isPlaceholder ? null : (
           <>
+            {flexRender(header.column.columnDef.header, header.getContext())}
+
             {isBeingSorted && (
               <div
                 className={cn("transition-transform duration-200", {
                   "rotate-180": sortDir === SortDir.ASC,
                 })}
               >
-                <ChevronDown size={12} className="stroke-primary" />
+                <ChevronDown size={12} className="stroke-primary stroke-[3px]" />
               </div>
             )}
-
-            {flexRender(header.column.columnDef.header, header.getContext())}
           </>
         )}
       </th>
@@ -125,6 +134,7 @@ type Props = {
   resetPagination?: () => void
 }
 
+// TODO: review
 const TableFooter = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement> & Props
@@ -151,18 +161,22 @@ const TableFooter = React.forwardRef<
 
     const pageNumberIs0 = !hasData || total === 0
 
+    const totalPages = Math.ceil((total ?? 0) / pageSize)
+    const startPage = Math.max(0, Math.min(page - 1, totalPages - 3))
+    const pages = Array.from({ length: 3 }, (_, i) => startPage + i)
+
     return (
       <div
         ref={ref}
         className={cn(
-          "flex items-center whitespace-nowrap border-t border-border-secondary py-1 pl-3 text-xs lg:px-4 lg:py-2",
+          "flex items-center whitespace-nowrap border-t border-white/[0.03] px-4 py-1 text-xs lg:px-4",
           showTotal ? "justify-between" : "justify-end",
           className
         )}
         {...props}
       >
         {showTotal && (
-          <p className="text-[#ABAEB9]">
+          <p className="text-muted-foreground">
             {formatAmount(total, { decimals: 0 })} {label}
           </p>
         )}
@@ -170,8 +184,6 @@ const TableFooter = React.forwardRef<
         <div className="flex items-center">
           {showPageSize && (
             <>
-              <p className="mr-4 hidden text-[#ABAEB9] lg:block">Results Per Page</p>
-
               <Select
                 disabled={pageNumberIs0}
                 defaultValue={String(pageSize)}
@@ -191,42 +203,142 @@ const TableFooter = React.forwardRef<
                   ))}
                 </SelectContent>
               </Select>
-              <span className="mx-6 flex h-6 w-px bg-white/5" />
+              <span className="mx-6 flex h-5 w-px bg-white/[0.03]" />
             </>
           )}
 
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setParams({ page: page - 1 })}
-              disabled={page + 1 === 1 || pageNumberIs0}
-              className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-muted-foreground"
-            >
-              <ChevronLeft size={20} />
-            </button>
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    void setParams({ page: page - 1 })
+                  }}
+                  className={cn(
+                    "cursor-pointer",
+                    (page + 1 === 1 || pageNumberIs0) && "pointer-events-none opacity-50",
+                    isLoading && "pointer-events-none"
+                  )}
+                >
+                  {isLoading ? (
+                    <div className="flex size-4 items-center justify-center">
+                      <Skeleton className="size-3" />
+                    </div>
+                  ) : (
+                    <>
+                      <ChevronLeft className="size-4" />
+                      <span>Previous</span>
+                    </>
+                  )}
+                </PaginationPrevious>
+              </PaginationItem>
 
-            {isLoading ? (
-              <div className="flex">
-                <Skeleton className="h-[14px] w-2" />/<Skeleton className="h-[14px] w-2" />
-              </div>
-            ) : (
-              <p>
-                {pageNumberIs0 ? 0 : page + 1}
+              {isLoading ? (
+                <>
+                  <PaginationItem>
+                    <PaginationEllipsis />
+                  </PaginationItem>
+                  <PaginationItem>
+                    <PaginationLink href="#" className="pointer-events-none">
+                      <div className="flex size-9 items-center justify-center">
+                        <Skeleton className="size-7" />
+                      </div>
+                    </PaginationLink>
+                  </PaginationItem>
+                  <PaginationItem>
+                    <PaginationLink href="#" className="pointer-events-none">
+                      <div className="flex size-9 items-center justify-center">
+                        <Skeleton className="size-7" />
+                      </div>
+                    </PaginationLink>
+                  </PaginationItem>
+                  <PaginationItem>
+                    <PaginationLink href="#" className="pointer-events-none">
+                      <div className="flex size-9 items-center justify-center">
+                        <Skeleton className="size-7" />
+                      </div>
+                    </PaginationLink>
+                  </PaginationItem>
+                  <PaginationItem>
+                    <PaginationEllipsis />
+                  </PaginationItem>
+                </>
+              ) : totalPages <= 3 ? (
+                Array.from({ length: totalPages }, (_, i) => (
+                  <PaginationItem key={i}>
+                    <PaginationLink
+                      href="#"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        void setParams({ page: i })
+                      }}
+                      isActive={page === i}
+                    >
+                      {i + 1}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))
+              ) : (
+                <>
+                  {page > 1 && (
+                    <PaginationItem>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                  )}
 
-                <span className="text-muted-foreground">
-                  {" / "}
-                  {formatAmount(Math.ceil((total ?? 0) / pageSize), { decimals: 0 })}
-                </span>
-              </p>
-            )}
+                  {pages.map((pageNum) => (
+                    <PaginationItem key={pageNum}>
+                      <PaginationLink
+                        href="#"
+                        onClick={(e) => {
+                          e.preventDefault()
+                          void setParams({ page: pageNum })
+                        }}
+                        isActive={page === pageNum}
+                      >
+                        {pageNum + 1}
+                      </PaginationLink>
+                    </PaginationItem>
+                  ))}
 
-            <button
-              onClick={() => setParams({ page: page + 1 })}
-              disabled={pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize)}
-              className="p-[6px] text-text-secondary hover:bg-hover disabled:pointer-events-none disabled:text-muted-foreground"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
+                  {page < totalPages - 3 && (
+                    <PaginationItem>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                  )}
+                </>
+              )}
+
+              <PaginationItem>
+                <PaginationNext
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    void setParams({ page: page + 1 })
+                  }}
+                  className={cn(
+                    "cursor-pointer",
+                    (pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize)) &&
+                      "pointer-events-none opacity-50",
+                    isLoading && "pointer-events-none"
+                  )}
+                >
+                  {isLoading ? (
+                    <div className="flex size-4 items-center justify-center">
+                      <Skeleton className="size-3" />
+                    </div>
+                  ) : (
+                    <>
+                      <span>Next</span>
+                      <ChevronRight className="size-4" />
+                    </>
+                  )}
+                </PaginationNext>
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
         </div>
       </div>
     )
@@ -239,7 +351,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "flex w-full cursor-pointer border-white/5 lg:border-b [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
+        "flex w-full cursor-pointer border-white/[0.03] lg:border-b [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
         className
       )}
       {...props}

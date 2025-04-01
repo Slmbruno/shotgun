@@ -3,12 +3,11 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
 import { Cell } from "~/components/tableCells"
+import AccountCell from "~/components/tableCells/AccountCell"
 import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 import FavoritesCell from "~/components/tableCells/FavoritesCell"
 
 import { Spot } from "@shotgun/types/spot"
-
-import SpotCell from "./SpotCell"
 
 const columnHelper = createColumnHelper<Spot>()
 
@@ -19,7 +18,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Trader",
-    cell: ({ row }) => <SpotCell data={row.original} />,
+    cell: ({ row }) => <AccountCell data={row.original} />,
   }),
   columnHelper.accessor("pnl", {
     header: "PnL",

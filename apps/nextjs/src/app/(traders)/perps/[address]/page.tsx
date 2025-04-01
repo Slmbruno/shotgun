@@ -4,6 +4,7 @@ import { Metadata } from "next"
 import PerpTraderHeader from "./_components/PerpTraderHeader"
 import PerpTraderOverview from "./_components/PerpTraderOverview"
 import PerpTraderTabs from "./_components/PerpTraderTabs"
+import { TableWrapper } from "~/components/ui/Table"
 
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -19,10 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const PerpTraderPage = () => {
   return (
-    <div className="flex size-full flex-col lg:gap-6 lg:p-6">
+    <div className="flex size-full flex-col lg:p-5">
       <PerpTraderHeader />
       <PerpTraderOverview />
-      <PerpTraderTabs />
+
+      <TableWrapper>
+        <PerpTraderTabs />
+      </TableWrapper>
     </div>
   )
 }

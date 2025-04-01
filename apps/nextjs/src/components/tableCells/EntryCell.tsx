@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-import { Row } from "@tanstack/react-table"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
@@ -13,11 +12,11 @@ import { Image } from "../ui"
 import { Badge } from "../ui/Badge"
 
 interface Props {
-  row: Row<Trade>
+  trade: Trade
   denom?: boolean
 }
 
-const EntryCell = ({ row, denom = true }: Props) => {
+const EntryCell = ({ trade, denom = true }: Props) => {
   const isDesktop = useIsDesktop()
 
   const { formatCurrency } = useCurrencyFormatter()
@@ -27,23 +26,23 @@ const EntryCell = ({ row, denom = true }: Props) => {
       <Badge
         className={cn(
           "mr-2 size-5",
-          row.original.is_long ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
+          trade.is_long ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
         )}
       >
-        {isDesktop ? (row.original.is_long ? "L" : "S") : row.original.is_long ? "L" : "S"}
+        {isDesktop ? (trade.is_long ? "L" : "S") : trade.is_long ? "L" : "S"}
       </Badge>
 
       <Image
         alt=""
-        src={row.original.index_token.image ?? ""}
+        src={trade.index_token.image ?? undefined}
         className="size-5 shrink-0 rounded-full border border-border"
       />
 
-      {denom && <p className="ml-1">{row.original.index_token.denom}</p>}
+      {denom && <p className="ml-1">{trade.index_token.denom}</p>}
 
-      <div className="mx-1.5 h-2 w-px bg-background-surface3" />
+      <div className="bg-background-surface3 mx-1.5 h-2 w-px" />
 
-      <p>{formatCurrency(row.original.average_price, { abbreviate: true, precision: 2 })}</p>
+      <p>{formatCurrency(trade.average_price, { abbreviate: true, precision: 2 })}</p>
     </div>
   )
 }

@@ -17,7 +17,7 @@ if (typeof Highcharts === "object") {
   variablePie(Highcharts)
 }
 
-const COLORS = ["#ACD0FB", "#ABFBC6", "#DDFBAB", "#F9DA89", "#F9DA89", "#E57070"]
+const COLORS = ["#31468B", "#ACD0FB", "#384B89", "#8398DC", "#5E79D0", "#7392F6"]
 
 /* pointer-events-none is important to preserve the chart interactivity */
 const Overlay: React.FC<React.PropsWithChildren> = ({ children }) => (
@@ -39,12 +39,10 @@ const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
         className="h-0.5 w-2 shrink-0 rounded-full"
         style={{ backgroundColor: color ?? "#606B83" }}
       />
-      <span className={cn("ml-2 text-[#ABAEB9]")}>{label ?? "N / A"}</span>
+      <span className={cn("ml-2 text-muted-foreground")}>{label ?? "N / A"}</span>
     </div>
 
-    <p className={cn("text-left font-bold", { "text-text[#ABAEB9]": !label })}>
-      {percentage ?? "N / A"}
-    </p>
+    <p className={cn("text-left text-muted-foreground")}>{percentage ?? "N / A"}</p>
   </div>
 )
 
@@ -101,8 +99,8 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
   }
 
   return (
-    <div className="relative mt-4 flex flex-1 gap-3">
-      <div className="relative my-auto grid size-[106px]">
+    <div className="relative flex flex-1 gap-3">
+      <div className="relative my-auto grid size-20">
         {isLoading ? (
           <Loader contained />
         ) : (
@@ -121,7 +119,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
                 <p className="mb-1 font-semibold">
                   {formatCurrency(currentItem.y, { abbreviate: true })}
                 </p>
-                <p className="truncate text-xs text-text-secondary">
+                <p className="truncate text-xs text-muted-foreground">
                   {`${formatAmount(currentItem.x, { abbreviate: true })} ${currentItem.label}`}
                 </p>
               </Overlay>

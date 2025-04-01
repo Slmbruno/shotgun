@@ -11,10 +11,12 @@ type Props = {
 
 const RankStats = ({ traderAddress, protocol }: Props) => {
   return (
-    <div>
-      <h1>Trader Rank</h1>
+    <div className="flex size-full flex-col">
+      <h1 className="mb-3 text-center">Trader Rank</h1>
 
-      <PolarChart traderAddress={traderAddress} protocol={protocol} />
+      <div className="grid size-full place-content-center">
+        <PolarChart traderAddress={traderAddress} protocol={protocol} />
+      </div>
     </div>
   )
 }

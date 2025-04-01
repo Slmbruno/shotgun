@@ -44,6 +44,7 @@ const SpotTable = ({ query }: Props) => {
   const router = useRouter()
 
   const wallet = useAccountStore((s) => s.wallet)
+  const authToken = useAccountStore((s) => s.authToken)
   const { resetPagination } = useSpotStore((s) => s.actions)
 
   const { mutate: markAsSeen } = useSaveSeenWalletMutation(apiBaseUrl)
@@ -110,7 +111,9 @@ const SpotTable = ({ query }: Props) => {
       router.push(url)
     }
 
-    markAsSeen({ wallet: row.wallet_address })
+    if (authToken) {
+      markAsSeen({ wallet: row.wallet_address })
+    }
   }
 
   return (

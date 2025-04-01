@@ -205,7 +205,7 @@ const OIChart = ({ protocols, token }: Props) => {
   )
 
   return (
-    <div className="rounded-2xl border-border-background p-4 lg:border">
+    <div className="flex-1 rounded-2xl border-white/[0.03] bg-white/[0.02] p-4 lg:border">
       <div className="mb-4 flex justify-between lg:mb-6">
         <h2 className="lg:text-base">Exchange Futures Open Interest (USD)</h2>
 

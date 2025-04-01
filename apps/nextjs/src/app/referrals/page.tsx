@@ -44,7 +44,7 @@ const GraphCard = ({
 }) => (
   <div className="flex flex-col rounded-2xl border-border-background p-4 lg:border">
     <h2 className="mb-2 lg:text-base">{title}</h2>
-    <p className="mb-4 text-xs text-text-secondary lg:mb-6 lg:text-sm">{subtitle}</p>
+    <p className="mb-4 text-xs text-muted-foreground lg:mb-6 lg:text-sm">{subtitle}</p>
 
     <div className="grid h-[400px] place-content-center">
       {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
@@ -79,7 +79,7 @@ const StatsCard = ({
 const tabs = ["Global Referral System", "My Referrals"] as const
 type Tab = (typeof tabs)[number]
 
-const ReferralPage = () => {
+const ReferralsPage = () => {
   const [activeTab, setActiveTab] = useState<Tab>("Global Referral System")
 
   const [tier, setTier] = useQueryState(
@@ -108,7 +108,7 @@ const ReferralPage = () => {
             Referral Center
           </h1>
 
-          <p className="text-xs text-text-secondary lg:text-sm">
+          <p className="text-xs text-muted-foreground lg:text-sm">
             {`You will receive 10% of referred users taker fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.`}
           </p>
         </div>
@@ -121,7 +121,9 @@ const ReferralPage = () => {
               {affiliateQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <p className="truncate text-xs text-text-secondary lg:text-base">{referralLink}</p>
+                <p className="truncate text-xs text-muted-foreground lg:text-base">
+                  {referralLink}
+                </p>
               )}
 
               <CopyButton text={referralLink} />
@@ -131,7 +133,7 @@ const ReferralPage = () => {
       </div>
 
       <div className="p-4 lg:p-0">
-        <h3 className="mb-4 font-semibold text-text-secondary lg:text-base">Total Stats</h3>
+        <h3 className="mb-4 font-semibold text-muted-foreground lg:text-base">Total Stats</h3>
 
         <div className="grid grid-cols-2 gap-6 lg:mb-6 lg:grid-cols-4">
           <StatsCard
@@ -212,4 +214,4 @@ const ReferralPage = () => {
   )
 }
 
-export default ReferralPage
+export default ReferralsPage

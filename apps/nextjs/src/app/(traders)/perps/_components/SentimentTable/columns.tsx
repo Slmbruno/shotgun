@@ -17,7 +17,7 @@ export const columns = [
         <Image
           alt=""
           className="size-3 rounded-full border border-background-surface2"
-          src={row.original.aggregate_by === "TOKEN" ? (row.original.token.image ?? "") : ""}
+          src={row.original.aggregate_by === "TOKEN" ? (row.original.token.image ?? undefined) : ""}
         />
         <p>{row.original.aggregate_by === "TOKEN" ? row.original.token.denom : ""}</p>
       </div>
@@ -41,7 +41,7 @@ export const columns = [
             abbreviate: true,
           })}
         </p>
-        <p className="text-text-secondary">
+        <p className="text-muted-foreground">
           {row.original.long_total_count + row.original.short_total_count} Traders
         </p>
       </div>

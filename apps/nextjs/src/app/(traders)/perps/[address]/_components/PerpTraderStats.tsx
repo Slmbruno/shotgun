@@ -8,7 +8,6 @@ import { usePerpsAvailableTiersQuery, useTierStatsQuery } from "@shotgun/hooks/p
 
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
-import { Badge } from "~/components/ui/Badge"
 import {
   Select,
   SelectContent,
@@ -19,7 +18,7 @@ import {
 
 import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
-import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import PnLTimeSeries from "./PnLTimeSeries"
@@ -43,8 +42,8 @@ const PerpTraderStats = () => {
   })
 
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-      <p className="whitespace-nowrap text-muted-foreground">{title}</p>
+    <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
+      <p className="whitespace-nowrap">{title}</p>
 
       {tierStatsQuery.isLoading ? <Skeleton className="flex h-5 w-full" /> : children}
     </div>
@@ -53,14 +52,14 @@ const PerpTraderStats = () => {
   return (
     <>
       <div className="flex justify-between">
-        <p className="font-semibold">Realised PnL</p>
+        <p className="font-medium">PnL</p>
 
         <Select
           disabled={availableTiers.isLoading}
           defaultValue={tier}
           onValueChange={(val) => setParams({ tier: val as Tier })}
         >
-          <SelectTrigger size="sm" className="lg:w-20">
+          <SelectTrigger size="sm" className="">
             <SelectValue placeholder="Tier" />
           </SelectTrigger>
           <SelectContent>
@@ -74,22 +73,25 @@ const PerpTraderStats = () => {
       </div>
 
       <div className="mb-4 mt-3 flex justify-between">
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
-            <Cell className="text-3xl !font-bold" value={tierStatsQuery.data?.pnl} />
+            <Cell
+              className="text-2xl !font-medium drop-shadow-[0px_0px_6px_#BCFF9E33]"
+              value={tierStatsQuery.data?.pnl}
+            />
           )}
 
-          <Badge
-            className={cn("rounded-full", {
+          <div
+            className={cn("flex h-fit rounded-md px-1 py-0.5", {
               ["bg-[#E34F52]/10 text-[#E34F52]"]: Number(tierStatsQuery.data?.roi) < 0,
               ["bg-muted-foreground/10"]: Number(tierStatsQuery.data?.roi) === 0,
-              ["bg-[#60CA8B]/10 text-[#60CA8B]"]: Number(tierStatsQuery.data?.roi) > 0,
+              ["bg-[#1D2B2D] text-[#94EEB9]"]: Number(tierStatsQuery.data?.roi) > 0,
             })}
           >
-            ROI: <Cell className="font-bold" value={tierStatsQuery.data?.roi} percentage />
-          </Badge>
+            ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
+          </div>
         </div>
 
         <PnLTimeSeries />
@@ -97,18 +99,19 @@ const PerpTraderStats = () => {
 
       <div className="flex justify-between">
         <div>
-          <p className="text-muted-foreground">AVG. VOL</p>
-          <div>{formatAmount(tierStatsQuery.data?.avg_volume, { abbreviate: true })}</div>
+          <p className="text-muted-foreground">Avg. Vol</p>
+          {/* todo:  */}
+          <div>{formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}</div>
         </div>
 
         <div>
-          <p className="text-muted-foreground">TRADES</p>
+          <p className="text-muted-foreground">Trades</p>
 
           <div>
             {tierStatsQuery.isLoading ? (
               <Skeleton className="flex h-5 w-32" />
             ) : (
-              <p className="font-bold">
+              <p>
                 {tierStatsQuery.data?.trade_count ? (
                   tierStatsQuery.data.trade_count
                 ) : (
@@ -120,13 +123,12 @@ const PerpTraderStats = () => {
         </div>
 
         <div>
-          <p className="text-muted-foreground">WIN RATE</p>
+          <p className="text-muted-foreground">Win Rate</p>
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell
               percentage
-              className="font-bold"
               value={
                 tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
                   ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
@@ -137,9 +139,9 @@ const PerpTraderStats = () => {
         </div>
       </div>
 
-      <Separator className="my-4" />
+      <Separator className="my-3" />
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-1">
         <Wrapper title="Last Trade">
           {getTimeDifference(tierStatsQuery.data?.last_closed_trade)}
         </Wrapper>

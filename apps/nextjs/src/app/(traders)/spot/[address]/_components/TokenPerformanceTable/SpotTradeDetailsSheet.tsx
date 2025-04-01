@@ -68,7 +68,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
           <Image
             alt=""
             className="size-6 rounded-full border border-border"
-            src={spotQuery.data?.token.image ?? ""}
+            src={spotQuery.data?.token.image ?? undefined}
           />
           {spotQuery.data && (
             <p className="text-base">

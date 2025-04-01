@@ -21,20 +21,16 @@ const StatsGroup = ({ title, query, percentage = false }: Props) => {
 
   const Row = ({ protocol, value }: { protocol: ProtocolKeys; value: number | null }) => (
     <div className="flex items-center justify-between text-xs lg:text-sm">
-      <div className="flex items-center gap-2">
-        <Image
-          alt=""
-          src={PROTOCOLS[protocol].image}
-          className="size-4 rounded-full border border-border-secondary"
-        />
-        <p className="text-text-secondary">{PROTOCOLS[protocol].name}</p>
+      <div className="flex items-center gap-1.5">
+        <Image alt="" src={PROTOCOLS[protocol].image} className="size-4 rounded-full" />
+        <p className="text-xs text-muted-foreground">{PROTOCOLS[protocol].name}</p>
       </div>
 
       <p
         className={cn({
-          "text-muted-foreground": value === null,
-          "text-[#80C69A]": value && value > 0,
-          "text-[#E57070]": value && value < 0,
+          "text-[#94EEB9]": value && value > 0,
+          "text-[#F47180]": value && value < 0,
+          "text-muted-foreground": !percentage || value === null,
         })}
       >
         {percentage ? formatPercentage(value) : formatCurrency(value, { abbreviate: true })}
@@ -43,16 +39,16 @@ const StatsGroup = ({ title, query, percentage = false }: Props) => {
   )
 
   return (
-    <div className="flex-1 rounded-lg border-border-background lg:my-8 lg:border lg:p-4">
-      <h2 className="mb-4 whitespace-nowrap">{title}</h2>
+    <div className="flex flex-1 flex-col gap-4 rounded-lg border border-white/[0.03] bg-white/[0.02] p-4">
+      <h2 className="whitespace-nowrap">{title}</h2>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2">
         {query.isLoading
-          ? Array(4)
+          ? Array(5)
               .fill({})
               .map((_, index) => <GroupSkeleton key={index} />)
           : Object.entries(query.data ?? {})
-              .slice(0, 4)
+              .slice(0, 5)
               .map(([protocol, entry], index) => (
                 <Row
                   key={index}
@@ -69,7 +65,7 @@ function GroupSkeleton() {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <Skeleton className="size-4 rounded-full border border-border-secondary" />
+        <Skeleton className="size-4 rounded-full" />
         <Skeleton className="h-5 w-20" />
       </div>
 

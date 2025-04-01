@@ -10,7 +10,7 @@ export default {
         xxs: "10px",
       },
       spacing: {
-        header: "64px",
+        header: "52px",
         "mobile-header": "56px",
         container: "1330px",
         sidebar: "240px",
@@ -24,55 +24,51 @@ export default {
         },
       },
       colors: {
+        background: "#0F1321",
+        foreground: "#ECEFF6",
         accent: {
           DEFAULT: "#606B83",
           foreground: "#A9B0D1",
         },
         popover: {
-          DEFAULT: "#0F1321",
+          DEFAULT: "#23283D",
           foreground: "#ECEFF6",
+        },
+        card: {
+          DEFAULT: "",
+          foreground: "",
         },
         primary: {
-          DEFAULT: "#5C7CED",
-          light: "#D9FBCD",
-          dark: "#94C284",
-          hover: "#A6F48B",
-          focus: "#EA1A5F",
+          DEFAULT: "#9BAFFE",
           foreground: "#ECEFF6",
         },
-        foreground: {
-          DEFAULT: "#ECEFF6",
+        secondary: {
+          DEFAULT: "",
+          foreground: "",
         },
-        muted: { foreground: "#A1A1AA" },
-        background: {
-          DEFAULT: "#0F1321",
-          surface: "#181A27",
-          surface1: "#25293D",
-          surface2: "#2D3247",
-          surface3: "#353B52",
+        muted: {
+          DEFAULT: "",
+          foreground: "#B2BAC7",
         },
+        border: {
+          DEFAULT: "#3C435D",
+        },
+        input: {
+          DEFAULT: "",
+        },
+        destructive: { DEFAULT: "#FA4D56" },
+
+        // extended beyond shadcn
         hover: {
           DEFAULT: "#1A1E31",
           secondary: "#1F2437",
           surface1: "#2A2F46",
-        },
-        border: {
-          DEFAULT: "#3C435D",
-          secondary: "#2D3247",
-          background: "#21263D",
         },
         text: {
           DEFAULT: "#ECEFF6",
           secondary: "#A9B0D1",
           primary: "#FF7BA7",
           muted: "#606B83",
-        },
-        destructive: {
-          light: "#F98E93",
-          DEFAULT: "#FA4D56",
-          dark: "#7D262B",
-          hover: "#F73B45",
-          focus: "#E32730",
         },
       },
       keyframes: {

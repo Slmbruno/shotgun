@@ -12,12 +12,17 @@ type Props = {
 
 function Card({ className = "", title, children, Icon }: Props) {
   return (
-    <div className={cn("flex flex-col overflow-clip rounded-xl bg-white/[0.02]", className)}>
-      <header className="flex items-center justify-between border-b border-white/5 px-4 py-[10px]">
+    <div
+      className={cn(
+        "flex flex-col overflow-clip rounded-xl border border-white/[0.03] bg-white/[0.03]",
+        className
+      )}
+    >
+      <header className="flex items-center justify-between border-b border-white/[0.03] px-4 py-[14px]">
         <div className="flex items-center gap-2">
           {Icon && <Icon className="size-4 stroke-muted-foreground" />}
 
-          {title}
+          <p>{title}</p>
         </div>
       </header>
 

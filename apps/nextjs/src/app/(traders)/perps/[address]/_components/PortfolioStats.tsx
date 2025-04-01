@@ -1,5 +1,4 @@
 import React from "react"
-import { Separator } from "@radix-ui/react-separator"
 import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -39,83 +38,83 @@ const PortfolioStats = ({ traderAddress, chain }: Props) => {
   )
 
   return (
-    <>
-      <div className="mb-2 flex items-center justify-between whitespace-nowrap font-bold">
-        <p>
-          Portfolio Balance{" "}
-          <span className="text-xs font-normal text-muted-foreground"> on {chain}</span>
-        </p>
-        {pulsarApiQuery.isLoading ? (
-          <Skeleton className="h-4 w-14" />
-        ) : (
-          <p>{formatCurrency(totalAssets)}</p>
-        )}
-      </div>
-
-      <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-        <p className="text-[#ABAEB9]">Wallet Tokens</p>
-
-        {pulsarApiQuery.isLoading ? (
-          <Skeleton className="h-4 w-24" />
-        ) : (
-          <p className="text-[#ABAEB9]">
-            <span className="mr-2 text-[#777E8C]">
-              (
-              {formatPercentage(totalTokens !== 0 ? (totalTokens / totalAssets) * 100 : 0, {
-                precision: 2,
-              })}
-              )
-            </span>
-            {formatCurrency(totalTokens)}
+    <div className="flex size-full flex-col justify-between">
+      <div>
+        <div className="mb-3 flex items-center justify-between whitespace-nowrap font-medium">
+          <p>
+            Portfolio Balance{" "}
+            <span className="text-xs font-normal text-muted-foreground"> on {chain}</span>
           </p>
-        )}
-      </div>
+          {pulsarApiQuery.isLoading ? (
+            <Skeleton className="h-4 w-14" />
+          ) : (
+            <p>{formatCurrency(totalAssets)}</p>
+          )}
+        </div>
 
-      <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-        <p className="text-[#ABAEB9]">DeFi Holdings</p>
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
+          <p className="text-muted-foreground">Wallet Tokens</p>
 
-        {pulsarApiQuery.isLoading ? (
-          <Skeleton className="h-4 w-24" />
-        ) : (
-          <p className="text-[#ABAEB9]">
-            <span className="mr-2 text-[#777E8C]">
-              (
-              {formatPercentage(
-                totalAssets - totalTokens !== 0
-                  ? ((totalAssets - totalTokens) / totalAssets) * 100
-                  : 0,
-                {
+          {pulsarApiQuery.isLoading ? (
+            <Skeleton className="h-4 w-24" />
+          ) : (
+            <p className="text-muted-foreground">
+              <span className="mr-2 text-muted-foreground">
+                (
+                {formatPercentage(totalTokens !== 0 ? (totalTokens / totalAssets) * 100 : 0, {
                   precision: 2,
-                }
-              )}
-              )
-            </span>
-            {formatCurrency(totalAssets - totalTokens)}
-          </p>
-        )}
+                })}
+                )
+              </span>
+              {formatCurrency(totalTokens)}
+            </p>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap">
+          <p className="text-muted-foreground">DeFi Holdings</p>
+
+          {pulsarApiQuery.isLoading ? (
+            <Skeleton className="h-4 w-24" />
+          ) : (
+            <p className="text-muted-foreground">
+              <span className="mr-2 text-muted-foreground">
+                (
+                {formatPercentage(
+                  totalAssets - totalTokens !== 0
+                    ? ((totalAssets - totalTokens) / totalAssets) * 100
+                    : 0,
+                  { precision: 2 }
+                )}
+                )
+              </span>
+              {formatCurrency(totalAssets - totalTokens)}
+            </p>
+          )}
+        </div>
       </div>
 
-      <Separator className="my-4" />
+      <div>
+        <div className="flex items-center justify-between gap-3 whitespace-nowrap">
+          <p>Token Allocation</p>
+          <a
+            href={`${env.NEXT_PUBLIC_PULSAR_BASE_URL}/portfolio?active=${traderAddress}`}
+            target="_blank"
+            rel="noopener noreferer"
+            className="flex items-center gap-1 text-muted-foreground"
+          >
+            Pulsar Finance
+            <ArrowUpRight size={12} />
+          </a>
+        </div>
 
-      <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-        <p className="font-bold">Token Allocation</p>
-        <a
-          href={`${env.NEXT_PUBLIC_PULSAR_BASE_URL}?active=${traderAddress}`}
-          target="_blank"
-          rel="noopener noreferer"
-          className="flex items-center gap-1 text-[#777E8C]"
-        >
-          Pulsar Finance
-          <ArrowUpRight size={12} />
-        </a>
+        <PieChart
+          data={allocation.tokens}
+          totalValue={allocation.totalValue}
+          isLoading={pulsarApiQuery.isLoading}
+        />
       </div>
-
-      <PieChart
-        data={allocation.tokens}
-        totalValue={allocation.totalValue}
-        isLoading={pulsarApiQuery.isLoading}
-      />
-    </>
+    </div>
   )
 }
 export default PortfolioStats

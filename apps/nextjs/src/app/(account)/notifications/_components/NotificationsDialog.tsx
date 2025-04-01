@@ -71,7 +71,7 @@ const NotificationsDialog = () => {
         <div className="flex flex-col gap-2 px-4 py-5 text-center text-destructive-focus">
           <p className="font-semibold">Link your account to telegram to unlock this feature.</p>
 
-          <p className="text-text-secondary">
+          <p className="text-muted-foreground">
             Get notified when your favorite traders Open or Close a position.
           </p>
         </div>

@@ -1,47 +1,43 @@
 import React from "react"
+import Image from "next/image"
 import { User } from "lucide-react"
 
-import Identicon from "~/components/Identicon"
-
-import { cn } from "@shotgun/utils"
+import { getPerpsTag } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
-
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 type Props = {
   address: string
   hasOpenTrade: boolean
+  volume: number
   size?: number
 }
 
-const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
-  const isDesktop = useIsDesktop()
-
+const UserAvatar = ({ address, hasOpenTrade, volume, size = 18 }: Props) => {
   const isMyWalet = useAccountStore((s) => s.wallet?.address === address)
 
-  const finalSize = size ?? (isDesktop ? 32 : 20)
-
   return (
-    <div className="relative grid" style={{ width: finalSize, height: finalSize }}>
-      <div
-        style={{ width: finalSize, height: finalSize }}
-        className={cn("grid shrink-0 place-items-center overflow-hidden rounded-full", {
-          "bg-primary": isMyWalet,
-        })}
-      >
-        {isMyWalet ? (
-          <User size={finalSize / 2} className="stroke-background" />
-        ) : (
-          <Identicon size={size} string={address} />
-        )}
+    <div
+      className="relative grid shrink-0 place-content-center rounded-full bg-white/[0.03]"
+      style={{ width: size, height: size }}
+    >
+      {isMyWalet ? (
+        <User size={size / 2} className="stroke-background" />
+      ) : (
+        <Image
+          alt=""
+          width={size / 2}
+          height={size / 2}
+          src={getPerpsTag(volume)}
+          className="drop-shadow-[0px_0px_6px_#76D1FC80]" //TODO: add different color for different tiers
+        />
+      )}
 
-        {hasOpenTrade && (
-          <div
-            style={{ width: finalSize / 3, height: finalSize / 3 }}
-            className="absolute right-0 top-0 rounded-full bg-[#60CA8B]"
-          />
-        )}
-      </div>
+      {hasOpenTrade && (
+        <div
+          style={{ width: size / 3, height: size / 3 }}
+          className="absolute right-0 top-0 shrink-0 rounded-full bg-[#94EEB9]"
+        />
+      )}
     </div>
   )
 }

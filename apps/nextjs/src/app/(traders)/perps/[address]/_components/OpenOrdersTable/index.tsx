@@ -19,7 +19,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableWrapper,
 } from "~/components/ui/Table"
 
 import { SortDir, Trade, TradeStatus } from "@shotgun/types"
@@ -120,7 +119,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
   }
 
   return (
-    <TableWrapper>
+    <>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -129,17 +128,13 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(
-                    header.id === "Entry"
-                      ? "w-full"
-                      : header.id === "open_block_time"
-                        ? "w-12"
-                        : "min-w-32 flex-1",
-                    {
-                      ["justify-end"]:
-                        header.id !== "Entry" && header.id !== "Protocol" && header.id !== "Type",
-                    }
-                  )}
+                  className={cn(header.id === "open_block_time" ? "w-36" : "min-w-36 flex-1", {
+                    ["justify-end"]:
+                      header.id !== "Entry" &&
+                      header.id !== "Protocol" &&
+                      header.id !== "Type" &&
+                      header.id !== "open_block_time",
+                  })}
                 />
               ))}
             </HeaderTableRow>
@@ -156,16 +151,13 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      cell.column.id === "Entry"
-                        ? "w-full"
-                        : cell.column.id === "open_block_time"
-                          ? "w-12"
-                          : "min-w-32 flex-1",
+                      cell.column.id === "open_block_time" ? "w-36" : "min-w-36 flex-1",
                       {
                         ["justify-end"]:
                           cell.column.id !== "Entry" &&
                           cell.column.id !== "Protocol" &&
-                          cell.column.id !== "Type",
+                          cell.column.id !== "Type" &&
+                          cell.column.id !== "open_block_time",
                       }
                     )}
                   >
@@ -196,7 +188,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
           onClose={handleDialogClose}
         />
       )}
-    </TableWrapper>
+    </>
   )
 }
 

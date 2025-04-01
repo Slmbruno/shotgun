@@ -49,7 +49,7 @@ export const columns = [
       <div className="flex items-center gap-2">
         <Image
           alt=""
-          src={row.original.token.image ?? ""}
+          src={row.original.token.image ?? undefined}
           className="size-8 rounded-full border border-border"
         />
         <div>
