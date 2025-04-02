@@ -42,7 +42,7 @@ const TradeTabs = ({ trade }: Props) => {
       />
 
       {activeTab === "Trade History" ? (
-        <TradeActionsTable trade={trade} />
+        <TradeActionsTable /* trade={trade} */ />
       ) : (
         <ScrollView className="px-4 py-2">
           <Wrapper>

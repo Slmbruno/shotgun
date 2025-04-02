@@ -2,15 +2,7 @@
 
 import Image from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
-import {
-  ArrowBigDown,
-  ArrowBigUp,
-  ArrowRightLeft,
-  Circle,
-  RefreshCcw,
-  Square,
-  X,
-} from "lucide-react"
+import { ArrowBigDown, ArrowBigUp, ArrowRightLeft, Circle, Square, X } from "lucide-react"
 
 import { Cell, DateCell } from "../../../../../components/tableCells"
 import Identicon from "~/components/Identicon"
@@ -53,7 +45,7 @@ export const columns = [
           <Badge
             className={cn("gap-0.5", {
               "bg-[#E9595C]/10 text-[#E9595C]": row.original.type === "LIQUIDATE",
-              "bg-[#94EEB9]/10 text-[#94EEB9]": row.original.type === "MODIFY_COLLATERAL",
+              "bg-[#F6CF88]/10 text-[#F6CF88]": row.original.type === "MODIFY_COLLATERAL",
               "bg-white/[0.03]":
                 row.original.type !== "LIQUIDATE" && row.original.type !== "MODIFY_COLLATERAL",
             })}
@@ -64,10 +56,10 @@ export const columns = [
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
               </Badge>
             ) : row.original.type === "MODIFY_COLLATERAL" ? (
-              <>
+              <Badge>
                 <ArrowRightLeft size={12} />
-                <p className="capitalize">{row.original.type.toLowerCase()}</p>
-              </>
+                <p className="capitalize">Modified</p>
+              </Badge>
             ) : (
               <>
                 <X size={12} />
@@ -91,6 +83,7 @@ export const columns = [
           className={cn("gap-0.5", {
             "bg-[#E9595C]/10 text-[#E9595C]": row.original.type === "DECREASE",
             "bg-[#94EEB9]/10 text-[#94EEB9]": row.original.type === "INCREASE",
+            "bg-[#F6CF88]/10 text-[#F6CF88]": row.original.type === "MODIFY_COLLATERAL",
           })}
         >
           {row.original.type === "DECREASE" ? (
@@ -98,10 +91,14 @@ export const columns = [
           ) : row.original.type === "INCREASE" ? (
             <ArrowBigUp size={12} />
           ) : (
-            <RefreshCcw size={12} />
+            <ArrowRightLeft size={12} />
           )}
 
-          <p className="capitalize">{row.original.type.replaceAll("_", " ").toLowerCase()}</p>
+          <p className="capitalize">
+            {row.original.type === "MODIFY_COLLATERAL"
+              ? "Modified"
+              : row.original.type.replaceAll("_", " ").toLowerCase()}
+          </p>
         </Badge>
       )
     },

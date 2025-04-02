@@ -37,7 +37,7 @@ const TradeBottomSheetModal = forwardRef<BottomSheetModal, Props>(({ trade }, re
         <View className="size-full">
           <Text className="p-4">Trade Details</Text>
 
-          <View className="flex-row items-center justify-between border-y border-border-background px-4 py-2">
+          <View className="border-border-background flex-row items-center justify-between border-y px-4 py-2">
             <View className="flex-row items-center gap-[10px] text-base">
               <Text
                 className={cn("font-bold", trade.is_long ? "text-[#60CA8B]" : "text-[#E9595C]")}

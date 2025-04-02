@@ -1,9 +1,7 @@
-import React, { useMemo, useState } from "react"
+import React, { useMemo } from "react"
 import { ScrollView, useWindowDimensions } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { FlashList } from "@shopify/flash-list"
-
-import { useTradeActionsQuery } from "@shotgun/hooks/perps"
 
 import {
   Table,
@@ -15,32 +13,29 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
-import { Trade } from "@shotgun/types"
+import { TradeAction } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { perpsApiBaseUrl } from "~/constants"
 import ActionsCell from "./ActionsCell"
 import TimeCell from "./TimeCell"
 
-const PAGE_SIZE = 10
 const MIN_COLUMN_WIDTHS = [80, 80, 80]
 
-interface Props {
-  trade: Trade
-}
+// interface Props {
+//   trade: Trade
+// }
 
-const TradeActionsTable = ({ trade }: Props) => {
-  const [page] = useState(0)
-  const { data: tableData } = useTradeActionsQuery(perpsApiBaseUrl, {
-    id: trade.id,
-    limit: PAGE_SIZE,
-    offset: PAGE_SIZE * page,
-  })
-
-  const data = useMemo(() => {
-    return tableData?.response.sort((a, b) => b.block_time - a.block_time) ?? []
-  }, [tableData])
+const TradeActionsTable = (/* { trade }: Props) */) => {
+  // const [page] = useState(0)
+  // const { data: tableData } = useTradeActionsQuery(perpsApiBaseUrl, {
+  //   id: trade.id,
+  //   limit: PAGE_SIZE,
+  // })
+  const data = [] as TradeAction[]
+  // const data = useMemo(() => {
+  //   return tableData?.response.sort((a, b) => b.block_time - a.block_time) ?? []
+  // }, [tableData])
 
   const insets = useSafeAreaInsets()
   const { width } = useWindowDimensions()
@@ -79,7 +74,7 @@ const TradeActionsTable = ({ trade }: Props) => {
             showsVerticalScrollIndicator={false}
             renderItem={({ item: tradeAction }) => {
               return (
-                <TableRow className={cn("active:bg-secondary items-center")}>
+                <TableRow className={cn("items-center active:bg-secondary")}>
                   <TableCell style={{ width: columnWidths[0] }}>
                     <TimeCell action={tradeAction} />
                   </TableCell>
