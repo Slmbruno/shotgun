@@ -15,7 +15,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableWrapper,
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "@shotgun/types/chains"
@@ -112,7 +111,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
   })
 
   return (
-    <TableWrapper>
+    <>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -122,19 +121,13 @@ const TraderActivityTable = ({ trader = false }: Props) => {
                   key={header.id}
                   header={header}
                   className={cn(
-                    header.id === "Time"
-                      ? "w-12"
-                      : header.id === "Type"
-                        ? "w-24"
-                        : header.id === "Token"
-                          ? "flex-[2]"
-                          : "flex-1",
+                    header.id === "Date" ? "w-36" : header.id === "Tx" ? "w-12" : "flex-1",
                     {
                       ["justify-end"]:
                         header.id !== "Token" &&
-                        header.id !== "Time" &&
-                        header.id !== "Type" &&
-                        header.id !== "Trader",
+                        header.id !== "Trader" &&
+                        header.id !== "Date" &&
+                        header.id !== "Tx",
                     }
                   )}
                 />
@@ -174,19 +167,16 @@ const TraderActivityTable = ({ trader = false }: Props) => {
                       <TableCell
                         key={cell.id}
                         className={cn(
-                          cell.column.id === "Time"
-                            ? "w-12"
-                            : cell.column.id === "Type"
-                              ? "w-24"
-                              : cell.column.id === "Token"
-                                ? "flex-[2]"
-                                : "flex-1",
+                          cell.column.id === "Date"
+                            ? "w-36"
+                            : cell.column.id === "Tx"
+                              ? "w-12"
+                              : "flex-1",
                           {
                             ["justify-end"]:
                               cell.column.id !== "Token" &&
-                              cell.column.id !== "Time" &&
-                              cell.column.id !== "Type" &&
-                              cell.column.id !== "Trader",
+                              cell.column.id !== "Trader" &&
+                              cell.column.id !== "Date",
                           }
                         )}
                       >
@@ -209,7 +199,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
           </div>
         )}
       </div>
-    </TableWrapper>
+    </>
   )
 }
 export default TraderActivityTable

@@ -133,8 +133,8 @@ const SpotTable = ({ query }: Props) => {
                   className={cn({
                     "min-w-28 flex-1": header.id === "Copy",
                     "w-10 lg:w-12": header.id === "Favorites",
-                    "w-full": header.id === "Trader",
-                    "min-w-36 flex-1 justify-end":
+                    "min-w-36 flex-1": header.id !== "Copy" && header.id !== "Favorites",
+                    "justify-end":
                       header.id !== "Trader" && header.id !== "Copy" && header.id !== "Favorites",
                   })}
                 />
@@ -164,8 +164,9 @@ const SpotTable = ({ query }: Props) => {
                     className={cn({
                       "min-w-28 flex-1": cell.column.id === "Copy",
                       "w-10 lg:w-12": cell.column.id === "Favorites",
-                      "w-full": cell.column.id === "Trader",
-                      "min-w-36 flex-1 justify-end":
+                      "min-w-36 flex-1":
+                        cell.column.id !== "Copy" && cell.column.id !== "Favorites",
+                      "justify-end":
                         cell.column.id !== "Trader" &&
                         cell.column.id !== "Copy" &&
                         cell.column.id !== "Favorites",

@@ -18,6 +18,14 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import SpotTraderStats from "./SpotTraderStats"
 
+const Card = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <div className="relative flex flex-col overflow-hidden rounded-xl border border-white/[0.03] bg-white/[0.02] px-4 py-3">
+      {children}
+    </div>
+  )
+}
+
 const SpotTraderOverview = () => {
   const { address } = useParams<{ address: string }>()
 
@@ -25,21 +33,14 @@ const SpotTraderOverview = () => {
 
   if (isDesktop) {
     return (
-      <div className="grid w-full grid-cols-2 gap-3 p-3 lg:grid-cols-3 lg:gap-2 lg:p-0">
-        <div className="rounded-xl bg-white/[0.02] p-4">
+      <div className="mb-2 grid w-full grid-cols-2 gap-2">
+        <Card>
           <SpotTraderStats address={address} />
-        </div>
+        </Card>
 
-        <div className="rounded-xl bg-white/[0.02] p-4">
-          <div className="grid size-full place-content-center text-center">
-            <p>Number of Copiers</p>
-            <p className="text-4xl">56</p>
-          </div>
-        </div>
-
-        <div className="relative flex flex-col overflow-hidden rounded-xl bg-white/[0.02] px-4 py-3">
+        <Card>
           <PortfolioStats traderAddress={address} chain={ChainKeys.SOLANA} />
-        </div>
+        </Card>
       </div>
     )
   }

@@ -4,6 +4,7 @@ import { Metadata } from "next"
 import SpotTraderHeader from "./_components/SpotTraderHeader"
 import SpotTraderOverview from "./_components/SpotTraderOverview"
 import SpotTraderTabs from "./_components/SpotTraderTabs"
+import { TableWrapper } from "~/components/ui/Table"
 
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -21,10 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const SpotTraderPage = () => {
   return (
-    <div className="flex size-full flex-col lg:gap-6 lg:p-6">
+    <div className="flex size-full flex-col lg:p-5">
       <SpotTraderHeader />
       <SpotTraderOverview />
-      <SpotTraderTabs />
+      <TableWrapper>
+        <SpotTraderTabs />
+      </TableWrapper>
     </div>
   )
 }

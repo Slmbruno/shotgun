@@ -43,14 +43,16 @@ const SpotTraderTabs = () => {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <MainTab
-        role="spot-trader-tab"
-        className="scrollbar-hide overflow-scroll border-b border-white/[0.05] lg:ml-4 lg:w-fit"
-        activeTab={tab}
-        onChange={setTab}
-        tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
-      />
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="border-b border-white/[0.03]">
+        <MainTab
+          role="spot-trader-tab"
+          className="w-full overflow-scroll lg:w-fit lg:overflow-hidden"
+          activeTab={tab}
+          onChange={setTab}
+          tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+        />
+      </div>
 
       {renderSelectedTab()}
     </div>

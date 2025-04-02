@@ -10,6 +10,7 @@ import { useSpotAddressStatsQuery } from "@shotgun/hooks/spot"
 
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
+import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
@@ -51,17 +52,26 @@ const SpotTraderHeader = () => {
   if (isDesktop) {
     return (
       <div className="mb-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 truncate">
           <button
             // href="/spot"
             onClick={() => router.back()}
-            className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
+            className="flex cursor-pointer items-center gap-3 text-muted-foreground hover:text-white"
           >
             <ArrowLeft className="size-5" />
           </button>
 
           <div className="flex items-center gap-2">
-            <Identicon string={address} size={32} />
+            {spotAddressStatsQuery.isLoading ? (
+              <Skeleton className="flex size-10 rounded-full" />
+            ) : (
+              <UserAvatar
+                size={32}
+                address={address}
+                volume={spotAddressStatsQuery.data?.avg_order ?? 0} // TODO: remove this
+                hasOpenTrade={false}
+              />
+            )}
 
             <div className="flex flex-col truncate">
               {favoritesQuery.isLoading ? (
@@ -76,22 +86,17 @@ const SpotTraderHeader = () => {
               )}
 
               <div className="flex items-center gap-1">
-                <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+                <p className="text-xs text-muted-foreground">{formatAddress(address)}</p>
                 <CopyButton text={address} size={12} />
               </div>
             </div>
           </div>
 
-          {spotAddressStatsQuery.isLoading ? (
-            <Skeleton className="flex size-4 rounded-full" />
-          ) : (
-            getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)
-          )}
-
-          <div className="mr-1 h-4 w-px bg-border-secondary" />
+          <div className="h-4 w-px bg-white/[0.03]" />
 
           <FavoritesButton
             size={16}
+            variant="muted"
             traderAddress={address}
             name={favoriteUser?.name}
             type={TraderType.SPOT}
@@ -100,7 +105,7 @@ const SpotTraderHeader = () => {
           <Tooltip>
             <TooltipTrigger asChild>
               <button onClick={() => copyClipboard(window.location.href)}>
-                <Share2 size={16} className="stroke-white/30 group-hover:stroke-text" />
+                <Share2 size={16} className="stroke-muted-foreground group-hover:stroke-text" />
               </button>
             </TooltipTrigger>
 

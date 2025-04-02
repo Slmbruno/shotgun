@@ -6,6 +6,7 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
@@ -46,21 +47,22 @@ export const columns = [
       </div>
     ),
     cell: ({ row }) => (
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         <Image
           alt=""
           src={row.original.token.image ?? undefined}
           className="size-8 rounded-full border border-border"
         />
-        <div>
+
+        <div className="text-muted-foreground">
+          <p className="font-medium">
+            {row.original.token.denom ?? formatAddress(row.original.token.token_address)}
+          </p>
+
           <div className="flex items-center gap-1">
-            <p className="font-bold">
-              {row.original.token.denom ?? formatAddress(row.original.token.token_address)}
-            </p>
+            <p>{formatAddress(row.original.token.token_address)}</p>
             <CopyButton size={12} text={row.original.token.token_address} />
           </div>
-
-          <p className="text-[#C7CDDA]">{row.original.token.chain}</p>
         </div>
       </div>
     ),
@@ -70,7 +72,7 @@ export const columns = [
     header: () => <MinMaxPopver title="Unrealized PnL" />,
     cell: ({ row }) => {
       if (row.original.unrealized_pnl === 0 && row.original.unrealized_roi === 0) {
-        return <p className="text-[#777E8C]">SELL ALL</p>
+        return <Badge className="bg-[#F47180]/10 text-[#F47180]">SOLD ALL</Badge>
       }
 
       return (
@@ -86,7 +88,7 @@ export const columns = [
     header: () => <MinMaxPopver title="Realized PnL" />,
     cell: ({ row }) => {
       if (row.original.realized_pnl === 0 && row.original.realized_roi === 0) {
-        return <p className="text-[#777E8C]">HODL</p>
+        return <Badge className="bg-[#75D99C]/10 text-[#75D99C]">HODL</Badge>
       }
 
       return (
@@ -103,9 +105,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="text-end">
         <Cell colorCoded={false} value={row.original.holdings_in_usd} decimals={2} />
-        <p className="text-muted-foreground">
-          {formatAmount(row.original.holdings_amount, { abbreviate: true })}
-        </p>
+        <p>{formatAmount(row.original.holdings_amount, { abbreviate: true })}</p>
       </div>
     ),
   }),
@@ -113,7 +113,7 @@ export const columns = [
     id: "Buy (Avg.)",
     header: () => <MinMaxPopver title="Buy (Avg.)" />,
     cell: ({ row }) => (
-      <div className="text-end">
+      <div className="text-end text-muted-foreground">
         <p>{formatAmount(row.original.avg_buy_amount, { abbreviate: true })}</p>
         <Cell
           colorCoded={false}
@@ -128,7 +128,7 @@ export const columns = [
     id: "Sell (Avg.)",
     header: () => <MinMaxPopver title="Sell (Avg.)" />,
     cell: ({ row }) => (
-      <div className="text-end">
+      <div className="text-end text-muted-foreground">
         <p>{formatAmount(row.original.avg_sell_amount, { abbreviate: true })}</p>
         <Cell
           colorCoded={false}
@@ -144,11 +144,11 @@ export const columns = [
     header: () => <MinMaxPopver title="30d Txs" />,
     cell: ({ row }) => (
       <div className="text-muted-foreground">
-        <span className="text-[#80C69A]">
+        <span className="text-[#75D99C]">
           {formatAmount(row.original.thirty_day_txs.buy, { decimals: 0 })}
         </span>
-        /
-        <span className="text-[#E57070]">
+        {" / "}
+        <span className="text-[#F47180]">
           {formatAmount(row.original.thirty_day_txs.buy, { decimals: 0 })}
         </span>
       </div>

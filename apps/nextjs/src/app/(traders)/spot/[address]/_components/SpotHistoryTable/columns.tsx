@@ -1,20 +1,21 @@
 "use client"
 
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowUpRight } from "lucide-react"
 
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, DateCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 
 import { TradeActivity } from "@shotgun/types/spot"
+import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeActivity>()
 
 export const columns = [
   columnHelper.display({
-    id: "Date",
+    header: "Date",
     enableSorting: true,
     cell: ({ row }) => <DateCell timestamp={row.original.block_time} />,
   }),
@@ -22,27 +23,16 @@ export const columns = [
     header: "Action",
     cell: ({ row }) => {
       return (
-        <>
-          {row.original.action_type === "BUY" ? (
-            <a
-              href={`https://solscan.io/tx/${row.original.block_number}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full shrink-0 items-center justify-between gap-1 rounded-full bg-[#80C69A]/10 px-2 py-0.5 text-xs text-[#80C69A]"
-            >
-              BUY <ArrowUpRight size={12} className="stroke-[#80C69A]" />
-            </a>
-          ) : (
-            <a
-              href={`https://solscan.io/tx/${row.original.block_number}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center justify-between gap-1 rounded-full bg-[#E57070]/10 px-2 py-0.5 text-xs text-[#E57070]"
-            >
-              SELL <ArrowUpRight size={12} className="stroke-[#E57070]" />
-            </a>
+        <Badge
+          className={cn(
+            "mr-2 size-5",
+            row.original.action_type === "BUY"
+              ? "bg-[#94EEB9]/10 text-[#94EEB9]"
+              : "bg-[#F47180]/10 text-[#F47180]"
           )}
-        </>
+        >
+          {row.original.action_type === "BUY" ? "B" : "S"}
+        </Badge>
       )
     },
   }),
@@ -61,7 +51,7 @@ export const columns = [
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),
   columnHelper.display({
-    id: "hash",
+    header: "Tx",
     cell: ({ row }) => (
       <a href={`https://solscan.io/token/${row.original.token.token_address}`} target="_blank">
         <Image src="/solscan.svg" alt="Solscan" width={16} height={16} />

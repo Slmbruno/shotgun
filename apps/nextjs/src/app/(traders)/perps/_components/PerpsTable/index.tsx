@@ -144,8 +144,8 @@ const PerpsTable = ({ query }: Props) => {
                   onClick={() => onHeaderClick(header.id)}
                   className={cn({
                     "min-w-28 flex-1": header.id === "Copy",
-                    "w-6": header.id === "Favorites",
-                    "min-w-[120px] flex-1": header.id !== "Copy" && header.id !== "Favorites",
+                    "w-10 lg:w-12": header.id === "Favorites",
+                    "min-w-36 flex-1": header.id !== "Copy" && header.id !== "Favorites",
                     "justify-end":
                       header.id !== "Trader" && header.id !== "Copy" && header.id !== "Favorites",
                   })}
@@ -168,8 +168,8 @@ const PerpsTable = ({ query }: Props) => {
                     onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                     className={cn({
                       "min-w-28 flex-1": cell.column.id === "Copy",
-                      "w-6": cell.column.id === "Favorites",
-                      "min-w-[120px] flex-1":
+                      "w-10 lg:w-12": cell.column.id === "Favorites",
+                      "min-w-36 flex-1":
                         cell.column.id !== "Copy" && cell.column.id !== "Favorites",
                       "justify-end":
                         cell.column.id !== "Trader" &&

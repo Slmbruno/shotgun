@@ -5,6 +5,7 @@ import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, DateCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { TradeActivity } from "@shotgun/types/spot"
@@ -35,48 +36,61 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: "Type",
-    cell: ({ row }) => (
-      <div
-        className={cn(
-          "w-full rounded-full px-1.5 py-0.5 text-center font-bold",
-          row.original.action_type === "BUY"
-            ? "bg-[#60CA8B]/10 text-[#60CA8B]"
-            : "bg-[#E9595C]/10 text-[#E9595C]"
-        )}
-      >
-        {row.original.action_type}
-      </div>
-    ),
-  }),
-  columnHelper.display({
     header: "Token",
     cell: ({ row }) => (
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center">
+        <Badge
+          className={cn(
+            "mr-2 size-5",
+            row.original.action_type === "BUY"
+              ? "bg-[#75D99C]/10 text-[#75D99C]"
+              : "bg-[#F47180]/10 text-[#F47180]"
+          )}
+        >
+          {row.original.action_type === "BUY" ? "L" : "S"}
+        </Badge>
+
         <Image
           alt=""
           src={row.original.token.image ?? undefined}
-          className="size-8 rounded-full border border-border"
+          className="size-5 shrink-0 rounded-full border border-border"
         />
-        <p className="font-bold">{row.original.token.denom}</p>
-        <CopyButton text={row.original.token.token_address} />
+
+        <p className="ml-1">{row.original.token.denom}</p>
       </div>
     ),
   }),
   columnHelper.accessor("amount", {
     id: "Total USD",
     header: () => <MinMaxPopver title="Total USD" />,
-    cell: ({ row }) => <Cell value={row.original.amount * row.original.price} colorCoded={false} />,
+    cell: ({ row }) => (
+      <Cell
+        value={row.original.amount * row.original.price}
+        className="text-muted-foreground"
+        colorCoded={false}
+      />
+    ),
   }),
   columnHelper.accessor("amount", {
     id: "Token Amount",
     header: () => <MinMaxPopver title="Token Amount" />,
-    cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
+    cell: ({ row }) => (
+      <p className="text-muted-foreground">
+        {formatAmount(row.original.amount, { abbreviate: true })} {row.original.token.denom}
+      </p>
+    ),
   }),
   columnHelper.accessor("price", {
     id: "Price",
     header: () => <MinMaxPopver title="Price" />,
-    cell: ({ row }) => <Cell value={row.original.price} precision={5} colorCoded={false} />,
+    cell: ({ row }) => (
+      <Cell
+        value={row.original.price}
+        precision={5}
+        className="text-muted-foreground"
+        colorCoded={false}
+      />
+    ),
   }),
   columnHelper.display({
     header: "Actions",
@@ -90,9 +104,9 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    id: "hash",
+    header: "Tx",
     cell: ({ row }) => (
-      <a href={`https://solscan.io/token/${row.original.token.token_address}`} target="_blank">
+      <a href={`https://solscan.io/tx/${row.original.transaction_id}`} target="_blank">
         <Image src="/solscan.svg" alt="Solscan" width={16} height={16} />
       </a>
     ),

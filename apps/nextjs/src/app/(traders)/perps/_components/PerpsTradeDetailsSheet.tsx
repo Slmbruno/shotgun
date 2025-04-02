@@ -7,10 +7,11 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import TradeChart from "../../_components/TradeChart"
 import { Image, Separator } from "../../../../components/ui"
-import { Sheet, SheetContent, SheetTitle } from "../../../../components/ui/Sheet"
+import { Sheet, SheetContent, SheetDescription, SheetHeader } from "../../../../components/ui/Sheet"
 import LiquidationBar from "~/components/LiquidationBar"
 import MainTab from "~/components/MainTab"
 import { EntryCell } from "~/components/tableCells"
+import { DialogTitle } from "~/components/ui/Dialog"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade } from "@shotgun/types"
@@ -43,22 +44,12 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
         <div className="flex size-full flex-col">
-          <SheetTitle>Trade Details</SheetTitle>
+          <SheetHeader>
+            <DialogTitle>Trade Details</DialogTitle>
+            <SheetDescription />
+          </SheetHeader>
 
-          {/* <div>
-            {perpsAllTimeStatsQuery.isLoading ? (
-              <Skeleton className="flex size-10 rounded-full" />
-            ) : (
-              <UserAvatar
-                size={32}
-                address={address}
-                volume={perpsAllTimeStatsQuery.data?.avg_volume ?? 0} // TODO: remove this
-                hasOpenTrade={perpsAllTimeStatsQuery.data?.has_open_trade ?? false}
-              />
-            )}
-          </div> */}
-
-          <div className="flex items-center justify-between border-y border-white/[0.03] px-4 py-2">
+          <div className="flex items-center justify-between border-y border-white/[0.03] px-4 py-3">
             <EntryCell trade={trade} />
 
             <div className="flex gap-1">
@@ -80,7 +71,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
           <TradeChart trade={trade} />
 
           <MainTab
-            role="trade-sheet-tab"
+            role="perps-trade-details-sheet-tab"
             className="mt-2 border-b border-white/[0.03]"
             activeTab={activeTab}
             onChange={setActiveTab}

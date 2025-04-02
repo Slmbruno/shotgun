@@ -16,7 +16,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableWrapper,
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
@@ -157,7 +156,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
     //     )}
     //   </div>
     // </div>
-    <TableWrapper className="">
+    <>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -168,10 +167,10 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
                   header={header}
                   sortDir={SortDir.DESC}
                   sortBy="Time"
-                  className={cn(
-                    header.id === "time" ? "w-12" : header.id === "Action" ? "w-20" : "flex-1",
-                    { "justify-end": header.id !== "time" && header.id !== "Action" }
-                  )}
+                  className={cn(header.id === "Tx" ? "w-12" : "flex-1", {
+                    "justify-end":
+                      header.id !== "time" && header.id !== "Action" && header.id !== "Date",
+                  })}
                 />
               ))}
             </HeaderTableRow>
@@ -208,16 +207,12 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
                     return (
                       <TableCell
                         key={cell.id}
-                        className={cn(
-                          cell.column.id === "time"
-                            ? "w-12"
-                            : cell.column.id === "Action"
-                              ? "w-24"
-                              : "flex-1",
-                          {
-                            "justify-end": cell.column.id !== "time" && cell.column.id !== "Action",
-                          }
-                        )}
+                        className={cn(cell.column.id === "Tx" ? "w-12" : "flex-1", {
+                          "justify-end":
+                            cell.column.id !== "time" &&
+                            cell.column.id !== "Action" &&
+                            cell.column.id !== "Date",
+                        })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
@@ -238,7 +233,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
           </div>
         )}
       </div>
-    </TableWrapper>
+    </>
   )
 }
 

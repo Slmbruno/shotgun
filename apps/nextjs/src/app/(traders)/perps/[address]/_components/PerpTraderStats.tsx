@@ -41,6 +41,7 @@ const PerpTraderStats = () => {
     wallet: address,
   })
 
+  //TODO
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
       <p className="whitespace-nowrap">{title}</p>
@@ -78,8 +79,8 @@ const PerpTraderStats = () => {
             <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell
-              className="text-2xl !font-medium drop-shadow-[0px_0px_6px_#BCFF9E33]"
               value={tierStatsQuery.data?.pnl}
+              className="text-2xl !font-medium drop-shadow-[0px_0px_6px_#BCFF9E33]"
             />
           )}
 

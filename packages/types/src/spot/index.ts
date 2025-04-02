@@ -52,6 +52,7 @@ export type TradeActivity = {
   chain: ChainKeys
   wallet_address: string
   token: SpotToken
+  transaction_id: string
   block_number: number
   block_time: number
   action_type: "BUY" | "SELL"

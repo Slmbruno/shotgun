@@ -19,7 +19,6 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableWrapper,
 } from "~/components/ui/Table"
 
 import { TokenAction } from "@shotgun/types/spot"
@@ -32,7 +31,8 @@ import { columns } from "./columns"
 import SpotTradeDetailsSheet from "./SpotTradeDetailsSheet"
 
 const generateClassName = (id: string) =>
-  cn(id === "Token" ? "sticky left-0 flex-[2] shrink-0 bg-background lg:bg-inherit" : "flex-1", {
+  cn("flex-1", {
+    "sticky left-0 shrink-0 bg-background lg:bg-inherit": id === "Token",
     "justify-end": id !== "Token",
   })
 
@@ -161,22 +161,22 @@ const TokenPerformanceTable = () => {
 
   if (isDesktop)
     return (
-      <TableWrapper>
+      <>
         <table>{renderTableHeader()}</table>
         <Table>{renderTableBody()}</Table>
 
         {renderTableFooter()}
-      </TableWrapper>
+      </>
     )
 
   return (
-    <TableWrapper>
+    <>
       <Table>
         {renderTableHeader()}
         {renderTableBody()}
       </Table>
       {renderTableFooter()}
-    </TableWrapper>
+    </>
   )
 }
 

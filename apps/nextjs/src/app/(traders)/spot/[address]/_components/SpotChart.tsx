@@ -51,7 +51,7 @@ const SpotChart = ({ query }: Props) => {
     if (isLoading || !data)
       return {
         timeSeriesData: [],
-        timeSeriesEvents: [],
+        eventsData: [],
       }
 
     const mapSeriesData = (data: Record<string, number>): TimeSeriesMap => {
@@ -73,10 +73,13 @@ const SpotChart = ({ query }: Props) => {
         stats: entry,
       }))
 
-    return {
+    const result = {
       timeSeriesData: mapSeriesData(data.timeseries),
       eventsData: mapEventData(data.events),
     }
+
+    console.log("eventsData:", result.eventsData)
+    return result
   }, [data, isLoading])
 
   const { formatCurrency } = useCurrencyFormatter()
@@ -124,7 +127,7 @@ const SpotChart = ({ query }: Props) => {
         },
         y: -20,
       },
-      labels: Object.entries(eventsData ?? {}).map(([, entry]) => ({
+      labels: Object.entries(eventsData).map(([, entry]) => ({
         point: {
           xAxis: 0,
           yAxis: 0,
@@ -133,11 +136,26 @@ const SpotChart = ({ query }: Props) => {
         },
         useHTML: true,
         format: `
-                <div style="position: relative; display: grid; place-content: center;">
-                    <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${entry.stats.number_buys > 0 ? "#51B8774D" : "#E152524D"}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
-                    <p style="color: white; font-size: 12px; zIndex: 1;">
-                        ${entry.stats.number_buys > 0 ? "B" : "S"}
-                    </p> 
+       <div style="position: relative; display: grid; place-content: center;">
+                   <div style="display: flex; flex-direction: column; margin: 0; padding: 0;">                    ${
+                     entry.stats.number_buys > 0
+                       ? `
+                    <div style="position: relative; display: grid; place-content: center;">
+                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: #51B8774D; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
+                        <p style="color: white; font-size: 12px; zIndex: 1;">B</p>
+                    </div>`
+                       : ""
+                   }
+                    ${
+                      entry.stats.number_sells > 0
+                        ? `
+                    <div style="position: relative; display: grid; place-content: center;">
+                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: #E152524D; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
+                        <p style="color: white; font-size: 12px; zIndex: 1;">S</p>
+                    </div>`
+                        : ""
+                    }
+                </div>
                 </div>
             `,
       })),
@@ -325,7 +343,7 @@ const SpotChart = ({ query }: Props) => {
   }
 
   return (
-    <div className="relative flex h-60 shrink-0 flex-col border-t border-border-background p-4 lg:h-80 lg:border-none">
+    <div className="border-border-background relative flex h-60 shrink-0 flex-col border-t p-4 lg:h-80 lg:border-none">
       <div className="flex justify-between">
         <div className="flex items-end gap-2 font-bold">
           <p id="label1"></p>
