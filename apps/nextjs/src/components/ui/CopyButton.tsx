@@ -12,9 +12,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip"
 type Props = {
   text: string
   size?: number
+  className?: string
 }
 
-const CopyButton = ({ text, size = 16 }: Props) => {
+const CopyButton = ({ text, size = 16, className }: Props) => {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async (e: MouseEvent<HTMLButtonElement, globalThis.MouseEvent>) => {
@@ -30,7 +31,10 @@ const CopyButton = ({ text, size = 16 }: Props) => {
         <TooltipTrigger asChild>
           <button
             onClick={(e) => handleCopy(e)}
-            className="focus-visible:outline-ring/70 flex h-full items-center justify-center rounded-e-lg border border-transparent text-muted-foreground outline-offset-2 transition-colors hover:text-muted-foreground focus-visible:text-text focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed"
+            className={cn(
+              "focus-visible:outline-ring/70 flex h-full items-center justify-center rounded-e-lg border border-transparent text-muted-foreground outline-offset-2 transition-colors hover:text-muted-foreground focus-visible:text-text focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed",
+              className
+            )}
             aria-label={copied ? "Copied" : "Copy to clipboard"}
             disabled={copied}
           >

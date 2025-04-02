@@ -14,7 +14,7 @@ import {
   useUserTransactionsTimeSeriesQuery,
 } from "@shotgun/hooks/referrals"
 
-import { Separator, Skeleton, TabButton } from "../../components/ui"
+import { Skeleton, TabButton } from "../../components/ui"
 import {
   Select,
   SelectContent,
@@ -33,6 +33,14 @@ import { formatAmount } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
 
+const Card = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <div className="relative flex flex-col overflow-hidden rounded-xl border border-white/[0.03] bg-white/[0.02] px-4 py-3">
+      {children}
+    </div>
+  )
+}
+
 const GraphCard = ({
   title,
   subtitle,
@@ -42,14 +50,14 @@ const GraphCard = ({
   query: UseQueryResult<ReferralTimeSeries[], Error>
   subtitle: string
 }) => (
-  <div className="flex flex-col rounded-2xl border-border-background p-4 lg:border">
+  <Card>
     <h2 className="mb-2 lg:text-base">{title}</h2>
     <p className="mb-4 text-xs text-muted-foreground lg:mb-6 lg:text-sm">{subtitle}</p>
 
     <div className="grid h-[400px] place-content-center">
       {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
     </div>
-  </div>
+  </Card>
 )
 
 const StatsCard = ({
@@ -63,17 +71,17 @@ const StatsCard = ({
   value?: number
   format?: boolean
 }) => (
-  <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
+  <Card>
     <p className="text-xs lg:text-base">{title}</p>
 
     {isLoading ? (
       <Skeleton className="flex h-8 w-20" />
     ) : (
-      <p className="text-sm font-semibold text-primary lg:text-2xl">
+      <p className="text-sm font-medium lg:text-xl">
         {formatAmount(value, { decimals: format ? 2 : 0 })}
       </p>
     )}
-  </div>
+  </Card>
 )
 
 const tabs = ["Global Referral System", "My Referrals"] as const
@@ -117,7 +125,7 @@ const ReferralsPage = () => {
           <div className="w-full max-w-[500px]">
             <p className="mb-3 text-xs lg:text-base">Share your referral link:</p>
 
-            <div className="flex w-full items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-[10px] hover:bg-white/5">
+            <div className="flex w-full items-center justify-between rounded-xl bg-[#20253C] px-4 py-[10px] hover:bg-white/5">
               {affiliateQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
@@ -126,7 +134,7 @@ const ReferralsPage = () => {
                 </p>
               )}
 
-              <CopyButton text={referralLink} />
+              <CopyButton text={referralLink} className="!text-primary" />
             </div>
           </div>
         </div>
@@ -161,7 +169,7 @@ const ReferralsPage = () => {
         </div>
       </div>
 
-      <div className="flex justify-end p-4 lg:p-0">
+      <div className="mb-4 flex justify-end p-4 lg:p-0">
         <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
           <SelectTrigger className="lg:w-[150px]">
             <SelectValue placeholder="Sort By" />
@@ -176,7 +184,7 @@ const ReferralsPage = () => {
         </Select>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-5">
         <GraphCard
           title="Users Registered"
           query={usersTimeSeriesQuery}
@@ -199,11 +207,14 @@ const ReferralsPage = () => {
         />
       </div>
 
-      <Separator className="lg:my-10" />
-
-      <div className="flex gap-2 p-4 lg:mb-5 lg:p-0">
+      <div className="mt-9 flex gap-2 p-4 lg:mb-5 lg:p-0">
         {tabs.map((tab) => (
-          <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
+          <TabButton
+            secondary
+            key={tab}
+            active={activeTab === tab}
+            onClick={() => setActiveTab(tab)}
+          >
             {tab}
           </TabButton>
         ))}
