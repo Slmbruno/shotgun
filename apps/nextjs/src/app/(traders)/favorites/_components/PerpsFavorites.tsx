@@ -77,7 +77,7 @@ const PerpsFavorites = () => {
 
       {isDesktop && (
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-          <Card title="My Lists" className="min-h-0 flex-1" Icon={Star}>
+          <Card title="My Favorites Lists" className="min-h-0 flex-1" Icon={Star}>
             <FavoritesMenu />
           </Card>
 

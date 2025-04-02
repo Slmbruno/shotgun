@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import { useMutationState } from "@tanstack/react-query"
-import { Ellipsis, Pen, Plus, Trash2 } from "lucide-react"
+import { Ellipsis, Pen, Plus, Trash } from "lucide-react"
 import { parseAsInteger, useQueryState } from "nuqs"
 
 import useFavoritesQueryState from "../../_hooks/useFavoritesQueryState"
@@ -45,7 +45,7 @@ const FavoritesMenu = () => {
 
   if (!profile)
     return (
-      <div className="grid h-full place-content-center border-t border-border-background">
+      <div className="grid h-full place-content-center border-t border-white/[0.03]">
         <ConnectButton />
       </div>
     )
@@ -54,7 +54,7 @@ const FavoritesMenu = () => {
     <div className="mt-14 flex h-full w-full flex-col lg:mt-0">
       <AddListDialog>
         <DialogTrigger asChild className="w-full">
-          <button className="flex w-full items-center gap-3 border-y border-border-background px-4 py-[10px]">
+          <button className="flex w-full items-center gap-3 border-y border-white/[0.03] px-4 py-[10px]">
             <Plus size={16} />
             <p className="font-medium">Create new list</p>
           </button>
@@ -131,7 +131,7 @@ function List({ list, index, className }: ListProps) {
         "relative flex items-center justify-between gap-4 px-4 py-[10px]",
         { "border-t border-white/5": index !== 0 },
         listIdx === index
-          ? "bg-gradient-to-r from-[rgba(100,233,247,0.05)] to-[rgba(100,233,247,0)]"
+          ? "bg-gradient-to-r from-[rgba(255,255,255,0.02)] to-[rgba(25,24,46,0)]"
           : "cursor-pointer hover:bg-hover",
         className
       )}
@@ -139,28 +139,28 @@ function List({ list, index, className }: ListProps) {
       {listIdx === index && <Indicator />}
 
       <div className="space-y-1">
-        <p className={cn("text-[#C7CDDA]", isUpdating ? "opacity-50" : "")}>
+        <p className={cn("text-muted-foreground", isUpdating ? "opacity-50" : "")}>
           {isUpdating ? variables[0]?.name : list.name}
         </p>
-        <p className="text-[#777E8C]">
+        <p className="text-muted-foreground">
           {list.favorites.length} Trader{list.favorites.length === 1 ? "" : "s"}
         </p>
       </div>
 
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger onClick={(e) => e.stopPropagation()} className="group p-[10px]">
-          <Ellipsis size={16} className="stroke-[#ABAEB9] group-hover:stroke-white" />
+          <Ellipsis size={16} className="stroke-muted-foreground group-hover:stroke-white" />
         </PopoverTrigger>
 
-        <PopoverContent align="end" className="!p-0">
+        <PopoverContent align="end" className="!p-1">
           <div className="flex flex-col">
             <EditListDialog id={list._id} name={list.name} onSubmitClick={() => setIsOpen(false)}>
               <DialogTrigger
                 onClick={(e) => e.stopPropagation()}
-                className="flex w-full items-center gap-2 p-3 text-muted-foreground hover:text-white"
+                className="flex w-full items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
               >
-                <Pen size={16} />
                 <p>Rename</p>
+                <Pen size={16} />
               </DialogTrigger>
             </EditListDialog>
 
@@ -169,10 +169,10 @@ function List({ list, index, className }: ListProps) {
                 e.stopPropagation()
                 handleClick()
               }}
-              className="flex items-center gap-2 p-3 text-muted-foreground hover:text-white"
+              className="flex items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
             >
-              <Trash2 size={16} className="stroke-[#EB7678]" />
-              <p>Delete</p>
+              <p className="text-[#F47180]">Delete</p>
+              <Trash size={16} className="stroke-[#F47180]" />
             </button>
           </div>
         </PopoverContent>

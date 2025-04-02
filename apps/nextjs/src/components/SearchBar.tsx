@@ -109,7 +109,7 @@ const SearchBar = () => {
         </form>
 
         {isHistoryVisible && filteredHistory.length > 0 && (
-          <div className="rounded-x-xl absolute z-40 flex w-full flex-col gap-[6px] rounded-b-xl border border-border-secondary border-t-transparent bg-background p-2 shadow-[0px_4px_4px_0px_rgba(0,_0,_0,_0.30),_0px_8px__12px_6px_rgba(0,_0,_0,_0.15)]">
+          <div className="rounded-x-xl border-border-secondary absolute z-40 flex w-full flex-col gap-[6px] rounded-b-xl border border-t-transparent bg-background p-2 shadow-[0px_4px_4px_0px_rgba(0,_0,_0,_0.30),_0px_8px__12px_6px_rgba(0,_0,_0,_0.15)]">
             <div className="mx-[10px] flex items-center gap-1 text-muted-foreground">
               <p>Previous Searches:</p>
             </div>
@@ -126,7 +126,7 @@ const SearchBar = () => {
                   className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 hover:bg-hover"
                 >
                   <div className="flex items-center gap-[10px]">
-                    <div className="grid size-6 place-items-center overflow-hidden rounded-full border border-border-secondary">
+                    <div className="border-border-secondary grid size-6 place-items-center overflow-hidden rounded-full border">
                       <Identicon string={address} size={20} />
                     </div>
                     <div>

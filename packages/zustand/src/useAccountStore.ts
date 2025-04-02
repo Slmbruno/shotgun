@@ -128,15 +128,7 @@ const useAccountStore = create<AccountStoreState>()(
               createdAt: Date.now(),
             }
 
-            set(
-              (state) => ({
-                ...state,
-                wallet: wallet,
-                wallets: [wallet],
-              }),
-              false,
-              `connect(${newAddress})`
-            )
+            set((state) => ({ ...state, wallet }), false, `connect(${newAddress})`)
           },
           disconnect() {
             set(() => initialState, false, `disconnect`)

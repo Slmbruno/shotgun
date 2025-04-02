@@ -91,10 +91,8 @@ const Header = () => {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <SearchBar />
-
           <WalletsDropdown />
-
+          <SearchBar />
           <FeatureEnabled featureFlag="DEV_ENV">
             <NotificationsDialog />
           </FeatureEnabled>

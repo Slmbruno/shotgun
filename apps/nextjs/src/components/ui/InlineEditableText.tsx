@@ -1,12 +1,15 @@
 import { useState } from "react"
 import { Pen } from "lucide-react" // Ensure you have Lucide installed or replace with your icon
 
+import { cn } from "@shotgun/utils"
+
 type Props = {
   text: string
   onUpdate: (name: string) => void
+  className?: string
 }
 
-const InlineEditableText = ({ text, onUpdate }: Props) => {
+const InlineEditableText = ({ text, onUpdate, className }: Props) => {
   const [name, setName] = useState(text)
   const [isEditing, setIsEditing] = useState(false)
 
@@ -43,7 +46,7 @@ const InlineEditableText = ({ text, onUpdate }: Props) => {
           className="rounded bg-transparent focus:outline-none"
         />
       ) : (
-        <p className="leading-none">{text}</p>
+        <p className={cn("leading-none", className)}>{text}</p>
       )}
 
       <button onClick={() => setIsEditing(true)}>

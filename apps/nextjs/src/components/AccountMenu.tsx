@@ -30,7 +30,7 @@ const AccountMenu = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" className="!size-10 !p-0">
+        <Button variant="outline" size="icon" className="!size-9 !p-0">
           <Image src={profile.profile_pic} className="size-full shrink-0 rounded-md p-px" />
         </Button>
       </DropdownMenuTrigger>

@@ -4,7 +4,8 @@ import Header from "./Header"
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="relative flex min-h-dvh w-screen flex-col bg-[linear-gradient(135deg,_#0F1321_0%,_#0F1321_50%,_rgba(92,_124,_237,_0.1)_100%)]">
+    <div className="relative flex min-h-dvh w-screen flex-col bg-[#0F1321]">
+      <div className="absolute inset-0 bg-[linear-gradient(292.68deg,_rgba(92,_124,_237,_0.1)_0%,_rgba(92,_124,_237,_0)_100%)]" />
       <Header />
 
       <div className="relative mt-mobile-header h-[calc(100vh-theme(spacing.mobile-header))] w-full overflow-auto lg:mt-header lg:h-[calc(100vh-theme(spacing.header))]">

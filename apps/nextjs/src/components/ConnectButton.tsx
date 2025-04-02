@@ -17,7 +17,11 @@ const ConnectButton = () => {
       </div>
     )
   } else {
-    return <Button onClick={login}>Log in</Button>
+    return (
+      <Button className="border border-primary bg-[#212846] text-primary" onClick={login}>
+        Log in
+      </Button>
+    )
   }
 }
 

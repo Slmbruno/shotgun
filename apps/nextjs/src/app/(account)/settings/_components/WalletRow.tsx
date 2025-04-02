@@ -35,13 +35,13 @@ const WalletRow = ({ wallet }: Props) => {
     return (
       <div
         className={cn(
-          "flex flex-1 cursor-pointer items-center justify-between gap-12 rounded-xl border p-4 hover:bg-white/[0.02]",
-          wallet.address === mainWallet?.address ? "border-white" : "border-border-secondary"
+          "flex flex-1 cursor-pointer items-center gap-6 rounded-xl border bg-white/[0.02] p-4",
+          wallet.address === mainWallet?.address ? "border-primary" : "border-white/[0.03]"
         )}
       >
         <RadioGroupItem value={wallet.address} id={wallet.address} />
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-1 items-center gap-3">
           <div onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
             <div className="flex items-center gap-2">
               <Identicon string={wallet.address} size={40} />
@@ -51,25 +51,27 @@ const WalletRow = ({ wallet }: Props) => {
                   text={
                     wallet.name && wallet.name !== "" ? wallet.name : formatAddress(wallet.address)
                   }
+                  className="text-xl font-semibold"
                   onUpdate={(name) => updateWallet({ ...wallet, name })}
                 />
 
                 <div className="flex items-center gap-2">
                   <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
-                  <CopyButton text={wallet.address} />
+                  <CopyButton text={wallet.address} size={12} />
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div>
-          <p className="text-muted-foreground">Balance</p>
+        <div className="flex-1">
           <p className="text-xl font-semibold">{wallet.balance} SOL</p>
           <p className="text-muted-foreground">$123.23</p>
         </div>
 
-        <Badge variant="outline">{wallet.custodial ? "Custodial" : "Non-Custodial"}</Badge>
+        <Badge variant="outline" className="!border-muted-foreground text-muted-foreground">
+          {wallet.custodial ? "Custodial" : "Non-Custodial"}
+        </Badge>
 
         <FeatureEnabled featureFlag="QA_TESTING">
           <div className="flex flex-1 items-center justify-end gap-4">
@@ -85,7 +87,7 @@ const WalletRow = ({ wallet }: Props) => {
   return (
     <div
       className={cn(
-        "flex flex-1 cursor-pointer gap-3 rounded-xl border p-4 hover:bg-white/[0.02]",
+        "flex flex-1 cursor-pointer gap-3 rounded-xl border p-4 shadow-[3px_6px_8px_12px_rgba(0,0,0,0.05)] backdrop-blur-[20px] hover:bg-white/[0.02]",
         wallet.address === mainWallet?.address ? "border-white" : "border-border-secondary"
       )}
     >

@@ -24,15 +24,15 @@ const WalletsDropdown = () => {
   const router = useRouter()
   const wallets = useAccountStore((s) => s.wallets)
   const profile = useAccountStore((s) => s.profile)
+  const { connect } = useAccountStore((s) => s.actions)
 
   if (wallets.length === 0 || !profile) {
     return <></>
   }
 
   const activeWallet = wallets[Number(selectedIndex)]
-
   return (
-    <div className="inline-flex h-9 -space-x-px divide-white/10 rounded-lg border-white/10 shadow-sm lg:divide-x lg:border rtl:space-x-reverse">
+    <div className="inline-flex h-9 -space-x-px divide-white/10 rounded-lg border-[#30384D] bg-[#181D30] shadow-sm lg:divide-x lg:border rtl:space-x-reverse">
       <button
         onClick={() => router.push(`/my-wallet/${wallets[Number(selectedIndex)]?.address}`)}
         className="flex items-center gap-2 whitespace-nowrap rounded-none px-4 shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
@@ -40,13 +40,13 @@ const WalletsDropdown = () => {
         <Identicon size={16} string={wallets[Number(selectedIndex)]?.address ?? ""} />
 
         <div className="flex items-center">
-          <p className="font-medium lg:text-base">
+          <p className="font-medium">
             {activeWallet?.name ? activeWallet.name : formatAddress(activeWallet?.address ?? "")}
           </p>
 
           <div className="hidden items-center lg:flex">
             <p className="mx-2 text-muted-foreground">·</p>
-            <p className="font-medium lg:text-base">102 SOL</p>
+            <p className="font-medium">102 SOL</p>
           </div>
         </div>
       </button>
@@ -77,6 +77,7 @@ const WalletsDropdown = () => {
                 key={option.name}
                 value={String(index)}
                 className="items-center"
+                onClick={() => connect(option.address)}
               >
                 <div className="flex w-full items-center justify-between">
                   <div className="flex items-center gap-2">

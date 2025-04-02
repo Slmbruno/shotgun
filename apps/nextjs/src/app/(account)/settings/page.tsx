@@ -91,7 +91,7 @@ const GeneralSettingsPage = () => {
 
   return (
     <div className="mx-auto flex size-full max-w-container flex-col">
-      <div className="w-full border-b border-white/[0.05]">
+      <div className="w-fit border-b border-white/[0.05]">
         <MainTab
           activeTab={tab}
           className="text-base lg:w-fit"
