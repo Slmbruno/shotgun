@@ -184,11 +184,12 @@ const FundingRateChart = ({ token, protocols }: Props) => {
   }
 
   return (
-    <div className="border-border-background flex w-[3/4] flex-col gap-4 rounded-2xl p-4 lg:w-full lg:gap-6 lg:border">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-[0.75] flex-col rounded-2xl border-white/[0.03] bg-white/[0.02] p-4 lg:border">
+      <div className="mb-4 flex items-center justify-between lg:mb-6">
         <h2 className="text-base">Funding Rate History</h2>
+
         <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-          <SelectTrigger className="lg:w-[150px]">
+          <SelectTrigger className="lg:w-[100px]">
             <SelectValue placeholder="Sort By" />
           </SelectTrigger>
 

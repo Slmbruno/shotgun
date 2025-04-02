@@ -25,7 +25,7 @@ const FRStats = ({ denom, protocols }: Props) => {
   const highestFRQuery = useFRRankingQuery(perpsApiBaseUrl, { ...queryArgs, ranking: "HIGHEST" })
 
   return (
-    <div className="flex w-1/4 flex-col">
+    <div className="flex flex-[0.25] flex-col gap-2">
       <StatsGroup title="Highest Funding Rate" query={highestFRQuery} />
       <StatsGroup title="Lowest Funding Rate" query={lowestFRQuery} />
     </div>

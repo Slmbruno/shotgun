@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Settings } from "lucide-react"
+import { Filter } from "lucide-react"
 
 import FilterRow from "~/app/(_qa-testing)/markets/_components/FiltersDialog/FiltersRow"
 
@@ -30,7 +30,7 @@ const ExchangesDialog = ({ setProtocols }: Props) => {
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="outline" size="icon" className="grid place-content-center">
-          <Settings className="size-3 lg:size-4" />
+          <Filter className="size-3 lg:size-4" />
         </Button>
       </DialogTrigger>
 

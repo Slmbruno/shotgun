@@ -206,11 +206,11 @@ const OIChart = ({ protocols, token }: Props) => {
 
   return (
     <div className="flex-1 rounded-2xl border-white/[0.03] bg-white/[0.02] p-4 lg:border">
-      <div className="mb-4 flex justify-between lg:mb-6">
+      <div className="mb-4 flex items-center justify-between lg:mb-6">
         <h2 className="lg:text-base">Exchange Futures Open Interest (USD)</h2>
 
         <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-          <SelectTrigger className="lg:w-[150px]">
+          <SelectTrigger className="lg:w-[100px]">
             <SelectValue placeholder="Sort By" />
           </SelectTrigger>
 

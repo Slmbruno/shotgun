@@ -1,13 +1,12 @@
 "use client"
 
 import Head from "next/head"
-import { Filter } from "lucide-react"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { OIStats } from "./_components"
 import OIChart from "./_components/OIChart"
 import OpenInterestTable from "./_components/OpenInterestTable"
-import { Button, TabButton } from "~/components/ui"
+import { TabButton } from "~/components/ui"
 
 import { allProtocols } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
@@ -42,12 +41,6 @@ function OpenInterest() {
               {exchangeTypeLabelMap[tab]}
             </TabButton>
           ))}
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Button size="icon" variant="outline">
-            <Filter size={16} className="stroke-muted-foreground" />
-          </Button>
         </div>
       </div>
 

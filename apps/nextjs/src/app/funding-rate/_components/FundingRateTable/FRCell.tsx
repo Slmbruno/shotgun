@@ -13,7 +13,7 @@ type Props = {
 const FRCell = ({ data, protocol }: Props) => {
   const percentage = data.stats[protocol]
 
-  if (!percentage)
+  if (!percentage && percentage !== 0)
     return (
       <div className={cn("size-full px-3 py-2 text-end")}>
         <p className="text-muted-foreground">--/--</p>
@@ -26,11 +26,11 @@ const FRCell = ({ data, protocol }: Props) => {
         "text-muted-foreground": !percentage,
         "bg-[#94EEB9] bg-opacity-[0.02] text-[#94EEB9]": Number(percentage) < 0,
         "bg-[#94EEB9] bg-opacity-[0.04] text-[#94EEB9]": Number(percentage) < -0.01,
-        "bg-[#94EEB9] bg-opacity-[0.08] text-[#94EEB9] shadow-[0px_0px_6px_0px_#EC727E80]":
+        "bg-[#94EEB9] bg-opacity-[0.08] text-[#94EEB9] [text-shadow:0px_0px_6px_#75D99C80]":
           Number(percentage) < -0.05,
         "bg-[#F47180] bg-opacity-[0.02] text-[#F47180]": Number(percentage) > 0,
         "bg-[#F47180] bg-opacity-[0.04] text-[#F47180]": Number(percentage) > 0.01,
-        "bg-[#F47180] bg-opacity-[0.08] text-[#F47180] shadow-[0px_0px_6px_0px_#75D99C80]":
+        "bg-[#F47180] bg-opacity-[0.08] text-[#F47180] [text-shadow:0px_0px_6px_#EC727E80]":
           Number(percentage) > 0.05,
       })}
     >

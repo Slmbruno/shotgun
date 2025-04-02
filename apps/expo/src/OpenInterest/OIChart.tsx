@@ -87,7 +87,7 @@ const OIChart = ({ token, protocols }: Props) => {
   }, [tokenPriceTimeSeriesQuery])
 
   return (
-    <View className="rounded-2xl border-border-background p-4">
+    <View className="border-border-background rounded-2xl p-4">
       <View className="mb-4 flex-row items-center justify-between">
         <Text>Exchange Futures Open Interest (USD)</Text>
 

@@ -5,7 +5,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { Search, Settings, Share2, Star } from "lucide-react"
+import { Search, Settings, Star } from "lucide-react"
 import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { useDebounce } from "@shotgun/hooks"
@@ -31,7 +31,6 @@ import { useSettingsStore } from "@shotgun/zustand"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { copyClipboard } from "~/utils"
 import OICell from "./OICell"
 
 const columnHelper = createColumnHelper<OIEntry>()
@@ -169,14 +168,6 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
               />
 
               <ExchangesDialog setProtocols={(protocols) => setProtocols(protocols)} />
-
-              <Button
-                size="icon"
-                variant="outline"
-                onClick={() => copyClipboard(window.location.href)}
-              >
-                <Share2 className="size-3 lg:size-4" />
-              </Button>
             </>
           ) : (
             <>

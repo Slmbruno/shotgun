@@ -33,10 +33,9 @@ function FundingRate() {
       <FeatureEnabled featureFlag="QA_TESTING">
         <Heatmap />
       </FeatureEnabled>
+      <h1 className="hidden text-lg font-semibold lg:mb-7 lg:block lg:text-2xl">Funding Rate</h1>
 
-      <h1 className="mb-4 text-lg font-semibold lg:text-2xl">Funding Rate Stats</h1>
-
-      <div className="flex items-center justify-between px-4 lg:mb-6 lg:px-0">
+      <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
@@ -53,9 +52,8 @@ function FundingRate() {
         <Combobox />
       </div>
 
-      <div className="mt-5 w-full flex-col gap-6 lg:flex-row">
+      <div className="mb-10 flex gap-2">
         <FRStats denom={token} protocols={protocols} />
-
         <FundingRateChart token={token} protocols={protocols} />
       </div>
 
