@@ -28,7 +28,7 @@ import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 20
 
 interface Props {
   tradeId: string
