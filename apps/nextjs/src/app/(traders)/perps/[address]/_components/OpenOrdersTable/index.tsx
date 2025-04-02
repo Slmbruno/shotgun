@@ -50,6 +50,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
     isOpen: true,
     sortDir: SortDir.DESC,
     limit: pageSize,
+    sortBy: "size",
     offset: page * pageSize,
   })
 

@@ -52,6 +52,7 @@ const SearchDialog = () => {
               prefix={<Search size={16} className="stroke-text-secondary" />}
               value={inputValue}
               className="bg-[#1E2034]"
+              inputClassname="placeholder:text-muted-foreground"
               placeholder="Search Address"
               onChange={(e) => setInputValue(e.target.value)}
             />

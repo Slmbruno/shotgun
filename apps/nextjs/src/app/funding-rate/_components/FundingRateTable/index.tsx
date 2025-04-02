@@ -22,7 +22,6 @@ import {
   TableFallback,
   TableFooter,
   TableHeader,
-  TableWrapper,
 } from "../../../../components/ui/Table"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
@@ -177,9 +176,9 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
         </div>
       </div>
 
-      <TableWrapper>
+      <>
         <div className="custom-scrollbar relative size-full overflow-auto">
-          <table className="size-full border-collapse">
+          <table className="size-full">
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <HeaderTableRow key={headerGroup.id}>
@@ -188,7 +187,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                       key={header.id}
                       colSpan={header.colSpan}
                       className={cn(
-                        "flex min-w-[136px] flex-1 px-3 py-1.5 font-normal text-muted-foreground lg:px-3 lg:py-2 lg:leading-none",
+                        "flex min-w-[136px] flex-1 bg-white/[0.02] px-3 py-1.5 font-normal text-muted-foreground lg:px-3 lg:py-2 lg:leading-none",
                         { ["justify-end"]: header.id !== "Token" }
                       )}
                     >
@@ -210,15 +209,15 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
               ))}
             </TableHeader>
 
-            <TableBody>
+            <TableBody className="">
               {table.getRowModel().rows.length ? (
-                table.getRowModel().rows.map((row, index) => (
+                table.getRowModel().rows.map((row) => (
                   <tr key={row.id} className="flex w-full">
                     {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
                         className={cn("flex min-w-[136px] flex-1 items-center truncate", {
-                          "border-t border-border-background": index > 0,
+                          "bg-white/[0.02]": cell.column.id === "Token",
                         })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -243,7 +242,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
           showTotal={false}
           showPageSize={false}
         />
-      </TableWrapper>
+      </>
     </>
   )
 }

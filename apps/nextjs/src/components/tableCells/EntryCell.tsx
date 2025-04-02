@@ -42,7 +42,7 @@ const EntryCell = ({ trade, denom = true }: Props) => {
 
       <div className="bg-background-surface3 mx-1.5 h-2 w-px" />
 
-      <p>{formatCurrency(trade.average_price, { abbreviate: true, precision: 2 })}</p>
+      <p>{formatCurrency(trade.entry_price, { abbreviate: true, precision: 2 })}</p>
     </div>
   )
 }

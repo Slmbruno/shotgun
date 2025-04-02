@@ -12,6 +12,7 @@ export type TraderTradesQueryArgs = {
   isOpen: boolean
   offset: number
   sortDir: SortDir
+  sortBy?: string
   limit: number
 }
 
@@ -25,7 +26,9 @@ const useTraderTradesQuery = (baseUrl: string, args: TraderTradesQueryArgs) => {
       url.searchParams.append("offset", args.offset.toString())
       url.searchParams.append("limit", args.limit.toString())
       url.searchParams.append("is_open", args.isOpen.toString())
+
       args.protocol && url.searchParams.append("protocol", args.protocol)
+      args.sortBy && url.searchParams.append("sort_by", args.sortBy)
 
       const res = await fetch(url.toString())
 

@@ -15,21 +15,23 @@ const FRCell = ({ data, protocol }: Props) => {
 
   if (!percentage)
     return (
-      <div className={cn("w-full px-3 py-2 text-end")}>
+      <div className={cn("size-full px-3 py-2 text-end")}>
         <p className="text-muted-foreground">--/--</p>
       </div>
     )
 
   return (
     <div
-      className={cn("w-full px-3 py-2 text-end", {
+      className={cn("size-full px-3 py-2 text-end", {
         "text-muted-foreground": !percentage,
-        "bg-[#56FC93]/35": Number(percentage) < 0,
-        "bg-[#58DB88]/30": Number(percentage) < -0.01,
-        "bg-[#336D4A]/25": Number(percentage) < -0.05,
-        "bg-[#7B2A2A]/25": Number(percentage) > 0,
-        "bg-[#AB3434]/30": Number(percentage) > 0.01,
-        "bg-[#F44747]/35": Number(percentage) > 0.05,
+        "bg-[#94EEB9] bg-opacity-[0.02] text-[#94EEB9]": Number(percentage) < 0,
+        "bg-[#94EEB9] bg-opacity-[0.04] text-[#94EEB9]": Number(percentage) < -0.01,
+        "bg-[#94EEB9] bg-opacity-[0.08] text-[#94EEB9] shadow-[0px_0px_6px_0px_#EC727E80]":
+          Number(percentage) < -0.05,
+        "bg-[#F47180] bg-opacity-[0.02] text-[#F47180]": Number(percentage) > 0,
+        "bg-[#F47180] bg-opacity-[0.04] text-[#F47180]": Number(percentage) > 0.01,
+        "bg-[#F47180] bg-opacity-[0.08] text-[#F47180] shadow-[0px_0px_6px_0px_#75D99C80]":
+          Number(percentage) > 0.05,
       })}
     >
       <p>{formatPercentage(percentage, { decimals: 4 })}</p>

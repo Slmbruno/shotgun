@@ -41,7 +41,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
     walletAddress,
     tokenAddress,
     chain: ChainKeys.SOLANA,
-    limit: 20,
+    limit: 40,
   })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
