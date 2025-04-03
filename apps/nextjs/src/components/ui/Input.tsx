@@ -53,7 +53,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
 
   return (
     <Wrapper className={className} error={error} size={inputSize} disabled={disabled}>
-      {prefix && <span className="ml-3 text-[#ABAEB9]">{prefix}</span>}
+      {prefix && <span className="ml-3 text-muted-foreground">{prefix}</span>}
 
       <input
         ref={ref}

@@ -15,7 +15,6 @@ import { env } from "~/env"
 import AccountMenu from "./AccountMenu"
 import { FeatureEnabled } from "./FeatureEnabled"
 import SearchBar from "./SearchBar"
-import SearchDialog from "./SearchDialog"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/Sheet"
 import WalletsDropdown from "./WalletsDropdown"
 
@@ -81,7 +80,7 @@ const Header = () => {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center px-6">
         <Link href="/perps" className="text-lg font-semibold">
-          <Image src="/ShotgunFun_Logo_White_300.png" width={140} height={80} alt="" />
+          <Image src="/Shotgun.Fun_Logotype_300.svg" width={140} height={80} alt="" />
         </Link>
 
         <nav className="custom-scrollbar scrollbar-hide mx-7 flex h-full items-center gap-4 overflow-auto">
@@ -127,7 +126,7 @@ const Header = () => {
       </div>
 
       <div className="flex items-center gap-3">
-        <SearchDialog />
+        {/* <SearchDialog /> */}
         <AccountMenu />
       </div>
     </div>

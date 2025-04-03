@@ -264,12 +264,12 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                 <Wrapper>
                   <p className="text-muted-foreground">Token</p>
                   <a
-                    href={`https://solscan.io/token/${spotQuery.data?.token.token_address}`}
+                    href={`https://SolscanLogoio/token/${spotQuery.data?.token.token_address}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-1 text-muted-foreground lg:gap-2"
                   >
-                    <Image alt="" className="size-5" src={"/Solscan.svg"} />
+                    <Image alt="" className="size-5" src={"/SolscanLogosvg"} />
                     <p className="underline">Solscan</p>
                     <ArrowUpRight className="size-3" />
                   </a>

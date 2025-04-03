@@ -1,10 +1,11 @@
-import { useMutation } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 
 import handleApiResponse from "@shotgun/utils/api"
 
-const useSpotSearchMutation = (baseUrl: string) => {
-  return useMutation<string | null, unknown, { address: string }>({
-    mutationFn: async ({ address }) => {
+const useSpotSearchQuery = (baseUrl: string, address: string) => {
+  return useQuery<string>({
+    queryKey: ["search-spot-address", address],
+    queryFn: async () => {
       const url = new URL(`${baseUrl}/spot/search-traders`)
 
       url.searchParams.append("wallet_address", address.toString())
@@ -13,7 +14,8 @@ const useSpotSearchMutation = (baseUrl: string) => {
 
       return handleApiResponse(res)
     },
+    enabled: !!address,
   })
 }
 
-export default useSpotSearchMutation
+export default useSpotSearchQuery

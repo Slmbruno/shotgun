@@ -1,187 +1,239 @@
-import React, { useMemo, useRef, useState } from "react"
+import React, { useEffect, useId, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import { Search, X } from "lucide-react"
+import { Info, Search, X } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
-import { useClickOutside } from "../hooks"
-import { useTraderSearchMutation } from "@shotgun/hooks/perps"
-import { useSpotSearchMutation } from "@shotgun/hooks/spot"
+import { useDebounce } from "@shotgun/hooks"
+import { usePerpsSearchQuery } from "@shotgun/hooks/perps"
+import { useSpotSearchQuery } from "@shotgun/hooks/spot"
 
-import { cn } from "@shotgun/utils"
+import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
+
+import { TraderType } from "@shotgun/types"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { perpsApiBaseUrl, spotApiBaseUrl } from "~/constants"
-import Identicon from "./Identicon"
-import { Button, Input } from "./ui"
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "./ui/Dialog"
+import Loader from "./Loader"
+import { Input } from "./ui"
+import { Badge } from "./ui/Badge"
+import { Dialog, DialogContent, DialogTrigger } from "./ui/Dialog"
 
 const SearchBar = () => {
+  const [isLoading, setIsLoading] = useState(false)
   const [query, setQuery] = useState("")
-  const [isValid, setIsValid] = useState(true)
-  const [isHistoryVisible, setIsHistoryVisible] = useState(false)
-  const [showTraderChoiceDialog, setShowTraderChoiceDialog] = useState("")
 
+  const id = useId()
   const router = useRouter()
 
   const [history, setHistory] = useLocalStorageState<string[]>("history", {
     defaultValue: [],
   })
 
-  const inputRef = useRef<HTMLInputElement>(null)
   const searchBarRef = useRef<HTMLDivElement>(null)
 
-  const { mutateAsync: mutatePerp } = useTraderSearchMutation(perpsApiBaseUrl)
-  const { mutateAsync: mutateSpot } = useSpotSearchMutation(spotApiBaseUrl)
+  const debouncedInput = useDebounce(query, 500)
+
+  const perpsQuery = usePerpsSearchQuery(perpsApiBaseUrl, debouncedInput)
+
+  const spotQuery = useSpotSearchQuery(spotApiBaseUrl, debouncedInput)
+
+  useEffect(() => {
+    if ((perpsQuery.isLoading || spotQuery.isLoading) && !isLoading) {
+      setIsLoading(true)
+    }
+
+    if (!perpsQuery.isLoading && !spotQuery.isLoading && isLoading) {
+      setIsLoading(false)
+    }
+  }, [isLoading, perpsQuery.isLoading, spotQuery.isLoading])
 
   const filteredHistory = useMemo(
     () => history.filter((address) => address.includes(query)),
     [history, query]
   )
 
-  const onSuccess = () => {
-    if (!history.includes(query)) {
-      setHistory((prev) => [query, ...prev])
+  const [open, setOpen] = React.useState(false)
+
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault()
+        setOpen((open) => !open)
+      }
     }
-    setQuery("")
-    setIsHistoryVisible(false)
-  }
-
-  const onSubmit = async (query: string) => {
-    if (query === "") return
-
-    const perps = await mutatePerp({ address: query })
-    const spot = await mutateSpot({ address: query })
-
-    if (perps && !spot) {
-      router.push("/perps/" + query)
-      onSuccess()
-      return
-    }
-    if (!perps && spot) {
-      router.push("/spot/" + query)
-      onSuccess()
-
-      return
-    }
-
-    if (perps && spot) {
-      setShowTraderChoiceDialog(perps)
-      return
-    }
-  }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.currentTarget.value.trim() === "" && !isValid) {
-      setIsValid(true)
-    }
-
-    setQuery(e.currentTarget.value.trim())
-  }
-
-  const handleSuggestionClick = async (address: string) => {
-    setQuery(address)
-    await onSubmit(address)
-  }
-
-  useClickOutside(searchBarRef, () => setIsHistoryVisible(false))
+    document.addEventListener("keydown", down)
+    return () => document.removeEventListener("keydown", down)
+  }, [])
 
   return (
     <>
       <div ref={searchBarRef} onClick={(e) => e.stopPropagation()} className="relative">
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault()
-            await onSubmit(query)
-          }}
-        >
-          <Input
-            ref={inputRef}
-            value={query}
-            error={!isValid}
-            onChange={(e) => handleChange(e)}
-            placeholder="Search for an address"
-            onFocus={() => setIsHistoryVisible(true)}
-            prefix={<Search size={16} className="stroke-text-secondary" />}
-            className={cn("w-[230px] !border-none bg-[#1E2034]", {
-              "!rounded-b-none": isHistoryVisible && filteredHistory.length > 0,
-            })}
-          />
-        </form>
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogTrigger asChild>
+            <button className="relative flex h-9 items-center gap-1 rounded-md bg-[#20253C] px-3">
+              <Search className="size-4" />
+              <p className="mr-8 whitespace-nowrap text-muted-foreground">Search for an address</p>
 
-        {isHistoryVisible && filteredHistory.length > 0 && (
-          <div className="rounded-x-xl border-border-secondary absolute z-40 flex w-full flex-col gap-[6px] rounded-b-xl border border-t-transparent bg-background p-2 shadow-[0px_4px_4px_0px_rgba(0,_0,_0,_0.30),_0px_8px__12px_6px_rgba(0,_0,_0,_0.15)]">
-            <div className="mx-[10px] flex items-center gap-1 text-muted-foreground">
-              <p>Previous Searches:</p>
+              <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2 text-muted-foreground">
+                <kbd className="inline-flex h-5 max-h-full items-center rounded bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
+                  ⌘K
+                </kbd>
+              </div>
+            </button>
+          </DialogTrigger>
+
+          <DialogContent className="rounded-lg" closeButton={false}>
+            <div className="*:not-first:mt-2 px-3 pt-3">
+              <div className="relative">
+                <Input
+                  id={id}
+                  className="peer !border-none pe-9 ps-9 text-muted-foreground"
+                  placeholder="Search for an address"
+                  inputClassname="placeholder:text-muted-foreground"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 text-muted-foreground/80 peer-disabled:opacity-50">
+                  {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
+                </div>
+                <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2 text-muted-foreground">
+                  <kbd className="inline-flex h-5 max-h-full items-center rounded px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground hover:bg-white/[0.02]">
+                    ESC
+                  </kbd>
+                </div>
+              </div>
             </div>
 
-            <ul className="custom-scrollbar relative -mr-1 flex max-h-[342px] flex-col gap-[6px] overflow-y-auto pr-1">
-              {filteredHistory.map((address, index) => (
-                <li
-                  key={index}
-                  onClick={async (e) => {
-                    e.preventDefault()
-                    e.stopPropagation()
-                    await handleSuggestionClick(address)
-                  }}
-                  className="group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 hover:bg-hover"
-                >
-                  <div className="flex items-center gap-[10px]">
-                    <div className="border-border-secondary grid size-6 place-items-center overflow-hidden rounded-full border">
-                      <Identicon string={address} size={20} />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">{formatAddress(address)}</p>
-                    </div>
-                  </div>
+            {debouncedInput === "" ? (
+              <div className="flex flex-col gap-2 p-4">
+                <p className="text-muted-foreground/50">Recently Searched (Last 15 days)</p>
 
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setHistory((prev) => [...prev.filter((e) => e !== address)])
-                    }}
-                    className="group hidden rounded-md p-1 group-hover:block"
-                  >
-                    <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+                <ul className="custom-scrollbar relative -mr-1 flex h-[320px] flex-col gap-1 overflow-y-auto pr-1">
+                  {filteredHistory.length === 0 ? (
+                    <div className="grid size-full place-content-center">
+                      <div className="flex items-center gap-1 text-muted-foreground/50">
+                        <Info size={16} />
+                        <p>No addresses searched lately</p>
+                      </div>
+                    </div>
+                  ) : (
+                    filteredHistory.map((address, index) => (
+                      <TraderCard
+                        key={index}
+                        address={address}
+                        traderType={TraderType.PERPS} //TODO
+                        volume={0} // TODO
+                        hasOpenTrade={false}
+                        history
+                        onDelete={(e) => {
+                          e.stopPropagation()
+                          setHistory((prev) => [...prev.filter((e) => e !== address)])
+                        }}
+                        onClick={() => router.push("/perps/" + address)}
+                      />
+                    ))
+                  )}
+                </ul>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2 p-4">
+                <ul className="custom-scrollbar relative -mr-1 flex h-[320px] flex-col gap-1 overflow-y-auto pr-1">
+                  {perpsQuery.data && (
+                    <TraderCard
+                      address={perpsQuery.data}
+                      traderType={TraderType.PERPS}
+                      volume={0} // TODO
+                      hasOpenTrade={false}
+                      onDelete={(e) => {
+                        e.stopPropagation()
+                        setHistory((prev) => [...prev.filter((e) => e !== perpsQuery.data)])
+                      }}
+                      onClick={() => {
+                        router.push("/perps/" + perpsQuery.data)
+                        setOpen(false)
+                      }}
+                    />
+                  )}
+
+                  {spotQuery.data && (
+                    <TraderCard
+                      address={spotQuery.data}
+                      traderType={TraderType.SPOT}
+                      volume={0} // TODO
+                      hasOpenTrade={false}
+                      onDelete={(e) => {
+                        e.stopPropagation()
+                        setHistory((prev) => [...prev.filter((e) => e !== spotQuery.data)])
+                      }}
+                      onClick={() => {
+                        router.push("/spot/" + spotQuery.data)
+                        setQuery("")
+                        setOpen(false)
+                      }}
+                    />
+                  )}
+
+                  {!perpsQuery.data && !spotQuery.data && !isLoading && (
+                    <div className="grid size-full place-content-center">
+                      <div className="flex items-center gap-1 text-muted-foreground/50">
+                        <Info size={16} />
+                        <p>No Address has been found</p>
+                      </div>
+                    </div>
+                  )}
+                </ul>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
-
-      <Dialog open={Boolean(showTraderChoiceDialog)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>What are you seraching for?</DialogTitle>
-          </DialogHeader>
-
-          <DialogFooter>
-            <Button
-              className="w-full"
-              onClick={() => {
-                router.push(`/perps/${showTraderChoiceDialog}`)
-                setShowTraderChoiceDialog("")
-                onSuccess()
-              }}
-            >
-              Perps
-            </Button>
-            <Button
-              className="w-full"
-              onClick={() => {
-                router.push(`/spot/${showTraderChoiceDialog}`)
-                setShowTraderChoiceDialog("")
-                onSuccess()
-              }}
-            >
-              Spot
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </>
   )
 }
 
+function TraderCard({
+  address,
+  volume,
+  onDelete,
+  history = false,
+  traderType,
+  onClick,
+}: {
+  address: string
+  volume: number
+  hasOpenTrade: boolean
+  onDelete: (e: React.MouseEvent<HTMLButtonElement>) => void
+  traderType: TraderType
+  history?: boolean
+  onClick: () => void
+}) {
+  return (
+    <li
+      onClick={onClick}
+      className="group flex cursor-pointer items-center justify-between rounded-md p-2 hover:bg-white/[0.03]"
+    >
+      <div className="flex items-start gap-[10px]">
+        <UserAvatar
+          size={40}
+          address={address}
+          volume={volume} // TODO
+          hasOpenTrade={false}
+        />
+
+        <div>
+          <p>{formatAddress(address)}</p>
+          <p className="text-muted-foreground">{formatAddress(address)}</p>
+        </div>
+
+        <Badge className="bg-[#9BEAFE]/10 text-[#9BEAFE]">{traderType}</Badge>
+      </div>
+
+      {history && (
+        <button onClick={onDelete} className="group hidden rounded-md p-1 group-hover:block">
+          <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
+        </button>
+      )}
+    </li>
+  )
+}
 export default SearchBar
