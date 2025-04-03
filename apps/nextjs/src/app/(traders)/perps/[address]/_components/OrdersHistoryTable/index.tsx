@@ -22,7 +22,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { SortDir, Trade, TradeStatus } from "@shotgun/types"
+import { SortDir, Trade } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -72,7 +72,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
       return Array(10).fill({}) as Trade[]
     }
 
-    return tableData?.response.filter((e) => e.status === TradeStatus.CLOSE) ?? []
+    return tableData?.response ?? []
   }, [isLoading, tableData])
 
   const columnsData = useMemo(

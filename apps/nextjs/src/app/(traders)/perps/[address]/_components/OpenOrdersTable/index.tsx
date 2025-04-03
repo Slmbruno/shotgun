@@ -21,7 +21,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { SortDir, Trade, TradeStatus } from "@shotgun/types"
+import { SortDir, Trade } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
@@ -68,7 +68,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
       return Array(10).fill({}) as Trade[]
     }
 
-    return tableData?.response.filter((e) => e.status === TradeStatus.OPEN) ?? []
+    return tableData?.response ?? []
   }, [isLoading, tableData])
 
   const columnsData = useMemo(
