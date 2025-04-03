@@ -15,7 +15,7 @@ import { useFRQuery } from "@shotgun/hooks/funding-rate"
 
 import ExchangesDialog from "../../../../components/ExchangesDialog"
 import SearchTokenDialog from "../../../../components/SearchTokenDialog"
-import { Image, Input, Skeleton, TabButton } from "../../../../components/ui"
+import { Image, Input, Skeleton } from "../../../../components/ui"
 import {
   HeaderTableRow,
   TableBody,
@@ -26,7 +26,7 @@ import {
 } from "../../../../components/ui/Table"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
+import { ExchangeType } from "@shotgun/types"
 import { FREntry } from "@shotgun/types/funding-rate"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
@@ -145,7 +145,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
     <>
       <div className="mb-3 flex items-center justify-between p-3 lg:mb-5 lg:p-0">
         <div className="flex items-center gap-3">
-          {Object.values(ExchangeType).map((tab, index) => (
+          {/* {Object.values(ExchangeType).map((tab, index) => (
             <TabButton
               key={index}
               secondary
@@ -154,7 +154,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
             >
               {exchangeTypeLabelMap[tab]}
             </TabButton>
-          ))}
+          ))} */}
         </div>
 
         <div className="flex items-center gap-4">

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { Pen } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -57,7 +58,10 @@ const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit List</DialogTitle>
+          <DialogTitle className="flex items-center gap-4">
+            <Pen className="size-4 stroke-muted-foreground" />
+            Rename List
+          </DialogTitle>
         </DialogHeader>
 
         <form
@@ -66,7 +70,7 @@ const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
         >
           <div className="p-4">
             <div className="mb-3 text-sm">
-              <label>Name</label>{" "}
+              <label>Rename this list</label>{" "}
               <span
                 className={`mt-1 text-sm text-red-400 ${errors.name?.message ? "" : "invisible"}`}
               >
@@ -78,12 +82,10 @@ const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline" className="w-full">
-                Cancel
-              </Button>
+              <Button variant="outline">Cancel</Button>
             </DialogClose>
 
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+            <Button type="submit" disabled={isSubmitting}>
               Save
             </Button>
           </DialogFooter>

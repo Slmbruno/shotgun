@@ -147,36 +147,38 @@ function List({ list, index, className }: ListProps) {
         </p>
       </div>
 
-      <Popover open={isOpen} onOpenChange={setIsOpen}>
-        <PopoverTrigger onClick={(e) => e.stopPropagation()} className="group p-[10px]">
-          <Ellipsis size={16} className="stroke-muted-foreground group-hover:stroke-white" />
-        </PopoverTrigger>
+      {index > 0 && (
+        <Popover open={isOpen} onOpenChange={setIsOpen}>
+          <PopoverTrigger onClick={(e) => e.stopPropagation()} className="group p-[10px]">
+            <Ellipsis size={16} className="stroke-muted-foreground group-hover:stroke-white" />
+          </PopoverTrigger>
 
-        <PopoverContent align="end" className="!p-1">
-          <div className="flex flex-col">
-            <EditListDialog id={list._id} name={list.name} onSubmitClick={() => setIsOpen(false)}>
-              <DialogTrigger
-                onClick={(e) => e.stopPropagation()}
-                className="flex w-full items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
+          <PopoverContent align="end" className="!p-1">
+            <div className="flex flex-col">
+              <EditListDialog id={list._id} name={list.name} onSubmitClick={() => setIsOpen(false)}>
+                <DialogTrigger
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex w-full items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
+                >
+                  <p>Rename</p>
+                  <Pen size={16} />
+                </DialogTrigger>
+              </EditListDialog>
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation()
+                  handleClick()
+                }}
+                className="flex items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
               >
-                <p>Rename</p>
-                <Pen size={16} />
-              </DialogTrigger>
-            </EditListDialog>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation()
-                handleClick()
-              }}
-              className="flex items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
-            >
-              <p className="text-[#F47180]">Delete</p>
-              <Trash size={16} className="stroke-[#F47180]" />
-            </button>
-          </div>
-        </PopoverContent>
-      </Popover>
+                <p className="text-[#F47180]">Delete</p>
+                <Trash size={16} className="stroke-[#F47180]" />
+              </button>
+            </div>
+          </PopoverContent>
+        </Popover>
+      )}
     </div>
   )
 }
