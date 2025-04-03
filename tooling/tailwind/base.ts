@@ -56,7 +56,10 @@ export default {
         input: {
           DEFAULT: "",
         },
-        destructive: { DEFAULT: "#FA4D56" },
+        destructive: {
+          DEFAULT: "#331F2D",
+          foreground: "#F47180",
+        },
 
         // extended beyond shadcn
         hover: {

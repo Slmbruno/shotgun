@@ -3,13 +3,13 @@
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronDown, Plus } from "lucide-react"
+import { ChevronDown, Plus, Wallet } from "lucide-react"
 
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import Identicon from "./Identicon"
-import { Separator } from "./ui"
+import { Button, Separator } from "./ui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -68,7 +68,10 @@ const WalletsDropdown = () => {
           align="end"
         >
           <DropdownMenuRadioGroup value={selectedIndex} onValueChange={setSelectedIndex}>
-            <p className="p-1.5 font-semibold">Select Executing Wallet</p>
+            <div className="flex items-center gap-3 p-1.5">
+              <Wallet size={16} />
+              <p>Select Executing Wallet</p>
+            </div>
 
             <Separator />
 
@@ -92,7 +95,7 @@ const WalletsDropdown = () => {
                     </div>
                   </div>
 
-                  <p className="text-muted-foreground">102 SOL</p>
+                  <p className="text-xs text-muted-foreground">102 SOL</p>
                 </div>
               </DropdownMenuRadioItem>
             ))}
@@ -100,13 +103,14 @@ const WalletsDropdown = () => {
 
           <Separator />
 
-          <Link
-            href="/settings?tab=wallet-management"
-            className="flex cursor-pointer items-center gap-2 p-1.5"
-          >
-            <Plus size={16} />
-            <span className="text-sm font-medium">Add Wallet</span>
-          </Link>
+          <div className="w-full p-3">
+            <Button asChild variant="outline" className="w-full">
+              <Link href="/settings?tab=wallet-management">
+                <Plus size={16} />
+                <span className="text- bg-muted-foreground text-sm font-medium">Add Wallet</span>
+              </Link>
+            </Button>
+          </div>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

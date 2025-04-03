@@ -69,7 +69,7 @@ const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
           className="custom-scrollbar flex flex-col overflow-y-auto"
         >
           <div className="p-4">
-            <div className="mb-3 text-sm">
+            <div className="mb-2 text-sm">
               <label>Rename this list</label>{" "}
               <span
                 className={`mt-1 text-sm text-red-400 ${errors.name?.message ? "" : "invisible"}`}
