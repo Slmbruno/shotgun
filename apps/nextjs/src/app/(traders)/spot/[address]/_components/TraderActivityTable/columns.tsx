@@ -106,8 +106,8 @@ export const columns = [
   columnHelper.display({
     header: "Tx",
     cell: ({ row }) => (
-      <a href={`https://SolscanLogoio/tx/${row.original.transaction_id}`} target="_blank">
-        <Image src="/SolscanLogosvg" alt="Solscan" width={16} height={16} />
+      <a href={`https://solscan.io/tx/${row.original.transaction_id}`} target="_blank">
+        <Image src="/SolscanLogo.svg" alt="Solscan" width={16} height={16} />
       </a>
     ),
   }),

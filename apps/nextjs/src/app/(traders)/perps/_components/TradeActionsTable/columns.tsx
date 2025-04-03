@@ -124,7 +124,7 @@ export const columns = [
     cell: ({ row }) => (
       // TODO: add solscan, arbiscan, etc.
       <a href={`https://arbiscan.io/tx/${row.original.tx_hash}`} target="_blank">
-        <Image src="/SolscanLogosvg" alt="Solscan" width={16} height={16} />
+        <Image src="/SolscanLogo.svg" alt="Solscan" width={16} height={16} />
       </a>
     ),
   }),
