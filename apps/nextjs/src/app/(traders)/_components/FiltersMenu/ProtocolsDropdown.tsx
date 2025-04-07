@@ -29,12 +29,12 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
           <div className="flex items-center">
             {selectedProtocols.map((entry) => (
               <Image
-                key={entry}
                 alt=""
+                key={entry}
                 width={16}
                 height={16}
                 src={PROTOCOLS[entry].image}
-                className="size-4 rounded-full border border-border"
+                className="size-4 rounded-full"
               />
             ))}
           </div>
@@ -43,7 +43,7 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="end" className="w-[274px] border border-border p-1">
+      <PopoverContent align="end">
         {envEnabledProtocols.map((entry) => (
           <button
             className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-muted-foreground outline-none hover:bg-hover-secondary hover:text-white lg:text-sm"

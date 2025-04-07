@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import Link from "next/link"
+import { CircleUserRound } from "lucide-react"
 
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -7,7 +8,7 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import ConnectButton from "./ConnectButton"
 import { FeatureEnabled } from "./FeatureEnabled"
 import LogoutDialog from "./LogoutDialog"
-import { Button, Image } from "./ui"
+import { Button } from "./ui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,8 +31,9 @@ const AccountMenu = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" className="!size-9 !p-0">
-          <Image src={profile.profile_pic} className="size-full shrink-0 rounded-md p-px" />
+        <Button variant="ghost" size="icon" className="!p-2.5">
+          <CircleUserRound size={16} />
+          {/* <Image src={profile.profile_pic} className="size-full shrink-0 rounded-md p-px" /> */}
         </Button>
       </DropdownMenuTrigger>
 

@@ -56,16 +56,20 @@ const SpotTraderStats = ({ address }: { address: string }) => {
         <p className="font-medium">Realised PnL</p>
 
         <Select
-          disabled={availableTiers.isLoading}
           defaultValue={tier}
+          disabled={availableTiers.isLoading}
           onValueChange={(val) => setParams({ tier: val as Tier })}
         >
-          <SelectTrigger size="sm" className="lg:w-20">
+          <SelectTrigger size="sm" className="">
             <SelectValue placeholder="Tier" />
           </SelectTrigger>
-          <SelectContent>
-            {availableTiers.data?.map((entry) => (
-              <SelectItem key={entry} value={entry}>
+          <SelectContent align="end">
+            {Object.values(Tier).map((entry) => (
+              <SelectItem
+                key={entry}
+                value={entry}
+                disabled={!availableTiers.data?.includes(entry)}
+              >
                 {tierLabelMap[entry]}
               </SelectItem>
             ))}
