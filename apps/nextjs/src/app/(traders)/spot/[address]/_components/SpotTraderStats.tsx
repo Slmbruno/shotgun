@@ -80,7 +80,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
       <div className="mb-4 mt-3 flex justify-between">
         <div className="flex items-center gap-2">
           {statsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-32" />
+            <Skeleton className="flex h-4 w-32" />
           ) : (
             <Cell
               value={statsQuery.data?.pnl}
@@ -105,7 +105,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <p className="text-muted-foreground">Unr. PnL</p>
 
           {unrStatsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-32" />
+            <Skeleton className="flex h-4 w-32" />
           ) : (
             <Cell value={unrStatsQuery.data?.unrealized_pnl} />
           )}
@@ -115,7 +115,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <p className="text-muted-foreground">Unr. ROI</p>
 
           {unrStatsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-32" />
+            <Skeleton className="flex h-4 w-32" />
           ) : (
             <Cell percentage value={unrStatsQuery.data?.unrealized_roi} />
           )}
@@ -125,7 +125,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <div>
             <p className="text-muted-foreground">Trades</p>
             {statsQuery.isLoading ? (
-              <Skeleton className="flex h-5 w-32" />
+              <Skeleton className="flex h-4 w-32" />
             ) : (
               <div className="flex items-end">
                 <p className="pr-2">{Number(statsQuery.data?.total_trades)} </p>
@@ -143,7 +143,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <p className="text-muted-foreground">Win Rate</p>
 
           {statsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-32" />
+            <Skeleton className="flex h-4 w-32" />
           ) : (
             <Cell percentage colorCoded={false} value={statsQuery.data?.win_rate} />
           )}
@@ -157,7 +157,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <p>Last Trade</p>
 
           {statsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-full" />
+            <Skeleton className="flex h-4 w-full" />
           ) : (
             <p>{getTimeDifference(statsQuery.data?.last_trade ?? 0)}</p>
           )}
@@ -167,7 +167,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <p>Moonshots</p>
 
           {unrStatsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-full" />
+            <Skeleton className="flex h-4 w-full" />
           ) : (
             <p>{unrStatsQuery.data?.moonshots}</p>
           )}
@@ -177,7 +177,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <p>Avg. Order</p>
 
           {statsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-full" />
+            <Skeleton className="flex h-4 w-full" />
           ) : (
             <p>{formatCurrency(statsQuery.data?.avg_order ?? 0)}</p>
           )}
@@ -187,7 +187,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <p>Runtime</p>
 
           {statsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-full" />
+            <Skeleton className="flex h-4 w-full" />
           ) : (
             <p>
               {statsQuery.data ? getTimeDifference(statsQuery.data.runtime) : <span>--/--</span>}

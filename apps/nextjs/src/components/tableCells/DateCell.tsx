@@ -11,6 +11,7 @@ const DateCell = ({ timestamp }: Props) => {
   return (
     <p className="text-muted-foreground">
       {formatDate(timestamp, {
+        year: "numeric",
         day: "2-digit",
         month: "short",
         hour: "2-digit",

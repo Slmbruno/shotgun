@@ -66,7 +66,7 @@ const SpotTable = ({ query }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-9 w-full" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
         : columns,
     [isLoading]
   )

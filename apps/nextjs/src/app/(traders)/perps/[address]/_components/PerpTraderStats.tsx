@@ -46,7 +46,7 @@ const PerpTraderStats = () => {
     <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
       <p className="whitespace-nowrap">{title}</p>
 
-      {tierStatsQuery.isLoading ? <Skeleton className="flex h-5 w-full" /> : children}
+      {tierStatsQuery.isLoading ? <Skeleton className="flex h-4 w-full" /> : children}
     </div>
   )
 

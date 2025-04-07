@@ -31,6 +31,7 @@ const TimeCell = ({ action }: Props) => {
       <Text style={{ color: "#5689D6", textDecorationLine: "underline" }}>
         {formatDate(action.block_time)} |{" "}
         {formatTime(action.block_time, {
+          year: "numeric",
           hour: "numeric",
           minute: "numeric",
           hour12: false,

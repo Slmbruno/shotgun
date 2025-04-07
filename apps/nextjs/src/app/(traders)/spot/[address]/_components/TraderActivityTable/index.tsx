@@ -64,7 +64,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-8 w-full" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
         : columns,
     [isLoading]
   )
@@ -100,7 +100,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 52, //estimate row height for accurate scrollbar dragging
+    estimateSize: () => 40, //estimate row height for accurate scrollbar dragging
     getScrollElement: () => tableContainerRef.current,
     //measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
@@ -139,7 +139,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
 
       <div
         ref={tableContainerRef}
-        className={cn("relative size-full overflow-auto")}
+        className={cn("custom-scrollbar relative size-full overflow-auto")}
         onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
       >
         <table className={cn("size-full caption-bottom border-collapse")}>
