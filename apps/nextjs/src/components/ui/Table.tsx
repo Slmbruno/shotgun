@@ -132,6 +132,7 @@ type Props = {
   label?: string
   classname?: string
   resetPagination?: () => void
+  pageCap?: number
 }
 
 // TODO: review
@@ -152,6 +153,7 @@ const TableFooter = React.forwardRef<
       showPageSize = true,
       resetPagination,
       setParams,
+      pageCap = 3,
       ...props
     },
     ref
@@ -162,8 +164,8 @@ const TableFooter = React.forwardRef<
     const pageNumberIs0 = !hasData || total === 0
 
     const totalPages = Math.ceil((total ?? 0) / pageSize)
-    const startPage = Math.max(0, Math.min(page - 1, totalPages - 3))
-    const pages = Array.from({ length: 3 }, (_, i) => startPage + i)
+    const startPage = Math.max(0, Math.min(page - 1, totalPages - pageCap))
+    const pages = Array.from({ length: pageCap }, (_, i) => startPage + i)
 
     return (
       <div
@@ -265,7 +267,7 @@ const TableFooter = React.forwardRef<
                     <PaginationEllipsis />
                   </PaginationItem>
                 </>
-              ) : totalPages <= 3 ? (
+              ) : totalPages <= pageCap ? (
                 Array.from({ length: totalPages }, (_, i) => (
                   <PaginationItem key={i}>
                     <PaginationLink

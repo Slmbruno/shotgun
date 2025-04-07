@@ -192,6 +192,7 @@ const PerpsTable = ({ query }: Props) => {
       <TableFooter
         page={page}
         pageSize={pageSize}
+        pageCap={2}
         isLoading={isLoading}
         total={tableData?.total}
         hasData={Boolean(tableData)}

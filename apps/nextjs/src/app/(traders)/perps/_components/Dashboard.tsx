@@ -78,7 +78,7 @@ const Dashboard = () => {
               />
             </Card>
 
-            <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
+            <Card title="Insights" className="max-h-[501px] min-h-0 flex-1" Icon={Compass}>
               <TraderInsights query={insightsQuery} />
             </Card>
           </div>
@@ -89,7 +89,7 @@ const Dashboard = () => {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="flex items-center justify-between border-b border-border-background p-2 lg:p-0">
+      <div className="border-border-background flex items-center justify-between border-b p-2 lg:p-0">
         <Select
           defaultValue={tab}
           onValueChange={(val) => setParams({ tab: val as "discovery" | "favorites" })}
