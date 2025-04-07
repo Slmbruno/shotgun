@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React from "react"
 import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import variablePie from "highcharts/modules/variable-pie"
@@ -10,7 +10,9 @@ import NoDataOverlay from "~/components/NoDataOverlay"
 import { Skeleton } from "~/components/ui"
 
 import { cn } from "@shotgun/utils"
-import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { formatPercentage } from "@shotgun/utils/format"
+
+import { defaultChartOptions } from "~/constants/charts"
 
 // Initialize the variable pie module
 if (typeof Highcharts === "object") {
@@ -18,13 +20,6 @@ if (typeof Highcharts === "object") {
 }
 
 const COLORS = ["#31468B", "#ACD0FB", "#384B89", "#8398DC", "#5E79D0", "#7392F6"]
-
-/* pointer-events-none is important to preserve the chart interactivity */
-const Overlay: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <div className="pointer-events-none absolute left-1/2 top-1/2 flex max-w-[110px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center text-center">
-    <div className="relative w-full">{children}</div>
-  </div>
-)
 
 type AssetIndicatorProps = {
   label?: string
@@ -53,8 +48,6 @@ interface Props {
 }
 
 const PieChart = ({ data, totalValue, isLoading }: Props) => {
-  const [currentItem, setCurrentItem] = useState<Highcharts.PointOptionsObject | null>(null)
-
   const { formatCurrency } = useCurrencyFormatter()
 
   const options: Highcharts.Options = {
@@ -62,7 +55,25 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
     subtitle: { text: "" },
     legend: { enabled: false },
     credits: { enabled: false },
-    tooltip: { enabled: false },
+    tooltip: {
+      ...defaultChartOptions.tooltip,
+      enabled: true,
+      formatter: function (this) {
+        const point = this.point as unknown as Highcharts.PointOptionsObject & { label: string }
+
+        const color = typeof point.color === "string" ? point.color : "#606B83"
+        const value = formatCurrency(point.y ?? 0, { abbreviate: true })
+        const label = point.label
+
+        return `<div style="display: flex; align-items: center;">
+          <div style="width: 8px; height: 8px; border-radius: 2px; background-color: ${color}; margin-right: 8px;"></div>
+          <div  style="display: flex; align-items: center; gap: 4px;">
+            <div style="font-weight: 400; color: #B2BAC7;">${label}</div>
+            <div style="font-weight: 400;">${value}</div>
+          </div>
+        </div>`
+      },
+    },
     exporting: { enabled: false },
     accessibility: { enabled: true },
     chart: {
@@ -83,13 +94,6 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
         borderColor: "#1B1F30",
         colors: COLORS,
         dataLabels: { enabled: false },
-        point: {
-          events: {
-            mouseOver: function () {
-              setCurrentItem(this)
-            },
-          },
-        },
       },
     ],
   }
@@ -105,26 +109,6 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
           <Loader contained />
         ) : (
           <HighchartsReact highcharts={Highcharts} options={options} />
-        )}
-
-        {isLoading ? null : data.length === 0 ? (
-          <Overlay>
-            <p className="mb-1 font-semibold text-muted-foreground">N / A</p>
-            <p className="text-xs text-muted-foreground">N / A</p>
-          </Overlay>
-        ) : (
-          <>
-            {currentItem?.y && (
-              <Overlay>
-                <p className="mb-1 font-semibold">
-                  {formatCurrency(currentItem.y, { abbreviate: true })}
-                </p>
-                <p className="truncate text-xs text-muted-foreground">
-                  {`${formatAmount(currentItem.x, { abbreviate: true })} ${currentItem.label}`}
-                </p>
-              </Overlay>
-            )}
-          </>
         )}
       </div>
 

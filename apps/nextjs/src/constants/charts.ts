@@ -15,7 +15,7 @@ export const defaultChartOptions: Highcharts.Options = {
   subtitle: { text: "" },
   legend: {
     enabled: false,
-    itemStyle: { color: "#A9B0D1" },
+    itemStyle: { color: "#B2BAC7" },
     itemHoverStyle: { color: "white" },
   },
   credits: { enabled: false },
@@ -41,7 +41,9 @@ export const defaultChartOptions: Highcharts.Options = {
     shared: true,
     shadow: false,
     useHTML: true,
-    backgroundColor: "#25293D",
+    backgroundColor: "#23283D",
+    borderWidth: 1,
+    borderColor: "#FFFFFF08",
     style: { zIndex: 9999, color: "#FFFFFF" },
   },
 }
