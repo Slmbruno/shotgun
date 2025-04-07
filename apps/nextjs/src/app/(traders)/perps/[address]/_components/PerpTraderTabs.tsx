@@ -87,6 +87,7 @@ const PerpTraderTabs = () => {
           role="perps-trader-tab"
           className="w-full overflow-scroll lg:w-fit lg:overflow-hidden"
           activeTab={tab}
+          badge={openTradesQuery.data?.total}
           onChange={(tab) => void setParams({ tab })}
           onClick={() => void setParams({ page: 0, pageSize: 20 })}
           tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
