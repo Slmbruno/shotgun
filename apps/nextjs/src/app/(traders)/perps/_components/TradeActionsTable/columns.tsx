@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowBigDown, ArrowBigUp, ArrowRightLeft, Circle, Square, X } from "lucide-react"
+import { ArrowBigDown, ArrowBigUp, ArrowRightLeft, Circle, Skull, X } from "lucide-react"
 
 import { Cell, DateCell } from "../../../../../components/tableCells"
 import Identicon from "~/components/Identicon"
@@ -51,15 +51,15 @@ export const columns = [
             })}
           >
             {row.original.type === "LIQUIDATE" ? (
-              <Badge>
-                <Square size={12} />
+              <>
+                <Skull size={12} />
                 <p className="capitalize">{row.original.type.toLowerCase()}</p>
-              </Badge>
+              </>
             ) : row.original.type === "MODIFY_COLLATERAL" ? (
-              <Badge>
+              <>
                 <ArrowRightLeft size={12} />
                 <p className="capitalize">Modified</p>
-              </Badge>
+              </>
             ) : (
               <>
                 <X size={12} />
@@ -81,7 +81,8 @@ export const columns = [
       return (
         <Badge
           className={cn("gap-0.5", {
-            "bg-[#E9595C]/10 text-[#E9595C]": row.original.type === "DECREASE",
+            "bg-[#E9595C]/10 text-[#E9595C]":
+              row.original.type === "DECREASE" || row.original.type === "LIQUIDATE",
             "bg-[#94EEB9]/10 text-[#94EEB9]": row.original.type === "INCREASE",
             "bg-[#F6CF88]/10 text-[#F6CF88]": row.original.type === "MODIFY_COLLATERAL",
           })}
@@ -90,6 +91,8 @@ export const columns = [
             <ArrowBigDown size={12} />
           ) : row.original.type === "INCREASE" ? (
             <ArrowBigUp size={12} />
+          ) : row.original.type === "LIQUIDATE" ? (
+            <Skull size={12} />
           ) : (
             <ArrowRightLeft size={12} />
           )}
