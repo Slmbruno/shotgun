@@ -63,7 +63,7 @@ const SpotTraderHeader = () => {
 
           <div className="flex items-center gap-2">
             {spotAddressStatsQuery.isLoading ? (
-              <Skeleton className="flex size-10 rounded-full" />
+              <Skeleton className="flex size-8 rounded-full" />
             ) : (
               <UserAvatar
                 size={32}
