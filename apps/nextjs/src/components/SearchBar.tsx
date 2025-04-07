@@ -10,6 +10,7 @@ import { useSpotSearchQuery } from "@shotgun/hooks/spot"
 import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 
 import { TraderType } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { perpsApiBaseUrl, spotApiBaseUrl } from "~/constants"
@@ -25,9 +26,10 @@ const SearchBar = () => {
   const id = useId()
   const router = useRouter()
 
-  const [history, setHistory] = useLocalStorageState<string[]>("history", {
-    defaultValue: [],
-  })
+  const [history, setHistory] = useLocalStorageState<{ address: string; type: TraderType }[]>(
+    "serach-history",
+    { defaultValue: [] }
+  )
 
   const searchBarRef = useRef<HTMLDivElement>(null)
 
@@ -48,7 +50,7 @@ const SearchBar = () => {
   }, [isLoading, perpsQuery.isLoading, spotQuery.isLoading])
 
   const filteredHistory = useMemo(
-    () => history.filter((address) => address.includes(query)),
+    () => history.filter((entry) => entry.address.includes(query)),
     [history, query]
   )
 
@@ -117,19 +119,26 @@ const SearchBar = () => {
                       </div>
                     </div>
                   ) : (
-                    filteredHistory.map((address, index) => (
+                    filteredHistory.map((entry, index) => (
                       <TraderCard
                         key={index}
-                        address={address}
-                        traderType={TraderType.PERPS} //TODO
+                        address={entry.address}
+                        traderType={entry.type}
                         volume={0} // TODO
                         hasOpenTrade={false}
                         history
                         onDelete={(e) => {
                           e.stopPropagation()
-                          setHistory((prev) => [...prev.filter((e) => e !== address)])
+                          setHistory((prev) => [...prev.filter((e) => e.address !== entry.address)])
                         }}
-                        onClick={() => router.push("/perps/" + address)}
+                        onClick={() => {
+                          router.push(
+                            entry.type === TraderType.PERPS
+                              ? "/perps/" + entry.address
+                              : "/spot/" + entry.address
+                          )
+                          setOpen(false)
+                        }}
                       />
                     ))
                   )}
@@ -146,10 +155,15 @@ const SearchBar = () => {
                       hasOpenTrade={false}
                       onDelete={(e) => {
                         e.stopPropagation()
-                        setHistory((prev) => [...prev.filter((e) => e !== perpsQuery.data)])
+                        setHistory((prev) => [...prev.filter((e) => e.address !== perpsQuery.data)])
                       }}
                       onClick={() => {
                         router.push("/perps/" + perpsQuery.data)
+                        setQuery("")
+                        setHistory((prev) => [
+                          ...prev,
+                          { address: perpsQuery.data, type: TraderType.PERPS },
+                        ])
                         setOpen(false)
                       }}
                     />
@@ -163,11 +177,15 @@ const SearchBar = () => {
                       hasOpenTrade={false}
                       onDelete={(e) => {
                         e.stopPropagation()
-                        setHistory((prev) => [...prev.filter((e) => e !== spotQuery.data)])
+                        setHistory((prev) => [...prev.filter((e) => e.address !== spotQuery.data)])
                       }}
                       onClick={() => {
                         router.push("/spot/" + spotQuery.data)
                         setQuery("")
+                        setHistory((prev) => [
+                          ...prev,
+                          { address: spotQuery.data, type: TraderType.SPOT },
+                        ])
                         setOpen(false)
                       }}
                     />
@@ -225,7 +243,14 @@ function TraderCard({
           <p className="text-muted-foreground">{formatAddress(address)}</p>
         </div>
 
-        <Badge className="bg-[#9BEAFE]/10 text-[#9BEAFE]">{traderType}</Badge>
+        <Badge
+          className={cn({
+            "bg-[#9BEAFE]/10 text-[#9BEAFE]": traderType === TraderType.PERPS,
+            "bg-[#9BAFFE]/10 text-[#9BAFFE]": traderType === TraderType.SPOT,
+          })}
+        >
+          {traderType}
+        </Badge>
       </div>
 
       {history && (
