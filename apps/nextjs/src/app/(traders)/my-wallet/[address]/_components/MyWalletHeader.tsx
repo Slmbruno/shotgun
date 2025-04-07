@@ -4,7 +4,6 @@ import { ChevronUp, EllipsisVertical, Share2 } from "lucide-react"
 
 import useMyWalletParams from "../_hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import usePerpTraderParams from "~/app/(traders)/perps/[address]/_hooks/usePerpTraderParams"
 
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
 import WithdrawDialog from "~/app/(account)/_components/WithdrawDialog"
@@ -15,15 +14,7 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Button, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select"
 
-import { Tier, tierLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -32,7 +23,6 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const MyWalletHeader = () => {
   const [tab, setTab] = useMyWalletParams()
-  const [{ tier }, setParams] = usePerpTraderParams()
 
   const [showAdvancedView, setShowAdvancedView] = useState(false)
 
@@ -72,18 +62,6 @@ const MyWalletHeader = () => {
                 </div>
               )}
             </FeatureEnabled>
-            <Select defaultValue={tier} onValueChange={(val) => setParams({ tier: val as Tier })}>
-              <SelectTrigger className="lg:w-24">
-                <SelectValue placeholder="Sort By" />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.values(Tier).map((entry) => (
-                  <SelectItem key={entry} value={entry}>
-                    {tierLabelMap[entry]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
             <TabSwitch
               role="perps-spot-switch"
               activeTab={tab}
