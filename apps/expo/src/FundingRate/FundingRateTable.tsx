@@ -121,7 +121,7 @@ const FundingRateTable = () => {
                           // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-require-imports
                           require(`~/../assets/images/protocols/GMX_V1-logo.png`)
                         }
-                        className="size-4 rounded-full border border-border"
+                        className="size-4 rounded-full"
                       />
 
                       <Text>{PROTOCOLS[key].name}</Text>
@@ -141,7 +141,7 @@ const FundingRateTable = () => {
               showsVerticalScrollIndicator={false}
               renderItem={({ item }) => {
                 return (
-                  <TableRow className={cn("active:bg-secondary items-center")}>
+                  <TableRow className={cn("items-center active:bg-secondary")}>
                     <TableCell style={{ width: columnWidths[0] }} className="!p-0">
                       <View className="flex-row items-center gap-1.5 px-3 py-2">
                         <Pressable onPress={() => toggleFRFavorite(item.token.denom)}>

@@ -95,7 +95,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
             <Image
               alt=""
               src={row.original.token.image ?? undefined}
-              className="size-4 rounded-full border border-border"
+              className="size-4 rounded-full"
             />
             <p>{row.original.token.denom}</p>
           </div>
@@ -108,11 +108,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
             id: PROTOCOLS[key].name,
             header: () => (
               <div className="flex w-full items-center gap-2">
-                <Image
-                  alt=""
-                  src={PROTOCOLS[key].image}
-                  className="size-4 rounded-full border border-border"
-                />
+                <Image alt="" src={PROTOCOLS[key].image} className="size-4 rounded-full" />
                 <p>{PROTOCOLS[key].name}</p>
               </div>
             ),

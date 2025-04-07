@@ -269,7 +269,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                     rel="noopener noreferrer"
                     className="group flex items-center gap-1 text-muted-foreground lg:gap-2"
                   >
-                    <Image alt="" className="size-5" src={"/SolscanLogo.svg"} />
+                    <Image alt="" className="size-5" src={"/Solscan-logo.svg"} />
                     <p className="underline">Solscan</p>
                     <ArrowUpRight className="size-3" />
                   </a>

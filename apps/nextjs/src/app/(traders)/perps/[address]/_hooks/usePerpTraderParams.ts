@@ -33,7 +33,7 @@ const usePerpTraderParams = () => {
   return useQueryStates({
     protocol: parseAsStringEnum(envEnabledProtocols),
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
+    pageSize: parseAsInteger.withDefault(50),
     closedTradeId: parseAsString,
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     tab: parseAsStringLiteral(tabs),

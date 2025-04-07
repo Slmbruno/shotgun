@@ -31,7 +31,7 @@ const StatsGroup = ({ title, query }: Props) => {
                     <Image
                       alt=""
                       src={PROTOCOLS[protocol as ProtocolKeys].image}
-                      className="border-border-secondary size-4 rounded-full border"
+                      className="size-4 rounded-full"
                     />
                     <p className="text-muted-foreground">{protocol}</p>
                   </div>
