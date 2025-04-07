@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQueries } from "@tanstack/react-query"
 
 import { ChainKeys } from "@shotgun/types/chains"
 import { WalletIntegration, WalletToken } from "@shotgun/types/pulsar"
@@ -9,26 +9,49 @@ interface PortfolioData {
   integrations: { stats: WalletIntegration[] }
 }
 
+interface CombinedResult {
+  isLoading: boolean
+  data: PortfolioData
+}
+
 export const usePulsarApi = (
   baseUrl: string,
   address: string,
-  chain: ChainKeys,
+  chains: ChainKeys[],
   authToken?: string
-) => {
-  return useQuery<PortfolioData>({
-    queryKey: ["pulsarApi", address, chain],
+): CombinedResult => {
+  const results = useQueries({
+    queries: chains.map((chain) => ({
+      queryKey: ["pulsarApi", address, chain],
+      queryFn: async () => {
+        const url = new URL(`${baseUrl}/wallet/${address}/balances`)
 
-    queryFn: async () => {
-      const url = new URL(`${baseUrl}/wallet/${address}/balances`)
+        url.searchParams.append("chain", chain)
+        authToken && url.searchParams.append("auth_token", authToken)
 
-      url.searchParams.append("chain", chain)
-      authToken && url.searchParams.append("auth_token", authToken)
+        const res = await fetch(url.toString())
 
-      const res = await fetch(url.toString())
-
-      return handleApiResponse(res)
-    },
+        return handleApiResponse<PortfolioData>(res)
+      },
+    })),
   })
+
+  const combinedData: PortfolioData = {
+    tokens: { stats: [] },
+    integrations: { stats: [] },
+  }
+
+  results.forEach((query) => {
+    if (!query.data) return
+
+    combinedData.tokens.stats.push(...query.data.tokens.stats)
+    combinedData.integrations.stats.push(...query.data.integrations.stats)
+  })
+
+  return {
+    isLoading: results.some((query) => query.isLoading),
+    data: combinedData,
+  }
 }
 
 export default usePulsarApi

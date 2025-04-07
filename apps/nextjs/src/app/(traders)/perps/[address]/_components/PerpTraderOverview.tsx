@@ -17,7 +17,6 @@ import {
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
-import { ChainKeys } from "@shotgun/types/chains"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
@@ -52,12 +51,11 @@ const PerpTraderOverview = () => {
       perpsAllTimeStatsQuery.data?.protocols.includes(entry)
     )
 
-    // TODO: pass all available chains
-    if (availableProtocols[0]) {
-      return PROTOCOLS[availableProtocols[0]].chain ?? ChainKeys.ARBITRUM
+    if (availableProtocols.length === 0) {
+      return envEnabledProtocols.map((protocol) => PROTOCOLS[protocol].chain)
     }
 
-    return ChainKeys.ARBITRUM // TODO: remove default
+    return availableProtocols.map((protocol) => PROTOCOLS[protocol].chain)
   }, [perpsAllTimeStatsQuery.data?.protocols])
 
   if (isDesktop) {
@@ -72,7 +70,7 @@ const PerpTraderOverview = () => {
         </Card>
 
         <Card>
-          <PortfolioStats traderAddress={address} chain={availableChains} />
+          <PortfolioStats traderAddress={address} chains={availableChains} />
         </Card>
       </div>
     )
@@ -95,7 +93,7 @@ const PerpTraderOverview = () => {
           </CarouselItem>
 
           <CarouselItem>
-            <PortfolioStats traderAddress={address} chain={availableChains} />
+            <PortfolioStats traderAddress={address} chains={availableChains} />
           </CarouselItem>
         </CarouselContent>
 

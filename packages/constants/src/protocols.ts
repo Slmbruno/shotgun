@@ -30,6 +30,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.CME]: {
     key: ProtocolKeys.CME,
     name: "CME",
+    chain: ChainKeys.ARBITRUM,
     chainName: "CME",
     image: "/protocols/CME-logo.png",
     noFR: true,
@@ -37,12 +38,14 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.HTX]: {
     key: ProtocolKeys.HTX,
     name: "HTX",
+    chain: ChainKeys.ARBITRUM,
     chainName: "HTX",
     image: "/protocols/HTX-logo.png",
   },
   [ProtocolKeys.OKX]: {
     key: ProtocolKeys.OKX,
     name: "OKX",
+    chain: ChainKeys.ARBITRUM,
     chainName: ChainKeys.OKX,
     image: "/protocols/OKX-logo.png",
     wallet: true,
@@ -54,12 +57,14 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.DYDX]: {
     key: ProtocolKeys.DYDX,
     name: "dYdX",
+    chain: ChainKeys.DYDX,
     chainName: ChainKeys.DYDX,
     image: "/protocols/DYDX-logo.png",
   },
   [ProtocolKeys.GATE]: {
     key: ProtocolKeys.GATE,
     name: "Gate.io",
+    chain: ChainKeys.GATE,
     chainName: ChainKeys.GATE,
     image: "/protocols/GATE-logo.png",
     noOI: true,
@@ -72,6 +77,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.BINGX]: {
     key: ProtocolKeys.BINGX,
     name: "BingX",
+    chain: ChainKeys.ARBITRUM,
+    // chain: ChainKeys.BINGX,
     chainName: "BINGX",
     image: "/protocols/BINGX-logo.png",
     wallet: true,
@@ -83,6 +90,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.BYBIT]: {
     key: ProtocolKeys.BYBIT,
     name: "Bybit",
+    chain: ChainKeys.BYBIT,
     chainName: ChainKeys.BYBIT,
     image: "/protocols/BYBIT-logo.png",
     wallet: true,
@@ -94,6 +102,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.BITGET]: {
     key: ProtocolKeys.BITGET,
     name: "Bitget",
+    chain: ChainKeys.ARBITRUM,
+    // chain: ChainKeys.BITGET,
     chainName: "BITGET",
     image: "/protocols/BITGET-logo.png",
     wallet: true,
@@ -105,6 +115,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.BITMEX]: {
     key: ProtocolKeys.BITMEX,
     name: "BitMEX",
+    chain: ChainKeys.ARBITRUM,
+    // chain: ChainKeys.BITMEX,
     chainName: "BITMEX",
     image: "/protocols/BITMEX-logo.png",
     noFR: true,
@@ -112,6 +124,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.KRAKEN]: {
     key: ProtocolKeys.KRAKEN,
     name: "Kraken",
+    chain: ChainKeys.KRAKEN,
     chainName: ChainKeys.KRAKEN,
     image: "/protocols/KRAKEN-logo.png",
     wallet: true,
@@ -123,6 +136,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.VERTEX]: {
     key: ProtocolKeys.VERTEX,
     name: "Vertex",
+    chain: ChainKeys.ARBITRUM,
+    // chain: ChainKeys.VERTEX,
     chainName: "VERTEX",
     image: "/protocols/VERTEX-logo.png",
     noOI: true,
@@ -130,6 +145,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.BINANCE]: {
     key: ProtocolKeys.BINANCE,
     name: "Binance",
+    chain: ChainKeys.BINANCE,
     chainName: ChainKeys.BINANCE,
     image: "/protocols/BINANCE-logo.png",
     wallet: true,
@@ -141,6 +157,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.DERIBIT]: {
     key: ProtocolKeys.DERIBIT,
     name: "Deribit",
+    chain: ChainKeys.ARBITRUM,
+    // chain: ChainKeys.DERIBIT,
     chainName: "DERIBIT",
     image: "/protocols/DERIBIT-logo.png",
     noFR: true,
@@ -148,6 +166,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.COINBASE]: {
     key: ProtocolKeys.COINBASE,
     name: "Coinbase",
+    chain: ChainKeys.COINBASE,
     chainName: ChainKeys.COINBASE,
     image: "/protocols/COINBASE-logo.png",
     wallet: true,
@@ -159,18 +178,24 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   [ProtocolKeys.CRYPTO_COM]: {
     key: ProtocolKeys.CRYPTO_COM,
     name: "Crypto.com",
+    chain: ChainKeys.ARBITRUM,
+    // chain: ChainKeys.CRYPTO_COM,
     chainName: "CRYPTO_COM",
     image: "/protocols/CRYPTO_COM-logo.png",
   },
   [ProtocolKeys.COINEX]: {
     key: ProtocolKeys.COINEX,
     name: "CoinEx",
+    chain: ChainKeys.ARBITRUM,
+    // chain: ChainKeys.COINEX,
     chainName: "COINEX",
     image: "/protocols/COINEX-logo.png",
   },
   [ProtocolKeys.BITFINEX]: {
     key: ProtocolKeys.BITFINEX,
     name: "Bitfinex",
+    chain: ChainKeys.ARBITRUM,
+    // chain: ChainKeys.BITFINEX,
     chainName: "BITFINEX",
     image: "/protocols/BITFINEX-logo.png",
   },

@@ -39,7 +39,7 @@ const SpotTraderOverview = () => {
         </Card>
 
         <Card>
-          <PortfolioStats traderAddress={address} chain={ChainKeys.SOLANA} />
+          <PortfolioStats traderAddress={address} chains={[ChainKeys.SOLANA]} />
         </Card>
       </div>
     )
@@ -65,7 +65,7 @@ const SpotTraderOverview = () => {
           </CarouselItem>
 
           <CarouselItem>
-            <PortfolioStats traderAddress={address} chain={ChainKeys.SOLANA} />
+            <PortfolioStats traderAddress={address} chains={[ChainKeys.SOLANA]} />
           </CarouselItem>
         </CarouselContent>
 

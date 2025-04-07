@@ -26,7 +26,7 @@ export enum ProtocolKeys {
 export type ProtocolInfoBase = {
   key: ProtocolKeys
   name: string
-  chain?: ChainKeys
+  chain: ChainKeys
   chainName: string
   image: string
   explorer?: string

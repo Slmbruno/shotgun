@@ -4,8 +4,9 @@ import { ArrowUpRight } from "lucide-react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useAllocation, useBalances, usePulsarApi } from "@shotgun/hooks/pulsar"
 
-import { Skeleton } from "~/components/ui"
+import { Image, Skeleton } from "~/components/ui"
 
+import { CHAINS } from "@shotgun/constants/chains"
 import { ChainKeys } from "@shotgun/types/chains"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -14,48 +15,49 @@ import PieChart from "./PieChart"
 
 type Props = {
   traderAddress: string
-  chain: ChainKeys
+  chains: ChainKeys[]
 }
 
-const PortfolioStats = ({ traderAddress, chain }: Props) => {
+const PortfolioStats = ({ traderAddress, chains }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const pulsarApiQuery = usePulsarApi(
+  const { data, isLoading } = usePulsarApi(
     env.NEXT_PUBLIC_PULSAR_API_PATH,
     traderAddress,
-    chain,
+    chains,
     env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN
   )
 
-  const { totalAssets, totalTokens } = useBalances(
-    pulsarApiQuery.data?.tokens.stats ?? [],
-    pulsarApiQuery.data?.integrations.stats ?? []
-  )
-
-  const allocation = useAllocation(
-    pulsarApiQuery.data?.tokens.stats ?? [],
-    pulsarApiQuery.data?.integrations.stats ?? []
-  )
+  const allocation = useAllocation(data.tokens.stats, data.integrations.stats)
+  const { totalAssets, totalTokens } = useBalances(data.tokens.stats, data.integrations.stats)
 
   return (
     <div className="flex size-full flex-col justify-between">
       <div>
         <div className="mb-3 flex items-center justify-between whitespace-nowrap font-medium">
-          <p>
-            Portfolio Balance{" "}
-            <span className="text-xs font-normal text-muted-foreground"> on {chain}</span>
-          </p>
-          {pulsarApiQuery.isLoading ? (
-            <Skeleton className="h-4 w-14" />
-          ) : (
-            <p>{formatCurrency(totalAssets)}</p>
-          )}
+          <div className="flex items-center gap-2">
+            <p>Portfolio Balance</p>
+
+            <div className="flex items-center gap-1">
+              {chains.map((chain) => (
+                <Image
+                  alt=""
+                  key={chain}
+                  width={16}
+                  height={16}
+                  src={CHAINS[chain]?.image}
+                  className="size-4 shrink-0 rounded-full"
+                />
+              ))}
+            </div>
+          </div>
+          {isLoading ? <Skeleton className="h-4 w-14" /> : <p>{formatCurrency(totalAssets)}</p>}
         </div>
 
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">Wallet Tokens</p>
 
-          {pulsarApiQuery.isLoading ? (
+          {isLoading ? (
             <Skeleton className="h-4 w-24" />
           ) : (
             <p className="text-muted-foreground">
@@ -74,7 +76,7 @@ const PortfolioStats = ({ traderAddress, chain }: Props) => {
         <div className="flex items-center justify-between gap-4 whitespace-nowrap">
           <p className="text-muted-foreground">DeFi Holdings</p>
 
-          {pulsarApiQuery.isLoading ? (
+          {isLoading ? (
             <Skeleton className="h-4 w-24" />
           ) : (
             <p className="text-muted-foreground">
@@ -111,7 +113,7 @@ const PortfolioStats = ({ traderAddress, chain }: Props) => {
         <PieChart
           data={allocation.tokens}
           totalValue={allocation.totalValue}
-          isLoading={pulsarApiQuery.isLoading}
+          isLoading={isLoading}
         />
       </div>
     </div>
