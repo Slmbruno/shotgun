@@ -38,6 +38,7 @@ interface Actions {
 
   addWallet: (apiKey: string, adress: string, name?: string) => void
   updateWallet: (wallet: Wallet) => void
+  updateMainWallet: (wallet: Wallet) => void
   deleteWallet: (apiKey: string) => void
 }
 
@@ -129,6 +130,9 @@ const useAccountStore = create<AccountStoreState>()(
             }
 
             set((state) => ({ ...state, wallet }), false, `connect(${newAddress})`)
+          },
+          updateMainWallet(wallet: Wallet) {
+            set((state) => ({ ...state, wallet }), false, `updateMainWallet(${wallet.address})`)
           },
           disconnect() {
             set(() => initialState, false, `disconnect`)

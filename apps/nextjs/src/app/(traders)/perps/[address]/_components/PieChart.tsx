@@ -89,9 +89,9 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
       {
         type: "pie",
         data: data.length === 0 ? [{ label: "", x: 0, y: 1 }] : data,
-        innerSize: "85%",
-        borderRadius: 4,
+        innerSize: "80%",
         borderColor: "#1B1F30",
+        borderRadius: 0,
         colors: COLORS,
         dataLabels: { enabled: false },
       },

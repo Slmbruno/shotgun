@@ -23,25 +23,28 @@ const WalletsDropdown = () => {
 
   const router = useRouter()
   const wallets = useAccountStore((s) => s.wallets)
+  const mainWallet = useAccountStore((s) => s.wallet)
   const profile = useAccountStore((s) => s.profile)
   const { connect } = useAccountStore((s) => s.actions)
 
-  if (wallets.length === 0 || !profile) {
+  if (!mainWallet || wallets.length === 0 || !profile) {
     return <></>
   }
 
-  const activeWallet = wallets[Number(selectedIndex)]
   return (
     <div className="inline-flex h-9 -space-x-px divide-white/10 rounded-lg border-[#30384D] bg-[#181D30] shadow-sm lg:divide-x lg:border rtl:space-x-reverse">
       <button
-        onClick={() => router.push(`/my-wallet/${wallets[Number(selectedIndex)]?.address}`)}
+        onClick={() => router.push(`/my-wallet/${mainWallet.address}`)}
         className="flex items-center gap-2 whitespace-nowrap rounded-none px-4 shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
       >
-        <Identicon size={16} string={wallets[Number(selectedIndex)]?.address ?? ""} />
+        <Identicon size={16} string={mainWallet.address} />
 
         <div className="flex items-center">
           <p className="font-medium">
-            {activeWallet?.name ? activeWallet.name : formatAddress(activeWallet?.address ?? "")}
+            {
+              // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
+              mainWallet.name ? mainWallet.name : formatAddress(mainWallet.address)
+            }
           </p>
 
           <div className="hidden items-center lg:flex">

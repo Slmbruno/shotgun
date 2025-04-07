@@ -29,7 +29,7 @@ const WalletRow = ({ wallet }: Props) => {
   const isDesktop = useIsDesktop()
 
   const mainWallet = useAccountStore((s) => s.wallet)
-  const { updateWallet } = useAccountStore((s) => s.actions)
+  const { updateWallet, updateMainWallet } = useAccountStore((s) => s.actions)
 
   if (isDesktop) {
     return (
@@ -39,7 +39,11 @@ const WalletRow = ({ wallet }: Props) => {
           wallet.address === mainWallet?.address ? "border-primary" : "border-white/[0.03]"
         )}
       >
-        <RadioGroupItem value={wallet.address} id={wallet.address} />
+        <RadioGroupItem
+          value={wallet.address}
+          id={wallet.address}
+          onClick={() => updateMainWallet(wallet)}
+        />
 
         <div className="flex flex-1 items-center gap-3">
           <div onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
@@ -91,7 +95,11 @@ const WalletRow = ({ wallet }: Props) => {
         wallet.address === mainWallet?.address ? "border-white" : "border-border-secondary"
       )}
     >
-      <RadioGroupItem value={wallet.address} id={wallet.address} />
+      <RadioGroupItem
+        value={wallet.address}
+        id={wallet.address}
+        onClick={() => updateMainWallet(wallet)}
+      />
 
       <div className="w-full">
         <div className="flex justify-between">
