@@ -27,7 +27,6 @@ import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
 
 interface Props {
   address: string
@@ -50,7 +49,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
         PnL: true,
         unrealised_pnl: false,
         "Liq. Price": false,
-        Protocol: env.NEXT_PUBLIC_DEV_ENV === "true" && isDesktop,
+        Protocol: isDesktop,
         size: isDesktop,
         average_price: isDesktop,
       }),
