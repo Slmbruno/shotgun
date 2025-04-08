@@ -94,8 +94,12 @@ function formatValue(value: number, decimalPlaces: number) {
   return formattedValue
 }
 
-// Shorten long numbers to K, M, B ...
 export function abbreviate(num: number, voting?: boolean) {
+  // Prevent displaying 1.62k, since 1620 has the same character count
+  if (num < 10_000) {
+    return formatValue(num, 0)
+  }
+
   const si = [
     { v: 1e3, s: "k" },
     { v: 1e6, s: "M" },
