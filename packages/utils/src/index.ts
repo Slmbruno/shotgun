@@ -4,11 +4,17 @@ import { twMerge } from "tailwind-merge"
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 
-export function getTimeDifference(timestamp: number | undefined): string {
-  if (timestamp === undefined) return "--/--"
+export function getTimeDifference(
+  startTimestamp: number | undefined,
+  finishTimestamp?: number
+): string {
+  if (startTimestamp === undefined) return "--/--"
 
   const currentTimestamp = Math.floor(Date.now() / 1000)
-  const timeDifferenceInSeconds = currentTimestamp - timestamp
+
+  const timeDifferenceInSeconds = finishTimestamp
+    ? finishTimestamp - startTimestamp
+    : currentTimestamp - startTimestamp
 
   const minutes = Math.floor(timeDifferenceInSeconds / 60)
   const hours = Math.floor(minutes / 60)

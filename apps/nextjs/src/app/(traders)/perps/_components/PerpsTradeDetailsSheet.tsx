@@ -140,7 +140,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <div className="flex gap-3">
                 <Wrapper>
                   <p>Duration</p>
-                  <p>{getTimeDifference(trade.open_block_time)}</p>
+                  <p>{getTimeDifference(trade.open_block_time, trade.close_block_time)}</p>
                 </Wrapper>
 
                 <Wrapper>
