@@ -26,7 +26,7 @@ const webAuth = new auth0.WebAuth({
   scope: "openid profile email",
   domain: String(env.NEXT_PUBLIC_AUTH0_DOMAIN),
   clientID: String(env.NEXT_PUBLIC_AUTH0_CLIENT_ID),
-  redirectUri: String(env.NEXT_PUBLIC_API_PATH) + "/auth/callback",
+  redirectUri: String(env.NEXT_PUBLIC_API_PATH) + "/auth0/callback",
 })
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
