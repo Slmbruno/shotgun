@@ -20,7 +20,12 @@ export const defaultChartOptions: Highcharts.Options = {
   },
   credits: { enabled: false },
   exporting: { enabled: false },
-  accessibility: { enabled: false },
+  accessibility: {
+    enabled: false,
+    keyboardNavigation: {
+      enabled: false,
+    },
+  },
   chart: {
     backgroundColor: "transparent",
   },
