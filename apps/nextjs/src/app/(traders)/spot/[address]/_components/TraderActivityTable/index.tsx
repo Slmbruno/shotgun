@@ -1,10 +1,11 @@
-import React, { useCallback, useMemo, useRef } from "react"
+import React, { useCallback, useMemo } from "react"
 import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
 import { useTradeActivityQuery } from "@shotgun/hooks/spot"
 import { useColumnVisibility } from "~/hooks"
+import { useInfiniteScroll } from "~/hooks/useInfiniteScroll"
 
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
@@ -22,25 +23,26 @@ import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
+
+const PAGE_SIZE = 20
+const ESTIMATED_ROW_HEIGHT = 40
 
 type Props = {
   trader?: boolean
 }
 
 const TraderActivityTable = ({ trader = false }: Props) => {
-  const isDesktop = useIsDesktop()
-
   const address = useParams<{ address: string }>().address
 
-  const tableContainerRef = useRef<HTMLDivElement>(null)
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     walletAddress: address,
     chain: ChainKeys.SOLANA,
-    limit: 20,
+    limit: PAGE_SIZE,
   })
+
+  const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -52,13 +54,12 @@ const TraderActivityTable = ({ trader = false }: Props) => {
     )
   )
 
-  //flatten the array of arrays from the useInfiniteQuery hook
   const flatData = useMemo(() => {
     if (isLoading) {
-      return Array(20).fill({}) as TradeActivity[]
+      return Array(PAGE_SIZE).fill({}) as TradeActivity[]
     }
 
-    return (data?.pages.flatMap((page) => page) ?? []) as TradeActivity[]
+    return data?.pages.flatMap((page) => page) ?? []
   }, [data?.pages, isLoading])
 
   const columnsData = useMemo(
@@ -67,23 +68,6 @@ const TraderActivityTable = ({ trader = false }: Props) => {
         ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
         : columns,
     [isLoading]
-  )
-
-  //called on scroll and possibly on mount to fetch more data as the user scrolls and reaches bottom of table
-  const fetchMoreOnBottomReached = useCallback(
-    (containerRefElement?: HTMLDivElement | null) => {
-      if (containerRefElement) {
-        const { scrollHeight, scrollTop, clientHeight } = containerRefElement
-        //once the user has scrolled within 500px of the bottom of the table, fetch more data if we can
-        if (scrollHeight - scrollTop - clientHeight < 500 && !isFetching) {
-          if (isDesktop) {
-            // TODO
-            void fetchNextPage()
-          }
-        }
-      }
-    },
-    [fetchNextPage, isDesktop, isFetching]
   )
 
   const table = useReactTable<TradeActivity>({
@@ -100,8 +84,8 @@ const TraderActivityTable = ({ trader = false }: Props) => {
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 40, //estimate row height for accurate scrollbar dragging
-    getScrollElement: () => tableContainerRef.current,
+    estimateSize: () => ESTIMATED_ROW_HEIGHT,
+    getScrollElement: () => containerRef.current,
     //measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
       typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
@@ -138,9 +122,9 @@ const TraderActivityTable = ({ trader = false }: Props) => {
       </table>
 
       <div
-        ref={tableContainerRef}
+        ref={containerRef}
         className={cn("custom-scrollbar relative size-full overflow-auto")}
-        onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
+        onScroll={onScroll}
       >
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody
@@ -173,7 +157,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
                               ? "w-12"
                               : "flex-1",
                           {
-                            ["justify-end"]:
+                            "justify-end":
                               cell.column.id !== "Token" &&
                               cell.column.id !== "Trader" &&
                               cell.column.id !== "Date",

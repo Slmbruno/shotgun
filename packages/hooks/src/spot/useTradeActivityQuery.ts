@@ -1,6 +1,7 @@
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query"
 
 import { ChainKeys } from "@shotgun/types/chains"
+import { TradeActivity } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
@@ -28,7 +29,7 @@ const useTradeActivityQuery = (baseUrl: string, args: TradeActivityQueryArgs) =>
 
       const res = await fetch(url.toString())
 
-      return handleApiResponse(res)
+      return handleApiResponse<TradeActivity[]>(res)
     },
     initialPageParam: 0,
     getNextPageParam: (_lastGroup, groups) => groups.length,

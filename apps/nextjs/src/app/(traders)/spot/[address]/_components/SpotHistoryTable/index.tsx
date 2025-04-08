@@ -1,11 +1,12 @@
 "use client"
 
-import { useCallback, useMemo, useRef } from "react"
+import { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
 import { useTradeActivityQuery } from "@shotgun/hooks/spot"
 import { useColumnVisibility } from "~/hooks"
+import { useInfiniteScroll } from "~/hooks/useInfiniteScroll"
 
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
@@ -27,22 +28,25 @@ import { spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
+const PAGE_SIZE = 20
+const ESTIMATED_ROW_HEIGHT = 40
+
 type Props = {
   walletAddress: string
   tokenAddress: string
 }
 
 const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
-  const tableContainerRef = useRef<HTMLDivElement>(null)
-
   const isDesktop = useIsDesktop()
 
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     walletAddress,
     tokenAddress,
     chain: ChainKeys.SOLANA,
-    limit: 40,
+    limit: PAGE_SIZE,
   })
+
+  const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ "Size Delta": isDesktop, "Market Price": isDesktop }), [isDesktop])
@@ -57,30 +61,11 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   )
   const flatData = useMemo(() => {
     if (isLoading) {
-      return Array(20).fill({}) as TradeActivity[]
+      return Array(PAGE_SIZE).fill({}) as TradeActivity[]
     }
 
-    return (data?.pages.flatMap((page) => page) ?? []) as TradeActivity[]
+    return data?.pages.flatMap((page) => page) ?? []
   }, [data?.pages, isLoading])
-
-  //called on scroll and possibly on mount to fetch more data as the user scrolls and reaches bottom of table
-  const fetchMoreOnBottomReached = useCallback(
-    (containerRefElement?: HTMLDivElement | null) => {
-      if (containerRefElement) {
-        const { scrollHeight, scrollTop, clientHeight } = containerRefElement
-        //once the user has scrolled within 500px of the bottom of the table, fetch more data if we can
-        if (scrollHeight - scrollTop - clientHeight < 300 && !isFetching) {
-          void fetchNextPage()
-        }
-      }
-    },
-    [fetchNextPage, isFetching]
-  )
-
-  //a check on mount and after a fetch to see if the table is already scrolled to the bottom and immediately needs to fetch more data
-  // useEffect(() => {
-  //   fetchMoreOnBottomReached(tableContainerRef.current)
-  // }, [fetchMoreOnBottomReached])
 
   const table = useReactTable<TradeActivity>({
     data: flatData,
@@ -96,8 +81,8 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => 40, //estimate row height for accurate scrollbar dragging
-    getScrollElement: () => tableContainerRef.current,
+    estimateSize: () => ESTIMATED_ROW_HEIGHT, //estimate row height for accurate scrollbar dragging
+    getScrollElement: () => containerRef.current,
     //measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
       typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
@@ -107,55 +92,6 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   })
 
   return (
-    // <div className="custom-scrollbar size-full overflow-auto">
-    //   <table className="w-full">
-    //     <TableHeader>
-    //       {table.getHeaderGroups().map((headerGroup) => (
-    //         <HeaderTableRow key={headerGroup.id}>
-    //           {headerGroup.headers.map((header) => (
-    //
-    //           ))}
-    //         </HeaderTableRow>
-    //       ))}
-    //     </TableHeader>
-    //   </table>
-
-    //   <div
-    //     onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
-    //     ref={tableContainerRef}
-    //     className={cn("custom-scrollbar relative size-full")}
-    //   >
-    //     <table className={cn("size-full caption-bottom border-collapse")}>
-    //       <TableBody
-    //         style={{
-    //           display: "grid",
-    //           height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
-    //         }}
-    //       >
-    //         {table.getRowModel().rows.length ? (
-    //           table.getRowModel().rows.map((row) => (
-    //             <TableRow key={row.id}>
-    //               {row.getVisibleCells().map((cell) => (
-    //
-    //               ))}
-    //             </TableRow>
-    //           ))
-    //         ) : (
-    //           <TableFallback colSpan={columns.length} />
-    //         )}
-    //       </TableBody>
-    //     </table>
-
-    //     {isFetching && (
-    //       <div className="grid h-12 w-full place-content-center">
-    //         <div className="flex items-center gap-3">
-    //           <p>Loading trades</p>
-    //           <Loader size={16} />
-    //         </div>
-    //       </div>
-    //     )}
-    //   </div>
-    // </div>
     <>
       <table>
         <TableHeader>
@@ -179,9 +115,9 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
       </table>
 
       <div
-        ref={tableContainerRef}
+        ref={containerRef}
+        onScroll={onScroll}
         className={cn("relative size-full overflow-auto")}
-        onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
       >
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody

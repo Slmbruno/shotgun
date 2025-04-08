@@ -1,12 +1,13 @@
 "use client"
 
-import { useCallback, useMemo, useRef } from "react"
+import { useCallback, useMemo } from "react"
 import { usePathname } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
 import { useTradeActionsQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
+import { useInfiniteScroll } from "~/hooks/useInfiniteScroll"
 
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
@@ -33,8 +34,6 @@ interface Props {
 }
 
 const TradeActionsTable = ({ tradeId }: Props) => {
-  const tableContainerRef = useRef<HTMLDivElement>(null)
-
   const pathname = usePathname()
   const isDesktop = useIsDesktop()
 
@@ -50,13 +49,12 @@ const TradeActionsTable = ({ tradeId }: Props) => {
     )
   )
 
-  const { data, fetchNextPage, isLoading, isFetching, hasNextPage } = useTradeActionsQuery(
-    perpsApiBaseUrl,
-    {
-      id: tradeId,
-      limit: PAGE_SIZE,
-    }
-  )
+  const { data, fetchNextPage, isLoading, isFetching } = useTradeActionsQuery(perpsApiBaseUrl, {
+    id: tradeId,
+    limit: PAGE_SIZE,
+  })
+
+  const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
 
   const flatData = useMemo(() => {
     if (isLoading) {
@@ -74,20 +72,6 @@ const TradeActionsTable = ({ tradeId }: Props) => {
     [isLoading]
   )
 
-  //called on scroll and possibly on mount to fetch more data as the user scrolls and reaches bottom of table
-  const fetchMoreOnBottomReached = useCallback(
-    (containerRefElement?: HTMLDivElement | null) => {
-      if (containerRefElement) {
-        const { scrollHeight, scrollTop, clientHeight } = containerRefElement
-        //once the user has scrolled within 500px of the bottom of the table, fetch more data if we can
-        if (scrollHeight - scrollTop - clientHeight < 300 && !isFetching && hasNextPage) {
-          void fetchNextPage()
-        }
-      }
-    },
-    [fetchNextPage, isFetching, hasNextPage]
-  )
-
   const table = useReactTable<TradeAction>({
     data: flatData,
     columns: columnsData,
@@ -103,7 +87,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
     estimateSize: () => 40, //estimate row height for accurate scrollbar dragging
-    getScrollElement: () => tableContainerRef.current,
+    getScrollElement: () => containerRef.current,
     //measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
       typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
@@ -138,9 +122,9 @@ const TradeActionsTable = ({ tradeId }: Props) => {
       </table>
 
       <div
-        ref={tableContainerRef}
+        ref={containerRef}
+        onScroll={onScroll}
         className={cn("relative size-full overflow-auto")}
-        onScroll={(e) => fetchMoreOnBottomReached(e.currentTarget)}
       >
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody
