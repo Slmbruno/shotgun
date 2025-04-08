@@ -26,7 +26,7 @@ export const useInfiniteScroll = ({ fetchNextPage, isFetching, threshold = 300 }
   //a check on mount and after a fetch to see if the table is already scrolled to the bottom and immediately needs to fetch more data
   useEffect(() => {
     fetchMoreOnBottomReached(containerRef.current)
-  }, [fetchMoreOnBottomReached])
+  }, [])
 
   return {
     containerRef,
