@@ -78,7 +78,6 @@ const SpotChart = ({ query }: Props) => {
       eventsData: mapEventData(data.events),
     }
 
-    console.log("eventsData:", result.eventsData)
     return result
   }, [data, isLoading])
 

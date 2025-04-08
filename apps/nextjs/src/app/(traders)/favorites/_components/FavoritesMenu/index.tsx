@@ -52,7 +52,7 @@ const FavoritesMenu = () => {
 
   return (
     <div className="mt-14 flex h-full w-full flex-col lg:mt-0">
-      <AddListDialog>
+      <AddListDialog type={traderType}>
         <DialogTrigger asChild className="w-full">
           <button className="flex w-full items-center gap-3 border-y border-white/[0.03] px-4 py-[10px]">
             <Plus size={16} />
@@ -62,20 +62,24 @@ const FavoritesMenu = () => {
       </AddListDialog>
 
       <List
+        type={traderType}
         index={0}
         list={{
           _id: "All",
           name: "All",
-          type: TraderType.PERPS, // TODO
+          type: traderType,
           favorites: favorites?.map((e) => e.wallet) ?? [], // TODO check
         }}
       />
 
       <div className="custom-scrollbar overflow-auto">
-        {lists?.map((list, index) => <List key={list._id} list={list} index={index + 1} />)}
+        {lists?.map((list, index) => (
+          <List key={list._id} list={list} index={index + 1} type={traderType} />
+        ))}
 
         {variables.length > 0 && (
           <List
+            type={traderType}
             className="opacity-50"
             index={lists?.length ? lists.length + 1 : 1}
             list={{
@@ -94,14 +98,15 @@ const FavoritesMenu = () => {
 type ListProps = {
   list: FavoritesList
   index: number
+  type: TraderType
   className?: string
 }
 
-function List({ list, index, className }: ListProps) {
+function List({ list, index, className, type }: ListProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
 
-  const deleteListMutation = useDeleteListMutation(apiBaseUrl)
+  const deleteListMutation = useDeleteListMutation(apiBaseUrl, type)
 
   const handleClick = () => {
     deleteListMutation.mutate(

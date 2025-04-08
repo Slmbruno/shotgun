@@ -34,9 +34,10 @@ import { columns } from "./columns"
 
 type Props = {
   query: UseQueryResult<{ response: Spot[]; total: number }, Error>
+  isEmpty?: boolean
 }
 
-const SpotTable = ({ query }: Props) => {
+const SpotTable = ({ query, isEmpty = false }: Props) => {
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useSpotQueryState()
 
   const { data, isLoading } = query
@@ -60,8 +61,12 @@ const SpotTable = ({ query }: Props) => {
       return Array(pageSize).fill({}) as Spot[]
     }
 
-    return data?.response ?? []
-  }, [isLoading, pageSize, data])
+    if (isEmpty || !data) {
+      return []
+    }
+
+    return data.response
+  }, [data, isEmpty, isLoading, pageSize])
 
   const columnsData = useMemo(
     () =>

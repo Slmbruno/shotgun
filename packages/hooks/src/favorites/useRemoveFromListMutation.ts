@@ -1,20 +1,27 @@
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 
+import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { queryKeys } from "./queryKeys"
 
 type InputArgs = {
   id: string
   favorite_id: string
 }
 
-const useRemoveFromListMutation = (baseUrl: string) => {
+type RemoveFromListMutationArgs = {
+  type: TraderType
+}
+
+const useRemoveFromListMutation = (baseUrl: string, args: RemoveFromListMutationArgs) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  // const queryClient = useQueryClient()
+  const queryClient = useQueryClient()
 
-  // const queryKey = queryKeys.userLists(ownerAddress)
+  const queryKey = queryKeys.allLists({ type: args.type })
 
   return useMutation<FavoritesList[], unknown, InputArgs, FavoritesList[]>({
     mutationFn: async ({ id, favorite_id }) => {
@@ -60,12 +67,12 @@ const useRemoveFromListMutation = (baseUrl: string) => {
     //   return previous
     // },
     // If the mutation fails, use the context returned from onMutate to roll back
-    // onError: (err, data, context) => {
-    //   queryClient.setQueryData(queryKey, context)
-    // },
-    // onSettled: async () => {
-    //   await queryClient.invalidateQueries({ queryKey })
-    // },
+    onError: (err, data, context) => {
+      queryClient.setQueryData(queryKey, context)
+    },
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey })
+    },
   })
 }
 

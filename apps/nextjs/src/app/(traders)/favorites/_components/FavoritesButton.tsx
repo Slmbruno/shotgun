@@ -70,8 +70,8 @@ const FavoritesButton = ({
   const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(apiBaseUrl, { type })
 
   const updateUserMutation = useUpdateFavoriteMutation(apiBaseUrl)
-  const addUserToListMutation = useAddToListMutation(apiBaseUrl)
-  const deleteUserFromListMutation = useRemoveFromListMutation(apiBaseUrl)
+  const addUserToListMutation = useAddToListMutation(apiBaseUrl, { type })
+  const deleteUserFromListMutation = useRemoveFromListMutation(apiBaseUrl, { type })
 
   const profile = useAccountStore((s) => s.profile)
 
@@ -82,6 +82,7 @@ const FavoritesButton = ({
   }, [favorites, traderAddress])
 
   const initialSelectedLists = useMemo(() => {
+    console.log("lists", lists)
     return (
       lists?.filter((list) => list.favorites.includes(traderAddress)).map((list) => list._id) ?? []
     )
@@ -132,7 +133,7 @@ const FavoritesButton = ({
   }
 
   const user = useMemo(
-    () => favorites?.find((e) => e.wallet === traderAddress),
+    () => favorites?.find((favorite) => favorite.wallet === traderAddress),
     [favorites, traderAddress]
   )
 
@@ -140,26 +141,28 @@ const FavoritesButton = ({
     const selectedSet = new Set(selectedLists)
     const initialSet = new Set(initialSelectedLists)
 
+    if (!user) return
+
     //TODO PROMISE.ALL
     lists?.forEach((list) => {
       const isSelected = selectedSet.has(list._id)
       const wasInitiallySelected = initialSet.has(list._id)
 
-      const listDetails = {
+      const inputArgs = {
         id: list._id,
-        favorite_id: traderAddress, //TODO
+        favorite_id: user._id,
       }
 
       if (isSelected && !wasInitiallySelected) {
-        addUserToListMutation.mutate(listDetails)
+        addUserToListMutation.mutate(inputArgs)
       } else if (!isSelected && wasInitiallySelected) {
-        deleteUserFromListMutation.mutate(listDetails)
+        deleteUserFromListMutation.mutate(inputArgs)
       }
     })
 
-    if (user && newName && user.name !== newName) {
+    if (newName && user.name !== newName) {
       updateUserMutation.mutate({
-        id: user._id, //TODO
+        id: user._id,
         name: newName,
       })
       setNewName("")
@@ -229,7 +232,7 @@ const FavoritesButton = ({
           onChange={(e) => setInputValue(e.target.value)}
         />
 
-        <AddListDialog>
+        <AddListDialog type={type}>
           <DialogTrigger asChild>
             <button className="flex w-full items-center gap-2 rounded p-2 hover:bg-hover-surface1">
               <Plus size={16} className="stroke-text-secondary" />
@@ -251,7 +254,7 @@ const FavoritesButton = ({
                 onClick={(e) => handleClick(e, list)}
                 className="flex items-center justify-between rounded p-2 hover:bg-hover-surface1"
               >
-                <p>{list.favorites}</p>
+                <p className="text-muted-foreground">{list.name}</p>
 
                 {selectedLists.includes(list._id) && <Check size={16} className="stroke-primary" />}
               </button>

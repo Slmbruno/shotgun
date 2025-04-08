@@ -36,28 +36,29 @@ const useCreateFavoriteMutation = (baseUrl: string, { type }: { type: TraderType
 
       return handleApiResponse(res)
     },
-    //TODO
-    // onMutate: async ({ address, name, type }) => {
-    //   const queryKey = queryKeys.allLists({ type })
+    onMutate: async ({ address, name }) => {
+      // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
+      await queryClient.cancelQueries({ queryKey })
 
-    //   // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
-    //   await queryClient.cancelQueries({ queryKey })
+      // Snapshot the previous value
+      const previous = queryClient.getQueryData<Favorite[]>(queryKey)
 
-    //   // Snapshot the previous value
-    //   const previous = queryClient.getQueryData<FavoritesList[]>(queryKey)
+      if (previous) {
+        const newFavorite: Favorite = { wallet: address, name, type, _id: `temp-${Date.now()}` }
 
-    //   if (previous) {
-    //     // Optimistically update to the new value
-    //     queryClient.setQueryData<FavoritesList[]>(queryKey, (old) =>
-    //       old?.map((list) => {
-    //         return list
-    //       })
-    //     )
-    //   }
+        // Optimistically update to the new value
+        queryClient.setQueryData<Favorite[]>(queryKey, (old) => {
+          if (old) {
+            return [...old, newFavorite]
+          }
 
-    //   // Return a context object with the snapshotted value
-    //   return previous
-    // },
+          return [newFavorite]
+        })
+      }
+
+      // Return a context object with the snapshotted value
+      return previous
+    },
     // If the mutation fails, use the context returned from onMutate to roll back
     onError: (err, data, context) => {
       queryClient.setQueryData(queryKey, context)

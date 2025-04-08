@@ -1,15 +1,18 @@
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 
+import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { queryKeys } from "./queryKeys"
 
 type InputArgs = {
   id: string
 }
 
-const useDeleteListMutation = (baseUrl: string) => {
-  //   const queryClient = useQueryClient()
+const useDeleteListMutation = (baseUrl: string, type: TraderType) => {
+  const queryClient = useQueryClient()
 
   const authToken = useAccountStore((s) => s.authToken)
 
@@ -28,6 +31,7 @@ const useDeleteListMutation = (baseUrl: string) => {
 
       return handleApiResponse(res)
     },
+    // TODO: Implement optimistic update
     // onMutate: async ({ listId }) => {
     //   // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
     //   await queryClient.cancelQueries({ queryKey })
@@ -47,9 +51,9 @@ const useDeleteListMutation = (baseUrl: string) => {
     // onError: (err, data, context) => {
     //   queryClient.setQueryData(queryKey, context)
     // },
-    // onSettled: async () => {
-    //   await queryClient.invalidateQueries({ queryKey })
-    // },
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.allLists({ type }) })
+    },
   })
 }
 

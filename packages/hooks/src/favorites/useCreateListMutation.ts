@@ -1,16 +1,19 @@
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { FavoritesList } from "@shotgun/types/favorites"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { queryKeys } from "./queryKeys"
 
 export type CreateListMutationArgs = {
   name: string
   type: "PERPS" | "SPOT"
 }
 
-const useCreateListMutation = (baseUrl: string) => {
-  //   const queryClient = useQueryClient()
+const useCreateListMutation = (baseUrl: string, type: "PERPS" | "SPOT") => {
+  const queryClient = useQueryClient()
+
   const authToken = useAccountStore((s) => s.authToken)
 
   return useMutation<FavoritesList, ApiError, CreateListMutationArgs>({
@@ -33,11 +36,11 @@ const useCreateListMutation = (baseUrl: string) => {
 
       return handleApiResponse(res)
     },
-    // onSettled: async () => {
-    //   return await queryClient.invalidateQueries({
-    //     queryKey: queryKeys.userLists(ownerAddress),
-    //   })
-    // },
+    onSettled: async () => {
+      return await queryClient.invalidateQueries({
+        queryKey: queryKeys.allLists({ type }),
+      })
+    },
   })
 }
 

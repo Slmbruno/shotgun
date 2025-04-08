@@ -36,9 +36,10 @@ type Props = {
     { response: TraderStats[]; total: number; pagination: Pagination; has_next: boolean },
     Error
   >
+  isEmpty?: boolean
 }
 
-const PerpsTable = ({ query }: Props) => {
+const PerpsTable = ({ query, isEmpty = false }: Props) => {
   const [{ page, pageSize, sortBy, sortDir }, setParams] = usePerpsQueryState()
 
   const router = useRouter()
@@ -59,8 +60,12 @@ const PerpsTable = ({ query }: Props) => {
       return Array(pageSize).fill({}) as TraderStats[]
     }
 
-    return tableData?.response ?? []
-  }, [isLoading, pageSize, tableData])
+    if (isEmpty || !tableData) {
+      return []
+    }
+
+    return tableData.response
+  }, [isEmpty, isLoading, pageSize, tableData])
 
   const columnsData = useMemo(
     () =>

@@ -52,12 +52,13 @@ const PerpTraderOverview = () => {
     )
 
     if (availableProtocols.length === 0) {
-      return envEnabledProtocols.map((protocol) => PROTOCOLS[protocol].chain)
+      return Array.from(new Set(envEnabledProtocols.map((protocol) => PROTOCOLS[protocol].chain)))
     }
 
-    return availableProtocols.map((protocol) => PROTOCOLS[protocol].chain)
+    return Array.from(new Set(availableProtocols.map((protocol) => PROTOCOLS[protocol].chain)))
   }, [perpsAllTimeStatsQuery.data?.protocols])
 
+  console.log(availableChains)
   if (isDesktop) {
     return (
       <div className="mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">

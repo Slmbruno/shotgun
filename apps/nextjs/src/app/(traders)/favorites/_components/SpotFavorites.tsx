@@ -47,7 +47,7 @@ const SpotFavorites = () => {
 
   return (
     <div className="flex min-h-0 flex-1 gap-2">
-      <SpotTable query={spotsQuery} />
+      <SpotTable query={spotsQuery} isEmpty={traderAddresses?.length === 0} />
 
       <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
         <Card title="My Favorites Lists" className="min-h-0 flex-1" Icon={Star}>

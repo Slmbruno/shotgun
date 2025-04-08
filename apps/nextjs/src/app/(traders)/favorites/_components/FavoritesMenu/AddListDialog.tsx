@@ -27,23 +27,21 @@ const FormSchema = z.object({
 type Form = z.infer<typeof FormSchema>
 
 type Props = {
+  type: TraderType
   children: React.ReactNode
 }
 
-const AddListDialog = ({ children }: Props) => {
+const AddListDialog = ({ children, type }: Props) => {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<Form>({ resolver: zodResolver(FormSchema), defaultValues: { name: "" } })
 
-  const createListMutation = useCreateListMutation(apiBaseUrl)
+  const createListMutation = useCreateListMutation(apiBaseUrl, type)
 
   const onSubmit = (data: Form) => {
-    createListMutation.mutate({
-      name: data.name,
-      type: TraderType.PERPS, //TODO
-    })
+    createListMutation.mutate({ name: data.name, type })
   }
 
   return (

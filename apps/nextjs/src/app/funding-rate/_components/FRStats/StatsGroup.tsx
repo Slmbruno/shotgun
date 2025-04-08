@@ -43,7 +43,7 @@ const StatsGroup = ({ title, query }: Props) => {
                       "text-muted-foreground": value === null,
                     })}
                   >
-                    {formatPercentage(value, { decimals: 4 })}
+                    {formatPercentage(value, { decimals: 2 })}
                   </p>
                 </div>
               ))}

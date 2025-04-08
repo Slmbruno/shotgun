@@ -16,7 +16,6 @@ import PerpsCard, { SkeletonTraderCard } from "../../perps/_components/PerpsCard
 import Card from "~/components/Card"
 
 import { TraderType } from "@shotgun/types"
-import { usePerpsStore } from "@shotgun/zustand"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -26,8 +25,6 @@ const PerpsFavorites = () => {
   const [{ tier, listIdx, protocols, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
 
   const isDesktop = useIsDesktop()
-
-  const filters = usePerpsStore((s) => s.filters)
 
   const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.PERPS })
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
@@ -49,7 +46,7 @@ const PerpsFavorites = () => {
       traderAddresses,
       limit: pageSize,
       offset: pageSize * page,
-      filters,
+      filters: {},
     },
     { enabled: Boolean(favorites) }
   )
@@ -64,7 +61,7 @@ const PerpsFavorites = () => {
   return (
     <div className="flex min-h-0 flex-1 gap-2">
       {isDesktop ? (
-        <PerpsTable query={tradersQuery} />
+        <PerpsTable query={tradersQuery} isEmpty={traderAddresses?.length === 0} />
       ) : (
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
           {tradersQuery.isLoading

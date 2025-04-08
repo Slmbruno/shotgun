@@ -34,7 +34,7 @@ const FRCell = ({ data, protocol }: Props) => {
           Number(percentage) > 0.05,
       })}
     >
-      <p>{formatPercentage(percentage, { decimals: 4 })}</p>
+      <p>{formatPercentage(percentage, { decimals: 2 })}</p>
     </div>
   )
 }

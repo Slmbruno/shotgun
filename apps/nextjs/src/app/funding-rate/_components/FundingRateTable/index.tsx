@@ -73,7 +73,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
 
     return tableData?.data ?? []
   }, [isLoading, tableData])
-  console.log(tableData)
+
   const columns = useMemo(
     () => [
       columnHelper.display({

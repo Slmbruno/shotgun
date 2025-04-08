@@ -174,7 +174,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
                     <p>${name}</p>
                 </div>
 
-                <p>${isToken ? formatCurrency(Number(point.y)) : formatPercentage(Number(point.y), { decimals: 4 })}</p>
+                <p>${isToken ? formatCurrency(Number(point.y)) : formatPercentage(Number(point.y), { decimals: 2 })}</p>
             </div>`
         })
 
