@@ -1,5 +1,6 @@
 import React from "react"
 import { DialogClose } from "@radix-ui/react-dialog"
+import { LogOut } from "lucide-react"
 
 import { useAuth } from "~/context/AuthContext"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -27,7 +28,10 @@ const LogoutDialog = ({ open, onOpenChange }: Props) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent onOpenAutoFocus={(e) => !isDesktop && e.preventDefault()}>
         <DialogHeader className="border-none">
-          <DialogTitle>Are you sure you want to logout?</DialogTitle>
+          <DialogTitle className="flex items-center gap-4">
+            <LogOut className="size-4 stroke-muted-foreground" />
+            Logout
+          </DialogTitle>
           <DialogDescription>
             You will lose all custom settings you might have set this far.
           </DialogDescription>

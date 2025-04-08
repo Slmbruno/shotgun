@@ -2,15 +2,11 @@
 
 import React, { useState } from "react"
 import { useMutationState } from "@tanstack/react-query"
-import { Ellipsis, Pen, Plus, Trash } from "lucide-react"
+import { Ellipsis, Plus } from "lucide-react"
 import { parseAsInteger, useQueryState } from "nuqs"
 
 import useFavoritesQueryState from "../../_hooks/useFavoritesQueryState"
-import {
-  useDeleteListMutation,
-  useGetAllFavoritesQuery,
-  useGetAllListsQuery,
-} from "@shotgun/hooks/favorites"
+import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
 
 import ConnectButton from "~/components/ConnectButton"
 import { DialogTrigger } from "~/components/ui/Dialog"
@@ -23,7 +19,8 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 import AddListDialog from "./AddListDialog"
-import EditListDialog from "./EditListDialog"
+import DeleteListDialog from "./DeleteListDialog"
+import RenameListDialog from "./RenameListDialog"
 
 const Indicator = () => (
   <div className="absolute left-0 top-1/2 h-9 w-1 -translate-y-1/2 rounded-r-md bg-primary" />
@@ -106,21 +103,6 @@ function List({ list, index, className, type }: ListProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
 
-  const deleteListMutation = useDeleteListMutation(apiBaseUrl, type)
-
-  const handleClick = () => {
-    deleteListMutation.mutate(
-      { id: list._id },
-      {
-        onSuccess: () => {
-          if (listIdx === index) {
-            void setListIdx(0)
-          }
-        },
-      }
-    )
-  }
-
   //TODO
   const variables = useMutationState<FavoritesList>({
     filters: { mutationKey: ["updateFavoritesListMutation"], status: "pending" },
@@ -160,26 +142,18 @@ function List({ list, index, className, type }: ListProps) {
 
           <PopoverContent align="end" className="!p-1">
             <div className="flex flex-col">
-              <EditListDialog id={list._id} name={list.name} onSubmitClick={() => setIsOpen(false)}>
-                <DialogTrigger
-                  onClick={(e) => e.stopPropagation()}
-                  className="flex w-full items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
-                >
-                  <p>Rename</p>
-                  <Pen size={16} />
-                </DialogTrigger>
-              </EditListDialog>
+              <RenameListDialog
+                id={list._id}
+                name={list.name}
+                onSubmitClick={() => setIsOpen(false)}
+              />
 
-              <button
-                onClick={(e) => {
-                  e.stopPropagation()
-                  handleClick()
-                }}
-                className="flex items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
-              >
-                <p className="text-[#F47180]">Delete</p>
-                <Trash size={16} className="stroke-[#F47180]" />
-              </button>
+              <DeleteListDialog
+                id={list._id}
+                index={index}
+                type={type}
+                onSubmitClick={() => setIsOpen(false)}
+              />
             </div>
           </PopoverContent>
         </Popover>

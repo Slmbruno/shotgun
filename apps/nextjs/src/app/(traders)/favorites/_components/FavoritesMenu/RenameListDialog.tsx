@@ -16,6 +16,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "~/components/ui/Dialog"
 
 import { apiBaseUrl } from "~/constants"
@@ -28,11 +29,10 @@ type Form = z.infer<typeof FormSchema>
 type Props = {
   id: string
   name: string
-  children: React.ReactNode
   onSubmitClick: () => void
 }
 
-const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
+const RenameListDialog = ({ id, name, onSubmitClick }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
   const {
@@ -54,7 +54,13 @@ const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      {children}
+      <DialogTrigger
+        onClick={(e) => e.stopPropagation()}
+        className="flex w-full items-center justify-between gap-2 rounded-md p-3 text-muted-foreground hover:bg-white/[0.02] hover:text-white"
+      >
+        <p>Rename</p>
+        <Pen size={16} />
+      </DialogTrigger>
 
       <DialogContent>
         <DialogHeader>
@@ -95,4 +101,4 @@ const EditListDialog = ({ id, children, name, onSubmitClick }: Props) => {
   )
 }
 
-export default EditListDialog
+export default RenameListDialog

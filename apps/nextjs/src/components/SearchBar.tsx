@@ -83,7 +83,7 @@ const SearchBar = () => {
             </button>
           </DialogTrigger>
 
-          <DialogContent className="rounded-lg" closeButton={false}>
+          <DialogContent className="rounded-lg" closeButton={false} width="lg">
             <div className="*:not-first:mt-2 px-3 pt-3">
               <div className="relative">
                 <Input
