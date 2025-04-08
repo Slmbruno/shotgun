@@ -32,7 +32,12 @@ const useTradeActivityQuery = (baseUrl: string, args: TradeActivityQueryArgs) =>
       return handleApiResponse<TradeActivity[]>(res)
     },
     initialPageParam: 0,
-    getNextPageParam: (_lastGroup, groups) => groups.length,
+    getNextPageParam: (lastGroup, groups) => {
+      if (lastGroup.length < args.limit) {
+        return undefined
+      }
+      return groups.length
+    },
     placeholderData: keepPreviousData,
     enabled: !!walletAddress,
   })
