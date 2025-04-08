@@ -140,6 +140,21 @@ const ReferralsPage = () => {
         </div>
       </div>
 
+      <div className="mt-9 flex gap-2 p-4 lg:mb-5 lg:p-0">
+        {tabs.map((tab) => (
+          <TabButton
+            secondary
+            key={tab}
+            active={activeTab === tab}
+            onClick={() => setActiveTab(tab)}
+          >
+            {tab}
+          </TabButton>
+        ))}
+      </div>
+
+      {activeTab === "Global Referral System" ? <GlobalReferralsTable /> : <MyReferralsTable />}
+
       <div className="p-4 lg:p-0">
         <h3 className="mb-4 font-semibold text-muted-foreground lg:text-base">Total Stats</h3>
 
@@ -206,21 +221,6 @@ const ReferralsPage = () => {
           subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
         />
       </div>
-
-      <div className="mt-9 flex gap-2 p-4 lg:mb-5 lg:p-0">
-        {tabs.map((tab) => (
-          <TabButton
-            secondary
-            key={tab}
-            active={activeTab === tab}
-            onClick={() => setActiveTab(tab)}
-          >
-            {tab}
-          </TabButton>
-        ))}
-      </div>
-
-      {activeTab === "Global Referral System" ? <GlobalReferralsTable /> : <MyReferralsTable />}
     </div>
   )
 }

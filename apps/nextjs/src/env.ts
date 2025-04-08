@@ -20,7 +20,6 @@ export const env = createEnv({
     NEXT_PUBLIC_AUTH0_DOMAIN: z.string(),
     NEXT_PUBLIC_AUTH0_CLIENT_ID: z.string(),
     NEXT_PUBLIC_AUTH0_AUDIENCE: z.string().url(),
-    NEXT_PUBLIC_AUTH0_CALLBACK_URL: z.string().url(),
 
     // Feature flags
     NEXT_PUBLIC_ENABLED_PROTOCOLS: z.string(),
@@ -42,7 +41,6 @@ export const env = createEnv({
     NEXT_PUBLIC_AUTH0_DOMAIN: process.env.NEXT_PUBLIC_AUTH0_DOMAIN,
     NEXT_PUBLIC_AUTH0_AUDIENCE: process.env.NEXT_PUBLIC_AUTH0_AUDIENCE,
     NEXT_PUBLIC_AUTH0_CLIENT_ID: process.env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
-    NEXT_PUBLIC_AUTH0_CALLBACK_URL: process.env.NEXT_PUBLIC_AUTH0_CALLBACK_URL,
 
     NEXT_PUBLIC_DEV_ENV: process.env.NEXT_PUBLIC_DEV_ENV,
     NEXT_PUBLIC_QA_TESTING: process.env.NEXT_PUBLIC_QA_TESTING,

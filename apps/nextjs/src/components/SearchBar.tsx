@@ -27,7 +27,7 @@ const SearchBar = () => {
   const router = useRouter()
 
   const [history, setHistory] = useLocalStorageState<{ address: string; type: TraderType }[]>(
-    "serach-history",
+    "search-history",
     { defaultValue: [] }
   )
 
@@ -35,9 +35,8 @@ const SearchBar = () => {
 
   const debouncedInput = useDebounce(query, 500)
 
-  const perpsQuery = usePerpsSearchQuery(perpsApiBaseUrl, debouncedInput)
-
   const spotQuery = useSpotSearchQuery(spotApiBaseUrl, debouncedInput)
+  const perpsQuery = usePerpsSearchQuery(perpsApiBaseUrl, debouncedInput)
 
   useEffect(() => {
     if ((perpsQuery.isLoading || spotQuery.isLoading) && !isLoading) {
