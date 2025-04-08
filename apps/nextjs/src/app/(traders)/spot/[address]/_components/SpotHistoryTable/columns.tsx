@@ -53,7 +53,7 @@ export const columns = [
   columnHelper.display({
     header: "Tx",
     cell: ({ row }) => (
-      <a href={`https://solscan.io/token/${row.original.token.token_address}`} target="_blank">
+      <a href={`https://solscan.io/tx/${row.original.transaction_id}`} target="_blank">
         <Image src="/Solscan-logo.svg" alt="Solscan" width={16} height={16} />
       </a>
     ),
