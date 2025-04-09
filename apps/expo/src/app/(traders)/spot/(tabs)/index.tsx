@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover
 import { Text } from "~/components/ui/text"
 import FiltersBottomSheet from "~/Traders/components/FiltersBottomSheet"
 
-import { SortDir, statsKeysLabelMap, Tier, TierStatsKeys } from "@shotgun/types"
+import { SortDir, SpotTier, statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { useSpotStore } from "@shotgun/zustand"
@@ -37,7 +37,7 @@ const Spot = () => {
     limit: PAGE_SIZE,
     offset: PAGE_SIZE * page,
     sortBy: "pnl",
-    tier: Tier.WEEK,
+    tier: SpotTier.WEEK,
     sortDir: SortDir.DESC,
     filters,
   })

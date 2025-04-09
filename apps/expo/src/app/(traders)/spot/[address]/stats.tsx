@@ -12,7 +12,7 @@ import CopyButton from "~/components/CopyButton"
 import Identicon from "~/components/Identicon"
 import { Text } from "~/components/ui/text"
 
-import { Tier } from "@shotgun/types"
+import { SpotTier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -49,13 +49,13 @@ const SpotPage = () => {
   const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
     chain: ChainKeys.SOLANA,
-    tier: Tier.WEEK,
+    tier: SpotTier.WEEK,
   })
 
   const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
     address,
     chain: ChainKeys.SOLANA,
-    tier: Tier.WEEK,
+    tier: SpotTier.WEEK,
   })
 
   const tag = getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)
@@ -76,7 +76,7 @@ const SpotPage = () => {
 
         {spotAddressStatsQuery.isLoading ? <></> : <Text>{tag}</Text>}
 
-        <View className="mr-1 h-4 w-px bg-border-secondary" />
+        <View className="bg-border-secondary mr-1 h-4 w-px" />
 
         <CopyButton text={address} />
 
