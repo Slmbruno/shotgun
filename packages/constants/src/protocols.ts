@@ -8,7 +8,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     chain: ChainKeys.ARBITRUM,
     chainName: ChainKeys.ARBITRUM,
     image: "/protocols/GMX_V1-logo.png",
-    explorer: "https://arbiscan.io/tx/",
+    explorer: "https://arbiscan.io",
     noFR: true,
   },
   [ProtocolKeys.GMX_V2]: {
@@ -17,7 +17,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     chain: ChainKeys.ARBITRUM,
     chainName: ChainKeys.ARBITRUM,
     image: "/protocols/GMX_V2-logo.png",
-    explorer: "https://arbiscan.io/tx/",
+    explorer: "https://arbiscan.io",
   },
   [ProtocolKeys.KWENTA]: {
     key: ProtocolKeys.KWENTA,
@@ -25,7 +25,7 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     chain: ChainKeys.OPTIMISM,
     chainName: ChainKeys.OPTIMISM,
     image: "/protocols/K-logo.png",
-    explorer: "https://optimistic.etherscan.io/tx/",
+    explorer: "https://optimistic.etherscan.io",
   },
   [ProtocolKeys.CME]: {
     key: ProtocolKeys.CME,

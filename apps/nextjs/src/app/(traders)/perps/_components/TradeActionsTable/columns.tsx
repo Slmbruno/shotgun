@@ -10,6 +10,7 @@ import MinMaxPopver from "~/components/MinMaxPopver"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { TradeAction } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
@@ -125,8 +126,10 @@ export const columns = [
   columnHelper.display({
     header: "Tx",
     cell: ({ row }) => (
-      // TODO: add solscan, arbiscan, etc.
-      <a href={`https://arbiscan.io/tx/${row.original.tx_hash}`} target="_blank">
+      <a
+        target="_blank"
+        href={`${PROTOCOLS[row.original.protocol].explorer}/tx/${row.original.tx_hash}`}
+      >
         <Image src="/Solscan-logo.svg" alt="Solscan" width={16} height={16} />
       </a>
     ),
