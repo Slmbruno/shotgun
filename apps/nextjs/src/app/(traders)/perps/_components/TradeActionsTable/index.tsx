@@ -124,7 +124,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
       <div
         ref={containerRef}
         onScroll={onScroll}
-        className={cn("relative size-full overflow-auto")}
+        className="custom-scrollbar relative size-full overflow-auto"
       >
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody

@@ -123,7 +123,7 @@ const TraderActivityTable = ({ trader = false }: Props) => {
 
       <div
         ref={containerRef}
-        className={cn("custom-scrollbar relative size-full overflow-auto")}
+        className="custom-scrollbar relative size-full overflow-auto"
         onScroll={onScroll}
       >
         <table className={cn("size-full caption-bottom border-collapse")}>

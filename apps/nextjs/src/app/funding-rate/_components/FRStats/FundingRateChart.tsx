@@ -87,7 +87,13 @@ const FundingRateChart = ({ token, protocols }: Props) => {
     },
     yAxis: [
       { ...Y_AXIS_OPTIONS, labels: { ...Y_AXIS_OPTIONS.labels, format: "{value}%" } },
-      { ...Y_AXIS_OPTIONS, opposite: true, min: minValue, max: maxValue },
+      {
+        ...Y_AXIS_OPTIONS,
+        opposite: true,
+        min: minValue,
+        max: maxValue,
+        labels: { ...Y_AXIS_OPTIONS.labels, formatter: (context) => formatCurrency(context.value) },
+      },
     ],
     legend: {
       ...defaultChartOptions.legend,
@@ -96,10 +102,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       symbolHeight: 0,
       symbolWidth: 0,
       padding: 10,
-      itemStyle: {
-        ...defaultChartOptions.legend?.itemStyle,
-        padding: "8px",
-      },
+      itemStyle: { ...defaultChartOptions.legend?.itemStyle, padding: "8px" },
       labelFormatter: function () {
         // if (!Object.keys(PROTOCOLS).includes(this.name)) {
         return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">

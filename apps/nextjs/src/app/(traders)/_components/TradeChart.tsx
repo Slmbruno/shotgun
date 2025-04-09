@@ -127,9 +127,9 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
                       .map(
                         (event, index) => `
                       <div style="position: relative; width: 20px; height: 20px; margin: 0; ${index > 0 ? "margin-top: 4px;" : ""}">
-                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${event.event_key === "INCREASE" ? "#51B8774D" : "#E152524D"}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
+                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${event.event_key === "INCREASE" ? "#51B8774D" : event.event_key === "MODIFY_COLLATERAL" ? "#473A21" : "#E152524D"}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
                         <div style="position: relative; display: grid; place-content: center; height: 100%;">
-                          <p style="color: white; font-size: 12px; z-index: 1;">${event.event_key === "INCREASE" ? "I" : "D"}</p>
+                          <p style="color: white; font-size: 12px; z-index: 1;">${event.event_key === "INCREASE" ? "I" : event.event_key === "MODIFY_COLLATERAL" ? "M" : "D"}</p>
                         </div>
                       </div>
                     `
