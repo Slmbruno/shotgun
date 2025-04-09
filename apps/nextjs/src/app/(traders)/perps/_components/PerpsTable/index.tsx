@@ -84,8 +84,6 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
     debugTable: true,
   })
 
-  // const tableContainerRef = useRef<HTMLDivElement>(undefined)
-
   const onHeaderClick = async (headerName: string) => {
     let newSortDir = SortDir.DESC
 
@@ -161,7 +159,6 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
         </TableHeader>
       </table>
 
-      {/* <TableContainerProvider tableContainerRef={tableContainerRef}> */}
       <Table>
         <TableBody>
           {table.getRowModel().rows.length ? (
@@ -191,7 +188,6 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
             <TableFallback colSpan={columnsData.length} />
           )}
         </TableBody>
-        {/* </TableContainerProvider> */}
       </Table>
 
       <TableFooter

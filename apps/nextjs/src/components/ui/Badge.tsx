@@ -5,14 +5,13 @@ import { cva } from "class-variance-authority"
 import { cn } from "@shotgun/utils"
 
 const badgeVariants = cva(
-  "focus:ring-ring flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2",
+  "flex items-center justify-center rounded-md px-2 py-0.5 text-xs transition-colors",
   {
     variants: {
       variant: {
-        default: "border-transparent bg-primary text-primary-foreground",
-        secondary:
-          "hover:bg-secondary/80 border-transparent bg-secondary text-secondary-foreground",
-        destructive: "text-destructive-foreground border-transparent bg-destructive",
+        default: "bg-primary text-primary-foreground",
+        secondary: "hover:bg-secondary/80 bg-secondary text-secondary-foreground",
+        destructive: "bg-destructive text-destructive-foreground",
         outline: "text-foreground",
       },
     },

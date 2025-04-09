@@ -80,7 +80,7 @@ const PerpTraderStats = () => {
       <div className="mb-4 mt-3 flex justify-between">
         <div className="flex items-center gap-2">
           {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-32" />
+            <Skeleton className="flex h-8 w-32" />
           ) : (
             <Cell
               value={tierStatsQuery.data?.pnl}

@@ -80,7 +80,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
       <div className="mb-4 mt-3 flex justify-between">
         <div className="flex items-center gap-2">
           {statsQuery.isLoading ? (
-            <Skeleton className="flex h-4 w-32" />
+            <Skeleton className="flex h-8 w-32" />
           ) : (
             <Cell
               value={statsQuery.data?.pnl}
