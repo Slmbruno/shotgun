@@ -52,7 +52,7 @@ const Combobox = () => {
       </PopoverTrigger>
 
       <PopoverContent className="w-[200px] p-0">
-        <Command>
+        <Command className="rounded-none border-none">
           <CommandInput placeholder="Search token..." />
           <CommandList className="custom-scrollbar">
             <CommandEmpty>No tokens found.</CommandEmpty>

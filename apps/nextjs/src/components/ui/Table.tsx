@@ -218,11 +218,10 @@ const TableFooter = React.forwardRef<
                     e.preventDefault()
                     void setParams({ page: page - 1 })
                   }}
-                  className={cn(
-                    "cursor-pointer",
-                    (page + 1 === 1 || pageNumberIs0) && "pointer-events-none opacity-50",
-                    isLoading && "pointer-events-none"
-                  )}
+                  className={cn("cursor-pointer", {
+                    "pointer-events-none opacity-50": page + 1 === 1 || pageNumberIs0,
+                    "pointer-events-none": isLoading,
+                  })}
                 >
                   {isLoading ? (
                     <div className="flex size-4 items-center justify-center">
@@ -320,12 +319,11 @@ const TableFooter = React.forwardRef<
                     e.preventDefault()
                     void setParams({ page: page + 1 })
                   }}
-                  className={cn(
-                    "cursor-pointer",
-                    (pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize)) &&
-                      "pointer-events-none opacity-50",
-                    isLoading && "pointer-events-none"
-                  )}
+                  className={cn("cursor-pointer", {
+                    "pointer-events-none": isLoading,
+                    "pointer-events-none opacity-50":
+                      pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize),
+                  })}
                 >
                   {isLoading ? (
                     <div className="flex size-4 items-center justify-center">
