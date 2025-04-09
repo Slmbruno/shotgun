@@ -1,6 +1,6 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
-import { Tier } from "@shotgun/types"
+import { SpotTier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -10,7 +10,7 @@ export type SpotTradeDetailsQueryArgs = {
   chain: ChainKeys
   walletAddress: string
   tokenAddress: string
-  tier: Tier
+  tier: SpotTier
 }
 
 type Response = {

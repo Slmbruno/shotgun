@@ -60,6 +60,11 @@ export enum Tier {
   ALL_TIME = "ALL_TIME",
 }
 
+export enum SpotTier {
+  WEEK = "7d",
+  MONTH = "30d",
+}
+
 export const tierLabelMap = {
   [Tier.WEEK]: "7 d",
   [Tier.TWO_WEEKS]: "14 d",

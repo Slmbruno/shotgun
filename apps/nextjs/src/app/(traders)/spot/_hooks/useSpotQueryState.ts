@@ -1,6 +1,6 @@
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { SortDir, Tier } from "@shotgun/types"
+import { SortDir, SpotTier } from "@shotgun/types"
 
 export const spotSortArray = [
   "pnl",
@@ -18,7 +18,7 @@ const useSpotQueryState = () => {
     tab: parseAsStringLiteral(["discovery", "favorites"]).withDefault("discovery"),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(50),
-    tier: parseAsStringLiteral([Tier.WEEK, Tier.MONTH]).withDefault(Tier.WEEK),
+    tier: parseAsStringLiteral(Object.values(SpotTier)).withDefault(SpotTier.WEEK),
     sortBy: parseAsStringLiteral(spotSortArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })

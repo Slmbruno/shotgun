@@ -1,10 +1,10 @@
 import { parseAsStringEnum, useQueryStates } from "nuqs"
 
-import { Tier } from "@shotgun/types"
+import { SpotTier } from "@shotgun/types"
 
 const useSpotAddressQueryState = () => {
   return useQueryStates({
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK),
+    tier: parseAsStringEnum(Object.values(SpotTier)).withDefault(SpotTier.WEEK),
   })
 }
 

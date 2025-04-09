@@ -13,7 +13,7 @@ import Card from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Image } from "~/components/ui"
 
-import { Tier, TraderType } from "@shotgun/types"
+import { SpotTier, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
@@ -39,7 +39,7 @@ const SpotFavorites = () => {
     limit: pageSize,
     offset: pageSize * page,
     sortBy,
-    tier: Tier.WEEK,
+    tier: SpotTier.WEEK,
     sortDir,
     filters: {},
     traderAddresses,

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { Tier } from "@shotgun/types"
+import { SpotTier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { Spot } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
@@ -10,7 +10,7 @@ import { queryKeys } from "./queryKeys"
 export type SpotAddressStatsQueryArgs = {
   address: string
   chain: ChainKeys
-  tier: Tier
+  tier: SpotTier
 }
 
 const useSpotAddressStatsQuery = (baseUrl: string, args: SpotAddressStatsQueryArgs) => {

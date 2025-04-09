@@ -47,7 +47,7 @@ export const columns = [
               : "bg-[#F47180]/10 text-[#F47180]"
           )}
         >
-          {row.original.action_type === "BUY" ? "L" : "S"}
+          {row.original.action_type === "BUY" ? "B" : "S"}
         </Badge>
 
         <Image

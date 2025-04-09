@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
+import { SpotTier, tierLabelMap, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -58,13 +58,13 @@ const SpotTraderStats = ({ address }: { address: string }) => {
         <Select
           defaultValue={tier}
           disabled={availableTiers.isLoading}
-          onValueChange={(val) => setParams({ tier: val as Tier })}
+          onValueChange={(val) => setParams({ tier: val as SpotTier })}
         >
           <SelectTrigger size="sm" className="">
             <SelectValue placeholder="Tier" />
           </SelectTrigger>
           <SelectContent align="end">
-            {Object.values(Tier).map((entry) => (
+            {Object.values(SpotTier).map((entry) => (
               <SelectItem
                 key={entry}
                 value={entry}

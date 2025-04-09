@@ -12,7 +12,7 @@ import { useSpotTradeDetailsTimeSeriesQuery } from "@shotgun/hooks/spot"
 import Loader from "~/components/Loader"
 import { TabSwitch } from "~/components/ui"
 
-import { Tier } from "@shotgun/types"
+import { SpotTier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { TokenAction } from "@shotgun/types/spot"
 import { TimeSeriesMap, TimeSeriesPoint } from "@shotgun/types/timeSeries"
@@ -33,7 +33,7 @@ interface Props {
 const SpotChart = ({ query }: Props) => {
   const [tier, setTier] = useQueryState(
     "tier",
-    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.WEEK)
+    parseAsStringEnum(Object.values(SpotTier)).withDefault(SpotTier.WEEK)
   )
 
   const { data, isLoading } = useSpotTradeDetailsTimeSeriesQuery(
@@ -353,8 +353,8 @@ const SpotChart = ({ query }: Props) => {
           className="w-fit"
           onChange={(val) => setTier(val)}
           tabs={[
-            { label: "7D", value: Tier.WEEK },
-            { label: "30D", value: Tier.MONTH },
+            { label: "7D", value: SpotTier.WEEK },
+            { label: "30D", value: SpotTier.MONTH },
           ]}
         />
       </div>

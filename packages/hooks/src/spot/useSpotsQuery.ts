@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { SortDir, Tier } from "@shotgun/types"
+import { SortDir, SpotTier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { Filters } from "@shotgun/types/filters"
 import { Spot, SpotFilterKey } from "@shotgun/types/spot"
@@ -12,7 +12,7 @@ export type SpotQueryArgs = {
   chain: ChainKeys
   limit: number
   offset: number
-  tier: Tier
+  tier: SpotTier
   sortBy: string
   sortDir: SortDir
   filters: Filters<SpotFilterKey>

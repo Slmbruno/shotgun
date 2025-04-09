@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { Tier } from "@shotgun/types"
+import { SpotTier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -12,7 +12,7 @@ export type SpotAvailableTiersQueryArgs = {
 }
 
 const useSpotAvailableTiersQuery = (baseUrl: string, args: SpotAvailableTiersQueryArgs) => {
-  return useQuery<Tier[]>({
+  return useQuery<SpotTier[]>({
     queryKey: queryKeys.spotAvailableTiers(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/spot/${args.address}/get_trader_tiers`)
