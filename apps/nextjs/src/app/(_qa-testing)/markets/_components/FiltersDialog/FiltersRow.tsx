@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react"
+import { Search } from "lucide-react"
 
 import { Image, Input, OverflowTooltip, Switch } from "~/components/ui"
 
@@ -20,7 +21,7 @@ interface Props<T extends ProtocolKeys | string> {
   selectedState: [T[], React.Dispatch<React.SetStateAction<T[]>>]
 }
 
-const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedState }: Props<T>) => {
+const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Props<T>) => {
   const [inputValue, setInputValue] = useState("")
   const [selectedItems, setSelectedItems] = selectedState
 
@@ -50,18 +51,17 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedStat
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-8 bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-2">
+      <div className="flex items-center justify-between gap-8 px-4 py-4">
         <div className="flex items-center gap-2">
-          <p>{title}</p>
-
-          <div className="grid size-4 shrink-0 place-content-center rounded-full bg-primary text-xs font-bold text-background">
+          {/* <div className="grid size-4 shrink-0 place-content-center rounded-full bg-primary text-xs font-bold text-background">
             {selectedItems.length}
-          </div>
+          </div> */}
 
           <Input
             inputSize="small"
-            placeholder="Search"
+            placeholder="Search for an exchange"
             value={inputValue}
+            prefix={<Search className="size-4 stroke-muted-foreground" />}
             onChange={(e) => setInputValue(e.target.value)}
           />
         </div>
@@ -82,7 +82,7 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, title, selectedStat
               key={idx}
               onClick={() => handleItemToggle(entry.key)}
               className={cn(
-                "flex h-10 cursor-pointer items-center justify-start gap-2 rounded-[10px] border px-3 py-2 hover:bg-border-secondary",
+                "hover:bg-border-secondary flex h-10 cursor-pointer items-center justify-start gap-2 rounded-[10px] border px-3 py-2",
                 selectedItems.includes(entry.key)
                   ? "border-primary bg-background"
                   : "border-border bg-inherit"
