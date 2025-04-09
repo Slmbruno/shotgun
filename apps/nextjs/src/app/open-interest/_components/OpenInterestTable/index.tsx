@@ -45,9 +45,9 @@ type Props = {
 const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const [inputValue, setInputValue] = useState("")
 
-  const [{ page, primaryTab }, setParams] = useQueryStates({
+  const [{ page, exchange }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
-    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+    exchange: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
   })
 
   const isDesktop = useIsDesktop()
@@ -57,7 +57,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   const { toggleOIFavorite } = useSettingsStore((s) => s.actions)
 
   const { data: tableData, isLoading } = useOIQuery(perpsApiBaseUrl, {
-    exchange: primaryTab,
+    exchange,
     protocols,
     side: "BOTH",
     offset: PAGE_SIZE * page,

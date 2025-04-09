@@ -13,12 +13,12 @@ import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 function OpenInterest() {
-  const [{ protocols, token, primaryTab }, setParams] = useQueryStates({
+  const [{ protocols, token, exchange }, setParams] = useQueryStates({
     token: parseAsString.withDefault("BTC"),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
       allProtocols
     ),
-    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH), //TODO: DUPLICATED
+    exchange: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH), //TODO: DUPLICATED
   })
 
   return (
@@ -35,8 +35,8 @@ function OpenInterest() {
             <TabButton
               secondary
               key={index}
-              active={primaryTab === tab}
-              onClick={() => setParams({ primaryTab: tab })}
+              active={exchange === tab}
+              onClick={() => setParams({ exchange: tab })}
             >
               {exchangeTypeLabelMap[tab]}
             </TabButton>

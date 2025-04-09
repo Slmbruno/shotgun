@@ -46,9 +46,9 @@ type Props = {
 }
 
 const FundingRateTable = ({ protocols, setProtocols }: Props) => {
-  const [{ page, primaryTab }, setParams] = useQueryStates({
+  const [{ page, exchange }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
-    primaryTab: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
+    exchange: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH),
   })
 
   const [inputValue, setInputValue] = useState("")
@@ -59,7 +59,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
   const { toggleFRFavorite } = useSettingsStore((s) => s.actions)
 
   const { data: tableData, isLoading } = useFRQuery(perpsApiBaseUrl, {
-    exchange: primaryTab,
+    exchange,
     offset: PAGE_SIZE * page,
     limit: PAGE_SIZE,
     protocols,
