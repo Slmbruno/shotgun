@@ -62,11 +62,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
           ) : (
             <p className="text-muted-foreground">
               <span className="mr-2 text-muted-foreground">
-                (
-                {formatPercentage(totalTokens !== 0 ? (totalTokens / totalAssets) * 100 : 0, {
-                  precision: 2,
-                })}
-                )
+                ({formatPercentage(totalTokens !== 0 ? (totalTokens / totalAssets) * 100 : 0)})
               </span>
               {formatCurrency(totalTokens)}
             </p>
@@ -85,8 +81,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
                 {formatPercentage(
                   totalAssets - totalTokens !== 0
                     ? ((totalAssets - totalTokens) / totalAssets) * 100
-                    : 0,
-                  { precision: 2 }
+                    : 0
                 )}
                 )
               </span>

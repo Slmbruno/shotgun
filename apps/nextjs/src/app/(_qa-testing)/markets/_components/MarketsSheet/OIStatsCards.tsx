@@ -65,7 +65,7 @@ const OIStatsCards = ({ data, className }: Props) => {
       <div className="mb-1 flex w-full items-center justify-between text-xxs lg:text-sm">
         <p className="text-muted-foreground">{formatAmount(long_orders, { decimals: 0 })} Orders</p>
 
-        <p>{formatCurrency(long_volume + short_volume, { decimalPlaces: 0 })} </p>
+        <p>{formatCurrency(long_volume + short_volume, { decimals: 0 })} </p>
 
         <p className="text-muted-foreground">
           {formatAmount(short_orders, { decimals: 0 })} Orders

@@ -8,7 +8,7 @@ import useCurrenciesApi from "./useCurrenciesApi"
 interface FormatCurrencyOptions {
   withCode?: boolean
   abbreviate?: boolean
-  decimalPlaces?: number
+  decimals?: number
   precision?: number
 }
 
@@ -44,7 +44,7 @@ const useCurrencyFormatter = () => {
       const sign = numberValue < 0 ? "-" : ""
 
       const formattedValue = formatAmount(numberValue, {
-        decimals: options?.decimalPlaces,
+        decimals: options?.decimals,
         abbreviate: options?.abbreviate,
         absolute: true,
         precision: options?.precision,

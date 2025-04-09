@@ -40,17 +40,18 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
   return prefix + formatValue(absValue, options?.decimals ?? 2)
 }
 
-export const formatPercentage = (number?: number | string | null, options?: FormatOptions) => {
+export const formatPercentage = (
+  number?: number | string | null,
+  options?: Omit<FormatOptions, "absolute" | "abbreviate" | "absolute" | "precision">
+) => {
   if (number === undefined || number === null) return "--/--"
 
-  const decimalPlaces = options?.decimals ?? 2
+  const numberValue = Number(number)
+  const absValue = Math.abs(numberValue)
 
-  const percentage = Number(number)
+  const prefix = numberValue < 0 ? "-" : ""
 
-  const absValue = Math.abs(percentage)
-  const prefix = percentage < 0 ? "-" : ""
-
-  return prefix + absValue.toFixed(decimalPlaces) + "%"
+  return prefix + formatValue(absValue, options?.decimals ?? 2) + "%"
 }
 
 function formatValueWithPrecision(value: number, precision: number): string {
@@ -83,11 +84,11 @@ function formatValueWithPrecision(value: number, precision: number): string {
   return formattedValue
 }
 
-function formatValue(value: number, decimalPlaces: number) {
+function formatValue(value: number, decimals: number) {
   // Format the number with commas and appropriate decimal places
-  let formattedValue = value.toFixed(decimalPlaces).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  let formattedValue = value.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 
-  if (decimalPlaces === 0) {
+  if (decimals === 0) {
     formattedValue = formattedValue.replace(/\.00$/, "") // remove the decimal point and any decimals
   }
 

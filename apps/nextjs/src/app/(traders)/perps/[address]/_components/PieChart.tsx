@@ -132,10 +132,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
               label={asset.label}
               color={COLORS[index]}
               percentage={formatPercentage(
-                Number(asset.y) !== 0 ? (Number(asset.y) / totalValue) * 100 : 0,
-                {
-                  precision: 2,
-                }
+                Number(asset.y) !== 0 ? (Number(asset.y) / totalValue) * 100 : 0
               )}
             />
           ))

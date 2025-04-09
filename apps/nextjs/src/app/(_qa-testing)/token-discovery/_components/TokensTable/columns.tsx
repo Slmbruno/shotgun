@@ -146,7 +146,7 @@ export const columns = [
             row.original.audit.lpBurnedPercentage ? "text-[#80C69A]" : "text-[#E57070]"
           )}
         >
-          <p>{formatPercentage(row.original.audit.lpBurnedPercentage, { precision: 1 })}</p>
+          <p>{formatPercentage(row.original.audit.lpBurnedPercentage)}</p>
           <p className="text-text-secondary">LPBurnt</p>
         </div>
         <div

@@ -37,7 +37,7 @@ const Cell = ({
   const stringValue = percentage
     ? formatPercentage(numberValue)
     : formatCurrency(numberValue, {
-        decimalPlaces: decimals,
+        decimals,
         abbreviate: true,
         precision: precision,
       })

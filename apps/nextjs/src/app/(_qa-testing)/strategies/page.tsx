@@ -62,7 +62,7 @@ const StrategyCard = ({ vault }: Props) => {
         </div>
         <div className="flex-1">
           <p className="text-xs text-[#C7CDDA]">WIN RATE</p>
-          <p className="font-bold">{formatPercentage(vault.win_rate, { abbreviate: true })}</p>
+          <p className="font-bold">{formatPercentage(vault.win_rate)}</p>
         </div>
         <div className="flex-1">
           <p className="text-xs text-[#C7CDDA]">RUNTIME</p>

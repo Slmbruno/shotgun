@@ -103,7 +103,7 @@ function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
             Vol
             <span className="text-white">
               {" "}
-              {formatCurrency(data.stats1h.buyVolume, { abbreviate: true, decimalPlaces: 0 })}
+              {formatCurrency(data.stats1h.buyVolume, { abbreviate: true, decimals: 0 })}
             </span>
           </p>
           <p className="text-text-secondary">

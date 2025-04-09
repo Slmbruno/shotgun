@@ -89,7 +89,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
                   ? (data.token.image ?? "")
                   : PROTOCOLS[data.protocol].image
               }
-              className="size-14 shrink-0 rounded-full border border-border-secondary"
+              className="border-border-secondary size-14 shrink-0 rounded-full border"
             />
             <div className="text-lg">
               <p>
@@ -109,9 +109,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
           <div className="flex items-center gap-5 px-6 py-2 lg:py-4">
             <div>
               <p className="lg:text-lg">
-                {formatCurrency(data.long_total_volume + data.short_total_volume, {
-                  decimalPlaces: 0,
-                })}
+                {formatCurrency(data.long_total_volume + data.short_total_volume, { decimals: 0 })}
               </p>
               <p className="text-xs text-text-secondary lg:text-sm">Open Interest</p>
             </div>
