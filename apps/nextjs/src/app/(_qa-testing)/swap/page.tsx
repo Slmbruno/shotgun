@@ -3,7 +3,8 @@ import React from "react"
 import Swap from "./_components/Swap"
 
 export const metadata = {
-  title: "Shotgun Swap",
+  title: "Shotgun.fun - Swap",
+  description: "Swap tokens on Shotgun.fun",
 }
 
 const SwapPage = () => {

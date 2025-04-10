@@ -36,8 +36,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const { setProfile, setAuthToken } = useAccountStore((s) => s.actions)
 
   const login = () => {
-    const params = new URLSearchParams(window.location.search)
-    const referralCode = params.get("referral_code")
+    const referralCode = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith("referral="))
+      ?.split("=")[1]
 
     webAuth.authorize({
       prompt: "login",
