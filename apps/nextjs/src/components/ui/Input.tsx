@@ -9,19 +9,16 @@ interface WrapperProps {
   error?: boolean
   size?: "small" | "medium" | "large"
   className?: string
-  disabled?: boolean
 }
 
-const Wrapper = ({ error, children, className, size, disabled }: WrapperProps) => (
+const Wrapper = ({ error, children, className, size }: WrapperProps) => (
   <div
     className={cn(
-      "flex items-center rounded-md border text-base font-medium lg:text-sm",
+      "flex items-center rounded-lg border text-base font-medium peer-disabled:pointer-events-none peer-disabled:opacity-50 lg:text-sm",
       size === "large" ? "h-10" : size === "small" ? "h-8" : "h-9",
       error
         ? "border-destructive focus-within:border-destructive"
-        : "border-border focus-within:border-text",
-      disabled ? "pointer-events-none opacity-50" : "hover:bg-hover-surface1",
-
+        : "border-foreground/[0.12] focus-within:border-text",
       className
     )}
   >
@@ -52,14 +49,14 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
   } = props
 
   return (
-    <Wrapper className={className} error={error} size={inputSize} disabled={disabled}>
+    <Wrapper className={cn(className)} error={error} size={inputSize}>
       {prefix && <span className="ml-3 text-muted-foreground">{prefix}</span>}
 
       <input
         ref={ref}
         disabled={disabled}
         className={cn(
-          "block size-full truncate bg-transparent px-3 outline-none placeholder:text-[#5A5C65] focus-within:placeholder:text-muted-foreground",
+          "peer block size-full truncate bg-transparent px-3 py-1 outline-none placeholder:text-muted-foreground",
           inputClassname
         )}
         placeholder={placeholder}

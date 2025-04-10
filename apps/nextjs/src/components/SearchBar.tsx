@@ -81,7 +81,7 @@ const SearchBar = () => {
       <div ref={searchBarRef} onClick={(e) => e.stopPropagation()} className="relative">
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <button className="relative flex h-9 items-center gap-1 rounded-md bg-[#20253C] px-3">
+            <button className="relative flex h-9 items-center gap-2 rounded-md bg-[#20253C] px-3">
               <Search className="size-4" />
               <p className="mr-8 whitespace-nowrap text-muted-foreground">Search for an address</p>
 
