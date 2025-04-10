@@ -23,6 +23,8 @@ const SearchBar = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [query, setQuery] = useState("")
 
+  const isMacOS = typeof window !== "undefined" && navigator.userAgent.includes("Mac OS X")
+
   const id = useId()
   const router = useRouter()
 
@@ -57,14 +59,22 @@ const SearchBar = () => {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault()
-        setOpen((open) => !open)
+      if (isMacOS) {
+        if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+          e.preventDefault()
+          setOpen((open) => !open)
+        }
+      } else {
+        if (e.key === "k" && e.ctrlKey && e.altKey) {
+          e.preventDefault()
+          setOpen((open) => !open)
+        }
       }
     }
+
     document.addEventListener("keydown", down)
     return () => document.removeEventListener("keydown", down)
-  }, [])
+  }, [isMacOS])
 
   return (
     <>
@@ -77,7 +87,7 @@ const SearchBar = () => {
 
               <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2 text-muted-foreground">
                 <kbd className="inline-flex h-5 max-h-full items-center rounded bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
-                  ⌘K
+                  {isMacOS ? "⌘K" : "Ctrl+Alt+K"}
                 </kbd>
               </div>
             </button>

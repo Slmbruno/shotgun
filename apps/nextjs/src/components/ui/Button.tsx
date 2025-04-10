@@ -12,18 +12,23 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary font-semibold hover:bg-primary/90",
+        default:
+          "bg-[linear-gradient(180deg,#6D89F9_0%,rgba(109,137,249,0.8)_100%),linear-gradient(360deg,rgba(244,244,244,0.02)_0%,rgba(244,244,244,0.04)_100%)] hover:opacity-90",
+        secondary:
+          "bg-[linear-gradient(180deg,#4E5780_0%,rgba(78,87,128,0.8)_100%)] hover:opacity-90",
         destructive:
-          "border border-destructive-foreground bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-[#30384D] bg-[#20253C] hover:bg-hover-secondary",
-        ghost: "hover:bg-accent hover:bg-white/[0.03]",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-[linear-gradient(180deg,#E64457_0%,rgba(230,68,87,0.8)_100%)] hover:opacity-90",
+        outline: "border border-foreground/20 hover:bg-hover-secondary",
+        ghost: "hover:bg-foreground/[0.03]",
+        link: "underline-offset-4 hover:underline",
+        positive:
+          "bg-[linear-gradient(180deg,#31B869_0%,rgba(49,184,105,0.8)_100%)] hover:opacity-90",
       },
       size: {
-        default: "h-9 px-4 py-2 text-sm",
-        sm: "h-8 rounded-[10px] px-3 text-xs",
-        lg: "h-12 rounded-md px-8 text-base",
-        icon: "!size-9 p-2 lg:p-[10px]",
+        default: "h-9 gap-2 px-4 py-2",
+        sm: "h-8 px-3 py-2",
+        lg: "h-12 px-8 py-2",
+        icon: "size-9 p-2",
       },
     },
     defaultVariants: {

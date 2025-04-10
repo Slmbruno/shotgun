@@ -16,42 +16,45 @@ export default {
       },
       colors: {
         background: "#0F1321",
-        foreground: "#ECEFF6",
+        foreground: "#F5F5F5",
         accent: {
-          DEFAULT: "#606B83",
-          foreground: "#A9B0D1",
+          DEFAULT: "#F5F5F5",
+          foreground: "#F5F5F5",
         },
         popover: {
           DEFAULT: "#23283D",
-          foreground: "#ECEFF6",
+          foreground: "#F5F5F5",
         },
         card: {
-          DEFAULT: "",
-          foreground: "",
+          DEFAULT: "#F5F5F5",
+          foreground: "#F5F5F5",
         },
         primary: {
-          DEFAULT: "#9BAFFE",
-          foreground: "#ECEFF6",
+          DEFAULT: "#6D89F9",
+          foreground: "#F5F5F5",
         },
         secondary: {
-          DEFAULT: "",
-          foreground: "",
+          DEFAULT: "#606B83",
+          foreground: "#E8EEF8",
         },
         muted: {
-          DEFAULT: "",
+          DEFAULT: "#1A1F2B",
           foreground: "#B2BAC7",
         },
         border: {
-          DEFAULT: "#3C435D",
+          DEFAULT: "#F5F5F5",
         },
         input: {
-          DEFAULT: "",
+          DEFAULT: "#F5F5F5",
         },
         destructive: {
-          DEFAULT: "#331F2D",
+          DEFAULT: "#E53E3E",
           foreground: "#F47180",
         },
-
+        positive: {
+          DEFAULT: "#38A169",
+          foreground: "#48BB78",
+        },
         // extended beyond shadcn
         hover: {
           DEFAULT: "#1A1E31",
@@ -59,10 +62,27 @@ export default {
           surface1: "#2A2F46",
         },
         text: {
-          DEFAULT: "#ECEFF6",
+          DEFAULT: "#F5F5F5",
           secondary: "#A9B0D1",
           primary: "#FF7BA7",
           muted: "#606B83",
+        },
+        chart: {
+          1: "#8BA4FF",
+          2: "#80E5FF",
+          3: "#E6A33C",
+          4: "#B366E6",
+          5: "#E6668C",
+        },
+        sidebar: {
+          background: "#1A1A1A",
+          foreground: "#F5F5F5",
+          primary: "#1A73E8",
+          "primary-foreground": "#FFFFFF",
+          accent: "#292929",
+          "accent-foreground": "#F5F5F5",
+          border: "#292929",
+          ring: "#D6D6D6",
         },
       },
       keyframes: {

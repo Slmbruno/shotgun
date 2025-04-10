@@ -42,7 +42,9 @@ const LogoutDialog = ({ open, onOpenChange }: Props) => {
             <Button variant="ghost">Cancel</Button>
           </DialogClose>
           <DialogClose asChild>
-            <Button onClick={logout}>Logout</Button>
+            <Button variant="destructive" onClick={logout}>
+              Logout
+            </Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>
