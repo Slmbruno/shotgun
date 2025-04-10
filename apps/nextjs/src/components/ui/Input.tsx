@@ -9,12 +9,14 @@ interface WrapperProps {
   error?: boolean
   size?: "small" | "medium" | "large"
   className?: string
+  disabled?: boolean
 }
 
-const Wrapper = ({ error, children, className, size }: WrapperProps) => (
+const Wrapper = ({ error, children, className, size, disabled }: WrapperProps) => (
   <div
     className={cn(
-      "flex items-center rounded-lg border text-base font-medium peer-disabled:pointer-events-none peer-disabled:opacity-50 lg:text-sm",
+      "flex items-center rounded-lg border text-base font-medium lg:text-sm",
+      disabled && "pointer-events-noneopacity-50",
       size === "large" ? "h-10" : size === "small" ? "h-8" : "h-9",
       error
         ? "border-destructive focus-within:border-destructive"
@@ -56,7 +58,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
         ref={ref}
         disabled={disabled}
         className={cn(
-          "peer block size-full truncate bg-transparent px-3 py-1 outline-none placeholder:text-muted-foreground",
+          "block size-full truncate bg-transparent px-3 py-1 text-muted-foreground outline-none placeholder:text-muted-foreground focus:text-foreground [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
           inputClassname
         )}
         placeholder={placeholder}

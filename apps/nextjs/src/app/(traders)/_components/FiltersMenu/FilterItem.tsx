@@ -45,10 +45,10 @@ const FilterItem = ({
 
       <div className="flex flex-1 items-center gap-2">
         <Input
-          className="w-full bg-[#20253C]"
+          type="number"
           value={inputValue}
           disabled={!filter.isActive}
-          inputClassname="text-right text-muted-foreground"
+          inputClassname="text-right"
           sufix={filter.symbol}
           prefix={filterTypeLabelMap[filter.type]}
           onChange={(e) => {
