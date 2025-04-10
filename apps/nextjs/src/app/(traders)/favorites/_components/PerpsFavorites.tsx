@@ -48,7 +48,7 @@ const PerpsFavorites = () => {
       offset: pageSize * page,
       filters: {},
     },
-    { enabled: Boolean(favorites) }
+    { enabled: Boolean(favorites) && traderAddresses?.length !== 0 }
   )
 
   const insightsQuery = useFavoritesInsightsQuery(perpsApiBaseUrl, {

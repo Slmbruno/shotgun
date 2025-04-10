@@ -40,6 +40,7 @@ const useFavoritesInsightsQuery = (baseUrl: string, args: FavoritesInsightsQuery
 
       return handleApiResponse(res)
     },
+    enabled: !!authToken && Boolean(args.traderAddresses?.length),
   })
 }
 

@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { SortDir, SpotTier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
@@ -19,7 +19,11 @@ export type SpotQueryArgs = {
   traderAddresses?: string[]
 }
 
-const useSpotsQuery = (baseUrl: string, args: SpotQueryArgs) => {
+const useSpotsQuery = (
+  baseUrl: string,
+  args: SpotQueryArgs,
+  queryOptions?: Partial<UseQueryOptions<{ response: Spot[]; total: number }>>
+) => {
   return useQuery<{ response: Spot[]; total: number }>({
     queryKey: queryKeys.spot(args),
     queryFn: async () => {
@@ -49,6 +53,7 @@ const useSpotsQuery = (baseUrl: string, args: SpotQueryArgs) => {
 
       return handleApiResponse(res)
     },
+    ...queryOptions,
   })
 }
 

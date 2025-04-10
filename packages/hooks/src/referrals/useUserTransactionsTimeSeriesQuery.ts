@@ -34,6 +34,7 @@ const useUserTransactionsTimeSeriesQuery = (
 
       return handleApiResponse(res)
     },
+    enabled: !!authToken,
   })
 }
 

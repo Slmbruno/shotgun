@@ -24,6 +24,7 @@ const useGetUserAccountQuery = (baseUrl: string) => {
 
       return handleApiResponse(res)
     },
+    enabled: !!authToken,
   })
 }
 

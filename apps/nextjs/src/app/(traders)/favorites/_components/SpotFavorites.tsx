@@ -34,16 +34,20 @@ const SpotFavorites = () => {
     return selectedList ? selectedList.favorites : favorites?.map((list) => list.wallet)
   }, [favorites, listIdx, lists])
 
-  const spotsQuery = useSpotsQuery(spotApiBaseUrl, {
-    chain: ChainKeys.SOLANA,
-    limit: pageSize,
-    offset: pageSize * page,
-    sortBy,
-    tier: SpotTier.WEEK,
-    sortDir,
-    filters: {},
-    traderAddresses,
-  })
+  const spotsQuery = useSpotsQuery(
+    spotApiBaseUrl,
+    {
+      chain: ChainKeys.SOLANA,
+      limit: pageSize,
+      offset: pageSize * page,
+      sortBy,
+      tier: SpotTier.WEEK,
+      sortDir,
+      filters: {},
+      traderAddresses,
+    },
+    { enabled: Boolean(favorites) && traderAddresses?.length !== 0 }
+  )
 
   return (
     <div className="flex min-h-0 flex-1 gap-2">

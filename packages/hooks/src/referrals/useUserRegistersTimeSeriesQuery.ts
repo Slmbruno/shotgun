@@ -31,6 +31,7 @@ const useUserRegistersTimeSeriesQuery = (baseUrl: string, args: ReferralTimeSeri
 
       return handleApiResponse(res)
     },
+    enabled: !!authToken,
   })
 }
 

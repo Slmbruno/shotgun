@@ -34,6 +34,7 @@ const useUserTotalFeesTimeSeriesQuery = (
 
       return handleApiResponse(res)
     },
+    enabled: !!authToken,
   })
 }
 

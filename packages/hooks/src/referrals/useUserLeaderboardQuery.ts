@@ -34,6 +34,7 @@ const useUserLeaderboardQuery = (baseUrl: string, args: UserReferralStatsArgs) =
 
       return handleApiResponse(res)
     },
+    enabled: !!authToken,
   })
 }
 

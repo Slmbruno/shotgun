@@ -34,6 +34,7 @@ const useUserTotalVolumeTimeSeriesQuery = (
 
       return handleApiResponse(res)
     },
+    enabled: !!authToken,
   })
 }
 
