@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
 import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
+import { DateHeader } from "~/components/DateHeader"
 import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, DateCell } from "~/components/tableCells"
@@ -15,10 +16,13 @@ import { formatAddress, formatAmount } from "@shotgun/utils/format"
 const columnHelper = createColumnHelper<TradeActivity>()
 
 export const columns = [
-  columnHelper.display({
-    header: "Date",
+  columnHelper.accessor("block_time", {
+    id: "Date",
+    header: () => <DateHeader tableId="trader-activity-table" />,
     enableSorting: true,
-    cell: ({ row }) => <DateCell timestamp={row.original.block_time} />,
+    cell: ({ row }) => (
+      <DateCell timestamp={row.original.block_time} tableId="trader-activity-table" />
+    ),
   }),
   columnHelper.display({
     header: "Trader",

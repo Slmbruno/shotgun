@@ -15,7 +15,6 @@ type Props = {
 const TraderInsights = ({ query }: Props) => {
   const { data, isLoading } = query
 
-  console.log(data)
   const {
     hasData,
     bullOrders,

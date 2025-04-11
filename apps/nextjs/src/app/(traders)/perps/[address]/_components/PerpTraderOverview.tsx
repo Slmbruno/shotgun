@@ -58,7 +58,6 @@ const PerpTraderOverview = () => {
     return Array.from(new Set(availableProtocols.map((protocol) => PROTOCOLS[protocol].chain)))
   }, [perpsAllTimeStatsQuery.data?.protocols])
 
-  console.log(availableChains)
   if (isDesktop) {
     return (
       <div className="mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">

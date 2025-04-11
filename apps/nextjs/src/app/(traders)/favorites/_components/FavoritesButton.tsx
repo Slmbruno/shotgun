@@ -82,7 +82,6 @@ const FavoritesButton = ({
   }, [favorites, traderAddress])
 
   const initialSelectedLists = useMemo(() => {
-    console.log("lists", lists)
     return (
       lists?.filter((list) => list.favorites.includes(traderAddress)).map((list) => list._id) ?? []
     )

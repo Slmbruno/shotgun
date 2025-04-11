@@ -2,6 +2,7 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
+import { DateHeader } from "~/components/DateHeader"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, DateCell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
@@ -14,10 +15,13 @@ import { formatAmount } from "@shotgun/utils/format"
 const columnHelper = createColumnHelper<TradeActivity>()
 
 export const columns = [
-  columnHelper.display({
-    header: "Date",
+  columnHelper.accessor("block_time", {
+    id: "Date",
+    header: () => <DateHeader tableId="spot-history-table" />,
     enableSorting: true,
-    cell: ({ row }) => <DateCell timestamp={row.original.block_time} />,
+    cell: ({ row }) => (
+      <DateCell timestamp={row.original.block_time} tableId="spot-history-table" />
+    ),
   }),
   columnHelper.display({
     header: "Action",

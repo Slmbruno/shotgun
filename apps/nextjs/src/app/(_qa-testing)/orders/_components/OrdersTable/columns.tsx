@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Skull } from "lucide-react"
 
+import { DateHeader } from "~/components/DateHeader"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import {
   Cell,
@@ -20,9 +21,9 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("open_block_time", {
-    header: "Date",
+    header: () => <DateHeader tableId="orders-table" />,
     enableSorting: true,
-    cell: ({ row }) => <DateCell timestamp={row.original.open_block_time} />,
+    cell: ({ row }) => <DateCell timestamp={row.original.open_block_time} tableId="orders-table" />,
   }),
 
   columnHelper.display({

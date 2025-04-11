@@ -37,7 +37,7 @@ const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
       <span className={cn("ml-2 text-muted-foreground")}>{label ?? "N / A"}</span>
     </div>
 
-    <p className={cn("text-left text-muted-foreground")}>{percentage ?? "N / A"}</p>
+    <p className={cn("text-left")}>{percentage ?? "N / A"}</p>
   </div>
 )
 

@@ -1,5 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import { DateHeader } from "~/components/DateHeader"
 import LiquidationBar from "~/components/LiquidationBar"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, DateCell, EntryCell } from "~/components/tableCells"
@@ -13,9 +14,11 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("open_block_time", {
-    header: "Date",
+    header: () => <DateHeader tableId="open-orders-table" />,
     enableSorting: true,
-    cell: ({ row }) => <DateCell timestamp={row.original.open_block_time} />,
+    cell: ({ row }) => (
+      <DateCell tableId="open-orders-table" timestamp={row.original.open_block_time} />
+    ),
   }),
   columnHelper.display({
     header: "Entry",
