@@ -3,15 +3,16 @@
 import { useState } from "react"
 import { RefreshCw } from "lucide-react"
 
-import { useTableDateFormat } from "~/stores/tableDateFormat"
+import { useTablesStore } from "~/stores/tableDateFormat"
 
 interface Props {
   tableId: string
 }
 
 export const DateHeader = ({ tableId }: Props) => {
-  const { actions } = useTableDateFormat()
   const [isSpinning, setIsSpinning] = useState(false)
+
+  const { actions } = useTablesStore()
 
   return (
     <div className="flex items-center gap-2">

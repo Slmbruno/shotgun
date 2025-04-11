@@ -3,17 +3,17 @@ import { create } from "zustand"
 import { getTimeDifference } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-type TableDateFormatActions = {
+type TablesStoreActions = {
   toggleFormat: (tableId: string) => void
   formatDate: (timestamp: number, tableId: string) => string
 }
 
-type TableDateFormatState = {
+type TablesStoreState = {
   tableFormats: Record<string, boolean>
-  actions: TableDateFormatActions
+  actions: TablesStoreActions
 }
 
-export const useTableDateFormat = create<TableDateFormatState>((set, get) => ({
+export const useTablesStore = create<TablesStoreState>((set, get) => ({
   tableFormats: {
     "orders-table": true,
     "open-orders-table": true,

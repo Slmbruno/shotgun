@@ -2,7 +2,7 @@
 
 import { useDateFormatter } from "@shotgun/hooks"
 
-import { useTableDateFormat } from "~/stores/tableDateFormat"
+import { useTablesStore } from "~/stores/tableDateFormat"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 
 interface DateCellProps {
@@ -11,7 +11,8 @@ interface DateCellProps {
 }
 
 const DateCell = ({ timestamp, tableId }: DateCellProps) => {
-  const { actions } = useTableDateFormat()
+  const { actions } = useTablesStore()
+
   const formatDate = useDateFormatter()
 
   return (
