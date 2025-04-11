@@ -43,63 +43,78 @@ const PerpTraderStats = () => {
 
   //TODO
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
-      <p className="whitespace-nowrap">{title}</p>
-
-      {tierStatsQuery.isLoading ? <Skeleton className="flex h-4 w-full" /> : children}
+    <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs">
+      <p className="whitespace-nowrap text-muted-foreground">{title}</p>
+      <p>{tierStatsQuery.isLoading ? <Skeleton className="flex h-4 w-full" /> : children}</p>
     </div>
   )
 
   return (
     <>
-      <div className="flex justify-between">
-        <p className="font-medium">PnL</p>
+      <div
+        className={cn(
+          "absolute -top-px left-5 h-0.5 w-[192px]",
+          Number(tierStatsQuery.data?.pnl) < 0
+            ? "bg-[linear-gradient(90deg,rgba(227,79,82,0)_0%,rgba(227,79,82,0.2)_50.5%,rgba(227,79,82,0)_100%)]"
+            : "bg-[linear-gradient(90deg,rgba(43,129,79,0)_0%,rgba(43,129,79,0.2)_50.5%,rgba(43,129,79,0)_100%)]"
+        )}
+      />
+      <div
+        className={cn(
+          "absolute -left-1/4 -top-[70px] h-[145px] w-full rounded-full blur-[156px]",
+          Number(tierStatsQuery.data?.pnl) < 0 ? "bg-[rgb(227,79,82)]/20" : "bg-[rgb(43,129,79)]/20"
+        )}
+      />
+      <div className="relative w-full">
+        <div className="flex justify-between">
+          <p className="font-medium">PnL</p>
 
-        <Select
-          defaultValue={tier}
-          disabled={availableTiers.isLoading}
-          onValueChange={(val) => setParams({ tier: val as Tier })}
-        >
-          <SelectTrigger size="sm" className="">
-            <SelectValue placeholder="Tier" />
-          </SelectTrigger>
-          <SelectContent align="end">
-            {Object.values(Tier).map((entry) => (
-              <SelectItem
-                key={entry}
-                value={entry}
-                disabled={!availableTiers.data?.includes(entry)}
-              >
-                {tierLabelMap[entry]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="mb-4 mt-3 flex justify-between">
-        <div className="flex items-center gap-2">
-          {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
-          ) : (
-            <Cell
-              value={tierStatsQuery.data?.pnl}
-              className="text-2xl !font-medium drop-shadow-[0px_0px_6px_#BCFF9E33]"
-            />
-          )}
-
-          <div
-            className={cn("flex h-fit rounded-md px-1 py-0.5", {
-              ["bg-[#E34F52]/10 text-[#E34F52]"]: Number(tierStatsQuery.data?.roi) < 0,
-              ["bg-muted-foreground/10"]: Number(tierStatsQuery.data?.roi) === 0,
-              ["bg-[#1D2B2D] text-[#94EEB9]"]: Number(tierStatsQuery.data?.roi) > 0,
-            })}
+          <Select
+            defaultValue={tier}
+            disabled={availableTiers.isLoading}
+            onValueChange={(val) => setParams({ tier: val as Tier })}
           >
-            ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
-          </div>
+            <SelectTrigger size="sm" className="">
+              <SelectValue placeholder="Tier" />
+            </SelectTrigger>
+            <SelectContent align="end">
+              {Object.values(Tier).map((entry) => (
+                <SelectItem
+                  key={entry}
+                  value={entry}
+                  disabled={!availableTiers.data?.includes(entry)}
+                >
+                  {tierLabelMap[entry]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
-        <PnLTimeSeries />
+        <div className="mb-4 mt-3 flex justify-between">
+          <div className="flex items-center gap-2">
+            {tierStatsQuery.isLoading ? (
+              <Skeleton className="flex h-8 w-32" />
+            ) : (
+              <Cell
+                value={tierStatsQuery.data?.pnl}
+                className="text-2xl !font-medium drop-shadow-[0px_0px_6px_#BCFF9E33]"
+              />
+            )}
+
+            <div
+              className={cn("flex h-fit rounded-md px-1 py-0.5", {
+                ["bg-[#E34F52]/10 text-[#E34F52]"]: Number(tierStatsQuery.data?.roi) < 0,
+                ["bg-muted-foreground/10"]: Number(tierStatsQuery.data?.roi) === 0,
+                ["bg-[#1D2B2D] text-[#94EEB9]"]: Number(tierStatsQuery.data?.roi) > 0,
+              })}
+            >
+              ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
+            </div>
+          </div>
+
+          <PnLTimeSeries />
+        </div>
       </div>
 
       <div className="flex justify-between">
@@ -151,9 +166,6 @@ const PerpTraderStats = () => {
           {getTimeDifference(tierStatsQuery.data?.last_closed_trade)}
         </Wrapper>
         <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
-        <Wrapper title="Avg. Volume">
-          {formatCurrency(tierStatsQuery.data?.avg_volume ?? 0)}
-        </Wrapper>
         <Wrapper title="Runtime">
           {getTimeDifference(tierStatsQuery.data?.first_open_trade)}
         </Wrapper>

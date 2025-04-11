@@ -79,7 +79,7 @@ const SwapSettingsDialog = () => {
             </div>
 
             <TabSwitch
-              size="large"
+              size="lg"
               className="w-fit"
               activeTab={feeType}
               onChange={(tab) => setFeeType(tab)}

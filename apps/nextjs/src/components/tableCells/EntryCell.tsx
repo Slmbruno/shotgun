@@ -35,7 +35,7 @@ const EntryCell = ({ trade, denom = true }: Props) => {
       <Image
         alt=""
         src={trade.index_token.image ?? undefined}
-        className="size-5 shrink-0 rounded-full border border-border"
+        className="size-5 shrink-0 rounded-full"
       />
 
       {denom && <p className="ml-1">{trade.index_token.denom}</p>}

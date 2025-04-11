@@ -25,7 +25,7 @@ const SubscriptionsPage = () => {
 
         <div className="mt-8 flex justify-center">
           <TabSwitch
-            size="large"
+            size="lg"
             className="w-fit"
             activeTab={activeTab}
             onChange={() => setActiveTab((prev) => (prev === "Monthly" ? "Annually" : "Monthly"))}

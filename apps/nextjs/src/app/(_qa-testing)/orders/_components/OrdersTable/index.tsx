@@ -180,7 +180,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                 { value: "true", label: "Open" },
                 { value: "false", label: "Closed" },
               ]}
-              size={isDesktop ? "medium" : "small"}
+              size={isDesktop ? "md" : "sm"}
             />
           </div>
 

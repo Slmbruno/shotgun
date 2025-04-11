@@ -53,7 +53,7 @@ export const columns = [
         <Image
           alt=""
           src={row.original.token.image ?? undefined}
-          className="size-5 shrink-0 rounded-full border border-border"
+          className="size-5 shrink-0 rounded-full"
         />
 
         <p className="ml-1">{row.original.token.denom}</p>

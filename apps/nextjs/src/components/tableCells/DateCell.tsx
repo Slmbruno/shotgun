@@ -5,6 +5,7 @@ import { useDateFormatter } from "@shotgun/hooks"
 interface Props {
   timestamp: number
 }
+
 const DateCell = ({ timestamp }: Props) => {
   const formatDate = useDateFormatter()
 

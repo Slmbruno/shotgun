@@ -48,11 +48,7 @@ export const columns = [
     ),
     cell: ({ row }) => (
       <div className="flex items-center gap-2.5">
-        <Image
-          alt=""
-          src={row.original.token.image ?? undefined}
-          className="size-8 rounded-full border border-border"
-        />
+        <Image alt="" src={row.original.token.image ?? undefined} className="size-8 rounded-full" />
 
         <div className="text-muted-foreground">
           <p className="font-medium">

@@ -40,7 +40,7 @@ function Trade() {
   const wallet = useAccountStore((s) => s.wallet)
 
   return (
-    <div className="flex size-full text-destructive-focus">
+    <div className="text-destructive-focus flex size-full">
       <Head>
         <title>Trade</title>
       </Head>
@@ -60,7 +60,7 @@ function Trade() {
               ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-6 overflow-hidden border-y border-border-background px-5 py-[10px]">
+          <div className="border-border-background flex shrink-0 items-center gap-6 overflow-hidden border-y px-5 py-[10px]">
             <Button variant="outline">ETH - PERPS</Button>
             <p>
               <span className="text-text-secondary">Price: </span>
@@ -82,8 +82,8 @@ function Trade() {
           <div className="flex h-full">
             <StockChart />
 
-            <div className="flex h-full w-[30%] flex-col border-b border-l border-border-background">
-              <div className="flex gap-2 border-b border-border-background p-3">
+            <div className="border-border-background flex h-full w-[30%] flex-col border-b border-l">
+              <div className="border-border-background flex gap-2 border-b p-3">
                 {tabs.map((tab) => (
                   <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
                     {tab}
@@ -100,7 +100,7 @@ function Trade() {
           <div className="flex justify-between px-4 py-[10px]">
             <TabSwitch
               role="tableTabs"
-              size="large"
+              size="lg"
               className="w-fit shrink-0"
               activeTab={activeTableTab}
               tabs={tableTabs.map((tab) => ({ value: tab, label: tab }))}
@@ -115,7 +115,7 @@ function Trade() {
           {wallet ? (
             <OrdersTable withFilters={false} />
           ) : (
-            <div className="grid h-full place-content-center border-t border-border-background">
+            <div className="border-border-background grid h-full place-content-center border-t">
               <ConnectButton />
             </div>
           )}
@@ -123,8 +123,8 @@ function Trade() {
       </div>
 
       {isDesktop && (
-        <div className="flex h-full w-[20%] flex-col border-l border-border-background">
-          <div className="flex justify-center gap-2 bg-background-surface p-3">
+        <div className="border-border-background flex h-full w-[20%] flex-col border-l">
+          <div className="bg-background-surface flex justify-center gap-2 p-3">
             <Image alt="" className="size-4 rounded-full border border-border" />
             <p className="font-semibold text-primary">Hyperliquid</p>
           </div>
@@ -144,7 +144,7 @@ function Trade() {
             tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
           />
 
-          <div className="flex flex-col gap-2 bg-background-surface p-3">
+          <div className="bg-background-surface flex flex-col gap-2 p-3">
             <div className="flex justify-between">
               <p className="text-text-secondary">Available to trade</p>
               <p>{formatCurrency(0)}</p>
@@ -181,7 +181,7 @@ function Trade() {
                 </div>
               </div>
             </div>
-            <div className="border-t border-border-background p-4">
+            <div className="border-border-background border-t p-4">
               <Button className="w-full">Enter Amount</Button>
             </div>
           </div>

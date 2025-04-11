@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Skull } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
@@ -11,10 +11,11 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader } from "../../../../
 import LiquidationBar from "~/components/LiquidationBar"
 import MainTab from "~/components/MainTab"
 import { EntryCell } from "~/components/tableCells"
+import { Badge } from "~/components/ui/Badge"
 import { DialogTitle } from "~/components/ui/Dialog"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { Trade } from "@shotgun/types"
+import { Trade, TradeStatus } from "@shotgun/types"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
@@ -22,7 +23,7 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import TradeActionsTable from "./TradeActionsTable"
 
 const Wrapper = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex flex-1 flex-col gap-2 text-muted-foreground">{children}</div>
+  <div className="flex flex-1 flex-col gap-2">{children}</div>
 )
 
 const tabs = ["Trade Details", "Trade History"] as const
@@ -82,14 +83,23 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <div className="custom-scrollbar flex flex-col gap-3 overflow-auto px-4 py-5">
               <div className="flex gap-3">
                 <Wrapper>
-                  <p>Leverage</p>
+                  <p className="text-muted-foreground">Leverage</p>
                   <p>{formatAmount(trade.leverage)}x</p>
                 </Wrapper>
                 <Wrapper>
-                  <p>Liquidation Price</p>
+                  <p className="text-muted-foreground">Liquidation Price</p>
                   <div className="flex items-center gap-2">
-                    <LiquidationBar data={trade} />
-                    <p>{formatCurrency(trade.liquidation_price)}</p>
+                    {trade.status === TradeStatus.LIQUIDATED ? (
+                      <Badge className="bg-[#F47180]/10 text-[#F47180]">
+                        <Skull className="size-3" />
+                        Liquidated
+                      </Badge>
+                    ) : (
+                      <>
+                        <LiquidationBar data={trade} />
+                        <p>{formatCurrency(trade.liquidation_price)}</p>
+                      </>
+                    )}
                   </div>
                 </Wrapper>
               </div>
@@ -98,24 +108,24 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p>Total Size</p>
+                  <p className="text-muted-foreground">Total Size</p>
                   <p>{formatCurrency(trade.size)}</p>
                 </Wrapper>
 
                 <Wrapper>
-                  <p>Collateral</p>
+                  <p className="text-muted-foreground">Collateral</p>
                   <p>{formatCurrency(trade.collateral)}</p>
                 </Wrapper>
               </div>
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p>Entry Price</p>
+                  <p className="text-muted-foreground">Entry Price</p>
                   <p>{formatCurrency(trade.entry_price, { precision: 2 })}</p>
                 </Wrapper>
 
                 <Wrapper>
-                  <p>Average Price</p>
+                  <p className="text-muted-foreground">Average Price</p>
                   <p>{formatCurrency(trade.average_price, { precision: 2 })}</p>
                 </Wrapper>
               </div>
@@ -124,13 +134,13 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p>Fees</p>
+                  <p className="text-muted-foreground">Fees</p>
                   <p>{formatCurrency(trade.fee)}</p>
                 </Wrapper>
 
                 {!!trade.funding && (
                   <Wrapper>
-                    <p>Funding</p>
+                    <p className="text-muted-foreground">Funding</p>
                     <p>{formatCurrency(trade.funding)}</p>
                   </Wrapper>
                 )}
@@ -139,12 +149,12 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p>Duration</p>
+                  <p className="text-muted-foreground">Duration</p>
                   <p>{getTimeDifference(trade.open_block_time, trade.close_block_time)}</p>
                 </Wrapper>
 
                 <Wrapper>
-                  <p>Trader</p>
+                  <p className="text-muted-foreground">Trader</p>
 
                   <a
                     href={`${PROTOCOLS[trade.protocol].explorer}/address/${trade.wallet_address}`}
@@ -155,7 +165,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                     <Image
                       alt=""
                       src={PROTOCOLS[trade.protocol].image}
-                      className="size-4 rounded-full border border-border"
+                      className="size-4 rounded-full"
                     />
                     <p className="text-[#5689D6] underline">
                       {formatAddress(trade.wallet_address)}

@@ -157,7 +157,7 @@ const MarketsTable = () => {
 
           <TabSwitch
             role="market_type"
-            size={isDesktop ? "medium" : "small"}
+            size={isDesktop ? "md" : "sm"}
             activeTab={activeTab}
             onChange={() =>
               setParams({ marketsTab: activeTab === "tokens" ? "protocols" : "tokens" })

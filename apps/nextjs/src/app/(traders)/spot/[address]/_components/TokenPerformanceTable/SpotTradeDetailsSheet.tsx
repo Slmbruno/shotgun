@@ -26,7 +26,7 @@ import SpotChart from "../SpotChart"
 import SpotHistoryTable from "../SpotHistoryTable"
 
 const Wrapper = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex flex-1 flex-col gap-2 text-muted-foreground">{children}</div>
+  <div className="flex flex-1 flex-col gap-2">{children}</div>
 )
 
 const tabs = ["Trade Details", "Trade History"] as const
@@ -69,7 +69,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
             <div className="flex items-center gap-1.5">
               <Image
                 alt=""
-                className="size-5 rounded-full border border-border"
+                className="size-5 shrink-0 rounded-full"
                 src={spotQuery.data?.token.image ?? undefined}
               />
               {spotQuery.data && (
@@ -151,7 +151,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                       }
                     )}
                     {"  "}
-                    <span className="text-xs font-normal text-muted-foreground">
+                    <span className="text-xs font-normal">
                       {spotQuery.data &&
                         `${formatAmount(spotQuery.data.buy_amount, { abbreviate: true })} ${spotQuery.data.token.denom ?? formatAddress(spotQuery.data.token.token_address)}`}
                     </span>
@@ -166,7 +166,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                         abbreviate: true,
                       })}
                       {"  "}
-                      <span className="text-xs font-normal text-muted-foreground">
+                      <span className="text-xs font-normal">
                         {formatAmount(spotQuery.data.sell_amount, { abbreviate: true })}{" "}
                         {spotQuery.data.token.denom ??
                           formatAddress(spotQuery.data.token.token_address)}

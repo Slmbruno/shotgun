@@ -14,7 +14,7 @@ const PerpsSwitch = () => {
     <TabSwitch
       role="perps"
       activeTab={activeTab}
-      size={isDesktop ? "medium" : "small"}
+      size={isDesktop ? "md" : "sm"}
       onChange={setActiveTab}
       tabs={[
         { value: "Perps", label: "Perps" },

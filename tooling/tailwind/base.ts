@@ -34,8 +34,8 @@ export default {
           foreground: "#F5F5F5",
         },
         secondary: {
-          DEFAULT: "#606B83",
-          foreground: "#E8EEF8",
+          DEFAULT: "#5F6998",
+          foreground: "#F5F5F5",
         },
         muted: {
           DEFAULT: "#1A1F2B",

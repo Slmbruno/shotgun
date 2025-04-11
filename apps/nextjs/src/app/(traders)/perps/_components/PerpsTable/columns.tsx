@@ -34,18 +34,12 @@ export const columns = [
   }),
   columnHelper.accessor("trade_count", {
     header: statsKeysLabelMap.trade_count,
-    cell: ({ row }) => <p className="text-muted-foreground">{row.original.trade_count}</p>,
+    cell: ({ row }) => <p>{row.original.trade_count}</p>,
   }),
   columnHelper.accessor("win_rate", {
     header: statsKeysLabelMap.win_rate,
     cell: ({ row }) => (
-      <Cell
-        percentage
-        colorCoded={false}
-        value={row.original.win_rate}
-        decimals={1}
-        className="!text-muted-foreground"
-      />
+      <Cell percentage colorCoded={false} value={row.original.win_rate} decimals={1} />
     ),
   }),
   columnHelper.display({

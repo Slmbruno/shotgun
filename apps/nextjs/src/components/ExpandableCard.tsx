@@ -18,18 +18,19 @@ type Props = {
 }
 
 function ExpandableCard({ className = "", tab, title, children, Icon }: Props) {
-  const [isExpanded, setIsExpanded] = useState(true)
-
   const [activeTab, setActiveTab] = useQueryState(
     "orders",
     parseAsStringLiteral(Object.values(TradeStatus)).withDefault(TradeStatus.OPEN)
   )
+
+  const [isExpanded, setIsExpanded] = useState(true)
+
   const isDesktop = useIsDesktop()
 
   return (
     <div
       className={cn(
-        "flex flex-col overflow-clip rounded-xl border border-border-secondary bg-white/[0.02]",
+        "border-border-secondary flex flex-col overflow-clip rounded-xl border bg-white/[0.02]",
         isExpanded ? "min-h-0 flex-1" : "",
         className
       )}
@@ -49,7 +50,7 @@ function ExpandableCard({ className = "", tab, title, children, Icon }: Props) {
               className="w-fit"
               activeTab={activeTab}
               onChange={setActiveTab}
-              size={isDesktop ? "medium" : "small"}
+              size={isDesktop ? "md" : "sm"}
               tabs={[
                 { value: TradeStatus.OPEN, label: "Open" },
                 { value: TradeStatus.CLOSE, label: "Closed" },

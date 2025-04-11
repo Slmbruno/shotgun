@@ -153,8 +153,8 @@ const SpotTraderStats = ({ address }: { address: string }) => {
       <Separator className="my-4" />
 
       <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
-          <p>Last Trade</p>
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs">
+          <p className="text-muted-foreground">Last Trade</p>
 
           {statsQuery.isLoading ? (
             <Skeleton className="flex h-4 w-full" />
@@ -163,8 +163,8 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
-          <p>Moonshots</p>
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs">
+          <p className="text-muted-foreground">Moonshots</p>
 
           {unrStatsQuery.isLoading ? (
             <Skeleton className="flex h-4 w-full" />
@@ -173,8 +173,8 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
-          <p>Avg. Order</p>
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs">
+          <p className="text-muted-foreground">Avg. Order</p>
 
           {statsQuery.isLoading ? (
             <Skeleton className="flex h-4 w-full" />
@@ -183,8 +183,8 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
-          <p>Runtime</p>
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs">
+          <p className="text-muted-foreground">Runtime</p>
 
           {statsQuery.isLoading ? (
             <Skeleton className="flex h-4 w-full" />
@@ -195,8 +195,8 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
-          <p>Profit Rate</p>
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs">
+          <p className="text-muted-foreground">Profit Rate</p>
           {statsQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />
           ) : (
@@ -204,8 +204,8 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs text-muted-foreground">
-          <p>Followers</p>
+        <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs">
+          <p className="text-muted-foreground">Followers</p>
 
           {followersQuery.isLoading ? (
             <Skeleton className="h-4 w-14" />

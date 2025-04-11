@@ -6,20 +6,20 @@ import { LucideProps } from "lucide-react"
 
 import { cn } from "@shotgun/utils"
 
+type Tab<T> = {
+  value: T
+  label: string
+  Icon?: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>
+}
+
 interface Props<T> {
-  tabs: {
-    value: T
-    label: string
-    Icon?: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>
-  }[]
+  tabs: Tab<T>[]
   activeTab: T
-  size?: "small" | "medium" | "large"
-  variant?: "default" | "secondary"
-  className?: string
-  pillClassname?: string
-  buttonClassName?: string
-  role?: string
   onChange: (tab: T) => void
+  role?: string
+  size?: "sm" | "md" | "lg"
+  className?: string
+  buttonClassName?: string
 }
 
 const TabSwitch = <T extends string>({
@@ -27,20 +27,18 @@ const TabSwitch = <T extends string>({
   activeTab,
   onChange,
   className = "",
-  pillClassname = "",
   buttonClassName = "",
-  size = "medium",
-  variant = "default",
+  size = "md",
   role = "switch",
 }: Props<T>) => {
   return (
     <div
       className={cn(
-        "relative flex gap-1 border border-white/[0.03] bg-white/5 p-0.5 text-center",
+        "relative flex gap-1 bg-muted text-center",
         {
-          "h-7 rounded-md": size === "small",
-          "h-9 rounded-[10px]": size === "medium",
-          "h-10 rounded-[10px]": size === "large",
+          "h-7 rounded-md": size === "sm",
+          "h-9 rounded-lg p-1": size === "md",
+          "h-10 rounded-[10px]": size === "lg",
         },
         className
       )}
@@ -54,15 +52,11 @@ const TabSwitch = <T extends string>({
           }}
           className={cn(
             "relative grid w-full place-content-center whitespace-nowrap transition",
-            activeTab === tab.value ? "text-primary" : "text-muted-foreground",
+            activeTab === tab.value ? "text-foreground" : "text-muted-foreground",
             {
-              "hover:bg-hover": variant === "default" && activeTab !== tab.value,
-              "hover:bg-hover-secondary": variant === "secondary" && activeTab !== tab.value,
-            },
-            {
-              "rounded-md px-1": size === "small",
-              "rounded-lg px-2": size === "medium",
-              "rounded-lg px-3": size === "large",
+              "rounded-md px-1": size === "sm",
+              "rounded-lg px-3 py-1": size === "md",
+              "rounded-lg px-3": size === "lg",
             },
             buttonClassName
           )}
@@ -73,14 +67,7 @@ const TabSwitch = <T extends string>({
             <motion.span
               layoutId={`pill-tab-${role}`}
               transition={{ type: "spring", duration: 0.3 }}
-              className={cn(
-                "absolute inset-0 z-0 rounded-md text-text",
-                {
-                  "border border-[#282D42] bg-[#25283F]": variant === "default",
-                  "bg-background": variant === "secondary",
-                },
-                pillClassname
-              )}
+              className="absolute inset-0 z-0 rounded-md bg-secondary"
             />
           )}
         </button>
