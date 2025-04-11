@@ -43,7 +43,7 @@ function validateAuth(req: NextRequest): NextResponse | null {
 
   const [username, password] = Buffer.from(credentials, "base64").toString().split(":")
 
-  if (username !== env.NEXT_PUBLIC_AUTH_USERNAME || password !== env.NEXT_PUBLIC_AUTH_PASSWORD) {
+  if (username !== env.AUTH_USERNAME || password !== env.AUTH_PASSWORD) {
     return auth401Response()
   }
 
