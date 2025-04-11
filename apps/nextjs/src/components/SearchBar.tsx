@@ -83,7 +83,7 @@ const SearchBar = () => {
           <DialogTrigger asChild>
             <button className="relative flex h-9 items-center gap-2 rounded-md bg-[#20253C] px-3">
               <Search className="size-4" />
-              <p className="mr-8 whitespace-nowrap text-muted-foreground">Search for an address</p>
+              <p className="mr-12 whitespace-nowrap text-muted-foreground">Search for an address</p>
 
               <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2 text-muted-foreground">
                 <kbd className="inline-flex h-5 max-h-full items-center rounded bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
