@@ -5,6 +5,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowBigDown, ArrowBigUp, ArrowRightLeft, Circle, Skull, X } from "lucide-react"
 
 import { Cell, DateCell } from "../../../../../components/tableCells"
+import { DateHeader } from "~/components/DateHeader"
 import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Badge } from "~/components/ui/Badge"
@@ -34,9 +35,12 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: "Date",
+    id: "Date",
+    header: () => <DateHeader tableId="trade-actions-table" />,
     enableSorting: true,
-    cell: ({ row }) => <DateCell timestamp={row.original.block_time} />,
+    cell: ({ row }) => (
+      <DateCell timestamp={row.original.block_time} tableId="trade-actions-table" />
+    ),
   }),
   columnHelper.display({
     header: "Action",

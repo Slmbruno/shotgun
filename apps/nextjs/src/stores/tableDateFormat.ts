@@ -19,6 +19,7 @@ export const useTableDateFormat = create<TableDateFormatState>((set, get) => ({
     "open-orders-table": true,
     "spot-history-table": true,
     "trader-activity-table": true,
+    "trade-actions-table": true,
   },
   actions: {
     toggleFormat: (tableId: string) =>
