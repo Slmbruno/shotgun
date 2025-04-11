@@ -6,6 +6,9 @@ export const env = createEnv({
   extends: [vercel()],
   shared: { NODE_ENV: z.enum(["development", "production", "test"]).default("development") },
   client: {
+    NEXT_PUBLIC_AUTH_USERNAME: z.string(),
+    NEXT_PUBLIC_AUTH_PASSWORD: z.string(),
+
     // Pulsar
     NEXT_PUBLIC_PULSAR_BASE_URL: z.string().url(),
     NEXT_PUBLIC_PULSAR_API_PATH: z.string().url(),
@@ -28,6 +31,9 @@ export const env = createEnv({
     NEXT_PUBLIC_DISABLED_PAGE: z.string().optional(),
   },
   experimental__runtimeEnv: {
+    NEXT_PUBLIC_AUTH_USERNAME: process.env.NEXT_PUBLIC_AUTH_USERNAME,
+    NEXT_PUBLIC_AUTH_PASSWORD: process.env.NEXT_PUBLIC_AUTH_PASSWORD,
+
     NODE_ENV: process.env.NODE_ENV,
 
     NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
