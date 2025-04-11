@@ -4,10 +4,6 @@ import { NextResponse } from "next/server"
 import { env } from "./env"
 
 export function middleware(req: NextRequest) {
-  const authResponse = validateAuth(req)
-
-  if (authResponse) return authResponse
-
   const url = req.nextUrl.clone()
 
   if (url.pathname === "/") {
@@ -25,7 +21,11 @@ export function middleware(req: NextRequest) {
     return res
   }
 
-  return NextResponse.next()
+  if (env.NODE_ENV === "development") {
+    return NextResponse.next()
+  }
+
+  return validateAuth(req)
 }
 
 function validateAuth(req: NextRequest): NextResponse | null {
