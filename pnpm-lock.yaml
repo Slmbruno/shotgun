@@ -37,8 +37,8 @@ catalogs:
       specifier: ^10.1.1
       version: 10.1.1
     lucide-react:
-      specifier: ^0.439.0
-      version: 0.439.0
+      specifier: ^0.487.0
+      version: 0.487.0
     lucide-react-native:
       specifier: ^0.471.0
       version: 0.471.0
@@ -49,8 +49,8 @@ catalogs:
       specifier: ^8.5.3
       version: 8.5.3
     prettier:
-      specifier: ^3.3.3
-      version: 3.4.2
+      specifier: ^3.5.3
+      version: 3.5.3
     prettier-plugin-tailwindcss:
       specifier: ^0.6.11
       version: 0.6.11
@@ -345,13 +345,92 @@ importers:
         version: 52.0.6(@babel/core@7.26.10)(expo@52.0.44(@babel/core@7.26.10)(@babel/preset-env@7.26.9(@babel/core@7.26.10))(@expo/metro-runtime@4.0.1(react-native@0.76.6(@babel/core@7.26.10)(@babel/preset-env@7.26.9(@babel/core@7.26.10))(@types/react@19.1.1)(react@19.1.0)))(react-native-webview@13.12.5(react-native@0.76.6(@babel/core@7.26.10)(@babel/preset-env@7.26.9(@babel/core@7.26.10))(@types/react@19.1.1)(react@19.1.0))(react@19.1.0))(react-native@0.76.6(@babel/core@7.26.10)(@babel/preset-env@7.26.9(@babel/core@7.26.10))(@types/react@19.1.1)(react@19.1.0))(react@19.1.0))(jest@29.7.0(@types/node@22.14.1)(ts-node@10.9.2(@types/node@22.14.1)(typescript@5.7.3)))(react-dom@19.1.0(react@19.1.0))(react-native@0.76.6(@babel/core@7.26.10)(@babel/preset-env@7.26.9(@babel/core@7.26.10))(@types/react@19.1.1)(react@19.1.0))(react@19.1.0)(webpack@5.99.5)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       react-test-renderer:
         specifier: 18.3.1
         version: 18.3.1(react@19.1.0)
       tailwindcss-animate:
         specifier: ^1.0.7
         version: 1.0.7(tailwindcss@4.1.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 5.7.3
+
+  apps/landing:
+    dependencies:
+      '@t3-oss/env-nextjs':
+        specifier: 'catalog:'
+        version: 0.11.1(typescript@5.7.3)(zod@3.24.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 0.487.0(react@19.1.0)
+      next:
+        specifier: 15.3.0
+        version: 15.3.0(@babel/core@7.26.10)(babel-plugin-react-compiler@19.0.0-beta-27714ef-20250124)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react:
+        specifier: catalog:react19
+        version: 19.1.0
+      react-dom:
+        specifier: catalog:react19
+        version: 19.1.0(react@19.1.0)
+      zod:
+        specifier: 'catalog:'
+        version: 3.24.1
+    devDependencies:
+      '@eslint/eslintrc':
+        specifier: ^3
+        version: 3.3.1
+      '@ianvs/prettier-plugin-sort-imports':
+        specifier: 'catalog:'
+        version: 4.4.1(prettier@3.5.3)
+      '@shotgun/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint
+      '@shotgun/prettier-config':
+        specifier: workspace:*
+        version: link:../../tooling/prettier
+      '@shotgun/tailwind-config':
+        specifier: workspace:*
+        version: link:../../tooling/tailwind
+      '@shotgun/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      '@svgr/webpack':
+        specifier: ^8.1.0
+        version: 8.1.0(typescript@5.7.3)
+      '@tailwindcss/postcss':
+        specifier: 'catalog:'
+        version: 4.1.3
+      '@types/node':
+        specifier: ^22.14.1
+        version: 22.14.1
+      '@types/react':
+        specifier: catalog:react19
+        version: 19.1.1
+      '@types/react-dom':
+        specifier: catalog:react19
+        version: 19.1.2(@types/react@19.1.1)
+      dotenv-cli:
+        specifier: ^7.4.4
+        version: 7.4.4
+      eslint:
+        specifier: 'catalog:'
+        version: 9.19.0(jiti@1.21.7)
+      eslint-config-next:
+        specifier: 15.3.0
+        version: 15.3.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
+      jiti:
+        specifier: ^1.21.7
+        version: 1.21.7
+      prettier:
+        specifier: 'catalog:'
+        version: 3.5.3
+      prettier-plugin-tailwindcss:
+        specifier: 'catalog:'
+        version: 0.6.11(@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.5.3))(prettier@3.5.3)
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.1.3
       typescript:
         specifier: 'catalog:'
         version: 5.7.3
@@ -441,7 +520,7 @@ importers:
         version: 4.17.21
       lucide-react:
         specifier: 'catalog:'
-        version: 0.439.0(react@19.1.0)
+        version: 0.487.0(react@19.1.0)
       next:
         specifier: 15.3.0
         version: 15.3.0(@babel/core@7.26.10)(babel-plugin-react-compiler@19.0.0-beta-27714ef-20250124)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -484,7 +563,7 @@ importers:
     devDependencies:
       '@ianvs/prettier-plugin-sort-imports':
         specifier: 'catalog:'
-        version: 4.4.1(prettier@3.4.2)
+        version: 4.4.1(prettier@3.5.3)
       '@shotgun/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
@@ -559,10 +638,10 @@ importers:
         version: 8.5.3
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       prettier-plugin-tailwindcss:
         specifier: 'catalog:'
-        version: 0.6.11(@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.4.2))(prettier@3.4.2)
+        version: 0.6.11(@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.5.3))(prettier@3.5.3)
       tailwindcss:
         specifier: 'catalog:'
         version: 4.1.3
@@ -596,7 +675,7 @@ importers:
         version: 9.19.0(jiti@2.4.2)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       typescript:
         specifier: 'catalog:'
         version: 5.7.3
@@ -630,7 +709,7 @@ importers:
         version: 9.19.0(jiti@2.4.2)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       typescript:
         specifier: 'catalog:'
         version: 5.7.3
@@ -651,7 +730,7 @@ importers:
         version: 9.19.0(jiti@2.4.2)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       typescript:
         specifier: 'catalog:'
         version: 5.7.3
@@ -736,7 +815,7 @@ importers:
         version: 9.19.0(jiti@2.4.2)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       react:
         specifier: catalog:react19
         version: 19.1.0
@@ -770,7 +849,7 @@ importers:
         version: 9.19.0(jiti@2.4.2)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       typescript:
         specifier: 'catalog:'
         version: 5.7.3
@@ -804,7 +883,7 @@ importers:
         version: 9.19.0(jiti@2.4.2)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       typescript:
         specifier: 'catalog:'
         version: 5.7.3
@@ -850,7 +929,7 @@ importers:
         version: 9.19.0(jiti@2.4.2)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       typescript:
         specifier: 'catalog:'
         version: 5.7.3
@@ -861,13 +940,13 @@ importers:
     dependencies:
       '@ianvs/prettier-plugin-sort-imports':
         specifier: ^4.4.1
-        version: 4.4.1(prettier@3.4.2)
+        version: 4.4.1(prettier@3.5.3)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       prettier-plugin-tailwindcss:
         specifier: ^0.6.11
-        version: 0.6.11(@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.4.2))(prettier@3.4.2)
+        version: 0.6.11(@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.5.3))(prettier@3.5.3)
     devDependencies:
       '@shotgun/tsconfig':
         specifier: workspace:*
@@ -902,7 +981,7 @@ importers:
         version: 9.19.0(jiti@2.4.2)
       prettier:
         specifier: 'catalog:'
-        version: 3.4.2
+        version: 3.5.3
       typescript:
         specifier: 'catalog:'
         version: 5.7.3
@@ -6765,10 +6844,10 @@ packages:
       react-native: '*'
       react-native-svg: ^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0
 
-  lucide-react@0.439.0:
-    resolution: {integrity: sha512-PafSWvDTpxdtNEndS2HIHxcNAbd54OaqSYJO90/b63rab2HWYqDbH194j0i82ZFdWOAcf0AHinRykXRRK2PJbw==}
+  lucide-react@0.487.0:
+    resolution: {integrity: sha512-aKqhOQ+YmFnwq8dWgGjOuLc8V1R9/c/yOd+zDY4+ohsR2Jo05lSGc3WsstYPIzcTpeosN7LoCkLReUUITvaIvw==}
     peerDependencies:
-      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0-rc
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
   magic-string@0.25.9:
     resolution: {integrity: sha512-RmF0AsMzgt25qzqqLc1+MbHmhdx0ojF2Fvs4XnOqz2ZOBXzzkEwc/dJQZCYHAn7v1jbVOjAZfK8msRn4BxO4VQ==}
@@ -7489,11 +7568,6 @@ packages:
         optional: true
       prettier-plugin-svelte:
         optional: true
-
-  prettier@3.4.2:
-    resolution: {integrity: sha512-e9MewbtFo+Fevyuxn/4rrcDAaq0IYxPGLvObpQjiZBMAzB9IGmzlnG9RZy3FFas+eBMu2vA0CszMeduow5dIuQ==}
-    engines: {node: '>=14'}
-    hasBin: true
 
   prettier@3.5.3:
     resolution: {integrity: sha512-QQtaxnoDJeAkDvDKWCLiwIXkTgRhwYDEQCghU9Z6q03iyek/rxRh/2lC3HB7P8sWT2xC/y5JDctPLBIGzHKbhw==}
@@ -10562,13 +10636,13 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.2': {}
 
-  '@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.4.2)':
+  '@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.5.3)':
     dependencies:
       '@babel/generator': 7.27.0
       '@babel/parser': 7.27.0
       '@babel/traverse': 7.27.0
       '@babel/types': 7.27.0
-      prettier: 3.4.2
+      prettier: 3.5.3
       semver: 7.7.1
     transitivePeerDependencies:
       - supports-color
@@ -14239,7 +14313,7 @@ snapshots:
       eslint: 9.19.0(jiti@1.21.7)
       eslint-import-resolver-node: 0.3.9
       eslint-import-resolver-typescript: 3.10.0(eslint-plugin-import@2.31.0)(eslint@9.19.0(jiti@1.21.7))
-      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.29.1(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7))
+      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.29.1(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint-import-resolver-typescript@3.10.0)(eslint@9.19.0(jiti@1.21.7))
       eslint-plugin-jsx-a11y: 6.10.2(eslint@9.19.0(jiti@1.21.7))
       eslint-plugin-react: 7.37.5(eslint@9.19.0(jiti@1.21.7))
       eslint-plugin-react-hooks: 5.2.0(eslint@9.19.0(jiti@1.21.7))
@@ -14273,7 +14347,7 @@ snapshots:
       tinyglobby: 0.2.12
       unrs-resolver: 1.5.0
     optionalDependencies:
-      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.29.1(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7))
+      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.29.1(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint-import-resolver-typescript@3.10.0)(eslint@9.19.0(jiti@1.21.7))
     transitivePeerDependencies:
       - supports-color
 
@@ -14298,7 +14372,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.29.1(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7)):
+  eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.29.1(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint-import-resolver-typescript@3.10.0)(eslint@9.19.0(jiti@1.21.7)):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.1.8
@@ -16444,7 +16518,7 @@ snapshots:
       react-native: 0.76.6(@babel/core@7.26.10)(@babel/preset-env@7.26.9(@babel/core@7.26.10))(@types/react@19.1.1)(react@19.1.0)
       react-native-svg: 15.8.0(react-native@0.76.6(@babel/core@7.26.10)(@babel/preset-env@7.26.9(@babel/core@7.26.10))(@types/react@19.1.1)(react@19.1.0))(react@19.1.0)
 
-  lucide-react@0.439.0(react@19.1.0):
+  lucide-react@0.487.0(react@19.1.0):
     dependencies:
       react: 19.1.0
 
@@ -17238,13 +17312,11 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-tailwindcss@0.6.11(@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.4.2))(prettier@3.4.2):
+  prettier-plugin-tailwindcss@0.6.11(@ianvs/prettier-plugin-sort-imports@4.4.1(prettier@3.5.3))(prettier@3.5.3):
     dependencies:
-      prettier: 3.4.2
+      prettier: 3.5.3
     optionalDependencies:
-      '@ianvs/prettier-plugin-sort-imports': 4.4.1(prettier@3.4.2)
-
-  prettier@3.4.2: {}
+      '@ianvs/prettier-plugin-sort-imports': 4.4.1(prettier@3.5.3)
 
   prettier@3.5.3: {}
 

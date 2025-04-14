@@ -1,0 +1,46 @@
+{
+  "name": "@shotgun/landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+
+  "scripts": {
+    "build": "pnpm with-env next build",
+    "clean": "git clean -xdf .cache .next .turbo node_modules",
+    "dev": "pnpm with-env next dev",
+    "format": "prettier --check . --ignore-path ../../.gitignore",
+    "lint": "eslint",
+    "start": "pnpm with-env next start",
+    "typecheck": "tsc --noEmit",
+    "with-env": "dotenv -e ../../.env --"
+  },
+  "dependencies": {
+    "@t3-oss/env-nextjs": "catalog:",
+    "lucide-react": "catalog:",
+    "next": "15.3.0",
+    "react": "catalog:react19",
+    "react-dom": "catalog:react19",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@ianvs/prettier-plugin-sort-imports": "catalog:",
+    "@shotgun/eslint-config": "workspace:*",
+    "@shotgun/prettier-config": "workspace:*",
+    "@shotgun/tailwind-config": "workspace:*",
+    "@shotgun/tsconfig": "workspace:*",
+    "@svgr/webpack": "^8.1.0",
+    "@tailwindcss/postcss": "catalog:",
+    "@types/node": "^22.14.1",
+    "@types/react": "catalog:react19",
+    "@types/react-dom": "catalog:react19",
+    "dotenv-cli": "^7.4.4",
+    "eslint": "catalog:",
+    "eslint-config-next": "15.3.0",
+    "jiti": "^1.21.7",
+    "prettier": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}
