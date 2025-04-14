@@ -96,7 +96,7 @@ const TraderRanksTable = ({ tableData, isLoading, tab }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn("!p-2", cell.column.id === "position" ? "w-12" : "flex-1", {
+                    className={cn("p-2!", cell.column.id === "position" ? "w-12" : "flex-1", {
                       "justify-end":
                         cell.column.id === "currency_value" ||
                         cell.column.id === "percentage_value",

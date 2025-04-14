@@ -110,7 +110,7 @@ const Referral = () => {
           <View className="w-full max-w-[500px]">
             <Text className="mb-3 text-xs">Share your referral link:</Text>
 
-            <View className="w-full flex-row items-center justify-between rounded-xl border border-border-secondary bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-[10px] hover:bg-white/5">
+            <View className="w-full flex-row items-center justify-between rounded-xl border border-border-secondary bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-[10px] hover:bg-white/5">
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (

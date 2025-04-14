@@ -44,7 +44,7 @@ const TokensTable = () => {
                     header.id === "#"
                       ? "w-8"
                       : header.id === "Token" || header.id === "Degen Audit"
-                        ? "flex-[4]"
+                        ? "flex-4"
                         : "flex-1",
                     {
                       "justify-end": header.id !== "Token" && header.id !== "Degen Audit",
@@ -67,7 +67,7 @@ const TokensTable = () => {
                       cell.column.id === "#"
                         ? "w-8"
                         : cell.column.id === "Token" || cell.column.id === "Degen Audit"
-                          ? "flex-[4]"
+                          ? "flex-4"
                           : "flex-1",
                       {
                         "justify-end":

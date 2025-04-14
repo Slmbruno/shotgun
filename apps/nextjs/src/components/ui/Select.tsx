@@ -9,7 +9,7 @@ import { Check, ChevronDown, ChevronUp } from "lucide-react"
 import { cn } from "@shotgun/utils"
 
 const selectVariants = cva(
-  "flex items-center justify-between gap-1 whitespace-nowrap rounded-md border border-[#30384D] bg-transparent p-2 ring-offset-background placeholder:text-text-muted hover:bg-hover-secondary focus:outline-none focus:ring-0 focus:ring-transparent focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 lg:text-muted-foreground [&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180",
+  "flex items-center justify-between gap-1 whitespace-nowrap rounded-md border border-[#30384D] bg-transparent p-2 ring-offset-background placeholder:text-text-muted hover:bg-hover-secondary focus:outline-hidden focus:ring-0 focus:ring-transparent focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 lg:text-muted-foreground [&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180",
   {
     variants: {
       size: {
@@ -126,7 +126,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-none focus:bg-hover-secondary focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50 lg:text-sm",
+      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-hidden focus:bg-hover-secondary focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm",
       className
     )}
     {...props}

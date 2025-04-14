@@ -26,7 +26,7 @@ const Referrals = () => {
           <div className="w-full p-4 py-3">
             <p className="mb-3 text-xs lg:text-sm">Share your referral link:</p>
 
-            <div className="border-border-secondary flex w-full items-center justify-between rounded-xl border bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-2 hover:bg-white/5">
+            <div className="border-border-secondary flex w-full items-center justify-between rounded-xl border bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-2 hover:bg-white/5">
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (

@@ -32,7 +32,7 @@ const UnderlineTab = <T extends string | null>({
           className={cn(
             "relative flex w-full cursor-pointer place-content-center items-center gap-1 whitespace-nowrap p-3 transition-all",
             activeTab === tab.value
-              ? "pointer-events-none bg-gradient-to-b from-[rgba(62,192,220,0)] to-[rgba(100,123,247,0.05)] font-bold"
+              ? "pointer-events-none bg-linear-to-b from-[rgba(62,192,220,0)] to-[rgba(100,123,247,0.05)] font-bold"
               : "text-[#ABAEB9]"
           )}
         >

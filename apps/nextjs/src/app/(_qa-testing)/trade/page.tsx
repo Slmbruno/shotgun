@@ -107,7 +107,7 @@ function Trade() {
               onChange={setActiveTableTab}
             />
 
-            <Button className="grid place-content-center !p-[10px]" variant="outline">
+            <Button className="grid place-content-center p-[10px]!" variant="outline">
               <Settings size={16} className="stroke-text-secondary" />
             </Button>
           </div>

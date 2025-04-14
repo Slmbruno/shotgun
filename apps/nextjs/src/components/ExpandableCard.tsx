@@ -37,7 +37,7 @@ function ExpandableCard({ className = "", tab, title, children, Icon }: Props) {
     >
       <header
         onClick={() => setIsExpanded(!isExpanded)}
-        className="flex cursor-pointer items-center justify-between bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-2 hover:bg-white/5"
+        className="flex cursor-pointer items-center justify-between bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-2 hover:bg-white/5"
       >
         <div className="flex items-center gap-2">
           {Icon && <Icon className="size-4 stroke-[#777E8C]" />}

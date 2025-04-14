@@ -116,8 +116,8 @@ function CurrencyButton({
       variant="outline"
       disabled={isSelected}
       onClick={onChange}
-      className={cn("flex items-center justify-center gap-2 disabled:!opacity-100", {
-        "!border-primary !bg-background": isSelected,
+      className={cn("flex items-center justify-center gap-2 disabled:opacity-100!", {
+        "border-primary! bg-background!": isSelected,
       })}
     >
       <Image

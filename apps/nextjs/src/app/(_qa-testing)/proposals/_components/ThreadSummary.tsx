@@ -33,7 +33,7 @@ function ThreadSummary({ proposal, authToken, isAdmin, onThreadClick }: Props) {
   return (
     <div
       onClick={() => isAdmin && router.push(`/proposals/${proposal.id}`)}
-      className="flex gap-4 rounded-2xl border border-background-surface1 bg-background-surface p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] hover:!bg-hover-surface1"
+      className="flex gap-4 rounded-2xl border border-background-surface1 bg-background-surface p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] hover:bg-hover-surface1!"
     >
       <VotingIndicator proposal={proposal} small />
 

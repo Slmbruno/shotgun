@@ -134,7 +134,7 @@ const ReferralsPage = () => {
                 </p>
               )}
 
-              <CopyButton text={referralLink} className="!text-primary" />
+              <CopyButton text={referralLink} className="text-primary!" />
             </div>
           </div>
         </div>

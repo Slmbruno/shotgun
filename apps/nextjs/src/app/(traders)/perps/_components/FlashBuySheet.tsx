@@ -29,7 +29,7 @@ const FlashBuySheet = () => {
                 "flex gap-2 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10",
                 flashBuy
                   ? "bg-[#E4B765]/5 text-[#E4B765]"
-                  : "!bg-white/[0.02] hover:!bg-white/[0.04]"
+                  : "bg-white/[0.02]! hover:bg-white/[0.04]!"
               )}
             >
               <Zap size={16} className={cn("stroke-[#E4B765]", { "fill-[#E4B765]": flashBuy })} />
@@ -43,7 +43,7 @@ const FlashBuySheet = () => {
                   "size-8 rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg focus-visible:z-10",
                   flashBuy
                     ? "bg-[#E4B765]/5 text-[#E4B765]"
-                    : "!bg-white/[0.02] hover:!bg-white/[0.04]"
+                    : "bg-white/[0.02]! hover:bg-white/[0.04]!"
                 )}
               >
                 <Settings size={16} className="shrink-0 stroke-white" />

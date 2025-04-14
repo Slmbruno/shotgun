@@ -69,9 +69,9 @@ const TraderInsights = () => {
             </Text>
           </View>
 
-          <View className="h-2 w-full flex-row gap-1 rounded-sm bg-[#E34F52]">
+          <View className="h-2 w-full flex-row gap-1 rounded-xs bg-[#E34F52]">
             <View
-              className="h-full rounded-sm bg-[#60CA8B]"
+              className="h-full rounded-xs bg-[#60CA8B]"
               style={{ width: `${bullSentiment}%` }}
             />
           </View>

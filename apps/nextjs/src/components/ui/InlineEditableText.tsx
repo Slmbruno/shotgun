@@ -43,7 +43,7 @@ const InlineEditableText = ({ text, onUpdate, className }: Props) => {
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
           onChange={(e) => setName(e.target.value)}
-          className="rounded bg-transparent focus:outline-none"
+          className="rounded-sm bg-transparent focus:outline-hidden"
         />
       ) : (
         <p className={cn("", className)}>{text}</p>

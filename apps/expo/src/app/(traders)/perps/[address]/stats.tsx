@@ -145,7 +145,7 @@ const TraderPage = () => {
         <View className="flex-row flex-wrap gap-2">
           <Wrapper className="flex-1 flex-row items-center justify-between gap-1">
             <View className="gap-1">
-              <Cell className="!font-bold" value={tierStatsQuery.data?.pnl} />
+              <Cell className="font-bold!" value={tierStatsQuery.data?.pnl} />
               <Text className="text-[#ABAEB9]">Realized PnL</Text>
             </View>
 

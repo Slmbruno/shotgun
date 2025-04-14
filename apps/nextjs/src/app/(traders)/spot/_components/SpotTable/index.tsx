@@ -158,7 +158,7 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
                 key={row.id}
                 onClick={(e) => handleRowClick(row.original, e)}
                 className={cn({
-                  "bg-gradient-to-r from-white/5 to-white/0":
+                  "bg-linear-to-r from-white/5 to-white/0":
                     row.original.wallet_address === wallet?.address,
                 })}
               >

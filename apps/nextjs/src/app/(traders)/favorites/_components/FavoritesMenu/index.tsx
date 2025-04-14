@@ -118,7 +118,7 @@ function List({ list, index, className, type }: ListProps) {
         "relative flex items-center justify-between gap-4 px-4 py-[10px]",
         { "border-t border-white/5": index !== 0 },
         listIdx === index
-          ? "bg-gradient-to-r from-[rgba(255,255,255,0.02)] to-[rgba(25,24,46,0)]"
+          ? "bg-linear-to-r from-[rgba(255,255,255,0.02)] to-[rgba(25,24,46,0)]"
           : "cursor-pointer hover:bg-hover",
         className
       )}
@@ -140,7 +140,7 @@ function List({ list, index, className, type }: ListProps) {
             <Ellipsis size={16} className="stroke-muted-foreground group-hover:stroke-white" />
           </PopoverTrigger>
 
-          <PopoverContent align="end" className="!p-1">
+          <PopoverContent align="end" className="p-1!">
             <div className="flex flex-col">
               <RenameListDialog
                 id={list._id}

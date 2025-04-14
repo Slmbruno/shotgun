@@ -199,7 +199,7 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
       </View>
 
       <View className="bottom-0 flex-row gap-6 border-t border-white/5 p-4">
-        <Button disabled={!hasChanged} onPress={onSubmitClick} className="flex-1 !bg-primary">
+        <Button disabled={!hasChanged} onPress={onSubmitClick} className="flex-1 bg-primary!">
           <Text>Save</Text>
         </Button>
       </View>
@@ -225,7 +225,7 @@ const FilterItem = ({ filter, index, onUpdate }: ItemProps<PerpsFilterKey | Spot
       <View className="flex-1 flex-row items-center gap-3">
         <Checkbox
           checked={filter.isActive ?? false}
-          className="p-2 hover:!bg-inherit"
+          className="p-2 hover:bg-inherit!"
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
         <Text className={cn(filter.isActive ? "" : "opacity-50")}>

@@ -73,7 +73,7 @@ const WalletRow = ({ wallet }: Props) => {
           <p className="text-muted-foreground">$123.23</p>
         </div>
 
-        <Badge variant="outline" className="!border-muted-foreground text-muted-foreground">
+        <Badge variant="outline" className="border-muted-foreground! text-muted-foreground">
           {wallet.custodial ? "Custodial" : "Non-Custodial"}
         </Badge>
 

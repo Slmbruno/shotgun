@@ -55,7 +55,7 @@ const CopyTradeFailedTable = () => {
                   key={header.id}
                   header={header}
                   className={cn({
-                    ["flex-[2]"]: header.id === "Token",
+                    ["flex-2"]: header.id === "Token",
                     ["w-12"]: header.id === "timer",
                     ["w-24"]: header.id === "Type",
                     ["flex-1 justify-end"]:
@@ -77,7 +77,7 @@ const CopyTradeFailedTable = () => {
                   <TableCell
                     key={cell.id}
                     className={cn({
-                      ["flex-[2]"]: cell.column.id === "Token",
+                      ["flex-2"]: cell.column.id === "Token",
                       ["w-12"]: cell.column.id === "timer",
                       ["w-24"]: cell.column.id === "Type",
                       ["flex-1 justify-end"]:

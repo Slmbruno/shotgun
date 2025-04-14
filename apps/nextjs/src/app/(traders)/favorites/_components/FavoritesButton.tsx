@@ -215,7 +215,7 @@ const FavoritesButton = ({
         <div className="p-1">
           <Input
             value={newName}
-            className="!bg-hover-secondary"
+            className="bg-hover-secondary!"
             sufix={<Edit className="size-3" />}
             placeholder={formatAddress(traderAddress)}
             onChange={(e) => setNewName(e.target.value)}
@@ -227,20 +227,20 @@ const FavoritesButton = ({
           placeholder="Find a list"
           prefix={<Search className="size-4" />}
           value={inputValue}
-          className="my-2 !rounded-md"
+          className="my-2 rounded-md!"
           onChange={(e) => setInputValue(e.target.value)}
         />
 
         <AddListDialog type={type}>
           <DialogTrigger asChild>
-            <button className="flex w-full items-center gap-2 rounded p-2 hover:bg-hover-surface1">
+            <button className="flex w-full items-center gap-2 rounded-sm p-2 hover:bg-hover-surface1">
               <Plus size={16} className="stroke-text-secondary" />
               <p>New list</p>
             </button>
           </DialogTrigger>
         </AddListDialog>
 
-        <Separator className="!bg-background-surface1" />
+        <Separator className="bg-background-surface1!" />
 
         <div className="custom-scrollbar flex h-36 flex-col overflow-auto shadow-inner">
           {lists
@@ -251,7 +251,7 @@ const FavoritesButton = ({
               <button
                 key={list._id}
                 onClick={(e) => handleClick(e, list)}
-                className="flex items-center justify-between rounded p-2 hover:bg-hover-surface1"
+                className="flex items-center justify-between rounded-sm p-2 hover:bg-hover-surface1"
               >
                 <p className="text-muted-foreground">{list.name}</p>
 

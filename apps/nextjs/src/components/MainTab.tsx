@@ -44,14 +44,14 @@ const MainTab = <T extends string | null>({
           {tab.label}
 
           {badge !== undefined && index === 0 && (
-            <Badge className="size-5 !bg-[#1F243C] text-[#9BAFFE]">{badge}</Badge>
+            <Badge className="size-5 bg-[#1F243C]! text-[#9BAFFE]">{badge}</Badge>
           )}
 
           {activeTab === tab.value && (
             <motion.span
               layoutId={role ?? "main-tab-underline"}
               transition={{ duration: 0.3 }}
-              className={cn("absolute inset-x-0 bottom-0 z-10 h-0.5 rounded-sm bg-primary")}
+              className={cn("absolute inset-x-0 bottom-0 z-10 h-0.5 rounded-xs bg-primary")}
             />
           )}
         </div>

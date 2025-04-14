@@ -43,8 +43,8 @@ const PerpTraderStats = () => {
 
   //TODO
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="flex items-center justify-between gap-4 whitespace-nowrap text-xs">
-      <p className="whitespace-nowrap text-muted-foreground">{title}</p>
+    <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
+      <p className="text-muted-foreground whitespace-nowrap">{title}</p>
       <p>{tierStatsQuery.isLoading ? <Skeleton className="flex h-4 w-full" /> : children}</p>
     </div>
   )
@@ -76,14 +76,14 @@ const PerpTraderStats = () => {
         </Select>
       </div>
 
-      <div className="mb-4 mt-3 flex justify-between">
+      <div className="mt-3 mb-4 flex justify-between">
         <div className="flex items-center gap-2">
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
           ) : (
             <Cell
               value={tierStatsQuery.data?.pnl}
-              className="text-2xl !font-medium drop-shadow-[0px_0px_6px_#BCFF9E33]"
+              className="text-2xl font-medium! drop-shadow-[0px_0px_6px_#BCFF9E33]"
             />
           )}
 
@@ -116,9 +116,7 @@ const PerpTraderStats = () => {
               <Skeleton className="flex h-5 w-32" />
             ) : (
               <p>
-                {tierStatsQuery.data?.trade_count ? (
-                  tierStatsQuery.data.trade_count
-                ) : (
+                {tierStatsQuery.data?.trade_count ?? (
                   <span className="text-muted-foreground">--/--</span>
                 )}
               </p>

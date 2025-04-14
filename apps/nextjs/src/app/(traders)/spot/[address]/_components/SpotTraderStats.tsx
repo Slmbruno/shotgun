@@ -84,7 +84,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           ) : (
             <Cell
               value={statsQuery.data?.pnl}
-              className="text-2xl !font-medium drop-shadow-[0px_0px_6px_#BCFF9E33]"
+              className="text-2xl font-medium! drop-shadow-[0px_0px_6px_#BCFF9E33]"
             />
           )}
 

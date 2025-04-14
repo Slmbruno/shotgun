@@ -29,7 +29,7 @@ const SortingPopover = () => {
             }}
             key={entry}
             className={cn(
-              "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-none focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50 lg:text-sm"
+              "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-hidden focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm"
             )}
           >
             Highest {statsKeysLabelMap[entry as TierStatsKeys]}

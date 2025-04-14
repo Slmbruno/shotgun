@@ -146,7 +146,7 @@ const PerpsActivityTable = () => {
                     header.id === "open_block_time"
                       ? "flex-[0.25]"
                       : header.id === "Entry"
-                        ? "flex-1 lg:flex-[2]"
+                        ? "flex-1 lg:flex-2"
                         : "flex-1",
                     {
                       ["justify-end"]:
@@ -177,7 +177,7 @@ const PerpsActivityTable = () => {
                       cell.column.id === "open_block_time"
                         ? "flex-[0.25]"
                         : cell.column.id === "Entry"
-                          ? "flex-1 lg:flex-[2]"
+                          ? "flex-1 lg:flex-2"
                           : "flex-1",
                       {
                         ["justify-end"]:

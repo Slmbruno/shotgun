@@ -46,7 +46,7 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
       <PopoverContent align="end">
         {envEnabledProtocols.map((entry) => (
           <button
-            className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-muted-foreground outline-none hover:bg-hover-secondary hover:text-white lg:text-sm"
+            className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-muted-foreground outline-hidden hover:bg-hover-secondary hover:text-white lg:text-sm"
             key={entry}
             onClick={() =>
               setSelectedProtocols((prev) =>

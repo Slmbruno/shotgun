@@ -93,7 +93,7 @@ const PerpsPage = () => {
           defaultValue={tab}
           onValueChange={(val) => setParams({ tab: val as "discovery" | "favorites" })}
         >
-          <SelectTrigger size="sm" className="!border-none">
+          <SelectTrigger size="sm" className="border-none!">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

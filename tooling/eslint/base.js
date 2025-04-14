@@ -72,6 +72,7 @@ export default tseslint.config(
       "no-unused-expressions": "off",
       "@typescript-eslint/no-unused-expressions": "off",
       "@typescript-eslint/no-duplicate-type-constituents": "off",
+      "@typescript-eslint/prefer-nullish-coalescing": "off",
     },
   },
   {

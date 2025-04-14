@@ -60,7 +60,7 @@ const ProtocolsPopover = ({ selectedProtocols, setSelectedProtocols }: Props) =>
           {envEnabledProtocols.map((entry, index) => (
             <Pressable
               key={index}
-              className="relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-none hover:bg-hover-secondary hover:text-white lg:text-sm"
+              className="relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-hidden hover:bg-hover-secondary hover:text-white lg:text-sm"
               onPress={() =>
                 setSelectedProtocols((prev) =>
                   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument

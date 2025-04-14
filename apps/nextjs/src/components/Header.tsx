@@ -78,7 +78,7 @@ const Header = () => {
 
   if (isDesktop) {
     return (
-      <header className="fixed top-0 z-20 mx-auto flex h-header w-full items-center px-6">
+      <header className="fixed top-0 z-20 mx-auto flex h-[var(--spacing-header)] w-full items-center px-6">
         <Link href="/perps" className="text-lg font-semibold">
           <Image
             alt="shotgun.fun-logo"
@@ -107,15 +107,15 @@ const Header = () => {
   }
 
   return (
-    <div className="border-border-background fixed top-0 z-20 mx-auto flex h-mobile-header w-full items-center justify-between border-b px-4 py-3">
+    <div className="border-border-background fixed top-0 z-20 mx-auto flex h-[var(--spacing-mobile-header)] w-full items-center justify-between border-b px-4 py-3">
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger className="grid place-content-center p-1">
           <Menu className="size-4" />
         </SheetTrigger>
 
-        <SheetContent side="left" className="!w-80">
+        <SheetContent side="left" className="w-80!">
           <SheetHeader>
-            <SheetTitle className="text-lg font-semibold text-primary">Shotgun</SheetTitle>
+            <SheetTitle className="text-primary text-lg font-semibold">Shotgun</SheetTitle>
           </SheetHeader>
 
           <div className="custom-scrollbar flex flex-col overflow-auto">

@@ -194,7 +194,7 @@ const TableFooter = React.forwardRef<
                   await setParams({ page: 0, pageSize: Number(val) })
                 }}
               >
-                <SelectTrigger size="sm" className="!border-none lg:w-[54px]">
+                <SelectTrigger size="sm" className="border-none! lg:w-[54px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

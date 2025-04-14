@@ -26,7 +26,7 @@ const Thread = ({ comment }: Props) => {
 
   return (
     <TableRow onClick={() => setShowThread(true)}>
-      <TableCell className="flex-col !items-start gap-3">
+      <TableCell className="flex-col items-start! gap-3">
         <div className="flex items-center gap-3">
           <div className="relative">
             <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />

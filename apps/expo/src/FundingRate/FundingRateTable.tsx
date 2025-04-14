@@ -142,7 +142,7 @@ const FundingRateTable = () => {
               renderItem={({ item }) => {
                 return (
                   <TableRow className={cn("items-center active:bg-secondary")}>
-                    <TableCell style={{ width: columnWidths[0] }} className="!p-0">
+                    <TableCell style={{ width: columnWidths[0] }} className="p-0!">
                       <View className="flex-row items-center gap-1.5 px-3 py-2">
                         <Pressable onPress={() => toggleFRFavorite(item.token.denom)}>
                           <Star
@@ -171,7 +171,7 @@ const FundingRateTable = () => {
                         <TableCell
                           key={PROTOCOLS[key].name}
                           style={{ width: columnWidths[1] }}
-                          className="!p-0"
+                          className="p-0!"
                         >
                           <FRCell data={item} protocol={PROTOCOLS[key].key} />
                         </TableCell>

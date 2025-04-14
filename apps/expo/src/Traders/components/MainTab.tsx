@@ -37,7 +37,7 @@ const MainTab = <T extends string | null>({
             <View
               //   layoutId={role ?? "underline-tab"}
               //   transition={{ duration: 0.3 }}
-              className={cn("inset-x-0 bottom-0 z-10 h-0.5 rounded-sm bg-primary")}
+              className={cn("inset-x-0 bottom-0 z-10 h-0.5 rounded-xs bg-primary")}
             />
           )}
         </Pressable>

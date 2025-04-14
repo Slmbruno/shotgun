@@ -29,7 +29,7 @@ const Header = ({ navigation }: Props) => {
 
         <View className="flex-1 flex-row items-center gap-1 rounded-2xl border border-white/5 px-2">
           <Search size={20} className="stroke-foreground" />
-          <Input className="flex-1 !border-transparent bg-gray-50 bg-transparent" />
+          <Input className="flex-1 border-transparent! bg-gray-50 bg-transparent" />
         </View>
 
         <Text>

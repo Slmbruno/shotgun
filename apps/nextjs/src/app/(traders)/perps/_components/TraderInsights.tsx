@@ -81,9 +81,9 @@ const TraderInsights = ({ query }: Props) => {
             </div>
           </div>
 
-          <div className="flex h-2 w-full gap-1 rounded-sm bg-[#F47180]">
+          <div className="flex h-2 w-full gap-1 rounded-xs bg-[#F47180]">
             <div
-              className="h-full rounded-sm bg-[#94EEB9]"
+              className="h-full rounded-xs bg-[#94EEB9]"
               style={{ width: `${bullSentiment}%` }}
             />
           </div>

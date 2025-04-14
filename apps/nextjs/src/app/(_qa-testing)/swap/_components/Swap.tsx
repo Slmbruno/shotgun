@@ -66,7 +66,7 @@ const Swap = () => {
     setSellToken(buyToken)
   }
   return (
-    <div className="w-full max-w-lg rounded-sm bg-white/5 p-4">
+    <div className="w-full max-w-lg rounded-xs bg-white/5 p-4">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-4">
           <MainTab
@@ -118,7 +118,7 @@ const Swap = () => {
 
             <div>
               <Input
-                className="border-none hover:!bg-transparent"
+                className="border-none hover:bg-transparent!"
                 inputClassname="text-3xl px-0 text-right"
                 value={formatAmount(sellAmount)}
                 onChange={(e) => setSellAmount(Number(e.target.value))}
@@ -151,7 +151,7 @@ const Swap = () => {
 
             <div>
               <Input
-                className="border-none hover:!bg-transparent"
+                className="border-none hover:bg-transparent!"
                 inputClassname="text-3xl px-0 text-right"
                 value={formatAmount(buyAmount)}
                 onChange={(e) => setBuyAmount(Number(e.target.value))}

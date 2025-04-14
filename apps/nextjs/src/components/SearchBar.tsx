@@ -86,7 +86,7 @@ const SearchBar = () => {
               <p className="mr-16 whitespace-nowrap text-muted-foreground">Search for an address</p>
 
               <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2 text-muted-foreground">
-                <kbd className="inline-flex h-5 max-h-full items-center rounded bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
+                <kbd className="inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
                   {isMacOS ? "⌘K" : "Ctrl+Alt+K"}
                 </kbd>
               </div>
@@ -94,11 +94,11 @@ const SearchBar = () => {
           </DialogTrigger>
 
           <DialogContent className="rounded-lg" closeButton={false} width="lg">
-            <div className="*:not-first:mt-2 px-3 pt-3">
+            <div className="not-first:*:mt-2 px-3 pt-3">
               <div className="relative">
                 <Input
                   id={id}
-                  className="peer !border-none pe-9 ps-9 text-muted-foreground"
+                  className="peer border-none! pe-9 ps-9 text-muted-foreground"
                   placeholder="Search for an address"
                   inputClassname="placeholder:text-muted-foreground"
                   value={query}
@@ -108,7 +108,7 @@ const SearchBar = () => {
                   {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
                 </div>
                 <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2 text-muted-foreground">
-                  <kbd className="inline-flex h-5 max-h-full items-center rounded px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground hover:bg-white/[0.02]">
+                  <kbd className="inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground hover:bg-white/[0.02]">
                     ESC
                   </kbd>
                 </div>

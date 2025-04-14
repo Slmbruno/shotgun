@@ -20,7 +20,7 @@ const HuntGems = () => {
           <p className="text-text-secondary">Real-time feed of new and graduating tokens</p>
         </div>
 
-        <div className="flex w-36 rounded-lg shadow-sm shadow-black/5">
+        <div className="flex w-36 rounded-lg shadow-xs shadow-black/5">
           <span className="-z-10 inline-flex items-center gap-1 rounded-s-lg border border-border bg-background px-3 text-sm text-muted-foreground">
             <Zap className="size-3 fill-yellow-400 stroke-yellow-400" />
             BUY

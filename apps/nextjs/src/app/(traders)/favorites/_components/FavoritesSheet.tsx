@@ -12,7 +12,7 @@ const FavoritesSheet = () => {
         <Star size={16} className="stroke-primary" />
       </DialogTrigger>
 
-      <DialogContent className="!size-full">
+      <DialogContent className="size-full!">
         <FavoritesMenu />
       </DialogContent>
     </Dialog>

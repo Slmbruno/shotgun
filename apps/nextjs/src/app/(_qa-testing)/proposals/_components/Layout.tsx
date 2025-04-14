@@ -54,7 +54,7 @@ const Layout = ({ children, isRoot = false, title, onSubmitSuccess }: Props) => 
       {/* {isMobile && (
         <div className="fixed right-5" style={{ bottom: BUTTON_BOTTOM_POSITION }}>
           <Button
-            className="flex h-14 w-14 items-center justify-center !rounded-xl bg-opacity-90"
+            className="flex h-14 w-14 items-center justify-center rounded-xl! bg-opacity-90"
             disabled={!connectedWallet}
             onClick={handleSubmitClick}
           >

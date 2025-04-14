@@ -91,7 +91,7 @@ const FRChart = ({ token, protocols }: Props) => {
   }, [stackData])
 
   return (
-    <View className="rounded-2xl border-border-background p-4">
+    <View className="border-border-background rounded-2xl p-4">
       <View className="mb-4 flex-row items-center justify-between">
         <Text>Funding Rate History</Text>
 

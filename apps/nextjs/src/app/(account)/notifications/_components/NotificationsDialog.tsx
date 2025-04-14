@@ -33,12 +33,12 @@ const NotificationsDialog = () => {
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger onClick={(e) => e.stopPropagation()} asChild>
-          <Button variant="outline" size="icon" className="!size-10">
+          <Button variant="outline" size="icon" className="size-10!">
             <Bell size={16} className="shrink-0" />
           </Button>
         </PopoverTrigger>
 
-        <PopoverContent align="end" className="!w-96 text-destructive-focus">
+        <PopoverContent align="end" className="w-96! text-destructive-focus">
           <header className="flex items-center justify-between gap-3 border-b border-border-background px-4 py-3">
             <div className="flex gap-3">
               <Bell size={16} className="stroke-primary" />

@@ -28,7 +28,7 @@ const Dropdown = ({
     >
       <header
         onClick={() => setShowDropdown(!showDropdown)}
-        className="flex w-full cursor-pointer justify-between border-b border-border-background bg-gradient-to-r from-white/[0.04] to-white/10 px-4 py-2"
+        className="flex w-full cursor-pointer justify-between border-b border-border-background bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-2"
       >
         <p>{name}</p>
 

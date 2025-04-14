@@ -60,7 +60,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
           <Button
             variant="outline"
             onClick={() => setShowFiltersModal(!showFiltersModal)}
-            className="flex items-center justify-center gap-2 !rounded-[10px]"
+            className="flex items-center justify-center gap-2 rounded-[10px]!"
           >
             <Filter size={16} className="stroke-text-secondary" />
             <p>Filters</p>

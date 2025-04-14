@@ -33,7 +33,7 @@ const FilterItem = ({
       <div className="flex flex-1 items-center gap-3">
         <Checkbox
           checked={filter.isActive}
-          className="p-2 hover:!bg-inherit"
+          className="p-2 hover:bg-inherit!"
           onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
         />
         <p className={cn("text-muted-foreground")}>

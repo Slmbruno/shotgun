@@ -185,7 +185,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
               defaultValue={selectedTier}
               onValueChange={(val) => setSelectedTier(val as Tier)}
             >
-              <SelectTrigger className="w-full !bg-[#20253C]">
+              <SelectTrigger className="w-full bg-[#20253C]!">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -243,7 +243,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           type="submit"
           disabled={!hasChanged}
           onClick={onSubmitClick}
-          className="flex-1 !bg-[#3E4568]"
+          className="flex-1 bg-[#3E4568]!"
         >
           Save
         </Button>

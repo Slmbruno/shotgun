@@ -207,7 +207,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                       header.id === "open_block_time"
                         ? "flex-[0.25]"
                         : header.id === "Entry"
-                          ? "flex-1 lg:flex-[2]"
+                          ? "flex-1 lg:flex-2"
                           : "flex-1",
                       {
                         ["justify-end"]:
@@ -235,7 +235,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
                         cell.column.id === "open_block_time"
                           ? "flex-[0.25]"
                           : cell.column.id === "Entry"
-                            ? "flex-1 lg:flex-[2]"
+                            ? "flex-1 lg:flex-2"
                             : "flex-1",
                         {
                           ["justify-end"]:

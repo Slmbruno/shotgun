@@ -82,8 +82,8 @@ const SubscriptionsPage = () => {
           <Button className="mt-8 w-full">Upgrade</Button>
         </SubscriptionCard>
 
-        <section className="relative mx-4 flex flex-1 scale-110 flex-col rounded-2xl bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-0.5 transition-all hover:scale-125">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-lg bg-gradient-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] px-2 py-1">
+        <section className="relative mx-4 flex flex-1 scale-110 flex-col rounded-2xl bg-linear-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] p-0.5 transition-all hover:scale-125">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-lg bg-linear-to-r from-[rgba(100,123,247,1)] to-[rgba(62,192,220,1)] px-2 py-1">
             Best Value!
           </div>
 

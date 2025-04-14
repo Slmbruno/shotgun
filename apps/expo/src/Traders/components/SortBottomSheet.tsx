@@ -39,7 +39,7 @@ const SortBottomSheet = ({ sortBy, onPress }: Props) => {
               key={entry}
               onPress={() => onPress(entry)}
               className={cn(
-                "relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-none focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50 lg:text-sm"
+                "relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-hidden focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm"
               )}
             >
               <Text className="text-white">

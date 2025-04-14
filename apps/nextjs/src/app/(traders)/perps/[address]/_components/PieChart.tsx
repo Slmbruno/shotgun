@@ -112,7 +112,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
         )}
       </div>
 
-      <div className="my-auto grid h-fit w-full flex-[2] grid-cols-2 justify-center gap-x-3 gap-y-2">
+      <div className="my-auto grid h-fit w-full flex-2 grid-cols-2 justify-center gap-x-3 gap-y-2">
         {isLoading ? (
           Array.from({ length: 6 }).map((_, index) => (
             <Skeleton key={index} className="flex h-4 w-full" />
