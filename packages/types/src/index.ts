@@ -61,6 +61,7 @@ export enum Tier {
 }
 
 export enum SpotTier {
+  DAY = "1d",
   WEEK = "7d",
   MONTH = "30d",
 }
