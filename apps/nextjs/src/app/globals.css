@@ -8,6 +8,13 @@
   }
 }
 
+@theme inline {
+  /* --color-background: var(--background);
+  --color-foreground: var(--foreground); */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
 @layer utilities {
   /* For IE, Edge and Firefox */
   .scrollbar-hide::-webkit-scrollbar {
