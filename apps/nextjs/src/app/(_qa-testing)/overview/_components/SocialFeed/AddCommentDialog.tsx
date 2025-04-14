@@ -57,7 +57,7 @@ const AddCommentDialog = () => {
 
           setOpen(true)
         }}
-        className="flex items-center gap-2 text-primary"
+        className="text-primary flex items-center gap-2"
       >
         <Plus size={16} />
         <p>New Thread</p>

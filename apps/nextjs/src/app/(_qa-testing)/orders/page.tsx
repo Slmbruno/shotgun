@@ -4,7 +4,7 @@ import OrdersTable from "./_components/OrdersTable"
 
 function Orders() {
   return (
-    <div className="mx-auto flex size-full max-w-container flex-col lg:p-6">
+    <div className="max-w-container mx-auto flex size-full flex-col lg:p-6">
       <Head>
         <title>Orders</title>
       </Head>

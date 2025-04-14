@@ -51,10 +51,10 @@ const DepositDialog = ({ address, title, variant }: Props) => {
             </div>
 
             <div className="my-4 grid w-full place-content-center">
-              <QrCode size={204} className="rounded-2xl bg-white stroke-background" />
+              <QrCode size={204} className="stroke-background rounded-2xl bg-white" />
             </div>
 
-            <p className="mx-auto text-center text-muted-foreground">
+            <p className="text-muted-foreground mx-auto text-center">
               Scan this QR code with your phone camera.
             </p>
           </div>

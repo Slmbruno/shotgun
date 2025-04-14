@@ -19,7 +19,7 @@ function OpenInterest() {
 
   return (
     <ScrollView
-      className="h-full bg-background"
+      className="bg-background h-full"
       contentContainerStyle={{ paddingTop: headerHeight, paddingBottom: 100 }}
     >
       <OpenInterestTable />

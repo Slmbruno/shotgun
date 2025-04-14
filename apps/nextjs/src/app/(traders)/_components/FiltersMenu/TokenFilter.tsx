@@ -30,7 +30,7 @@ const TokenFilter = ({ token }: Props) => {
 
       {expanded && (
         <div className="space-y-2">
-          <div className="flex w-full items-center justify-between gap-4 pl-8 pr-4">
+          <div className="flex w-full items-center justify-between gap-4 pr-4 pl-8">
             <p>Market Cap</p>
             <div className="flex w-[200px] items-center gap-2">
               <Input className="flex-1" sufix="$" placeholder="Min" inputClassname="text-right" />
@@ -38,7 +38,7 @@ const TokenFilter = ({ token }: Props) => {
             </div>
           </div>
 
-          <div className="flex w-full items-center justify-between gap-4 pl-8 pr-4">
+          <div className="flex w-full items-center justify-between gap-4 pr-4 pl-8">
             <p>Amount</p>
             <div className="flex w-[200px] items-center gap-2">
               <Input className="flex-1" sufix="$" placeholder="Min" inputClassname="text-right" />
@@ -46,12 +46,12 @@ const TokenFilter = ({ token }: Props) => {
             </div>
           </div>
 
-          <div className="flex w-full items-center justify-between gap-4 pl-8 pr-4">
+          <div className="flex w-full items-center justify-between gap-4 pr-4 pl-8">
             <p>From</p>
             <DatePicker />
           </div>
 
-          <div className="flex w-full items-center justify-between gap-4 pl-8 pr-4">
+          <div className="flex w-full items-center justify-between gap-4 pr-4 pl-8">
             <p>To</p>
             <DatePicker />
           </div>

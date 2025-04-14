@@ -20,12 +20,12 @@ const SizeCell = ({ data, leverage = true }: Props) => {
     <div className="flex h-full w-full items-center justify-end gap-1">
       <p>{formatCurrency(data.size, { abbreviate: true })}</p>
 
-      <div className="mx-1.5 h-2 w-px bg-background-surface3" />
+      <div className="bg-background-surface3 mx-1.5 h-2 w-px" />
 
       {leverage && (
         <>
           <p>{data.leverage.toFixed(1)}x</p>
-          <div className="mx-1.5 h-2 w-px bg-background-surface3" />
+          <div className="bg-background-surface3 mx-1.5 h-2 w-px" />
         </>
       )}
 

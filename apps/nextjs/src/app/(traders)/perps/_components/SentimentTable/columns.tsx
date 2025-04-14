@@ -16,7 +16,7 @@ export const columns = [
       <div className="flex items-center gap-[6px]">
         <Image
           alt=""
-          className="size-3 rounded-full border border-background-surface2"
+          className="border-background-surface2 size-3 rounded-full border"
           src={row.original.aggregate_by === "TOKEN" ? (row.original.token.image ?? undefined) : ""}
         />
         <p>{row.original.aggregate_by === "TOKEN" ? row.original.token.denom : ""}</p>

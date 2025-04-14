@@ -33,7 +33,7 @@ const ProtocolsPopover = ({ selectedProtocols, setSelectedProtocols }: Props) =>
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            className="h-9 w-full flex-row items-center justify-end rounded-[10px] border border-border px-2"
+            className="border-border h-9 w-full flex-row items-center justify-end rounded-[10px] border px-2"
           >
             {selectedProtocols.map((entry) => (
               <Image
@@ -44,23 +44,23 @@ const ProtocolsPopover = ({ selectedProtocols, setSelectedProtocols }: Props) =>
                   // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-require-imports
                   require(`~/../assets/images/protocols/GMX_V1-logo.png`)
                 }
-                className="size-4 rounded-full border border-border"
+                className="border-border size-4 rounded-full border"
               />
             ))}
 
-            <ChevronDown className="mx-1 size-4 stroke-text-secondary transition-transform" />
+            <ChevronDown className="stroke-text-secondary mx-1 size-4 transition-transform" />
           </Button>
         </PopoverTrigger>
 
         <PopoverContent
           align="end"
-          className="w-[274px] border border-border p-1"
+          className="border-border w-[274px] border p-1"
           insets={contentInsets}
         >
           {envEnabledProtocols.map((entry, index) => (
             <Pressable
               key={index}
-              className="relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-text-secondary outline-hidden hover:bg-hover-secondary hover:text-white lg:text-sm"
+              className="text-text-secondary hover:bg-hover-secondary relative w-full cursor-pointer flex-row items-center rounded-lg py-1.5 pr-8 pl-2 text-xs outline-hidden select-none hover:text-white lg:text-sm"
               onPress={() =>
                 setSelectedProtocols((prev) =>
                   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
@@ -76,14 +76,14 @@ const ProtocolsPopover = ({ selectedProtocols, setSelectedProtocols }: Props) =>
                     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-require-imports
                     require(`~/../assets/images/protocols/GMX_V1-logo.png`)
                   }
-                  className="size-4 rounded-full border border-border"
+                  className="border-border size-4 rounded-full border"
                 />
                 <Text className="text-white">{PROTOCOLS[entry].name}</Text>
               </View>
 
               {selectedProtocols.includes(entry) && (
                 <View className="absolute right-2 size-3.5 flex-row items-center justify-center">
-                  <Check className="size-4 stroke-primary" />
+                  <Check className="stroke-primary size-4" />
                 </View>
               )}
             </Pressable>

@@ -178,7 +178,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
         )}
 
         <div className="flex w-full items-center gap-4 px-4 py-3">
-          <p className="flex-1 text-muted-foreground">Data Since</p>
+          <p className="text-muted-foreground flex-1">Data Since</p>
 
           <div className="flex-1">
             <Select
@@ -204,7 +204,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
 
         {!isSpot && (
           <div className="flex w-full items-center gap-4 px-4 py-3">
-            <p className="flex-1 text-muted-foreground">Protocols</p>
+            <p className="text-muted-foreground flex-1">Protocols</p>
 
             <div className="flex-1">
               <ProtocolsDropdown

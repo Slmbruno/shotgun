@@ -89,7 +89,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
             {leverage ? "x" : ""}
           </Text>
 
-          <Text className="w-[125px] py-3 text-center capitalize text-text-secondary">
+          <Text className="text-text-secondary w-[125px] py-3 text-center capitalize">
             {title ?? comparisonLabelMap[name]}
           </Text>
 
@@ -117,7 +117,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
   return (
     <ScrollView>
       {header && (
-        <View className="w-full flex-row items-center border-y border-border-background font-semibold">
+        <View className="border-border-background w-full flex-row items-center border-y font-semibold">
           <Text className="w-full flex-row items-center justify-end p-2 text-[#51B877]">BULLS</Text>
           <View className="my-auto grid w-[125px] shrink-0 py-3" />
           <Text className="w-full flex-row items-center p-2 text-[#E15252]">BEARS</Text>

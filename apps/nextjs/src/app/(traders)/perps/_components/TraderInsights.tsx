@@ -58,7 +58,7 @@ const TraderInsights = ({ query }: Props) => {
       <div className="flex items-center justify-between border-b border-white/[0.03] p-4">
         <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
-            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-[#94EEB9]">
+            <div className="flex items-center gap-2 font-bold whitespace-nowrap text-[#94EEB9]">
               BULLS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
@@ -69,7 +69,7 @@ const TraderInsights = ({ query }: Props) => {
               )}
             </div>
 
-            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-[#F47180]">
+            <div className="flex items-center gap-2 font-bold whitespace-nowrap text-[#F47180]">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
@@ -89,7 +89,7 @@ const TraderInsights = ({ query }: Props) => {
           </div>
 
           <div className="flex justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
@@ -97,7 +97,7 @@ const TraderInsights = ({ query }: Props) => {
               )}{" "}
               Open Orders
             </div>
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (

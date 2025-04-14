@@ -215,7 +215,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                       {formatCurrency(
                         spotQuery.data.first_entry_size * spotQuery.data.first_entry_price
                       )}{" "}
-                      <span className="text-xs font-normal text-muted-foreground">
+                      <span className="text-muted-foreground text-xs font-normal">
                         {formatAmount(spotQuery.data.first_entry_size, {
                           abbreviate: true,
                         })}{" "}
@@ -267,7 +267,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                     href={`https://solscan.io/token/${spotQuery.data?.token.token_address}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-1 text-muted-foreground lg:gap-2"
+                    className="group text-muted-foreground flex items-center gap-1 lg:gap-2"
                   >
                     <Image alt="" className="size-5" src={"/Solscan-logo.svg"} />
                     <p className="underline">Solscan</p>

@@ -17,7 +17,7 @@ const NotificationsPage = () => {
     <div className="text-destructive-focus">
       <section
         id="#price-movements"
-        className="flex flex-col gap-4 border-b border-border-background p-4"
+        className="border-border-background flex flex-col gap-4 border-b p-4"
       >
         <div className="flex justify-between">
           <p className="text-base font-semibold">Price Movements</p>
@@ -48,7 +48,7 @@ const NotificationsPage = () => {
 
       <section
         id="#favorite-traders-movements"
-        className="flex flex-col gap-4 border-b border-border-background p-4"
+        className="border-border-background flex flex-col gap-4 border-b p-4"
       >
         <div className="flex justify-between">
           <p className="text-base font-semibold">Favorite Traders Movements</p>
@@ -77,7 +77,7 @@ const NotificationsPage = () => {
 
       <section
         id="#traders-im-copying"
-        className="flex flex-col gap-4 border-b border-border-background p-4"
+        className="border-border-background flex flex-col gap-4 border-b p-4"
       >
         <div className="flex justify-between">
           <p className="text-base font-semibold">{`Traders I'm Copying Movements`}</p>
@@ -104,7 +104,7 @@ const NotificationsPage = () => {
         </div>
       </section>
 
-      <section id="#system" className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section id="#system" className="border-border-background flex flex-col gap-4 border-b p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">System</p>
           <button className="text-primary">Activate All</button>
@@ -117,7 +117,7 @@ const NotificationsPage = () => {
         <SettingsToggle label="About to be Liquidated" />
       </section>
 
-      <section id="#channels" className="flex flex-col gap-4 border-b border-border-background p-4">
+      <section id="#channels" className="border-border-background flex flex-col gap-4 border-b p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Channels</p>
           <button className="text-primary">Activate All</button>
@@ -134,7 +134,7 @@ const NotificationsPage = () => {
           By unlinking Shotgun to your telegram account you’ll stop receiving notifications through
           telegram.
         </p>
-        <button className="rounded-[10px] border border-destructive px-4 py-2 text-destructive">
+        <button className="border-destructive text-destructive rounded-[10px] border px-4 py-2">
           Unlink
         </button>
       </section>

@@ -10,7 +10,7 @@ const Input = React.forwardRef<React.ElementRef<typeof TextInput>, TextInputProp
       <TextInput
         ref={ref}
         className={cn(
-          "web:flex native:h-10 web:w-full web:py-2 native:text-lg native:leading-[1.25] web:ring-offset-background web:focus-visible:outline-none web:focus-visible:ring-2 web:focus-visible:ring-ring web:focus-visible:ring-offset-2 h-10 rounded-md border border-white/5 bg-background px-3 text-base text-foreground text-white file:border-0 file:bg-transparent file:font-medium placeholder:text-muted-foreground",
+          "web:flex native:h-10 web:w-full web:py-2 native:text-lg native:leading-[1.25] web:ring-offset-background web:focus-visible:outline-none web:focus-visible:ring-2 web:focus-visible:ring-ring web:focus-visible:ring-offset-2 bg-background text-foreground placeholder:text-muted-foreground h-10 rounded-md border border-white/5 px-3 text-base text-white file:border-0 file:bg-transparent file:font-medium",
           props.editable === false && "web:cursor-not-allowed opacity-50",
           className
         )}

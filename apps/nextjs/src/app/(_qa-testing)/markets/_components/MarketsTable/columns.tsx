@@ -22,7 +22,7 @@ export const columns = [
             <Image
               alt=""
               src={row.original.token.image ?? ""}
-              className="size-6 shrink-0 rounded-full border border-border-secondary"
+              className="border-border-secondary size-6 shrink-0 rounded-full border"
             />
             <div>
               <p>{row.original.token.denom}</p>

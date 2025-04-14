@@ -24,7 +24,7 @@ const EntryCell = ({ data }: Props) => {
           {data.is_long ? "L" : "S"}
         </Text>
 
-        <View className="h-2 w-px bg-background-surface3" />
+        <View className="bg-background-surface3 h-2 w-px" />
 
         <Image
           source={data.index_token.image}

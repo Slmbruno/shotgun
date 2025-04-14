@@ -19,7 +19,7 @@ const SubscriptionsPage = () => {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <div className="relative mx-auto flex size-full max-w-container flex-col justify-between">
+    <div className="max-w-container relative mx-auto flex size-full flex-col justify-between">
       <div>
         <h1 className="mt-12 text-center text-3xl">Choose the right plan for you!</h1>
 
@@ -36,7 +36,7 @@ const SubscriptionsPage = () => {
           />
         </div>
       </div>
-      <div className="absolute mx-auto grid size-full max-w-container grid-cols-4 place-content-center gap-5 p-6">
+      <div className="max-w-container absolute mx-auto grid size-full grid-cols-4 place-content-center gap-5 p-6">
         <SubscriptionCard>
           <div className="h-full">
             <h1 className="mb-5 text-center text-lg">Basic</h1>
@@ -44,10 +44,10 @@ const SubscriptionsPage = () => {
 
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Data range 7d</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Data range 7d</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Alert Traders Signal</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Alert Traders Signal</span>
               </div>
             </div>
           </div>
@@ -66,16 +66,16 @@ const SubscriptionsPage = () => {
             </Button>
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Data range 15d</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Data range 15d</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Alert Traders Signal</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Alert Traders Signal</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Copy Trading</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Copy Trading</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>1 CEX account</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>1 CEX account</span>
               </div>
             </div>
           </div>
@@ -99,20 +99,20 @@ const SubscriptionsPage = () => {
 
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="size-4 stroke-primary" /> <span>Data range 30d</span>
+                  <CheckCircle className="stroke-primary size-4" /> <span>Data range 30d</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="size-4 stroke-primary" />{" "}
+                  <CheckCircle className="stroke-primary size-4" />{" "}
                   <span>Alert Traders Signal</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="size-4 stroke-primary" /> <span>Copy size</span>
+                  <CheckCircle className="stroke-primary size-4" /> <span>Copy size</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="size-4 stroke-primary" /> <span>5 CEX account</span>
+                  <CheckCircle className="stroke-primary size-4" /> <span>5 CEX account</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="size-4 stroke-primary" /> <span>Copy Trading</span>
+                  <CheckCircle className="stroke-primary size-4" /> <span>Copy Trading</span>
                 </div>
               </div>
             </div>
@@ -133,22 +133,22 @@ const SubscriptionsPage = () => {
 
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Data range 60d</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Data range 60d</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Alert Traders Signal</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Alert Traders Signal</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Copy size</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Copy size</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>Copy Trading</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>Copy Trading</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" /> <span>20 CEX account</span>
+                <CheckCircle className="stroke-primary size-4" /> <span>20 CEX account</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="size-4 stroke-primary" />{" "}
+                <CheckCircle className="stroke-primary size-4" />{" "}
                 <span>Integrated Telegram Bot</span>
               </div>
             </div>
@@ -157,7 +157,7 @@ const SubscriptionsPage = () => {
           <Button className="mt-8 w-full">Upgrade</Button>
         </SubscriptionCard>
       </div>
-      <p className="mb-8 text-center text-muted-foreground">
+      <p className="text-muted-foreground mb-8 text-center">
         * The service does not support refunds. Please consider carefully before making a purchase
       </p>
     </div>

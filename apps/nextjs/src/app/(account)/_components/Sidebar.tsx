@@ -91,13 +91,13 @@ const Sidebar = () => {
   }
 
   return (
-    <div className="fixed flex w-sidebar shrink-0 flex-col gap-4">
+    <div className="w-sidebar fixed flex shrink-0 flex-col gap-4">
       {items.map((item) => (
         <div key={item.title}>
           <Link
             href={item.url}
             className={cn(
-              "flex items-center gap-2 rounded-xl p-3 text-base text-muted-foreground transition-all ease-in-out hover:scale-105",
+              "text-muted-foreground flex items-center gap-2 rounded-xl p-3 text-base transition-all ease-in-out hover:scale-105",
               item.url === pathname ? "text-primary" : "hover:text-white"
             )}
           >
@@ -106,14 +106,14 @@ const Sidebar = () => {
 
           {pathname === item.url && item.subItems && (
             <div className="flex">
-              <div className="my-4 ml-10 mr-2 w-px bg-border" />
+              <div className="bg-border my-4 mr-2 ml-10 w-px" />
 
               <div>
                 {item.subItems.map((item) => (
                   <button
                     key={item.url}
                     onClick={() => handleScroll(item.url)}
-                    className="flex items-center gap-2 rounded-xl p-3 text-base text-muted-foreground hover:text-white"
+                    className="text-muted-foreground flex items-center gap-2 rounded-xl p-3 text-base hover:text-white"
                   >
                     {item.title}
                   </button>

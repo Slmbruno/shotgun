@@ -119,12 +119,12 @@ const HistoryTable = ({ address }: Props) => {
                     <View className="flex-row items-center justify-end gap-1">
                       <Text>{formatCurrency(trade.size, { abbreviate: true })}</Text>
 
-                      <View className="mx-1.5 h-2 w-px bg-background-surface3" />
+                      <View className="bg-background-surface3 mx-1.5 h-2 w-px" />
 
                       {trade.leverage && (
                         <>
                           <Text>{trade.leverage.toFixed(1)}x</Text>
-                          <View className="mx-1.5 h-2 w-px bg-background-surface3" />
+                          <View className="bg-background-surface3 mx-1.5 h-2 w-px" />
                         </>
                       )}
 

@@ -32,7 +32,7 @@ import SpotTradeDetailsSheet from "./SpotTradeDetailsSheet"
 
 const generateClassName = (id: string) =>
   cn("flex-1", {
-    "sticky left-0 shrink-0 bg-background lg:bg-inherit": id === "Token",
+    "bg-background sticky left-0 shrink-0 lg:bg-inherit": id === "Token",
     "justify-end": id !== "Token",
   })
 

@@ -48,11 +48,11 @@ const Wrapper = ({
   children?: React.ReactNode
 }) => (
   <div className="flex flex-col gap-3 lg:gap-4">
-    <div className="flex justify-between pl-4 pr-2">
+    <div className="flex justify-between pr-2 pl-4">
       <h2 className="lg: text-base">{title}</h2>
       <Link
         href={route}
-        className="rounded-[10px] px-2 py-1.5 text-xs text-text-secondary hover:bg-[#222535]"
+        className="text-text-secondary rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
       >
         Show More
       </Link>
@@ -120,14 +120,14 @@ function Overview() {
 
           <div className="grid grid-cols-1 gap-x-7 gap-y-9 xl:grid-cols-2">
             <div className="flex flex-col gap-3 lg:gap-4">
-              <div className="flex justify-between pl-4 pr-2">
+              <div className="flex justify-between pr-2 pl-4">
                 <div className="flex gap-3">
                   <h2 className="lg: text-base">Most Followed Traders</h2>
-                  <h2 className="lg: text-base text-text-secondary">Favorites</h2>
+                  <h2 className="lg: text-text-secondary text-base">Favorites</h2>
                 </div>
                 <Link
                   href="/markets"
-                  className="rounded-[10px] px-2 py-1.5 text-xs text-text-secondary hover:bg-[#222535]"
+                  className="text-text-secondary rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
                 >
                   Show More
                 </Link>
@@ -142,15 +142,15 @@ function Overview() {
             )}
 
             <div className="flex flex-col gap-3 lg:gap-4">
-              <div className="flex justify-between pl-4 pr-2">
+              <div className="flex justify-between pr-2 pl-4">
                 <div className="flex gap-3">
                   <h2 className="lg: text-base">Market Stats</h2>
-                  <h2 className="lg: text-base text-text-secondary">ETF</h2>
-                  <h2 className="lg: text-base text-text-secondary">Stable Coin Supply</h2>
+                  <h2 className="lg: text-text-secondary text-base">ETF</h2>
+                  <h2 className="lg: text-text-secondary text-base">Stable Coin Supply</h2>
                 </div>
                 <Link
                   href="/markets"
-                  className="rounded-[10px] px-2 py-1.5 text-xs text-text-secondary hover:bg-[#222535]"
+                  className="text-text-secondary rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
                 >
                   Show More
                 </Link>
@@ -170,7 +170,7 @@ function Overview() {
 
             <FeatureEnabled featureFlag="QA_TESTING">
               <div className="col-span-2 flex flex-col gap-3 lg:gap-4">
-                <div className="flex justify-between pl-4 pr-2">
+                <div className="flex justify-between pr-2 pl-4">
                   <h2 className="lg: text-base">Copiers</h2>
                 </div>
                 <CopiersTable />
@@ -245,7 +245,7 @@ function Overview() {
               </Wrapper>
 
               <div className="flex flex-col gap-3 lg:gap-4">
-                <div className="flex justify-between pl-4 pr-2">
+                <div className="flex justify-between pr-2 pl-4">
                   <h2 className="lg: text-base">Social Feed</h2>
                   <AddCommentDialog />
                 </div>

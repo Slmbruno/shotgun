@@ -29,7 +29,7 @@ const LogoutDialog = ({ open, onOpenChange }: Props) => {
       <DialogContent onOpenAutoFocus={(e) => !isDesktop && e.preventDefault()}>
         <DialogHeader className="border-none">
           <DialogTitle className="flex items-center gap-4">
-            <LogOut className="size-4 stroke-muted-foreground" />
+            <LogOut className="stroke-muted-foreground size-4" />
             Logout
           </DialogTitle>
           <DialogDescription>

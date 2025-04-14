@@ -61,7 +61,7 @@ const SpotPage = () => {
   const tag = getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)
 
   return (
-    <ScrollView style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
+    <ScrollView style={{ marginTop: headerHeight }} className="bg-background h-full p-3">
       <View className="mb-4 flex-row items-center gap-3 truncate">
         <Link href="/(traders)/spot/(tabs)" replace>
           <ChevronLeft /> {/* //TODO */}

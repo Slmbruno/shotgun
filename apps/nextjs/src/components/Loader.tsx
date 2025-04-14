@@ -7,7 +7,7 @@ interface SpinnerProps {
 const Spinner = ({ size = 50 }: SpinnerProps) => (
   <svg
     aria-hidden="true"
-    className="animate-spin fill-primary text-gray-200 dark:text-gray-600"
+    className="fill-primary animate-spin text-gray-200 dark:text-gray-600"
     viewBox="0 0 100 101"
     width={size}
     height={size}

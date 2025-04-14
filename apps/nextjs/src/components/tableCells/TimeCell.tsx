@@ -18,8 +18,8 @@ const TimeCell = ({ timestamp }: Props) => {
   if (isDesktop)
     return (
       <div>
-        <p className="mb-0.5 text-muted-foreground">{formatDate(timestamp)}</p>
-        <p className="text-xs text-muted-foreground">{formatTime(timestamp)}</p>
+        <p className="text-muted-foreground mb-0.5">{formatDate(timestamp)}</p>
+        <p className="text-muted-foreground text-xs">{formatTime(timestamp)}</p>
       </div>
     )
 
@@ -29,7 +29,7 @@ const TimeCell = ({ timestamp }: Props) => {
 
       <Separator orientation="vertical" className="h-3" />
 
-      <p className="text-xs text-muted-foreground">{formatTime(timestamp)}</p>
+      <p className="text-muted-foreground text-xs">{formatTime(timestamp)}</p>
     </div>
   )
 }

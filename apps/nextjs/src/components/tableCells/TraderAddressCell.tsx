@@ -27,7 +27,7 @@ const TraderAddressCell = ({ data, image }: Props) => {
           <Image
             alt=""
             src={PROTOCOLS[data.protocol].image}
-            className="size-4 shrink-0 rounded-full border border-background-surface2"
+            className="border-background-surface2 size-4 shrink-0 rounded-full border"
           />
         )}
 
@@ -51,7 +51,7 @@ const TraderAddressCell = ({ data, image }: Props) => {
           <Image
             alt=""
             src={PROTOCOLS[data.protocol].image}
-            className="size-3 shrink-0 rounded-full border border-background-surface2"
+            className="border-background-surface2 size-3 shrink-0 rounded-full border"
           />
         )}
         <p className="text-muted-foreground">{PROTOCOLS[data.protocol].name}</p>

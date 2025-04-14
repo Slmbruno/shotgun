@@ -74,7 +74,7 @@ const Combobox = () => {
 
                   <Check
                     className={cn(
-                      "mr-2 size-4 stroke-primary",
+                      "stroke-primary mr-2 size-4",
                       selectedToken === token.denom ? "opacity-100" : "opacity-0"
                     )}
                   />

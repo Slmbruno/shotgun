@@ -27,7 +27,7 @@ const MainTab = <T extends string | null>({
           key={index}
           onPress={() => onChange(tab.value)}
           className={cn(
-            "relative cursor-pointer place-content-center whitespace-nowrap py-2 font-semibold",
+            "relative cursor-pointer place-content-center py-2 font-semibold whitespace-nowrap",
             activeTab === tab.value ? "pointer-events-none" : "text-[#C7CDDA]"
           )}
         >
@@ -37,7 +37,7 @@ const MainTab = <T extends string | null>({
             <View
               //   layoutId={role ?? "underline-tab"}
               //   transition={{ duration: 0.3 }}
-              className={cn("inset-x-0 bottom-0 z-10 h-0.5 rounded-xs bg-primary")}
+              className={cn("bg-primary inset-x-0 bottom-0 z-10 h-0.5 rounded-xs")}
             />
           )}
         </Pressable>

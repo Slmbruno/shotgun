@@ -31,7 +31,7 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex w-full flex-1 items-center justify-between rounded-xl px-4 py-2 font-medium transition-all [&[data-state=open]>svg]:rotate-180 data-[state=open]:rounded-b-none",
+        "flex w-full flex-1 items-center justify-between rounded-xl px-4 py-2 font-medium transition-all data-[state=open]:rounded-b-none [&[data-state=open]>svg]:rotate-180",
         className
       )}
       {...props}
@@ -49,7 +49,7 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="h-full text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down h-full text-sm transition-all"
     {...props}
   >
     <div className={cn("", className)}>{children}</div>

@@ -125,12 +125,12 @@ const TradeTabs = ({ trade }: Props) => {
               <Image
                 alt=""
                 // source={PROTOCOLS[trade.protocol].image}
-                className="size-4 rounded-full border border-border"
+                className="border-border size-4 rounded-full border"
               />
               <Text className="text-[#5689D6] underline">
                 {formatAddress(trade.wallet_address)}
               </Text>
-              <ArrowUpRight className="size-3 text-muted-foreground" />
+              <ArrowUpRight className="text-muted-foreground size-3" />
             </Link>
           </Wrapper>
         </ScrollView>

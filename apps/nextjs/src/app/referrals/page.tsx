@@ -52,7 +52,7 @@ const GraphCard = ({
 }) => (
   <Card>
     <h2 className="mb-2 lg:text-base">{title}</h2>
-    <p className="mb-4 text-xs text-muted-foreground lg:mb-6 lg:text-sm">{subtitle}</p>
+    <p className="text-muted-foreground mb-4 text-xs lg:mb-6 lg:text-sm">{subtitle}</p>
 
     <div className="grid h-[400px] place-content-center">
       {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
@@ -105,7 +105,7 @@ const ReferralsPage = () => {
   const referralLink = `${window.location.origin}?referral_code=${affiliateQuery.data?.affiliate_code ?? ""}`
 
   return (
-    <div className="mx-auto flex w-full max-w-container flex-col lg:py-10">
+    <div className="max-w-container mx-auto flex w-full flex-col lg:py-10">
       <Head>
         <title>Referrals</title>
       </Head>
@@ -116,7 +116,7 @@ const ReferralsPage = () => {
             Referral Center
           </h1>
 
-          <p className="text-xs text-muted-foreground lg:text-sm">
+          <p className="text-muted-foreground text-xs lg:text-sm">
             {`You will receive 10% of referred users taker fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.`}
           </p>
         </div>
@@ -129,7 +129,7 @@ const ReferralsPage = () => {
               {affiliateQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <p className="truncate text-xs text-muted-foreground lg:text-base">
+                <p className="text-muted-foreground truncate text-xs lg:text-base">
                   {referralLink}
                 </p>
               )}
@@ -156,7 +156,7 @@ const ReferralsPage = () => {
       {activeTab === "Global Referral System" ? <GlobalReferralsTable /> : <MyReferralsTable />}
 
       <div className="p-4 lg:p-0">
-        <h3 className="mb-4 font-semibold text-muted-foreground lg:text-base">Total Stats</h3>
+        <h3 className="text-muted-foreground mb-4 font-semibold lg:text-base">Total Stats</h3>
 
         <div className="grid grid-cols-2 gap-6 lg:mb-6 lg:grid-cols-4">
           <StatsCard

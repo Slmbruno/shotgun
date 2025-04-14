@@ -30,7 +30,7 @@ const StrategyAddressPage = () => {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <div className="flex size-full flex-col gap-6 px-6 pb-6 pt-2">
+    <div className="flex size-full flex-col gap-6 px-6 pt-2 pb-6">
       <div className="flex justify-between">
         <div className="flex items-center gap-3 truncate">
           <Link

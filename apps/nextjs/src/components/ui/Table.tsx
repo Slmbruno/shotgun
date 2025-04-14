@@ -58,7 +58,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "sticky top-0 z-10 border-b border-white/[0.03] text-xxs lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
+      "text-xxs sticky top-0 z-10 border-b border-white/[0.03] lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
       className
     )}
     {...props}
@@ -171,7 +171,7 @@ const TableFooter = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "flex items-center whitespace-nowrap border-t border-white/[0.03] px-4 py-1 text-xs lg:px-4",
+          "flex items-center border-t border-white/[0.03] px-4 py-1 text-xs whitespace-nowrap lg:px-4",
           showTotal ? "justify-between" : "justify-end",
           className
         )}
@@ -387,7 +387,7 @@ const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
   React.HTMLAttributes<HTMLTableCaptionElement>
 >(({ className, ...props }, ref) => (
-  <caption ref={ref} className={cn("mt-4 text-sm text-muted-foreground", className)} {...props} />
+  <caption ref={ref} className={cn("text-muted-foreground mt-4 text-sm", className)} {...props} />
 ))
 TableCaption.displayName = "TableCaption"
 
@@ -396,7 +396,7 @@ const TableFallback = React.forwardRef<
   React.HTMLAttributes<HTMLTableRowElement> & { colSpan: number; text?: string }
 >(({ colSpan, className, text, ...props }, ref) => (
   <tr ref={ref} className={cn("grid h-full place-content-center", className)} {...props}>
-    <td colSpan={colSpan} className="text-base text-muted-foreground">
+    <td colSpan={colSpan} className="text-muted-foreground text-base">
       {text ?? "No results found."}
     </td>
   </tr>

@@ -8,7 +8,7 @@ const TokenPerformancePage = () => {
   const headerHeight = useHeaderHeight()
 
   return (
-    <View style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
+    <View style={{ marginTop: headerHeight }} className="bg-background h-full p-3">
       <TokenPerformanceTable address={"2nvpAx1uxnuiGvNRKkDqYa6N8NVwwi8hFgaFbcvttoYs"} />
     </View>
   )

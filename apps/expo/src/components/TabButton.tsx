@@ -19,7 +19,7 @@ const TabButton = ({ active, children, secondary, ...props }: Props) => {
       <Pressable
         {...props}
         className={cn(
-          "rounded-full border border-background-surface1 px-3 py-1.5 text-xs",
+          "border-background-surface1 rounded-full border px-3 py-1.5 text-xs",
           active ? "bg-background-surface1 text-white" : "bg-background-surface hover:bg-[#34384E]"
         )}
       >
@@ -31,9 +31,9 @@ const TabButton = ({ active, children, secondary, ...props }: Props) => {
     <Pressable
       {...props}
       className={cn(
-        "h-7 whitespace-nowrap rounded-full border px-3 text-xs",
+        "h-7 rounded-full border px-3 text-xs whitespace-nowrap",
         active
-          ? "border-transparent bg-background-surface3 text-primary"
+          ? "bg-background-surface3 text-primary border-transparent"
           : "border-border hover:bg-[#34384E]"
       )}
     >

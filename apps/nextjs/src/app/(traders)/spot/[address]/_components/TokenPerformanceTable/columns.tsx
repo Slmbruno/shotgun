@@ -109,7 +109,7 @@ export const columns = [
     id: "Buy (Avg.)",
     header: () => <MinMaxPopver title="Buy (Avg.)" />,
     cell: ({ row }) => (
-      <div className="text-end text-muted-foreground">
+      <div className="text-muted-foreground text-end">
         <p>{formatAmount(row.original.avg_buy_amount, { abbreviate: true })}</p>
         <Cell
           colorCoded={false}
@@ -124,7 +124,7 @@ export const columns = [
     id: "Sell (Avg.)",
     header: () => <MinMaxPopver title="Sell (Avg.)" />,
     cell: ({ row }) => (
-      <div className="text-end text-muted-foreground">
+      <div className="text-muted-foreground text-end">
         <p>{formatAmount(row.original.avg_sell_amount, { abbreviate: true })}</p>
         <Cell
           colorCoded={false}
@@ -154,7 +154,7 @@ export const columns = [
     header: "Actions",
     cell: () => (
       <div
-        className="flex items-center gap-3 text-muted-foreground"
+        className="text-muted-foreground flex items-center gap-3"
         onClick={(e) => e.stopPropagation()}
       >
         <BuySellDialog />

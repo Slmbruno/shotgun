@@ -8,7 +8,7 @@ const TraderActivityPage = () => {
   const headerHeight = useHeaderHeight()
 
   return (
-    <View style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
+    <View style={{ marginTop: headerHeight }} className="bg-background h-full p-3">
       <TraderActivityTable />
     </View>
   )

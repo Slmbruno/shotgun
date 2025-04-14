@@ -23,9 +23,9 @@ const GraphCard = ({
   subtitle: string
   children?: React.ReactNode
 }) => (
-  <div className="rounded-2xl border border-border-background p-4">
+  <div className="border-border-background rounded-2xl border p-4">
     <h2 className="mb-2 text-base">{title}</h2>
-    <p className="mb-6 text-text-secondary">{subtitle}</p>
+    <p className="text-text-secondary mb-6">{subtitle}</p>
     {children}
   </div>
 )
@@ -37,7 +37,7 @@ function Referral() {
   )
 
   return (
-    <div className="mx-auto flex w-full max-w-container flex-col px-4 py-10 text-destructive-focus lg:px-0">
+    <div className="max-w-container text-destructive-focus mx-auto flex w-full flex-col px-4 py-10 lg:px-0">
       <Head>
         <title>Platform Stats</title>
       </Head>

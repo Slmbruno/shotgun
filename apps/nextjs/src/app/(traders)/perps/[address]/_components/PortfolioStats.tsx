@@ -34,7 +34,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
   return (
     <div className="flex size-full flex-col justify-between">
       <div>
-        <div className="mb-3 flex items-center justify-between whitespace-nowrap font-medium">
+        <div className="mb-3 flex items-center justify-between font-medium whitespace-nowrap">
           <div className="flex items-center gap-2">
             <p>Portfolio Balance</p>
 
@@ -61,7 +61,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
             <Skeleton className="h-4 w-24" />
           ) : (
             <p className="text-muted-foreground">
-              <span className="mr-2 text-muted-foreground">
+              <span className="text-muted-foreground mr-2">
                 ({formatPercentage(totalTokens !== 0 ? (totalTokens / totalAssets) * 100 : 0)})
               </span>
               {formatCurrency(totalTokens)}
@@ -76,7 +76,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
             <Skeleton className="h-4 w-24" />
           ) : (
             <p className="text-muted-foreground">
-              <span className="mr-2 text-muted-foreground">
+              <span className="text-muted-foreground mr-2">
                 (
                 {formatPercentage(
                   totalAssets - totalTokens !== 0
@@ -98,7 +98,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
             href={`${env.NEXT_PUBLIC_PULSAR_BASE_URL}/portfolio?active=${traderAddress}`}
             target="_blank"
             rel="noopener noreferer"
-            className="flex items-center gap-1 text-muted-foreground"
+            className="text-muted-foreground flex items-center gap-1"
           >
             Pulsar Finance
             <ArrowUpRight size={12} />

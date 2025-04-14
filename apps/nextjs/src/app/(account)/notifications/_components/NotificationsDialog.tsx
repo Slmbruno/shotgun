@@ -38,8 +38,8 @@ const NotificationsDialog = () => {
           </Button>
         </PopoverTrigger>
 
-        <PopoverContent align="end" className="w-96! text-destructive-focus">
-          <header className="flex items-center justify-between gap-3 border-b border-border-background px-4 py-3">
+        <PopoverContent align="end" className="text-destructive-focus w-96!">
+          <header className="border-border-background flex items-center justify-between gap-3 border-b px-4 py-3">
             <div className="flex gap-3">
               <Bell size={16} className="stroke-primary" />
 
@@ -68,7 +68,7 @@ const NotificationsDialog = () => {
           <DialogTitle>Notifications</DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col gap-2 px-4 py-5 text-center text-destructive-focus">
+        <div className="text-destructive-focus flex flex-col gap-2 px-4 py-5 text-center">
           <p className="font-semibold">Link your account to telegram to unlock this feature.</p>
 
           <p className="text-muted-foreground">

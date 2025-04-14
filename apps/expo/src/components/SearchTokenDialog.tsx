@@ -27,7 +27,7 @@ const SearchTokenDialog = ({ onSubmitClick }: Props) => {
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="outline" size="icon">
-          <Search size={16} className="size-3 stroke-text-secondary lg:size-4" />
+          <Search size={16} className="stroke-text-secondary size-3 lg:size-4" />
         </Button>
       </DialogTrigger>
 

@@ -35,7 +35,7 @@ const SpotTraderTabs = () => {
         return <TraderActivityTable />
       default:
         return (
-          <div className="grid size-full place-content-center rounded-lg bg-white/[0.02] text-muted-foreground">
+          <div className="text-muted-foreground grid size-full place-content-center rounded-lg bg-white/[0.02]">
             Unavailable
           </div>
         )

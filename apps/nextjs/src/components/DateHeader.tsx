@@ -25,7 +25,7 @@ export const DateHeader = ({ tableId }: Props) => {
         }}
       >
         <RefreshCw
-          className={`size-3 hover:stroke-foreground ${isSpinning ? "animate-[spin_0.2s_ease-in-out]" : ""}`}
+          className={`hover:stroke-foreground size-3 ${isSpinning ? "animate-[spin_0.2s_ease-in-out]" : ""}`}
         />
       </button>
     </div>

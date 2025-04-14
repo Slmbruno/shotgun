@@ -111,7 +111,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
               <p className="lg:text-lg">
                 {formatCurrency(data.long_total_volume + data.short_total_volume, { decimals: 0 })}
               </p>
-              <p className="text-xs text-text-secondary lg:text-sm">Open Interest</p>
+              <p className="text-text-secondary text-xs lg:text-sm">Open Interest</p>
             </div>
 
             {data.aggregate_by === "TOKEN" && (
@@ -127,7 +127,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
                   >
                     {formatPercentage(data.avg_funding_rate, { decimals: 4 })}
                   </p>
-                  <p className="text-xs text-text-secondary lg:text-sm">Average Funding Rate</p>
+                  <p className="text-text-secondary text-xs lg:text-sm">Average Funding Rate</p>
                 </div>
               </>
             )}

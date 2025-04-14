@@ -174,7 +174,7 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
         </View>
 
         {!pathname.includes("spot") && (
-          <View className="gap-42 w-full flex-row items-center">
+          <View className="w-full flex-row items-center gap-42">
             <Text className="flex-1">Protocols</Text>
 
             <View className="flex-1">
@@ -199,7 +199,7 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
       </View>
 
       <View className="bottom-0 flex-row gap-6 border-t border-white/5 p-4">
-        <Button disabled={!hasChanged} onPress={onSubmitClick} className="flex-1 bg-primary!">
+        <Button disabled={!hasChanged} onPress={onSubmitClick} className="bg-primary! flex-1">
           <Text>Save</Text>
         </Button>
       </View>

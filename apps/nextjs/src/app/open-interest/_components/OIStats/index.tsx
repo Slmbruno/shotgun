@@ -70,7 +70,7 @@ const OIStats = ({ denom, protocols }: Props) => {
 
   return (
     <>
-      <h1 className="mt-5 px-4 text-lg font-semibold lg:mb-7 lg:mt-14 lg:px-0 lg:text-2xl">
+      <h1 className="mt-5 px-4 text-lg font-semibold lg:mt-14 lg:mb-7 lg:px-0 lg:text-2xl">
         Stats
       </h1>
 

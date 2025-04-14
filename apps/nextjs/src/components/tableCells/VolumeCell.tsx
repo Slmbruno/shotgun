@@ -12,7 +12,7 @@ const VolumeCell = ({ data }: Props) => {
   return (
     <div className="text-end">
       <p>{formatAmount(data.total_volume, { abbreviate: true })}</p>
-      <p className="block text-muted-foreground lg:hidden">{data.total_orders} Orders</p>
+      <p className="text-muted-foreground block lg:hidden">{data.total_orders} Orders</p>
     </div>
   )
 }

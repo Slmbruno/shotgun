@@ -56,7 +56,7 @@ const SpotTraderHeader = () => {
           <button
             // href="/spot"
             onClick={() => router.back()}
-            className="flex cursor-pointer items-center gap-3 text-muted-foreground hover:text-white"
+            className="text-muted-foreground flex cursor-pointer items-center gap-3 hover:text-white"
           >
             <ArrowLeft className="size-5" />
           </button>
@@ -86,7 +86,7 @@ const SpotTraderHeader = () => {
               )}
 
               <div className="flex items-center gap-1">
-                <p className="text-xs text-muted-foreground">{formatAddress(address)}</p>
+                <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
                 <CopyButton text={address} size={12} />
               </div>
             </div>
@@ -118,7 +118,7 @@ const SpotTraderHeader = () => {
             <Tooltip>
               <TooltipTrigger asChild>
                 <button>
-                  <Edit size={16} className="stroke-white/30 group-hover:stroke-text" />
+                  <Edit size={16} className="group-hover:stroke-text stroke-white/30" />
                 </button>
               </TooltipTrigger>
 

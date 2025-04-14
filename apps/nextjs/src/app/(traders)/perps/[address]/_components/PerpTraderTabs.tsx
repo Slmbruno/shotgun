@@ -70,10 +70,10 @@ const PerpTraderTabs = () => {
       case "Order History":
         return <OrdersHistoryTable address={address} />
       case "Activity Feed":
-        return <ActivityFeed query={activityFeedQuery} className="bg-white/2 rounded-lg" />
+        return <ActivityFeed query={activityFeedQuery} className="rounded-lg bg-white/2" />
       default:
         return (
-          <div className="bg-white/2 flex h-full w-full items-center justify-center rounded-lg text-muted-foreground">
+          <div className="text-muted-foreground flex h-full w-full items-center justify-center rounded-lg bg-white/2">
             Unavailable
           </div>
         )

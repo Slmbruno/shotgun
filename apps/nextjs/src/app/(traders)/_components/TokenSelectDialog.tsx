@@ -44,7 +44,7 @@ const TokenSelectDialog = ({ token, className = "", onSubmit }: Props) => {
 
           {token.denom}
         </div>
-        <ChevronDown className="size-4 stroke-muted-foreground" />
+        <ChevronDown className="stroke-muted-foreground size-4" />
       </DialogTrigger>
 
       <DialogContent className="h-[70%]">
@@ -89,7 +89,7 @@ const TokenSelectDialog = ({ token, className = "", onSubmit }: Props) => {
                 <div className="text-start">
                   <div className="flex items-center gap-1">
                     <p className="text-base font-semibold">{token.denom}</p>
-                    <Verified className="size-4 fill-white stroke-background" />
+                    <Verified className="stroke-background size-4 fill-white" />
                   </div>
 
                   <p className="text-muted-foreground">

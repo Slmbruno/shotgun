@@ -15,7 +15,7 @@ const FavoritesPage = () => {
   const [{ traderType }, setParams] = useFavoritesQueryState()
 
   return (
-    <div className="flex size-full flex-col lg:gap-3 lg:px-6 lg:pb-6 lg:pt-2">
+    <div className="flex size-full flex-col lg:gap-3 lg:px-6 lg:pt-2 lg:pb-6">
       <Head>
         <title>Favorites</title>
       </Head>

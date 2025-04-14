@@ -37,7 +37,7 @@ const ExchangesDialog = ({ setProtocols }: Props) => {
       <DialogContent width="lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-4">
-            <Filter className="size-4 stroke-muted-foreground" />
+            <Filter className="stroke-muted-foreground size-4" />
             Select Exchange
           </DialogTitle>
         </DialogHeader>

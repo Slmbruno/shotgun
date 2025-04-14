@@ -53,7 +53,7 @@ const OIStats = ({ denom, protocols }: Props) => {
 
   return (
     <View>
-      <Text className="mb-3 mt-5 px-4 text-lg font-semibold">Stats</Text>
+      <Text className="mt-5 mb-3 px-4 text-lg font-semibold">Stats</Text>
 
       <View className="mb-6 flex-row items-center justify-between px-4 py-3">
         <View className="flex-row items-center gap-3">
@@ -127,7 +127,7 @@ function StatsCard({
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <View className="flex-1 rounded-lg border-border-background">
+    <View className="border-border-background flex-1 rounded-lg">
       <Text className="mb-4 whitespace-nowrap">{title}</Text>
 
       <View className="h-[100px] gap-3">
@@ -137,7 +137,7 @@ function StatsCard({
               .map((_, index) => (
                 <View key={index} className="flex-row items-center justify-between">
                   <View className="flex-row items-center gap-2">
-                    <Skeleton className="size-4 rounded-full border border-border-secondary" />
+                    <Skeleton className="border-border-secondary size-4 rounded-full border" />
                     <Skeleton className="h-5 w-20" />
                   </View>
 
@@ -155,7 +155,7 @@ function StatsCard({
                       <Image
                         alt=""
                         source={PROTOCOLS[protocol as ProtocolKeys].image}
-                        className="size-4 rounded-full border border-border-secondary"
+                        className="border-border-secondary size-4 rounded-full border"
                       />
                       <Text className="text-text-secondary">
                         {PROTOCOLS[protocol as ProtocolKeys].name}

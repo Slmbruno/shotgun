@@ -62,7 +62,7 @@ const TraderCard = ({ data }: Props) => {
             <Text className="text-muted-foreground">WINRATE</Text>
 
             <Text>{formatPercentage(data.win_rate, { decimals: 0 })}</Text>
-            <Text className="text-xs text-muted-foreground">
+            <Text className="text-muted-foreground text-xs">
               {data.wins}/{data.losses}
             </Text>
           </View>

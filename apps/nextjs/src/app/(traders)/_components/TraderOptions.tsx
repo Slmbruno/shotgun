@@ -8,17 +8,17 @@ const TraderOptions = () => {
     <FeatureEnabled featureFlag="DEV_ENV">
       <Popover>
         <PopoverTrigger className="p-1">
-          <EllipsisVertical size={16} className="stroke-white/30 group-hover:stroke-text" />
+          <EllipsisVertical size={16} className="group-hover:stroke-text stroke-white/30" />
         </PopoverTrigger>
 
         <PopoverContent align="end">
           <button className="flex w-full items-center gap-2 px-3 py-2 hover:bg-white/[0.05]">
-            <OctagonX size={16} className="stroke-white/30 group-hover:stroke-text" />
+            <OctagonX size={16} className="group-hover:stroke-text stroke-white/30" />
             <p>Blacklist</p>
           </button>
 
           <button className="flex w-full items-center gap-2 px-3 py-2 hover:bg-white/[0.05]">
-            <Eye size={16} className="stroke-white/30 group-hover:stroke-text" />
+            <Eye size={16} className="group-hover:stroke-text stroke-white/30" />
             <p>Mark as seen</p>
           </button>
         </PopoverContent>

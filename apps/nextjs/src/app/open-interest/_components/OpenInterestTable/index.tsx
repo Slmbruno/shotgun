@@ -190,7 +190,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                       key={header.id}
                       colSpan={header.colSpan}
                       className={cn(
-                        "flex min-w-[136px] flex-1 truncate px-3 py-1.5 font-normal text-muted-foreground lg:px-3 lg:py-2 lg:leading-none",
+                        "text-muted-foreground flex min-w-[136px] flex-1 truncate px-3 py-1.5 font-normal lg:px-3 lg:py-2 lg:leading-none",
                         { ["justify-end"]: header.id !== "Token" }
                       )}
                     >
@@ -199,7 +199,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                           className={cn(
                             "flex items-center gap-1 truncate",
                             header.column.getCanSort()
-                              ? "cursor-pointer select-none hover:text-text"
+                              ? "hover:text-text cursor-pointer select-none"
                               : "pointer-events-none"
                           )}
                         >

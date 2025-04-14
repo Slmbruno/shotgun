@@ -72,7 +72,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
           <DialogTitle>
             <div className="flex items-center gap-3 p-4">
               <div className="relative">
-                <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />
+                <div className="bg-primary absolute top-0 right-0 size-4 rounded-full" />
                 <Identicon string={comment.wallet_address} size={24} />
               </div>
 
@@ -90,7 +90,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
           <VoteButtons comment={comment} />
         </div>
 
-        <div className="flex flex-col border-y border-border-background">
+        <div className="border-border-background flex flex-col border-y">
           {commentAreaVisible ? (
             <form
               onSubmit={handleSubmit(onSubmit)}

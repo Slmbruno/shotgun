@@ -73,7 +73,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
             "h-12 w-10": small,
             "h-[64px] w-[48px]": !small,
             "bg-primary text-background": proposal.stats.has_voted,
-            "border border-primary bg-background-surface1 text-text-secondary hover:bg-hover-surface1 hover:text-text":
+            "border-primary bg-background-surface1 text-text-secondary hover:bg-hover-surface1 hover:text-text border":
               !proposal.stats.has_voted,
           }
         )}

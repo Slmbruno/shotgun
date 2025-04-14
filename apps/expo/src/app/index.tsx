@@ -5,7 +5,7 @@ import { Link } from "expo-router"
 
 const index = () => {
   return (
-    <SafeAreaView className="h-full bg-background">
+    <SafeAreaView className="bg-background h-full">
       <ScrollView contentContainerClassName="h-full">
         <View className="my-auto items-center">
           <Text className="text-5xl font-bold text-white">

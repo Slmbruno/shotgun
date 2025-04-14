@@ -28,9 +28,9 @@ const SwitchButton = ({ onClick }: { onClick: () => void }) => (
   <div className="absolute-center">
     <button
       onClick={onClick}
-      className="grid size-8 shrink-0 place-content-center rounded-full border border-white/5 bg-background hover:bg-white/10"
+      className="bg-background grid size-8 shrink-0 place-content-center rounded-full border border-white/5 hover:bg-white/10"
     >
-      <ArrowUpDown className="size-4 stroke-text-secondary" />
+      <ArrowUpDown className="stroke-text-secondary size-4" />
     </button>
   </div>
 )
@@ -83,7 +83,7 @@ const Swap = () => {
         </div>
 
         <button className="mr-8 p-1.5">
-          <RefreshCcw className="size-4 stroke-muted-foreground" />
+          <RefreshCcw className="stroke-muted-foreground size-4" />
         </button>
       </div>
 
@@ -95,7 +95,7 @@ const Swap = () => {
             {wallet && (
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1">
-                  <Wallet className="size-3 stroke-muted-foreground" />
+                  <Wallet className="stroke-muted-foreground size-3" />
                   <p className="text-muted-foreground">
                     {formatAmount(0)} {sellToken.denom}
                   </p>
@@ -123,7 +123,7 @@ const Swap = () => {
                 value={formatAmount(sellAmount)}
                 onChange={(e) => setSellAmount(Number(e.target.value))}
               />
-              <p className="mt-2 text-end text-xs text-text-secondary">
+              <p className="text-text-secondary mt-2 text-end text-xs">
                 {formatCurrency(sellAmount)}
               </p>
             </div>
@@ -138,7 +138,7 @@ const Swap = () => {
 
             {wallet && (
               <div className="flex h-7 items-center gap-1">
-                <Wallet className="size-3 stroke-muted-foreground" />
+                <Wallet className="stroke-muted-foreground size-3" />
                 <p className="text-muted-foreground">
                   {formatAmount(0)} {buyToken.denom}
                 </p>
@@ -157,7 +157,7 @@ const Swap = () => {
                 onChange={(e) => setBuyAmount(Number(e.target.value))}
               />
 
-              <p className="mt-2 text-end text-xs text-text-secondary">
+              <p className="text-text-secondary mt-2 text-end text-xs">
                 {formatCurrency(sellAmount)}
               </p>
             </div>
@@ -184,14 +184,14 @@ const Swap = () => {
             <p>
               1 {sellToken.denom} ≈ 202.32 {buyToken.denom}
             </p>
-            <ArrowRightLeft className="size-4 stroke-muted-foreground" />
+            <ArrowRightLeft className="stroke-muted-foreground size-4" />
           </div>
 
           <div className="flex items-center gap-2">
             <p className="text-muted-foreground">Fee</p>
             <p>0.05%</p>
             <button onClick={() => setShowSwapDetails(!showSwapDetails)}>
-              <ChevronUp className="size-4 stroke-muted-foreground" />
+              <ChevronUp className="stroke-muted-foreground size-4" />
             </button>
           </div>
         </div>
@@ -199,7 +199,7 @@ const Swap = () => {
         {showSwapDetails && (
           <div className="space-y-3 p-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1 text-muted-foreground">
+              <div className="text-muted-foreground flex items-center gap-1">
                 <p>Network fee</p>
                 <Info className="size-4" />
               </div>
@@ -207,7 +207,7 @@ const Swap = () => {
             </div>
 
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1 text-muted-foreground">
+              <div className="text-muted-foreground flex items-center gap-1">
                 <p>Max slippage</p>
                 <Info className="size-4" />
               </div>

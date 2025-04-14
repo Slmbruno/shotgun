@@ -28,13 +28,13 @@ type AssetIndicatorProps = {
 }
 
 const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
-  <div className="flex w-full items-center justify-between gap-2 whitespace-nowrap text-xs">
+  <div className="flex w-full items-center justify-between gap-2 text-xs whitespace-nowrap">
     <div className="flex items-center truncate">
       <div
         className="h-0.5 w-2 shrink-0 rounded-full"
         style={{ backgroundColor: color ?? "#606B83" }}
       />
-      <span className={cn("ml-2 text-muted-foreground")}>{label ?? "N / A"}</span>
+      <span className={cn("text-muted-foreground ml-2")}>{label ?? "N / A"}</span>
     </div>
 
     <p className={cn("text-left")}>{percentage ?? "N / A"}</p>

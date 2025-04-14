@@ -34,7 +34,7 @@ const TabSwitch = <T extends string>({
   return (
     <div
       className={cn(
-        "relative flex gap-1 bg-muted text-center",
+        "bg-muted relative flex gap-1 text-center",
         {
           "h-7 rounded-md": size === "sm",
           "h-9 rounded-lg p-1": size === "md",
@@ -67,7 +67,7 @@ const TabSwitch = <T extends string>({
             <motion.span
               layoutId={`pill-tab-${role}`}
               transition={{ type: "spring", duration: 0.3 }}
-              className="absolute inset-0 z-0 rounded-md bg-secondary"
+              className="bg-secondary absolute inset-0 z-0 rounded-md"
             />
           )}
         </button>

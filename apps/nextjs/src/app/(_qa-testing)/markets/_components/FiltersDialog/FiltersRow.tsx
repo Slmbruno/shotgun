@@ -61,7 +61,7 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
             inputSize="small"
             placeholder="Search for an exchange"
             value={inputValue}
-            prefix={<Search className="size-4 stroke-muted-foreground" />}
+            prefix={<Search className="stroke-muted-foreground size-4" />}
             onChange={(e) => setInputValue(e.target.value)}
           />
         </div>

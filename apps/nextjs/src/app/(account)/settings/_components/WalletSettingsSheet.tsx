@@ -70,7 +70,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Wallet Type</p>
+                  <p className="font-semibold whitespace-nowrap">Wallet Type</p>
                   <p className="text-muted-foreground">Custodial</p>
                 </div>
 
@@ -83,38 +83,38 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
                 <>
                   <div className="flex items-center justify-between">
                     <div className="space-y-2">
-                      <p className="whitespace-nowrap font-semibold">Authentication Method</p>
+                      <p className="font-semibold whitespace-nowrap">Authentication Method</p>
                       <p className="text-muted-foreground">Biometric</p>
                     </div>
                     <Input value={1} sufix="SOL" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <p className="whitespace-nowrap font-semibold">
+                    <p className="font-semibold whitespace-nowrap">
                       Max trade size per transaction
                     </p>
                     <Input value={1} sufix="SOL" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <p className="whitespace-nowrap font-semibold">Total allowed trading amount</p>
+                    <p className="font-semibold whitespace-nowrap">Total allowed trading amount</p>
                     <Input value={10} sufix="SOL" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <p className="whitespace-nowrap font-semibold">Trade Frequency</p>
+                    <p className="font-semibold whitespace-nowrap">Trade Frequency</p>
                     <Input value={5} sufix="tx/h" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <p className="whitespace-nowrap font-semibold">
+                    <p className="font-semibold whitespace-nowrap">
                       Execution Period without approval
                     </p>
                     <Input value={12} sufix="h" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <p className="whitespace-nowrap font-semibold">Whitelisted DEXs</p>
+                    <p className="font-semibold whitespace-nowrap">Whitelisted DEXs</p>
 
                     <div className="flex items-center gap-1">
                       <Button variant="outline">All</Button>
@@ -125,7 +125,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
                 </>
               ) : (
                 <div className="flex items-center justify-between">
-                  <p className="whitespace-nowrap font-semibold">Export Private Keys</p>
+                  <p className="font-semibold whitespace-nowrap">Export Private Keys</p>
 
                   <button className="flex items-center gap-2">
                     <Download className="size-4" /> Export

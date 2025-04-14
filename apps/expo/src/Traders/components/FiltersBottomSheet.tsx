@@ -32,7 +32,7 @@ const FiltersBottomSheet = () => {
         enableDynamicSizing={false}
         onChange={handleSheetChanges}
       >
-        <BottomSheetView className="flex-1 bg-background p-4">
+        <BottomSheetView className="bg-background flex-1 p-4">
           <FiltersMenu
             filters={filters}
             resetPagination={resetPagination}

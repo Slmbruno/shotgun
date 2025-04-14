@@ -103,7 +103,7 @@ const MyReferralsTable = () => {
 
                   <TableCell style={{ width: columnWidths[2] }}>
                     <Text>{formatAmount(item.total_volume, { abbreviate: true })}</Text>
-                    <Text className="block text-text-secondary lg:hidden">
+                    <Text className="text-text-secondary block lg:hidden">
                       {item.total_orders} Orders
                     </Text>
                   </TableCell>

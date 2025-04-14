@@ -44,7 +44,7 @@ const Spot = () => {
 
   return (
     <ScrollView
-      className="h-full bg-background"
+      className="bg-background h-full"
       contentContainerStyle={{ paddingTop: headerHeight, paddingBottom: 100 }}
     >
       <View className="mb-3 flex-row justify-end">
@@ -59,12 +59,12 @@ const Spot = () => {
                 key={entry}
                 onPress={() => setSortBy(entry)}
                 className={cn(
-                  "relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-hidden focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm"
+                  "relative w-full cursor-pointer flex-row items-center rounded-lg py-1.5 pr-8 pl-2 text-xs outline-hidden select-none focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm"
                 )}
               >
                 <Text>Highest {statsKeysLabelMap[entry as TierStatsKeys]}</Text>
                 <Text className="absolute right-2 flex size-3.5 items-center justify-center">
-                  {sortBy === entry && <Check className="size-4 stroke-primary" />}
+                  {sortBy === entry && <Check className="stroke-primary size-4" />}
                 </Text>
               </TouchableOpacity>
             ))}

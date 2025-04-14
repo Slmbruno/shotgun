@@ -104,9 +104,9 @@ function ProposalCategoryPage() {
             <SkeletonThread />
           </>
         ) : !filteredProposals.data || filteredProposals.data.length === 0 ? (
-          <div className="flex h-full w-full flex-1 flex-col items-center justify-center rounded-[20px] bg-background-surface">
+          <div className="bg-background-surface flex h-full w-full flex-1 flex-col items-center justify-center rounded-[20px]">
             <File className="stroke-secondary mb-4 h-8 w-8" />
-            <p className="max-w-[170px] text-center text-lg font-medium text-text-secondary">
+            <p className="text-text-secondary max-w-[170px] text-center text-lg font-medium">
               There are no Proposals Available
             </p>
           </div>

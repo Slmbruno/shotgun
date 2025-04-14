@@ -33,20 +33,20 @@ const SortBottomSheet = ({ sortBy, onPress }: Props) => {
         enableDynamicSizing={false}
         onChange={handleSheetChanges}
       >
-        <BottomSheetView className="flex-1 bg-background p-4">
+        <BottomSheetView className="bg-background flex-1 p-4">
           {sortByArray.map((entry) => (
             <TouchableOpacity
               key={entry}
               onPress={() => onPress(entry)}
               className={cn(
-                "relative w-full cursor-pointer select-none flex-row items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-hidden focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm"
+                "relative w-full cursor-pointer flex-row items-center rounded-lg py-1.5 pr-8 pl-2 text-xs outline-hidden select-none focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm"
               )}
             >
               <Text className="text-white">
                 Highest {statsKeysLabelMap[entry as TierStatsKeys]}
               </Text>
               <Text className="absolute right-2 flex size-3.5 items-center justify-center">
-                {sortBy === entry && <Check className="size-4 stroke-primary" />}
+                {sortBy === entry && <Check className="stroke-primary size-4" />}
               </Text>
             </TouchableOpacity>
           ))}

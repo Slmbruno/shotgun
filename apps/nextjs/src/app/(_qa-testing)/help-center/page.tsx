@@ -18,15 +18,15 @@ const Page = () => {
   const [input, setInput] = useState("")
 
   return (
-    <div className="mx-auto size-full max-w-container place-content-center">
+    <div className="max-w-container mx-auto size-full place-content-center">
       <div className="grid w-full place-content-center text-center">
         <h1 className="mb-5 text-2xl">How can we help?</h1>
 
-        <div className="flex-1 rounded-[14px] bg-primary p-0.5">
+        <div className="bg-primary flex-1 rounded-[14px] p-0.5">
           <Input
             prefix={<Search />}
             inputSize="large"
-            className="w-96 bg-background text-red-500"
+            className="bg-background w-96 text-red-500"
             placeholder="Type a question,topic or issue"
             value={input}
             onChange={(e) => setInput(e.target.value)}

@@ -54,9 +54,9 @@ const Perps = () => {
   })
 
   return (
-    <View className="h-full flex-1 bg-background" style={{ paddingTop: headerHeight }}>
+    <View className="bg-background h-full flex-1" style={{ paddingTop: headerHeight }}>
       <View className="sticky top-0 flex-row justify-end">
-        <View className="w-full flex-row items-center justify-between border-b border-border-background p-2 lg:p-0">
+        <View className="border-border-background w-full flex-row items-center justify-between border-b p-2 lg:p-0">
           <Select
             defaultValue={{ value: tab, label: labelMap[tab] }}
             onValueChange={(val) => val && setTab(val.value as "discovery" | "favorites")}
@@ -78,7 +78,7 @@ const Perps = () => {
         </View>
       </View>
 
-      <ScrollView className="relative h-full flex-1 bg-background">
+      <ScrollView className="bg-background relative h-full flex-1">
         {isLoading ? (
           <FlashList
             data={[0, 1, 2, 3, 4, 5, 6, 7]}

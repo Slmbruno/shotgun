@@ -24,7 +24,7 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
       >
         <Button
           variant="outline"
-          className="flex h-9 w-full items-center justify-between rounded-md border border-border bg-[#20253C] px-2"
+          className="border-border flex h-9 w-full items-center justify-between rounded-md border bg-[#20253C] px-2"
         >
           <div className="flex items-center">
             {selectedProtocols.map((entry) => (
@@ -39,14 +39,14 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
             ))}
           </div>
 
-          <ChevronDown className="mx-1 size-4 stroke-muted-foreground transition-transform" />
+          <ChevronDown className="stroke-muted-foreground mx-1 size-4 transition-transform" />
         </Button>
       </PopoverTrigger>
 
       <PopoverContent align="end">
         {envEnabledProtocols.map((entry) => (
           <button
-            className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs text-muted-foreground outline-hidden hover:bg-hover-secondary hover:text-white lg:text-sm"
+            className="text-muted-foreground hover:bg-hover-secondary relative flex w-full cursor-pointer items-center rounded-lg py-1.5 pr-8 pl-2 text-xs outline-hidden select-none hover:text-white lg:text-sm"
             key={entry}
             onClick={() =>
               setSelectedProtocols((prev) =>
@@ -67,7 +67,7 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
 
             {selectedProtocols.includes(entry) && (
               <span className="absolute right-2 flex size-3.5 items-center justify-center">
-                <Check className="size-4 stroke-primary" />
+                <Check className="stroke-primary size-4" />
               </span>
             )}
           </button>

@@ -83,7 +83,7 @@ const StrategiesPage = () => {
   })
 
   return (
-    <div className="flex size-full flex-col gap-6 px-6 pb-6 pt-2">
+    <div className="flex size-full flex-col gap-6 px-6 pt-2 pb-6">
       <section>
         <h2 className="mb-4 font-bold">Most Popular Vaults</h2>
 

@@ -50,7 +50,7 @@ const TradeBottomSheetModal = forwardRef<BottomSheetModal, Props>(({ trade }, re
               <View className="flex-row items-center gap-2">
                 <Image
                   alt=""
-                  className="size-4 rounded-full border border-border"
+                  className="border-border size-4 rounded-full border"
                   //   source={trade.index_token.image ?? ""}
                 />
                 <Text className="font-bold">{trade.index_token.denom}</Text>

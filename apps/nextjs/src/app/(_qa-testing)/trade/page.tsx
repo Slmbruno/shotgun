@@ -125,15 +125,15 @@ function Trade() {
       {isDesktop && (
         <div className="border-border-background flex h-full w-[20%] flex-col border-l">
           <div className="bg-background-surface flex justify-center gap-2 p-3">
-            <Image alt="" className="size-4 rounded-full border border-border" />
-            <p className="font-semibold text-primary">Hyperliquid</p>
+            <Image alt="" className="border-border size-4 rounded-full border" />
+            <p className="text-primary font-semibold">Hyperliquid</p>
           </div>
 
           <div className="flex justify-center gap-2 px-4 py-3">
-            <button className="w-full rounded-full border border-primary px-3 py-2 font-semibold">
+            <button className="border-primary w-full rounded-full border px-3 py-2 font-semibold">
               BUY/LONG
             </button>
-            <button className="w-full rounded-full border border-border px-3 py-2 font-semibold">
+            <button className="border-border w-full rounded-full border px-3 py-2 font-semibold">
               SELL/SHORT
             </button>
           </div>
@@ -176,8 +176,8 @@ function Trade() {
                 <Slider defaultValue={[33]} max={100} step={1} />
 
                 <div className="mt-1 flex justify-between">
-                  <p className="text-xs text-muted-foreground">0x</p>
-                  <p className="text-xs text-primary">50x</p>
+                  <p className="text-muted-foreground text-xs">0x</p>
+                  <p className="text-primary text-xs">50x</p>
                 </div>
               </div>
             </div>

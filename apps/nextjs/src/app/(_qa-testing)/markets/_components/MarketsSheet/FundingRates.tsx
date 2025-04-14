@@ -111,7 +111,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                             <Image
                               alt=""
                               src={entry.token.image ?? ""}
-                              className="size-4 shrink-0 rounded-full border border-border-secondary"
+                              className="border-border-secondary size-4 shrink-0 rounded-full border"
                             />
                             <p className="text-text-secondary">{entry.token.denom}</p>
                           </>
@@ -120,7 +120,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                             <Image
                               alt=""
                               src={PROTOCOLS[entry.protocol].image}
-                              className="size-4 shrink-0 rounded-full border border-border-secondary"
+                              className="border-border-secondary size-4 shrink-0 rounded-full border"
                             />
                             <p className="text-text-secondary">{PROTOCOLS[entry.protocol].name}</p>
                           </>

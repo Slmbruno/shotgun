@@ -49,19 +49,19 @@ const Insights = () => {
     }, [data?.global_stats])
 
   return (
-    <View className="h-full bg-background" style={{ paddingTop: headerHeight }}>
+    <View className="bg-background h-full" style={{ paddingTop: headerHeight }}>
       <View className="flex-row justify-end">
         <FiltersBottomSheet />
       </View>
 
       <View>
-        <View className="flex-row items-center justify-between border-t border-border-background p-4">
+        <View className="border-border-background flex-row items-center justify-between border-t p-4">
           <View className="w-full gap-2">
             <View className="flex-row justify-between">
-              <Text className="flex-row items-center gap-2 whitespace-nowrap font-bold text-[#60CA8B]">
+              <Text className="flex-row items-center gap-2 font-bold whitespace-nowrap text-[#60CA8B]">
                 BULLS <Text>{formatPercentage(bullSentiment, { decimals: 0 })}</Text>
               </Text>
-              <Text className="flex-row items-center gap-2 whitespace-nowrap font-bold text-[#E34F52]">
+              <Text className="flex-row items-center gap-2 font-bold whitespace-nowrap text-[#E34F52]">
                 <Text>{formatPercentage(shortSentiment, { decimals: 0 })}</Text> BEARS
               </Text>
             </View>

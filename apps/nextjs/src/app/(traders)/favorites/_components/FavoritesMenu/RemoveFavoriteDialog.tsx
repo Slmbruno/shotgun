@@ -48,9 +48,9 @@ const RemoveFavoriteDialog = ({ lists, id, type }: Props) => {
 
           {lists.length > 0 && (
             <>
-              <p className="mb-2 mt-4">This will also remove the user from the following lists:</p>
+              <p className="mt-4 mb-2">This will also remove the user from the following lists:</p>
               {lists.map((list) => (
-                <p key={list._id} className="p-2 text-muted-foreground">
+                <p key={list._id} className="text-muted-foreground p-2">
                   - {list.name}
                 </p>
               ))}

@@ -27,7 +27,7 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
           <DialogTitle>Share Your Proposal</DialogTitle>
         </DialogHeader>
 
-        <p className="py-4 text-center text-text-secondary">
+        <p className="text-text-secondary py-4 text-center">
           Get more votes by sharing this request with your friends. The more votes you get, the
           higher the chance of getting noticed by the team!
         </p>
@@ -38,7 +38,7 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
           className="w-full"
         > */}
-          <div className="bg-secondary flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm hover:text-text">
+          <div className="bg-secondary hover:text-text flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm">
             <Twitter className="hover:text-text" size={16} />
             Share on Twitter
           </div>
@@ -46,7 +46,7 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
 
           <DialogClose asChild>
             <Button
-              className="flex w-full items-center justify-center gap-2 hover:text-text"
+              className="hover:text-text flex w-full items-center justify-center gap-2"
               onClick={() => {
                 copyClipboard(window.location.host + "/proposals/" + id)
                 onClose()

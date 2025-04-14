@@ -26,7 +26,7 @@ const Identicon = ({ string, size = 28, className }: Props) => {
       className={cn("relative shrink-0 rounded-full", className)}
       style={{ height: size, width: size, backgroundColor: color }}
     >
-      <div className="size-full rounded-full bg-opacity-20 bg-linear-to-b from-white/0 to-white/20 bg-blend-screen" />
+      <div className="bg-opacity-20 size-full rounded-full bg-linear-to-b from-white/0 to-white/20 bg-blend-screen" />
     </div>
   )
 }

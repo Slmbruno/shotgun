@@ -27,12 +27,12 @@ const SortPopover = () => {
             }}
             key={entry}
             className={
-              "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-xs outline-hidden focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm"
+              "relative flex w-full cursor-pointer items-center rounded-lg py-1.5 pr-8 pl-2 text-xs outline-hidden select-none focus:text-white data-disabled:pointer-events-none data-disabled:opacity-50 lg:text-sm"
             }
           >
             Highest {statsKeysLabelMap[entry as TierStatsKeys]}
             <span className="absolute right-2 flex size-3.5 items-center justify-center">
-              {sortBy === entry && <Check className="size-4 stroke-primary" />}
+              {sortBy === entry && <Check className="stroke-primary size-4" />}
             </span>
           </button>
         ))}

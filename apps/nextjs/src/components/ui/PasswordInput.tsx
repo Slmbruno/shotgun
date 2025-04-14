@@ -14,7 +14,7 @@ export default function PasswordInput({ ...props }: React.InputHTMLAttributes<HT
     <div className="relative">
       <Input className="pe-9" {...props} type={isVisible ? "text" : "password"} />
       <button
-        className="focus-visible:outline-ring/70 absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-lg text-muted-foreground/80 outline-offset-2 transition-colors hover:text-foreground focus:z-10 focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+        className="focus-visible:outline-ring/70 text-muted-foreground/80 hover:text-foreground absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-lg outline-offset-2 transition-colors focus:z-10 focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
         type="button"
         onClick={toggleVisibility}
         aria-label={isVisible ? "Hide password" : "Show password"}

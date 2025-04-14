@@ -20,7 +20,7 @@ const SwapSettingsDialog = () => {
   return (
     <Dialog>
       <DialogTrigger className="p-1">
-        <Settings className="size-4 stroke-muted-foreground" />
+        <Settings className="stroke-muted-foreground size-4" />
       </DialogTrigger>
 
       <DialogContent>
@@ -33,7 +33,7 @@ const SwapSettingsDialog = () => {
 
         <div className="flex flex-col gap-3 p-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               <p>Slippage Settings</p>
               <Info className="size-3" />
             </div>
@@ -54,7 +54,7 @@ const SwapSettingsDialog = () => {
           </div>
 
           <div className="flex items-start justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               <p>Broadcast Mode</p>
               <Info className="size-3" />
             </div>
@@ -73,7 +73,7 @@ const SwapSettingsDialog = () => {
           </div>
 
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               <p>Fee Type</p>
               <Info className="size-3" />
             </div>
@@ -91,19 +91,19 @@ const SwapSettingsDialog = () => {
           </div>
 
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               <p>Priority Fee</p>
               <Info className="size-3" />
             </div>
 
             <div className="text-end">
               <Input className="w-32" value={0.001} sufix="SOL" />
-              <p className="mt-1 text-xs text-muted-foreground">≈0.24$</p>
+              <p className="text-muted-foreground mt-1 text-xs">≈0.24$</p>
             </div>
           </div>
 
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               <p>JupiterZ Only</p>
               <Info className="size-3" />
             </div>
@@ -111,7 +111,7 @@ const SwapSettingsDialog = () => {
             <Switch />
           </div>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               <p>Use wSOL</p>
               <Info className="size-3" />
             </div>
@@ -120,7 +120,7 @@ const SwapSettingsDialog = () => {
           </div>
 
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               <p>Use Legacy Transaction</p>
               <Info className="size-3" />
             </div>
@@ -128,7 +128,7 @@ const SwapSettingsDialog = () => {
             <Switch />
           </div>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center gap-1">
               <p>AMM Exclusion</p>
               <Info className="size-3" />
             </div>

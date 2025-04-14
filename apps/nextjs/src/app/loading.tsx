@@ -5,7 +5,7 @@ const Loading = () => {
     <div className="grid size-full place-content-center">
       <svg
         aria-hidden="true"
-        className="size-20 animate-spin fill-primary text-gray-200 dark:text-gray-600"
+        className="fill-primary size-20 animate-spin text-gray-200 dark:text-gray-600"
         viewBox="0 0 100 101"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

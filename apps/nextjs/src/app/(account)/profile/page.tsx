@@ -31,13 +31,13 @@ const StatsCard = ({
   value?: number
   format?: boolean
 }) => (
-  <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
+  <div className="border-border-background flex-1 rounded-[10px] border px-4 py-3">
     <p className="text-xs lg:text-base">{title}</p>
 
     {isLoading ? (
       <Skeleton className="flex h-8 w-20" />
     ) : (
-      <p className="text-sm font-semibold text-primary lg:text-2xl">
+      <p className="text-primary text-sm font-semibold lg:text-2xl">
         {formatAmount(value, { decimals: format ? 2 : 0 })}
       </p>
     )}
@@ -71,9 +71,9 @@ const ProfilePage = () => {
                   <EditUsernameDialog />
                 </div>
 
-                <h2 className="text-xl text-muted-foreground">{formatAddress(wallet.address)}</h2>
+                <h2 className="text-muted-foreground text-xl">{formatAddress(wallet.address)}</h2>
 
-                <p className="text-base text-primary">Standard</p>
+                <p className="text-primary text-base">Standard</p>
               </div>
             </div>
 
@@ -115,20 +115,20 @@ const ProfilePage = () => {
             <div className="p-4">
               <p className="mb-3 text-base">Social</p>
               <div className="grid grid-cols-3 gap-4 text-red-500">
-                <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
+                <div className="border-border-background flex-1 rounded-[10px] border px-4 py-3">
                   <p className="text-xs lg:text-base">Reach</p>
 
-                  <p className="text-sm font-semibold text-primary lg:text-2xl">435</p>
+                  <p className="text-primary text-sm font-semibold lg:text-2xl">435</p>
                 </div>
-                <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
+                <div className="border-border-background flex-1 rounded-[10px] border px-4 py-3">
                   <p className="text-xs lg:text-base">Reposts</p>
 
-                  <p className="text-sm font-semibold text-primary lg:text-2xl">44</p>
+                  <p className="text-primary text-sm font-semibold lg:text-2xl">44</p>
                 </div>
-                <div className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
+                <div className="border-border-background flex-1 rounded-[10px] border px-4 py-3">
                   <p className="text-xs lg:text-base">Likes</p>
 
-                  <p className="text-sm font-semibold text-primary lg:text-2xl">123</p>
+                  <p className="text-primary text-sm font-semibold lg:text-2xl">123</p>
                 </div>
               </div>
             </div>
@@ -166,12 +166,12 @@ const ProfilePage = () => {
         <div className="flex gap-10">
           <Card title="My Subscription" className="flex-1">
             <div className="flex gap-4 px-4 py-6">
-              <div className="flex-1 rounded-xl border border-border-secondary p-2 text-base">
-                <p className="mb-2 text-muted-foreground">Tier</p>
-                <span className="text-lg text-primary">Standard</span>
+              <div className="border-border-secondary flex-1 rounded-xl border p-2 text-base">
+                <p className="text-muted-foreground mb-2">Tier</p>
+                <span className="text-primary text-lg">Standard</span>
               </div>
-              <div className="flex-1 rounded-xl border border-border-secondary p-2 text-base">
-                <p className="mb-2 text-muted-foreground">Expiry date</p>
+              <div className="border-border-secondary flex-1 rounded-xl border p-2 text-base">
+                <p className="text-muted-foreground mb-2">Expiry date</p>
                 <p>12/01/2025</p>
               </div>
             </div>
@@ -199,7 +199,7 @@ const ProfilePage = () => {
 
               <Link
                 href="subscriptions"
-                className="flex items-center gap-1 rounded-full bg-primary px-2 font-semibold"
+                className="bg-primary flex items-center gap-1 rounded-full px-2 font-semibold"
               >
                 Free 7 day trial
                 <ArrowUpRight />
@@ -214,7 +214,7 @@ const ProfilePage = () => {
 
               <Link
                 href="subscriptions"
-                className="flex items-center gap-1 rounded-full bg-primary px-2 font-semibold"
+                className="bg-primary flex items-center gap-1 rounded-full px-2 font-semibold"
               >
                 Upgrade to Pro
                 <ArrowUpRight />

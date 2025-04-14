@@ -12,7 +12,7 @@ const buttonVariants = cva("group flex items-center justify-center rounded-md", 
     variant: {
       default: "bg-primary active:opacity-90",
       destructive: "bg-destructive active:opacity-90",
-      outline: "border border-white/30 bg-background active:bg-accent",
+      outline: "bg-background active:bg-accent border border-white/30",
       secondary: "bg-secondary active:opacity-80",
       ghost: "active:bg-accent",
     },
@@ -29,7 +29,7 @@ const buttonVariants = cva("group flex items-center justify-center rounded-md", 
   },
 })
 
-const buttonTextVariants = cva("native:text-base text-sm font-medium text-foreground", {
+const buttonTextVariants = cva("native:text-base text-foreground text-sm font-medium", {
   variants: {
     variant: {
       default: "text-primary-foreground",

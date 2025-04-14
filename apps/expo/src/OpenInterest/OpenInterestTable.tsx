@@ -117,7 +117,7 @@ const OpenInterestTable = () => {
                           // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-require-imports
                           require(`~/../assets/images/protocols/GMX_V1-logo.png`)
                         }
-                        className="size-4 rounded-full border border-border"
+                        className="border-border size-4 rounded-full border"
                       />
 
                       <Text>{PROTOCOLS[key].name}</Text>
@@ -155,7 +155,7 @@ const OpenInterestTable = () => {
                         <Image
                           source={item.token.image ?? ""}
                           style={{ width: 20, height: 20 }}
-                          className="size-4 rounded-full border border-border"
+                          className="border-border size-4 rounded-full border"
                         />
                         <Text>{item.token.denom}</Text>
                       </View>

@@ -74,7 +74,7 @@ const TradeActionsTable = (/* { trade }: Props) */) => {
             showsVerticalScrollIndicator={false}
             renderItem={({ item: tradeAction }) => {
               return (
-                <TableRow className={cn("items-center active:bg-secondary")}>
+                <TableRow className={cn("active:bg-secondary items-center")}>
                   <TableCell style={{ width: columnWidths[0] }}>
                     <TimeCell action={tradeAction} />
                   </TableCell>

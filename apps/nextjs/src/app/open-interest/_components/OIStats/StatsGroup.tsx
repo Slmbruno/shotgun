@@ -23,7 +23,7 @@ const StatsGroup = ({ title, query, percentage = false }: Props) => {
     <div className="flex items-center justify-between text-xs lg:text-sm">
       <div className="flex items-center gap-1.5">
         <Image alt="" src={PROTOCOLS[protocol].image} className="size-4 rounded-full" />
-        <p className="text-xs text-muted-foreground">{PROTOCOLS[protocol].name}</p>
+        <p className="text-muted-foreground text-xs">{PROTOCOLS[protocol].name}</p>
       </div>
 
       <p

@@ -39,7 +39,7 @@ const CopyTradingPage = () => {
   })
 
   return (
-    <div className="flex size-full flex-col gap-3 lg:px-6 lg:pb-6 lg:pt-2">
+    <div className="flex size-full flex-col gap-3 lg:px-6 lg:pt-2 lg:pb-6">
       <Head>
         <title>Copy Trade</title>
       </Head>
@@ -47,7 +47,7 @@ const CopyTradingPage = () => {
       <div className="flex w-full flex-col-reverse justify-between lg:flex-row lg:items-center">
         <MainTab
           activeTab={activeTab}
-          className="border-b border-border lg:ml-4 lg:w-fit"
+          className="border-border border-b lg:ml-4 lg:w-fit"
           onChange={(val) => setParams({ activeTab: val })}
           tabs={[
             { label: "CopyTrade", value: "copy-trade" },
@@ -85,12 +85,12 @@ const CopyTradingPage = () => {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="w-full border-primary/50 text-primary"
+                  className="border-primary/50 text-primary w-full"
                 >
                   Create Copy Trade
                 </Button>
               </CopyTradeSheet>
-              <Button size="sm" variant="outline" className="w-full border-primary/50 text-primary">
+              <Button size="sm" variant="outline" className="border-primary/50 text-primary w-full">
                 Create Vault
               </Button>
             </div>

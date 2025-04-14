@@ -188,7 +188,7 @@ const CarouselPrevious = React.forwardRef<HTMLButtonElement>(({ ...props }, ref)
       onClick={scrollPrev}
       {...props}
     >
-      <ChevronLeft className="size-4 stroke-text-muted group-hover:stroke-text-secondary" />
+      <ChevronLeft className="stroke-text-muted group-hover:stroke-text-secondary size-4" />
       <span className="sr-only">Previous slide</span>
     </button>
   )
@@ -206,7 +206,7 @@ const CarouselNext = React.forwardRef<HTMLButtonElement>(({ ...props }, ref) => 
       onClick={scrollNext}
       {...props}
     >
-      <ChevronRight className="size-4 stroke-text-muted group-hover:stroke-text-secondary" />
+      <ChevronRight className="stroke-text-muted group-hover:stroke-text-secondary size-4" />
       <span className="sr-only">Next slide</span>
     </button>
   )
@@ -231,7 +231,7 @@ const CarouselDotButtons = () => {
               "rounded-full",
               index === selectedIndex
                 ? "size-3 bg-white"
-                : "size-2 bg-border group-hover:bg-text-secondary"
+                : "bg-border group-hover:bg-text-secondary size-2"
             )}
           />
         </DotButton>

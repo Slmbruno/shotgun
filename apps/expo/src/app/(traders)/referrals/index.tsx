@@ -55,13 +55,13 @@ const StatsCard = ({
   value?: number
   format?: boolean
 }) => (
-  <View className="flex-1 rounded-[10px] border border-border-background px-4 py-3">
+  <View className="border-border-background flex-1 rounded-[10px] border px-4 py-3">
     <Text className="text-xs">{title}</Text>
 
     {isLoading ? (
       <Skeleton className="h-8 w-20 flex-row" />
     ) : (
-      <Text className="text-sm font-semibold text-primary">
+      <Text className="text-primary text-sm font-semibold">
         {formatAmount(value, { decimals: format ? 2 : 0 })}
       </Text>
     )}
@@ -94,14 +94,14 @@ const Referral = () => {
 
   return (
     <ScrollView
-      className="h-full bg-background"
+      className="bg-background h-full"
       contentContainerStyle={{ paddingTop: headerHeight, paddingBottom: 100 }}
     >
       <View className="justify-between">
         <View className="flex-1 p-4">
           <Text className="mb-3 hidden text-lg font-semibold">Referral Center</Text>
 
-          <Text className="l text-xs text-text-secondary">
+          <Text className="l text-text-secondary text-xs">
             {`You will receive 10% of referred users taker fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.`}
           </Text>
         </View>
@@ -110,11 +110,11 @@ const Referral = () => {
           <View className="w-full max-w-[500px]">
             <Text className="mb-3 text-xs">Share your referral link:</Text>
 
-            <View className="w-full flex-row items-center justify-between rounded-xl border border-border-secondary bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-[10px] hover:bg-white/5">
+            <View className="border-border-secondary w-full flex-row items-center justify-between rounded-xl border bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-[10px] hover:bg-white/5">
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <Text className="truncate text-xs text-text-secondary"></Text>
+                <Text className="text-text-secondary truncate text-xs"></Text>
               )}
 
               {/* <CopyButton text={referralLink} /> */}
@@ -124,7 +124,7 @@ const Referral = () => {
       </View>
 
       <View className="p-4">
-        <Text className="mb-4 font-semibold text-text-secondary">Total Stats</Text>
+        <Text className="text-text-secondary mb-4 font-semibold">Total Stats</Text>
 
         <View className="gap-6">
           <StatsCard

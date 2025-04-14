@@ -24,7 +24,7 @@ interface Props {
 
 const Layout = ({ children, isRoot = false, title, onSubmitSuccess }: Props) => {
   return (
-    <div className="mx-auto flex size-full max-w-container flex-col gap-4 py-10">
+    <div className="max-w-container mx-auto flex size-full flex-col gap-4 py-10">
       {!isRoot && (
         <Breadcrumb>
           <BreadcrumbList>
@@ -42,7 +42,7 @@ const Layout = ({ children, isRoot = false, title, onSubmitSuccess }: Props) => 
       )}
 
       <div className="mb-8 flex w-full items-center justify-between gap-2 px-4 sm:gap-4 sm:px-0">
-        {isRoot && <h1 className={cn("whitespace-nowrap text-2xl font-semibold")}>{title}</h1>}
+        {isRoot && <h1 className={cn("text-2xl font-semibold whitespace-nowrap")}>{title}</h1>}
 
         <div className="flex w-full justify-end gap-4">
           <CreateProposalDialog onSuccess={onSubmitSuccess} />

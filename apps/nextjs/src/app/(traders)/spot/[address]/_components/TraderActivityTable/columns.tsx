@@ -100,7 +100,7 @@ export const columns = [
     header: "Actions",
     cell: () => (
       <div
-        className="flex items-center gap-3 text-muted-foreground"
+        className="text-muted-foreground flex items-center gap-3"
         onClick={(e) => e.stopPropagation()}
       >
         <BuySellDialog />

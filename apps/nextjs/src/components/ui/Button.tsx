@@ -8,7 +8,7 @@ import { cva } from "class-variance-authority"
 import { cn } from "@shotgun/utils"
 
 const buttonVariants = cva(
-  "focus-visible:ring-ring inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "focus-visible:ring-ring ring-offset-background inline-flex items-center justify-center rounded-md font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -18,7 +18,7 @@ const buttonVariants = cva(
           "bg-[linear-gradient(180deg,#4E5780_0%,rgba(78,87,128,0.8)_100%)] hover:opacity-90",
         destructive:
           "bg-[linear-gradient(180deg,#E64457_0%,rgba(230,68,87,0.8)_100%)] hover:opacity-90",
-        outline: "border border-foreground/20 hover:bg-hover-secondary",
+        outline: "border-foreground/20 hover:bg-hover-secondary border",
         ghost: "hover:bg-foreground/[0.03]",
         link: "underline-offset-4 hover:underline",
         positive:

@@ -108,7 +108,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
                 ))}
               </div>
 
-              <div className="flex justify-between text-muted-foreground">
+              <div className="text-muted-foreground flex justify-between">
                 <p>=$0 (0 SOL)</p>
                 <p>Bal: (0 SOL)</p>
               </div>
@@ -140,7 +140,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
                 ))}
               </div>
 
-              <div className="flex justify-between text-muted-foreground">
+              <div className="text-muted-foreground flex justify-between">
                 <p>=$0 (0 SOL)</p>
                 <p>Bal: (0 SOL)</p>
               </div>
@@ -156,7 +156,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
             <p className="text-[#ABAEB9]">Estimated Profit: --</p>
             <div className="flex items-center gap-1">
               <p className="text-[#ABAEB9]">Trailing Take Profit</p>
-              <HelpCircle className="fill-[#5A5C65] stroke-background" />
+              <HelpCircle className="stroke-background fill-[#5A5C65]" />
               <Switch />
             </div>
           </div>
@@ -170,7 +170,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
             <p className="text-[#ABAEB9]">Estimated Profit: --</p>
             <div className="flex items-center gap-1">
               <p className="text-[#ABAEB9]">Trailing Take Profit</p>
-              <HelpCircle className="fill-[#5A5C65] stroke-background" />
+              <HelpCircle className="stroke-background fill-[#5A5C65]" />
               <Switch />
             </div>
           </div>
@@ -179,7 +179,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
           <div className="flex items-center justify-between gap-1">
             <div className="flex items-center gap-1">
               <p className="text-[#ABAEB9]">Spending Limits</p>
-              <HelpCircle className="fill-[#5A5C65] stroke-background" />
+              <HelpCircle className="stroke-background fill-[#5A5C65]" />
               <Switch
                 checked={spendingLimits}
                 onCheckedChange={() => setSpendingLimits(!spendingLimits)}

@@ -141,7 +141,7 @@ const FundingRateTable = () => {
               showsVerticalScrollIndicator={false}
               renderItem={({ item }) => {
                 return (
-                  <TableRow className={cn("items-center active:bg-secondary")}>
+                  <TableRow className={cn("active:bg-secondary items-center")}>
                     <TableCell style={{ width: columnWidths[0] }} className="p-0!">
                       <View className="flex-row items-center gap-1.5 px-3 py-2">
                         <Pressable onPress={() => toggleFRFavorite(item.token.denom)}>
@@ -159,7 +159,7 @@ const FundingRateTable = () => {
                         <Image
                           source={item.token.image ?? ""}
                           style={{ width: 20, height: 20 }}
-                          className="size-4 rounded-full border border-border"
+                          className="border-border size-4 rounded-full border"
                         />
                         <Text>{item.token.denom}</Text>
                       </View>

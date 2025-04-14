@@ -23,7 +23,7 @@ import DeleteListDialog from "./DeleteListDialog"
 import RenameListDialog from "./RenameListDialog"
 
 const Indicator = () => (
-  <div className="absolute left-0 top-1/2 h-9 w-1 -translate-y-1/2 rounded-r-md bg-primary" />
+  <div className="bg-primary absolute top-1/2 left-0 h-9 w-1 -translate-y-1/2 rounded-r-md" />
 )
 
 const FavoritesMenu = () => {
@@ -119,7 +119,7 @@ function List({ list, index, className, type }: ListProps) {
         { "border-t border-white/5": index !== 0 },
         listIdx === index
           ? "bg-linear-to-r from-[rgba(255,255,255,0.02)] to-[rgba(25,24,46,0)]"
-          : "cursor-pointer hover:bg-hover",
+          : "hover:bg-hover cursor-pointer",
         className
       )}
     >

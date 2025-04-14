@@ -35,7 +35,7 @@ const WalletsDropdown = () => {
     <div className="inline-flex h-9 -space-x-px divide-white/10 rounded-lg border-[#30384D] bg-[#181D30] shadow-xs lg:divide-x lg:border rtl:space-x-reverse">
       <button
         onClick={() => router.push(`/my-wallet/${mainWallet.address}`)}
-        className="flex items-center gap-2 whitespace-nowrap rounded-none px-4 shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
+        className="flex items-center gap-2 rounded-none px-4 whitespace-nowrap shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
       >
         <Identicon size={16} string={mainWallet.address} />
 
@@ -48,7 +48,7 @@ const WalletsDropdown = () => {
           </p>
 
           <div className="hidden items-center lg:flex">
-            <p className="mx-2 text-muted-foreground">·</p>
+            <p className="text-muted-foreground mx-2">·</p>
             <p className="font-medium">102 SOL</p>
           </div>
         </div>
@@ -92,13 +92,13 @@ const WalletsDropdown = () => {
                       <p className="font-medium">
                         {option.name !== "" ? option.name : formatAddress(option.address)}
                       </p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {formatAddress(option.address)}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-xs text-muted-foreground">102 SOL</p>
+                  <p className="text-muted-foreground text-xs">102 SOL</p>
                 </div>
               </DropdownMenuRadioItem>
             ))}

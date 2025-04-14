@@ -90,7 +90,7 @@ const GeneralSettingsPage = () => {
   }
 
   return (
-    <div className="mx-auto flex size-full max-w-container flex-col">
+    <div className="max-w-container mx-auto flex size-full flex-col">
       <div className="w-fit border-b border-white/[0.05]">
         <MainTab
           activeTab={tab}
@@ -117,7 +117,7 @@ const GeneralSettingsPage = () => {
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
                   <div className="space-y-2">
-                    <p className="whitespace-nowrap font-semibold">Date Format</p>
+                    <p className="font-semibold whitespace-nowrap">Date Format</p>
                     <p className="text-muted-foreground">{dateFormatLabelMap[dateFormat]}</p>
                   </div>
 
@@ -140,7 +140,7 @@ const GeneralSettingsPage = () => {
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-2">
-                    <p className="whitespace-nowrap font-semibold">Currency</p>
+                    <p className="font-semibold whitespace-nowrap">Currency</p>
                     <div className="flex items-center gap-2">
                       <Image className="size-4" src={CURRENCIES[currency.key]?.image} />
                       <p className="text-muted-foreground">{currency.key}</p>
@@ -156,7 +156,7 @@ const GeneralSettingsPage = () => {
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-2">
-                    <p className="whitespace-nowrap font-semibold">Language</p>
+                    <p className="font-semibold whitespace-nowrap">Language</p>
                     <div className="flex items-center gap-2">
                       <Image className="size-4" src={undefined} />
                       <p className="text-muted-foreground">EN</p>
@@ -170,7 +170,7 @@ const GeneralSettingsPage = () => {
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-2">
-                    <p className="whitespace-nowrap font-semibold">Theme</p>
+                    <p className="font-semibold whitespace-nowrap">Theme</p>
                     <p className="text-muted-foreground">Dark</p>
                   </div>
 
@@ -191,7 +191,7 @@ const GeneralSettingsPage = () => {
 
               <div className="space-y-5">
                 <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Email</p>
+                  <p className="font-semibold whitespace-nowrap">Email</p>
                   <div className="flex items-center gap-2">
                     <Image className="size-4" src="/Google.png" />
                     <p className="text-muted-foreground">{profile?.email}</p>
@@ -199,7 +199,7 @@ const GeneralSettingsPage = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <p className="whitespace-nowrap font-semibold">Linked Telegram</p>
+                  <p className="font-semibold whitespace-nowrap">Linked Telegram</p>
                   <div className="flex items-center gap-2">
                     <Image className="size-4" src="/Telegram.png" />
                     <p className="text-muted-foreground">Shotgun.fun</p>
@@ -208,7 +208,7 @@ const GeneralSettingsPage = () => {
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-2">
-                    <p className="whitespace-nowrap font-semibold">Referral Link</p>
+                    <p className="font-semibold whitespace-nowrap">Referral Link</p>
                     <p className="text-muted-foreground">91834yfhc183d.shotgun</p>
                   </div>
 
@@ -216,7 +216,7 @@ const GeneralSettingsPage = () => {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <p className="whitespace-nowrap font-semibold">Notifications</p>
+                  <p className="font-semibold whitespace-nowrap">Notifications</p>
                   <Switch defaultChecked />
                 </div>
               </div>
@@ -238,7 +238,7 @@ const GeneralSettingsPage = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="space-y-2">
-                    <p className="whitespace-nowrap font-semibold">Slippage</p>
+                    <p className="font-semibold whitespace-nowrap">Slippage</p>
                     <p className="text-muted-foreground"></p>
                   </div>
 
@@ -250,7 +250,7 @@ const GeneralSettingsPage = () => {
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-2">
-                    <p className="whitespace-nowrap font-semibold">MEV</p>
+                    <p className="font-semibold whitespace-nowrap">MEV</p>
                     <p className="text-muted-foreground">OFF</p>
                   </div>
 

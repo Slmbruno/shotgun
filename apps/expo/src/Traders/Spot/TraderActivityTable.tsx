@@ -88,7 +88,7 @@ const TraderActivityTable = () => {
                       <Image
                         alt=""
                         // source={spot.image}
-                        className="size-8 rounded-full border border-border"
+                        className="border-border size-8 rounded-full border"
                       />
                       <Text className="font-bold">{spot.name}</Text>
                     </View>

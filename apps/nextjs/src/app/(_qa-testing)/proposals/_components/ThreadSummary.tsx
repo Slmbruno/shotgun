@@ -33,7 +33,7 @@ function ThreadSummary({ proposal, authToken, isAdmin, onThreadClick }: Props) {
   return (
     <div
       onClick={() => isAdmin && router.push(`/proposals/${proposal.id}`)}
-      className="flex gap-4 rounded-2xl border border-background-surface1 bg-background-surface p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] hover:bg-hover-surface1!"
+      className="border-background-surface1 bg-background-surface hover:bg-hover-surface1! flex gap-4 rounded-2xl border p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)]"
     >
       <VotingIndicator proposal={proposal} small />
 
@@ -41,8 +41,8 @@ function ThreadSummary({ proposal, authToken, isAdmin, onThreadClick }: Props) {
         className="flex-1 cursor-pointer overflow-x-hidden text-ellipsis"
         onClick={onThreadClick}
       >
-        <p className="mb-1 line-clamp-2 break-words text-base font-medium">{proposal.title}</p>
-        <p className="text-xs font-medium text-text-secondary">
+        <p className="mb-1 line-clamp-2 text-base font-medium break-words">{proposal.title}</p>
+        <p className="text-text-secondary text-xs font-medium">
           {categoryLabelMap[proposal.category]}
         </p>
       </div>

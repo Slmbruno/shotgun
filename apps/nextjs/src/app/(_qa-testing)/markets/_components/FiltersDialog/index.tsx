@@ -66,7 +66,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
             <p>Filters</p>
             <div
               className={cn(
-                "grid size-5 content-center rounded-full bg-primary text-background",
+                "bg-primary text-background grid size-5 content-center rounded-full",
                 totalFilters === 0 ? "hidden" : "block"
               )}
             >
@@ -74,7 +74,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
             </div>
           </Button>
         ) : (
-          <div className="grid size-7 place-content-center rounded-md border border-border">
+          <div className="border-border grid size-7 place-content-center rounded-md border">
             <Filter size={12} className="stroke-text-secondary" />
           </div>
         )}

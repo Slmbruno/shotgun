@@ -43,7 +43,7 @@ const FRStats = ({ denom, protocols }: Props) => {
 
   return (
     <View>
-      <Text className="mb-3 mt-5 px-4 text-lg font-semibold">Funding Rate Stats</Text>
+      <Text className="mt-5 mb-3 px-4 text-lg font-semibold">Funding Rate Stats</Text>
 
       <View className="flex-row items-center justify-between px-4">
         <View className="flex-row items-center gap-3">
@@ -81,7 +81,7 @@ function StatsCard({
   isLoading?: boolean
 }) {
   return (
-    <View className="flex-1 rounded-lg border-border-background p-4">
+    <View className="border-border-background flex-1 rounded-lg p-4">
       <Text className="mb-4 whitespace-nowrap">{title}</Text>
 
       <View className="h-[148px] gap-3">
@@ -91,7 +91,7 @@ function StatsCard({
               .map((_, index) => (
                 <View key={index} className="flex-row items-center justify-between">
                   <View className="flex-row items-center gap-2">
-                    <Skeleton className="size-4 rounded-full border border-border-secondary" />
+                    <Skeleton className="border-border-secondary size-4 rounded-full border" />
                     <Skeleton className="h-5 w-20" />
                   </View>
 
@@ -107,7 +107,7 @@ function StatsCard({
                     // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
                     source={require("~/../assets/images/protocols/GMX_V1-logo.png")}
                     style={{ width: 16, height: 16 }}
-                    className="rounded-full border border-border-secondary"
+                    className="border-border-secondary rounded-full border"
                   />
                   <Text className="text-text-secondary">{protocol}</Text>
                 </View>

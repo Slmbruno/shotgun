@@ -12,7 +12,7 @@ const BullsVSBearsCard = ({ data }: Props) => {
     (data.long_total_count * 100) / (data.long_total_count + data.short_total_count)
 
   return (
-    <div className="border-y border-border-secondary px-4 py-3 lg:py-4">
+    <div className="border-border-secondary border-y px-4 py-3 lg:py-4">
       <div className="flex w-full items-center justify-between">
         <p className="whitespace-nowrap text-[#539A67]">
           BULLS <span className="text-text">{formatPercentage(longPercentage)}</span>
@@ -22,14 +22,14 @@ const BullsVSBearsCard = ({ data }: Props) => {
         </p>
       </div>
 
-      <div className="mb-2 mt-1 flex h-1 w-full gap-1 rounded-3xl bg-[#C46363] lg:h-2">
+      <div className="mt-1 mb-2 flex h-1 w-full gap-1 rounded-3xl bg-[#C46363] lg:h-2">
         <div
           className="h-full rounded-3xl bg-[rgb(83,154,103)]"
           style={{ width: `${longPercentage}%` }}
         />
       </div>
 
-      <div className="flex w-full items-center justify-between text-xs text-muted-foreground">
+      <div className="text-muted-foreground flex w-full items-center justify-between text-xs">
         <p>{formatAmount(data.long_total_count, { decimals: 0 })} Orders</p>
         <p>{formatAmount(data.short_total_count, { decimals: 0 })} Orders</p>
       </div>

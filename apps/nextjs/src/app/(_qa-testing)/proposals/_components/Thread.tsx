@@ -24,8 +24,8 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
 
   return (
     <div
-      className={`flex flex-col gap-5 rounded-2xl border border-background-surface1 border-transparent bg-background-surface p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] hover:border-border lg:gap-6 lg:rounded-[20px] ${
-        !detailed ? "cursor-pointer hover:border-border" : ""
+      className={`border-background-surface1 bg-background-surface hover:border-border flex flex-col gap-5 rounded-2xl border border-transparent p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:gap-6 lg:rounded-[20px] ${
+        !detailed ? "hover:border-border cursor-pointer" : ""
       }`}
       onClick={onThreadClick}
     >
@@ -37,13 +37,13 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
             {statusLabel[status]}
           </p>
           <h2 className="mb-2 text-lg font-medium">{title}</h2>
-          <p className="mb-1 text-xs font-medium text-text-secondary sm:text-sm">
+          <p className="text-text-secondary mb-1 text-xs font-medium sm:text-sm">
             {categoryLabelMap[category]}
           </p>
         </div>
 
         <div>
-          <div className="flex items-center gap-8 text-muted-foreground">
+          <div className="text-muted-foreground flex items-center gap-8">
             {/* <Tooltip title="Share"> */}
             <button className="hover:text-text">
               <Share2
@@ -65,10 +65,10 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
         </div>
       </div>
 
-      <div className="h-px bg-border-secondary" />
+      <div className="bg-border-secondary h-px" />
 
       <p
-        className={`whitespace-pre-wrap break-words text-sm text-text-secondary ${
+        className={`text-text-secondary text-sm break-words whitespace-pre-wrap ${
           detailed ? "" : "line-clamp-3"
         }`}
       >
@@ -77,29 +77,29 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
 
       {address && (
         <div className="flex items-center justify-end gap-2">
-          <p className="text-xs text-text-secondary">Reported address:</p>
+          <p className="text-text-secondary text-xs">Reported address:</p>
 
-          <div className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border">
-            <p className="text-xs text-text-secondary">{formatAddress(address)}</p>
+          <div className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
+            <p className="text-text-secondary text-xs">{formatAddress(address)}</p>
             <CopyButton size={14} text={address} />
           </div>
         </div>
       )}
 
-      <div className="-mb-2 h-px bg-border-background" />
+      <div className="bg-border-background -mb-2 h-px" />
 
       <footer className="flex flex-wrap items-start justify-between gap-4">
-        <p className="text-xs text-text-secondary">Posted {getTimeDifference(Number(date))}</p>
+        <p className="text-text-secondary text-xs">Posted {getTimeDifference(Number(date))}</p>
 
         {detailed && (
           <div className="flex items-center gap-2">
-            <p className="text-xs text-text-secondary">Proposed by:</p>
+            <p className="text-text-secondary text-xs">Proposed by:</p>
 
             <div
-              className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border"
+              className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1"
               onClick={() => copyClipboard(creator)}
             >
-              <p className="text-xs text-text-secondary">{formatAddress(creator)}</p>
+              <p className="text-text-secondary text-xs">{formatAddress(creator)}</p>
               <CopyButton size={14} text={creator} />
             </div>
           </div>

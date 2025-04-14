@@ -174,7 +174,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
               </label>
 
               <Select onValueChange={handleCategoryChange}>
-                <SelectTrigger className="w-full text-primary">
+                <SelectTrigger className="text-primary w-full">
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent id="category">
@@ -187,13 +187,13 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
               </Select>
 
               {categoryRequired && (
-                <p className="ml-1 text-destructive">
+                <p className="text-destructive ml-1">
                   Please select a category that matches your proposal to proceed.
                 </p>
               )}
             </div>
 
-            <div className="h-px bg-border-secondary" />
+            <div className="bg-border-secondary h-px" />
 
             <div className="mb-6 flex flex-col gap-2">
               <label htmlFor="title" className="text-base font-medium">
@@ -271,10 +271,10 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
           )}
 
           <div className="mt-6 flex items-center justify-end gap-2">
-            <p className="text-xs font-medium text-text-secondary">Proposed by:</p>
+            <p className="text-text-secondary text-xs font-medium">Proposed by:</p>
 
-            <div className="flex cursor-pointer items-center justify-between gap-1 rounded-md border border-border-secondary bg-background-surface1 px-2 py-1 hover:bg-border">
-              <p className="text-xs text-text-secondary">
+            <div className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
+              <p className="text-text-secondary text-xs">
                 {formatAddress(connectedWallet?.address ?? "")}
               </p>
               <CopyButton size={14} text={connectedWallet?.address ?? ""} />

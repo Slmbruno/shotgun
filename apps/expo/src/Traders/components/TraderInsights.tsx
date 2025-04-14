@@ -47,10 +47,10 @@ const TraderInsights = () => {
 
   return (
     <View className="flex-1">
-      <View className="flex-row items-center justify-between border-t border-border-background p-4">
+      <View className="border-border-background flex-row items-center justify-between border-t p-4">
         <View className="w-full gap-2">
           <View className="flex-row justify-between">
-            <Text className="flex-row items-center gap-2 whitespace-nowrap font-bold text-[#60CA8B]">
+            <Text className="flex-row items-center gap-2 font-bold whitespace-nowrap text-[#60CA8B]">
               BULLS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
@@ -59,7 +59,7 @@ const TraderInsights = () => {
               )}
             </Text>
 
-            <Text className="flex-row items-center gap-2 whitespace-nowrap font-bold text-[#E34F52]">
+            <Text className="flex-row items-center gap-2 font-bold whitespace-nowrap text-[#E34F52]">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (

@@ -8,7 +8,7 @@ const HistoryPage = () => {
   const headerHeight = useHeaderHeight()
 
   return (
-    <View style={{ marginTop: headerHeight }} className="h-full bg-background p-3">
+    <View style={{ marginTop: headerHeight }} className="bg-background h-full p-3">
       <HistoryTable address={"0x48202a51c0d5d81b3ebed55016408a0e0a0afaae"} />
     </View>
   )

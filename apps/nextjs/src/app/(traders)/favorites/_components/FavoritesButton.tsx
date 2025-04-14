@@ -233,7 +233,7 @@ const FavoritesButton = ({
 
         <AddListDialog type={type}>
           <DialogTrigger asChild>
-            <button className="flex w-full items-center gap-2 rounded-sm p-2 hover:bg-hover-surface1">
+            <button className="hover:bg-hover-surface1 flex w-full items-center gap-2 rounded-sm p-2">
               <Plus size={16} className="stroke-text-secondary" />
               <p>New list</p>
             </button>
@@ -251,7 +251,7 @@ const FavoritesButton = ({
               <button
                 key={list._id}
                 onClick={(e) => handleClick(e, list)}
-                className="flex items-center justify-between rounded-sm p-2 hover:bg-hover-surface1"
+                className="hover:bg-hover-surface1 flex items-center justify-between rounded-sm p-2"
               >
                 <p className="text-muted-foreground">{list.name}</p>
 

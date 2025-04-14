@@ -20,7 +20,7 @@ const ManagePriceAlertsDialog = () => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <button className="flex items-center gap-1 text-primary">
+        <button className="text-primary flex items-center gap-1">
           Manage <ChevronRight size={16} />
         </button>
       </DialogTrigger>
@@ -30,7 +30,7 @@ const ManagePriceAlertsDialog = () => {
           <DialogTitle>Select Token</DialogTitle>
         </DialogHeader>
 
-        <div className="border-b border-border-secondary px-4 py-3">
+        <div className="border-border-secondary border-b px-4 py-3">
           <Input placeholder="Search for a Token" />
         </div>
 

@@ -21,7 +21,7 @@ type Props = {
 
 const Gems = ({ title, data, buyAmount }: Props) => {
   return (
-    <div className="w-full rounded-md border border-border p-1">
+    <div className="border-border w-full rounded-md border p-1">
       <div className="flex items-center justify-between p-2">
         <h1>{title}</h1>
         <Button variant="outline" size="icon">
@@ -42,14 +42,14 @@ function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <div className="flex items-center justify-between gap-8 rounded-lg border border-border bg-white/[0.02] p-2">
+    <div className="border-border flex items-center justify-between gap-8 rounded-lg border bg-white/[0.02] p-2">
       <div className="flex items-center gap-3">
         <Image className="size-12 rounded-full" alt="" src={data.baseAsset.icon} />
         <div className="truncate">
           <div className="flex items-center gap-1">
             <p className="truncate">
               {data.baseAsset.symbol}{" "}
-              <span className="truncate text-text-secondary">{data.baseAsset.name}</span>
+              <span className="text-text-secondary truncate">{data.baseAsset.name}</span>
             </p>
             <CopyButton text={data.baseAsset.id} size={12} />
           </div>
@@ -64,21 +64,21 @@ function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
               rel="noopener,noreferer"
               href={`https://pump.fun/coin/${data.baseAsset.id}`}
             >
-              <Pill className="size-3 stroke-muted-foreground" />
+              <Pill className="stroke-muted-foreground size-3" />
             </a>
             {data.baseAsset.twitter && (
               <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.twitter}>
-                <Twitter className="size-3 stroke-muted-foreground" />
+                <Twitter className="stroke-muted-foreground size-3" />
               </a>
             )}
             {data.baseAsset.telegram && (
               <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.telegram}>
-                <Telescope className="size-3 stroke-muted-foreground" />
+                <Telescope className="stroke-muted-foreground size-3" />
               </a>
             )}
             {data.baseAsset.website && (
               <a target="_blank" rel="noopener,noreferer" href={data.baseAsset.website}>
-                <Globe className="size-3 stroke-muted-foreground" />
+                <Globe className="stroke-muted-foreground size-3" />
               </a>
             )}
           </div>

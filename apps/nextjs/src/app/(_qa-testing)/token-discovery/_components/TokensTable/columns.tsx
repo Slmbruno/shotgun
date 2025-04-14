@@ -53,7 +53,7 @@ export const columns = [
           <div className="flex items-center gap-1">
             <p className="truncate">
               {row.original.baseAsset.symbol}{" "}
-              <span className="truncate text-text-secondary">{row.original.baseAsset.name}</span>
+              <span className="text-text-secondary truncate">{row.original.baseAsset.name}</span>
             </p>
             <CopyButton text={row.original.baseAsset.id} size={12} />
           </div>
@@ -65,21 +65,21 @@ export const columns = [
               rel="noopener,noreferer"
               href={`https://pump.fun/coin/${row.original.baseAsset.id}`}
             >
-              <Pill className="size-3 stroke-muted-foreground" />
+              <Pill className="stroke-muted-foreground size-3" />
             </a>
             {row.original.baseAsset.twitter && (
               <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.twitter}>
-                <Twitter className="size-3 stroke-muted-foreground" />
+                <Twitter className="stroke-muted-foreground size-3" />
               </a>
             )}
             {row.original.baseAsset.telegram && (
               <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.telegram}>
-                <Telescope className="size-3 stroke-muted-foreground" />
+                <Telescope className="stroke-muted-foreground size-3" />
               </a>
             )}
             {row.original.baseAsset.website && (
               <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.website}>
-                <Globe className="size-3 stroke-muted-foreground" />
+                <Globe className="stroke-muted-foreground size-3" />
               </a>
             )}
           </div>

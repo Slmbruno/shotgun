@@ -73,7 +73,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props<PerpsFilterKey | SpotFilt
           <DialogTitle>Add Filter</DialogTitle>
         </DialogHeader>
 
-        <div className="flex items-center justify-between border-b border-border-secondary px-4 py-3">
+        <div className="border-border-secondary flex items-center justify-between border-b px-4 py-3">
           <p>Sort By:</p>
           <Select defaultValue="Most Common" onValueChange={(val) => setSortBy(val)}>
             <SelectTrigger className="w-40">
@@ -109,7 +109,7 @@ const AddFilterDialog = ({ activeFiltersState }: Props<PerpsFilterKey | SpotFilt
               <button
                 key={idx}
                 onClick={() => handleItemToggle(entry)}
-                className="flex items-center justify-between px-4 py-[10px] hover:bg-hover"
+                className="hover:bg-hover flex items-center justify-between px-4 py-[10px]"
               >
                 <div className="flex items-center gap-3">
                   <p>{statsKeysLabelMap[entry]}</p>

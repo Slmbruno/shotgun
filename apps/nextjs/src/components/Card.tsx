@@ -20,7 +20,7 @@ function Card({ className = "", title, children, Icon }: Props) {
     >
       <header className="flex items-center justify-between border-b border-white/[0.03] px-4 py-[14px]">
         <div className="flex items-center gap-2">
-          {Icon && <Icon className="size-4 stroke-muted-foreground" />}
+          {Icon && <Icon className="stroke-muted-foreground size-4" />}
 
           <p>{title}</p>
         </div>

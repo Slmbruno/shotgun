@@ -16,7 +16,7 @@ const TabButton = ({ active, children, secondary, ...props }: Props) => {
         {...props}
         className={cn(
           "h-9 rounded-lg px-3 text-xs lg:text-sm",
-          active ? "bg-white/[0.04] text-primary" : "bg-transparent text-white"
+          active ? "text-primary bg-white/[0.04]" : "bg-transparent text-white"
         )}
       >
         {children}
@@ -27,9 +27,9 @@ const TabButton = ({ active, children, secondary, ...props }: Props) => {
     <button
       {...props}
       className={cn(
-        "h-7 whitespace-nowrap rounded-full border px-3 text-xs",
+        "h-7 rounded-full border px-3 text-xs whitespace-nowrap",
         active
-          ? "bg-background-surface3 border-transparent text-primary lg:font-semibold"
+          ? "bg-background-surface3 text-primary border-transparent lg:font-semibold"
           : "border-border hover:bg-[#34384E]"
       )}
     >

@@ -77,7 +77,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
         <div className="flex size-full items-center text-right">
           {long > short && (
             <span className="pl-4">
-              <Crown size={12} className="shrink-0 stroke-primary" />
+              <Crown size={12} className="stroke-primary shrink-0" />
             </span>
           )}
 
@@ -91,7 +91,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
           </p>
         </div>
 
-        <p className="my-auto grid w-[125px] shrink-0 place-content-center py-3 capitalize text-muted-foreground">
+        <p className="text-muted-foreground my-auto grid w-[125px] shrink-0 place-content-center py-3 capitalize">
           {title ?? comparisonLabelMap[name]}
         </p>
 
@@ -107,7 +107,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
 
           {short > long && (
             <span className="pr-4">
-              <Crown size={12} className="shrink-0 stroke-primary" />
+              <Crown size={12} className="stroke-primary shrink-0" />
             </span>
           )}
         </div>
@@ -118,7 +118,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
   return (
     <>
       {header && (
-        <div className="ixtems-center flex w-full border-y border-border-background font-semibold">
+        <div className="ixtems-center border-border-background flex w-full border-y font-semibold">
           <div className="flex w-full items-center justify-end p-2 text-[#94EEB9]">BULLS</div>
           <div className="my-auto grid w-[125px] shrink-0 py-3" />
           <div className="flex w-full items-center p-2 text-[#F47180]">BEARS</div>

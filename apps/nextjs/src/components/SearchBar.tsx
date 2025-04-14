@@ -83,10 +83,10 @@ const SearchBar = () => {
           <DialogTrigger asChild>
             <button className="relative flex h-9 items-center gap-2 rounded-md bg-[#20253C] px-3">
               <Search className="size-4" />
-              <p className="mr-16 whitespace-nowrap text-muted-foreground">Search for an address</p>
+              <p className="text-muted-foreground mr-16 whitespace-nowrap">Search for an address</p>
 
-              <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2 text-muted-foreground">
-                <kbd className="inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground/70">
+              <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
+                <kbd className="text-muted-foreground/70 inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium">
                   {isMacOS ? "⌘K" : "Ctrl+Alt+K"}
                 </kbd>
               </div>
@@ -94,21 +94,21 @@ const SearchBar = () => {
           </DialogTrigger>
 
           <DialogContent className="rounded-lg" closeButton={false} width="lg">
-            <div className="not-first:*:mt-2 px-3 pt-3">
+            <div className="px-3 pt-3 not-first:*:mt-2">
               <div className="relative">
                 <Input
                   id={id}
-                  className="peer border-none! pe-9 ps-9 text-muted-foreground"
+                  className="peer text-muted-foreground border-none! ps-9 pe-9"
                   placeholder="Search for an address"
                   inputClassname="placeholder:text-muted-foreground"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                 />
-                <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 text-muted-foreground/80 peer-disabled:opacity-50">
+                <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
                   {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
                 </div>
-                <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2 text-muted-foreground">
-                  <kbd className="inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium text-muted-foreground hover:bg-white/[0.02]">
+                <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
+                  <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
                     ESC
                   </kbd>
                 </div>
@@ -122,7 +122,7 @@ const SearchBar = () => {
                 <ul className="custom-scrollbar relative -mr-1 flex h-[320px] flex-col gap-1 overflow-y-auto pr-1">
                   {filteredHistory.length === 0 ? (
                     <div className="grid size-full place-content-center">
-                      <div className="flex items-center gap-1 text-muted-foreground/50">
+                      <div className="text-muted-foreground/50 flex items-center gap-1">
                         <Info size={16} />
                         <p>No addresses searched lately</p>
                       </div>
@@ -202,7 +202,7 @@ const SearchBar = () => {
 
                   {!perpsQuery.data && !spotQuery.data && !isLoading && (
                     <div className="grid size-full place-content-center">
-                      <div className="flex items-center gap-1 text-muted-foreground/50">
+                      <div className="text-muted-foreground/50 flex items-center gap-1">
                         <Info size={16} />
                         <p>No Address has been found</p>
                       </div>
@@ -264,7 +264,7 @@ function TraderCard({
 
       {history && (
         <button onClick={onDelete} className="group hidden rounded-md p-1 group-hover:block">
-          <X size={16} className="shrink-0 stroke-text-muted hover:stroke-[#DA5F5F]" />
+          <X size={16} className="stroke-text-muted shrink-0 hover:stroke-[#DA5F5F]" />
         </button>
       )}
     </li>

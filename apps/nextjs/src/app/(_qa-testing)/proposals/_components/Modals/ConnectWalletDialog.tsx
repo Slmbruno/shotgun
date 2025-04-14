@@ -32,14 +32,14 @@ const ConnectWalletDialog = ({ children, onClose }: Props) => {
 
         <div className="p-4">
           <div className="mb-10">
-            <p className="mb-4 text-sm text-text-secondary">Select your Wallet Provider</p>
+            <p className="text-text-secondary mb-4 text-sm">Select your Wallet Provider</p>
             <ConnectButton />
           </div>
           <div>
-            <p className="mb-1 mt-auto text-xs font-bold text-muted-foreground">
+            <p className="text-muted-foreground mt-auto mb-1 text-xs font-bold">
               Non-Custodial & Secure
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-muted-foreground text-xs">
               You control your funds and private keys. No cross-associating of wallet addresses.
             </p>
           </div>

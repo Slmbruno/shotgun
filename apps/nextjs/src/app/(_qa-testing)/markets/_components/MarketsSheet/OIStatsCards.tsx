@@ -35,7 +35,7 @@ const OIStatsCards = ({ data, className }: Props) => {
               <Image
                 alt=""
                 src={PROTOCOLS[data.protocol].image}
-                className="size-4 rounded-full border border-border"
+                className="border-border size-4 rounded-full border"
               />
               <p>{PROTOCOLS[data.protocol].name}</p>
               {/* <p className="text-text-secondary"> • {PROTOCOLS[data.protocol].chainName}</p> */}
@@ -45,7 +45,7 @@ const OIStatsCards = ({ data, className }: Props) => {
               <Image
                 src={data.token.image ?? ""}
                 alt=""
-                className="size-4 rounded-full border border-border"
+                className="border-border size-4 rounded-full border"
               />
               <p>{data.token.denom}</p>
             </>
@@ -58,11 +58,11 @@ const OIStatsCards = ({ data, className }: Props) => {
         </p>
       </div>
 
-      <div className="mb-2 mt-1 flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
+      <div className="mt-1 mb-2 flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
         <div className="h-full rounded-3xl bg-[#539A67]" style={{ width: `${longPercentage}%` }} />
       </div>
 
-      <div className="mb-1 flex w-full items-center justify-between text-xxs lg:text-sm">
+      <div className="text-xxs mb-1 flex w-full items-center justify-between lg:text-sm">
         <p className="text-muted-foreground">{formatAmount(long_orders, { decimals: 0 })} Orders</p>
 
         <p>{formatCurrency(long_volume + short_volume, { decimals: 0 })} </p>

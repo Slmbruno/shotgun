@@ -361,7 +361,7 @@ const SpotChart = ({ query }: Props) => {
 
       {!hasEnoughData ? (
         <div className="grid h-full place-content-center">
-          <p className="text-center text-muted-foreground">
+          <p className="text-muted-foreground text-center">
             Trade timeseries will be available in {waitTimeInMinutes} minutes
           </p>
         </div>

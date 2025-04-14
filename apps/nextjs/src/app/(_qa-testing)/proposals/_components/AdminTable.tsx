@@ -29,12 +29,12 @@ const AdminTable = ({ status, title, filter }: Props) => {
   const { data } = useProposalsQuery({ status, sortingMode })
 
   return (
-    <div className="flex h-[450px] flex-1 flex-col gap-4 rounded-xl border-border bg-background-surface px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:rounded-[20px]">
+    <div className="border-border bg-background-surface flex h-[450px] flex-1 flex-col gap-4 rounded-xl px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:rounded-[20px]">
       <div className="flex items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <div className="h-3 w-3 rounded-full" style={{ background: statusColor[status] }} />
           <p className="text-base font-medium">{title}</p>
-          <p className="text-base text-text-secondary">{data?.length}</p>
+          <p className="text-text-secondary text-base">{data?.length}</p>
         </div>
 
         <div className="flex justify-end">
@@ -53,10 +53,10 @@ const AdminTable = ({ status, title, filter }: Props) => {
         </div>
       </div>
 
-      <div className="mx-4 h-px bg-border-secondary" />
+      <div className="bg-border-secondary mx-4 h-px" />
 
       {data?.length !== 0 && authToken ? (
-        <div className="custom-scrollbar mr-1 flex flex-col gap-3 overflow-y-auto pl-4 pr-1">
+        <div className="custom-scrollbar mr-1 flex flex-col gap-3 overflow-y-auto pr-1 pl-4">
           {data
             ?.filter((entry) => {
               if (!filter) return entry
@@ -68,7 +68,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
             ))}
         </div>
       ) : (
-        <p className="flex h-full w-full items-center justify-center rounded-2xl p-4 text-center text-base text-muted-foreground">{`There are no Proposals "${title}"`}</p>
+        <p className="text-muted-foreground flex h-full w-full items-center justify-center rounded-2xl p-4 text-center text-base">{`There are no Proposals "${title}"`}</p>
       )}
     </div>
   )

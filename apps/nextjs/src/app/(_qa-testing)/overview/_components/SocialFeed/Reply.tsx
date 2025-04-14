@@ -28,7 +28,7 @@ const Reply = ({ reply }: Props) => {
     <div key={reply.id}>
       <div className="flex items-center gap-3">
         <div className="relative">
-          <div className="absolute right-0 top-0 size-4 rounded-full bg-primary" />
+          <div className="bg-primary absolute top-0 right-0 size-4 rounded-full" />
           <Identicon string={reply.wallet_address} size={24} />
         </div>
 

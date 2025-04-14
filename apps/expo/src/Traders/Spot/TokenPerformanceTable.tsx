@@ -115,7 +115,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
                       <Image
                         alt=""
                         // src={spot.token.image}
-                        className="size-8 rounded-full border border-border"
+                        className="border-border size-8 rounded-full border"
                       />
                       <View>
                         <Text className="font-bold">{spot.token.denom}</Text>
@@ -174,7 +174,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
                     </View>
                   </TableCell>
                   <TableCell>
-                    <View className="flex-row text-muted-foreground">
+                    <View className="text-muted-foreground flex-row">
                       <Text className="text-[#80C69A]">
                         {formatAmount(spot.number_buys, { decimals: 0 })}
                       </Text>

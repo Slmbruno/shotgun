@@ -30,7 +30,7 @@ const Referrals = () => {
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <p className="truncate text-xs text-text-secondary lg:text-base">
+                <p className="text-text-secondary truncate text-xs lg:text-base">
                   {/* {userAccountQuery.data?.refferal_link} */}
                 </p>
               )}

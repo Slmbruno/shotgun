@@ -13,7 +13,7 @@ export const columns = [
     header: "Token",
     cell: () => (
       <div className="flex items-center gap-2">
-        <Image alt="" src={""} className="size-8 rounded-full border border-border" />
+        <Image alt="" src={""} className="border-border size-8 rounded-full border" />
         <p className="font-bold">Farmscape</p>
       </div>
     ),
