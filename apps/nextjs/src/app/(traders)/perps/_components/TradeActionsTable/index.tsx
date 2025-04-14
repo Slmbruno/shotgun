@@ -6,8 +6,7 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { useVirtualizer } from "@tanstack/react-virtual"
 
 import { useTradeActionsQuery } from "@shotgun/hooks/perps"
-import { useColumnVisibility } from "~/hooks"
-import { useInfiniteScroll } from "~/hooks/useInfiniteScroll"
+import { useColumnVisibility, useInfiniteScroll } from "~/hooks"
 
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"

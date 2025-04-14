@@ -22,8 +22,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../components/ui/Select"
-import { GlobalReferralsTable, MyReferralsTable } from "./components"
-import ReferralsChart from "./components/ReferralsChart"
+import { GlobalReferralsTable, MyReferralsTable } from "./_components"
+import ReferralsChart from "./_components/ReferralsChart"
 import Loader from "~/components/Loader"
 import CopyButton from "~/components/ui/CopyButton"
 

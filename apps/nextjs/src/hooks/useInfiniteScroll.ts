@@ -6,7 +6,7 @@ type Options = {
   threshold?: number
 }
 
-export const useInfiniteScroll = ({ fetchNextPage, isFetching, threshold = 300 }: Options) => {
+const useInfiniteScroll = ({ fetchNextPage, isFetching, threshold = 300 }: Options) => {
   const containerRef = useRef<HTMLDivElement>(null)
 
   const fetchMoreOnBottomReached = useCallback(
@@ -33,3 +33,5 @@ export const useInfiniteScroll = ({ fetchNextPage, isFetching, threshold = 300 }
     onScroll: (e: React.UIEvent<HTMLDivElement>) => fetchMoreOnBottomReached(e.currentTarget),
   }
 }
+
+export default useInfiniteScroll
