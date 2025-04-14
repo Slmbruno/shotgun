@@ -63,6 +63,7 @@
     "@shotgun/tailwind-config": "workspace:*",
     "@shotgun/tsconfig": "workspace:*",
     "@svgr/webpack": "^8.1.0",
+    "@tailwindcss/postcss": "catalog:",
     "@tanstack/eslint-plugin-query": "catalog:",
     "@tanstack/react-query-devtools": "^5.73.3",
     "@types/auth0-js": "^9.21.6",
