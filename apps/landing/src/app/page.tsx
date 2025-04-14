@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Route } from "lucide-react"
+import { ArrowRight, ArrowUpRight} from "lucide-react"
 
 import MarketLogo from "./components/MarketLogo"
 import Button from "./components/ui/Button"
@@ -57,19 +57,16 @@ function Home() {
         </main>
 
         <footer className="relative mt-auto flex w-full items-end justify-between gap-[24px] px-16 py-12">
-          <Button>
-            OUR ROADMAP <Route className="size-5 stroke-[#9AFF1C]" />
-          </Button>
-
-          <Button className="absolute right-32 !bg-transparent">
-            DOCS <ArrowUpRight className="size-5 stroke-[#9AFF1C]" />
-          </Button>
-
-          <div className="mb-6 flex flex-col items-end">
+        <div className="mb-6 flex flex-col items-start">
             <MarketLogo name="DYDX" src="/DYDX-logo.png" />
             <MarketLogo name="KWENTA" src="/KWENTA-logo.png" className="z-10" />
             <MarketLogo name="GMX V2" src="/GMX_V2-logo.png" className="z-20" isLast />
           </div>
+          <Button className="absolute right-32 !bg-transparent">
+            DOCS <ArrowUpRight className="size-5 stroke-[#9AFF1C]" />
+          </Button>
+
+       
         </footer>
       </div>
   )
