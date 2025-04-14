@@ -103,12 +103,12 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
               <p className="text-muted-foreground">Realized PnL</p>
 
               {spotQuery.data && (
-                <p className="flex items-center gap-2 text-base font-bold">
+                <div className="flex items-center gap-2 text-base font-bold">
                   <Cell value={spotQuery.data.realized_pnl} />
                   <span className="text-xs font-normal">
                     <Cell value={spotQuery.data.realized_roi} percentage />
                   </span>
-                </p>
+                </div>
               )}
             </div>
 
@@ -116,12 +116,12 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
               <p className="text-muted-foreground">Unrealized PnL</p>
 
               {spotQuery.data && (
-                <p className="flex items-center gap-2 text-base font-bold">
+                <div className="flex items-center gap-2 text-base font-bold">
                   <Cell value={spotQuery.data.unrealized_pnl} />
                   <span className="text-xs font-normal">
                     <Cell value={spotQuery.data.unrealized_roi} percentage />
                   </span>
-                </p>
+                </div>
               )}
             </div>
 

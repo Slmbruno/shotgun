@@ -40,7 +40,8 @@ export const columns = [
       )
     },
   }),
-  columnHelper.accessor("amount", {
+  columnHelper.accessor((row) => row.amount * row.price, {
+    id: "usd",
     header: () => <MinMaxPopver title="Total USD" />,
     cell: ({ row }) => (
       <p>{formatAmount(row.original.amount * row.original.price, { abbreviate: true })}</p>
