@@ -153,9 +153,9 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
 
           <div className="mt-3 space-y-2">
             <Input placeholder="Please enter the Take Profit ratio" sufix="%" />
-            <p className="text-[#ABAEB9]">Estimated Profit: --</p>
+            <p className="text-muted-foreground">Estimated Profit: --</p>
             <div className="flex items-center gap-1">
-              <p className="text-[#ABAEB9]">Trailing Take Profit</p>
+              <p className="text-muted-foreground">Trailing Take Profit</p>
               <HelpCircle className="stroke-background fill-[#5A5C65]" />
               <Switch />
             </div>
@@ -167,9 +167,9 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
 
           <div className="mt-3 space-y-2">
             <Input placeholder="Please enter the Stop Loss ratio" sufix="%" />
-            <p className="text-[#ABAEB9]">Estimated Profit: --</p>
+            <p className="text-muted-foreground">Estimated Profit: --</p>
             <div className="flex items-center gap-1">
-              <p className="text-[#ABAEB9]">Trailing Take Profit</p>
+              <p className="text-muted-foreground">Trailing Take Profit</p>
               <HelpCircle className="stroke-background fill-[#5A5C65]" />
               <Switch />
             </div>
@@ -178,7 +178,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
         <div className="py-4">
           <div className="flex items-center justify-between gap-1">
             <div className="flex items-center gap-1">
-              <p className="text-[#ABAEB9]">Spending Limits</p>
+              <p className="text-muted-foreground">Spending Limits</p>
               <HelpCircle className="stroke-background fill-[#5A5C65]" />
               <Switch
                 checked={spendingLimits}

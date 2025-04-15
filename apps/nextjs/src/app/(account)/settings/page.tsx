@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react"
 import { Edit } from "lucide-react"
+import { useTheme } from "next-themes"
 import useAccountStore, { DateFormat } from "node_modules/@shotgun/zustand/src/useAccountStore"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
@@ -10,7 +11,7 @@ import { useUpdateUserSettingsMutation } from "@shotgun/hooks/account"
 import CurrenciesDialog from "./_components/CurrenciesDialog"
 import ManageWallets from "./_components/ManageWallets"
 import MainTab from "~/components/MainTab"
-import { Button, Image, Input, Separator, Switch } from "~/components/ui"
+import { Button, Image, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import {
   Select,
@@ -37,6 +38,8 @@ const GeneralSettingsPage = () => {
   const [{ tab }, setParams] = useQueryStates({
     tab: parseAsStringLiteral(tabs).withDefault("account"),
   })
+
+  const { theme, setTheme } = useTheme()
 
   const profile = useAccountStore((s) => s.profile)
   const dateFormatState = useAccountStore((s) => s.dateFormat)
@@ -174,7 +177,16 @@ const GeneralSettingsPage = () => {
                     <p className="text-muted-foreground">Dark</p>
                   </div>
 
-                  <Switch />
+                  <TabSwitch
+                    tabs={[
+                      { label: "System Theme", value: "system" },
+                      { label: "Light", value: "light" },
+                      { label: "Dark", value: "dark" },
+                      { label: "ACL Blue", value: "acl-blue" },
+                    ]}
+                    activeTab={theme ?? "System"}
+                    onChange={(tab) => setTheme(tab)}
+                  />
                 </div>
               </div>
             </section>
@@ -244,7 +256,7 @@ const GeneralSettingsPage = () => {
 
                   <div className="flex gap-2">
                     <Button variant="outline">Auto</Button>
-                    <Input value={0} sufix="%" className="w-24" />
+                    <Input value={0} sufix="%" className="w-24" onChange={() => {}} />
                   </div>
                 </div>
 

@@ -129,8 +129,8 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
                       <p
                         className={cn({
-                          "text-[#E57070]": entry.value < 0,
-                          "text-[#80C69A]": entry.value > 0,
+                          "text-destructive": entry.value < 0,
+                          "text-positive": entry.value > 0,
                         })}
                       >
                         {formatPercentage(entry.value, { decimals: 4 })}

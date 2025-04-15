@@ -11,6 +11,7 @@ import WalletsTable from "./_components/WalletsTable"
 import Identicon from "~/components/Identicon"
 import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
+import { buttonVariants } from "~/components/ui/Button"
 
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
@@ -33,10 +34,7 @@ const StrategyAddressPage = () => {
     <div className="flex size-full flex-col gap-6 px-6 pt-2 pb-6">
       <div className="flex justify-between">
         <div className="flex items-center gap-3 truncate">
-          <Link
-            href="/strategies"
-            className="flex cursor-pointer items-center gap-3 text-[#777E8C] hover:text-white"
-          >
+          <Link href="/strategies" className={buttonVariants({ variant: "ghost", size: "icon" })}>
             <ArrowLeft className="size-5" />
           </Link>
 
@@ -52,7 +50,7 @@ const StrategyAddressPage = () => {
       <section className="flex gap-4">
         <Wrapper>
           <p className="text-lg font-bold">{formatCurrency(vault.copiers)}</p>
-          <p className="text-[#ABAEB9]">Current Balance</p>
+          <p className="text-muted-foreground">Current Balance</p>
         </Wrapper>
 
         <Wrapper>
@@ -60,7 +58,7 @@ const StrategyAddressPage = () => {
             <p
               className={cn(
                 "text-lg font-bold",
-                vault.roi > 0 ? "text-[#60CA8B]" : "text-[#E34F52]"
+                vault.roi > 0 ? "text-positive" : "text-destructive"
               )}
             >
               {formatCurrency(vault.copiers)}
@@ -68,13 +66,15 @@ const StrategyAddressPage = () => {
             <p
               className={cn(
                 "h-fit rounded-full px-2 py-0.5 text-sm",
-                vault.roi > 0 ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E34F52]/10 text-[#E34F52]"
+                vault.roi > 0
+                  ? "bg-positive/10 text-positive"
+                  : "bg-destructive/10 text-destructive"
               )}
             >
               {formatPercentage(vault.roi)}
             </p>
           </div>
-          <p className="text-[#ABAEB9]">Realized PnL</p>
+          <p className="text-muted-foreground">Realized PnL</p>
         </Wrapper>
 
         <Wrapper>
@@ -82,7 +82,7 @@ const StrategyAddressPage = () => {
             <p
               className={cn(
                 "text-lg font-bold",
-                vault.roi > 0 ? "text-[#60CA8B]" : "text-[#E34F52]"
+                vault.roi > 0 ? "text-positive" : "text-destructive"
               )}
             >
               {formatCurrency(vault.copiers)}
@@ -90,26 +90,28 @@ const StrategyAddressPage = () => {
             <p
               className={cn(
                 "h-fit rounded-full px-2 py-0.5 text-sm",
-                vault.roi > 0 ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E34F52]/10 text-[#E34F52]"
+                vault.roi > 0
+                  ? "bg-positive/10 text-positive"
+                  : "bg-destructive/10 text-destructive"
               )}
             >
               {formatPercentage(vault.roi)}
             </p>
           </div>
-          <p className="text-[#ABAEB9]">Unrealized PnL</p>
+          <p className="text-muted-foreground">Unrealized PnL</p>
         </Wrapper>
 
         <Wrapper>
           <p className="text-lg font-bold">{formatPercentage(vault.win_rate)}</p>
-          <p className="text-[#ABAEB9]">Win Rate</p>
+          <p className="text-muted-foreground">Win Rate</p>
         </Wrapper>
         <Wrapper>
           <p className="text-lg font-bold">{formatCurrency(vault.tvl, { abbreviate: true })}</p>
-          <p className="text-[#ABAEB9]">TVL</p>
+          <p className="text-muted-foreground">TVL</p>
         </Wrapper>
         <Wrapper>
           <p className="text-lg font-bold">{formatAmount(vault.copiers, { decimals: 0 })}</p>
-          <p className="text-[#ABAEB9]">Copiers</p>
+          <p className="text-muted-foreground">Copiers</p>
         </Wrapper>
       </section>
 

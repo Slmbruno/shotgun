@@ -66,10 +66,10 @@ export const columns = [
     cell: () => (
       <div className="flex gap-1">
         <button className="p-1.5">
-          <Edit size={12} className="text-[#ABAEB9]" />
+          <Edit size={12} className="text-muted-foreground" />
         </button>
         <button className="p-1.5">
-          <Trash size={12} className="text-[#ABAEB9]" />
+          <Trash size={12} className="text-muted-foreground" />
         </button>
       </div>
     ),

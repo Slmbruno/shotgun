@@ -21,7 +21,7 @@ const LiquidationCell = ({ data }: Props) => {
   return (
     <div className="flex items-center gap-1">
       <div className="flex items-center justify-end gap-1">
-        {isLiquidated && <Skull size={12} className="stroke-[#E57070]" />}
+        {isLiquidated && <Skull size={12} className="stroke-destructive" />}
         <p>{formatCurrency(data.liquidation_price)}</p>
       </div>
 

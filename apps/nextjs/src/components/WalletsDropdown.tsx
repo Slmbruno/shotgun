@@ -9,7 +9,8 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import Identicon from "./Identicon"
-import { Button, Separator } from "./ui"
+import { Separator } from "./ui"
+import { buttonVariants } from "./ui/Button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -107,12 +108,13 @@ const WalletsDropdown = () => {
           <Separator />
 
           <div className="w-full p-3">
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/settings?tab=wallet-management">
-                <Plus size={16} />
-                <span className="text- bg-muted-foreground text-sm font-medium">Add Wallet</span>
-              </Link>
-            </Button>
+            <Link
+              href="/settings?tab=wallet-management"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              <Plus size={16} />
+              <span className="text- bg-muted-foreground text-sm font-medium">Add Wallet</span>
+            </Link>
           </div>
         </DropdownMenuContent>
       </DropdownMenu>

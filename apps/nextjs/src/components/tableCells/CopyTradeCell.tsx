@@ -53,7 +53,7 @@ const CopyTradeCell = ({ data }: { data: Spot | TraderStats }) => {
       )
 
     return (
-      <div className="rounded-md bg-linear-to-b from-[#60CA8B]/30 to-[#E4B765]/30 p-px">
+      <div className="from-positive/30 rounded-md bg-linear-to-b to-[#E4B765]/30 p-px">
         <button
           className="flex w-20 items-center justify-center gap-1 rounded-[5px] bg-[#232735] py-[5px] font-bold text-[#E4B765]"
           onClick={() => {

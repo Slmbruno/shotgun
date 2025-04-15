@@ -33,7 +33,7 @@ const StrategyCard = ({ vault }: Props) => {
           <p className="text-base">{vault.name}</p>
           <div className="flex items-center gap-1">
             <Users size={12} className="stroke-[#5A5C65]" />
-            <p className="text-[#777E8C]">{vault.copiers} Copiers</p>
+            <p className="text-muted-foreground">{vault.copiers} Copiers</p>
           </div>
         </div>
       </div>
@@ -41,13 +41,13 @@ const StrategyCard = ({ vault }: Props) => {
       <div>
         <p>PnL</p>
         <div className="flex items-center gap-2 font-bold">
-          <p className={cn("text-2xl", vault.pnl > 0 ? "text-[#60CA8B]" : "text-[#E34F52]")}>
+          <p className={cn("text-2xl", vault.pnl > 0 ? "text-positive" : "text-destructive")}>
             {formatCurrency(vault.pnl, { abbreviate: true })}
           </p>
           <span
             className={cn(
               "h-fit rounded-full px-2 py-0.5 text-sm",
-              vault.roi > 0 ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E34F52]/10 text-[#E34F52]"
+              vault.roi > 0 ? "bg-positive/10 text-positive" : "bg-destructive/10 text-destructive"
             )}
           >
             ROI: {formatPercentage(vault.roi)}
@@ -57,15 +57,15 @@ const StrategyCard = ({ vault }: Props) => {
 
       <div className="flex w-full gap-2">
         <div className="flex-1">
-          <p className="text-xs text-[#C7CDDA]">TVL</p>
+          <p className="text-muted-foreground text-xs">TVL</p>
           <p className="font-bold">{formatCurrency(vault.tvl, { abbreviate: true })}</p>
         </div>
         <div className="flex-1">
-          <p className="text-xs text-[#C7CDDA]">WIN RATE</p>
+          <p className="text-muted-foreground text-xs">WIN RATE</p>
           <p className="font-bold">{formatPercentage(vault.win_rate)}</p>
         </div>
         <div className="flex-1">
-          <p className="text-xs text-[#C7CDDA]">RUNTIME</p>
+          <p className="text-muted-foreground text-xs">RUNTIME</p>
           <p className="font-bold">{vault.runtime}d</p>
         </div>
       </div>

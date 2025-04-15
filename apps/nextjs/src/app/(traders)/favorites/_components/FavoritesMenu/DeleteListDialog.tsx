@@ -55,8 +55,8 @@ const DeleteListDialog = ({ type, id, onSubmitClick, index }: Props) => {
         onClick={(e) => e.stopPropagation()}
         className="text-muted-foreground flex items-center justify-between gap-2 rounded-md p-3 hover:bg-white/[0.02] hover:text-white"
       >
-        <p className="text-[#F47180]">Delete</p>
-        <Trash size={16} className="stroke-[#F47180]" />
+        <p className="text-destructive">Delete</p>
+        <Trash size={16} className="stroke-destructive" />
       </DialogTrigger>
 
       <DialogContent>

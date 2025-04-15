@@ -199,7 +199,7 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
       </View>
 
       <View className="bottom-0 flex-row gap-6 border-t border-white/5 p-4">
-        <Button disabled={!hasChanged} onPress={onSubmitClick} className="bg-primary! flex-1">
+        <Button disabled={!hasChanged} onPress={onSubmitClick} className="flex-1">
           <Text>Save</Text>
         </Button>
       </View>

@@ -59,7 +59,7 @@ const PerpsPage = () => {
       <div className="flex size-full flex-col gap-3 px-6 pt-2 pb-6">
         <FeatureEnabled featureFlag="QA_TESTING">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#C7CDDA]">Trader Discovery</h2>
+            <h2 className="text-muted-foreground text-base font-semibold">Trader Discovery</h2>
             <FlashBuySheet />
           </div>
         </FeatureEnabled>

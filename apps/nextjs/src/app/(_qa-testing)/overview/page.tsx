@@ -52,7 +52,7 @@ const Wrapper = ({
       <h2 className="lg: text-base">{title}</h2>
       <Link
         href={route}
-        className="text-text-secondary rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
+        className="text-muted-foreground rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
       >
         Show More
       </Link>
@@ -123,11 +123,11 @@ function Overview() {
               <div className="flex justify-between pr-2 pl-4">
                 <div className="flex gap-3">
                   <h2 className="lg: text-base">Most Followed Traders</h2>
-                  <h2 className="lg: text-text-secondary text-base">Favorites</h2>
+                  <h2 className="lg: text-muted-foreground text-base">Favorites</h2>
                 </div>
                 <Link
                   href="/markets"
-                  className="text-text-secondary rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
+                  className="text-muted-foreground rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
                 >
                   Show More
                 </Link>
@@ -145,12 +145,12 @@ function Overview() {
               <div className="flex justify-between pr-2 pl-4">
                 <div className="flex gap-3">
                   <h2 className="lg: text-base">Market Stats</h2>
-                  <h2 className="lg: text-text-secondary text-base">ETF</h2>
-                  <h2 className="lg: text-text-secondary text-base">Stable Coin Supply</h2>
+                  <h2 className="lg: text-muted-foreground text-base">ETF</h2>
+                  <h2 className="lg: text-muted-foreground text-base">Stable Coin Supply</h2>
                 </div>
                 <Link
                   href="/markets"
-                  className="text-text-secondary rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
+                  className="text-muted-foreground rounded-[10px] px-2 py-1.5 text-xs hover:bg-[#222535]"
                 >
                   Show More
                 </Link>

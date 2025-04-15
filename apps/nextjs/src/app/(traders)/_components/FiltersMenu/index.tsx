@@ -243,7 +243,8 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           type="submit"
           disabled={!hasChanged}
           onClick={onSubmitClick}
-          className="flex-1 bg-[#3E4568]!"
+          variant="secondary"
+          className="flex-1"
         >
           Save
         </Button>

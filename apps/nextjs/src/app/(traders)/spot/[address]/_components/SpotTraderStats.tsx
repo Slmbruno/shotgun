@@ -90,9 +90,9 @@ const SpotTraderStats = ({ address }: { address: string }) => {
 
           <div
             className={cn("flex h-fit rounded-md px-1 py-0.5", {
-              ["bg-[#E34F52]/10 text-[#E34F52]"]: Number(statsQuery.data?.roi) < 0,
+              ["bg-destructive/10 text-destructive"]: Number(statsQuery.data?.roi) < 0,
               ["bg-muted-foreground/10"]: Number(statsQuery.data?.roi) === 0,
-              ["bg-[#1D2B2D] text-[#94EEB9]"]: Number(statsQuery.data?.roi) > 0,
+              ["bg-positive/10 text-positive"]: Number(statsQuery.data?.roi) > 0,
             })}
           >
             ROI: <Cell value={statsQuery.data?.roi} percentage />
@@ -130,9 +130,9 @@ const SpotTraderStats = ({ address }: { address: string }) => {
               <div className="flex items-end">
                 <p className="pr-2">{Number(statsQuery.data?.total_trades)} </p>
                 <p className="text-xxs text-muted-foreground">
-                  <span className="text-[#80C69A]">{statsQuery.data?.number_buys}</span>
+                  <span className="text-positive">{statsQuery.data?.number_buys}</span>
                   {" / "}
-                  <span className="text-[#E57070]"> {statsQuery.data?.number_sells}</span>
+                  <span className="text-destructive"> {statsQuery.data?.number_sells}</span>
                 </p>
               </div>
             )}

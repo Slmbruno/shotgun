@@ -78,7 +78,7 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
           )
           .sort((a, b) => a.name.localeCompare(b.name))
           .map((entry, idx) => (
-            <button
+            <div
               key={idx}
               onClick={() => handleItemToggle(entry.key)}
               className={cn(
@@ -96,7 +96,7 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
                 className="rounded-full"
               />
               <OverflowTooltip content={entry.denom ?? (entry.name || "")} className="text-sm" />
-            </button>
+            </div>
           ))}
       </div>
     </div>

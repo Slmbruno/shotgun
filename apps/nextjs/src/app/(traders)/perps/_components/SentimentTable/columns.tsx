@@ -81,7 +81,7 @@ export const columns = [
 
           <Separator orientation="vertical" className="h-3" />
 
-          <p className={cn(isShort ? "text-[#C46363]" : "text-[#539A67]")}>
+          <p className={cn(isShort ? "text-destructive" : "text-positive")}>
             {isShort ? "Short" : "Long"}
           </p>
         </div>

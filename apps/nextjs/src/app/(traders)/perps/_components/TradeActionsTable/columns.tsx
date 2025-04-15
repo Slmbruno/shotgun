@@ -49,9 +49,9 @@ export const columns = [
         return (
           <Badge
             className={cn("gap-0.5", {
-              "bg-[#E9595C]/10 text-[#E9595C]": row.original.type === "LIQUIDATE",
-              "bg-[#F6CF88]/10 text-[#F6CF88]": row.original.type === "MODIFY_COLLATERAL",
-              "bg-white/[0.03]":
+              "bg-destructive/10 text-destrbg-destructive": row.original.type === "LIQUIDATE",
+              "bg-alert/10 text-alert": row.original.type === "MODIFY_COLLATERAL",
+              "bg-foreground/[0.03]":
                 row.original.type !== "LIQUIDATE" && row.original.type !== "MODIFY_COLLATERAL",
             })}
           >
@@ -86,10 +86,10 @@ export const columns = [
       return (
         <Badge
           className={cn("gap-0.5", {
-            "bg-[#E9595C]/10 text-[#E9595C]":
+            "bg-destructive/10 text-destructive":
               row.original.type === "DECREASE" || row.original.type === "LIQUIDATE",
-            "bg-[#94EEB9]/10 text-[#94EEB9]": row.original.type === "INCREASE",
-            "bg-[#F6CF88]/10 text-[#F6CF88]": row.original.type === "MODIFY_COLLATERAL",
+            "bg-positive/10 text-positive": row.original.type === "INCREASE",
+            "bg-alert/10 text-alert": row.original.type === "MODIFY_COLLATERAL",
           })}
         >
           {row.original.type === "DECREASE" ? (

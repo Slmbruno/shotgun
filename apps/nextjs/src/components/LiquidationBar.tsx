@@ -57,7 +57,7 @@ const LiquidationBar = ({ data }: Props) => {
   )
 
   if (data.status === TradeStatus.LIQUIDATED) {
-    return <Skull className="size-5 stroke-[#E9595C]" />
+    return <Skull className="stroke-destructive size-5" />
   }
 
   return <LiquidationMeter percentage={healthPercentage} />

@@ -61,7 +61,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <p
                 className={cn(
                   "mr-1",
-                  trade.index_token.price_24h_change > 0 ? "text-[#94EEB9]" : "text-[#F47180]"
+                  trade.index_token.price_24h_change > 0 ? "text-positive" : "text-destructive"
                 )}
               >
                 {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
@@ -90,7 +90,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                   <p className="text-muted-foreground">Liquidation Price</p>
                   <div className="flex items-center gap-2">
                     {trade.status === TradeStatus.LIQUIDATED ? (
-                      <Badge className="bg-[#F47180]/10 text-[#F47180]">
+                      <Badge className="bg-destructive/10 text-desbg-destructive">
                         <Skull className="size-3" />
                         Liquidated
                       </Badge>

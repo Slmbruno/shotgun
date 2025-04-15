@@ -169,8 +169,8 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
                 <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
                   <p className="text-muted-foreground">Txs</p>
                   <p className="text-muted-foreground">
-                    <span className="text-green-300">10</span> /{" "}
-                    <span className="text-red-300">20</span>
+                    <span className="text-positive">10</span> /{" "}
+                    <span className="text-destructive">20</span>
                   </p>
                 </div>
                 <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">

@@ -79,21 +79,6 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
               )}
               <CopyButton text={spotQuery.data?.token.token_address ?? ""} size={12} />
             </div>
-
-            {/* <div className="flex gap-1">
-            <p className="text-muted-foreground">
-              Price 24h: {formatCurrency(trade.index_token.price)}
-            </p>
-
-            <p
-              className={cn(
-                "mr-1",
-                trade.index_token.price_24h_change > 0 ? "text-[#94EEB9]" : "text-[#F47180]"
-              )}
-            >
-              {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
-            </p>
-          </div> */}
           </div>
 
           <SpotChart query={spotQuery} />
@@ -242,9 +227,9 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                   </p>
 
                   {spotQuery.data && (
-                    <p className="text-[#80C69A]">
+                    <p className="text-positive">
                       {spotQuery.data.thirty_day_txs.buy} /{" "}
-                      <span className="text-[#E57070]">{spotQuery.data.thirty_day_txs.sell}</span>
+                      <span className="text-destructive">{spotQuery.data.thirty_day_txs.sell}</span>
                     </p>
                   )}
                 </Wrapper>

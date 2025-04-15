@@ -26,7 +26,7 @@ const EntryCell = ({ trade, denom = true }: Props) => {
       <Badge
         className={cn(
           "mr-2 size-5",
-          trade.is_long ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
+          trade.is_long ? "bg-positive/10 text-positive" : "bg-destructive/10 text-destructive"
         )}
       >
         {isDesktop ? (trade.is_long ? "L" : "S") : trade.is_long ? "L" : "S"}

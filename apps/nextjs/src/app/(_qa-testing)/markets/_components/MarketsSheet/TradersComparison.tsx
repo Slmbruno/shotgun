@@ -118,10 +118,10 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
   return (
     <>
       {header && (
-        <div className="ixtems-center border-border-background flex w-full border-y font-semibold">
-          <div className="flex w-full items-center justify-end p-2 text-[#94EEB9]">BULLS</div>
+        <div className="border-border-background flex w-full items-center border-y font-semibold">
+          <div className="text-positive flex w-full items-center justify-end p-2">BULLS</div>
           <div className="my-auto grid w-[125px] shrink-0 py-3" />
-          <div className="flex w-full items-center p-2 text-[#F47180]">BEARS</div>
+          <div className="text-destructive flex w-full items-center p-2">BEARS</div>
         </div>
       )}
 

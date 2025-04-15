@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { GeistSans } from "geist/font/sans"
 
 import "./globals.css"
 
@@ -10,6 +9,10 @@ import AppProvider from "../components/AppProvider"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import "./globals.css"
+
+import { ThemeProvider } from "~/components/ThemeProvider"
+
+import { cn } from "@shotgun/utils"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,14 +39,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable}`}>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <FeatureEnabled featureFlag="DEV_ENV">
           <Script src="//unpkg.com/react-scan/dist/auto.global.js" strategy="beforeInteractive" />
         </FeatureEnabled>
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <AppProvider>{children}</AppProvider>
+      <body className={cn("antialiased", geistSans.variable, geistMono.variable)}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          themes={["light", "dark", "system", "acl-blue"]}
+        >
+          <AppProvider>{children}</AppProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

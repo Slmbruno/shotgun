@@ -31,9 +31,9 @@ const SentimentCell = ({ data }: Props) => {
             Short <span className="text-text">{formatPercentage(100 - longPercentage)}</span>
           </p>
         )}
-        <div className="flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
+        <div className="bg-destructive flex h-1 w-full gap-1 rounded-3xl">
           <div
-            className={cn("h-full rounded-3xl bg-[#539A67]")}
+            className={cn("bg-positive h-full rounded-3xl")}
             style={{ width: `${longPercentage}%` }}
           />
         </div>
@@ -46,9 +46,9 @@ const SentimentCell = ({ data }: Props) => {
         <p>{formatPercentage(longPercentage, { decimals: 0 })}</p>
         <p>{formatPercentage(100 - longPercentage, { decimals: 0 })}</p>
       </div>
-      <div className="flex h-0.5 w-full gap-1 rounded-3xl bg-[#C46363]">
+      <div className="bg-destructive flex h-0.5 w-full gap-1 rounded-3xl">
         <div
-          className={cn("h-full rounded-3xl bg-[#539A67]")}
+          className={cn("bg-positive h-full rounded-3xl")}
           style={{ width: `${longPercentage}%` }}
         />
       </div>

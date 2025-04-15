@@ -127,7 +127,7 @@ export const columns = [
       <div className="flex gap-2">
         <div
           className={cn(
-            row.original.audit.mintAuthorityDisabled ? "text-[#80C69A]" : "text-[#E57070]"
+            row.original.audit.mintAuthorityDisabled ? "text-positive" : "text-destructive"
           )}
         >
           <p>{row.original.audit.mintAuthorityDisabled ? "Yes" : "No"}</p>{" "}
@@ -135,7 +135,7 @@ export const columns = [
         </div>
         <div
           className={cn(
-            row.original.audit.freezeAuthorityDisabled ? "text-[#80C69A]" : "text-[#E57070]"
+            row.original.audit.freezeAuthorityDisabled ? "text-positive" : "text-destructive"
           )}
         >
           <p>{row.original.audit.freezeAuthorityDisabled ? "Yes" : "No"}</p>{" "}
@@ -143,7 +143,7 @@ export const columns = [
         </div>
         <div
           className={cn(
-            row.original.audit.lpBurnedPercentage ? "text-[#80C69A]" : "text-[#E57070]"
+            row.original.audit.lpBurnedPercentage ? "text-positive" : "text-destructive"
           )}
         >
           <p>{formatPercentage(row.original.audit.lpBurnedPercentage)}</p>
@@ -151,7 +151,7 @@ export const columns = [
         </div>
         <div
           className={cn(
-            row.original.audit.topHoldersPercentage ? "text-[#80C69A]" : "text-[#E57070]"
+            row.original.audit.topHoldersPercentage ? "text-positive" : "text-destructive"
           )}
         >
           <p>{row.original.audit.topHoldersPercentage ? "Yes" : "No"}</p>

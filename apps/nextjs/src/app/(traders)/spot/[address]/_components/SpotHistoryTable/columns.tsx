@@ -31,8 +31,8 @@ export const columns = [
           className={cn(
             "mr-2 size-5",
             row.original.action_type === "BUY"
-              ? "bg-[#94EEB9]/10 text-[#94EEB9]"
-              : "bg-[#F47180]/10 text-[#F47180]"
+              ? "bg-positive/10 text-positive"
+              : "bg-destructive/10 text-destructive"
           )}
         >
           {row.original.action_type === "BUY" ? "B" : "S"}

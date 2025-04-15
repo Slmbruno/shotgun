@@ -38,8 +38,8 @@ const StatsGroup = ({ title, query }: Props) => {
 
                   <p
                     className={cn({
-                      "text-[#94EEB9]": value && value > 0,
-                      "text-[#F47180]": value && value < 0,
+                      "text-positive": value && value > 0,
+                      "text-destructive": value && value < 0,
                       "text-muted-foreground": value === null,
                     })}
                   >

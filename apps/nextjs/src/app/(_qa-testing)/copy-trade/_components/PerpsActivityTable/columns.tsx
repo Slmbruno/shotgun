@@ -34,7 +34,9 @@ export const columns = [
     cell: ({ row }) => (
       <Badge
         className={cn(
-          row.original.is_long ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
+          row.original.is_long
+            ? "bg-positive/10 text-positive"
+            : "bg-destructive/10 text-destructive"
         )}
       >
         {row.original.is_long ? "LONG" : "SHORT"}
@@ -76,7 +78,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex items-center gap-1 lg:gap-3">
         {row.original.status === TradeStatus.LIQUIDATED && (
-          <Skull size={8} className="size-3 stroke-[#E57070] lg:size-4" />
+          <Skull size={8} className="stroke-destructive size-3 lg:size-4" />
         )}
         <Cell value={row.original.realised_pnl || row.original.unrealised_pnl} />
       </div>

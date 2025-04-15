@@ -14,7 +14,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Address",
-    // cell: ({ row }) => <TraderCell data={row.original} />,
   }),
   columnHelper.display({
     header: "Users Registered",

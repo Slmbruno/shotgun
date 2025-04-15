@@ -89,9 +89,9 @@ const PerpTraderStats = () => {
 
           <div
             className={cn("flex h-fit rounded-md px-1 py-0.5", {
-              ["bg-[#E34F52]/10 text-[#E34F52]"]: Number(tierStatsQuery.data?.roi) < 0,
+              ["bg-destructive/10 text-destructive"]: Number(tierStatsQuery.data?.roi) < 0,
               ["bg-muted-foreground/10"]: Number(tierStatsQuery.data?.roi) === 0,
-              ["bg-[#1D2B2D] text-[#94EEB9]"]: Number(tierStatsQuery.data?.roi) > 0,
+              ["text-positive bg-positive/10"]: Number(tierStatsQuery.data?.roi) > 0,
             })}
           >
             ROI: <Cell value={tierStatsQuery.data?.roi} percentage />

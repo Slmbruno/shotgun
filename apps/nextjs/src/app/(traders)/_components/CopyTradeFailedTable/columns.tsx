@@ -25,8 +25,8 @@ export const columns = [
         className={cn(
           "w-full rounded-full px-1.5 py-0.5 text-center font-bold",
           row.original.buy_orders > row.original.sell_orders
-            ? "bg-[#60CA8B]/10 text-[#60CA8B]"
-            : "bg-[#E9595C]/10 text-[#E9595C]"
+            ? "bg-positive/10 text-positive"
+            : "bg-destructive/10 text-destructive"
         )}
       >
         BUY

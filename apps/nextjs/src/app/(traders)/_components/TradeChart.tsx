@@ -164,11 +164,11 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
     label2.innerText = "ROI: " + formatPercentage(percentage)
     label2.className = cn(
       "rounded-full px-2 py-0.5 text-sm lg:text-xl",
-      percentage > 0 ? "bg-[#60CA8B]/10 text-[#60CA8B]" : "bg-[#E9595C]/10 text-[#E9595C]"
+      percentage > 0 ? "bg-positive/10 text-positive" : "bg-destructive/10 text-destructive"
     )
     label1.className = cn(
       "text-lg lg:text-3xl",
-      percentage > 0 ? "text-[#60CA8B]" : "text-[#E9595C]"
+      percentage > 0 ? "text-positive" : "text-destructive"
     )
   }
 

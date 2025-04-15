@@ -58,8 +58,8 @@ const OIStatsCards = ({ data, className }: Props) => {
         </p>
       </div>
 
-      <div className="mt-1 mb-2 flex h-1 w-full gap-1 rounded-3xl bg-[#C46363]">
-        <div className="h-full rounded-3xl bg-[#539A67]" style={{ width: `${longPercentage}%` }} />
+      <div className="bg-destructive mt-1 mb-2 flex h-1 w-full gap-1 rounded-3xl">
+        <div className="bg-positive h-full rounded-3xl" style={{ width: `${longPercentage}%` }} />
       </div>
 
       <div className="text-xxs mb-1 flex w-full items-center justify-between lg:text-sm">

@@ -33,7 +33,7 @@ const UnderlineTab = <T extends string | null>({
             "relative flex w-full cursor-pointer place-content-center items-center gap-1 p-3 whitespace-nowrap transition-all",
             activeTab === tab.value
               ? "pointer-events-none bg-linear-to-b from-[rgba(62,192,220,0)] to-[rgba(100,123,247,0.05)] font-bold"
-              : "text-[#ABAEB9]"
+              : "text-muted-foreground"
           )}
         >
           {tab.Icon && <tab.Icon size={16} />}

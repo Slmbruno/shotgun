@@ -31,20 +31,20 @@ const OICell = ({ data, protocol }: Props) => {
   return (
     <div
       className={cn("w-full px-3 py-2 text-end", {
-        "bg-[#94EEB9]/[0.02]": change_24h > 0,
-        "bg-[#94EEB9]/[0.04]": change_24h > 10,
-        "bg-[#94EEB9]/[0.08]": change_24h > 30,
-        "bg-[#F47180]/[0.02]": change_24h < 0,
-        "bg-[#F47180]/[0.04]": change_24h < -10,
-        "bg-[#F47180]/[0.08]": change_24h < -30,
+        "bg-positext-positive/[0.02]": change_24h > 0,
+        "bg-positext-positive/[0.04]": change_24h > 10,
+        "bg-positext-positive/[0.08]": change_24h > 30,
+        "bg-destructive/[0.02]": change_24h < 0,
+        "bg-destructive/[0.04]": change_24h < -10,
+        "bg-destructive/[0.08]": change_24h < -30,
       })}
     >
       <p className="text-muted-foreground">{formatCurrency(value, { abbreviate: true })}</p>
       <p
         className={cn("text-xs font-semibold", {
-          "text-[#94EEB9]": change_24h > 0,
+          "text-positive": change_24h > 0,
           "[text-shadow:0px_0px_6px_#75D99C80]": change_24h > 30,
-          "text-[#F47180]": change_24h < 0,
+          "text-destructive": change_24h < 0,
           "[text-shadow:0px_0px_6px_#EC727E80]": change_24h < -30,
           "text-muted-foreground": !change_24h,
         })}

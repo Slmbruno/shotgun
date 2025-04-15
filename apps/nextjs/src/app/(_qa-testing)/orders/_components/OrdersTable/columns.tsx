@@ -69,7 +69,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex items-center gap-1 lg:gap-3">
         {row.original.status === TradeStatus.LIQUIDATED && (
-          <Skull size={8} className="size-3 stroke-[#E57070] lg:size-4" />
+          <Skull size={8} className="stroke-destructive size-3 lg:size-4" />
         )}
         <Cell value={row.original.realised_pnl} />
       </div>
