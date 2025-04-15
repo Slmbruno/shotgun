@@ -14,8 +14,8 @@
     "with-env": "dotenv -e ../../.env --"
   },
   "dependencies": {
-    "@t3-oss/env-nextjs": "catalog:",
     "@shotgun/utils": "workspace:*",
+    "@t3-oss/env-nextjs": "catalog:",
     "lucide-react": "catalog:",
     "next": "15.3.0",
     "react": "catalog:react19",

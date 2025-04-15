@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { SpotTier, tierLabelMap, TraderType } from "@shotgun/types"
+import { SpotTier, spotTierLabelMap, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -70,7 +70,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
                 value={entry}
                 disabled={!availableTiers.data?.includes(entry)}
               >
-                {tierLabelMap[entry]}
+                {spotTierLabelMap[entry]}
               </SelectItem>
             ))}
           </SelectContent>

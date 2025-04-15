@@ -23,7 +23,7 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { SortDir, Tier, tierLabelMap } from "@shotgun/types"
+import { SortDir, SpotTier, spotTierLabelMap, Tier, tierLabelMap } from "@shotgun/types"
 import { Filter, Filters } from "@shotgun/types/filters"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey } from "@shotgun/types/spot"
@@ -189,14 +189,11 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {Object.values(Tier).map(
-                  (entry) =>
-                    (!isSpot || entry === Tier.WEEK || entry === Tier.MONTH) && (
-                      <SelectItem key={entry} value={entry}>
-                        {tierLabelMap[entry]}
-                      </SelectItem>
-                    )
-                )}
+                {Object.values(isSpot ? SpotTier : Tier).map((entry) => (
+                  <SelectItem key={entry as SpotTier | Tier} value={entry as SpotTier | Tier}>
+                    {isSpot ? spotTierLabelMap[entry as SpotTier] : tierLabelMap[entry as Tier]}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
