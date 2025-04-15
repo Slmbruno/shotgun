@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@t3-oss/env-nextjs": "catalog:",
+    "@shotgun/utils": "workspace:*",
     "lucide-react": "catalog:",
     "next": "15.3.0",
     "react": "catalog:react19",
