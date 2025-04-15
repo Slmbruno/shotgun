@@ -88,66 +88,67 @@ function Home() {
         </footer>
       </section>
 
-      <section className="relative mx-auto flex h-screen w-full max-w-6xl flex-col pt-40 pb-48">
-        <h1 className="mb-12 text-5xl font-semibold text-balance">
-          Trade like you know what’s coming.
-        </h1>
+      <div className="relative mx-auto flex h-screen w-full flex-col gap-40 bg-black pt-40 pb-48">
+        <section className="relative mx-auto flex h-full max-w-6xl flex-col">
+          <h1 className="mb-12 text-5xl font-semibold text-balance">
+            Trade like you know what’s coming.
+          </h1>
 
-        <div className="flex h-full w-full gap-5">
-          <div className="relative flex-1 overflow-hidden rounded-md border p-8">
-            <div className="bg-primary/30 absolute bottom-0 left-1/2 size-[495px] -translate-x-1/2 rounded-full blur-[160px]" />
+          <div className="relative flex h-full w-full gap-5 overflow-hidden">
+            <div className="relative flex-1 overflow-hidden rounded-md border p-8">
+              <div className="bg-primary/30 absolute bottom-0 left-1/2 size-[495px] -translate-x-1/2 rounded-full blur-[160px]" />
 
-            <div className="flex justify-between">
-              <div className="flex w-3/4 flex-col gap-3">
-                <h3 className="text-2xl font-bold">DISCOVER TOP TRADERS</h3>
-                <p className="text-muted-foreground">
-                  Whether you’re a beginner or a seasoned trader, our data-rich terminal makes it
-                  easy to track, filter, and copy traders.
-                </p>
+              <div className="flex justify-between">
+                <div className="flex w-3/4 flex-col gap-3">
+                  <h3 className="text-2xl font-bold">DISCOVER TOP TRADERS</h3>
+                  <p className="text-muted-foreground">
+                    Whether you’re a beginner or a seasoned trader, our data-rich terminal makes it
+                    easy to track, filter, and copy traders.
+                  </p>
+                </div>
+
+                <Button size="icon" className="shrink-0">
+                  <ArrowUpRight className="stroke-primary size-4" />
+                </Button>
               </div>
 
-              <Button size="icon" className="shrink-0">
-                <ArrowUpRight className="stroke-primary size-4" />
-              </Button>
+              <Image
+                src="/Shotgun.Fun_LP_TTerminal.png"
+                alt="logo"
+                width={680}
+                height={440}
+                className="absolute -right-12 -bottom-16"
+              />
             </div>
 
-            <Image
-              src="/Shotgun.Fun_LP_TTerminal.png"
-              alt="logo"
-              width={680}
-              height={440}
-              className="absolute -right-12 -bottom-16"
-            />
-          </div>
+            <div className="relative flex-1 overflow-hidden rounded-md border p-8">
+              <div className="bg-primary/30 absolute bottom-0 left-1/2 size-[495px] -translate-x-1/2 rounded-full blur-[160px]" />
 
-          <div className="relative flex-1 overflow-hidden rounded-md border p-8">
-            <div className="bg-primary/30 absolute bottom-0 left-1/2 size-[495px] -translate-x-1/2 rounded-full blur-[160px]" />
+              <div className="flex justify-between">
+                <div className="flex w-3/4 flex-col gap-3">
+                  <h3 className="text-2xl font-bold">Copy their moves</h3>
+                  <p className="text-muted-foreground">
+                    Your trading sidekick, always on. Whether you're copying trades, or executing
+                    your own. Do it all, on the go and on auto-pilot.
+                  </p>
+                </div>
 
-            <div className="flex justify-between">
-              <div className="flex w-3/4 flex-col gap-3">
-                <h3 className="text-2xl font-bold">Copy their moves</h3>
-                <p className="text-muted-foreground">
-                  Your trading sidekick, always on. Whether you're copying trades, or executing your
-                  own. Do it all, on the go and on auto-pilot.
-                </p>
+                <Button size="icon" className="shrink-0">
+                  <ArrowUpRight className="stroke-primary size-4" />
+                </Button>
               </div>
 
-              <Button size="icon" className="shrink-0">
-                <ArrowUpRight className="stroke-primary size-4" />
-              </Button>
+              <Image
+                src="/Shotgun.Fun_LP_Bot.png"
+                alt="logo"
+                width={360}
+                height={740}
+                className="absolute -bottom-[90%] left-5"
+              />
             </div>
-
-            <Image
-              src="/Shotgun.Fun_LP_Bot.png"
-              alt="logo"
-              width={360}
-              height={740}
-              className="absolute -bottom-[90%] left-5"
-            />
           </div>
-        </div>
-      </section>
-
+        </section>
+      </div>
       <div className="relative mx-auto flex w-screen flex-col gap-40 bg-white/5 pb-40">
         <section className="relative mx-auto flex w-full max-w-6xl flex-col">
           <Image
@@ -155,7 +156,7 @@ function Home() {
             alt="logo"
             width={196}
             height={196}
-            className="absolute -top-1/26 left-1/2 -translate-x-1/2"
+            className="absolute -top-1/14 left-1/2 -translate-x-1/2"
           />
 
           <header className="mx-auto mt-28 mb-24 w-2/3 text-center">
