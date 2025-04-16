@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { Compass, Filter } from "lucide-react"
+import { Filter, Sparkle } from "lucide-react"
 
 import usePerpsQueryState from "./_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
@@ -15,7 +15,7 @@ import FlashBuySheet from "./_components/FlashBuySheet"
 import InsightsDrawer from "./_components/InsightsDrawer"
 import PerpsCard, { SkeletonTraderCard } from "./_components/PerpsCard"
 import SortDrawer from "./_components/SortDrawer"
-import Card from "~/components/Card"
+import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import {
   Select,
@@ -68,7 +68,13 @@ const PerpsPage = () => {
           <PerpsTable query={perpsQuery} />
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-            <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
+            <Card title="Filters" className="min-h-0 flex-1">
+              <CardHeader>
+                <CardTitle>
+                  <Filter className="stroke-muted-foreground size-3" />
+                  Filters
+                </CardTitle>
+              </CardHeader>
               <FiltersMenu
                 defaults={PERPS_FILTERS_DEFAULTS}
                 filters={filters}
@@ -77,7 +83,13 @@ const PerpsPage = () => {
               />
             </Card>
 
-            <Card title="Insights" className="max-h-[501px] min-h-0 flex-1" Icon={Compass}>
+            <Card title="Insights" className="max-h-[501px] min-h-0 flex-1">
+              <CardHeader>
+                <CardTitle>
+                  <Sparkle className="stroke-muted-foreground size-3" />
+                  Insights
+                </CardTitle>
+              </CardHeader>
               <TraderInsights query={insightsQuery} />
             </Card>
           </div>

@@ -29,7 +29,7 @@
 
 @layer base {
   body {
-    @apply text-sm text-white;
+    @apply text-foreground text-sm;
   }
 }
 

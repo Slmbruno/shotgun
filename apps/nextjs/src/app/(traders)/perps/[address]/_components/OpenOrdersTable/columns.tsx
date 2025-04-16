@@ -14,6 +14,7 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("open_block_time", {
+    id: "Date",
     header: () => <DateHeader tableId="open-orders-table" />,
     enableSorting: true,
     cell: ({ row }) => (

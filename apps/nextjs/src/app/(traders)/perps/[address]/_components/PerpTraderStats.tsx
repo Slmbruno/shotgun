@@ -59,7 +59,7 @@ const PerpTraderStats = () => {
           disabled={availableTiers.isLoading}
           onValueChange={(val) => setParams({ tier: val as Tier })}
         >
-          <SelectTrigger size="sm" className="">
+          <SelectTrigger className="">
             <SelectValue placeholder="Tier" />
           </SelectTrigger>
           <SelectContent align="end">
@@ -76,7 +76,7 @@ const PerpTraderStats = () => {
         </Select>
       </div>
 
-      <div className="mt-3 mb-4 flex justify-between">
+      <div className="mt-2 mb-3 flex justify-between">
         <div className="flex items-center gap-2">
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-8 w-32" />
@@ -89,9 +89,10 @@ const PerpTraderStats = () => {
 
           <div
             className={cn("flex h-fit rounded-md px-1 py-0.5", {
-              ["bg-destructive/10 text-destructive"]: Number(tierStatsQuery.data?.roi) < 0,
+              ["bg-destructive/10 text-destructive-foreground"]:
+                Number(tierStatsQuery.data?.roi) < 0,
               ["bg-muted-foreground/10"]: Number(tierStatsQuery.data?.roi) === 0,
-              ["text-positive bg-positive/10"]: Number(tierStatsQuery.data?.roi) > 0,
+              ["text-positive-foreground bg-positive/10"]: Number(tierStatsQuery.data?.roi) > 0,
             })}
           >
             ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
@@ -102,13 +103,13 @@ const PerpTraderStats = () => {
       </div>
 
       <div className="flex justify-between">
-        <div>
+        <div className="flex-1">
           <p className="text-muted-foreground">Avg. Vol</p>
           {/* todo:  */}
           <div>{formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}</div>
         </div>
 
-        <div>
+        <div className="flex-1">
           <p className="text-muted-foreground">Trades</p>
 
           <div>
@@ -124,13 +125,14 @@ const PerpTraderStats = () => {
           </div>
         </div>
 
-        <div>
+        <div className="flex-1">
           <p className="text-muted-foreground">Win Rate</p>
           {tierStatsQuery.isLoading ? (
             <Skeleton className="flex h-5 w-32" />
           ) : (
             <Cell
               percentage
+              colorCoded={false}
               value={
                 tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
                   ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100

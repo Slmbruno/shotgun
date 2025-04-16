@@ -10,7 +10,7 @@ import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
 import DepositDialog from "../_components/DepositDialog"
 import EditUsernameDialog from "../_components/EditUsernameDialog"
 import WithdrawDialog from "../_components/WithdrawDialog"
-import Card from "~/components/Card"
+import { Card } from "~/components/Card"
 import Identicon from "~/components/Identicon"
 import { Skeleton, Switch } from "~/components/ui"
 

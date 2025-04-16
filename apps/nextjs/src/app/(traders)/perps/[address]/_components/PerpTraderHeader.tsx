@@ -13,7 +13,7 @@ import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 import ProtocolToggle from "~/app/(traders)/favorites/_components/ProtocolToggle"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
-import { Skeleton } from "~/components/ui"
+import { Separator, Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import InlineEditableText from "~/components/ui/InlineEditableText"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -121,7 +121,7 @@ const PerpTraderHeader = () => {
 
           <TraderOptions />
 
-          <div className="h-4 w-px bg-white/[0.03]" />
+          <Separator className="h-3" orientation="vertical" />
 
           <ProtocolToggle availableProtocols={availableProtocols} />
         </div>

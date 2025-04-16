@@ -6,6 +6,7 @@ import { useParams } from "next/navigation"
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
+import { Card, CardContent } from "~/components/Card"
 import {
   Carousel,
   CarouselContent,
@@ -24,14 +25,6 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import PerpTraderStats from "./PerpTraderStats"
 import PortfolioStats from "./PortfolioStats"
 import RankStats from "./RankStats"
-
-const Card = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <div className="relative flex flex-col overflow-hidden rounded-xl border border-white/[0.03] bg-white/[0.02] px-4 py-3">
-      {children}
-    </div>
-  )
-}
 
 const PerpTraderOverview = () => {
   const [{ protocol }] = usePerpTraderParams()
@@ -62,7 +55,9 @@ const PerpTraderOverview = () => {
     return (
       <div className="mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
         <Card>
-          <PerpTraderStats />
+          <CardContent>
+            <PerpTraderStats />
+          </CardContent>
         </Card>
 
         <Card>

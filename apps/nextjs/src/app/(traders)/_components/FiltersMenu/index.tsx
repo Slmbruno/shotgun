@@ -12,6 +12,7 @@ import {
   useQueryStates,
 } from "nuqs"
 
+import { CardFooter } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button, Separator, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
@@ -185,7 +186,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
               defaultValue={selectedTier}
               onValueChange={(val) => setSelectedTier(val as Tier)}
             >
-              <SelectTrigger className="w-full bg-[#20253C]!">
+              <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -235,7 +236,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
         </FeatureEnabled>
       </div>
 
-      <div className="bottom-0 flex gap-6 border-t border-white/5 p-4">
+      <CardFooter>
         <Button
           type="submit"
           disabled={!hasChanged}
@@ -245,7 +246,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
         >
           Save
         </Button>
-      </div>
+      </CardFooter>
     </div>
   )
 }

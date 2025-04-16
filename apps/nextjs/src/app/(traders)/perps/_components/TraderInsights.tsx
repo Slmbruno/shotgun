@@ -55,10 +55,10 @@ const TraderInsights = ({ query }: Props) => {
         <NoDataOverlay message="No data found, please try other filters." />
       )}
 
-      <div className="flex items-center justify-between border-b border-white/[0.03] p-4">
+      <div className="border-border/[0.05] flex items-center justify-between border-b p-4">
         <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
-            <div className="text-posbg-positive flex items-center gap-2 font-bold whitespace-nowrap">
+            <div className="text-positive-foreground flex items-center gap-2 font-bold whitespace-nowrap">
               BULLS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
@@ -69,7 +69,7 @@ const TraderInsights = ({ query }: Props) => {
               )}
             </div>
 
-            <div className="text-destructive flex items-center gap-2 font-bold whitespace-nowrap">
+            <div className="text-destructive-foreground flex items-center gap-2 font-bold whitespace-nowrap">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
@@ -81,8 +81,11 @@ const TraderInsights = ({ query }: Props) => {
             </div>
           </div>
 
-          <div className="bg-destext-destructive flex h-2 w-full gap-1 rounded-xs">
-            <div className="bg-positive h-full rounded-xs" style={{ width: `${bullSentiment}%` }} />
+          <div className="bg-destructive-foreground flex h-2 w-full gap-1 rounded-xs">
+            <div
+              className="bg-positive-foreground h-full rounded-xs"
+              style={{ width: `${bullSentiment}%` }}
+            />
           </div>
 
           <div className="flex justify-between">

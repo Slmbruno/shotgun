@@ -43,8 +43,8 @@ const MainTab = <T extends string | null>({
         >
           {tab.label}
 
-          {badge !== undefined && index === 0 && (
-            <Badge className="size-5 bg-[#1F243C]! text-[#9BAFFE]">{badge}</Badge>
+          {badge !== undefined && (
+            <Badge className={cn("", index === 0 ? "block" : "hidden")}>{badge}</Badge>
           )}
 
           {activeTab === tab.value && (

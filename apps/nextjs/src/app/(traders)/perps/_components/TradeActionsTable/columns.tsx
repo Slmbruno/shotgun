@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowBigDown, ArrowBigUp, ArrowRightLeft, Circle, Skull, X } from "lucide-react"
+import { ArrowBigDown, ArrowBigUp, ArrowRightLeft, Circle, CircleOff, Skull } from "lucide-react"
 
 import { Cell, DateCell } from "../../../../../components/tableCells"
 import { DateHeader } from "~/components/DateHeader"
@@ -13,7 +13,6 @@ import CopyButton from "~/components/ui/CopyButton"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { TradeAction } from "@shotgun/types"
-import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeAction>()
@@ -34,7 +33,7 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.display({
+  columnHelper.accessor("block_time", {
     id: "Date",
     header: () => <DateHeader tableId="trade-actions-table" />,
     enableSorting: true,
@@ -48,12 +47,14 @@ export const columns = [
       if (row.original.is_close) {
         return (
           <Badge
-            className={cn("gap-0.5", {
-              "bg-destructive/10 text-destrbg-destructive": row.original.type === "LIQUIDATE",
-              "bg-alert/10 text-alert": row.original.type === "MODIFY_COLLATERAL",
-              "bg-foreground/[0.03]":
-                row.original.type !== "LIQUIDATE" && row.original.type !== "MODIFY_COLLATERAL",
-            })}
+            size="sm"
+            variant={
+              row.original.type === "LIQUIDATE"
+                ? "destructive"
+                : row.original.type === "MODIFY_COLLATERAL"
+                  ? "alert"
+                  : "secondary"
+            }
           >
             {row.original.type === "LIQUIDATE" ? (
               <>
@@ -67,7 +68,7 @@ export const columns = [
               </>
             ) : (
               <>
-                <X size={12} />
+                <CircleOff size={12} />
                 <p className="capitalize">Close</p>
               </>
             )}
@@ -77,7 +78,7 @@ export const columns = [
 
       if (row.original.is_open)
         return (
-          <Badge className="gap-0.5 bg-white/[0.03]">
+          <Badge size="sm" variant="secondary">
             <Circle size={12} />
             <p className="capitalize">Open</p>
           </Badge>
@@ -85,12 +86,14 @@ export const columns = [
 
       return (
         <Badge
-          className={cn("gap-0.5", {
-            "bg-destructive/10 text-destructive":
-              row.original.type === "DECREASE" || row.original.type === "LIQUIDATE",
-            "bg-positive/10 text-positive": row.original.type === "INCREASE",
-            "bg-alert/10 text-alert": row.original.type === "MODIFY_COLLATERAL",
-          })}
+          size="sm"
+          variant={
+            row.original.type === "DECREASE" || row.original.type === "LIQUIDATE"
+              ? "destructive"
+              : row.original.type === "INCREASE"
+                ? "positive"
+                : "alert"
+          }
         >
           {row.original.type === "DECREASE" ? (
             <ArrowBigDown size={12} />

@@ -17,6 +17,7 @@ import {
 } from "@shotgun/hooks/favorites"
 
 import { Button, Input } from "~/components/ui"
+import { buttonVariants } from "~/components/ui/Button"
 import { DialogTrigger } from "~/components/ui/Dialog"
 import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -191,18 +192,17 @@ const FavoritesButton = ({
       <Tooltip>
         <TooltipTrigger asChild>
           <PopoverTrigger
-            className="group grid place-content-center"
+            className={buttonVariants({ variant: "ghost", size: "icon" })}
             asChild
             onClick={(e) => handleFavoritesClick(e)}
           >
-            <button>
-              <Star
-                size={size}
-                className={cn(starVariants({ variant }), {
-                  ["fill-primary stroke-primary"]: isFavorite,
-                })}
-              />
-            </button>
+            <Star
+              size={size}
+              className={cn(starVariants({ variant }), {
+                ["stroke-input/[0.12] shrink-0 fill-transparent"]: !isFavorite,
+                ["fill-primary/20 stroke-primary shrink-0"]: isFavorite,
+              })}
+            />
           </PopoverTrigger>
         </TooltipTrigger>
 

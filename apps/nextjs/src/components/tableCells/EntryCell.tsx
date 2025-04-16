@@ -5,7 +5,6 @@ import React from "react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Trade } from "@shotgun/types"
-import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Image } from "../ui"
@@ -23,12 +22,7 @@ const EntryCell = ({ trade, denom = true }: Props) => {
 
   return (
     <div className="flex shrink-0 items-center">
-      <Badge
-        className={cn(
-          "mr-2 size-5",
-          trade.is_long ? "bg-positive/10 text-positive" : "bg-destructive/10 text-destructive"
-        )}
-      >
+      <Badge variant={trade.is_long ? "default" : "destructive"} className="mr-2 size-5">
         {isDesktop ? (trade.is_long ? "L" : "S") : trade.is_long ? "L" : "S"}
       </Badge>
 

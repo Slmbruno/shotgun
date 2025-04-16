@@ -77,7 +77,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
         <div className="flex size-full items-center text-right">
           {long > short && (
             <span className="pl-4">
-              <Crown size={12} className="stroke-primary shrink-0" />
+              <Crown size={12} className="stroke-primary fill-primary/10 shrink-0" />
             </span>
           )}
 
@@ -107,7 +107,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
 
           {short > long && (
             <span className="pr-4">
-              <Crown size={12} className="stroke-primary shrink-0" />
+              <Crown size={12} className="stroke-primary fill-primary/10 shrink-0" />
             </span>
           )}
         </div>
@@ -119,9 +119,11 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
     <>
       {header && (
         <div className="border-border-background flex w-full items-center border-y font-semibold">
-          <div className="text-positive flex w-full items-center justify-end p-2">BULLS</div>
+          <div className="text-positive-foreground flex w-full items-center justify-end p-2">
+            BULLS
+          </div>
           <div className="my-auto grid w-[125px] shrink-0 py-3" />
-          <div className="text-destructive flex w-full items-center p-2">BEARS</div>
+          <div className="text-destructive-foreground flex w-full items-center p-2">BEARS</div>
         </div>
       )}
 

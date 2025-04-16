@@ -50,7 +50,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <SheetDescription />
           </SheetHeader>
 
-          <div className="flex items-center justify-between border-y border-white/[0.03] px-4 py-3">
+          <div className="border-border/[0.05] flex items-center justify-between border-y px-4 py-3">
             <EntryCell trade={trade} />
 
             <div className="flex gap-1">
@@ -61,7 +61,9 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <p
                 className={cn(
                   "mr-1",
-                  trade.index_token.price_24h_change > 0 ? "text-positive" : "text-destructive"
+                  trade.index_token.price_24h_change > 0
+                    ? "text-positive-foreground"
+                    : "text-destructive-foreground"
                 )}
               >
                 {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
@@ -90,7 +92,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                   <p className="text-muted-foreground">Liquidation Price</p>
                   <div className="flex items-center gap-2">
                     {trade.status === TradeStatus.LIQUIDATED ? (
-                      <Badge className="bg-destructive/10 text-desbg-destructive">
+                      <Badge size="sm" variant="destructive">
                         <Skull className="size-3" />
                         Liquidated
                       </Badge>

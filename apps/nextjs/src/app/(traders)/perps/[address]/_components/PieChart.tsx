@@ -19,7 +19,7 @@ if (typeof Highcharts === "object") {
   variablePie(Highcharts)
 }
 
-const COLORS = ["#31468B", "#ACD0FB", "#384B89", "#8398DC", "#5E79D0", "#7392F6"]
+const COLORS = ["#455A38", "#629F39", "#629F39", "#A9E183", "#CBE9B7", "#DFEAD8"]
 
 type AssetIndicatorProps = {
   label?: string
@@ -90,8 +90,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
         type: "pie",
         data: data.length === 0 ? [{ label: "", x: 0, y: 1 }] : data,
         innerSize: "80%",
-        borderColor: "#1B1F30",
-        borderRadius: 0,
+        borderWidth: 0,
         colors: COLORS,
         dataLabels: { enabled: false },
       },

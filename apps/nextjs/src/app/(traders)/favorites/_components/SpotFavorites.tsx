@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { Compass, Star } from "lucide-react"
+import { Sparkle, Star } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -9,7 +9,7 @@ import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/fav
 import { useSpotsQuery } from "@shotgun/hooks/spot"
 
 import SpotTable from "../../spot/_components/SpotTable"
-import Card from "~/components/Card"
+import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Image } from "~/components/ui"
 
@@ -54,12 +54,24 @@ const SpotFavorites = () => {
       <SpotTable query={spotsQuery} isEmpty={traderAddresses?.length === 0} />
 
       <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-        <Card title="My Favorites Lists" className="min-h-0 flex-1" Icon={Star}>
+        <Card title="My Favorites Lists" className="min-h-0 flex-1">
+          <CardHeader>
+            <CardTitle>
+              <Star className="stroke-muted-foreground size-3" />
+              My Favorites Lists
+            </CardTitle>
+          </CardHeader>
           <FavoritesMenu />
         </Card>
 
         <FeatureEnabled featureFlag="QA_TESTING">
-          <Card title="Top Buys (7d)" className="min-h-0 flex-1" Icon={Compass}>
+          <Card title="Top Buys (7d)" className="min-h-0 flex-1">
+            <CardHeader>
+              <CardTitle>
+                <Sparkle className="stroke-muted-foreground size-3" />
+                Top Buys (7d)
+              </CardTitle>
+            </CardHeader>
             {mockdata2.map((token) => (
               <div className="flex justify-between px-4 py-2">
                 <div className="flex items-center gap-3">

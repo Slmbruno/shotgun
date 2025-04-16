@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { buttonVariants } from "~/components/ui/Button"
+import { Button } from "~/components/ui"
 
 export default function NotFound() {
   return (
@@ -8,9 +8,10 @@ export default function NotFound() {
       <h1 className="mt-6 text-7xl">Ooops!</h1>
       <h1 className="text-muted-foreground mt-2 mb-8">(404)</h1>
       <p className="mb-8">Seems like we couldn&apos;t find what you are looking for ...</p>
-      <Link href="/" className={buttonVariants({ variant: "default" })}>
-        Return to Homepage
-      </Link>
+
+      <Button asChild>
+        <Link href="/">Return to Homepage</Link>
+      </Button>
     </div>
   )
 }

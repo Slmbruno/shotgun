@@ -10,7 +10,7 @@ import FiltersSheet from "../perps/_components/FiltersSheet"
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
 import SpotCard, { SkeletonSpotCard } from "./_components/SpotCard"
 import SpotTable from "./_components/SpotTable"
-import Card from "~/components/Card"
+import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import {
   Select,
@@ -60,7 +60,14 @@ const SpotTradersPage = () => {
           <SpotTable query={spotQuery} />
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-            <Card title="Filters" className="min-h-0 flex-1" Icon={Filter}>
+            <Card title="Filters" className="min-h-0 flex-1">
+              <CardHeader>
+                <CardTitle>
+                  <Filter className="stroke-muted-foreground size-3" />
+                  Filters
+                </CardTitle>
+              </CardHeader>
+
               <FiltersMenu
                 filters={filters}
                 setFilters={setFilters}

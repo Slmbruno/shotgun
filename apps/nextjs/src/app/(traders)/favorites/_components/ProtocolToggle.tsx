@@ -13,8 +13,11 @@ const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKe
 
   if (availableProtocols.length === 1 && availableProtocols[0]) {
     return (
-      <Badge className="flex items-center gap-2 bg-[#181D2D] py-2">
-        <Image className="size-3" src={PROTOCOLS[availableProtocols[0]].image}></Image>
+      <Badge className="bg-muted text-foreground! flex items-center gap-2 py-2">
+        <Image
+          className="size-4 shrink-0 rounded-full"
+          src={PROTOCOLS[availableProtocols[0]].image}
+        ></Image>
         {PROTOCOLS[availableProtocols[0]].name}
       </Badge>
     )

@@ -13,8 +13,6 @@ type Props = {
 const FavoritesCell = ({ data }: Props) => {
   const wallet = useAccountStore((s) => s.wallet)
 
-  // const tableContainerRef = useTableContainer()
-
   if (wallet?.address === data.wallet_address)
     return (
       <div className="grid size-9 place-content-center p-1">
@@ -29,7 +27,6 @@ const FavoritesCell = ({ data }: Props) => {
       type={"number_buys" in data ? TraderType.SPOT : TraderType.PERPS}
       size={16}
       traderAddress={data.wallet_address}
-      // tableContainerRef={tableContainerRef}
     />
   )
 }

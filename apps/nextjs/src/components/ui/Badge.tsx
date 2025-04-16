@@ -5,18 +5,25 @@ import { cva } from "class-variance-authority"
 import { cn } from "@shotgun/utils"
 
 const badgeVariants = cva(
-  "flex items-center justify-center rounded-md px-2 py-0.5 text-xs transition-colors",
+  "flex items-center justify-center gap-0.5 rounded-md text-xs transition-colors",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground",
-        secondary: "hover:bg-secondary/80 bg-secondary text-secondary-foreground",
-        destructive: "bg-destructive text-destructive-foreground",
+        default: "bg-primary/10 text-primary",
+        secondary: "bg-secondary/10 text-secondary-foreground",
+        alert: "bg-alert/10 text-alert-foreground",
+        positive: "bg-positive/10 text-positive-foreground",
+        destructive: "bg-destructive/10 text-destructive-foreground",
         outline: "text-foreground",
+      },
+      size: {
+        sm: "px-1.5 py-0.5",
+        default: "px-2 py-1",
       },
     },
     defaultVariants: {
       variant: "default",
+      size: "default",
     },
   }
 )
@@ -25,8 +32,8 @@ export interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof badgeVariants> {}
 
-function Badge({ className, variant, ...props }: BadgeProps) {
-  return <div className={cn(badgeVariants({ variant }), className)} {...props} />
+function Badge({ className, variant, size, ...props }: BadgeProps) {
+  return <div className={cn(badgeVariants({ variant, size }), className)} {...props} />
 }
 
 export { Badge, badgeVariants }

@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { Compass, Star } from "lucide-react"
+import { Sparkle, Star } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import {
@@ -13,7 +13,7 @@ import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import { PerpsTable, TraderInsights } from "../../perps/_components"
 import PerpsCard, { SkeletonTraderCard } from "../../perps/_components/PerpsCard"
-import Card from "~/components/Card"
+import { Card, CardHeader, CardTitle } from "~/components/Card"
 
 import { TraderType } from "@shotgun/types"
 
@@ -74,11 +74,23 @@ const PerpsFavorites = () => {
 
       {isDesktop && (
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-          <Card title="My Favorites Lists" className="min-h-0 flex-1" Icon={Star}>
+          <Card title="My Favorites Lists" className="min-h-0 flex-1">
+            <CardHeader>
+              <CardTitle>
+                <Star className="stroke-muted-foreground size-3" />
+                My Favorites Lists
+              </CardTitle>
+            </CardHeader>
             <FavoritesMenu />
           </Card>
 
-          <Card title="Insights" className="min-h-0 flex-1" Icon={Compass}>
+          <Card title="Insights" className="min-h-0 flex-1">
+            <CardHeader>
+              <CardTitle>
+                <Sparkle className="stroke-muted-foreground size-3" />
+                Insights
+              </CardTitle>
+            </CardHeader>
             <TraderInsights query={insightsQuery} />
           </Card>
         </div>

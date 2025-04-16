@@ -12,17 +12,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-[linear-gradient(180deg,#6D89F9_0%,rgba(109,137,249,0.8)_100%),linear-gradient(360deg,rgba(244,244,244,0.02)_0%,rgba(244,244,244,0.04)_100%)] hover:opacity-90",
-        secondary:
-          "bg-[linear-gradient(180deg,#4E5780_0%,rgba(78,87,128,0.8)_100%)] hover:opacity-90",
-        destructive:
-          "bg-[linear-gradient(180deg,#E64457_0%,rgba(230,68,87,0.8)_100%)] hover:opacity-90",
+        default: "from-primary to-primary/80 bg-gradient-to-b hover:opacity-90",
+        secondary: "from-secondary to-secondary/80 bg-gradient-to-b hover:opacity-90",
+        "secondary/80":
+          "from-secondary to-secondary/80 bg-gradient-to-b opacity-80 hover:opacity-90",
+        destructive: "from-destructive to-destructive/80 bg-gradient-to-b hover:opacity-90",
         outline: "border-foreground/20 hover:bg-hover-secondary border",
         ghost: "hover:bg-foreground/[0.03]",
         link: "underline-offset-4 hover:underline",
-        positive:
-          "bg-[linear-gradient(180deg,#31B869_0%,rgba(49,184,105,0.8)_100%)] hover:opacity-90",
+        positive: "from-positive to-positive/80 bg-gradient-to-b hover:opacity-90",
       },
       size: {
         default: "h-9 gap-2 px-4 py-2",

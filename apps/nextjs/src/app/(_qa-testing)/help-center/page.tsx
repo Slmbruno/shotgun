@@ -1,9 +1,9 @@
 "use client"
 
 import React, { useState } from "react"
-import { Search, Shield, User } from "lucide-react"
+import { Search } from "lucide-react"
 
-import Card from "~/components/Card"
+import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { Button, Input, Separator } from "~/components/ui"
 import {
   Accordion,
@@ -36,7 +36,10 @@ const Page = () => {
 
       <section className="mt-28 flex flex-col gap-8">
         <h2 className="ml-4 text-xl">F.A.Q</h2>
-        <Card Icon={User} title="Account and Billing">
+        <Card>
+          <CardHeader>
+            <CardTitle>Account and Billing</CardTitle>
+          </CardHeader>
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger>Account Settings</AccordionTrigger>
@@ -59,7 +62,10 @@ const Page = () => {
           </Accordion>
         </Card>
 
-        <Card Icon={Shield} title="Privacy and Security">
+        <Card>
+          <CardHeader>
+            <CardTitle>Privacy and Security</CardTitle>
+          </CardHeader>
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger>Account Settings</AccordionTrigger>

@@ -22,6 +22,7 @@ interface Props<T> {
   buttonClassName?: string
 }
 
+//TODO: convert to use Radix UI
 const TabSwitch = <T extends string>({
   tabs,
   activeTab,

@@ -49,19 +49,17 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
   const pathname = usePathname()
 
   return (
-    <div className="flex h-full items-center py-1.5">
-      <Link
-        passHref
-        href={nav.route}
-        onClick={onClick}
-        className={cn(
-          "cursor-pointer whitespace-nowrap transition-colors",
-          pathname.includes(nav.route) ? "text-white" : "text-muted-foreground hover:text-white"
-        )}
-      >
-        {nav.text}
-      </Link>
-    </div>
+    <Link
+      passHref
+      href={nav.route}
+      onClick={onClick}
+      className={cn(
+        "text-muted-foreground! hover:text-foreground! cursor-pointer py-1.5 whitespace-nowrap transition-colors",
+        { "text-foreground": pathname.includes(nav.route) }
+      )}
+    >
+      {nav.text}
+    </Link>
   )
 }
 

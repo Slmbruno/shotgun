@@ -1,34 +1,65 @@
-import React from "react"
-import { LucideIcon } from "lucide-react"
+import * as React from "react"
 
 import { cn } from "@shotgun/utils"
 
-type Props = {
-  title: string
-  children: React.ReactNode
-  Icon?: LucideIcon
-  className?: string
-}
-
-function Card({ className = "", title, children, Icon }: Props) {
-  return (
+const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
     <div
+      ref={ref}
       className={cn(
-        "flex flex-col overflow-clip rounded-xl border border-white/[0.03] bg-white/[0.03]",
+        "border-border/[0.05] bg-card/[0.02] text-card-foreground relative overflow-clip rounded-md border shadow-sm",
         className
       )}
-    >
-      <header className="flex items-center justify-between border-b border-white/[0.03] px-4 py-[14px]">
-        <div className="flex items-center gap-2">
-          {Icon && <Icon className="stroke-muted-foreground size-4" />}
-
-          <p>{title}</p>
-        </div>
-      </header>
-
-      <div className="min-h-0 flex-1">{children}</div>
-    </div>
+      {...props}
+    />
   )
-}
+)
+Card.displayName = "Card"
 
-export default Card
+const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "border-border/[0.05] flex flex-col space-y-1.5 border-b px-4 py-3.5",
+        className
+      )}
+      {...props}
+    />
+  )
+)
+CardHeader.displayName = "CardHeader"
+
+const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("flex items-center gap-3 leading-none font-semibold tracking-tight", className)}
+      {...props}
+    />
+  )
+)
+CardTitle.displayName = "CardTitle"
+
+const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("text-muted-foreground text-sm", className)} {...props} />
+  )
+)
+CardDescription.displayName = "CardDescription"
+
+const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("flex flex-col p-4", className)} {...props} />
+  )
+)
+CardContent.displayName = "CardContent"
+
+const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("flex items-center p-4", className)} {...props} />
+  )
+)
+CardFooter.displayName = "CardFooter"
+
+export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }

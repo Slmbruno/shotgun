@@ -4,6 +4,7 @@ import React from "react"
 import { useParams } from "next/navigation"
 
 import PortfolioStats from "~/app/(traders)/perps/[address]/_components/PortfolioStats"
+import { Card } from "~/components/Card"
 import {
   Carousel,
   CarouselContent,
@@ -17,14 +18,6 @@ import { ChainKeys } from "@shotgun/types/chains"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import SpotTraderStats from "./SpotTraderStats"
-
-const Card = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <div className="relative flex flex-col overflow-hidden rounded-xl border border-white/[0.03] bg-white/[0.02] px-4 py-3">
-      {children}
-    </div>
-  )
-}
 
 const SpotTraderOverview = () => {
   const { address } = useParams<{ address: string }>()

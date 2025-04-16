@@ -79,13 +79,13 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
     xAxis: {
       min: 0,
       max: 360,
-      lineColor: "#21263D",
+      lineWidth: 0,
+      lineColor: "#FAFAFA0D",
       tickInterval: 360 / data.length,
-      gridLineColor: "#21263D",
+      gridLineColor: "#FAFAFA0D",
       gridLineWidth: 1,
-      gridLineDashStyle: "LongDash",
       labels: {
-        style: { color: "#ABAEB9" },
+        style: { color: "#B2B5B3" },
         formatter: function () {
           const dataPoint = data[this.pos / (360 / data.length)]
 
@@ -96,7 +96,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
     yAxis: {
       min: 0,
       max: 100,
-      gridLineColor: "#21263D",
+      gridLineColor: "#FAFAFA0D",
       gridLineInterpolation: "polygon",
       tickAmount: 1,
       showFirstLabel: false,
@@ -104,22 +104,22 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       plotLines: [
         {
           value: 25,
-          color: "#21263D",
+          color: "#FAFAFA0D",
           width: 1,
         },
         {
           value: 50,
-          color: "#21263D",
+          color: "#FAFAFA0D",
           width: 1,
         },
         {
           value: 75,
-          color: "#21263D",
+          color: "#FAFAFA0D",
           width: 1,
         },
         {
           value: 100,
-          color: "#21263D",
+          color: "#FAFAFA0D",
           width: 1,
         },
       ],
@@ -140,10 +140,14 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       series: {
         pointInterval: 360 / data.length,
         marker: {
-          enabled: false,
+          enabled: true,
+          symbol: "square",
+          radius: 2,
+          fillColor: "#97E930",
+          lineWidth: 0,
         },
-        lineWidth: 0, // Remove the outer line
-        borderWidth: 0, // Remove any border
+        lineWidth: 0,
+        borderWidth: 0,
       },
       area: {
         fillOpacity: 0.1,
@@ -153,15 +157,15 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       {
         data: data.map((item) => item.value),
         type: "area",
-        color: "#6091F1",
+        color: "#97E930",
         lineWidth: 1,
-        fillColor: "rgba(96,145,241,0.1)",
+        fillColor: "rgba(151,233,48,0.1)",
       },
     ],
   }
 
   return (
-    <div className="relative m-auto grid size-36 place-content-center">
+    <div className="relative m-auto grid size-[172px] place-content-center">
       {generalStatsQuery.isLoading ? (
         <Loader contained />
       ) : (

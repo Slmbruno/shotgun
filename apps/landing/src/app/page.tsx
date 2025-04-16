@@ -29,21 +29,17 @@ function Home() {
           <Image src="/Shotgun.Fun_Logo.svg" alt="logo" width={204} height={32} />
 
           <div className="flex items-center gap-5">
-            <Link
-              target="_blank"
-              href="https://x.com/shotgun.fun"
-              className={buttonVariants({ variant: "ghost", size: "icon" })}
-            >
-              <Image src="/X.svg" alt="logo" width={20} height={20} />
-            </Link>
-            <Link
-              target="_blank"
-              href="https://app.shotgun.fun"
-              className={buttonVariants({ variant: "default" })}
-            >
-              ENTER APP
-              <ArrowRight className="stroke-primary size-5" />
-            </Link>
+            <Button asChild variant="ghost" size="icon">
+              <Link target="_blank" href="https://x.com/shotgun.fun">
+                <Image src="/X.svg" alt="logo" width={20} height={20} />
+              </Link>
+            </Button>
+            <Button asChild variant="default">
+              <Link target="_blank" href="https://app.shotgun.fun">
+                ENTER APP
+                <ArrowRight className="stroke-primary size-5" />
+              </Link>
+            </Button>
           </div>
         </header>
 

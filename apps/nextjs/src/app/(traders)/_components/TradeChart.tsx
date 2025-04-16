@@ -9,6 +9,7 @@ import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 
 import Loader from "~/components/Loader"
 import NoDataOverlay from "~/components/NoDataOverlay"
+import { badgeVariants } from "~/components/ui/Badge"
 
 import { Trade, TradeStatus } from "@shotgun/types"
 import { TimeSeriesEvents, TimeSeriesMap, TimeSeriesPoint } from "@shotgun/types/timeSeries"
@@ -162,13 +163,12 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
 
     label1.innerText = formatCurrency(Number(point.y), { precision: 2 })
     label2.innerText = "ROI: " + formatPercentage(percentage)
-    label2.className = cn(
-      "rounded-full px-2 py-0.5 text-sm lg:text-xl",
-      percentage > 0 ? "bg-positive/10 text-positive" : "bg-destructive/10 text-destructive"
-    )
+    label2.className = badgeVariants({
+      variant: percentage > 0 ? "positive" : "destructive",
+    })
     label1.className = cn(
-      "text-lg lg:text-3xl",
-      percentage > 0 ? "text-positive" : "text-destructive"
+      "text-lg lg:text-2xl",
+      percentage > 0 ? "text-positive-foreground" : "text-destructive-foreground"
     )
   }
 
@@ -366,9 +366,11 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
   return (
     <div className="border-border-background relative flex h-60 shrink-0 flex-col border-t p-4 lg:h-80 lg:border-none">
       <div>
-        <p className="mb-1">Trade {trade.status === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}</p>
+        <p className="text-muted-foreground mb-1">
+          Trade {trade.status === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}
+        </p>
 
-        <div className="flex items-end gap-2 font-bold">
+        <div className="flex items-center gap-2 font-bold">
           <p id="label1"></p>
           <p id="label2"></p>
         </div>

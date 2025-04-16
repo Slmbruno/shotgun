@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useAllocation, useBalances, usePulsarApi } from "@shotgun/hooks/pulsar"
 
+import { CardContent } from "~/components/Card"
 import { Image, Skeleton } from "~/components/ui"
 
 import { CHAINS } from "@shotgun/constants/chains"
@@ -32,7 +33,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
   const { totalAssets, totalTokens } = useBalances(data.tokens.stats, data.integrations.stats)
 
   return (
-    <div className="flex size-full flex-col justify-between">
+    <CardContent className="size-full justify-between">
       <div>
         <div className="mb-3 flex items-center justify-between font-medium whitespace-nowrap">
           <div className="flex items-center gap-2">
@@ -111,7 +112,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
           isLoading={isLoading}
         />
       </div>
-    </div>
+    </CardContent>
   )
 }
 export default PortfolioStats
