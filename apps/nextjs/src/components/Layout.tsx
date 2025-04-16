@@ -5,7 +5,7 @@ import Header from "./Header"
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="bg-background relative flex min-h-dvh w-screen flex-col font-[family-name:var(--font-geist-sans)]">
-      <div className="to-foreground/6 from-background/0 absolute inset-0 bg-gradient-to-br from-30% to-90%" />
+      <div className="to-foreground/6 from-background/0 absolute inset-0 bg-gradient-to-br" />
       <Header />
 
       <div className="relative mt-[var(--spacing-mobile-header)] h-[calc(100vh-(var(--spacing-mobile-header)))] w-full overflow-auto lg:mt-[var(--spacing-header)] lg:h-[calc(100vh-(var(--spacing-header)))]">

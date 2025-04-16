@@ -68,7 +68,7 @@ export const columns = [
     header: () => <MinMaxPopver title="Unrealized PnL" />,
     cell: ({ row }) => {
       if (row.original.unrealized_pnl === 0 && row.original.unrealized_roi === 0) {
-        return <Badge className="bg-destructive/10 text-destructive">SOLD ALL</Badge>
+        return <Badge variant="destructive">SOLD ALL</Badge>
       }
 
       return (
@@ -84,7 +84,7 @@ export const columns = [
     header: () => <MinMaxPopver title="Realized PnL" />,
     cell: ({ row }) => {
       if (row.original.realized_pnl === 0 && row.original.realized_roi === 0) {
-        return <Badge className="bg-positive/10 text-positive">HODL</Badge>
+        return <Badge variant="positive">HODL</Badge>
       }
 
       return (
@@ -140,11 +140,11 @@ export const columns = [
     header: () => <MinMaxPopver title="30d Txs" />,
     cell: ({ row }) => (
       <div className="text-muted-foreground">
-        <span className="text-positive">
+        <span className="text-positive-foreground">
           {formatAmount(row.original.thirty_day_txs.buy, { decimals: 0 })}
         </span>
         {" / "}
-        <span className="text-destructive">
+        <span className="text-destructive-foreground">
           {formatAmount(row.original.thirty_day_txs.buy, { decimals: 0 })}
         </span>
       </div>

@@ -22,14 +22,14 @@ const EntryCell = ({ trade, denom = true }: Props) => {
 
   return (
     <div className="flex shrink-0 items-center">
-      <Badge variant={trade.is_long ? "default" : "destructive"} className="mr-2 size-5">
+      <Badge variant={trade.is_long ? "positive" : "destructive"}>
         {isDesktop ? (trade.is_long ? "L" : "S") : trade.is_long ? "L" : "S"}
       </Badge>
 
       <Image
         alt=""
         src={trade.index_token.image ?? undefined}
-        className="size-5 shrink-0 rounded-full"
+        className="ml-2 size-5 shrink-0 rounded-full"
       />
 
       {denom && <p className="ml-1">{trade.index_token.denom}</p>}

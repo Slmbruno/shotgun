@@ -10,7 +10,6 @@ import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { TradeActivity } from "@shotgun/types/spot"
-import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeActivity>()
@@ -43,21 +42,14 @@ export const columns = [
     header: "Token",
     cell: ({ row }) => (
       <div className="flex shrink-0 items-center">
-        <Badge
-          className={cn(
-            "mr-2 size-5",
-            row.original.action_type === "BUY"
-              ? "bg-positive/10 text-positive"
-              : "bg-destructive/10 text-destructive"
-          )}
-        >
+        <Badge size="sm" variant={row.original.action_type === "BUY" ? "positive" : "destructive"}>
           {row.original.action_type === "BUY" ? "B" : "S"}
         </Badge>
 
         <Image
           alt=""
           src={row.original.token.image ?? undefined}
-          className="size-5 shrink-0 rounded-full"
+          className="ml-2 size-5 shrink-0 rounded-full"
         />
 
         <p className="ml-1">{row.original.token.denom}</p>
@@ -67,19 +59,13 @@ export const columns = [
   columnHelper.accessor("amount", {
     id: "Total USD",
     header: () => <MinMaxPopver title="Total USD" />,
-    cell: ({ row }) => (
-      <Cell
-        value={row.original.amount * row.original.price}
-        className="text-muted-foreground"
-        colorCoded={false}
-      />
-    ),
+    cell: ({ row }) => <Cell value={row.original.amount * row.original.price} colorCoded={false} />,
   }),
   columnHelper.accessor("amount", {
     id: "Token Amount",
     header: () => <MinMaxPopver title="Token Amount" />,
     cell: ({ row }) => (
-      <p className="text-muted-foreground">
+      <p>
         {formatAmount(row.original.amount, { abbreviate: true })} {row.original.token.denom}
       </p>
     ),
@@ -87,14 +73,7 @@ export const columns = [
   columnHelper.accessor("price", {
     id: "Price",
     header: () => <MinMaxPopver title="Price" />,
-    cell: ({ row }) => (
-      <Cell
-        value={row.original.price}
-        precision={5}
-        className="text-muted-foreground"
-        colorCoded={false}
-      />
-    ),
+    cell: ({ row }) => <Cell value={row.original.price} precision={5} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "Actions",

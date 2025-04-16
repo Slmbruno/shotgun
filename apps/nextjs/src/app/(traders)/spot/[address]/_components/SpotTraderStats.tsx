@@ -6,8 +6,10 @@ import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
 import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
 import useSpotAvailableTiersQuery from "node_modules/@shotgun/hooks/src/spot/useSpotAvailableTiersQuery"
 
+import { CardContent } from "~/components/Card"
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 import {
   Select,
   SelectContent,
@@ -18,7 +20,7 @@ import {
 
 import { SpotTier, spotTierLabelMap, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { cn, getTimeDifference } from "@shotgun/utils"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
@@ -51,7 +53,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
   })
 
   return (
-    <>
+    <CardContent>
       <div className="flex justify-between">
         <p className="font-medium">Realised PnL</p>
 
@@ -60,9 +62,10 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           disabled={availableTiers.isLoading}
           onValueChange={(val) => setParams({ tier: val as SpotTier })}
         >
-          <SelectTrigger size="sm" className="">
+          <SelectTrigger>
             <SelectValue placeholder="Tier" />
           </SelectTrigger>
+
           <SelectContent align="end">
             {Object.values(SpotTier).map((entry) => (
               <SelectItem
@@ -88,15 +91,9 @@ const SpotTraderStats = ({ address }: { address: string }) => {
             />
           )}
 
-          <div
-            className={cn("flex h-fit rounded-md px-1 py-0.5", {
-              ["bg-destructive/10 text-destructive"]: Number(statsQuery.data?.roi) < 0,
-              ["bg-muted-foreground/10"]: Number(statsQuery.data?.roi) === 0,
-              ["bg-positive/10 text-positive"]: Number(statsQuery.data?.roi) > 0,
-            })}
-          >
+          <Badge size="sm" variant={Number(statsQuery.data?.roi) < 0 ? "destructive" : "positive"}>
             ROI: <Cell value={statsQuery.data?.roi} percentage />
-          </div>
+          </Badge>
         </div>
       </div>
 
@@ -214,7 +211,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           )}
         </div>
       </div>
-    </>
+    </CardContent>
   )
 }
 

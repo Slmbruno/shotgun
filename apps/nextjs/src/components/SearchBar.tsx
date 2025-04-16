@@ -7,8 +7,6 @@ import { useDebounce } from "@shotgun/hooks"
 import { usePerpsSearchQuery } from "@shotgun/hooks/perps"
 import { useSpotSearchQuery } from "@shotgun/hooks/spot"
 
-import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
-
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -17,7 +15,14 @@ import { perpsApiBaseUrl, spotApiBaseUrl } from "~/constants"
 import Loader from "./Loader"
 import { Input } from "./ui"
 import { Badge } from "./ui/Badge"
-import { Dialog, DialogContent, DialogTrigger } from "./ui/Dialog"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "./ui/Dialog"
 
 const SearchBar = () => {
   const [isLoading, setIsLoading] = useState(false)
@@ -37,8 +42,18 @@ const SearchBar = () => {
 
   const debouncedInput = useDebounce(query, 500)
 
-  const spotQuery = useSpotSearchQuery(spotApiBaseUrl, debouncedInput)
-  const perpsQuery = usePerpsSearchQuery(perpsApiBaseUrl, debouncedInput)
+  const filteredHistory = useMemo(
+    () => history.filter((entry) => entry.address.includes(query)),
+    [history, query]
+  )
+
+  const shouldSearch = useMemo(
+    () => debouncedInput !== "" && !filteredHistory.some((h) => h.address === debouncedInput),
+    [debouncedInput, filteredHistory]
+  )
+
+  const spotQuery = useSpotSearchQuery(spotApiBaseUrl, shouldSearch ? debouncedInput : "")
+  const perpsQuery = usePerpsSearchQuery(perpsApiBaseUrl, shouldSearch ? debouncedInput : "")
 
   useEffect(() => {
     if ((perpsQuery.isLoading || spotQuery.isLoading) && !isLoading) {
@@ -49,11 +64,6 @@ const SearchBar = () => {
       setIsLoading(false)
     }
   }, [isLoading, perpsQuery.isLoading, spotQuery.isLoading])
-
-  const filteredHistory = useMemo(
-    () => history.filter((entry) => entry.address.includes(query)),
-    [history, query]
-  )
 
   const [open, setOpen] = React.useState(false)
 
@@ -93,124 +103,137 @@ const SearchBar = () => {
             </button>
           </DialogTrigger>
 
-          <DialogContent className="rounded-lg" closeButton={false} width="lg">
-            <div className="px-3 pt-3 not-first:*:mt-2">
-              <div className="relative">
-                <Input
-                  id={id}
-                  className="peer text-muted-foreground border-none! ps-9 pe-9"
-                  placeholder="Search for an address"
-                  inputClassname="placeholder:text-muted-foreground"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-                <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
-                  {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
-                </div>
-                <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
-                  <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
-                    ESC
-                  </kbd>
+          <DialogContent className="h-[400px] rounded-lg p-0!" closeButton={false} width="lg">
+            <DialogHeader className="hidden">
+              <DialogTitle></DialogTitle>
+              <DialogDescription></DialogDescription>
+            </DialogHeader>
+
+            <div className="flex h-full flex-col">
+              <div className="px-3 pt-3 not-first:*:mt-2">
+                <div className="relative">
+                  <Input
+                    id={id}
+                    className="peer text-muted-foreground border-none! ps-9 pe-9"
+                    placeholder="Search for an address"
+                    inputClassname="placeholder:text-muted-foreground"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                  <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
+                    {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
+                  </div>
+                  <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
+                    <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
+                      Esc
+                    </kbd>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {debouncedInput === "" ? (
-              <div className="flex flex-col gap-2 p-4">
-                <p className="text-muted-foreground/50">Recently Searched (Last 15 days)</p>
+              {debouncedInput === "" || !shouldSearch ? (
+                <div className="flex h-full flex-col gap-2 p-4">
+                  <p className="text-muted-foreground/50">Recently Searched (Last 15 days)</p>
 
-                <ul className="custom-scrollbar relative -mr-1 flex h-[320px] flex-col gap-1 overflow-y-auto pr-1">
-                  {filteredHistory.length === 0 ? (
-                    <div className="grid size-full place-content-center">
-                      <div className="text-muted-foreground/50 flex items-center gap-1">
-                        <Info size={16} />
-                        <p>No addresses searched lately</p>
+                  <ul className="custom-scrollbar relative -mr-1 flex size-full flex-col gap-1 overflow-y-auto pr-1">
+                    {filteredHistory.length === 0 ? (
+                      <div className="grid size-full place-content-center">
+                        <div className="text-muted-foreground/50 flex items-center gap-1">
+                          <Info size={16} />
+                          <p>No addresses searched lately</p>
+                        </div>
                       </div>
-                    </div>
-                  ) : (
-                    filteredHistory.map((entry, index) => (
+                    ) : (
+                      filteredHistory.map((entry, index) => (
+                        <TraderCard
+                          key={index}
+                          address={entry.address}
+                          traderType={entry.type}
+                          volume={0} // TODO
+                          hasOpenTrade={false}
+                          history
+                          onDelete={(e) => {
+                            e.stopPropagation()
+                            setHistory((prev) => [
+                              ...prev.filter((e) => e.address !== entry.address),
+                            ])
+                          }}
+                          onClick={() => {
+                            router.push(
+                              entry.type === TraderType.PERPS
+                                ? "/perps/" + entry.address
+                                : "/spot/" + entry.address
+                            )
+                            setOpen(false)
+                          }}
+                        />
+                      ))
+                    )}
+                  </ul>
+                </div>
+              ) : (
+                <div className="flex size-full flex-1 gap-2 p-4">
+                  <ul className="custom-scrollbar relative -mr-1 flex size-full flex-col gap-1 overflow-y-auto pr-1">
+                    {perpsQuery.data && (
                       <TraderCard
-                        key={index}
-                        address={entry.address}
-                        traderType={entry.type}
+                        address={perpsQuery.data}
+                        traderType={TraderType.PERPS}
                         volume={0} // TODO
                         hasOpenTrade={false}
-                        history
                         onDelete={(e) => {
                           e.stopPropagation()
-                          setHistory((prev) => [...prev.filter((e) => e.address !== entry.address)])
+                          setHistory((prev) => [
+                            ...prev.filter((e) => e.address !== perpsQuery.data),
+                          ])
                         }}
                         onClick={() => {
-                          router.push(
-                            entry.type === TraderType.PERPS
-                              ? "/perps/" + entry.address
-                              : "/spot/" + entry.address
-                          )
+                          router.push("/perps/" + perpsQuery.data)
+                          setQuery("")
+                          setHistory((prev) => [
+                            ...prev,
+                            { address: perpsQuery.data, type: TraderType.PERPS },
+                          ])
                           setOpen(false)
                         }}
                       />
-                    ))
-                  )}
-                </ul>
-              </div>
-            ) : (
-              <div className="flex flex-col gap-2 p-4">
-                <ul className="custom-scrollbar relative -mr-1 flex h-[320px] flex-col gap-1 overflow-y-auto pr-1">
-                  {perpsQuery.data && (
-                    <TraderCard
-                      address={perpsQuery.data}
-                      traderType={TraderType.PERPS}
-                      volume={0} // TODO
-                      hasOpenTrade={false}
-                      onDelete={(e) => {
-                        e.stopPropagation()
-                        setHistory((prev) => [...prev.filter((e) => e.address !== perpsQuery.data)])
-                      }}
-                      onClick={() => {
-                        router.push("/perps/" + perpsQuery.data)
-                        setQuery("")
-                        setHistory((prev) => [
-                          ...prev,
-                          { address: perpsQuery.data, type: TraderType.PERPS },
-                        ])
-                        setOpen(false)
-                      }}
-                    />
-                  )}
+                    )}
 
-                  {spotQuery.data && (
-                    <TraderCard
-                      address={spotQuery.data}
-                      traderType={TraderType.SPOT}
-                      volume={0} // TODO
-                      hasOpenTrade={false}
-                      onDelete={(e) => {
-                        e.stopPropagation()
-                        setHistory((prev) => [...prev.filter((e) => e.address !== spotQuery.data)])
-                      }}
-                      onClick={() => {
-                        router.push("/spot/" + spotQuery.data)
-                        setQuery("")
-                        setHistory((prev) => [
-                          ...prev,
-                          { address: spotQuery.data, type: TraderType.SPOT },
-                        ])
-                        setOpen(false)
-                      }}
-                    />
-                  )}
+                    {spotQuery.data && (
+                      <TraderCard
+                        address={spotQuery.data}
+                        traderType={TraderType.SPOT}
+                        volume={0} // TODO
+                        hasOpenTrade={false}
+                        onDelete={(e) => {
+                          e.stopPropagation()
+                          setHistory((prev) => [
+                            ...prev.filter((e) => e.address !== spotQuery.data),
+                          ])
+                        }}
+                        onClick={() => {
+                          router.push("/spot/" + spotQuery.data)
+                          setQuery("")
+                          setHistory((prev) => [
+                            ...prev,
+                            { address: spotQuery.data, type: TraderType.SPOT },
+                          ])
+                          setOpen(false)
+                        }}
+                      />
+                    )}
 
-                  {!perpsQuery.data && !spotQuery.data && !isLoading && (
-                    <div className="grid size-full place-content-center">
-                      <div className="text-muted-foreground/50 flex items-center gap-1">
-                        <Info size={16} />
-                        <p>No Address has been found</p>
+                    {!perpsQuery.data && !spotQuery.data && !isLoading && (
+                      <div className="grid size-full place-content-center">
+                        <div className="text-muted-foreground/50 flex items-center gap-1">
+                          <Info size={16} />
+                          <p>No Address has been found</p>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </ul>
-              </div>
-            )}
+                    )}
+                  </ul>
+                </div>
+              )}
+            </div>
           </DialogContent>
         </Dialog>
       </div>
@@ -220,7 +243,6 @@ const SearchBar = () => {
 
 function TraderCard({
   address,
-  volume,
   onDelete,
   history = false,
   traderType,
@@ -240,11 +262,11 @@ function TraderCard({
       className="group flex cursor-pointer items-center justify-between rounded-md p-2 hover:bg-white/[0.03]"
     >
       <div className="flex items-start gap-[10px]">
-        <UserAvatar
-          size={40}
-          address={address}
-          volume={volume} // TODO
-          hasOpenTrade={false}
+        <div
+          className={cn("size-10 rounded-full", {
+            "bg-chart-2/10": traderType === TraderType.PERPS,
+            "bg-chart-3/10": traderType === TraderType.SPOT,
+          })}
         />
 
         <div>
@@ -252,12 +274,7 @@ function TraderCard({
           <p className="text-muted-foreground">{formatAddress(address)}</p>
         </div>
 
-        <Badge
-          className={cn({
-            "bg-[#9BEAFE]/10 text-[#9BEAFE]": traderType === TraderType.PERPS,
-            "bg-[#9BAFFE]/10 text-[#9BAFFE]": traderType === TraderType.SPOT,
-          })}
-        >
+        <Badge variant={traderType === TraderType.PERPS ? "positive" : "destructive"}>
           {traderType}
         </Badge>
       </div>

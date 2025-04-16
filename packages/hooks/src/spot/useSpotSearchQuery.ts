@@ -14,7 +14,7 @@ const useSpotSearchQuery = (baseUrl: string, address: string) => {
 
       return handleApiResponse(res)
     },
-    enabled: !!address,
+    enabled: address !== "",
   })
 }
 

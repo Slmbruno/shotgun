@@ -24,6 +24,7 @@ import {
 } from "../../components/ui/Select"
 import { GlobalReferralsTable, MyReferralsTable } from "./_components"
 import ReferralsChart from "./_components/ReferralsChart"
+import { Card, CardContent } from "~/components/Card"
 import Loader from "~/components/Loader"
 import CopyButton from "~/components/ui/CopyButton"
 
@@ -33,7 +34,7 @@ import { formatAmount } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
 
-const Card = ({ children }: { children: React.ReactNode }) => {
+const Card2 = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="relative flex flex-col overflow-hidden rounded-xl border border-white/[0.03] bg-white/[0.02] px-4 py-3">
       {children}
@@ -50,14 +51,14 @@ const GraphCard = ({
   query: UseQueryResult<ReferralTimeSeries[], Error>
   subtitle: string
 }) => (
-  <Card>
+  <Card2>
     <h2 className="mb-2 lg:text-base">{title}</h2>
     <p className="text-muted-foreground mb-4 text-xs lg:mb-6 lg:text-sm">{subtitle}</p>
 
     <div className="grid h-[400px] place-content-center">
       {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
     </div>
-  </Card>
+  </Card2>
 )
 
 const StatsCard = ({
@@ -71,7 +72,7 @@ const StatsCard = ({
   value?: number
   format?: boolean
 }) => (
-  <Card>
+  <Card2>
     <p className="text-xs lg:text-base">{title}</p>
 
     {isLoading ? (
@@ -81,7 +82,7 @@ const StatsCard = ({
         {formatAmount(value, { decimals: format ? 2 : 0 })}
       </p>
     )}
-  </Card>
+  </Card2>
 )
 
 const tabs = ["Global Referral System", "My Referrals"] as const
@@ -117,26 +118,32 @@ const ReferralsPage = () => {
           </h1>
 
           <p className="text-muted-foreground text-xs lg:text-sm">
-            {`You will receive 10% of referred users taker fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.`}
+            You will receive 10% of referred users' taker fees, less any fee discount they receive.
+            Referral rewards apply for a user's first $1B in volume and referral discounts apply for
+            a user's first $25M in volume.
           </p>
         </div>
 
-        <div className="flex flex-1 p-4 lg:justify-end lg:p-0">
-          <div className="w-full max-w-[500px]">
-            <p className="mb-3 text-xs lg:text-base">Share your referral link:</p>
+        <div className="flex flex-1 justify-end">
+          <Card className="from-primary/0 to-primary/10 w-fit bg-gradient-to-br">
+            <CardContent>
+              <div className="w-full max-w-[500px]">
+                <p className="mb-3 text-xs lg:text-base">Share your referral link:</p>
 
-            <div className="flex w-full items-center justify-between rounded-xl bg-[#20253C] px-4 py-[10px] hover:bg-white/5">
-              {affiliateQuery.isLoading ? (
-                <Skeleton className="h-6 w-60" />
-              ) : (
-                <p className="text-muted-foreground truncate text-xs lg:text-base">
-                  {referralLink}
-                </p>
-              )}
+                <div className="border-primary/20 flex w-full items-center justify-between rounded-xl border p-2">
+                  {affiliateQuery.isLoading ? (
+                    <Skeleton className="h-6 w-60" />
+                  ) : (
+                    <p className="text-muted-foreground truncate text-xs lg:text-base">
+                      {referralLink}
+                    </p>
+                  )}
 
-              <CopyButton text={referralLink} className="text-primary!" />
-            </div>
-          </div>
+                  <CopyButton text={referralLink} className="text-primary!" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
 

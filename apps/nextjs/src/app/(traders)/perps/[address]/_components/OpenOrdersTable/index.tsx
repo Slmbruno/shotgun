@@ -129,12 +129,12 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "open_block_time" ? "w-36" : "min-w-36 flex-1", {
+                  className={cn(header.id === "Date" ? "w-36" : "min-w-36 flex-1", {
                     ["justify-end"]:
                       header.id !== "Entry" &&
                       header.id !== "Protocol" &&
                       header.id !== "Type" &&
-                      header.id !== "open_block_time",
+                      header.id !== "Date",
                   })}
                 />
               ))}
@@ -151,16 +151,13 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(
-                      cell.column.id === "open_block_time" ? "w-36" : "min-w-36 flex-1",
-                      {
-                        ["justify-end"]:
-                          cell.column.id !== "Entry" &&
-                          cell.column.id !== "Protocol" &&
-                          cell.column.id !== "Type" &&
-                          cell.column.id !== "open_block_time",
-                      }
-                    )}
+                    className={cn(cell.column.id === "Date" ? "w-36" : "min-w-36 flex-1", {
+                      ["justify-end"]:
+                        cell.column.id !== "Entry" &&
+                        cell.column.id !== "Protocol" &&
+                        cell.column.id !== "Type" &&
+                        cell.column.id !== "Date",
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>

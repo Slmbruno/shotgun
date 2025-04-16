@@ -8,6 +8,7 @@ import { usePerpsAvailableTiersQuery, useTierStatsQuery } from "@shotgun/hooks/p
 
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 import {
   Select,
   SelectContent,
@@ -17,7 +18,7 @@ import {
 } from "~/components/ui/Select"
 
 import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
-import { cn, getTimeDifference } from "@shotgun/utils"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
@@ -59,7 +60,7 @@ const PerpTraderStats = () => {
           disabled={availableTiers.isLoading}
           onValueChange={(val) => setParams({ tier: val as Tier })}
         >
-          <SelectTrigger className="">
+          <SelectTrigger>
             <SelectValue placeholder="Tier" />
           </SelectTrigger>
           <SelectContent align="end">
@@ -87,16 +88,12 @@ const PerpTraderStats = () => {
             />
           )}
 
-          <div
-            className={cn("flex h-fit rounded-md px-1 py-0.5", {
-              ["bg-destructive/10 text-destructive-foreground"]:
-                Number(tierStatsQuery.data?.roi) < 0,
-              ["bg-muted-foreground/10"]: Number(tierStatsQuery.data?.roi) === 0,
-              ["text-positive-foreground bg-positive/10"]: Number(tierStatsQuery.data?.roi) > 0,
-            })}
+          <Badge
+            size="sm"
+            variant={Number(tierStatsQuery.data?.roi) < 0 ? "destructive" : "positive"}
           >
             ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
-          </div>
+          </Badge>
         </div>
 
         <PnLTimeSeries />
