@@ -14,7 +14,7 @@ import {
 
 import { FeatureCard } from "./components/FeatureCard"
 import MarketLogo from "./components/MarketLogo"
-import { Button, buttonVariants } from "./components/ui/button"
+import { Button, buttonVariants } from "./components/ui/uiButton"
 
 export const metadata: Metadata = {
   title: "Shotgun.fun",
