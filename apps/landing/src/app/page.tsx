@@ -14,11 +14,20 @@ import {
 
 import { FeatureCard } from "./components/FeatureCard"
 import MarketLogo from "./components/MarketLogo"
-import { Button, buttonVariants } from "./components/ui/uiButton"
+import { Button, buttonVariants } from "./components/ui/Button"
 
 export const metadata: Metadata = {
   title: "Shotgun.fun",
   description: "Trade like a pro",
+}
+
+const Tag = ({ name }: { name: string }) => {
+  return (
+    <div className="bg-primary invisible relative mt-2 grid h-10 place-content-center rounded-full px-5 text-black peer-hover:visible">
+      <div className="bg-primary absolute -top-[8px] left-1/2 size-5 -translate-x-1/2 rotate-45 rounded-sm" />
+      <p className="text-center font-bold whitespace-nowrap">{name}</p>
+    </div>
+  )
 }
 
 function Home() {
@@ -34,27 +43,37 @@ function Home() {
                 <Image src="/X.svg" alt="logo" width={20} height={20} />
               </Link>
             </Button>
-            <Button asChild variant="default">
-              <Link target="_blank" href="https://app.shotgun.fun">
+
+            <Link
+              target="_blank"
+              href="https://app.shotgun.fun"
+              className="group relative inline-block inline-flex h-10 items-center justify-start gap-2 overflow-hidden rounded-md bg-[#222223] px-4 py-2"
+            >
+              {/* <span className="bg-primary absolute top-0 left-0 h-32 w-32 translate-x-12 -translate-y-2 opacity-[3%]"></span> */}
+              <span className="bg-primary absolute top-0 left-0 -mt-1 h-48 w-48 -translate-x-56 -translate-y-24 opacity-100 transition-all duration-500 ease-in-out group-hover:-translate-x-8"></span>
+              <span className="relative w-full text-left text-sm font-semibold text-white transition-colors duration-200 ease-in-out group-hover:text-[#090909]">
                 ENTER APP
-                <ArrowRight className="stroke-primary size-5" />
-              </Link>
-            </Button>
+              </span>
+              <ArrowRight className="stroke-primary relative size-5 group-hover:stroke-[#090909]" />
+
+              <span className="absolute inset-0 rounded-full"></span>
+            </Link>
           </div>
         </header>
 
-        <main className="relative top-1/10 flex flex-col 2xl:gap-10">
-          <h1 className="via-primary mx-auto max-w-[90vw] bg-gradient-to-r from-[#00010000] to-[#00010000] bg-clip-text text-[10vw] font-semibold whitespace-nowrap text-transparent">
-            TRADE LIKE A PRO
+        <main className="relative top-1/10 flex flex-col">
+          <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] font-semibold whitespace-nowrap text-transparent">
+            TRADE LIKE a PRO
           </h1>
 
           <div className="mx-auto w-2/3 gap-10">
-            <div className="flex gap-5">
-              <p className="max-w-3xs text-[#B2BAC7]">
-                <span className="font-semibold">FIND TRADERS</span> ON THE TERMINAL
+            <div className="flex w-full gap-5 text-lg">
+              <p className="text-muted-foreground max-w-sm flex-1">
+                <span className="font-extrabold">FOLLOW HIGH PERFORMANCE WALLETS</span> AND COPY
+                THEIR MOVES EFFORTLESSLY.
               </p>
-              <p className="max-w-3xs text-[#B2BAC7]">
-                <span className="font-semibold">COPY TRADES</span> WITH THE TELEGRAM BOT
+              <p className="text-muted-foreground max-w-3xs flex-1">
+                <span className="font-extrabold">START EARNING </span> LIKE TOP TRADERS.
               </p>
             </div>
 
@@ -84,21 +103,21 @@ function Home() {
         </footer>
       </section>
 
-      <div className="relative mx-auto flex h-screen w-full flex-col gap-40 bg-black pt-40 pb-48">
+      <div className="relative mx-auto flex min-h-screen w-full flex-col gap-40 pt-40 pb-48">
         <section className="relative mx-auto flex h-full max-w-6xl flex-col">
-          <h1 className="mb-12 text-5xl font-semibold text-balance">
-            Trade like you know what’s coming.
+          <h1 className="font-funnel mb-12 text-5xl font-semibold text-balance">
+            Trade like you know what's coming.
           </h1>
 
-          <div className="relative flex h-full w-full gap-5 overflow-hidden">
-            <div className="relative flex-1 overflow-hidden rounded-md border p-8">
+          <div className="relative flex h-[520px] w-full gap-5 overflow-hidden">
+            <div className="relative h-full flex-1 overflow-hidden rounded-md border p-8">
               <div className="bg-primary/30 absolute bottom-0 left-1/2 size-[495px] -translate-x-1/2 rounded-full blur-[160px]" />
 
               <div className="flex justify-between">
                 <div className="flex w-3/4 flex-col gap-3">
-                  <h3 className="text-2xl font-bold">DISCOVER TOP TRADERS</h3>
+                  <h3 className="font-funnel text-2xl font-bold">DISCOVER TOP TRADERS</h3>
                   <p className="text-muted-foreground">
-                    Whether you’re a beginner or a seasoned trader, our data-rich terminal makes it
+                    Whether you're a beginner or a seasoned trader, our data-rich terminal makes it
                     easy to track, filter, and copy traders.
                   </p>
                 </div>
@@ -111,18 +130,18 @@ function Home() {
               <Image
                 src="/Shotgun.Fun_LP_TTerminal.png"
                 alt="logo"
-                width={680}
-                height={440}
-                className="absolute -right-12 -bottom-16"
+                width={600}
+                height={328}
+                className="absolute -right-0 -bottom-0"
               />
             </div>
 
-            <div className="relative flex-1 overflow-hidden rounded-md border p-8">
+            <div className="relative h-full max-w-7xl flex-1 overflow-hidden rounded-md border p-8">
               <div className="bg-primary/30 absolute bottom-0 left-1/2 size-[495px] -translate-x-1/2 rounded-full blur-[160px]" />
 
               <div className="flex justify-between">
                 <div className="flex w-3/4 flex-col gap-3">
-                  <h3 className="text-2xl font-bold">Copy their moves</h3>
+                  <h3 className="font-funnel text-2xl font-bold">COPY THEIR MOVES</h3>
                   <p className="text-muted-foreground">
                     Your trading sidekick, always on. Whether you're copying trades, or executing
                     your own. Do it all, on the go and on auto-pilot.
@@ -139,13 +158,13 @@ function Home() {
                 alt="logo"
                 width={360}
                 height={740}
-                className="absolute -bottom-[90%] left-5"
+                className="absolute -bottom-0 left-1/2 -translate-x-1/2"
               />
             </div>
           </div>
         </section>
       </div>
-      <div className="relative mx-auto flex w-screen flex-col gap-40 bg-white/5 pb-40">
+      <div className="relative mx-auto flex w-screen flex-col gap-40 pb-40">
         <section className="relative mx-auto flex w-full max-w-6xl flex-col">
           <Image
             src="/Shotgun.Fun_TeddyBear.png"
@@ -156,7 +175,7 @@ function Home() {
           />
 
           <header className="mx-auto mt-28 mb-24 w-2/3 text-center">
-            <h1 className="text-6xl font-semibold text-balance">
+            <h1 className="font-funnel text-6xl font-semibold text-balance">
               Everything you need to trade like an insider
             </h1>
           </header>
@@ -203,10 +222,12 @@ function Home() {
                 alt="logo"
                 width={580}
                 height={580}
-                className="absolute right-0 bottom-4"
+                className="absolute top-1/2 right-0 -translate-y-1/2"
               />
 
-              <h1 className="mb-5 text-6xl font-semibold">Start Earning Rewards</h1>
+              <h1 className="font-funnel font-funnel mb-5 text-6xl font-semibold">
+                Start Earning Rewards
+              </h1>
 
               <p>
                 Bring your friends. Copy top traders. Stack rewards. Get paid when others trade,
@@ -223,27 +244,64 @@ function Home() {
         </section>
       </div>
 
-      <section className="relative mx-auto flex w-screen flex-col bg-white/5 px-16 py-14">
+      <section className="relative mx-auto flex w-7xl flex-col px-16 py-14">
         <div className="bg-primary/10 absolute top-1/2 -left-16 size-[495px] -translate-y-1/2 rounded-full blur-[160px]" />
 
         <div className="flex flex-col gap-8">
-          <h2 className="text-5xl font-semibold">WHO'S IT FOR?</h2>
+          <h2 className="font-funnel text-5xl font-semibold">Shotgun is for...</h2>
 
           <div className="flex items-center gap-5">
-            <div className="h-[287px] w-[317px] bg-white"></div>
-            <div className="h-[287px] w-[317px] bg-white"></div>
-            <div className="h-[287px] w-[317px] bg-white"></div>
-            <div className="h-[287px] w-[317px] bg-white"></div>
-            <div className="h-[287px] w-[317px] bg-white"></div>
+            <div className="relative flex flex-col items-center">
+              <Image
+                src="/Degen_Cat.png"
+                width={281}
+                height={250}
+                alt="Degen Cat"
+                className="peer grayscale hover:grayscale-0"
+              />
+
+              <Tag name="THE DEGEN" />
+            </div>
+
+            <div className="relative flex flex-col items-center">
+              <Image
+                className="peer grayscale hover:grayscale-0"
+                src="/Newbie_Cat.png"
+                width={281}
+                height={250}
+                alt="Degen Cat"
+              />
+              <Tag name="NEWBIE" />
+            </div>
+
+            <div className="relative flex flex-col items-center">
+              <Image
+                className="peer grayscale hover:grayscale-0"
+                src="/EdgeFunder_Cat.png"
+                width={281}
+                height={250}
+                alt="DEGEN CAT"
+              />
+              <Tag name="THE EDGE FUNDER" />
+            </div>
+
+            <div className="relative flex flex-col items-center">
+              <Image
+                className="peer grayscale hover:grayscale-0"
+                src="/You_Cat.png"
+                width={281}
+                height={250}
+                alt="Degen Cat"
+              />
+              <Tag name="YOU" />
+            </div>
           </div>
         </div>
+        <div className="bg-primary mt-8 h-[2px] w-full" />
       </section>
 
-      <footer className="flex h-56 items-center justify-between px-16">
-        <div>
-          <h2 className="text-3xl font-bold">BUILT BY A TEAM OF DEFENS,</h2>
-          <h2 className="text-3xl font-bold">DESIGNED TO GIVE YOU AN EDGE.</h2>
-        </div>
+      <footer className="mx-auto flex h-56 w-7xl items-center justify-between px-16">
+        <h2 className="font-funnel text-3xl font-bold">Call shotgun and start trading.</h2>
 
         <div className="flex items-center gap-5">
           <Link
