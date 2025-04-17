@@ -103,7 +103,7 @@ function Home() {
         </footer>
       </section>
 
-      <div className="relative mx-auto flex min-h-screen w-full flex-col gap-40 pt-40 pb-48">
+      <div className="relative mx-auto flex w-full flex-col gap-40 pt-40 pb-48">
         <section className="relative mx-auto flex h-full max-w-6xl flex-col">
           <h1 className="font-funnel mb-12 text-5xl font-semibold text-balance">
             Trade like you know what's coming.
