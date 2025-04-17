@@ -133,7 +133,9 @@ const SearchBar = () => {
 
               {debouncedInput === "" || !shouldSearch ? (
                 <div className="flex h-full flex-col gap-2 p-4">
-                  <p className="text-muted-foreground/50">Recently Searched (Last 15 days)</p>
+                  {history.length !== 0 && (
+                    <p className="text-muted-foreground/50">Recently Searched (Last 15 days)</p>
+                  )}
 
                   <ul className="custom-scrollbar relative -mr-1 flex size-full flex-col gap-1 overflow-y-auto pr-1">
                     {filteredHistory.length === 0 ? (
