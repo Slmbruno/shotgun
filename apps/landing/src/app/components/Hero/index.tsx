@@ -42,12 +42,12 @@ const Hero = () => {
         </div>
       </header>
 
-      <main className="relative top-[5%] flex flex-col gap-5 md:top-1/10">
+      <main className="relative top-[5%] flex flex-col gap-5 md:top-1/10 lg:gap-9 2xl:gap-12">
         <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]">
           TRADE LIKE a PRO
         </h1>
 
-        <div className="flex flex-col gap-7 px-10 md:gap-10 md:px-14 lg:gap-12 lg:p-14 xl:p-28">
+        <div className="flex flex-col gap-7 px-10 md:gap-10 md:px-14 lg:gap-12 lg:px-14 xl:px-28">
           <div className="flex w-full flex-col gap-6 text-xs md:flex-row lg:text-lg">
             <p className="text-muted-foreground w-2/3 max-w-[180px] flex-1">
               <span className="font-extrabold">THE COPY TRADING TERMINAL</span> OF WEB3
