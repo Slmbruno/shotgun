@@ -91,7 +91,7 @@ function Home() {
         <div className="bg-primary mt-8 h-[2px] w-full" />
       </section>
 
-      <footer className="mx-auto mt-12 flex h-56 max-w-7xl flex-col items-center gap-10 px-3 md:mx-0 md:flex-row md:justify-between lg:mt-0 lg:px-12">
+      <footer className="mx-auto mt-12 flex h-56 max-w-7xl flex-col items-center gap-10 px-3 md:mx-auto md:w-full md:flex-row md:justify-between lg:mt-0 lg:px-12">
         <h2 className="font-funnel w-[228px] text-center text-2xl font-bold md:max-w-max md:text-left">
           Call shotgun and start trading.
         </h2>
