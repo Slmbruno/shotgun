@@ -30,23 +30,23 @@ const OICell = ({ data, protocol }: Props) => {
 
   return (
     <div
-      className={cn("w-full px-3 py-2 text-end", {
-        "bg-positext-positive/[0.02]": change_24h > 0,
-        "bg-positext-positive/[0.04]": change_24h > 10,
-        "bg-positext-positive/[0.08]": change_24h > 30,
+      className={cn("size-full px-3 py-2 text-end", {
+        "bg-positive/[0.02]": change_24h > 0,
+        "bg-positive/[0.04]": change_24h > 10,
+        "bg-positive/[0.08]": change_24h > 30,
         "bg-destructive/[0.02]": change_24h < 0,
         "bg-destructive/[0.04]": change_24h < -10,
         "bg-destructive/[0.08]": change_24h < -30,
       })}
     >
-      <p className="text-muted-foreground">{formatCurrency(value, { abbreviate: true })}</p>
+      <p>{formatCurrency(value, { abbreviate: true })}</p>
       <p
         className={cn("text-xs font-semibold", {
-          "text-positive": change_24h > 0,
-          "[text-shadow:0px_0px_6px_#75D99C80]": change_24h > 30,
-          "text-destructive": change_24h < 0,
-          "[text-shadow:0px_0px_6px_#EC727E80]": change_24h < -30,
           "text-muted-foreground": !change_24h,
+          "text-positive-foreground": change_24h > 0,
+          "text-destructive-foreground": change_24h < 0,
+          "[text-shadow:0px_0px_6px_#EC727E80]": change_24h < -30,
+          "[text-shadow:0px_0px_6px_#75D99C80]": change_24h > 30,
         })}
       >
         {formatPercentage(change_24h)}

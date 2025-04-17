@@ -34,8 +34,8 @@ if (typeof Highcharts === "object") {
 const Y_AXIS_OPTIONS = {
   allowDecimals: true,
   title: { text: "" },
-  gridLineColor: "#2D3247",
-  labels: { style: { color: "#A9B0D1" } },
+  gridLineColor: "#FAFAFA0A",
+  labels: { style: { color: "#4B5058" } },
 }
 
 type Props = {
@@ -81,8 +81,8 @@ const FundingRateChart = ({ token, protocols }: Props) => {
     xAxis: {
       crosshair: true,
       type: "datetime",
-      lineColor: "#A9B0D1",
-      labels: { style: { color: "#A9B0D1" } },
+      lineColor: "#2C3143",
+      labels: { style: { color: "#B2B5B3" } },
       dateTimeLabelFormats: { day: "%d %b" },
     },
     yAxis: [
@@ -126,14 +126,14 @@ const FundingRateChart = ({ token, protocols }: Props) => {
         data: entry.series,
         name: entry.name,
         zones: [
-          { value: 0, color: "#E57070", borderColor: "#E57070" },
-          { color: "#99B78E", borderColor: "#99B78E" },
+          { value: 0, color: "#E86364", borderColor: "#E86364" },
+          { color: "#A9E183", borderColor: "#A9E183" },
         ],
       })),
       {
         ...tokenPriceSeries,
         type: "line" as const,
-        color: "#C2BEF7",
+        color: "#9AFF1C",
         marker: { enabled: false },
         yAxis: 1,
         lineWidth: 1,

@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import Head from "next/head"
 import { UseQueryResult } from "@tanstack/react-query"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
@@ -111,10 +110,6 @@ const ReferralsPage = () => {
 
   return (
     <div className="max-w-container mx-auto flex w-full flex-col lg:py-10">
-      <Head>
-        <title>Referrals</title>
-      </Head>
-
       <div className="flex flex-col justify-between lg:flex-row lg:gap-6">
         <div className="flex-1 p-4 lg:p-0">
           <h1 className="mb-3 hidden text-lg font-semibold lg:block lg:text-2xl">

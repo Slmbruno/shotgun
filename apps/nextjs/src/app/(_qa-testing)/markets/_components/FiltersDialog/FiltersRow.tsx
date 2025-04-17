@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { Search } from "lucide-react"
 
-import { Image, Input, OverflowTooltip, Switch } from "~/components/ui"
+import { Button, Image, Input, OverflowTooltip, Switch } from "~/components/ui"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
@@ -78,14 +78,12 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
           )
           .sort((a, b) => a.name.localeCompare(b.name))
           .map((entry, idx) => (
-            <div
+            <Button
               key={idx}
+              variant="outline"
               onClick={() => handleItemToggle(entry.key)}
               className={cn(
-                "hover:bg-border-secondary flex h-10 cursor-pointer items-center justify-start gap-2 rounded-[10px] border px-3 py-2",
-                selectedItems.includes(entry.key)
-                  ? "border-primary bg-background"
-                  : "border-border bg-inherit"
+                selectedItems.includes(entry.key) ? "border-primary bg-background" : ""
               )}
             >
               <Image
@@ -96,7 +94,7 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
                 className="rounded-full"
               />
               <OverflowTooltip content={entry.denom ?? (entry.name || "")} className="text-sm" />
-            </div>
+            </Button>
           ))}
       </div>
     </div>

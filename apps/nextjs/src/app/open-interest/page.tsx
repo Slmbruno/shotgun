@@ -1,6 +1,5 @@
 "use client"
 
-import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import { OIStats } from "./_components"
@@ -23,10 +22,6 @@ function OpenInterest() {
 
   return (
     <div className="relative flex w-full flex-col lg:p-5">
-      <Head>
-        <title>Open Interest</title>
-      </Head>
-
       <h1 className="hidden text-lg font-semibold lg:mb-7 lg:block lg:text-2xl">Open Interest</h1>
 
       <div className="mb-3 flex items-center justify-between">

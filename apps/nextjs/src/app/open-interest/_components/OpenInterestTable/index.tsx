@@ -96,7 +96,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
               src={row.original.token.image ?? undefined}
               className="size-4 rounded-full"
             />
-            <p>{row.original.token.denom}</p>
+            <p className="text-muted-foreground">{row.original.token.denom}</p>
           </div>
         ),
       }),
@@ -214,15 +214,17 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
 
             <TableBody>
               {table.getRowModel().rows.length ? (
-                table.getRowModel().rows.map((row, index) => (
+                table.getRowModel().rows.map((row) => (
                   <tr key={row.id} className="flex w-full">
                     {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
-                        className={cn("flex min-w-[136px] flex-1 items-center truncate", {
-                          ["justify-end"]: cell.column.id !== "Token",
-                          "border-t border-white/[0.03]": index > 0,
-                        })}
+                        className={cn(
+                          "border-border/[0.05] flex min-w-[136px] flex-1 items-center truncate border",
+                          {
+                            ["justify-end"]: cell.column.id !== "Token",
+                          }
+                        )}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>

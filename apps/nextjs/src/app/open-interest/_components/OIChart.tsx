@@ -29,8 +29,13 @@ if (typeof Highcharts === "object") {
 }
 
 export const COLORS = [
-  "#FAA0A0",
-  "#FBACF7",
+  "#ACDF94",
+  "#9596D1",
+  "#D9C467",
+  "#C56195",
+  "#CA8672",
+  "#BA5051",
+  //
   "#D09DF8",
   "#B7ACFB",
   "#ACD0FB",
@@ -55,8 +60,8 @@ const yAxisOptions = {
   min: 0,
   allowDecimals: false,
   title: { text: "" },
-  gridLineColor: "#2D3247",
-  labels: { style: { color: "#A9B0D1" } },
+  gridLineColor: "#FAFAFA0A",
+  labels: { style: { color: "#B2B5B3" } },
 }
 
 type Props = {
@@ -116,7 +121,7 @@ const OIChart = ({ protocols, token }: Props) => {
       xAxis: {
         type: "datetime",
         crosshair: true,
-        labels: { style: { color: "#A9B0D1" } },
+        labels: { style: { color: "#B2B5B3" } },
         dateTimeLabelFormats: { day: "%d %b" },
       },
       yAxis: [
@@ -136,7 +141,7 @@ const OIChart = ({ protocols, token }: Props) => {
         {
           ...tokenPriceSeries,
           type: "line" as const,
-          color: "#C4FFAF",
+          color: "#9AFF1C",
           marker: { enabled: false },
           yAxis: 1,
           lineWidth: 1,

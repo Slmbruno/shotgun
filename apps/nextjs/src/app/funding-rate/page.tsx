@@ -1,6 +1,5 @@
 "use client"
 
-import Head from "next/head"
 import { parseAsArrayOf, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import Combobox from "../open-interest/_components/Combobox"
@@ -26,10 +25,6 @@ function FundingRate() {
 
   return (
     <div className="relative flex w-full flex-col lg:p-5">
-      <Head>
-        <title>Funding Rate</title>
-      </Head>
-
       <FeatureEnabled featureFlag="QA_TESTING">
         <Heatmap />
       </FeatureEnabled>

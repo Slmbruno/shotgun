@@ -22,7 +22,6 @@ import {
   TableFallback,
   TableFooter,
   TableHeader,
-  TableWrapper,
 } from "../../../../components/ui/Table"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
@@ -97,7 +96,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
               src={row.original.token.image ?? undefined}
               className="size-4 rounded-full"
             />
-            <p>{row.original.token.denom}</p>
+            <p className="text-muted-foreground">{row.original.token.denom}</p>
           </div>
         ),
       }),
@@ -169,7 +168,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
         </div>
       </div>
 
-      <TableWrapper>
+      <div className="bg-card/[0.02] border-border/[0.05] relative flex size-full flex-col overflow-auto border lg:rounded-md">
         <div className="custom-scrollbar relative size-full overflow-auto">
           <table className="size-full border-collapse">
             <TableHeader>
@@ -180,7 +179,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                       key={header.id}
                       colSpan={header.colSpan}
                       className={cn(
-                        "text-muted-foreground flex min-w-[136px] flex-1 truncate px-3 py-1.5 font-normal lg:px-3 lg:py-2 lg:leading-none",
+                        "text-muted-foreground border-border/[0.05] flex min-w-[136px] flex-1 truncate border px-3 py-1.5 font-normal lg:px-3 lg:py-2 lg:leading-none",
                         { ["justify-end"]: header.id !== "Token" }
                       )}
                     >
@@ -201,18 +200,19 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                 </HeaderTableRow>
               ))}
             </TableHeader>
-
+          </table>
+          <table>
             <TableBody>
               {table.getRowModel().rows.length ? (
                 table.getRowModel().rows.map((row) => (
                   <tr key={row.id} className="flex w-full">
-                    {row.getVisibleCells().map((cell, index) => (
+                    {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
-                        className={cn("flex min-w-[136px] flex-1 items-center truncate", {
-                          ["justify-end"]: cell.column.id !== "Token",
-                          "border-t border-white/[0.03]": index > 0,
-                        })}
+                        className={cn(
+                          "border-border/[0.05] flex min-w-[136px] flex-1 items-center truncate border",
+                          { ["justify-end"]: cell.column.id !== "Token" }
+                        )}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>
@@ -236,7 +236,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
           showTotal={false}
           showPageSize={false}
         />
-      </TableWrapper>
+      </div>
     </>
   )
 }
