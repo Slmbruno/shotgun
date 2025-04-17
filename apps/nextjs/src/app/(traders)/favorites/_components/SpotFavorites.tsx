@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { Sparkle, Star } from "lucide-react"
+import { Sparkles, Star } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -57,7 +57,7 @@ const SpotFavorites = () => {
         <Card title="My Favorites Lists" className="min-h-0 flex-1">
           <CardHeader>
             <CardTitle>
-              <Star className="stroke-muted-foreground size-3" />
+              <Star className="stroke-muted-foreground size-4" />
               My Favorites Lists
             </CardTitle>
           </CardHeader>
@@ -68,7 +68,7 @@ const SpotFavorites = () => {
           <Card title="Top Buys (7d)" className="min-h-0 flex-1">
             <CardHeader>
               <CardTitle>
-                <Sparkle className="stroke-muted-foreground size-3" />
+                <Sparkles className="stroke-muted-foreground size-4" />
                 Top Buys (7d)
               </CardTitle>
             </CardHeader>

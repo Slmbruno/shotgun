@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { Sparkle, Star } from "lucide-react"
+import { Sparkles, Star } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import {
@@ -77,7 +77,7 @@ const PerpsFavorites = () => {
           <Card title="My Favorites Lists" className="min-h-0 flex-1">
             <CardHeader>
               <CardTitle>
-                <Star className="stroke-muted-foreground size-3" />
+                <Star className="stroke-muted-foreground size-4" />
                 My Favorites Lists
               </CardTitle>
             </CardHeader>
@@ -87,7 +87,7 @@ const PerpsFavorites = () => {
           <Card title="Insights" className="min-h-0 flex-1">
             <CardHeader>
               <CardTitle>
-                <Sparkle className="stroke-muted-foreground size-3" />
+                <Sparkles size={16} className="stroke-muted-foreground size-4" />
                 Insights
               </CardTitle>
             </CardHeader>

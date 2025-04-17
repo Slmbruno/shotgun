@@ -136,6 +136,8 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
                   colSpan={header.colSpan}
                   onClick={() => onHeaderClick(header.id)}
                   className={cn({
+                    "w-8": header.id === "Favorites",
+
                     "min-w-28 flex-1": header.id === "Copy",
                     "min-w-36 flex-1": header.id !== "Copy" && header.id !== "Favorites",
                     "justify-end":

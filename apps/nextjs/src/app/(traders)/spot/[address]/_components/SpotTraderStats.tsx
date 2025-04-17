@@ -127,9 +127,12 @@ const SpotTraderStats = ({ address }: { address: string }) => {
               <div className="flex items-end">
                 <p className="pr-2">{Number(statsQuery.data?.total_trades)} </p>
                 <p className="text-xxs text-muted-foreground">
-                  <span className="text-positive">{statsQuery.data?.number_buys}</span>
+                  <span className="text-positive-foreground">{statsQuery.data?.number_buys}</span>
                   {" / "}
-                  <span className="text-destructive"> {statsQuery.data?.number_sells}</span>
+                  <span className="text-destructive-foreground">
+                    {" "}
+                    {statsQuery.data?.number_sells}
+                  </span>
                 </p>
               </div>
             )}

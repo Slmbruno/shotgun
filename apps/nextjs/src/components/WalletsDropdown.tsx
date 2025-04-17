@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ChevronDown, Plus, Wallet } from "lucide-react"
 
+import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -107,10 +108,10 @@ const WalletsDropdown = () => {
 
           <Separator />
 
-          <div className="w-full p-3">
+          <div className="w-full pt-1">
             <Link
               href="/settings?tab=wallet-management"
-              className={buttonVariants({ variant: "outline" })}
+              className={cn(buttonVariants({ variant: "outline" }), "w-full")}
             >
               <Plus size={16} />
               <span className="text- bg-muted-foreground text-sm font-medium">Add Wallet</span>

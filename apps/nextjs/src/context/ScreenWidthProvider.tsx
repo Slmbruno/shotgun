@@ -27,7 +27,7 @@ export const ScreenWidthProvider = ({ children }: { children: ReactNode }) => {
   //TODO: check
   if (isDesktop === null) {
     return (
-      <div className="relative h-dvh w-screen bg-[radial-gradient(167%_141%_at_100%_100%,_rgba(92,_124,_237,_0.1)_0%,_rgba(92,_124,_237,0)_100%)]">
+      <div className="to-foreground/6 from-background/0 bg-background relative h-dvh w-screen bg-gradient-to-br">
         <Loader contained />
       </div>
     )

@@ -12,7 +12,7 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import { CardFooter } from "~/components/Card"
+import { CardContent, CardFooter } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button, Separator, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
@@ -157,19 +157,19 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   }
 
   return (
-    <div className="relative flex h-full flex-col">
+    <CardContent className="relative flex min-h-0 flex-1 flex-col !p-0">
       {!isDesktop && modal && (
         <DialogHeader>
           <DialogTitle>Filters</DialogTitle>
         </DialogHeader>
       )}
 
-      <div className="custom-scrollbar min-h-0 flex-1 overflow-auto">
+      <div className="custom-scrollbar h-full overflow-auto">
         {!isSpot && (
-          <div className="flex w-full items-center justify-between gap-4 px-4 py-2">
+          <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
             <p className="text-muted-foreground">Open Orders</p>
 
-            <div className="grid h-9 place-content-center">
+            <div className="grid place-content-center">
               <Switch
                 checked={isOpenOrders}
                 onCheckedChange={() => setIsOpenOrders((prev) => !prev)}
@@ -178,7 +178,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           </div>
         )}
 
-        <div className="flex w-full items-center gap-4 px-4 py-3">
+        <div className="flex w-full items-center gap-4 px-4 py-2">
           <p className="text-muted-foreground flex-1">Data Since</p>
 
           <div className="flex-1">
@@ -201,7 +201,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
         </div>
 
         {!isSpot && (
-          <div className="flex w-full items-center gap-4 px-4 py-3">
+          <div className="flex w-full items-center gap-4 px-4 py-2">
             <p className="text-muted-foreground flex-1">Protocols</p>
 
             <div className="flex-1">
@@ -247,7 +247,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           Save
         </Button>
       </CardFooter>
-    </div>
+    </CardContent>
   )
 }
 

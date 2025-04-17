@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { Filter, Sparkle } from "lucide-react"
+import { Filter, Sparkles } from "lucide-react"
 
 import usePerpsQueryState from "./_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
@@ -68,13 +68,14 @@ const PerpsPage = () => {
           <PerpsTable query={perpsQuery} />
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-            <Card title="Filters" className="min-h-0 flex-1">
+            <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
-                  <Filter className="stroke-muted-foreground size-3" />
+                  <Filter className="stroke-muted-foreground size-4" />
                   Filters
                 </CardTitle>
               </CardHeader>
+
               <FiltersMenu
                 defaults={PERPS_FILTERS_DEFAULTS}
                 filters={filters}
@@ -86,7 +87,7 @@ const PerpsPage = () => {
             <Card title="Insights" className="max-h-[501px] min-h-0 flex-1">
               <CardHeader>
                 <CardTitle>
-                  <Sparkle className="stroke-muted-foreground size-3" />
+                  <Sparkles className="stroke-muted-foreground size-4" />
                   Insights
                 </CardTitle>
               </CardHeader>

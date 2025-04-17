@@ -17,7 +17,7 @@ const buttonVariants = cva(
         "secondary/80":
           "from-secondary to-secondary/80 bg-gradient-to-b opacity-80 hover:opacity-90",
         destructive: "from-destructive to-destructive/80 bg-gradient-to-b hover:opacity-90",
-        outline: "border-foreground/20 hover:bg-hover-secondary border",
+        outline: "border-foreground/20 hover:bg-accent/[0.04] border",
         ghost: "hover:bg-foreground/[0.03]",
         link: "underline-offset-4 hover:underline",
         positive: "from-positive to-positive/80 bg-gradient-to-b hover:opacity-90",

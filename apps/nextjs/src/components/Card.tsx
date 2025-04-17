@@ -34,7 +34,7 @@ const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivE
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("flex items-center gap-3 leading-none font-semibold tracking-tight", className)}
+      className={cn("flex items-center gap-2 leading-none tracking-tight", className)}
       {...props}
     />
   )
