@@ -20,7 +20,7 @@ const Hero = () => {
 
         <div className="flex items-center gap-5">
           <Button asChild variant="ghost" size="icon" className="hidden lg:block">
-            <Link target="_blank" href="https://x.com/shotgun.fun">
+            <Link target="_blank" href="https://x.com/shotgundotfun">
               <Image src="/X.svg" alt="logo" width={20} height={20} />
             </Link>
           </Button>

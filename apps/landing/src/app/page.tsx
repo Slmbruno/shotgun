@@ -202,13 +202,13 @@ function Home() {
 
             <div className="relative flex shrink-0 flex-col items-center">
               <Image
-                src="/EdgeFunder_Cat.png"
+                src="/HedgeFunder_Cat.png"
                 width={281}
                 height={250}
-                alt="Edge Funder Cat"
+                alt="Hedge Funder Cat"
                 className="peer hover:grayscale-0 lg:grayscale"
               />
-              <Tag name="THE EDGE FUNDER" />
+              <Tag name="THE HEDGE FUNDER" />
             </div>
 
             <div className="relative flex shrink-0 flex-col items-center">
@@ -235,7 +235,7 @@ function Home() {
         <div className="flex items-center gap-5">
           <Link
             target="_blank"
-            href="https://x.com/shotgun.fun"
+            href="https://x.com/shotgundotfun"
             className={buttonVariants({ variant: "ghost", size: "icon" })}
           >
             <Image src="/X.svg" alt="logo" width={20} height={20} />
