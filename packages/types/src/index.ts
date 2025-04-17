@@ -200,7 +200,7 @@ export interface TraderGeneralStats {
 
 export const statsKeysLabelMap: Record<TierStatsKeys, string> = {
   tier: "",
-  first_open_trade: "Runtime",
+  first_open_trade: "First Trade",
   last_closed_trade: "Last Trade",
   pnl: "PnL",
   pnl_ratio: "PnL Ratio",

@@ -24,10 +24,10 @@ export type PerpsStoreState = {
 
 const initialState: Omit<PerpsStoreState, "actions"> = {
   filters: {
-    [PerpsFilterKey.FIRST_OPEN_TRADE]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.FIRST_OPEN_TRADE],
     [PerpsFilterKey.AVG_VOLUME]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.AVG_VOLUME],
     [PerpsFilterKey.TRADE_COUNT]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.TRADE_COUNT],
     [PerpsFilterKey.WIN_RATE]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.WIN_RATE],
+    [PerpsFilterKey.FIRST_OPEN_TRADE]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.FIRST_OPEN_TRADE],
   },
   pagination: [[]],
 }

@@ -58,13 +58,6 @@ export const SPOT_FILTERS_DEFAULTS: Filters<SpotFilterKey> = {
 }
 
 export const PERPS_FILTERS_DEFAULTS: Filters<PerpsFilterKey> = {
-  [PerpsFilterKey.FIRST_OPEN_TRADE]: {
-    filter: PerpsFilterKey.FIRST_OPEN_TRADE,
-    type: FilterType.GREATER_THAN_EQUALS,
-    isActive: true,
-    value: 10,
-    symbol: FILTER_SYMBOL.DAY,
-  },
   [PerpsFilterKey.TRADE_COUNT]: {
     filter: PerpsFilterKey.TRADE_COUNT,
     type: FilterType.GREATER_THAN_EQUALS,
@@ -140,5 +133,12 @@ export const PERPS_FILTERS_DEFAULTS: Filters<PerpsFilterKey> = {
     isActive: false,
     value: 20,
     symbol: FILTER_SYMBOL.MULTIPLIER,
+  },
+  [PerpsFilterKey.FIRST_OPEN_TRADE]: {
+    filter: PerpsFilterKey.FIRST_OPEN_TRADE,
+    type: FilterType.GREATER_THAN_EQUALS,
+    isActive: false,
+    value: 10,
+    symbol: FILTER_SYMBOL.DAY,
   },
 }
