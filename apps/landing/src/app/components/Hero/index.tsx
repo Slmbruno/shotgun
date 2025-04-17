@@ -8,7 +8,7 @@ import MarketLogo from "./MarketLogo"
 
 const Hero = () => {
   return (
-    <section className="relative flex h-screen w-screen flex-col bg-[url(/Hero/640_1000.jpg)] bg-center bg-repeat-space lg:bg-[url(/Hero/1536_1024.jpg)] lg:bg-cover">
+    <section className="relative flex h-svh w-svw flex-col bg-[url(/Hero/640_1000.jpg)] bg-center bg-repeat-space lg:bg-[url(/Hero/1536_1024.jpg)] lg:bg-cover">
       <header className="flex h-16 w-full items-center justify-between gap-[24px] px-3 py-4 lg:px-16 lg:py-12">
         <Image
           src="/Shotgun.Fun_Logo.svg"

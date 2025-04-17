@@ -23,7 +23,7 @@ const Tag = ({ name }: { name: string }) => {
 
 function Home() {
   return (
-    <div className="relative flex h-svh w-svw flex-col overflow-hidden font-[family-name:var(--font-geist-sans)]">
+    <div className="relative flex h-full min-h-svh w-full flex-col overflow-hidden font-[family-name:var(--font-geist-sans)]">
       <Hero />
 
       <section className="relative mx-auto flex w-full flex-col gap-40 px-3 pt-40 pb-48 lg:px-0">
