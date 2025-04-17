@@ -5,8 +5,8 @@ import { CircleUserRound } from "lucide-react"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import ConnectButton from "./ConnectButton"
 import { FeatureEnabled } from "./FeatureEnabled"
+import LoginButton from "./LoginButton"
 import LogoutDialog from "./LogoutDialog"
 import { Button } from "./ui"
 import {
@@ -25,7 +25,7 @@ const AccountMenu = () => {
   const profile = useAccountStore((s) => s.profile)
 
   if (!profile) {
-    return <ConnectButton />
+    return <LoginButton />
   }
 
   return (

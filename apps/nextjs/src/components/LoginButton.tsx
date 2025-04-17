@@ -5,7 +5,7 @@ import { useAccountStore } from "@shotgun/zustand"
 import { useAuth } from "~/context/AuthContext"
 import { Button } from "./ui"
 
-const ConnectButton = () => {
+const LoginButton = () => {
   const { login, logout } = useAuth()
 
   const profile = useAccountStore((s) => s.profile)
@@ -21,4 +21,4 @@ const ConnectButton = () => {
   }
 }
 
-export default ConnectButton
+export default LoginButton

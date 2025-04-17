@@ -4,7 +4,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
 
-import ConnectButton from "~/components/ConnectButton"
+import ConnectButton from "~/components/LoginButton"
 import { Separator, Skeleton } from "~/components/ui"
 
 import { useAccountStore } from "@shotgun/zustand"

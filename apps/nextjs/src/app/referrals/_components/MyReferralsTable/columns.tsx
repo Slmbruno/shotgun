@@ -9,7 +9,7 @@ const columnHelper = createColumnHelper<UserReferralStats>()
 
 export const columns = [
   columnHelper.display({
-    header: "Address",
+    header: "Referrer",
   }),
   columnHelper.display({
     header: "Tier",

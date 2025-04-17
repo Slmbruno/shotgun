@@ -8,7 +8,7 @@ import { parseAsInteger, useQueryState } from "nuqs"
 import useFavoritesQueryState from "../../_hooks/useFavoritesQueryState"
 import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
 
-import ConnectButton from "~/components/ConnectButton"
+import LoginButton from "~/components/LoginButton"
 import { DialogTrigger } from "~/components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
@@ -43,7 +43,7 @@ const FavoritesMenu = () => {
   if (!profile)
     return (
       <div className="grid h-full place-content-center border-t border-white/[0.03]">
-        <ConnectButton />
+        <LoginButton />
       </div>
     )
 

@@ -6,7 +6,7 @@ import { Settings } from "lucide-react"
 
 import { useCurrencyFormatter, useMarketTokens } from "@shotgun/hooks"
 
-import ConnectButton from "../../../components/ConnectButton"
+import ConnectButton from "../../../components/LoginButton"
 import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../../components/ui"
 import UnderlineTab from "../../../components/ui/UnderlineTab"
 import { OrdersTable } from "../orders/_components"

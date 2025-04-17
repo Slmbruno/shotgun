@@ -1,6 +1,6 @@
 import React from "react"
 
-import ConnectButton from "../../../../../components/ConnectButton"
+import ConnectButton from "../../../../../components/LoginButton"
 import {
   Dialog,
   DialogClose,

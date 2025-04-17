@@ -7,6 +7,7 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 import { useUserLeaderboardQuery } from "@shotgun/hooks/referrals"
 import { useColumnVisibility } from "~/hooks"
 
+import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -80,65 +81,69 @@ const MyReferralsTable = () => {
   })
 
   return (
-    <TableWrapper>
-      <Table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn("flex-1", {
-                    ["justify-end"]:
-                      header.id === "Users" ||
-                      header.id === "Orders" ||
-                      header.id === "Volume" ||
-                      header.id === "Points" ||
-                      header.id === "Users Registered",
-                  })}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
+    <TableWrapper className="min-h-[832px]">
+      <AuthProtectionOverlay>
+        <table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <HeaderTableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead
+                    key={header.id}
+                    header={header}
                     className={cn("flex-1", {
                       ["justify-end"]:
-                        cell.column.id === "Users" ||
-                        cell.column.id === "Orders" ||
-                        cell.column.id === "Volume" ||
-                        cell.column.id === "Points" ||
-                        cell.column.id === "Users Registered",
+                        header.id === "Users" ||
+                        header.id === "Orders" ||
+                        header.id === "Volume" ||
+                        header.id === "Points" ||
+                        header.id === "Users Registered",
                     })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
+                  />
                 ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </Table>
+              </HeaderTableRow>
+            ))}
+          </TableHeader>
+        </table>
 
-      <TableFooter
-        page={page}
-        pageSize={pageSize}
-        isLoading={isLoading}
-        //TODO: get total from api
-        total={0}
-        hasData={Boolean(tableData)}
-        setParams={setParams}
-      />
+        <Table className="min-h-[756px]">
+          <TableBody>
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn("flex-1", {
+                        ["justify-end"]:
+                          cell.column.id === "Users" ||
+                          cell.column.id === "Orders" ||
+                          cell.column.id === "Volume" ||
+                          cell.column.id === "Points" ||
+                          cell.column.id === "Users Registered",
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
+            )}
+          </TableBody>
+        </Table>
+
+        <TableFooter
+          page={page}
+          pageSize={pageSize}
+          isLoading={isLoading}
+          //TODO: get total from api
+          total={0}
+          hasData={Boolean(tableData)}
+          setParams={setParams}
+        />
+      </AuthProtectionOverlay>
     </TableWrapper>
   )
 }

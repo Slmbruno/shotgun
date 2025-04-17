@@ -85,7 +85,7 @@ const GlobalReferralsTable = () => {
 
   return (
     <TableWrapper>
-      <Table>
+      <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
@@ -109,7 +109,9 @@ const GlobalReferralsTable = () => {
             </HeaderTableRow>
           ))}
         </TableHeader>
+      </table>
 
+      <Table className="min-h-[756px]">
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (

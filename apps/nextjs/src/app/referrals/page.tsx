@@ -24,13 +24,16 @@ import {
 } from "../../components/ui/Select"
 import { GlobalReferralsTable, MyReferralsTable } from "./_components"
 import ReferralsChart from "./_components/ReferralsChart"
+import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Card, CardContent } from "~/components/Card"
 import Loader from "~/components/Loader"
+import LoginButton from "~/components/LoginButton"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { Tier, tierLabelMap } from "@shotgun/types"
 import { ReferralTimeSeries } from "@shotgun/types/referrals"
 import { formatAmount } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 
@@ -95,6 +98,7 @@ const ReferralsPage = () => {
     "tier",
     parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
   )
+  const authToken = useAccountStore((s) => s.authToken)
 
   const affiliateQuery = useAffiliateQuery(apiBaseUrl)
   const userTotalStatsQuery = useReferralStatsQuery(apiBaseUrl)
@@ -111,7 +115,7 @@ const ReferralsPage = () => {
         <title>Referrals</title>
       </Head>
 
-      <div className="lg_gap-6 flex flex-col justify-between lg:mb-12 lg:flex-row">
+      <div className="flex flex-col justify-between lg:flex-row lg:gap-6">
         <div className="flex-1 p-4 lg:p-0">
           <h1 className="mb-3 hidden text-lg font-semibold lg:block lg:text-2xl">
             Referral Center
@@ -126,21 +130,26 @@ const ReferralsPage = () => {
 
         <div className="flex flex-1 justify-end">
           <Card className="from-primary/0 to-primary/10 w-fit bg-gradient-to-br">
-            <CardContent>
-              <div className="w-full max-w-[500px]">
-                <p className="mb-3 text-xs lg:text-base">Share your referral link:</p>
+            <CardContent className="p-5!">
+              <div className="flex w-[225px] flex-col gap-2">
+                <p className="text-xs font-medium lg:text-sm">
+                  {authToken ? "Share your referral link:" : "Get your referral link:"}
+                </p>
+                {authToken ? (
+                  <div className="border-primary flex w-full items-center justify-between gap-4 rounded-md border p-2">
+                    {affiliateQuery.isLoading ? (
+                      <Skeleton className="h-6 w-60" />
+                    ) : (
+                      <p className="text-muted-foreground truncate text-xs lg:text-base">
+                        {referralLink}
+                      </p>
+                    )}
 
-                <div className="border-primary/20 flex w-full items-center justify-between rounded-xl border p-2">
-                  {affiliateQuery.isLoading ? (
-                    <Skeleton className="h-6 w-60" />
-                  ) : (
-                    <p className="text-muted-foreground truncate text-xs lg:text-base">
-                      {referralLink}
-                    </p>
-                  )}
-
-                  <CopyButton text={referralLink} className="text-primary!" />
-                </div>
+                    <CopyButton text={referralLink} className="text-primary!" />
+                  </div>
+                ) : (
+                  <LoginButton />
+                )}
               </div>
             </CardContent>
           </Card>
@@ -162,71 +171,73 @@ const ReferralsPage = () => {
 
       {activeTab === "Global Referral System" ? <GlobalReferralsTable /> : <MyReferralsTable />}
 
-      <div className="p-4 lg:p-0">
-        <h3 className="text-muted-foreground mb-4 font-semibold lg:text-base">Total Stats</h3>
+      <div className="relative mt-12">
+        <AuthProtectionOverlay>
+          <h3 className="text-muted-foreground mb-4 font-semibold lg:text-base">Total Stats</h3>
 
-        <div className="grid grid-cols-2 gap-6 lg:mb-6 lg:grid-cols-4">
-          <StatsCard
-            title="Users Registered"
-            value={userTotalStatsQuery.data?.users_registered}
-            isLoading={userTotalStatsQuery.isLoading}
-          />
-          <StatsCard
-            title="Total Orders"
-            value={userTotalStatsQuery.data?.total_orders}
-            isLoading={userTotalStatsQuery.isLoading}
-          />
-          <StatsCard
-            format
-            title="Total Volume"
-            value={userTotalStatsQuery.data?.total_volume}
-            isLoading={userTotalStatsQuery.isLoading}
-          />
-          <StatsCard
-            format
-            title="Total Fees"
-            value={userTotalStatsQuery.data?.total_fees}
-            isLoading={userTotalStatsQuery.isLoading}
-          />
-        </div>
-      </div>
+          <div className="grid grid-cols-2 gap-6 lg:mb-6 lg:grid-cols-4">
+            <StatsCard
+              title="Users Registered"
+              value={userTotalStatsQuery.data?.users_registered}
+              isLoading={userTotalStatsQuery.isLoading}
+            />
+            <StatsCard
+              title="Total Orders"
+              value={userTotalStatsQuery.data?.total_orders}
+              isLoading={userTotalStatsQuery.isLoading}
+            />
+            <StatsCard
+              format
+              title="Total Volume"
+              value={userTotalStatsQuery.data?.total_volume}
+              isLoading={userTotalStatsQuery.isLoading}
+            />
+            <StatsCard
+              format
+              title="Total Fees"
+              value={userTotalStatsQuery.data?.total_fees}
+              isLoading={userTotalStatsQuery.isLoading}
+            />
+          </div>
 
-      <div className="mb-4 flex justify-end p-4 lg:p-0">
-        <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-          <SelectTrigger className="lg:w-[150px]">
-            <SelectValue placeholder="Sort By" />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.values(Tier).map((entry) => (
-              <SelectItem key={entry} value={entry}>
-                {tierLabelMap[entry]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+          <div className="mb-4 flex justify-end p-4 lg:p-0">
+            <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+              <SelectTrigger className="lg:w-[150px]">
+                <SelectValue placeholder="Sort By" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(Tier).map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-5">
-        <GraphCard
-          title="Users Registered"
-          query={usersTimeSeriesQuery}
-          subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        />
-        <GraphCard
-          title="Total Orders"
-          query={ordersTimeSeriesQuery}
-          subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        />
-        <GraphCard
-          title="Total Volume"
-          query={volumeTimeSeriesQuery}
-          subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        />
-        <GraphCard
-          title="Total Earnings/Points"
-          query={pointsTimeSeriesQuery}
-          subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-        />
+          <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-5">
+            <GraphCard
+              title="Users Registered"
+              query={usersTimeSeriesQuery}
+              subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
+            />
+            <GraphCard
+              title="Total Orders"
+              query={ordersTimeSeriesQuery}
+              subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
+            />
+            <GraphCard
+              title="Total Volume"
+              query={volumeTimeSeriesQuery}
+              subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
+            />
+            <GraphCard
+              title="Total Earnings/Points"
+              query={pointsTimeSeriesQuery}
+              subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
+            />
+          </div>
+        </AuthProtectionOverlay>
       </div>
     </div>
   )

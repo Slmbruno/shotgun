@@ -28,7 +28,7 @@ const TableWrapper = ({
 }) => (
   <div
     className={cn(
-      "bg-card/[0.02] border-border/[0.05] flex size-full flex-col overflow-auto border lg:rounded-md",
+      "bg-card/[0.02] border-border/[0.05] relative flex size-full flex-col overflow-auto border lg:rounded-md",
       className
     )}
   >

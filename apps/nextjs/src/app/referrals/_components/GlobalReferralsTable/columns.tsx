@@ -13,7 +13,7 @@ export const columns = [
     cell: ({ row }) => <p className="text-muted-foreground">{row.index}</p>,
   }),
   columnHelper.display({
-    header: "Address",
+    header: "Referrer",
   }),
   columnHelper.display({
     header: "Users Registered",
