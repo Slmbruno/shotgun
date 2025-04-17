@@ -32,7 +32,7 @@ export const metadata: Metadata = {
       rel: "icon",
       type: "image/png",
       sizes: "16x16",
-      url: "/Shotgun.Fun_Favicon_16x16.svg",
+      url: "/Shotgun.Fun_Favicon.svg",
     },
   ],
 }
