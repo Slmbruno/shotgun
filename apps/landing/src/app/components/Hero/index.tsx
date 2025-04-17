@@ -30,7 +30,6 @@ const Hero = () => {
             href="https://app.shotgun.fun"
             className="group relative inline-flex h-10 items-center justify-start gap-2 overflow-hidden rounded-md bg-[#FAFAFA0D] px-4 py-2"
           >
-            {/* <span className="bg-primary absolute top-0 left-0 h-32 w-32 translate-x-12 -translate-y-2 opacity-[3%]"></span> */}
             <span className="bg-primary absolute top-0 left-0 -mt-1 h-48 w-48 -translate-x-56 -translate-y-24 opacity-100 transition-all duration-500 ease-in-out group-hover:-translate-x-8"></span>
             <span className="relative w-full text-left text-sm font-semibold text-white transition-colors duration-200 ease-in-out group-hover:text-[#090909]">
               ENTER APP
