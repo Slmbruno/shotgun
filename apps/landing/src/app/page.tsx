@@ -88,7 +88,7 @@ function Home() {
         </div>
       </section>
 
-      <div className="relative mx-auto flex w-screen flex-col gap-40 px-4 pb-40 lg:px-0">
+      <div className="relative mx-auto flex flex-col gap-40 px-4 pb-40 lg:px-0">
         <section className="relative mx-auto flex w-full max-w-6xl flex-col">
           <Image
             src="/Shotgun.Fun_TeddyBear.png"
@@ -138,7 +138,7 @@ function Home() {
           </main>
         </section>
 
-        <section className="relative mx-auto flex w-full max-w-6xl flex-col">
+        <section className="w- relative mx-auto flex w-full max-w-6xl flex-col">
           <div className="bg-primary relative w-full overflow-hidden rounded-md px-10 py-6 text-black lg:p-12">
             <div className="text-center text-balance lg:w-1/2 lg:text-left">
               <Image
