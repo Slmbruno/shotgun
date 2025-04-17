@@ -77,9 +77,14 @@ const Header = () => {
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-[var(--spacing-header)] w-full items-center px-6">
-        <Link href="/perps" className="text-lg font-semibold">
+        <a
+          href="https://shotgun.fun"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-lg font-semibold"
+        >
           <Image alt="shotgun.fun-logo" src="/Shotgun.Fun_Logo.svg" width={140} height={80} />
-        </Link>
+        </a>
 
         <nav className="custom-scrollbar scrollbar-hide mx-7 flex h-full items-center gap-4 overflow-auto">
           {filteredNavItems.map((item, idx) => (

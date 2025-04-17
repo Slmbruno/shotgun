@@ -38,8 +38,8 @@ const Chart = ({ data }: Props) => {
     title: { text: "" },
     min: 0,
     allowDecimals: false,
-    gridLineColor: "#2D3247",
-    labels: { style: { color: "#2D3247" } },
+    gridLineColor: "#FAFAFA0D",
+    labels: { style: { color: "#B2B5B3" } },
   }
 
   const options: Highcharts.Options = {
@@ -52,13 +52,13 @@ const Chart = ({ data }: Props) => {
       ...defaultChartOptions.legend,
       enabled: true,
     },
-    xAxis: [{ labels: { style: { color: "#2D3247" } } }],
+    xAxis: [{ labels: { style: { color: "#B2B5B3" } } }],
     yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
     series: [
       {
         name: "Tier 1 - Daily",
         type: "column",
-        color: "#99B78E",
+        color: "#9596D1",
         stack: 0,
         borderWidth: 0,
         borderRadius: 0,
@@ -68,7 +68,7 @@ const Chart = ({ data }: Props) => {
       {
         name: "Tier 2 - Daily",
         type: "column",
-        color: "#CDD2FB",
+        color: "#ACDF94",
         stack: 0,
         borderWidth: 0,
         borderRadius: 0,
@@ -79,7 +79,7 @@ const Chart = ({ data }: Props) => {
         name: "Cum. Users",
         type: "line",
         yAxis: 1,
-        color: "#B3DAF6",
+        color: "#97E930",
         marker: { enabled: false },
         data: cummulativeSeries,
       },
