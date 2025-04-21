@@ -34,7 +34,7 @@ const OverflowTooltip = ({ content, className = "" }: Props) => {
 
       {isOverflowing && (
         <Tooltip>
-          <TooltipTrigger>
+          <TooltipTrigger asChild>
             <div className="absolute inset-0 size-full" />
           </TooltipTrigger>
 

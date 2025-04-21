@@ -104,18 +104,14 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       padding: 10,
       itemStyle: { ...defaultChartOptions.legend?.itemStyle, padding: "8px" },
       labelFormatter: function () {
-        // if (!Object.keys(PROTOCOLS).includes(this.name)) {
+        if (this.name.includes("Price")) return this.name
+
+        const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
+
         return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                      <p style="margin: 0px;">${this.name}</p>
+                      <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
+                      <p style="margin: 0px;">${protocolInfo.name}</p>
                     </div>`
-        // }
-
-        // const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
-
-        // return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-        //             <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
-        //             <p style="margin: 0px;">${protocolInfo.name}</p>
-        //           </div>`
       },
     },
     series: [
