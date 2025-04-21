@@ -32,11 +32,11 @@ function Home() {
       <Section2 />
       <Section3 />
 
-      <section className="relative mx-auto flex max-w-7xl flex-col px-4 lg:max-w-7xl lg:py-14">
+      <section className="relative mx-auto flex w-full max-w-6xl flex-col px-4 lg:px-0 lg:py-14">
         <div className="bg-primary/10 absolute top-1/2 -left-16 size-[495px] -translate-y-1/2 rounded-full blur-[160px]" />
 
         <div className="flex flex-col gap-10">
-          <h2 className="font-funnel text-3xl font-semibold md:text-5xl 2xl:text-7xl">
+          <h2 className="font-funnel text-3xl font-semibold md:text-5xl 2xl:text-6xl">
             Shotgun is for...
           </h2>
 
@@ -91,7 +91,7 @@ function Home() {
         <div className="bg-primary mt-8 h-[2px] w-full" />
       </section>
 
-      <footer className="mx-auto mt-12 flex h-56 max-w-7xl flex-col items-center gap-10 px-3 md:mx-auto md:w-full md:flex-row md:justify-between lg:mt-0 lg:px-12">
+      <footer className="mx-auto mt-12 flex h-56 w-full max-w-6xl flex-col items-center gap-10 px-3 md:flex-row md:justify-between lg:mt-0 lg:px-0">
         <h2 className="font-funnel w-[228px] text-center text-2xl font-bold md:max-w-max md:text-left">
           Call shotgun and start trading.
         </h2>

@@ -5,7 +5,7 @@ import { Card } from "./Card"
 const Section2 = () => {
   return (
     <section className="relative mx-auto flex w-full flex-col gap-40 px-3 py-[72px] md:py-12 xl:py-36">
-      <div className="relative mx-auto flex max-w-7xl flex-col">
+      <div className="relative mx-auto flex max-w-6xl flex-col">
         <h1 className="font-funnel mb-7 text-center text-3xl font-semibold text-balance md:mb-12 md:w-[512px] md:text-5xl lg:mb-12 lg:text-left lg:text-5xl xl:mb-8 xl:w-full">
           Trade like you know what's coming.
         </h1>
