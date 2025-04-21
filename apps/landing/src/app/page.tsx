@@ -43,11 +43,11 @@ function Home() {
           <div className="scrollbar-hide flex items-center gap-5 overflow-x-auto">
             <div className="relative flex shrink-0 flex-col items-center">
               <Image
-                src="/Degen_Cat.png"
+                src="/Cats/Degen_Cat.jpg"
                 width={281}
                 height={250}
                 alt="Degen Cat"
-                className="peer w-[240px] hover:grayscale-0 lg:w-[281px] lg:grayscale"
+                className="peer w-[240px] hover:grayscale-0 lg:w-[250px] lg:grayscale"
               />
 
               <Tag name="THE DEGEN" />
@@ -55,33 +55,33 @@ function Home() {
 
             <div className="relative flex shrink-0 flex-col items-center">
               <Image
-                src="/Newbie_Cat.png"
+                src="/Cats/Newbie_Cat.jpg"
                 width={281}
                 height={250}
                 alt="Newbie Cat"
-                className="peer w-[240px] hover:grayscale-0 lg:w-[281px] lg:grayscale"
+                className="peer w-[240px] hover:grayscale-0 lg:w-[250px] lg:grayscale"
               />
               <Tag name="NEWBIE" />
             </div>
 
             <div className="relative flex shrink-0 flex-col items-center">
               <Image
-                src="/HedgeFunder_Cat.png"
+                src="/Cats/Hedge_Fund_Cat.jpg"
                 width={281}
                 height={250}
                 alt="Hedge Funder Cat"
-                className="peer w-[240px] hover:grayscale-0 lg:w-[281px] lg:grayscale"
+                className="peer w-[240px] hover:grayscale-0 lg:w-[250px] lg:grayscale"
               />
               <Tag name="THE HEDGE FUNDER" />
             </div>
 
             <div className="relative flex shrink-0 flex-col items-center">
               <Image
-                src="/You_Cat.png"
+                src="/Cats/You_Cat.jpg"
                 width={281}
                 height={250}
                 alt="You Cat"
-                className="peer w-[240px] hover:grayscale-0 lg:w-[281px] lg:grayscale"
+                className="peer w-[240px] hover:grayscale-0 lg:w-[250px] lg:grayscale"
               />
               <Tag name="YOU" />
             </div>
