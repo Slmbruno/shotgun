@@ -11,16 +11,16 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(url)
   }
 
-  const referralCode = url.searchParams.get("referral")
-  const currReferralCookie = req.cookies.get("referral")
+  const referralCode = url.searchParams.get("referral_code")
+  const currReferralCookie = req.cookies.get("referral_code")
 
   if (referralCode) {
-    url.searchParams.delete("referral")
+    url.searchParams.delete("referral_code")
 
     const res = NextResponse.redirect(url)
 
     if (!currReferralCookie) {
-      res.cookies.set("referral", referralCode, { maxAge: 30 * 24 * 60 * 60 })
+      res.cookies.set("referral_code", referralCode, { maxAge: 30 * 24 * 60 * 60 })
     }
 
     return res
