@@ -36,7 +36,7 @@ export const defaultChartOptions: Highcharts.Options = {
     style: {
       fontWeight: "bold",
       fontSize: "13px",
-      color: "#606B83",
+      color: "#B2B5B3",
     },
   },
   tooltip: {

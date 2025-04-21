@@ -29,8 +29,7 @@ import Loader from "~/components/Loader"
 import LoginButton from "~/components/LoginButton"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { Tier, tierLabelMap } from "@shotgun/types"
-import { ReferralTimeSeries } from "@shotgun/types/referrals"
+import { ReferralTier, referralTierLabelMap, ReferralTimeSeries } from "@shotgun/types/referrals"
 import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -50,7 +49,7 @@ const GraphCard = ({
   query,
 }: {
   title: string
-  query: UseQueryResult<ReferralTimeSeries[], Error>
+  query: UseQueryResult<ReferralTimeSeries, Error>
   subtitle: string
 }) => (
   <Card2>
@@ -95,7 +94,7 @@ const ReferralsPage = () => {
 
   const [tier, setTier] = useQueryState(
     "tier",
-    parseAsStringEnum(Object.values(Tier)).withDefault(Tier.TWO_WEEKS)
+    parseAsStringEnum(Object.values(ReferralTier)).withDefault(ReferralTier.DAY)
   )
   const authToken = useAccountStore((s) => s.authToken)
 
@@ -196,14 +195,14 @@ const ReferralsPage = () => {
           </div>
 
           <div className="mb-4 flex justify-end p-4 lg:p-0">
-            <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+            <Select defaultValue={tier} onValueChange={(val) => setTier(val as ReferralTier)}>
               <SelectTrigger className="lg:w-[150px]">
                 <SelectValue placeholder="Sort By" />
               </SelectTrigger>
               <SelectContent>
-                {Object.values(Tier).map((entry) => (
+                {Object.values(ReferralTier).map((entry) => (
                   <SelectItem key={entry} value={entry}>
-                    {tierLabelMap[entry]}
+                    {referralTierLabelMap[entry]}
                   </SelectItem>
                 ))}
               </SelectContent>

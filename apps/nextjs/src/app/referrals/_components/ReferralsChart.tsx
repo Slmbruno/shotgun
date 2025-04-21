@@ -16,7 +16,7 @@ if (typeof Highcharts === "object") {
 }
 
 type Props = {
-  data: ReferralTimeSeries[] | undefined
+  data: ReferralTimeSeries | undefined
 }
 
 const Chart = ({ data }: Props) => {
@@ -25,10 +25,20 @@ const Chart = ({ data }: Props) => {
     const tier2Series: TimeSeriesPoint[] = []
     const cummulativeSeries: TimeSeriesPoint[] = []
 
+    let cummulative = 0
+
     Object.entries(data ?? []).forEach(([timestamp, { first_tier, second_tier }]) => {
-      tier1Series.push({ x: Number(timestamp), y: Number(first_tier) })
-      tier2Series.push({ x: Number(timestamp), y: Number(second_tier) })
-      cummulativeSeries.push({ x: Number(timestamp), y: Number(first_tier) + Number(second_tier) })
+      first_tier && tier1Series.push({ x: Number(timestamp), y: first_tier })
+      second_tier && tier2Series.push({ x: Number(timestamp), y: second_tier })
+
+      if (first_tier || second_tier) {
+        cummulative += Number(first_tier) + Number(second_tier)
+
+        cummulativeSeries.push({
+          x: Number(timestamp),
+          y: cummulative,
+        })
+      }
     })
 
     return { tier1Series, tier2Series, cummulativeSeries }
@@ -52,7 +62,11 @@ const Chart = ({ data }: Props) => {
       ...defaultChartOptions.legend,
       enabled: true,
     },
-    xAxis: [{ labels: { style: { color: "#B2B5B3" } } }],
+    xAxis: {
+      type: "datetime",
+      labels: { style: { color: "#B2B5B3" } },
+      dateTimeLabelFormats: { day: "%d %H:%M" },
+    },
     yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
     series: [
       {
@@ -84,7 +98,7 @@ const Chart = ({ data }: Props) => {
         data: cummulativeSeries,
       },
     ],
-    plotOptions: { column: { stacking: "normal" } },
+    plotOptions: { column: { stacking: "normal", pointWidth: 8 } },
     tooltip: {
       ...defaultChartOptions.tooltip,
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
