@@ -19,7 +19,7 @@ type Props = {
   data: ReferralTimeSeries | undefined
 }
 
-const Chart = ({ data }: Props) => {
+const ReferralsChart = ({ data }: Props) => {
   const { tier1Series, tier2Series, cummulativeSeries } = useMemo(() => {
     const tier1Series: TimeSeriesPoint[] = []
     const tier2Series: TimeSeriesPoint[] = []
@@ -28,16 +28,20 @@ const Chart = ({ data }: Props) => {
     let cummulative = 0
 
     Object.entries(data ?? []).forEach(([timestamp, { first_tier, second_tier }]) => {
-      first_tier && tier1Series.push({ x: Number(timestamp), y: first_tier })
-      second_tier && tier2Series.push({ x: Number(timestamp), y: second_tier })
+      const timestampInMiliseconds = Number(timestamp) * 1000
+
+      if (first_tier) {
+        tier1Series.push({ x: timestampInMiliseconds, y: first_tier })
+        cummulative += Number(first_tier)
+      }
+
+      if (second_tier) {
+        tier2Series.push({ x: timestampInMiliseconds, y: second_tier })
+        cummulative += Number(second_tier)
+      }
 
       if (first_tier || second_tier) {
-        cummulative += Number(first_tier) + Number(second_tier)
-
-        cummulativeSeries.push({
-          x: Number(timestamp),
-          y: cummulative,
-        })
+        cummulativeSeries.push({ x: timestampInMiliseconds, y: cummulative })
       }
     })
 
@@ -145,4 +149,4 @@ const Chart = ({ data }: Props) => {
   return <HighchartsReact highcharts={Highcharts} options={options} />
 }
 
-export default Chart
+export default ReferralsChart
