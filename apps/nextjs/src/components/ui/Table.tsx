@@ -1,12 +1,13 @@
 import * as React from "react"
 import { flexRender, Header } from "@tanstack/react-table"
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { SetValues } from "nuqs"
 
 import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { TableChevronIcon } from "../icons"
 import {
   Pagination,
   PaginationContent,
@@ -95,12 +96,20 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
             {flexRender(header.column.columnDef.header, header.getContext())}
 
             {isBeingSorted && (
-              <div
-                className={cn("transition-transform duration-200", {
-                  "rotate-180": sortDir === SortDir.ASC,
-                })}
-              >
-                <ChevronDown size={12} className="stroke-primary stroke-[3px]" />
+              <div className={cn("flex flex-col items-center")}>
+                <TableChevronIcon
+                  className={cn("fill-primary transition-transform duration-200", {
+                    "translate-y-1 rotate-180": sortDir === SortDir.ASC,
+                    "translate-y-0 rotate-360": sortDir === SortDir.DESC,
+                  })}
+                />
+
+                <TableChevronIcon
+                  className={cn("rotate-180 fill-white transition-transform duration-200", {
+                    "-translate-y-1 rotate-360": sortDir === SortDir.ASC,
+                    "translate-y-0 rotate-180": sortDir === SortDir.DESC,
+                  })}
+                />
               </div>
             )}
           </>

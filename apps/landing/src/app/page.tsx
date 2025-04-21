@@ -32,11 +32,11 @@ function Home() {
       <Section2 />
       <Section3 />
 
-      <section className="relative mx-auto flex max-w-screen flex-col px-4 lg:max-w-7xl lg:px-16 lg:py-14">
+      <section className="relative mx-auto flex max-w-7xl flex-col px-4 lg:max-w-7xl lg:py-14">
         <div className="bg-primary/10 absolute top-1/2 -left-16 size-[495px] -translate-y-1/2 rounded-full blur-[160px]" />
 
         <div className="flex flex-col gap-10">
-          <h2 className="font-funnel text-3xl font-semibold md:text-5xl 2xl:text-6xl">
+          <h2 className="font-funnel text-3xl font-semibold md:text-5xl 2xl:text-7xl">
             Shotgun is for...
           </h2>
 

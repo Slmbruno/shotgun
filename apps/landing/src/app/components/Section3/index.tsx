@@ -8,7 +8,7 @@ import { FeatureCard } from "./FeatureCard"
 const Section3 = () => {
   return (
     <div className="relative mx-auto flex flex-col px-2 lg:px-0">
-      <section className="mx-auto flex w-full max-w-6xl flex-col">
+      <section className="mx-auto flex w-full max-w-7xl flex-col">
         <div className="relative">
           <Image
             src="/Shotgun.Fun_TeddyBear.png"
@@ -57,7 +57,7 @@ const Section3 = () => {
         </main>
       </section>
 
-      <section className="relative mx-auto my-[72px] flex w-full max-w-6xl flex-col lg:my-[60px] 2xl:my-[150px]">
+      <section className="relative mx-auto my-[72px] flex w-full max-w-7xl flex-col lg:my-[60px] 2xl:my-[150px]">
         <div className="bg-primary relative w-full overflow-hidden rounded-md px-5 py-12 text-black md:px-12 lg:p-12">
           <div className="text-center md:w-3/4 md:text-left lg:w-8/12 2xl:w-1/2">
             <Image
