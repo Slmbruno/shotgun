@@ -14,10 +14,15 @@ export function middleware(req: NextRequest) {
   const referralCode = url.searchParams.get("referral")
   const currReferralCookie = req.cookies.get("referral")
 
-  if (referralCode && !currReferralCookie) {
-    const res = NextResponse.redirect(url)
+  if (referralCode) {
     url.searchParams.delete("referral")
-    res.cookies.set("referral", referralCode, { maxAge: 30 * 24 * 60 * 60 })
+
+    const res = NextResponse.redirect(url)
+
+    if (!currReferralCookie) {
+      res.cookies.set("referral", referralCode, { maxAge: 30 * 24 * 60 * 60 })
+    }
+
     return res
   }
 
