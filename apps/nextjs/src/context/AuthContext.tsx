@@ -38,8 +38,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = () => {
     const referralCode = document.cookie
       .split("; ")
-      .find((row) => row.startsWith("referral="))
+      .find((row) => row.startsWith("referral_code="))
       ?.split("=")[1]
+    console.log(referralCode)
 
     webAuth.authorize({
       prompt: "login",
