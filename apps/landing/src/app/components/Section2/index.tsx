@@ -15,8 +15,8 @@ const Section2 = () => {
             title="DISCOVER TOP TRADERS"
             imageWidth={600}
             imageHeight={400}
-            imageSrc="/Shotgun.Fun_LP_TTerminal.png"
-            imageClassName="absolute  top-8 w-18/20 xl:left-16 md:-bottom-8 xl:bottom-0 xl:w-[1000px]"
+            imageSrc="/Shotgun.Fun_LP_Terminal.png"
+            imageClassName="absolute  top-8  right-0 left-4 xl:left-16 md:-bottom-8 xl:bottom-0 xl:w-[1000px]"
             description="Whether you're a beginner or a seasoned trader, our data-rich terminal makes it easy to track, filter, and copy traders."
           />
 
@@ -25,7 +25,7 @@ const Section2 = () => {
             imageWidth={360}
             imageHeight={740}
             imageSrc="/Shotgun.Fun_LP_Bot.png"
-            imageClassName="absolute  left-1/2 -translate-x-1/2 top-8  w-[240px] md:w-[250px] xl:w-[360px]"
+            imageClassName="absolute  left-1/2 -translate-x-1/2 top-12  w-[240px] md:top-8 md:w-[250px] xl:w-[360px]"
             description="Your trading sidekick, always on. Whether you're copying trades, or executing your own. Do it all, on the go and on auto-pilot."
           />
         </div>
