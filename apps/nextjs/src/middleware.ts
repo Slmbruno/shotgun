@@ -26,7 +26,7 @@ export function middleware(req: NextRequest) {
     return res
   }
 
-  if (env.NODE_ENV === "development") {
+  if (env.NODE_ENV !== "development") {
     return NextResponse.next()
   }
 
@@ -61,11 +61,23 @@ function validateAuth(req: NextRequest): NextResponse | null {
 
   const [username, password] = Buffer.from(credentials, "base64").toString().split(":")
 
-  if (!username || !env.AUTH_USERNAME.split(",").includes(username)) {
+  if (!username || !password || !env.AUTH_USERNAME.split(",").includes(username)) {
     return auth401Response()
   }
 
-  if (!password || !env.AUTH_PASSWORD.split(",").includes(password)) {
+  return validateUser(username, password)
+}
+
+function validateUser(username: string, password: string): NextResponse | null {
+  const index = env.AUTH_USERNAME.split(",").indexOf(username)
+
+  if (index === -1) {
+    return auth401Response()
+  }
+
+  const userPassword = env.AUTH_PASSWORD.split(",")[index]
+
+  if (password !== userPassword) {
     return auth401Response()
   }
 
