@@ -14,6 +14,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Referrer",
+    cell: ({ row }) => <p>{row.original.affiliate_code}</p>,
   }),
   columnHelper.display({
     header: "Users Registered",

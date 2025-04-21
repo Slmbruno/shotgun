@@ -4,6 +4,7 @@ export type UserReferralStats = {
   total_orders: number
   total_volume: number
   total_fees: number
+  affiliate_code: string
   tier: number
 }
 
@@ -19,6 +20,7 @@ export type ReferralStats = {
   total_orders: number
   total_volume: number
   total_fees: number
+  affiliate_code: string
 }
 
 export type ReferralsSorting = (typeof referralsSorting)[number]

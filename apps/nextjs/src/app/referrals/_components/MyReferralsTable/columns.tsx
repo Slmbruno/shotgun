@@ -10,21 +10,11 @@ const columnHelper = createColumnHelper<UserReferralStats>()
 export const columns = [
   columnHelper.display({
     header: "Referrer",
+    cell: ({ row }) => <p>{row.original.affiliate_code}</p>,
   }),
   columnHelper.display({
     header: "Tier",
-    // cell: ({ row }) => (
-    //   <div
-    //     className={cn(
-    //       "text-los grid h-fit place-content-center rounded-full bg-primary bg-opacity-5 px-[10px] py-1 capitalize",
-    //       row.original.tier.includes("1")
-    //         ? "bg-primary bg-opacity-5 text-primary"
-    //         : "bg-yellow-400 bg-opacity-5 text-yellow-500"
-    //     )}
-    //   >
-    //     {row.original.tier.replace("_", " ")}
-    //   </div>
-    // ),
+    cell: ({ row }) => <p>{row.original.tier}</p>,
   }),
   columnHelper.display({
     header: "Date Registered",
