@@ -95,21 +95,29 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
           <>
             {flexRender(header.column.columnDef.header, header.getContext())}
 
-            {isBeingSorted && (
-              <div className={cn("flex flex-col items-center")}>
+            {isBeingSorted ? (
+              <div className={cn("shrink-0 space-y-0.5")}>
                 <TableChevronIcon
-                  className={cn("fill-primary transition-transform duration-200", {
-                    "translate-y-1 rotate-180": sortDir === SortDir.ASC,
+                  className={cn("fill-primary transition-transform duration-150", {
+                    "translate-y-1.5 rotate-180": sortDir === SortDir.ASC,
                     "translate-y-0 rotate-360": sortDir === SortDir.DESC,
                   })}
                 />
 
                 <TableChevronIcon
-                  className={cn("rotate-180 fill-white transition-transform duration-200", {
-                    "-translate-y-1 rotate-360": sortDir === SortDir.ASC,
-                    "translate-y-0 rotate-180": sortDir === SortDir.DESC,
-                  })}
+                  className={cn(
+                    "fill-foreground shrink-0 rotate-180 transition-transform duration-150",
+                    {
+                      "-translate-y-1.5 rotate-360": sortDir === SortDir.ASC,
+                      "translate-y-0 rotate-180": sortDir === SortDir.DESC,
+                    }
+                  )}
                 />
+              </div>
+            ) : (
+              <div className={cn("space-y-0.5")}>
+                <TableChevronIcon className="fill-muted-foreground shrink-0" />
+                <TableChevronIcon className="fill-muted-foreground shrink-0 rotate-180" />
               </div>
             )}
           </>
