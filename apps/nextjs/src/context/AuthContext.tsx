@@ -40,7 +40,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       .split("; ")
       .find((row) => row.startsWith("referral_code="))
       ?.split("=")[1]
-    console.log(referralCode)
 
     webAuth.authorize({
       prompt: "login",

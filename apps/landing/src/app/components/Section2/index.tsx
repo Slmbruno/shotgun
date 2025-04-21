@@ -5,7 +5,7 @@ import { Card } from "./Card"
 const Section2 = () => {
   return (
     <section className="relative mx-auto flex w-full flex-col gap-40 px-3 py-[72px] md:py-12 xl:py-36">
-      <div className="relative mx-auto flex max-w-6xl flex-col">
+      <div className="relative mx-auto flex max-w-7xl flex-col">
         <h1 className="font-funnel mb-7 text-center text-3xl font-semibold text-balance md:mb-12 md:w-[512px] md:text-5xl lg:mb-12 lg:text-left lg:text-5xl xl:mb-8 xl:w-full">
           Trade like you know what's coming.
         </h1>
@@ -14,9 +14,9 @@ const Section2 = () => {
           <Card
             title="DISCOVER TOP TRADERS"
             imageWidth={600}
-            imageHeight={328}
+            imageHeight={400}
             imageSrc="/Shotgun.Fun_LP_TTerminal.png"
-            imageClassName="absolute right-0 bottom-0 w-18/20 md:-bottom-8 xl:bottom-0 xl"
+            imageClassName="absolute  top-8 w-18/20 xl:left-16 md:-bottom-8 xl:bottom-0 xl:w-[1000px]"
             description="Whether you're a beginner or a seasoned trader, our data-rich terminal makes it easy to track, filter, and copy traders."
           />
 
@@ -25,7 +25,7 @@ const Section2 = () => {
             imageWidth={360}
             imageHeight={740}
             imageSrc="/Shotgun.Fun_LP_Bot.png"
-            imageClassName="absolute bottom-0 left-1/2 -translate-x-1/2 w-5/8 md:w-1/2"
+            imageClassName="absolute  left-1/2 -translate-x-1/2 top-8  w-[240px] md:w-[250px] xl:w-[360px]"
             description="Your trading sidekick, always on. Whether you're copying trades, or executing your own. Do it all, on the go and on auto-pilot."
           />
         </div>
