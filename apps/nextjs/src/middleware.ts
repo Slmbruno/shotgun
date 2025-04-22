@@ -26,7 +26,7 @@ export function middleware(req: NextRequest) {
     return res
   }
 
-  if (env.NODE_ENV !== "development") {
+  if (env.NODE_ENV === "development") {
     return NextResponse.next()
   }
 
