@@ -94,7 +94,7 @@ const GeneralSettingsPage = () => {
 
   return (
     <div className="max-w-container mx-auto flex size-full flex-col">
-      <div className="w-fit border-b border-white/[0.05]">
+      <div className="border-border w-fit border-b">
         <MainTab
           activeTab={tab}
           className="text-base lg:w-fit"
@@ -179,7 +179,7 @@ const GeneralSettingsPage = () => {
 
                   <TabSwitch
                     tabs={[
-                      { label: "System Theme", value: "system" },
+                      { label: "System", value: "system" },
                       { label: "Light", value: "light" },
                       { label: "Dark", value: "dark" },
                       { label: "ACL Blue", value: "acl-blue" },

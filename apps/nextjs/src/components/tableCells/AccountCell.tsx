@@ -33,14 +33,12 @@ const AccountCell = ({ data, size }: Props) => {
         hasOpenTrade={isPerp ? data.has_open_trade : false}
       />
 
-      <div className="flex items-center gap-1">
-        <p
-          className={cn({
-            "text-muted-foreground": seenTraders.data?.wallets.includes(data.wallet_address),
-          })}
-        >
-          {formatAddress(data.wallet_address, 3)}
-        </p>
+      <div
+        className={cn("flex items-center gap-1", {
+          "opacity-60": seenTraders.data?.wallets.includes(data.wallet_address),
+        })}
+      >
+        <p className="text-muted-foreground">{formatAddress(data.wallet_address, 3)}</p>
         <CopyButton text={data.wallet_address} size={12} />
       </div>
     </div>

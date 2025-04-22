@@ -16,7 +16,7 @@ const TabButton = ({ active, children, secondary, ...props }: Props) => {
         {...props}
         className={cn(
           "h-9 rounded-lg px-3 text-xs lg:text-sm",
-          active ? "text-primary bg-white/[0.04]" : "bg-transparent text-white"
+          active ? "text-primary bg-accent" : "text-foreground bg-transparent"
         )}
       >
         {children}

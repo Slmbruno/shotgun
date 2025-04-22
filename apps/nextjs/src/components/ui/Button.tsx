@@ -12,8 +12,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "from-primary to-primary/80 text-background bg-gradient-to-b hover:opacity-90",
-        secondary: "from-secondary to-secondary/80 bg-gradient-to-b hover:opacity-90",
+        default:
+          "from-primary to-primary/80 text-background text-foreground bg-gradient-to-b hover:opacity-90",
+        secondary:
+          "from-secondary to-secondary/80 text-secondary-foreground bg-gradient-to-b hover:opacity-90",
         "secondary/80":
           "from-secondary to-secondary/80 bg-gradient-to-b opacity-80 hover:opacity-90",
         destructive: "from-destructive to-destructive/80 bg-gradient-to-b hover:opacity-90",

@@ -264,19 +264,19 @@ function TraderCard({
       className="group flex cursor-pointer items-center justify-between rounded-md p-2 hover:bg-white/[0.03]"
     >
       <div className="flex items-start gap-[10px]">
-        <div
-          className={cn("size-10 rounded-full", {
-            "bg-chart-2/10": traderType === TraderType.PERPS,
-            "bg-chart-3/10": traderType === TraderType.SPOT,
-          })}
-        />
+        <div className={cn("bg-foreground/10 size-10 rounded-full")} />
 
         <div>
           <p>{formatAddress(address)}</p>
           <p className="text-muted-foreground">{formatAddress(address)}</p>
         </div>
 
-        <Badge variant={traderType === TraderType.PERPS ? "positive" : "destructive"}>
+        <Badge
+          className={cn(
+            "bg-foreground/[0.04]!",
+            traderType === TraderType.PERPS ? "text-chart-2" : "text-chart-3!"
+          )}
+        >
           {traderType}
         </Badge>
       </div>

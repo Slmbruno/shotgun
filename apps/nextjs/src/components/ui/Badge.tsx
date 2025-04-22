@@ -9,11 +9,12 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary/10 text-primary",
+        default: "bg-primary text-foreground",
         secondary: "bg-secondary/10 text-secondary-foreground",
         alert: "bg-alert/10 text-alert-foreground",
         positive: "bg-positive/10 text-positive-foreground",
         destructive: "bg-destructive/10 text-destructive-foreground",
+        chart2: "bg-primary/10 text-primary",
         outline: "text-foreground",
       },
       size: {

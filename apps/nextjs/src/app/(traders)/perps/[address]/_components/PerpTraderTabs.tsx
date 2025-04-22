@@ -82,7 +82,7 @@ const PerpTraderTabs = () => {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="border-b border-white/[0.03]">
+      <div className="border-border border-b">
         <MainTab
           role="perps-trader-tab"
           className="w-full overflow-scroll lg:w-fit lg:overflow-hidden"

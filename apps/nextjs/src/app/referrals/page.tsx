@@ -35,14 +35,6 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 
-const Card2 = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <div className="relative flex flex-col overflow-hidden rounded-xl border border-white/[0.03] bg-white/[0.02] px-4 py-3">
-      {children}
-    </div>
-  )
-}
-
 const GraphCard = ({
   title,
   subtitle,
@@ -52,14 +44,16 @@ const GraphCard = ({
   query: UseQueryResult<ReferralTimeSeries, Error>
   subtitle: string
 }) => (
-  <Card2>
-    <h2 className="mb-2 lg:text-base">{title}</h2>
-    <p className="text-muted-foreground mb-4 text-xs lg:mb-6 lg:text-sm">{subtitle}</p>
+  <Card>
+    <CardContent className="p-5!">
+      <h2 className="mb-2 font-medium lg:text-base">{title}</h2>
+      <p className="text-muted-foreground mb-4 text-xs lg:mb-6 lg:text-sm">{subtitle}</p>
 
-    <div className="grid h-[400px] place-content-center">
-      {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
-    </div>
-  </Card2>
+      <div className="grid h-[400px] place-content-center">
+        {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
+      </div>
+    </CardContent>
+  </Card>
 )
 
 const StatsCard = ({
@@ -73,17 +67,19 @@ const StatsCard = ({
   value?: number
   format?: boolean
 }) => (
-  <Card2>
-    <p className="text-xs lg:text-base">{title}</p>
+  <Card>
+    <CardContent>
+      <p className="text-muted-foreground text-xs lg:text-base">{title}</p>
 
-    {isLoading ? (
-      <Skeleton className="flex h-8 w-20" />
-    ) : (
-      <p className="text-sm font-medium lg:text-xl">
-        {formatAmount(value, { decimals: format ? 2 : 0 })}
-      </p>
-    )}
-  </Card2>
+      {isLoading ? (
+        <Skeleton className="flex h-8 w-20" />
+      ) : (
+        <p className="text-sm font-medium lg:text-xl">
+          {formatAmount(value, { decimals: format ? 2 : 0 })}
+        </p>
+      )}
+    </CardContent>
+  </Card>
 )
 
 const tabs = ["Global Referral System", "My Referrals"] as const
@@ -195,6 +191,7 @@ const ReferralsPage = () => {
           </div>
 
           <div className="mb-4 flex justify-end p-4 lg:p-0">
+            {/* TODO: TIER SELECT PER CHART */}
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as ReferralTier)}>
               <SelectTrigger className="lg:w-[150px]">
                 <SelectValue placeholder="Sort By" />

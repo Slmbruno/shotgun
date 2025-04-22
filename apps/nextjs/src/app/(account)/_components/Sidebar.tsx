@@ -98,7 +98,7 @@ const Sidebar = () => {
             href={item.url}
             className={cn(
               "text-muted-foreground flex items-center gap-2 rounded-xl p-3 text-base transition-all ease-in-out hover:scale-105",
-              item.url === pathname ? "text-primary" : "hover:text-white"
+              item.url === pathname ? "text-primary" : "hover:text-foreground"
             )}
           >
             <item.icon /> <span>{item.title}</span>
@@ -113,7 +113,7 @@ const Sidebar = () => {
                   <button
                     key={item.url}
                     onClick={() => handleScroll(item.url)}
-                    className="text-muted-foreground flex items-center gap-2 rounded-xl p-3 text-base hover:text-white"
+                    className="text-muted-foreground hover:text-foreground flex items-center gap-2 rounded-xl p-3 text-base"
                   >
                     {item.title}
                   </button>

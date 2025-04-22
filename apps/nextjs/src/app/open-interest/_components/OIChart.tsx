@@ -7,6 +7,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 import { useCurrencyFormatter, useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import { useOITimeSeriesQueries } from "@shotgun/hooks/open-interest"
 
+import { Card, CardContent } from "~/components/Card"
 import Loader from "~/components/Loader"
 import {
   Select,
@@ -211,33 +212,35 @@ const OIChart = ({ protocols, token }: Props) => {
   )
 
   return (
-    <div className="flex-1 rounded-2xl border-white/[0.03] bg-white/[0.02] p-4 lg:border">
-      <div className="mb-4 flex items-center justify-between lg:mb-6">
-        <h2 className="lg:text-base">Exchange Futures Open Interest (USD)</h2>
+    <Card className="flex-1">
+      <CardContent>
+        <div className="mb-4 flex items-center justify-between lg:mb-6">
+          <h2 className="font-medium lg:text-base">Exchange Futures Open Interest (USD)</h2>
 
-        <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-          <SelectTrigger className="lg:w-[100px]">
-            <SelectValue placeholder="Sort By" />
-          </SelectTrigger>
+          <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+            <SelectTrigger className="lg:w-[100px]">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
 
-          <SelectContent>
-            {Object.values(Tier).map((entry) => (
-              <SelectItem key={entry} value={entry}>
-                {tierLabelMap[entry]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+            <SelectContent>
+              {Object.values(Tier).map((entry) => (
+                <SelectItem key={entry} value={entry}>
+                  {tierLabelMap[entry]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-      <div className="grid h-80">
-        {oiTimeSeriesQuery.isLoading || tokenPriceTimeSeriesQuery.isLoading ? (
-          <Loader contained />
-        ) : (
-          <HighchartsReact ref={chartComponentRef} options={options} highcharts={Highcharts} />
-        )}
-      </div>
-    </div>
+        <div className="grid h-80">
+          {oiTimeSeriesQuery.isLoading || tokenPriceTimeSeriesQuery.isLoading ? (
+            <Loader contained />
+          ) : (
+            <HighchartsReact ref={chartComponentRef} options={options} highcharts={Highcharts} />
+          )}
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

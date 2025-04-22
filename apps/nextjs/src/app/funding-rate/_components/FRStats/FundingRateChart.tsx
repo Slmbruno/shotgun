@@ -9,6 +9,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 import { useCurrencyFormatter, useSeriesMinMax, useTokenPriceTimeSeriesQuery } from "@shotgun/hooks"
 import { useFRTimeSeriesByProtocolQuery } from "@shotgun/hooks/funding-rate"
 
+import { Card, CardContent } from "~/components/Card"
 import Loader from "~/components/Loader"
 import {
   Select,
@@ -183,33 +184,35 @@ const FundingRateChart = ({ token, protocols }: Props) => {
   }
 
   return (
-    <div className="flex flex-[0.75] flex-col rounded-2xl border-white/[0.03] bg-white/[0.02] p-4 lg:border">
-      <div className="mb-4 flex items-center justify-between lg:mb-6">
-        <h2 className="text-base">Funding Rate History</h2>
+    <Card className="flex flex-[0.75]">
+      <CardContent className="flex-1">
+        <div className="mb-4 flex items-center justify-between lg:mb-6">
+          <h2 className="text-base">Funding Rate History</h2>
 
-        <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
-          <SelectTrigger className="lg:w-[100px]">
-            <SelectValue placeholder="Sort By" />
-          </SelectTrigger>
+          <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
+            <SelectTrigger className="lg:w-[100px]">
+              <SelectValue placeholder="Sort By" />
+            </SelectTrigger>
 
-          <SelectContent>
-            {Object.values(Tier).map((entry) => (
-              <SelectItem key={entry} value={entry}>
-                {tierLabelMap[entry]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+            <SelectContent>
+              {Object.values(Tier).map((entry) => (
+                <SelectItem key={entry} value={entry}>
+                  {tierLabelMap[entry]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-      <div className="grid h-full">
-        {frTimeSeriesQuery.isLoading ? (
-          <Loader contained />
-        ) : (
-          <HighchartsReact options={options} highcharts={Highcharts} />
-        )}
-      </div>
-    </div>
+        <div className="grid h-full">
+          {frTimeSeriesQuery.isLoading ? (
+            <Loader contained />
+          ) : (
+            <HighchartsReact options={options} highcharts={Highcharts} />
+          )}
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

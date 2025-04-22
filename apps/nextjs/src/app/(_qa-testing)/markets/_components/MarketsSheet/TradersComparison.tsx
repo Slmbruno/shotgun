@@ -74,7 +74,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
             : "bg-[linear-gradient(90deg,rgba(25,24,46,0)_0%,rgba(255,255,255,0.02)_100%)]"
         )}
       >
-        <div className="flex size-full items-center text-right">
+        <div className="flex size-full items-center text-right font-medium">
           {long > short && (
             <span className="pl-4">
               <Crown size={12} className="stroke-primary fill-primary/10 shrink-0" />
@@ -95,7 +95,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
           {title ?? comparisonLabelMap[name]}
         </p>
 
-        <div className="flex size-full items-center">
+        <div className="flex size-full items-center font-medium">
           <p className="w-full px-2">
             {percentage
               ? formatPercentage(short)

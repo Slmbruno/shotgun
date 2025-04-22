@@ -14,7 +14,7 @@ const BuySellDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size="sm" variant="outline" className="text-white">
+        <Button size="sm" variant="outline" className="text-foreground">
           Buy / Sell
         </Button>
       </DialogTrigger>

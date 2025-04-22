@@ -48,7 +48,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
     try {
       toast(
         <pre className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-          <code className="text-white">{JSON.stringify(values, null, 2)}</code>
+          <code className="text-foreground">{JSON.stringify(values, null, 2)}</code>
         </pre>
       )
     } catch (error) {
@@ -214,13 +214,13 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
         <div className="flex items-center justify-between">
           <div className="flex gap-4">
             <p className="text-muted-foreground">
-              Slippage <span className="text-white">AUTO</span>
+              Slippage <span className="text-foreground">AUTO</span>
             </p>
             <p className="text-muted-foreground">
-              PRIO <span className="text-white">AUTO</span>
+              PRIO <span className="text-foreground">AUTO</span>
             </p>
             <p className="text-muted-foreground">
-              MEV <span className="text-white">AUTO</span>
+              MEV <span className="text-foreground">AUTO</span>
             </p>
           </div>
 

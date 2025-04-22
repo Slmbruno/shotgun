@@ -39,9 +39,9 @@ const sheetVariants = cva(
         top: "data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b border-transparent",
         bottom:
           "data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t border-transparent",
-        left: "data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r border-transparent sm:max-w-sm lg:max-w-3xl xl:w-1/2",
+        left: "data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r border-transparent sm:max-w-sm lg:max-w-[576px] xl:w-1/2",
         right:
-          "data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l border-transparent sm:max-w-sm lg:max-w-4xl xl:w-1/2",
+          "data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l border-transparent sm:max-w-sm lg:max-w-[576px] xl:w-1/2",
       },
     },
     defaultVariants: {
@@ -90,7 +90,7 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Title
     ref={ref}
-    className={cn("p-3 text-sm text-white lg:px-6 lg:py-4 lg:text-lg", className)}
+    className={cn("text-foreground p-3 text-sm lg:px-6 lg:py-4 lg:text-lg", className)}
     {...props}
   />
 ))

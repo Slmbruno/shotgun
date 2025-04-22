@@ -199,7 +199,7 @@ const FavoritesButton = ({
             <Star
               size={size}
               className={cn(starVariants({ variant }), {
-                ["stroke-input/[0.12] shrink-0 fill-transparent"]: !isFavorite,
+                ["stroke-input fill-background/[0.01] shrink-0"]: !isFavorite,
                 ["fill-primary/20 stroke-primary shrink-0"]: isFavorite,
               })}
             />

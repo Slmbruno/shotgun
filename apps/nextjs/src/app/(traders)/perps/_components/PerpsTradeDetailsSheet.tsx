@@ -50,7 +50,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <SheetDescription />
           </SheetHeader>
 
-          <div className="border-border/[0.05] flex items-center justify-between border-y px-4 py-3">
+          <div className="border-border flex items-center justify-between border-y px-4 py-3">
             <EntryCell trade={trade} />
 
             <div className="flex gap-1">
@@ -68,6 +68,13 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               >
                 {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
               </p>
+
+              {isOpen && (
+                <Badge variant="positive" size="sm" className="gap-1!">
+                  <div className="bg-positive-foreground size-3 rounded-full" />
+                  Live
+                </Badge>
+              )}
             </div>
           </div>
 
@@ -75,7 +82,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
           <MainTab
             role="perps-trade-details-sheet-tab"
-            className="mt-2 border-b border-white/[0.03]"
+            className="border-border mt-2 border-b"
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={tabs.map((tab) => ({ value: tab, label: tab }))}

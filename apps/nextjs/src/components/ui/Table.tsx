@@ -18,6 +18,7 @@ import {
   PaginationPrevious,
 } from "./Pagination"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./Select"
+import Separator from "./Separator"
 import Skeleton from "./Skeleton"
 
 const TableWrapper = ({
@@ -29,7 +30,7 @@ const TableWrapper = ({
 }) => (
   <div
     className={cn(
-      "bg-card/[0.02] border-border/[0.05] relative flex size-full flex-col overflow-auto border lg:rounded-md",
+      "bg-card border-border relative flex size-full flex-col overflow-auto border lg:rounded-md",
       className
     )}
   >
@@ -59,7 +60,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "text-xxs sticky top-0 z-10 border-b border-white/[0.03] lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
+      "text-xxs border-border sticky top-0 z-10 border-b lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
       className
     )}
     {...props}
@@ -86,7 +87,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
         className={cn(
           "flex w-full items-center gap-1 truncate px-2 py-1.5 text-xs font-normal lg:px-4 lg:py-[10px] [&:has([role=checkbox])]:pr-0",
           header.column.getCanSort() ? "cursor-pointer select-none" : "pointer-events-none",
-          isBeingSorted ? "font-semibold text-white" : "text-muted-foreground",
+          isBeingSorted ? "text-foreground font-semibold" : "text-muted-foreground",
           className
         )}
         {...props}
@@ -188,7 +189,7 @@ const TableFooter = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "flex items-center border-t border-white/[0.03] px-4 py-1 text-xs whitespace-nowrap lg:px-4",
+          "border-border flex items-center border-t px-4 py-1 text-xs whitespace-nowrap lg:px-4",
           showTotal ? "justify-between" : "justify-end",
           className
         )}
@@ -222,7 +223,7 @@ const TableFooter = React.forwardRef<
                   ))}
                 </SelectContent>
               </Select>
-              <span className="mx-6 flex h-5 w-px bg-white/[0.03]" />
+              <Separator orientation="vertical" className="mx-6 h-5" />
             </>
           )}
 
@@ -368,7 +369,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "flex w-full cursor-pointer border-white/[0.03] hover:bg-white/[0.01] lg:border-b [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
+        "border-border hover:bg-accent flex w-full cursor-pointer lg:border-b [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
         className
       )}
       {...props}

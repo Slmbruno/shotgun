@@ -55,25 +55,25 @@ const TraderInsights = ({ query }: Props) => {
         <NoDataOverlay message="No data found, please try other filters." />
       )}
 
-      <div className="border-border/[0.05] flex items-center justify-between border-b p-4">
+      <div className="border-border flex items-center justify-between border-b p-4">
         <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
-            <div className="text-positive-foreground flex items-center gap-2 font-bold whitespace-nowrap">
+            <div className="text-positive-foreground flex items-center gap-2 font-medium whitespace-nowrap">
               BULLS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span className="text-white">
+                <span className="text-foreground font-bold">
                   {formatPercentage(bullSentiment, { decimals: 0 })}
                 </span>
               )}
             </div>
 
-            <div className="text-destructive-foreground flex items-center gap-2 font-bold whitespace-nowrap">
+            <div className="text-destructive-foreground flex items-center gap-2 font-medium whitespace-nowrap">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span className="text-white">
+                <span className="text-foreground font-bold">
                   {formatPercentage(shortSentiment, { decimals: 0 })}
                 </span>
               )}{" "}
@@ -81,10 +81,15 @@ const TraderInsights = ({ query }: Props) => {
             </div>
           </div>
 
-          <div className="bg-destructive-foreground flex h-2 w-full gap-1 rounded-xs">
+          <div className="bg-destructive-foreground flex h-2 w-full rounded-full">
             <div
-              className="bg-positive-foreground h-full rounded-xs"
-              style={{ width: `${bullSentiment}%` }}
+              className="bg-positive-foreground h-full rounded-l-full"
+              style={{ width: `calc(${bullSentiment}% - 1px)` }}
+            />
+            <div className="bg-background w-0.5" />
+            <div
+              className="bg-destructive-foreground h-full rounded-r-full"
+              style={{ width: `calc(${shortSentiment}% - 1px)` }}
             />
           </div>
 

@@ -42,7 +42,7 @@ const FavoritesMenu = () => {
 
   if (!profile)
     return (
-      <div className="grid h-full place-content-center border-t border-white/[0.03]">
+      <div className="border-border grid h-full place-content-center border-t">
         <LoginButton />
       </div>
     )
@@ -51,7 +51,7 @@ const FavoritesMenu = () => {
     <div className="mt-14 flex h-full w-full flex-col lg:mt-0">
       <AddListDialog type={traderType}>
         <DialogTrigger asChild className="w-full">
-          <button className="flex w-full items-center gap-3 border-y border-white/[0.03] px-4 py-[10px]">
+          <button className="border-border flex w-full items-center gap-3 border-y px-4 py-[10px]">
             <Plus size={16} />
             <p className="font-medium">Create new list</p>
           </button>

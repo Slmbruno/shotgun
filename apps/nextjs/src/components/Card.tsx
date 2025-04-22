@@ -7,7 +7,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
     <div
       ref={ref}
       className={cn(
-        "border-border/[0.05] bg-card/[0.02] text-card-foreground relative overflow-clip rounded-md border shadow-sm",
+        "border-border bg-card text-card-foreground relative overflow-clip rounded-md border shadow-sm",
         className
       )}
       {...props}
@@ -20,10 +20,7 @@ const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(
-        "border-border/[0.05] flex flex-col space-y-1.5 border-b px-4 py-3.5",
-        className
-      )}
+      className={cn("border-border flex flex-col space-y-1.5 border-b px-4 py-3.5", className)}
       {...props}
     />
   )

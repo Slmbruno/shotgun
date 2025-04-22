@@ -7,7 +7,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { Trade } from "@shotgun/types"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { Image } from "../ui"
+import { Image, Separator } from "../ui"
 import { Badge } from "../ui/Badge"
 
 interface Props {
@@ -34,7 +34,7 @@ const EntryCell = ({ trade, denom = true }: Props) => {
 
       {denom && <p className="ml-1">{trade.index_token.denom}</p>}
 
-      <div className="bg-background-surface3 mx-1.5 h-2 w-px" />
+      <Separator orientation="vertical" className="mr-2 ml-1 h-3" />
 
       <p>{formatCurrency(trade.entry_price, { abbreviate: true, precision: 2 })}</p>
     </div>

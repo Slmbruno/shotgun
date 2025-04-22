@@ -83,7 +83,7 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
               variant="outline"
               onClick={() => handleItemToggle(entry.key)}
               className={cn(
-                selectedItems.includes(entry.key) ? "border-primary bg-background" : ""
+                selectedItems.includes(entry.key) ? "border-primary bg-primary/20" : ""
               )}
             >
               <Image

@@ -94,21 +94,21 @@ function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
         <div className="flex gap-2">
           <p className="text-text-secondary">
             Txs
-            <span className="text-white">
+            <span className="text-foreground">
               {" "}
               {formatAmount(data.stats1h.numBuys + data.stats1h.numSells, { decimals: 0 })}
             </span>
           </p>
           <p className="text-text-secondary">
             Vol
-            <span className="text-white">
+            <span className="text-foreground">
               {" "}
               {formatCurrency(data.stats1h.buyVolume, { abbreviate: true, decimals: 0 })}
             </span>
           </p>
           <p className="text-text-secondary">
             MC
-            <span className="text-white">
+            <span className="text-foreground">
               {" "}
               {formatCurrency(data.baseAsset.mcap, { abbreviate: true })}
             </span>

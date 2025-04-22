@@ -137,7 +137,13 @@ export const columns = [
         target="_blank"
         href={`${PROTOCOLS[row.original.protocol].explorer}/tx/${row.original.tx_hash}`}
       >
-        <Image src="/Solscan-logo.svg" alt="Solscan" width={16} height={16} />
+        <Image
+          src="/Solscan-logo.svg"
+          alt="Solscan"
+          width={16}
+          height={16}
+          className="fill-muted-foreground hover:fill-foreground"
+        />
       </a>
     ),
   }),

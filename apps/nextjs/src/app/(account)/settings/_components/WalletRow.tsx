@@ -35,8 +35,10 @@ const WalletRow = ({ wallet }: Props) => {
     return (
       <div
         className={cn(
-          "flex flex-1 cursor-pointer items-center gap-6 rounded-xl border bg-white/[0.02] p-4",
-          wallet.address === mainWallet?.address ? "border-primary" : "border-white/[0.03]"
+          "flex flex-1 cursor-pointer items-center gap-6 rounded-xl border-2 bg-white/[0.02] p-4",
+          wallet.address === mainWallet?.address
+            ? "border-primary bg-primary/[0.04]"
+            : "border-border"
         )}
       >
         <RadioGroupItem

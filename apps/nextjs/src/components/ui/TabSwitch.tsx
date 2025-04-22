@@ -53,7 +53,7 @@ const TabSwitch = <T extends string>({
           }}
           className={cn(
             "relative grid w-full place-content-center whitespace-nowrap transition",
-            activeTab === tab.value ? "text-foreground" : "text-muted-foreground",
+            activeTab === tab.value ? "text-secondary-foreground" : "text-muted-foreground",
             {
               "rounded-md px-1": size === "sm",
               "rounded-lg px-3 py-1": size === "md",

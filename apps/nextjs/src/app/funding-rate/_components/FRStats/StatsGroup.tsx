@@ -1,5 +1,6 @@
 import { UseQueryResult } from "@tanstack/react-query"
 
+import { Card, CardContent } from "~/components/Card"
 import { Image, Skeleton } from "~/components/ui"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
@@ -15,42 +16,43 @@ type Props = {
 
 const StatsGroup = ({ title, query }: Props) => {
   return (
-    <div className="flex flex-1 flex-col gap-4 rounded-lg border border-white/[0.03] bg-white/[0.02] p-4">
-      <h2 className="whitespace-nowrap">{title}</h2>
+    <Card>
+      <CardContent className="gap-4">
+        <h2 className="font-medium whitespace-nowrap">{title}</h2>
+        <div className="flex flex-col gap-2">
+          {query.isLoading
+            ? Array(5)
+                .fill({})
+                .map((_, index) => <GroupSkeleton key={index} />)
+            : Object.entries(query.data ?? {})
+                .slice(0, 5)
+                .map(([protocol, value], index) => (
+                  <div key={index} className="flex items-center justify-between text-xs lg:text-sm">
+                    <div className="flex items-center gap-1.5">
+                      <Image
+                        alt=""
+                        src={PROTOCOLS[protocol as ProtocolKeys].image}
+                        className="size-4 rounded-full"
+                      />
+                      <p className="text-muted-foreground">
+                        {PROTOCOLS[protocol as ProtocolKeys].name}
+                      </p>
+                    </div>
 
-      <div className="flex flex-col gap-2">
-        {query.isLoading
-          ? Array(5)
-              .fill({})
-              .map((_, index) => <GroupSkeleton key={index} />)
-          : Object.entries(query.data ?? {})
-              .slice(0, 5)
-              .map(([protocol, value], index) => (
-                <div key={index} className="flex items-center justify-between text-xs lg:text-sm">
-                  <div className="flex items-center gap-1.5">
-                    <Image
-                      alt=""
-                      src={PROTOCOLS[protocol as ProtocolKeys].image}
-                      className="size-4 rounded-full"
-                    />
-                    <p className="text-muted-foreground">
-                      {PROTOCOLS[protocol as ProtocolKeys].name}
+                    <p
+                      className={cn({
+                        "text-positive-foreground": value && value > 0,
+                        "text-destructive-foreground": value && value < 0,
+                        "text-muted-foreground": value === null,
+                      })}
+                    >
+                      {formatPercentage(value, { decimals: 2 })}
                     </p>
                   </div>
-
-                  <p
-                    className={cn({
-                      "text-positive-foreground": value && value > 0,
-                      "text-destructive-foreground": value && value < 0,
-                      "text-muted-foreground": value === null,
-                    })}
-                  >
-                    {formatPercentage(value, { decimals: 2 })}
-                  </p>
-                </div>
-              ))}
-      </div>
-    </div>
+                ))}
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

@@ -34,7 +34,7 @@ const WalletsDropdown = () => {
   }
 
   return (
-    <div className="border-input/[0.12] bg-background/[0.01] divide-input/[0.12] inline-flex h-9 -space-x-px rounded-lg shadow-xs lg:divide-x lg:border rtl:space-x-reverse">
+    <div className="border-input bg-background/[0.01] divide-input inline-flex h-9 -space-x-px rounded-lg shadow-xs lg:divide-x lg:border rtl:space-x-reverse">
       <button
         onClick={() => router.push(`/my-wallet/${mainWallet.address}`)}
         className="flex items-center gap-2 rounded-none px-4 whitespace-nowrap shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"

@@ -56,7 +56,7 @@ const SpotTraderHeader = () => {
           <button
             // href="/spot"
             onClick={() => router.back()}
-            className="text-muted-foreground flex cursor-pointer items-center gap-3 hover:text-white"
+            className="text-muted-foreground hover:text-foreground flex cursor-pointer items-center gap-3"
           >
             <ArrowLeft className="size-5" />
           </button>
@@ -78,11 +78,12 @@ const SpotTraderHeader = () => {
                 <Skeleton className="h-5 w-24" />
               ) : favoriteUser ? (
                 <InlineEditableText
+                  className="font-medium"
                   text={favoriteUser.name ?? formatAddress(address)}
                   onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
                 />
               ) : (
-                <p className="truncate">{formatAddress(address)}</p>
+                <p className="truncate font-medium">{formatAddress(address)}</p>
               )}
 
               <div className="flex items-center gap-1">

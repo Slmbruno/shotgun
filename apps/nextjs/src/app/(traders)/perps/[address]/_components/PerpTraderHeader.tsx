@@ -61,7 +61,7 @@ const PerpTraderHeader = () => {
           <button
             // href="/perps"
             onClick={() => router.back()}
-            className="text-muted-foreground flex cursor-pointer items-center gap-3 hover:text-white"
+            className="text-muted-foreground hover:text-foreground flex cursor-pointer items-center gap-3"
           >
             <ArrowLeft className="size-5" />
           </button>
@@ -83,11 +83,12 @@ const PerpTraderHeader = () => {
                 <Skeleton className="h-5 w-24" />
               ) : favoriteUser ? (
                 <InlineEditableText
+                  className="font-medium"
                   text={favoriteUser.name ?? formatAddress(address)}
                   onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
                 />
               ) : (
-                <p className="truncate">{formatAddress(address)}</p>
+                <p className="truncate font-medium">{formatAddress(address)}</p>
               )}
 
               <div className="flex items-center gap-1">
@@ -97,7 +98,7 @@ const PerpTraderHeader = () => {
             </div>
           </div>
 
-          <div className="h-4 w-px bg-white/[0.03]" />
+          <Separator className="h-4" orientation="vertical" />
 
           <FavoritesButton
             size={16}
@@ -121,7 +122,7 @@ const PerpTraderHeader = () => {
 
           <TraderOptions />
 
-          <Separator className="h-3" orientation="vertical" />
+          <Separator className="h-4" orientation="vertical" />
 
           <ProtocolToggle availableProtocols={availableProtocols} />
         </div>

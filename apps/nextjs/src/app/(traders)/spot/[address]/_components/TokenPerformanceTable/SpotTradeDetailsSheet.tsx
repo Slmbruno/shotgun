@@ -65,7 +65,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
             <SheetDescription />
           </SheetHeader>
 
-          <div className="flex items-center justify-between border-y border-white/[0.03] px-4 py-3">
+          <div className="border-border flex items-center justify-between border-y px-4 py-3">
             <div className="flex items-center gap-1.5">
               <Image
                 alt=""

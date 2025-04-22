@@ -250,16 +250,10 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
                 {selectedWallet && (
                   <div className="flex items-center gap-2">
                     <p className="text-muted-foreground">{selectedWallet.balance} SOL</p>
-                    <Button
-                      className="bg-white/[0.04]"
-                      onClick={() => setAmount(selectedWallet.balance / 2)}
-                    >
+                    <Button variant="outline" onClick={() => setAmount(selectedWallet.balance / 2)}>
                       Half
                     </Button>
-                    <Button
-                      className="bg-white/[0.04]"
-                      onClick={() => setAmount(selectedWallet.balance)}
-                    >
+                    <Button variant="outline" onClick={() => setAmount(selectedWallet.balance)}>
                       Max
                     </Button>
                   </div>

@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
+import { useTheme } from "next-themes"
 
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
@@ -66,6 +67,8 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
 
+  const { theme } = useTheme()
+
   const isDesktop = useIsDesktop()
 
   const filteredNavItems = navItems.filter((e) =>
@@ -83,7 +86,18 @@ const Header = () => {
           rel="noopener noreferrer"
           className="text-lg font-semibold"
         >
-          <Image alt="shotgun.fun-logo" src="/Shotgun.Fun_Logo.svg" width={140} height={80} />
+          <Image
+            alt="shotgun.fun-logo"
+            src={
+              theme === "dark"
+                ? "/Shotgun.Fun_Logo.svg"
+                : theme === "light"
+                  ? "/brand/Shotgun.Fun_Logotype_Black.svg"
+                  : "/brand/Shotgun.Fun_Logotype_White.svg"
+            }
+            height={80}
+            width={140}
+          />
         </a>
 
         <nav className="custom-scrollbar scrollbar-hide mx-7 flex h-full items-center gap-4 overflow-auto">

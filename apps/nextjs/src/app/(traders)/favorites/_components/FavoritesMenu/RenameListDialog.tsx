@@ -56,7 +56,7 @@ const RenameListDialog = ({ id, name, onSubmitClick }: Props) => {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger
         onClick={(e) => e.stopPropagation()}
-        className="text-muted-foreground flex w-full items-center justify-between gap-2 rounded-md p-3 hover:bg-white/[0.02] hover:text-white"
+        className="text-muted-foreground hover:text-foreground flex w-full items-center justify-between gap-2 rounded-md p-3 hover:bg-white/[0.02]"
       >
         <p>Rename</p>
         <Pen size={16} />

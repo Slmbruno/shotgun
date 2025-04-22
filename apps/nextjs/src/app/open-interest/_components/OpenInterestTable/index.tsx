@@ -220,7 +220,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                       <td
                         key={cell.id}
                         className={cn(
-                          "border-border/[0.05] flex min-w-[136px] flex-1 items-center truncate border",
+                          "border-border flex min-w-[136px] flex-1 items-center truncate border",
                           {
                             ["justify-end"]: cell.column.id !== "Token",
                           }
