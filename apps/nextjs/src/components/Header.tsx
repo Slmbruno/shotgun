@@ -89,11 +89,11 @@ const Header = () => {
           <Image
             alt="shotgun.fun-logo"
             src={
-              theme === "dark"
-                ? "/Shotgun.Fun_Logo.svg"
-                : theme === "light"
-                  ? "/brand/Shotgun.Fun_Logotype_Black.svg"
-                  : "/brand/Shotgun.Fun_Logotype_White.svg"
+              theme === "light"
+                ? "/brand/Shotgun.Fun_Logotype_Black.svg"
+                : theme === "acl-blue"
+                  ? "/brand/Shotgun.Fun_Logotype_White.svg"
+                  : "/brand/Shotgun.Fun_Logotype_Green.svg"
             }
             height={80}
             width={140}
