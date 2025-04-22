@@ -14,6 +14,7 @@ const columnHelper = createColumnHelper<TraderStats>()
 export const columns = [
   columnHelper.display({
     id: "Favorites",
+    enableSorting: false,
     cell: ({ row }) => <FavoritesCell data={row.original} />,
   }),
   columnHelper.display({

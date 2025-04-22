@@ -115,12 +115,12 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                   )}
                 />
               </div>
-            ) : (
+            ) : header.column.getCanSort() ? (
               <div className={cn("space-y-0.5")}>
                 <TableChevronIcon className="fill-muted-foreground shrink-0" />
                 <TableChevronIcon className="fill-muted-foreground shrink-0 rotate-180" />
               </div>
-            )}
+            ) : null}
           </>
         )}
       </th>
