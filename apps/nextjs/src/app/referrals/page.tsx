@@ -90,7 +90,7 @@ const ReferralsPage = () => {
 
   const [tier, setTier] = useQueryState(
     "tier",
-    parseAsStringEnum(Object.values(ReferralTier)).withDefault(ReferralTier.DAY)
+    parseAsStringEnum(Object.values(ReferralTier)).withDefault(ReferralTier.MONTH)
   )
   const authToken = useAccountStore((s) => s.authToken)
 
