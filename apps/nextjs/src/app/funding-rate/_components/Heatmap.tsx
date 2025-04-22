@@ -35,11 +35,11 @@ const Heatmap = () => {
         type: "heatmap",
         boost: { boostThreshold: 100 },
       },
-      title: { text: "" },
       xAxis: {
+        ...defaultChartOptions.xAxis,
         categories: xAxisCategories,
-        title: { text: "" },
         labels: {
+          ...(defaultChartOptions.xAxis as Highcharts.XAxisOptions),
           useHTML: true,
           formatter: function (this: Highcharts.AxisLabelsFormatterContextObject) {
             const date = new Date(this.value as number)
@@ -47,25 +47,21 @@ const Heatmap = () => {
             const month = String(date.getMonth() + 1).padStart(2, "0")
             return `${day}/${month}`
           },
-          style: { color: "white" },
         },
       },
-
       yAxis: {
+        ...defaultChartOptions.yAxis,
         categories: yAxisCategories,
-        title: { text: "" },
-        labels: { style: { color: "white" } },
       },
-
       colorAxis: {
         min: -sliderValue,
         max: sliderValue,
         tickInterval: 1,
         // range: 101,
         stops: [
-          [0, "#49015A"],
-          [0.5, "#25B290"],
-          [1, "#FB8910"],
+          [0, "var(--destructive)"],
+          [0.5, "var(--chart-alert)"],
+          [1, "var(--positive)"],
         ],
       },
       legend: {

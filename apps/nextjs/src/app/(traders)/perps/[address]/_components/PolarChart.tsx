@@ -77,15 +77,14 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       margin: [30, 30, 30, 30],
     },
     xAxis: {
+      ...defaultChartOptions.xAxis,
       min: 0,
       max: 360,
       lineWidth: 0,
-      lineColor: "#FAFAFA0D",
       tickInterval: 360 / data.length,
-      gridLineColor: "#FAFAFA0D",
       gridLineWidth: 1,
       labels: {
-        style: { color: "#B2B5B3" },
+        ...(defaultChartOptions.xAxis as Highcharts.XAxisOptions),
         formatter: function () {
           const dataPoint = data[this.pos / (360 / data.length)]
 
@@ -94,9 +93,9 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       },
     },
     yAxis: {
+      ...defaultChartOptions.yAxis,
       min: 0,
       max: 100,
-      gridLineColor: "#FAFAFA0D",
       gridLineInterpolation: "polygon",
       tickAmount: 1,
       showFirstLabel: false,
@@ -104,22 +103,22 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       plotLines: [
         {
           value: 25,
-          color: "#FAFAFA0D",
+          color: "var(--muted)",
           width: 1,
         },
         {
           value: 50,
-          color: "#FAFAFA0D",
+          color: "var(--muted)",
           width: 1,
         },
         {
           value: 75,
-          color: "#FAFAFA0D",
+          color: "var(--muted)",
           width: 1,
         },
         {
           value: 100,
-          color: "#FAFAFA0D",
+          color: "var(--muted)",
           width: 1,
         },
       ],
@@ -143,7 +142,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
           enabled: true,
           symbol: "square",
           radius: 2,
-          fillColor: "#97E930",
+          fillColor: "var(--primary)",
           lineWidth: 0,
         },
         lineWidth: 0,
@@ -157,9 +156,9 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       {
         data: data.map((item) => item.value),
         type: "area",
-        color: "#97E930",
+        color: "var(--primary)",
         lineWidth: 1,
-        fillColor: "rgba(151,233,48,0.1)",
+        fillColor: "var(--chart-fill-primary)",
       },
     ],
   }

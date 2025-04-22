@@ -85,7 +85,7 @@ const TreeMapChart = ({ data }: Props) => {
                   ],
             },
           })) ?? [],
-        levels: [{ level: 1, borderColor: "#2D3247" }],
+        levels: [{ level: 1, borderColor: "var(--muted)" }],
       },
     ],
     plotOptions: {
@@ -131,7 +131,7 @@ const TreeMapChart = ({ data }: Props) => {
         },
 
         colorByPoint: true,
-        colors: ["#539A67", "#FFD700"],
+        colors: ["var(--positive)", "var(--chart-1)"],
         states: {
           hover: {
             borderColor: "background-surface-1",

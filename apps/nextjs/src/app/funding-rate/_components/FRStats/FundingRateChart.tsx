@@ -33,10 +33,8 @@ if (typeof Highcharts === "object") {
 }
 
 const Y_AXIS_OPTIONS = {
+  ...(defaultChartOptions.yAxis as Highcharts.XAxisOptions),
   allowDecimals: true,
-  title: { text: "" },
-  gridLineColor: "#FAFAFA0A",
-  labels: { style: { color: "#4B5058" } },
 }
 
 type Props = {
@@ -80,10 +78,9 @@ const FundingRateChart = ({ token, protocols }: Props) => {
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     xAxis: {
+      ...defaultChartOptions.xAxis,
       crosshair: true,
       type: "datetime",
-      lineColor: "#2C3143",
-      labels: { style: { color: "#B2B5B3" } },
       dateTimeLabelFormats: { day: "%d %b" },
     },
     yAxis: [
@@ -102,8 +99,6 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       useHTML: true,
       symbolHeight: 0,
       symbolWidth: 0,
-      padding: 10,
-      itemStyle: { ...defaultChartOptions.legend?.itemStyle, padding: "8px" },
       labelFormatter: function () {
         if (this.name.includes("Price")) return this.name
 
@@ -111,7 +106,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
 
         return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
                       <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
-                      <p style="margin: 0px;">${protocolInfo.name}</p>
+                      <p style="margin: 0px; color: var(--muted-foreground);">${protocolInfo.name}</p>
                     </div>`
       },
     },
@@ -123,14 +118,18 @@ const FundingRateChart = ({ token, protocols }: Props) => {
         data: entry.series,
         name: entry.name,
         zones: [
-          { value: 0, color: "#E86364", borderColor: "#E86364" },
-          { color: "#A9E183", borderColor: "#A9E183" },
+          {
+            value: 0,
+            color: "var(--destructive-foreground)",
+            borderColor: "var(--destructive-foreground)",
+          },
+          { color: "var(--positive-foreground)", borderColor: "var(--positive-foreground)" },
         ],
       })),
       {
         ...tokenPriceSeries,
         type: "line" as const,
-        color: "#9AFF1C",
+        color: "var(--chart-1)",
         marker: { enabled: false },
         yAxis: 1,
         lineWidth: 1,
@@ -144,7 +143,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         if (!this.points) return ""
 
-        let s = ` <p style="color: #606B83; margin-bottom: 4px;">
+        let s = ` <p style="color: var(--muted-foreground); margin-bottom: 4px;">
                     ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                   </p>`
 

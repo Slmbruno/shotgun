@@ -30,12 +30,11 @@ if (typeof Highcharts === "object") {
 }
 
 export const COLORS = [
-  "#ACDF94",
-  "#9596D1",
-  "#D9C467",
-  "#C56195",
-  "#CA8672",
-  "#BA5051",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+
   //
   "#D09DF8",
   "#B7ACFB",
@@ -58,11 +57,9 @@ export const COLORS = [
 ]
 
 const yAxisOptions = {
+  ...defaultChartOptions.yAxis,
   min: 0,
   allowDecimals: false,
-  title: { text: "" },
-  gridLineColor: "#FAFAFA0A",
-  labels: { style: { color: "#B2B5B3" } },
 }
 
 type Props = {
@@ -121,9 +118,9 @@ const OIChart = ({ protocols, token }: Props) => {
         },
       },
       xAxis: {
+        ...defaultChartOptions.xAxis,
         type: "datetime",
         crosshair: true,
-        labels: { style: { color: "#B2B5B3" } },
         dateTimeLabelFormats: { day: "%d %b" },
       },
       yAxis: [
@@ -143,7 +140,7 @@ const OIChart = ({ protocols, token }: Props) => {
         {
           ...tokenPriceSeries,
           type: "line" as const,
-          color: "#9AFF1C",
+          color: "var(--positive)",
           marker: { enabled: false },
           yAxis: 1,
           lineWidth: 1,
@@ -165,7 +162,7 @@ const OIChart = ({ protocols, token }: Props) => {
           let cummulativeValue = 0
 
           const header = `
-                <p style="color: #606B83; margin-bottom: 4px;">
+                <p style="color: var(--muted-foreground); margin-bottom: 4px;">
                   ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                 </p>`
 

@@ -49,11 +49,9 @@ const ReferralsChart = ({ data }: Props) => {
   }, [data])
 
   const yAxisOptions = {
-    title: { text: "" },
+    ...defaultChartOptions.yAxis,
     min: 0,
     allowDecimals: false,
-    gridLineColor: "#FAFAFA0D",
-    labels: { style: { color: "#B2B5B3" } },
   }
 
   const options: Highcharts.Options = {
@@ -67,8 +65,8 @@ const ReferralsChart = ({ data }: Props) => {
       enabled: true,
     },
     xAxis: {
+      ...defaultChartOptions.xAxis,
       type: "datetime",
-      labels: { style: { color: "#B2B5B3" } },
       dateTimeLabelFormats: { day: "%d %H:%M" },
     },
     yAxis: [{ ...yAxisOptions }, { ...yAxisOptions, opposite: true }],
@@ -76,7 +74,7 @@ const ReferralsChart = ({ data }: Props) => {
       {
         name: "Tier 1 - Daily",
         type: "column",
-        color: "#9596D1",
+        color: "var(--chart-3)",
         stack: 0,
         borderWidth: 0,
         borderRadius: 0,
@@ -86,7 +84,7 @@ const ReferralsChart = ({ data }: Props) => {
       {
         name: "Tier 2 - Daily",
         type: "column",
-        color: "#ACDF94",
+        color: "var(--chart-2)",
         stack: 0,
         borderWidth: 0,
         borderRadius: 0,
@@ -97,7 +95,7 @@ const ReferralsChart = ({ data }: Props) => {
         name: "Cum. Users",
         type: "line",
         yAxis: 1,
-        color: "#97E930",
+        color: "var(--primary)",
         marker: { enabled: false },
         data: cummulativeSeries,
       },
@@ -119,7 +117,7 @@ const ReferralsChart = ({ data }: Props) => {
                   point.series.color
                 };"></span>
 
-                <p style="color: #ECEFF6; font-size: 0.875rem;">
+                <p style="color: var(--muted-foreground); font-size: 0.875rem;">
                   ${point.series.name}:
                 </p>
               </div>
@@ -133,7 +131,7 @@ const ReferralsChart = ({ data }: Props) => {
 
         return `
             <div>
-              <p style="color: #606B83; margin-bottom: 4px;">
+              <p style="color: var(--muted-foreground); margin-bottom: 4px;">
                 ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
               </p>
               

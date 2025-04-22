@@ -34,7 +34,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
   const { maxValue, minValue, defaultColor } = useSeriesMinMax(data)
 
   const yAxisOptions = {
-    title: { text: "" },
+    ...defaultChartOptions.yAxis,
     min: minValue,
     max: maxValue,
     gridLineWidth: 0,
@@ -90,26 +90,21 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
       }
     }),
     xAxis: {
+      ...defaultChartOptions.xAxis,
       visible: axes,
       type: "datetime",
+      margin: 0,
       tickWidth: 0,
-      lineColor: "#A9B0D1",
       crosshair: {
         dashStyle: "Dash",
         color: defaultColor,
       },
       dateTimeLabelFormats: { day: "%d %b" },
-      labels: {
-        y: 16,
-        padding: 0,
-        style: { fontSize: "12px", color: "#A9B0D1" },
-      },
-      margin: 0,
     },
     yAxis: [
       {
         ...yAxisOptions,
-        plotLines: [{ value: 0, width: 1, color: "#21263D" }],
+        plotLines: [{ value: 0, width: 1, color: "var(--muted)" }],
       },
       {
         ...yAxisOptions,
@@ -118,14 +113,14 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
     ],
     plotOptions: {
       areaspline: {
-        marker: { radius: 4, lineColor: "#666666", lineWidth: 1 },
+        marker: { radius: 4, lineColor: "var(--muted)", lineWidth: 1 },
       },
       series: {
         lineWidth: 1,
         marker: { enabled: false },
         animation: { duration: 1000 },
         threshold: null,
-        states: { select: { color: "#A9B0D1" } },
+        states: { select: { color: "var(--muted)" } },
       },
     },
     tooltip: {
@@ -142,13 +137,13 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
                   ${
                     data.length === 1
                       ? `
-                        <div style="color: #ECEFF6; font-size: 0.875rem;">
+                        <div>
                           ${formatCurrency(Number(point.y))}
                         </div>
                       `
                       : `
                         <div style="display: flex; align-items: end; gap: 4px">
-                          <p style="color: #ECEFF6; font-size: 0.875rem;">
+                          <p>
                             ${
                               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                               //@ts-expect-error
@@ -156,7 +151,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
                             }
                           </p>
 
-                          <p style="color: ${Number(point.y) < 0 ? "#FA4D56" : "#4DFA8C"}; font-size: 0.75rem; ">
+                          <p style="color: ${Number(point.y) < 0 ? "var(--destructive)" : "var(--positive)"}; font-size: 0.75rem; ">
                             (${Number(point.y) > 0 ? "+" : ""}${formatPercentage(Number(point.y))})
                           </p>
                         </div>
@@ -171,7 +166,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
           pointsContent += `
             <div>
               <div style="display: flex; align-items: center; gap: 4px">
-                <p style="color: #606B83; font-size: 0.875rem;">
+                <p style="color: var(--muted-foreground); font-size: 0.875rem;">
                   (Not Found)
                 </p>
               </div>
@@ -184,7 +179,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
                   <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">
                     ${pointsContent}
                   </div>
-                  <p style="color: #606B83; margin-top: 4px;">
+                  <p style="color: var(--muted-foreground); margin-top: 4px;">
                     ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                   </p>
                 </div>

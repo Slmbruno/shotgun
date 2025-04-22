@@ -19,7 +19,14 @@ if (typeof Highcharts === "object") {
   variablePie(Highcharts)
 }
 
-const COLORS = ["#629F39", "#CBE9B7", "#629F39", "#A9E183", "#455A38", "#DFEAD8"]
+const COLORS = [
+  "var(--chartprimary-1)",
+  "var(--chartprimary-2)",
+  "var(--chartprimary-3)",
+  "var(--chartprimary-4)",
+  "var(--chartprimary-5)",
+  "var(--chartprimary-6)",
+]
 
 type AssetIndicatorProps = {
   label?: string
@@ -32,7 +39,7 @@ const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
     <div className="flex items-center truncate">
       <div
         className="h-0.5 w-2 shrink-0 rounded-full"
-        style={{ backgroundColor: color ?? "#606B83" }}
+        style={{ backgroundColor: color ?? "var(--muted)" }}
       />
       <span className={cn("text-muted-foreground ml-2")}>{label ?? "N / A"}</span>
     </div>
@@ -51,31 +58,26 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const options: Highcharts.Options = {
-    title: { text: "" },
-    subtitle: { text: "" },
-    legend: { enabled: false },
-    credits: { enabled: false },
+    ...defaultChartOptions,
     tooltip: {
       ...defaultChartOptions.tooltip,
       enabled: true,
       formatter: function (this) {
         const point = this.point as unknown as Highcharts.PointOptionsObject & { label: string }
 
-        const color = typeof point.color === "string" ? point.color : "#606B83"
+        const color = typeof point.color === "string" ? point.color : "var(--muted)"
         const value = formatCurrency(point.y ?? 0, { abbreviate: true })
         const label = point.label
 
         return `<div style="display: flex; align-items: center;">
           <div style="width: 8px; height: 8px; border-radius: 2px; background-color: ${color}; margin-right: 8px;"></div>
           <div  style="display: flex; align-items: center; gap: 4px;">
-            <div style="font-weight: 400; color: #B2BAC7;">${label}</div>
+            <div style="font-weight: 400; color: var(--muted-foreground);">${label}</div>
             <div style="font-weight: 400;">${value}</div>
           </div>
         </div>`
       },
     },
-    exporting: { enabled: false },
-    accessibility: { enabled: true },
     chart: {
       type: "pie",
       backgroundColor: "transparent",

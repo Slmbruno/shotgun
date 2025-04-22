@@ -15,8 +15,8 @@ export const defaultChartOptions: Highcharts.Options = {
   subtitle: { text: "" },
   legend: {
     enabled: false,
-    itemStyle: { color: "#B2B5B3" },
-    itemHoverStyle: { color: "white" },
+    itemStyle: { color: "var(--muted-foreground)" },
+    itemHoverStyle: { color: "var(--foreground)" },
   },
   credits: { enabled: false },
   exporting: { enabled: false },
@@ -25,6 +25,20 @@ export const defaultChartOptions: Highcharts.Options = {
     keyboardNavigation: {
       enabled: false,
     },
+  },
+  xAxis: {
+    gridLineColor: "var(--border)",
+    lineColor: "var(--muted-foreground)",
+    labels: {
+      y: 16,
+      padding: 0,
+      style: { color: "var(--muted-foreground)" },
+    },
+  },
+  yAxis: {
+    title: { text: "" },
+    gridLineColor: "var(--border)",
+    labels: { style: { color: "var(--muted-foreground)" } },
   },
   chart: {
     backgroundColor: "transparent",
@@ -36,7 +50,7 @@ export const defaultChartOptions: Highcharts.Options = {
     style: {
       fontWeight: "bold",
       fontSize: "13px",
-      color: "#B2B5B3",
+      color: "var(--muted-foreground)",
     },
   },
   tooltip: {
@@ -46,10 +60,10 @@ export const defaultChartOptions: Highcharts.Options = {
     shared: true,
     shadow: false,
     useHTML: true,
-    backgroundColor: "#272A28",
+    backgroundColor: "var(--popover)",
     borderWidth: 1,
-    borderColor: "#FFFFFF08",
-    style: { zIndex: 9999, color: "#FFFFFF" },
+    borderColor: "var(--border)",
+    style: { zIndex: 9999, color: "var(--foreground)" },
   },
 }
 

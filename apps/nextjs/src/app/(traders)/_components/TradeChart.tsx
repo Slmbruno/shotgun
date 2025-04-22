@@ -107,10 +107,6 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
         allowOverlap: false,
         overflow: "justify",
         crop: true,
-        style: {
-          color: "#606B83",
-          fontSize: "12px",
-        },
         y: -20,
       },
       labels: Object.entries(timeSeriesEvents).map(([, entry]) => ({
@@ -128,9 +124,9 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
                       .map(
                         (event, index) => `
                       <div style="position: relative; width: 20px; height: 20px; margin: 0; ${index > 0 ? "margin-top: 4px;" : ""}">
-                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${event.event_key === "INCREASE" ? "#51B8774D" : event.event_key === "MODIFY_COLLATERAL" ? "#473A21" : "#E152524D"}; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
-                        <div style="position: relative; display: grid; place-content: center; height: 100%;">
-                          <p style="color: white; font-size: 12px; z-index: 1;">${event.event_key === "INCREASE" ? "I" : event.event_key === "MODIFY_COLLATERAL" ? "M" : "D"}</p>
+                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${event.event_key === "INCREASE" ? "var(--positive)" : event.event_key === "MODIFY_COLLATERAL" ? "var(--chart-alert" : "var(--destructive)"}; opacity: 0.1; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
+                        <div style="position: absolute; width: 100%; height: 100%; display: grid; place-content: center;">
+                          <p style="color: ${event.event_key === "INCREASE" ? "var(--positive-foreground)" : event.event_key === "MODIFY_COLLATERAL" ? "var(--alert-foreground)" : "var(--destructive-foreground)"}; font-size: 12px; z-index: 1;">${event.event_key === "INCREASE" ? "I" : event.event_key === "MODIFY_COLLATERAL" ? "M" : "D"}</p>
                         </div>
                       </div>
                     `
@@ -144,7 +140,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
   ]
 
   const yAxisOptions = {
-    title: { text: "" },
+    ...defaultChartOptions.yAxis,
     min: minValue,
     max: maxValue,
     gridLineWidth: 0,
@@ -289,17 +285,16 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
       }
     }),
     xAxis: {
+      ...defaultChartOptions.xAxis,
       margin: 0,
       tickWidth: 0,
       visible: axes,
       type: "datetime",
-      lineColor: "#FFFFFF1A",
       dateTimeLabelFormats: { day: "%d %b" },
       crosshair: { dashStyle: "Dash", color: defaultColor },
       labels: {
         y: 16,
         padding: 0,
-        style: { fontSize: "12px", color: "#ABAEB9" },
       },
     },
     yAxis: [
@@ -309,34 +304,34 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
           {
             value: 0,
             width: 1,
-            color: "#2D3247",
+            color: "var(--muted)",
             dashStyle: "LongDash",
             label: {
               text: "0",
               align: "right",
-              style: { color: "#ABAEB9" },
+              style: { color: "var(--muted-foreground)" },
             },
           },
           {
             value: maxValue,
-            color: "#21263D",
+            color: "var(--muted)",
             width: 1,
             dashStyle: "LongDash",
             label: {
               text: formatCurrency(maxValue),
               align: "left",
-              style: { color: "#777E8C" },
+              style: { color: "var(--muted-foreground)" },
             },
           },
           {
             value: minValue,
-            color: "#21263D",
+            color: "var(--muted)",
             width: 1,
             dashStyle: "LongDash",
             label: {
               text: formatCurrency(minValue),
               align: "left",
-              style: { color: "#777E8C" },
+              style: { color: "var(--muted-foreground)" },
             },
           },
         ],
@@ -345,7 +340,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
     ],
     plotOptions: {
       areaspline: {
-        marker: { radius: 4, lineColor: "#666666", lineWidth: 1 },
+        marker: { radius: 4, lineColor: "var(--muted)", lineWidth: 1 },
       },
     },
     tooltip: {
@@ -354,11 +349,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         if (!this.points) return ""
 
-        return `
-                <p style="color: #606B83;">
-                  ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
-                </p>
-              `
+        return Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))
       },
     },
   }

@@ -120,10 +120,6 @@ const SpotChart = ({ query }: Props) => {
         allowOverlap: false,
         overflow: "justify",
         crop: true,
-        style: {
-          color: "#606B83",
-          fontSize: "12px",
-        },
         y: -20,
       },
       labels: Object.entries(eventsData).map(([, entry]) => ({
@@ -135,13 +131,16 @@ const SpotChart = ({ query }: Props) => {
         },
         useHTML: true,
         format: `
+        
        <div style="position: relative; display: grid; place-content: center;">
                    <div style="display: flex; flex-direction: column; margin: 0; padding: 0;">                    ${
                      entry.stats.number_buys > 0
                        ? `
                     <div style="position: relative; display: grid; place-content: center;">
-                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: #51B8774D; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
-                        <p style="color: white; font-size: 12px; zIndex: 1;">B</p>
+                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: var(--positive); opacity: 0.1; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
+                        <div style="position: absolute; width: 100%; height: 100%; display: grid; place-content: center;">
+                          <p style="color: var(--positive-foreground); font-size: 12px; z-index: 1;">B</p>
+                        </div>
                     </div>`
                        : ""
                    }
@@ -149,8 +148,10 @@ const SpotChart = ({ query }: Props) => {
                       entry.stats.number_sells > 0
                         ? `
                     <div style="position: relative; display: grid; place-content: center;">
-                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: #E152524D; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
-                        <p style="color: white; font-size: 12px; zIndex: 1;">S</p>
+                        <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: var(--destructive); opacity: 0.1; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
+                        <div style="position: absolute; width: 100%; height: 100%; display: grid; place-content: center;">
+                          <p style="color: var(--destructive-foreground); font-size: 12px; z-index: 1;">S</p>
+                        </div>
                     </div>`
                         : ""
                     }
@@ -162,7 +163,7 @@ const SpotChart = ({ query }: Props) => {
   ]
 
   const yAxisOptions = {
-    title: { text: "" },
+    ...defaultChartOptions.yAxis,
     min: minValue,
     max: maxValue,
     gridLineWidth: 0,
@@ -267,18 +268,13 @@ const SpotChart = ({ query }: Props) => {
       }
     }),
     xAxis: {
+      ...defaultChartOptions.xAxis,
       margin: 0,
       tickWidth: 0,
       visible: true,
       type: "datetime",
-      lineColor: "#FFFFFF1A",
       dateTimeLabelFormats: { day: "%d %b" },
       crosshair: { dashStyle: "Dash", color: defaultColor },
-      labels: {
-        y: 16,
-        padding: 0,
-        style: { fontSize: "12px", color: "#ABAEB9" },
-      },
     },
     yAxis: [
       {
@@ -287,34 +283,34 @@ const SpotChart = ({ query }: Props) => {
           {
             value: 0,
             width: 1,
-            color: "#2D3247",
+            color: "var(--muted)",
             dashStyle: "LongDash",
             label: {
               text: "0",
               align: "right",
-              style: { color: "#ABAEB9" },
+              style: { color: "var(--muted-foreground)" },
             },
           },
           {
             value: maxValue,
-            color: "#21263D",
+            color: "var(--muted)",
             width: 1,
             dashStyle: "LongDash",
             label: {
               text: formatCurrency(maxValue),
               align: "left",
-              style: { color: "#777E8C" },
+              style: { color: "var(--muted-foreground)" },
             },
           },
           {
             value: minValue,
-            color: "#21263D",
+            color: "var(--muted)",
             width: 1,
             dashStyle: "LongDash",
             label: {
               text: formatCurrency(minValue),
               align: "left",
-              style: { color: "#777E8C" },
+              style: { color: "var(--muted-foreground)" },
             },
           },
         ],
@@ -323,7 +319,7 @@ const SpotChart = ({ query }: Props) => {
     ],
     plotOptions: {
       areaspline: {
-        marker: { radius: 4, lineColor: "#666666", lineWidth: 1 },
+        marker: { radius: 4, lineColor: "var(--muted)", lineWidth: 1 },
       },
     },
     tooltip: {
@@ -332,11 +328,7 @@ const SpotChart = ({ query }: Props) => {
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         if (!this.points) return ""
 
-        return `
-                <p style="color: #606B83;">
-                  ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
-                </p>
-              `
+        return Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))
       },
     },
   }

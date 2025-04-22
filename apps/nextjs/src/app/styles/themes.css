@@ -2,7 +2,7 @@
   --accent: hsla(0 0% 0% / 0.03);
   --accent-foreground: hsla(0 0% 4% / 1);
   --alert: hsl(39 79% 43% / 1);
-  --alert-foreground: hsla(353 66% 58% / 1);
+  --alert-foreground: hsla(39 52% 66% / 1);
   --background: hsla(0 0% 98% / 1);
   --border: hsla(0 0% 0% / 0.04);
   --card: hsla(0 0% 100% / 1);
@@ -29,6 +29,7 @@
   --positive: hsla(91 69% 36% / 1);
   --positive-foreground: hsla(91 59% 30% / 1);
   --primary: hsla(91 67% 47% / 1);
+  --chart-fill-primary: hsla(91 67% 47% / 0.1);
   --primary-foreground: hsla(0 0% 4% / 1);
   --ring: hsla(0 0% 0% / 0.24);
   --ring-offset: hsla(0 0% 100% / 1);
@@ -67,6 +68,7 @@
   --positive: hsl(96 65% 31% / 1);
   --positive-foreground: hsl(96 61% 70% / 1);
   --primary: hsl(87 100% 55% / 1);
+  --chart-fill-primary: hsla(87 100% 55% / 0.1);
   --primary-foreground: hsl(0 7% 3% / 1);
   --ring: hsl(0 0% 98% / 0.32);
   --ring-offset: hsl(0 7% 3% / 1);
@@ -105,6 +107,7 @@
   --positive: hsl(145 50% 34% / 1);
   --positive-foreground: hsl(145 62% 65% / 1);
   --primary: hsl(233 100% 83% / 1);
+  --chart-fill-primary: hsla(233 100% 83% / 0.1);
   --primary-foreground: hsl(227 38% 9% / 1);
   --ring: hsl(0 0% 98% / 0.32);
   --ring-offset: hsl(227 38% 9% / 1);
