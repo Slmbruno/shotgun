@@ -249,9 +249,6 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
     series: timeSeriesData.map((line, index) => {
       const color = line.color ?? defaultColor
 
-      // const fillColorStart = Highcharts.color(color).setOpacity(0.1).get() as string
-      // const fillColorEnd = Highcharts.color(color).setOpacity(0).get().toString()
-
       return {
         ...line,
         type: "line",
@@ -261,27 +258,6 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
         animation: { defer: index * 1000 },
         yAxis: index,
         threshold: 0, // INVERTED APPEARENCE
-        // zones: [
-        //   {
-        //     value: 0,
-        //     fillColor: {
-        //       linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-        //       stops: [
-        //         [0, "transparent"],
-        //         [1, fillColorStart],
-        //       ],
-        //     },
-        //   },
-        //   {
-        //     fillColor: {
-        //       linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-        //       stops: [
-        //         [0, fillColorStart],
-        //         [1, "transparent"],
-        //       ],
-        //     },
-        //   },
-        // ],
       }
     }),
     xAxis: {
@@ -292,10 +268,6 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
       type: "datetime",
       dateTimeLabelFormats: { day: "%d %b" },
       crosshair: { dashStyle: "Dash", color: defaultColor },
-      labels: {
-        y: 16,
-        padding: 0,
-      },
     },
     yAxis: [
       {

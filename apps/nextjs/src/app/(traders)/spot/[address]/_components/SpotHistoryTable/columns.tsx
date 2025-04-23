@@ -60,7 +60,7 @@ export const columns = [
     cell: ({ row }) => (
       <a href={`https://solscan.io/tx/${row.original.transaction_id}`} target="_blank">
         <Image
-          src="/Solscan-logo.svg"
+          src="/Solscan-logo2.svg"
           alt="Solscan"
           width={16}
           height={16}

@@ -223,13 +223,18 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
                 <Wrapper>
                   <p className="text-muted-foreground">
-                    Txs Ratio <span className="text-red-400">(30d)</span>
+                    Txs Ratio <span className="text-muted-foreground">(30d)</span>
                   </p>
 
                   {spotQuery.data && (
-                    <p className="text-positive">
-                      {spotQuery.data.thirty_day_txs.buy} /{" "}
-                      <span className="text-destructive">{spotQuery.data.thirty_day_txs.sell}</span>
+                    <p className="text-muted-foreground">
+                      <span className="text-positive-foreground">
+                        {spotQuery.data.thirty_day_txs.buy}
+                      </span>
+                      {" / "}
+                      <span className="text-destructive-foreground">
+                        {spotQuery.data.thirty_day_txs.sell}
+                      </span>
                     </p>
                   )}
                 </Wrapper>
@@ -254,7 +259,11 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                     rel="noopener noreferrer"
                     className="group text-muted-foreground flex items-center gap-1 lg:gap-2"
                   >
-                    <Image alt="" className="size-5" src={"/Solscan-logo.svg"} />
+                    <Image
+                      alt=""
+                      src="/Solscan-logo2.svg"
+                      className="fill-muted-foreground group-hover:fill-foreground size-5"
+                    />
                     <p className="underline">Solscan</p>
                     <ArrowUpRight className="size-3" />
                   </a>

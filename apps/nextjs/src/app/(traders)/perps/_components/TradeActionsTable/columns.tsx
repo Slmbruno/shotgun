@@ -138,7 +138,7 @@ export const columns = [
         href={`${PROTOCOLS[row.original.protocol].explorer}/tx/${row.original.tx_hash}`}
       >
         <Image
-          src="/Solscan-logo.svg"
+          src="/Solscan-logo2.svg"
           alt="Solscan"
           width={16}
           height={16}
