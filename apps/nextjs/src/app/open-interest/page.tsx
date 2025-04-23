@@ -39,7 +39,7 @@ function OpenInterest() {
         </div>
       </div>
 
-      <div className="mb-10 flex gap-2">
+      <div className="mb-10 flex flex-col gap-2 lg:flex-row">
         <OIStats denom={token} protocols={protocols} />
         <OIChart token={token} protocols={protocols} />
       </div>

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const SpotTraderPage = () => {
   return (
-    <div className="flex size-full flex-col lg:p-5">
+    <div className="mt-4 flex size-full flex-col gap-4 lg:mt-0 lg:gap-0 lg:p-5">
       <SpotTraderHeader />
 
       <SpotTraderOverview />

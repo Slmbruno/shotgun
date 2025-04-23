@@ -142,7 +142,7 @@ const SpotTraderHeader = () => {
   }
 
   return (
-    <div className="flex justify-between px-3 py-4">
+    <div className="flex justify-between px-3">
       <div className="flex items-center">
         <div className="flex items-center gap-2">
           <Identicon string={address} size={32} />

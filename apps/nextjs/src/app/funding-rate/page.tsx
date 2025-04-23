@@ -47,7 +47,7 @@ function FundingRate() {
         <Combobox />
       </div>
 
-      <div className="mb-10 flex gap-2">
+      <div className="mb-10 flex flex-col gap-2 lg:flex-row">
         <FRStats denom={token} protocols={protocols} />
         <FundingRateChart token={token} protocols={protocols} />
       </div>

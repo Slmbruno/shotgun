@@ -34,7 +34,7 @@ const SpotTraderOverview = () => {
   }
 
   return (
-    <div className="px-3 py-4">
+    <div className="px-3">
       <Carousel
         opts={{ loop: true }}
         // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
