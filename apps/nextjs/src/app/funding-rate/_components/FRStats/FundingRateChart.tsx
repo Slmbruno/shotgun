@@ -183,7 +183,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
   }
 
   return (
-    <Card className="flex flex-[0.75]">
+    <Card className="flex lg:flex-[0.75]">
       <CardContent className="flex-1">
         <div className="mb-4 flex items-center justify-between lg:mb-6">
           <h2 className="text-base">Funding Rate History</h2>

@@ -24,11 +24,12 @@ function FundingRate() {
   })
 
   return (
-    <div className="relative flex w-full flex-col lg:p-5">
+    <div className="relative flex w-full flex-col px-2 py-3 lg:p-5">
       <FeatureEnabled featureFlag="QA_TESTING">
         <Heatmap />
       </FeatureEnabled>
-      <h1 className="hidden text-lg font-semibold lg:mb-7 lg:block lg:text-2xl">Funding Rate</h1>
+
+      <h1 className="mb-4 px-2 text-lg font-semibold lg:mb-7 lg:px-0 lg:text-2xl">Funding Rate</h1>
 
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -47,7 +48,7 @@ function FundingRate() {
         <Combobox />
       </div>
 
-      <div className="mb-10 flex flex-col gap-2 lg:flex-row">
+      <div className="mb-8 flex flex-col gap-2 lg:flex-row">
         <FRStats denom={token} protocols={protocols} />
         <FundingRateChart token={token} protocols={protocols} />
       </div>

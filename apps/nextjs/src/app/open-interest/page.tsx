@@ -21,8 +21,8 @@ function OpenInterest() {
   })
 
   return (
-    <div className="relative flex w-full flex-col lg:p-5">
-      <h1 className="hidden text-lg font-semibold lg:mb-7 lg:block lg:text-2xl">Open Interest</h1>
+    <div className="relative flex w-full flex-col px-2 py-3 lg:p-5">
+      <h1 className="mb-4 px-2 text-lg font-semibold lg:mb-7 lg:px-0 lg:text-2xl">Open Interest</h1>
 
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -39,7 +39,7 @@ function OpenInterest() {
         </div>
       </div>
 
-      <div className="mb-10 flex flex-col gap-2 lg:flex-row">
+      <div className="mb-8 flex flex-col gap-2 lg:flex-row">
         <OIStats denom={token} protocols={protocols} />
         <OIChart token={token} protocols={protocols} />
       </div>
