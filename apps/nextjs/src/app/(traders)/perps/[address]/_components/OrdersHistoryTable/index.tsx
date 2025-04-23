@@ -132,13 +132,13 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "open_block_time" ? "w-36" : "min-w-36 flex-1", {
+                  className={cn("flex-1", {
                     ["justify-end"]:
                       header.id !== "Entry" &&
                       header.id !== "Entry" &&
                       header.id !== "Protocol" &&
                       header.id !== "Trader" &&
-                      header.id !== "open_block_time",
+                      header.id !== "Date",
                   })}
                 />
               ))}
@@ -155,16 +155,13 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(
-                      cell.column.id === "open_block_time" ? "w-36" : "min-w-36 flex-1",
-                      {
-                        ["justify-end"]:
-                          cell.column.id !== "Entry" &&
-                          cell.column.id !== "Protocol" &&
-                          cell.column.id !== "Trader" &&
-                          cell.column.id !== "open_block_time",
-                      }
-                    )}
+                    className={cn("flex-1", {
+                      ["justify-end"]:
+                        cell.column.id !== "Entry" &&
+                        cell.column.id !== "Protocol" &&
+                        cell.column.id !== "Trader" &&
+                        cell.column.id !== "Date",
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>

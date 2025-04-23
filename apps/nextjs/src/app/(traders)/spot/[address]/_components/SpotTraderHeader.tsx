@@ -21,7 +21,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { getSpotTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
@@ -157,18 +156,10 @@ const SpotTraderHeader = () => {
                   {favoriteUser ? favoriteUser.name : formatAddress(address)}
                 </p>
               )}
-
-              <div className="grid size-6 place-content-center rounded-full">
-                {spotAddressStatsQuery.isLoading ? (
-                  <Skeleton className="flex size-6" />
-                ) : (
-                  getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)
-                )}
-              </div>
             </div>
 
             <div className="flex items-center gap-1">
-              <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+              <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
               <CopyButton text={address} size={12} />
             </div>
           </div>

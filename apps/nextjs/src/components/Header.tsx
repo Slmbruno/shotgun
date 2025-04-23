@@ -119,7 +119,7 @@ const Header = () => {
   }
 
   return (
-    <div className="border-border-background fixed top-0 z-20 mx-auto flex h-[var(--spacing-mobile-header)] w-full items-center justify-between border-b px-4 py-3">
+    <div className="border-border fixed top-0 z-20 mx-auto flex h-[var(--spacing-mobile-header)] w-full items-center justify-between border-b px-4 py-3">
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger className="grid place-content-center p-1">
           <Menu className="size-4" />

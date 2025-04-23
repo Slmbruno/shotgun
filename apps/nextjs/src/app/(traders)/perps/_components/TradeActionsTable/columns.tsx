@@ -127,6 +127,7 @@ export const columns = [
     cell: () => <Identicon string="0xfc18a9ca2da118854f47de5d2e70d0c4e6dc19b0" />,
   }),
   columnHelper.accessor("price", {
+    id: "Price",
     header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),

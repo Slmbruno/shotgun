@@ -101,7 +101,7 @@ const PerpsPage = () => {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="border-border-background flex items-center justify-between border-b p-2 lg:p-0">
+      <div className="border-border flex items-center justify-between border-b p-2 lg:p-0">
         <Select
           defaultValue={tab}
           onValueChange={(val) => setParams({ tab: val as "discovery" | "favorites" })}

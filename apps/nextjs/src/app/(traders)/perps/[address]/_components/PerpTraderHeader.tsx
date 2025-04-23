@@ -19,7 +19,6 @@ import InlineEditableText from "~/components/ui/InlineEditableText"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Tier, TraderType } from "@shotgun/types"
-import { getPerpsTag } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
@@ -137,50 +136,46 @@ const PerpTraderHeader = () => {
     )
 
   return (
-    <div className="flex justify-between px-3 py-4">
-      <div className="flex items-center">
-        <div className="flex items-center gap-2">
-          <Identicon string={address} size={32} />
+    <div className="flex flex-col gap-3 px-3 py-4">
+      <div className="flex justify-between">
+        <div className="flex items-center">
+          <div className="flex items-center gap-2">
+            <Identicon string={address} size={32} />
 
-          <div className="flex flex-col truncate">
-            <div className="flex items-center gap-1">
-              {favoritesQuery.isLoading ? (
-                <Skeleton className="h-5 w-24" />
-              ) : favoriteUser ? (
-                <InlineEditableText
-                  text={favoriteUser.name ?? formatAddress(address)}
-                  onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
-                />
-              ) : (
-                <p className="truncate">{formatAddress(address)}</p>
-              )}
-
-              <div className="grid size-6 place-content-center rounded-full">
-                {perpsAllTimeStatsQuery.isLoading ? (
-                  <Skeleton className="flex size-6" />
+            <div className="flex flex-col truncate">
+              <div className="flex items-center gap-1">
+                {favoritesQuery.isLoading ? (
+                  <Skeleton className="h-5 w-24" />
+                ) : favoriteUser ? (
+                  <InlineEditableText
+                    text={favoriteUser.name ?? formatAddress(address)}
+                    onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
+                  />
                 ) : (
-                  getPerpsTag(perpsAllTimeStatsQuery.data?.avg_volume ?? 0)
+                  <p className="truncate">{formatAddress(address)}</p>
                 )}
               </div>
-            </div>
 
-            <div className="flex items-center gap-1">
-              <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
-              <CopyButton text={address} size={12} />
+              <div className="flex items-center gap-1">
+                <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
+                <CopyButton text={address} size={12} />
+              </div>
             </div>
           </div>
+
+          <TraderOptions />
         </div>
 
-        <TraderOptions />
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <CopyTradeSheet data={perpsAllTimeStatsQuery.data}>
+            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+              Copy Trader
+            </button>
+          </CopyTradeSheet>
+        </FeatureEnabled>
       </div>
 
-      <FeatureEnabled featureFlag="QA_TESTING">
-        <CopyTradeSheet data={perpsAllTimeStatsQuery.data}>
-          <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-            Copy Trader
-          </button>
-        </CopyTradeSheet>
-      </FeatureEnabled>
+      <ProtocolToggle availableProtocols={availableProtocols} />
     </div>
   )
 }

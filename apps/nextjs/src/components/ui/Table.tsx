@@ -1,6 +1,5 @@
 import * as React from "react"
 import { flexRender, Header } from "@tanstack/react-table"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 import { SetValues } from "nuqs"
 
 import { SortDir } from "@shotgun/types"
@@ -60,7 +59,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "text-xxs border-border sticky top-0 z-10 border-b lg:text-sm [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
+      "text-xxs border-border sticky top-0 z-10 border-b lg:text-sm lg:[&_th:first-child]:pl-4 lg:[&_th:last-child]:pr-4",
       className
     )}
     {...props}
@@ -223,7 +222,7 @@ const TableFooter = React.forwardRef<
                   ))}
                 </SelectContent>
               </Select>
-              <Separator orientation="vertical" className="mx-6 h-5" />
+              <Separator orientation="vertical" className="mx-2 h-5 lg:mx-6" />
             </>
           )}
 
@@ -240,18 +239,7 @@ const TableFooter = React.forwardRef<
                     "pointer-events-none opacity-50": page + 1 === 1 || pageNumberIs0,
                     "pointer-events-none": isLoading,
                   })}
-                >
-                  {isLoading ? (
-                    <div className="flex size-4 items-center justify-center">
-                      <Skeleton className="size-3" />
-                    </div>
-                  ) : (
-                    <>
-                      <ChevronLeft className="size-4" />
-                      <span>Previous</span>
-                    </>
-                  )}
-                </PaginationPrevious>
+                />
               </PaginationItem>
 
               {isLoading ? (
@@ -302,7 +290,7 @@ const TableFooter = React.forwardRef<
               ) : (
                 <>
                   {page > 1 && (
-                    <PaginationItem>
+                    <PaginationItem className="hidden lg:block">
                       <PaginationEllipsis />
                     </PaginationItem>
                   )}
@@ -323,7 +311,7 @@ const TableFooter = React.forwardRef<
                   ))}
 
                   {page < totalPages - 3 && (
-                    <PaginationItem>
+                    <PaginationItem className="hidden lg:block">
                       <PaginationEllipsis />
                     </PaginationItem>
                   )}
@@ -342,18 +330,7 @@ const TableFooter = React.forwardRef<
                     "pointer-events-none opacity-50":
                       pageNumberIs0 || page + 1 === Math.ceil(Number(total) / pageSize),
                   })}
-                >
-                  {isLoading ? (
-                    <div className="flex size-4 items-center justify-center">
-                      <Skeleton className="size-3" />
-                    </div>
-                  ) : (
-                    <>
-                      <span>Next</span>
-                      <ChevronRight className="size-4" />
-                    </>
-                  )}
-                </PaginationNext>
+                />
               </PaginationItem>
             </PaginationContent>
           </Pagination>
@@ -369,7 +346,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "border-border hover:bg-accent flex w-full cursor-pointer lg:border-b [&_td:first-child]:pl-4 [&_td:last-child]:pr-4",
+        "border-border hover:bg-accent flex w-full cursor-pointer lg:border-b lg:[&_td:first-child]:pl-4 lg:[&_td:last-child]:pr-4",
         className
       )}
       {...props}

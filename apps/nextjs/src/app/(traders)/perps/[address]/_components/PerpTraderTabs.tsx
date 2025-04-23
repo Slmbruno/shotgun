@@ -85,7 +85,7 @@ const PerpTraderTabs = () => {
       <div className="border-border border-b">
         <MainTab
           role="perps-trader-tab"
-          className="w-full overflow-scroll lg:w-fit lg:overflow-hidden"
+          className="scrollbar-hide w-full overflow-scroll lg:w-fit"
           activeTab={tab}
           badge={openTradesQuery.data?.total}
           onChange={(tab) => void setParams({ tab })}

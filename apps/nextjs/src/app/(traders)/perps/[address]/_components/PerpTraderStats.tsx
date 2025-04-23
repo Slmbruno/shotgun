@@ -6,6 +6,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
 import { usePerpsAvailableTiersQuery, useTierStatsQuery } from "@shotgun/hooks/perps"
 
+import { Card, CardContent } from "~/components/Card"
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -51,109 +52,113 @@ const PerpTraderStats = () => {
   )
 
   return (
-    <>
-      <div className="flex justify-between">
-        <p className="font-medium">PnL</p>
+    <Card className="size-full">
+      <CardContent className="size-full">
+        <div className="flex justify-between">
+          <p className="font-medium">PnL</p>
 
-        <Select
-          defaultValue={tier}
-          disabled={availableTiers.isLoading}
-          onValueChange={(val) => setParams({ tier: val as Tier })}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder="Tier" />
-          </SelectTrigger>
-          <SelectContent align="end">
-            {Object.values(Tier).map((entry) => (
-              <SelectItem
-                key={entry}
-                value={entry}
-                disabled={!availableTiers.data?.includes(entry)}
-              >
-                {tierLabelMap[entry]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="mt-2 mb-3 flex justify-between">
-        <div className="flex items-center gap-2">
-          {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-8 w-32" />
-          ) : (
-            <Cell
-              value={tierStatsQuery.data?.pnl}
-              className="text-2xl font-medium! drop-shadow-[0px_0px_6px_#BCFF9E33]"
-            />
-          )}
-
-          <Badge
-            size="sm"
-            variant={Number(tierStatsQuery.data?.roi) < 0 ? "destructive" : "positive"}
+          <Select
+            defaultValue={tier}
+            disabled={availableTiers.isLoading}
+            onValueChange={(val) => setParams({ tier: val as Tier })}
           >
-            ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
-          </Badge>
+            <SelectTrigger>
+              <SelectValue placeholder="Tier" />
+            </SelectTrigger>
+            <SelectContent align="end">
+              {Object.values(Tier).map((entry) => (
+                <SelectItem
+                  key={entry}
+                  value={entry}
+                  disabled={!availableTiers.data?.includes(entry)}
+                >
+                  {tierLabelMap[entry]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
-        <PnLTimeSeries />
-      </div>
+        <div className="mt-2 mb-3 flex justify-between">
+          <div className="flex items-center gap-2">
+            {tierStatsQuery.isLoading ? (
+              <Skeleton className="flex h-8 w-32" />
+            ) : (
+              <Cell
+                value={tierStatsQuery.data?.pnl}
+                className="text-2xl font-medium! drop-shadow-[0px_0px_6px_#BCFF9E33]"
+              />
+            )}
 
-      <div className="flex justify-between">
-        <div className="flex-1">
-          <p className="text-muted-foreground">Avg. Vol</p>
-          {/* todo:  */}
-          <div>{formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}</div>
+            <Badge
+              size="sm"
+              variant={Number(tierStatsQuery.data?.roi) < 0 ? "destructive" : "positive"}
+            >
+              ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
+            </Badge>
+          </div>
+
+          <PnLTimeSeries />
         </div>
 
-        <div className="flex-1">
-          <p className="text-muted-foreground">Trades</p>
+        <div className="flex justify-between">
+          <div className="flex-1">
+            <p className="text-muted-foreground">Avg. Vol</p>
+            {/* todo:  */}
+            <div>{formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}</div>
+          </div>
 
-          <div>
+          <div className="flex-1">
+            <p className="text-muted-foreground">Trades</p>
+
+            <div>
+              {tierStatsQuery.isLoading ? (
+                <Skeleton className="flex h-5 w-32" />
+              ) : (
+                <p>
+                  {tierStatsQuery.data?.trade_count ?? (
+                    <span className="text-muted-foreground">--/--</span>
+                  )}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex-1">
+            <p className="text-muted-foreground">Win Rate</p>
             {tierStatsQuery.isLoading ? (
               <Skeleton className="flex h-5 w-32" />
             ) : (
-              <p>
-                {tierStatsQuery.data?.trade_count ?? (
-                  <span className="text-muted-foreground">--/--</span>
-                )}
-              </p>
+              <Cell
+                percentage
+                colorCoded={false}
+                value={
+                  tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
+                    ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
+                    : null
+                }
+              />
             )}
           </div>
         </div>
 
-        <div className="flex-1">
-          <p className="text-muted-foreground">Win Rate</p>
-          {tierStatsQuery.isLoading ? (
-            <Skeleton className="flex h-5 w-32" />
-          ) : (
-            <Cell
-              percentage
-              colorCoded={false}
-              value={
-                tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
-                  ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
-                  : null
-              }
-            />
-          )}
+        <Separator className="my-3" />
+
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+          <Wrapper title="Last Trade">
+            {getTimeDifference(tierStatsQuery.data?.last_closed_trade)}
+          </Wrapper>
+          <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
+          <Wrapper title="Runtime">
+            {getTimeDifference(tierStatsQuery.data?.first_open_trade)}
+          </Wrapper>
+          <Wrapper title="Profit Rate">
+            {formatPercentage(tierStatsQuery.data?.profit_rate)}
+          </Wrapper>
+          <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
         </div>
-      </div>
-
-      <Separator className="my-3" />
-
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-        <Wrapper title="Last Trade">
-          {getTimeDifference(tierStatsQuery.data?.last_closed_trade)}
-        </Wrapper>
-        <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
-        <Wrapper title="Runtime">
-          {getTimeDifference(tierStatsQuery.data?.first_open_trade)}
-        </Wrapper>
-        <Wrapper title="Profit Rate">{formatPercentage(tierStatsQuery.data?.profit_rate)}</Wrapper>
-        <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
-      </div>
-    </>
+      </CardContent>
+    </Card>
   )
 }
 

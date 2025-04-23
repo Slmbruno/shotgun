@@ -47,7 +47,7 @@ const SpotTraderTabs = () => {
       <div className="border-b border-white/[0.03]">
         <MainTab
           role="spot-trader-tab"
-          className="w-full overflow-scroll lg:w-fit lg:overflow-hidden"
+          className="scrollbar-hide w-full overflow-scroll lg:w-fit lg:overflow-hidden"
           activeTab={tab}
           onChange={setTab}
           tabs={tabs.map((tab) => ({ value: tab, label: tab }))}

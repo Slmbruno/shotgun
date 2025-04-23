@@ -29,7 +29,7 @@ const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKe
       onChange={async (protocol) =>
         await setParams({ protocol: protocol === "All" ? null : protocol })
       }
-      buttonClassName="w-24"
+      buttonClassName="flex-1"
       tabs={[
         { label: "All", value: "All" },
         ...availableProtocols.map((tab) => ({ label: PROTOCOLS[tab].name, value: tab })),

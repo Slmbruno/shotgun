@@ -22,20 +22,8 @@ import TimeCell from "./TimeCell"
 
 const MIN_COLUMN_WIDTHS = [80, 80, 80]
 
-// interface Props {
-//   trade: Trade
-// }
-
-const TradeActionsTable = (/* { trade }: Props) */) => {
-  // const [page] = useState(0)
-  // const { data: tableData } = useTradeActionsQuery(perpsApiBaseUrl, {
-  //   id: trade.id,
-  //   limit: PAGE_SIZE,
-  // })
+const TradeActionsTable = () => {
   const data = [] as TradeAction[]
-  // const data = useMemo(() => {
-  //   return tableData?.response.sort((a, b) => b.block_time - a.block_time) ?? []
-  // }, [tableData])
 
   const insets = useSafeAreaInsets()
   const { width } = useWindowDimensions()

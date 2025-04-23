@@ -1,6 +1,6 @@
 import React from "react"
 
-import { CardContent } from "~/components/Card"
+import { Card, CardContent } from "~/components/Card"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
@@ -13,13 +13,15 @@ type Props = {
 
 const RankStats = ({ traderAddress, protocol }: Props) => {
   return (
-    <CardContent className="size-full">
-      <h1 className="mb-3 text-center">Trader Rank</h1>
+    <Card className="size-full">
+      <CardContent className="size-full">
+        <h1 className="mb-3 text-center">Trader Rank</h1>
 
-      <div className="grid size-full place-content-center">
-        <PolarChart traderAddress={traderAddress} protocol={protocol} />
-      </div>
-    </CardContent>
+        <div className="grid size-full place-content-center">
+          <PolarChart traderAddress={traderAddress} protocol={protocol} />
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

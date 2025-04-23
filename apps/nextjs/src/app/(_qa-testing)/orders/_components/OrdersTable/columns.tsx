@@ -21,6 +21,7 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("open_block_time", {
+    id: "Date",
     header: () => <DateHeader tableId="orders-table" />,
     enableSorting: true,
     cell: ({ row }) => <DateCell timestamp={row.original.open_block_time} tableId="orders-table" />,
@@ -67,9 +68,9 @@ export const columns = [
   columnHelper.accessor("realised_pnl", {
     header: () => <MinMaxPopver title="PnL" />,
     cell: ({ row }) => (
-      <div className="flex items-center gap-1 lg:gap-3">
+      <div className="flex items-center gap-1 lg:gap-2">
         {row.original.status === TradeStatus.LIQUIDATED && (
-          <Skull size={8} className="stroke-destructive size-3 lg:size-4" />
+          <Skull size={8} className="stroke-destructive-foreground size-3 lg:size-4" />
         )}
         <Cell value={row.original.realised_pnl} />
       </div>

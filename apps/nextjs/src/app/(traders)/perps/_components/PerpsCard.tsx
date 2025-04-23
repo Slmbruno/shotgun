@@ -7,7 +7,7 @@ import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
 import { TraderStats, TraderType } from "@shotgun/types"
-import { getPerpsTag, getTimeDifference } from "@shotgun/utils"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { copyClipboard } from "~/utils"
@@ -50,7 +50,7 @@ const PerpsCard = ({ data }: Props) => {
   }
 
   return (
-    <div className="flex items-center border-b border-white/5" onClick={handleRowClick}>
+    <div className="border-border flex items-center border-b" onClick={handleRowClick}>
       <div className="flex flex-1 flex-col truncate px-2 py-2.5">
         <div className="flex items-center gap-1">
           <UserAvatar
@@ -69,7 +69,6 @@ const PerpsCard = ({ data }: Props) => {
           >
             <p className="truncate">{formatAddress(data.wallet_address)}</p>
           </button>
-          <p className="text-[9px] leading-none">{getPerpsTag(data.avg_volume)}</p>
           <FavoritesButton traderAddress={data.wallet_address} size={12} type={TraderType.PERPS} />
         </div>
 

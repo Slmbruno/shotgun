@@ -41,6 +41,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
       () => ({
         Trader: pathname.includes("copy-trade"),
         "Copied By": pathname.includes("copy-trade"),
+        Tx: isDesktop,
         "Size Delta": isDesktop,
         "Market Price": isDesktop,
       }),
@@ -110,6 +111,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                   className={cn(header.id === "Tx" ? "w-12" : "flex-1", {
                     ["justify-end"]:
                       header.id === "Size Delta" ||
+                      header.id === "Price" ||
                       header.id === "Coll. Delta" ||
                       header.id === "Market Price",
                   })}
@@ -153,7 +155,8 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                           ["justify-end"]:
                             cell.column.id === "Size Delta" ||
                             cell.column.id === "Coll. Delta" ||
-                            cell.column.id === "Market Price",
+                            cell.column.id === "Market Price" ||
+                            cell.column.id === "Price",
                         })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

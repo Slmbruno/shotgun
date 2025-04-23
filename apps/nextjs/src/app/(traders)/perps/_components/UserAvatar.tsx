@@ -2,8 +2,17 @@ import React from "react"
 import Image from "next/image"
 import { User } from "lucide-react"
 
-import { getPerpsTag } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
+
+function getPerpsTag(vol: number) {
+  if (vol > 500_000) {
+    return "/trader-tag/Whale.png"
+  } else if (vol > 100_000) {
+    return "/trader-tag/Shark.png"
+  }
+
+  return "/trader-tag/Fish.png"
+}
 
 type Props = {
   address: string

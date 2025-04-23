@@ -41,17 +41,19 @@ export const columns = [
     },
   }),
   columnHelper.accessor((row) => row.amount * row.price, {
-    id: "usd",
+    id: "Total",
     header: () => <MinMaxPopver title="Total USD" />,
     cell: ({ row }) => (
       <p>{formatAmount(row.original.amount * row.original.price, { abbreviate: true })}</p>
     ),
   }),
   columnHelper.accessor("amount", {
-    header: () => <MinMaxPopver title="Token Amount" />,
+    id: "Amount",
+    header: () => <MinMaxPopver title="Amount" />,
     cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
   columnHelper.accessor("price", {
+    id: "Price",
     header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),

@@ -48,7 +48,14 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(() => ({ "Size Delta": isDesktop, "Market Price": isDesktop }), [isDesktop])
+    useCallback(
+      () => ({
+        Tx: isDesktop,
+        "Size Delta": isDesktop,
+        "Market Price": isDesktop,
+      }),
+      [isDesktop]
+    )
   )
 
   const columnsData = useMemo(
@@ -104,7 +111,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
                   sortBy="Time"
                   className={cn(header.id === "Tx" ? "w-12" : "flex-1", {
                     "justify-end":
-                      header.id !== "time" && header.id !== "Action" && header.id !== "Date",
+                      header.id !== "Action" && header.id !== "price" && header.id !== "Date",
                   })}
                 />
               ))}
@@ -144,8 +151,8 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
                         key={cell.id}
                         className={cn(cell.column.id === "Tx" ? "w-12" : "flex-1", {
                           "justify-end":
-                            cell.column.id !== "time" &&
                             cell.column.id !== "Action" &&
+                            cell.column.id !== "price" &&
                             cell.column.id !== "Date",
                         })}
                       >

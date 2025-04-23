@@ -2,15 +2,15 @@ import React from "react"
 import { useRouter } from "next/navigation"
 import { Zap } from "lucide-react"
 
+import UserAvatar from "../../perps/_components/UserAvatar"
 import FavoritesButton from "~/app/(traders)/favorites/_components/FavoritesButton"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
 import { TraderType } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spot"
-import { getSpotTag, getTimeDifference } from "@shotgun/utils"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { copyClipboard } from "~/utils"
@@ -50,10 +50,10 @@ const SpotCard = ({ data }: Props) => {
   }
 
   return (
-    <div className="flex items-center border-b border-white/5" onClick={handleRowClick}>
+    <div className="border-border flex items-center border-b" onClick={handleRowClick}>
       <div className="flex flex-1 flex-col truncate px-2 py-2.5">
         <div className="flex items-center gap-1">
-          <Identicon size={16} string={data.wallet_address} />
+          <UserAvatar address={data.wallet_address} volume={data.avg_order} hasOpenTrade={false} />
 
           <button
             className="group flex items-center gap-1 truncate lg:gap-2"
@@ -64,7 +64,7 @@ const SpotCard = ({ data }: Props) => {
           >
             <p className="truncate">{formatAddress(data.wallet_address)}</p>
           </button>
-          <p>{getSpotTag(data.avg_order)}</p>
+
           <FavoritesButton traderAddress={data.wallet_address} size={12} type={TraderType.PERPS} />
         </div>
 

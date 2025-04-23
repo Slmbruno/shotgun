@@ -26,6 +26,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 
@@ -37,6 +38,8 @@ interface Props {
 const OpenOrdersTable = ({ address, protocol }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
+
+  const isDesktop = useIsDesktop()
 
   const [{ openTradeId, page, pageSize }, setParams] = useQueryStates({
     openTradeId: parseAsString,
@@ -58,8 +61,12 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
     useCallback(
       () => ({
         Protocols: env.NEXT_PUBLIC_DEV_ENV === "true",
+        Size: isDesktop,
+        Leverage: isDesktop,
+        Health: isDesktop,
+        Protocol: isDesktop,
       }),
-      []
+      [isDesktop]
     )
   )
 
@@ -129,7 +136,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "Date" ? "w-36" : "min-w-36 flex-1", {
+                  className={cn("flex-1", {
                     ["justify-end"]:
                       header.id !== "Entry" &&
                       header.id !== "Protocol" &&
@@ -151,7 +158,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "Date" ? "w-36" : "min-w-36 flex-1", {
+                    className={cn("flex-1", {
                       ["justify-end"]:
                         cell.column.id !== "Entry" &&
                         cell.column.id !== "Protocol" &&

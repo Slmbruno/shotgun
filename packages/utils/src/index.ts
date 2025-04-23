@@ -64,16 +64,6 @@ export function getEllapsedTime(timestamp: number): string {
   }
 }
 
-export function getPerpsTag(vol: number) {
-  if (vol > 500_000) {
-    return "/trader-tag/Whale.png"
-  } else if (vol > 100_000) {
-    return "/trader-tag/Shark.png"
-  }
-
-  return "/trader-tag/Fish.png"
-}
-
 export function getSpotTag(vol: number) {
   if (vol > 100_000) {
     return "/trader-tag/Whale.png"

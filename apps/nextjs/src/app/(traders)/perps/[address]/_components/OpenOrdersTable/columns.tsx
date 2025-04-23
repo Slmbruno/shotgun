@@ -32,10 +32,12 @@ export const columns = [
     ),
   }),
   columnHelper.accessor("size", {
+    id: "Size",
     header: () => <MinMaxPopver title="Size" />,
     cell: ({ row }) => <Cell value={row.original.size} colorCoded={false} />,
   }),
   columnHelper.accessor("leverage", {
+    id: "Leverage",
     header: () => <MinMaxPopver title="Leverage" />,
     cell: ({ row }) => <p>{formatAmount(row.original.leverage, { precision: 1 })}x</p>,
   }),
@@ -44,6 +46,7 @@ export const columns = [
     cell: ({ row }) => <LiquidationBar data={row.original} />,
   }),
   columnHelper.accessor("unrealised_pnl", {
+    id: "Unr. PnL",
     header: () => <MinMaxPopver title="Unr. PnL" />,
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} decimals={2} />,
   }),

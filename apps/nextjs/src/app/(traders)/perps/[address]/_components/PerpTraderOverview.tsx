@@ -6,7 +6,6 @@ import { useParams } from "next/navigation"
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
-import { Card, CardContent } from "~/components/Card"
 import {
   Carousel,
   CarouselContent,
@@ -54,19 +53,11 @@ const PerpTraderOverview = () => {
   if (isDesktop) {
     return (
       <div className="mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
-        <Card>
-          <CardContent>
-            <PerpTraderStats />
-          </CardContent>
-        </Card>
+        <PerpTraderStats />
 
-        <Card>
-          <RankStats protocol={protocol} traderAddress={address} />
-        </Card>
+        <RankStats protocol={protocol} traderAddress={address} />
 
-        <Card>
-          <PortfolioStats traderAddress={address} chains={availableChains} />
-        </Card>
+        <PortfolioStats traderAddress={address} chains={availableChains} />
       </div>
     )
   }
@@ -74,7 +65,6 @@ const PerpTraderOverview = () => {
   return (
     <div className="px-3 py-4">
       <Carousel
-        className="relative grid w-full rounded-xl bg-white/[0.02] px-4 py-3"
         opts={{ loop: true }}
         // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
       >
@@ -92,7 +82,7 @@ const PerpTraderOverview = () => {
           </CarouselItem>
         </CarouselContent>
 
-        <div className="bottom-0 flex w-full min-w-0 flex-1 items-center justify-between px-4">
+        <div className="bottom-0 flex w-full min-w-0 flex-1 items-center justify-between">
           <CarouselPrevious />
           <CarouselDotButtons />
           <CarouselNext />
