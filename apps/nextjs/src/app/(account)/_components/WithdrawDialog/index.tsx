@@ -90,7 +90,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
     setIsWithdrawing(true)
 
     toast.custom((t) => (
-      <div className="realtive bg-background text-foreground w-full space-y-2 rounded-md border border-[#2C3143] px-4 py-3 shadow-lg sm:w-[var(--width)]">
+      <div className="realtive bg-background text-foreground border-border w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
         <div className="flex justify-between">
           <p className="text-base font-semibold">
             {activeWallet?.custodial
@@ -122,7 +122,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
     setTimeout(() => {
       setIsWithdrawing(false)
       toast.custom((t) => (
-        <div className="realtive bg-background text-foreground w-full space-y-2 rounded-md border border-[#2C3143] px-4 py-3 shadow-lg sm:w-[var(--width)]">
+        <div className="realtive bg-background text-foreground border-border w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
           <div className="flex justify-between">
             <div className="space-y-2">
               <p className="text-base font-semibold">Transaction Confirmed</p>
@@ -147,7 +147,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
           </div>
           <div className="flex items-center gap-1">
             <CircleCheckIcon
-              className="mt-0.5 shrink-0 stroke-[#94EEB9]"
+              className="stroke-positive mt-0.5 shrink-0"
               size={16}
               aria-hidden="true"
             />

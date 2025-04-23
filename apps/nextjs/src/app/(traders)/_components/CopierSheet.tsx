@@ -59,7 +59,7 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
                     <div className="flex flex-col truncate">
                       <p className="truncate">{formatAddress(address)}</p>
                       <div className="flex items-center gap-1">
-                        <p className="text-xs text-[#A1A1AA]">{formatAddress(address)}</p>
+                        <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
                         <CopyButton text={address} size={12} />
                       </div>
                     </div>

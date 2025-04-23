@@ -37,7 +37,7 @@ const SearchTokenDialog = ({ onSubmitClick }: Props) => {
             <Input
               prefix={<Search size={16} className="stroke-text-secondary" />}
               value={inputValue}
-              className="bg-[#1E2034]"
+              className="bg-background"
               placeholder="Search Token"
               onChange={(e) => setInputValue(e.target.value)}
             />

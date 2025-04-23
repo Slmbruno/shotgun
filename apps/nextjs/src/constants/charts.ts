@@ -72,13 +72,13 @@ export const zoomingOptions: Highcharts.ChartZoomingOptions = {
   resetButton: {
     theme: {
       r: 6,
-      fill: "#1B1F30",
-      stroke: "#3C435D",
-      style: { color: "#A9B0D1" },
+      fill: "var(--background)",
+      stroke: "var(--border)",
+      style: { color: "var(--muted-foreground)" },
       states: {
         hover: {
-          fill: "#1F2437",
-          style: { color: "white" },
+          fill: "var(--background)",
+          style: { color: "var(--foreground)" },
         },
       },
     },

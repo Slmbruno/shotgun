@@ -37,7 +37,7 @@ const useSeriesMinMax = (data: TimeSeriesMap) => {
     if (minValue === Number.MAX_VALUE) minValue = 0
 
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-    const defaultColor = isNegative ? "#C83C3E" : "#45821C"
+    const defaultColor = isNegative ? "var(--destructive)" : "var(--positive)"
 
     return { maxValue, minValue, defaultColor }
   }, [data])

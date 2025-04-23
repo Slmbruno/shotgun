@@ -5,9 +5,9 @@ interface LiquidationMeterProps {
   size?: number // Optional size prop to adjust SVG size
 }
 
-const RED = "#E9595C"
-const YELLOW = "#EBB958"
-const GREEN = "#60CA8B"
+const RED = "var(--destructive)"
+const YELLOW = "var(--alert)"
+const GREEN = "var(--positive)"
 
 // Function to get different SVG path shapes based on percentage
 const getPointerPath = (percentage: number) => {

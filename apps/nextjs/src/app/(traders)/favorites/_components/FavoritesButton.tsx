@@ -3,7 +3,6 @@
 import React, { MouseEvent, useEffect, useMemo, useState } from "react"
 import { Popover } from "@radix-ui/react-popover"
 import { Separator } from "@radix-ui/react-separator"
-import { cva } from "class-variance-authority"
 import { Check, Edit, Plus, Search, Star } from "lucide-react"
 import { toast } from "sonner"
 
@@ -32,18 +31,6 @@ import { apiBaseUrl } from "~/constants"
 import AddListDialog from "./FavoritesMenu/AddListDialog"
 import RemoveFavoriteDialog from "./FavoritesMenu/RemoveFavoriteDialog"
 
-const starVariants = cva("group-hover:stroke-primary", {
-  variants: {
-    variant: {
-      default: "fill-[#1F243C] stroke-[#30384D]",
-      muted: "stroke-muted-foreground",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-})
-
 type Props = {
   traderAddress: string
   name?: string
@@ -53,14 +40,7 @@ type Props = {
   variant?: "default" | "muted"
 }
 
-const FavoritesButton = ({
-  traderAddress,
-  size = 20,
-  tableContainerRef,
-  name,
-  type,
-  variant = "default",
-}: Props) => {
+const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name, type }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [newName, setNewName] = useState(name)
   const [inputValue, setInputValue] = useState("")
@@ -198,7 +178,7 @@ const FavoritesButton = ({
           >
             <Star
               size={size}
-              className={cn(starVariants({ variant }), {
+              className={cn({
                 ["stroke-input fill-background/[0.01] shrink-0"]: !isFavorite,
                 ["fill-primary/20 stroke-primary shrink-0"]: isFavorite,
               })}

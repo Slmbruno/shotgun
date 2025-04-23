@@ -283,7 +283,7 @@ function TraderCard({
 
       {history && (
         <button onClick={onDelete} className="group hidden rounded-md p-1 group-hover:block">
-          <X size={16} className="stroke-text-muted shrink-0 hover:stroke-[#DA5F5F]" />
+          <X size={16} className="stroke-text-muted hover:stroke-destructive shrink-0" />
         </button>
       )}
     </li>

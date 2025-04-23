@@ -176,9 +176,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                       src={PROTOCOLS[trade.protocol].image}
                       className="size-4 rounded-full"
                     />
-                    <p className="text-[#5689D6] underline">
-                      {formatAddress(trade.wallet_address)}
-                    </p>
+                    <p className="underline">{formatAddress(trade.wallet_address)}</p>
                     <ArrowUpRight className="text-muted-foreground size-3" />
                   </a>
                 </Wrapper>
