@@ -84,7 +84,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       tickInterval: 360 / data.length,
       gridLineWidth: 1,
       labels: {
-        ...(defaultChartOptions.xAxis as Highcharts.XAxisOptions),
+        ...(defaultChartOptions.xAxis as Highcharts.XAxisOptions).labels,
         formatter: function () {
           const dataPoint = data[this.pos / (360 / data.length)]
 

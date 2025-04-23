@@ -39,7 +39,7 @@ const Heatmap = () => {
         ...defaultChartOptions.xAxis,
         categories: xAxisCategories,
         labels: {
-          ...(defaultChartOptions.xAxis as Highcharts.XAxisOptions),
+          ...(defaultChartOptions.xAxis as Highcharts.XAxisOptions).labels,
           useHTML: true,
           formatter: function (this: Highcharts.AxisLabelsFormatterContextObject) {
             const date = new Date(this.value as number)
