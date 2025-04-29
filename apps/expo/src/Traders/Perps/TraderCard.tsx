@@ -9,7 +9,7 @@ import { Text } from "~/components/ui/text"
 import UserAvatar from "~/components/UserAvatar"
 
 import type { TraderStats } from "@shotgun/types"
-import { cn, getPerpsTag, getTimeDifference } from "@shotgun/utils"
+import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -42,7 +42,7 @@ const TraderCard = ({ data }: Props) => {
               >
                 {formatAddress(data.wallet_address, 2)}
               </Text>
-              <Text className="text-xs">{getPerpsTag(data.avg_volume)}</Text>
+              {/* <Text className="text-xs">{getPerpsTag(data.avg_volume)}</Text> */}
               <CopyButton text={data.wallet_address} size={12} />
             </View>
           </View>

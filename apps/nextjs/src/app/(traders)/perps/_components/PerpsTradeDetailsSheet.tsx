@@ -97,7 +97,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <div className="flex gap-3">
                 <Wrapper>
                   <p className="text-muted-foreground">Leverage</p>
-                  <p>{formatAmount(trade.leverage)}x</p>
+                  <p>{formatAmount(trade.leverage, { precision: 4 })}x</p>
                 </Wrapper>
 
                 <Wrapper>
@@ -111,7 +111,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                     ) : (
                       <>
                         <LiquidationBar data={trade} />
-                        <p>{formatCurrency(trade.liquidation_price)}</p>
+                        <p>{formatCurrency(trade.liquidation_price, { precision: 4 })}</p>
                       </>
                     )}
                   </div>
@@ -123,24 +123,24 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <div className="flex gap-3">
                 <Wrapper>
                   <p className="text-muted-foreground">Total Size</p>
-                  <p>{formatCurrency(trade.size)}</p>
+                  <p>{formatCurrency(trade.size, { precision: 4 })}</p>
                 </Wrapper>
 
                 <Wrapper>
                   <p className="text-muted-foreground">Collateral</p>
-                  <p>{formatCurrency(trade.collateral)}</p>
+                  <p>{formatCurrency(trade.collateral, { precision: 4 })}</p>
                 </Wrapper>
               </div>
 
               <div className="flex gap-3">
                 <Wrapper>
                   <p className="text-muted-foreground">Entry Price</p>
-                  <p>{formatCurrency(trade.entry_price, { precision: 2 })}</p>
+                  <p>{formatCurrency(trade.entry_price, { precision: 4 })}</p>
                 </Wrapper>
 
                 <Wrapper>
                   <p className="text-muted-foreground">Average Price</p>
-                  <p>{formatCurrency(trade.average_price, { precision: 2 })}</p>
+                  <p>{formatCurrency(trade.average_price, { precision: 4 })}</p>
                 </Wrapper>
               </div>
 
@@ -149,13 +149,13 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <div className="flex gap-3">
                 <Wrapper>
                   <p className="text-muted-foreground">Fees</p>
-                  <p>{formatCurrency(trade.fee)}</p>
+                  <p>{formatCurrency(trade.fee, { precision: 4 })}</p>
                 </Wrapper>
 
                 {!!trade.funding && (
                   <Wrapper>
                     <p className="text-muted-foreground">Funding</p>
-                    <p>{formatCurrency(trade.funding)}</p>
+                    <p>{formatCurrency(trade.funding, { precision: 4 })}</p>
                   </Wrapper>
                 )}
               </div>
