@@ -115,7 +115,7 @@ const SpotTradersPage = () => {
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
+      <div className="flex min-h-0 flex-1 flex-col overflow-auto">
         {spotQuery.isLoading
           ? Array.from({ length: 10 }).map((_, index) => <SkeletonSpotCard key={index} />)
           : spotQuery.data?.response.map((trader, index) => <SpotCard key={index} data={trader} />)}

@@ -25,7 +25,7 @@ const DrawerOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Overlay
     ref={ref}
-    className={cn("fixed inset-0 z-50 bg-black/80", className)}
+    className={cn("bg-background/[0.01] fixed inset-0 z-50 backdrop-blur-xs", className)}
     {...props}
   />
 ))
@@ -45,7 +45,7 @@ const DrawerContent = React.forwardRef<
       )}
       {...props}
     >
-      <div className="bg-muted-foreground mx-auto mt-4 h-2 w-[100px] rounded-full" />
+      <div className="bg-input mx-auto mt-4 h-2 w-[120px] rounded-full" />
       {children}
     </DrawerPrimitive.Content>
   </DrawerPortal>
@@ -53,7 +53,13 @@ const DrawerContent = React.forwardRef<
 DrawerContent.displayName = "DrawerContent"
 
 const DrawerHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex gap-2 p-4 text-left", className)} {...props} />
+  <div
+    className={cn(
+      "border-border flex items-center gap-2 border-b px-4 py-3.5 text-left",
+      className
+    )}
+    {...props}
+  />
 )
 DrawerHeader.displayName = "DrawerHeader"
 
@@ -68,7 +74,7 @@ const DrawerTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Title
     ref={ref}
-    className={cn("text-lg leading-none font-semibold tracking-tight", className)}
+    className={cn("text-sm leading-none tracking-tight", className)}
     {...props}
   />
 ))

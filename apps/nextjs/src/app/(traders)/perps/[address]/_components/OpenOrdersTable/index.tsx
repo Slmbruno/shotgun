@@ -2,8 +2,9 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
+import { parseAsInteger, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { PerpsSortType } from "../../../_hooks/usePerpsQueryState"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
 
@@ -41,19 +42,20 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
 
   const isDesktop = useIsDesktop()
 
-  const [{ openTradeId, page, pageSize }, setParams] = useQueryStates({
+  const [{ openTradeId, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     openTradeId: parseAsString,
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
+    sortBy: parseAsString.withDefault("Date"),
+    sortDir: parseAsStringEnum(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
   const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
     address,
     protocol,
     isOpen: true,
-    sortDir: SortDir.DESC,
+    sortDir,
     limit: pageSize,
-    sortBy: "size",
     offset: page * pageSize,
   })
 
@@ -126,6 +128,22 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
     await setParams({ openTradeId: null })
   }
 
+  const onHeaderClick = async (headerName: string) => {
+    let newSortDir = SortDir.DESC
+
+    if (sortBy === headerName) {
+      if (sortDir === SortDir.ASC) {
+        newSortDir = SortDir.DESC
+      }
+
+      if (sortDir === SortDir.DESC) {
+        newSortDir = SortDir.ASC
+      }
+    }
+
+    await setParams({ page: 0, sortBy: headerName as PerpsSortType, sortDir: newSortDir })
+  }
+
   return (
     <>
       <table>
@@ -136,7 +154,10 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn("flex-1", {
+                  sortBy={sortBy}
+                  sortDir={sortDir}
+                  onSortClick={() => onHeaderClick(header.id)}
+                  className={cn(header.id === "Entry" ? "flex-[2] lg:flex-1" : "flex-1", {
                     ["justify-end"]:
                       header.id !== "Entry" &&
                       header.id !== "Protocol" &&
@@ -158,7 +179,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn("flex-1", {
+                    className={cn(cell.column.id === "Entry" ? "flex-[2] lg:flex-1" : "flex-1", {
                       ["justify-end"]:
                         cell.column.id !== "Entry" &&
                         cell.column.id !== "Protocol" &&
@@ -176,6 +197,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
           )}
         </TableBody>
       </Table>
+
       <TableFooter
         page={page}
         pageSize={pageSize}
@@ -183,8 +205,11 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
         total={tableData?.total}
         hasData={Boolean(tableData)}
         setParams={setParams}
+        pageCap={isDesktop ? 3 : 1}
+        showPageSize={isDesktop}
         label="Orders"
       />
+
       {selectedTrade && (
         <PerpsTradeDetailsSheet
           key={selectedTrade.id}

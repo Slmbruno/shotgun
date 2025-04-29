@@ -5,7 +5,9 @@ import React from "react"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 
 import MainTab from "~/components/MainTab"
+import { TableWrapper } from "~/components/ui/Table"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 // import { env } from "~/env"
 import TokenPerformanceTable from "./TokenPerformanceTable"
 import TraderActivityTable from "./TraderActivityTable"
@@ -17,6 +19,8 @@ const SpotTraderTabs = () => {
     "tab",
     parseAsStringLiteral(tabs).withDefault("Token Performance")
   )
+
+  const isDesktop = useIsDesktop()
 
   // const pathname = usePathname()
 
@@ -42,8 +46,10 @@ const SpotTraderTabs = () => {
     }
   }
 
+  const Wrapper = isDesktop ? TableWrapper : "div"
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <Wrapper className="flex min-h-0 flex-1 flex-col">
       <div className="border-b border-white/[0.03]">
         <MainTab
           role="spot-trader-tab"
@@ -55,7 +61,7 @@ const SpotTraderTabs = () => {
       </div>
 
       {renderSelectedTab()}
-    </div>
+    </Wrapper>
   )
 }
 

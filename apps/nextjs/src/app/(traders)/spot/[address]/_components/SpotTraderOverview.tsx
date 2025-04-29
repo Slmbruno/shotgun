@@ -4,14 +4,7 @@ import React from "react"
 import { useParams } from "next/navigation"
 
 import PortfolioStats from "~/app/(traders)/perps/[address]/_components/PortfolioStats"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselDotButtons,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "~/components/ui/Carousel"
+import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
 import { ChainKeys } from "@shotgun/types/chains"
 
@@ -34,28 +27,23 @@ const SpotTraderOverview = () => {
   }
 
   return (
-    <div className="px-3">
-      <Carousel
-        opts={{ loop: true }}
-        // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
-      >
-        <CarouselContent>
-          <CarouselItem>
-            <SpotTraderStats address={address} />
-          </CarouselItem>
+    <Carousel
+      className="px-3"
+      opts={{ loop: true }}
+      // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
+    >
+      <CarouselContent>
+        <CarouselItem>
+          <SpotTraderStats address={address} />
+        </CarouselItem>
 
-          <CarouselItem>
-            <PortfolioStats traderAddress={address} chains={[ChainKeys.SOLANA]} />
-          </CarouselItem>
-        </CarouselContent>
+        <CarouselItem>
+          <PortfolioStats traderAddress={address} chains={[ChainKeys.SOLANA]} />
+        </CarouselItem>
+      </CarouselContent>
 
-        <div className="bottom-0 flex w-full min-w-0 flex-1 items-center justify-between px-4">
-          <CarouselPrevious />
-          <CarouselDotButtons />
-          <CarouselNext />
-        </div>
-      </Carousel>
-    </div>
+      <CarouselFooter />
+    </Carousel>
   )
 }
 

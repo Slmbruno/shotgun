@@ -6,14 +6,7 @@ import { useParams } from "next/navigation"
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselDotButtons,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "~/components/ui/Carousel"
+import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
@@ -63,32 +56,27 @@ const PerpTraderOverview = () => {
   }
 
   return (
-    <div className="px-3">
-      <Carousel
-        opts={{ loop: true }}
-        // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
-      >
-        <CarouselContent>
-          <CarouselItem>
-            <PerpTraderStats />
-          </CarouselItem>
+    <Carousel
+      className="px-3"
+      opts={{ loop: true }}
+      // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
+    >
+      <CarouselContent>
+        <CarouselItem>
+          <PerpTraderStats />
+        </CarouselItem>
 
-          <CarouselItem>
-            <RankStats protocol={protocol} traderAddress={address} />
-          </CarouselItem>
+        <CarouselItem>
+          <RankStats protocol={protocol} traderAddress={address} />
+        </CarouselItem>
 
-          <CarouselItem>
-            <PortfolioStats traderAddress={address} chains={availableChains} />
-          </CarouselItem>
-        </CarouselContent>
+        <CarouselItem>
+          <PortfolioStats traderAddress={address} chains={availableChains} />
+        </CarouselItem>
+      </CarouselContent>
 
-        <div className="bottom-0 flex w-full min-w-0 flex-1 items-center justify-between">
-          <CarouselPrevious />
-          <CarouselDotButtons />
-          <CarouselNext />
-        </div>
-      </Carousel>
-    </div>
+      <CarouselFooter />
+    </Carousel>
   )
 }
 

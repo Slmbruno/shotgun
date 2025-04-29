@@ -8,7 +8,7 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import { Tier } from "@shotgun/types"
+import { SortDir, Tier } from "@shotgun/types"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
@@ -34,6 +34,8 @@ const usePerpTraderParams = () => {
     protocol: parseAsStringEnum(envEnabledProtocols),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(50),
+    sortBy: parseAsString.withDefault("Date"),
+    sortDir: parseAsStringEnum(Object.values(SortDir)).withDefault(SortDir.DESC),
     closedTradeId: parseAsString,
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     tab: parseAsStringLiteral(tabs),

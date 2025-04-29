@@ -72,11 +72,12 @@ type TableHeadProps<T> = {
   header: Header<T, unknown>
   sortBy?: string | null
   sortDir?: SortDir
+  onSortClick?: () => void
 } & React.ThHTMLAttributes<HTMLTableCellElement>
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
-  ({ className, sortBy, sortDir, header, ...props }, ref) => {
+  ({ className, sortBy, sortDir, header, onSortClick, ...props }, ref) => {
     const isBeingSorted = header.column.getCanSort() && sortBy === header.id
 
     return (
@@ -96,7 +97,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
             {flexRender(header.column.columnDef.header, header.getContext())}
 
             {isBeingSorted ? (
-              <div className={cn("shrink-0 space-y-0.5")}>
+              <div className={cn("shrink-0 space-y-0.5")} onClick={onSortClick}>
                 <TableChevronIcon
                   className={cn("fill-primary transition-transform duration-150", {
                     "translate-y-1.5 rotate-180": sortDir === SortDir.ASC,

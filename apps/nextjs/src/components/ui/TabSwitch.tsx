@@ -1,15 +1,16 @@
 "use client"
 
-import { ForwardRefExoticComponent, RefAttributes } from "react"
+import Image from "next/image"
 import { motion } from "framer-motion"
-import { LucideProps } from "lucide-react"
+import { LucideIcon } from "lucide-react"
 
 import { cn } from "@shotgun/utils"
 
 type Tab<T> = {
   value: T
   label: string
-  Icon?: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>
+  Icon?: LucideIcon
+  image?: string
 }
 
 interface Props<T> {
@@ -62,7 +63,21 @@ const TabSwitch = <T extends string>({
             buttonClassName
           )}
         >
-          <span className="relative z-10">{tab.Icon ? <tab.Icon size={16} /> : tab.label}</span>
+          <div className="relative z-10 flex items-center gap-2">
+            {tab.Icon ? (
+              <tab.Icon size={16} className="rounded-full" />
+            ) : tab.image ? (
+              <Image
+                src={tab.image}
+                alt={tab.label}
+                width={16}
+                height={16}
+                className="bg-foreground rounded-full"
+              />
+            ) : null}
+
+            <p>{tab.label}</p>
+          </div>
 
           {activeTab === tab.value && (
             <motion.span

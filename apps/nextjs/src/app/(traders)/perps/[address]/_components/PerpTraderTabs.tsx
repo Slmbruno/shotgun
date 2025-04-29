@@ -10,16 +10,20 @@ import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { ActivityFeed } from "../../_components"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
+import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 
 import { perpsApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import OpenOrdersTable from "./OpenOrdersTable"
 import OrdersHistoryTable from "./OrdersHistoryTable"
 
 const PerpTraderTabs = () => {
   const [{ protocol, page, pageSize, tab }, setParams] = usePerpTraderParams()
+
+  const isDesktop = useIsDesktop()
 
   const pathname = usePathname()
   const { address } = useParams<{ address: string }>()
@@ -80,8 +84,10 @@ const PerpTraderTabs = () => {
     }
   }
 
+  const Wrapper = isDesktop ? TableWrapper : "div"
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <Wrapper className="flex min-h-0 flex-1 flex-col">
       <div className="border-border border-b">
         <MainTab
           role="perps-trader-tab"
@@ -95,7 +101,7 @@ const PerpTraderTabs = () => {
       </div>
 
       {renderSelectedTab()}
-    </div>
+    </Wrapper>
   )
 }
 

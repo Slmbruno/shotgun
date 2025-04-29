@@ -1,27 +1,22 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
 import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
-import { useGetAllFavoritesQuery, useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
+import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useSpotAddressStatsQuery } from "@shotgun/hooks/spot"
 
+import TraderHeader from "~/app/(traders)/_components/TraderHeader"
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
-import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import Identicon from "~/components/Identicon"
-import { Skeleton } from "~/components/ui"
-import CopyButton from "~/components/ui/CopyButton"
-import InlineEditableText from "~/components/ui/InlineEditableText"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -35,7 +30,6 @@ const SpotTraderHeader = () => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl)
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
   const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
     address,
@@ -43,7 +37,7 @@ const SpotTraderHeader = () => {
     chain: ChainKeys.SOLANA,
   })
 
-  const favoriteUser = useMemo(
+  const favoriteUser = React.useMemo(
     () => favoritesQuery.data?.find((t) => t.wallet === address),
     [address, favoritesQuery.data]
   )
@@ -53,44 +47,19 @@ const SpotTraderHeader = () => {
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3 truncate">
           <button
-            // href="/spot"
             onClick={() => router.back()}
             className="text-muted-foreground hover:text-foreground flex cursor-pointer items-center gap-3"
           >
             <ArrowLeft className="size-5" />
           </button>
 
-          <div className="flex items-center gap-2">
-            {spotAddressStatsQuery.isLoading ? (
-              <Skeleton className="flex size-8 rounded-full" />
-            ) : (
-              <UserAvatar
-                size={32}
-                address={address}
-                volume={spotAddressStatsQuery.data?.avg_order ?? 0} // TODO: remove this
-                hasOpenTrade={false}
-              />
-            )}
-
-            <div className="flex flex-col truncate">
-              {favoritesQuery.isLoading ? (
-                <Skeleton className="h-5 w-24" />
-              ) : favoriteUser ? (
-                <InlineEditableText
-                  className="font-medium"
-                  text={favoriteUser.name ?? formatAddress(address)}
-                  onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
-                />
-              ) : (
-                <p className="truncate font-medium">{formatAddress(address)}</p>
-              )}
-
-              <div className="flex items-center gap-1">
-                <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
-                <CopyButton text={address} size={12} />
-              </div>
-            </div>
-          </div>
+          <TraderHeader
+            address={address}
+            favoriteUser={favoriteUser}
+            statsQuery={spotAddressStatsQuery}
+            favoritesQuery={favoritesQuery}
+            volumeField="avg_order"
+          />
 
           <div className="h-4 w-px bg-white/[0.03]" />
 
@@ -144,26 +113,13 @@ const SpotTraderHeader = () => {
   return (
     <div className="flex justify-between px-3">
       <div className="flex items-center">
-        <div className="flex items-center gap-2">
-          <Identicon string={address} size={32} />
-
-          <div className="flex flex-col truncate">
-            <div className="flex items-center gap-1">
-              {favoritesQuery.isLoading ? (
-                <Skeleton className="h-5 w-24" />
-              ) : (
-                <p className="truncate">
-                  {favoriteUser ? favoriteUser.name : formatAddress(address)}
-                </p>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1">
-              <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
-              <CopyButton text={address} size={12} />
-            </div>
-          </div>
-        </div>
+        <TraderHeader
+          address={address}
+          favoriteUser={favoriteUser}
+          statsQuery={spotAddressStatsQuery}
+          favoritesQuery={favoritesQuery}
+          volumeField="avg_order"
+        />
 
         <TraderOptions />
       </div>

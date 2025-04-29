@@ -12,6 +12,7 @@ import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { perpsApiBaseUrl, spotApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import Loader from "./Loader"
 import { Input } from "./ui"
 import { Badge } from "./ui/Badge"
@@ -25,6 +26,8 @@ import {
 } from "./ui/Dialog"
 
 const SearchBar = () => {
+  const isDesktop = useIsDesktop()
+
   const [isLoading, setIsLoading] = useState(false)
   const [query, setQuery] = useState("")
 
@@ -91,16 +94,24 @@ const SearchBar = () => {
       <div ref={searchBarRef} onClick={(e) => e.stopPropagation()} className="relative">
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <button className="bg-foreground/[0.04] relative flex h-9 items-center gap-2 rounded-md px-3">
-              <Search className="size-4" />
-              <p className="text-muted-foreground mr-16 whitespace-nowrap">Search for an address</p>
+            {isDesktop ? (
+              <button className="bg-foreground/[0.04] relative flex h-9 items-center gap-2 rounded-md px-3">
+                <Search className="size-4" />
+                <p className="text-muted-foreground mr-16 whitespace-nowrap">
+                  Search for an address
+                </p>
 
-              <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
-                <kbd className="text-muted-foreground/70 inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium">
-                  {isMacOS ? "⌘K" : "Ctrl+Alt+K"}
-                </kbd>
+                <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
+                  <kbd className="text-muted-foreground/70 inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium">
+                    {isMacOS ? "⌘K" : "Ctrl+Alt+K"}
+                  </kbd>
+                </div>
+              </button>
+            ) : (
+              <div className="grid place-content-center">
+                <Search className="size-4" />
               </div>
-            </button>
+            )}
           </DialogTrigger>
 
           <DialogContent className="h-[400px] rounded-lg p-0!" closeButton={false} width="lg">

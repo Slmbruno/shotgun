@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronDown, Plus, Wallet } from "lucide-react"
+import { ChevronDown, Wallet } from "lucide-react"
 
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -34,7 +34,7 @@ const WalletsDropdown = () => {
   }
 
   return (
-    <div className="border-input bg-background/[0.01] divide-input inline-flex h-9 -space-x-px rounded-lg shadow-xs lg:divide-x lg:border rtl:space-x-reverse">
+    <div className="border-input bg-background/[0.01] divide-input inline-flex h-9 -space-x-px rounded-lg lg:divide-x lg:border lg:shadow-xs rtl:space-x-reverse">
       <button
         onClick={() => router.push(`/my-wallet/${mainWallet.address}`)}
         className="flex items-center gap-2 rounded-none px-4 whitespace-nowrap shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
@@ -43,10 +43,7 @@ const WalletsDropdown = () => {
 
         <div className="flex items-center">
           <p className="font-medium">
-            {
-              // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-              mainWallet.name ? mainWallet.name : formatAddress(mainWallet.address)
-            }
+            {mainWallet.name ? mainWallet.name : formatAddress(mainWallet.address)}
           </p>
 
           <div className="hidden items-center lg:flex">
@@ -73,9 +70,18 @@ const WalletsDropdown = () => {
           align="end"
         >
           <DropdownMenuRadioGroup value={selectedIndex} onValueChange={setSelectedIndex}>
-            <div className="flex items-center gap-3 p-1.5">
-              <Wallet size={16} />
-              <p>Select Executing Wallet</p>
+            <div className="flex justify-between">
+              <div className="flex items-center gap-3 p-1.5">
+                <Wallet size={16} />
+                <p>Executing Wallet</p>
+              </div>
+
+              <Link
+                href="/settings?tab=wallet-management"
+                className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-primary!")}
+              >
+                Add New
+              </Link>
             </div>
 
             <Separator />
@@ -105,18 +111,6 @@ const WalletsDropdown = () => {
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>
-
-          <Separator />
-
-          <div className="w-full pt-1">
-            <Link
-              href="/settings?tab=wallet-management"
-              className={cn(buttonVariants({ variant: "outline" }), "w-full")}
-            >
-              <Plus size={16} />
-              <span className="text- bg-muted-foreground text-sm font-medium">Add Wallet</span>
-            </Link>
-          </div>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

@@ -144,7 +144,7 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
                   header={header}
                   sortBy={sortBy}
                   sortDir={sortDir}
-                  onClick={() => onHeaderClick(header.id)}
+                  onSortClick={() => onHeaderClick(header.id)}
                   className={cn({
                     "w-8": header.id === "Favorites",
                     "min-w-28 flex-1": header.id === "Copy",

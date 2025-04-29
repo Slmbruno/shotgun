@@ -4,22 +4,18 @@ import React, { useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Share2 } from "lucide-react"
 
-import { useGetAllFavoritesQuery, useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
+import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
-import UserAvatar from "../../_components/UserAvatar"
+import TraderHeader from "~/app/(traders)/_components/TraderHeader"
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 import ProtocolToggle from "~/app/(traders)/favorites/_components/ProtocolToggle"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import Identicon from "~/components/Identicon"
-import { Separator, Skeleton } from "~/components/ui"
-import CopyButton from "~/components/ui/CopyButton"
-import InlineEditableText from "~/components/ui/InlineEditableText"
+import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Tier, TraderType } from "@shotgun/types"
-import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
@@ -33,7 +29,6 @@ const PerpTraderHeader = () => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl)
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
   const perpsAllTimeStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
@@ -65,37 +60,12 @@ const PerpTraderHeader = () => {
             <ArrowLeft className="size-5" />
           </button>
 
-          <div className="flex items-center gap-2">
-            {perpsAllTimeStatsQuery.isLoading ? (
-              <Skeleton className="flex size-8 rounded-full" />
-            ) : (
-              <UserAvatar
-                size={32}
-                address={address}
-                volume={perpsAllTimeStatsQuery.data?.avg_volume ?? 0} // TODO: remove this
-                hasOpenTrade={perpsAllTimeStatsQuery.data?.has_open_trade ?? false}
-              />
-            )}
-
-            <div className="flex flex-col truncate">
-              {favoritesQuery.isLoading ? (
-                <Skeleton className="h-5 w-24" />
-              ) : favoriteUser ? (
-                <InlineEditableText
-                  className="font-medium"
-                  text={favoriteUser.name ?? formatAddress(address)}
-                  onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
-                />
-              ) : (
-                <p className="truncate font-medium">{formatAddress(address)}</p>
-              )}
-
-              <div className="flex items-center gap-1">
-                <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
-                <CopyButton text={address} size={12} />
-              </div>
-            </div>
-          </div>
+          <TraderHeader
+            address={address}
+            favoriteUser={favoriteUser}
+            statsQuery={perpsAllTimeStatsQuery}
+            favoritesQuery={favoritesQuery}
+          />
 
           <Separator className="h-4" orientation="vertical" />
 
@@ -138,30 +108,13 @@ const PerpTraderHeader = () => {
   return (
     <div className="flex flex-col gap-3 px-3">
       <div className="flex justify-between">
-        <div className="flex items-center">
-          <div className="flex items-center gap-2">
-            <Identicon string={address} size={32} />
-
-            <div className="flex flex-col truncate">
-              <div className="flex items-center gap-1">
-                {favoritesQuery.isLoading ? (
-                  <Skeleton className="h-5 w-24" />
-                ) : favoriteUser ? (
-                  <InlineEditableText
-                    text={favoriteUser.name ?? formatAddress(address)}
-                    onUpdate={(name) => updateFavorite({ id: favoriteUser._id, name })}
-                  />
-                ) : (
-                  <p className="truncate">{formatAddress(address)}</p>
-                )}
-              </div>
-
-              <div className="flex items-center gap-1">
-                <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
-                <CopyButton text={address} size={12} />
-              </div>
-            </div>
-          </div>
+        <div className="flex items-center gap-2">
+          <TraderHeader
+            address={address}
+            favoriteUser={favoriteUser}
+            statsQuery={perpsAllTimeStatsQuery}
+            favoritesQuery={favoritesQuery}
+          />
 
           <TraderOptions />
         </div>

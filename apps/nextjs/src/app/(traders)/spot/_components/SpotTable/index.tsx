@@ -134,7 +134,7 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
                   sortBy={sortBy}
                   sortDir={sortDir}
                   colSpan={header.colSpan}
-                  onClick={() => onHeaderClick(header.id)}
+                  onSortClick={() => onHeaderClick(header.id)}
                   className={cn({
                     "w-8": header.id === "Favorites",
 

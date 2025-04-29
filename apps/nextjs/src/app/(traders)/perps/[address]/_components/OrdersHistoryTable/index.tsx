@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import usePerpTraderParams from "../../_hooks/usePerpTraderParams"
+import { PerpsSortType } from "../../../_hooks/usePerpsQueryState"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
 
@@ -33,7 +34,8 @@ interface Props {
 }
 
 const OrdersHistoryTable = ({ address }: Props) => {
-  const [{ protocol, closedTradeId, page, pageSize }, setParams] = usePerpTraderParams()
+  const [{ protocol, closedTradeId, page, pageSize, sortBy, sortDir }, setParams] =
+    usePerpTraderParams()
 
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
@@ -63,7 +65,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
     isOpen: false,
     limit: pageSize,
     offset: page * pageSize,
-    sortDir: SortDir.DESC,
+    sortDir,
   })
 
   const data = useMemo(() => {
@@ -122,6 +124,22 @@ const OrdersHistoryTable = ({ address }: Props) => {
     await setParams({ closedTradeId: null })
   }
 
+  const onHeaderClick = async (headerName: string) => {
+    let newSortDir = SortDir.DESC
+
+    if (sortBy === headerName) {
+      if (sortDir === SortDir.ASC) {
+        newSortDir = SortDir.DESC
+      }
+
+      if (sortDir === SortDir.DESC) {
+        newSortDir = SortDir.ASC
+      }
+    }
+
+    await setParams({ page: 0, sortBy: headerName as PerpsSortType, sortDir: newSortDir })
+  }
+
   return (
     <>
       <table>
@@ -132,7 +150,10 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn("flex-1", {
+                  sortBy={sortBy}
+                  sortDir={sortDir}
+                  onSortClick={() => onHeaderClick(header.id)}
+                  className={cn(header.id === "Entry" ? "flex-[2] lg:flex-1" : "flex-1", {
                     ["justify-end"]:
                       header.id !== "Entry" &&
                       header.id !== "Entry" &&
@@ -155,7 +176,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn("flex-1", {
+                    className={cn(cell.column.id === "Entry" ? "flex-[2] lg:flex-1" : "flex-1", {
                       ["justify-end"]:
                         cell.column.id !== "Entry" &&
                         cell.column.id !== "Protocol" &&
@@ -181,6 +202,8 @@ const OrdersHistoryTable = ({ address }: Props) => {
         total={tableData?.total}
         hasData={Boolean(tableData)}
         setParams={setParams}
+        showPageSize={isDesktop}
+        pageCap={isDesktop ? 3 : 1}
         label="Orders"
       />
 

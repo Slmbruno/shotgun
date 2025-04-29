@@ -66,6 +66,7 @@ export const columns = [
     cell: ({ row }) => <Cell value={row.original.unrealised_pnl} decimals={2} />,
   }),
   columnHelper.accessor("realised_pnl", {
+    enableSorting: false,
     header: () => <MinMaxPopver title="PnL" />,
     cell: ({ row }) => (
       <div className="flex items-center gap-1 lg:gap-2">

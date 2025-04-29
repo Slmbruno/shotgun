@@ -1,4 +1,5 @@
 import React from "react"
+import { Globe } from "lucide-react"
 
 import usePerpTraderParams from "../../perps/[address]/_hooks/usePerpTraderParams"
 
@@ -31,8 +32,12 @@ const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKe
       }
       buttonClassName="flex-1"
       tabs={[
-        { label: "All", value: "All" },
-        ...availableProtocols.map((tab) => ({ label: PROTOCOLS[tab].name, value: tab })),
+        { label: "All", value: "All", Icon: Globe },
+        ...availableProtocols.map((tab) => ({
+          label: PROTOCOLS[tab].name,
+          value: tab,
+          image: PROTOCOLS[tab].image,
+        })),
       ]}
     />
   )

@@ -137,7 +137,7 @@ const PerpsPage = () => {
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
+      <div className="flex min-h-0 flex-1 flex-col overflow-auto">
         {tab === "favorites" ? (
           <PerpsFavorites />
         ) : (

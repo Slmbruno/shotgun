@@ -1,10 +1,11 @@
 import type { UseEmblaCarouselType } from "embla-carousel-react"
 import * as React from "react"
 import useEmblaCarousel from "embla-carousel-react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 
 import { cn } from "@shotgun/utils"
 
+import Button from "./Button"
 import { DotButton, useDotButton } from "./DotButton"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -123,7 +124,7 @@ const Carousel = React.forwardRef<
       <div
         ref={ref}
         onKeyDownCapture={handleKeyDown}
-        className={cn("relative", className)}
+        className={cn("relative flex flex-col gap-2", className)}
         role="region"
         aria-roledescription="carousel"
         {...props}
@@ -181,16 +182,18 @@ const CarouselPrevious = React.forwardRef<HTMLButtonElement>(({ ...props }, ref)
   const { scrollPrev, canScrollPrev } = useCarousel()
 
   return (
-    <button
+    <Button
       ref={ref}
-      className="group grid size-8 place-content-center"
+      className="group"
+      variant="ghost"
+      size="icon"
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}
     >
-      <ChevronLeft className="stroke-text-muted group-hover:stroke-text-secondary size-4" />
+      <ArrowLeft className="stroke-text-muted group-hover:stroke-text-secondary size-4" />
       <span className="sr-only">Previous slide</span>
-    </button>
+    </Button>
   )
 })
 CarouselPrevious.displayName = "CarouselPrevious"
@@ -199,16 +202,18 @@ const CarouselNext = React.forwardRef<HTMLButtonElement>(({ ...props }, ref) => 
   const { scrollNext, canScrollNext } = useCarousel()
 
   return (
-    <button
+    <Button
       ref={ref}
-      className="group grid size-8 place-content-center"
+      className="group"
+      variant="ghost"
+      size="icon"
       disabled={!canScrollNext}
       onClick={scrollNext}
       {...props}
     >
-      <ChevronRight className="stroke-text-muted group-hover:stroke-text-secondary size-4" />
+      <ArrowRight className="stroke-text-muted group-hover:stroke-text-secondary size-4" />
       <span className="sr-only">Next slide</span>
-    </button>
+    </Button>
   )
 })
 CarouselNext.displayName = "CarouselNext"
@@ -219,19 +224,19 @@ const CarouselDotButtons = () => {
   const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(api)
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-[10px]">
       {scrollSnaps.map((_, index) => (
         <DotButton
-          className="group grid size-3 place-content-center"
+          className="group grid size-2 place-content-center"
           key={index}
           onClick={() => onDotButtonClick(index)}
         >
           <div
             className={cn(
-              "rounded-full",
+              "size-2 shrink-0 rounded-full border",
               index === selectedIndex
-                ? "size-3 bg-white"
-                : "bg-border group-hover:bg-text-secondary size-2"
+                ? "bg-muted-foreground border-muted-foreground"
+                : "border-input"
             )}
           />
         </DotButton>
@@ -241,12 +246,24 @@ const CarouselDotButtons = () => {
 }
 CarouselDotButtons.displayName = "CarouselDotButtons"
 
+const CarouselFooter = () => {
+  return (
+    <div className="flex w-full items-center justify-between">
+      <CarouselPrevious />
+      <CarouselDotButtons />
+      <CarouselNext />
+    </div>
+  )
+}
+CarouselFooter.displayName = "CarouselFooter"
+
 export {
   type CarouselApi,
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselDotButtons,
+  CarouselFooter,
   CarouselNext,
   CarouselPrevious,
 }

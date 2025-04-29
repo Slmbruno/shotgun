@@ -28,6 +28,7 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import AddListDialog from "./FavoritesMenu/AddListDialog"
 import RemoveFavoriteDialog from "./FavoritesMenu/RemoveFavoriteDialog"
 
@@ -45,6 +46,8 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name, ty
   const [newName, setNewName] = useState(name)
   const [inputValue, setInputValue] = useState("")
   const [selectedLists, setSelectedLists] = useState<string[]>([])
+
+  const isDesktop = useIsDesktop()
 
   const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type })
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
@@ -172,7 +175,9 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, name, ty
       <Tooltip>
         <TooltipTrigger asChild>
           <PopoverTrigger
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), {
+              "size-4! p-0!": !isDesktop,
+            })}
             asChild
             onClick={(e) => handleFavoritesClick(e)}
           >

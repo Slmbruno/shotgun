@@ -46,6 +46,31 @@ const navItems: NavigationRoute[] = [
   { text: "Telegram Bot", route: "/tg-bot" },
 ]
 
+const bottomNavItems: NavigationRoute[] = [
+  { text: "Docs", route: "/docs" },
+  { text: "About", route: "/about" },
+  { text: "Telegram", route: "https://t.me/shotgundotfun" },
+  { text: "Twitter", route: "https://x.com/shotgundotfun" },
+]
+
+const ShotgunLogo = () => {
+  const { theme } = useTheme()
+
+  return (
+    <Image
+      alt="shotgun.fun-logo"
+      src={
+        theme === "light"
+          ? "/brand/Shotgun.Fun_Logotype_Black.svg"
+          : theme === "acl-blue"
+            ? "/brand/Shotgun.Fun_Logotype_White.svg"
+            : "/brand/Shotgun.Fun_Logotype_Green.svg"
+      }
+      height={80}
+      width={140}
+    />
+  )
+}
 const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void }) => {
   const pathname = usePathname()
 
@@ -55,7 +80,7 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
       href={nav.route}
       onClick={onClick}
       className={cn(
-        "text-muted-foreground! hover:text-foreground! cursor-pointer py-1.5 whitespace-nowrap transition-colors",
+        "text-muted-foreground! hover:text-foreground! cursor-pointer px-2 py-2.5 whitespace-nowrap transition-colors lg:px-0 lg:py-1.5",
         { "text-foreground": pathname.includes(nav.route) }
       )}
     >
@@ -66,8 +91,6 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
-
-  const { theme } = useTheme()
 
   const isDesktop = useIsDesktop()
 
@@ -80,24 +103,8 @@ const Header = () => {
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-[var(--spacing-header)] w-full items-center px-6">
-        <a
-          href="https://shotgun.fun"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-lg font-semibold"
-        >
-          <Image
-            alt="shotgun.fun-logo"
-            src={
-              theme === "light"
-                ? "/brand/Shotgun.Fun_Logotype_Black.svg"
-                : theme === "acl-blue"
-                  ? "/brand/Shotgun.Fun_Logotype_White.svg"
-                  : "/brand/Shotgun.Fun_Logotype_Green.svg"
-            }
-            height={80}
-            width={140}
-          />
+        <a href="https://shotgun.fun" target="_blank" rel="noopener noreferrer">
+          <ShotgunLogo />
         </a>
 
         <nav className="custom-scrollbar scrollbar-hide mx-7 flex h-full items-center gap-4 overflow-auto">
@@ -125,13 +132,21 @@ const Header = () => {
           <Menu className="size-4" />
         </SheetTrigger>
 
-        <SheetContent side="left" className="w-80!">
+        <SheetContent side="left" className="flex h-full w-80! flex-col">
           <SheetHeader>
-            <SheetTitle className="text-primary text-lg font-semibold">Shotgun</SheetTitle>
+            <SheetTitle>
+              <ShotgunLogo />
+            </SheetTitle>
           </SheetHeader>
 
-          <div className="custom-scrollbar flex flex-col overflow-auto">
+          <div className="custom-scrollbar flex flex-1 flex-col overflow-auto p-2">
             {filteredNavItems.map((item, idx) => (
+              <NavItem key={idx} nav={item} onClick={() => setIsOpen(false)} />
+            ))}
+          </div>
+
+          <div className="custom-scrollbar border-border mt-auto flex flex-col overflow-auto border-t p-2">
+            {bottomNavItems.map((item, idx) => (
               <NavItem key={idx} nav={item} onClick={() => setIsOpen(false)} />
             ))}
           </div>
@@ -143,7 +158,8 @@ const Header = () => {
       </div>
 
       <div className="flex items-center gap-3">
-        {/* <SearchDialog /> */}
+        <SearchBar />
+
         <AccountMenu />
       </div>
     </div>
