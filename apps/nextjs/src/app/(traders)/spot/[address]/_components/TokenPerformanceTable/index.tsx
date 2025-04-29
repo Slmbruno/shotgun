@@ -3,7 +3,7 @@
 import React, { useCallback, useMemo, useState } from "react"
 import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
+import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useSpotTokenActionsQuery } from "@shotgun/hooks/spot"
 import { useColumnVisibility } from "~/hooks"
@@ -21,6 +21,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import { SortDir } from "@shotgun/types"
 import { TokenAction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
@@ -30,9 +31,9 @@ import { env } from "~/env"
 import { columns } from "./columns"
 import SpotTradeDetailsSheet from "./SpotTradeDetailsSheet"
 
-const generateClassName = (id: string) =>
-  cn("flex-1", {
-    "bg-background sticky left-0 shrink-0 lg:bg-inherit": id === "Token",
+const getClassName = (id: string) =>
+  cn("min-w-36 flex-1", {
+    "sticky left-0 z-20": id === "Token",
     "justify-end": id !== "Token",
   })
 
@@ -44,16 +45,20 @@ const TokenPerformanceTable = () => {
 
   const { address } = useParams<{ address: string }>()
 
-  const [{ page, pageSize }, setParams] = useQueryStates({
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     spotAddress: parseAsString,
+    sortBy: parseAsString.withDefault("pnl"),
+    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
   const { data: tableData, isLoading } = useSpotTokenActionsQuery(spotApiBaseUrl, {
     address,
     limit: pageSize,
     offset: page * pageSize,
+    sortBy,
+    sortDir,
   })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -106,12 +111,35 @@ const TokenPerformanceTable = () => {
     await setParams({ spotAddress: null })
   }
 
+  const onHeaderClick = async (headerName: string) => {
+    let newSortDir = SortDir.DESC
+
+    if (sortBy === headerName) {
+      if (sortDir === SortDir.ASC) {
+        newSortDir = SortDir.DESC
+      }
+
+      if (sortDir === SortDir.DESC) {
+        newSortDir = SortDir.ASC
+      }
+    }
+
+    await setParams({ page: 0, sortBy: headerName, sortDir: newSortDir })
+  }
+
   const renderTableHeader = () => (
     <TableHeader>
       {table.getHeaderGroups().map((headerGroup) => (
         <HeaderTableRow key={headerGroup.id}>
           {headerGroup.headers.map((header) => (
-            <TableHead key={header.id} header={header} className={generateClassName(header.id)} />
+            <TableHead
+              key={header.id}
+              header={header}
+              sortBy={sortBy}
+              onSortClick={() => onHeaderClick(header.id)}
+              sortDir={sortDir}
+              className={getClassName(header.id)}
+            />
           ))}
         </HeaderTableRow>
       ))}
@@ -124,7 +152,7 @@ const TokenPerformanceTable = () => {
         rows.map((row) => (
           <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
             {row.getVisibleCells().map((cell) => (
-              <TableCell key={cell.id} className={generateClassName(cell.column.id)}>
+              <TableCell key={cell.id} className={getClassName(cell.column.id)}>
                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
               </TableCell>
             ))}

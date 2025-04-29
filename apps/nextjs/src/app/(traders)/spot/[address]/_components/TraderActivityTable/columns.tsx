@@ -48,7 +48,11 @@ export const columns = [
 
         <Image
           alt=""
-          src={row.original.token.image ?? undefined}
+          src={
+            row.original.token.image && row.original.token.image !== ""
+              ? row.original.token.image
+              : undefined
+          }
           className="ml-2 size-5 shrink-0 rounded-full"
         />
 
@@ -58,11 +62,13 @@ export const columns = [
   }),
   columnHelper.accessor("amount", {
     id: "Total USD",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Total USD" />,
     cell: ({ row }) => <Cell value={row.original.amount * row.original.price} colorCoded={false} />,
   }),
   columnHelper.accessor("amount", {
     id: "Token Amount",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Token Amount" />,
     cell: ({ row }) => (
       <p>
@@ -72,8 +78,9 @@ export const columns = [
   }),
   columnHelper.accessor("price", {
     id: "Price",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Price" />,
-    cell: ({ row }) => <Cell value={row.original.price} precision={5} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.price} precision={4} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "Actions",

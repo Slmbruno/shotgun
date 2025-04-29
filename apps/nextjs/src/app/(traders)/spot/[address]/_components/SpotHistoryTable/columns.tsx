@@ -42,6 +42,7 @@ export const columns = [
   }),
   columnHelper.accessor((row) => row.amount * row.price, {
     id: "Total",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Total USD" />,
     cell: ({ row }) => (
       <p>{formatAmount(row.original.amount * row.original.price, { abbreviate: true })}</p>
@@ -49,11 +50,13 @@ export const columns = [
   }),
   columnHelper.accessor("amount", {
     id: "Amount",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Amount" />,
     cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
   columnHelper.accessor("price", {
     id: "Price",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),

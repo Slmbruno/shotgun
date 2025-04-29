@@ -22,6 +22,7 @@ import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 
@@ -34,6 +35,8 @@ type Props = {
 
 const TraderActivityTable = ({ trader = false }: Props) => {
   const address = useParams<{ address: string }>().address
+
+  const isDesktop = useIsDesktop()
 
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     walletAddress: address,
@@ -48,8 +51,9 @@ const TraderActivityTable = ({ trader = false }: Props) => {
       () => ({
         Trader: trader,
         Actions: env.NEXT_PUBLIC_QA_TESTING === "true",
+        Tx: isDesktop,
       }),
-      [trader]
+      [isDesktop, trader]
     )
   )
 
@@ -103,16 +107,13 @@ const TraderActivityTable = ({ trader = false }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(
-                    header.id === "Date" ? "w-36" : header.id === "Tx" ? "w-12" : "flex-1",
-                    {
-                      ["justify-end"]:
-                        header.id !== "Token" &&
-                        header.id !== "Trader" &&
-                        header.id !== "Date" &&
-                        header.id !== "Tx",
-                    }
-                  )}
+                  className={cn(header.id === "Tx" ? "w-12" : "flex-1", {
+                    ["justify-end"]:
+                      header.id !== "Token" &&
+                      header.id !== "Trader" &&
+                      header.id !== "Date" &&
+                      header.id !== "Tx",
+                  })}
                 />
               ))}
             </HeaderTableRow>
@@ -149,19 +150,12 @@ const TraderActivityTable = ({ trader = false }: Props) => {
                     return (
                       <TableCell
                         key={cell.id}
-                        className={cn(
-                          cell.column.id === "Date"
-                            ? "w-36"
-                            : cell.column.id === "Tx"
-                              ? "w-12"
-                              : "flex-1",
-                          {
-                            "justify-end":
-                              cell.column.id !== "Token" &&
-                              cell.column.id !== "Trader" &&
-                              cell.column.id !== "Date",
-                          }
-                        )}
+                        className={cn(cell.column.id === "Tx" ? "w-12" : "flex-1", {
+                          "justify-end":
+                            cell.column.id !== "Token" &&
+                            cell.column.id !== "Trader" &&
+                            cell.column.id !== "Date",
+                        })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>

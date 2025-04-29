@@ -50,32 +50,36 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <SheetDescription />
           </SheetHeader>
 
-          <div className="border-border flex items-center justify-between border-y px-4 py-3">
-            <EntryCell trade={trade} />
+          <div className="border-border flex w-full justify-between border-y px-4 py-3">
+            <div className="flex flex-col lg:flex-row lg:items-center">
+              <EntryCell trade={trade} />
 
-            <div className="flex gap-1">
-              <p className="text-muted-foreground">
-                Price 24h: {formatCurrency(trade.index_token.price)}
-              </p>
+              <div className="flex gap-1">
+                <p className="text-muted-foreground">
+                  Price 24h: {formatCurrency(trade.index_token.price)}
+                </p>
 
-              <p
-                className={cn(
-                  "mr-1",
-                  trade.index_token.price_24h_change > 0
-                    ? "text-positive-foreground"
-                    : "text-destructive-foreground"
-                )}
-              >
-                {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
-              </p>
+                <p
+                  className={cn(
+                    "mr-1",
+                    trade.index_token.price_24h_change > 0
+                      ? "text-positive-foreground"
+                      : "text-destructive-foreground"
+                  )}
+                >
+                  {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
+                </p>
+              </div>
+            </div>
 
-              {isOpen && (
+            {isOpen && (
+              <div>
                 <Badge variant="positive" size="sm" className="gap-1!">
                   <div className="bg-positive-foreground size-3 rounded-full" />
                   Live
                 </Badge>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           <TradeChart trade={trade} />
@@ -95,6 +99,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                   <p className="text-muted-foreground">Leverage</p>
                   <p>{formatAmount(trade.leverage)}x</p>
                 </Wrapper>
+
                 <Wrapper>
                   <p className="text-muted-foreground">Liquidation Price</p>
                   <div className="flex items-center gap-2">

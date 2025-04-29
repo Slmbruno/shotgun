@@ -20,6 +20,7 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
+import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
@@ -39,6 +40,8 @@ const TokenPerformanceTable = ({ address }: Props) => {
     address,
     limit: pageSize,
     offset: page * pageSize,
+    sortBy: "pnl",
+    sortDir: SortDir.DESC,
   })
 
   const sheetRef = useRef<BottomSheetModal>(null)

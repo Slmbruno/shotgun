@@ -117,7 +117,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
           <MainTab
             role="spot-trade-details-sheet-tab"
-            className="mt-2 border-b border-white/[0.03]"
+            className="border-border mt-2 border-b"
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={tabs.map((tab) => ({ value: tab, label: tab }))}

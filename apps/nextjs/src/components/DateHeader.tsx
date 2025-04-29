@@ -15,7 +15,7 @@ export const DateHeader = ({ tableId }: Props) => {
   const { actions } = useTablesStore()
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="mr-2 flex items-center gap-1">
       <span>Date</span>
       <button
         onClick={() => {

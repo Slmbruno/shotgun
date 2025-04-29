@@ -81,6 +81,25 @@ function formatValueWithPrecision(value: number, precision: number): string {
   // Remove any unnecessary trailing zeros after the decimal point
   formattedValue = formattedValue.replace(/(\.\d*?[1-9])0+|\.0*$/, "$1")
 
+  // Handle very small numbers with subscript notation
+  if (Math.abs(value) < 0.0001 && value !== 0) {
+    const str = value.toFixed(10) // Use more precision to ensure we catch all zeros
+
+    const match = /^0\.(0+)([1-9]\d*)/.exec(str)
+
+    if (match?.[1] && match[2]) {
+      const zeros = match[1].length
+      const significant = match[2].slice(0, precision)
+      const subscript = zeros
+        .toString()
+        .split("")
+        .map((d) => String.fromCharCode(0x2080 + parseInt(d)))
+        .join("")
+
+      return `0.0${subscript}${significant}`
+    }
+  }
+
   return formattedValue
 }
 

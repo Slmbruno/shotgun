@@ -18,6 +18,7 @@ const columnHelper = createColumnHelper<TokenAction>()
 export const columns = [
   columnHelper.accessor("token.token_address", {
     id: "Token",
+    enableSorting: false,
     header: () => (
       <div className="flex items-center gap-1">
         <p>Token</p>
@@ -65,6 +66,7 @@ export const columns = [
   }),
   columnHelper.accessor("unrealized_pnl", {
     id: "Unrealized PnL",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Unrealized PnL" />,
     cell: ({ row }) => {
       if (row.original.unrealized_pnl === 0 && row.original.unrealized_roi === 0) {
@@ -97,6 +99,7 @@ export const columns = [
   }),
   columnHelper.accessor("holdings_in_usd", {
     id: "Holdings",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Holdings" />,
     cell: ({ row }) => (
       <div className="text-end">
@@ -107,6 +110,7 @@ export const columns = [
   }),
   columnHelper.accessor("avg_buy_amount", {
     id: "Buy (Avg.)",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Buy (Avg.)" />,
     cell: ({ row }) => (
       <div className="text-muted-foreground text-end">
@@ -122,6 +126,7 @@ export const columns = [
   }),
   columnHelper.accessor("avg_sell_amount", {
     id: "Sell (Avg.)",
+    enableSorting: false,
     header: () => <MinMaxPopver title="Sell (Avg.)" />,
     cell: ({ row }) => (
       <div className="text-muted-foreground text-end">
@@ -137,6 +142,7 @@ export const columns = [
   }),
   columnHelper.accessor("thirty_day_txs.buy", {
     id: "30d Txs",
+    enableSorting: false,
     header: () => <MinMaxPopver title="30d Txs" />,
     cell: ({ row }) => (
       <div className="text-muted-foreground">

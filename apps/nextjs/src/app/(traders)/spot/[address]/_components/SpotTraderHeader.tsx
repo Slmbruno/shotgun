@@ -13,6 +13,7 @@ import TraderOptions from "~/app/(traders)/_components/TraderOptions"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
+import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
@@ -61,7 +62,7 @@ const SpotTraderHeader = () => {
             volumeField="avg_order"
           />
 
-          <div className="h-4 w-px bg-white/[0.03]" />
+          <Separator orientation="vertical" className="h-4" />
 
           <FavoritesButton
             size={16}
