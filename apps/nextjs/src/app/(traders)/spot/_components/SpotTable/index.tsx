@@ -44,7 +44,6 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
 
   const router = useRouter()
 
-  const wallet = useAccountStore((s) => s.wallet)
   const authToken = useAccountStore((s) => s.authToken)
   const { resetPagination } = useSpotStore((s) => s.actions)
 
@@ -137,7 +136,6 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
                   onSortClick={() => onHeaderClick(header.id)}
                   className={cn({
                     "w-8": header.id === "Favorites",
-
                     "min-w-28 flex-1": header.id === "Copy",
                     "min-w-36 flex-1": header.id !== "Copy" && header.id !== "Favorites",
                     "justify-end":
@@ -155,14 +153,7 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={(e) => handleRowClick(row.original, e)}
-                className={cn({
-                  "bg-linear-to-r from-white/5 to-white/0":
-                    row.original.wallet_address === wallet?.address,
-                })}
-              >
+              <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
