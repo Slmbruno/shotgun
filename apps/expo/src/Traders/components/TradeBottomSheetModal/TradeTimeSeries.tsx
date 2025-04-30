@@ -16,7 +16,10 @@ type Props = {
 }
 
 const TradeTimeSeries = ({ trade }: Props) => {
-  const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, { tradeId: trade.id })
+  const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, {
+    tradeId: trade.id,
+    noisy: true,
+  })
 
   const { timeSeriesData } = useMemo(() => {
     if (isLoading || !data)

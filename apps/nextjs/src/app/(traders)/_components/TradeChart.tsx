@@ -1,4 +1,4 @@
-import React, { useMemo } from "react"
+import React, { useMemo, useState } from "react"
 import Highcharts, { AnnotationsOptions } from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import AnnotationsFactory from "highcharts/modules/annotations"
@@ -7,8 +7,10 @@ import noData from "highcharts/modules/no-data-to-display"
 import { useCurrencyFormatter, useSeriesMinMax } from "@shotgun/hooks"
 import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
 import NoDataOverlay from "~/components/NoDataOverlay"
+import { TabSwitch } from "~/components/ui"
 import { badgeVariants } from "~/components/ui/Badge"
 
 import { Trade, TradeStatus } from "@shotgun/types"
@@ -32,7 +34,12 @@ interface Props {
 }
 
 const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: Props) => {
-  const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, { tradeId: trade.id })
+  const [chartType, setChartType] = useState<"real" | "fake">("real")
+
+  const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, {
+    tradeId: trade.id,
+    noisy: chartType === "real",
+  })
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
     if (isLoading || !data)
@@ -328,15 +335,30 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
 
   return (
     <div className="border-border-background relative flex h-60 shrink-0 flex-col border-t p-4 lg:h-80 lg:border-none">
-      <div>
-        <p className="text-muted-foreground mb-1">
-          Trade {trade.status === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}
-        </p>
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-muted-foreground mb-1">
+            Trade {trade.status === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}
+          </p>
 
-        <div className="flex items-center gap-2 font-bold">
-          <p id="label1"></p>
-          <p id="label2"></p>
+          <div className="flex items-center gap-2 font-bold">
+            <p id="label1"></p>
+            <p id="label2"></p>
+          </div>
         </div>
+
+        <FeatureEnabled featureFlag="DEV_ENV">
+          <div>
+            <TabSwitch
+              activeTab={chartType}
+              tabs={[
+                { label: "Real", value: "real" },
+                { label: "Fake", value: "fake" },
+              ]}
+              onChange={(tab) => setChartType(tab)}
+            />
+          </div>
+        </FeatureEnabled>
       </div>
 
       {!hasEnoughData ? (

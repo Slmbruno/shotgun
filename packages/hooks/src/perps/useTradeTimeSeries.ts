@@ -12,6 +12,7 @@ interface TradeTimeseries {
 
 export type TradeTimeSeriesArgs = {
   tradeId: string
+  noisy: boolean
 }
 
 const useTradeTimeSeries = (baseUrl: string, args: TradeTimeSeriesArgs) => {
@@ -19,6 +20,8 @@ const useTradeTimeSeries = (baseUrl: string, args: TradeTimeSeriesArgs) => {
     queryKey: queryKeys.tradeTimeseries(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/trades/${args.tradeId}/timeseries`)
+
+      url.searchParams.append("noisy", args.noisy.toString())
 
       const res = await fetch(url.toString())
 
