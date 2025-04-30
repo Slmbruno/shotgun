@@ -35,6 +35,12 @@ export const metadata: Metadata = {
       url: "/Shotgun.Fun_Favicon.svg",
     },
   ],
+  openGraph: {
+    images: [{ url: "https://app.shotgun.fun/Shotgun.fun_Thumbnail.jpg" }],
+  },
+  twitter: {
+    images: [{ url: "https://app.shotgun.fun/Shotgun.fun_Thumbnail.jpg" }],
+  },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

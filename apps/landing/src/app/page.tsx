@@ -14,6 +14,12 @@ import { buttonVariants } from "./components/ui/Button"
 export const metadata: Metadata = {
   title: "Shotgun.fun",
   description: "Trade like a pro",
+  openGraph: {
+    images: [{ url: "https://app.shotgun.fun/Shotgun.fun_Thumbnail.jpg" }],
+  },
+  twitter: {
+    images: [{ url: "https://app.shotgun.fun/Shotgun.fun_Thumbnail.jpg" }],
+  },
 }
 
 const Tag = ({ name }: { name: string }) => {
