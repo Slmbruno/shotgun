@@ -99,7 +99,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
             {isBeingSorted ? (
               <div className={cn("shrink-0 space-y-0.5")} onClick={onSortClick}>
                 <TableChevronIcon
-                  className={cn("fill-primary transition-transform duration-150", {
+                  className={cn("fill-foreground transition-transform duration-150", {
                     "translate-y-1.5 rotate-180": sortDir === SortDir.ASC,
                     "translate-y-0 rotate-360": sortDir === SortDir.DESC,
                   })}
@@ -107,7 +107,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
 
                 <TableChevronIcon
                   className={cn(
-                    "fill-foreground shrink-0 rotate-180 transition-transform duration-150",
+                    "fill-primary shrink-0 rotate-180 transition-transform duration-150",
                     {
                       "-translate-y-1.5 rotate-360": sortDir === SortDir.ASC,
                       "translate-y-0 rotate-180": sortDir === SortDir.DESC,
