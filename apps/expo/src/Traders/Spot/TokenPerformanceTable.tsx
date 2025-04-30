@@ -40,7 +40,7 @@ const TokenPerformanceTable = ({ address }: Props) => {
     address,
     limit: pageSize,
     offset: page * pageSize,
-    sortBy: "pnl",
+    sortBy: "realized_pnl",
     sortDir: SortDir.DESC,
   })
 

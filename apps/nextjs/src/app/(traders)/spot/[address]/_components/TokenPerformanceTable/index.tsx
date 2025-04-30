@@ -49,7 +49,7 @@ const TokenPerformanceTable = () => {
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     spotAddress: parseAsString,
-    sortBy: parseAsString.withDefault("pnl"),
+    sortBy: parseAsString.withDefault("realized_pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
