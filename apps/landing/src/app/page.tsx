@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   title: "Shotgun.fun",
   description: "Trade like a pro",
   openGraph: {
-    images: [{ url: "https://app.shotgun.fun/Shotgun.fun_Thumbnail.jpg" }],
+    images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
   },
   twitter: {
-    images: [{ url: "https://app.shotgun.fun/Shotgun.fun_Thumbnail.jpg" }],
+    images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
   },
 }
 
