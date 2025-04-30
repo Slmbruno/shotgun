@@ -38,7 +38,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
 
   const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, {
     tradeId: trade.id,
-    noisy: chartType === "real",
+    noisy: chartType === "fake",
   })
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
