@@ -27,6 +27,17 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Shotgun.fun",
   description: "Shotgun.fun",
+  keywords: [
+    "Shotgun.fun",
+    "Shotgun",
+    "fun",
+    "gun",
+    "shot",
+    "gunfun",
+    "Trading",
+    "Terminal",
+    "Copy Trade",
+  ],
   icons: [
     {
       rel: "icon",
@@ -36,9 +47,19 @@ export const metadata: Metadata = {
     },
   ],
   openGraph: {
+    type: "website",
+    siteName: "Shotgun.fun",
+    title: "Shotgun.fun",
+    description: "Shotgun.fun",
+    url: "https://app.shotgun.fun",
     images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
   },
   twitter: {
+    card: "summary_large_image",
+    title: "Shotgun.fun",
+    description: "Shotgun.fun",
+    creator: "@shotgundotfun",
+    site: "https://x.com/shotgundotfun",
     images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
   },
 }
