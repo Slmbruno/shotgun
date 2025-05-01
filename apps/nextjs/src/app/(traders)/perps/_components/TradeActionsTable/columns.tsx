@@ -134,6 +134,19 @@ export const columns = [
     header: () => <MinMaxPopver title="Price" />,
     cell: ({ row }) => <Cell value={row.original.price} colorCoded={false} />,
   }),
+  columnHelper.accessor("fee", {
+    id: "Fees",
+    enableSorting: false,
+    header: () => <MinMaxPopver title="Fees" />,
+    cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} />,
+  }),
+  columnHelper.accessor("leverage", {
+    id: "Leverage",
+    enableSorting: false,
+    header: () => <MinMaxPopver title="Leverage" />,
+    cell: ({ row }) =>
+      row.original.leverage ? <p>{formatAmount(row.original.leverage)}x</p> : "-- / --",
+  }),
   columnHelper.display({
     header: "Tx",
     cell: ({ row }) => (

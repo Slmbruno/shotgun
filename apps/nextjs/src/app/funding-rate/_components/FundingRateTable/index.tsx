@@ -22,6 +22,7 @@ import {
   TableFallback,
   TableFooter,
   TableHeader,
+  TableWrapper,
 } from "../../../../components/ui/Table"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
@@ -168,8 +169,8 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
         </div>
       </div>
 
-      <div className="bg-card/[0.02] border-border relative flex size-full flex-col overflow-auto border lg:rounded-md">
-        <div className="custom-scrollbar relative size-full overflow-auto">
+      <TableWrapper>
+        <div className="custom-scrollbar relative size-full flex-1 overflow-auto">
           <table className="size-full border-collapse">
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -179,7 +180,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                       key={header.id}
                       colSpan={header.colSpan}
                       className={cn(
-                        "text-muted-foreground border-border flex min-w-[136px] flex-1 truncate border px-3 py-1.5 font-normal lg:px-3 lg:py-2 lg:leading-none",
+                        "text-muted-foreground flex min-w-[136px] flex-1 truncate px-3 py-1.5 font-normal lg:px-3 lg:py-2 lg:leading-none",
                         { ["justify-end"]: header.id !== "Token" }
                       )}
                     >
@@ -200,8 +201,6 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                 </HeaderTableRow>
               ))}
             </TableHeader>
-          </table>
-          <table>
             <TableBody>
               {table.getRowModel().rows.length ? (
                 table.getRowModel().rows.map((row) => (
@@ -236,7 +235,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
           showTotal={false}
           showPageSize={false}
         />
-      </div>
+      </TableWrapper>
     </>
   )
 }

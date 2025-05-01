@@ -113,7 +113,9 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                       header.id === "Size Delta" ||
                       header.id === "Price" ||
                       header.id === "Coll. Delta" ||
-                      header.id === "Market Price",
+                      header.id === "Market Price" ||
+                      header.id === "Fees" ||
+                      header.id === "Leverage",
                   })}
                 />
               ))}
@@ -156,7 +158,9 @@ const TradeActionsTable = ({ tradeId }: Props) => {
                             cell.column.id === "Size Delta" ||
                             cell.column.id === "Coll. Delta" ||
                             cell.column.id === "Market Price" ||
-                            cell.column.id === "Price",
+                            cell.column.id === "Price" ||
+                            cell.column.id === "Fees" ||
+                            cell.column.id === "Leverage",
                         })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
