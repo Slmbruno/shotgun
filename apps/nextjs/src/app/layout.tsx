@@ -41,9 +41,15 @@ export const metadata: Metadata = {
   icons: [
     {
       rel: "icon",
-      type: "image/svg",
+      type: "image/png",
       sizes: "16x16",
-      url: "/Shotgun.Fun_Favicon.svg",
+      url: "/brand/Shotgun.Fun_Favicon-16.png",
+    },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "32x32",
+      url: "/brand/Shotgun.Fun_Favicon-32.png",
     },
   ],
   openGraph: {
