@@ -19,7 +19,7 @@ const Hero = () => {
         />
 
         <div className="flex items-center gap-5">
-          <Button asChild variant="ghost" size="icon" className="hidden lg:inline-flex">
+          <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
             <Link target="_blank" href="https://x.com/shotgundotfun">
               <Image src="/X.svg" alt="logo" width={20} height={20} />
             </Link>
@@ -32,7 +32,7 @@ const Hero = () => {
           >
             <span className="bg-primary absolute top-0 left-0 -mt-1 h-48 w-48 -translate-x-56 -translate-y-24 opacity-100 transition-all duration-500 ease-in-out group-hover:-translate-x-8"></span>
             <span className="text-foreground relative w-full text-left text-sm font-semibold transition-colors duration-200 ease-in-out group-hover:text-[#090909]">
-              ENTER APP
+              JOIN THE HUNT
             </span>
             <ArrowRight className="stroke-primary relative size-5 group-hover:stroke-[#090909]" />
 
@@ -41,29 +41,20 @@ const Hero = () => {
         </div>
       </header>
 
-      <main className="relative top-[5%] flex flex-col gap-5 md:top-1/10 lg:gap-9 2xl:gap-12">
-        <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]">
-          TRADE LIKE a PRO
+      <main className="relative top-[10%] flex flex-col gap-5 px-10 text-center md:top-[20%] md:gap-7 md:px-14 md:text-left lg:gap-8 lg:px-14 xl:px-28">
+        {/* <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]"> */}
+        <h1 className="font-funnel text-primary text-[16vw] leading-none font-semibold whitespace-nowrap md:text-[10vw] lg:text-[7vw]">
+          TRADE <br /> LIKE a PRO
         </h1>
 
-        <div className="flex flex-col gap-7 px-10 md:gap-10 md:px-14 lg:gap-12 lg:px-14 xl:px-28">
-          <div className="flex w-full flex-col gap-6 text-xs md:flex-row lg:text-lg">
-            <p className="text-muted-foreground w-2/3 max-w-[180px] flex-1">
-              <span className="font-extrabold">THE COPY TRADING TERMINAL</span> OF WEB3
-            </p>
+        <p className="text-muted-foreground lg:text-2xl">
+          <span className="font-extrabold">THE COPY TRADING TERMINAL</span> OF WEB3
+        </p>
 
-            <p className="text-muted-foreground w-1/3 max-w-[118px] flex-1 text-left">
-              <span className="font-extrabold">PROFIT</span> LIKE AN INSIDER
-            </p>
-          </div>
-
-          <div className="hidden gap-4 md:flex">
-            <Button>
-              START TRADING
-              <ArrowRight className="stroke-primary size-5" />
-            </Button>
-          </div>
-        </div>
+        <Button className="mx-auto w-fit md:mx-0">
+          JOINT THE HUNT
+          <ArrowRight className="stroke-primary size-5" />
+        </Button>
       </main>
 
       <footer className="relative mt-auto flex w-full items-end justify-between gap-[24px]">
