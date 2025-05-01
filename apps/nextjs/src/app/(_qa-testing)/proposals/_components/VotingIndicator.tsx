@@ -39,7 +39,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
 
   const queryClient = useQueryClient()
 
-  const connectedWallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const { mutate: addVoteMutation, isPending: isAddLoading } = useAddVoteMutation()
   const { mutate: deleteVoteMutation, isPending: isDeleteLoading } = useDeleteVoteMutation()
@@ -47,7 +47,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
   const handleVoteClick = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.stopPropagation()
 
-    if (!connectedWallet) {
+    if (!activeWallet) {
       toast.info("Connect a wallet to proceed!")
       return
     }
@@ -65,7 +65,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
   }
 
   return (
-    <Wrapper isConnected={connectedWallet ? true : false}>
+    <Wrapper isConnected={activeWallet ? true : false}>
       <button
         className={cn(
           "flex shrink-0 flex-col items-center overflow-hidden rounded-[10px] shadow-[0px_2px_6px_2px_rgba(0,0,0,15%),_0px_1px_2px_rgba(0,0,0,30%)] disabled:pointer-events-none",

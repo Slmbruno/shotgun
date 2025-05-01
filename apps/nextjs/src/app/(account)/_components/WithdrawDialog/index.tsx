@@ -56,7 +56,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
   })
 
   const { isSubmitted, errors } = form.formState
-  const activeWallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -93,9 +93,10 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
       <div className="realtive bg-background text-foreground border-border w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
         <div className="flex justify-between">
           <p className="text-base font-semibold">
-            {activeWallet?.custodial
+            {/*  {activeWallet?.custodial
               ? "Waiting for Transaction"
-              : "Waiting For Wallet To Sign Transaction"}
+              : */}{" "}
+            "Waiting For Wallet To Sign Transaction"
           </p>
 
           <Button
@@ -114,7 +115,10 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
 
         <div className="flex items-center gap-1">
           <Loader size={16} />
-          <p> {activeWallet?.custodial ? "Pending Transaction" : "Pending wallet to sign"}</p>
+          <p>
+            {/* {activeWallet?.custodial ? "Pending Transaction" : */} Pending wallet to sign
+            {/* } */}
+          </p>
         </div>
       </div>
     ))
@@ -249,11 +253,17 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
 
                 {selectedWallet && (
                   <div className="flex items-center gap-2">
-                    <p className="text-muted-foreground">{selectedWallet.balance} SOL</p>
-                    <Button variant="outline" onClick={() => setAmount(selectedWallet.balance / 2)}>
+                    <p className="text-muted-foreground">{/* selectedWallet.balance */} 3 SOL</p>
+                    <Button
+                      variant="outline"
+                      onClick={() => setAmount(/* selectedWallet.balance */ 3 / 2)}
+                    >
                       Half
                     </Button>
-                    <Button variant="outline" onClick={() => setAmount(selectedWallet.balance)}>
+                    <Button
+                      variant="outline"
+                      onClick={() => setAmount(/* selectedWallet.balance */ 3)}
+                    >
                       Max
                     </Button>
                   </div>

@@ -14,13 +14,13 @@ type InputArgs = {
 const useDeleteUpVoteMutation = () => {
   const queryClient = useQueryClient()
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ commentId }) => {
       const url = new URL(`${perpsApiBaseUrl}/user_account/remove-upvote`)
 
-      url.searchParams.append("wallet_address", wallet?.address ?? "")
+      url.searchParams.append("wallet_address", activeWallet?.address ?? "")
       url.searchParams.append("comment_id", commentId)
 
       const res = await fetch(url.toString(), {

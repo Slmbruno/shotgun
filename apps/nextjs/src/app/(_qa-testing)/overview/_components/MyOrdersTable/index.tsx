@@ -51,10 +51,10 @@ const MyOrdersTable = ({ protocol }: Props) => {
     )
   )
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
-    address: wallet?.address ?? "",
+    address: activeWallet?.address ?? "",
     protocol,
     isOpen: activeTab === TradeStatus.OPEN,
     offset: 0,

@@ -5,10 +5,13 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ChevronDown, Wallet } from "lucide-react"
 
+import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
+
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { apiBaseUrl } from "~/constants"
 import Identicon from "./Identicon"
 import { Separator } from "./ui"
 import { buttonVariants } from "./ui/Button"
@@ -16,34 +19,37 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "./ui/DropdownMenu"
+import WalletDropdownRow from "./WalletDropdownRow"
 
 const WalletsDropdown = () => {
   const [selectedIndex, setSelectedIndex] = useState("0")
 
   const router = useRouter()
-  const wallets = useAccountStore((s) => s.wallets)
-  const mainWallet = useAccountStore((s) => s.wallet)
-  const profile = useAccountStore((s) => s.profile)
-  const { connect } = useAccountStore((s) => s.actions)
 
-  if (!mainWallet || wallets.length === 0 || !profile) {
+  const profile = useAccountStore((s) => s.profile)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
+
+  const { data: wallets } = useGetUserWalletsQuery(apiBaseUrl)
+
+  if (!activeWallet || !wallets || wallets.length === 0 || !profile) {
     return <></>
   }
 
   return (
     <div className="border-input bg-background/[0.01] divide-input inline-flex h-9 -space-x-px rounded-lg lg:divide-x lg:border lg:shadow-xs rtl:space-x-reverse">
       <button
-        onClick={() => router.push(`/my-wallet/${mainWallet.address}`)}
+        onClick={() => router.push(`/my-wallet/${activeWallet.address}`)}
         className="flex items-center gap-2 rounded-none px-4 whitespace-nowrap shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
       >
-        <Identicon size={16} string={mainWallet.address} />
+        <Identicon size={16} string={activeWallet.address} />
 
         <div className="flex items-center">
           <p className="font-medium">
-            {mainWallet.name ? mainWallet.name : formatAddress(mainWallet.address)}
+            {activeWallet.wallet_name
+              ? activeWallet.wallet_name
+              : formatAddress(activeWallet.address)}
           </p>
 
           <div className="hidden items-center lg:flex">
@@ -86,29 +92,8 @@ const WalletsDropdown = () => {
 
             <Separator />
 
-            {wallets.map((option, index) => (
-              <DropdownMenuRadioItem
-                key={option.name}
-                value={String(index)}
-                className="items-center"
-                onClick={() => connect(option.address)}
-              >
-                <div className="flex w-full items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Identicon size={32} string={option.address} />
-                    <div>
-                      <p className="font-medium">
-                        {option.name !== "" ? option.name : formatAddress(option.address)}
-                      </p>
-                      <p className="text-muted-foreground text-xs">
-                        {formatAddress(option.address)}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-muted-foreground text-xs">102 SOL</p>
-                </div>
-              </DropdownMenuRadioItem>
+            {wallets.map((wallet, index) => (
+              <WalletDropdownRow key={wallet.id} wallet={wallet} index={index} />
             ))}
           </DropdownMenuRadioGroup>
         </DropdownMenuContent>

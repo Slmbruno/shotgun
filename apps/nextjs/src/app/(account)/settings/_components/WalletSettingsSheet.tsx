@@ -1,17 +1,18 @@
 import React from "react"
 import { DialogClose } from "@radix-ui/react-dialog"
-import { Download, Settings, Wallet as WalletIcon } from "lucide-react"
+import { Settings, Wallet as WalletIcon } from "lucide-react"
 
 import Identicon from "~/components/Identicon"
-import { Button, Input, Separator, Switch } from "~/components/ui"
+import { Button, Separator } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { DialogFooter, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
-import InlineEditableText from "~/components/ui/InlineEditableText"
 import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/Sheet"
 
 import { Wallet } from "@shotgun/types/account"
 import { formatAddress } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
+
+import WalletMnemonicDialog from "./WalletMnemonicDialog"
 
 type Props = {
   wallet: Wallet
@@ -19,8 +20,6 @@ type Props = {
 }
 
 const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
-  const { updateWallet } = useAccountStore((s) => s.actions)
-
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -38,12 +37,15 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
           <div className="mb-12 flex items-center gap-2">
             <Identicon string={wallet.address} />
             <div>
-              <InlineEditableText
+              <p className="text-xl font-semibold">{wallet.wallet_name}</p>
+              {/* <InlineEditableText
                 text={
-                  wallet.name && wallet.name !== "" ? wallet.name : formatAddress(wallet.address)
+                  wallet.wallet_name && wallet.wallet_name !== ""
+                    ? wallet.wallet_name
+                    : formatAddress(wallet.address)
                 }
-                onUpdate={(name) => updateWallet({ ...wallet, name })}
-              />
+                onUpdate={(name) => updateWallet({ ...wallet, wallet_name: name })}
+              /> */}
 
               <div className="flex items-center gap-2">
                 <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
@@ -52,10 +54,10 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
             </div>
           </div>
 
-          <div className="flex justify-between">
+          {/* <div className="flex justify-between">
             <p className="text-xl font-semibold">Notifications</p>
             <Switch defaultChecked />
-          </div>
+          </div> */}
 
           <Separator className="my-6" />
 
@@ -71,7 +73,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
                   <p className="font-semibold whitespace-nowrap">Wallet Type</p>
-                  <p className="text-muted-foreground">Custodial</p>
+                  <Badge variant="outline">Non-Custodial</Badge>
                 </div>
 
                 <button className="flex items-center gap-2">
@@ -79,7 +81,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
                 </button>
               </div>
 
-              {wallet.custodial ? (
+              {/* {wallet.custodial ? (
                 <>
                   <div className="flex items-center justify-between">
                     <div className="space-y-2">
@@ -123,15 +125,13 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
                     </div>
                   </div>
                 </>
-              ) : (
-                <div className="flex items-center justify-between">
-                  <p className="font-semibold whitespace-nowrap">Export Private Keys</p>
+              ) : ( */}
+              <div className="flex items-center justify-between">
+                <p className="font-semibold whitespace-nowrap">Export Wallet</p>
 
-                  <button className="flex items-center gap-2">
-                    <Download className="size-4" /> Export
-                  </button>
-                </div>
-              )}
+                <WalletMnemonicDialog wallet={wallet} />
+              </div>
+              {/* )} */}
             </div>
           </section>
         </div>

@@ -8,14 +8,14 @@ import { Proposal } from "../types"
 import { queryKeys } from "./queryKeys"
 
 const useProposalQuery = (id: string) => {
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   return useQuery<Proposal>({
     queryKey: queryKeys.proposal(id),
     queryFn: async () => {
       const url = new URL(`${perpsApiBaseUrl}/proposals/${id}`)
 
-      if (wallet) url.searchParams.append("wallet_address", wallet.address.toString())
+      if (activeWallet) url.searchParams.append("wallet_address", activeWallet.address)
 
       const res = await fetch(url.toString())
 

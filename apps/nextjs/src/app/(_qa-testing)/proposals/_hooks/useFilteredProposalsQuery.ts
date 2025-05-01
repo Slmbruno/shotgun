@@ -15,14 +15,14 @@ export type FilteredProposalsArgs = {
 }
 
 const useFilteredProposalsQuery = (args: FilteredProposalsArgs) => {
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   return useQuery<Proposal[]>({
     queryKey: queryKeys.filteredProposals(args),
     queryFn: async () => {
       const url = new URL(`${perpsApiBaseUrl}/proposals`)
 
-      url.searchParams.append("wallet_address", wallet?.address ?? "")
+      url.searchParams.append("wallet_address", activeWallet?.address ?? "")
       url.searchParams.append("limit", args.limit.toString())
       url.searchParams.append("proposal_category", args.category)
       url.searchParams.append("sort_type", args.sortBy)

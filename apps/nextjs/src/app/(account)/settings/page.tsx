@@ -7,9 +7,11 @@ import useAccountStore, { DateFormat } from "node_modules/@shotgun/zustand/src/u
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { useUpdateUserSettingsMutation } from "@shotgun/hooks/account"
+import { useAffiliateQuery } from "@shotgun/hooks/referrals"
 
 import CurrenciesDialog from "./_components/CurrenciesDialog"
 import ManageWallets from "./_components/ManageWallets"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import MainTab from "~/components/MainTab"
 import { Button, Image, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
@@ -43,12 +45,15 @@ const GeneralSettingsPage = () => {
 
   const profile = useAccountStore((s) => s.profile)
   const dateFormatState = useAccountStore((s) => s.dateFormat)
+
   const { formatDate, updateCurrency } = useAccountStore((s) => s.actions)
+  const [dateFormat, setDateFormat] = useState(dateFormatState)
 
   const { mutate: updateSettings } = useUpdateUserSettingsMutation(apiBaseUrl)
 
-  const [dateFormat, setDateFormat] = useState(dateFormatState)
   const currency = useAccountStore((s) => s.currency)
+
+  const affiliateQuery = useAffiliateQuery(apiBaseUrl)
 
   const [selectedCurrency, setSelectedCurrency] = useState<Currency>({
     currency_id: currency.id ?? "",
@@ -92,6 +97,7 @@ const GeneralSettingsPage = () => {
     updateSettings({ settings: JSON.stringify({ dateFormat, currency }) })
   }
 
+  const referralLink = `${window.location.origin}?referral_code=${affiliateQuery.data?.affiliate_code ?? ""}`
   return (
     <div className="max-w-container mx-auto flex size-full flex-col">
       <div className="border-border w-fit border-b">
@@ -157,19 +163,21 @@ const GeneralSettingsPage = () => {
                   />
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <div className="space-y-2">
-                    <p className="font-semibold whitespace-nowrap">Language</p>
-                    <div className="flex items-center gap-2">
-                      <Image className="size-4" src={undefined} />
-                      <p className="text-muted-foreground">EN</p>
+                <FeatureEnabled featureFlag="QA_TESTING">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-2">
+                      <p className="font-semibold whitespace-nowrap">Language</p>
+                      <div className="flex items-center gap-2">
+                        <Image className="size-4" src={undefined} />
+                        <p className="text-muted-foreground">EN</p>
+                      </div>
                     </div>
-                  </div>
 
-                  <button className="flex items-center gap-2">
-                    <Edit className="size-4" /> Edit
-                  </button>
-                </div>
+                    <button className="flex items-center gap-2">
+                      <Edit className="size-4" /> Edit
+                    </button>
+                  </div>
+                </FeatureEnabled>
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-2">
@@ -210,66 +218,74 @@ const GeneralSettingsPage = () => {
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <p className="font-semibold whitespace-nowrap">Linked Telegram</p>
-                  <div className="flex items-center gap-2">
-                    <Image className="size-4" src="/Telegram.png" />
-                    <p className="text-muted-foreground">Shotgun.fun</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
+                <FeatureEnabled featureFlag="QA_TESTING">
                   <div className="space-y-2">
-                    <p className="font-semibold whitespace-nowrap">Referral Link</p>
-                    <p className="text-muted-foreground">91834yfhc183d.shotgun</p>
+                    <p className="font-semibold whitespace-nowrap">Linked Telegram</p>
+                    <div className="flex items-center gap-2">
+                      <Image className="size-4" src="/Telegram.png" />
+                      <p className="text-muted-foreground">Shotgun.fun</p>
+                    </div>
                   </div>
+                </FeatureEnabled>
 
-                  <CopyButton text={"91834yfhc183d.shotgun"} />
-                </div>
+                {affiliateQuery.data && (
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-2">
+                      <p className="font-semibold whitespace-nowrap">Referral Link</p>
+                      <p className="text-muted-foreground">{referralLink}</p>
+                    </div>
 
-                <div className="flex items-center justify-between">
-                  <p className="font-semibold whitespace-nowrap">Notifications</p>
-                  <Switch defaultChecked />
-                </div>
+                    <CopyButton text={referralLink} />
+                  </div>
+                )}
+
+                <FeatureEnabled featureFlag="QA_TESTING">
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold whitespace-nowrap">Notifications</p>
+                    <Switch defaultChecked />
+                  </div>
+                </FeatureEnabled>
               </div>
             </section>
 
-            <Separator className="my-6" />
+            <FeatureEnabled featureFlag="QA_TESTING">
+              <Separator className="my-6" />
 
-            <section className="flex flex-col">
-              <div className="mb-7">
-                <h2 className="text-xl font-semibold">Global Trade Settings</h2>
-                <p className="text-muted-foreground">
-                  General notifications keep you updated on key account events and activities.
-                </p>
-              </div>
-
-              <div className="space-y-5">
-                <div className="mt-8 flex justify-between">
-                  <p className="text-base font-semibold">Global Trade Settings</p>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="space-y-2">
-                    <p className="font-semibold whitespace-nowrap">Slippage</p>
-                    <p className="text-muted-foreground"></p>
-                  </div>
-
-                  <div className="flex gap-2">
-                    <Button variant="outline">Auto</Button>
-                    <Input value={0} sufix="%" className="w-24" onChange={() => {}} />
-                  </div>
+              <section className="flex flex-col">
+                <div className="mb-7">
+                  <h2 className="text-xl font-semibold">Global Trade Settings</h2>
+                  <p className="text-muted-foreground">
+                    General notifications keep you updated on key account events and activities.
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <div className="space-y-2">
-                    <p className="font-semibold whitespace-nowrap">MEV</p>
-                    <p className="text-muted-foreground">OFF</p>
+                <div className="space-y-5">
+                  <div className="mt-8 flex justify-between">
+                    <p className="text-base font-semibold">Global Trade Settings</p>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-2">
+                      <p className="font-semibold whitespace-nowrap">Slippage</p>
+                      <p className="text-muted-foreground"></p>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <Button variant="outline">Auto</Button>
+                      <Input value={0} sufix="%" className="w-24" onChange={() => {}} />
+                    </div>
                   </div>
 
-                  <Switch />
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-2">
+                      <p className="font-semibold whitespace-nowrap">MEV</p>
+                      <p className="text-muted-foreground">OFF</p>
+                    </div>
+
+                    <Switch />
+                  </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            </FeatureEnabled>
 
             {(changedCurrency || changedDateFormat) && (
               <div className="mt-8 flex justify-end">

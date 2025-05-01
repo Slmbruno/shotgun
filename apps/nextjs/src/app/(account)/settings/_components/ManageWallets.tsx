@@ -1,36 +1,23 @@
 "use client"
 
 import React from "react"
-import { Plus } from "lucide-react"
 
-import { Button } from "~/components/ui"
+import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
+
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { RadioGroup } from "~/components/ui/RadioGroup"
 
 import { useAccountStore } from "@shotgun/zustand"
 
+import { apiBaseUrl } from "~/constants"
+import AddWalletDialog from "./AddWalletDialog"
 import ImportWalletDialog from "./ImportWalletDialog"
 import WalletRow from "./WalletRow"
 
-function generateAddress() {
-  const chars = "abcdef0123456789" // Hex-like characters
-  let middle = ""
-
-  // Generate 20 random characters (since "0x" and "tg" take up 4 characters)
-  for (let i = 0; i < 20; i++) {
-    middle += chars[Math.floor(Math.random() * chars.length)]
-  }
-
-  return `0x${middle}tg`
-}
-
 const ManageWallets = () => {
-  const wallets = useAccountStore((s) => s.wallets)
-  const mainWallet = useAccountStore((s) => s.wallet)
-  const { addWallet } = useAccountStore((s) => s.actions)
+  const { data: wallets } = useGetUserWalletsQuery(apiBaseUrl)
 
-  const createWallet = () => {
-    addWallet(generateAddress(), generateAddress(), `My Wallet ${wallets.length}`)
-  }
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   return (
     <section className="flex flex-col gap-6 lg:gap-0">
@@ -43,18 +30,18 @@ const ManageWallets = () => {
         </div>
 
         <div className="flex gap-4">
-          <Button variant="outline" className="w-full gap-2" onClick={createWallet}>
-            <Plus size={16} /> Create Wallet
-          </Button>
+          <AddWalletDialog />
 
-          <ImportWalletDialog />
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <ImportWalletDialog />
+          </FeatureEnabled>
         </div>
       </div>
 
-      {wallets.length > 0 && (
-        <RadioGroup className="mt-6 flex flex-col gap-2" defaultValue={mainWallet?.address}>
+      {wallets && (
+        <RadioGroup className="mt-6 flex flex-col gap-2" defaultValue={activeWallet?.address}>
           {wallets.map((wallet) => (
-            <WalletRow key={wallet.apiKey} wallet={wallet} />
+            <WalletRow key={wallet.id} wallet={wallet} />
           ))}
         </RadioGroup>
       )}

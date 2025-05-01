@@ -24,7 +24,6 @@ import {
 } from "~/components/ui/Form"
 
 import { Wallet } from "@shotgun/types/account"
-import { useAccountStore } from "@shotgun/zustand"
 
 const formSchema = z.object({ name: z.string().min(1, { message: "Required" }) })
 
@@ -38,14 +37,14 @@ const EditWalletDialog = ({ wallet }: Props) => {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: wallet.name ?? wallet.apiKey,
+      name: wallet.wallet_name,
     },
   })
 
-  const { updateWallet } = useAccountStore((s) => s.actions)
+  // const { updateWallet } = useAccountStore((s) => s.actions)
 
-  const onSubmit = (data: FormData) => {
-    updateWallet({ ...wallet, name: data.name })
+  const onSubmit = (/* data: FormData */) => {
+    // updateWallet({ ...wallet, name: data.name })
   }
 
   return (

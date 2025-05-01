@@ -16,13 +16,13 @@ type InputArgs = {
 const useAddCommentMutation = () => {
   const queryClient = useQueryClient()
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ comment, parentComment }) => {
       const url = new URL(`${perpsApiBaseUrl}/user_account/new_comment`)
 
-      url.searchParams.append("wallet_address", wallet?.address ?? "")
+      url.searchParams.append("wallet_address", activeWallet?.address ?? "")
       url.searchParams.append("comment", comment)
       if (parentComment) url.searchParams.append("parent_comment", parentComment)
 

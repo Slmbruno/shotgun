@@ -19,12 +19,12 @@ interface Response {
 }
 
 export const useTraderRankQuery = (protocol: ProtocolKeys | null, limit: number) => {
-  const address = useAccountStore((s) => s.wallet?.address)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   return useQuery<Response>({
-    queryKey: ["traderRank", address, protocol, limit],
+    queryKey: ["traderRank", activeWallet?.address, protocol, limit],
     queryFn: async () => {
-      const url = new URL(`${perpsApiBaseUrl}/traders/${address}/rank`)
+      const url = new URL(`${perpsApiBaseUrl}/traders/${activeWallet?.address}/rank`)
 
       protocol && url.searchParams.append("protocol", protocol)
       url.searchParams.append("limit", limit.toString())
@@ -33,7 +33,7 @@ export const useTraderRankQuery = (protocol: ProtocolKeys | null, limit: number)
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(address),
+    enabled: Boolean(activeWallet?.address),
   })
 }
 

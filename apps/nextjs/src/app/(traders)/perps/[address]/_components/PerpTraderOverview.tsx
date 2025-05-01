@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
-import { useParams } from "next/navigation"
+import { useParams, usePathname } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
@@ -10,6 +10,7 @@ import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/compo
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
+import { ChainKeys } from "@shotgun/types/chains"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
@@ -23,6 +24,7 @@ const PerpTraderOverview = () => {
 
   const { address } = useParams<{ address: string }>()
 
+  const pathname = usePathname()
   const isDesktop = useIsDesktop()
 
   const perpsAllTimeStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
@@ -32,6 +34,10 @@ const PerpTraderOverview = () => {
   })
 
   const availableChains = useMemo(() => {
+    if (pathname.includes("my-wallet")) {
+      return [ChainKeys.SOLANA]
+    }
+
     const availableProtocols = envEnabledProtocols.filter((entry) =>
       perpsAllTimeStatsQuery.data?.protocols.includes(entry)
     )
@@ -41,7 +47,7 @@ const PerpTraderOverview = () => {
     }
 
     return Array.from(new Set(availableProtocols.map((protocol) => PROTOCOLS[protocol].chain)))
-  }, [perpsAllTimeStatsQuery.data?.protocols])
+  }, [pathname, perpsAllTimeStatsQuery.data?.protocols])
 
   if (isDesktop) {
     return (

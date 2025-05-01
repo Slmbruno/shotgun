@@ -37,7 +37,7 @@ function ProposalCategoryPage() {
 
   const category = findCategoryById(categoryId)
 
-  const connectedWallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const addVoteMutation = useAddVoteMutation()
   const deleteVoteMutation = useDeleteVoteMutation()
@@ -55,7 +55,7 @@ function ProposalCategoryPage() {
   }, [categoryId, router])
 
   const handleVoteClick = (proposalId: string, hasVoted: boolean) => {
-    if (!connectedWallet) {
+    if (!activeWallet) {
       toast.info("Connect a wallet to proceed!")
       return
     }

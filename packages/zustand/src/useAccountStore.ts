@@ -23,31 +23,22 @@ export enum DateFormat {
 interface Actions {
   setProfile: (profile: UserProfile | null) => void
   setAuthToken: (token: string | null) => void
+  setActiveWallet: (wallet: Wallet) => void
 
   formatDate: (format: DateFormat) => void
 
-  setUsername: (username: string) => void
-
-  connect: (newAddress: string) => void
-  disconnect: () => void
   toggleFlashBuy: () => void
   updateCurrency: (currency: CurrencyInfo) => void
 
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
-
-  addWallet: (apiKey: string, adress: string, name?: string) => void
-  updateWallet: (wallet: Wallet) => void
-  updateMainWallet: (wallet: Wallet) => void
-  deleteWallet: (apiKey: string) => void
 }
 
 export interface AccountStoreState {
   profile: UserProfile | null
   authToken: string | null
   username: string | null
-  wallet: Wallet | null
-  wallets: Wallet[]
+  activeWallet: Wallet | null
   dateFormat: DateFormat
   flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
@@ -59,8 +50,7 @@ const initialState: Omit<AccountStoreState, "actions"> = {
   profile: null,
   authToken: null,
   username: null,
-  wallet: null,
-  wallets: [],
+  activeWallet: null,
   dateFormat: DateFormat.EN_GB,
   currency: {
     id: null,
@@ -82,60 +72,18 @@ const useAccountStore = create<AccountStoreState>()(
         actions: {
           setProfile: (profile) => set({ profile }),
           setAuthToken: (authToken) => set({ authToken }),
-          addWallet(apiKey, address, name) {
-            const newWallet: Wallet = {
-              name,
-              apiKey,
-              address,
-              custodial: false,
-              balance: 23,
-              createdAt: Date.now(),
-            }
-
-            set((state) => ({ wallets: [...state.wallets, newWallet] }))
-          },
           toggleFlashBuy: () => {
             set({ flashBuy: !get().flashBuy })
-          },
-          updateWallet(newWallet) {
-            set((state) => ({
-              wallets: state.wallets.reduce((acc, wallet) => {
-                if (wallet.apiKey === newWallet.apiKey) {
-                  return [...acc, newWallet]
-                }
-
-                return [...acc, wallet]
-              }, [] as Wallet[]),
-            }))
-          },
-          deleteWallet(apiKey) {
-            set((state) => ({
-              wallets: state.wallets.filter((wallet) => wallet.apiKey !== apiKey),
-            }))
-          },
-          setUsername(username) {
-            set({ username }, false, `setUsername`)
           },
           updateCurrency(newCurrency) {
             set({ currency: newCurrency }, false, `updateCurrency (${newCurrency.id})`)
           },
-          connect(newAddress) {
-            const wallet: Wallet = {
-              name: "",
-              apiKey: "",
-              balance: 103,
-              custodial: true,
-              address: newAddress,
-              createdAt: Date.now(),
-            }
-
-            set((state) => ({ ...state, wallet }), false, `connect(${newAddress})`)
-          },
-          updateMainWallet(wallet: Wallet) {
-            set((state) => ({ ...state, wallet }), false, `updateMainWallet(${wallet.address})`)
-          },
-          disconnect() {
-            set(() => initialState, false, `disconnect`)
+          setActiveWallet(wallet: Wallet) {
+            set(
+              (state) => ({ ...state, activeWallet: wallet }),
+              false,
+              `setActiveWallet(${wallet.address})`
+            )
           },
           formatDate(format) {
             set({ dateFormat: format }, false, `formatDate (${format})`)

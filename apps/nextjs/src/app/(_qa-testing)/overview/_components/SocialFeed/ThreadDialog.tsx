@@ -37,7 +37,7 @@ type Props = {
 const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
   const [commentAreaVisible, setCommentAreaVisible] = useState(false)
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const formatDate = useDateFormatter()
 
@@ -115,7 +115,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
           ) : (
             <button
               onClick={() => {
-                if (!wallet) {
+                if (!activeWallet) {
                   toast.info("Connect a wallet to proceed!")
                   return
                 }

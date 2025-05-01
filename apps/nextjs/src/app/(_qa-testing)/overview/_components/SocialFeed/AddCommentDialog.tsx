@@ -29,7 +29,7 @@ type Form = z.infer<typeof FormSchema>
 const AddCommentDialog = () => {
   const [open, setOpen] = useState(false)
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const {
     register,
@@ -50,7 +50,7 @@ const AddCommentDialog = () => {
     <Dialog open={open} onOpenChange={setOpen}>
       <button
         onClick={() => {
-          if (!wallet) {
+          if (!activeWallet) {
             toast.error("Connect Wallet to Proceed!")
             return
           }

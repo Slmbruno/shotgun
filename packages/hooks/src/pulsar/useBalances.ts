@@ -8,6 +8,8 @@ export enum AdditionalBalanceStateType {
 
 export type BalanceStateType = BalanceType | NFTBalanceType | AdditionalBalanceStateType
 
+export type BalancePositions = Record<string, BalanceState>
+
 export interface BalanceState {
   type: BalanceStateType
   tokenId: string
@@ -16,9 +18,7 @@ export interface BalanceState {
   floorPrice?: number
 }
 
-type BalancePositions = Record<string, BalanceState>
-
-export const getBalances = (tokens: WalletToken[], integrations: WalletIntegration[]) => {
+export const getPortfolioBalances = (tokens: WalletToken[], integrations: WalletIntegration[]) => {
   const tokenBalances: BalancePositions = {}
   const balances: BalancePositions = {}
 
@@ -91,7 +91,7 @@ const useBalances = (tokens: WalletToken[], integrations: WalletIntegration[]) =
     let totalAirdrops = 0
     let totalNFTs = 0
     let totalTokens = 0
-    const { balances, tokenBalances } = getBalances(tokens, integrations)
+    const { balances, tokenBalances } = getPortfolioBalances(tokens, integrations)
 
     tokenBalances.forEach((bal) => {
       totalTokens += bal.amount * Number(bal.price)

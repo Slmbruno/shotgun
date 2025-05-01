@@ -24,7 +24,6 @@ const formSchema = z.object({
         let decoded: Uint8Array | null = null
 
         try {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
           decoded = bs58.decode(key)
         } catch (error: unknown) {
           if (error instanceof Error) {

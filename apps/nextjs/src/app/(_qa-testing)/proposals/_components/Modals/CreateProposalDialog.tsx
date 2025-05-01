@@ -54,7 +54,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
   // const inputRef = useAutoFocus()
   // const isDesktop = useIsDesktop()
-  const connectedWallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const { mutateAsync: mutateProposal, isPending: isLoading } = useSubmitProposalMutation()
 
@@ -154,7 +154,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
   // TODO: react hook form
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild disabled={!connectedWallet}>
+      <DialogTrigger asChild disabled={!activeWallet}>
         <Button>Create Proposal</Button>
       </DialogTrigger>
 
@@ -275,9 +275,9 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
             <div className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
               <p className="text-text-secondary text-xs">
-                {formatAddress(connectedWallet?.address ?? "")}
+                {formatAddress(activeWallet?.address ?? "")}
               </p>
-              <CopyButton size={14} text={connectedWallet?.address ?? ""} />
+              <CopyButton size={14} text={activeWallet?.address ?? ""} />
             </div>
           </div>
         </form>

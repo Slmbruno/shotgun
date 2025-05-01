@@ -25,11 +25,11 @@ import { useAccountStore } from "@shotgun/zustand"
 const NotificationsDialog = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const activityFeedQuery = useGlobalActivityFeedQuery(10, ProtocolKeys.GMX, isOpen)
 
-  if (wallet) {
+  if (activeWallet) {
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger onClick={(e) => e.stopPropagation()} asChild>

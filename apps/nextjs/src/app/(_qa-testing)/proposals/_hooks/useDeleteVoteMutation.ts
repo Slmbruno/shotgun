@@ -13,7 +13,7 @@ type InputArgs = {
 }
 
 function useDeleteVoteMutation() {
-  const connectedWallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const queryClient = useQueryClient()
 
@@ -21,8 +21,8 @@ function useDeleteVoteMutation() {
     mutationFn: async ({ proposalId }) => {
       const url = new URL(`${perpsApiBaseUrl}/proposals/${proposalId}/vote`)
 
-      if (connectedWallet) {
-        url.searchParams.append("wallet_address", connectedWallet.address.toString())
+      if (activeWallet) {
+        url.searchParams.append("wallet_address", activeWallet.address.toString())
       }
 
       const res = await fetch(url.toString(), { method: "DELETE" })

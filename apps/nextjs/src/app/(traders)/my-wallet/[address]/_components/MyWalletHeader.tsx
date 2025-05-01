@@ -4,6 +4,7 @@ import { ChevronUp, EllipsisVertical, Share2 } from "lucide-react"
 
 import useMyWalletParams from "../_hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
 import WithdrawDialog from "~/app/(account)/_components/WithdrawDialog"
@@ -17,8 +18,8 @@ import CopyButton from "~/components/ui/CopyButton"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatAddress } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const MyWalletHeader = () => {
@@ -27,11 +28,13 @@ const MyWalletHeader = () => {
   const [showAdvancedView, setShowAdvancedView] = useState(false)
 
   const isDesktop = useIsDesktop()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const { address } = useParams<{ address: string }>()
-  const { formatCurrency } = useCurrencyFormatter()
-  const wallets = useAccountStore((s) => s.wallets)
-  const myWallet = useMemo(() => wallets.find((w) => w.address === address), [address, wallets])
+
+  const { data: wallets } = useGetUserWalletsQuery(apiBaseUrl)
+
+  const myWallet = useMemo(() => wallets?.find((w) => w.address === address), [address, wallets])
 
   if (isDesktop)
     return (

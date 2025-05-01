@@ -21,12 +21,12 @@ type Props = {
 const InfoPanel = ({ protocol }: Props) => {
   const activityFeedQuery = useGlobalActivityFeedQuery(20, protocol)
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   return (
     <div className="flex h-full w-[363px] flex-col gap-6">
       <ExpandableCard title="My Positions/Portfolio Holdings" tab>
-        {wallet ? (
+        {activeWallet ? (
           <MyOrdersTable protocol={protocol} />
         ) : (
           <div className="flex h-full flex-col items-center justify-center">

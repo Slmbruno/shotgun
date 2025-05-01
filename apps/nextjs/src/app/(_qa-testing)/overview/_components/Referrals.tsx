@@ -12,7 +12,7 @@ import { useAccountStore } from "@shotgun/zustand"
 import { apiBaseUrl } from "~/constants"
 
 const Referrals = () => {
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const referralQuery = useReferralStatsQuery(apiBaseUrl)
   const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
@@ -21,7 +21,7 @@ const Referrals = () => {
 
   return (
     <>
-      {wallet ? (
+      {activeWallet ? (
         <div className="flex h-full flex-col">
           <div className="w-full p-4 py-3">
             <p className="mb-3 text-xs lg:text-sm">Share your referral link:</p>

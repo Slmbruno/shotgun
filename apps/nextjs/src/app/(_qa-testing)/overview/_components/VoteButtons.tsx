@@ -16,12 +16,12 @@ const VoteButtons = ({ comment }: Props) => {
   const { mutateAsync: addUpVote } = useAddUpVoteMutation()
   const { mutateAsync: deleteUpVote } = useDeleteUpVoteMutation()
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const upVote = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.stopPropagation()
 
-    if (!wallet) {
+    if (!activeWallet) {
       toast("Connect wallet to proceed!")
       return
     }
@@ -32,7 +32,7 @@ const VoteButtons = ({ comment }: Props) => {
   const downVote = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.stopPropagation()
 
-    if (!wallet) {
+    if (!activeWallet) {
       toast("Connect wallet to proceed!")
       return
     }

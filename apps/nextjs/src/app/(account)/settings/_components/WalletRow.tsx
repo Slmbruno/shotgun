@@ -3,6 +3,9 @@
 import React from "react"
 import { useRouter } from "next/navigation"
 
+import { useCurrencyFormatter } from "@shotgun/hooks"
+import { usePulsarApi, useSolTokenBalances } from "@shotgun/hooks/pulsar"
+
 import DepositDialog from "../../_components/DepositDialog"
 import WithdrawDialog from "../../_components/WithdrawDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -13,11 +16,13 @@ import InlineEditableText from "~/components/ui/InlineEditableText"
 import { RadioGroupItem } from "~/components/ui/RadioGroup"
 
 import { Wallet } from "@shotgun/types/account"
+import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { env } from "~/env"
 import WalletSettingsSheet from "./WalletSettingsSheet"
 
 type Props = {
@@ -28,15 +33,25 @@ const WalletRow = ({ wallet }: Props) => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const mainWallet = useAccountStore((s) => s.wallet)
-  const { updateWallet, updateMainWallet } = useAccountStore((s) => s.actions)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const { setActiveWallet } = useAccountStore((s) => s.actions)
+  const { formatCurrency } = useCurrencyFormatter()
+
+  const { data } = usePulsarApi(
+    env.NEXT_PUBLIC_PULSAR_API_PATH,
+    wallet.address,
+    [ChainKeys.SOLANA],
+    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN
+  )
+
+  const { totalSolAmount, totalSolValue } = useSolTokenBalances(data.tokens.stats)
 
   if (isDesktop) {
     return (
       <div
         className={cn(
           "flex flex-1 cursor-pointer items-center gap-6 rounded-xl border-2 bg-white/[0.02] p-4",
-          wallet.address === mainWallet?.address
+          wallet.address === activeWallet?.address
             ? "border-primary bg-primary/[0.04]"
             : "border-border"
         )}
@@ -44,7 +59,7 @@ const WalletRow = ({ wallet }: Props) => {
         <RadioGroupItem
           value={wallet.address}
           id={wallet.address}
-          onClick={() => updateMainWallet(wallet)}
+          onClick={() => setActiveWallet(wallet)}
         />
 
         <div className="flex flex-1 items-center gap-3">
@@ -53,13 +68,16 @@ const WalletRow = ({ wallet }: Props) => {
               <Identicon string={wallet.address} size={40} />
 
               <div onClick={(e) => e.stopPropagation()}>
-                <InlineEditableText
+                <p className="text-xl font-semibold">{wallet.wallet_name}</p>
+                {/* <InlineEditableText
                   text={
-                    wallet.name && wallet.name !== "" ? wallet.name : formatAddress(wallet.address)
+                    wallet.wallet_name && wallet.wallet_name !== ""
+                      ? wallet.wallet_name
+                      : formatAddress(wallet.address)
                   }
                   className="text-xl font-semibold"
-                  onUpdate={(name) => updateWallet({ ...wallet, name })}
-                />
+                  onUpdate={(name) => onUpdateWallet({ ...wallet, wallet_name: name })}
+                /> */}
 
                 <div className="flex items-center gap-2">
                   <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
@@ -71,21 +89,20 @@ const WalletRow = ({ wallet }: Props) => {
         </div>
 
         <div className="flex-1">
-          <p className="text-xl font-semibold">{wallet.balance} SOL</p>
-          <p className="text-muted-foreground">$123.23</p>
+          <p className="text-xl font-semibold">{totalSolAmount} SOL</p>
+          <p className="text-muted-foreground">{formatCurrency(totalSolValue)}</p>
         </div>
 
-        <Badge variant="outline" className="border-muted-foreground! text-muted-foreground">
-          {wallet.custodial ? "Custodial" : "Non-Custodial"}
-        </Badge>
+        <Badge variant="outline">Non-Custodial</Badge>
 
-        <FeatureEnabled featureFlag="QA_TESTING">
-          <div className="flex flex-1 items-center justify-end gap-4">
+        <div className="flex flex-1 items-center justify-end gap-4">
+          <FeatureEnabled featureFlag="QA_TESTING">
             <DepositDialog title="Deposit" variant address={wallet.address} />
             <WithdrawDialog wallet={wallet} />
-            <WalletSettingsSheet wallet={wallet} />
-          </div>
-        </FeatureEnabled>
+          </FeatureEnabled>
+
+          <WalletSettingsSheet wallet={wallet} />
+        </div>
       </div>
     )
   }
@@ -94,13 +111,13 @@ const WalletRow = ({ wallet }: Props) => {
     <div
       className={cn(
         "flex flex-1 cursor-pointer gap-3 rounded-xl border p-4 shadow-[3px_6px_8px_12px_rgba(0,0,0,0.05)] backdrop-blur-[20px] hover:bg-white/[0.02]",
-        wallet.address === mainWallet?.address ? "border-white" : "border-border-secondary"
+        wallet.address === activeWallet?.address ? "border-white" : "border-border-secondary"
       )}
     >
       <RadioGroupItem
         value={wallet.address}
         id={wallet.address}
-        onClick={() => updateMainWallet(wallet)}
+        onClick={() => setActiveWallet(wallet)}
       />
 
       <div className="w-full">
@@ -111,9 +128,11 @@ const WalletRow = ({ wallet }: Props) => {
 
               <InlineEditableText
                 text={
-                  wallet.name && wallet.name !== "" ? wallet.name : formatAddress(wallet.address)
+                  wallet.wallet_name && wallet.wallet_name !== ""
+                    ? wallet.wallet_name
+                    : formatAddress(wallet.address)
                 }
-                onUpdate={(name) => updateWallet({ ...wallet, name })}
+                onUpdate={(name) => setActiveWallet({ ...wallet, wallet_name: name })}
               />
             </div>
             <div className="flex items-center gap-2">
@@ -122,20 +141,15 @@ const WalletRow = ({ wallet }: Props) => {
             </div>
           </div>
 
-          <Badge
-            variant="outline"
-            className="border-muted-foreground text-muted-foreground size-fit"
-          >
-            {wallet.custodial ? "Custodial" : "Non-Custodial"}
-          </Badge>
+          <Badge variant="outline">Non-Custodial</Badge>
         </div>
 
         <div className="mt-3 flex justify-between">
           <p className="text-muted-foreground">Balance:</p>
 
           <div className="flex items-center gap-1">
-            <p className="text-muted-foreground text-xs">($123.23)</p>
-            <p className="font-semibold">{wallet.balance} SOL</p>
+            <p className="text-muted-foreground text-xs">{formatCurrency(totalSolValue)}</p>
+            <p className="font-semibold">{totalSolAmount} SOL</p>
           </div>
         </div>
 

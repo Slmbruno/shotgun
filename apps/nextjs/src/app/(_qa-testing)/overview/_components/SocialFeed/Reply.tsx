@@ -20,7 +20,7 @@ type Props = {
 const Reply = ({ reply }: Props) => {
   const [showReplyBox, setShowReplyBox] = useState(false)
 
-  const wallet = useAccountStore((s) => s.wallet)
+  const activeWallet = useAccountStore((s) => s.activeWallet)
 
   const formatDate = useDateFormatter()
 
@@ -45,7 +45,7 @@ const Reply = ({ reply }: Props) => {
 
         <button
           onClick={() => {
-            if (!wallet) {
+            if (!activeWallet) {
               toast("Connect wallet to proceed!")
               return
             }

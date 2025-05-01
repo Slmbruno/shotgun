@@ -22,7 +22,7 @@ type Props = {
 }
 
 const UserAvatar = ({ address, hasOpenTrade, volume, size = 18 }: Props) => {
-  const isMyWalet = useAccountStore((s) => s.wallet?.address === address)
+  const isMyWalet = useAccountStore((s) => s.activeWallet?.address === address)
 
   return (
     <div

@@ -1,12 +1,16 @@
 import React, { useState } from "react"
 import { ChevronsUpDown } from "lucide-react"
 
+import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
+
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { Wallet } from "@shotgun/types/account"
 import { formatAddress } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
+
+import { apiBaseUrl } from "~/constants"
 
 type Props = {
   walletAddress: string
@@ -16,7 +20,7 @@ type Props = {
 const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const wallets = useAccountStore((s) => s.wallets)
+  const { data: wallets } = useGetUserWalletsQuery(apiBaseUrl)
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -27,7 +31,7 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
       <PopoverContent align="end" alignOffset={-12}>
         <div className="flex flex-col p-1">
           {wallets
-            .filter((wallet) => wallet.address !== walletAddress)
+            ?.filter((wallet) => wallet.address !== walletAddress)
             .map((wallet) => (
               <button
                 className="flex items-center justify-between p-2 hover:bg-white/5"
@@ -42,13 +46,17 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
 
                   <div>
                     <p className="font-medium">
-                      {wallet.name !== "" ? wallet.name : formatAddress(wallet.address)}
+                      {wallet.wallet_name !== ""
+                        ? wallet.wallet_name
+                        : formatAddress(wallet.address)}
                     </p>
                     <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
                   </div>
                 </div>
 
-                <p className="text-muted-foreground">0 SOL</p>
+                <FeatureEnabled featureFlag="QA_TESTING">
+                  <p className="text-muted-foreground">0 SOL</p>
+                </FeatureEnabled>
               </button>
             ))}
         </div>
