@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react"
 import { Search } from "lucide-react"
 
-import { Button, Image, Input, OverflowTooltip, Switch } from "~/components/ui"
+import { Image, Input, OverflowTooltip, Switch } from "~/components/ui"
+import { Toggle } from "~/components/ui/Toggle"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
-import { cn } from "@shotgun/utils"
 
 type Item<T> = {
   key: T
@@ -50,8 +50,8 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between gap-8 px-4 py-4">
+    <>
+      <div className="mb-3 flex items-center justify-between gap-8">
         <div className="flex items-center gap-2">
           {/* <div className="grid size-4 shrink-0 place-content-center rounded-full bg-primary text-xs font-bold text-background">
             {selectedItems.length}
@@ -66,10 +66,13 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
           />
         </div>
 
-        <Switch checked={isAllSelected} onCheckedChange={handleSelectSection} />
+        <div className="flex items-center gap-2">
+          <p>Select All</p>
+          <Switch checked={isAllSelected} onCheckedChange={handleSelectSection} />
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 p-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {items
           .filter(
             (e) =>
@@ -78,13 +81,11 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
           )
           .sort((a, b) => a.name.localeCompare(b.name))
           .map((entry, idx) => (
-            <Button
+            <Toggle
               key={idx}
               variant="outline"
-              onClick={() => handleItemToggle(entry.key)}
-              className={cn(
-                selectedItems.includes(entry.key) ? "border-primary bg-primary/20" : ""
-              )}
+              data-state={selectedItems.includes(entry.key) ? "on" : "off"}
+              onPressedChange={() => handleItemToggle(entry.key)}
             >
               <Image
                 src={entry.image ?? ""}
@@ -94,10 +95,10 @@ const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Pr
                 className="rounded-full"
               />
               <OverflowTooltip content={entry.denom ?? (entry.name || "")} className="text-sm" />
-            </Button>
+            </Toggle>
           ))}
       </div>
-    </div>
+    </>
   )
 }
 

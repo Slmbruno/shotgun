@@ -25,7 +25,7 @@ const OIStatsCards = ({ data, className }: Props) => {
     <div className={cn(className, "px-6 py-3")}>
       <div className="flex w-full items-center justify-between text-xs lg:text-sm">
         <p className="whitespace-nowrap">
-          <span className="text-text-secondary">BULLS </span>
+          <span className="text-muted-foreground">BULLS </span>
           {formatPercentage(longPercentage)}
         </p>
 
@@ -38,7 +38,6 @@ const OIStatsCards = ({ data, className }: Props) => {
                 className="border-border size-4 rounded-full border"
               />
               <p>{PROTOCOLS[data.protocol].name}</p>
-              {/* <p className="text-text-secondary"> • {PROTOCOLS[data.protocol].chainName}</p> */}
             </>
           ) : (
             <>
@@ -54,7 +53,7 @@ const OIStatsCards = ({ data, className }: Props) => {
 
         <p className="whitespace-nowrap">
           {formatPercentage(100 - longPercentage)}{" "}
-          <span className="text-text-secondary"> BEARS</span>
+          <span className="text-muted-foreground"> BEARS</span>
         </p>
       </div>
 

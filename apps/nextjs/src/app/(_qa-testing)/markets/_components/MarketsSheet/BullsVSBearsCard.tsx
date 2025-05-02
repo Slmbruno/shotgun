@@ -15,10 +15,10 @@ const BullsVSBearsCard = ({ data }: Props) => {
     <div className="border-border-secondary border-y px-4 py-3 lg:py-4">
       <div className="flex w-full items-center justify-between">
         <p className="text-positive whitespace-nowrap">
-          BULLS <span className="text-text">{formatPercentage(longPercentage)}</span>
+          BULLS <span className="text-foreground">{formatPercentage(longPercentage)}</span>
         </p>
         <p className="text-destructive whitespace-nowrap">
-          <span className="text-text">{formatPercentage(100 - longPercentage)}</span> BEARS
+          <span className="text-foreground">{formatPercentage(100 - longPercentage)}</span> BEARS
         </p>
       </div>
 

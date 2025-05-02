@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Filter } from "lucide-react"
+import { Filter, Globe } from "lucide-react"
 
 import FilterRow from "~/app/(_qa-testing)/markets/_components/FiltersDialog/FiltersRow"
 
@@ -9,8 +9,10 @@ import { allProtocols, PROTOCOLS } from "@shotgun/constants/protocols"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { Button } from "./ui"
+import { Badge } from "./ui/Badge"
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -34,20 +36,23 @@ const ExchangesDialog = ({ setProtocols }: Props) => {
         </Button>
       </DialogTrigger>
 
-      <DialogContent width="lg">
+      <DialogContent width="md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-4">
-            <Filter className="stroke-muted-foreground size-4" />
+          <DialogTitle>
+            <Globe className="stroke-muted-foreground size-4" />
             Select Exchange
+            <Badge>{activeItems.length}</Badge>
           </DialogTitle>
         </DialogHeader>
 
-        <FilterRow
-          title="Exchanges"
-          className="border-none"
-          items={allProtocols.map((key) => PROTOCOLS[key])}
-          selectedState={[activeItems, setActiveItems]}
-        />
+        <DialogBody>
+          <FilterRow
+            title="Exchanges"
+            className="border-none"
+            items={allProtocols.map((key) => PROTOCOLS[key])}
+            selectedState={[activeItems, setActiveItems]}
+          />
+        </DialogBody>
 
         <DialogFooter>
           <DialogClose asChild>

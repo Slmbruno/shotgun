@@ -170,7 +170,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <label htmlFor="category" className="text-base font-medium">
-                Category <sup className="text-text-secondary">*</sup>
+                Category <sup className="text-muted-foreground">*</sup>
               </label>
 
               <Select onValueChange={handleCategoryChange}>
@@ -197,7 +197,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
             <div className="mb-6 flex flex-col gap-2">
               <label htmlFor="title" className="text-base font-medium">
-                Title <sup className="text-text-secondary">*</sup>
+                Title <sup className="text-muted-foreground">*</sup>
               </label>
 
               <Input
@@ -217,7 +217,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
           <div className="flex flex-1 flex-col gap-2">
             <label htmlFor="description" className="text-base font-medium">
-              Details <sup className="text-text-secondary">*</sup>
+              Details <sup className="text-muted-foreground">*</sup>
             </label>
 
             <TextArea
@@ -236,7 +236,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
           {isURLRequired && (
             <div className="mt-6 flex flex-col gap-2">
               <label htmlFor="url" className="text-base font-medium">
-                URL <sup className="text-text-secondary">*</sup>
+                URL <sup className="text-muted-foreground">*</sup>
               </label>
 
               <Input
@@ -251,7 +251,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
           {category === ProposalCategory.BUG_FIX && (
             <div className="mt-6 flex flex-col gap-2">
               <label htmlFor="address" className="text-base font-medium">
-                Address <sup className="text-text-secondary">*</sup>
+                Address <sup className="text-muted-foreground">*</sup>
               </label>
               <Input
                 id="address"
@@ -271,10 +271,10 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
           )}
 
           <div className="mt-6 flex items-center justify-end gap-2">
-            <p className="text-text-secondary text-xs font-medium">Proposed by:</p>
+            <p className="text-muted-foreground text-xs font-medium">Proposed by:</p>
 
             <div className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
-              <p className="text-text-secondary text-xs">
+              <p className="text-muted-foreground text-xs">
                 {formatAddress(activeWallet?.address ?? "")}
               </p>
               <CopyButton size={14} text={activeWallet?.address ?? ""} />

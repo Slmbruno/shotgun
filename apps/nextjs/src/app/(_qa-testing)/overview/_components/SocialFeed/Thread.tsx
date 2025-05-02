@@ -39,7 +39,7 @@ const Thread = ({ comment }: Props) => {
           </div>
         </div>
 
-        <p className="text-text-secondary">{comment.comment}</p>
+        <p className="text-muted-foreground">{comment.comment}</p>
 
         <div className="flex justify-between">
           <VoteButtons comment={comment} />

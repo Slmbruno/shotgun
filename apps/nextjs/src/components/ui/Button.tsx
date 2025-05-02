@@ -13,7 +13,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "from-primary to-primary/80 text-background text-foreground bg-gradient-to-b hover:opacity-90",
+          "from-primary to-primary/80 text-background text-primary-foreground bg-gradient-to-b hover:opacity-90",
         secondary:
           "from-secondary to-secondary/80 text-secondary-foreground bg-gradient-to-b hover:opacity-90",
         "secondary/80":

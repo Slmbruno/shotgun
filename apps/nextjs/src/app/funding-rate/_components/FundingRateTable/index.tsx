@@ -189,7 +189,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                           className={cn(
                             "flex items-center gap-1 truncate",
                             header.column.getCanSort()
-                              ? "hover:text-text cursor-pointer select-none"
+                              ? "hover:text-foreground cursor-pointer select-none"
                               : "pointer-events-none"
                           )}
                         >

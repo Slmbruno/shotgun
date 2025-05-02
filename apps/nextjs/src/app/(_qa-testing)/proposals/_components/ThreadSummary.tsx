@@ -42,7 +42,7 @@ function ThreadSummary({ proposal, authToken, isAdmin, onThreadClick }: Props) {
         onClick={onThreadClick}
       >
         <p className="mb-1 line-clamp-2 text-base font-medium break-words">{proposal.title}</p>
-        <p className="text-text-secondary text-xs font-medium">
+        <p className="text-muted-foreground text-xs font-medium">
           {categoryLabelMap[proposal.category]}
         </p>
       </div>

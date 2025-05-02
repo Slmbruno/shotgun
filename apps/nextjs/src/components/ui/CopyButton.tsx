@@ -32,7 +32,7 @@ const CopyButton = ({ text, size = 16, className }: Props) => {
           <button
             onClick={(e) => handleCopy(e)}
             className={cn(
-              "focus-visible:outline-ring/70 text-muted-foreground hover:text-muted-foreground focus-visible:text-text flex h-full items-center justify-center rounded-e-lg border border-transparent outline-offset-2 transition-colors focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed",
+              "focus-visible:outline-ring/70 text-muted-foreground hover:text-muted-foreground focus-visible:text-foreground flex h-full items-center justify-center rounded-e-lg border border-transparent outline-offset-2 transition-colors focus-visible:outline focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed",
               className
             )}
             aria-label={copied ? "Copied" : "Copy to clipboard"}

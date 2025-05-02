@@ -75,14 +75,14 @@ const ProposalPage = (/* { lastPage }: Props */) => {
           />
         ) : (
           <div className="bg-background-surface flex h-full w-full flex-1 flex-col items-center justify-center rounded-[20px]">
-            <File className="stroke-secondary mb-4 h-8 w-8" />
-            <p className="text-text-secondary max-w-[200px] text-center text-lg font-medium">
+            <File className="stroke-muted-foreground mb-4 h-8 w-8" />
+            <p className="text-muted-foreground max-w-[200px] text-center text-lg font-medium">
               The proposal with
             </p>
-            <p className="text-text-secondary truncate text-center text-lg font-medium">
+            <p className="text-muted-foreground truncate text-center text-lg font-medium">
               Id: {proposalId}
             </p>
-            <p className="text-text-secondary max-w-[200px] text-center text-lg font-medium">
+            <p className="text-muted-foreground max-w-[200px] text-center text-lg font-medium">
               does not exist
             </p>
           </div>

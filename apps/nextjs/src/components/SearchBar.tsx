@@ -18,6 +18,7 @@ import { Input } from "./ui"
 import { Badge } from "./ui/Badge"
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -114,14 +115,14 @@ const SearchBar = () => {
             )}
           </DialogTrigger>
 
-          <DialogContent className="h-[400px] rounded-lg p-0!" closeButton={false} width="lg">
+          <DialogContent className="h-[400px]" closeButton={false} width="lg">
             <DialogHeader className="hidden">
               <DialogTitle></DialogTitle>
               <DialogDescription></DialogDescription>
             </DialogHeader>
 
-            <div className="flex h-full flex-col">
-              <div className="px-3 pt-3 not-first:*:mt-2">
+            <DialogBody>
+              <div className="mb-4 not-first:*:mt-2">
                 <div className="relative">
                   <Input
                     id={id}
@@ -143,7 +144,7 @@ const SearchBar = () => {
               </div>
 
               {debouncedInput === "" || !shouldSearch ? (
-                <div className="flex h-full flex-col gap-2 p-4">
+                <div className="flex h-full flex-col gap-2">
                   {history.length !== 0 && (
                     <p className="text-muted-foreground/50">Recently Searched (Last 15 days)</p>
                   )}
@@ -185,7 +186,7 @@ const SearchBar = () => {
                   </ul>
                 </div>
               ) : (
-                <div className="flex size-full flex-1 gap-2 p-4">
+                <div className="flex size-full flex-1 gap-2">
                   <ul className="custom-scrollbar relative -mr-1 flex size-full flex-col gap-1 overflow-y-auto pr-1">
                     {perpsQuery.data && (
                       <TraderCard
@@ -246,7 +247,7 @@ const SearchBar = () => {
                   </ul>
                 </div>
               )}
-            </div>
+            </DialogBody>
           </DialogContent>
         </Dialog>
       </div>

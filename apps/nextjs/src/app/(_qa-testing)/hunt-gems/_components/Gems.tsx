@@ -49,16 +49,16 @@ function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
           <div className="flex items-center gap-1">
             <p className="truncate">
               {data.baseAsset.symbol}{" "}
-              <span className="text-text-secondary truncate">{data.baseAsset.name}</span>
+              <span className="text-muted-foreground truncate">{data.baseAsset.name}</span>
             </p>
             <CopyButton text={data.baseAsset.id} size={12} />
           </div>
-          <p className="text-text-secondary">
+          <p className="text-muted-foreground">
             T10: <span></span>
           </p>
 
           <div className="flex items-center gap-1">
-            <p className="text-text-secondary">{calculateTimeElapsed(data.createdAt)}</p>
+            <p className="text-muted-foreground">{calculateTimeElapsed(data.createdAt)}</p>
             <a
               target="_blank"
               rel="noopener,noreferer"
@@ -92,21 +92,21 @@ function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
         </Button>
 
         <div className="flex gap-2">
-          <p className="text-text-secondary">
+          <p className="text-muted-foreground">
             Txs
             <span className="text-foreground">
               {" "}
               {formatAmount(data.stats1h.numBuys + data.stats1h.numSells, { decimals: 0 })}
             </span>
           </p>
-          <p className="text-text-secondary">
+          <p className="text-muted-foreground">
             Vol
             <span className="text-foreground">
               {" "}
               {formatCurrency(data.stats1h.buyVolume, { abbreviate: true, decimals: 0 })}
             </span>
           </p>
-          <p className="text-text-secondary">
+          <p className="text-muted-foreground">
             MC
             <span className="text-foreground">
               {" "}

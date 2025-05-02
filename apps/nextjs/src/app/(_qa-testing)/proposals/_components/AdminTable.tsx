@@ -34,7 +34,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
         <div className="flex items-center gap-2">
           <div className="h-3 w-3 rounded-full" style={{ background: statusColor[status] }} />
           <p className="text-base font-medium">{title}</p>
-          <p className="text-text-secondary text-base">{data?.length}</p>
+          <p className="text-muted-foreground text-base">{data?.length}</p>
         </div>
 
         <div className="flex justify-end">

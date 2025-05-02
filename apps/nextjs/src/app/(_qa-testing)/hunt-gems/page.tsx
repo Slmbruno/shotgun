@@ -17,7 +17,7 @@ const HuntGems = () => {
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h1 className="text-xl">Hunt Gems</h1>
-          <p className="text-text-secondary">Real-time feed of new and graduating tokens</p>
+          <p className="text-muted-foreground">Real-time feed of new and graduating tokens</p>
         </div>
 
         <div className="flex w-36 rounded-lg shadow-xs shadow-black/5">

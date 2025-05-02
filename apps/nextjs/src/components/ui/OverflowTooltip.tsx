@@ -27,7 +27,7 @@ const OverflowTooltip = ({ content, className = "" }: Props) => {
   }, [content])
 
   return (
-    <div ref={containerRef} className={cn("relative h-full truncate", className)}>
+    <div ref={containerRef} className={cn("relative truncate", className)}>
       <p ref={contentRef} className="truncate">
         {content}
       </p>

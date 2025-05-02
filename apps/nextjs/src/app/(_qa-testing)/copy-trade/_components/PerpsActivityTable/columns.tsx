@@ -89,7 +89,7 @@ export const columns = [
     header: "Time",
     enableSorting: true,
     cell: ({ row }) => (
-      <p className="text-text-secondary">{getTimeDifference(row.original.open_block_time)}</p>
+      <p className="text-muted-foreground">{getTimeDifference(row.original.open_block_time)}</p>
     ),
   }),
   columnHelper.display({

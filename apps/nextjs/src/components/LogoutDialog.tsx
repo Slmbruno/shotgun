@@ -3,12 +3,11 @@ import { DialogClose } from "@radix-ui/react-dialog"
 import { LogOut } from "lucide-react"
 
 import { useAuth } from "~/context/AuthContext"
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Button } from "./ui"
 import {
   Dialog,
+  DialogBody,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -22,27 +21,27 @@ type Props = {
 const LogoutDialog = ({ open, onOpenChange }: Props) => {
   const { logout } = useAuth()
 
-  const isDesktop = useIsDesktop()
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent onOpenAutoFocus={(e) => !isDesktop && e.preventDefault()}>
-        <DialogHeader className="border-none">
-          <DialogTitle className="flex items-center gap-4">
+      <DialogContent aria-describedby={undefined}>
+        <DialogHeader>
+          <DialogTitle>
             <LogOut className="stroke-muted-foreground size-4" />
             Logout
           </DialogTitle>
-          <DialogDescription>
-            You will lose all custom settings you might have set this far.
-          </DialogDescription>
         </DialogHeader>
 
-        <DialogFooter className="border-none">
+        <DialogBody>
+          <p>You will lose all custom settings you might have set this far.</p>
+        </DialogBody>
+
+        <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="outline">Cancel</Button>
           </DialogClose>
+
           <DialogClose asChild>
-            <Button variant="destructive" onClick={logout}>
+            <Button variant="destructive" onClick={() => logout()}>
               Logout
             </Button>
           </DialogClose>

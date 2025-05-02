@@ -32,7 +32,7 @@ const ConnectWalletDialog = ({ children, onClose }: Props) => {
 
         <div className="p-4">
           <div className="mb-10">
-            <p className="text-text-secondary mb-4 text-sm">Select your Wallet Provider</p>
+            <p className="text-muted-foreground mb-4 text-sm">Select your Wallet Provider</p>
             <ConnectButton />
           </div>
           <div>

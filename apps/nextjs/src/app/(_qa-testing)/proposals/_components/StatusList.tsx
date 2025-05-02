@@ -48,7 +48,7 @@ const StatusList = ({ filter, status, title }: Props) => {
           <p className="text-base font-medium">{title}</p>
         </div>
 
-        <p className="text-text-secondary text-base">
+        <p className="text-muted-foreground text-base">
           {filteredData.length || <Skeleton className="w-5" />}
         </p>
       </div>

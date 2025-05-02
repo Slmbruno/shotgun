@@ -53,13 +53,13 @@ export const columns = [
           <div className="flex items-center gap-1">
             <p className="truncate">
               {row.original.baseAsset.symbol}{" "}
-              <span className="text-text-secondary truncate">{row.original.baseAsset.name}</span>
+              <span className="text-muted-foreground truncate">{row.original.baseAsset.name}</span>
             </p>
             <CopyButton text={row.original.baseAsset.id} size={12} />
           </div>
 
           <div className="flex items-center gap-1">
-            <p className="text-text-secondary">{formatAddress(row.original.baseAsset.id)}</p>
+            <p className="text-muted-foreground">{formatAddress(row.original.baseAsset.id)}</p>
             <a
               target="_blank"
               rel="noopener,noreferer"
@@ -131,7 +131,7 @@ export const columns = [
           )}
         >
           <p>{row.original.audit.mintAuthorityDisabled ? "Yes" : "No"}</p>{" "}
-          <p className="text-text-secondary">MintAuth</p>
+          <p className="text-muted-foreground">MintAuth</p>
         </div>
         <div
           className={cn(
@@ -139,7 +139,7 @@ export const columns = [
           )}
         >
           <p>{row.original.audit.freezeAuthorityDisabled ? "Yes" : "No"}</p>{" "}
-          <p className="text-text-secondary">FreezeAuth</p>
+          <p className="text-muted-foreground">FreezeAuth</p>
         </div>
         <div
           className={cn(
@@ -147,7 +147,7 @@ export const columns = [
           )}
         >
           <p>{formatPercentage(row.original.audit.lpBurnedPercentage)}</p>
-          <p className="text-text-secondary">LPBurnt</p>
+          <p className="text-muted-foreground">LPBurnt</p>
         </div>
         <div
           className={cn(
@@ -155,7 +155,7 @@ export const columns = [
           )}
         >
           <p>{row.original.audit.topHoldersPercentage ? "Yes" : "No"}</p>
-          <p className="text-text-secondary">Top10</p>
+          <p className="text-muted-foreground">Top10</p>
         </div>
       </div>
     ),

@@ -124,7 +124,7 @@ const Swap = () => {
                 value={formatAmount(sellAmount)}
                 onChange={(e) => setSellAmount(Number(e.target.value))}
               />
-              <p className="text-text-secondary mt-2 text-end text-xs">
+              <p className="text-muted-foreground mt-2 text-end text-xs">
                 {formatCurrency(sellAmount)}
               </p>
             </div>
@@ -158,7 +158,7 @@ const Swap = () => {
                 onChange={(e) => setBuyAmount(Number(e.target.value))}
               />
 
-              <p className="text-text-secondary mt-2 text-end text-xs">
+              <p className="text-muted-foreground mt-2 text-end text-xs">
                 {formatCurrency(sellAmount)}
               </p>
             </div>

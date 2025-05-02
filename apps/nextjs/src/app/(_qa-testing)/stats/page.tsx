@@ -25,7 +25,7 @@ const GraphCard = ({
 }) => (
   <div className="border-border-background rounded-2xl border p-4">
     <h2 className="mb-2 text-base">{title}</h2>
-    <p className="text-text-secondary mb-6">{subtitle}</p>
+    <p className="text-muted-foreground mb-6">{subtitle}</p>
     {children}
   </div>
 )

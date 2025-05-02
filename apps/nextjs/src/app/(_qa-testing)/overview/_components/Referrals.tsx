@@ -30,7 +30,7 @@ const Referrals = () => {
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <p className="text-text-secondary truncate text-xs lg:text-base">
+                <p className="text-muted-foreground truncate text-xs lg:text-base">
                   {/* {userAccountQuery.data?.refferal_link} */}
                 </p>
               )}
@@ -40,17 +40,17 @@ const Referrals = () => {
           <Separator />
 
           <div className="flex justify-between p-3">
-            <p className="text-text-secondary">Total Volume</p>
+            <p className="text-muted-foreground">Total Volume</p>
             <p>{formatCurrency(referralQuery.data?.total_volume ?? "")}</p>
           </div>
 
           <div className="border-border-background flex justify-between border-r p-3">
-            <p className="text-text-secondary">Users</p>
+            <p className="text-muted-foreground">Users</p>
             <p>{referralQuery.data?.users_registered}</p>
           </div>
 
           <div className="border-border-background flex justify-between border-r p-3">
-            <p className="text-text-secondary">Trades</p>
+            <p className="text-muted-foreground">Trades</p>
             <p>{referralQuery.data?.total_orders}</p>
           </div>
         </div>

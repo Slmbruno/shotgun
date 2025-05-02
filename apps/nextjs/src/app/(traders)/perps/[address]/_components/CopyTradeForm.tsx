@@ -68,7 +68,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
           <div className="space-y-3 py-4">
             <p>Copy From</p>
             <Input value={address} className="shrink-0" />
-            <p className="text-text-muted underline">Import multiple wallets</p>
+            <p className="text-muted underline">Import multiple wallets</p>
           </div>
         )}
 

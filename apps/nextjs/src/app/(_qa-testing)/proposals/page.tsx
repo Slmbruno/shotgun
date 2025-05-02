@@ -46,7 +46,7 @@ const CategoryCard = ({
   >
     <div className="flex flex-1 items-center justify-between">
       <p className="text-base font-medium">{category.label}</p>
-      <div className="text-text-secondary text-base">
+      <div className="text-muted-foreground text-base">
         {isLoading ? <Skeleton className="w-4" /> : data?.category[category.id]}
       </div>
     </div>
@@ -74,7 +74,7 @@ const Proposals = () => {
 
       <Layout title="Proposals" isRoot onSubmitSuccess={handleSubmitDone}>
         <section className="mb-10">
-          <h2 className="text-text-secondary mb-4 text-base font-semibold">Categories</h2>
+          <h2 className="text-muted-foreground mb-4 text-base font-semibold">Categories</h2>
 
           <div className="grid grid-cols-1 items-start gap-4 min-[600px]:grid-cols-2 sm:gap-6 xl:grid-cols-3">
             {categories.map((entry) => (
@@ -91,10 +91,10 @@ const Proposals = () => {
 
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-text-secondary text-base font-semibold">Status</h2>
+            <h2 className="text-muted-foreground text-base font-semibold">Status</h2>
 
             <Input
-              prefix={<Search className="stroke-text-secondary size-4" />}
+              prefix={<Search className="stroke-mutetext-muted-foreground size-4" />}
               placeholder="Seach for a proposal"
               value={inputValue ?? ""}
               onChange={(e: React.FormEvent<HTMLInputElement>) =>

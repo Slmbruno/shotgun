@@ -36,7 +36,7 @@ import MyReferralsTable from "~/Referrals/MyReferralsTable"
 // }) => (
 //   <View className="rounded-2xl border-border-background p-4">
 //     <Text className="mb-2">{title}</Text>
-//     <Text className="mb-4 text-xs text-text-secondary">{subtitle}</Text>
+//     <Text className="mb-4 text-xs text-muted-foreground">{subtitle}</Text>
 
 //     <View className="h-[400px]">
 //       {isLoading ? <ActivityIndicator size="large" color="#5C7CED" /> : <>{children}</>}
@@ -101,7 +101,7 @@ const Referral = () => {
         <View className="flex-1 p-4">
           <Text className="mb-3 hidden text-lg font-semibold">Referral Center</Text>
 
-          <Text className="l text-text-secondary text-xs">
+          <Text className="text-muted-foreground text-xs">
             {`You will receive 10% of referred users taker fees, less any fee discount they receive. Referral rewards apply for a user's first $1B in volume and referral discounts apply for a user's first $25M in volume.`}
           </Text>
         </View>
@@ -114,7 +114,7 @@ const Referral = () => {
               {userAccountQuery.isLoading ? (
                 <Skeleton className="h-6 w-60" />
               ) : (
-                <Text className="text-text-secondary truncate text-xs"></Text>
+                <Text className="text-muted-foreground truncate text-xs"></Text>
               )}
 
               {/* <CopyButton text={referralLink} /> */}
@@ -124,7 +124,7 @@ const Referral = () => {
       </View>
 
       <View className="p-4">
-        <Text className="text-text-secondary mb-4 font-semibold">Total Stats</Text>
+        <Text className="text-muted-foreground mb-4 font-semibold">Total Stats</Text>
 
         <View className="gap-6">
           <StatsCard

@@ -48,13 +48,13 @@ function Trade() {
       <div className="custom-scrollbar flex h-full w-[80%] flex-col">
         <div className="flex h-[60%] flex-col">
           <div className="flex shrink-0 items-center gap-6 overflow-hidden px-5 py-[10px]">
-            <p className="text-text-secondary">Watchlist</p>
+            <p className="text-muted-foreground">Watchlist</p>
 
             {Object.values(tokens ?? {})
               .filter((t) => t.denom.length < 6)
               .map((token, index) => (
                 <div key={index} className="flex items-center gap-1 text-xs">
-                  <p className="text-text-secondary">{token.denom}</p>
+                  <p className="text-muted-foreground">{token.denom}</p>
                   <p>{formatCurrency(token.price)}</p>
                 </div>
               ))}
@@ -63,19 +63,19 @@ function Trade() {
           <div className="border-border-background flex shrink-0 items-center gap-6 overflow-hidden border-y px-5 py-[10px]">
             <Button variant="outline">ETH - PERPS</Button>
             <p>
-              <span className="text-text-secondary">Price: </span>
+              <span className="text-muted-foreground">Price: </span>
               {formatCurrency(3604.543)}
             </p>
             <p>
-              <span className="text-text-secondary">Total Open Interest: </span>
+              <span className="text-muted-foreground">Total Open Interest: </span>
               {formatCurrency(3892411.43)}
             </p>
             <p>
-              <span className="text-text-secondary">Funding Rate: </span>
+              <span className="text-muted-foreground">Funding Rate: </span>
               <span className="text-destructive-light">{formatPercentage(-12.42)}</span>
             </p>
             <p>
-              <span className="text-text-secondary">Protocol: </span>Hyperliquid
+              <span className="text-muted-foreground">Protocol: </span>Hyperliquid
             </p>
           </div>
 
@@ -146,11 +146,11 @@ function Trade() {
 
           <div className="bg-background-surface flex flex-col gap-2 p-3">
             <div className="flex justify-between">
-              <p className="text-text-secondary">Available to trade</p>
+              <p className="text-muted-foreground">Available to trade</p>
               <p>{formatCurrency(0)}</p>
             </div>
             <div className="flex justify-between">
-              <p className="text-text-secondary">Current Position</p>
+              <p className="text-muted-foreground">Current Position</p>
               <p>{formatAmount(0)} ETH</p>
             </div>
           </div>

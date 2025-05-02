@@ -12,16 +12,17 @@ const AuthProtectionOverlay = ({ children }: { children: React.ReactNode }) => {
     <>
       {!authToken && (
         <div className="bg-background/[0.01] absolute inset-0 z-50 grid size-full place-content-center backdrop-blur-[2px]">
-          <div className="bg-background from-background/0 to-foreground/[0.04] flex w-80 flex-col gap-4 rounded-lg bg-gradient-to-b p-4">
-            <div className="flex items-center gap-2">
+          <div className="bg-background from-background/0 to-foreground/[0.04] flex w-80 flex-col gap-4 rounded-lg bg-gradient-to-b">
+            <div className="border-border flex items-center gap-2 border-b p-3">
               <Info className="size-4" />
               <p className="text-sm font-medium">Login to use this feature</p>
             </div>
-            <p className="text-muted-foreground">
+
+            <p className="text-muted-foreground p-3">
               This feature is only available to registered users.
             </p>
 
-            <div className="flex justify-end">
+            <div className="border-border flex justify-end border-t p-3">
               <LoginButton />
             </div>
           </div>
