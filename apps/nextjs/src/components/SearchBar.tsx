@@ -74,12 +74,12 @@ const SearchBar = () => {
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (isMacOS) {
-        if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        if (e.key === "k" && e.metaKey) {
           e.preventDefault()
           setOpen((open) => !open)
         }
       } else {
-        if (e.key === "k" && e.ctrlKey && e.altKey) {
+        if (e.key === "k" && e.ctrlKey) {
           e.preventDefault()
           setOpen((open) => !open)
         }
@@ -104,7 +104,7 @@ const SearchBar = () => {
 
                 <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
                   <kbd className="text-muted-foreground/70 inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium">
-                    {isMacOS ? "⌘K" : "Ctrl+Alt+K"}
+                    {isMacOS ? "⌘K" : "Ctrl+K"}
                   </kbd>
                 </div>
               </button>
@@ -115,34 +115,36 @@ const SearchBar = () => {
             )}
           </DialogTrigger>
 
-          <DialogContent className="h-[400px]" closeButton={false} width="lg">
-            <DialogHeader className="hidden">
-              <DialogTitle></DialogTitle>
-              <DialogDescription></DialogDescription>
+          <DialogContent
+            className="lg:h-[400px]"
+            closeButton={false}
+            width={isDesktop ? "md" : "mobile"}
+          >
+            <DialogHeader>
+              <DialogTitle className="sr-only hidden">Search for an address</DialogTitle>
+              <DialogDescription className="hidden"></DialogDescription>
+
+              <div className="relative">
+                <Input
+                  id={id}
+                  className="peer text-muted-foreground border-none! ps-9 pe-9"
+                  placeholder="Search for an address"
+                  inputClassname="placeholder:text-muted-foreground"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
+                  {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
+                </div>
+                <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
+                  <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
+                    Esc
+                  </kbd>
+                </div>
+              </div>
             </DialogHeader>
 
             <DialogBody>
-              <div className="mb-4 not-first:*:mt-2">
-                <div className="relative">
-                  <Input
-                    id={id}
-                    className="peer text-muted-foreground border-none! ps-9 pe-9"
-                    placeholder="Search for an address"
-                    inputClassname="placeholder:text-muted-foreground"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                  <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
-                    {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
-                  </div>
-                  <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
-                    <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
-                      Esc
-                    </kbd>
-                  </div>
-                </div>
-              </div>
-
               {debouncedInput === "" || !shouldSearch ? (
                 <div className="flex h-full flex-col gap-2">
                   {history.length !== 0 && (

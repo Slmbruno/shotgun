@@ -6,11 +6,7 @@ import { Button } from "./ui"
 const LoginButton = () => {
   const { login } = useAuth()
 
-  return (
-    <Button variant="positive" onClick={login}>
-      Log in
-    </Button>
-  )
+  return <Button onClick={login}>Log in</Button>
 }
 
 export default LoginButton

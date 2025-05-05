@@ -334,7 +334,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
   }
 
   return (
-    <div className="border-border-background relative flex h-60 shrink-0 flex-col border-t p-4 lg:h-80 lg:border-none">
+    <div className="relative flex h-60 shrink-0 flex-col p-4 lg:h-80">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-muted-foreground mb-1">

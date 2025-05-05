@@ -14,7 +14,13 @@ const DialogTrigger = DialogPrimitive.Trigger
 
 const DialogPortal = DialogPrimitive.Portal
 
-const DialogClose = DialogPrimitive.Close
+const DialogClose = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Close>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Close ref={ref} className={cn("w-full lg:w-fit", className)} {...props} />
+))
+DialogClose.displayName = "DialogClose"
 
 const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
@@ -43,7 +49,7 @@ const dialogVariants = cva(
         default: "max-w-[354px]",
         md: "max-w-[482px]",
         lg: "max-w-[632px]",
-        mobile: "m-2 size-full",
+        mobile: "h-svh w-full",
       },
     },
     defaultVariants: {
@@ -69,7 +75,7 @@ const DialogContent = React.forwardRef<
         {children}
 
         {closeButton && (
-          <DialogPrimitive.Close className="focus:ring-ring ring-offset-background data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
+          <DialogPrimitive.Close className="focus:ring-ring ring-offset-background data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 w-fit! rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
             <X className="stroke-muted-foreground size-4 shrink-0" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
@@ -98,10 +104,7 @@ DialogBody.displayName = "DialogBody"
 
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(
-      "border-border flex flex-col-reverse border-t p-3 sm:flex-row sm:justify-end sm:space-x-3",
-      className
-    )}
+    className={cn("border-border flex space-x-3 border-t p-3 lg:justify-end", className)}
     {...props}
   />
 )

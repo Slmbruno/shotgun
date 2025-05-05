@@ -1,5 +1,4 @@
 import React from "react"
-import { DialogClose } from "@radix-ui/react-dialog"
 import { LogOut } from "lucide-react"
 
 import { useAuth } from "~/context/AuthContext"
@@ -7,6 +6,7 @@ import { Button } from "./ui"
 import {
   Dialog,
   DialogBody,
+  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
