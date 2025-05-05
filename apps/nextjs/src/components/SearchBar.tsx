@@ -200,66 +200,60 @@ const SearchBar = () => {
                   </ul>
                 </div>
               ) : (
-                <div className="flex size-full flex-1 gap-2">
-                  <ul className="custom-scrollbar relative -mr-1 flex size-full flex-col gap-1 overflow-y-auto pr-1">
-                    {perpsQuery.data && (
-                      <TraderCard
-                        address={perpsQuery.data}
-                        traderType={TraderType.PERPS}
-                        volume={0} // TODO
-                        hasOpenTrade={false}
-                        onDelete={(e) => {
-                          e.stopPropagation()
-                          setHistory((prev) => [
-                            ...prev.filter((e) => e.address !== perpsQuery.data),
-                          ])
-                        }}
-                        onClick={() => {
-                          router.push("/perps/" + perpsQuery.data)
-                          setQuery("")
-                          setHistory((prev) => [
-                            ...prev,
-                            { address: perpsQuery.data, type: TraderType.PERPS },
-                          ])
-                          setOpen(false)
-                        }}
-                      />
-                    )}
+                <ul className="custom-scrollbar relative -mr-1 flex size-full flex-col gap-1 overflow-y-auto pr-1">
+                  {perpsQuery.data && (
+                    <TraderCard
+                      address={perpsQuery.data}
+                      traderType={TraderType.PERPS}
+                      volume={0} // TODO
+                      hasOpenTrade={false}
+                      onDelete={(e) => {
+                        e.stopPropagation()
+                        setHistory((prev) => [...prev.filter((e) => e.address !== perpsQuery.data)])
+                      }}
+                      onClick={() => {
+                        router.push("/perps/" + perpsQuery.data)
+                        setQuery("")
+                        setHistory((prev) => [
+                          ...prev,
+                          { address: perpsQuery.data, type: TraderType.PERPS },
+                        ])
+                        setOpen(false)
+                      }}
+                    />
+                  )}
 
-                    {spotQuery.data && (
-                      <TraderCard
-                        address={spotQuery.data}
-                        traderType={TraderType.SPOT}
-                        volume={0} // TODO
-                        hasOpenTrade={false}
-                        onDelete={(e) => {
-                          e.stopPropagation()
-                          setHistory((prev) => [
-                            ...prev.filter((e) => e.address !== spotQuery.data),
-                          ])
-                        }}
-                        onClick={() => {
-                          router.push("/spot/" + spotQuery.data)
-                          setQuery("")
-                          setHistory((prev) => [
-                            ...prev,
-                            { address: spotQuery.data, type: TraderType.SPOT },
-                          ])
-                          setOpen(false)
-                        }}
-                      />
-                    )}
+                  {spotQuery.data && (
+                    <TraderCard
+                      address={spotQuery.data}
+                      traderType={TraderType.SPOT}
+                      volume={0} // TODO
+                      hasOpenTrade={false}
+                      onDelete={(e) => {
+                        e.stopPropagation()
+                        setHistory((prev) => [...prev.filter((e) => e.address !== spotQuery.data)])
+                      }}
+                      onClick={() => {
+                        router.push("/spot/" + spotQuery.data)
+                        setQuery("")
+                        setHistory((prev) => [
+                          ...prev,
+                          { address: spotQuery.data, type: TraderType.SPOT },
+                        ])
+                        setOpen(false)
+                      }}
+                    />
+                  )}
 
-                    {!perpsQuery.data && !spotQuery.data && !isLoading && (
-                      <div className="grid size-full place-content-center">
-                        <div className="text-muted-foreground/50 flex items-center gap-1">
-                          <Info size={16} />
-                          <p>No Address has been found</p>
-                        </div>
+                  {!perpsQuery.data && !spotQuery.data && !isLoading && (
+                    <div className="grid size-full place-content-center">
+                      <div className="text-muted-foreground/50 flex items-center gap-1">
+                        <Info size={16} />
+                        <p>No Address has been found</p>
                       </div>
-                    )}
-                  </ul>
-                </div>
+                    </div>
+                  )}
+                </ul>
               )}
             </DialogBody>
           </DialogContent>
