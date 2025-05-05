@@ -24,9 +24,39 @@ export const metadata: Metadata = {
   icons: [
     {
       rel: "icon",
-      type: "image/svg",
+      type: "image/png",
       sizes: "16x16",
-      url: "/Shotgun.Fun_Favicon.svg",
+      url: "/brand/favicon/16x16.png",
+    },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "32x32",
+      url: "/brand/favicon/32x32.png",
+    },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "48x48",
+      url: "/brand/favicon/48x48.png",
+    },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "64x64",
+      url: "/brand/favicon/64x64.png",
+    },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "96x96",
+      url: "/brand/favicon/96x96.png",
+    },
+    {
+      rel: "icon",
+      type: "image/png",
+      sizes: "192x192",
+      url: "/brand/favicon/192x192.png",
     },
   ],
 }

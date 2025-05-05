@@ -61,10 +61,10 @@ const ShotgunLogo = () => {
       alt="shotgun.fun-logo"
       src={
         theme === "light"
-          ? "/brand/Shotgun.Fun_Logotype_Black.svg"
+          ? "/brand/logo/black.svg"
           : theme === "acl-blue"
-            ? "/brand/Shotgun.Fun_Logotype_White.svg"
-            : "/brand/Shotgun.Fun_Logotype_Green.svg"
+            ? "/brand/logo/white.svg"
+            : "/brand/logo/green.svg"
       }
       height={80}
       width={140}
