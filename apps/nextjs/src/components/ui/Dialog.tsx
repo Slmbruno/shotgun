@@ -49,7 +49,7 @@ const dialogVariants = cva(
         default: "max-w-[354px]",
         md: "max-w-[482px]",
         lg: "max-w-[632px]",
-        mobile: "h-svh w-full",
+        mobile: "h-dvh w-full",
       },
     },
     defaultVariants: {

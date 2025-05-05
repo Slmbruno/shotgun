@@ -90,10 +90,15 @@ const SearchBar = () => {
     return () => document.removeEventListener("keydown", down)
   }, [isMacOS])
 
+  const handleOpenChange = () => {
+    setOpen(!open)
+    setQuery("")
+  }
+
   return (
     <>
       <div ref={searchBarRef} onClick={(e) => e.stopPropagation()} className="relative">
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={handleOpenChange}>
           <DialogTrigger asChild>
             {isDesktop ? (
               <button className="bg-foreground/[0.04] relative flex h-9 items-center gap-2 rounded-md px-3">
@@ -136,10 +141,17 @@ const SearchBar = () => {
                 <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
                   {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
                 </div>
-                <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
-                  <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
-                    Esc
-                  </kbd>
+
+                <div className="text-muted-foreground absolute inset-y-0 end-0 z-30 flex items-center justify-center pe-2 lg:pointer-events-none">
+                  {isDesktop ? (
+                    <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
+                      Esc
+                    </kbd>
+                  ) : (
+                    <button onClick={handleOpenChange}>
+                      <X size={16} />
+                    </button>
+                  )}
                 </div>
               </div>
             </DialogHeader>
