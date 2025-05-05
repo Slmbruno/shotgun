@@ -97,7 +97,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
             {flexRender(header.column.columnDef.header, header.getContext())}
 
             {isBeingSorted ? (
-              <div className={cn("shrink-0 space-y-0.5")} onClick={onSortClick}>
+              <button className={cn("shrink-0 space-y-0.5")} onClick={onSortClick}>
                 <TableChevronIcon
                   className={cn("fill-foreground transition-transform duration-150", {
                     "translate-y-1.5 rotate-180": sortDir === SortDir.ASC,
@@ -114,12 +114,12 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                     }
                   )}
                 />
-              </div>
+              </button>
             ) : header.column.getCanSort() ? (
-              <div className={cn("space-y-0.5")}>
+              <button className={cn("shrink-0 space-y-0.5")} onClick={onSortClick}>
                 <TableChevronIcon className="fill-muted-foreground shrink-0" />
                 <TableChevronIcon className="fill-muted-foreground shrink-0 rotate-180" />
-              </div>
+              </button>
             ) : null}
           </>
         )}
