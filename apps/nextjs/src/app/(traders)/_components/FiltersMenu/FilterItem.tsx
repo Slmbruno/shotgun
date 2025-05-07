@@ -47,13 +47,15 @@ const FilterItem = ({
         <Input
           type="number"
           value={inputValue}
-          disabled={!filter.isActive}
           inputClassname="text-right"
           sufix={filter.symbol}
           prefix={filterTypeLabelMap[filter.type]}
           onChange={(e) => {
+            if (!filter.isActive) {
+              onUpdate(index, "isActive", true)
+            }
+
             setInputValue(e.target.value)
-            onUpdate(index, "value", Number(e.target.value))
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
