@@ -60,7 +60,7 @@ const SpotTradersPage = () => {
           <SpotTable query={spotQuery} />
 
           <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-            <Card title="Filters" className="min-h-0 flex-1">
+            <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
                   <Filter className="stroke-muted-foreground size-3" />

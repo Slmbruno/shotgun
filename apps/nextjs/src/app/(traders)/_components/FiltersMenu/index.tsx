@@ -32,7 +32,7 @@ import { SpotFilterKey } from "@shotgun/types/spot"
 import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FilterItem from "./FilterItem"
-import ProtocolsDropdown from "./ProtocolsDropdown"
+import ProtocolsPopover from "./ProtocolsPopover"
 import SpotFilter from "./SpotFilter"
 
 type Props<T extends PerpsFilterKey | SpotFilterKey> = {
@@ -205,7 +205,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
             <p className="text-muted-foreground flex-1">Protocols</p>
 
             <div className="flex-1">
-              <ProtocolsDropdown
+              <ProtocolsPopover
                 selectedProtocols={selectedProtocols}
                 setSelectedProtocols={setSelectedProtocols}
               />

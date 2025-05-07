@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 
 import { cn } from "@shotgun/utils"
 
-export function DatePicker() {
+const DatePicker = () => {
   const [date, setDate] = useState<Date>()
 
   return (
@@ -34,3 +34,5 @@ export function DatePicker() {
     </Popover>
   )
 }
+
+export default DatePicker

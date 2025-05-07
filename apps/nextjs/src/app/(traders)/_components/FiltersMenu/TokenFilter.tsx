@@ -2,10 +2,9 @@ import React, { useState } from "react"
 import { ChevronUp } from "lucide-react"
 
 import { Image, Input } from "~/components/ui"
+import DatePicker from "~/components/ui/DatePicker"
 
 import { PerpToken } from "@shotgun/types/perps"
-
-import { DatePicker } from "./DatePicker"
 
 type Props = {
   token: PerpToken

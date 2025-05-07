@@ -14,7 +14,8 @@ type Props = {
   selectedProtocols: ProtocolKeys[]
   setSelectedProtocols: React.Dispatch<React.SetStateAction<ProtocolKeys[]>>
 }
-const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) => {
+
+const ProtocolsPopover = ({ selectedProtocols, setSelectedProtocols }: Props) => {
   return (
     <Popover>
       <PopoverTrigger
@@ -77,4 +78,4 @@ const ProtocolsDropdown = ({ selectedProtocols, setSelectedProtocols }: Props) =
   )
 }
 
-export default ProtocolsDropdown
+export default ProtocolsPopover
