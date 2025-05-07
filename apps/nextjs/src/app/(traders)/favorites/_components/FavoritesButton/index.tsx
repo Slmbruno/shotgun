@@ -75,22 +75,23 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, type }: 
     e.stopPropagation()
     e.preventDefault()
 
-    const addOrRemoveFavorite = () => {
-      if (favoriteTrader) {
-        deleteFavoriteMutation({ id: favoriteTrader._id })
-      } else {
-        createFavoriteMutation({ address: traderAddress })
-      }
-    }
-
     if (!profile) {
       toast.info("Login to proceed!")
       return
     }
 
     if (lists?.length === 0) {
-      addOrRemoveFavorite()
+      if (favoriteTrader) {
+        deleteFavoriteMutation({ id: favoriteTrader._id })
+      } else {
+        createFavoriteMutation({ address: traderAddress })
+      }
+
       return
+    }
+
+    if (!favoriteTrader) {
+      createFavoriteMutation({ address: traderAddress })
     }
 
     setIsOpen(!isOpen)
@@ -184,7 +185,7 @@ const FavoritesButton = ({ traderAddress, size = 20, tableContainerRef, type }: 
         </TooltipContent>
       </Tooltip>
 
-      {isOpen && favoriteTrader && (
+      {isOpen && (
         <FavoritesPopover
           traderAddress={traderAddress}
           type={type}

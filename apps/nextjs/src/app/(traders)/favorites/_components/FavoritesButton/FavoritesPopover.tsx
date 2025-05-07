@@ -23,7 +23,7 @@ type Props = {
   lists: FavoritesList[]
   selectedLists: Set<string>
   onListChange: (listId: string) => void
-  favoriteTrader: Favorite
+  favoriteTrader: Favorite | null
 }
 
 const FavoritesPopover = ({
@@ -54,15 +54,17 @@ const FavoritesPopover = ({
           <p>{formatAddress(traderAddress)}</p>
         </div>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => {
-            deleteFavoriteMutation({ id: favoriteTrader._id })
-          }}
-        >
-          <Trash size={16} />
-        </Button>
+        {favoriteTrader && (
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => {
+              deleteFavoriteMutation({ id: favoriteTrader._id })
+            }}
+          >
+            <Trash size={16} />
+          </Button>
+        )}
       </div>
 
       {lists.length > 5 && (

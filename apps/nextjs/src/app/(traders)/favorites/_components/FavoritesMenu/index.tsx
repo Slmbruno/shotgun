@@ -125,7 +125,7 @@ function List({ list, index, className, type }: ListProps) {
         </p>
       </div>
 
-      {index > 0 && <DeleteListDialog id={list._id} index={index} type={type} />}
+      {index > 0 && <DeleteListDialog list={list} index={index} type={type} />}
     </div>
   )
 }

@@ -13,7 +13,6 @@ import {
   DialogBody,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -21,23 +20,24 @@ import {
 } from "~/components/ui/Dialog"
 
 import { TraderType } from "@shotgun/types"
+import { FavoritesList } from "@shotgun/types/favorites"
 
 import { apiBaseUrl } from "~/constants"
 
 type Props = {
-  id: string
+  list: FavoritesList
   type: TraderType
   index: number
 }
 
-const DeleteListDialog = ({ type, id, index }: Props) => {
+const DeleteListDialog = ({ type, list, index }: Props) => {
   const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
 
   const deleteListMutation = useDeleteListMutation(apiBaseUrl, type)
 
   const onDelete = () => {
     deleteListMutation.mutate(
-      { id },
+      { id: list._id },
       {
         onSuccess: () => {
           if (listIdx === index) {
@@ -63,21 +63,24 @@ const DeleteListDialog = ({ type, id, index }: Props) => {
             <Trash className="stroke-muted-foreground size-4" />
             Delete List
           </DialogTitle>
-          <DialogDescription>
-            You will lose all custom settings you might have set this far.
-          </DialogDescription>
         </DialogHeader>
 
         <DialogBody>
-          <p>Are you sure you want to delete this list?</p>
+          <p className="text-center">
+            Are you sure you want to delete “{list.name}” favorites list?
+          </p>
         </DialogBody>
 
-        <DialogFooter className="border-none">
+        <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="outline">Cancel</Button>
           </DialogClose>
           <DialogClose asChild>
-            <Button onClick={onDelete} disabled={deleteListMutation.isPending}>
+            <Button
+              onClick={onDelete}
+              variant="destructive"
+              disabled={deleteListMutation.isPending}
+            >
               Delete
             </Button>
           </DialogClose>

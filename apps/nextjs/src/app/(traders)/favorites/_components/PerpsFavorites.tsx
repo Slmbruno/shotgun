@@ -32,7 +32,13 @@ const PerpsFavorites = () => {
   const traderAddresses = useMemo(() => {
     const selectedList = lists?.[listIdx - 1] ?? null
 
-    return selectedList ? selectedList.favorites : favorites?.map((list) => list.wallet)
+    if (selectedList) {
+      const ids = selectedList.favorites
+
+      return favorites?.filter((list) => ids.includes(list._id)).map((list) => list.wallet)
+    }
+
+    return favorites?.map((list) => list.wallet)
   }, [favorites, listIdx, lists])
 
   const tradersQuery = useTradersQuery(
