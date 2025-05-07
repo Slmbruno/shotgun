@@ -1,7 +1,5 @@
 "use client"
 
-import Head from "next/head"
-
 import useFavoritesQueryState from "./_hooks/useFavoritesQueryState"
 
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
@@ -16,10 +14,6 @@ const FavoritesPage = () => {
 
   return (
     <div className="flex size-full flex-col lg:gap-3 lg:px-6 lg:pt-2 lg:pb-6">
-      <Head>
-        <title>Favorites</title>
-      </Head>
-
       <div className="flex items-center justify-between px-4">
         <MainTab
           role="trade-sheet-tab"

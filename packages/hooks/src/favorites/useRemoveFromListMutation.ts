@@ -25,10 +25,10 @@ const useRemoveFromListMutation = (baseUrl: string, args: RemoveFromListMutation
 
   return useMutation<FavoritesList[], unknown, InputArgs, FavoritesList[]>({
     mutationFn: async ({ id, favorite_id }) => {
-      const url = new URL(`${baseUrl}/favorites/lists/${id}/delete-favorite`)
+      const url = new URL(`${baseUrl}/favorites/lists/${id}/remove-favorite`)
 
       const res = await fetch(url.toString(), {
-        method: "DELETE",
+        method: "POST",
         headers: {
           accept: "application/json",
           "Content-Type": "application/json",

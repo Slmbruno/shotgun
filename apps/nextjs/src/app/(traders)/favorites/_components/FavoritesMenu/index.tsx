@@ -1,16 +1,18 @@
 "use client"
 
-import React, { useState } from "react"
+import React from "react"
 import { useMutationState } from "@tanstack/react-query"
-import { Ellipsis, Plus } from "lucide-react"
 import { parseAsInteger, useQueryState } from "nuqs"
 
 import useFavoritesQueryState from "../../_hooks/useFavoritesQueryState"
-import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
+import {
+  useGetAllFavoritesQuery,
+  useGetAllListsQuery,
+  useUpdateListMutation,
+} from "@shotgun/hooks/favorites"
 
 import LoginButton from "~/components/LoginButton"
-import { DialogTrigger } from "~/components/ui/Dialog"
-import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
+import InlineEditableText from "~/components/ui/InlineEditableText"
 
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
@@ -18,9 +20,7 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
-import AddListDialog from "./AddListDialog"
 import DeleteListDialog from "./DeleteListDialog"
-import RenameListDialog from "./RenameListDialog"
 
 const Indicator = () => (
   <div className="bg-primary absolute top-1/2 left-0 h-9 w-1 -translate-y-1/2 rounded-r-md" />
@@ -48,22 +48,13 @@ const FavoritesMenu = () => {
     )
 
   return (
-    <div className="mt-14 flex h-full w-full flex-col lg:mt-0">
-      <AddListDialog type={traderType}>
-        <DialogTrigger asChild className="w-full">
-          <button className="border-border flex w-full items-center gap-3 border-y px-4 py-[10px]">
-            <Plus size={16} />
-            <p className="font-medium">Create new list</p>
-          </button>
-        </DialogTrigger>
-      </AddListDialog>
-
+    <div className="flex h-full w-full flex-col lg:mt-0">
       <List
         type={traderType}
         index={0}
         list={{
-          _id: "All",
-          name: "All",
+          _id: "All Favorites",
+          name: "All Favorites",
           type: traderType,
           favorites: favorites?.map((e) => e.wallet) ?? [], // TODO check
         }}
@@ -100,9 +91,7 @@ type ListProps = {
 }
 
 function List({ list, index, className, type }: ListProps) {
-  const [isOpen, setIsOpen] = useState(false)
   const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
-
   //TODO
   const variables = useMutationState<FavoritesList>({
     filters: { mutationKey: ["updateFavoritesListMutation"], status: "pending" },
@@ -110,6 +99,8 @@ function List({ list, index, className, type }: ListProps) {
   })
 
   const isUpdating = variables.length > 0 && variables[0]?._id === list._id
+
+  const updateListMutation = useUpdateListMutation(apiBaseUrl)
 
   return (
     <div
@@ -124,40 +115,17 @@ function List({ list, index, className, type }: ListProps) {
       )}
     >
       {listIdx === index && <Indicator />}
-
       <div className="space-y-1">
-        <p className={cn("text-muted-foreground", isUpdating ? "opacity-50" : "")}>
-          {isUpdating ? variables[0]?.name : list.name}
-        </p>
+        <InlineEditableText
+          text={isUpdating ? (variables[0]?.name ?? "") : list.name}
+          onUpdate={(value) => updateListMutation.mutate({ id: list._id, name: value })}
+        />
         <p className="text-muted-foreground">
           {list.favorites.length} Trader{list.favorites.length === 1 ? "" : "s"}
         </p>
       </div>
 
-      {index > 0 && (
-        <Popover open={isOpen} onOpenChange={setIsOpen}>
-          <PopoverTrigger onClick={(e) => e.stopPropagation()} className="group p-[10px]">
-            <Ellipsis size={16} className="stroke-muted-foreground group-hover:stroke-white" />
-          </PopoverTrigger>
-
-          <PopoverContent align="end" className="p-1!">
-            <div className="flex flex-col">
-              <RenameListDialog
-                id={list._id}
-                name={list.name}
-                onSubmitClick={() => setIsOpen(false)}
-              />
-
-              <DeleteListDialog
-                id={list._id}
-                index={index}
-                type={type}
-                onSubmitClick={() => setIsOpen(false)}
-              />
-            </div>
-          </PopoverContent>
-        </Popover>
-      )}
+      {index > 0 && <DeleteListDialog id={list._id} index={index} type={type} />}
     </div>
   )
 }

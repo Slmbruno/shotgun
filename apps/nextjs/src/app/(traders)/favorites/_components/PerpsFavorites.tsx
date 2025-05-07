@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { Sparkles, Star } from "lucide-react"
+import { Sparkles } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import {
@@ -19,7 +19,7 @@ import { TraderType } from "@shotgun/types"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import FavoritesMenu from "./FavoritesMenu"
+import FavoritesCard from "./FavoritesCard"
 
 const PerpsFavorites = () => {
   const [{ tier, listIdx, protocols, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
@@ -58,31 +58,13 @@ const PerpsFavorites = () => {
     activity_feed_limit: 10,
   })
 
-  return (
-    <div className="flex min-h-0 flex-1 gap-2">
-      {isDesktop ? (
+  if (isDesktop) {
+    return (
+      <div className="flex min-h-0 flex-1 gap-2">
         <PerpsTable query={tradersQuery} isEmpty={traderAddresses?.length === 0} />
-      ) : (
-        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
-          {tradersQuery.isLoading
-            ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
-            : tradersQuery.data?.response.map((trader, index) => (
-                <PerpsCard key={index} data={trader} />
-              ))}
-        </div>
-      )}
 
-      {isDesktop && (
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-          <Card title="My Favorites Lists" className="min-h-0 flex-1">
-            <CardHeader>
-              <CardTitle>
-                <Star className="stroke-muted-foreground size-4" />
-                My Favorites Lists
-              </CardTitle>
-            </CardHeader>
-            <FavoritesMenu />
-          </Card>
+          <FavoritesCard />
 
           <Card title="Insights" className="min-h-0 flex-1">
             <CardHeader>
@@ -91,10 +73,21 @@ const PerpsFavorites = () => {
                 Insights
               </CardTitle>
             </CardHeader>
+
             <TraderInsights query={insightsQuery} />
           </Card>
         </div>
-      )}
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
+      {tradersQuery.isLoading
+        ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
+        : tradersQuery.data?.response.map((trader, index) => (
+            <PerpsCard key={index} data={trader} />
+          ))}
     </div>
   )
 }

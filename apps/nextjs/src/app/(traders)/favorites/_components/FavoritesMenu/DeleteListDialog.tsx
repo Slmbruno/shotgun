@@ -7,8 +7,10 @@ import { parseAsInteger, useQueryState } from "nuqs"
 import { useDeleteListMutation } from "@shotgun/hooks/favorites"
 
 import { Button } from "~/components/ui"
+import { buttonVariants } from "~/components/ui/Button"
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -25,11 +27,10 @@ import { apiBaseUrl } from "~/constants"
 type Props = {
   id: string
   type: TraderType
-  onSubmitClick: () => void
   index: number
 }
 
-const DeleteListDialog = ({ type, id, onSubmitClick, index }: Props) => {
+const DeleteListDialog = ({ type, id, index }: Props) => {
   const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
 
   const deleteListMutation = useDeleteListMutation(apiBaseUrl, type)
@@ -42,8 +43,6 @@ const DeleteListDialog = ({ type, id, onSubmitClick, index }: Props) => {
           if (listIdx === index) {
             void setListIdx(0)
           }
-
-          onSubmitClick()
         },
       }
     )
@@ -53,10 +52,9 @@ const DeleteListDialog = ({ type, id, onSubmitClick, index }: Props) => {
     <Dialog>
       <DialogTrigger
         onClick={(e) => e.stopPropagation()}
-        className="text-muted-foreground hover:text-foreground flex items-center justify-between gap-2 rounded-md p-3 hover:bg-white/[0.02]"
+        className={buttonVariants({ variant: "ghost", size: "icon" })}
       >
-        <p className="text-destructive">Delete</p>
-        <Trash size={16} className="stroke-destructive" />
+        <Trash size={16} />
       </DialogTrigger>
 
       <DialogContent>
@@ -69,6 +67,10 @@ const DeleteListDialog = ({ type, id, onSubmitClick, index }: Props) => {
             You will lose all custom settings you might have set this far.
           </DialogDescription>
         </DialogHeader>
+
+        <DialogBody>
+          <p>Are you sure you want to delete this list?</p>
+        </DialogBody>
 
         <DialogFooter className="border-none">
           <DialogClose asChild>

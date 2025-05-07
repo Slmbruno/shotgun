@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { Sparkles, Star } from "lucide-react"
+import { Sparkles } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -18,7 +18,7 @@ import { ChainKeys } from "@shotgun/types/chains"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
 import mockdata2 from "../mockdata2.json"
-import FavoritesMenu from "./FavoritesMenu"
+import FavoritesCard from "./FavoritesCard"
 
 const SpotFavorites = () => {
   const [{ listIdx, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
@@ -54,15 +54,7 @@ const SpotFavorites = () => {
       <SpotTable query={spotsQuery} isEmpty={traderAddresses?.length === 0} />
 
       <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-        <Card title="My Favorites Lists" className="min-h-0 flex-1">
-          <CardHeader>
-            <CardTitle>
-              <Star className="stroke-muted-foreground size-4" />
-              My Favorites Lists
-            </CardTitle>
-          </CardHeader>
-          <FavoritesMenu />
-        </Card>
+        <FavoritesCard />
 
         <FeatureEnabled featureFlag="QA_TESTING">
           <Card title="Top Buys (7d)" className="min-h-0 flex-1">

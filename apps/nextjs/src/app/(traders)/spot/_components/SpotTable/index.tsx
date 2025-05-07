@@ -49,8 +49,6 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
 
   const { mutate: markAsSeen } = useSaveSeenWalletMutation(apiBaseUrl)
 
-  // const tableContainerRef = useRef<HTMLDivElement>(null)
-
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
   )
@@ -148,7 +146,6 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
         </TableHeader>
       </table>
 
-      {/* <TableContainerProvider tableContainerRef={tableContainerRef}> */}
       <Table>
         <TableBody>
           {table.getRowModel().rows.length ? (
@@ -178,7 +175,6 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
             <TableFallback colSpan={columns.length} />
           )}
         </TableBody>
-        {/* </TableContainerProvider> */}
       </Table>
 
       <TableFooter
