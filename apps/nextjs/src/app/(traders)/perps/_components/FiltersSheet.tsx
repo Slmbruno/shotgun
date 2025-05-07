@@ -32,7 +32,7 @@ const FiltersSheet = <T extends PerpsFilterKey | SpotFilterKey>({
         <Filter size={16} className="stroke-primary" />
       </DialogTrigger>
 
-      <DialogContent width="full" className="p-0!">
+      <DialogContent width="mobile">
         <FiltersMenu
           modal
           filters={filters}
