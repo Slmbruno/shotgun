@@ -69,7 +69,7 @@ const PerpsCard = ({ data }: Props) => {
 
           <FavoritesButton
             traderAddress={data.wallet_address}
-            size={12}
+            size={16}
             type={TraderType.PERPS}
             tableType="perps"
           />

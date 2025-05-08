@@ -12,13 +12,6 @@ import SpotCard, { SkeletonSpotCard } from "./_components/SpotCard"
 import SpotTable from "./_components/SpotTable"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select"
 
 import { SPOT_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { ChainKeys } from "@shotgun/types/chains"
@@ -28,7 +21,7 @@ import { spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const SpotTradersPage = () => {
-  const [{ tab, sortBy, sortDir, tier, page, pageSize }, setParams] = useSpotQueryState()
+  const [{ sortBy, sortDir, tier, page, pageSize }] = useSpotQueryState()
 
   const isDesktop = useIsDesktop()
 
@@ -84,18 +77,7 @@ const SpotTradersPage = () => {
   return (
     <div className="flex size-full flex-col">
       <div className="border-border flex items-center justify-between border-b p-2 lg:p-0">
-        <Select
-          defaultValue={tab}
-          onValueChange={(val) => setParams({ tab: val as "discovery" | "favorites" })}
-        >
-          <SelectTrigger size="sm" className="border-none">
-            <SelectValue placeholder="Sort by" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="discovery">Spot Discovery</SelectItem>
-            <SelectItem value="favorites">Spot Favorites</SelectItem>
-          </SelectContent>
-        </Select>
+        <p className="p-2 font-medium">Spot Discovery</p>
 
         <div className="flex">
           <FeatureEnabled featureFlag="QA_TESTING">

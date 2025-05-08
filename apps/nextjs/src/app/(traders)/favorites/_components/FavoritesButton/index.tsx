@@ -159,7 +159,7 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
       <DrawerTrigger
-        className="p-2"
+        className="grid size-4 place-content-center"
         disabled={isLoadingLists || isLoadingFavorites}
         onClick={(e) => handleFavoritesClick(e)}
       >
