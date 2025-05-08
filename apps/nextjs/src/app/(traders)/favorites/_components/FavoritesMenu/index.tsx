@@ -110,7 +110,7 @@ function List({ list, index, className, type }: ListProps) {
         { "border-t border-white/5": index !== 0 },
         listIdx === index
           ? "from-primary/[0.06] to-background/0 bg-linear-to-r"
-          : "hover:bg-hover cursor-pointer",
+          : "hover:bg-accent cursor-pointer",
         className
       )}
     >

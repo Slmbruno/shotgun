@@ -13,7 +13,6 @@ import {
 } from "@shotgun/hooks/favorites"
 import { useScrollRef } from "~/hooks/useScrollRef"
 
-import { buttonVariants } from "~/components/ui/Button"
 import { PopoverTrigger } from "~/components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -22,7 +21,6 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FavoritesPopover from "./FavoritesPopover"
 
 type Props = {
@@ -36,8 +34,6 @@ type Props = {
 
 const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
-
-  const isDesktop = useIsDesktop()
 
   const profile = useAccountStore((s) => s.profile)
 
@@ -117,17 +113,14 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
         <TooltipTrigger asChild>
           <PopoverTrigger
             disabled={isLoadingLists || isLoadingFavorites}
-            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), {
-              "size-4! p-0!": !isDesktop,
-            })}
-            asChild
+            className={cn("grid size-9 place-items-center")}
             onClick={(e) => handleFavoritesClick(e)}
           >
             <Star
               size={size}
-              className={cn({
-                ["stroke-input fill-background/[0.01] shrink-0"]: !favoriteTrader,
-                ["fill-primary/20 stroke-primary shrink-0"]: favoriteTrader,
+              className={cn("shrink-0", {
+                ["stroke-input fill-background/10 hover:fill-accent"]: !favoriteTrader,
+                ["fill-primary/10 hover:fill-primary/20 stroke-primary"]: favoriteTrader,
               })}
             />
           </PopoverTrigger>

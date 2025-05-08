@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react"
-import { Plus, Search } from "lucide-react"
+import { Plus, Search, Star } from "lucide-react"
 
 import {
   useAddToListMutation,
@@ -91,7 +91,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
 
   return (
     <PopoverContent align="start" className="h-80" onClick={(e) => e.stopPropagation()}>
-      <p className="border-border border-b px-3 py-2">Saved In</p>
+      <p className="border-border border-b px-3 py-2 text-xs font-medium">Saved In</p>
 
       {lists.length > 5 && (
         <div className="border-border border-b p-2">
@@ -123,17 +123,20 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
         }}
       />
 
-      <div className="bg-accent flex items-center justify-between py-1 pr-1 pl-3">
-        <p>My lists</p>
+      <div className="border-border flex items-center justify-between border-y py-1 pr-1 pl-3">
+        <div className="flex items-center gap-1.5">
+          <Star size={16} className="stroke-muted-foreground" />
+          <p className="text-xs font-medium">My Favorites Lists</p>
+        </div>
 
         <AddListDialog type={type}>
           <DialogTrigger className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
-            <Plus size={16} />
+            <Plus size={16} className="stroke-foreground" />
           </DialogTrigger>
         </AddListDialog>
       </div>
 
-      <div className="custom-scrollbar divide-border flex flex-1 flex-col divide-y overflow-auto">
+      <div className="custom-scrollbar flex flex-1 flex-col overflow-auto">
         {filteredLists.map((list) => (
           <ListItem
             key={list._id}
@@ -164,7 +167,7 @@ function ListItem({
 }) {
   return (
     <div className="flex items-center justify-between rounded-sm px-3 py-2">
-      <div className="space-y-1 text-left">
+      <div className="space-y-1 text-left text-xs">
         <p>{list.name}</p>
         <p className="text-muted-foreground">{list.favorites.length} Traders</p>
       </div>
