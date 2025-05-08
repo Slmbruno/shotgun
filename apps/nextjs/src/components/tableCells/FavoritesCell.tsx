@@ -27,6 +27,7 @@ const FavoritesCell = ({ data }: Props) => {
       type={"number_buys" in data ? TraderType.SPOT : TraderType.PERPS}
       size={16}
       traderAddress={data.wallet_address}
+      tableType={"number_buys" in data ? "spot" : "perps"}
     />
   )
 }

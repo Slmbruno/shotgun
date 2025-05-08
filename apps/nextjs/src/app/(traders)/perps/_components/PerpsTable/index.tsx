@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo } from "react"
+import React, { createContext, useCallback, useEffect, useMemo, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { UseQueryResult } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
@@ -39,11 +39,15 @@ type Props = {
   isEmpty?: boolean
 }
 
+export const PerpsTableScrollRefContext =
+  createContext<React.RefObject<HTMLDivElement | null> | null>(null)
+
 const PerpsTable = ({ query, isEmpty = false }: Props) => {
   const [{ page, pageSize, sortBy, sortDir }, setParams] = usePerpsQueryState()
 
-  const router = useRouter()
+  const scrollRef = useRef<HTMLDivElement>(null)
 
+  const router = useRouter()
   const authToken = useAccountStore((s) => s.authToken)
   const pagination = usePerpsStore((s) => s.pagination)
   const { resetPagination } = usePerpsStore((s) => s.actions)
@@ -133,73 +137,75 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
   }
 
   return (
-    <TableWrapper>
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  sortBy={sortBy}
-                  sortDir={sortDir}
-                  onSortClick={() => onHeaderClick(header.id)}
-                  className={cn({
-                    "w-8": header.id === "Favorites",
-                    "min-w-28 flex-1": header.id === "Copy",
-                    "min-w-36 flex-1": header.id !== "Copy" && header.id !== "Favorites",
-                    "justify-end":
-                      header.id !== "Trader" && header.id !== "Copy" && header.id !== "Favorites",
-                  })}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
-
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+    <PerpsTableScrollRefContext.Provider value={scrollRef}>
+      <TableWrapper>
+        <table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <HeaderTableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead
+                    key={header.id}
+                    header={header}
+                    sortBy={sortBy}
+                    sortDir={sortDir}
+                    onSortClick={() => onHeaderClick(header.id)}
                     className={cn({
-                      "min-w-28 flex-1": cell.column.id === "Copy",
-                      "min-w-36 flex-1":
-                        cell.column.id !== "Copy" && cell.column.id !== "Favorites",
-                      "p-0!": cell.column.id === "Favorites",
+                      "w-8": header.id === "Favorites",
+                      "min-w-28 flex-1": header.id === "Copy",
+                      "min-w-36 flex-1": header.id !== "Copy" && header.id !== "Favorites",
                       "justify-end":
-                        cell.column.id !== "Trader" &&
-                        cell.column.id !== "Copy" &&
-                        cell.column.id !== "Favorites",
+                        header.id !== "Trader" && header.id !== "Copy" && header.id !== "Favorites",
                     })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
+                  />
                 ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </Table>
+              </HeaderTableRow>
+            ))}
+          </TableHeader>
+        </table>
 
-      <TableFooter
-        page={page}
-        pageSize={pageSize}
-        pageCap={2}
-        isLoading={isLoading}
-        total={tableData?.total}
-        hasData={Boolean(tableData)}
-        setParams={setParams}
-      />
-    </TableWrapper>
+        <Table wrapperRef={scrollRef}>
+          <TableBody>
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                      className={cn({
+                        "min-w-28 flex-1": cell.column.id === "Copy",
+                        "min-w-36 flex-1":
+                          cell.column.id !== "Copy" && cell.column.id !== "Favorites",
+                        "p-0!": cell.column.id === "Favorites",
+                        "justify-end":
+                          cell.column.id !== "Trader" &&
+                          cell.column.id !== "Copy" &&
+                          cell.column.id !== "Favorites",
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
+            )}
+          </TableBody>
+        </Table>
+
+        <TableFooter
+          page={page}
+          pageSize={pageSize}
+          pageCap={2}
+          isLoading={isLoading}
+          total={tableData?.total}
+          hasData={Boolean(tableData)}
+          setParams={setParams}
+        />
+      </TableWrapper>
+    </PerpsTableScrollRefContext.Provider>
   )
 }
 

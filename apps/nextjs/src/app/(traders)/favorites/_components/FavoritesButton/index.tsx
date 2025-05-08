@@ -1,6 +1,6 @@
 "useClient"
 
-import React, { MouseEvent, useMemo, useState } from "react"
+import React, { MouseEvent, useEffect, useMemo, useState } from "react"
 import { Popover } from "@radix-ui/react-popover"
 import { Star } from "lucide-react"
 import { toast } from "sonner"
@@ -11,6 +11,7 @@ import {
   useGetAllFavoritesQuery,
   useGetAllListsQuery,
 } from "@shotgun/hooks/favorites"
+import { useScrollRef } from "~/hooks/useScrollRef"
 
 import { buttonVariants } from "~/components/ui/Button"
 import { PopoverTrigger } from "~/components/ui/Popover"
@@ -30,9 +31,10 @@ type Props = {
   size?: number
   type: TraderType
   variant?: "default" | "muted"
+  tableType: "perps" | "spot"
 }
 
-const FavoritesButton = ({ traderAddress, size = 20, type }: Props) => {
+const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
   const isDesktop = useIsDesktop()
@@ -93,6 +95,21 @@ const FavoritesButton = ({ traderAddress, size = 20, type }: Props) => {
 
     return "Manage Favorites"
   }
+
+  const scrollRef = useScrollRef(tableType)
+
+  useEffect(() => {
+    const scrollableDiv = scrollRef?.current
+
+    if (!scrollableDiv) return
+
+    const handleScroll = () => {
+      setIsOpen(false)
+    }
+
+    scrollableDiv.addEventListener("scroll", handleScroll)
+    return () => scrollableDiv.removeEventListener("scroll", handleScroll)
+  }, [scrollRef])
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>

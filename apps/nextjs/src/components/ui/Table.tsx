@@ -23,11 +23,14 @@ import Skeleton from "./Skeleton"
 const TableWrapper = ({
   children,
   className = "",
+  ref,
 }: {
   children: React.ReactNode
   className?: string
+  ref?: React.RefObject<HTMLDivElement | null>
 }) => (
   <div
+    ref={ref}
     className={cn(
       "bg-card border-border relative flex size-full flex-col overflow-auto border lg:rounded-md",
       className
@@ -40,9 +43,15 @@ TableWrapper.displayName = "TableWrapper"
 
 const Table = React.forwardRef<
   HTMLTableElement,
-  React.HTMLAttributes<HTMLTableElement> & { wrapperClassname?: string }
->(({ className, wrapperClassname = "", ...props }, ref) => (
-  <div className={cn("custom-scrollbar relative size-full overflow-auto", wrapperClassname)}>
+  React.HTMLAttributes<HTMLTableElement> & {
+    wrapperClassname?: string
+    wrapperRef?: React.RefObject<HTMLDivElement | null>
+  }
+>(({ className, wrapperClassname = "", wrapperRef, ...props }, ref) => (
+  <div
+    ref={wrapperRef}
+    className={cn("custom-scrollbar relative size-full overflow-auto", wrapperClassname)}
+  >
     <table
       ref={ref}
       className={cn("size-full caption-bottom border-collapse", className)}
