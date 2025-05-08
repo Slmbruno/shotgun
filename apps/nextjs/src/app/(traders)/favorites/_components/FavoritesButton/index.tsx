@@ -61,7 +61,6 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
   }, [favorites, traderAddress])
 
   const handleFavoritesClick = (e: MouseEvent<HTMLButtonElement>) => {
-    console.log("handleFavoritesClick", e)
     e.preventDefault()
     e.stopPropagation()
 

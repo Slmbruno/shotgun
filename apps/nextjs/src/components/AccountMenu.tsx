@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import Link from "next/link"
-import { CircleUserRound } from "lucide-react"
+import { CircleUserRound, LogOut, Megaphone, Settings, Star, WalletCards } from "lucide-react"
 
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -13,6 +13,7 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/DropdownMenu"
 
@@ -35,22 +36,32 @@ const AccountMenu = () => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-56" align="end">
+        <div className="space-y-1 px-2.5 py-2 text-sm">
+          <p>{profile.email}</p>
+          <p className="text-muted-foreground">{profile.email}</p>
+        </div>
+
         <DropdownMenuItem asChild>
           <Link href="/settings">
             <span>Account Settings</span>
+            <Settings size={16} className="stroke-muted-foreground" />
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuGroup>
+        <DropdownMenuSeparator />
+
+        <DropdownMenuGroup className="flex flex-col gap-2">
           <DropdownMenuItem asChild>
             <Link href="/favorites">
               <span>Favorites</span>
+              <Star size={16} className="stroke-muted-foreground" />
             </Link>
           </DropdownMenuItem>
 
           <DropdownMenuItem asChild>
             <Link href="/settings?tab=wallet-management">
               <span>Manage Wallets</span>
+              <WalletCards size={16} className="stroke-muted-foreground" />
             </Link>
           </DropdownMenuItem>
 
@@ -65,12 +76,16 @@ const AccountMenu = () => {
           <DropdownMenuItem asChild>
             <Link href="/referrals">
               <span>Referrals</span>
+              <Megaphone size={16} className="stroke-muted-foreground" />
             </Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
+        <DropdownMenuSeparator />
+
         <DropdownMenuItem onClick={() => setIsLogoutDialogOpen(true)}>
           <span>Log out</span>
+          <LogOut size={16} className="stroke-muted-foreground" />
         </DropdownMenuItem>
       </DropdownMenuContent>
 
