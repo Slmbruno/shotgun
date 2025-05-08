@@ -17,7 +17,7 @@ const FavoritesCard = () => {
 
   return (
     <Card title="My Favorites Lists" className="min-h-0 flex-1">
-      <CardHeader>
+      <CardHeader className="py-2!">
         <CardTitle>
           <Star className="stroke-muted-foreground size-4" />
           My Favorites Lists

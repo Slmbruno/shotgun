@@ -109,12 +109,13 @@ function List({ list, index, className, type }: ListProps) {
         "relative flex items-center justify-between gap-4 px-4 py-[10px]",
         { "border-t border-white/5": index !== 0 },
         listIdx === index
-          ? "bg-linear-to-r from-[rgba(255,255,255,0.02)] to-[rgba(25,24,46,0)]"
+          ? "from-primary/[0.06] to-background/0 bg-linear-to-r"
           : "hover:bg-hover cursor-pointer",
         className
       )}
     >
       {listIdx === index && <Indicator />}
+
       <div className="space-y-1">
         <InlineEditableText
           text={isUpdating ? (variables[0]?.name ?? "") : list.name}

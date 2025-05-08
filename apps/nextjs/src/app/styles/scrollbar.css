@@ -1,7 +1,7 @@
-.custom-scrollbar {
-  /*reserve scrollbar space to prevent layout shifts */
+/* .custom-scrollbar {
+  /*reserve scrollbar space to prevent layout shifts
   scrollbar-gutter: stable;
-}
+} */
 
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;

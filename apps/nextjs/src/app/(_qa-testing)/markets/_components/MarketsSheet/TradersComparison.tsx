@@ -70,8 +70,8 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
           className,
           "flex w-full items-center",
           long > short
-            ? "from-primary/[0.06] lg:from-primary/[0.02] to-background/0 bg-gradient-to-r"
-            : "from-background/0 to-primary/[0.06] lg:to-primary/[0.02] bg-gradient-to-r"
+            ? "from-primary/[0.06] to-background/0 bg-gradient-to-r"
+            : "from-background/0 to-primary/[0.06] bg-gradient-to-r"
         )}
       >
         <div className="flex size-full items-center text-right font-medium">

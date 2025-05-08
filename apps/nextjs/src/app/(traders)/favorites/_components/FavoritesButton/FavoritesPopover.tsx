@@ -1,9 +1,13 @@
 import React, { useMemo, useState } from "react"
-import { Plus, Search, Trash } from "lucide-react"
+import { Plus, Search } from "lucide-react"
 
-import { useDeleteFavoriteMutation } from "@shotgun/hooks/favorites"
+import {
+  useAddToListMutation,
+  useDeleteFavoriteMutation,
+  useGetAllFavoritesQuery,
+  useRemoveFromListMutation,
+} from "@shotgun/hooks/favorites"
 
-import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
 import { Checkbox, Input } from "~/components/ui"
 import Button, { buttonVariants } from "~/components/ui/Button"
 import { DialogTrigger } from "~/components/ui/Dialog"
@@ -12,7 +16,6 @@ import { PopoverContent } from "~/components/ui/Popover"
 import { TraderType } from "@shotgun/types"
 import { Favorite, FavoritesList } from "@shotgun/types/favorites"
 import { cn } from "@shotgun/utils"
-import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
 import AddListDialog from "../FavoritesMenu/AddListDialog"
@@ -21,22 +24,28 @@ type Props = {
   traderAddress: string
   type: TraderType
   lists: FavoritesList[]
-  selectedLists: Set<string>
-  onListChange: (listId: string) => void
   favoriteTrader: Favorite | null
+  onClose: () => void
 }
 
-const FavoritesPopover = ({
-  traderAddress,
-  type,
-  lists,
-  selectedLists,
-  onListChange,
-  favoriteTrader,
-}: Props) => {
+const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
   const [inputValue, setInputValue] = useState("")
+  const [isChecked, setIsChecked] = useState(true)
+
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
 
   const { mutate: deleteFavoriteMutation } = useDeleteFavoriteMutation(apiBaseUrl, { type })
+  const { mutate: addUserToListMutation } = useAddToListMutation(apiBaseUrl, { type })
+  const { mutate: deleteUserFromListMutation } = useRemoveFromListMutation(apiBaseUrl, { type })
+
+  const initiallySelectedLists = useMemo(() => {
+    return new Set(
+      lists
+        .filter((list) => list.favorites.includes(favoriteTrader?._id ?? ""))
+        .map((list) => list._id)
+    )
+  }, [lists, favoriteTrader?._id])
+  const [selectedLists, setSelectedLists] = useState<Set<string>>(initiallySelectedLists)
 
   const filteredLists = useMemo(
     () =>
@@ -46,26 +55,43 @@ const FavoritesPopover = ({
     [lists, inputValue]
   )
 
+  const handleListChange = (listId: string) => {
+    setSelectedLists((prev) => {
+      const next = new Set(prev)
+      if (next.has(listId)) {
+        next.delete(listId)
+      } else {
+        next.add(listId)
+      }
+      return next
+    })
+  }
+
+  const handleSave = () => {
+    if (favoriteTrader) {
+      lists.forEach((list) => {
+        const isSelected = selectedLists.has(list._id)
+        const wasInitiallySelected = initiallySelectedLists.has(list._id)
+        const mutationArgs = { id: list._id, favorite_id: favoriteTrader._id }
+
+        if (isSelected && !wasInitiallySelected) {
+          addUserToListMutation(mutationArgs)
+        } else if (!isSelected && wasInitiallySelected) {
+          deleteUserFromListMutation(mutationArgs)
+        }
+      })
+    }
+
+    if (!isChecked) {
+      deleteFavoriteMutation({ id: favoriteTrader?._id ?? "" })
+    }
+
+    onClose()
+  }
+
   return (
     <PopoverContent align="start" className="h-80" onClick={(e) => e.stopPropagation()}>
-      <div className="border-border flex items-center justify-between border-b px-3 py-2">
-        <div className="flex items-center gap-2">
-          <UserAvatar size={32} address={traderAddress} volume={0} hasOpenTrade={false} />
-          <p>{formatAddress(traderAddress)}</p>
-        </div>
-
-        {favoriteTrader && (
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => {
-              deleteFavoriteMutation({ id: favoriteTrader._id })
-            }}
-          >
-            <Trash size={16} />
-          </Button>
-        )}
-      </div>
+      <p className="border-border border-b px-3 py-2">Saved In</p>
 
       {lists.length > 5 && (
         <div className="border-border border-b p-2">
@@ -78,11 +104,31 @@ const FavoritesPopover = ({
         </div>
       )}
 
-      <div className="p-2">
+      <ListItem
+        list={{
+          _id: "All Favorites",
+          name: "All Favorites",
+          type: "PERPS",
+          favorites: favorites?.map((favorite) => favorite._id) ?? [],
+        }}
+        isChecked={isChecked}
+        onChange={() => {
+          if (isChecked) {
+            setIsChecked(false)
+            setSelectedLists(new Set())
+            return
+          }
+
+          setIsChecked(true)
+        }}
+      />
+
+      <div className="bg-accent flex items-center justify-between py-1 pr-1 pl-3">
+        <p>My lists</p>
+
         <AddListDialog type={type}>
-          <DialogTrigger className={cn(buttonVariants({ variant: "outline" }), "w-full")}>
-            <Plus size={16} className="stroke-text-secondary" />
-            <p>New list</p>
+          <DialogTrigger className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
+            <Plus size={16} />
           </DialogTrigger>
         </AddListDialog>
       </div>
@@ -93,9 +139,15 @@ const FavoritesPopover = ({
             key={list._id}
             list={list}
             isChecked={selectedLists.has(list._id)}
-            onChange={onListChange}
+            onChange={handleListChange}
           />
         ))}
+      </div>
+
+      <div className="border-border border-t p-2">
+        <Button variant="outline" className="w-full" onClick={handleSave}>
+          Save
+        </Button>
       </div>
     </PopoverContent>
   )
