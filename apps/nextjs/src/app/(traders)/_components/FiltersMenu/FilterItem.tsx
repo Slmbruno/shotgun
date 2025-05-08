@@ -56,6 +56,7 @@ const FilterItem = ({
             }
 
             setInputValue(e.target.value)
+            onUpdate(index, "value", Number(e.target.value))
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter") {

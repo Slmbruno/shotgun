@@ -94,18 +94,11 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
       return JSON.stringify(arr1) === JSON.stringify(arr2)
     }
 
-    const haveFiltersChanged = !deepCompareFilters(filterState, activeFilters)
-    const haveProtocolChanged = !selectedProtocols.every((entry) => protocols.includes(entry))
-    const haveProtocolsLengthChanged = selectedProtocols.length !== protocols.length
-    const hasTierChanged = selectedTier !== tier
-    const hasOpenOrdersChanged = isOpenOrders !== openOrders
-
     return (
-      haveFiltersChanged ||
-      hasOpenOrdersChanged ||
-      hasTierChanged ||
-      haveProtocolChanged ||
-      haveProtocolsLengthChanged
+      !deepCompareFilters(filterState, activeFilters) ||
+      JSON.stringify(selectedProtocols) !== JSON.stringify(protocols) ||
+      selectedTier !== tier ||
+      isOpenOrders !== openOrders
     )
   }, [
     activeFilters,
