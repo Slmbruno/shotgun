@@ -4,7 +4,6 @@ import { CircleUserRound } from "lucide-react"
 
 import { useAccountStore } from "@shotgun/zustand"
 
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { FeatureEnabled } from "./FeatureEnabled"
 import LoginButton from "./LoginButton"
 import LogoutDialog from "./LogoutDialog"
@@ -19,8 +18,6 @@ import {
 
 const AccountMenu = () => {
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false)
-
-  const isDesktop = useIsDesktop()
 
   const profile = useAccountStore((s) => s.profile)
 
@@ -45,13 +42,11 @@ const AccountMenu = () => {
         </DropdownMenuItem>
 
         <DropdownMenuGroup>
-          {isDesktop && (
-            <DropdownMenuItem asChild>
-              <Link href="/favorites">
-                <span>Favorites</span>
-              </Link>
-            </DropdownMenuItem>
-          )}
+          <DropdownMenuItem asChild>
+            <Link href="/favorites">
+              <span>Favorites</span>
+            </Link>
+          </DropdownMenuItem>
 
           <DropdownMenuItem asChild>
             <Link href="/settings?tab=wallet-management">

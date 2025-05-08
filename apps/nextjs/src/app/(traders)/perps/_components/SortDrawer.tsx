@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { SortDescIcon } from "lucide-react"
+import { ArrowDownUp } from "lucide-react"
 
 import usePerpsQueryState, { perpsSortArray } from "../_hooks/usePerpsQueryState"
 
@@ -23,12 +23,12 @@ const SortDrawer = () => {
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
       <DrawerTrigger className="p-2">
-        <SortDescIcon size={16} />
+        <ArrowDownUp size={16} />
       </DrawerTrigger>
 
       <DrawerContent className="h-[75dvh]">
         <DrawerHeader>
-          <SortDescIcon size={16} className="stroke-muted-foreground" />
+          <ArrowDownUp size={16} className="stroke-muted-foreground" />
           <DrawerTitle>Sort by</DrawerTitle>
         </DrawerHeader>
 

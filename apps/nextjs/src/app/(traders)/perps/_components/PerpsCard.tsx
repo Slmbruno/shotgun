@@ -52,7 +52,7 @@ const PerpsCard = ({ data }: Props) => {
   return (
     <div className="border-border flex items-center border-b" onClick={handleRowClick}>
       <div className="flex flex-1 flex-col truncate px-2 py-2.5">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
           <UserAvatar
             size={20}
             volume={data.avg_volume}
@@ -62,14 +62,17 @@ const PerpsCard = ({ data }: Props) => {
 
           <button
             className="group flex items-center gap-1 truncate lg:gap-2"
-            onClick={(e) => {
-              e.stopPropagation()
-              copyClipboard(data.wallet_address)
-            }}
+            onClick={() => copyClipboard(data.wallet_address)}
           >
             <p className="truncate">{formatAddress(data.wallet_address)}</p>
           </button>
-          <FavoritesButton traderAddress={data.wallet_address} size={12} type={TraderType.PERPS} />
+
+          <FavoritesButton
+            traderAddress={data.wallet_address}
+            size={12}
+            type={TraderType.PERPS}
+            tableType="perps"
+          />
         </div>
 
         <p className="text-muted-foreground">

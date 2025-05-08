@@ -51,21 +51,29 @@ const SpotCard = ({ data }: Props) => {
 
   return (
     <div className="border-border flex items-center border-b" onClick={handleRowClick}>
-      <div className="flex flex-1 flex-col truncate px-2 py-2.5">
+      <div
+        className="flex flex-1 flex-col truncate px-2 py-2.5"
+        onClick={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+        }}
+      >
         <div className="flex items-center gap-1">
           <UserAvatar address={data.wallet_address} volume={data.avg_order} hasOpenTrade={false} />
 
           <button
             className="group flex items-center gap-1 truncate lg:gap-2"
-            onClick={(e) => {
-              e.stopPropagation()
-              copyClipboard(data.wallet_address)
-            }}
+            onClick={() => copyClipboard(data.wallet_address)}
           >
             <p className="truncate">{formatAddress(data.wallet_address)}</p>
           </button>
 
-          <FavoritesButton traderAddress={data.wallet_address} size={12} type={TraderType.PERPS} />
+          <FavoritesButton
+            size={12}
+            tableType="spot"
+            type={TraderType.SPOT}
+            traderAddress={data.wallet_address}
+          />
         </div>
 
         <p className="text-muted-foreground">Traded {getTimeDifference(data.last_trade)} ago</p>

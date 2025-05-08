@@ -1,7 +1,6 @@
 "useClient"
 
 import React, { MouseEvent, useEffect, useMemo, useState } from "react"
-import { Popover } from "@radix-ui/react-popover"
 import { Star } from "lucide-react"
 import { toast } from "sonner"
 
@@ -13,7 +12,14 @@ import {
 } from "@shotgun/hooks/favorites"
 import { useScrollRef } from "~/hooks/useScrollRef"
 
-import { PopoverTrigger } from "~/components/ui/Popover"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "~/components/ui/Drawer"
+import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
@@ -21,6 +27,7 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FavoritesPopover from "./FavoritesPopover"
 
 type Props = {
@@ -34,6 +41,8 @@ type Props = {
 
 const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
+
+  const isDesktop = useIsDesktop()
 
   const profile = useAccountStore((s) => s.profile)
 
@@ -52,8 +61,9 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
   }, [favorites, traderAddress])
 
   const handleFavoritesClick = (e: MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation()
+    console.log("handleFavoritesClick", e)
     e.preventDefault()
+    e.stopPropagation()
 
     if (!profile) {
       toast.info("Login to proceed!")
@@ -107,31 +117,67 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
     return () => scrollableDiv.removeEventListener("scroll", handleScroll)
   }, [scrollRef])
 
-  return (
-    <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <PopoverTrigger
-            disabled={isLoadingLists || isLoadingFavorites}
-            className={cn("grid size-9 place-items-center")}
-            onClick={(e) => handleFavoritesClick(e)}
-          >
-            <Star
-              size={size}
-              className={cn("shrink-0", {
-                ["stroke-input fill-background/10 hover:fill-accent"]: !favoriteTrader,
-                ["fill-primary/10 hover:fill-primary/20 stroke-primary"]: favoriteTrader,
-              })}
+  if (isDesktop)
+    return (
+      <Popover open={isOpen} onOpenChange={setIsOpen}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <PopoverTrigger
+              disabled={isLoadingLists || isLoadingFavorites}
+              className={cn("grid size-9 place-items-center")}
+              onClick={(e) => handleFavoritesClick(e)}
+            >
+              <Star
+                size={size}
+                className={cn("shrink-0", {
+                  ["stroke-input fill-background/10 hover:fill-accent"]: !favoriteTrader,
+                  ["fill-primary/10 hover:fill-primary/20 stroke-primary"]: favoriteTrader,
+                })}
+              />
+            </PopoverTrigger>
+          </TooltipTrigger>
+
+          <TooltipContent>
+            <p>{renderTooltip()}</p>
+          </TooltipContent>
+        </Tooltip>
+
+        {isOpen && (
+          <PopoverContent align="start" className="h-80" onClick={(e) => e.stopPropagation()}>
+            <FavoritesPopover
+              traderAddress={traderAddress}
+              type={type}
+              lists={lists ?? []}
+              favoriteTrader={favoriteTrader}
+              onClose={() => setIsOpen(false)}
             />
-          </PopoverTrigger>
-        </TooltipTrigger>
+          </PopoverContent>
+        )}
+      </Popover>
+    )
 
-        <TooltipContent>
-          <p>{renderTooltip()}</p>
-        </TooltipContent>
-      </Tooltip>
+  return (
+    <Drawer open={isOpen} onOpenChange={setIsOpen}>
+      <DrawerTrigger
+        className="p-2"
+        disabled={isLoadingLists || isLoadingFavorites}
+        onClick={(e) => handleFavoritesClick(e)}
+      >
+        <Star
+          size={size}
+          className={cn("shrink-0", {
+            ["stroke-input fill-background/10 hover:fill-accent"]: !favoriteTrader,
+            ["fill-primary/10 hover:fill-primary/20 stroke-primary"]: favoriteTrader,
+          })}
+        />
+      </DrawerTrigger>
 
-      {isOpen && (
+      <DrawerContent className="h-[75dvh]" onClick={(e) => e.stopPropagation()}>
+        <DrawerHeader>
+          <Star size={16} className="stroke-muted-foreground" />
+          <DrawerTitle>Favorites</DrawerTitle>
+        </DrawerHeader>
+
         <FavoritesPopover
           traderAddress={traderAddress}
           type={type}
@@ -139,8 +185,8 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
           favoriteTrader={favoriteTrader}
           onClose={() => setIsOpen(false)}
         />
-      )}
-    </Popover>
+      </DrawerContent>
+    </Drawer>
   )
 }
 

@@ -50,7 +50,7 @@ const AddListDialog = ({ children, type }: Props) => {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Favorites List</DialogTitle>
+          <DialogTitle>Add New List</DialogTitle>
         </DialogHeader>
 
         <form
@@ -59,7 +59,7 @@ const AddListDialog = ({ children, type }: Props) => {
         >
           <div className="p-4">
             <div className="mb-3 text-sm">
-              <label>Name</label>{" "}
+              <label>List Name</label>{" "}
               <span
                 className={`mt-1 text-sm text-red-400 ${errors.name?.message ? "" : "invisible"}`}
               >
@@ -77,8 +77,8 @@ const AddListDialog = ({ children, type }: Props) => {
             </DialogClose>
 
             <DialogClose asChild>
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                Create List
+              <Button type="submit" variant="secondary" className="w-full" disabled={isSubmitting}>
+                Add
               </Button>
             </DialogClose>
           </DialogFooter>

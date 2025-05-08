@@ -7,8 +7,6 @@ import usePerpsQueryState from "./_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
 
 import FiltersMenu from "../_components/FiltersMenu"
-import FavoritesSheet from "../favorites/_components/FavoritesSheet"
-import PerpsFavorites from "../favorites/_components/PerpsFavorites"
 import { PerpsTable, TraderInsights } from "./_components"
 import FiltersSheet from "./_components/FiltersSheet"
 import FlashBuySheet from "./_components/FlashBuySheet"
@@ -17,13 +15,6 @@ import PerpsCard, { SkeletonTraderCard } from "./_components/PerpsCard"
 import SortDrawer from "./_components/SortDrawer"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/Select"
 
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { usePerpsStore } from "@shotgun/zustand"
@@ -32,8 +23,7 @@ import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const PerpsPage = () => {
-  const [{ tab, tier, openOrders, protocols, sortBy, sortDir, page, pageSize }, setParams] =
-    usePerpsQueryState()
+  const [{ tier, openOrders, protocols, sortBy, sortDir, page, pageSize }] = usePerpsQueryState()
 
   const isDesktop = useIsDesktop()
 
@@ -102,20 +92,9 @@ const PerpsPage = () => {
   return (
     <div className="flex size-full flex-col">
       <div className="border-border flex items-center justify-between border-b p-2 lg:p-0">
-        <Select
-          defaultValue={tab}
-          onValueChange={(val) => setParams({ tab: val as "discovery" | "favorites" })}
-        >
-          <SelectTrigger size="sm" className="border-none!">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="discovery">Perps Discovery</SelectItem>
-            <SelectItem value="favorites">Perps Favorites</SelectItem>
-          </SelectContent>
-        </Select>
+        <p className="p-2 font-medium">Perps Discovery</p>
 
-        <div className="flex">
+        <div className="flex gap-2">
           <InsightsDrawer />
 
           <FeatureEnabled featureFlag="QA_TESTING">
@@ -124,31 +103,21 @@ const PerpsPage = () => {
 
           <SortDrawer />
 
-          {tab === "favorites" ? (
-            <FavoritesSheet />
-          ) : (
-            <FiltersSheet
-              filters={filters}
-              setFilters={setFilters}
-              resetPagination={resetPagination}
-              defaults={PERPS_FILTERS_DEFAULTS}
-            />
-          )}
+          <FiltersSheet
+            filters={filters}
+            setFilters={setFilters}
+            resetPagination={resetPagination}
+            defaults={PERPS_FILTERS_DEFAULTS}
+          />
         </div>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-auto">
-        {tab === "favorites" ? (
-          <PerpsFavorites />
-        ) : (
-          <>
-            {perpsQuery.isLoading
-              ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
-              : perpsQuery.data?.response.map((trader, index) => (
-                  <PerpsCard key={index} data={trader} />
-                ))}
-          </>
-        )}
+        {perpsQuery.isLoading
+          ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
+          : perpsQuery.data?.response.map((trader, index) => (
+              <PerpsCard key={index} data={trader} />
+            ))}
       </div>
     </div>
   )

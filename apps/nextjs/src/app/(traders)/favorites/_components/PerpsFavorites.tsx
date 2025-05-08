@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { Sparkles } from "lucide-react"
+import { ChevronDown, Plus, Sparkles, Star } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import {
@@ -12,14 +12,28 @@ import {
 import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import { PerpsTable, TraderInsights } from "../../perps/_components"
+import InsightsDrawer from "../../perps/_components/InsightsDrawer"
 import PerpsCard, { SkeletonTraderCard } from "../../perps/_components/PerpsCard"
+import SortDrawer from "../../perps/_components/SortDrawer"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
+import { buttonVariants } from "~/components/ui/Button"
+import { DialogTrigger } from "~/components/ui/Dialog"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "~/components/ui/Drawer"
 
 import { TraderType } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FavoritesCard from "./FavoritesCard"
+import FavoritesMenu from "./FavoritesMenu"
+import AddListDialog from "./FavoritesMenu/AddListDialog"
 
 const PerpsFavorites = () => {
   const [{ tier, listIdx, protocols, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
@@ -89,6 +103,41 @@ const PerpsFavorites = () => {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
+      <div className="border-border flex justify-between border-y p-2">
+        <Drawer>
+          <DrawerTrigger asChild>
+            <div className="flex items-center gap-2 p-2 text-sm font-medium">
+              <Star size={16} className="stroke-muted-foreground" />
+
+              {lists?.[listIdx - 1]?.name ?? "All Favorites"}
+
+              <ChevronDown size={16} className="stroke-muted-foreground" />
+            </div>
+          </DrawerTrigger>
+
+          <DrawerContent className="h-[75dvh]">
+            <DrawerHeader>
+              <Star className="stroke-muted-foreground size-4" />
+              <DrawerTitle> My Favorites Lists</DrawerTitle>
+
+              <AddListDialog type={TraderType.PERPS}>
+                <DialogTrigger className={cn(buttonVariants({ variant: "ghost" }), "ml-auto")}>
+                  <Plus size={16} className="stroke-foreground" />
+                  New list
+                </DialogTrigger>
+              </AddListDialog>
+            </DrawerHeader>
+
+            <FavoritesMenu />
+          </DrawerContent>
+        </Drawer>
+
+        <div className="flex gap-2">
+          <InsightsDrawer />
+          <SortDrawer />
+        </div>
+      </div>
+
       {tradersQuery.isLoading
         ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
         : tradersQuery.data?.response.map((trader, index) => (

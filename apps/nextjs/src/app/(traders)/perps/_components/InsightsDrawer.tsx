@@ -1,4 +1,5 @@
 import React, { useMemo } from "react"
+import { usePathname } from "next/navigation"
 import { Sparkles } from "lucide-react"
 
 import usePerpsQueryState from "../_hooks/usePerpsQueryState"
@@ -26,9 +27,11 @@ import TraderInsights from "./TraderInsights"
 
 const InsightsDrawer = () => {
   const [{ listIdx }] = useFavoritesQueryState()
-  const [{ tab, tier, protocols }] = usePerpsQueryState()
+  const [{ tier, protocols }] = usePerpsQueryState()
 
   const filters = usePerpsStore((s) => s.filters)
+
+  const favoritesTab = usePathname().includes("favorites")
 
   const traderInsightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, {
     tier,
@@ -64,7 +67,7 @@ const InsightsDrawer = () => {
           <DrawerTitle>Insights</DrawerTitle>
         </DrawerHeader>
 
-        <TraderInsights query={tab === "favorites" ? favoritesInsights : traderInsightsQuery} />
+        <TraderInsights query={favoritesTab ? favoritesInsights : traderInsightsQuery} />
       </DrawerContent>
     </Drawer>
   )

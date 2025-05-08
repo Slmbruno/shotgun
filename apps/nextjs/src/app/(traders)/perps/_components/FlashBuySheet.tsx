@@ -64,9 +64,11 @@ const FlashBuySheet = () => {
     )
 
   return (
-    <button onClick={toggleFlashBuy} className={cn("p-2", flashBuy ? "text-[#E4B765]" : "")}>
-      <Zap size={16} className={cn("stroke-[#E4B765]", { "fill-[#E4B765]": flashBuy })} />
-    </button>
+    <FeatureEnabled featureFlag="QA_TESTING">
+      <button onClick={toggleFlashBuy} className={cn("p-2", flashBuy ? "text-[#E4B765]" : "")}>
+        <Zap size={16} className={cn("stroke-[#E4B765]", { "fill-[#E4B765]": flashBuy })} />
+      </button>
+    </FeatureEnabled>
   )
 }
 

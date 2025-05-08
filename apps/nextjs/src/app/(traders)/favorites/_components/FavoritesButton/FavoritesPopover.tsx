@@ -11,7 +11,6 @@ import {
 import { Checkbox, Input } from "~/components/ui"
 import Button, { buttonVariants } from "~/components/ui/Button"
 import { DialogTrigger } from "~/components/ui/Dialog"
-import { PopoverContent } from "~/components/ui/Popover"
 
 import { TraderType } from "@shotgun/types"
 import { Favorite, FavoritesList } from "@shotgun/types/favorites"
@@ -90,7 +89,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
   }
 
   return (
-    <PopoverContent align="start" className="h-80" onClick={(e) => e.stopPropagation()}>
+    <>
       <p className="border-border border-b px-3 py-2 text-xs font-medium">Saved In</p>
 
       {lists.length > 5 && (
@@ -152,7 +151,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
           Save
         </Button>
       </div>
-    </PopoverContent>
+    </>
   )
 }
 

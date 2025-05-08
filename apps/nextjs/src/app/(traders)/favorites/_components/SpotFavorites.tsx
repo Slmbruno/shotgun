@@ -1,28 +1,46 @@
 "use client"
 
 import { useMemo } from "react"
-import { Sparkles } from "lucide-react"
+import { ChevronDown, Plus, Sparkles, Star } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
 import { useSpotsQuery } from "@shotgun/hooks/spot"
 
+import InsightsDrawer from "../../perps/_components/InsightsDrawer"
+import { SkeletonTraderCard } from "../../perps/_components/PerpsCard"
+import SortDrawer from "../../perps/_components/SortDrawer"
+import SpotCard from "../../spot/_components/SpotCard"
 import SpotTable from "../../spot/_components/SpotTable"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Image } from "~/components/ui"
+import { buttonVariants } from "~/components/ui/Button"
+import { DialogTrigger } from "~/components/ui/Dialog"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "~/components/ui/Drawer"
 
 import { SpotTier, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
+import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import mockdata2 from "../mockdata2.json"
 import FavoritesCard from "./FavoritesCard"
+import FavoritesMenu from "./FavoritesMenu"
+import AddListDialog from "./FavoritesMenu/AddListDialog"
 
 const SpotFavorites = () => {
   const [{ listIdx, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
 
+  const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
   const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.SPOT })
@@ -54,38 +72,82 @@ const SpotFavorites = () => {
     },
     { enabled: Boolean(favorites) && traderAddresses?.length !== 0 }
   )
+  if (isDesktop) {
+    return (
+      <div className="flex min-h-0 flex-1 gap-2">
+        <SpotTable query={spotsQuery} isEmpty={traderAddresses?.length === 0} />
+
+        <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
+          <FavoritesCard />
+
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <Card title="Top Buys (7d)" className="min-h-0 flex-1">
+              <CardHeader>
+                <CardTitle>
+                  <Sparkles className="stroke-muted-foreground size-4" />
+                  Top Buys (7d)
+                </CardTitle>
+              </CardHeader>
+              {mockdata2.map((token) => (
+                <div className="flex justify-between px-4 py-2">
+                  <div className="flex items-center gap-3">
+                    <Image className="size-5 rounded-full" src={token.token.image} />
+                    <p>{token.token.denom}</p>
+                  </div>
+
+                  <div className="text-end">
+                    <p>{formatCurrency(token.buy_avg_amount)}</p>
+                    <p className="text-muted-foreground">251 Traders</p>
+                  </div>
+                </div>
+              ))}
+            </Card>
+          </FeatureEnabled>
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <div className="flex min-h-0 flex-1 gap-2">
-      <SpotTable query={spotsQuery} isEmpty={traderAddresses?.length === 0} />
+    <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
+      <div className="border-border flex justify-between border-y p-2">
+        <Drawer>
+          <DrawerTrigger asChild>
+            <div className="flex items-center gap-2 p-2 text-sm font-medium">
+              <Star size={16} className="stroke-muted-foreground" />
 
-      <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-        <FavoritesCard />
+              {lists?.[listIdx - 1]?.name ?? "All Favorites"}
 
-        <FeatureEnabled featureFlag="QA_TESTING">
-          <Card title="Top Buys (7d)" className="min-h-0 flex-1">
-            <CardHeader>
-              <CardTitle>
-                <Sparkles className="stroke-muted-foreground size-4" />
-                Top Buys (7d)
-              </CardTitle>
-            </CardHeader>
-            {mockdata2.map((token) => (
-              <div className="flex justify-between px-4 py-2">
-                <div className="flex items-center gap-3">
-                  <Image className="size-5 rounded-full" src={token.token.image} />
-                  <p>{token.token.denom}</p>
-                </div>
+              <ChevronDown size={16} className="stroke-muted-foreground" />
+            </div>
+          </DrawerTrigger>
 
-                <div className="text-end">
-                  <p>{formatCurrency(token.buy_avg_amount)}</p>
-                  <p className="text-muted-foreground">251 Traders</p>
-                </div>
-              </div>
-            ))}
-          </Card>
-        </FeatureEnabled>
+          <DrawerContent className="h-[75dvh]">
+            <DrawerHeader>
+              <Star className="stroke-muted-foreground size-4" />
+              <DrawerTitle> My Favorites Lists</DrawerTitle>
+
+              <AddListDialog type={TraderType.SPOT}>
+                <DialogTrigger className={cn(buttonVariants({ variant: "ghost" }), "ml-auto")}>
+                  <Plus size={16} className="stroke-foreground" />
+                  New list
+                </DialogTrigger>
+              </AddListDialog>
+            </DrawerHeader>
+
+            <FavoritesMenu />
+          </DrawerContent>
+        </Drawer>
+
+        <div className="flex gap-2">
+          <InsightsDrawer />
+          <SortDrawer />
+        </div>
       </div>
+
+      {spotsQuery.isLoading
+        ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
+        : spotsQuery.data?.response.map((trader, index) => <SpotCard key={index} data={trader} />)}
     </div>
   )
 }
