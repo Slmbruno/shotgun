@@ -74,6 +74,7 @@ const PerpTraderHeader = () => {
             traderAddress={address}
             name={favoriteUser?.name}
             type={TraderType.PERPS}
+            tableType="perps"
           />
 
           <Tooltip>

@@ -20,7 +20,7 @@ import {
 
 import { SpotTier, spotTierLabelMap, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { getTimeDifference } from "@shotgun/utils"
+import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
@@ -55,6 +55,21 @@ const SpotTraderStats = ({ address }: { address: string }) => {
   return (
     <Card className="size-full">
       <CardContent className="size-full">
+        <div
+          className={cn("absolute -top-px left-6 z-20 h-0.5 w-1/3", {
+            "bg-[linear-gradient(90deg,rgba(43,129,79,0)_0%,rgba(43,129,79,0.5)_50.5%,rgba(43,129,79,0)_100%)]":
+              Number(statsQuery.data?.roi) > 0,
+            "bg-[linear-gradient(90deg,rgba(255,0,0,0)_0%,rgba(255,0,0,0.5)_50.5%,rgba(255,0,0,0)_100%)]":
+              Number(statsQuery.data?.roi) < 0,
+          })}
+        />
+        <div
+          className={cn("absolute -top-1/3 -left-1/4 h-2/3 w-3/4 blur-[90px]", {
+            "bg-positive/20": Number(statsQuery.data?.roi) > 0,
+            "bg-destructive/20": Number(statsQuery.data?.roi) < 0,
+          })}
+        />
+
         <div className="flex justify-between">
           <p className="font-medium">Realised PnL</p>
 
