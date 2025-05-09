@@ -82,7 +82,6 @@ export const columns = [
     },
   }),
   columnHelper.accessor("realized_pnl", {
-    id: "Realized PnL",
     header: () => <MinMaxPopver title="Realized PnL" />,
     cell: ({ row }) => {
       if (row.original.realized_pnl === 0 && row.original.realized_roi === 0) {

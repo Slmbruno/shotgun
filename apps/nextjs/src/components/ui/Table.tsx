@@ -95,7 +95,6 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
         colSpan={header.colSpan}
         className={cn(
           "flex w-full items-center gap-1 truncate px-2 py-1.5 text-xs font-normal lg:px-4 lg:py-[10px] [&:has([role=checkbox])]:pr-0",
-          header.column.getCanSort() ? "cursor-pointer select-none" : "pointer-events-none",
           isBeingSorted ? "text-foreground font-semibold" : "text-muted-foreground",
           className
         )}
@@ -106,7 +105,11 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
             {flexRender(header.column.columnDef.header, header.getContext())}
 
             {isBeingSorted ? (
-              <button className={cn("shrink-0 space-y-0.5")} onClick={onSortClick}>
+              <button
+                className={cn("shrink-0 space-y-0.5")}
+                disabled={!header.column.getCanSort()}
+                onClick={onSortClick}
+              >
                 <TableChevronIcon
                   className={cn("fill-foreground transition-transform duration-150", {
                     "translate-y-1.5 rotate-180": sortDir === SortDir.ASC,
@@ -125,7 +128,11 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                 />
               </button>
             ) : header.column.getCanSort() ? (
-              <button className={cn("shrink-0 space-y-0.5")} onClick={onSortClick}>
+              <button
+                className={cn("shrink-0 space-y-0.5")}
+                disabled={!header.column.getCanSort()}
+                onClick={onSortClick}
+              >
                 <TableChevronIcon className="fill-muted-foreground shrink-0" />
                 <TableChevronIcon className="fill-muted-foreground shrink-0 rotate-180" />
               </button>

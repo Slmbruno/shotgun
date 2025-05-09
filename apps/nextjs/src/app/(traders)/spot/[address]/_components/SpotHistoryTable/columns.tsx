@@ -18,7 +18,7 @@ export const columns = [
   columnHelper.accessor("block_time", {
     id: "Date",
     header: () => <DateHeader tableId="spot-history-table" />,
-    enableSorting: true,
+    enableSorting: false,
     cell: ({ row }) => (
       <DateCell timestamp={row.original.block_time} tableId="spot-history-table" />
     ),

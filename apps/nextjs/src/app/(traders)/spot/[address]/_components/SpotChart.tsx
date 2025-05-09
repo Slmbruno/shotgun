@@ -33,7 +33,7 @@ interface Props {
 const SpotChart = ({ query }: Props) => {
   const [tier, setTier] = useQueryState(
     "tier",
-    parseAsStringEnum(Object.values(SpotTier)).withDefault(SpotTier.WEEK)
+    parseAsStringEnum(Object.values(SpotTier)).withDefault(SpotTier.MONTH)
   )
 
   const { data, isLoading } = useSpotTradeDetailsTimeSeriesQuery(
