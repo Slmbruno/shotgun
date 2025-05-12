@@ -4,12 +4,13 @@ import { usePulsarApi, useSolTokenBalances } from "@shotgun/hooks/pulsar"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
+import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
 import Identicon from "./Identicon"
-import { DropdownMenuRadioItem } from "./ui/DropdownMenu"
+import { RadioGroupItem } from "./ui/RadioGroup"
 
 type Props = {
   wallet: Wallet
@@ -17,6 +18,7 @@ type Props = {
 }
 
 const WalletDropdownRow = ({ wallet, index }: Props) => {
+  const activeWallet = useAccountStore((s) => s.activeWallet)
   const { setActiveWallet } = useAccountStore((s) => s.actions)
 
   const { data } = usePulsarApi(
@@ -29,25 +31,31 @@ const WalletDropdownRow = ({ wallet, index }: Props) => {
   const { totalSolAmount } = useSolTokenBalances(data.tokens.stats)
 
   return (
-    <DropdownMenuRadioItem
-      value={String(index)}
-      className="items-center"
-      onClick={() => setActiveWallet(wallet)}
+    <div
+      className={cn("flex w-full items-center justify-between px-4 py-3", {
+        "from-primary/10 to-background/0 bg-gradient-to-r":
+          activeWallet?.address === wallet.address,
+      })}
     >
-      <div className="flex w-full items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Identicon size={32} string={wallet.address} />
-          <div>
-            <p className="font-medium">
-              {wallet.wallet_name !== "" ? wallet.wallet_name : formatAddress(wallet.address)}
-            </p>
-            <p className="text-muted-foreground text-xs">{formatAddress(wallet.address)}</p>
-          </div>
-        </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem
+          onClick={() => setActiveWallet(wallet)}
+          value={String(index)}
+          id={String(index)}
+        />
 
-        <p className="text-muted-foreground text-xs">{totalSolAmount} SOL</p>
+        <Identicon size={32} string={wallet.address} />
+
+        <div>
+          <p className="font-medium">
+            {wallet.wallet_name !== "" ? wallet.wallet_name : formatAddress(wallet.address)}
+          </p>
+          <p className="text-muted-foreground text-xs">{formatAddress(wallet.address)}</p>
+        </div>
       </div>
-    </DropdownMenuRadioItem>
+
+      <p className="text-muted-foreground text-xs">{totalSolAmount} SOL</p>
+    </div>
   )
 }
 

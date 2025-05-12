@@ -239,6 +239,7 @@ const TableFooter = React.forwardRef<
                   ))}
                 </SelectContent>
               </Select>
+
               <Separator orientation="vertical" className="mx-2 h-5 lg:mx-6" />
             </>
           )}
@@ -261,33 +262,27 @@ const TableFooter = React.forwardRef<
 
               {isLoading ? (
                 <>
-                  <PaginationItem>
-                    <PaginationEllipsis />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#" className="pointer-events-none">
-                      <div className="flex size-9 items-center justify-center">
-                        <Skeleton className="size-7" />
-                      </div>
-                    </PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#" className="pointer-events-none">
-                      <div className="flex size-9 items-center justify-center">
-                        <Skeleton className="size-7" />
-                      </div>
-                    </PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#" className="pointer-events-none">
-                      <div className="flex size-9 items-center justify-center">
-                        <Skeleton className="size-7" />
-                      </div>
-                    </PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationEllipsis />
-                  </PaginationItem>
+                  {page > 1 && (
+                    <PaginationItem>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                  )}
+
+                  {Array.from({ length: pageCap }, (_, i) => (
+                    <PaginationItem key={i}>
+                      <PaginationLink href="#" className="pointer-events-none">
+                        <div className="flex size-9 items-center justify-center">
+                          <Skeleton className="size-7" />
+                        </div>
+                      </PaginationLink>
+                    </PaginationItem>
+                  ))}
+
+                  {page < totalPages - pageCap && (
+                    <PaginationItem>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                  )}
                 </>
               ) : totalPages <= pageCap ? (
                 Array.from({ length: totalPages }, (_, i) => (
@@ -327,7 +322,7 @@ const TableFooter = React.forwardRef<
                     </PaginationItem>
                   ))}
 
-                  {page < totalPages - 3 && (
+                  {page < totalPages - pageCap && (
                     <PaginationItem className="hidden lg:block">
                       <PaginationEllipsis />
                     </PaginationItem>

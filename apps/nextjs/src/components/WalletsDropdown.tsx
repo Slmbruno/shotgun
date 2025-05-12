@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronDown, Wallet } from "lucide-react"
+import { ChevronDown, Plus } from "lucide-react"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 
@@ -15,12 +15,8 @@ import { apiBaseUrl } from "~/constants"
 import Identicon from "./Identicon"
 import { Separator } from "./ui"
 import { buttonVariants } from "./ui/Button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuTrigger,
-} from "./ui/DropdownMenu"
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/Popover"
+import { RadioGroup } from "./ui/RadioGroup"
 import WalletDropdownRow from "./WalletDropdownRow"
 
 const WalletsDropdown = () => {
@@ -59,45 +55,41 @@ const WalletsDropdown = () => {
         </div>
       </button>
 
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button
-            aria-label="Options"
-            className="grid place-content-center rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10 lg:size-[34px]"
-          >
-            <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
-          </button>
-        </DropdownMenuTrigger>
+      <Popover>
+        <PopoverTrigger
+          aria-label="Options"
+          className="grid place-content-center rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10 lg:size-[34px]"
+        >
+          <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+        </PopoverTrigger>
 
-        <DropdownMenuContent
+        <PopoverContent
           className="ml-[20%] w-72 md:max-w-xs lg:ml-0"
           side="bottom"
           sideOffset={4}
           align="end"
         >
-          <DropdownMenuRadioGroup value={selectedIndex} onValueChange={setSelectedIndex}>
-            <div className="flex justify-between">
-              <div className="flex items-center gap-3 p-1.5">
-                <Wallet size={16} />
-                <p>Executing Wallet</p>
-              </div>
+          <div className="flex items-center justify-between py-1 pr-1 pl-3">
+            <p>Executing Wallet</p>
 
-              <Link
-                href="/settings?tab=wallet-management"
-                className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-primary!")}
-              >
-                Add New
-              </Link>
-            </div>
+            <Link
+              href="/settings?tab=wallet-management"
+              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-primary!")}
+            >
+              <Plus size={12} />
+              Add New
+            </Link>
+          </div>
 
-            <Separator />
+          <Separator />
 
+          <RadioGroup value={selectedIndex} onValueChange={setSelectedIndex}>
             {wallets.map((wallet, index) => (
               <WalletDropdownRow key={wallet.id} wallet={wallet} index={index} />
             ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </RadioGroup>
+        </PopoverContent>
+      </Popover>
     </div>
   )
 }
