@@ -10,6 +10,7 @@ import { useTheme } from "next-themes"
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
@@ -23,28 +24,6 @@ type NavigationRoute = {
   text: string
   route: string
 }
-
-const navItems: NavigationRoute[] = [
-  { text: "Overview", route: "/overview" },
-  { text: "Trade", route: "/trade" },
-  { text: "Perps Traders", route: "/perps" },
-  { text: "Spot Traders", route: "/spot" },
-  { text: "Orders", route: "/orders" },
-  { text: "Copy Trade", route: "/copy-trade" },
-  { text: "Markets", route: "/markets" },
-  { text: "Referrals", route: "/referrals" },
-  { text: "Swap", route: "/swap" },
-  { text: "Liquidations", route: "/liquidations" },
-  { text: "Token Discovery", route: "/token-discovery" },
-  { text: "Hunt Gems", route: "/hunt-gems" },
-  { text: "Trader Leaderboard", route: "/trader-leaderboard" },
-  { text: "Stats", route: "/stats" },
-  { text: "Strategies", route: "/strategies" },
-  { text: "Open Interest", route: "/open-interest" },
-  { text: "Funding Rates", route: "/funding-rate" },
-  { text: "Proposals", route: "/proposals" },
-  { text: "Telegram Bot", route: "/tg-bot" },
-]
 
 const bottomNavItems: NavigationRoute[] = [
   { text: "Docs", route: "/docs" },
@@ -93,6 +72,30 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   const isDesktop = useIsDesktop()
+
+  const authToken = useAccountStore((s) => s.authToken)
+
+  const navItems: NavigationRoute[] = [
+    { text: "Overview", route: "/overview" },
+    { text: "Trade", route: "/trade" },
+    { text: "Perps Traders", route: "/perps" },
+    { text: "Spot Traders", route: "/spot" },
+    { text: "Orders", route: "/orders" },
+    { text: "Copy Trade", route: "/copy-trade" },
+    { text: "Markets", route: "/markets" },
+    { text: "Referrals", route: "/referrals" },
+    { text: "Swap", route: "/swap" },
+    { text: "Liquidations", route: "/liquidations" },
+    { text: "Token Discovery", route: "/token-discovery" },
+    { text: "Hunt Gems", route: "/hunt-gems" },
+    { text: "Trader Leaderboard", route: "/trader-leaderboard" },
+    { text: "Stats", route: "/stats" },
+    { text: "Strategies", route: "/strategies" },
+    { text: "Open Interest", route: "/open-interest" },
+    { text: "Funding Rates", route: "/funding-rate" },
+    { text: "Proposals", route: "/proposals" },
+    { text: "Telegram Bot", route: `https://t.me/PulsarTradeBot?auth__${authToken}` },
+  ]
 
   const filteredNavItems = navItems.filter((e) =>
     env.NEXT_PUBLIC_DISABLED_PAGE
