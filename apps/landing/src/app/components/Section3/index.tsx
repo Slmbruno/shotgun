@@ -2,7 +2,7 @@ import React from "react"
 import Image from "next/image"
 import { Clock, Copy, Crosshair, Currency, Rocket, Smartphone } from "lucide-react"
 
-import { Button } from "../ui/Button"
+import Button from "../ui/Button"
 import { FeatureCard } from "./FeatureCard"
 
 const Section3 = () => {

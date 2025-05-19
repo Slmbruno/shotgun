@@ -361,9 +361,12 @@ importers:
       '@shotgun/utils':
         specifier: workspace:*
         version: link:../../packages/utils
+      '@shotgun/zustand':
+        specifier: workspace:*
+        version: link:../../packages/zustand
       '@t3-oss/env-nextjs':
         specifier: 'catalog:'
-        version: 0.11.1(typescript@5.7.3)(zod@3.24.1)
+        version: 0.11.1(typescript@5.7.3)(zod@apps+landing+@hookform+resolvers+zod)
       lucide-react:
         specifier: 'catalog:'
         version: 0.487.0(react@19.1.0)
@@ -376,9 +379,12 @@ importers:
       react-dom:
         specifier: catalog:react19
         version: 19.1.0(react@19.1.0)
+      react-hook-form:
+        specifier: ^7.56.4
+        version: 7.56.4(react@19.1.0)
       zod:
-        specifier: 'catalog:'
-        version: 3.24.1
+        specifier: link:@hookform/resolvers/zod
+        version: link:@hookform/resolvers/zod
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3
@@ -448,7 +454,7 @@ importers:
         version: 5.2.5
       '@hookform/resolvers':
         specifier: ^3.10.0
-        version: 3.10.0(react-hook-form@7.54.2(react@19.1.0))
+        version: 3.10.0(react-hook-form@7.56.4(react@19.1.0))
       '@radix-ui/react-radio-group':
         specifier: ^1.2.4
         version: 1.2.4(@types/react-dom@19.1.2(@types/react@19.1.1))(@types/react@19.1.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -7659,6 +7665,12 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17 || ^18 || ^19
 
+  react-hook-form@7.56.4:
+    resolution: {integrity: sha512-Rob7Ftz2vyZ/ZGsQZPaRdIefkgOSrQSPXfqBdvOPwJfoGnjwRJUs7EM7Kc1mcoDv3NOtqBzPGbcMB8CGn9CKgw==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      react: ^16.8.0 || ^17 || ^18 || ^19
+
   react-intersection-observer@9.16.0:
     resolution: {integrity: sha512-w9nJSEp+DrW9KmQmeWHQyfaP6b03v+TdXynaoA964Wxt7mdR3An11z4NNCQgL4gKSK7y1ver2Fq+JKH6CWEzUA==}
     peerDependencies:
@@ -10575,6 +10587,10 @@ snapshots:
     dependencies:
       react-hook-form: 7.54.2(react@19.1.0)
 
+  '@hookform/resolvers@3.10.0(react-hook-form@7.56.4(react@19.1.0))':
+    dependencies:
+      react-hook-form: 7.56.4(react@19.1.0)
+
   '@humanfs/core@0.19.1': {}
 
   '@humanfs/node@0.16.6':
@@ -12422,10 +12438,23 @@ snapshots:
     optionalDependencies:
       typescript: 5.7.3
 
+  '@t3-oss/env-core@0.11.1(typescript@5.7.3)(zod@apps+landing+@hookform+resolvers+zod)':
+    dependencies:
+      zod: link:apps/landing/@hookform/resolvers/zod
+    optionalDependencies:
+      typescript: 5.7.3
+
   '@t3-oss/env-nextjs@0.11.1(typescript@5.7.3)(zod@3.24.1)':
     dependencies:
       '@t3-oss/env-core': 0.11.1(typescript@5.7.3)(zod@3.24.1)
       zod: 3.24.1
+    optionalDependencies:
+      typescript: 5.7.3
+
+  '@t3-oss/env-nextjs@0.11.1(typescript@5.7.3)(zod@apps+landing+@hookform+resolvers+zod)':
+    dependencies:
+      '@t3-oss/env-core': 0.11.1(typescript@5.7.3)(zod@apps+landing+@hookform+resolvers+zod)
+      zod: link:apps/landing/@hookform/resolvers/zod
     optionalDependencies:
       typescript: 5.7.3
 
@@ -17360,6 +17389,10 @@ snapshots:
       shallowequal: 1.1.0
 
   react-hook-form@7.54.2(react@19.1.0):
+    dependencies:
+      react: 19.1.0
+
+  react-hook-form@7.56.4(react@19.1.0):
     dependencies:
       react: 19.1.0
 

@@ -1,27 +1,34 @@
+"use client"
+
 import type { VariantProps } from "class-variance-authority"
-import * as React from "react"
+import React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva } from "class-variance-authority"
 
 import { cn } from "@shotgun/utils"
 
 const buttonVariants = cva(
-  "ring-offset-background focus-visible:ring-ring inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "focus-visible:ring-ring ring-offset-background inline-flex items-center justify-center rounded-md font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "text-foreground bg-[#222223]",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border-input bg-background hover:bg-accent hover:text-accent-foreground border",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:text-accent-foreground hover:bg-[#222223]",
-        link: "text-primary underline-offset-4 hover:underline",
+        default:
+          "from-primary to-primary/80 text-background text-primary-foreground bg-gradient-to-b hover:opacity-90",
+        secondary:
+          "from-secondary to-secondary/80 text-secondary-foreground bg-gradient-to-b hover:opacity-90",
+        "secondary/80":
+          "from-secondary to-secondary/80 bg-gradient-to-b opacity-80 hover:opacity-90",
+        destructive: "from-destructive to-destructive/80 bg-gradient-to-b hover:opacity-90",
+        outline: "border-foreground/20 hover:bg-accent/[0.04] border",
+        ghost: "hover:bg-foreground/[0.03]",
+        link: "underline-offset-4 hover:underline",
+        positive: "from-positive to-positive/80 bg-gradient-to-b hover:opacity-90",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
+        default: "h-9 gap-2 px-4 py-2",
+        sm: "h-8 gap-1.5 px-3 py-2",
+        lg: "h-12 px-8 py-2",
+        icon: "size-9 p-2",
       },
     },
     defaultVariants: {
@@ -40,6 +47,7 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
+
     return (
       <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
     )
@@ -47,4 +55,5 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 )
 Button.displayName = "Button"
 
-export { Button, buttonVariants }
+export default Button
+export { buttonVariants }

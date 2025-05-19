@@ -1,10 +1,11 @@
 import React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Mouse } from "lucide-react"
+import { ArrowUpRight, Mouse } from "lucide-react"
 
-import { Button } from "../ui/Button"
+import Button from "../ui/Button"
 import MarketLogo from "./MarketLogo"
+import WaitlistDialog from "./WaitlistDialog"
 
 const Hero = () => {
   return (
@@ -25,19 +26,7 @@ const Hero = () => {
             </Link>
           </Button>
 
-          <Link
-            target="_blank"
-            href="https://app.shotgun.fun"
-            className="group relative inline-flex h-10 items-center justify-start gap-2 overflow-hidden rounded-md bg-[#FAFAFA0D] px-4 py-2"
-          >
-            <span className="bg-primary absolute top-0 left-0 -mt-1 h-48 w-56 -translate-x-56 -translate-y-24 opacity-100 transition-all duration-500 ease-in-out group-hover:-translate-x-8"></span>
-            <span className="text-foreground relative w-full text-left text-sm font-semibold transition-colors duration-200 ease-in-out group-hover:text-[#090909]">
-              JOIN THE HUNT
-            </span>
-            <ArrowRight className="stroke-primary relative size-5 group-hover:stroke-[#090909]" />
-
-            <span className="absolute inset-0 rounded-full"></span>
-          </Link>
+          <WaitlistDialog />
         </div>
       </header>
 
@@ -51,19 +40,7 @@ const Hero = () => {
           <span className="font-extrabold">THE COPY TRADING TERMINAL</span> OF WEB3
         </p>
 
-        <Link
-          target="_blank"
-          href="https://app.shotgun.fun"
-          className="group relative inline-flex h-10 w-fit items-center justify-start gap-2 overflow-hidden rounded-md bg-[#FAFAFA0D] px-4 py-2"
-        >
-          <span className="bg-primary absolute top-0 left-0 -mt-1 h-48 w-56 -translate-x-56 -translate-y-24 opacity-100 transition-all duration-500 ease-in-out group-hover:-translate-x-8"></span>
-          <span className="text-foreground relative w-full text-left text-sm font-semibold transition-colors duration-200 ease-in-out group-hover:text-[#090909]">
-            JOIN THE HUNT
-          </span>
-          <ArrowRight className="stroke-primary relative size-5 group-hover:stroke-[#090909]" />
-
-          <span className="absolute inset-0 rounded-full"></span>
-        </Link>
+        <WaitlistDialog />
       </main>
 
       <footer className="relative mt-auto flex w-full items-end justify-between gap-[24px]">

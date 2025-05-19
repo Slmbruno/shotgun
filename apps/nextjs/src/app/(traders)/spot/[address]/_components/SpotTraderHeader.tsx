@@ -66,6 +66,7 @@ const SpotTraderHeader = () => {
 
           <FavoritesButton
             size={16}
+            tableType="spot"
             traderAddress={address}
             name={favoriteUser?.name}
             type={TraderType.SPOT}

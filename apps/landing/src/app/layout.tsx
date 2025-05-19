@@ -3,6 +3,8 @@ import { Funnel_Display, Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
 
+import TanstackQueryClientProvider from "./context/TanstackQueryClientProvider"
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -21,6 +23,33 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Shotgun.fun",
   description: "Trade like a pro",
+  keywords: [
+    "Shotgun.fun",
+    "Shotgun",
+    "fun",
+    "gun",
+    "shot",
+    "gunfun",
+    "Trading",
+    "Terminal",
+    "Copy Trade",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "Shotgun.fun",
+    title: "Shotgun.fun",
+    description: "Shotgun.fun",
+    url: "https://app.shotgun.fun",
+    images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shotgun.fun",
+    description: "Shotgun.fun",
+    creator: "@shotgundotfun",
+    site: "https://x.com/shotgundotfun",
+    images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
+  },
   icons: [
     {
       rel: "icon",
@@ -71,7 +100,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${funnelDisplay.variable} antialiased`}
       >
-        {children}
+        <TanstackQueryClientProvider>{children}</TanstackQueryClientProvider>
       </body>
     </html>
   )

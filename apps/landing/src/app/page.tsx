@@ -1,7 +1,7 @@
-import type { Metadata } from "next"
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 
 import Hero from "./components/Hero"
 import Section2 from "./components/Section2"
@@ -9,39 +9,8 @@ import Section3 from "./components/Section3"
 
 import "./components/Section3/FeatureCard"
 
+import WaitlistDialog from "./components/Hero/WaitlistDialog"
 import { buttonVariants } from "./components/ui/Button"
-
-export const metadata: Metadata = {
-  title: "Shotgun.fun",
-  description: "Trade like a pro",
-  keywords: [
-    "Shotgun.fun",
-    "Shotgun",
-    "fun",
-    "gun",
-    "shot",
-    "gunfun",
-    "Trading",
-    "Terminal",
-    "Copy Trade",
-  ],
-  openGraph: {
-    type: "website",
-    siteName: "Shotgun.fun",
-    title: "Shotgun.fun",
-    description: "Shotgun.fun",
-    url: "https://app.shotgun.fun",
-    images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Shotgun.fun",
-    description: "Shotgun.fun",
-    creator: "@shotgundotfun",
-    site: "https://x.com/shotgundotfun",
-    images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
-  },
-}
 
 const Tag = ({ name }: { name: string }) => {
   return (
@@ -131,14 +100,16 @@ function Home() {
           >
             <Image src="/X.svg" alt="logo" width={20} height={20} />
           </Link>
-          <Link
+
+          <WaitlistDialog />
+          {/* <Link
             target="_blank"
             href="https://app.shotgun.fun"
             className={buttonVariants({ variant: "default" })}
           >
             ENTER APP
             <ArrowRight className="stroke-primary size-5" />
-          </Link>
+          </Link> */}
         </div>
       </footer>
     </div>

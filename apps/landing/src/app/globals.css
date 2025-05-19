@@ -1,10 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: black;
-  --foreground: white;
-  --primary: #9aff1c;
-  --muted-foreground: #b2bac7;
+  --accent: hsla(0 0% 98% / 0.04);
+  --accent-foreground: hsla(0 0% 98% / 1);
+  --alert: hsla(39 80% 60% / 1);
+  --alert-foreground: hsla(39 52% 66% / 1);
+  --background: hsla(0 7% 3% / 1);
+  --border: hsla(0 0% 98% / 0.05);
+  --card: hsla(0 0% 98% / 0.02);
+  --card-foreground: hsla(0 0% 98% / 1);
+  --chart-1: hsla(87 100% 55% / 1);
+  --chart-2: hsla(101 54% 73% / 1);
+  --chart-3: hsla(239 39% 70% / 1);
+  --chart-4: hsla(49 60% 63% / 1);
+  --chart-5: hsla(329 46% 58% / 1);
+  --chartprimary-1: hsla(96 61% 70% / 1);
+  --chartprimary-2: hsla(96 47% 42% / 1);
+  --chartprimary-3: hsla(96 53% 82% / 1);
+  --chartprimary-4: hsla(96 47% 42% / 1);
+  --chartprimary-5: hsla(97 23% 29% / 1);
+  --chartprimary-6: hsla(97 30% 88% / 1);
+  --destructive: hsla(359 56% 51% / 1);
+  --destructive-foreground: hsla(360 74% 65% / 1);
+  --foreground: hsla(0 0% 98% / 1);
+  --input: hsla(0 0% 98% / 0.12);
+  --muted: hsla(0 0% 9% / 1);
+  --muted-foreground: hsla(140 2% 70% / 1);
+  --popover: hsla(140 4% 16% / 1);
+  --popover-foreground: hsla(0 0% 98% / 1);
+  --positive: hsla(96 65% 31% / 1);
+  --positive-foreground: hsla(96 61% 70% / 1);
+  --primary: hsla(87 100% 55% / 1);
+  --chart-fill-primary: hsla(87 100% 55% / 0.1);
+  --primary-foreground: hsla(0 7% 3% / 1);
+  --ring: hsla(0 0% 98% / 0.32);
+  --ring-offset: hsla(0 7% 3% / 1);
+  --secondary: hsla(130 3% 43% / 1);
+  --secondary-foreground: hsla(0 0% 98% / 1);
   --gradient-stops: transparent 0%, #00ff00 10%, #00ff00 90%, transparent 100%;
 }
 
@@ -13,6 +45,29 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-alert: var(--alert);
+  --color-alert-foreground: var(--alert-foreground);
+
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-positive: var(--positive);
+  --color-positive-foreground: var(--positive-foreground);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-funnel: var(--font-funnel-display);

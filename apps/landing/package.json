@@ -6,7 +6,7 @@
   "scripts": {
     "build": "pnpm with-env next build",
     "clean": "git clean -xdf .cache .next .turbo node_modules",
-    "dev": "pnpm with-env next dev -p 3001",
+    "dev": "pnpm with-env next dev -p 3000",
     "format": "prettier --check . --ignore-path ../../.gitignore",
     "lint": "eslint",
     "start": "pnpm with-env next start",
@@ -15,12 +15,14 @@
   },
   "dependencies": {
     "@shotgun/utils": "workspace:*",
+    "@shotgun/zustand": "workspace:*",
     "@t3-oss/env-nextjs": "catalog:",
     "lucide-react": "catalog:",
     "next": "15.3.0",
     "react": "catalog:react19",
     "react-dom": "catalog:react19",
-    "zod": "catalog:"
+    "react-hook-form": "^7.56.4",
+    "zod": "link:@hookform/resolvers/zod"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
