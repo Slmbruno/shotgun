@@ -366,7 +366,7 @@ importers:
         version: link:../../packages/zustand
       '@t3-oss/env-nextjs':
         specifier: 'catalog:'
-        version: 0.11.1(typescript@5.7.3)(zod@apps+landing+@hookform+resolvers+zod)
+        version: 0.11.1(typescript@5.7.3)(zod@3.24.1)
       lucide-react:
         specifier: 'catalog:'
         version: 0.487.0(react@19.1.0)
@@ -380,11 +380,11 @@ importers:
         specifier: catalog:react19
         version: 19.1.0(react@19.1.0)
       react-hook-form:
-        specifier: ^7.56.4
-        version: 7.56.4(react@19.1.0)
+        specifier: 'catalog:'
+        version: 7.54.2(react@19.1.0)
       zod:
-        specifier: link:@hookform/resolvers/zod
-        version: link:@hookform/resolvers/zod
+        specifier: 'catalog:'
+        version: 3.24.1
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3
@@ -12438,23 +12438,10 @@ snapshots:
     optionalDependencies:
       typescript: 5.7.3
 
-  '@t3-oss/env-core@0.11.1(typescript@5.7.3)(zod@apps+landing+@hookform+resolvers+zod)':
-    dependencies:
-      zod: link:apps/landing/@hookform/resolvers/zod
-    optionalDependencies:
-      typescript: 5.7.3
-
   '@t3-oss/env-nextjs@0.11.1(typescript@5.7.3)(zod@3.24.1)':
     dependencies:
       '@t3-oss/env-core': 0.11.1(typescript@5.7.3)(zod@3.24.1)
       zod: 3.24.1
-    optionalDependencies:
-      typescript: 5.7.3
-
-  '@t3-oss/env-nextjs@0.11.1(typescript@5.7.3)(zod@apps+landing+@hookform+resolvers+zod)':
-    dependencies:
-      '@t3-oss/env-core': 0.11.1(typescript@5.7.3)(zod@apps+landing+@hookform+resolvers+zod)
-      zod: link:apps/landing/@hookform/resolvers/zod
     optionalDependencies:
       typescript: 5.7.3
 

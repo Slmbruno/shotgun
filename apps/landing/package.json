@@ -21,8 +21,8 @@
     "next": "15.3.0",
     "react": "catalog:react19",
     "react-dom": "catalog:react19",
-    "react-hook-form": "^7.56.4",
-    "zod": "link:@hookform/resolvers/zod"
+    "react-hook-form": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
