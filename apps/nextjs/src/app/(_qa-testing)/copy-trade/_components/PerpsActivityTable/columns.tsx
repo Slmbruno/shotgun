@@ -66,7 +66,7 @@ export const columns = [
   }),
   columnHelper.accessor("leverage", {
     header: "Leverage",
-    cell: ({ row }) => <p>{row.original.leverage.toFixed(1)}x</p>,
+    cell: ({ row }) => <p>{row.original.leverage?.toFixed(1)}x</p>,
   }),
   columnHelper.display({
     header: "Liq. Price",
@@ -89,7 +89,9 @@ export const columns = [
     header: "Time",
     enableSorting: true,
     cell: ({ row }) => (
-      <p className="text-muted-foreground">{getTimeDifference(row.original.open_block_time)}</p>
+      <p className="text-muted-foreground">
+        {getTimeDifference(row.original.open_block_time ?? 0)}
+      </p>
     ),
   }),
   columnHelper.display({

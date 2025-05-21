@@ -19,7 +19,8 @@
     "./chains": "./src/chains.ts",
     "./timeSeries": "./src/timeSeries.ts",
     "./protocols": "./src/protocols.ts",
-    "./currencies": "./src/currencies.ts"
+    "./currencies": "./src/currencies.ts",
+    "./hyperliquid": "./src/hyperliquid.ts"
   },
   "license": "MIT",
   "scripts": {

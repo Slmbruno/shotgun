@@ -45,7 +45,7 @@ interface Props {
 const LiquidationBar = ({ data }: Props) => {
   const { index_token, liquidation_price, average_price, is_long } = data
 
-  if (!index_token.price) {
+  if (!index_token.price || !liquidation_price) {
     return null
   }
 

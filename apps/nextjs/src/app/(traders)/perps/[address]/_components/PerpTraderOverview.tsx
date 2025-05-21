@@ -11,6 +11,8 @@ import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/compo
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
@@ -27,13 +29,21 @@ const PerpTraderOverview = () => {
   const pathname = usePathname()
   const isDesktop = useIsDesktop()
 
-  const perpsAllTimeStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
-    address,
-    protocol: null,
-    tier: Tier.ALL_TIME,
-  })
+  const perpsAllTimeStatsQuery = useTierStatsQuery(
+    perpsApiBaseUrl,
+    {
+      address,
+      protocol: null,
+      tier: Tier.ALL_TIME,
+    },
+    { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
+  )
 
   const availableChains = useMemo(() => {
+    if (protocol === ProtocolKeys.HYPERLIQUID) {
+      return [ChainKeys.HYPERLIQUID]
+    }
+
     if (pathname.includes("my-wallet")) {
       return [ChainKeys.SOLANA]
     }
@@ -47,14 +57,21 @@ const PerpTraderOverview = () => {
     }
 
     return Array.from(new Set(availableProtocols.map((protocol) => PROTOCOLS[protocol].chain)))
-  }, [pathname, perpsAllTimeStatsQuery.data?.protocols])
+  }, [pathname, perpsAllTimeStatsQuery.data?.protocols, protocol])
 
   if (isDesktop) {
     return (
-      <div className="mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
+      <div
+        className={cn("mb-2 grid w-full grid-cols-2 gap-2", {
+          "lg:grid-cols-3": protocol !== ProtocolKeys.HYPERLIQUID,
+          "lg:grid-cols-2": protocol === ProtocolKeys.HYPERLIQUID,
+        })}
+      >
         <PerpTraderStats />
 
-        <RankStats protocol={protocol} traderAddress={address} />
+        {protocol !== ProtocolKeys.HYPERLIQUID && (
+          <RankStats protocol={protocol} traderAddress={address} />
+        )}
 
         <PortfolioStats traderAddress={address} chains={availableChains} />
       </div>
@@ -72,9 +89,11 @@ const PerpTraderOverview = () => {
           <PerpTraderStats />
         </CarouselItem>
 
-        <CarouselItem>
-          <RankStats protocol={protocol} traderAddress={address} />
-        </CarouselItem>
+        {protocol !== ProtocolKeys.HYPERLIQUID && (
+          <CarouselItem>
+            <RankStats protocol={protocol} traderAddress={address} />
+          </CarouselItem>
+        )}
 
         <CarouselItem>
           <PortfolioStats traderAddress={address} chains={availableChains} />

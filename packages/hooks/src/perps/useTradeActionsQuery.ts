@@ -1,12 +1,13 @@
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query"
 
-import { TradeAction } from "@shotgun/types"
+import { Trade, TradeAction } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
 export type TradeActionQueryArgs = {
-  id: string
+  trade: Trade
   limit: number
 }
 
@@ -20,7 +21,7 @@ const useTradeActionsQuery = (baseUrl: string, args: TradeActionQueryArgs) => {
   return useInfiniteQuery<TradeActionsResponse>({
     queryKey: queryKeys.tradeActions(args),
     queryFn: async ({ pageParam = 0 }) => {
-      const url = new URL(`${baseUrl}/trades/${args.id}/actions`)
+      const url = new URL(`${baseUrl}/trades/${args.trade.id}/actions`)
 
       url.searchParams.append("offset", ((pageParam as number) * args.limit).toString()) //todo
       url.searchParams.append("limit", args.limit.toString())
@@ -35,6 +36,7 @@ const useTradeActionsQuery = (baseUrl: string, args: TradeActionQueryArgs) => {
       return totalFetched < lastGroup.total ? groups.length : undefined
     },
     placeholderData: keepPreviousData,
+    enabled: args.trade.protocol !== ProtocolKeys.HYPERLIQUID,
   })
 }
 

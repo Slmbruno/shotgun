@@ -18,7 +18,7 @@ export const columns = [
     header: () => <DateHeader tableId="open-orders-table" />,
     enableSorting: true,
     cell: ({ row }) => (
-      <DateCell tableId="open-orders-table" timestamp={row.original.open_block_time} />
+      <DateCell tableId="open-orders-table" timestamp={row.original.open_block_time ?? 0} />
     ),
   }),
   columnHelper.display({

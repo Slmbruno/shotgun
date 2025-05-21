@@ -107,10 +107,11 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
     if (isLoading) return
 
     const isCtrlClick = event.ctrlKey || event.metaKey
+    const isMouseMiddleClick = event.button === 1
 
     const url = `/spot/${row.wallet_address}`
 
-    if (isCtrlClick) {
+    if (isCtrlClick || isMouseMiddleClick) {
       window.open(url, "_blank")
     } else {
       router.push(url)
@@ -154,7 +155,7 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
           <TableBody>
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
+                <TableRow key={row.id} onMouseDown={(e) => handleRowClick(row.original, e)}>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}

@@ -1,14 +1,15 @@
 "use client"
 
-import { useCallback, useMemo } from "react"
-import { usePathname } from "next/navigation"
+import { useCallback, useMemo, useRef } from "react"
+import { useParams, usePathname } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
+import { Loader } from "lucide-react"
 
 import { useTradeActionsQuery } from "@shotgun/hooks/perps"
+import { getTradeFills, useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 import { useColumnVisibility, useInfiniteScroll } from "~/hooks"
 
-import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -19,7 +20,8 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { SortDir, TradeAction } from "@shotgun/types"
+import { SortDir, Trade, TradeAction, TradeStatus } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -29,12 +31,15 @@ import { columns } from "./columns"
 const PAGE_SIZE = 20
 
 interface Props {
-  tradeId: string
+  trade: Trade
 }
 
-const TradeActionsTable = ({ tradeId }: Props) => {
+const TradeActionsTable = ({ trade }: Props) => {
   const pathname = usePathname()
   const isDesktop = useIsDesktop()
+  const { address } = useParams<{ address: string }>()
+
+  const isHyperliquid = useMemo(() => trade.protocol === ProtocolKeys.HYPERLIQUID, [trade.protocol])
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -43,26 +48,63 @@ const TradeActionsTable = ({ tradeId }: Props) => {
         "Copied By": pathname.includes("copy-trade"),
         Tx: isDesktop,
         "Size Delta": isDesktop,
+        "Coll. Delta": !isHyperliquid,
+        Leverage: !isHyperliquid,
         "Market Price": isDesktop,
       }),
-      [isDesktop, pathname]
+      [isDesktop, isHyperliquid, pathname]
     )
   )
 
-  const { data, fetchNextPage, isLoading, isFetching } = useTradeActionsQuery(perpsApiBaseUrl, {
-    id: tradeId,
+  const {
+    data,
+    fetchNextPage,
+    isLoading: isPerpsLoading,
+    isFetching,
+  } = useTradeActionsQuery(perpsApiBaseUrl, {
+    trade,
     limit: PAGE_SIZE,
   })
 
-  const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
+  const infiniteScroll = useInfiniteScroll({ fetchNextPage, isFetching })
+  const dummyRef = useRef(null)
+
+  const containerRef = isHyperliquid ? dummyRef : infiniteScroll.containerRef
+  const onScroll = isHyperliquid ? undefined : infiniteScroll.onScroll
+
+  const { data: hyperliquidData, isLoading: isHyperliquidLoading } = useHyperliquidQuery(address)
+
+  const isLoading = useMemo(() => {
+    if (!isHyperliquid) {
+      return isPerpsLoading
+    }
+
+    if (trade.status === TradeStatus.OPEN) {
+      return isHyperliquidLoading
+    }
+
+    return false
+  }, [isHyperliquid, isHyperliquidLoading, isPerpsLoading, trade.status])
+
+  const tableData = useMemo(() => {
+    if (!isHyperliquid) {
+      return data?.pages.flatMap((page) => page.response) ?? []
+    }
+
+    return getTradeFills(
+      trade,
+      hyperliquidData?.trades ?? {},
+      hyperliquidData?.remainingFills ?? {}
+    )
+  }, [isHyperliquid, trade, hyperliquidData?.trades, hyperliquidData?.remainingFills, data?.pages])
 
   const flatData = useMemo(() => {
     if (isLoading) {
       return Array(20).fill({}) as TradeAction[]
     }
 
-    return data?.pages.flatMap((page) => page.response) ?? []
-  }, [data, isLoading])
+    return tableData
+  }, [isLoading, tableData])
 
   const columnsData = useMemo(
     () =>
@@ -88,7 +130,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
     count: rows.length,
     estimateSize: () => 40, //estimate row height for accurate scrollbar dragging
     getScrollElement: () => containerRef.current,
-    //measure dynamic row height, except in firefox because it measures table border height incorrectly
+    //measure dynamic row height, except in firefox because it measures table border height incorrectl´´
     measureElement:
       typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
         ? (element) => element.getBoundingClientRect().height
@@ -173,7 +215,7 @@ const TradeActionsTable = ({ tradeId }: Props) => {
           </TableBody>
         </table>
 
-        {isFetching && (
+        {isFetching && !isHyperliquid && (
           <div className="grid h-12 w-full place-content-center">
             <div className="flex items-center gap-3">
               <p>Loading trades</p>

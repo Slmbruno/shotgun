@@ -111,7 +111,7 @@ const TradeTabs = ({ trade }: Props) => {
 
           <Wrapper>
             <Text className="text-[#ABAEB9]">Duration</Text>
-            <Text>{getTimeDifference(trade.open_block_time)}</Text>
+            <Text>{getTimeDifference(trade.open_block_time ?? 0)}</Text>
           </Wrapper>
           <Wrapper>
             <Text className="text-[#ABAEB9]">Trader</Text>

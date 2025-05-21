@@ -94,7 +94,7 @@ const HistoryTable = ({ address }: Props) => {
                 <TableRow className={cn("active:bg-secondary items-center")}>
                   <TableCell style={{ width: columnWidths[0] }}>
                     <Text className="text-text-secondary">
-                      {getTimeDifference(trade.open_block_time)}
+                      {getTimeDifference(trade.open_block_time ?? 0)}
                     </Text>
                   </TableCell>
 

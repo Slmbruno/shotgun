@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Tier, TraderStats } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -12,7 +12,11 @@ export type TierStatsQueryArgs = {
   protocol: ProtocolKeys | null
 }
 
-const useTierStatsQuery = (baseUrl: string, args: TierStatsQueryArgs) => {
+const useTierStatsQuery = (
+  baseUrl: string,
+  args: TierStatsQueryArgs,
+  queryOptions?: Partial<UseQueryOptions<TraderStats>>
+) => {
   return useQuery<TraderStats>({
     queryKey: queryKeys.tierStats(args),
     queryFn: async () => {
@@ -26,6 +30,7 @@ const useTierStatsQuery = (baseUrl: string, args: TierStatsQueryArgs) => {
       return handleApiResponse(res)
     },
     enabled: !!args.address,
+    ...queryOptions,
   })
 }
 

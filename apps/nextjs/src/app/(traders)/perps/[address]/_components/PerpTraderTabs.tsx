@@ -6,6 +6,7 @@ import { useParams, usePathname } from "next/navigation"
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTraderActivityFeedQuery } from "../../_hooks"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
+import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 
 import { ActivityFeed } from "../../_components"
 import Loader from "~/components/Loader"
@@ -13,6 +14,7 @@ import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -29,14 +31,34 @@ const PerpTraderTabs = () => {
   const { address } = useParams<{ address: string }>()
 
   // TODO: find a better way to decide which tab is opened by default
-  const openTradesQuery = useTraderTradesQuery(perpsApiBaseUrl, {
-    address,
-    protocol,
-    isOpen: true,
-    limit: pageSize,
-    offset: page * pageSize,
-    sortDir: SortDir.DESC,
-  })
+  const tradesQuery = useTraderTradesQuery(
+    perpsApiBaseUrl,
+    {
+      address,
+      protocol,
+      isOpen: true,
+      limit: pageSize,
+      offset: page * pageSize,
+      sortDir: SortDir.DESC,
+    },
+    { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
+  )
+
+  const { data: hyperliquidData, isLoading } = useHyperliquidQuery(address)
+
+  const openTradesQuery = useMemo(() => {
+    if (protocol === ProtocolKeys.HYPERLIQUID) {
+      return {
+        data: {
+          response: hyperliquidData?.openOrders ?? [],
+          total: hyperliquidData?.openOrders.length ?? 0,
+        },
+        isLoading,
+      }
+    }
+
+    return tradesQuery
+  }, [isLoading, hyperliquidData, protocol, tradesQuery])
 
   //TODO: duplicated
   const tabs = useMemo(() => {
@@ -52,6 +74,7 @@ const PerpTraderTabs = () => {
 
     return tabs
   }, [pathname])
+
   const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
 
   useEffect(() => {

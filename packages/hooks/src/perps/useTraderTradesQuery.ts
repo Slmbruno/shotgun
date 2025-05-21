@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { SortDir, Trade } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -15,7 +15,11 @@ export type TraderTradesQueryArgs = {
   limit: number
 }
 
-const useTraderTradesQuery = (baseUrl: string, args: TraderTradesQueryArgs) => {
+const useTraderTradesQuery = (
+  baseUrl: string,
+  args: TraderTradesQueryArgs,
+  queryOptions?: Partial<UseQueryOptions<{ response: Trade[]; total: number }>>
+) => {
   return useQuery<{ response: Trade[]; total: number }>({
     queryKey: queryKeys.traderTrades(args),
     queryFn: async () => {
@@ -32,6 +36,7 @@ const useTraderTradesQuery = (baseUrl: string, args: TraderTradesQueryArgs) => {
 
       return handleApiResponse(res)
     },
+    ...queryOptions,
   })
 }
 

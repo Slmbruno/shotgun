@@ -12,9 +12,21 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKeys[] }) => {
   const [{ protocol }, setParams] = usePerpTraderParams()
 
+  if (availableProtocols.length === 0) {
+    return (
+      <Badge className="bg-muted text-foreground! h-9!">
+        <Image
+          className="size-4 shrink-0 rounded-full"
+          src={PROTOCOLS[ProtocolKeys.HYPERLIQUID].image}
+        />
+        {PROTOCOLS[ProtocolKeys.HYPERLIQUID].name}
+      </Badge>
+    )
+  }
+
   if (availableProtocols.length === 1 && availableProtocols[0]) {
     return (
-      <Badge className="bg-muted text-foreground!">
+      <Badge className="bg-muted text-foreground! h-9!">
         <Image
           className="size-4 shrink-0 rounded-full"
           src={PROTOCOLS[availableProtocols[0]].image}

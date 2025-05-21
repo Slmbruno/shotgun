@@ -1,4 +1,5 @@
 export enum ChainKeys {
+  HYPERLIQUID = "HYPERLIQUID",
   // UTXO
   BTC = "BTC",
   LTC = "LTC",

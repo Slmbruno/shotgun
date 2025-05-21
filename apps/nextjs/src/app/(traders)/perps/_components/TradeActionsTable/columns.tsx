@@ -115,6 +115,7 @@ export const columns = [
     },
   }),
   columnHelper.accessor("collateral_delta", {
+    id: "Coll. Delta",
     enableSorting: false,
     header: () => <MinMaxPopver title="Coll. Delta" />,
     cell: ({ row }) => <p>{formatAmount(row.original.collateral_delta, { signal: true })}</p>,

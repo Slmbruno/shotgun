@@ -24,7 +24,7 @@ const SizeCell = ({ data, leverage = true }: Props) => {
 
       {leverage && (
         <>
-          <p>{data.leverage.toFixed(1)}x</p>
+          <p>{data.leverage?.toFixed(1)}x</p>
           <div className="bg-background-surface3 mx-1.5 h-2 w-px" />
         </>
       )}

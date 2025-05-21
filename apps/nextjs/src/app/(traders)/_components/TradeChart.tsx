@@ -4,6 +4,8 @@ import HighchartsReact from "highcharts-react-official"
 import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 
+import useHyperliquidTradeTimeSeries from "../perps/_hooks/useHyperliquidTradeTimeSeries"
+import usePerpTraderParams from "../perps/[address]/_hooks/usePerpTraderParams"
 import { useCurrencyFormatter, useSeriesMinMax } from "@shotgun/hooks"
 import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 
@@ -14,7 +16,13 @@ import { TabSwitch } from "~/components/ui"
 import { badgeVariants } from "~/components/ui/Badge"
 
 import { Trade, TradeStatus } from "@shotgun/types"
-import { TimeSeriesEvents, TimeSeriesMap, TimeSeriesPoint } from "@shotgun/types/timeSeries"
+import { ProtocolKeys } from "@shotgun/types/protocols"
+import {
+  TimeSeriesEvents,
+  TimeSeriesMap,
+  TimeSeriesPoint,
+  TradeTimeseries,
+} from "@shotgun/types/timeSeries"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -36,17 +44,43 @@ interface Props {
 const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: Props) => {
   const [chartType, setChartType] = useState<"real" | "fake">("real")
 
-  const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, {
-    tradeId: trade.id,
-    noisy: chartType === "fake",
-  })
+  const [{ protocol }] = usePerpTraderParams()
+
+  const { data: perpsData, isLoading: isTimeseriesLoading } = useTradeTimeSeries(
+    perpsApiBaseUrl,
+    {
+      tradeId: trade.id,
+      noisy: chartType === "fake",
+    },
+    { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
+  )
+
+  const { data: hyperliquidData, isLoading: hyperliquidLoading } =
+    useHyperliquidTradeTimeSeries(trade)
+
+  const data = useMemo<TradeTimeseries | undefined>(() => {
+    if (protocol === ProtocolKeys.HYPERLIQUID) {
+      return hyperliquidData
+    }
+
+    return perpsData
+  }, [hyperliquidData, perpsData, protocol])
+
+  const isLoading = useMemo(() => {
+    if (protocol === ProtocolKeys.HYPERLIQUID) {
+      return hyperliquidLoading
+    }
+
+    return isTimeseriesLoading
+  }, [hyperliquidLoading, isTimeseriesLoading, protocol])
 
   const { timeSeriesData, timeSeriesEvents } = useMemo(() => {
-    if (isLoading || !data)
+    if (isLoading || !data) {
       return {
         timeSeriesData: [],
         timeSeriesEvents: [],
       }
+    }
 
     const mapSeriesData = (data: Record<string, { pnl: number; roi: number }>): TimeSeriesMap => {
       const timeSeriesData = Object.entries(data).map((entry) => ({
@@ -167,11 +201,18 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
     label1.innerText = formatCurrency(Number(point.y), { precision: 4 })
     label2.innerText = "ROI: " + formatPercentage(percentage)
     label2.className = badgeVariants({
-      variant: percentage > 0 ? "positive" : "destructive",
+      variant: percentage === 0 ? "secondary" : percentage > 0 ? "positive" : "destructive",
     })
+
+    const pnlColorVal = protocol === ProtocolKeys.HYPERLIQUID ? Number(point.value) : percentage
+
     label1.className = cn(
       "text-lg lg:text-2xl",
-      percentage > 0 ? "text-positive-foreground" : "text-destructive-foreground"
+      pnlColorVal > 0
+        ? "text-positive-foreground"
+        : pnlColorVal < 0
+          ? "text-destructive-foreground"
+          : "text-muted-foreground"
     )
   }
 
@@ -328,7 +369,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         if (!this.points) return ""
 
-        return Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))
+        return Highcharts.dateFormat("%d %b %I:%M:%S %p", Number(this.points[0]?.x))
       },
     },
   }

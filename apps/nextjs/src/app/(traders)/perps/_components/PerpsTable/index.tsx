@@ -24,6 +24,7 @@ import {
 } from "~/components/ui/Table"
 
 import { Pagination, SortDir, TraderStats } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 
@@ -43,7 +44,7 @@ export const PerpsTableScrollRefContext =
   createContext<React.RefObject<HTMLDivElement | null> | null>(null)
 
 const PerpsTable = ({ query, isEmpty = false }: Props) => {
-  const [{ page, pageSize, sortBy, sortDir }, setParams] = usePerpsQueryState()
+  const [{ protocols, page, pageSize, sortBy, sortDir }, setParams] = usePerpsQueryState()
 
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -55,8 +56,18 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
   const { data: tableData, isLoading } = query
   const { mutate: markAsSeen } = useSaveSeenWalletMutation(apiBaseUrl)
 
+  //profit rate
+  //avg volume
+  //
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
+    useCallback(
+      () => ({
+        avg_volume: !protocols.includes(ProtocolKeys.HYPERLIQUID),
+        roi: !protocols.includes(ProtocolKeys.HYPERLIQUID),
+        Copy: env.NEXT_PUBLIC_QA_TESTING === "true",
+      }),
+      [protocols]
+    )
   )
 
   const data = useMemo(() => {
@@ -122,10 +133,13 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
     if (isLoading) return
 
     const isCtrlClick = event.ctrlKey || event.metaKey
+    const isMouseMiddleClick = event.button === 1
 
-    const url = `/perps/${row.wallet_address}`
+    const url = `/perps/${row.wallet_address}${
+      protocols.includes(ProtocolKeys.HYPERLIQUID) ? `?protocol=${ProtocolKeys.HYPERLIQUID}` : ""
+    }`
 
-    if (isCtrlClick) {
+    if (isCtrlClick || isMouseMiddleClick) {
       window.open(url, "_blank")
     } else {
       router.push(url)
@@ -168,7 +182,7 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
           <TableBody>
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
+                <TableRow key={row.id} onMouseDown={(e) => handleRowClick(row.original, e)}>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}

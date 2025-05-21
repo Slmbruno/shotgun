@@ -70,7 +70,7 @@ const TreeMapChart = ({ data }: Props) => {
             address: formatAddress(entry.wallet_address),
             value: Number(entry.size.toFixed(0)),
             amount: formatAmount(entry.size.toFixed(0), { abbreviate: true }),
-            leverage: `${entry.leverage.toFixed(1)}x`,
+            leverage: `${entry.leverage?.toFixed(1)}x`,
             denom: entry.index_token.denom,
             color: {
               linearGradient: { x1: 0, x2: 0.5, y1: 0, y2: 0.5 },

@@ -39,6 +39,11 @@ export type TimeSeriesEvent = {
 
 export type TimeSeriesEvents = Record<string, TimeSeriesEvent>
 
+export type TradeTimeseries = {
+  timeseries: Record<string, { pnl: number; roi: number }>
+  events: TimeSeriesEvents
+}
+
 export type TimeSeriesPoint = {
   x: number
   y: number | null

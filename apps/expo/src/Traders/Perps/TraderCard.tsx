@@ -48,7 +48,7 @@ const TraderCard = ({ data }: Props) => {
           </View>
 
           <Text className="text-muted-foreground">
-            Traded {getTimeDifference(data.first_open_trade)} ago
+            Traded {getTimeDifference(data.first_open_trade ?? 0)} ago
           </Text>
         </View>
 

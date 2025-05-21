@@ -193,7 +193,7 @@ const TraderPage = () => {
             <Text className="whitespace-nowrap text-[#ABAEB9]">Last Trade</Text>
 
             {tierStatsQuery.data?.first_open_trade ? (
-              <Text>{getTimeDifference(tierStatsQuery.data.last_closed_trade)}</Text>
+              <Text>{getTimeDifference(tierStatsQuery.data.last_closed_trade ?? 0)}</Text>
             ) : (
               <Text className="text-muted-foreground">--/--</Text>
             )}

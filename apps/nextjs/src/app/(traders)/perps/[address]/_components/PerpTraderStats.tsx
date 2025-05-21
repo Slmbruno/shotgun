@@ -1,10 +1,15 @@
-import React from "react"
+import React, { useMemo } from "react"
 import { useParams } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
+import { useTraderTimeSeries } from "../../_hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
 import { usePerpsAvailableTiersQuery, useTierStatsQuery } from "@shotgun/hooks/perps"
+import {
+  useHyperliquidQuery,
+  useHyperliquidTimeSeriesQuery,
+} from "@shotgun/hooks/perps/hyperliquid"
 
 import { Card, CardContent } from "~/components/Card"
 import { Cell } from "~/components/tableCells"
@@ -19,29 +24,87 @@ import {
 } from "~/components/ui/Select"
 
 import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
+import { HyperLiquidTier, hyperLiquidTierLabelMap } from "@shotgun/types/hyperliquid"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
+import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import PnLTimeSeries from "./PnLTimeSeries"
 
 const PerpTraderStats = () => {
-  const [{ protocol, tier }, setParams] = usePerpTraderParams()
+  const [{ protocol, tier, hyperliquidTier }, setParams] = usePerpTraderParams()
 
   const { address } = useParams<{ address: string }>()
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const availableTiers = usePerpsAvailableTiersQuery(perpsApiBaseUrl, {
-    address,
-    protocol,
+  const isHyperLiquid = protocol === ProtocolKeys.HYPERLIQUID
+  const perpsAvailableTiersQuery = usePerpsAvailableTiersQuery(
+    perpsApiBaseUrl,
+    {
+      address,
+      protocol,
+    },
+    { enabled: !isHyperLiquid }
+  )
+  const perpsStatsQuery = useTierStatsQuery(
+    perpsApiBaseUrl,
+    { address, protocol, tier },
+    { enabled: !isHyperLiquid }
+  )
+  const timeSeriesQuery = useTraderTimeSeries(address, protocol, tier, 7, {
+    enabled: !isHyperLiquid,
   })
 
-  const tierStatsQuery = useTierStatsQuery(perpsApiBaseUrl, { address, protocol, tier })
+  const hyperliquidTimeSeriesQuery = useHyperliquidTimeSeriesQuery(address)
+  const { data: hyperliquidData, isLoading: hyperStatsLoading } = useHyperliquidQuery(address)
+
+  const tierStatsQuery = useMemo(() => {
+    if (protocol === ProtocolKeys.HYPERLIQUID) {
+      return { isLoading: hyperStatsLoading, data: hyperliquidData?.stats }
+    }
+
+    return { isLoading: perpsStatsQuery.isLoading, data: perpsStatsQuery.data }
+  }, [hyperliquidData, hyperStatsLoading, perpsStatsQuery, protocol])
+
   const followersQuery = useFollowersCountQuery(apiBaseUrl, {
     type: TraderType.PERPS,
     wallet: address,
   })
+
+  const availableTiers = useMemo(() => {
+    if (protocol === ProtocolKeys.HYPERLIQUID) {
+      return Object.keys(hyperliquidTimeSeriesQuery.data ?? {})
+    }
+
+    return perpsAvailableTiersQuery.data ?? []
+  }, [hyperliquidTimeSeriesQuery.data, perpsAvailableTiersQuery.data, protocol])
+
+  const timeSeriesData = useMemo(() => {
+    if (protocol === ProtocolKeys.HYPERLIQUID) {
+      if (hyperliquidTimeSeriesQuery.isLoading || !hyperliquidTimeSeriesQuery.data) return []
+
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      if (!hyperliquidTimeSeriesQuery.data[hyperliquidTier]) {
+        return []
+      }
+
+      return mapTimeSeriesData(Object.entries(hyperliquidTimeSeriesQuery.data[hyperliquidTier]))
+    }
+
+    if (timeSeriesQuery.isLoading || !timeSeriesQuery.data) return []
+
+    return mapTimeSeriesData(Object.entries(timeSeriesQuery.data.timeseries))
+  }, [
+    hyperliquidTier,
+    hyperliquidTimeSeriesQuery.data,
+    hyperliquidTimeSeriesQuery.isLoading,
+    protocol,
+    timeSeriesQuery.data,
+    timeSeriesQuery.isLoading,
+  ])
 
   //TODO
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -72,26 +135,41 @@ const PerpTraderStats = () => {
         <div className="flex justify-between">
           <p className="font-medium">PnL</p>
 
-          <Select
-            defaultValue={tier}
-            disabled={availableTiers.isLoading}
-            onValueChange={(val) => setParams({ tier: val as Tier })}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Tier" />
-            </SelectTrigger>
-            <SelectContent align="end">
-              {Object.values(Tier).map((entry) => (
-                <SelectItem
-                  key={entry}
-                  value={entry}
-                  disabled={!availableTiers.data?.includes(entry)}
-                >
-                  {tierLabelMap[entry]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          {protocol === ProtocolKeys.HYPERLIQUID ? (
+            <Select
+              defaultValue={hyperliquidTier}
+              disabled={true}
+              onValueChange={(val) => setParams({ hyperliquidTier: val as HyperLiquidTier })}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Tier" />
+              </SelectTrigger>
+              <SelectContent align="end">
+                {Object.values(HyperLiquidTier).map((entry) => (
+                  <SelectItem key={entry} value={entry} disabled={!availableTiers.includes(entry)}>
+                    {hyperLiquidTierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          ) : (
+            <Select
+              defaultValue={tier}
+              disabled={perpsStatsQuery.isLoading}
+              onValueChange={(val) => setParams({ tier: val as Tier })}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Tier" />
+              </SelectTrigger>
+              <SelectContent align="end">
+                {Object.values(Tier).map((entry) => (
+                  <SelectItem key={entry} value={entry} disabled={!availableTiers.includes(entry)}>
+                    {tierLabelMap[entry]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
         </div>
 
         <div className="mt-2 mb-3 flex justify-between">
@@ -113,7 +191,7 @@ const PerpTraderStats = () => {
             </Badge>
           </div>
 
-          <PnLTimeSeries />
+          <PnLTimeSeries data={timeSeriesData} isLoading={hyperliquidTimeSeriesQuery.isLoading} />
         </div>
 
         <div className="flex justify-between">
@@ -161,11 +239,11 @@ const PerpTraderStats = () => {
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-1">
           <Wrapper title="Last Trade">
-            {getTimeDifference(tierStatsQuery.data?.last_closed_trade)}
+            {getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}
           </Wrapper>
           <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
           <Wrapper title="Runtime">
-            {getTimeDifference(tierStatsQuery.data?.first_open_trade)}
+            {getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}
           </Wrapper>
           <Wrapper title="Profit Rate">
             {formatPercentage(tierStatsQuery.data?.profit_rate)}

@@ -11,6 +11,14 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     explorer: "https://arbiscan.io",
     noFR: true,
   },
+  [ProtocolKeys.HYPERLIQUID]: {
+    key: ProtocolKeys.HYPERLIQUID,
+    name: "Hyperliquid",
+    chain: ChainKeys.HYPERLIQUID,
+    chainName: ChainKeys.HYPERLIQUID,
+    image: "/protocols/HYPERLIQUID-logo.png",
+    explorer: "",
+  },
   [ProtocolKeys.GMX_V2]: {
     key: ProtocolKeys.GMX_V2,
     name: "Gmx v2",

@@ -1,12 +1,15 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
+
+import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
 
 import { Checkbox, Input } from "~/components/ui"
 
 import { filterTypeLabelMap } from "@shotgun/constants/filters"
 import { statsKeysLabelMap } from "@shotgun/types"
 import { Filter } from "@shotgun/types/filters"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey, spotFilterMap } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
@@ -26,10 +29,24 @@ const FilterItem = ({
 }: Props<PerpsFilterKey | SpotFilterKey>) => {
   const [inputValue, setInputValue] = useState(String(filter.value))
 
+  const [{ protocols }] = usePerpsQueryState()
+
   const pathname = usePathname()
 
+  const disabled =
+    protocols.includes(ProtocolKeys.HYPERLIQUID) &&
+    (filter.filter === PerpsFilterKey.AVG_VOLUME || filter.filter === PerpsFilterKey.ROI)
+
+  useEffect(() => {
+    if (disabled) {
+      onUpdate(index, "isActive", false)
+    }
+  }, [protocols, filter.filter, index, disabled])
+
   return (
-    <div className="flex w-full gap-4 px-4 py-2">
+    <div
+      className={cn("flex w-full gap-4 px-4 py-2", disabled && "pointer-events-none opacity-50")}
+    >
       <div className="flex flex-1 items-center gap-3">
         <Checkbox
           checked={filter.isActive}

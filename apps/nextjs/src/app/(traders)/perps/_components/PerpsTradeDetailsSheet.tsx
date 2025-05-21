@@ -3,6 +3,7 @@
 import React, { useState } from "react"
 import { ArrowUpRight, Skull } from "lucide-react"
 
+import usePerpTraderParams from "../[address]/_hooks/usePerpTraderParams"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import TradeChart from "../../_components/TradeChart"
@@ -16,6 +17,7 @@ import { DialogTitle } from "~/components/ui/Dialog"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade, TradeStatus } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
@@ -38,6 +40,8 @@ interface Props {
 const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
 
+  const [{ protocol }] = usePerpTraderParams()
+
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -51,7 +55,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
           </SheetHeader>
 
           <div className="border-border flex w-full justify-between border-y px-4 py-3">
-            <div className="flex flex-col lg:flex-row lg:items-center">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2">
               <EntryCell trade={trade} />
 
               <div className="flex gap-1">
@@ -97,7 +101,11 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <div className="flex gap-3">
                 <Wrapper>
                   <p className="text-muted-foreground">Leverage</p>
-                  <p>{formatAmount(trade.leverage, { precision: 4 })}x</p>
+                  {protocol === ProtocolKeys.HYPERLIQUID ? (
+                    <p>Cross</p>
+                  ) : (
+                    <p>{formatAmount(trade.leverage, { precision: 4 })}x</p>
+                  )}
                 </Wrapper>
 
                 <Wrapper>
@@ -164,7 +172,9 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <div className="flex gap-3">
                 <Wrapper>
                   <p className="text-muted-foreground">Duration</p>
-                  <p>{getTimeDifference(trade.open_block_time, trade.close_block_time)}</p>
+                  <p>
+                    {getTimeDifference(trade.open_block_time ?? 0, trade.close_block_time ?? 0)}
+                  </p>
                 </Wrapper>
 
                 <Wrapper>
@@ -188,7 +198,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               </div>
             </div>
           ) : (
-            <TradeActionsTable tradeId={trade.id} />
+            <TradeActionsTable trade={trade} />
           )}
         </div>
       </SheetContent>

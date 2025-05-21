@@ -10,6 +10,7 @@
     "./env": "./env.ts",
     "./pulsar": "./src/pulsar/index.ts",
     "./perps": "./src/perps/index.ts",
+    "./perps/hyperliquid": "./src/perps/hyperliquid/index.ts",
     "./spot": "./src/spot/index.ts",
     "./favorites": "./src/favorites/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",

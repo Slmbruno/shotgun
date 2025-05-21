@@ -121,29 +121,29 @@ export type TraderStats = {
   total_gain: number
   total_loss: number
   avg_volume: number
-  roi: number
-  min_roi: number
-  max_roi: number
+  roi: number | null
+  min_roi: number | null
+  max_roi: number | null
   trade_count: number
   wins: number
   losses: number
   win_rate: number
-  number_followers: number
-  profit_rate: number
-  win_loss_ratio: number
-  pnl_ratio: number
-  order_pos_ratio: number
-  profit_factor: number
-  avg_leverage: number
-  min_leverage: number
-  max_leverage: number
-  avg_duration: number
-  min_duration: number
-  max_duration: number
-  max_drawdown: number
-  max_drawdown_pnl: number
-  first_open_trade: number
-  last_closed_trade: number
+  number_followers: number | null
+  profit_rate: number | null
+  win_loss_ratio: number | null
+  pnl_ratio: number | null
+  order_pos_ratio: number | null
+  profit_factor: number | null
+  avg_leverage: number | null
+  min_leverage: number | null
+  max_leverage: number | null
+  avg_duration: number | null
+  min_duration: number | null
+  max_duration: number | null
+  max_drawdown: number | null
+  max_drawdown_pnl: number | null
+  first_open_trade: number | null
+  last_closed_trade: number | null
   has_open_trade: boolean
 }
 
@@ -241,46 +241,47 @@ export type AggregationType = "TOKEN" | "PROTOCOL"
 export interface Trade {
   wallet_address: string
   average_price: number
-  close_block_number: number
-  close_block_time: number
-  collateral: number
+  close_block_number: number | null
+  close_block_time: number | null
+  collateral: number | null
   collateral_token: string
-  duration_in_second: number
+  duration_in_second: number | null
   entry_price: number
   fee: number
-  funding: number
+  funding: number | null
   id: string
   index_token: PerpToken
   is_long: boolean
-  is_win: boolean
-  leverage: number
-  liquidation_price: number
-  open_block_number: number
-  open_block_time: number
+  is_win: boolean | null
+  leverage: number | null
+  liquidation_price: number | null
+  open_block_number: number | null
+  open_block_time: number | null
   order_count: number
-  order_increase_count: number
-  order_decrease_count: number
+  order_increase_count: number | null
+  order_decrease_count: number | null
   protocol: ProtocolKeys
-  realised_pnl: number
-  unrealised_pnl: number
-  roi: number
+  realised_pnl: number | null
+  unrealised_pnl: number | null
+  roi: number | null
   size: number
   status: TradeStatus
+  fills?: number
 }
 
 export interface TradeAction {
-  average_price: number
-  block_number: number
+  average_price: number | null
+  block_number: number | null
   block_time: number
-  collateral_delta: number
-  collateral_token: string
+  collateral_delta: number | null
+  collateral_token: string | null
   fee: number
-  funding: number
+  funding: number | null
   is_close: boolean
-  is_limit_order: boolean
+  is_limit_order: boolean | null
   protocol: ProtocolKeys
   is_open: boolean
-  leverage: number
+  leverage: number | null
   price: number
   size_delta: number
   tx_hash: string

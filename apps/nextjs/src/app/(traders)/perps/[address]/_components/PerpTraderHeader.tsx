@@ -4,6 +4,7 @@ import React, { useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Share2 } from "lucide-react"
 
+import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useTierStatsQuery } from "@shotgun/hooks/perps"
 
@@ -16,6 +17,7 @@ import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Tier, TraderType } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
@@ -26,21 +28,30 @@ import CopyTradeSheet from "./CopyTradeSheet"
 const PerpTraderHeader = () => {
   const { address } = useParams<{ address: string }>()
 
+  const [{ protocol }] = usePerpTraderParams()
+
   const router = useRouter()
   const isDesktop = useIsDesktop()
-
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
-  const perpsAllTimeStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
-    address,
-    protocol: null,
-    tier: Tier.ALL_TIME,
-  })
+  const perpsAllTimeStatsQuery = useTierStatsQuery(
+    perpsApiBaseUrl,
+    {
+      address,
+      protocol: null,
+      tier: Tier.ALL_TIME,
+    },
+    { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
+  )
 
   const availableProtocols = useMemo(
     () =>
-      envEnabledProtocols.filter((entry) => perpsAllTimeStatsQuery.data?.protocols.includes(entry)),
-    [perpsAllTimeStatsQuery.data?.protocols]
+      protocol === ProtocolKeys.HYPERLIQUID
+        ? [ProtocolKeys.HYPERLIQUID]
+        : envEnabledProtocols.filter((entry) =>
+            perpsAllTimeStatsQuery.data?.protocols.includes(entry)
+          ),
+    [perpsAllTimeStatsQuery.data?.protocols, protocol]
   )
 
   const favoriteUser = useMemo(

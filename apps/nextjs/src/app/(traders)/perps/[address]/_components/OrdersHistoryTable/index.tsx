@@ -6,6 +6,7 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import usePerpTraderParams from "../../_hooks/usePerpTraderParams"
 import { PerpsSortType } from "../../../_hooks/usePerpsQueryState"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
+import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 import { useColumnVisibility } from "~/hooks"
 
 import PerpsTradeDetailsSheet from "../../../_components/PerpsTradeDetailsSheet"
@@ -24,6 +25,7 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -42,6 +44,8 @@ const OrdersHistoryTable = ({ address }: Props) => {
 
   const isDesktop = useIsDesktop()
 
+  const isHyperLiquid = useMemo(() => protocol === ProtocolKeys.HYPERLIQUID, [protocol])
+
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
@@ -54,19 +58,42 @@ const OrdersHistoryTable = ({ address }: Props) => {
         Protocol: isDesktop,
         size: isDesktop,
         average_price: isDesktop,
+        Fills: isHyperLiquid,
       }),
-      [isDesktop]
+      [isDesktop, isHyperLiquid]
     )
   )
 
-  const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
-    address,
-    protocol,
-    isOpen: false,
-    limit: pageSize,
-    offset: page * pageSize,
-    sortDir,
-  })
+  const { data: perpsData, isLoading: isPerpsLoading } = useTraderTradesQuery(
+    perpsApiBaseUrl,
+    {
+      address,
+      protocol,
+      isOpen: false,
+      limit: pageSize,
+      offset: page * pageSize,
+      sortDir,
+    },
+    { enabled: !isHyperLiquid }
+  )
+
+  const { data: hyperLiquidData, isLoading: isHyperLiquidLoading } = useHyperliquidQuery(address)
+
+  const tableData = useMemo(() => {
+    if (isHyperLiquid) {
+      return {
+        response: hyperLiquidData?.closedOrders ?? [],
+        total: hyperLiquidData?.closedOrders.length ?? 0,
+      }
+    }
+
+    return perpsData
+  }, [hyperLiquidData, isHyperLiquid, perpsData])
+
+  const isLoading = useMemo(
+    () => (isHyperLiquid ? isHyperLiquidLoading : isPerpsLoading),
+    [isHyperLiquid, isHyperLiquidLoading, isPerpsLoading]
+  )
 
   const data = useMemo(() => {
     if (isLoading) {
@@ -76,13 +103,11 @@ const OrdersHistoryTable = ({ address }: Props) => {
     return tableData?.response ?? []
   }, [isLoading, tableData])
 
-  const columnsData = useMemo(
-    () =>
-      isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
-        : columns,
-    [isLoading]
-  )
+  const columnsData = useMemo(() => {
+    return isLoading
+      ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+      : columns
+  }, [isLoading])
 
   const table = useReactTable<Trade>({
     data,
@@ -195,17 +220,19 @@ const OrdersHistoryTable = ({ address }: Props) => {
         </TableBody>
       </Table>
 
-      <TableFooter
-        page={page}
-        pageSize={pageSize}
-        isLoading={isLoading}
-        total={tableData?.total}
-        hasData={Boolean(tableData)}
-        setParams={setParams}
-        showPageSize={isDesktop}
-        pageCap={isDesktop ? 3 : 1}
-        label="Orders"
-      />
+      {!isHyperLiquid && (
+        <TableFooter
+          page={page}
+          pageSize={pageSize}
+          isLoading={isLoading}
+          total={tableData?.total}
+          hasData={Boolean(tableData)}
+          setParams={setParams}
+          showPageSize={isDesktop}
+          pageCap={isDesktop ? 3 : 1}
+          label="Orders"
+        />
+      )}
 
       {selectedTrade && (
         <PerpsTradeDetailsSheet

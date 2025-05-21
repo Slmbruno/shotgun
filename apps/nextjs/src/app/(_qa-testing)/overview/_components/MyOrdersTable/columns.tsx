@@ -13,7 +13,9 @@ export const columns = [
     header: () => <Clock size={12} className="shrink-0" />,
     id: "time",
     cell: ({ row }) => (
-      <p className="text-muted-foreground">{getTimeDifference(row.original.open_block_time)}</p>
+      <p className="text-muted-foreground">
+        {getTimeDifference(row.original.open_block_time ?? 0)}
+      </p>
     ),
   }),
   // columnHelper.display({

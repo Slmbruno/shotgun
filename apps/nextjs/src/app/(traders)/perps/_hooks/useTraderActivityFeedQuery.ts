@@ -25,7 +25,7 @@ const useTraderActivityFeedQuery = (
 
       return handleApiResponse(res)
     },
-    enabled: isOpen,
+    enabled: Boolean(isOpen && protocol !== ProtocolKeys.HYPERLIQUID),
   })
 }
 

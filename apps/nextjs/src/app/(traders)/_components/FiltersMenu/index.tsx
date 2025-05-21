@@ -64,7 +64,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
     openOrders: parseAsBoolean.withDefault(false),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(isSpot ? Tier.WEEK : Tier.ALL_TIME),
     protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
-      envEnabledProtocols
+      envEnabledProtocols.filter((entry) => entry !== ProtocolKeys.HYPERLIQUID)
     ),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
@@ -201,6 +201,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
               <ProtocolsPopover
                 selectedProtocols={selectedProtocols}
                 setSelectedProtocols={setSelectedProtocols}
+                setActiveFilters={setActiveFilters}
               />
             </div>
           </div>

@@ -21,6 +21,7 @@ export enum ProtocolKeys {
   DERIBIT = "DERIBIT",
   CME = "CME",
   BITFINEX = "BITFINEX",
+  HYPERLIQUID = "HYPERLIQUID",
 }
 
 export type ProtocolInfoBase = {

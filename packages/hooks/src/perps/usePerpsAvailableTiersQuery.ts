@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -11,7 +11,11 @@ export type PerpsAvailableTiersQueryArgs = {
   protocol: ProtocolKeys | null
 }
 
-const usePerpsAvailableTiersQuery = (baseUrl: string, args: PerpsAvailableTiersQueryArgs) => {
+const usePerpsAvailableTiersQuery = (
+  baseUrl: string,
+  args: PerpsAvailableTiersQueryArgs,
+  queryOptions?: Partial<UseQueryOptions<Tier[]>>
+) => {
   return useQuery<Tier[]>({
     queryKey: queryKeys.availableTiers(args),
     queryFn: async () => {
@@ -24,6 +28,7 @@ const usePerpsAvailableTiersQuery = (baseUrl: string, args: PerpsAvailableTiersQ
       return handleApiResponse(res)
     },
     enabled: args.address !== "",
+    ...queryOptions,
   })
 }
 

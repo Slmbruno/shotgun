@@ -76,7 +76,7 @@ const PerpsCard = ({ data }: Props) => {
         </div>
 
         <p className="text-muted-foreground">
-          Traded {getTimeDifference(data.last_closed_trade)} ago
+          Traded {getTimeDifference(data.last_closed_trade ?? 0)} ago
         </p>
       </div>
 

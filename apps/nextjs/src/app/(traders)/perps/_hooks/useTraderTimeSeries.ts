@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Tier } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -12,7 +12,10 @@ const useTraderTimeSeries = (
   traderAddress: string,
   protocol: ProtocolKeys | null,
   tier: Tier,
-  max_datapoints: number
+  max_datapoints: number,
+  queryOptions?: Partial<
+    UseQueryOptions<{ timeseries: TimeSeriesResponse; events: TimeSeriesEvents }>
+  >
 ) =>
   useQuery<{ timeseries: TimeSeriesResponse; events: TimeSeriesEvents }>({
     queryKey: queryKeys.traderTimeSeries(traderAddress, protocol, tier, max_datapoints),
@@ -33,6 +36,7 @@ const useTraderTimeSeries = (
 
       return handleApiResponse(res)
     },
+    ...queryOptions,
   })
 
 export default useTraderTimeSeries

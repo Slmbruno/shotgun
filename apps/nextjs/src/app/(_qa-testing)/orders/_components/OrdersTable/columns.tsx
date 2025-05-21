@@ -20,11 +20,13 @@ import OrdersSizeCell from "./OrdersSizeCell"
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
-  columnHelper.accessor("open_block_time", {
+  columnHelper.accessor("close_block_time", {
     id: "Date",
     header: () => <DateHeader tableId="orders-table" />,
     enableSorting: true,
-    cell: ({ row }) => <DateCell timestamp={row.original.open_block_time} tableId="orders-table" />,
+    cell: ({ row }) => (
+      <DateCell timestamp={row.original.close_block_time ?? 0} tableId="orders-table" />
+    ),
   }),
 
   columnHelper.display({
@@ -47,7 +49,7 @@ export const columns = [
   }),
   columnHelper.accessor("leverage", {
     header: () => <MinMaxPopver title="Leverage" />,
-    cell: ({ row }) => <p>{row.original.leverage.toFixed(1)}x</p>,
+    cell: ({ row }) => <p>{row.original.leverage?.toFixed(1)}x</p>,
   }),
   columnHelper.display({
     header: "Liq. Price",
@@ -76,5 +78,9 @@ export const columns = [
         <Cell value={row.original.realised_pnl} />
       </div>
     ),
+  }),
+  columnHelper.display({
+    header: "Fills",
+    cell: ({ row }) => <p>{row.original.fills}</p>,
   }),
 ]

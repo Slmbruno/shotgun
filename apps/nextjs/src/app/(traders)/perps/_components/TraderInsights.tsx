@@ -1,11 +1,14 @@
 import React, { useMemo } from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
+import usePerpsQueryState from "../_hooks/usePerpsQueryState"
+
 import TradersComparison from "~/app/(_qa-testing)/markets/_components/MarketsSheet/TradersComparison"
 import NoDataOverlay from "~/components/NoDataOverlay"
 import { Skeleton } from "~/components/ui"
 
 import { TraderInsights as TraderInsightsI } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 type Props = {
@@ -13,6 +16,7 @@ type Props = {
 }
 
 const TraderInsights = ({ query }: Props) => {
+  const [{ protocols }] = usePerpsQueryState()
   const { data, isLoading } = query
 
   const {
@@ -51,8 +55,14 @@ const TraderInsights = ({ query }: Props) => {
 
   return (
     <div className="relative flex h-full flex-col">
-      {!isLoading && !hasData && (
-        <NoDataOverlay message="No data found, please try other filters." />
+      {(protocols.includes(ProtocolKeys.HYPERLIQUID) || (!isLoading && !hasData)) && (
+        <NoDataOverlay
+          message={
+            protocols.includes(ProtocolKeys.HYPERLIQUID)
+              ? "Data not available for Hyperliquid"
+              : "No data found, please try other filters."
+          }
+        />
       )}
 
       <div className="border-border flex items-center justify-between border-b p-4">

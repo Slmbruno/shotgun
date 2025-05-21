@@ -9,6 +9,7 @@ import {
 } from "nuqs"
 
 import { SortDir, Tier } from "@shotgun/types"
+import { HyperLiquidTier } from "@shotgun/types/hyperliquid"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
@@ -39,6 +40,9 @@ const usePerpTraderParams = () => {
     closedTradeId: parseAsString,
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     tab: parseAsStringLiteral(tabs),
+    hyperliquidTier: parseAsStringEnum(Object.values(HyperLiquidTier)).withDefault(
+      HyperLiquidTier.PERP_ALL_TIME
+    ),
   })
 }
 

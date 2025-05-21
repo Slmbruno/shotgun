@@ -5,9 +5,11 @@ import useLocalStorageState from "use-local-storage-state"
 
 import { useDebounce } from "@shotgun/hooks"
 import { usePerpsSearchQuery } from "@shotgun/hooks/perps"
+import { useHyperliquidSearchQuery } from "@shotgun/hooks/perps/hyperliquid"
 import { useSpotSearchQuery } from "@shotgun/hooks/spot"
 
 import { TraderType } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -58,16 +60,20 @@ const SearchBar = () => {
 
   const spotQuery = useSpotSearchQuery(spotApiBaseUrl, shouldSearch ? debouncedInput : "")
   const perpsQuery = usePerpsSearchQuery(perpsApiBaseUrl, shouldSearch ? debouncedInput : "")
+  const hyperliquidQuery = useHyperliquidSearchQuery(
+    perpsApiBaseUrl,
+    shouldSearch ? debouncedInput : ""
+  )
 
   useEffect(() => {
-    if ((perpsQuery.isLoading || spotQuery.isLoading) && !isLoading) {
+    if ((perpsQuery.isLoading || spotQuery.isLoading || hyperliquidQuery.isLoading) && !isLoading) {
       setIsLoading(true)
     }
 
-    if (!perpsQuery.isLoading && !spotQuery.isLoading && isLoading) {
+    if (!perpsQuery.isLoading && !spotQuery.isLoading && !hyperliquidQuery.isLoading && isLoading) {
       setIsLoading(false)
     }
-  }, [isLoading, perpsQuery.isLoading, spotQuery.isLoading])
+  }, [isLoading, perpsQuery.isLoading, spotQuery.isLoading, hyperliquidQuery.isLoading])
 
   const [open, setOpen] = React.useState(false)
 
@@ -245,7 +251,35 @@ const SearchBar = () => {
                     />
                   )}
 
-                  {!perpsQuery.data && !spotQuery.data && !isLoading && (
+                  {hyperliquidQuery.data && (
+                    <TraderCard
+                      address={hyperliquidQuery.data}
+                      traderType={TraderType.PERPS}
+                      volume={0} // TODO
+                      hasOpenTrade={false}
+                      onDelete={(e) => {
+                        e.stopPropagation()
+                        setHistory((prev) => [
+                          ...prev.filter((e) => e.address !== hyperliquidQuery.data),
+                        ])
+                      }}
+                      onClick={() => {
+                        router.push(
+                          "/perps/" +
+                            hyperliquidQuery.data +
+                            `?protocol=${ProtocolKeys.HYPERLIQUID}`
+                        )
+                        setQuery("")
+                        setHistory((prev) => [
+                          ...prev,
+                          { address: hyperliquidQuery.data, type: TraderType.PERPS },
+                        ])
+                        setOpen(false)
+                      }}
+                    />
+                  )}
+
+                  {!perpsQuery.data && !spotQuery.data && !hyperliquidQuery.data && !isLoading && (
                     <div className="grid size-full place-content-center">
                       <div className="text-muted-foreground/50 flex items-center gap-1">
                         <Info size={16} />
