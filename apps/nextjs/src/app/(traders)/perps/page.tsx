@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import { Filter, Sparkles } from "lucide-react"
 
 import usePerpsQueryState from "./_hooks/usePerpsQueryState"
@@ -20,6 +20,7 @@ import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { usePerpsStore } from "@shotgun/zustand"
 
 import { perpsApiBaseUrl } from "~/constants"
+import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const PerpsPage = () => {
@@ -30,13 +31,27 @@ const PerpsPage = () => {
   const filters = usePerpsStore((s) => s.filters)
   const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
+  const activeProtocols = useMemo(() => {
+    let isAggregated = true
+
+    for (const protocol of envEnabledProtocols) {
+      if (!protocols.includes(protocol)) {
+        isAggregated = false
+        break
+      }
+    }
+
+    return isAggregated ? [] : protocols
+  }, [protocols])
+
   const insightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, { tier, protocols, filters })
+
   const perpsQuery = useTradersQuery(perpsApiBaseUrl, {
     tier,
     page,
     sortBy,
     sortDir,
-    protocols,
+    protocols: activeProtocols,
     traderAddresses: [],
     limit: pageSize,
     offset: pageSize * page,
