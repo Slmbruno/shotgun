@@ -3,7 +3,7 @@ import { Info } from "lucide-react"
 
 import { useAccountStore } from "@shotgun/zustand"
 
-import LoginButton from "./LoginButton"
+import LoginDialog from "./LoginDialog"
 
 const AuthProtectionOverlay = ({ children }: { children: React.ReactNode }) => {
   const authToken = useAccountStore((s) => s.authToken)
@@ -23,7 +23,7 @@ const AuthProtectionOverlay = ({ children }: { children: React.ReactNode }) => {
             </p>
 
             <div className="border-border flex justify-end border-t p-3">
-              <LoginButton />
+              <LoginDialog />
             </div>
           </div>
         </div>

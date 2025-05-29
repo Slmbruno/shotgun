@@ -1,7 +1,8 @@
 import React from "react"
 import { LogOut } from "lucide-react"
 
-import { useAuth } from "~/context/AuthContext"
+import { useAuth } from "@shotgun/auth"
+
 import { Button } from "./ui"
 import {
   Dialog,

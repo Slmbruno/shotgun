@@ -4,7 +4,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
 
-import ConnectButton from "~/components/LoginButton"
+import LoginDialog from "~/components/LoginDialog"
 import { Separator, Skeleton } from "~/components/ui"
 
 import { useAccountStore } from "@shotgun/zustand"
@@ -57,7 +57,7 @@ const Referrals = () => {
       ) : (
         <div className="flex h-full flex-col items-center justify-center">
           <p className="mb-6 text-center">GET STARTED WITH YOUR FIRST REFERRAL AND EARN FEES</p>
-          <ConnectButton />
+          <LoginDialog />
         </div>
       )}
     </>

@@ -11,7 +11,7 @@ import {
   useUpdateListMutation,
 } from "@shotgun/hooks/favorites"
 
-import LoginButton from "~/components/LoginButton"
+import LoginDialog from "~/components/LoginDialog"
 import InlineEditableText from "~/components/ui/InlineEditableText"
 
 import { TraderType } from "@shotgun/types"
@@ -43,7 +43,7 @@ const FavoritesMenu = () => {
   if (!profile)
     return (
       <div className="border-border grid h-full place-content-center border-t">
-        <LoginButton />
+        <LoginDialog />
       </div>
     )
 

@@ -3,14 +3,20 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import Hero from "./components/Hero"
-import Section2 from "./components/Section2"
-import Section3 from "./components/Section3"
+import Hero, { WaitlistButton } from "../components/Hero"
+import Section2 from "../components/Section2"
+import Section3 from "../components/Section3"
 
-import "./components/Section3/FeatureCard"
+import "../components/Section3/FeatureCard"
 
-import WaitlistDialog from "./components/Hero/WaitlistDialog"
-import { buttonVariants } from "./components/ui/Button"
+import Button, { buttonVariants } from "../components/ui/Button"
+import LoginDialog from "~/components/LoginDialog"
+import { DialogTrigger } from "~/components/ui/Dialog"
+import Loader from "~/components/ui/Loader"
+
+import { useAuth } from "@shotgun/auth"
+import { SOCIAL_LINKS } from "@shotgun/constants/socials"
+import { useAccountStore } from "@shotgun/zustand"
 
 const Tag = ({ name }: { name: string }) => {
   return (
@@ -22,8 +28,20 @@ const Tag = ({ name }: { name: string }) => {
 }
 
 function Home() {
+  const { profile } = useAccountStore()
+  const { isAuthenticating } = useAuth()
+
   return (
     <div className="relative flex h-full min-h-svh w-full flex-col overflow-hidden font-[family-name:var(--font-geist-sans)]">
+      {isAuthenticating && (
+        <div className="bg-background/20 fixed inset-0 z-[9999] grid h-screen w-screen place-items-center backdrop-blur-[8px]">
+          <div className="flex flex-col items-center gap-4">
+            <Loader contained />
+            <p>Authenticating...</p>
+          </div>
+        </div>
+      )}
+
       <Hero />
       <Section2 />
       <Section3 />
@@ -92,24 +110,43 @@ function Home() {
           Call shotgun and start trading.
         </h2>
 
+        <div className="flex justify-center">
+          <Link
+            className="w text-text-muted text-center underline"
+            rel="noopener noreferrer"
+            href="/privacy-policy"
+          >
+            Terms & Privacy
+          </Link>
+        </div>
+
         <div className="flex items-center gap-5">
           <Link
             target="_blank"
-            href="https://x.com/shotgundotfun"
+            href={SOCIAL_LINKS.TWITTER}
             className={buttonVariants({ variant: "ghost", size: "icon" })}
           >
             <Image src="/X.svg" alt="logo" width={20} height={20} />
           </Link>
-
-          <WaitlistDialog />
-          {/* <Link
+          <Link
             target="_blank"
-            href="https://app.shotgun.fun"
-            className={buttonVariants({ variant: "default" })}
+            href={SOCIAL_LINKS.TWITTER}
+            className={buttonVariants({ variant: "ghost", size: "icon" })}
           >
-            ENTER APP
-            <ArrowRight className="stroke-primary size-5" />
-          </Link> */}
+            <Image src="/Telegram.svg" alt="Telegram" width={20} height={20} />{" "}
+          </Link>
+
+          {profile?.email ? (
+            <WaitlistButton />
+          ) : (
+            <LoginDialog>
+              <DialogTrigger asChild>
+                <Button variant="secondary" className="w-fit">
+                  ACCESS NOW
+                </Button>
+              </DialogTrigger>
+            </LoginDialog>
+          )}
         </div>
       </footer>
     </div>

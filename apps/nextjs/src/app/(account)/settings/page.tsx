@@ -98,6 +98,7 @@ const GeneralSettingsPage = () => {
   }
 
   const referralLink = `${window.location.origin}?referral_code=${affiliateQuery.data?.affiliate_code ?? ""}`
+
   return (
     <div className="max-w-container mx-auto flex size-full flex-col">
       <div className="border-border w-fit border-b">

@@ -1,5 +1,6 @@
 export const SOCIAL_LINKS = {
-  TELEGRAM: "https://t.me/pulsarfinance",
-  TWITTER: "https://twitter.com/pulsarfinance",
+  TELEGRAM: "https://t.me/Shotgundotfun",
+  TWITTER: "https://x.com/shotgundotfun",
+
   ACL: "https://t.me/defiMiguel",
 }

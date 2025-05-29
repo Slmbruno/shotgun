@@ -1,10 +1,13 @@
 import React from "react"
 
+import AuthenticationOverlay from "./AuthenticationOverlay"
 import Header from "./Header"
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="bg-background relative flex min-h-dvh w-screen flex-col font-[family-name:var(--font-geist-sans)]">
+      <AuthenticationOverlay />
+
       <div className="to-foreground/6 from-background/0 absolute inset-0 bg-gradient-to-br" />
 
       <Header />

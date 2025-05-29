@@ -6,7 +6,7 @@ import useGlobalActivityFeedQuery from "../_hooks/useGlobalActivityFeedQuery"
 
 import { ActivityFeed } from "~/app/(traders)/perps/_components"
 import ExpandableCard from "~/components/ExpandableCard"
-import ConnectButton from "~/components/LoginButton"
+import LoginDialog from "~/components/LoginDialog"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { useAccountStore } from "@shotgun/zustand"
@@ -31,7 +31,7 @@ const InfoPanel = ({ protocol }: Props) => {
         ) : (
           <div className="flex h-full flex-col items-center justify-center">
             <p className="mb-6 text-center">CHECK MY CURRENT POSITIONS</p>
-            <ConnectButton />
+            <LoginDialog />
           </div>
         )}
       </ExpandableCard>

@@ -13,8 +13,8 @@ import {
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
-import { ConnectWalletDialog } from "../../proposals/_components/Modals"
 import TokenSelectDialog, { BuyToken } from "~/app/(traders)/_components/TokenSelectDialog"
+import LoginDialog from "~/components/LoginDialog"
 import MainTab from "~/components/MainTab"
 import { Button, Input, Separator } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -171,9 +171,7 @@ const Swap = () => {
           <Rocket size={16} /> Swap
         </Button>
       ) : (
-        <ConnectWalletDialog onClose={() => {}}>
-          <Button className="w-full">Connect Wallet</Button>
-        </ConnectWalletDialog>
+        <LoginDialog />
       )}
 
       <div className="mt-3">

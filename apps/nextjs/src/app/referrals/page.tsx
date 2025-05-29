@@ -26,7 +26,7 @@ import ReferralsChart from "./_components/ReferralsChart"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Card, CardContent } from "~/components/Card"
 import Loader from "~/components/Loader"
-import LoginButton from "~/components/LoginButton"
+import LoginDialog from "~/components/LoginDialog"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { ReferralTier, referralTierLabelMap, ReferralTimeSeries } from "@shotgun/types/referrals"
@@ -138,7 +138,7 @@ const ReferralsPage = () => {
                     <CopyButton text={referralLink} className="text-primary!" />
                   </div>
                 ) : (
-                  <LoginButton />
+                  <LoginDialog />
                 )}
               </div>
             </CardContent>

@@ -6,11 +6,11 @@ import { Settings } from "lucide-react"
 
 import { useCurrencyFormatter, useMarketTokens } from "@shotgun/hooks"
 
-import ConnectButton from "../../../components/LoginButton"
 import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../../components/ui"
 import UnderlineTab from "../../../components/ui/UnderlineTab"
 import { OrdersTable } from "../orders/_components"
 import { StockChart } from "./_components"
+import LoginDialog from "~/components/LoginDialog"
 
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -116,7 +116,7 @@ function Trade() {
             <OrdersTable withFilters={false} />
           ) : (
             <div className="border-border-background grid h-full place-content-center border-t">
-              <ConnectButton />
+              <LoginDialog />
             </div>
           )}
         </div>

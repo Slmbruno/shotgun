@@ -9,6 +9,7 @@ import { useTheme } from "next-themes"
 
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
+import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -28,8 +29,8 @@ type NavigationRoute = {
 const bottomNavItems: NavigationRoute[] = [
   { text: "Docs", route: "/docs" },
   { text: "About", route: "/about" },
-  { text: "Telegram", route: "https://t.me/shotgundotfun" },
-  { text: "Twitter", route: "https://x.com/shotgundotfun" },
+  { text: "Telegram", route: SOCIAL_LINKS.TELEGRAM },
+  { text: "Twitter", route: SOCIAL_LINKS.TWITTER },
 ]
 
 const ShotgunLogo = () => {
@@ -50,6 +51,7 @@ const ShotgunLogo = () => {
     />
   )
 }
+
 const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void }) => {
   const pathname = usePathname()
 

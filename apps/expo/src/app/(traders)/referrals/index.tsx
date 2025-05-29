@@ -90,8 +90,6 @@ const Referral = () => {
 
   const userAccountQuery = useGetUserAccountQuery(perpsApiBaseUrl)
 
-  // const referralLink = `?referral_code=${userAccountQuery.data?.referral_link ?? ""}`
-
   return (
     <ScrollView
       className="bg-background h-full"

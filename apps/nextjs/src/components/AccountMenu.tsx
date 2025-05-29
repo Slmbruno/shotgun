@@ -5,7 +5,7 @@ import { CircleUserRound, LogOut, Megaphone, Settings, Star, WalletCards } from 
 import { useAccountStore } from "@shotgun/zustand"
 
 import { FeatureEnabled } from "./FeatureEnabled"
-import LoginButton from "./LoginButton"
+import LoginDialog from "./LoginDialog"
 import LogoutDialog from "./LogoutDialog"
 import { Button } from "./ui"
 import {
@@ -23,7 +23,7 @@ const AccountMenu = () => {
   const profile = useAccountStore((s) => s.profile)
 
   if (!profile) {
-    return <LoginButton />
+    return <LoginDialog />
   }
 
   return (

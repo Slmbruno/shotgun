@@ -19,6 +19,7 @@
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-radio-group": "^1.2.4",
     "@radix-ui/react-toggle": "^1.1.6",
+    "@shotgun/auth": "workspace:*",
     "@shotgun/constants": "workspace:*",
     "@shotgun/hooks": "workspace:*",
     "@shotgun/types": "workspace:*",
@@ -29,7 +30,6 @@
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-table": "^8.21.2",
     "@tanstack/react-virtual": "^3.13.6",
-    "auth0-js": "^9.28.0",
     "bs58": "^6.0.0",
     "clsx": "catalog:",
     "cmdk": "^1.1.1",
@@ -67,7 +67,6 @@
     "@tailwindcss/postcss": "catalog:",
     "@tanstack/eslint-plugin-query": "catalog:",
     "@tanstack/react-query-devtools": "^5.73.3",
-    "@types/auth0-js": "^9.21.6",
     "@types/lodash": "^4.17.16",
     "@types/node": "^22.14.1",
     "@types/react": "catalog:react19",
@@ -87,7 +86,7 @@
     "tailwindcss": "catalog:",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "catalog:",
-    "webpack": "^5.99.5"
+    "webpack": "^5.89.0"
   },
   "prettier": "@shotgun/prettier-config"
 }

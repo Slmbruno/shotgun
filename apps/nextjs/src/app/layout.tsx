@@ -5,14 +5,25 @@ import "./globals.css"
 import { Geist, Geist_Mono } from "next/font/google"
 import Script from "next/script"
 
-import AppProvider from "../components/AppProvider"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import "./globals.css"
 
-import { ThemeProvider } from "~/components/ThemeProvider"
+import { Suspense } from "react"
 
+import Layout from "~/components/Layout"
+import Loader from "~/components/Loader"
+import { ThemeProvider } from "~/components/ThemeProvider"
+import { Toaster } from "~/components/ui/Sonner"
+import { TooltipProvider } from "~/components/ui/Tooltip"
+
+import { AuthProvider } from "@shotgun/auth"
+import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
+
+import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
+import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
+import { env } from "~/env"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -89,7 +100,7 @@ export const metadata: Metadata = {
     title: "Shotgun.fun",
     description: "Shotgun.fun",
     creator: "@shotgundotfun",
-    site: "https://x.com/shotgundotfun",
+    site: SOCIAL_LINKS.TWITTER,
     images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
   },
 }
@@ -102,6 +113,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Script src="//unpkg.com/react-scan/dist/auto.global.js" strategy="beforeInteractive" />
         </FeatureEnabled>
       </head>
+
       <body className={cn("antialiased", geistSans.variable, geistMono.variable)}>
         <ThemeProvider
           attribute="class"
@@ -109,7 +121,32 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           enableSystem
           themes={["light", "dark", "system", "acl-blue"]}
         >
-          <AppProvider>{children}</AppProvider>
+          <TanstackQueryClientProvider>
+            <Suspense //TODO: CHECK
+              fallback={
+                <div className="grid h-screen w-screen place-content-center">
+                  <Loader contained />
+                </div>
+              }
+            >
+              <ScreenWidthProvider>
+                <AuthProvider
+                  config={{
+                    domain: env.NEXT_PUBLIC_AUTH0_DOMAIN,
+                    clientId: env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
+                    audience: env.NEXT_PUBLIC_AUTH0_AUDIENCE,
+                    apiPath: env.NEXT_PUBLIC_API_PATH,
+                    redirectPathname: "",
+                  }}
+                >
+                  <TooltipProvider delayDuration={0}>
+                    <Layout>{children}</Layout>
+                  </TooltipProvider>
+                  <Toaster richColors />
+                </AuthProvider>
+              </ScreenWidthProvider>
+            </Suspense>
+          </TanstackQueryClientProvider>
         </ThemeProvider>
       </body>
     </html>

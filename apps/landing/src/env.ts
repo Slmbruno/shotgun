@@ -9,8 +9,23 @@ export const env = createEnv({
     AUTH_USERNAME: z.string(),
     AUTH_PASSWORD: z.string(),
   },
+  client: {
+    // API paths
+    NEXT_PUBLIC_API_PATH: z.string().url(),
+
+    // Auth0
+    NEXT_PUBLIC_AUTH0_DOMAIN: z.string(),
+    NEXT_PUBLIC_AUTH0_CLIENT_ID: z.string(),
+    NEXT_PUBLIC_AUTH0_AUDIENCE: z.string().url(),
+  },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
+
+    NEXT_PUBLIC_API_PATH: process.env.NEXT_PUBLIC_API_PATH,
+
+    NEXT_PUBLIC_AUTH0_DOMAIN: process.env.NEXT_PUBLIC_AUTH0_DOMAIN,
+    NEXT_PUBLIC_AUTH0_AUDIENCE: process.env.NEXT_PUBLIC_AUTH0_AUDIENCE,
+    NEXT_PUBLIC_AUTH0_CLIENT_ID: process.env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
   },
   skipValidation: !!process.env.CI || process.env.npm_lifecycle_event === "lint",
 })

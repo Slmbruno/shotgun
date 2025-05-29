@@ -29,10 +29,10 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   },
   [ProtocolKeys.KWENTA]: {
     key: ProtocolKeys.KWENTA,
-    name: "Kwenta",
+    name: "Synthetix",
     chain: ChainKeys.OPTIMISM,
     chainName: ChainKeys.OPTIMISM,
-    image: "/protocols/K-logo.png",
+    image: "/protocols/KWENTA-logo.png",
     explorer: "https://optimistic.etherscan.io",
   },
   [ProtocolKeys.CME]: {

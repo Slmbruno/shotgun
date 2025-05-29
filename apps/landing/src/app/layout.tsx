@@ -3,7 +3,14 @@ import { Funnel_Display, Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
 
-import TanstackQueryClientProvider from "./context/TanstackQueryClientProvider"
+import { TooltipProvider } from "~/components/ui/Tooltip"
+
+import { AuthProvider } from "@shotgun/auth"
+import { SOCIAL_LINKS } from "@shotgun/constants/socials"
+
+import { env } from "~/env"
+import TanstackQueryClientProvider from "../context/TanstackQueryClientProvider"
+import { ScreenWidthProvider } from "../context/useScreenWidthProvider"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,7 +54,7 @@ export const metadata: Metadata = {
     title: "Shotgun.fun",
     description: "Shotgun.fun",
     creator: "@shotgundotfun",
-    site: "https://x.com/shotgundotfun",
+    site: SOCIAL_LINKS.TWITTER,
     images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
   },
   icons: [
@@ -100,7 +107,23 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${funnelDisplay.variable} antialiased`}
       >
-        <TanstackQueryClientProvider>{children}</TanstackQueryClientProvider>
+        <TanstackQueryClientProvider>
+          <TooltipProvider delayDuration={0}>
+            <ScreenWidthProvider>
+              <AuthProvider
+                config={{
+                  domain: env.NEXT_PUBLIC_AUTH0_DOMAIN,
+                  clientId: env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
+                  audience: env.NEXT_PUBLIC_AUTH0_AUDIENCE,
+                  apiPath: env.NEXT_PUBLIC_API_PATH,
+                  redirectPathname: "/popup",
+                }}
+              >
+                {children}
+              </AuthProvider>
+            </ScreenWidthProvider>
+          </TooltipProvider>
+        </TanstackQueryClientProvider>
       </body>
     </html>
   )

@@ -24,8 +24,7 @@ export const ScreenWidthProvider = ({ children }: { children: ReactNode }) => {
     return () => window.removeEventListener("resize", handleResize)
   }, [])
 
-  //TODO: check
-  if (isDesktop === null) {
+  if (typeof window === "undefined" || isDesktop === null) {
     return (
       <div className="to-foreground/6 from-background/0 bg-background relative h-dvh w-screen bg-gradient-to-br">
         <Loader contained />
