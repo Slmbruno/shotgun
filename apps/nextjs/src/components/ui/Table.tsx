@@ -32,7 +32,7 @@ const TableWrapper = ({
   <div
     ref={ref}
     className={cn(
-      "bg-card border-border relative flex size-full flex-col overflow-auto border lg:rounded-md",
+      "bg-card border-border relative flex size-full flex-col overflow-auto border font-mono lg:rounded-md",
       className
     )}
   >
@@ -382,7 +382,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "flex items-center truncate p-2 lg:px-4 lg:py-[10px] [&:has([role=checkbox])]:pr-0",
+      "flex items-center truncate p-2 lg:px-4 lg:py-6 [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}
