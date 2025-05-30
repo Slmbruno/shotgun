@@ -165,7 +165,7 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
                     sortDir={sortDir}
                     onSortClick={() => onHeaderClick(header.id)}
                     className={cn({
-                      "flex-1": header.id !== "Copy" && header.id !== "Trader",
+                      "flex-1": header.id !== "Trader",
                       "flex-[2]": header.id === "Trader",
                       "justify-end": header.id !== "Trader" && header.id !== "Copy",
                     })}
@@ -187,7 +187,7 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
                       onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                       className={cn({
                         "bg-foreground/[0.02]": cell.column.id === "Trader",
-                        "flex-1": cell.column.id !== "Copy" && cell.column.id !== "Trader",
+                        "flex-1": cell.column.id !== "Trader",
                         "flex-[2]": cell.column.id === "Trader",
                         "justify-end": cell.column.id !== "Trader" && cell.column.id !== "Copy",
                       })}
