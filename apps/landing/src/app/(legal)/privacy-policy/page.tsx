@@ -4,13 +4,11 @@ const PrivacyPolicy = () => {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-lg font-bold">Terms and Conditions</h1>
-
       <p>
         Welcome to <strong>Shotgun.fun</strong>. By accessing or using our website,{" "}
         <a href="https://www.shotgun.fun">www.shotgun.fun</a>, you agree to these Terms and
         Conditions. Please read them carefully.
       </p>
-
       <div>
         <h2 className="mb-2 text-base font-semibold">1. Use of the Website</h2>
         <p>By using this website, you agree to:</p>
@@ -45,7 +43,6 @@ const PrivacyPolicy = () => {
         </ul>
       </div>
       <h1 className="text-lg font-bold">Privacy Policy</h1>
-
       <p>
         At <strong>Shotgun.fun</strong>, we respect your privacy and are committed to protecting
         your personal information. This Privacy Policy outlines what information we collect and how
@@ -83,13 +80,27 @@ const PrivacyPolicy = () => {
           or delete. You have complete privacy when using our services.
         </p>
       </div>
-
       <div>
         <h2 className="mb-2 text-base font-semibold">4. Changes to This Policy</h2>
         <p>
           We may update this Privacy Policy from time to time. Any changes will be posted on this
           page, and the effective date will be updated.
         </p>
+      </div>
+      <div>
+        <h2 className="mb-2 text-base font-semibold">
+          5. Contact For any questions or support inquiries, please reach out to us via email at
+          support@shotgun.fun
+        </h2>
+      </div>
+      <div>
+        <h2 className="mb-2 text-base font-semibold">
+          6. Company “Quickoffer LDA” (referred to as “Company”, “we”, “us” or “our”) is a
+          corporation organized under the laws of Portugal, with its principal place of business and
+          registered office located at Edificio LACS - Rocha Conde D' Obidos, Lisbon. All references
+          to “Company” in these Terms and Policies shall be deemed to refer to Quickoffer LDA at the
+          address specified above.
+        </h2>
       </div>
     </div>
   )
