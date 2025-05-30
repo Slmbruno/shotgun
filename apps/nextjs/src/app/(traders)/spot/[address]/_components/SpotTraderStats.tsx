@@ -70,8 +70,8 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           })}
         />
 
-        <div className="flex justify-between">
-          <p className="font-medium">Realised PnL</p>
+        <div className="mb-3 flex justify-between">
+          <p className="text-base font-medium">Realised PnL</p>
 
           <Select
             defaultValue={tier}
@@ -96,19 +96,20 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           </Select>
         </div>
 
-        <div className="mt-3 mb-4 flex justify-between">
-          <div className="flex items-center gap-2">
+        <div className="flex justify-between gap-4">
+          <div className="flex w-full flex-col gap-2">
             {statsQuery.isLoading ? (
               <Skeleton className="flex h-8 w-32" />
             ) : (
               <Cell
                 value={statsQuery.data?.pnl}
-                className="text-2xl font-medium! drop-shadow-[0px_0px_6px_#BCFF9E33]"
+                className="text-3xl font-semibold! drop-shadow-[0px_0px_6px_#BCFF9E33]"
               />
             )}
 
             <Badge
               size="sm"
+              className="w-fit text-base font-semibold"
               variant={Number(statsQuery.data?.roi) < 0 ? "destructive" : "positive"}
             >
               ROI: <Cell value={statsQuery.data?.roi} percentage />
@@ -116,121 +117,136 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           </div>
         </div>
 
-        <div className="flex justify-between">
-          <div>
-            <p className="text-muted-foreground">Unr. PnL</p>
+        <Separator className="my-4" />
 
-            {unrStatsQuery.isLoading ? (
-              <Skeleton className="flex h-4 w-32" />
-            ) : (
-              <Cell value={unrStatsQuery.data?.unrealized_pnl} />
-            )}
-          </div>
+        <div className="flex">
+          <div className="flex flex-1 flex-col gap-2.5">
+            <div className="flex-1">
+              <p className="text-muted-foreground text-xs">Unr. PnL</p>
 
-          <div>
-            <p className="text-muted-foreground">Unr. ROI</p>
+              {unrStatsQuery.isLoading ? (
+                <Skeleton className="flex h-4 w-32" />
+              ) : (
+                <Cell value={unrStatsQuery.data?.unrealized_pnl} />
+              )}
+            </div>
 
-            {unrStatsQuery.isLoading ? (
-              <Skeleton className="flex h-4 w-32" />
-            ) : (
-              <Cell percentage value={unrStatsQuery.data?.unrealized_roi} />
-            )}
-          </div>
-
-          <div>
             <div>
-              <p className="text-muted-foreground">Trades</p>
+              <p className="text-muted-foreground text-xs">Unr. ROI</p>
+
+              {unrStatsQuery.isLoading ? (
+                <Skeleton className="flex h-4 w-32" />
+              ) : (
+                <Cell percentage value={unrStatsQuery.data?.unrealized_roi} />
+              )}
+            </div>
+
+            <div>
+              <div>
+                <p className="text-muted-foreground text-xs">Trades</p>
+                {statsQuery.isLoading ? (
+                  <Skeleton className="flex h-4 w-32" />
+                ) : (
+                  <div className="flex items-end">
+                    <p className="pr-2">{Number(statsQuery.data?.total_trades)} </p>
+                    <p className="text-xxs text-muted-foreground">
+                      <span className="text-positive-foreground">
+                        {statsQuery.data?.number_buys}
+                      </span>
+                      {" / "}
+                      <span className="text-destructive-foreground">
+                        {" "}
+                        {statsQuery.data?.number_sells}
+                      </span>
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-muted-foreground text-xs">Win Rate</p>
+
               {statsQuery.isLoading ? (
                 <Skeleton className="flex h-4 w-32" />
               ) : (
-                <div className="flex items-end">
-                  <p className="pr-2">{Number(statsQuery.data?.total_trades)} </p>
-                  <p className="text-xxs text-muted-foreground">
-                    <span className="text-positive-foreground">{statsQuery.data?.number_buys}</span>
-                    {" / "}
-                    <span className="text-destructive-foreground">
-                      {" "}
-                      {statsQuery.data?.number_sells}
-                    </span>
-                  </p>
-                </div>
+                <Cell
+                  percentage
+                  colorCoded={false}
+                  className="font-semibold"
+                  value={statsQuery.data?.win_rate}
+                />
               )}
             </div>
           </div>
 
-          <div>
-            <p className="text-muted-foreground">Win Rate</p>
+          <div className="flex flex-1 flex-col gap-2">
+            <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
+              <p className="text-muted-foreground text-xs">Last Trade</p>
 
-            {statsQuery.isLoading ? (
-              <Skeleton className="flex h-4 w-32" />
-            ) : (
-              <Cell percentage colorCoded={false} value={statsQuery.data?.win_rate} />
-            )}
-          </div>
-        </div>
+              {statsQuery.isLoading ? (
+                <Skeleton className="flex h-4 w-full" />
+              ) : (
+                <p className="font-semibold">
+                  {getTimeDifference(statsQuery.data?.last_trade ?? 0)}
+                </p>
+              )}
+            </div>
 
-        <Separator className="my-4" />
+            <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
+              <p className="text-muted-foreground text-xs">Moonshots</p>
 
-        <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-          <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-            <p className="text-muted-foreground">Last Trade</p>
+              {unrStatsQuery.isLoading ? (
+                <Skeleton className="flex h-4 w-full" />
+              ) : (
+                <p className="font-semibold">{unrStatsQuery.data?.moonshots}</p>
+              )}
+            </div>
 
-            {statsQuery.isLoading ? (
-              <Skeleton className="flex h-4 w-full" />
-            ) : (
-              <p>{getTimeDifference(statsQuery.data?.last_trade ?? 0)}</p>
-            )}
-          </div>
+            <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
+              <p className="text-muted-foreground text-xs">Avg. Order</p>
 
-          <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-            <p className="text-muted-foreground">Moonshots</p>
+              {statsQuery.isLoading ? (
+                <Skeleton className="flex h-4 w-full" />
+              ) : (
+                <p className="font-semibold">{formatCurrency(statsQuery.data?.avg_order ?? 0)}</p>
+              )}
+            </div>
 
-            {unrStatsQuery.isLoading ? (
-              <Skeleton className="flex h-4 w-full" />
-            ) : (
-              <p>{unrStatsQuery.data?.moonshots}</p>
-            )}
-          </div>
+            <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
+              <p className="text-muted-foreground text-xs">Runtime</p>
 
-          <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-            <p className="text-muted-foreground">Avg. Order</p>
+              {statsQuery.isLoading ? (
+                <Skeleton className="flex h-4 w-full" />
+              ) : (
+                <p className="font-semibold">
+                  {statsQuery.data ? (
+                    getTimeDifference(statsQuery.data.runtime)
+                  ) : (
+                    <span>--/--</span>
+                  )}
+                </p>
+              )}
+            </div>
 
-            {statsQuery.isLoading ? (
-              <Skeleton className="flex h-4 w-full" />
-            ) : (
-              <p>{formatCurrency(statsQuery.data?.avg_order ?? 0)}</p>
-            )}
-          </div>
+            <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
+              <p className="text-muted-foreground text-xs">Profit Rate</p>
+              {statsQuery.isLoading ? (
+                <Skeleton className="h-4 w-14" />
+              ) : (
+                <p className="font-semibold">{formatPercentage(statsQuery.data?.profit_rate)}</p>
+              )}
+            </div>
 
-          <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-            <p className="text-muted-foreground">Runtime</p>
+            <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
+              <p className="text-muted-foreground text-xs">Followers</p>
 
-            {statsQuery.isLoading ? (
-              <Skeleton className="flex h-4 w-full" />
-            ) : (
-              <p>
-                {statsQuery.data ? getTimeDifference(statsQuery.data.runtime) : <span>--/--</span>}
-              </p>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-            <p className="text-muted-foreground">Profit Rate</p>
-            {statsQuery.isLoading ? (
-              <Skeleton className="h-4 w-14" />
-            ) : (
-              <p>{formatPercentage(statsQuery.data?.profit_rate)}</p>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-            <p className="text-muted-foreground">Followers</p>
-
-            {followersQuery.isLoading ? (
-              <Skeleton className="h-4 w-14" />
-            ) : (
-              <p>{followersQuery.data?.count}</p>
-            )}
+              {followersQuery.isLoading ? (
+                <Skeleton className="h-4 w-14" />
+              ) : (
+                <p className="font-semibold">{followersQuery.data?.count}</p>
+              )}
+            </div>
           </div>
         </div>
       </CardContent>

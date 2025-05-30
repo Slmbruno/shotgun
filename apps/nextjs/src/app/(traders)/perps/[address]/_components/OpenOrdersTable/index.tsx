@@ -182,12 +182,10 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                   sortBy={sortBy}
                   sortDir={sortDir}
                   onSortClick={() => onHeaderClick(header.id)}
-                  className={cn(header.id === "Entry" ? "flex-[2] lg:flex-1" : "flex-1", {
-                    ["justify-end"]:
-                      header.id !== "Entry" &&
-                      header.id !== "Protocol" &&
-                      header.id !== "Type" &&
-                      header.id !== "Date",
+                  className={cn({
+                    "flex-1": header.id === "Asset" || header.id === "Type",
+                    "flex-[3]": header.id !== "Asset" && header.id !== "Type",
+                    // ["justify-end"]: header.id !== "Unr. PnL" && header.id !== "Entry Price",
                   })}
                 />
               ))}
@@ -204,12 +202,11 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "Entry" ? "flex-[2] lg:flex-1" : "flex-1", {
-                      ["justify-end"]:
-                        cell.column.id !== "Entry" &&
-                        cell.column.id !== "Protocol" &&
-                        cell.column.id !== "Type" &&
-                        cell.column.id !== "Date",
+                    className={cn({
+                      "flex-1": cell.column.id === "Asset" || cell.column.id === "Type",
+                      "flex-[3]": cell.column.id !== "Asset" && cell.column.id !== "Type",
+                      // ["justify-end"]:
+                      //   cell.column.id !== "Unr. PnL" && cell.column.id !== "Entry Price",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

@@ -74,7 +74,11 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
     chart: {
       ...defaultChartOptions.chart,
       polar: true,
-      margin: [30, 30, 30, 30],
+      margin: [0, 50, 0, 50],
+    },
+
+    pane: {
+      startAngle: 180,
     },
     xAxis: {
       ...defaultChartOptions.xAxis,
@@ -97,8 +101,9 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       min: 0,
       max: 100,
       gridLineInterpolation: "polygon",
-      tickAmount: 1,
+      tickAmount: 5,
       showFirstLabel: false,
+      labels: { enabled: false },
       tickmarkPlacement: "on", // Ensure ticks are placed on the axis
       plotLines: [
         {
@@ -139,10 +144,10 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       series: {
         pointInterval: 360 / data.length,
         marker: {
-          enabled: true,
+          enabled: false,
           symbol: "square",
           radius: 2,
-          fillColor: "var(--primary)",
+          fillColor: "var(--secondary)",
           lineWidth: 0,
         },
         lineWidth: 0,
@@ -156,15 +161,15 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
       {
         data: data.map((item) => item.value),
         type: "area",
-        color: "var(--primary)",
+        color: "var(--secondary)",
         lineWidth: 1,
-        fillColor: "var(--chart-fill-primary)",
+        fillColor: "var(--chart-fill-secondary)",
       },
     ],
   }
 
   return (
-    <div className="relative m-auto grid size-[172px] place-content-center">
+    <div className="absolute bottom-0 left-1/2 mx-auto grid size-[300px] -translate-x-1/2 place-content-center">
       {generalStatsQuery.isLoading ? (
         <Loader contained />
       ) : (

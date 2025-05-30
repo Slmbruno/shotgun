@@ -16,6 +16,7 @@ type Props<T extends PerpsFilterKey | SpotFilterKey> = {
   setFilters: (filters: Filters<T>) => void
 
   resetPagination: () => void
+  resetFilters: () => void
 }
 
 const FiltersSheet = <T extends PerpsFilterKey | SpotFilterKey>({
@@ -23,6 +24,7 @@ const FiltersSheet = <T extends PerpsFilterKey | SpotFilterKey>({
   setFilters,
   resetPagination,
   defaults,
+  resetFilters,
 }: Props<T>) => {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -40,6 +42,7 @@ const FiltersSheet = <T extends PerpsFilterKey | SpotFilterKey>({
           onSubmit={() => setIsOpen(false)}
           defaults={defaults}
           resetPagination={resetPagination}
+          resetFilters={resetFilters}
         />
       </DialogContent>
     </Dialog>

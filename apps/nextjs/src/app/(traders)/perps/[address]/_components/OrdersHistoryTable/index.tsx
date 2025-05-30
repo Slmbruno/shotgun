@@ -53,7 +53,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
         leverage: false,
         "Paid Fees": false,
         PnL: true,
-        unrealised_pnl: false,
+        "Unr. PnL": false,
         "Liq. Price": false,
         Protocol: isDesktop,
         size: isDesktop,
@@ -178,13 +178,14 @@ const OrdersHistoryTable = ({ address }: Props) => {
                   sortBy={sortBy}
                   sortDir={sortDir}
                   onSortClick={() => onHeaderClick(header.id)}
-                  className={cn(header.id === "Entry" ? "flex-[2] lg:flex-1" : "flex-1", {
+                  className={cn({
+                    "flex-1": header.id === "Asset" || header.id === "Type" || header.id === "Date",
+                    "flex-[3]":
+                      header.id !== "Asset" && header.id !== "Type" && header.id !== "Date",
                     ["justify-end"]:
-                      header.id !== "Entry" &&
-                      header.id !== "Entry" &&
-                      header.id !== "Protocol" &&
-                      header.id !== "Trader" &&
-                      header.id !== "Date",
+                      header.id === "Entry Price" ||
+                      header.id === "Unr. PnL" ||
+                      header.id === "PnL",
                   })}
                 />
               ))}
@@ -201,12 +202,19 @@ const OrdersHistoryTable = ({ address }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "Entry" ? "flex-[2] lg:flex-1" : "flex-1", {
-                      ["justify-end"]:
-                        cell.column.id !== "Entry" &&
-                        cell.column.id !== "Protocol" &&
-                        cell.column.id !== "Trader" &&
+                    className={cn({
+                      "flex-1":
+                        cell.column.id === "Asset" ||
+                        cell.column.id === "Type" ||
+                        cell.column.id === "Date",
+                      "flex-[3]":
+                        cell.column.id !== "Asset" &&
+                        cell.column.id !== "Type" &&
                         cell.column.id !== "Date",
+                      ["justify-end"]:
+                        cell.column.id === "Entry Price" ||
+                        cell.column.id === "Unr. PnL" ||
+                        cell.column.id === "PnL",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

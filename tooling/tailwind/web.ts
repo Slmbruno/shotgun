@@ -14,7 +14,7 @@ export default {
       spacing: {
         header: "52px",
         "mobile-header": "56px",
-        container: "1330px",
+        container: "1600px",
         sidebar: "240px",
       },
       keyframes: {

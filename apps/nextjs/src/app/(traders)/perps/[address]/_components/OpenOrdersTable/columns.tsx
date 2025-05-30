@@ -1,53 +1,80 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { DateHeader } from "~/components/DateHeader"
-import LiquidationBar from "~/components/LiquidationBar"
 import MinMaxPopver from "~/components/MinMaxPopver"
-import { Cell, DateCell, EntryCell } from "~/components/tableCells"
-import { Image } from "~/components/ui"
+import { Cell } from "~/components/tableCells"
+import AssetCell from "~/components/tableCells/AssetCell"
+import HealthCell from "~/components/tableCells/HealthCell"
+import { Badge } from "~/components/ui/Badge"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade } from "@shotgun/types"
 import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
-  columnHelper.accessor("open_block_time", {
-    id: "Date",
-    header: () => <DateHeader tableId="open-orders-table" />,
-    enableSorting: true,
-    cell: ({ row }) => (
-      <DateCell tableId="open-orders-table" timestamp={row.original.open_block_time ?? 0} />
-    ),
+  columnHelper.display({
+    id: "Asset",
+    header: "Asset",
+    cell: ({ row }) => <AssetCell trade={row.original} />,
   }),
   columnHelper.display({
-    header: "Entry",
-    cell: ({ row }) => <EntryCell trade={row.original} />,
-  }),
-  columnHelper.display({
-    header: "Protocol",
+    header: "Type",
     cell: ({ row }) => (
-      <Image className="size-4 rounded-full" alt="" src={PROTOCOLS[row.original.protocol].image} />
+      <Badge variant={row.original.is_long ? "positive" : "destructive"} className="font-medium">
+        {row.original.is_long ? "LONG" : "SHORT"}
+      </Badge>
     ),
   }),
+  // columnHelper.display({
+  //   header: "Protocol",
+  //   cell: ({ row }) => (
+  //     <Image className="size-4 rounded-full" alt="" src={PROTOCOLS[row.original.protocol].image} />
+  //   ),
+  // }),
   columnHelper.accessor("size", {
     id: "Size",
     header: () => <MinMaxPopver title="Size" />,
-    cell: ({ row }) => <Cell value={row.original.size} colorCoded={false} />,
-  }),
-  columnHelper.accessor("leverage", {
-    id: "Leverage",
-    header: () => <MinMaxPopver title="Leverage" />,
-    cell: ({ row }) => <p>{formatAmount(row.original.leverage, { precision: 1 })}x</p>,
-  }),
-  columnHelper.display({
-    header: "Health",
-    cell: ({ row }) => <LiquidationBar data={row.original} />,
+    cell: ({ row }) => (
+      <div className="flex flex-col gap-1">
+        <p className="text-base font-medium">{formatAmount(row.original.size, { precision: 2 })}</p>
+        <p className="text-muted-foreground text-xs">
+          {formatAmount(row.original.size / row.original.entry_price, {
+            precision: 2,
+          })}{" "}
+          {row.original.index_token.denom}
+        </p>
+      </div>
+    ),
   }),
   columnHelper.accessor("unrealised_pnl", {
     id: "Unr. PnL",
     header: () => <MinMaxPopver title="Unr. PnL" />,
-    cell: ({ row }) => <Cell value={row.original.unrealised_pnl} decimals={2} />,
+    cell: ({ row }) => (
+      <div className="flex flex-col gap-1 text-end">
+        <Cell value={row.original.unrealised_pnl} decimals={2} className="text-base font-medium" />
+        <Cell
+          value={((row.original.unrealised_pnl ?? 0) / row.original.average_price) * 100}
+          decimals={2}
+          percentage
+          className="text-xs opacity-60"
+        />
+      </div>
+    ),
+  }),
+  columnHelper.accessor("entry_price", {
+    id: "Entry Price",
+    header: () => <MinMaxPopver title="Entry Price" />,
+    cell: ({ row }) => (
+      <Cell
+        value={row.original.entry_price}
+        colorCoded={false}
+        precision={2}
+        className="text-base font-medium"
+      />
+    ),
+  }),
+  columnHelper.display({
+    header: "Health",
+    cell: ({ row }) => <HealthCell trade={row.original} />,
   }),
 ]

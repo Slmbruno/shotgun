@@ -154,7 +154,7 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
     <PerpsTableScrollRefContext.Provider value={scrollRef}>
       <TableWrapper>
         <table>
-          <TableHeader>
+          <TableHeader className="bg-foreground/[0.02]">
             {table.getHeaderGroups().map((headerGroup) => (
               <HeaderTableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -165,11 +165,9 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
                     sortDir={sortDir}
                     onSortClick={() => onHeaderClick(header.id)}
                     className={cn({
-                      "w-8": header.id === "Favorites",
-                      "min-w-28 flex-1": header.id === "Copy",
-                      "min-w-36 flex-1": header.id !== "Copy" && header.id !== "Favorites",
-                      "justify-end":
-                        header.id !== "Trader" && header.id !== "Copy" && header.id !== "Favorites",
+                      "flex-1": header.id !== "Copy" && header.id !== "Trader",
+                      "flex-[2]": header.id === "Trader",
+                      "justify-end": header.id !== "Trader" && header.id !== "Copy",
                     })}
                   />
                 ))}
@@ -188,14 +186,10 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
                       key={cell.id}
                       onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                       className={cn({
-                        "min-w-28 flex-1": cell.column.id === "Copy",
-                        "min-w-36 flex-1":
-                          cell.column.id !== "Copy" && cell.column.id !== "Favorites",
-                        "p-0!": cell.column.id === "Favorites",
-                        "justify-end":
-                          cell.column.id !== "Trader" &&
-                          cell.column.id !== "Copy" &&
-                          cell.column.id !== "Favorites",
+                        "bg-foreground/[0.02]": cell.column.id === "Trader",
+                        "flex-1": cell.column.id !== "Copy" && cell.column.id !== "Trader",
+                        "flex-[2]": cell.column.id === "Trader",
+                        "justify-end": cell.column.id !== "Trader" && cell.column.id !== "Copy",
                       })}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

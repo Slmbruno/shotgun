@@ -5,40 +5,48 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Cell } from "~/components/tableCells"
 import AccountCell from "~/components/tableCells/AccountCell"
 import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
-import FavoritesCell from "~/components/tableCells/FavoritesCell"
 
 import { Spot } from "@shotgun/types/spot"
+import { getTimeDifference } from "@shotgun/utils"
 
 const columnHelper = createColumnHelper<Spot>()
 
 export const columns = [
   columnHelper.display({
-    id: "Favorites",
-    cell: ({ row }) => <FavoritesCell data={row.original} />,
-  }),
-  columnHelper.display({
     header: "Trader",
     cell: ({ row }) => <AccountCell data={row.original} />,
   }),
-  columnHelper.accessor("pnl", {
-    header: "PnL",
-    cell: ({ row }) => <Cell value={row.original.pnl} />,
+
+  columnHelper.display({
+    header: "Avg. Order",
+    cell: ({ row }) => (
+      <Cell colorCoded={false} value={row.original.avg_order} className="text-muted-foreground" />
+    ),
+  }),
+  columnHelper.display({
+    header: "Trades",
+    cell: ({ row }) => <p className="text-muted-foreground">{row.original.total_trades}</p>,
+  }),
+  columnHelper.accessor("last_trade", {
+    id: "Last Trade",
+    header: "Last Trade",
+    cell: ({ row }) => (
+      <p className="text-muted-foreground">
+        {row.original.last_trade ? getTimeDifference(row.original.last_trade) : "--/--"}
+      </p>
+    ),
+  }),
+  columnHelper.accessor("win_rate", {
+    header: "Win Rate",
+    cell: ({ row }) => <Cell percentage colorCoded={false} value={row.original.win_rate} />,
   }),
   columnHelper.accessor("roi", {
     header: "ROI",
     cell: ({ row }) => <Cell value={row.original.roi} percentage />,
   }),
-  columnHelper.display({
-    header: "Avg. Order",
-    cell: ({ row }) => <Cell colorCoded={false} value={row.original.avg_order} />,
-  }),
-  columnHelper.display({
-    header: "Trades",
-    cell: ({ row }) => <p>{row.original.total_trades}</p>,
-  }),
-  columnHelper.accessor("win_rate", {
-    header: "Win Rate",
-    cell: ({ row }) => <Cell percentage colorCoded={false} value={row.original.win_rate} />,
+  columnHelper.accessor("pnl", {
+    header: "PnL",
+    cell: ({ row }) => <Cell value={row.original.pnl} />,
   }),
   columnHelper.display({
     id: "Copy",

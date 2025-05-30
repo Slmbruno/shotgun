@@ -60,7 +60,7 @@ const LiquidationBar = ({ data }: Props) => {
     return <Skull className="stroke-destructive size-5" />
   }
 
-  return <LiquidationMeter percentage={healthPercentage} />
+  return <LiquidationMeter percentage={healthPercentage} size={24} />
 }
 
 export default LiquidationBar

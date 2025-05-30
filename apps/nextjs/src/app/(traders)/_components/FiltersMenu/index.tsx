@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react"
 import { usePathname } from "next/navigation"
+import { Filter as FilterIcon } from "lucide-react"
 import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
 import {
   parseAsArrayOf,
@@ -12,7 +13,7 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import { CardContent, CardFooter } from "~/components/Card"
+import { Card, CardContent, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button, Separator, Switch } from "~/components/ui"
 import { DialogHeader, DialogTitle } from "~/components/ui/Dialog"
@@ -44,6 +45,7 @@ type Props<T extends PerpsFilterKey | SpotFilterKey> = {
   setFilters: (filters: Filters<T>) => void
 
   resetPagination: () => void
+  resetFilters: () => void
 }
 
 const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
@@ -51,6 +53,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   modal,
   resetPagination,
   setFilters,
+  resetFilters,
   onSubmit,
   defaults,
 }: Props<T>) => {
@@ -68,7 +71,6 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
     ),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
-
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
@@ -150,96 +152,118 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   }
 
   return (
-    <CardContent className="relative flex min-h-0 flex-1 flex-col !p-0">
-      {!isDesktop && modal && (
-        <DialogHeader>
-          <DialogTitle>Filters</DialogTitle>
-        </DialogHeader>
-      )}
-
-      <div className="custom-scrollbar h-full overflow-auto">
-        {!isSpot && (
-          <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
-            <p className="text-muted-foreground">Open Orders</p>
-
-            <div className="grid place-content-center">
-              <Switch
-                checked={isOpenOrders}
-                onCheckedChange={() => setIsOpenOrders((prev) => !prev)}
-              />
-            </div>
+    <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
+      <CardHeader>
+        <CardTitle className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <FilterIcon className="stroke-muted-foreground size-4" />
+            Filters
           </div>
+          <div className="flex">
+            <Button
+              size="sm"
+              type="submit"
+              onClick={async () => {
+                resetFilters()
+                resetPagination()
+                await setParams(null)
+              }}
+              variant="ghost"
+            >
+              Reset
+            </Button>
+            <Button
+              size="sm"
+              type="submit"
+              disabled={!hasChanged}
+              onClick={onSubmitClick}
+              variant="ghost"
+              className="text-primary"
+            >
+              Apply
+            </Button>
+          </div>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="relative flex min-h-0 flex-1 flex-col !p-0">
+        {!isDesktop && modal && (
+          <DialogHeader>
+            <DialogTitle>Filters</DialogTitle>
+          </DialogHeader>
         )}
 
-        <div className="flex w-full items-center gap-4 px-4 py-2">
-          <p className="text-muted-foreground flex-1">Data Since</p>
+        <div className="custom-scrollbar h-full overflow-auto">
+          {!isSpot && (
+            <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
+              <p className="text-muted-foreground">Open Orders</p>
 
-          <div className="flex-1">
-            <Select
-              defaultValue={selectedTier}
-              onValueChange={(val) => setSelectedTier(val as Tier)}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.values(isSpot ? SpotTier : Tier).map((entry) => (
-                  <SelectItem key={entry as SpotTier | Tier} value={entry as SpotTier | Tier}>
-                    {isSpot ? spotTierLabelMap[entry as SpotTier] : tierLabelMap[entry as Tier]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+              <div className="grid place-content-center">
+                <Switch
+                  checked={isOpenOrders}
+                  onCheckedChange={() => setIsOpenOrders((prev) => !prev)}
+                />
+              </div>
+            </div>
+          )}
 
-        {!isSpot && (
           <div className="flex w-full items-center gap-4 px-4 py-2">
-            <p className="text-muted-foreground flex-1">Protocols</p>
+            <p className="text-muted-foreground flex-1">Data Since</p>
 
             <div className="flex-1">
-              <ProtocolsPopover
-                selectedProtocols={selectedProtocols}
-                setSelectedProtocols={setSelectedProtocols}
-                setActiveFilters={setActiveFilters}
-              />
+              <Select
+                defaultValue={selectedTier}
+                onValueChange={(val) => setSelectedTier(val as Tier)}
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.values(isSpot ? SpotTier : Tier).map((entry) => (
+                    <SelectItem key={entry as SpotTier | Tier} value={entry as SpotTier | Tier}>
+                      {isSpot ? spotTierLabelMap[entry as SpotTier] : tierLabelMap[entry as Tier]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
-        )}
 
-        <form onSubmit={onSubmitClick}>
-          {activeFilters.map((entry, index) => (
-            <FilterItem
-              key={entry.filter}
-              index={index}
-              filter={entry}
-              onUpdate={handleFilterUpdate}
-              onRemove={handleRemoveFilter}
-              onSubmit={onSubmitClick}
-            />
-          ))}
-        </form>
+          {!isSpot && (
+            <div className="flex w-full items-center gap-4 px-4 py-2">
+              <p className="text-muted-foreground flex-1">Protocols</p>
 
-        {isSpot && (
-          <FeatureEnabled featureFlag="QA_TESTING">
-            <Separator />
-            <SpotFilter />
-          </FeatureEnabled>
-        )}
-      </div>
+              <div className="flex-1">
+                <ProtocolsPopover
+                  selectedProtocols={selectedProtocols}
+                  setSelectedProtocols={setSelectedProtocols}
+                  setActiveFilters={setActiveFilters}
+                />
+              </div>
+            </div>
+          )}
 
-      <CardFooter>
-        <Button
-          type="submit"
-          disabled={!hasChanged}
-          onClick={onSubmitClick}
-          variant="secondary"
-          className="flex-1"
-        >
-          Save
-        </Button>
-      </CardFooter>
-    </CardContent>
+          <form onSubmit={onSubmitClick}>
+            {activeFilters.map((entry, index) => (
+              <FilterItem
+                key={entry.filter}
+                index={index}
+                filter={entry}
+                onUpdate={handleFilterUpdate}
+                onRemove={handleRemoveFilter}
+                onSubmit={onSubmitClick}
+              />
+            ))}
+          </form>
+
+          {isSpot && (
+            <FeatureEnabled featureFlag="QA_TESTING">
+              <Separator />
+              <SpotFilter />
+            </FeatureEnabled>
+          )}
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

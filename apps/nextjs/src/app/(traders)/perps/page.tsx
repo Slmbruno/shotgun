@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
-import { Filter, Sparkles } from "lucide-react"
+import { Sparkles } from "lucide-react"
 
 import usePerpsQueryState from "./_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
@@ -29,6 +29,7 @@ const PerpsPage = () => {
   const isDesktop = useIsDesktop()
 
   const filters = usePerpsStore((s) => s.filters)
+  const { resetFilters } = usePerpsStore((s) => s.actions)
   const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
   const activeProtocols = useMemo(() => {
@@ -61,7 +62,7 @@ const PerpsPage = () => {
 
   if (isDesktop) {
     return (
-      <div className="flex size-full flex-col gap-3 px-6 pt-2 pb-6">
+      <div className="max-w-container mx-auto flex size-full flex-col gap-2 px-6 pt-2 pb-6">
         <FeatureEnabled featureFlag="QA_TESTING">
           <div className="flex items-center justify-between">
             <h2 className="text-muted-foreground text-base font-semibold">Trader Discovery</h2>
@@ -69,27 +70,30 @@ const PerpsPage = () => {
           </div>
         </FeatureEnabled>
 
-        <div className="flex min-h-0 flex-1 gap-2">
+        <h1 className="py-3 text-2xl">Discover Top Traders</h1>
+
+        <div className="flex min-h-0 flex-1 gap-3">
           <PerpsTable query={perpsQuery} />
 
-          <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
-            <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
+          <div className="flex h-full w-[363px] shrink-0 flex-col gap-3">
+            {/* <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
                   <Filter className="stroke-muted-foreground size-4" />
                   Filters
                 </CardTitle>
-              </CardHeader>
+              </CardHeader> */}
 
-              <FiltersMenu
-                defaults={PERPS_FILTERS_DEFAULTS}
-                filters={filters}
-                setFilters={setFilters}
-                resetPagination={resetPagination}
-              />
-            </Card>
+            <FiltersMenu
+              defaults={PERPS_FILTERS_DEFAULTS}
+              filters={filters}
+              setFilters={setFilters}
+              resetPagination={resetPagination}
+              resetFilters={resetFilters}
+            />
+            {/* </Card> */}
 
-            <Card title="Insights" className="max-h-[501px] min-h-0 flex-1">
+            <Card title="Insights" className="min-h-0 flex-1">
               <CardHeader>
                 <CardTitle>
                   <Sparkles className="stroke-muted-foreground size-4" />
@@ -123,6 +127,7 @@ const PerpsPage = () => {
             setFilters={setFilters}
             resetPagination={resetPagination}
             defaults={PERPS_FILTERS_DEFAULTS}
+            resetFilters={resetFilters}
           />
         </div>
       </div>

@@ -9,6 +9,7 @@ import { Skeleton } from "~/components/ui"
 
 import { TraderInsights as TraderInsightsI } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
+import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 type Props = {
@@ -53,6 +54,8 @@ const TraderInsights = ({ query }: Props) => {
     }
   }, [data])
 
+  const isLongSentiment = bullSentiment > shortSentiment
+
   return (
     <div className="relative flex h-full flex-col">
       {(protocols.includes(ProtocolKeys.HYPERLIQUID) || (!isLoading && !hasData)) && (
@@ -65,41 +68,73 @@ const TraderInsights = ({ query }: Props) => {
         />
       )}
 
-      <div className="border-border flex items-center justify-between border-b p-4">
+      <div
+        className={cn("border-border relative flex items-center justify-between border-b p-4", {
+          "from-primary/[0.02] to-background/0 bg-gradient-to-r": isLongSentiment,
+          "from-destructive/[0.02] to-background/0 bg-gradient-to-l": !isLongSentiment,
+        })}
+      >
+        {isLongSentiment ? (
+          <div className="from-primary/0 via-primary/50 to-primary/0 absolute left-0 h-full w-0.5 bg-gradient-to-b" />
+        ) : (
+          <div className="from-destructive/0 via-destructive/50 to-desfrom-destructive/0 absolute right-0 h-full w-0.5 bg-gradient-to-b" />
+        )}
+
         <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
-            <div className="text-positive-foreground flex items-center gap-2 font-medium whitespace-nowrap">
-              BULLS{" "}
+            <div
+              className={cn(
+                "text-primary flex items-center gap-2 font-medium whitespace-nowrap",
+                isLongSentiment ? "text-primary" : "text-muted-foreground"
+              )}
+            >
+              LONG{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span className="text-foreground font-bold">
+                <span
+                  className={cn(
+                    "font-bold",
+                    isLongSentiment ? "text-foreground" : "text-muted-foreground"
+                  )}
+                >
                   {formatPercentage(bullSentiment, { decimals: 0 })}
                 </span>
               )}
             </div>
 
-            <div className="text-destructive-foreground flex items-center gap-2 font-medium whitespace-nowrap">
+            <div
+              className={cn(
+                "flex items-center gap-2 font-medium whitespace-nowrap",
+                shortSentiment > bullSentiment
+                  ? "text-destructive-foreground"
+                  : "text-muted-foreground"
+              )}
+            >
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span className="text-foreground font-bold">
+                <span
+                  className={cn(
+                    "font-bold",
+                    isLongSentiment ? "text-muted-foreground" : "text-foreground"
+                  )}
+                >
                   {formatPercentage(shortSentiment, { decimals: 0 })}
                 </span>
               )}{" "}
-              BEARS
+              SHORT
             </div>
           </div>
 
-          <div className="bg-destructive-foreground flex h-2 w-full rounded-full">
+          <div className="bg-input flex h-1 w-full rounded-full">
             <div
-              className="bg-positive-foreground h-full rounded-l-full"
-              style={{ width: `calc(${bullSentiment}% - 1px)` }}
+              className="bg-primary h-full rounded-l-full"
+              style={{ width: `${bullSentiment}%` }}
             />
-            <div className="bg-background w-0.5" />
             <div
-              className="bg-destructive-foreground h-full rounded-r-full"
-              style={{ width: `calc(${shortSentiment}% - 1px)` }}
+              className="bg-destructive-foreground ml-auto h-full rounded-r-full"
+              style={{ width: `${shortSentiment}%` }}
             />
           </div>
 
@@ -112,6 +147,7 @@ const TraderInsights = ({ query }: Props) => {
               )}{" "}
               Open Orders
             </div>
+
             <div className="text-muted-foreground flex items-center gap-1">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />

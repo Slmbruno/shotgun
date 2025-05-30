@@ -123,7 +123,7 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
           <TooltipTrigger asChild>
             <PopoverTrigger
               disabled={isLoadingLists || isLoadingFavorites}
-              className={cn("grid size-9 place-items-center")}
+              className={cn("grid place-items-center")}
               onClick={(e) => handleFavoritesClick(e)}
             >
               <Star

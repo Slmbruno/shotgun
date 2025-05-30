@@ -12,7 +12,7 @@ import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
-import CopyButton from "../ui/CopyButton"
+import FavoritesCell from "./FavoritesCell"
 
 type Props = {
   data: TraderStats | Spot
@@ -25,7 +25,7 @@ const AccountCell = ({ data, size }: Props) => {
   const isPerp = "avg_volume" in data && "has_open_trade" in data
 
   return (
-    <div className="relative flex items-center gap-2">
+    <div className="relative flex items-center gap-3">
       <UserAvatar
         size={size}
         address={data.wallet_address}
@@ -39,8 +39,10 @@ const AccountCell = ({ data, size }: Props) => {
         })}
       >
         <p className="text-muted-foreground">{formatAddress(data.wallet_address, 3)}</p>
-        <CopyButton text={data.wallet_address} size={12} />
+        {/* <CopyButton text={data.wallet_address} size={12} /> */}
       </div>
+
+      <FavoritesCell data={data} />
     </div>
   )
 }

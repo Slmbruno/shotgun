@@ -64,24 +64,26 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
     const long = longVol ?? Number(longStats[0]?.[name])
     const short = shortVol ?? Number(shortStats[0]?.[name])
 
+    const isLong = long > short
+
     return (
       <div
         className={cn(
           className,
-          "flex w-full items-center",
-          long > short
-            ? "from-primary/[0.06] to-background/0 bg-gradient-to-r"
-            : "from-background/0 to-primary/[0.06] bg-gradient-to-r"
+          "flex h-14 w-full items-center",
+          isLong
+            ? "from-foreground/[0.04] to-background/0 bg-gradient-to-r"
+            : "from-background/0 to-foreground/[0.04] bg-gradient-to-r"
         )}
       >
         <div className="flex size-full items-center text-right font-medium">
-          {long > short && (
+          {isLong && (
             <span className="pl-4">
-              <Crown size={12} className="stroke-primary fill-primary/10 shrink-0" />
+              <Crown size={12} className="stroke-muted-foreground fill-foreground/10 shrink-0" />
             </span>
           )}
 
-          <p className="w-full px-2">
+          <p className={cn("w-full px-2", isLong ? "text-foreground" : "text-muted-foreground")}>
             {percentage
               ? formatPercentage(long)
               : currency
@@ -91,12 +93,12 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
           </p>
         </div>
 
-        <p className="text-muted-foreground my-auto grid w-[125px] shrink-0 place-content-center py-3 capitalize">
+        <p className="text-muted-foreground my-auto grid w-[125px] shrink-0 place-content-center py-2.5 capitalize">
           {title ?? comparisonLabelMap[name]}
         </p>
 
         <div className="flex size-full items-center font-medium">
-          <p className="w-full px-2">
+          <p className={cn("w-full px-2", !isLong ? "text-foreground" : "text-muted-foreground")}>
             {percentage
               ? formatPercentage(short)
               : currency
@@ -105,9 +107,9 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
             {leverage ? "x" : ""}
           </p>
 
-          {short > long && (
+          {!isLong && (
             <span className="pr-4">
-              <Crown size={12} className="stroke-primary fill-primary/10 shrink-0" />
+              <Crown size={12} className="stroke-muted-foreground fill-foreground/10 shrink-0" />
             </span>
           )}
         </div>

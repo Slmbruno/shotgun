@@ -109,8 +109,10 @@ const PerpTraderStats = () => {
   //TODO
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-      <p className="text-muted-foreground whitespace-nowrap">{title}</p>
-      <p>{tierStatsQuery.isLoading ? <Skeleton className="flex h-4 w-full" /> : children}</p>
+      <p className="text-muted-foreground text-xs whitespace-nowrap">{title}</p>
+      <p className="font-semibold">
+        {tierStatsQuery.isLoading ? <Skeleton className="flex h-4 w-full" /> : children}
+      </p>
     </div>
   )
 
@@ -132,8 +134,8 @@ const PerpTraderStats = () => {
           })}
         />
 
-        <div className="flex justify-between">
-          <p className="font-medium">PnL</p>
+        <div className="mb-3 flex justify-between">
+          <p className="text-base font-medium">PnL</p>
 
           {protocol === ProtocolKeys.HYPERLIQUID ? (
             <Select
@@ -172,19 +174,19 @@ const PerpTraderStats = () => {
           )}
         </div>
 
-        <div className="mt-2 mb-3 flex justify-between">
-          <div className="flex items-center gap-2">
+        <div className="flex justify-between gap-4">
+          <div className="flex w-full flex-col gap-2">
             {tierStatsQuery.isLoading ? (
               <Skeleton className="flex h-8 w-32" />
             ) : (
               <Cell
                 value={tierStatsQuery.data?.pnl}
-                className="text-2xl font-medium! drop-shadow-[0px_0px_6px_#BCFF9E33]"
+                className="text-3xl font-semibold! drop-shadow-[0px_0px_6px_#BCFF9E33]"
               />
             )}
-
             <Badge
               size="sm"
+              className="w-fit text-base font-semibold"
               variant={Number(tierStatsQuery.data?.roi) < 0 ? "destructive" : "positive"}
             >
               ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
@@ -194,61 +196,64 @@ const PerpTraderStats = () => {
           <PnLTimeSeries data={timeSeriesData} isLoading={hyperliquidTimeSeriesQuery.isLoading} />
         </div>
 
-        <div className="flex justify-between">
-          <div className="flex-1">
-            <p className="text-muted-foreground">Avg. Vol</p>
-            {/* todo:  */}
-            <div>{formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}</div>
-          </div>
+        <Separator className="my-4" />
 
-          <div className="flex-1">
-            <p className="text-muted-foreground">Trades</p>
+        <div className="flex">
+          <div className="flex flex-1 flex-col gap-2.5">
+            <div className="flex-1">
+              <div className="font-semibold">
+                {formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}
+              </div>
+              <p className="text-muted-foreground text-xs">Avg. Vol</p>
+            </div>
 
-            <div>
+            <div className="flex-1">
+              <div className="font-semibold">
+                {tierStatsQuery.isLoading ? (
+                  <Skeleton className="flex h-5 w-32" />
+                ) : (
+                  <p>
+                    {tierStatsQuery.data?.trade_count ?? (
+                      <span className="text-muted-foreground">--/--</span>
+                    )}
+                  </p>
+                )}
+              </div>
+              <p className="text-muted-foreground text-xs">Trades</p>
+            </div>
+
+            <div className="flex-1">
               {tierStatsQuery.isLoading ? (
                 <Skeleton className="flex h-5 w-32" />
               ) : (
-                <p>
-                  {tierStatsQuery.data?.trade_count ?? (
-                    <span className="text-muted-foreground">--/--</span>
-                  )}
-                </p>
+                <Cell
+                  percentage
+                  colorCoded={false}
+                  className="font-semibold"
+                  value={
+                    tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
+                      ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
+                      : null
+                  }
+                />
               )}
+              <p className="text-muted-foreground text-xs">Win Rate</p>
             </div>
           </div>
 
-          <div className="flex-1">
-            <p className="text-muted-foreground">Win Rate</p>
-            {tierStatsQuery.isLoading ? (
-              <Skeleton className="flex h-5 w-32" />
-            ) : (
-              <Cell
-                percentage
-                colorCoded={false}
-                value={
-                  tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
-                    ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
-                    : null
-                }
-              />
-            )}
+          <div className="flex flex-1 flex-col gap-2">
+            <Wrapper title="Last Trade">
+              {getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}
+            </Wrapper>
+            <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
+            <Wrapper title="Runtime">
+              {getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}
+            </Wrapper>
+            <Wrapper title="L/S Ratio">
+              {formatPercentage(tierStatsQuery.data?.profit_rate)}
+            </Wrapper>
+            <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
           </div>
-        </div>
-
-        <Separator className="my-3" />
-
-        <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-          <Wrapper title="Last Trade">
-            {getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}
-          </Wrapper>
-          <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
-          <Wrapper title="Runtime">
-            {getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}
-          </Wrapper>
-          <Wrapper title="Profit Rate">
-            {formatPercentage(tierStatsQuery.data?.profit_rate)}
-          </Wrapper>
-          <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
         </div>
       </CardContent>
     </Card>

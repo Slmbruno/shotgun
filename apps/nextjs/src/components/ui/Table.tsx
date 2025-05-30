@@ -32,7 +32,7 @@ const TableWrapper = ({
   <div
     ref={ref}
     className={cn(
-      "bg-card border-border relative flex size-full flex-col overflow-auto border font-mono lg:rounded-md",
+      "bg-card border-border relative flex size-full flex-col overflow-auto border lg:rounded-md",
       className
     )}
   >
@@ -68,7 +68,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "text-xxs border-border sticky top-0 z-10 border-b lg:text-sm lg:[&_th:first-child]:pl-4 lg:[&_th:last-child]:pr-4",
+      "text-xxs border-border sticky top-0 z-10 border-b lg:text-sm lg:[&_th:first-child]:pl-6 lg:[&_th:last-child]:pr-6",
       className
     )}
     {...props}
@@ -94,7 +94,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
         ref={ref}
         colSpan={header.colSpan}
         className={cn(
-          "flex w-full items-center gap-1 truncate px-2 py-1.5 text-xs font-normal lg:px-4 lg:py-[10px] [&:has([role=checkbox])]:pr-0",
+          "flex w-full items-center gap-1 truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-4 [&:has([role=checkbox])]:pr-0",
           isBeingSorted ? "text-foreground font-semibold" : "text-muted-foreground",
           className
         )}
@@ -149,7 +149,7 @@ const TableBody = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <tbody ref={ref} className={cn("relative text-xs lg:text-sm", className)} {...props} />
+  <tbody ref={ref} className={cn("relative font-mono text-xs lg:text-sm", className)} {...props} />
 ))
 TableBody.displayName = "TableBody"
 
@@ -358,7 +358,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "border-border hover:bg-accent flex w-full cursor-pointer lg:border-b lg:[&_td:first-child]:pl-4 lg:[&_td:last-child]:pr-4",
+        "border-border hover:bg-accent flex w-full cursor-pointer lg:border-b lg:[&_td:first-child]:pl-6 lg:[&_td:last-child]:pr-6",
         className
       )}
       {...props}
@@ -382,7 +382,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "flex items-center truncate p-2 lg:px-4 lg:py-6 [&:has([role=checkbox])]:pr-0",
+      "flex items-center truncate p-2 lg:px-4 lg:py-5 [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}

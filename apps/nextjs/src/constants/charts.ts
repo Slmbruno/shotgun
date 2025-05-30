@@ -32,13 +32,13 @@ export const defaultChartOptions: Highcharts.Options = {
     labels: {
       y: 16,
       padding: 0,
-      style: { color: "var(--muted-foreground)" },
+      style: { color: "var(--muted-foreground)", whiteSpace: "nowrap" },
     },
   },
   yAxis: {
     title: { text: "" },
     gridLineColor: "var(--border)",
-    labels: { style: { color: "var(--muted-foreground)" } },
+    labels: { style: { color: "var(--muted-foreground)", whiteSpace: "nowrap" } },
   },
   chart: {
     backgroundColor: "transparent",
