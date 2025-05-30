@@ -63,15 +63,12 @@ const PerpsPage = () => {
   if (isDesktop) {
     return (
       <div className="max-w-container mx-auto flex size-full flex-col gap-2 px-6 pt-2 pb-6">
-        <FeatureEnabled featureFlag="QA_TESTING">
-          <div className="flex items-center justify-between">
-            <h2 className="text-muted-foreground text-base font-semibold">Trader Discovery</h2>
+        <div className="flex items-center justify-between py-3">
+          <h1 className="text-2xl">Discover Top Traders</h1>
+          <FeatureEnabled featureFlag="QA_TESTING">
             <FlashBuySheet />
-          </div>
-        </FeatureEnabled>
-
-        <h1 className="py-3 text-2xl">Discover Top Traders</h1>
-
+          </FeatureEnabled>
+        </div>
         <div className="flex min-h-0 flex-1 gap-3">
           <PerpsTable query={perpsQuery} />
 
