@@ -82,7 +82,7 @@ function formatValueWithPrecision(value: number, precision: number): string {
   formattedValue = formattedValue.replace(/(\.\d*?[1-9])0+|\.0*$/, "$1")
 
   // Handle very small numbers with subscript notation
-  if (Math.abs(value) < 0.0001 && value !== 0) {
+  if (Math.abs(value) < 0.001 && value !== 0) {
     const str = value.toFixed(10) // Use more precision to ensure we catch all zeros
 
     const match = /^0\.(0+)([1-9]\d*)/.exec(str)
