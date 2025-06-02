@@ -17,8 +17,11 @@ export default function PopupCallback() {
       .find((row) => row.startsWith("referral_code="))
       ?.split("=")[1]
 
+    const connection = params.get("connection") || undefined
+
     webAuth.authorize({
-      connection: "google-oauth2",
+      scope: "openid profile email",
+      connection,
       state: JSON.stringify({
         origin: window.location.origin + "/auth",
         referral_code: referralCode,

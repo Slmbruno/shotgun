@@ -12,7 +12,7 @@ import type { AuthConfig } from "./config"
 interface AuthContextType {
   isAuthenticated: boolean
   isAuthenticating: boolean
-  login: () => void
+  login: (connection?: string) => void
   logout: () => void
   config: AuthConfig
   webAuth: auth0.WebAuth
@@ -85,13 +85,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, config }) 
     void getUser()
   }, [authToken])
 
-  const login = () => {
+  const login = (connection?: string) => {
     const width = 500
     const height = 600
     const left = (window.screen.width - width) / 2
     const top = (window.screen.height - height) / 2
 
-    window.open("popup", "windowPopup", `width=${width},height=${height},left=${left},top=${top}`)
+    const popupUrl = connection ? `popup?connection=${connection}` : "popup"
+
+    window.open(popupUrl, "windowPopup", `width=${width},height=${height},left=${left},top=${top}`)
 
     setIsAuthenticating(true)
 

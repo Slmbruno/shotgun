@@ -45,7 +45,11 @@ const LoginDialog = () => {
 
         <p className="text-muted-foreground my-5 text-center">Login to continue</p>
 
-        <Button variant="outline" onClick={login} className="w-full rounded-full!">
+        <Button
+          variant="outline"
+          onClick={() => login("google-oauth2")}
+          className="w-full rounded-full!"
+        >
           <Image width={16} height={16} alt="google" src="/Google.png" />
           Continue with Google
         </Button>
