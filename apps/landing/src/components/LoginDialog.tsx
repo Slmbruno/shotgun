@@ -45,10 +45,6 @@ const LoginDialog = ({ children }: { children: React.ReactNode }) => {
              Continue with Apple
           </Button>
 
-          <Button variant="outline" onClick={() => login("twitter")} className="w-full">
-            <Image width={16} height={16} alt="google" src="/X2.svg" /> Continue with X
-          </Button>
-
           <Button variant="outline" onClick={() => login("discord")} className="w-full">
             <Image width={16} height={16} alt="google" src="/Discord.png" /> Continue with Discord
           </Button>
