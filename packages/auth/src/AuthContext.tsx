@@ -78,7 +78,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, config }) 
         setIsAuthenticating(false)
       } catch (e) {
         console.log(e)
+        alert("No user found")
+        setProfile(null)
+        setAuthToken(null)
         setIsAuthenticating(false)
+        params.delete("access_token")
       }
     }
 

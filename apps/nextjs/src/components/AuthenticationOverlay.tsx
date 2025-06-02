@@ -30,7 +30,7 @@ const AuthenticationOverlay = () => {
   }
 
   if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {
-    if (!isAuthenticated || !profile?.tags.includes("alpha")) {
+    if (!isAuthenticated || (profile && !profile.tags.includes("alpha"))) {
       router.replace("https://shotgun.fun")
 
       return (
