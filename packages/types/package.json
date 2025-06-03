@@ -17,6 +17,7 @@
     "./referrals": "./src/referrals/index.ts",
     "./favorites": "./src/favorites/index.ts",
     "./chains": "./src/chains.ts",
+    "./execution": "./src/execution/index.ts",
     "./timeSeries": "./src/timeSeries.ts",
     "./protocols": "./src/protocols.ts",
     "./currencies": "./src/currencies.ts",

@@ -3,6 +3,7 @@
 import { QrCode } from "lucide-react"
 
 import { Button, Image, Separator } from "~/components/ui"
+import { buttonVariants } from "~/components/ui/Button"
 import CopyButton from "~/components/ui/CopyButton"
 import {
   Dialog,
@@ -12,6 +13,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/Dialog"
+
+import { cn } from "@shotgun/utils"
 
 type Props = {
   title?: string
@@ -66,10 +69,10 @@ const DepositDialog = ({ address, title, variant }: Props) => {
           </div>
 
           <div className="w-full px-4 pb-4">
-            <Button variant="outline" className="w-full gap-4">
+            <div className={cn(buttonVariants({ variant: "outline" }), "w-full gap-4")}>
               {address}
               <CopyButton text={address} />
-            </Button>
+            </div>
           </div>
         </div>
       </DialogContent>

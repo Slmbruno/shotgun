@@ -1,13 +1,11 @@
 import React from "react"
-import { DialogClose } from "@radix-ui/react-dialog"
 import { Settings, Wallet as WalletIcon } from "lucide-react"
 
 import Identicon from "~/components/Identicon"
 import { Button, Separator } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
-import { DialogFooter, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
-import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/Sheet"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "~/components/ui/Sheet"
 
 import { Wallet } from "@shotgun/types/account"
 import { formatAddress } from "@shotgun/utils/format"
@@ -29,9 +27,9 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
       </SheetTrigger>
 
       <SheetContent className="flex w-full flex-col lg:w-3/4">
-        <DialogHeader className="border-none">
-          <DialogTitle>Wallet Settings</DialogTitle>
-        </DialogHeader>
+        <SheetHeader className="border-none">
+          <SheetTitle>Wallet Settings</SheetTitle>
+        </SheetHeader>
 
         <div className="flex-1 px-6">
           <div className="mb-12 flex items-center gap-2">
@@ -135,20 +133,6 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
             </div>
           </section>
         </div>
-
-        <DialogFooter className="border-none">
-          <div className="flex items-center gap-4">
-            <DialogClose asChild>
-              <Button className="w-full" variant="outline">
-                Cancel
-              </Button>
-            </DialogClose>
-
-            <DialogClose asChild>
-              <Button className="w-full">Save</Button>
-            </DialogClose>
-          </div>
-        </DialogFooter>
       </SheetContent>
     </Sheet>
   )

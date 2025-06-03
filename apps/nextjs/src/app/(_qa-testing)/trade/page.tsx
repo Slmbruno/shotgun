@@ -37,7 +37,7 @@ function Trade() {
   const { data: tokens } = useMarketTokens(perpsApiBaseUrl)
   const { formatCurrency } = useCurrencyFormatter()
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
   return (
     <div className="text-destructive-focus flex size-full">
@@ -112,7 +112,7 @@ function Trade() {
             </Button>
           </div>
 
-          {activeWallet ? (
+          {activeWallets.length > 0 ? (
             <OrdersTable withFilters={false} />
           ) : (
             <div className="border-border-background grid h-full place-content-center border-t">

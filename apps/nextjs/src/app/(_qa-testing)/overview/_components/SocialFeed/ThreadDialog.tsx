@@ -37,7 +37,7 @@ type Props = {
 const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
   const [commentAreaVisible, setCommentAreaVisible] = useState(false)
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   const formatDate = useDateFormatter()
 

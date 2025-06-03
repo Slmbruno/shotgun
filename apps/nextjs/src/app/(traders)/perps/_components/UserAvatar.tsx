@@ -22,14 +22,15 @@ type Props = {
 }
 
 const UserAvatar = ({ address, hasOpenTrade, volume, size = 18 }: Props) => {
-  const isMyWalet = useAccountStore((s) => s.activeWallet?.address === address)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
+  const isMyWallet = activeWallets.includes(address)
 
   return (
     <div
       className="bg-foreground/[0.02] border-border relative grid shrink-0 place-content-center rounded-full border"
       style={{ width: size, height: size }}
     >
-      {isMyWalet ? (
+      {isMyWallet ? (
         <User size={size / 2} className="stroke-background" />
       ) : (
         <Image

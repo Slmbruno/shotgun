@@ -20,7 +20,7 @@ type Props = {
 const Reply = ({ reply }: Props) => {
   const [showReplyBox, setShowReplyBox] = useState(false)
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   const formatDate = useDateFormatter()
 

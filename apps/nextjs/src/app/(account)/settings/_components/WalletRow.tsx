@@ -2,18 +2,20 @@
 
 import React from "react"
 import { useRouter } from "next/navigation"
+import { Star } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { usePulsarApi, useSolTokenBalances } from "@shotgun/hooks/pulsar"
 
 import DepositDialog from "../../_components/DepositDialog"
 import WithdrawDialog from "../../_components/WithdrawDialog"
-import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Identicon from "~/components/Identicon"
+import { Checkbox } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import InlineEditableText from "~/components/ui/InlineEditableText"
 import { RadioGroupItem } from "~/components/ui/RadioGroup"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
@@ -32,10 +34,12 @@ type Props = {
 const WalletRow = ({ wallet }: Props) => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
-
-  const activeWallet = useAccountStore((s) => s.activeWallet)
-  const { setActiveWallet } = useAccountStore((s) => s.actions)
   const { formatCurrency } = useCurrencyFormatter()
+
+  const activeWallets = useAccountStore((s) => s.activeWallets)
+  const primaryWallet = useAccountStore((s) => s.primaryWallet)
+
+  const { setActiveWallet, setPrimaryWallet } = useAccountStore((s) => s.actions)
 
   const { data } = usePulsarApi(
     env.NEXT_PUBLIC_PULSAR_API_PATH,
@@ -50,16 +54,12 @@ const WalletRow = ({ wallet }: Props) => {
     return (
       <div
         className={cn(
-          "flex flex-1 cursor-pointer items-center gap-6 rounded-xl border-2 bg-white/[0.02] p-4",
-          wallet.address === activeWallet?.address
-            ? "border-primary bg-primary/[0.04]"
-            : "border-border"
+          "border-border flex flex-1 cursor-pointer items-center gap-6 rounded-xl border-2 bg-white/[0.02] p-4"
         )}
       >
-        <RadioGroupItem
-          value={wallet.address}
-          id={wallet.address}
-          onClick={() => setActiveWallet(wallet)}
+        <Checkbox
+          checked={activeWallets.includes(wallet.address)}
+          onCheckedChange={() => setActiveWallet(wallet.address)}
         />
 
         <div className="flex flex-1 items-center gap-3">
@@ -68,16 +68,46 @@ const WalletRow = ({ wallet }: Props) => {
               <Identicon string={wallet.address} size={40} />
 
               <div onClick={(e) => e.stopPropagation()}>
-                <p className="text-xl font-semibold">{wallet.wallet_name}</p>
-                {/* <InlineEditableText
-                  text={
-                    wallet.wallet_name && wallet.wallet_name !== ""
-                      ? wallet.wallet_name
-                      : formatAddress(wallet.address)
-                  }
-                  className="text-xl font-semibold"
-                  onUpdate={(name) => onUpdateWallet({ ...wallet, wallet_name: name })}
-                /> */}
+                <div className="flex items-center gap-2">
+                  <InlineEditableText
+                    text={
+                      wallet.wallet_name && wallet.wallet_name !== ""
+                        ? wallet.wallet_name
+                        : formatAddress(wallet.address)
+                    }
+                    disabled={true}
+                    className="!pointer-events-none text-xl font-semibold"
+                    onUpdate={() => {
+                      // onUpdateWallet({ ...wallet, wallet_name: name })
+                    }}
+                  />
+
+                  <Tooltip>
+                    <TooltipTrigger
+                      disabled={primaryWallet === wallet.address}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setPrimaryWallet(wallet.address)
+                      }}
+                    >
+                      <Star
+                        size={12}
+                        className={cn(
+                          primaryWallet === wallet.address
+                            ? "stroke-primary"
+                            : "stroke-muted-foreground"
+                        )}
+                      />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>
+                        {primaryWallet === wallet.address
+                          ? "Primary wallet"
+                          : "Set as primary wallet"}
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
 
                 <div className="flex items-center gap-2">
                   <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
@@ -93,15 +123,10 @@ const WalletRow = ({ wallet }: Props) => {
           <p className="text-muted-foreground">{formatCurrency(totalSolValue)}</p>
         </div>
 
-        <Badge variant="outline">Non-Custodial</Badge>
-
-        <div className="flex flex-1 items-center justify-end gap-4">
-          <FeatureEnabled featureFlag="QA_TESTING">
-            <DepositDialog title="Deposit" variant address={wallet.address} />
-            <WithdrawDialog wallet={wallet} />
-          </FeatureEnabled>
-
-          <WalletSettingsSheet wallet={wallet} />
+        <div className="flex flex-[0.5] items-center justify-end gap-4">
+          <DepositDialog title="Deposit" variant address={wallet.address} />
+          <WithdrawDialog wallet={wallet} />
+          {/* <WalletSettingsSheet wallet={wallet} /> */}
         </div>
       </div>
     )
@@ -111,13 +136,13 @@ const WalletRow = ({ wallet }: Props) => {
     <div
       className={cn(
         "flex flex-1 cursor-pointer gap-3 rounded-xl border p-4 shadow-[3px_6px_8px_12px_rgba(0,0,0,0.05)] backdrop-blur-[20px] hover:bg-white/[0.02]",
-        wallet.address === activeWallet?.address ? "border-white" : "border-border-secondary"
+        activeWallets.includes(wallet.address) ? "border-white" : "border-border-secondary"
       )}
     >
       <RadioGroupItem
         value={wallet.address}
         id={wallet.address}
-        onClick={() => setActiveWallet(wallet)}
+        onClick={() => setActiveWallet(wallet.address)}
       />
 
       <div className="w-full">
@@ -132,7 +157,9 @@ const WalletRow = ({ wallet }: Props) => {
                     ? wallet.wallet_name
                     : formatAddress(wallet.address)
                 }
-                onUpdate={(name) => setActiveWallet({ ...wallet, wallet_name: name })}
+                onUpdate={() => {
+                  // setActiveWallet({ ...wallet, wallet_name: name })
+                }}
               />
             </div>
             <div className="flex items-center gap-2">
@@ -153,13 +180,11 @@ const WalletRow = ({ wallet }: Props) => {
           </div>
         </div>
 
-        <FeatureEnabled featureFlag="QA_TESTING">
-          <div className="mt-4 flex flex-1 items-center gap-2">
-            <DepositDialog title="Deposit" variant address={wallet.address} />
-            <WithdrawDialog wallet={wallet} />
-            <WalletSettingsSheet wallet={wallet} />
-          </div>
-        </FeatureEnabled>
+        <div className="mt-4 flex flex-1 items-center gap-2">
+          <DepositDialog title="Deposit" variant address={wallet.address} />
+          <WithdrawDialog wallet={wallet} />
+          <WalletSettingsSheet wallet={wallet} />
+        </div>
       </div>
     </div>
   )

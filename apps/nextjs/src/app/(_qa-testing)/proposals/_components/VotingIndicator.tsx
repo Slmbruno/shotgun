@@ -39,7 +39,7 @@ const VotingIndicator = ({ proposal, small }: Props) => {
 
   const queryClient = useQueryClient()
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   const { mutate: addVoteMutation, isPending: isAddLoading } = useAddVoteMutation()
   const { mutate: deleteVoteMutation, isPending: isDeleteLoading } = useDeleteVoteMutation()

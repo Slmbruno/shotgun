@@ -13,8 +13,8 @@ type Props = {
 }
 
 const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
-  const activeWallet = useAccountStore((s) => s.activeWallet)
-  const isMyWalet = activeWallet?.address === address
+  const activeWallets = useAccountStore((s) => s.activeWallets)
+  const isMyWallet = activeWallets.includes(address)
 
   const finalSize = size ?? 20
 
@@ -22,9 +22,9 @@ const UserAvatar = ({ address, hasOpenTrade, size }: Props) => {
     <View style={{ width: finalSize, height: finalSize }} className="relative">
       <View
         style={{ width: finalSize, height: finalSize }}
-        className={cn("items-center justify-center rounded-full", { "bg-primary": isMyWalet })}
+        className={cn("items-center justify-center rounded-full", { "bg-primary": isMyWallet })}
       >
-        {isMyWalet ? (
+        {isMyWallet ? (
           <User size={finalSize / 2} className="stroke-background" />
         ) : (
           <Identicon size={size} string={address} />

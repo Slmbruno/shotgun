@@ -8,14 +8,16 @@ import { ProposalsGlobalStats } from "../types"
 import { queryKeys } from "./queryKeys"
 
 const useProposalsGlobalStatsQuery = () => {
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
   return useQuery<ProposalsGlobalStats>({
     queryKey: queryKeys.proposalGlobalStats,
     queryFn: async () => {
       const url = new URL(`${perpsApiBaseUrl}/proposals-global-stats`)
 
-      activeWallet && url.searchParams.append("wallet_address", activeWallet.address)
+      activeWallets.forEach((wallet) => {
+        url.searchParams.append("wallet_address", wallet)
+      })
 
       const res = await fetch(url)
 

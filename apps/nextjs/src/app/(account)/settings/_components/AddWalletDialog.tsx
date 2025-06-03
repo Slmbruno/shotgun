@@ -11,6 +11,7 @@ import { useAddWalletMutation } from "@shotgun/hooks/execution"
 import { Button, Input } from "~/components/ui"
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -37,6 +38,7 @@ type FormData = z.infer<typeof formSchema>
 
 const AddWalletDialog = () => {
   const addWalletMutation = useAddWalletMutation(apiBaseUrl)
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -51,7 +53,7 @@ const AddWalletDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" className="w-full gap-2">
+        <Button variant="outline" className="gap-2">
           <Plus size={16} /> Create Wallet
         </Button>
       </DialogTrigger>
@@ -63,7 +65,7 @@ const AddWalletDialog = () => {
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="py-4">
+            <DialogBody>
               <FormField
                 name="wallet_name"
                 control={form.control}
@@ -78,7 +80,7 @@ const AddWalletDialog = () => {
                   </FormItem>
                 )}
               />
-            </div>
+            </DialogBody>
 
             <DialogFooter>
               <DialogClose asChild>

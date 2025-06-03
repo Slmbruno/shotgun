@@ -59,7 +59,7 @@ const Swap = () => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const switchTokens = () => {
     setBuyToken(sellToken)
@@ -93,7 +93,7 @@ const Swap = () => {
           <div className="mb-3 flex items-center justify-between">
             <p className="font font-semibold">Selling</p>
 
-            {activeWallet && (
+            {activeWallets.length > 0 && (
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1">
                   <Wallet className="stroke-muted-foreground size-3" />
@@ -137,7 +137,7 @@ const Swap = () => {
           <div className="mb-3 flex items-center justify-between">
             <p className="font-semibold">Buying</p>
 
-            {activeWallet && (
+            {activeWallets.length > 0 && (
               <div className="flex h-7 items-center gap-1">
                 <Wallet className="stroke-muted-foreground size-3" />
                 <p className="text-muted-foreground">
@@ -166,7 +166,7 @@ const Swap = () => {
         </section>
       </div>
 
-      {activeWallet ? (
+      {activeWallets.length > 0 ? (
         <Button className="w-full gap-2" disabled>
           <Rocket size={16} /> Swap
         </Button>

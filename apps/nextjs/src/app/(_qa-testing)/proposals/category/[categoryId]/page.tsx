@@ -37,7 +37,7 @@ function ProposalCategoryPage() {
 
   const category = findCategoryById(categoryId)
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   const addVoteMutation = useAddVoteMutation()
   const deleteVoteMutation = useDeleteVoteMutation()

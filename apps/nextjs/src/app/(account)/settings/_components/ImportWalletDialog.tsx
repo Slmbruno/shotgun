@@ -6,15 +6,27 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 
-import { Button, Image, TextArea } from "~/components/ui"
+import { useImportPrivateKeyMutation } from "@shotgun/hooks/execution"
+
+import { Button, Image, Input, TextArea } from "~/components/ui"
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/Dialog"
-import { Form, FormControl, FormField, FormItem, FormMessage } from "~/components/ui/Form"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "~/components/ui/Form"
+
+import { apiBaseUrl } from "~/constants"
 
 const formSchema = z.object({
   privateKey: z
@@ -43,16 +55,30 @@ const formSchema = z.object({
       }
     )
     .optional(),
+  walletName: z.string().optional(),
 })
 
+type FormData = z.infer<typeof formSchema>
+
 const ImportWalletDialog = () => {
-  const form = useForm<z.infer<typeof formSchema>>({
+  const importPrivateKeyMutations = useImportPrivateKeyMutation(apiBaseUrl)
+
+  const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
   })
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: FormData) {
+    if (!values.privateKey || !values.walletName) {
+      toast.error("Please enter a private key and wallet name")
+      return
+    }
+
     try {
-      console.log(values)
+      await importPrivateKeyMutations.mutateAsync({
+        private_key: values.privateKey ?? "",
+        wallet_name: values.walletName ?? "",
+      })
+
       toast.success("Wallet Imported")
     } catch (error) {
       console.error("Form submission error", error)
@@ -73,39 +99,60 @@ const ImportWalletDialog = () => {
           <DialogTitle>Import Wallet</DialogTitle>
         </DialogHeader>
 
-        <div className="flex items-center justify-between px-4">
-          <p>Wallet Type</p>
-          <div className="flex items-center gap-1">
-            <Image
-              alt=""
-              className="size-4 rounded-full"
-              src="https://assets.coingecko.com/coins/images/4128/standard/solana.png?1718769756"
-            />
+        <DialogBody>
+          <div className="flex items-center justify-between">
+            <p>Wallet Type</p>
+            <div className="flex items-center gap-1">
+              <Image
+                alt=""
+                className="size-4 rounded-full"
+                src="https://assets.coingecko.com/coins/images/4128/standard/solana.png?1718769756"
+              />
 
-            <p>Solana</p>
+              <p>Solana</p>
+            </div>
           </div>
-        </div>
 
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 p-4">
-            <FormField
-              control={form.control}
-              name="privateKey"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <TextArea placeholder="Enter Private Key" className="resize-none" {...field} />
-                  </FormControl>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 p-4">
+              <FormField
+                control={form.control}
+                name="privateKey"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <TextArea
+                        placeholder="Enter Private Key"
+                        className="resize-none"
+                        {...field}
+                      />
+                    </FormControl>
 
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button variant="outline" className="w-full">
-              Import
-            </Button>
-          </form>
-        </Form>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                name="walletName"
+                control={form.control}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Wallet Name</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Name your wallet" {...field} />
+                    </FormControl>
+
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button variant="outline" className="w-full">
+                Import
+              </Button>
+            </form>
+          </Form>
+        </DialogBody>
       </DialogContent>
     </Dialog>
   )

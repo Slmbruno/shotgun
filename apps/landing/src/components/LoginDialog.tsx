@@ -22,17 +22,17 @@ const LoginDialog = ({ children }: { children: React.ReactNode }) => {
 
       <DialogContent>
         <Image
-          className="mx-auto mt-6 mb-4"
-          alt="shotgun.fun-logo"
-          src="/brand/favicon/32x32.png"
-          height={20}
           width={20}
+          height={20}
+          alt="shotgun.fun-logo"
+          className="mx-auto mt-6 mb-4"
+          src="/brand/favicon/32x32.png"
         />
 
         <DialogHeader className="border-none!">
           <DialogTitle className="justify-center text-2xl font-medium">Sign In</DialogTitle>
           <DialogDescription className="text-muted-foreground text-center">
-            Log in to unlock tailored content and stay connected with your community.
+            *Sign in to access the most exciting web3 trading terminal.
           </DialogDescription>
         </DialogHeader>
 
@@ -51,7 +51,7 @@ const LoginDialog = ({ children }: { children: React.ReactNode }) => {
         </DialogBody>
 
         <div className="text-muted-foreground mb-5 text-center opacity-60">
-          By creating an account, you agree to Shotguns.fun's{" "}
+          By creating an account, you agree to Shotgun.fun's{" "}
           <a className="underline" target="_blank" rel="noopener noreferrer" href="/privacy">
             Privacy Policy
           </a>{" "}

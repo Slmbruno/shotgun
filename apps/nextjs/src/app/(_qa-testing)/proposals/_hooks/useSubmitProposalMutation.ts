@@ -19,7 +19,7 @@ interface ApiResponse {
 }
 
 const useSubmitProposalMutation = () => {
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
   return useMutation<ApiResponse, unknown, Input>({
     mutationFn: async ({ title, category, description, urlText, address }) => {
@@ -31,7 +31,9 @@ const useSubmitProposalMutation = () => {
 
       address && url.searchParams.append("address", address)
       urlText && url.searchParams.append("urlText", encodeURIComponent(urlText))
-      activeWallet && url.searchParams.append("wallet_address", activeWallet.address)
+      activeWallets.forEach((wallet) => {
+        url.searchParams.append("wallet_address", wallet)
+      })
 
       const res = await fetch(url.toString(), {
         method: "POST",

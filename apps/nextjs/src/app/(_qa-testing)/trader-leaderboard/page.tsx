@@ -17,7 +17,7 @@ export type LeaderboardTab = (typeof tabs)[number]
 const TraderLeaderboard = () => {
   const [activeTab, setActiveTab] = useState<LeaderboardTab>("roi")
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const traderRankQuery = useTraderRankQuery(ProtocolKeys.GMX, 20)
 
@@ -34,12 +34,12 @@ const TraderLeaderboard = () => {
 
     const top10Data = selectedData.slice(1)
 
-    if (top10Data.some((entry) => entry.wallet_address === activeWallet?.address)) {
+    if (top10Data.some((entry) => activeWallets.includes(entry.wallet_address))) {
       return top10Data
     } else {
       return selectedData.slice(0, 20)
     }
-  }, [activeTab, activeWallet, traderRankQuery])
+  }, [activeTab, activeWallets, traderRankQuery])
 
   return (
     <div className="p-6">

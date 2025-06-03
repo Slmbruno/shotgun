@@ -11,9 +11,9 @@ type Props = {
 }
 
 const FavoritesCell = ({ data }: Props) => {
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
-  if (activeWallet?.address === data.wallet_address)
+  if (activeWallets.includes(data.wallet_address))
     return (
       <div className="grid size-9 place-content-center p-1">
         <div className="bg-primary grid size-4 place-content-center rounded-full">

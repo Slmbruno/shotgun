@@ -54,7 +54,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
 
   // const inputRef = useAutoFocus()
   // const isDesktop = useIsDesktop()
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   const { mutateAsync: mutateProposal, isPending: isLoading } = useSubmitProposalMutation()
 
@@ -274,10 +274,8 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
             <p className="text-muted-foreground text-xs font-medium">Proposed by:</p>
 
             <div className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
-              <p className="text-muted-foreground text-xs">
-                {formatAddress(activeWallet?.address ?? "")}
-              </p>
-              <CopyButton size={14} text={activeWallet?.address ?? ""} />
+              <p className="text-muted-foreground text-xs">{formatAddress(activeWallet ?? "")}</p>
+              <CopyButton size={14} text={activeWallet ?? ""} />
             </div>
           </div>
         </form>

@@ -14,13 +14,13 @@ type InputArgs = {
 const useAddUpVoteMutation = () => {
   const queryClient = useQueryClient()
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ commentId }) => {
       const url = new URL(`${perpsApiBaseUrl}/user_account/add-upvote`)
 
-      url.searchParams.append("wallet_address", activeWallet?.address ?? "")
+      url.searchParams.append("wallet_address", activeWallet ?? "")
       url.searchParams.append("comment_id", commentId)
 
       const res = await fetch(url.toString(), {

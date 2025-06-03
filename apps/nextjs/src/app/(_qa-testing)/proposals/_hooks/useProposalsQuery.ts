@@ -13,14 +13,16 @@ type Args = {
 }
 
 const useProposalsQuery = (args: Args) => {
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
   return useQuery<Proposal[]>({
     queryKey: queryKeys.adminProposalsSorted(args.status, args.sortingMode),
     queryFn: async () => {
       const url = new URL(`${perpsApiBaseUrl}/proposals`)
 
-      activeWallet && url.searchParams.append("wallet_address", activeWallet.address)
+      activeWallets.forEach((wallet) => {
+        url.searchParams.append("wallet_address", wallet)
+      })
 
       url.searchParams.append("sort_type", args.sortingMode)
       url.searchParams.append("proposal_status", args.status)

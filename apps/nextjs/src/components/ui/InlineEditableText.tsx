@@ -7,9 +7,10 @@ type Props = {
   text: string
   onUpdate: (name: string) => void
   className?: string
+  disabled?: boolean
 }
 
-const InlineEditableText = ({ text, onUpdate, className }: Props) => {
+const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
   const [name, setName] = useState(text)
   const [isEditing, setIsEditing] = useState(false)
 
@@ -49,8 +50,8 @@ const InlineEditableText = ({ text, onUpdate, className }: Props) => {
         <p className={cn("", className)}>{text}</p>
       )}
 
-      <button onClick={() => setIsEditing(true)}>
-        <Pen size={12} className="stroke-muted-foreground hover:stroke-white" />
+      <button onClick={() => setIsEditing(true)} disabled={disabled}>
+        <Pen size={12} className="stroke-muted-foreground hover:stroke-white disabled:opacity-50" />
       </button>
     </div>
   )

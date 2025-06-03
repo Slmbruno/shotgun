@@ -16,7 +16,7 @@ const VoteButtons = ({ comment }: Props) => {
   const { mutateAsync: addUpVote } = useAddUpVoteMutation()
   const { mutateAsync: deleteUpVote } = useDeleteUpVoteMutation()
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   const upVote = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.stopPropagation()

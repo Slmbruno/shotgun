@@ -29,7 +29,7 @@ type Form = z.infer<typeof FormSchema>
 const AddCommentDialog = () => {
   const [open, setOpen] = useState(false)
 
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   const {
     register,

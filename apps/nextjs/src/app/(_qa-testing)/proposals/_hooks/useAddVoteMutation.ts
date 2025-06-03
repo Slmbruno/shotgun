@@ -8,7 +8,7 @@ import { Proposal } from "../types"
 import { queryKeys } from "./queryKeys"
 
 function useAddVoteMutation() {
-  const activeWallet = useAccountStore((s) => s.activeWallet)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const queryClient = useQueryClient()
 
@@ -21,9 +21,9 @@ function useAddVoteMutation() {
     mutationFn: async ({ proposalId }) => {
       const url = new URL(`${perpsApiBaseUrl}/proposals/${proposalId}/vote`)
 
-      if (activeWallet) {
-        url.searchParams.append("wallet_address", activeWallet.address.toString())
-      }
+      activeWallets.forEach((wallet) => {
+        url.searchParams.append("wallet_address", wallet)
+      })
 
       const res = await fetch(url.toString(), {
         method: "POST",

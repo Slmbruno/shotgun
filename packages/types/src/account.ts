@@ -3,13 +3,6 @@ export type Wallet = {
   chain: string
   address: string
   wallet_name: string
-
-  // apiKey: string
-  // createdAt: number
-  // address: string
-  // balance: number
-  // name?: string
-  // custodial?: boolean
 }
 
 export type UserProfile = {

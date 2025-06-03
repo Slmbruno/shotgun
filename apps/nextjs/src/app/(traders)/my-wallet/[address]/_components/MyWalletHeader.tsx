@@ -52,19 +52,16 @@ const MyWalletHeader = () => {
                 </div>
               </div>
             </div>
-            <FeatureEnabled featureFlag="QA_TESTING">
-              <div className="mr-5">
-                <p className="font-semibold">102 SOL</p>
-                <p className="text-muted-foreground">Wallet Balance · Solana</p>
+            <div className="mr-5">
+              <p className="font-semibold">102 SOL</p>
+              <p className="text-muted-foreground">Wallet Balance · Solana</p>
+            </div>
+            {myWallet && (
+              <div className="flex gap-4">
+                <DepositDialog address={myWallet.address} />
+                <WithdrawDialog wallet={myWallet} />
               </div>
-
-              {myWallet && (
-                <div className="flex gap-4">
-                  <DepositDialog address={myWallet.address} />
-                  <WithdrawDialog wallet={myWallet} />
-                </div>
-              )}
-            </FeatureEnabled>
+            )}
             <TabSwitch
               role="perps-spot-switch"
               activeTab={tab}
@@ -130,19 +127,17 @@ const MyWalletHeader = () => {
         </div>
       </div>
 
-      <FeatureEnabled featureFlag="QA_TESTING">
-        <div className="py-1s flex justify-between px-4">
-          <p className="text-muted-foreground">Wallet Balance</p>
-          <div className="flex gap-1">
-            <p className="text-muted-foreground">({formatCurrency(23000)})</p>
-            <p className="font-semibold">102 SOL</p>
+      <div className="py-1s flex justify-between px-4">
+        <p className="text-muted-foreground">Wallet Balance</p>
+        <div className="flex gap-1">
+          <p className="text-muted-foreground">({formatCurrency(23000)})</p>
+          <p className="font-semibold">102 SOL</p>
 
-            <button onClick={() => setShowAdvancedView(!showAdvancedView)}>
-              <ChevronUp size={16} className="stroke-muted-foreground" />
-            </button>
-          </div>
+          <button onClick={() => setShowAdvancedView(!showAdvancedView)}>
+            <ChevronUp size={16} className="stroke-muted-foreground" />
+          </button>
         </div>
-      </FeatureEnabled>
+      </div>
 
       {showAdvancedView && (
         <div className="flex justify-between gap-4 p-3">

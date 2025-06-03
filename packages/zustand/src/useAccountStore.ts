@@ -3,7 +3,7 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { UserProfile, Wallet } from "@shotgun/types/account"
+import { UserProfile } from "@shotgun/types/account"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 
 enableMapSet()
@@ -23,7 +23,8 @@ export enum DateFormat {
 interface Actions {
   setProfile: (profile: UserProfile | null) => void
   setAuthToken: (token: string | null) => void
-  setActiveWallet: (wallet: Wallet) => void
+  setActiveWallet: (address: string) => void
+  setPrimaryWallet: (address: string) => void
 
   formatDate: (format: DateFormat) => void
 
@@ -38,8 +39,9 @@ export interface AccountStoreState {
   profile: UserProfile | null
   authToken: string | null
   username: string | null
-  activeWallet: Wallet | null
+  activeWallets: string[]
   dateFormat: DateFormat
+  primaryWallet: string | null
   flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
   favorites: { fr: string[]; oi: string[] }
@@ -50,8 +52,9 @@ const initialState: Omit<AccountStoreState, "actions"> = {
   profile: null,
   authToken: null,
   username: null,
-  activeWallet: null,
+  activeWallets: [],
   dateFormat: DateFormat.EN_GB,
+  primaryWallet: null,
   currency: {
     id: null,
     key: CurrencyKeys.USD,
@@ -72,18 +75,29 @@ const useAccountStore = create<AccountStoreState>()(
         actions: {
           setProfile: (profile) => set({ profile }),
           setAuthToken: (authToken) => set({ authToken }),
+          setPrimaryWallet: (address) => set({ primaryWallet: address }),
           toggleFlashBuy: () => {
             set({ flashBuy: !get().flashBuy })
           },
           updateCurrency(newCurrency) {
             set({ currency: newCurrency }, false, `updateCurrency (${newCurrency.id})`)
           },
-          setActiveWallet(wallet: Wallet) {
-            set(
-              (state) => ({ ...state, activeWallet: wallet }),
-              false,
-              `setActiveWallet(${wallet.address})`
-            )
+          setActiveWallet(address: string) {
+            if (get().activeWallets.includes(address)) {
+              set(
+                {
+                  activeWallets: get().activeWallets.filter((w) => w !== address),
+                },
+                false,
+                `setActiveWallet(${address})`
+              )
+            } else {
+              set(
+                { activeWallets: [...get().activeWallets, address] },
+                false,
+                `setActiveWallet(${address})`
+              )
+            }
           },
           formatDate(format) {
             set({ dateFormat: format }, false, `formatDate (${format})`)
