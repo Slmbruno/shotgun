@@ -114,7 +114,7 @@ const Waitlist = () => {
               <p className="text-xs font-medium md:text-lg">Reward</p>
               <p className="text-muted-foreground text-xs lg:text-base">Airdrop ++</p>
               <p className="text-muted-foreground text-xs lg:text-base">Airdrop +</p>
-              <p className="text-muted-foreground text-xs lg:text-base">Airdrop -</p>
+              <p className="text-muted-foreground text-xs lg:text-base">Airdrop</p>
             </div>
           </div>
 

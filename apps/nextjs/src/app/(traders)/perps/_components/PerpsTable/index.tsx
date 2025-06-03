@@ -180,7 +180,7 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
           <TableBody>
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} onMouseDown={(e) => handleRowClick(row.original, e)}>
+                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}

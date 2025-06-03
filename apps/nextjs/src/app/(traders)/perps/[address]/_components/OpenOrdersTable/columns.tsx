@@ -7,7 +7,8 @@ import HealthCell from "~/components/tableCells/HealthCell"
 import { Badge } from "~/components/ui/Badge"
 
 import { Trade } from "@shotgun/types"
-import { formatAmount } from "@shotgun/utils/format"
+
+import SizeCell from "./SizeCell"
 
 const columnHelper = createColumnHelper<Trade>()
 
@@ -34,17 +35,7 @@ export const columns = [
   columnHelper.accessor("size", {
     id: "Size",
     header: () => <MinMaxPopver title="Size" />,
-    cell: ({ row }) => (
-      <div className="flex flex-col gap-1">
-        <p className="text-base font-medium">{formatAmount(row.original.size, { precision: 2 })}</p>
-        <p className="text-muted-foreground text-xs">
-          {formatAmount(row.original.size / row.original.entry_price, {
-            precision: 2,
-          })}{" "}
-          {row.original.index_token.denom}
-        </p>
-      </div>
-    ),
+    cell: ({ row }) => <SizeCell row={row} />,
   }),
   columnHelper.accessor("unrealised_pnl", {
     id: "Unr. PnL",
