@@ -23,7 +23,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const { data, isLoading } = usePulsarApi(
-    env.NEXT_PUBLIC_PULSAR_API_PATH,
+    env.NEXT_PUBLIC_PULSAR_API_URL,
     traderAddress,
     chains,
     env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN

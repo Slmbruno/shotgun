@@ -9,8 +9,8 @@ const SOL_FEE = 0.000005 // 5000 lamports
 const useSolNativeTransferMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  const orgId = useAccountStore((s) => s.profile?.execution.organization_id) ?? ""
-  const userId = useAccountStore((s) => s.profile?.execution.user_id) ?? ""
+  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id) ?? ""
+  const userId = useAccountStore((s) => s.profile?.execution?.user_id) ?? ""
 
   return useMutation<
     { transaction_hash: string; blockchain_res: BlockchainRes },

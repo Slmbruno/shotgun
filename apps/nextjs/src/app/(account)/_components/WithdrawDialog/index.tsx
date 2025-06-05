@@ -73,7 +73,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
   const solNativeTransferMutation = useSolNativeTransferMutation(apiBaseUrl)
 
   const { data } = usePulsarApi(
-    env.NEXT_PUBLIC_PULSAR_API_PATH,
+    env.NEXT_PUBLIC_PULSAR_API_URL,
     wallet.address,
     [ChainKeys.SOLANA],
     env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN

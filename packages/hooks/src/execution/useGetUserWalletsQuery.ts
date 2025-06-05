@@ -14,8 +14,8 @@ export type GetUserWalletsQueryArgs = {
 const useGetUserWalletsQuery = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  const orgId = useAccountStore((s) => s.profile?.execution.organization_id) ?? ""
-  const userId = useAccountStore((s) => s.profile?.execution.user_id) ?? ""
+  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id) ?? ""
+  const userId = useAccountStore((s) => s.profile?.execution?.user_id) ?? ""
 
   return useQuery<Wallet[]>({
     queryKey: queryKeys.getUserWallets({ orgId, userId }),

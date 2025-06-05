@@ -32,8 +32,8 @@ const useImportPrivateKeyMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
   const queryClient = useQueryClient()
 
-  const userId = useAccountStore((s) => s.profile?.execution.user_id)
-  const orgId = useAccountStore((s) => s.profile?.execution.organization_id)
+  const userId = useAccountStore((s) => s.profile?.execution?.user_id)
+  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id)
 
   return useMutation<Response, ApiError, ImportPrivateKeyMutationsArgs>({
     mutationFn: async ({ private_key, wallet_name }) => {

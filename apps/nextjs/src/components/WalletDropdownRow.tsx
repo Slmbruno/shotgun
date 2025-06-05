@@ -24,7 +24,7 @@ const WalletDropdownRow = ({ wallet }: Props) => {
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const { data } = usePulsarApi(
-    env.NEXT_PUBLIC_PULSAR_API_PATH,
+    env.NEXT_PUBLIC_PULSAR_API_URL,
     wallet.address,
     [ChainKeys.SOLANA],
     env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN

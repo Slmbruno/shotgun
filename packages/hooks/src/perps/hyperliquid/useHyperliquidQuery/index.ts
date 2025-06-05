@@ -220,6 +220,11 @@ function convertHyperStats(data: HyperStats, closedOrders: Trade[], address: str
     has_open_trade: false,
     profit_rate: Number((totalGain / totalVol) * 100),
 
+    // TODO
+    long_positions: null,
+    short_positions: null,
+    long_short_ratio: null,
+
     // Unavailable
     min_roi: null,
     max_roi: null,

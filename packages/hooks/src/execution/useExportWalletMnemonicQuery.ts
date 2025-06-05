@@ -22,8 +22,8 @@ const useExportWalletMnemonicQuery = (
 ) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  const userId = useAccountStore((s) => s.profile?.execution.user_id)
-  const orgId = useAccountStore((s) => s.profile?.execution.organization_id)
+  const userId = useAccountStore((s) => s.profile?.execution?.user_id)
+  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id)
 
   return useQuery<Response, ApiError>({
     queryKey: queryKeys.exportWalletMnemonic(args),

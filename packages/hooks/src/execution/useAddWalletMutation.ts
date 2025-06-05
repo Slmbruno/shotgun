@@ -9,8 +9,8 @@ const useAddWalletMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
   const queryClient = useQueryClient()
 
-  const orgId = useAccountStore((s) => s.profile?.execution.organization_id) ?? ""
-  const userId = useAccountStore((s) => s.profile?.execution.user_id) ?? ""
+  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id) ?? ""
+  const userId = useAccountStore((s) => s.profile?.execution?.user_id) ?? ""
 
   //TODO: optimistic update
   return useMutation<
