@@ -4,4 +4,6 @@ export interface AuthConfig {
   audience: string
   apiPath: string
   redirectPathname: string
+  appUrl: string
+  landingUrl: string
 }

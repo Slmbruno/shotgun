@@ -11,7 +11,7 @@ export type UserProfile = {
   execution: {
     user_id: string
     organization_id: string
-  }
+  } | null
   name: string
   settings: string
   profile_pic: string

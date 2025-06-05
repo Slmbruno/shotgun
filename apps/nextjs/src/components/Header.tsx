@@ -108,7 +108,7 @@ const Header = () => {
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-[var(--spacing-header)] w-full items-center px-6">
-        <a href="https://shotgun.fun" target="_blank" rel="noopener noreferrer">
+        <a href={env.NEXT_PUBLIC_LANDING_URL} target="_blank" rel="noopener noreferrer">
           <ShotgunLogo />
         </a>
 

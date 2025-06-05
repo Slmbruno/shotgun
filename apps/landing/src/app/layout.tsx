@@ -116,6 +116,8 @@ export default function RootLayout({
                   clientId: env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
                   audience: env.NEXT_PUBLIC_AUTH0_AUDIENCE,
                   apiPath: env.NEXT_PUBLIC_API_PATH,
+                  appUrl: env.NEXT_PUBLIC_APP_URL,
+                  landingUrl: env.NEXT_PUBLIC_LANDING_URL,
                   redirectPathname: "/popup",
                 }}
               >

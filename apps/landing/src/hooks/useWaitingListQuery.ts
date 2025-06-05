@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { env } from "~/env"
+
 type WaitingListResponse = {
   user_id: string
   position: number
@@ -14,7 +16,7 @@ const useWaitingListQuery = () => {
 
   return useQuery<WaitingListResponse>({
     queryFn: async () => {
-      const url = new URL("https://shotgun-api.pulsar.finance/early-access/waiting-list")
+      const url = new URL(`${env.NEXT_PUBLIC_API_PATH}/early-access/waiting-list`)
 
       const res = await fetch(url.toString(), {
         headers: {

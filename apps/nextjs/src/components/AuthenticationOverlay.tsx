@@ -31,7 +31,7 @@ const AuthenticationOverlay = () => {
 
   if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {
     if (!isAuthenticated || (profile && !profile.tags.includes("alpha"))) {
-      router.replace("https://shotgun.fun")
+      router.replace(env.NEXT_PUBLIC_LANDING_URL)
 
       return (
         <div className="to-foreground/6 from-background/0 bg-background fixed inset-0 z-[9999] flex h-dvh w-screen items-center justify-center bg-gradient-to-br">

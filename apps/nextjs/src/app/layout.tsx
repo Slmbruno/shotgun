@@ -137,6 +137,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                     audience: env.NEXT_PUBLIC_AUTH0_AUDIENCE,
                     apiPath: env.NEXT_PUBLIC_API_PATH,
                     redirectPathname: "",
+                    appUrl: env.NEXT_PUBLIC_APP_URL,
+                    landingUrl: env.NEXT_PUBLIC_LANDING_URL,
                   }}
                 >
                   <TooltipProvider delayDuration={0}>

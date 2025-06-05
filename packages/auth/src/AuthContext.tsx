@@ -113,9 +113,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, config }) 
             localStorage.removeItem("access_token")
 
             if (user?.tags.includes("alpha")) {
-              window.location.href = `https://app.shotgun.fun?access_token=${newAccessToken}`
+              window.location.href = `${config.appUrl}?access_token=${newAccessToken}`
             } else {
-              window.location.href = "https://shotgun.fun/waitlist"
+              window.location.href = `${config.landingUrl}/waitlist`
             }
 
             setIsAuthenticated(true)
@@ -133,7 +133,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, config }) 
     setProfile(null)
     setAuthToken(null)
     setIsAuthenticated(false)
-    window.location.href = "https://shotgun.fun/"
+    window.location.href = config.landingUrl
   }
 
   async function fetchUser(accessToken: string): Promise<UserProfile | null> {

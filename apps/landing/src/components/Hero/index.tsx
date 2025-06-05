@@ -7,6 +7,7 @@ import { useWaitingListQuery } from "~/hooks"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { env } from "~/env"
 import Header from "../Header"
 import LoginDialog from "../LoginDialog"
 import Button, { buttonVariants } from "../ui/Button"
@@ -18,7 +19,7 @@ const EnterAppButton = () => {
   const authToken = useAccountStore((s) => s.authToken)
 
   return (
-    <Link href={`https://app.shotgun.fun?access_token=${authToken}`}>
+    <Link href={`${env.NEXT_PUBLIC_APP_URL}?access_token=${authToken}`}>
       <button className="group relative inline-flex h-10 w-fit cursor-pointer items-center justify-start gap-2 overflow-hidden rounded-md bg-[#FAFAFA0D] px-4 py-2">
         <span className="bg-primary absolute top-0 -left-2 -mt-1 h-48 w-60 -translate-x-60 -translate-y-24 opacity-100 transition-all duration-500 ease-in-out group-hover:-translate-x-8"></span>
         <span className="text-foreground relative w-full text-left text-sm font-semibold transition-colors duration-200 ease-in-out group-hover:text-[#090909]">
@@ -70,7 +71,7 @@ const Hero = () => {
         </h1>
 
         <p className="text-muted-foreground lg:text-2xl">
-          <span className="font-extrabold">THE COPY TRADING TERMINAL</span> OF WEB3
+          <span className="font-bold">THE COPY TRADING TERMINAL</span> OF WEB3
         </p>
 
         {profile?.email ? (
