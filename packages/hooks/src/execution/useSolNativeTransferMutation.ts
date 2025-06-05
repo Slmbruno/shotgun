@@ -19,7 +19,7 @@ const useSolNativeTransferMutation = (baseUrl: string) => {
   >({
     mutationFn: async ({ to_address, sol_amount_in, wallet_address }) => {
       const url = new URL(
-        `${baseUrl}/execution/api/orgs/${orgId}/users/${userId}/protocols/solana/execute/native_transfer?to_address=${to_address}&sol_amount_in=${sol_amount_in}&wallet_address=${wallet_address}`
+        `${baseUrl}/orgs/${orgId}/users/${userId}/protocols/solana/execute/native_transfer?to_address=${to_address}&sol_amount_in=${sol_amount_in}&wallet_address=${wallet_address}`
       )
 
       const res = await fetch(url.toString(), {

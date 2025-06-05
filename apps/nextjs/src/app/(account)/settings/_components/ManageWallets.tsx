@@ -6,12 +6,12 @@ import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 
 import { useAccountStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 import AddWalletDialog from "./AddWalletDialog"
 import WalletRow from "./WalletRow"
 
 const ManageWallets = () => {
-  const { data: wallets } = useGetUserWalletsQuery(apiBaseUrl)
+  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
 

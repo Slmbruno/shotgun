@@ -20,7 +20,7 @@ const useAddWalletMutation = (baseUrl: string) => {
   >({
     mutationFn: async ({ wallet_name }) => {
       const url = new URL(
-        `${baseUrl}/execution/api/orgs/${orgId}/users/${userId}/wallets?wallet_name=${wallet_name}`
+        `${baseUrl}/orgs/${orgId}/users/${userId}/wallets?wallet_name=${wallet_name}`
       )
 
       const res = await fetch(url.toString(), {

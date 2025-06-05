@@ -26,7 +26,7 @@ import {
   FormMessage,
 } from "~/components/ui/Form"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 
 const formSchema = z.object({
   privateKey: z
@@ -61,7 +61,7 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>
 
 const ImportWalletDialog = () => {
-  const importPrivateKeyMutations = useImportPrivateKeyMutation(apiBaseUrl)
+  const importPrivateKeyMutations = useImportPrivateKeyMutation(executionApiBaseUrl)
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),

@@ -19,7 +19,7 @@ import CopyButton from "~/components/ui/CopyButton"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const MyWalletHeader = () => {
@@ -32,7 +32,7 @@ const MyWalletHeader = () => {
 
   const { address } = useParams<{ address: string }>()
 
-  const { data: wallets } = useGetUserWalletsQuery(apiBaseUrl)
+  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
   const myWallet = useMemo(() => wallets?.find((w) => w.address === address), [address, wallets])
 

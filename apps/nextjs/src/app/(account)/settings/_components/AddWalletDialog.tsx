@@ -28,7 +28,7 @@ import {
   FormMessage,
 } from "~/components/ui/Form"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 
 const formSchema = z.object({
   wallet_name: z.string().min(1),
@@ -37,7 +37,7 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>
 
 const AddWalletDialog = () => {
-  const addWalletMutation = useAddWalletMutation(apiBaseUrl)
+  const addWalletMutation = useAddWalletMutation(executionApiBaseUrl)
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),

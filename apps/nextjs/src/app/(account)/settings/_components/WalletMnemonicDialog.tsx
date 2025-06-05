@@ -17,7 +17,7 @@ import {
 
 import { Wallet } from "@shotgun/types/account"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 
 type Props = {
   wallet: Wallet
@@ -27,7 +27,7 @@ const WalletMnemonicDialog = ({ wallet }: Props) => {
   const [confirmMnemonic, setConfirmMnemonic] = useState(false)
 
   const { data } = useExportWalletMnemonicQuery(
-    apiBaseUrl,
+    executionApiBaseUrl,
     { wallet_id: wallet.id },
     { enabled: confirmMnemonic }
   )

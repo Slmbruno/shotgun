@@ -10,7 +10,7 @@ import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 import { Separator } from "./ui"
 import { buttonVariants } from "./ui/Button"
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/Popover"
@@ -23,7 +23,7 @@ const WalletsDropdown = () => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const { setPrimaryWallet, setActiveWallet } = useAccountStore((s) => s.actions)
-  const { data: wallets } = useGetUserWalletsQuery(apiBaseUrl)
+  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
   // todo: this is a hack to set the primary wallet and active wallet when the user has no wallets
   useEffect(() => {

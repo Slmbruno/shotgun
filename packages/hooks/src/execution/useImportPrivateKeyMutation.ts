@@ -38,7 +38,7 @@ const useImportPrivateKeyMutation = (baseUrl: string) => {
   return useMutation<Response, ApiError, ImportPrivateKeyMutationsArgs>({
     mutationFn: async ({ private_key, wallet_name }) => {
       const url = new URL(
-        `${baseUrl}/execution/api/orgs/${orgId}/users/${userId}/private_key?wallet_name=${wallet_name}&private_key=${private_key}`
+        `${baseUrl}/orgs/${orgId}/users/${userId}/private_key?wallet_name=${wallet_name}&private_key=${private_key}`
       )
 
       const res = await fetch(url.toString(), {

@@ -29,7 +29,7 @@ const useExportWalletMnemonicQuery = (
     queryKey: queryKeys.exportWalletMnemonic(args),
     queryFn: async () => {
       const url = new URL(
-        `${baseUrl}/execution/api/orgs/${orgId}/users/${userId}/wallet_mnemonic?wallet_id=${args.wallet_id}`
+        `${baseUrl}/orgs/${orgId}/users/${userId}/wallet_mnemonic?wallet_id=${args.wallet_id}`
       )
 
       const res = await fetch(url.toString(), {

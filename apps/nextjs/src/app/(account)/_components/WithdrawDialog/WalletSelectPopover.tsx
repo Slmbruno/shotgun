@@ -9,7 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 import { Wallet } from "@shotgun/types/account"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 
 type Props = {
   walletAddress: string
@@ -19,7 +19,7 @@ type Props = {
 const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const { data: wallets } = useGetUserWalletsQuery(apiBaseUrl)
+  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>

@@ -35,7 +35,7 @@ import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import WalletSelectPopover from "./WalletSelectPopover"
 
@@ -70,7 +70,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
   const { isSubmitted, errors } = form.formState
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
-  const solNativeTransferMutation = useSolNativeTransferMutation(apiBaseUrl)
+  const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
 
   const { data } = usePulsarApi(
     env.NEXT_PUBLIC_PULSAR_API_URL,

@@ -20,7 +20,7 @@ const useGetUserWalletsQuery = (baseUrl: string) => {
   return useQuery<Wallet[]>({
     queryKey: queryKeys.getUserWallets({ orgId, userId }),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/execution/api/orgs/${orgId}/users/${userId}/wallets`)
+      const url = new URL(`${baseUrl}/orgs/${orgId}/users/${userId}/wallets`)
 
       const res = await fetch(url.toString(), {
         headers: {
