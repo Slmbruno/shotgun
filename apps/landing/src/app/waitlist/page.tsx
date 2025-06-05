@@ -45,7 +45,7 @@ const Waitlist = () => {
   const router = useRouter()
   const profile = useAccountStore((s) => s.profile)
 
-  const { data, isLoading } = useAffiliateQuery(env.NEXT_PUBLIC_API_PATH)
+  const { data, isLoading } = useAffiliateQuery(env.NEXT_PUBLIC_API_URL)
 
   const { data: waitingListData, isLoading: isWaitingListLoading } = useWaitingListQuery()
 

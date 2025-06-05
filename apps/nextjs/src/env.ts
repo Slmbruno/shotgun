@@ -12,13 +12,13 @@ export const env = createEnv({
   client: {
     // Pulsar
     NEXT_PUBLIC_PULSAR_BASE_URL: z.string().url(),
-    NEXT_PUBLIC_PULSAR_API_PATH: z.string().url(),
+    NEXT_PUBLIC_PULSAR_API_URL: z.string().url(),
     NEXT_PUBLIC_PULSAR_AUTH_TOKEN: z.string().optional(),
 
     // API paths
-    NEXT_PUBLIC_API_PATH: z.string().url(),
-    NEXT_PUBLIC_SPOT_API_PATH: z.string().url(),
-    NEXT_PUBLIC_PERPS_API_PATH: z.string().url(),
+    NEXT_PUBLIC_API_URL: z.string().url(),
+    NEXT_PUBLIC_SPOT_API_PATH: z.string(),
+    NEXT_PUBLIC_PERPS_API_PATH: z.string(),
 
     NEXT_PUBLIC_APP_URL: z.string().url(),
     NEXT_PUBLIC_LANDING_URL: z.string().url(),
@@ -38,10 +38,10 @@ export const env = createEnv({
     NODE_ENV: process.env.NODE_ENV,
 
     NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
-    NEXT_PUBLIC_PULSAR_API_PATH: process.env.NEXT_PUBLIC_PULSAR_API_PATH,
+    NEXT_PUBLIC_PULSAR_API_URL: process.env.NEXT_PUBLIC_PULSAR_API_URL,
     NEXT_PUBLIC_PULSAR_AUTH_TOKEN: process.env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN,
 
-    NEXT_PUBLIC_API_PATH: process.env.NEXT_PUBLIC_API_PATH,
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
     NEXT_PUBLIC_SPOT_API_PATH: process.env.NEXT_PUBLIC_SPOT_API_PATH,
     NEXT_PUBLIC_PERPS_API_PATH: process.env.NEXT_PUBLIC_PERPS_API_PATH,
 

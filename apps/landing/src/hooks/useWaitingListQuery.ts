@@ -16,7 +16,7 @@ const useWaitingListQuery = () => {
 
   return useQuery<WaitingListResponse>({
     queryFn: async () => {
-      const url = new URL(`${env.NEXT_PUBLIC_API_PATH}/early-access/waiting-list`)
+      const url = new URL(`${env.NEXT_PUBLIC_API_URL}/early-access/waiting-list`)
 
       const res = await fetch(url.toString(), {
         headers: {

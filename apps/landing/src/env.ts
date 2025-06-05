@@ -11,7 +11,7 @@ export const env = createEnv({
   },
   client: {
     // API paths
-    NEXT_PUBLIC_API_PATH: z.string().url(),
+    NEXT_PUBLIC_API_URL: z.string().url(),
 
     NEXT_PUBLIC_APP_URL: z.string().url(),
     NEXT_PUBLIC_LANDING_URL: z.string().url(),
@@ -27,7 +27,7 @@ export const env = createEnv({
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_LANDING_URL: process.env.NEXT_PUBLIC_LANDING_URL,
 
-    NEXT_PUBLIC_API_PATH: process.env.NEXT_PUBLIC_API_PATH,
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
     NEXT_PUBLIC_AUTH0_DOMAIN: process.env.NEXT_PUBLIC_AUTH0_DOMAIN,
     NEXT_PUBLIC_AUTH0_AUDIENCE: process.env.NEXT_PUBLIC_AUTH0_AUDIENCE,
     NEXT_PUBLIC_AUTH0_CLIENT_ID: process.env.NEXT_PUBLIC_AUTH0_CLIENT_ID,

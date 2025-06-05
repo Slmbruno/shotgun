@@ -37,7 +37,7 @@ pnpm dev
 
 ## Environment Variables
 
-- `NEXT_PUBLIC_API_PATH` - URL for Traders api
+- `NEXT_PUBLIC_API_URL` - URL for Traders api
 - `NEXT_PUBLIC_PULSAR_API_PATH` - URL for Pulsar api
 - `NEXT_PUBLIC_ENABLED_PROTOCOLS` - Enabled Protocols list
 - `NEXT_PUBLIC_NEXT_PUBLIC_DISABLED_PAGE` - Disabled pages list
