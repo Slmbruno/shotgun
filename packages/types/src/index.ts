@@ -134,6 +134,9 @@ export type TraderStats = {
   pnl_ratio: number | null
   order_pos_ratio: number | null
   profit_factor: number | null
+  long_positions: number | null
+  short_positions: number | null
+  long_short_ratio: number | null
   avg_leverage: number | null
   min_leverage: number | null
   max_leverage: number | null
@@ -228,6 +231,9 @@ export const statsKeysLabelMap: Record<TierStatsKeys, string> = {
   min_leverage: "Min. Lev",
   max_leverage: "Max. Lev",
   number_followers: "",
+  long_positions: "Long Positions",
+  short_positions: "Short Positions",
+  long_short_ratio: "L / S Ratio",
 }
 
 export enum TradeStatus {

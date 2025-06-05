@@ -7,7 +7,7 @@ import AccountCell from "~/components/tableCells/AccountCell"
 import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 
 import { statsKeysLabelMap, TraderStats } from "@shotgun/types"
-import { getTimeDifference } from "@shotgun/utils"
+import { cn, getTimeDifference } from "@shotgun/utils"
 
 const columnHelper = createColumnHelper<TraderStats>()
 
@@ -37,32 +37,39 @@ export const columns = [
       </p>
     ),
   }),
-  columnHelper.accessor("win_loss_ratio", {
-    header: statsKeysLabelMap.win_loss_ratio,
-    cell: ({ row }) => (
-      <div>
-        <div className="flex gap-1">
-          <p>LONG</p>
-          <Cell percentage value={row.original.win_loss_ratio} colorCoded={false} decimals={0} />
-        </div>
+  columnHelper.accessor("long_short_ratio", {
+    header: statsKeysLabelMap.long_short_ratio,
+    cell: ({ row }) => {
+      const longs = row.original.long_positions
+      const shorts = row.original.short_positions
 
-        <div className="bg-input flex h-0.5 w-full rounded-full">
-          {row.original.win_loss_ratio && (
-            <div
-              className="bg-primary h-full rounded-l-full"
-              style={{ width: `${row.original.win_loss_ratio}%` }}
-            />
-          )}
+      const longPercentage = longs ? (longs / row.original.trade_count) * 100 : 0
+      const shortPercentage = shorts ? (shorts / row.original.trade_count) * 100 : 0
 
-          {row.original.win_loss_ratio && (
-            <div
-              className="bg-destructive-foreground ml-auto h-full rounded-r-full"
-              style={{ width: `${100 - row.original.win_loss_ratio}%` }}
+      const isLong = longPercentage > shortPercentage
+
+      return (
+        <div className="w-full">
+          <div className="flex gap-1">
+            <p>{isLong ? "LONG" : "SHORT"}</p>
+            <Cell
+              percentage
+              value={isLong ? longPercentage : shortPercentage}
+              colorCoded={false}
+              decimals={0}
+              className="text-muted-foreground"
             />
-          )}
+          </div>
+
+          <div className="bg-input flex h-0.5 w-full rounded-full">
+            <div
+              className={cn("h-full rounded-l-full", isLong ? "bg-primary" : "bg-destructive")}
+              style={{ width: `${isLong ? longPercentage : shortPercentage}%` }}
+            />
+          </div>
         </div>
-      </div>
-    ),
+      )
+    },
   }),
   columnHelper.accessor("win_rate", {
     header: statsKeysLabelMap.win_rate,
