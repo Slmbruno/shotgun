@@ -141,10 +141,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                     landingUrl: env.NEXT_PUBLIC_LANDING_URL,
                   }}
                 >
+                  {/* <MoonPayContextProvider> */}
                   <TooltipProvider delayDuration={0}>
                     <Layout>{children}</Layout>
                   </TooltipProvider>
                   <Toaster richColors />
+                  {/* </MoonPayContextProvider> */}
                 </AuthProvider>
               </ScreenWidthProvider>
             </Suspense>

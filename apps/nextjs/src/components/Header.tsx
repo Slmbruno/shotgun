@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
 import { useTheme } from "next-themes"
 
+import DepositDialog from "~/app/(account)/_components/DepositDialog"
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
@@ -76,6 +77,7 @@ const Header = () => {
   const isDesktop = useIsDesktop()
 
   const authToken = useAccountStore((s) => s.authToken)
+  const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const navItems: NavigationRoute[] = [
     { text: "Overview", route: "/overview" },
@@ -119,8 +121,12 @@ const Header = () => {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          {primaryWallet && <DepositDialog address={primaryWallet} />}
+
           <WalletsDropdown />
+
           <SearchBar />
+
           <FeatureEnabled featureFlag="DEV_ENV">
             <NotificationsDialog />
           </FeatureEnabled>
