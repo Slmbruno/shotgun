@@ -72,7 +72,10 @@ const TradeActionsTable = ({ trade }: Props) => {
   const containerRef = isHyperliquid ? dummyRef : infiniteScroll.containerRef
   const onScroll = isHyperliquid ? undefined : infiniteScroll.onScroll
 
-  const { data: hyperliquidData, isLoading: isHyperliquidLoading } = useHyperliquidQuery(address)
+  const { data: hyperliquidData, isLoading: isHyperliquidLoading } = useHyperliquidQuery(
+    perpsApiBaseUrl,
+    address
+  )
 
   const isLoading = useMemo(() => {
     if (!isHyperliquid) {

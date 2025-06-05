@@ -3,10 +3,15 @@ import { getTradeFills, useHyperliquidQuery } from "@shotgun/hooks/perps/hyperli
 import { Trade, TradeAction } from "@shotgun/types"
 import { TradeTimeseries } from "@shotgun/types/timeSeries"
 
+import { perpsApiBaseUrl } from "~/constants"
+
 const useHyperliquidTradeTimeSeries = (
   trade: Trade
 ): { data: TradeTimeseries; isLoading: boolean } => {
-  const { data: hyperliquidData, isLoading } = useHyperliquidQuery(trade.wallet_address)
+  const { data: hyperliquidData, isLoading } = useHyperliquidQuery(
+    perpsApiBaseUrl,
+    trade.wallet_address
+  )
 
   const fills = getTradeFills(
     trade,

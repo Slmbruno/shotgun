@@ -1,7 +1,7 @@
 export interface PerpToken {
   denom: string
   id: string
-  image: string | null
+  image?: string | null
   name: string
   price: number | null
   price_24h_change: number

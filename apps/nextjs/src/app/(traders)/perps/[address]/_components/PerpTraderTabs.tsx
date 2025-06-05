@@ -44,7 +44,7 @@ const PerpTraderTabs = () => {
     { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
   )
 
-  const { data: hyperliquidData, isLoading } = useHyperliquidQuery(address)
+  const { data: hyperliquidData, isLoading } = useHyperliquidQuery(perpsApiBaseUrl, address)
 
   const openTradesQuery = useMemo(() => {
     if (protocol === ProtocolKeys.HYPERLIQUID) {

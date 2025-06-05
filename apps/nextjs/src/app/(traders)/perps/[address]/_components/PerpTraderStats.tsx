@@ -59,7 +59,10 @@ const PerpTraderStats = () => {
   })
 
   const hyperliquidTimeSeriesQuery = useHyperliquidTimeSeriesQuery(address)
-  const { data: hyperliquidData, isLoading: hyperStatsLoading } = useHyperliquidQuery(address)
+  const { data: hyperliquidData, isLoading: hyperStatsLoading } = useHyperliquidQuery(
+    perpsApiBaseUrl,
+    address
+  )
 
   const tierStatsQuery = useMemo(() => {
     if (protocol === ProtocolKeys.HYPERLIQUID) {

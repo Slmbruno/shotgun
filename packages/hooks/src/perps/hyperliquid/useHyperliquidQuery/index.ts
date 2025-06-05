@@ -12,9 +12,10 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { fetchClearingHouseState } from "./fetchClearingHouseState"
 import { fetchHyperStats } from "./fetchHyperStats"
+import { fetchTokensMetadata, TokenMetadata } from "./fetchTokensMetadata"
 import { fetchUserFills } from "./fetchUserFills"
 
-const useHyperliquidQuery = (address: string) => {
+const useHyperliquidQuery = (apiBaseUrl: string, address: string) => {
   return useQuery({
     queryKey: ["hyperliquid", address],
     queryFn: async () => {
@@ -68,8 +69,15 @@ const useHyperliquidQuery = (address: string) => {
         }
       }
 
+      const tokensMetadata = await fetchTokensMetadata(
+        apiBaseUrl,
+        getAllTokens(trades, clearingHouseState.assetPositions)
+      )
+
       const closedOrders = Object.entries(trades)
-        .map(([_, [trade, fills]]) => convertHyperLiquidTrade(trade, fills, address))
+        .map(([_, [trade, fills]]) =>
+          convertHyperLiquidTrade(trade, fills, address, tokensMetadata)
+        )
         .sort((a, b) => (b.close_block_time ?? 0) - (a.close_block_time ?? 0))
 
       const openOrders = clearingHouseState.assetPositions
@@ -78,7 +86,7 @@ const useHyperliquidQuery = (address: string) => {
 
           if (!fills) return null
 
-          return convertHyperLiquidTrade(assetPos, fills, address)
+          return convertHyperLiquidTrade(assetPos, fills, address, tokensMetadata)
         })
         .filter((trade) => trade !== null)
 
@@ -181,6 +189,19 @@ export function convertUserFill(data: UserFill, trade: Trade, isOpen: boolean, i
   return tradeAction
 }
 
+function getAllTokens(
+  trades: Record<string, [HyperLiquidTrade, UserFill[]]>,
+  assetPositions: AssetPosition[]
+): string[] {
+  const coins = new Set<string>()
+
+  Object.entries(trades).forEach(([_, [trade]]) => coins.add(trade.coin))
+
+  assetPositions.forEach((assetPos) => coins.add(assetPos.position.coin))
+
+  return Array.from(coins)
+}
+
 function convertHyperStats(data: HyperStats, closedOrders: Trade[], address: string): TraderStats {
   let wins = 0
   let losses = 0
@@ -246,7 +267,8 @@ function convertHyperStats(data: HyperStats, closedOrders: Trade[], address: str
 function convertHyperLiquidTrade(
   trade: HyperLiquidTrade | AssetPosition,
   fills: UserFill[],
-  address: string
+  address: string,
+  tokensMetadata: Record<string, TokenMetadata>
 ): Trade {
   const isOpen = "position" in trade
   const fee = fills.reduce((acc, action) => acc + Number(action.fee), 0)
@@ -281,7 +303,7 @@ function convertHyperLiquidTrade(
       entry_price: Number(position.entryPx),
       fee,
       funding: Number(position.cumFunding.allTime),
-      index_token: getIndexToken(position.coin, avgPrice),
+      index_token: getIndexToken(position.coin, avgPrice, tokensMetadata[position.coin]),
       is_long: Number(position.szi) > 0,
       leverage: position.leverage.value,
       liquidation_price: position.liquidationPx ? Number(position.liquidationPx) : 0,
@@ -308,7 +330,7 @@ function convertHyperLiquidTrade(
       close_block_time: toTimestamp(trade.end_time),
       entry_price: Number(fills[0]?.px),
       fee,
-      index_token: getIndexToken(trade.coin, avgPrice),
+      index_token: getIndexToken(trade.coin, avgPrice, tokensMetadata[trade.coin]),
       is_long: trade.direction === "Long",
       is_win: trade.net_pnl > 0,
       open_block_time: toTimestamp(trade.start_time),
@@ -326,12 +348,12 @@ function convertHyperLiquidTrade(
   }
 }
 
-function getIndexToken(coin: string, avgPrice: number) {
+function getIndexToken(coin: string, avgPrice: number, tokenMetadata?: TokenMetadata) {
   return {
     denom: coin,
     id: coin,
-    image: null,
-    name: coin,
+    image: tokenMetadata?.image ?? undefined,
+    name: tokenMetadata?.name ?? coin,
     price: avgPrice,
     price_24h_change: 0,
   }
