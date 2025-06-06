@@ -44,7 +44,7 @@ export const PerpsTableScrollRefContext =
   createContext<React.RefObject<HTMLDivElement | null> | null>(null)
 
 const PerpsTable = ({ query, isEmpty = false }: Props) => {
-  const [{ protocols, page, pageSize, sortBy, sortDir }, setParams] = usePerpsQueryState()
+  const [{ protocols, page, pageSize, sortBy, sortDir, tier }, setParams] = usePerpsQueryState()
 
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -136,7 +136,9 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
     const isMouseMiddleClick = event.button === 1
 
     const url = `/perps/${row.wallet_address}${
-      protocols.includes(ProtocolKeys.HYPERLIQUID) ? `?protocol=${ProtocolKeys.HYPERLIQUID}` : ""
+      protocols.includes(ProtocolKeys.HYPERLIQUID)
+        ? `?protocol=${ProtocolKeys.HYPERLIQUID}&tier=${tier}`
+        : ""
     }`
 
     if (isCtrlClick || isMouseMiddleClick) {
