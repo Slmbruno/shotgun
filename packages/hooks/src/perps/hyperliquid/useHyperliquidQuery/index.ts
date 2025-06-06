@@ -90,13 +90,20 @@ const useHyperliquidQuery = (apiBaseUrl: string, address: string) => {
         })
         .filter((trade) => trade !== null)
 
+      let longs = 0
+      let shorts = 0
+
+      closedOrders.forEach((trade) => {
+        if (trade.is_long) {
+          longs += 1
+        } else {
+          shorts += 1
+        }
+      })
+
       const bias = {
-        longPnl: hyperStats.completed_trade_pnl.long_pnl,
-        shortPnl: hyperStats.completed_trade_pnl.short_pnl,
-        longPnlPercentage:
-          (hyperStats.completed_trade_pnl.long_pnl / hyperStats.completed_trade_pnl.net) * 100,
-        shortPnlPercentage:
-          (hyperStats.completed_trade_pnl.short_pnl / hyperStats.completed_trade_pnl.net) * 100,
+        longPercentage: (longs / closedOrders.length) * 100,
+        shortPercentage: (shorts / closedOrders.length) * 100,
       }
 
       return {

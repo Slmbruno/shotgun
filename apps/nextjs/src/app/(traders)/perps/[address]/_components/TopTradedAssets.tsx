@@ -46,8 +46,8 @@ const TopTradedAssets = ({ traderAddress }: Props) => {
 
   return (
     <Card className="size-full h-[314px]">
-      <CardContent className="flex size-full flex-col justify-between">
-        <div className="flex items-center justify-between gap-1">
+      <CardContent className="flex size-full flex-col">
+        <div className="mb-3 flex items-center justify-between gap-1">
           <h1 className="text-center text-base font-medium">Top Traded Assets</h1>
           <Select
             defaultValue="trades"
@@ -87,9 +87,9 @@ const TopTradedAssets = ({ traderAddress }: Props) => {
                       <Image
                         src={undefined}
                         alt="Bull"
-                        width={16}
-                        height={16}
-                        className="size-4 rounded-full"
+                        width={20}
+                        height={20}
+                        className="border-border size-5 rounded-full border"
                       />
                     )}
                     <p

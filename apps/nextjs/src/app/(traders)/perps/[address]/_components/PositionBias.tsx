@@ -26,17 +26,24 @@ const PositionBias = () => {
           data={[
             {
               label: "Long",
-              x: hyperliquidData?.bias.longPnlPercentage ?? 0,
-              y: hyperliquidData?.bias.longPnl ?? 0,
+              x: hyperliquidData?.bias.longPercentage ?? 0,
+              y: hyperliquidData?.bias.longPercentage ?? 0,
             },
             {
               label: "Short",
-              x: hyperliquidData?.bias.shortPnlPercentage ?? 0,
-              y: hyperliquidData?.bias.shortPnl ?? 0,
+              x: hyperliquidData?.bias.shortPercentage ?? 0,
+              y: hyperliquidData?.bias.shortPercentage ?? 0,
             },
           ]}
-          totalValue={(hyperliquidData?.bias.longPnl ?? 0) + (hyperliquidData?.bias.shortPnl ?? 0)}
+          totalValue={
+            (hyperliquidData?.bias.longPercentage ?? 0) +
+            (hyperliquidData?.bias.shortPercentage ?? 0)
+          }
           isLoading={isLoading}
+          isLong={
+            (hyperliquidData?.bias.longPercentage ?? 0) >
+            (hyperliquidData?.bias.shortPercentage ?? 0)
+          }
         />
       </CardContent>
     </Card>

@@ -3,8 +3,6 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import variablePie from "highcharts/modules/variable-pie"
 
-import { useCurrencyFormatter } from "@shotgun/hooks"
-
 import Loader from "~/components/Loader"
 
 import { formatPercentage } from "@shotgun/utils/format"
@@ -15,8 +13,6 @@ import { defaultChartOptions } from "~/constants/charts"
 if (typeof Highcharts === "object") {
   variablePie(Highcharts)
 }
-
-const COLORS = ["var(--muted-foreground)", "var(--input)"]
 
 /* pointer-events-none is important to preserve the chart interactivity */
 const Overlay: React.FC<React.PropsWithChildren> = ({ children }) => (
@@ -29,12 +25,11 @@ interface Props {
   data: Highcharts.PointOptionsObject[]
   totalValue: number
   isLoading: boolean
+  isLong: boolean
 }
 
-const BiasChart = ({ data, isLoading }: Props) => {
+const BiasChart = ({ data, isLoading, isLong }: Props) => {
   const [currentItem, setCurrentItem] = useState<Highcharts.PointOptionsObject | null>(null)
-
-  const { formatCurrency } = useCurrencyFormatter()
 
   const highestValueItem =
     data.length > 0 ? data.reduce((max, item) => ((item.y || 0) > (max.y || 0) ? item : max)) : null
@@ -52,6 +47,9 @@ const BiasChart = ({ data, isLoading }: Props) => {
       marginLeft: 0,
       marginRight: 0,
     },
+    tooltip: {
+      enabled: false,
+    },
     series: [
       {
         type: "pie",
@@ -59,7 +57,9 @@ const BiasChart = ({ data, isLoading }: Props) => {
         innerSize: "88%",
         borderRadius: 0,
         borderColor: "#1B1F30",
-        colors: COLORS,
+        colors: isLong
+          ? ["var(--positive-foreground)", "var(--muted-foreground)"]
+          : ["var(--muted-foreground)", "var(--destructive-foreground)"],
         dataLabels: { enabled: false },
         point: {
           events: {
@@ -89,9 +89,10 @@ const BiasChart = ({ data, isLoading }: Props) => {
         <>
           {displayItem?.y && (
             <Overlay>
-              <p className="mb-1 font-semibold">{formatCurrency(displayItem.y)}</p>
-              <p className="mb-1 font-semibold">{formatPercentage(displayItem.x)}</p>
-              <p className="text-text-secondary text-xs">{displayItem.label}</p>
+              <p className="mb-1 font-semibold">
+                {formatPercentage(displayItem.x, { decimals: 0 })}
+              </p>
+              <p className="text-text-secondary text-lg font-medium">{displayItem.label}</p>
             </Overlay>
           )}
         </>

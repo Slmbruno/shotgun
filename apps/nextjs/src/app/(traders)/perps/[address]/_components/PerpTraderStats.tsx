@@ -109,6 +109,18 @@ const PerpTraderStats = () => {
     timeSeriesQuery.isLoading,
   ])
 
+  const lsRatio = useMemo(() => {
+    const longs = tierStatsQuery.data?.long_positions
+    const shorts = tierStatsQuery.data?.short_positions
+
+    const longPercentage = longs ? (longs / (tierStatsQuery.data?.trade_count ?? 0)) * 100 : 0
+    const shortPercentage = shorts ? (shorts / (tierStatsQuery.data?.trade_count ?? 0)) * 100 : 0
+
+    const isLong = longPercentage > shortPercentage
+
+    return { value: isLong ? longPercentage : shortPercentage, isLong }
+  }, [tierStatsQuery.data])
+
   //TODO
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
@@ -252,9 +264,14 @@ const PerpTraderStats = () => {
             <Wrapper title="Runtime">
               {getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}
             </Wrapper>
-            <Wrapper title="L/S Ratio">
-              {formatPercentage(tierStatsQuery.data?.profit_rate)}
-            </Wrapper>
+
+            {protocol !== ProtocolKeys.HYPERLIQUID && (
+              <Wrapper title="L / S Ratio">
+                {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
+                {lsRatio.isLong ? "LONG" : "SHORT"}
+              </Wrapper>
+            )}
+
             <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
           </div>
         </div>
