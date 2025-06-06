@@ -76,7 +76,7 @@ const PerpTraderTabs = () => {
   }, [pathname])
 
   const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
-
+  console.log(isLoading)
   useEffect(() => {
     if (!openTradesQuery.data || tab !== null || isLoading) return
 
@@ -84,7 +84,7 @@ const PerpTraderTabs = () => {
     const targetTab = shouldBeOpenOrders ? "Open Orders" : "Order History"
 
     void setParams({ tab: targetTab })
-  }, [openTradesQuery.data, tab])
+  }, [openTradesQuery.data, tab, isLoading])
 
   const renderSelectedTab = () => {
     if (!tab) {
