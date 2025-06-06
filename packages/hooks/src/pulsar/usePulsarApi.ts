@@ -33,6 +33,7 @@ export const usePulsarApi = (
 
         return handleApiResponse<PortfolioData>(res)
       },
+      enabled: !!authToken && !!address,
     })),
   })
 

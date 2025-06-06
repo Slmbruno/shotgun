@@ -16,6 +16,7 @@
     "./funding-rate": "./src/funding-rate/index.ts",
     "./referrals": "./src/referrals/index.ts",
     "./favorites": "./src/favorites/index.ts",
+    "./copy-trade": "./src/copy-trade/index.ts",
     "./chains": "./src/chains.ts",
     "./execution": "./src/execution/index.ts",
     "./timeSeries": "./src/timeSeries.ts",

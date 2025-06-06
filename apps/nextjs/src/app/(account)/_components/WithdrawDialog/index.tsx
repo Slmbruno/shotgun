@@ -6,7 +6,7 @@ import { toast } from "sonner"
 import { z } from "zod"
 
 import { useSolNativeTransferMutation } from "@shotgun/hooks/execution"
-import { usePulsarApi, useSolTokenBalances } from "@shotgun/hooks/pulsar"
+import { useSolTokenBalances } from "@shotgun/hooks/pulsar"
 
 import Loader from "~/components/Loader"
 import { Button, Image, Input, Separator } from "~/components/ui"
@@ -29,7 +29,6 @@ import {
 } from "~/components/ui/Form"
 
 import { Wallet } from "@shotgun/types/account"
-import { ChainKeys } from "@shotgun/types/chains"
 import { BlockchainRes } from "@shotgun/types/execution"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -72,14 +71,11 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
 
   const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
 
-  const { data } = usePulsarApi(
+  const { totalSolAmount } = useSolTokenBalances(
     env.NEXT_PUBLIC_PULSAR_API_URL,
-    wallet.address,
-    [ChainKeys.SOLANA],
-    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN
+    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN ?? "",
+    wallet.address
   )
-
-  const { totalSolAmount } = useSolTokenBalances(data.tokens.stats)
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     try {

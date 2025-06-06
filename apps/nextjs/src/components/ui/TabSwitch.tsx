@@ -48,6 +48,7 @@ const TabSwitch = <T extends string>({
       {tabs.map((tab, index) => (
         <button
           key={index}
+          type="button"
           onClick={(e) => {
             e.stopPropagation()
             onChange(tab.value)

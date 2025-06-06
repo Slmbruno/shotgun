@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Star } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { usePulsarApi, useSolTokenBalances } from "@shotgun/hooks/pulsar"
+import { useSolTokenBalances } from "@shotgun/hooks/pulsar"
 
 import DepositDialog from "../../_components/DepositDialog"
 import WithdrawDialog from "../../_components/WithdrawDialog"
@@ -18,7 +18,6 @@ import { RadioGroupItem } from "~/components/ui/RadioGroup"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Wallet } from "@shotgun/types/account"
-import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -41,14 +40,11 @@ const WalletRow = ({ wallet }: Props) => {
 
   const { setActiveWallet, setPrimaryWallet } = useAccountStore((s) => s.actions)
 
-  const { data } = usePulsarApi(
+  const { totalSolAmount, totalSolValue } = useSolTokenBalances(
     env.NEXT_PUBLIC_PULSAR_API_URL,
-    wallet.address,
-    [ChainKeys.SOLANA],
-    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN
+    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN ?? "",
+    wallet.address
   )
-
-  const { totalSolAmount, totalSolValue } = useSolTokenBalances(data.tokens.stats)
 
   if (isDesktop) {
     return (

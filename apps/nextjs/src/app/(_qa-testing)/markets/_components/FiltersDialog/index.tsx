@@ -51,7 +51,11 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
     setActiveProtocols(selectedProtocols)
   }
 
-  const tokenItems = Object.values(data ?? {}).map((t) => ({ ...t, key: t.denom }))
+  const tokenItems = Object.values(data ?? {}).map((t) => ({
+    ...t,
+    key: t.denom,
+    image: t.image ?? null,
+  }))
 
   return (
     <Dialog>

@@ -4,10 +4,13 @@ import React from "react"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 
+import { FeatureEnabled } from "~/components/FeatureEnabled"
+
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
 import AddWalletDialog from "./AddWalletDialog"
+import ImportWalletDialog from "./ImportWalletDialog"
 import WalletRow from "./WalletRow"
 
 const ManageWallets = () => {
@@ -24,8 +27,9 @@ const ManageWallets = () => {
             You can add components to your app by upgrading to the next plan.{" "}
           </p>
         </div>
-
-        {/* <ImportWalletDialog /> */}
+        <FeatureEnabled featureFlag="DEV_ENV">
+          <ImportWalletDialog />
+        </FeatureEnabled>
         <AddWalletDialog />
       </div>
 

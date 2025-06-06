@@ -9,5 +9,4 @@ export const queryKeys = {
     "importPrivateKeyMutations",
     args,
   ],
-  getSolPrice: ["getSolPrice"],
 }

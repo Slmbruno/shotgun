@@ -1,10 +1,9 @@
 import React from "react"
 import { Star } from "lucide-react"
 
-import { usePulsarApi, useSolTokenBalances } from "@shotgun/hooks/pulsar"
+import { useSolTokenBalances } from "@shotgun/hooks/pulsar"
 
 import { Wallet } from "@shotgun/types/account"
-import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -23,14 +22,11 @@ const WalletDropdownRow = ({ wallet }: Props) => {
   const { setActiveWallet } = useAccountStore((s) => s.actions)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
-  const { data } = usePulsarApi(
+  const { totalSolAmount } = useSolTokenBalances(
     env.NEXT_PUBLIC_PULSAR_API_URL,
-    wallet.address,
-    [ChainKeys.SOLANA],
-    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN
+    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN ?? "",
+    wallet.address
   )
-
-  const { totalSolAmount } = useSolTokenBalances(data.tokens.stats)
 
   return (
     <div

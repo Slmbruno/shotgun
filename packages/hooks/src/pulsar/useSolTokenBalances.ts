@@ -1,8 +1,10 @@
 import { useMemo } from "react"
 
+import { ChainKeys } from "@shotgun/types/chains"
 import { BalanceType, WalletToken } from "@shotgun/types/pulsar"
 
 import { BalancePositions } from "./useBalances"
+import usePulsarApi from "./usePulsarApi"
 
 const getSolTokenBalances = (tokens: WalletToken[]) => {
   const tokenBalances: BalancePositions = {}
@@ -26,12 +28,14 @@ const getSolTokenBalances = (tokens: WalletToken[]) => {
   return Object.values(tokenBalances)
 }
 
-const useSolTokenBalances = (tokens: WalletToken[]) => {
+const useSolTokenBalances = (apiUrl: string, authToken: string, walletAddress: string) => {
+  const { data } = usePulsarApi(apiUrl, walletAddress, [ChainKeys.SOLANA], authToken)
+
   return useMemo(() => {
     let totalSolAmount = 0
     let totalSolValue = 0
 
-    const tokenBalances = getSolTokenBalances(tokens)
+    const tokenBalances = getSolTokenBalances(data.tokens.stats)
 
     tokenBalances.forEach((bal) => {
       totalSolAmount += bal.amount
@@ -39,7 +43,7 @@ const useSolTokenBalances = (tokens: WalletToken[]) => {
     })
 
     return { totalSolAmount, totalSolValue }
-  }, [tokens])
+  }, [data])
 }
 
 export default useSolTokenBalances
