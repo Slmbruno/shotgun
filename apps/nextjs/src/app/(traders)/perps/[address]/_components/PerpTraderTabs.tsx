@@ -76,7 +76,7 @@ const PerpTraderTabs = () => {
   }, [pathname])
 
   const activityFeedQuery = useTraderActivityFeedQuery(address, 10, protocol)
-  console.log(isLoading)
+
   useEffect(() => {
     if (!openTradesQuery.data || tab !== null || isLoading) return
 

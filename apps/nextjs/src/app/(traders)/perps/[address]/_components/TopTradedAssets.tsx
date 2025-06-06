@@ -162,7 +162,7 @@ const TopTradedAssets = ({ traderAddress }: Props) => {
                       "h-full rounded-l-full",
                       index === 0 ? "bg-primary" : "bg-muted-foreground"
                     )}
-                    style={{ width: `${widthPercentage}%` }}
+                    style={{ width: `${widthPercentage > 0 ? widthPercentage : 0}%` }}
                   />
                 </div>
               </div>
