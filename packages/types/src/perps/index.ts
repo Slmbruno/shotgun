@@ -1,3 +1,5 @@
+import { ProtocolKeys } from "../protocols"
+
 export interface PerpToken {
   denom: string
   id: string
@@ -37,4 +39,15 @@ export enum PerpsFilterKey {
   // trader specific
   FIRST_OPEN_TRADE = "first_open_trade",
   LAST_CLOSED_TRADE = "last_closed_trade",
+}
+
+export type TokenPerformance = {
+  protocol: ProtocolKeys
+  wallet_address: string
+  token_denom: string
+  pnl: number
+  roi: number
+  avg_volume: number
+  avg_leverage: number
+  trade_count: number
 }

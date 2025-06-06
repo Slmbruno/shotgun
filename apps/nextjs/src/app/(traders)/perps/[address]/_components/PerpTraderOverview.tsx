@@ -68,14 +68,15 @@ const PerpTraderOverview = () => {
         {protocol === ProtocolKeys.HYPERLIQUID ? (
           <>
             <PositionBias />
-            <TopTradedAssets traderAddress={address} />
           </>
         ) : (
           <>
             <RankStats protocol={protocol} traderAddress={address} />
-            <PortfolioStats traderAddress={address} chains={availableChains} />
           </>
         )}
+
+        <TopTradedAssets traderAddress={address} />
+        {/* <PortfolioStats traderAddress={address} chains={availableChains} /> */}
       </div>
     )
   }
