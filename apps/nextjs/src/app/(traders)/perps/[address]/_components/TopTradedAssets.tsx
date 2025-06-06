@@ -19,6 +19,7 @@ import { SortDir } from "@shotgun/types"
 import { TokenPerformance } from "@shotgun/types/perps"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
+import { formatPercentage } from "@shotgun/utils/format"
 
 import { perpsApiBaseUrl } from "~/constants"
 
@@ -28,7 +29,9 @@ type Props = {
 
 const TopTradedAssets = ({ traderAddress }: Props) => {
   const [{ protocol }] = usePerpTraderParams()
-  const [sortBy, setSortBy] = useState<"trade_count" | "pnl">("trade_count")
+  const [sortBy, setSortBy] = useState<
+    "trade_count" | "pnl" | "roi" | "avg_volume" | "avg_leverage"
+  >("trade_count")
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -98,16 +101,25 @@ const TopTradedAssets = ({ traderAddress }: Props) => {
         </div>
 
         <div className="flex flex-col gap-5">
-          {data.map(({ token_denom, pnl, trade_count }, index) => {
-            const val = sortBy === "trade_count" ? trade_count : pnl
+          {data.map((asset, index) => {
+            const getDisplayValue = () => {
+              switch (sortBy) {
+                case "trade_count":
+                  return `${asset.trade_count} Trades`
+                case "pnl":
+                  return formatCurrency(asset.pnl, { decimals: 0 })
+                case "avg_leverage":
+                  return `${asset.avg_leverage.toFixed(2)}x`
+                case "roi":
+                  return formatPercentage(asset.roi, { decimals: 2 })
+                default:
+                  return formatCurrency(asset.avg_volume, { decimals: 0 })
+              }
+            }
 
-            const displayValue =
-              sortBy === "trade_count" ? trade_count : formatCurrency(pnl, { decimals: 0 })
+            const totalValue = data[0]?.[sortBy] ?? 0
 
-            const totalValue =
-              sortBy === "trade_count" ? (data[0]?.trade_count ?? 0) : (data[0]?.pnl ?? 0)
-
-            const widthPercentage = (val / totalValue) * 100
+            const widthPercentage = (asset[sortBy] / totalValue) * 100
 
             return (
               <div key={index} className="flex flex-col gap-1.5">
@@ -128,7 +140,7 @@ const TopTradedAssets = ({ traderAddress }: Props) => {
                         index === 0 ? "text-xl font-semibold" : "text-muted-foreground font-medium"
                       )}
                     >
-                      {token_denom}
+                      {asset.token_denom}
                     </p>
                   </div>
 
@@ -140,7 +152,7 @@ const TopTradedAssets = ({ traderAddress }: Props) => {
                         : "text-muted-foreground text-xs font-medium"
                     )}
                   >
-                    {displayValue} {sortBy === "trade_count" ? "Trades" : ""}
+                    {getDisplayValue()}
                   </p>
                 </div>
 
