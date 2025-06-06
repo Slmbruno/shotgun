@@ -12,14 +12,15 @@ import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { ProtocolKeys } from "@shotgun/types/protocols"
-import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import PerpTraderStats from "./PerpTraderStats"
 import PortfolioStats from "./PortfolioStats"
+import PositionBias from "./PositionBias"
 import RankStats from "./RankStats"
+import TopTradedAssets from "./TopTradedAssets"
 
 const PerpTraderOverview = () => {
   const [{ protocol }] = usePerpTraderParams()
@@ -61,19 +62,20 @@ const PerpTraderOverview = () => {
 
   if (isDesktop) {
     return (
-      <div
-        className={cn("mb-2 grid w-full grid-cols-2 gap-2", {
-          "lg:grid-cols-3": protocol !== ProtocolKeys.HYPERLIQUID,
-          "lg:grid-cols-2": protocol === ProtocolKeys.HYPERLIQUID,
-        })}
-      >
+      <div className="relative mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
         <PerpTraderStats />
 
-        {protocol !== ProtocolKeys.HYPERLIQUID && (
-          <RankStats protocol={protocol} traderAddress={address} />
+        {protocol === ProtocolKeys.HYPERLIQUID ? (
+          <>
+            <PositionBias />
+            <TopTradedAssets traderAddress={address} />
+          </>
+        ) : (
+          <>
+            <RankStats protocol={protocol} traderAddress={address} />
+            <PortfolioStats traderAddress={address} chains={availableChains} />
+          </>
         )}
-
-        <PortfolioStats traderAddress={address} chains={availableChains} />
       </div>
     )
   }
@@ -89,15 +91,19 @@ const PerpTraderOverview = () => {
           <PerpTraderStats />
         </CarouselItem>
 
-        {protocol !== ProtocolKeys.HYPERLIQUID && (
-          <CarouselItem>
-            <RankStats protocol={protocol} traderAddress={address} />
-          </CarouselItem>
-        )}
+        {protocol == ProtocolKeys.HYPERLIQUID ? (
+          <></>
+        ) : (
+          <>
+            <CarouselItem>
+              <RankStats protocol={protocol} traderAddress={address} />
+            </CarouselItem>
 
-        <CarouselItem>
-          <PortfolioStats traderAddress={address} chains={availableChains} />
-        </CarouselItem>
+            <CarouselItem>
+              <PortfolioStats traderAddress={address} chains={availableChains} />
+            </CarouselItem>
+          </>
+        )}
       </CarouselContent>
 
       <CarouselFooter />
