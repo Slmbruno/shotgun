@@ -143,7 +143,7 @@ function Home() {
               <LoginDialog>
                 <DialogTrigger asChild>
                   <Button variant="secondary" className="w-fit">
-                    ACCESS NOW
+                    JOIN NOW
                   </Button>
                 </DialogTrigger>
               </LoginDialog>

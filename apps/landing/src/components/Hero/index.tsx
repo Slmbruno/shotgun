@@ -63,7 +63,7 @@ export const WaitlistButton = ({
         </Button>
       ) : (
         <Button variant="secondary" className={className}>
-          ACCESS NOW
+          JOIN NOW
         </Button>
       )}
     </Link>
@@ -93,7 +93,7 @@ const Hero = () => {
           <LoginDialog>
             <DialogTrigger asChild>
               <Button variant="secondary" className="w-fit">
-                ACCESS NOW
+                JOIN NOW
               </Button>
             </DialogTrigger>
           </LoginDialog>
