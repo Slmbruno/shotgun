@@ -1,5 +1,4 @@
 import React from "react"
-import { Globe } from "lucide-react"
 
 import usePerpTraderParams from "../../perps/[address]/_hooks/usePerpTraderParams"
 
@@ -15,11 +14,8 @@ const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKe
   if (availableProtocols.length === 0) {
     return (
       <Badge className="bg-muted text-foreground! h-9!">
-        <Image
-          className="size-4 shrink-0 rounded-full"
-          src={PROTOCOLS[ProtocolKeys.HYPERLIQUID].image}
-        />
-        {PROTOCOLS[ProtocolKeys.HYPERLIQUID].name}
+        <Image className="size-4 shrink-0 rounded-full" src={PROTOCOLS[protocol!].image} />
+        {protocol}
       </Badge>
     )
   }
@@ -38,13 +34,10 @@ const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKe
 
   return (
     <TabSwitch
-      activeTab={protocol ?? "All"}
-      onChange={async (protocol) =>
-        await setParams({ protocol: protocol === "All" ? null : protocol })
-      }
+      activeTab={protocol!}
+      onChange={async (protocol) => await setParams({ protocol })}
       buttonClassName="flex-1"
       tabs={[
-        { label: "All", value: "All", Icon: Globe },
         ...availableProtocols.map((tab) => ({
           label: PROTOCOLS[tab].name,
           value: tab,
