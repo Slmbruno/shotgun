@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const PerpTraderPage = () => {
   return (
-    <div className="mx-auto flex size-full max-w-7xl flex-col gap-2 px-6 pt-2 pb-6">
+    <div className="mx-auto flex size-full max-w-6xl flex-col gap-2 px-6 pt-2 pb-6">
       <PerpTraderHeader />
 
       <PerpTraderOverview />

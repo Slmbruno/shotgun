@@ -2,12 +2,12 @@ import React from "react"
 import Image from "next/image"
 import { Clock, Copy, Crosshair, Currency, Rocket, Smartphone } from "lucide-react"
 
-import Button from "../ui/Button"
+import { WaitlistButton } from "../Hero"
 import { FeatureCard } from "./FeatureCard"
 
 const Section3 = () => {
   return (
-    <div className="relative mx-auto flex w-full flex-col px-2 lg:px-0">
+    <>
       <section className="mx-auto flex w-full max-w-6xl flex-col">
         <div className="relative">
           <Image
@@ -23,7 +23,7 @@ const Section3 = () => {
           </h1>
         </div>
 
-        <main className="mx-auto grid grid-cols-[repeat(1,310px)] gap-12 lg:grid-cols-[repeat(2,310px)] xl:gap-24 2xl:grid-cols-[repeat(3,310px)]">
+        <main className="mx-auto grid grid-cols-[repeat(1,310px)] gap-12 md:grid-cols-[repeat(2,310px)] xl:gap-24 2xl:grid-cols-[repeat(3,310px)]">
           <FeatureCard
             icon={Smartphone}
             title="Trade On The Go"
@@ -57,35 +57,34 @@ const Section3 = () => {
         </main>
       </section>
 
-      <section className="relative mx-auto my-[72px] flex w-full max-w-6xl flex-col lg:my-[60px] 2xl:my-[150px]">
-        <div className="bg-primary relative w-full overflow-hidden rounded-md px-5 py-12 text-black md:px-12 lg:p-12">
-          <div className="text-center md:w-3/4 md:text-left lg:w-8/12 2xl:w-1/2">
-            <Image
-              alt="logo"
-              src="/Shotgun.Fun_Shotgun.png"
-              width={580}
-              height={580}
-              className="absolute right-0 bottom-0 w-[176px] md:-right-16 md:-bottom-16 md:w-[350px] lg:-right-20 lg:-bottom-1/4 lg:w-[434px] lg:p-[60px] 2xl:w-[588px]"
-            />
+      <section className="relative mx-auto flex w-full max-w-6xl flex-col px-8 lg:px-32 xl:px-0">
+        <div className="bg-primary lf:jus relative flex w-full flex-col gap-7 overflow-clip rounded-md px-8 py-7 pb-24 text-center text-black md:flex-row md:overflow-visible md:px-8 md:pt-36 md:pb-11 md:text-start lg:px-11 xl:gap-0 xl:gap-20 xl:px-[70px] xl:py-20 xl:pt-48 xl:pb-20">
+          <Image
+            alt="logo"
+            src="/Shotgun.Fun_Shotgun.png"
+            width={415}
+            height={415}
+            className="absolute -bottom-4 left-0 w-[136px] scale-x-[-1] md:-top-2 md:bottom-0 md:w-[220px] lg:w-[280px] xl:w-[415px]"
+          />
 
-            <h1 className="font-funnel mb-5 text-3xl font-semibold lg:text-5xl">
-              START EARNING REWARDS
-            </h1>
+          <h1 className="font-funnel text-4xl font-semibold md:mt-auto md:text-5xl lg:w-1/2 xl:w-2/3">
+            Share your referral & get discounts.
+          </h1>
 
-            <p>Bring your friends. Copy top traders. Stack rewards.</p>
-            <p>
-              Get paid when others trade, just by sharing your referral link. Earn every time they
-              trade.
+          <div className="flex flex-col gap-5 md:mt-auto md:text-base lg:w-1/2 lg:text-lg xl:w-1/3">
+            <p className="font-medium text-balance">
+              Bring your friends. Get rewards. Get paid when others trade, just by sharing your
+              referral link.
+              <br />
+              <br />
+              <span className="font-bold">Zero effort, real gains.</span>
             </p>
 
-            <p className="mt-5 font-bold">Zero effort, real gains.</p>
-          </div>
-          <div className="mt-12 flex justify-center md:justify-start">
-            <Button variant="secondary">ACCESS NOW</Button>
+            <WaitlistButton className="bg-black" />
           </div>
         </div>
       </section>
-    </div>
+    </>
   )
 }
 

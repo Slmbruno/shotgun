@@ -15,12 +15,17 @@ import { DialogTrigger } from "../ui/Dialog"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 import MarketLogo from "./MarketLogo"
 
-const EnterAppButton = () => {
+const EnterAppButton = ({ className }: { className?: string }) => {
   const authToken = useAccountStore((s) => s.authToken)
 
   return (
     <Link href={`${env.NEXT_PUBLIC_APP_URL}?access_token=${authToken}`}>
-      <button className="group relative inline-flex h-10 w-fit cursor-pointer items-center justify-start gap-2 overflow-hidden rounded-md bg-[#FAFAFA0D] px-4 py-2">
+      <button
+        className={cn(
+          "group relative inline-flex h-10 w-fit cursor-pointer items-center justify-start gap-2 overflow-hidden rounded-md bg-[#FAFAFA0D] px-4 py-2",
+          className
+        )}
+      >
         <span className="bg-primary absolute top-0 -left-2 -mt-1 h-48 w-60 -translate-x-60 -translate-y-24 opacity-100 transition-all duration-500 ease-in-out group-hover:-translate-x-8"></span>
         <span className="text-foreground relative w-full text-left text-sm font-semibold transition-colors duration-200 ease-in-out group-hover:text-[#090909]">
           ENTER APP
@@ -34,24 +39,32 @@ const EnterAppButton = () => {
   )
 }
 
-export const WaitlistButton = ({ header = false }: { header?: boolean }) => {
+export const WaitlistButton = ({
+  header = false,
+  className,
+}: {
+  header?: boolean
+  className?: string
+}) => {
   const profile = useAccountStore((s) => s.profile)
 
   const { data: waitingListData } = useWaitingListQuery()
 
   if (profile?.tags.includes("alpha")) {
-    return <EnterAppButton />
+    return <EnterAppButton className={className} />
   }
 
   return (
     <Link href="/waitlist">
       {header ? (
-        <Button variant="secondary">
+        <Button variant="secondary" className={className}>
           <User2 className="stroke-primary size-4" />
           <span className="font-semibold">#{waitingListData?.position}</span>
         </Button>
       ) : (
-        <Button variant="secondary">ACCESS NOW</Button>
+        <Button variant="secondary" className={className}>
+          ACCESS NOW
+        </Button>
       )}
     </Link>
   )

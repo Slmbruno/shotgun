@@ -11,6 +11,7 @@ import "../components/Section3/FeatureCard"
 
 import Button, { buttonVariants } from "../components/ui/Button"
 import LoginDialog from "~/components/LoginDialog"
+import Section1 from "~/components/Section1"
 import { DialogTrigger } from "~/components/ui/Dialog"
 import Loader from "~/components/ui/Loader"
 
@@ -32,7 +33,7 @@ function Home() {
   const { isAuthenticating } = useAuth()
 
   return (
-    <div className="relative flex h-full min-h-svh w-full flex-col overflow-hidden font-[family-name:var(--font-geist-sans)]">
+    <div className="relative flex h-full min-h-svh w-full flex-col gap-28 overflow-hidden font-[family-name:var(--font-geist-sans)] lg:gap-36 xl:gap-44">
       {isAuthenticating && (
         <div className="bg-background/20 fixed inset-0 z-[9999] grid h-screen w-screen place-items-center backdrop-blur-[8px]">
           <div className="flex flex-col items-center gap-4">
@@ -43,6 +44,7 @@ function Home() {
       )}
 
       <Hero />
+      <Section1 />
       <Section2 />
       <Section3 />
 
@@ -103,52 +105,52 @@ function Home() {
         </div>
 
         <div className="bg-primary mt-8 h-[2px] w-full" />
+
+        <footer className="mx-auto mt-12 flex h-56 w-full max-w-6xl flex-col items-center gap-10 px-3 md:flex-row md:justify-between lg:mt-0 lg:px-0">
+          <h2 className="font-funnel w-[228px] text-center text-2xl font-bold md:max-w-max md:text-left">
+            Call shotgun and start trading.
+          </h2>
+
+          <div className="flex justify-center">
+            <Link
+              className="w text-text-muted text-center underline"
+              rel="noopener noreferrer"
+              href="/privacy-policy"
+            >
+              Terms & Privacy
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-5">
+            <Link
+              target="_blank"
+              href={SOCIAL_LINKS.TWITTER}
+              className={buttonVariants({ variant: "ghost", size: "icon" })}
+            >
+              <Image src="/X.svg" alt="logo" width={20} height={20} />
+            </Link>
+            <Link
+              target="_blank"
+              href={SOCIAL_LINKS.TWITTER}
+              className={buttonVariants({ variant: "ghost", size: "icon" })}
+            >
+              <Image src="/Telegram.svg" alt="Telegram" width={20} height={20} />{" "}
+            </Link>
+
+            {profile?.email ? (
+              <WaitlistButton />
+            ) : (
+              <LoginDialog>
+                <DialogTrigger asChild>
+                  <Button variant="secondary" className="w-fit">
+                    ACCESS NOW
+                  </Button>
+                </DialogTrigger>
+              </LoginDialog>
+            )}
+          </div>
+        </footer>
       </section>
-
-      <footer className="mx-auto mt-12 flex h-56 w-full max-w-6xl flex-col items-center gap-10 px-3 md:flex-row md:justify-between lg:mt-0 lg:px-0">
-        <h2 className="font-funnel w-[228px] text-center text-2xl font-bold md:max-w-max md:text-left">
-          Call shotgun and start trading.
-        </h2>
-
-        <div className="flex justify-center">
-          <Link
-            className="w text-text-muted text-center underline"
-            rel="noopener noreferrer"
-            href="/privacy-policy"
-          >
-            Terms & Privacy
-          </Link>
-        </div>
-
-        <div className="flex items-center gap-5">
-          <Link
-            target="_blank"
-            href={SOCIAL_LINKS.TWITTER}
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
-          >
-            <Image src="/X.svg" alt="logo" width={20} height={20} />
-          </Link>
-          <Link
-            target="_blank"
-            href={SOCIAL_LINKS.TWITTER}
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
-          >
-            <Image src="/Telegram.svg" alt="Telegram" width={20} height={20} />{" "}
-          </Link>
-
-          {profile?.email ? (
-            <WaitlistButton />
-          ) : (
-            <LoginDialog>
-              <DialogTrigger asChild>
-                <Button variant="secondary" className="w-fit">
-                  ACCESS NOW
-                </Button>
-              </DialogTrigger>
-            </LoginDialog>
-          )}
-        </div>
-      </footer>
     </div>
   )
 }
