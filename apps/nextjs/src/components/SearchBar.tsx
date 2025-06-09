@@ -209,20 +209,25 @@ const SearchBar = () => {
                 <ul className="custom-scrollbar relative -mr-1 flex size-full flex-col gap-1 overflow-y-auto pr-1">
                   {perpsQuery.data && (
                     <TraderCard
-                      address={perpsQuery.data}
+                      address={perpsQuery.data[0]?.wallet_address ?? ""}
                       traderType={TraderType.PERPS}
                       volume={0} // TODO
                       hasOpenTrade={false}
                       onDelete={(e) => {
                         e.stopPropagation()
-                        setHistory((prev) => [...prev.filter((e) => e.address !== perpsQuery.data)])
+                        setHistory((prev) => [
+                          ...prev.filter((e) => e.address !== perpsQuery.data[0]?.wallet_address),
+                        ])
                       }}
                       onClick={() => {
-                        router.push("/perps/" + perpsQuery.data)
+                        router.push("/perps/" + perpsQuery.data[0]?.wallet_address)
                         setQuery("")
                         setHistory((prev) => [
                           ...prev,
-                          { address: perpsQuery.data, type: TraderType.PERPS },
+                          {
+                            address: perpsQuery.data[0]?.wallet_address ?? "",
+                            type: TraderType.PERPS,
+                          },
                         ])
                         setOpen(false)
                       }}
@@ -231,20 +236,25 @@ const SearchBar = () => {
 
                   {spotQuery.data && (
                     <TraderCard
-                      address={spotQuery.data}
+                      address={spotQuery.data[0]?.wallet_address ?? ""}
                       traderType={TraderType.SPOT}
                       volume={0} // TODO
                       hasOpenTrade={false}
                       onDelete={(e) => {
                         e.stopPropagation()
-                        setHistory((prev) => [...prev.filter((e) => e.address !== spotQuery.data)])
+                        setHistory((prev) => [
+                          ...prev.filter((e) => e.address !== spotQuery.data[0]?.wallet_address),
+                        ])
                       }}
                       onClick={() => {
-                        router.push("/spot/" + spotQuery.data)
+                        router.push("/spot/" + spotQuery.data[0]?.wallet_address)
                         setQuery("")
                         setHistory((prev) => [
                           ...prev,
-                          { address: spotQuery.data, type: TraderType.SPOT },
+                          {
+                            address: spotQuery.data[0]?.wallet_address ?? "",
+                            type: TraderType.SPOT,
+                          },
                         ])
                         setOpen(false)
                       }}
@@ -253,26 +263,31 @@ const SearchBar = () => {
 
                   {hyperliquidQuery.data && (
                     <TraderCard
-                      address={hyperliquidQuery.data}
+                      address={hyperliquidQuery.data[0]?.wallet_address ?? ""}
                       traderType={TraderType.PERPS}
                       volume={0} // TODO
                       hasOpenTrade={false}
                       onDelete={(e) => {
                         e.stopPropagation()
                         setHistory((prev) => [
-                          ...prev.filter((e) => e.address !== hyperliquidQuery.data),
+                          ...prev.filter(
+                            (e) => e.address !== hyperliquidQuery.data[0]?.wallet_address
+                          ),
                         ])
                       }}
                       onClick={() => {
                         router.push(
                           "/perps/" +
-                            hyperliquidQuery.data +
+                            hyperliquidQuery.data[0]?.wallet_address +
                             `?protocol=${ProtocolKeys.HYPERLIQUID}`
                         )
                         setQuery("")
                         setHistory((prev) => [
                           ...prev,
-                          { address: hyperliquidQuery.data, type: TraderType.PERPS },
+                          {
+                            address: hyperliquidQuery.data[0]?.wallet_address ?? "",
+                            type: TraderType.PERPS,
+                          },
                         ])
                         setOpen(false)
                       }}
