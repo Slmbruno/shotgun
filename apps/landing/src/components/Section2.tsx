@@ -23,6 +23,8 @@ const Section2 = () => {
   return (
     <section className="relative mx-auto flex w-full flex-col">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-24 px-8 md:items-start md:gap-16 lg:px-32 xl:px-0">
+        <div className="bg-primary/20 absolute top-1/2 -left-16 size-[495px] -translate-y-1/2 rounded-full blur-[160px]" />
+
         <h1 className="font-funnel text-center text-4xl font-semibold md:w-5/9 md:text-left md:text-5xl lg:w-2/3 lg:text-6xl xl:w-1/2 xl:text-7xl">
           Unbeatable speed while stacking{" "}
           <span className="inline-flex items-center gap-2 align-middle">
@@ -37,7 +39,7 @@ const Section2 = () => {
           </span>
         </h1>
 
-        <div className="flex flex-col justify-between md:flex-row md:gap-20">
+        <div className="flex flex-col justify-between gap-11 md:flex-row md:gap-20">
           <FeatureCard
             title="Fastest Execution"
             value="≤ 1 block"
@@ -50,8 +52,8 @@ const Section2 = () => {
           />
           <FeatureCard
             title="Get Cashback"
-            value="30%"
-            description="Cashback on all your trading fees, no strings attached."
+            value="40%"
+            description="Up to 40% cashback on all your trading fees, no strings attached."
           />
         </div>
       </div>

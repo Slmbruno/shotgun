@@ -49,8 +49,6 @@ function Home() {
       <Section3 />
 
       <section className="relative mx-auto flex w-full max-w-6xl flex-col px-4 lg:px-0 lg:py-14">
-        <div className="bg-primary/10 absolute top-1/2 -left-16 size-[495px] -translate-y-1/2 rounded-full blur-[160px]" />
-
         <div className="flex flex-col gap-10">
           <h2 className="font-funnel text-3xl font-semibold md:text-5xl 2xl:text-6xl">
             Shotgun is for...
@@ -63,7 +61,7 @@ function Home() {
                 width={281}
                 height={250}
                 alt="Degen Cat"
-                className="peer w-[240px] hover:grayscale-0 lg:w-[250px] lg:grayscale"
+                className="peer w-[240px] hover:grayscale-0 lg:w-[272px] lg:grayscale"
               />
 
               <Tag name="THE DEGEN" />
@@ -75,7 +73,7 @@ function Home() {
                 width={281}
                 height={250}
                 alt="Newbie Cat"
-                className="peer w-[240px] hover:grayscale-0 lg:w-[250px] lg:grayscale"
+                className="peer w-[240px] hover:grayscale-0 lg:w-[272px] lg:grayscale"
               />
               <Tag name="NEWBIE" />
             </div>
@@ -86,7 +84,7 @@ function Home() {
                 width={281}
                 height={250}
                 alt="Hedge Funder Cat"
-                className="peer w-[240px] hover:grayscale-0 lg:w-[250px] lg:grayscale"
+                className="peer w-[240px] hover:grayscale-0 lg:w-[272px] lg:grayscale"
               />
               <Tag name="THE HEDGE FUNDER" />
             </div>
@@ -97,7 +95,7 @@ function Home() {
                 width={281}
                 height={250}
                 alt="You Cat"
-                className="peer w-[240px] hover:grayscale-0 lg:w-[250px] lg:grayscale"
+                className="peer w-[240px] hover:grayscale-0 lg:w-[272px] lg:grayscale"
               />
               <Tag name="YOU" />
             </div>
@@ -151,6 +149,8 @@ function Home() {
           </div>
         </footer>
       </section>
+
+      <div className="bg-primary/20 absolute -right-0 bottom-0 size-[400px] rounded-full blur-[160px]" />
     </div>
   )
 }

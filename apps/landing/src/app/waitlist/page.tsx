@@ -84,9 +84,7 @@ const Waitlist = () => {
             </p>
 
             <div className="border-primary flex items-center justify-between gap-2 rounded-md border px-5 py-2">
-              <p className="text-muted-foreground text-xl font-medium">
-                {referralCode.substring(0, 20) + "..."}
-              </p>
+              <p className="text-muted-foreground text-xl font-medium">{referralCode}</p>
               <CopyButton text={referralCode} disabled={isWaitingListLoading} />
             </div>
 
@@ -107,7 +105,7 @@ const Waitlist = () => {
               <p className="text-xs font-medium md:text-lg">Early Access</p>
               <p className="text-muted-foreground text-xs lg:text-base">One Day</p>
               <p className="text-muted-foreground text-xs lg:text-base">Maybe</p>
-              <p className="text-muted-foreground text-xs lg:text-base">Never</p>
+              <p className="text-muted-foreground text-xs lg:text-base">When LUNC Reaches ATH</p>
             </div>
 
             <div className="flex flex-col gap-5 text-right">
