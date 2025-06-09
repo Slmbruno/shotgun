@@ -26,7 +26,7 @@ import { formatPercentage } from "@shotgun/utils/format"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
 import { perpsApiBaseUrl } from "~/constants"
-import { defaultChartOptions } from "../../../../constants/charts"
+import { defaultChartOptions } from "~/constants/charts"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)

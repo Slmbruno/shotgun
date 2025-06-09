@@ -102,9 +102,9 @@ const Header = () => {
     { text: "Perps Traders", route: "/perps" },
     { text: "Spot Traders", route: "/spot" },
     { text: "Orders", route: "/orders" },
-    { text: "Copy Trade", route: "/copy-trade" },
+    { text: "Copy Trade", route: "/copy-trades" },
     { text: "Markets", route: "/markets" },
-    { text: "Referrals", route: "/referrals" },
+    { text: "Referrals", route: "/affiliates" },
     { text: "Swap", route: "/swap" },
     { text: "Liquidations", route: "/liquidations" },
     { text: "Token Discovery", route: "/token-discovery" },
@@ -113,7 +113,7 @@ const Header = () => {
     { text: "Stats", route: "/stats" },
     { text: "Strategies", route: "/strategies" },
     { text: "Open Interest", route: "/open-interest" },
-    { text: "Funding Rates", route: "/funding-rate" },
+    { text: "Funding Rates", route: "/funding-rates" },
     { text: "Proposals", route: "/proposals" },
     { text: "Telegram Bot", route: `https://t.me/PulsarTradeBot?auth__${authToken}` },
   ]
@@ -228,7 +228,7 @@ const Header = () => {
 
               <NavigationMenuItem>
                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                  <Link href="/affiliate">Affiliate</Link>
+                  <Link href="/affiliates">Affiliates</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
@@ -256,8 +256,8 @@ const Header = () => {
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/trader-leaderboard">
-                          Trader Leaderboard
+                        <Link href="/shotgun-stats">
+                          Shotgun Stats
                           <PieChart size={16} className="stroke-muted-foreground" />
                         </Link>
                       </NavigationMenuLink>

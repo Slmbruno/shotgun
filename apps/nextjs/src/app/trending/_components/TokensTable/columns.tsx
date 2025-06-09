@@ -48,7 +48,11 @@ export const columns = [
     header: "Token",
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
-        <Image className="size-8 rounded-full" alt="" src={row.original.baseAsset.icon || ""} />
+        <Image
+          className="size-8 rounded-full"
+          alt=""
+          src={row.original.baseAsset.icon || undefined}
+        />
         <div className="truncate">
           <div className="flex items-center gap-1">
             <p className="truncate">

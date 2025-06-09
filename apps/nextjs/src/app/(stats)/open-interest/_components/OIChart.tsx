@@ -23,7 +23,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
 import { perpsApiBaseUrl } from "~/constants"
-import { defaultChartOptions } from "../../../constants/charts"
+import { defaultChartOptions } from "~/constants/charts"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)

@@ -11,8 +11,8 @@ import { parseAsInteger, parseAsStringEnum, useQueryStates } from "nuqs"
 import { useDebounce } from "@shotgun/hooks"
 import { useOIQuery } from "@shotgun/hooks/open-interest"
 
-import ExchangesDialog from "../../../../components/ExchangesDialog"
-import { Button, Image, Input, Skeleton } from "../../../../components/ui"
+import ExchangesDialog from "~/components/ExchangesDialog"
+import { Button, Image, Input, Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   TableBody,
@@ -20,7 +20,7 @@ import {
   TableFooter,
   TableHeader,
   TableWrapper,
-} from "../../../../components/ui/Table"
+} from "~/components/ui/Table"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ExchangeType } from "@shotgun/types"

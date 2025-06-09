@@ -74,7 +74,7 @@ const AccountMenu = () => {
           </FeatureEnabled>
 
           <DropdownMenuItem asChild>
-            <Link href="/referrals">
+            <Link href="/affiliates">
               <span>Referrals</span>
               <Megaphone size={16} className="stroke-muted-foreground" />
             </Link>

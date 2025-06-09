@@ -6,7 +6,7 @@ import { parseAsString, useQueryState } from "nuqs"
 
 import { useMarketTokens } from "@shotgun/hooks"
 
-import { Button, Image } from "../../../components/ui"
+import { Button, Image } from "~/components/ui"
 import {
   Command,
   CommandEmpty,
@@ -14,8 +14,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "../../../components/ui/Command"
-import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/Popover"
+} from "~/components/ui/Command"
+import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { cn } from "@shotgun/utils"
 
