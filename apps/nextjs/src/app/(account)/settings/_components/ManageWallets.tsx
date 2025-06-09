@@ -27,9 +27,11 @@ const ManageWallets = () => {
             You can add components to your app by upgrading to the next plan.{" "}
           </p>
         </div>
+
         <FeatureEnabled featureFlag="DEV_ENV">
           <ImportWalletDialog />
         </FeatureEnabled>
+
         <AddWalletDialog />
       </div>
 

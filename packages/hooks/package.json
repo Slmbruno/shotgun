@@ -9,6 +9,7 @@
     },
     "./env": "./env.ts",
     "./pulsar": "./src/pulsar/index.ts",
+    "./swap": "./src/swap/index.ts",
     "./perps": "./src/perps/index.ts",
     "./perps/hyperliquid": "./src/perps/hyperliquid/index.ts",
     "./spot": "./src/spot/index.ts",

@@ -22,6 +22,7 @@ const WalletsDropdown = () => {
   const profile = useAccountStore((s) => s.profile)
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
+
   const { setPrimaryWallet, setActiveWallet } = useAccountStore((s) => s.actions)
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 

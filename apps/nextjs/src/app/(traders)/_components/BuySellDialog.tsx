@@ -1,6 +1,6 @@
 import React from "react"
 
-import Swap from "~/app/(_qa-testing)/swap/_components/Swap"
+import Swap from "~/app/swap/_components/Swap"
 import { Button } from "~/components/ui"
 import {
   Dialog,
