@@ -6,10 +6,10 @@ import { Settings } from "lucide-react"
 
 import { useCurrencyFormatter, useMarketTokens } from "@shotgun/hooks"
 
+import { StockChart } from "../_components"
 import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../../components/ui"
 import UnderlineTab from "../../../components/ui/UnderlineTab"
-import { OrdersTable } from "../orders/_components"
-import { StockChart } from "./_components"
+import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
 import LoginDialog from "~/components/LoginDialog"
 
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
