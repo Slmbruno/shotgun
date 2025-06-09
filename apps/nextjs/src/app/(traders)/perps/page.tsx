@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useMemo } from "react"
-import { Sparkles } from "lucide-react"
+import React from "react"
+import { Info, Sparkles } from "lucide-react"
 
 import usePerpsQueryState from "./_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
@@ -17,10 +17,10 @@ import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { usePerpsStore } from "@shotgun/zustand"
 
 import { perpsApiBaseUrl } from "~/constants"
-import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const PerpsPage = () => {
@@ -32,19 +32,6 @@ const PerpsPage = () => {
   const { resetFilters } = usePerpsStore((s) => s.actions)
   const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
-  const activeProtocols = useMemo(() => {
-    let isAggregated = true
-
-    for (const protocol of envEnabledProtocols) {
-      if (!protocols.includes(protocol)) {
-        isAggregated = false
-        break
-      }
-    }
-
-    return isAggregated ? [] : protocols
-  }, [protocols])
-
   const insightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, { tier, protocols, filters })
 
   const perpsQuery = useTradersQuery(perpsApiBaseUrl, {
@@ -52,7 +39,7 @@ const PerpsPage = () => {
     page,
     sortBy,
     sortDir,
-    protocols: activeProtocols,
+    protocols,
     traderAddresses: [],
     limit: pageSize,
     offset: pageSize * page,
@@ -95,6 +82,12 @@ const PerpsPage = () => {
                 <CardTitle>
                   <Sparkles className="stroke-muted-foreground size-4" />
                   Insights
+                  {protocols.includes(ProtocolKeys.HYPERLIQUID) && (
+                    <span className="text-alert-foreground ml-auto flex items-center gap-1 text-xs">
+                      <Info className="size-4" />
+                      Not considering Hyperliquid
+                    </span>
+                  )}
                 </CardTitle>
               </CardHeader>
               <TraderInsights query={insightsQuery} />

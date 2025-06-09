@@ -20,7 +20,6 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Tier, TraderStats } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -28,11 +27,7 @@ import { columns } from "./columns"
 
 const PAGE_SIZE = 5
 
-type Props = {
-  protocol: ProtocolKeys | null
-}
-
-const FollowersTable = ({ protocol }: Props) => {
+const FollowersTable = () => {
   const router = useRouter()
 
   const { data: tableData, isLoading } = useTradersQuery(perpsApiBaseUrl, {
@@ -40,7 +35,7 @@ const FollowersTable = ({ protocol }: Props) => {
     page: 0,
     sortBy: "number_followers",
     sortDir: SortDir.DESC,
-    protocols: protocol ? [protocol] : [],
+    protocols: [],
     traderAddresses: [],
     limit: PAGE_SIZE,
     offset: 0,

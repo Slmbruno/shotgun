@@ -132,7 +132,7 @@ function Overview() {
                   Show More
                 </Link>
               </div>
-              <FollowersTable protocol={protocol} />
+              <FollowersTable />
             </div>
 
             {env.NEXT_PUBLIC_DEV_ENV === "true" && (
@@ -235,7 +235,7 @@ function Overview() {
 
             <div className="grid grid-cols-1 gap-x-7 gap-y-6 xl:grid-cols-2">
               <Wrapper title="Most Followed Traders" route="/perps">
-                <FollowersTable protocol={protocol} />
+                <FollowersTable />
               </Wrapper>
               <Wrapper title="Top Open Orders" route="/orders">
                 <TopOpenOrdersTable protocol={protocol} />

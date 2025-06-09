@@ -24,7 +24,7 @@ const usePerpsQueryState = () => {
     tab: parseAsStringLiteral(["discovery", "favorites"]).withDefault("discovery"),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),
-    protocols: parseAsArrayOf(parseAsStringEnum(enabledProtocols)).withDefault([]),
+    protocols: parseAsArrayOf(parseAsStringEnum(enabledProtocols)).withDefault(enabledProtocols),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(50),
     sortBy: parseAsString.withDefault("pnl"), //TODO

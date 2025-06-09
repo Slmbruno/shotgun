@@ -2,7 +2,7 @@ import React from "react"
 import Image from "next/image"
 import { Check, ChevronDown } from "lucide-react"
 
-import { Button, Separator } from "~/components/ui"
+import { Button } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { PROTOCOLS } from "@shotgun/constants/protocols"
@@ -66,30 +66,14 @@ const ProtocolsPopover = <T extends PerpsFilterKey | SpotFilterKey>({
       </PopoverTrigger>
 
       <PopoverContent align="end">
-        {envEnabledProtocols
-          .filter((entry) => entry !== ProtocolKeys.HYPERLIQUID)
-          .map((entry) => (
-            <ProtocolItem
-              key={entry}
-              entry={entry}
-              isHyperliquid={false}
-              selectedProtocols={selectedProtocols}
-              setSelectedProtocols={setSelectedProtocols}
-            />
-          ))}
-
-        {envEnabledProtocols.includes(ProtocolKeys.HYPERLIQUID) && (
-          <>
-            <Separator />
-
-            <ProtocolItem
-              entry={ProtocolKeys.HYPERLIQUID}
-              isHyperliquid={true}
-              selectedProtocols={selectedProtocols}
-              setSelectedProtocols={setSelectedProtocols}
-            />
-          </>
-        )}
+        {envEnabledProtocols.map((entry) => (
+          <ProtocolItem
+            key={entry}
+            entry={entry}
+            selectedProtocols={selectedProtocols}
+            setSelectedProtocols={setSelectedProtocols}
+          />
+        ))}
       </PopoverContent>
     </Popover>
   )
@@ -97,25 +81,17 @@ const ProtocolsPopover = <T extends PerpsFilterKey | SpotFilterKey>({
 
 function ProtocolItem({
   entry,
-  isHyperliquid,
   selectedProtocols,
   setSelectedProtocols,
 }: {
   entry: ProtocolKeys
-  isHyperliquid: boolean
   selectedProtocols: ProtocolKeys[]
   setSelectedProtocols: React.Dispatch<React.SetStateAction<ProtocolKeys[]>>
 }) {
   const handleClick = () => {
-    if (isHyperliquid) {
-      setSelectedProtocols(() => [ProtocolKeys.HYPERLIQUID])
-    } else {
-      setSelectedProtocols((prev) =>
-        prev.includes(entry)
-          ? prev.filter((e) => e !== entry)
-          : [...prev.filter((e) => e !== ProtocolKeys.HYPERLIQUID), entry]
-      )
-    }
+    setSelectedProtocols((prev) =>
+      prev.includes(entry) ? prev.filter((e) => e !== entry) : [...prev, entry]
+    )
   }
 
   return (
