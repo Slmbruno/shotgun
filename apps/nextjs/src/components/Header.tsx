@@ -4,7 +4,15 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu } from "lucide-react"
+import {
+  AlignHorizontalDistributeCenter,
+  CircleDollarSign,
+  Coins,
+  Layers2,
+  Link2,
+  Menu,
+  PieChart,
+} from "lucide-react"
 import { useTheme } from "next-themes"
 
 import DepositDialog from "~/app/(account)/_components/DepositDialog"
@@ -129,16 +137,21 @@ const Header = () => {
               <NavigationMenuItem>
                 <NavigationMenuTrigger>Trade</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[200px] gap-4">
+                  <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
-                        <Link href="/trade/perps" className="flex items-center gap-2">
-                          Perps
+                        <Link href="/trade/spot">
+                          Spot
+                          <Coins size={16} className="stroke-muted-foreground" />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/trade/spot" className="flex items-center gap-2">
-                          Spot
+                        <Link href="/trade/perps">
+                          Perps
+                          <AlignHorizontalDistributeCenter
+                            size={16}
+                            className="stroke-muted-foreground"
+                          />
                         </Link>
                       </NavigationMenuLink>
                     </li>
@@ -149,16 +162,20 @@ const Header = () => {
               <NavigationMenuItem>
                 <NavigationMenuTrigger>Top Traders</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[200px] gap-4">
+                  <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
-                        <Link href="/perps" className="flex items-center gap-2">
-                          Perps
+                        <Link href="/spot">
+                          Spot <Coins size={16} className="stroke-muted-foreground" />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/spot" className="flex items-center gap-2">
-                          Spot
+                        <Link href="/perps">
+                          Perps
+                          <AlignHorizontalDistributeCenter
+                            size={16}
+                            className="stroke-muted-foreground"
+                          />
                         </Link>
                       </NavigationMenuLink>
                     </li>
@@ -181,21 +198,27 @@ const Header = () => {
               <NavigationMenuItem>
                 <NavigationMenuTrigger>Portfolio</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[200px] gap-4">
+                  <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
-                        <Link href="/portfolio/perps" className="flex items-center gap-2">
-                          Perps
-                        </Link>
-                      </NavigationMenuLink>
-                      <NavigationMenuLink asChild>
-                        <Link href="/portfolio/spot" className="flex items-center gap-2">
+                        <Link href="/portfolio/spot">
                           Spot
+                          <Coins size={16} className="stroke-muted-foreground" />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/portfolio/copy-trades" className="flex items-center gap-2">
+                        <Link href="/portfolio/perps">
+                          Perps
+                          <AlignHorizontalDistributeCenter
+                            size={16}
+                            className="stroke-muted-foreground"
+                          />
+                        </Link>
+                      </NavigationMenuLink>
+                      <NavigationMenuLink asChild>
+                        <Link href="/portfolio/copy-trades">
                           Copy Trades
+                          <Link2 size={16} className="stroke-muted-foreground" />
                         </Link>
                       </NavigationMenuLink>
                     </li>
@@ -218,21 +241,24 @@ const Header = () => {
               <NavigationMenuItem>
                 <NavigationMenuTrigger>Stats</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[200px] gap-4">
+                  <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
-                        <Link href="/open-interest" className="flex items-center gap-2">
+                        <Link href="/open-interest">
                           Open Interest
+                          <Layers2 size={16} className="stroke-muted-foreground" />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/funding-rates" className="flex items-center gap-2">
+                        <Link href="/funding-rates">
                           Funding Rates
+                          <CircleDollarSign size={16} className="stroke-muted-foreground" />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/trader-leaderboard" className="flex items-center gap-2">
+                        <Link href="/trader-leaderboard">
                           Trader Leaderboard
+                          <PieChart size={16} className="stroke-muted-foreground" />
                         </Link>
                       </NavigationMenuLink>
                     </li>
