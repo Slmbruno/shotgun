@@ -39,7 +39,13 @@ export interface SettingsStoreState {
     oi: string[]
   }
   ctActivePreset: CTPreset
-  ctPresets: Record<CTPreset, { buySettings: Settings; sellSettings: Settings }>
+  ctPresets: Record<
+    CTPreset,
+    {
+      buySettings: Settings
+      sellSettings: Settings
+    }
+  >
   actions: Actions
 }
 

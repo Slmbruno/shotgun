@@ -21,7 +21,7 @@ const WalletDropdownRow = ({ wallet }: Props) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
-  const { setActiveWallet } = useAccountStore((s) => s.actions)
+  const setActiveWallet = useAccountStore((s) => s.actions.setActiveWallet)
 
   const { totalSolAmount } = useSolTokenBalances(
     env.NEXT_PUBLIC_PULSAR_API_URL,

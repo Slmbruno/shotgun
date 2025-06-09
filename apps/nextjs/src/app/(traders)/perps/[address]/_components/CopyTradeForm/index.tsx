@@ -254,7 +254,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
         </div>
 
         <div className="mt-auto w-full p-4">
-          <Button className="mt-auto w-full" type="submit">
+          <Button className="mt-auto w-full" disabled type="submit">
             Confirm Copy Trade
           </Button>
         </div>
