@@ -43,12 +43,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex flex-col gap-1 text-end">
         <Cell value={row.original.unrealised_pnl} decimals={2} className="text-base font-medium" />
-        <Cell
-          value={((row.original.unrealised_pnl ?? 0) / row.original.average_price) * 100}
-          decimals={2}
-          percentage
-          className="text-xs opacity-60"
-        />
+        <Cell value={row.original.roi} decimals={2} percentage className="text-xs opacity-60" />
       </div>
     ),
   }),
