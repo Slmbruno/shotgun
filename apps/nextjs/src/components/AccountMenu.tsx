@@ -8,6 +8,7 @@ import { FeatureEnabled } from "./FeatureEnabled"
 import LoginDialog from "./LoginDialog"
 import LogoutDialog from "./LogoutDialog"
 import { Button } from "./ui"
+import { Dialog, DialogTrigger } from "./ui/Dialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,7 +19,7 @@ import {
 } from "./ui/DropdownMenu"
 
 const AccountMenu = () => {
-  const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
 
   const profile = useAccountStore((s) => s.profile)
 
@@ -27,73 +28,74 @@ const AccountMenu = () => {
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="p-2.5!">
-          <CircleUserRound size={16} />
-          {/* <Image src={profile.profile_pic} className="size-full shrink-0 rounded-md p-px" /> */}
-        </Button>
-      </DropdownMenuTrigger>
+    <Dialog>
+      <DropdownMenu modal={false} open={isOpen} onOpenChange={setIsOpen}>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className="p-2.5!">
+            <CircleUserRound size={16} />
+            {/* <Image src={profile.profile_pic} className="size-full shrink-0 rounded-md p-px" /> */}
+          </Button>
+        </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="w-56" align="end">
-        <div className="space-y-1 px-2.5 py-2 text-sm">
-          <p>{profile.email}</p>
-          <p className="text-muted-foreground">{profile.email}</p>
-        </div>
+        <DropdownMenuContent className="w-56" align="end">
+          <div className="space-y-1 px-2.5 py-2 text-sm">
+            <p>{profile.email}</p>
+            <p className="text-muted-foreground">{profile.email}</p>
+          </div>
 
-        <DropdownMenuItem asChild>
-          <Link href="/settings">
-            <span>Account Settings</span>
-            <Settings size={16} className="stroke-muted-foreground" />
-          </Link>
-        </DropdownMenuItem>
-
-        <DropdownMenuSeparator />
-
-        <DropdownMenuGroup className="flex flex-col gap-2">
           <DropdownMenuItem asChild>
-            <Link href="/favorites">
-              <span>Favorites</span>
-              <Star size={16} className="stroke-muted-foreground" />
+            <Link href="/settings">
+              <span>Account Settings</span>
+              <Settings size={16} className="stroke-muted-foreground" />
             </Link>
           </DropdownMenuItem>
 
-          <DropdownMenuItem asChild>
-            <Link href="/settings?tab=wallet-management">
-              <span>Manage Wallets</span>
-              <WalletCards size={16} className="stroke-muted-foreground" />
-            </Link>
-          </DropdownMenuItem>
+          <DropdownMenuSeparator />
 
-          <FeatureEnabled featureFlag="DEV_ENV">
+          <DropdownMenuGroup className="flex flex-col gap-2">
             <DropdownMenuItem asChild>
-              <Link href="/subscriptions">
-                <span>Subscriptions</span>
+              <Link href="/favorites">
+                <span>Favorites</span>
+                <Star size={16} className="stroke-muted-foreground" />
               </Link>
             </DropdownMenuItem>
-          </FeatureEnabled>
 
-          <DropdownMenuItem asChild>
-            <Link href="/affiliates">
-              <span>Referrals</span>
-              <Megaphone size={16} className="stroke-muted-foreground" />
-            </Link>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
+            <DropdownMenuItem asChild>
+              <Link href="/settings?tab=wallet-management">
+                <span>Manage Wallets</span>
+                <WalletCards size={16} className="stroke-muted-foreground" />
+              </Link>
+            </DropdownMenuItem>
 
-        <DropdownMenuSeparator />
+            <FeatureEnabled featureFlag="DEV_ENV">
+              <DropdownMenuItem asChild>
+                <Link href="/subscriptions">
+                  <span>Subscriptions</span>
+                </Link>
+              </DropdownMenuItem>
+            </FeatureEnabled>
 
-        <DropdownMenuItem onClick={() => setIsLogoutDialogOpen(true)}>
-          <span>Log out</span>
-          <LogOut size={16} className="stroke-muted-foreground" />
-        </DropdownMenuItem>
-      </DropdownMenuContent>
+            <DropdownMenuItem asChild>
+              <Link href="/affiliates">
+                <span>Referrals</span>
+                <Megaphone size={16} className="stroke-muted-foreground" />
+              </Link>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
 
-      <LogoutDialog
-        open={isLogoutDialogOpen}
-        onOpenChange={() => setIsLogoutDialogOpen(!isLogoutDialogOpen)}
-      />
-    </DropdownMenu>
+          <DropdownMenuSeparator />
+
+          <DialogTrigger asChild>
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+              <span>Log out</span>
+              <LogOut size={16} className="stroke-muted-foreground" />
+            </DropdownMenuItem>
+          </DialogTrigger>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <LogoutDialog />
+    </Dialog>
   )
 }
 

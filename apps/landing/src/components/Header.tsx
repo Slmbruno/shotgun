@@ -5,15 +5,15 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
-import { useAccountStore } from "@shotgun/zustand"
 
+import { useAuth } from "~/context/AuthContext"
 import { WaitlistButton } from "./Hero"
 import LoginDialog from "./LoginDialog"
 import Button from "./ui/Button"
 import { DialogTrigger } from "./ui/Dialog"
 
 const Header = () => {
-  const { profile } = useAccountStore()
+  const { isAuthenticated } = useAuth()
 
   return (
     <header className="flex w-full items-center justify-between gap-[24px]">
@@ -40,7 +40,9 @@ const Header = () => {
           </Link>
         </Button>
 
-        {!profile ? (
+        {isAuthenticated ? (
+          <WaitlistButton header={true} />
+        ) : (
           <>
             <LoginDialog>
               <DialogTrigger asChild>
@@ -58,8 +60,6 @@ const Header = () => {
               </DialogTrigger>
             </LoginDialog>
           </>
-        ) : (
-          <WaitlistButton header={true} />
         )}
       </div>
     </header>

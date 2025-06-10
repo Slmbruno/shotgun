@@ -17,13 +17,12 @@ import { ThemeProvider } from "~/components/ThemeProvider"
 import { Toaster } from "~/components/ui/Sonner"
 import { TooltipProvider } from "~/components/ui/Tooltip"
 
-import { AuthProvider } from "@shotgun/auth"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
 
+import { AuthProvider } from "~/context/AuthContext"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
-import { env } from "~/env"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -130,17 +129,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               }
             >
               <ScreenWidthProvider>
-                <AuthProvider
-                  config={{
-                    domain: env.NEXT_PUBLIC_AUTH0_DOMAIN,
-                    clientId: env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
-                    audience: env.NEXT_PUBLIC_AUTH0_AUDIENCE,
-                    apiPath: env.NEXT_PUBLIC_API_URL,
-                    redirectPathname: "",
-                    appUrl: env.NEXT_PUBLIC_APP_URL,
-                    landingUrl: env.NEXT_PUBLIC_LANDING_URL,
-                  }}
-                >
+                <AuthProvider>
                   {/* <MoonPayContextProvider> */}
                   <TooltipProvider delayDuration={0}>
                     <Layout>{children}</Layout>

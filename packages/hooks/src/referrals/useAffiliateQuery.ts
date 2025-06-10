@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
 import handleApiResponse from "@shotgun/utils/api"
-import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
 
@@ -14,9 +13,7 @@ type Affiliate = {
   user_fees_discount: number
   tier: number
 }
-const useAffiliateQuery = (baseUrl: string) => {
-  const authToken = useAccountStore((s) => s.authToken)
-
+const useAffiliateQuery = (baseUrl: string, authToken: string | null) => {
   return useQuery<Affiliate>({
     queryKey: queryKeys.affiliate(),
     queryFn: async () => {

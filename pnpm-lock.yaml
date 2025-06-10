@@ -373,9 +373,6 @@ importers:
       '@shotgun/utils':
         specifier: workspace:*
         version: link:../../packages/utils
-      '@shotgun/zustand':
-        specifier: workspace:*
-        version: link:../../packages/zustand
       '@t3-oss/env-nextjs':
         specifier: 'catalog:'
         version: 0.11.1(typescript@5.7.3)(zod@3.24.1)

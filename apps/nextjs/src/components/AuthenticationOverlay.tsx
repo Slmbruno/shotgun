@@ -3,9 +3,9 @@
 import React from "react"
 import { useRouter } from "next/navigation"
 
-import { useAuth } from "@shotgun/auth"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { useAuth } from "~/context/AuthContext"
 import { env } from "~/env"
 import Loader from "./Loader"
 
@@ -23,6 +23,7 @@ const LoadingOverlay = () => {
 const AuthenticationOverlay = () => {
   const profile = useAccountStore((s) => s.profile)
   const router = useRouter()
+
   const { isAuthenticating, isAuthenticated } = useAuth()
 
   if (isAuthenticating) {

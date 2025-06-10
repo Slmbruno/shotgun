@@ -5,10 +5,9 @@ import "./globals.css"
 
 import { TooltipProvider } from "~/components/ui/Tooltip"
 
-import { AuthProvider } from "@shotgun/auth"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 
-import { env } from "~/env"
+import { AuthProvider } from "~/context/AuthContext"
 import TanstackQueryClientProvider from "../context/TanstackQueryClientProvider"
 import { ScreenWidthProvider } from "../context/useScreenWidthProvider"
 
@@ -111,19 +110,7 @@ export default function RootLayout({
         <TanstackQueryClientProvider>
           <TooltipProvider delayDuration={0}>
             <ScreenWidthProvider>
-              <AuthProvider
-                config={{
-                  domain: env.NEXT_PUBLIC_AUTH0_DOMAIN,
-                  clientId: env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
-                  audience: env.NEXT_PUBLIC_AUTH0_AUDIENCE,
-                  apiPath: env.NEXT_PUBLIC_API_URL,
-                  appUrl: env.NEXT_PUBLIC_APP_URL,
-                  landingUrl: env.NEXT_PUBLIC_LANDING_URL,
-                  redirectPathname: "/popup",
-                }}
-              >
-                {children}
-              </AuthProvider>
+              <AuthProvider>{children}</AuthProvider>
             </ScreenWidthProvider>
           </TooltipProvider>
         </TanstackQueryClientProvider>

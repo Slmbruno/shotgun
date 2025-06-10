@@ -1,0 +1,182 @@
+"use client"
+
+import React, {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import * as auth0 from "auth0-js"
+
+import { UserProfile } from "@shotgun/types/account"
+import handleApiResponse from "@shotgun/utils/api"
+import { useAccountStore } from "@shotgun/zustand"
+
+import { env } from "~/env"
+
+interface AuthContextType {
+  isAuthenticated: boolean
+  isAuthenticating: boolean
+  login: (connection?: string) => void
+  logout: () => void
+  webAuth: auth0.WebAuth
+}
+
+const AuthContext = createContext<AuthContextType | null>(null)
+
+interface AuthProviderProps {
+  children: ReactNode
+}
+
+export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+  const [authToken, setAuthToken] = useState<string | null>(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [isAuthenticating, setIsAuthenticating] = useState(true)
+
+  const accessToken = useSearchParams().get("access_token")
+
+  const router = useRouter()
+
+  const { setProfile } = useAccountStore((s) => s.actions)
+
+  const webAuth = new auth0.WebAuth({
+    responseType: "code",
+    scope: "openid profile email",
+    domain: env.NEXT_PUBLIC_AUTH0_DOMAIN,
+    audience: env.NEXT_PUBLIC_AUTH0_AUDIENCE,
+    clientID: env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
+    redirectUri: env.NEXT_PUBLIC_API_URL + "/auth0/callback",
+  })
+
+  const getUser = useCallback(
+    async (authToken: string) => {
+      async function fetchUser(authToken: string): Promise<UserProfile | null> {
+        const url = new URL(`${env.NEXT_PUBLIC_API_URL}/users/me`)
+
+        const res = await fetch(url.toString(), {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authToken}`,
+          },
+        })
+
+        return await handleApiResponse(res)
+      }
+
+      const user = await fetchUser(authToken)
+
+      if (!user) {
+        localStorage.removeItem("authToken")
+        setProfile(null)
+        setAuthToken(null)
+        setIsAuthenticated(false)
+        return
+      }
+
+      setProfile(user)
+      setAuthToken(authToken)
+      localStorage.setItem("authToken", authToken)
+      return user
+    },
+    [setProfile]
+  )
+
+  useEffect(() => {
+    setIsAuthenticating(true)
+
+    const initialize = async () => {
+      const params = new URLSearchParams(window.location.search)
+      const authToken = localStorage.getItem("authToken") ?? accessToken
+
+      if (!authToken) {
+        setIsAuthenticating(false)
+        return
+      }
+
+      try {
+        await getUser(authToken)
+
+        const newUrl = new URL(window.location.href)
+        newUrl.searchParams.delete("access_token")
+        window.history.replaceState({}, document.title, newUrl.toString())
+
+        setIsAuthenticated(true)
+        setIsAuthenticating(false)
+      } catch (e) {
+        console.log(e)
+        setProfile(null)
+        setAuthToken(null)
+        setIsAuthenticating(false)
+        params.delete("access_token")
+      }
+    }
+
+    void initialize()
+  }, [accessToken, authToken, getUser, setProfile])
+
+  const login = (connection?: string) => {
+    const width = 500
+    const height = 600
+    const left = (window.screen.width - width) / 2
+    const top = (window.screen.height - height) / 2
+
+    const popupUrl = connection ? `popup?connection=${connection}` : "popup"
+
+    window.open(popupUrl, "windowPopup", `width=${width},height=${height},left=${left},top=${top}`)
+
+    setIsAuthenticating(true)
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "access_token") {
+        const newAccessToken = e.newValue
+
+        if (!newAccessToken) return
+
+        try {
+          localStorage.removeItem("access_token")
+
+          router.push(`${window.location.origin}?access_token=${newAccessToken}`)
+
+          setIsAuthenticated(true)
+          setIsAuthenticating(false)
+        } catch (e) {
+          console.log(e)
+          setIsAuthenticating(false)
+        }
+      }
+    })
+  }
+
+  const logout = () => {
+    localStorage.removeItem("authToken")
+    setProfile(null)
+    setAuthToken(null)
+    setIsAuthenticated(false)
+
+    if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {
+      router.push(env.NEXT_PUBLIC_LANDING_URL)
+    } else {
+      router.push(env.NEXT_PUBLIC_APP_URL)
+      console.log("test")
+    }
+  }
+
+  return (
+    <AuthContext.Provider value={{ isAuthenticating, isAuthenticated, webAuth, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  )
+}
+
+export const useAuth = (): AuthContextType => {
+  const context = useContext(AuthContext)
+
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider")
+  }
+
+  return context
+}

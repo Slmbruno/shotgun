@@ -1,31 +1,17 @@
 import React from "react"
 import Image from "next/image"
-import { useTheme } from "next-themes"
 
-import { useAuth } from "@shotgun/auth"
-
-import { Button } from "./ui"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./ui/Dialog"
-
-const ShotgunLogo = () => {
-  const { theme } = useTheme()
-
-  return (
-    <Image
-      className="mx-auto"
-      alt="shotgun.fun-logo"
-      src={
-        theme === "light"
-          ? "/brand/logo/black.svg"
-          : theme === "acl-blue"
-            ? "/brand/logo/white.svg"
-            : "/brand/logo/green.svg"
-      }
-      height={80}
-      width={140}
-    />
-  )
-}
+import { useAuth } from "~/context/AuthContext"
+import Button from "./ui/Button"
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "./ui/Dialog"
 
 const LoginDialog = () => {
   const { login } = useAuth()
@@ -36,28 +22,45 @@ const LoginDialog = () => {
         <Button>Login</Button>
       </DialogTrigger>
 
-      <DialogContent closeButton={false} className="p-4">
-        <DialogHeader className="hidden">
-          <DialogTitle>Login</DialogTitle>
+      <DialogContent>
+        <Image
+          width={20}
+          height={20}
+          alt="shotgun.fun-logo"
+          className="mx-auto mt-6 mb-4"
+          src="/brand/favicon/32x32.png"
+        />
+
+        <DialogHeader className="border-none!">
+          <DialogTitle className="justify-center text-2xl font-medium">Sign In</DialogTitle>
+          <DialogDescription className="text-muted-foreground text-center">
+            *Sign in to access the most exciting web3 trading terminal.
+          </DialogDescription>
         </DialogHeader>
 
-        <ShotgunLogo />
+        <DialogBody className="mb-2 gap-4">
+          <Button variant="outline" onClick={() => login("google-oauth2")} className="w-full">
+            <Image width={16} height={16} alt="google" src="/Google.png" /> Continue with Google
+          </Button>
 
-        <p className="text-muted-foreground my-5 text-center">Login to continue</p>
+          <Button variant="outline" onClick={() => login("apple")} className="w-full">
+             Continue with Apple
+          </Button>
 
-        <Button
-          variant="outline"
-          onClick={() => login("google-oauth2")}
-          className="w-full rounded-full!"
-        >
-          <Image width={16} height={16} alt="google" src="/Google.png" />
-          Continue with Google
-        </Button>
+          <Button variant="outline" onClick={() => login("discord")} className="w-full">
+            <Image width={16} height={16} alt="google" src="/Discord.png" /> Continue with Discord
+          </Button>
+        </DialogBody>
 
-        <div className="text-muted-foreground mt-5 text-center">
-          By creating an account <span className="text-foreground underline">Terms of Service</span>{" "}
-          and
-          <span className="text-foreground underline"> Privacy Policy</span>
+        <div className="text-muted-foreground mb-5 text-center opacity-60">
+          By creating an account, you agree to Shotgun.fun's{" "}
+          <a className="underline" target="_blank" rel="noopener noreferrer" href="/privacy">
+            Privacy Policy
+          </a>{" "}
+          and{" "}
+          <a className="underline" target="_blank" rel="noopener noreferrer" href="/terms">
+            Terms of Service
+          </a>{" "}
         </div>
       </DialogContent>
     </Dialog>

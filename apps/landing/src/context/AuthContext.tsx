@@ -1,74 +1,92 @@
 "use client"
 
-import React, { createContext, ReactNode, useContext, useEffect, useState } from "react"
+import React, {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react"
+import { useRouter } from "next/navigation"
 import * as auth0 from "auth0-js"
 
 import { UserProfile } from "@shotgun/types/account"
 import handleApiResponse from "@shotgun/utils/api"
-import { useAccountStore } from "@shotgun/zustand"
 
-import type { AuthConfig } from "./config"
+import { env } from "~/env"
 
 interface AuthContextType {
+  isAlpha: boolean
+  authToken: string | null
   isAuthenticated: boolean
   isAuthenticating: boolean
+  webAuth: auth0.WebAuth
   login: (connection?: string) => void
   logout: () => void
-  config: AuthConfig
-  webAuth: auth0.WebAuth
 }
 
 const AuthContext = createContext<AuthContextType | null>(null)
 
 interface AuthProviderProps {
   children: ReactNode
-  config: AuthConfig
 }
 
-export const AuthProvider: React.FC<AuthProviderProps> = ({ children, config }) => {
+export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+  const [authToken, setAuthToken] = useState<string | null>(null)
+  const [isAlpha, setIsAlpha] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isAuthenticating, setIsAuthenticating] = useState(true)
 
-  const authToken = useAccountStore((s) => s.authToken)
-  const { setProfile, setAuthToken } = useAccountStore((s) => s.actions)
+  const router = useRouter()
 
   const webAuth = new auth0.WebAuth({
     responseType: "code",
     scope: "openid profile email",
-    domain: config.domain,
-    clientID: config.clientId,
-    redirectUri: config.apiPath + "/auth0/callback",
+    domain: env.NEXT_PUBLIC_AUTH0_DOMAIN,
+    audience: env.NEXT_PUBLIC_AUTH0_AUDIENCE,
+    clientID: env.NEXT_PUBLIC_AUTH0_CLIENT_ID,
+    redirectUri: env.NEXT_PUBLIC_API_URL + "/auth0/callback",
   })
 
-  async function setUser(authToken: string) {
-    const user = await fetchUser(authToken)
+  const getUser = useCallback(async (authToken: string) => {
+    async function fetchUser(accessToken: string): Promise<UserProfile | null> {
+      const url = new URL(`${env.NEXT_PUBLIC_API_URL}/users/me`)
 
-    if (!user) {
-      // TODO: handle this better
-      setProfile(null)
-      return
+      const res = await fetch(url.toString(), {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+      })
+
+      return await handleApiResponse(res)
     }
 
-    setProfile(user)
-    setAuthToken(authToken)
+    const user = await fetchUser(authToken)
 
-    return user
-  }
+    if (user) {
+      setAuthToken(authToken)
+      localStorage.setItem("authToken", authToken)
+      setIsAlpha(user.tags.includes("alpha"))
+      return user
+    }
+  }, [])
 
   useEffect(() => {
     setIsAuthenticating(true)
 
-    const getUser = async () => {
+    const initialize = async () => {
       const params = new URLSearchParams(window.location.search)
-      const accessToken = authToken ?? params.get("access_token")
+      const authToken = localStorage.getItem("authToken") ?? params.get("access_token")
 
-      if (!accessToken) {
+      if (!authToken) {
         setIsAuthenticating(false)
         return
       }
 
       try {
-        await setUser(accessToken)
+        await getUser(authToken)
 
         const newUrl = new URL(window.location.href)
         newUrl.searchParams.delete("access_token")
@@ -78,15 +96,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, config }) 
         setIsAuthenticating(false)
       } catch (e) {
         console.log(e)
-        setProfile(null)
-        setAuthToken(null)
         setIsAuthenticating(false)
         params.delete("access_token")
       }
     }
 
-    void getUser()
-  }, [authToken])
+    void initialize()
+  }, [getUser])
 
   const login = (connection?: string) => {
     const width = 500
@@ -108,14 +124,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, config }) 
 
         void (async () => {
           try {
-            const user = await setUser(newAccessToken)
+            const user = await getUser(newAccessToken)
 
             localStorage.removeItem("access_token")
 
             if (user?.tags.includes("alpha")) {
-              window.location.href = `${config.appUrl}?access_token=${newAccessToken}`
+              router.push(`${env.NEXT_PUBLIC_APP_URL}?access_token=${newAccessToken}`)
             } else {
-              window.location.href = `${config.landingUrl}/waitlist`
+              router.push(`${env.NEXT_PUBLIC_LANDING_URL}/waitlist`)
             }
 
             setIsAuthenticated(true)
@@ -130,28 +146,23 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children, config }) 
   }
 
   const logout = () => {
-    setProfile(null)
+    localStorage.removeItem("authToken")
     setAuthToken(null)
     setIsAuthenticated(false)
-    window.location.href = config.landingUrl
-  }
-
-  async function fetchUser(accessToken: string): Promise<UserProfile | null> {
-    const url = new URL(`${config.apiPath}/users/me`)
-
-    const res = await fetch(url.toString(), {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-      },
-    })
-
-    return await handleApiResponse(res)
+    router.push(env.NEXT_PUBLIC_LANDING_URL)
   }
 
   return (
     <AuthContext.Provider
-      value={{ isAuthenticating, isAuthenticated, config, webAuth, login, logout }}
+      value={{
+        isAuthenticating,
+        authToken,
+        isAuthenticated,
+        isAlpha,
+        webAuth,
+        login,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>

@@ -13,8 +13,8 @@ import Header from "~/components/Header"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
-import { useAccountStore } from "@shotgun/zustand"
 
+import { useAuth } from "~/context/AuthContext"
 import { env } from "~/env"
 
 const LockAndKey = () => (
@@ -43,17 +43,18 @@ const Key = () => (
 
 const Waitlist = () => {
   const router = useRouter()
-  const profile = useAccountStore((s) => s.profile)
 
-  const { data, isLoading } = useAffiliateQuery(env.NEXT_PUBLIC_API_URL)
+  const { isAlpha, authToken } = useAuth()
 
-  const { data: waitingListData, isLoading: isWaitingListLoading } = useWaitingListQuery()
+  const { data, isLoading } = useAffiliateQuery(env.NEXT_PUBLIC_API_URL, authToken)
+
+  const { data: waitingListData, isLoading: isWaitingListLoading } = useWaitingListQuery(authToken)
 
   useEffect(() => {
-    if (!isLoading && profile?.tags.includes("alpha")) {
+    if (!isLoading && isAlpha) {
       router.replace("/")
     }
-  }, [profile, router, isLoading])
+  }, [router, isLoading, isAlpha])
 
   const referralCode = `${window.location.origin}?referral_code=${data?.affiliate_code ?? ""}`
 

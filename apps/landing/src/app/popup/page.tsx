@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation"
 
 import Loader from "~/components/ui/Loader"
 
-import { useAuth } from "@shotgun/auth"
+import { useAuth } from "~/context/AuthContext"
 
 export default function PopupCallback() {
   const { webAuth } = useAuth()

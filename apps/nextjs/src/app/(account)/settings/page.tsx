@@ -44,6 +44,7 @@ const GeneralSettingsPage = () => {
   const { theme, setTheme } = useTheme()
 
   const profile = useAccountStore((s) => s.profile)
+  const authToken = useAccountStore((s) => s.authToken)
   const dateFormatState = useAccountStore((s) => s.dateFormat)
 
   const { formatDate, updateCurrency } = useAccountStore((s) => s.actions)
@@ -53,7 +54,7 @@ const GeneralSettingsPage = () => {
 
   const currency = useAccountStore((s) => s.currency)
 
-  const affiliateQuery = useAffiliateQuery(apiBaseUrl)
+  const affiliateQuery = useAffiliateQuery(apiBaseUrl, authToken ?? "")
 
   const [selectedCurrency, setSelectedCurrency] = useState<Currency>({
     currency_id: currency.id ?? "",

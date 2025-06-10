@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
 import handleApiResponse from "@shotgun/utils/api"
-import { useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
 
@@ -11,10 +10,9 @@ type WaitingListResponse = {
   referrals_count: number
 }
 
-const useWaitingListQuery = () => {
-  const authToken = useAccountStore((s) => s.authToken)
-
+const useWaitingListQuery = (authToken: string | null) => {
   return useQuery<WaitingListResponse>({
+    queryKey: ["waiting-list"],
     queryFn: async () => {
       const url = new URL(`${env.NEXT_PUBLIC_API_URL}/early-access/waiting-list`)
 
@@ -28,7 +26,6 @@ const useWaitingListQuery = () => {
 
       return handleApiResponse(res)
     },
-    queryKey: ["waiting-list"],
     enabled: !!authToken,
   })
 }

@@ -1,8 +1,7 @@
 import React from "react"
 import Image from "next/image"
 
-import { useAuth } from "@shotgun/auth"
-
+import { useAuth } from "~/context/AuthContext"
 import Button from "./ui/Button"
 import {
   Dialog,

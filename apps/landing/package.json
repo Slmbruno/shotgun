@@ -19,7 +19,6 @@
     "@shotgun/hooks": "workspace:*",
     "@shotgun/types": "workspace:*",
     "@shotgun/utils": "workspace:*",
-    "@shotgun/zustand": "workspace:*",
     "@t3-oss/env-nextjs": "catalog:",
     "lucide-react": "catalog:",
     "next": "15.3.0",

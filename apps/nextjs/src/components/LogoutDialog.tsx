@@ -1,11 +1,9 @@
 import React from "react"
 import { LogOut } from "lucide-react"
 
-import { useAuth } from "@shotgun/auth"
-
+import { useAuth } from "~/context/AuthContext"
 import { Button } from "./ui"
 import {
-  Dialog,
   DialogBody,
   DialogClose,
   DialogContent,
@@ -14,41 +12,38 @@ import {
   DialogTitle,
 } from "./ui/Dialog"
 
-type Props = {
-  open: boolean
-  onOpenChange: () => void
-}
-
-const LogoutDialog = ({ open, onOpenChange }: Props) => {
+const LogoutDialog = () => {
   const { logout } = useAuth()
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent aria-describedby={undefined}>
-        <DialogHeader>
-          <DialogTitle>
-            <LogOut className="stroke-muted-foreground size-4" />
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>
+          <LogOut className="stroke-muted-foreground size-4" />
+          Logout
+        </DialogTitle>
+      </DialogHeader>
+
+      <DialogBody>
+        <p>You will lose all custom settings you might have set this far.</p>
+      </DialogBody>
+
+      <DialogFooter>
+        <DialogClose asChild>
+          <Button variant="outline">Cancel</Button>
+        </DialogClose>
+        <DialogClose asChild>
+          <Button
+            variant="destructive"
+            onClick={() => {
+              logout()
+            }}
+          >
             Logout
-          </DialogTitle>
-        </DialogHeader>
-
-        <DialogBody>
-          <p>You will lose all custom settings you might have set this far.</p>
-        </DialogBody>
-
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
-          </DialogClose>
-
-          <DialogClose asChild>
-            <Button variant="destructive" onClick={() => logout()}>
-              Logout
-            </Button>
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          </Button>
+        </DialogClose>
+      </DialogFooter>
+    </DialogContent>
   )
 }
 

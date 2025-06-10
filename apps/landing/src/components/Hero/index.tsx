@@ -5,8 +5,8 @@ import { ArrowRight, ArrowUpRight, Mouse, User2 } from "lucide-react"
 import { useWaitingListQuery } from "~/hooks"
 
 import { cn } from "@shotgun/utils"
-import { useAccountStore } from "@shotgun/zustand"
 
+import { useAuth } from "~/context/AuthContext"
 import { env } from "~/env"
 import Header from "../Header"
 import LoginDialog from "../LoginDialog"
@@ -16,7 +16,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 import MarketLogo from "./MarketLogo"
 
 const EnterAppButton = ({ className }: { className?: string }) => {
-  const authToken = useAccountStore((s) => s.authToken)
+  const { authToken } = useAuth()
 
   return (
     <Link href={`${env.NEXT_PUBLIC_APP_URL}?access_token=${authToken}`}>
@@ -46,11 +46,11 @@ export const WaitlistButton = ({
   header?: boolean
   className?: string
 }) => {
-  const profile = useAccountStore((s) => s.profile)
+  const { authToken, isAlpha } = useAuth()
 
-  const { data: waitingListData } = useWaitingListQuery()
+  const { data: waitingListData } = useWaitingListQuery(authToken)
 
-  if (profile?.tags.includes("alpha")) {
+  if (isAlpha) {
     return <EnterAppButton className={className} />
   }
 
@@ -71,7 +71,7 @@ export const WaitlistButton = ({
 }
 
 const Hero = () => {
-  const { profile } = useAccountStore()
+  const { isAuthenticated } = useAuth()
 
   return (
     <section className="relative flex h-svh w-svw flex-col bg-[url(/Hero/640_1000.jpg)] bg-cover bg-center bg-repeat-space px-3 py-4 md:bg-[url(/Hero/640_800.jpg)] lg:bg-[url(/Hero/1536_1024.jpg)] lg:p-12 2xl:bg-[url(/Hero/4k_2667.jpg)]">
@@ -87,7 +87,7 @@ const Hero = () => {
           <span className="font-bold">THE COPY TRADING TERMINAL</span> OF WEB3
         </p>
 
-        {profile?.email ? (
+        {isAuthenticated ? (
           <WaitlistButton />
         ) : (
           <LoginDialog>

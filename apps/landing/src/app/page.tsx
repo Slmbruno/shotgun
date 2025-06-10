@@ -15,9 +15,9 @@ import Section1 from "~/components/Section1"
 import { DialogTrigger } from "~/components/ui/Dialog"
 import Loader from "~/components/ui/Loader"
 
-import { useAuth } from "@shotgun/auth"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
-import { useAccountStore } from "@shotgun/zustand"
+
+import { useAuth } from "~/context/AuthContext"
 
 const Tag = ({ name }: { name: string }) => {
   return (
@@ -29,8 +29,7 @@ const Tag = ({ name }: { name: string }) => {
 }
 
 function Home() {
-  const { profile } = useAccountStore()
-  const { isAuthenticating } = useAuth()
+  const { isAuthenticating, isAuthenticated } = useAuth()
 
   return (
     <div className="relative flex h-full min-h-svh w-full flex-col gap-28 overflow-hidden font-[family-name:var(--font-geist-sans)] lg:gap-36 xl:gap-44">
@@ -135,7 +134,7 @@ function Home() {
               <Image src="/Telegram.svg" alt="Telegram" width={20} height={20} />{" "}
             </Link>
 
-            {profile?.email ? (
+            {isAuthenticated ? (
               <WaitlistButton />
             ) : (
               <LoginDialog>

@@ -94,7 +94,7 @@ const ReferralsPage = () => {
   )
   const authToken = useAccountStore((s) => s.authToken)
 
-  const affiliateQuery = useAffiliateQuery(apiBaseUrl)
+  const affiliateQuery = useAffiliateQuery(apiBaseUrl, authToken ?? "")
   const userTotalStatsQuery = useReferralStatsQuery(apiBaseUrl)
   const usersTimeSeriesQuery = useUserRegistersTimeSeriesQuery(apiBaseUrl, { tier })
   const ordersTimeSeriesQuery = useUserTransactionsTimeSeriesQuery(apiBaseUrl, { tier })
