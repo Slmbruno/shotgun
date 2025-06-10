@@ -44,7 +44,13 @@ export interface ButtonProps
   asChild?: boolean
 }
 
-const Button = ({ className, variant, size, asChild = false, ...props }: ButtonProps) => {
+const Button = ({
+  className,
+  variant,
+  size,
+  asChild = false,
+  ...props
+}: ButtonProps & React.RefAttributes<HTMLButtonElement>) => {
   const Comp = asChild ? Slot : "button"
 
   return <Comp className={cn(buttonVariants({ variant, size, className }))} {...props} />
