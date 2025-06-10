@@ -28,8 +28,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Shotgun.fun",
-  description: "Trade like a pro",
+  title: "Shotgun - Your Crypto Trading Terminal",
+  description:
+    "Discover top traders, copy trade them and invest in the next moonshots. Join now and get cashback on every trade. Low fees, fast execution trading bot.",
   keywords: [
     "Shotgun.fun",
     "Shotgun",
