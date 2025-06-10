@@ -32,15 +32,16 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const [authToken, setAuthToken] = useState<string | null>(null)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isAuthenticating, setIsAuthenticating] = useState(true)
 
   const accessToken = useSearchParams().get("access_token")
 
+  const authToken = useAccountStore((s) => s.authToken)
+
   const router = useRouter()
 
-  const { setProfile } = useAccountStore((s) => s.actions)
+  const { setProfile, setAuthToken } = useAccountStore((s) => s.actions)
 
   const webAuth = new auth0.WebAuth({
     responseType: "code",
@@ -81,7 +82,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       localStorage.setItem("authToken", authToken)
       return user
     },
-    [setProfile]
+    [setAuthToken, setProfile]
   )
 
   useEffect(() => {
@@ -89,15 +90,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     const initialize = async () => {
       const params = new URLSearchParams(window.location.search)
-      const authToken = localStorage.getItem("authToken") ?? accessToken
+      const auth_token = authToken ?? accessToken
 
-      if (!authToken) {
+      if (!auth_token) {
         setIsAuthenticating(false)
         return
       }
 
       try {
-        await getUser(authToken)
+        await getUser(auth_token)
 
         const newUrl = new URL(window.location.href)
         newUrl.searchParams.delete("access_token")
@@ -115,7 +116,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     void initialize()
-  }, [accessToken, authToken, getUser, setProfile])
+  }, [accessToken, setAuthToken, getUser, setProfile, authToken])
 
   const login = (connection?: string) => {
     const width = 500
