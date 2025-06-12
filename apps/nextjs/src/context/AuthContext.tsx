@@ -124,7 +124,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const left = (window.screen.width - width) / 2
     const top = (window.screen.height - height) / 2
 
-    const popupUrl = connection ? `popup?connection=${connection}` : "popup"
+    const popupUrl = `${window.location.origin}/popup${connection ? `?connection=${connection}` : ""}`
 
     window.open(popupUrl, "windowPopup", `width=${width},height=${height},left=${left},top=${top}`)
 
