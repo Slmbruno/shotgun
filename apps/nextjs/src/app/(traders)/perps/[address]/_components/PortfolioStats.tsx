@@ -1,15 +1,14 @@
-import React from "react"
+import React, { useMemo } from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useAllocation, useBalances, usePulsarApi } from "@shotgun/hooks/pulsar"
+import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 
 import { Card, CardContent } from "~/components/Card"
 import { Image, Skeleton } from "~/components/ui"
 
 import { CHAINS } from "@shotgun/constants/chains"
 import { ChainKeys } from "@shotgun/types/chains"
-import { formatPercentage } from "@shotgun/utils/format"
 
 import { env } from "~/env"
 import PieChart from "./PieChart"
@@ -22,15 +21,35 @@ type Props = {
 const PortfolioStats = ({ traderAddress, chains }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data, isLoading } = usePulsarApi(
+  const { data: walletBalances, isLoading } = useGetSolanaWalletTokenBalancesQuery(
     env.NEXT_PUBLIC_PULSAR_API_URL,
-    traderAddress,
-    chains,
-    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN
+    {
+      address: traderAddress,
+      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
+    }
   )
 
-  const allocation = useAllocation(data.tokens.stats, data.integrations.stats)
-  const { totalAssets, totalTokens } = useBalances(data.tokens.stats, data.integrations.stats)
+  const { tokenData, totalAssetsValue } = useMemo(() => {
+    const parsedData = Object.entries(walletBalances || {}).map(([_, value]) => {
+      const usdValue = value.price * Number(value.balance)
+
+      return { denom: value.metadata.symbol, usdValue, amount: Number(value.balance) }
+    })
+
+    const totalAssetsValue = parsedData.reduce((acc, curr) => acc + curr.usdValue, 0)
+
+    const mappedEntries = parsedData
+      .sort((a, b) => b.usdValue - a.usdValue)
+      .slice(0, 6)
+      .map((entry) => ({
+        ...entry,
+        x: entry.amount,
+        y: entry.usdValue,
+        label: entry.denom,
+      }))
+
+    return { tokenData: mappedEntries, totalAssetsValue }
+  }, [walletBalances])
 
   return (
     <Card className="size-full">
@@ -38,7 +57,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
         <div>
           <div className="mb-3 flex items-center justify-between font-medium whitespace-nowrap">
             <div className="flex items-center gap-2">
-              <p>Portfolio Balance</p>
+              <p>Portfolio Token Balances</p>
 
               <div className="flex items-center gap-1">
                 {chains.map((chain) => (
@@ -53,42 +72,10 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
                 ))}
               </div>
             </div>
-            {isLoading ? <Skeleton className="h-4 w-14" /> : <p>{formatCurrency(totalAssets)}</p>}
-          </div>
-
-          <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-            <p className="text-muted-foreground">Wallet Tokens</p>
-
             {isLoading ? (
-              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-4 w-14" />
             ) : (
-              <p className="text-muted-foreground">
-                <span className="text-muted-foreground mr-2">
-                  ({formatPercentage(totalTokens !== 0 ? (totalTokens / totalAssets) * 100 : 0)})
-                </span>
-                {formatCurrency(totalTokens)}
-              </p>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-4 whitespace-nowrap">
-            <p className="text-muted-foreground">DeFi Holdings</p>
-
-            {isLoading ? (
-              <Skeleton className="h-4 w-24" />
-            ) : (
-              <p className="text-muted-foreground">
-                <span className="text-muted-foreground mr-2">
-                  (
-                  {formatPercentage(
-                    totalAssets - totalTokens !== 0
-                      ? ((totalAssets - totalTokens) / totalAssets) * 100
-                      : 0
-                  )}
-                  )
-                </span>
-                {formatCurrency(totalAssets - totalTokens)}
-              </p>
+              <p>{formatCurrency(totalAssetsValue)}</p>
             )}
           </div>
         </div>
@@ -107,11 +94,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
             </a>
           </div>
 
-          <PieChart
-            data={allocation.tokens}
-            totalValue={allocation.totalValue}
-            isLoading={isLoading}
-          />
+          <PieChart data={tokenData} totalValue={totalAssetsValue} isLoading={isLoading} />
         </div>
       </CardContent>
     </Card>

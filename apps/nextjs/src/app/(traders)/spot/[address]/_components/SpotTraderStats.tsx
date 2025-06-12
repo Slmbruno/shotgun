@@ -123,22 +123,23 @@ const SpotTraderStats = ({ address }: { address: string }) => {
           <div className="flex flex-1 flex-col gap-2.5">
             <div className="flex-1">
               <p className="text-muted-foreground text-xs">Unr. PnL</p>
+              <div className="flex items-center gap-2">
+                {unrStatsQuery.isLoading ? (
+                  <Skeleton className="flex h-4 w-32" />
+                ) : (
+                  <Cell value={unrStatsQuery.data?.unrealized_pnl} />
+                )}
 
-              {unrStatsQuery.isLoading ? (
-                <Skeleton className="flex h-4 w-32" />
-              ) : (
-                <Cell value={unrStatsQuery.data?.unrealized_pnl} />
-              )}
-            </div>
-
-            <div>
-              <p className="text-muted-foreground text-xs">Unr. ROI</p>
-
-              {unrStatsQuery.isLoading ? (
-                <Skeleton className="flex h-4 w-32" />
-              ) : (
-                <Cell percentage value={unrStatsQuery.data?.unrealized_roi} />
-              )}
+                <p className="text-muted-foreground text-xs">
+                  (
+                  {unrStatsQuery.isLoading ? (
+                    <Skeleton className="flex h-4 w-32" />
+                  ) : (
+                    <Cell percentage value={unrStatsQuery.data?.unrealized_roi} />
+                  )}
+                  )
+                </p>
+              </div>
             </div>
 
             <div>

@@ -27,7 +27,7 @@ const Cell = ({
   const { formatCurrency } = useCurrencyFormatter()
 
   if (value !== 0 && !value) {
-    return <p className={cn("text-muted-foreground", className)}>--/--</p>
+    return <span className={cn("text-muted-foreground", className)}>--/--</span>
   }
 
   const numberValue = Number(value)
@@ -38,7 +38,7 @@ const Cell = ({
 
   if (colorCoded)
     return (
-      <p
+      <span
         className={cn(
           {
             "text-destructive-foreground": numberValue < 0,
@@ -49,10 +49,10 @@ const Cell = ({
         )}
       >
         {formattedVal}
-      </p>
+      </span>
     )
 
-  return <p className={className}>{formattedVal}</p>
+  return <span className={className}>{formattedVal}</span>
 }
 
 export default Cell
