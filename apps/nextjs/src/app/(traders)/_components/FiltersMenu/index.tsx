@@ -4,14 +4,8 @@ import React, { useMemo, useState } from "react"
 import { usePathname } from "next/navigation"
 import { Filter as FilterIcon } from "lucide-react"
 import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
-import {
-  parseAsArrayOf,
-  parseAsBoolean,
-  parseAsInteger,
-  parseAsStringEnum,
-  parseAsStringLiteral,
-  useQueryStates,
-} from "nuqs"
+
+import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
 
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -30,7 +24,6 @@ import { Filter, Filters } from "@shotgun/types/filters"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey } from "@shotgun/types/spot"
 
-import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FilterItem from "./FilterItem"
 import ProtocolsPopover from "./ProtocolsPopover"
@@ -57,23 +50,14 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   onSubmit,
   defaults,
 }: Props<T>) => {
-  const pathname = usePathname()
+  const [{ openOrders, tier, protocols }, setParams] = usePerpsQueryState()
 
-  const isSpot = pathname.includes("spot")
-
-  const [{ openOrders, tier, protocols }, setParams] = useQueryStates({
-    // TODO
-    page: parseAsInteger.withDefault(0),
-    openOrders: parseAsBoolean.withDefault(false),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(isSpot ? Tier.WEEK : Tier.ALL_TIME),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
-      envEnabledProtocols.filter((entry) => entry !== ProtocolKeys.HYPERLIQUID)
-    ),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-  })
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
   const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
+
+  const pathname = usePathname()
+  const isSpot = pathname.includes("spot")
 
   const isDesktop = useIsDesktop()
 
