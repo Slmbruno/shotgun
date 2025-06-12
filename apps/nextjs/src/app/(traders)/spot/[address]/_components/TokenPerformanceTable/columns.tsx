@@ -112,14 +112,25 @@ export const columns = [
     enableSorting: false,
     header: () => <MinMaxPopver title="Buy (Avg.)" />,
     cell: ({ row }) => (
-      <div className="text-muted-foreground text-end">
-        <p>{formatAmount(row.original.avg_buy_amount, { abbreviate: true })}</p>
-        <Cell
-          colorCoded={false}
-          value={row.original.avg_buy_price}
-          decimals={2}
-          className="text-muted-foreground"
-        />
+      <div>
+        <p>
+          Bought:{" "}
+          <Cell
+            colorCoded={false}
+            value={row.original.buy_amount * row.original.avg_buy_price}
+            decimals={2}
+          />
+        </p>
+        <p>Amount: {formatAmount(row.original.buy_amount, { abbreviate: true })}</p>
+        <p className="text-muted-foreground">
+          Price:{" "}
+          <Cell
+            colorCoded={false}
+            value={row.original.avg_buy_price}
+            decimals={2}
+            className="text-muted-foreground"
+          />
+        </p>
       </div>
     ),
   }),
@@ -128,14 +139,25 @@ export const columns = [
     enableSorting: false,
     header: () => <MinMaxPopver title="Sell (Avg.)" />,
     cell: ({ row }) => (
-      <div className="text-muted-foreground text-end">
-        <p>{formatAmount(row.original.avg_sell_amount, { abbreviate: true })}</p>
-        <Cell
-          colorCoded={false}
-          value={row.original.avg_sell_price}
-          decimals={2}
-          className="text-muted-foreground"
-        />
+      <div>
+        <p>
+          Sold:{" "}
+          <Cell
+            colorCoded={false}
+            value={row.original.sell_amount * row.original.avg_sell_price}
+            decimals={2}
+          />
+        </p>
+        <p>Amount: {formatAmount(row.original.sell_amount, { abbreviate: true })}</p>
+        <p className="text-muted-foreground">
+          Price:{" "}
+          <Cell
+            colorCoded={false}
+            value={row.original.avg_sell_price}
+            decimals={2}
+            className="text-muted-foreground"
+          />
+        </p>
       </div>
     ),
   }),
@@ -156,7 +178,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: "Actions",
+    id: "Actions",
     cell: () => (
       <div
         className="text-muted-foreground flex items-center gap-3"
