@@ -18,7 +18,8 @@ const SizeCell = ({ row }: Props) => {
       <p className="text-muted-foreground text-xs">
         {formatAmount(row.original.size / row.original.entry_price, {
           precision: 2,
-        })}
+        })}{" "}
+        {row.original.index_token.denom}
       </p>
     </div>
   )
