@@ -6,8 +6,10 @@ import { useRouter } from "next/navigation"
 import { ChevronDown, Wallet } from "lucide-react"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
+import usePortfolioBalances from "~/hooks/usePortfolioBalances"
 
 import { cn } from "@shotgun/utils"
+import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
@@ -22,11 +24,13 @@ const WalletsDropdown = () => {
   const profile = useAccountStore((s) => s.profile)
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
-
   const { setPrimaryWallet, setActiveWallet } = useAccountStore((s) => s.actions)
+
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
-  // todo: this is a hack to set the primary wallet and active wallet when the user has no wallets
+  const { totalSolAmount } = usePortfolioBalances(wallets?.map((wallet) => wallet.address) ?? [])
+
+  // TODO: this is a hack to set the primary wallet and active wallet when the user has no wallets
   useEffect(() => {
     if (!wallets || wallets.length === 0) return
 
@@ -55,7 +59,7 @@ const WalletsDropdown = () => {
 
           <div className="hidden items-center lg:flex">
             <p className="text-muted-foreground mx-2">·</p>
-            <p className="text-destructive font-medium">102 SOL</p>
+            <p className="font-medium">{formatAmount(totalSolAmount, { precision: 3 })} SOL</p>
           </div>
         </div>
       </button>

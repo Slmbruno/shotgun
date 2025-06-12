@@ -22,7 +22,8 @@
     "./timeSeries": "./src/timeSeries.ts",
     "./protocols": "./src/protocols.ts",
     "./currencies": "./src/currencies.ts",
-    "./hyperliquid": "./src/hyperliquid.ts"
+    "./hyperliquid": "./src/hyperliquid.ts",
+    "./swap": "./src/swap/index.ts"
   },
   "license": "MIT",
   "scripts": {

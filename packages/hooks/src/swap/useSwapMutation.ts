@@ -27,9 +27,9 @@ const useSwapMutation = (baseUrl: string) => {
     }
   >({
     mutationFn: async ({ wallet_address, from_token, to_token, amount }) => {
-      const url = new URL(`${baseUrl}/execution/api/orgs/${orgId}/users/${userId}/swap/single`)
+      const url = new URL(`${baseUrl}/orgs/${orgId}/users/${userId}/swap/single`)
 
-      const { antiMEV, bribe, slippage, prioFee } = presets[selectedPreset]
+      const { antiMEV, bribe, slippage, prioFee, autoFee, maxFee } = presets[selectedPreset]
 
       url.searchParams.set("wallet_address", wallet_address)
       url.searchParams.set("from_token", from_token)
@@ -39,6 +39,27 @@ const useSwapMutation = (baseUrl: string) => {
 
       const isbloxroute = bribe >= 0.001 && !antiMEV
 
+      let computedPrioFee = prioFee * 10 ** 9
+
+      if (autoFee) {
+        const res = await fetch(`${baseUrl}/transactions/recommended_fee`, {
+          headers: {
+            accept: "application/json",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authToken}`,
+          },
+        })
+
+        const data = (await res.json()) as { recommended_medium_fee: number }
+        const recommendedFee = data.recommended_medium_fee
+        const maxFeeConverted = maxFee ? maxFee * 10 ** 9 : undefined
+        if (!maxFeeConverted || recommendedFee < maxFeeConverted) {
+          computedPrioFee = recommendedFee
+        } else {
+          computedPrioFee = maxFeeConverted
+        }
+      }
+
       const res = await fetch(url.toString(), {
         method: "POST",
         headers: {
@@ -47,7 +68,7 @@ const useSwapMutation = (baseUrl: string) => {
           Authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({
-          gas_price: prioFee * 10 ** 9,
+          gas_price: computedPrioFee,
           gas_limit: 0,
           // blockhash: "string",
           use_jito: antiMEV,

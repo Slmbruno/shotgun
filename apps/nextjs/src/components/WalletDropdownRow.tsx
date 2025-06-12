@@ -1,14 +1,13 @@
 import React from "react"
 import { Star } from "lucide-react"
 
-import { useSolTokenBalances } from "@shotgun/hooks/pulsar"
+import { useWalletBalances } from "~/hooks"
 
 import { Wallet } from "@shotgun/types/account"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { env } from "~/env"
 import Identicon from "./Identicon"
 import { Checkbox } from "./ui"
 import CopyButton from "./ui/CopyButton"
@@ -23,11 +22,7 @@ const WalletDropdownRow = ({ wallet }: Props) => {
 
   const setActiveWallet = useAccountStore((s) => s.actions.setActiveWallet)
 
-  const { totalSolAmount } = useSolTokenBalances(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN ?? "",
-    wallet.address
-  )
+  const { totalSolAmount } = useWalletBalances(wallet.address)
 
   return (
     <div

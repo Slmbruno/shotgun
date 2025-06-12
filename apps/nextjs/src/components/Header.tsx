@@ -66,6 +66,7 @@ const ShotgunLogo = () => {
       }
       height={80}
       width={140}
+      className="shrink-0"
     />
   )
 }
@@ -279,6 +280,7 @@ const Header = () => {
           <FeatureEnabled featureFlag="DEV_ENV">
             <NotificationsDialog />
           </FeatureEnabled>
+
           <AccountMenu />
         </div>
       </header>

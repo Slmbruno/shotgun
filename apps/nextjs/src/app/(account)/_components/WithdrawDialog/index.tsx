@@ -6,7 +6,7 @@ import { toast } from "sonner"
 import { z } from "zod"
 
 import { useSolNativeTransferMutation } from "@shotgun/hooks/execution"
-import { useSolTokenBalances } from "@shotgun/hooks/pulsar"
+import { useWalletBalances } from "~/hooks"
 
 import Loader from "~/components/Loader"
 import { Button, Image, Input, Separator } from "~/components/ui"
@@ -35,7 +35,6 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
-import { env } from "~/env"
 import WalletSelectPopover from "./WalletSelectPopover"
 
 const SOL_FEE = 0.000005 // 5000 lamports
@@ -71,11 +70,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
 
   const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
 
-  const { totalSolAmount } = useSolTokenBalances(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN ?? "",
-    wallet.address
-  )
+  const { totalSolAmount } = useWalletBalances(wallet.address)
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     try {

@@ -1,26 +1,25 @@
-import React, { useState } from "react"
-import { ChevronDown, Search } from "lucide-react"
+import React, { useId, useState } from "react"
+import { ChevronDown, Search, X } from "lucide-react"
 
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
 import { useTokensSearchQuery } from "@shotgun/hooks/swap"
 
 import Loader from "~/components/Loader"
-import { Button, Image, Input } from "~/components/ui"
-import { buttonVariants } from "~/components/ui/Button"
+import { Button, Image, Input, Separator } from "~/components/ui"
 import {
   Dialog,
   DialogBody,
   DialogContent,
-  DialogHeader,
+  DialogDescription,
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { ExecutionToken } from "@shotgun/types/execution"
-import { cn } from "@shotgun/utils"
+import { SwapToken } from "@shotgun/types/swap"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { apiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 export type BuyToken = {
   denom: string
@@ -33,136 +32,172 @@ export type BuyToken = {
 }
 
 type Props = {
-  className?: string
-  tokenData: ExecutionToken[]
+  type: "sell" | "buy"
+  token: SwapToken | null
+  tokens: SwapToken[]
+  pairToken: SwapToken | null
   switchTokens: () => void
-  pairToken: BuyToken
-  tokenPrices: Record<string, number>
-  walletBalances: Record<string, number>
-  token: BuyToken
-  onSubmit: (token: BuyToken) => void
+  onSubmit: (token: SwapToken) => void
+  isLoading: boolean
 }
 
 const TokenSelectDialog = ({
-  tokenData,
-  tokenPrices,
-  walletBalances,
+  type,
   token,
+  tokens,
+  pairToken,
   onSubmit,
   switchTokens,
-  pairToken,
+  isLoading,
 }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState("")
+  const [page] = useState(1)
 
+  const id = useId()
+
+  const isDesktop = useIsDesktop()
   const debouncedInput = useDebounce(search, 500)
 
-  const { data: searchResults, isLoading } = useTokensSearchQuery(apiBaseUrl, debouncedInput)
+  const { data: searchResults } = useTokensSearchQuery(executionApiBaseUrl, debouncedInput, page)
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const getTokenAmount = (token: ExecutionToken) => {
-    return walletBalances[token.address ?? token.denom] ?? 0
-  }
-
-  const checkTokenPair = (token: ExecutionToken) => {
-    if (token.address === pairToken.address || token.denom === pairToken.denom) {
+  const checkTokenPair = (address: string, token: SwapToken) => {
+    if (address === pairToken?.address || token.denom === pairToken?.denom) {
       switchTokens()
 
       return
     }
-
-    onSubmit({
-      denom: token.denom,
-      market: token.name,
-      address: token.address ?? "",
-      amount: getTokenAmount(token),
-      price: tokenPrices[token.address ?? token.denom] ?? 0,
-      image: undefined,
-      priceChange: token.coingecko_data?.price_change_1d ?? null,
-    })
+    console.log(token)
+    onSubmit(token)
     setIsOpen(false)
+  }
+
+  const handleOpenChange = () => {
+    setIsOpen(!isOpen)
+    setSearch("")
   }
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger
-        className={cn(buttonVariants({ variant: "outline" }), "h-10 w-32 justify-between")}
-      >
-        <div className="flex items-center gap-2">
-          <Image src={token.image} alt="" className="size-6 shrink-0 rounded-full" />
-          {token.denom}
-        </div>
+      <DialogTrigger className="bg-input hover:bg-secondary flex shrink-0 items-center justify-between gap-2 rounded-xl p-2">
+        {token ? (
+          <div className="flex items-center gap-2">
+            <Image
+              src={token.image}
+              alt=""
+              className="border-border size-6 shrink-0 rounded-full border"
+            />
+            <p className="text-base font-semibold">{token.denom}</p>
+          </div>
+        ) : (
+          <p className="text-muted-foreground">Select a token</p>
+        )}
+
         <ChevronDown className="stroke-muted-foreground size-4" />
       </DialogTrigger>
 
-      <DialogContent width="md">
-        <DialogHeader>
-          <DialogTitle>Select a token</DialogTitle>
-        </DialogHeader>
+      <DialogContent closeButton={false} width={isDesktop ? "md" : "mobile"}>
+        <DialogTitle className="sr-only hidden">Select a token</DialogTitle>
+        <DialogDescription className="hidden"></DialogDescription>
 
-        <DialogBody className="h-[700px] gap-5">
-          <Input
-            className="w-full border-none hover:bg-transparent"
-            prefix={<Search size={16} className="stroke-muted-foreground" />}
-            placeholder="Search by token or address"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+        <DialogBody className="h-[500px] !p-0">
+          <div className="relative p-2">
+            <Input
+              id={id}
+              className="peer text-muted-foreground border-none! ps-9 pe-9"
+              placeholder="Search by token or paste a token address"
+              inputClassname="placeholder:text-muted-foreground"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
+              <Search size={16} aria-hidden="true" />
+            </div>
 
-          <div className="scrollbar-hide flex w-full gap-2 overflow-x-scroll overflow-y-visible">
-            {tokenData.map((token) => {
+            <div className="text-muted-foreground absolute inset-y-0 end-0 z-30 flex items-center justify-center pe-2 lg:pointer-events-none">
+              {isDesktop ? (
+                <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
+                  Esc
+                </kbd>
+              ) : (
+                <button onClick={handleOpenChange}>
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <Separator />
+
+          <div className="scrollbar-hide flex w-full shrink-0 gap-2 overflow-x-scroll overflow-y-visible px-2 pt-2 pb-4">
+            {tokens.map((token) => {
               return (
                 <Button
                   key={token.address}
                   variant="outline"
-                  onClick={() => checkTokenPair(token)}
                   className="gap-2"
+                  onClick={() => checkTokenPair(token.address, token)}
                 >
-                  <Image src={undefined} alt="" className="size-5 shrink-0 rounded-full" />
-                  <p className="text-base">{token.denom}</p>
+                  <Image
+                    src={token.image ? decodeURIComponent(token.image) : undefined}
+                    alt=""
+                    className="border-border size-4 shrink-0 rounded-full border"
+                  />
+                  <p className="font-medium">{token.denom}</p>
                 </Button>
               )
             })}
           </div>
 
-          <div className="flex h-full flex-col gap-2 overflow-y-scroll">
+          <div className="custom-scrollbar grid size-full flex-col gap-2 overflow-y-scroll px-2">
             {isLoading ? (
               <Loader contained />
             ) : (
-              (search !== "" ? searchResults || [] : tokenData).map((token) => {
+              (search !== ""
+                ? searchResults || []
+                : tokens.sort(
+                    (a, b) => Number(b.amount) * (b.price ?? 0) - Number(a.amount) * (a.price ?? 0)
+                  )
+              ).map((token) => {
                 return (
                   <button
-                    onClick={() => checkTokenPair(token)}
                     key={token.address}
+                    onClick={() => checkTokenPair(token.address, token)}
                     className="flex items-center justify-between gap-2 rounded-md p-2 hover:bg-white/[0.02]"
                   >
                     <div className="flex items-center gap-3">
-                      <Image src={undefined} alt="" className="size-10 shrink-0 rounded-full" />
+                      <Image
+                        src={token.image}
+                        alt=""
+                        className="border-border size-10 shrink-0 rounded-full border"
+                      />
 
                       <div className="text-start">
                         <div className="flex items-center gap-1">
-                          <p className="text-base font-semibold">{token.denom}</p>
+                          <p className="font-semibold">{token.denom}</p>
                           {/* <Verified className="stroke-background size-4 fill-white" /> */}
                         </div>
 
                         <p className="text-muted-foreground">
-                          {token.name} · {formatAddress(token.address ?? "")}
+                          {token.name} · {formatAddress(token.address)}
                         </p>
                       </div>
                     </div>
 
-                    <div className="text-end">
-                      <p className="text-muted-foreground">{getTokenAmount(token)}</p>
-                      <p className="text-muted-foreground">
-                        {formatCurrency(
-                          getTokenAmount(token) *
-                            (tokenPrices[
-                              token.address ?? "So11111111111111111111111111111111111111112"
-                            ] ?? 0)
-                        )}
-                      </p>
-                    </div>
+                    {type === "sell" ? (
+                      <div className="text-end">
+                        <p className="text-muted-foreground">{token.amount}</p>
+                        <p className="text-muted-foreground">
+                          {formatCurrency(Number(token.amount) * (token.price ?? 0))}
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="text-end">
+                        <p className="text-muted-foreground">{formatCurrency(token.price ?? 0)}</p>
+                      </div>
+                    )}
                   </button>
                 )
               })

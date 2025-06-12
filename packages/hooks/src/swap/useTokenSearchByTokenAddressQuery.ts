@@ -12,7 +12,7 @@ const useTokenSearchByTokenAddressQuery = (baseUrl: string, tokenAddress: string
   return useQuery<ExecutionToken>({
     queryKey: queryKeys.getTokenSearchByTokenAddress(tokenAddress),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/execution/api/tokens/get/${tokenAddress}`)
+      const url = new URL(`${baseUrl}/tokens/get/${tokenAddress}`)
 
       const res = await fetch(url.toString(), {
         headers: {

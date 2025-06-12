@@ -20,22 +20,25 @@ export type BlockchainRes = {
   }
 }
 
-type CoingeckoData = {
-  fdv: number
-  x_username: string
-  market_cap: number
-  homepage_link: string
-  price_change_1d: number
+type TokenMetadata = {
+  address: string
+  decimals: number
+  chain: string
+  name: string
+  denom: string
+  image: string
+}
+
+type TokenPriceData = {
+  price: number
+  market_cap: number | null
+  price_change_24h: number
   price_change_7d: number
   price_change_30d: number
 }
 
 export type ExecutionToken = {
-  name: string
-  denom: string
-  address: string | null
-  price: number | null
-  coingecko_id: string | null
-  total_supply: number
-  coingecko_data: CoingeckoData | null
+  metadata: TokenMetadata
+  price_data: TokenPriceData
+  socials: null
 }

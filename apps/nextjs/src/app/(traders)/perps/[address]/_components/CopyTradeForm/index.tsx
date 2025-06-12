@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
-import { useSolTokenBalances } from "@shotgun/hooks/pulsar"
+import { useWalletBalances } from "~/hooks"
 
 import { Button, Input, Switch, TabSwitch } from "~/components/ui"
 import { Form, FormControl, FormField, FormItem, FormMessage } from "~/components/ui/Form"
@@ -15,7 +15,6 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { CopyBuySellOptionKeys, CopyTrade } from "@shotgun/types/copy-trade"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
-import { env } from "~/env"
 import TradeOptions from "./TradeOptions"
 
 const formSchema = z.object({
@@ -47,11 +46,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
 
   // const copyTradeMutation = useCreateCopyTradeMutation(executionApiBaseUrl)
 
-  const { totalSolAmount, totalSolValue } = useSolTokenBalances(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN ?? "",
-    primaryWallet ?? ""
-  )
+  const { totalSolAmount, totalSolValue } = useWalletBalances(primaryWallet ?? "")
 
   const ctActivePreset = useSettingsStore((s) => s.ctActivePreset)
   const { setCtActivePreset } = useSettingsStore((s) => s.actions)

@@ -17,4 +17,5 @@ export const queryKeys = {
   ],
   getBalances: (walletAddress: string) => ["getBalances", walletAddress],
   getTokenPrices: (addresses: string[]) => ["getTokenPrices", addresses],
+  getTokenPrice: (address: string) => ["getTokenPrice", address],
 }

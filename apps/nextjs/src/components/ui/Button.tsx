@@ -19,10 +19,11 @@ const buttonVariants = cva(
         "secondary/80":
           "from-secondary to-secondary/80 bg-gradient-to-b opacity-80 hover:opacity-90",
         destructive: "from-destructive to-destructive/80 bg-gradient-to-b hover:opacity-90",
-        outline: "border-foreground/20 hover:bg-accent border",
+        outline: "border-input hover:bg-accent border",
         ghost: "hover:bg-foreground/[0.03]",
         link: "underline-offset-4 hover:underline",
         positive: "from-positive to-positive/80 bg-gradient-to-b hover:opacity-90",
+        alert: "from-alert to-alert/80 bg-gradient-to-b hover:opacity-90",
       },
       size: {
         default: "h-9 gap-2 px-4 py-2",

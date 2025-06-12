@@ -9,7 +9,9 @@ export const metadata = {
 
 const SwapPage = () => {
   return (
-    <div className="grid size-full place-content-center justify-center">
+    <div className="bg-background relative grid size-full place-content-center justify-center overflow-clip">
+      <div className="from-background to-primary/10 absolute top-1/2 size-full bg-radial from-40% to-60% blur-[200px]" />
+
       <Swap />
     </div>
   )

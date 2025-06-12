@@ -15,6 +15,8 @@ type SwapPreset = {
   bribe: number
   slippage: number
   prioFee: number
+  autoFee: boolean
+  maxFee?: number
 }
 
 type Settings = {
@@ -54,7 +56,8 @@ const DEFAULT_SWAP_PRESET = {
   bribe: 0,
   slippage: 0.5,
   prioFee: 0.001,
-}
+  autoFee: false,
+} as const
 
 const BASE_PRESET = {
   slippage: 20,

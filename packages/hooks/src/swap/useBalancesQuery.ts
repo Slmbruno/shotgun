@@ -11,7 +11,7 @@ const useBalancesQuery = (baseUrl: string, wallet: string) => {
   return useQuery<{ balances: Record<string, number> }>({
     queryKey: queryKeys.getBalances(wallet),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/execution/api/balances/get/${wallet}`)
+      const url = new URL(`${baseUrl}/balances/get/${wallet}`)
 
       const res = await fetch(url.toString(), {
         headers: {

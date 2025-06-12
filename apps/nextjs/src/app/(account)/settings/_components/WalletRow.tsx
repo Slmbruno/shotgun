@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Star } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useSolTokenBalances } from "@shotgun/hooks/pulsar"
+import { useWalletBalances } from "~/hooks"
 
 import DepositDialog from "../../_components/DepositDialog"
 import WithdrawDialog from "../../_components/WithdrawDialog"
@@ -23,7 +23,6 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
 import WalletSettingsSheet from "./WalletSettingsSheet"
 
 type Props = {
@@ -40,11 +39,7 @@ const WalletRow = ({ wallet }: Props) => {
 
   const { setActiveWallet, setPrimaryWallet } = useAccountStore((s) => s.actions)
 
-  const { totalSolAmount, totalSolValue } = useSolTokenBalances(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN ?? "",
-    wallet.address
-  )
+  const { totalSolAmount, totalSolValue } = useWalletBalances(wallet.address)
 
   if (isDesktop) {
     return (
