@@ -3,8 +3,6 @@
 import React from "react"
 import { useParams } from "next/navigation"
 
-import usePerpTraderParams from "../_hooks/usePerpTraderParams"
-
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
 import { ProtocolKeys } from "@shotgun/types/protocols"
@@ -16,9 +14,7 @@ import RankStats from "./RankStats"
 import TopTradedAssets from "./TopTradedAssets"
 
 const PerpTraderOverview = () => {
-  const [{ protocol }] = usePerpTraderParams()
-
-  const { address } = useParams<{ address: string }>()
+  const { address, protocol } = useParams<{ address: string; protocol: ProtocolKeys }>()
 
   const isDesktop = useIsDesktop()
 
@@ -33,7 +29,7 @@ const PerpTraderOverview = () => {
           <RankStats protocol={protocol} traderAddress={address} />
         )}
 
-        <TopTradedAssets traderAddress={address} />
+        <TopTradedAssets traderAddress={address} protocol={protocol} />
       </div>
     )
   }
@@ -60,7 +56,7 @@ const PerpTraderOverview = () => {
         )}
 
         <CarouselItem>
-          <TopTradedAssets traderAddress={address} />
+          <TopTradedAssets traderAddress={address} protocol={protocol} />
         </CarouselItem>
       </CarouselContent>
 

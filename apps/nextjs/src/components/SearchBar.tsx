@@ -220,7 +220,12 @@ const SearchBar = () => {
                         ])
                       }}
                       onClick={() => {
-                        router.push("/perps/" + perpsQuery.data[0]?.wallet_address)
+                        router.push(
+                          "/perps/" +
+                            perpsQuery.data[0]?.wallet_address +
+                            "/" +
+                            perpsQuery.data[0]?.protocol
+                        )
                         setQuery("")
                         setHistory((prev) => [
                           ...prev,

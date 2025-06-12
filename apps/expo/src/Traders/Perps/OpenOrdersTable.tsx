@@ -23,6 +23,7 @@ import {
 import { Text } from "~/components/ui/text"
 
 import { SortDir, Trade, TradeStatus } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
@@ -37,7 +38,7 @@ const MIN_COLUMN_WIDTHS = [80, 80, 80, 80, 80, 80]
 const OpenOrdersTable = ({ address }: Props) => {
   const { data: tableData, isLoading } = useTraderTradesQuery(perpsApiBaseUrl, {
     address,
-    protocol: null,
+    protocol: ProtocolKeys.GMX,
     isOpen: true,
     sortDir: SortDir.DESC,
     limit: 20,

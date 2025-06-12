@@ -8,7 +8,7 @@ import { queryKeys } from "./queryKeys"
 
 export type TraderTradesQueryArgs = {
   address: string
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
   isOpen: boolean
   offset: number
   sortDir: SortDir
@@ -30,7 +30,7 @@ const useTraderTradesQuery = (
       url.searchParams.append("limit", args.limit.toString())
       url.searchParams.append("is_open", args.isOpen.toString())
 
-      args.protocol && url.searchParams.append("protocol", args.protocol)
+      url.searchParams.append("protocol", args.protocol)
 
       const res = await fetch(url.toString())
 

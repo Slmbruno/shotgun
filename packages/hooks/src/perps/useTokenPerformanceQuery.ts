@@ -6,7 +6,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 type TokenPerformanceQueryArgs = {
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
   sort_by: "pnl" | "roi" | "avg_volume" | "avg_leverage" | "trade_count"
   sort_direction: SortDir
   limit: number
@@ -19,9 +19,7 @@ const useTokenPerformanceQuery = (baseUrl: string, args: TokenPerformanceQueryAr
     queryFn: async () => {
       const url = new URL(`${baseUrl}/traders/${args.address}/token_performance`)
 
-      if (args.protocol) {
-        url.searchParams.append("protocol", args.protocol)
-      }
+      url.searchParams.append("protocol", args.protocol)
       url.searchParams.append("sort_by", args.sort_by)
       url.searchParams.append("sort_direction", args.sort_direction)
       url.searchParams.append("limit", args.limit.toString())

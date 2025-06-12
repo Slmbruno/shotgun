@@ -7,7 +7,7 @@ import { ProtocolKeys } from "@shotgun/types/protocols"
 import PolarChart from "./PolarChart"
 
 type Props = {
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
   traderAddress: string
 }
 

@@ -44,7 +44,7 @@ const PerpsCard = ({ data }: Props) => {
   const router = useRouter()
 
   const handleRowClick = () => {
-    const url = `/perps/${data.wallet_address}?protocol=${data.protocol}`
+    const url = `/perps/${data.wallet_address}/${data.protocol}`
 
     router.push(url)
   }

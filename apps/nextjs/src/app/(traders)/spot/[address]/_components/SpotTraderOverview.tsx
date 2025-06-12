@@ -3,7 +3,7 @@
 import React from "react"
 import { useParams } from "next/navigation"
 
-import PortfolioStats from "~/app/(traders)/perps/[address]/_components/PortfolioStats"
+import PortfolioStats from "~/app/(traders)/perps/[address]/[protocol]/_components/PortfolioStats"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
 import { ChainKeys } from "@shotgun/types/chains"

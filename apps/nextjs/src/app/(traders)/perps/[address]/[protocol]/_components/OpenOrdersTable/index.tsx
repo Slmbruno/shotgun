@@ -2,15 +2,14 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { parseAsInteger, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import usePerpTraderParams from "../../_hooks/usePerpTraderParams"
-import { PerpsSortType } from "../../../_hooks/usePerpsQueryState"
-import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
+import { PerpsSortType } from "~/app/(traders)/perps/_hooks/usePerpsQueryState"
 import { useColumnVisibility } from "~/hooks"
+import useTraderTradesQuery from "node_modules/@shotgun/hooks/src/perps/useTraderTradesQuery"
 
-import PerpsTradeDetailsSheet from "../../../_components/PerpsTradeDetailsSheet"
-import { columns } from "~/app/(_qa-testing)/orders/_components/OrdersTable/columns"
+import PerpsTradeDetailsSheet from "~/app/(traders)/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -30,37 +29,40 @@ import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { env } from "~/env"
+import { columns } from "./columns"
 
 interface Props {
   address: string
+  protocol: ProtocolKeys
 }
 
-const OrdersHistoryTable = ({ address }: Props) => {
-  const [{ protocol, closedTradeId, page, pageSize, sortBy, sortDir }, setParams] =
-    usePerpTraderParams()
-
+const OpenOrdersTable = ({ address, protocol }: Props) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
 
   const isDesktop = useIsDesktop()
 
-  const isHyperLiquid = useMemo(() => protocol === ProtocolKeys.HYPERLIQUID, [protocol])
+  const isHyperLiquid = protocol === ProtocolKeys.HYPERLIQUID
+
+  const [{ openTradeId, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
+    openTradeId: parseAsString,
+    page: parseAsInteger.withDefault(0),
+    pageSize: parseAsInteger.withDefault(20),
+    sortBy: parseAsString.withDefault("Date"),
+    sortDir: parseAsStringEnum(Object.values(SortDir)).withDefault(SortDir.DESC),
+  })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
-        Trader: false,
-        leverage: false,
-        "Paid Fees": false,
-        PnL: true,
-        "Unr. PnL": false,
-        "Liq. Price": false,
+        Protocols: env.NEXT_PUBLIC_DEV_ENV === "true",
+        Size: isDesktop,
+        Leverage: isDesktop,
+        Health: isDesktop,
         Protocol: isDesktop,
-        size: isDesktop,
-        average_price: isDesktop,
-        Fills: isHyperLiquid,
       }),
-      [isDesktop, isHyperLiquid]
+      [isDesktop]
     )
   )
 
@@ -69,10 +71,10 @@ const OrdersHistoryTable = ({ address }: Props) => {
     {
       address,
       protocol,
-      isOpen: false,
+      isOpen: true,
+      sortDir,
       limit: pageSize,
       offset: page * pageSize,
-      sortDir,
     },
     { enabled: !isHyperLiquid }
   )
@@ -85,13 +87,13 @@ const OrdersHistoryTable = ({ address }: Props) => {
   const tableData = useMemo(() => {
     if (isHyperLiquid) {
       return {
-        response: hyperLiquidData?.closedOrders ?? [],
-        total: hyperLiquidData?.closedOrders.length ?? 0,
+        response: hyperLiquidData?.openOrders ?? [],
+        total: hyperLiquidData?.openOrders.length ?? 0,
       }
     }
 
     return perpsData
-  }, [hyperLiquidData, isHyperLiquid, perpsData])
+  }, [isHyperLiquid, hyperLiquidData, perpsData])
 
   const isLoading = useMemo(
     () => (isHyperLiquid ? isHyperLiquidLoading : isPerpsLoading),
@@ -106,33 +108,35 @@ const OrdersHistoryTable = ({ address }: Props) => {
     return tableData?.response ?? []
   }, [isLoading, tableData])
 
-  const columnsData = useMemo(() => {
-    return isLoading
-      ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
-      : columns
-  }, [isLoading])
+  const columnsData = useMemo(
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+        : columns,
+    [isLoading]
+  )
 
   const table = useReactTable<Trade>({
     data,
     columns: columnsData,
     state: { columnVisibility },
-    getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
+    getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,
   })
 
-  // Automatically open the trade details sheet if closedTradeId is in the URL
+  // Automatically open the trade details sheet if tradeId is in the URL
   useEffect(() => {
-    if (!closedTradeId || !tableData) return
+    if (!openTradeId || !tableData) return
 
-    const trade = tableData.response.find((trade) => trade.id === closedTradeId)
+    const trade = tableData.response.find((trade) => trade.id === openTradeId)
 
     if (trade) {
       setSelectedTrade(trade)
       setIsDialogOpen(true)
     }
-  }, [closedTradeId, tableData])
+  }, [openTradeId, tableData])
 
   const handleRowClick = async (
     e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
@@ -144,12 +148,12 @@ const OrdersHistoryTable = ({ address }: Props) => {
 
     setSelectedTrade(trade)
     setIsDialogOpen(true)
-    await setParams({ closedTradeId: trade.id })
+    await setParams({ openTradeId: trade.id })
   }
 
   const handleDialogClose = async () => {
     setIsDialogOpen(false)
-    await setParams({ closedTradeId: null })
+    await setParams({ openTradeId: null })
   }
 
   const onHeaderClick = async (headerName: string) => {
@@ -182,13 +186,9 @@ const OrdersHistoryTable = ({ address }: Props) => {
                   sortDir={sortDir}
                   onSortClick={() => onHeaderClick(header.id)}
                   className={cn({
-                    "flex-1": header.id === "Asset" || header.id === "Type" || header.id === "Date",
-                    "flex-[3]":
-                      header.id !== "Asset" && header.id !== "Type" && header.id !== "Date",
-                    ["justify-end"]:
-                      header.id === "Entry Price" ||
-                      header.id === "Unr. PnL" ||
-                      header.id === "PnL",
+                    "flex-1": header.id === "Asset" || header.id === "Type",
+                    "flex-[3]": header.id !== "Asset" && header.id !== "Type",
+                    // ["justify-end"]: header.id !== "Unr. PnL" && header.id !== "Entry Price",
                   })}
                 />
               ))}
@@ -206,18 +206,10 @@ const OrdersHistoryTable = ({ address }: Props) => {
                   <TableCell
                     key={cell.id}
                     className={cn({
-                      "flex-1":
-                        cell.column.id === "Asset" ||
-                        cell.column.id === "Type" ||
-                        cell.column.id === "Date",
-                      "flex-[3]":
-                        cell.column.id !== "Asset" &&
-                        cell.column.id !== "Type" &&
-                        cell.column.id !== "Date",
-                      ["justify-end"]:
-                        cell.column.id === "Entry Price" ||
-                        cell.column.id === "Unr. PnL" ||
-                        cell.column.id === "PnL",
+                      "flex-1": cell.column.id === "Asset" || cell.column.id === "Type",
+                      "flex-[3]": cell.column.id !== "Asset" && cell.column.id !== "Type",
+                      // ["justify-end"]:
+                      //   cell.column.id !== "Unr. PnL" && cell.column.id !== "Entry Price",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -226,7 +218,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
               </TableRow>
             ))
           ) : (
-            <TableFallback colSpan={columnsData.length} />
+            <TableFallback text="No Open Orders" colSpan={columnsData.length} />
           )}
         </TableBody>
       </Table>
@@ -239,8 +231,8 @@ const OrdersHistoryTable = ({ address }: Props) => {
           total={tableData?.total}
           hasData={Boolean(tableData)}
           setParams={setParams}
-          showPageSize={isDesktop}
           pageCap={isDesktop ? 3 : 1}
+          showPageSize={isDesktop}
           label="Orders"
         />
       )}
@@ -257,4 +249,4 @@ const OrdersHistoryTable = ({ address }: Props) => {
   )
 }
 
-export default OrdersHistoryTable
+export default OpenOrdersTable

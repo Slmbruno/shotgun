@@ -8,7 +8,7 @@ import { queryKeys } from "./queryKeys"
 
 export type PerpsAvailableTiersQueryArgs = {
   address: string
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
 }
 
 const usePerpsAvailableTiersQuery = (
@@ -21,7 +21,7 @@ const usePerpsAvailableTiersQuery = (
     queryFn: async () => {
       const url = new URL(`${baseUrl}/traders/${args.address}/get-trader-tiers`)
 
-      args.protocol && url.searchParams.append("protocol", args.protocol)
+      url.searchParams.append("protocol", args.protocol)
 
       const res = await fetch(url.toString())
 

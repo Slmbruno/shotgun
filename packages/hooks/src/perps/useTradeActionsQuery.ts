@@ -9,6 +9,7 @@ import { queryKeys } from "./queryKeys"
 export type TradeActionQueryArgs = {
   trade: Trade
   limit: number
+  protocol: ProtocolKeys
 }
 
 interface TradeActionsResponse {
@@ -25,6 +26,7 @@ const useTradeActionsQuery = (baseUrl: string, args: TradeActionQueryArgs) => {
 
       url.searchParams.append("offset", ((pageParam as number) * args.limit).toString()) //todo
       url.searchParams.append("limit", args.limit.toString())
+      url.searchParams.append("protocol", args.protocol)
 
       const res = await fetch(url.toString())
 

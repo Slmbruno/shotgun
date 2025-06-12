@@ -19,6 +19,7 @@ const TradeTimeSeries = ({ trade }: Props) => {
   const { data, isLoading } = useTradeTimeSeries(perpsApiBaseUrl, {
     tradeId: trade.id,
     noisy: true,
+    protocol: trade.protocol,
   })
 
   const { timeSeriesData } = useMemo(() => {

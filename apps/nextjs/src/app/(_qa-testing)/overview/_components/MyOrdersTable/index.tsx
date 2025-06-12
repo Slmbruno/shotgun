@@ -29,7 +29,7 @@ import { perpsApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 type Props = {
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
 }
 
 const MyOrdersTable = ({ protocol }: Props) => {

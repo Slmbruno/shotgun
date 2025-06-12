@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from "react"
 
-import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useTokenPerformanceQuery } from "@shotgun/hooks/perps"
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
@@ -25,10 +24,10 @@ import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   traderAddress: string
+  protocol: ProtocolKeys
 }
 
-const TopTradedAssets = ({ traderAddress }: Props) => {
-  const [{ protocol }] = usePerpTraderParams()
+const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
   const [sortBy, setSortBy] = useState<
     "trade_count" | "pnl" | "roi" | "avg_volume" | "avg_leverage"
   >("trade_count")

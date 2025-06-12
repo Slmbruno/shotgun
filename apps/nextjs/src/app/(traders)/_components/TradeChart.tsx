@@ -5,7 +5,6 @@ import AnnotationsFactory from "highcharts/modules/annotations"
 import noData from "highcharts/modules/no-data-to-display"
 
 import useHyperliquidTradeTimeSeries from "../perps/_hooks/useHyperliquidTradeTimeSeries"
-import usePerpTraderParams from "../perps/[address]/_hooks/usePerpTraderParams"
 import { useCurrencyFormatter, useSeriesMinMax } from "@shotgun/hooks"
 import { useTradeTimeSeries } from "@shotgun/hooks/perps"
 
@@ -44,13 +43,14 @@ interface Props {
 const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: Props) => {
   const [chartType, setChartType] = useState<"real" | "fake">("real")
 
-  const [{ protocol }] = usePerpTraderParams()
+  const protocol = trade.protocol
 
   const { data: perpsData, isLoading: isTimeseriesLoading } = useTradeTimeSeries(
     perpsApiBaseUrl,
     {
       tradeId: trade.id,
       noisy: chartType === "fake",
+      protocol,
     },
     { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
   )

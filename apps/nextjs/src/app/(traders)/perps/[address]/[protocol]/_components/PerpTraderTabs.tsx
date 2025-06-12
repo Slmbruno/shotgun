@@ -4,11 +4,11 @@ import React, { useEffect, useMemo } from "react"
 import { useParams, usePathname } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
-import { useTraderActivityFeedQuery } from "../../_hooks"
+import { useTraderActivityFeedQuery } from "../../../_hooks"
 import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 
-import { ActivityFeed } from "../../_components"
+import { ActivityFeed } from "../../../_components"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
@@ -23,7 +23,9 @@ import OpenOrdersTable from "./OpenOrdersTable"
 import OrdersHistoryTable from "./OrdersHistoryTable"
 
 const PerpTraderTabs = () => {
-  const [{ protocol, page, pageSize, tab }, setParams] = usePerpTraderParams()
+  const [{ page, pageSize, tab }, setParams] = usePerpTraderParams()
+
+  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
 
   const isDesktop = useIsDesktop()
 

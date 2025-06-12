@@ -15,7 +15,7 @@ import MyOrdersTable from "./MyOrdersTable"
 import Referrals from "./Referrals"
 
 type Props = {
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
 }
 
 const InfoPanel = ({ protocol }: Props) => {

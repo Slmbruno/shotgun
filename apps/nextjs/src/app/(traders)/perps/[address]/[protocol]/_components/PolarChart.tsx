@@ -24,7 +24,7 @@ if (typeof Highcharts === "object") {
 }
 
 type Props = {
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
   traderAddress: string
 }
 

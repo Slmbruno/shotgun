@@ -9,10 +9,10 @@ import { queryKeys } from "./queryKeys"
 export type TierStatsQueryArgs = {
   address: string
   tier: Tier
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
 }
 
-const useTierStatsQuery = (
+const useTraderTierStatsQuery = (
   baseUrl: string,
   args: TierStatsQueryArgs,
   queryOptions?: Partial<UseQueryOptions<TraderStats>>
@@ -22,7 +22,7 @@ const useTierStatsQuery = (
     queryFn: async () => {
       const url = new URL(`${baseUrl}/traders/${args.address}/tier_stats`)
 
-      args.protocol && url.searchParams.append("protocol", args.protocol)
+      url.searchParams.append("protocol", args.protocol)
       url.searchParams.append("tier", args.tier)
 
       const res = await fetch(url.toString())
@@ -34,4 +34,4 @@ const useTierStatsQuery = (
   })
 }
 
-export default useTierStatsQuery
+export default useTraderTierStatsQuery

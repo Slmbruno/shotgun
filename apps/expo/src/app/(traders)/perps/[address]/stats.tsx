@@ -1,12 +1,12 @@
-import React, { useState } from "react"
+import React from "react"
 import { ScrollView, TouchableOpacity, View } from "react-native"
 import { Image } from "expo-image"
-import { Link } from "expo-router"
+import { Link, router, useLocalSearchParams } from "expo-router"
 import { useHeaderHeight } from "@react-navigation/elements"
 import { RouteProp, useRoute } from "@react-navigation/native"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
+import { useTraderTierStatsQuery } from "@shotgun/hooks/perps"
 
 import Cell from "~/components/Cell"
 import CopyButton from "~/components/CopyButton"
@@ -47,20 +47,20 @@ type DetailsScreenRouteProp = RouteProp<RootStackParamList, "Trader">
 export const envEnabledProtocols = env.EXPO_PUBLIC_ENABLED_PROTOCOLS.split(",") as ProtocolKeys[]
 
 const TraderPage = () => {
-  const [protocol, setProtocol] = useState<ProtocolKeys | null>(ProtocolKeys.GMX) //TODO
+  const { protocol } = useLocalSearchParams<{ protocol: ProtocolKeys }>()
 
   const { address } = useRoute<DetailsScreenRouteProp>().params
 
   const headerHeight = useHeaderHeight()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const aggregatedTierStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
+  const aggregatedTierStatsQuery = useTraderTierStatsQuery(perpsApiBaseUrl, {
     address,
-    protocol: null,
+    protocol,
     tier: Tier.ALL_TIME,
   })
 
-  const tierStatsQuery = useTierStatsQuery(perpsApiBaseUrl, {
+  const tierStatsQuery = useTraderTierStatsQuery(perpsApiBaseUrl, {
     address,
     protocol,
     tier: Tier.ALL_TIME,
@@ -119,7 +119,7 @@ const TraderPage = () => {
               key={index}
               className="flex-1 justify-center"
               disabled={availableProtocols.length === 1}
-              onPress={() => setProtocol((prev) => (prev !== entry ? entry : null))}
+              onPress={() => router.push(`/perps/${address}/${entry}`)}
             >
               <Image
                 alt=""

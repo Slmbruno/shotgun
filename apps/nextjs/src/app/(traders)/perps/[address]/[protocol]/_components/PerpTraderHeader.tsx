@@ -4,9 +4,8 @@ import React, { useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Share2 } from "lucide-react"
 
-import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
-import { useTierStatsQuery } from "@shotgun/hooks/perps"
+import { useTraderTierStatsQuery } from "@shotgun/hooks/perps"
 
 import TraderHeader from "~/app/(traders)/_components/TraderHeader"
 import TraderOptions from "~/app/(traders)/_components/TraderOptions"
@@ -28,17 +27,17 @@ import CopyTradeSheet from "./CopyTradeSheet"
 const PerpTraderHeader = () => {
   const { address } = useParams<{ address: string }>()
 
-  const [{ protocol }] = usePerpTraderParams()
+  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
 
   const router = useRouter()
   const isDesktop = useIsDesktop()
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
-  const perpsAllTimeStatsQuery = useTierStatsQuery(
+  const perpsAllTimeStatsQuery = useTraderTierStatsQuery(
     perpsApiBaseUrl,
     {
       address,
-      protocol: null,
+      protocol,
       tier: Tier.ALL_TIME,
     },
     { enabled: protocol !== ProtocolKeys.HYPERLIQUID }

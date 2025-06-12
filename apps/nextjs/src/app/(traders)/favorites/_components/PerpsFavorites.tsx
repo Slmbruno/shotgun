@@ -56,7 +56,7 @@ const PerpsFavorites = () => {
   }, [favorites, listIdx, lists])
 
   const tradersQuery = useTradersQuery(
-    perpsApiBaseUrl,
+    apiBaseUrl,
     {
       tier,
       page,
@@ -65,6 +65,7 @@ const PerpsFavorites = () => {
       protocols,
       traderAddresses,
       limit: pageSize,
+      hasOpenTrade: false,
       offset: pageSize * page,
       filters: {},
     },

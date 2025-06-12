@@ -14,9 +14,9 @@ import {
 import { toast } from "sonner"
 
 import MainTab from "../../../components/MainTab"
-import CopyTradeSheet from "../../(traders)/perps/[address]/_components/CopyTradeSheet"
 import CopiersTable from "./_components/CopiersTable"
 import PerpsActivityTable from "./_components/PerpsActivityTable"
+import CopyTradeSheet from "~/app/(traders)/perps/[address]/[protocol]/_components/CopyTradeSheet"
 import TraderActivityTable from "~/app/(traders)/spot/[address]/_components/TraderActivityTable"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"

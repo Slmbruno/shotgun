@@ -11,7 +11,6 @@ import {
 import { SortDir, Tier } from "@shotgun/types"
 import { HyperLiquidTier } from "@shotgun/types/hyperliquid"
 
-import { envEnabledProtocols } from "~/constants/protocols"
 import { env } from "~/env"
 
 const usePerpTraderParams = () => {
@@ -32,7 +31,6 @@ const usePerpTraderParams = () => {
   }, [pathname])
 
   return useQueryStates({
-    protocol: parseAsStringEnum(envEnabledProtocols),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(50),
     sortBy: parseAsString.withDefault("Date"),

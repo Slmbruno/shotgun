@@ -9,11 +9,11 @@ import { Text } from "~/components/ui/text"
 import { Tier } from "@shotgun/types"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
-import { perpsApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import TradersComparison from "./TradersComparison"
 
 const TraderInsights = () => {
-  const { data, isLoading } = useTraderInsightsQuery(perpsApiBaseUrl, {
+  const { data, isLoading } = useTraderInsightsQuery(apiBaseUrl, {
     tier: Tier.ALL_TIME,
     filters: {},
     protocols: [],

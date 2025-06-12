@@ -19,7 +19,7 @@ const gridSection: GridSectionConfig = {
 
 type Props = {
   address: string
-  protocol: ProtocolKeys | null
+  protocol: ProtocolKeys
 }
 
 const Chart = ({ address, protocol }: Props) => {

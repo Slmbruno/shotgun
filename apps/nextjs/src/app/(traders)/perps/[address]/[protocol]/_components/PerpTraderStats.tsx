@@ -2,10 +2,10 @@ import React, { useMemo } from "react"
 import { useParams } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
-import { useTraderTimeSeries } from "../../_hooks"
+import { useTraderTimeSeries } from "../../../_hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
-import { usePerpsAvailableTiersQuery, useTierStatsQuery } from "@shotgun/hooks/perps"
+import { usePerpsAvailableTiersQuery, useTraderTierStatsQuery } from "@shotgun/hooks/perps"
 import {
   useHyperliquidQuery,
   useHyperliquidTimeSeriesQuery,
@@ -34,7 +34,9 @@ import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import PnLTimeSeries from "./PnLTimeSeries"
 
 const PerpTraderStats = () => {
-  const [{ protocol, tier, hyperliquidTier }, setParams] = usePerpTraderParams()
+  const [{ tier, hyperliquidTier }, setParams] = usePerpTraderParams()
+
+  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
 
   const { address } = useParams<{ address: string }>()
 
@@ -49,7 +51,7 @@ const PerpTraderStats = () => {
     },
     { enabled: !isHyperLiquid }
   )
-  const perpsStatsQuery = useTierStatsQuery(
+  const perpsStatsQuery = useTraderTierStatsQuery(
     perpsApiBaseUrl,
     { address, protocol, tier },
     { enabled: !isHyperLiquid }

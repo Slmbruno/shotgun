@@ -63,8 +63,8 @@ const Wrapper = ({
 
 function Overview() {
   const [selected] = useState("Overview")
-  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
 
+  const [protocol, setProtocol] = useQueryState("protocol", parseAsStringEnum(envEnabledProtocols))
   const isDesktop = useIsDesktop()
 
   const activityFeedQuery = useGlobalActivityFeedQuery(20, protocol)
@@ -179,7 +179,7 @@ function Overview() {
           </div>
         </div>
 
-        <InfoPanel protocol={protocol} />
+        <InfoPanel protocol={protocol ?? ProtocolKeys.GMX} />
       </div>
     )
   }
@@ -255,7 +255,7 @@ function Overview() {
             </div>
           </>
         ) : selected === "My Orders" ? (
-          <MyOrdersTable protocol={protocol} />
+          <MyOrdersTable protocol={protocol ?? ProtocolKeys.GMX} />
         ) : selected === "Referrals" ? (
           <Referrals />
         ) : (

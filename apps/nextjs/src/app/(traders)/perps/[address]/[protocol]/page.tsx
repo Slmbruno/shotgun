@@ -1,0 +1,32 @@
+import React from "react"
+import { Metadata } from "next"
+
+import PerpTraderHeader from "./_components/PerpTraderHeader"
+import PerpTraderOverview from "./_components/PerpTraderOverview"
+import PerpTraderTabs from "./_components/PerpTraderTabs"
+
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
+type Props = {
+  params: Promise<{ protocol: ProtocolKeys }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const protocol = (await params).protocol
+
+  return { title: `Perps Trader ${protocol}` }
+}
+
+const PerpTraderPage = () => {
+  return (
+    <div className="mx-auto flex size-full max-w-6xl flex-col gap-2 px-6 pt-2 pb-6">
+      <PerpTraderHeader />
+
+      <PerpTraderOverview />
+
+      <PerpTraderTabs />
+    </div>
+  )
+}
+
+export default PerpTraderPage

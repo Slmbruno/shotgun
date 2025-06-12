@@ -1,7 +1,7 @@
 import React from "react"
 import { Settings, Zap } from "lucide-react"
 
-import CopyTradeForm from "../[address]/_components/CopyTradeForm"
+import CopyTradeForm from "../[address]/[protocol]/_components/CopyTradeForm"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "~/components/ui/Sheet"

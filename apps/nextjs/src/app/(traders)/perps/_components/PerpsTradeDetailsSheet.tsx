@@ -1,9 +1,9 @@
 "use client"
 
 import React, { useState } from "react"
+import { useParams } from "next/navigation"
 import { ArrowUpRight, Skull } from "lucide-react"
 
-import usePerpTraderParams from "../[address]/_hooks/usePerpTraderParams"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import TradeChart from "../../_components/TradeChart"
@@ -40,7 +40,7 @@ interface Props {
 const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
 
-  const [{ protocol }] = usePerpTraderParams()
+  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()

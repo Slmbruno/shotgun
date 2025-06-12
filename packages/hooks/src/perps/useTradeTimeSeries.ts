@@ -1,5 +1,6 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { TradeTimeseries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -8,6 +9,7 @@ import { queryKeys } from "./queryKeys"
 export type TradeTimeSeriesArgs = {
   tradeId: string
   noisy: boolean
+  protocol: ProtocolKeys
 }
 
 const useTradeTimeSeries = (
@@ -21,6 +23,7 @@ const useTradeTimeSeries = (
       const url = new URL(`${baseUrl}/trades/${args.tradeId}/timeseries`)
 
       url.searchParams.append("noisy", args.noisy.toString())
+      url.searchParams.append("protocol", args.protocol)
 
       const res = await fetch(url.toString())
 

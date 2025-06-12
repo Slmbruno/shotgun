@@ -25,7 +25,7 @@ export type TradersQueryArgs = {
   sortDir: SortDir
   filters: Filters<PerpsFilterKey>
   protocols: ProtocolKeys[]
-  hasOpenTrade?: boolean
+  hasOpenTrade: boolean
   traderAddresses?: string[]
 }
 
@@ -40,7 +40,7 @@ const useTradersQuery = (
   return useQuery<ApiResponse>({
     queryKey: queryKeys.traders(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/traders/tier_stats`)
+      const url = new URL(`${baseUrl}/perps/agg-tier-stats`)
 
       url.searchParams.append("tier", args.tier)
       url.searchParams.append("sort_direction", args.sortDir)
@@ -49,7 +49,7 @@ const useTradersQuery = (
 
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
-      args.hasOpenTrade && url.searchParams.append("has_open_trade", args.hasOpenTrade.toString())
+      url.searchParams.append("has_open_trade", args.hasOpenTrade.toString())
 
       if (args.traderAddresses && args.traderAddresses.length > 0) {
         args.traderAddresses.forEach((address) =>

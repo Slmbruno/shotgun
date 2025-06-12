@@ -8,7 +8,7 @@ import { queryKeys } from "./queryKeys"
 
 export type TraderGeneralStatsQueryArgs = {
   address: string
-  protocol?: ProtocolKeys | null
+  protocol: ProtocolKeys
 }
 
 const useTraderGeneralStatsQuery = (baseUrl: string, args: TraderGeneralStatsQueryArgs) =>
@@ -17,7 +17,7 @@ const useTraderGeneralStatsQuery = (baseUrl: string, args: TraderGeneralStatsQue
     queryFn: async () => {
       const url = new URL(`${baseUrl}/traders/${args.address}/stats`)
 
-      args.protocol && url.searchParams.append("protocol", args.protocol)
+      url.searchParams.append("protocol", args.protocol)
 
       const res = await fetch(url.toString())
 

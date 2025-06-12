@@ -20,6 +20,7 @@ import {
 import { Text } from "~/components/ui/text"
 
 import { SortDir, TradeStatus } from "@shotgun/types"
+import { ProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -37,7 +38,7 @@ const HistoryTable = ({ address }: Props) => {
 
   const { data: tableData } = useTraderTradesQuery(perpsApiBaseUrl, {
     address,
-    protocol: null,
+    protocol: ProtocolKeys.GMX,
     isOpen: false,
     sortDir: SortDir.DESC,
     limit: 20,

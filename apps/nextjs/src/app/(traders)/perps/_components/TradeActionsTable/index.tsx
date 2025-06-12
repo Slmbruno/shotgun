@@ -64,6 +64,7 @@ const TradeActionsTable = ({ trade }: Props) => {
   } = useTradeActionsQuery(perpsApiBaseUrl, {
     trade,
     limit: PAGE_SIZE,
+    protocol: trade.protocol,
   })
 
   const infiniteScroll = useInfiniteScroll({ fetchNextPage, isFetching })

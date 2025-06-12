@@ -33,7 +33,7 @@ const InsightsDrawer = () => {
 
   const favoritesTab = usePathname().includes("favorites")
 
-  const traderInsightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, {
+  const traderInsightsQuery = useTraderInsightsQuery(apiBaseUrl, {
     tier,
     protocols,
     filters,

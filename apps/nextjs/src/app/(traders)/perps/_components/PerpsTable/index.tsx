@@ -135,7 +135,7 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
     const isCtrlClick = event.ctrlKey || event.metaKey
     const isMouseMiddleClick = event.button === 1
 
-    const url = `/perps/${row.wallet_address}?protocol=${row.protocols[0]}&tier=${tier}`
+    const url = `/perps/${row.wallet_address}/${row.protocols[0]}?tier=${tier}`
 
     if (isCtrlClick || isMouseMiddleClick) {
       window.open(url, "_blank")

@@ -1,6 +1,5 @@
 import React from "react"
-
-import usePerpTraderParams from "../../perps/[address]/_hooks/usePerpTraderParams"
+import { useParams, useRouter } from "next/navigation"
 
 import { Image, TabSwitch } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -9,12 +8,14 @@ import { PROTOCOLS } from "@shotgun/constants/protocols"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKeys[] }) => {
-  const [{ protocol }, setParams] = usePerpTraderParams()
+  const { address, protocol } = useParams<{ address: string; protocol: ProtocolKeys }>()
+
+  const router = useRouter()
 
   if (availableProtocols.length === 0) {
     return (
       <Badge className="bg-muted text-foreground! h-9!">
-        <Image className="size-4 shrink-0 rounded-full" src={PROTOCOLS[protocol!].image} />
+        <Image className="size-4 shrink-0 rounded-full" src={PROTOCOLS[protocol].image} />
         {protocol}
       </Badge>
     )
@@ -34,8 +35,10 @@ const ProtocolToggle = ({ availableProtocols }: { availableProtocols: ProtocolKe
 
   return (
     <TabSwitch
-      activeTab={protocol!}
-      onChange={async (protocol) => await setParams({ protocol })}
+      activeTab={protocol}
+      onChange={(protocol) => {
+        router.push(`/perps/${address}/${protocol}`)
+      }}
       buttonClassName="flex-1"
       tabs={[
         ...availableProtocols.map((tab) => ({

@@ -2,8 +2,8 @@ import React, { useState } from "react"
 import { Edit, Zap } from "lucide-react"
 import { toast } from "sonner"
 
+import CopyTradeSheet from "../[address]/[protocol]/_components/CopyTradeSheet"
 import CopierSheet from "~/app/(traders)/_components/CopierSheet"
-import CopyTradeSheet from "~/app/(traders)/perps/[address]/_components/CopyTradeSheet"
 import { Copier } from "~/app/portfolio/copy-trades/_components/CopiersTable"
 import { Button } from "~/components/ui"
 

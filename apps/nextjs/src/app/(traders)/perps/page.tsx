@@ -20,7 +20,7 @@ import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 import { usePerpsStore } from "@shotgun/zustand"
 
-import { perpsApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const PerpsPage = () => {
@@ -32,9 +32,9 @@ const PerpsPage = () => {
   const { resetFilters } = usePerpsStore((s) => s.actions)
   const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
 
-  const insightsQuery = useTraderInsightsQuery(perpsApiBaseUrl, { tier, protocols, filters })
+  const insightsQuery = useTraderInsightsQuery(apiBaseUrl, { tier, protocols, filters })
 
-  const perpsQuery = useTradersQuery(perpsApiBaseUrl, {
+  const perpsQuery = useTradersQuery(apiBaseUrl, {
     tier,
     page,
     sortBy,

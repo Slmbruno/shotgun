@@ -22,7 +22,7 @@ const useTraderInsightsQuery = (
   return useQuery<TraderInsights>({
     queryKey: queryKeys.traderInsights(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/traders/insights`)
+      const url = new URL(`${baseUrl}/perps/agg-trader-insights`)
 
       url.searchParams.append("tier", args.tier)
       url.searchParams.append("open_trades_limit", "10")
