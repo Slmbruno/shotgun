@@ -1,11 +1,10 @@
 import React, { useMemo } from "react"
-import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 
 import { Card, CardContent } from "~/components/Card"
-import { Image, Skeleton } from "~/components/ui"
+import { Image, Separator, Skeleton } from "~/components/ui"
 
 import { CHAINS } from "@shotgun/constants/chains"
 import { ChainKeys } from "@shotgun/types/chains"
@@ -57,44 +56,39 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
         <div>
           <div className="mb-3 flex items-center justify-between font-medium whitespace-nowrap">
             <div className="flex items-center gap-2">
-              <p>Portfolio Token Balances</p>
-
-              <div className="flex items-center gap-1">
-                {chains.map((chain) => (
-                  <Image
-                    alt=""
-                    key={chain}
-                    width={16}
-                    height={16}
-                    src={CHAINS[chain]?.image}
-                    className="size-4 shrink-0 rounded-full"
-                  />
-                ))}
-              </div>
+              <p className="text-base font-medium">Portfolio</p>
             </div>
+
+            <div className="flex items-center gap-1">
+              {chains.map((chain) => (
+                <Image
+                  alt=""
+                  key={chain}
+                  width={16}
+                  height={16}
+                  src={CHAINS[chain]?.image}
+                  className="size-4 shrink-0 rounded-full"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+        <div>
+          <p>
             {isLoading ? (
               <Skeleton className="h-4 w-14" />
             ) : (
-              <p>{formatCurrency(totalAssetsValue)}</p>
+              <p className="text-2xl font-bold">{formatCurrency(totalAssetsValue)}</p>
             )}
-          </div>
-        </div>
+          </p>
 
-        <div>
-          <div className="flex items-center justify-between gap-3 whitespace-nowrap">
-            <p>Token Allocation</p>
-            <a
-              href={`${env.NEXT_PUBLIC_PULSAR_BASE_URL}/portfolio?active=${traderAddress}`}
-              target="_blank"
-              rel="noopener noreferer"
-              className="text-muted-foreground flex items-center gap-1"
-            >
-              Pulsar Finance
-              <ArrowUpRight size={12} />
-            </a>
-          </div>
+          <Separator className="my-4" />
 
-          <PieChart data={tokenData} totalValue={totalAssetsValue} isLoading={isLoading} />
+          <div>
+            <p className="text-muted-foreground text-xs font-medium">Token Allocation</p>
+
+            <PieChart data={tokenData} totalValue={totalAssetsValue} isLoading={isLoading} />
+          </div>
         </div>
       </CardContent>
     </Card>
