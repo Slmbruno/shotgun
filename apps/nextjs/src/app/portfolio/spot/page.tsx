@@ -38,7 +38,7 @@ const SpotTraderPage = () => {
   const [selectedWallet, setSelectedWallet] = useState<string>(primaryWallet ?? "")
   const [tab, setTab] = useQueryState(
     "tab",
-    parseAsStringLiteral(tabs).withDefault("Token Performance")
+    parseAsStringLiteral(tabs).withDefault("Token Holdings")
   )
   const portfolioQuery = useSpotPortfolioQuery(solanaApiBaseUrl, selectedWallet)
   const isDesktop = useIsDesktop()
@@ -103,7 +103,7 @@ const SpotTraderPage = () => {
         )
 
       case "Trader Activity":
-        return <TraderActivityTable />
+        return <TraderActivityTable traderAddress={selectedWallet} />
       default:
         return (
           <div className="text-muted-foreground grid size-full place-content-center rounded-lg bg-white/[0.02]">

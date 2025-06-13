@@ -31,15 +31,16 @@ const ESTIMATED_ROW_HEIGHT = 40
 
 type Props = {
   trader?: boolean
+  traderAddress?: string
 }
 
-const TraderActivityTable = ({ trader = false }: Props) => {
+const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
   const address = useParams<{ address: string }>().address
 
   const isDesktop = useIsDesktop()
 
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
-    walletAddress: address,
+    walletAddress: traderAddress ?? address,
     chain: ChainKeys.SOLANA,
     limit: PAGE_SIZE,
   })
