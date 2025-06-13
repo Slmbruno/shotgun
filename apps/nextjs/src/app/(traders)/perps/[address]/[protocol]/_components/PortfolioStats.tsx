@@ -78,7 +78,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
             {isLoading ? (
               <Skeleton className="h-4 w-14" />
             ) : (
-              <p className="text-2xl font-bold">{formatCurrency(totalAssetsValue)}</p>
+              <span className="text-2xl font-bold">{formatCurrency(totalAssetsValue)}</span>
             )}
           </p>
 

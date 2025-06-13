@@ -299,3 +299,18 @@ interface WalletStats {
   option_stats: OptionsStats
   apy: Apy | null
 }
+
+export type PulsarTokenMetadata = {
+  name?: string
+  "name:": string
+  symbol: string
+  image: string
+}
+
+export type PulsarTokenData = {
+  raw_balance: string
+  balance: string
+  decimals: number
+  metadata: PulsarTokenMetadata
+  price: number
+}

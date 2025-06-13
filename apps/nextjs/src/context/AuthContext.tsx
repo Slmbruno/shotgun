@@ -161,7 +161,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       router.push(env.NEXT_PUBLIC_LANDING_URL)
     } else {
       router.push(env.NEXT_PUBLIC_APP_URL)
-      console.log("test")
     }
   }
 

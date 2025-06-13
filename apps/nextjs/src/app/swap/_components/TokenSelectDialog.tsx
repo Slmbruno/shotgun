@@ -69,7 +69,6 @@ const TokenSelectDialog = ({
 
       return
     }
-    console.log(token)
     onSubmit(token)
     setIsOpen(false)
   }

@@ -17,6 +17,7 @@
     "./copy-trade": "./src/copy-trade/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",
     "./open-interest": "./src/open-interest/index.ts",
+    "./portfolio": "./src/portfolio/index.ts",
     "./account": "./src/account/index.ts",
     "./execution": "./src/execution/index.ts",
     "./referrals": "./src/referrals/index.ts"

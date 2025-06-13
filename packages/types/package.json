@@ -20,6 +20,7 @@
     "./chains": "./src/chains.ts",
     "./execution": "./src/execution/index.ts",
     "./timeSeries": "./src/timeSeries.ts",
+    "./portfolio": "./src/portfolio.ts",
     "./protocols": "./src/protocols.ts",
     "./currencies": "./src/currencies.ts",
     "./hyperliquid": "./src/hyperliquid.ts",

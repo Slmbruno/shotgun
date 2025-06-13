@@ -1,23 +1,11 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { PulsarTokenData } from "@shotgun/types/pulsar"
 import handleApiResponse from "@shotgun/utils/api"
 
 type Args = {
   address: string
   authToken: string | null
-}
-
-export type PulsarTokenData = {
-  raw_balance: string
-  balance: string
-  decimals: number
-  metadata: {
-    name?: string
-    "name:": string
-    symbol: string
-    image: string
-  }
-  price: number
 }
 
 const useGetSolanaWalletTokenBalancesQuery = (baseUrl: string, args: Args) => {
