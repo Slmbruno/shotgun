@@ -18,6 +18,7 @@
     "./funding-rate": "./src/funding-rate/index.ts",
     "./open-interest": "./src/open-interest/index.ts",
     "./portfolio": "./src/portfolio/index.ts",
+    "./trending": "./src/trending/index.ts",
     "./account": "./src/account/index.ts",
     "./execution": "./src/execution/index.ts",
     "./referrals": "./src/referrals/index.ts"

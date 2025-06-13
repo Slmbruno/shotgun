@@ -104,14 +104,23 @@ function formatValueWithPrecision(value: number, precision: number): string {
 }
 
 function formatValue(value: number, decimals: number) {
-  // Format the number with commas and appropriate decimal places
-  let formattedValue = value.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  const absValue = Math.abs(value)
+  const sign = value < 0 ? "-" : ""
+
+  // Split into integer and decimal parts
+  const [intPart = "0", decPart] = absValue.toFixed(decimals).split(".")
+
+  // Format only the integer part with commas
+  const formattedIntPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+
+  // Recombine parts
+  const formattedValue = decPart ? `${formattedIntPart}.${decPart}` : formattedIntPart
 
   if (decimals === 0) {
-    formattedValue = formattedValue.replace(/\.00$/, "") // remove the decimal point and any decimals
+    return sign + formattedValue.replace(/\.00$/, "")
   }
 
-  return formattedValue
+  return sign + formattedValue
 }
 
 export function abbreviate(num: number, voting?: boolean) {

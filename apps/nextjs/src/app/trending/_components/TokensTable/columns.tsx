@@ -1,19 +1,20 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
+import NextImage from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Globe, Pill, Telescope, Twitter } from "lucide-react"
+import { Flame, Globe, Pill, Search, Star, User2, Zap } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
-import { Image } from "~/components/ui"
+import { Button, Image } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { cn } from "@shotgun/utils"
-import { formatAddress, formatPercentage } from "@shotgun/utils/format"
+import { TrendingToken } from "@shotgun/types/trending"
+import { cn, getTimeDifference } from "@shotgun/utils"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
-import { Gem } from "~/app/(_qa-testing)/hunt-gems/types"
+const columnHelper = createColumnHelper<TrendingToken>()
 
-const columnHelper = createColumnHelper<Gem>()
-
-export const calculateTimeElapsed = (updatedAt: string) => {
+export const calculateTimeElapsed = (updatedAt: number) => {
   const updatedDate = new Date(updatedAt)
   const now = new Date()
 
@@ -40,128 +41,213 @@ export const calculateTimeElapsed = (updatedAt: string) => {
 }
 
 export const columns = [
-  //   columnHelper.display({
-  // header: "#",
-  // cell: ({ row }) => <FavoritesCell data={row.original} />,
-  //   }),
   columnHelper.display({
     header: "Token",
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         <Image
-          className="size-8 rounded-full"
+          className="border-border size-14 rounded-full border"
           alt=""
-          src={row.original.baseAsset.icon || undefined}
+          src={row.original.metadata.image || undefined}
         />
-        <div className="truncate">
+        <div className="flex flex-col gap-2 truncate">
           <div className="flex items-center gap-1">
-            <p className="truncate">
-              {row.original.baseAsset.symbol}{" "}
-              <span className="text-muted-foreground truncate">{row.original.baseAsset.name}</span>
-            </p>
-            <CopyButton text={row.original.baseAsset.id} size={12} />
+            <p className="truncate text-base font-medium">{row.original.metadata.symbol} </p>
+            <CopyButton text={row.original.address} size={12} />
+            <Star className="stroke-muted-foreground size-3" />
           </div>
 
           <div className="flex items-center gap-1">
-            <p className="text-muted-foreground">{formatAddress(row.original.baseAsset.id)}</p>
-            <a
-              target="_blank"
-              rel="noopener,noreferer"
-              href={`https://pump.fun/coin/${row.original.baseAsset.id}`}
-            >
-              <Pill className="stroke-muted-foreground size-3" />
-            </a>
-            {row.original.baseAsset.twitter && (
-              <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.twitter}>
-                <Twitter className="stroke-muted-foreground size-3" />
+            {row.original.metadata.twitter && (
+              <a target="_blank" rel="noopener,noreferer" href={row.original.metadata.twitter}>
+                <NextImage
+                  src="/X.svg"
+                  className="fill-primary size-3"
+                  alt="logo"
+                  width={12}
+                  height={12}
+                />
               </a>
             )}
-            {row.original.baseAsset.telegram && (
-              <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.telegram}>
-                <Telescope className="stroke-muted-foreground size-3" />
-              </a>
-            )}
-            {row.original.baseAsset.website && (
-              <a target="_blank" rel="noopener,noreferer" href={row.original.baseAsset.website}>
+
+            {row.original.metadata.website && (
+              <a target="_blank" rel="noopener,noreferer" href={row.original.metadata.website}>
                 <Globe className="stroke-muted-foreground size-3" />
               </a>
             )}
+
+            {row.original.address.endsWith("pump") && (
+              <a
+                target="_blank"
+                rel="noopener,noreferer"
+                href={`https://pump.fun/coin/${row.original.address}`}
+              >
+                <Pill className="stroke-muted-foreground size-3" />
+              </a>
+            )}
+            {row.original.metadata.telegram && (
+              <a target="_blank" rel="noopener,noreferer" href={row.original.metadata.telegram}>
+                <NextImage
+                  src="/Telegram.png"
+                  className="stroke-muted-foreground size-3"
+                  alt="logo"
+                  width={12}
+                  height={12}
+                />
+              </a>
+            )}
+
+            <a
+              target="_blank"
+              rel="noopener,noreferer"
+              // href={`https://x.com/search?q=(${row.original.metadata.symbol} OR ${row.original.address})&src=typed_query&f=live`}
+              href={`https://x.com/search?q=${row.original.metadata.symbol}&src=typed_query&f=live`}
+              className="text-muted-foreground! flex items-center text-xs"
+            >
+              <Search className="size-3" /> TT
+            </a>
+
+            <a
+              target="_blank"
+              rel="noopener,noreferer"
+              className="text-muted-foreground! flex items-center text-xs"
+              href={`https://x.com/search?q=${row.original.address}&src=typed_query&f=live`}
+            >
+              <Search className="size-3" /> CA
+            </a>
           </div>
         </div>
       </div>
     ),
   }),
   columnHelper.display({
-    header: "Age",
-    cell: ({ row }) => <p>{calculateTimeElapsed(row.original.createdAt)}</p>,
-  }),
-  columnHelper.display({
-    header: "Liq",
-    cell: ({ row }) => <Cell value={row.original.liquidity} colorCoded={false} />,
-  }),
-  columnHelper.display({
-    header: "5m Txs",
+    header: "Created",
     cell: ({ row }) => (
-      <p>{(row.original.stats5m.numBuys ?? 0) + (row.original.stats5m.numSells ?? 0)}</p>
+      <p className="text-muted-foreground">
+        {getTimeDifference(row.original.metadata.created_time)}
+      </p>
     ),
   }),
   columnHelper.display({
-    header: "5m Vol",
-    cell: ({ row }) => <Cell value={row.original.stats5m.buyVolume} colorCoded={false} />,
+    header: "Liquidity",
+    cell: ({ row }) => (
+      <div>
+        <div className="flex items-center gap-1">
+          <Image className="size-3 rounded-full" alt="" src={"/SOL.jpg"} />
+          <Cell value={row.original.pool.liquidity} colorCoded={false} className="font-medium" />
+        </div>
+        <p className="text-muted-foreground text-xs">
+          {formatAmount(row.original.pool.liquidity / row.original.stats.price, {
+            abbreviate: true,
+          })}
+        </p>
+      </div>
+    ),
+  }),
+  // columnHelper.display({
+  //   header: "Initial Liquidity",
+  //   cell: ({ row }) => (
+  //     <div className="text-destructive!">
+  //       <div className="flex items-center gap-1">
+  //         <Image className="size-3 rounded-full" alt="" src={"/SOL.jpg"} />
+  //         <Cell value={row.original.pool.liquidity} colorCoded={false} className="font-medium" />
+  //       </div>
+  //       <p className="text-xs">
+  //         {formatAmount(row.original.pool.liquidity / row.original.stats.price, {
+  //           abbreviate: true,
+  //         })}
+  //       </p>
+  //     </div>
+  //   ),
+  // }),
+  columnHelper.display({
+    header: "MCap",
+    cell: ({ row }) => <Cell value={row.original.pool.market_cap} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "Price",
-    cell: ({ row }) => <Cell value={row.original.baseAsset.nativePrice} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.stats.price} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: "5m %",
-    cell: ({ row }) => <Cell value={row.original.stats5m.priceChange} percentage />,
+    header: "Txs",
+    cell: ({ row }) => (
+      <div>
+        <p>{row.original.stats.transactions}</p>
+        <p className="text-muted-foreground text-xs">
+          <span className="text-positive-foreground">{row.original.stats.buys}</span>/
+          <span className="text-destructive-foreground">{row.original.stats.sells}</span>
+        </p>
+      </div>
+    ),
   }),
   columnHelper.display({
-    header: "1h %",
-    cell: ({ row }) => <Cell value={row.original.stats1h.priceChange} percentage />,
+    header: "Volume",
+    cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: "24h %",
-    cell: ({ row }) => <Cell value={row.original.stats24h.priceChange} percentage />,
+    header: "1m",
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["1m"]} percentage decimals={4} />
+    ),
   }),
   columnHelper.display({
-    header: "Degen Audit",
+    header: "5m",
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["5m"]} percentage decimals={4} />
+    ),
+  }),
+  columnHelper.display({
+    header: "30m",
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["30m"]} percentage decimals={4} />
+    ),
+  }),
+  columnHelper.display({
+    header: "1h",
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["1h"]} percentage decimals={4} />
+    ),
+  }),
+  columnHelper.display({
+    header: "Audit Log",
     cell: ({ row }) => (
       <div className="flex gap-2">
-        <div
-          className={cn(
-            row.original.audit.mintAuthorityDisabled ? "text-positive" : "text-destructive"
-          )}
-        >
-          <p>{row.original.audit.mintAuthorityDisabled ? "Yes" : "No"}</p>{" "}
-          <p className="text-muted-foreground">MintAuth</p>
-        </div>
-        <div
-          className={cn(
-            row.original.audit.freezeAuthorityDisabled ? "text-positive" : "text-destructive"
-          )}
-        >
-          <p>{row.original.audit.freezeAuthorityDisabled ? "Yes" : "No"}</p>{" "}
-          <p className="text-muted-foreground">FreezeAuth</p>
-        </div>
-        <div
-          className={cn(
-            row.original.audit.lpBurnedPercentage ? "text-positive" : "text-destructive"
-          )}
-        >
-          <p>{formatPercentage(row.original.audit.lpBurnedPercentage)}</p>
-          <p className="text-muted-foreground">LPBurnt</p>
-        </div>
-        <div
-          className={cn(
-            row.original.audit.topHoldersPercentage ? "text-positive" : "text-destructive"
-          )}
-        >
-          <p>{row.original.audit.topHoldersPercentage ? "Yes" : "No"}</p>
-          <p className="text-muted-foreground">Top10</p>
+        <div className="flex flex-col gap-1.5">
+          <Badge
+            size="sm"
+            variant="outline"
+            className={cn(
+              "justify-start",
+              row.original.pool.top_10 ? "text-positive" : "text-destructive"
+            )}
+          >
+            <User2 className="size-3" />
+            <p className="text-muted-foreground">{formatPercentage(row.original.pool.top_10)}</p>
+          </Badge>
+
+          <Badge
+            size="sm"
+            variant="outline"
+            className={cn(
+              "justify-start",
+              row.original.pool.burnt ? "text-positive" : "text-destructive"
+            )}
+          >
+            <Flame className="size-3" />
+            <p className="text-muted-foreground">{formatPercentage(row.original.pool.burnt)}</p>
+          </Badge>
         </div>
       </div>
+    ),
+  }),
+  columnHelper.display({
+    id: "action",
+    cell: () => (
+      <Button variant="secondary" className="text-destructive! flex items-center gap-1">
+        <Zap size={16} className="fill-yellow-400 stroke-yellow-400" />
+        <Image className="size-4 rounded-full" alt="" src={"/SOL.jpg"} />
+        <p>0.023</p>
+      </Button>
     ),
   }),
 ]

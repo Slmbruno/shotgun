@@ -58,7 +58,7 @@ function GemCard({ data, buyAmount }: { data: Gem; buyAmount: number }) {
           </p>
 
           <div className="flex items-center gap-1">
-            <p className="text-muted-foreground">{calculateTimeElapsed(data.createdAt)}</p>
+            <p className="text-muted-foreground">{calculateTimeElapsed(Number(data.createdAt))}</p>
             <a
               target="_blank"
               rel="noopener,noreferer"

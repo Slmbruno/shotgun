@@ -152,7 +152,7 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
     <PerpsTableScrollRefContext.Provider value={scrollRef}>
       <TableWrapper>
         <table>
-          <TableHeader className="bg-foreground/[0.02]">
+          <TableHeader className="bg-card">
             {table.getHeaderGroups().map((headerGroup) => (
               <HeaderTableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (

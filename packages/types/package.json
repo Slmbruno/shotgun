@@ -23,6 +23,7 @@
     "./portfolio": "./src/portfolio.ts",
     "./protocols": "./src/protocols.ts",
     "./currencies": "./src/currencies.ts",
+    "./trending": "./src/trending.ts",
     "./hyperliquid": "./src/hyperliquid.ts",
     "./swap": "./src/swap/index.ts"
   },

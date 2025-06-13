@@ -1,8 +1,11 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
+import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
+
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -15,16 +18,35 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
+import { TrendingToken, TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
-import { Gem } from "~/app/(_qa-testing)/hunt-gems/types"
+import { solanaApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
-import data from "./mockdata.json"
 
-const TokensTable = () => {
-  const table = useReactTable<Gem>({
-    data: data.pools as Gem[],
-    columns,
+const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
+  const { data: tableData, isLoading } = useTrendingTokensQuery(solanaApiBaseUrl, tier)
+  const pageSize = 30
+
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(pageSize).fill({}) as TrendingToken[]
+    }
+
+    return tableData ?? []
+  }, [isLoading, pageSize, tableData])
+
+  const columnsData = useMemo(
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="flex h-24 flex-1" /> }))
+        : columns,
+    [isLoading]
+  )
+
+  const table = useReactTable<TrendingToken>({
+    data,
+    columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualPagination: true,
@@ -32,30 +54,30 @@ const TokensTable = () => {
 
   return (
     <TableWrapper>
-      <Table>
-        <TableHeader>
+      <table>
+        <TableHeader className="bg-card">
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(
-                    header.id === "#"
-                      ? "w-8"
-                      : header.id === "Token" || header.id === "Degen Audit"
-                        ? "flex-4"
-                        : "flex-1",
-                    {
-                      "justify-end": header.id !== "Token" && header.id !== "Degen Audit",
-                    }
-                  )}
+                  className={cn(header.id === "Token" ? "flex-[2.5]" : "flex-[1]", {
+                    "justify-end":
+                      header.id !== "Token" &&
+                      header.id !== "Liquidity" &&
+                      header.id !== "Initial Liquidity" &&
+                      header.id !== "Created" &&
+                      header.id !== "Txs",
+                  })}
                 />
               ))}
             </HeaderTableRow>
           ))}
         </TableHeader>
+      </table>
 
+      <Table>
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
@@ -63,17 +85,14 @@ const TokensTable = () => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(
-                      cell.column.id === "#"
-                        ? "w-8"
-                        : cell.column.id === "Token" || cell.column.id === "Degen Audit"
-                          ? "flex-4"
-                          : "flex-1",
-                      {
-                        "justify-end":
-                          cell.column.id !== "Token" && cell.column.id !== "Degen Audit",
-                      }
-                    )}
+                    className={cn(cell.column.id === "Token" ? "flex-[2.5]" : "flex-[1]", {
+                      "justify-end":
+                        cell.column.id !== "Token" &&
+                        cell.column.id !== "Liquidity" &&
+                        cell.column.id !== "Initial Liquidity" &&
+                        cell.column.id !== "Created" &&
+                        cell.column.id !== "Txs",
+                    })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
