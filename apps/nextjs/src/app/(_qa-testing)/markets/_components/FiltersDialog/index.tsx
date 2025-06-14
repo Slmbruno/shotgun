@@ -44,7 +44,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
   const [selectedTokens, setSelectedTokens] = useState(activeTokens)
   const [selectedProtocols, setSelectedProtocols] = useState(activeProtocols)
 
-  const { data } = useMarketTokens(perpsApiBaseUrl)
+  const { data } = useMarketTokens(perpsApiBaseUrl, ProtocolKeys.GMX)
 
   const onSubmit = () => {
     setActiveTokens(selectedTokens)
