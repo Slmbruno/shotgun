@@ -244,6 +244,6 @@ export const columns = [
   }),
   columnHelper.display({
     id: "action",
-    cell: ({ row }) => <BuyCell row={row} />,
+    cell: ({ row }) => <BuyCell address={row.original.address} />,
   }),
 ]

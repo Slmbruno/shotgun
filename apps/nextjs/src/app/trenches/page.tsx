@@ -7,6 +7,8 @@ import Gems from "./_components/Gems"
 import { Button } from "~/components/ui"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
+
 import mockdata from "./mockdata.json"
 import { Gem } from "./types"
 
@@ -42,9 +44,21 @@ const HuntGems = () => {
       </div>
 
       <div className="flex min-h-0 flex-1 gap-5">
-        <Gems title="New Pairs" data={mockdata.new.pools as Gem[]} />
-        <Gems title="Graduating" data={mockdata.aboutToGraduate.pools as Gem[]} />
-        <Gems title="Graduated" data={mockdata.graduated.pools as Gem[]} />
+        <Gems
+          title="New Pairs"
+          pageKey={TPageKey.TRENCHES_NEW}
+          data={mockdata.new.pools as Gem[]}
+        />
+        <Gems
+          title="Graduating"
+          pageKey={TPageKey.TRENCHES_GRADUATING}
+          data={mockdata.aboutToGraduate.pools as Gem[]}
+        />
+        <Gems
+          title="Graduated"
+          pageKey={TPageKey.TRENCHES_GRADUATED}
+          data={mockdata.graduated.pools as Gem[]}
+        />
       </div>
     </div>
   )

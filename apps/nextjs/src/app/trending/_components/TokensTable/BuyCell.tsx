@@ -1,6 +1,5 @@
 import React from "react"
 import Image from "next/image"
-import { Row } from "@tanstack/react-table"
 import { CircleCheckBig, Loader, XIcon, Zap } from "lucide-react"
 import { TPageKey } from "node_modules/@shotgun/zustand/src/useSettingsStore"
 import { toast } from "sonner"
@@ -11,7 +10,7 @@ import { SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { Button } from "~/components/ui"
 
 import { BlockchainRes } from "@shotgun/types/execution"
-import { TrendingToken } from "@shotgun/types/trending"
+import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
@@ -22,11 +21,16 @@ type SwapResponse = {
   blockchain_res: BlockchainRes
 }
 
-const BuyCell = ({ row }: { row: Row<TrendingToken> }) => {
+type Props = {
+  address: string
+  className?: string
+}
+
+const BuyCell = ({ address, className = "" }: Props) => {
   const presets = useSettingsStore((s) => s.trading.presets)
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
-  const amount = useSettingsStore((s) => s.trading.amount[TPageKey.Trending])
+  const amount = useSettingsStore((s) => s.trading.amount[TPageKey.TRENDING])
 
   const batchSwapMutation = useBatchSwapMutation(executionApiBaseUrl)
 
@@ -40,7 +44,7 @@ const BuyCell = ({ row }: { row: Row<TrendingToken> }) => {
       wallet_address: wallet,
       amount,
       from_token: SOL_ADDRESS,
-      to_token: row.original.address,
+      to_token: address,
       slippage: presets[activePreset].slippage,
     }))
 
@@ -60,7 +64,7 @@ const BuyCell = ({ row }: { row: Row<TrendingToken> }) => {
     <Button
       onClick={onSubmit}
       variant="execution"
-      className="text-positive-foreground flex w-full items-center gap-0"
+      className={cn("text-positive-foreground flex w-full items-center gap-0", className)}
     >
       <Zap
         size={16}
@@ -108,7 +112,7 @@ function successToaster(data: SwapResponse[]) {
         </div>
         <Button
           variant="ghost"
-          className="group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent"
+          className={"group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent"}
           onClick={() => toast.dismiss(t)}
           aria-label="Close banner"
         >

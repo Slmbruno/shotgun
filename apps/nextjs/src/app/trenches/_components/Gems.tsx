@@ -11,34 +11,37 @@ import {
   Twitter,
   User2,
   UserRoundCheck,
-  Zap,
 } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
+import BuyCell from "~/app/trending/_components/TokensTable/BuyCell"
 import { calculateTimeElapsed } from "~/app/trending/_components/TokensTable/columns"
+import TradeBar from "~/app/trending/_components/TradeBar"
 import { Button, Image, Input } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { Gem } from "../types"
 
 type Props = {
   title: string
   data: Gem[]
+  pageKey: TPageKey
 }
 
-const Gems = ({ title, data }: Props) => {
+const Gems = ({ title, data, pageKey }: Props) => {
   return (
     <div className="border-border relative w-full overflow-hidden rounded-md border">
       <div className="bg-card border-border flex items-center justify-between border-b px-4 py-3">
         <h1 className="text-base font-medium">{title}</h1>
         <div className="flex items-center gap-2">
-          <Input placeholder="Search by time" />
+          <Input placeholder="Search by time" className="w-32" />
 
-          {/* <TradeBar /> */}
+          <TradeBar pageKey={pageKey} />
 
           <Button variant="ghost" size="icon">
             <Settings2 className="size-4" />
@@ -128,10 +131,7 @@ function GemCard({ data }: { data: Gem }) {
       </div>
 
       <div className="flex flex-col items-end gap-2">
-        <Button className="gap-2" size="sm">
-          <Zap className="size-4" />
-          0.001
-        </Button>
+        <BuyCell address={data.baseAsset.id} className="w-fit" />
 
         <div className="flex gap-2">
           <p className="text-muted-foreground">

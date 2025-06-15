@@ -12,9 +12,14 @@ import { useSettingsStore } from "@shotgun/zustand"
 
 import TradePresetsDialog from "./TradePresetsDialog"
 
+type Props = {
+  settings?: boolean
+  pageKey: TPageKey
+}
+
 //TODO: reuse components
-const TradeBar = () => {
-  const amount = useSettingsStore((s) => s.trading.amount[TPageKey.Trending])
+const TradeBar = ({ settings, pageKey }: Props) => {
+  const amount = useSettingsStore((s) => s.trading.amount[pageKey])
 
   const tabs = useSettingsStore((s) => s.trading.presets)
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
@@ -28,10 +33,10 @@ const TradeBar = () => {
           type="number"
           min={0}
           step={0.0000000001}
-          className="h-8 w-16 border-none bg-transparent"
+          className="h-8 w-12 border-none bg-transparent"
           value={amount}
           inputClassname="px-0! text-end"
-          onChange={(e) => setTradingAmount(Number(e.target.value), TPageKey.Trending)}
+          onChange={(e) => setTradingAmount(Number(e.target.value), pageKey)}
         />
       </div>
 
@@ -72,7 +77,7 @@ const TradeBar = () => {
 
       <Separator orientation="vertical" className="bg-input h-9" />
 
-      <TradePresetsDialog />
+      {settings && <TradePresetsDialog />}
     </div>
   )
 }

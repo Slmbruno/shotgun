@@ -9,6 +9,7 @@ import { Button, TabSwitch } from "~/components/ui"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 const TokenDiscoveryPage = () => {
   const [tier, setTier] = useState<TrendingTokenTimeframe>("1h")
@@ -41,7 +42,7 @@ const TokenDiscoveryPage = () => {
 
           <WalletsDropdown />
 
-          <TradeBar />
+          <TradeBar pageKey={TPageKey.TRENDING} />
         </div>
       </div>
 

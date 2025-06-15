@@ -40,7 +40,10 @@ export enum TPresetKey {
   P3 = "P3",
 }
 export enum TPageKey {
-  Trending = "Trending",
+  TRENDING = "Trending",
+  TRENCHES_NEW = "Trenches New",
+  TRENCHES_GRADUATING = "Trenches Graduating",
+  TRENCHES_GRADUATED = "Trenches Graduated",
 }
 
 export interface SettingsStoreState {
