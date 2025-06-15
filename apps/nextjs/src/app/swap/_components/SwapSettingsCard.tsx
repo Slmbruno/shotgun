@@ -25,7 +25,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
   const [mevProtection, setMevProtection] = useState(false)
   const [maxAutoFee, setMaxAutoFee] = useState<number | undefined>(undefined)
 
-  const { setSwapPreset } = useSettingsStore((s) => s.actions)
+  const { updateTPreset } = useSettingsStore((s) => s.actions)
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -39,7 +39,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
   }, [recommendedFeeData])
 
   const onSave = () => {
-    setSwapPreset({
+    updateTPreset({
       slippage: customSlippage ?? slippage ?? 0,
       prioFee: prioFee ?? 0,
       antiMEV: mevProtection,

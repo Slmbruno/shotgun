@@ -65,8 +65,8 @@ const Swap = () => {
   const [swapWallet, setSwapWallet] = useState<string>(primaryWallet ?? "")
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
-  const presets = useSettingsStore((s) => s.swap.presets)
-  const activePreset = useSettingsStore((s) => s.swap.selectedPreset)
+  const presets = useSettingsStore((s) => s.trading.presets)
+  const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
 
   const { formatCurrency } = useCurrencyFormatter()
 

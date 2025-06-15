@@ -16,8 +16,12 @@ const Wrapper = ({ error, children, className, size, disabled }: WrapperProps) =
   <div
     className={cn(
       "flex items-center rounded-lg border text-base font-medium lg:text-sm",
-      disabled && "pointer-events-noneopacity-50",
-      size === "large" ? "h-10" : size === "small" ? "h-8" : "h-9",
+      {
+        "pointer-events-none opacity-50": disabled,
+        "h-10": size === "large",
+        "h-8": size === "small",
+        "h-9": size === "medium",
+      },
       error
         ? "border-destructive focus-within:border-destructive"
         : "border-foreground/[0.12] focus-within:border-text",
@@ -51,8 +55,8 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
   } = props
 
   return (
-    <Wrapper className={cn(className)} error={error} size={inputSize}>
-      {prefix && <span className="text-muted-foreground ml-3">{prefix}</span>}
+    <Wrapper className={cn(className)} error={error} size={inputSize} disabled={disabled}>
+      {prefix && <span className="text-muted-foreground ml-3 shrink-0">{prefix}</span>}
 
       <input
         ref={ref}
@@ -65,7 +69,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
         {...otherProps}
       />
 
-      {sufix && <span className="text-muted-foreground mr-3">{sufix}</span>}
+      {sufix && <span className="text-muted-foreground mr-3 shrink-0">{sufix}</span>}
     </Wrapper>
   )
 })

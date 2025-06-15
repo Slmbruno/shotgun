@@ -1,16 +1,18 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import NextImage from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Flame, Globe, Pill, Search, Star, User2, Zap } from "lucide-react"
+import { Flame, Globe, Pill, Search, Star, User2 } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
-import { Button, Image } from "~/components/ui"
+import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { TrendingToken } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+
+import BuyCell from "./BuyCell"
 
 const columnHelper = createColumnHelper<TrendingToken>()
 
@@ -48,13 +50,13 @@ export const columns = [
         <Image
           className="border-border size-14 rounded-full border"
           alt=""
-          src={row.original.metadata.image || undefined}
+          src={row.original.metadata.image ? row.original.metadata.image : undefined}
         />
         <div className="flex flex-col gap-2 truncate">
           <div className="flex items-center gap-1">
             <p className="truncate text-base font-medium">{row.original.metadata.symbol} </p>
             <CopyButton text={row.original.address} size={12} />
-            <Star className="stroke-muted-foreground size-3" />
+            <Star className="stroke-destructive size-3" />
           </div>
 
           <div className="flex items-center gap-1">
@@ -187,25 +189,25 @@ export const columns = [
   columnHelper.display({
     header: "1m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["1m"]} percentage decimals={4} />
+      <Cell value={row.original.stats.price_change["1m"]} percentage decimals={3} />
     ),
   }),
   columnHelper.display({
     header: "5m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["5m"]} percentage decimals={4} />
+      <Cell value={row.original.stats.price_change["5m"]} percentage decimals={3} />
     ),
   }),
   columnHelper.display({
     header: "30m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["30m"]} percentage decimals={4} />
+      <Cell value={row.original.stats.price_change["30m"]} percentage decimals={3} />
     ),
   }),
   columnHelper.display({
     header: "1h",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["1h"]} percentage decimals={4} />
+      <Cell value={row.original.stats.price_change["1h"]} percentage decimals={3} />
     ),
   }),
   columnHelper.display({
@@ -218,7 +220,7 @@ export const columns = [
             variant="outline"
             className={cn(
               "justify-start",
-              row.original.pool.top_10 ? "text-positive" : "text-destructive"
+              row.original.pool.top_10 < 50 ? "text-positive" : "text-destructive"
             )}
           >
             <User2 className="size-3" />
@@ -230,7 +232,7 @@ export const columns = [
             variant="outline"
             className={cn(
               "justify-start",
-              row.original.pool.burnt ? "text-positive" : "text-destructive"
+              row.original.pool.burnt > 50 ? "text-positive" : "text-destructive"
             )}
           >
             <Flame className="size-3" />
@@ -242,12 +244,6 @@ export const columns = [
   }),
   columnHelper.display({
     id: "action",
-    cell: () => (
-      <Button variant="secondary" className="text-destructive! flex items-center gap-1">
-        <Zap size={16} className="fill-yellow-400 stroke-yellow-400" />
-        <Image className="size-4 rounded-full" alt="" src={"/SOL.jpg"} />
-        <p>0.023</p>
-      </Button>
-    ),
+    cell: ({ row }) => <BuyCell row={row} />,
   }),
 ]

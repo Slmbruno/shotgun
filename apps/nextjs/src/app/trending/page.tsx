@@ -1,11 +1,12 @@
 "use client"
 
 import React, { useState } from "react"
-import Image from "next/image"
-import { Settings, Zap } from "lucide-react"
+import { ChevronDown, Settings2 } from "lucide-react"
 
 import TokensTable from "./_components/TokensTable"
-import { Button, Separator, TabSwitch } from "~/components/ui"
+import TradeBar from "./_components/TradeBar"
+import { Button, TabSwitch } from "~/components/ui"
+import WalletsDropdown from "~/components/WalletsDropdown"
 
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
 
@@ -32,23 +33,15 @@ const TokenDiscoveryPage = () => {
             ]}
           />
 
-          <Button variant="outline" className="text-destructive">
+          <Button variant="outline" className="text-destructive gap-2">
+            <Settings2 size={16} />
             Filter
+            <ChevronDown size={16} />
           </Button>
 
-          {/* <WalletsDropdown /> */}
+          <WalletsDropdown />
 
-          <Button variant="outline" className="text-destructive">
-            <Zap size={16} className="stroke-muted-foreground fill-muted-foreground" />
-            <p className="text-muted-foreground">0.0009</p>
-            <Image src="/SOL.jpg" width={16} height={16} alt="SOL" />
-            <Separator orientation="vertical" className="h-4" />
-            <p>P1</p>
-            <p>P2</p>
-            <p>P3</p>
-            <Separator orientation="vertical" className="h-4" />
-            <Settings size={16} />
-          </Button>
+          <TradeBar />
         </div>
       </div>
 

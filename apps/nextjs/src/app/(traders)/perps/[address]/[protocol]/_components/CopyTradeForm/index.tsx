@@ -14,6 +14,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "~/component
 import { ChainKeys } from "@shotgun/types/chains"
 import { CopyBuySellOptionKeys, CopyTrade } from "@shotgun/types/copy-trade"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
+import { CTPresetKey } from "@shotgun/zustand/useSettingsStore"
 
 import TradeOptions from "./TradeOptions"
 
@@ -48,11 +49,15 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
 
   const { totalSolAmount, totalSolValue } = useWalletBalances(primaryWallet ?? "")
 
-  const ctActivePreset = useSettingsStore((s) => s.ctActivePreset)
-  const { setCtActivePreset } = useSettingsStore((s) => s.actions)
+  const ctActivePreset = useSettingsStore((s) => s.copyTrading.ctActivePreset)
+  const { setCTActivePreset } = useSettingsStore((s) => s.actions)
 
-  const buySettings = useSettingsStore((s) => s.ctPresets[s.ctActivePreset].buySettings)
-  const sellSettings = useSettingsStore((s) => s.ctPresets[s.ctActivePreset].sellSettings)
+  const buySettings = useSettingsStore(
+    (s) => s.copyTrading.ctPresets[s.copyTrading.ctActivePreset].buySettings
+  )
+  const sellSettings = useSettingsStore(
+    (s) => s.copyTrading.ctPresets[s.copyTrading.ctActivePreset].sellSettings
+  )
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -183,11 +188,11 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
             <TabSwitch
               role="ctPresetTab"
               activeTab={ctActivePreset}
-              onChange={(tab) => setCtActivePreset(tab)}
+              onChange={(tab) => setCTActivePreset(tab)}
               tabs={[
-                { label: "CT1", value: "CT1" },
-                { label: "CT2", value: "CT2" },
-                { label: "CT3", value: "CT3" },
+                { label: "CT1", value: CTPresetKey.CT1 },
+                { label: "CT2", value: CTPresetKey.CT2 },
+                { label: "CT3", value: CTPresetKey.CT3 },
               ]}
             />
 

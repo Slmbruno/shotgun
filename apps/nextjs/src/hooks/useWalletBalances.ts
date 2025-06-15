@@ -18,7 +18,13 @@ const useWalletBalances = (walletAddress: string) => {
   const { totalSolAmount, totalSolValue } = useMemo(() => {
     const data = walletBalances?.[PULSAR_SOL_ADDRESS]
 
-    return { totalSolAmount: Number(data?.balance ?? 0), totalSolValue: Number(data?.price ?? 0) }
+    const balance = Number(data?.balance ?? 0)
+    const price = Number(data?.price ?? 0)
+
+    return {
+      totalSolAmount: balance,
+      totalSolValue: balance * price,
+    }
   }, [walletBalances])
   return { totalSolAmount, totalSolValue }
 }

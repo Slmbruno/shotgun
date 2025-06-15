@@ -3,14 +3,17 @@ import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
 interface Actions {
-  setCtActivePreset: (preset: CTPreset) => void
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
-  setActivePreset: (preset: "preset1" | "preset2" | "preset3") => void
-  setSwapPreset: (preset: SwapPreset) => void
+
+  setTradingAmount: (amount: number, page: TPageKey) => void
+  setTPreset: (preset: TPresetKey) => void
+  updateTPreset: (preset: TradingPreset) => void
+  setCTActivePreset: (preset: CTPresetKey) => void
+  updateCTPreset: (preset: CTPresetKey, buySettings: Settings, sellSettings: Settings) => void
 }
 
-type SwapPreset = {
+export type TradingPreset = {
   antiMEV: boolean
   bribe: number
   slippage: number
@@ -25,29 +28,35 @@ type Settings = {
   mevProtection: boolean
 }
 
-type CTPreset = "CT1" | "CT2" | "CT3"
+export enum CTPresetKey {
+  CT1 = "CT1",
+  CT2 = "CT2",
+  CT3 = "CT3",
+}
+
+export enum TPresetKey {
+  P1 = "P1",
+  P2 = "P2",
+  P3 = "P3",
+}
+export enum TPageKey {
+  Trending = "Trending",
+}
 
 export interface SettingsStoreState {
-  swap: {
-    selectedPreset: "preset1"
-    presets: {
-      preset1: SwapPreset
-      preset2: SwapPreset
-      preset3: SwapPreset
-    }
+  trading: {
+    selectedPreset: TPresetKey
+    presets: Record<TPresetKey, TradingPreset>
+    amount: Record<TPageKey, number>
+  }
+  copyTrading: {
+    ctActivePreset: CTPresetKey
+    ctPresets: Record<CTPresetKey, { buySettings: Settings; sellSettings: Settings }>
   }
   favorites: {
     fr: string[]
     oi: string[]
   }
-  ctActivePreset: CTPreset
-  ctPresets: Record<
-    CTPreset,
-    {
-      buySettings: Settings
-      sellSettings: Settings
-    }
-  >
   actions: Actions
 }
 
@@ -71,19 +80,25 @@ const DEFAULT_PRESET = {
 }
 
 const initialState: Omit<SettingsStoreState, "actions"> = {
-  swap: {
-    selectedPreset: "preset1",
+  trading: {
+    selectedPreset: TPresetKey.P1,
     presets: {
-      preset1: DEFAULT_SWAP_PRESET,
-      preset2: DEFAULT_SWAP_PRESET,
-      preset3: DEFAULT_SWAP_PRESET,
+      P1: DEFAULT_SWAP_PRESET,
+      P2: DEFAULT_SWAP_PRESET,
+      P3: DEFAULT_SWAP_PRESET,
     },
+    amount: Object.fromEntries(Object.values(TPageKey).map((page) => [page, 0.001])) as Record<
+      TPageKey,
+      number
+    >,
   },
-  ctActivePreset: "CT1",
-  ctPresets: {
-    CT1: DEFAULT_PRESET,
-    CT2: DEFAULT_PRESET,
-    CT3: DEFAULT_PRESET,
+  copyTrading: {
+    ctActivePreset: CTPresetKey.CT1,
+    ctPresets: {
+      CT1: DEFAULT_PRESET,
+      CT2: DEFAULT_PRESET,
+      CT3: DEFAULT_PRESET,
+    },
   },
   favorites: {
     fr: [],
@@ -96,20 +111,41 @@ const useSettingsStore = create<SettingsStoreState>()(
     immer((set) => ({
       ...initialState,
       actions: {
-        setActivePreset: (preset: "preset1" | "preset2" | "preset3") => {
-          set((state) => ({ ...state, swap: { ...state.swap, selectedPreset: preset } }))
-        },
-        setSwapPreset: (preset: SwapPreset) => {
+        setTradingAmount: (amount: number, page: TPageKey) => {
           set((state) => ({
             ...state,
-            swap: {
-              ...state.swap,
-              presets: { ...state.swap.presets, [state.swap.selectedPreset]: preset },
+            trading: {
+              ...state.trading,
+              amount: { ...state.trading.amount, [page]: amount },
             },
           }))
         },
-        setCtActivePreset: (preset: CTPreset) => {
+        setTPreset: (preset: TPresetKey) => {
+          set((state) => ({ ...state, trading: { ...state.trading, selectedPreset: preset } }))
+        },
+        updateTPreset: (preset: TradingPreset) => {
+          set((state) => ({
+            ...state,
+            trading: {
+              ...state.trading,
+              presets: { ...state.trading.presets, [state.trading.selectedPreset]: preset },
+            },
+          }))
+        },
+        setCTActivePreset: (preset: CTPresetKey) => {
           set((state) => ({ ...state, ctActivePreset: preset }))
+        },
+        updateCTPreset: (preset: CTPresetKey, buySettings: Settings, sellSettings: Settings) => {
+          set((state) => ({
+            ...state,
+            copyTrading: {
+              ...state.copyTrading,
+              ctPresets: {
+                ...state.copyTrading.ctPresets,
+                [preset]: { buySettings, sellSettings },
+              },
+            },
+          }))
         },
         toggleFRFavorite: (denom: string) => {
           set(
