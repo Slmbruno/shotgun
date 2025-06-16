@@ -16,10 +16,13 @@ const MarketLogo = ({ name, src, className = "", isLast = false }: Props) => {
         className={cn(
           "group-hover:z-10 group-hover:mt-6 group-hover:w-auto",
           "-mb-6 flex items-center gap-2 rounded-full bg-transparent hover:bg-[#222223]",
-          "w-fit overflow-hidden py-2 pr-4 pl-2 transition-all duration-300",
+          "w-fit overflow-hidden py-2 pr-2 pl-4 transition-all duration-300",
           !isLast ? "hover:mb-0" : "hover:-mb-6"
         )}
       >
+        <p className="whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          {name}
+        </p>
         <Image
           src={src}
           alt={`${name}-logo`}
@@ -27,9 +30,6 @@ const MarketLogo = ({ name, src, className = "", isLast = false }: Props) => {
           height={40}
           className={cn("border-primary shrink-0 rounded-full border-2 bg-black", className)}
         />
-        <p className="whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          {name}
-        </p>
       </div>
     </div>
   )

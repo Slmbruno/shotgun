@@ -77,8 +77,9 @@ const Hero = () => {
     <section className="relative flex h-svh w-svw flex-col bg-[url(/Hero/640_1000.jpg)] bg-cover bg-center bg-repeat-space px-3 py-4 md:bg-[url(/Hero/640_800.jpg)] lg:bg-[url(/Hero/1536_1024.jpg)] lg:p-12 2xl:bg-[url(/Hero/4k_2667.jpg)]">
       <Header />
 
-      <main className="relative top-[10%] flex flex-col gap-5 px-10 text-center md:top-[20%] md:gap-7 md:px-14 md:text-left lg:gap-8 lg:px-14 xl:px-28">
+      <main className="relative m-auto flex w-full max-w-6xl flex-col gap-5 px-10 text-center md:gap-7 md:text-left lg:gap-8">
         {/* <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]"> */}
+
         <h1 className="font-funnel text-primary text-[16vw] leading-none font-semibold whitespace-nowrap md:text-[10vw] lg:text-[7vw]">
           TRADE <br /> LIKE a PRO
         </h1>
@@ -120,7 +121,7 @@ const Hero = () => {
           <p className="text-lg font-medium">Explore our features</p>
         </div>
 
-        <div className="mb-6 flex flex-col items-end">
+        <div className="absolute right-0 mb-6 flex flex-col items-end">
           <MarketLogo name="Hyperliquid" src="/protocols/HYPERLIQUID-logo.png" />
           <MarketLogo name="Synthetix" src="/protocols/KWENTA-logo.png" />
           <MarketLogo name="dYdX" src="/protocols/DYDX-logo.png" />
