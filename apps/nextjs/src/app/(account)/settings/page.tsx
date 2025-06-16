@@ -250,7 +250,7 @@ const GeneralSettingsPage = () => {
 
                 <div className="flex gap-2">
                   <Button variant="outline">Auto</Button>
-                  <Input value={0} sufix="%" className="w-24" onChange={() => {}} />
+                  <Input value={0} suffix="%" className="w-24" onChange={() => {}} />
                 </div>
               </div>
 

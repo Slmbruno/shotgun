@@ -241,7 +241,7 @@ const FilterItem = ({ filter, index, onUpdate }: ItemProps<PerpsFilterKey | Spot
           value={inputValue}
           //   disabled={!filter.isActive}
           //   inputClassname="text-right"
-          //   sufix={filter.symbol}
+          //   suffix={filter.symbol}
           //   prefix={filterTypeLabelMap[filter.type]}
           onChangeText={(text) => {
             setInputValue(text)

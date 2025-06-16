@@ -288,7 +288,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                             inputClassname="items-center"
                             placeholder="Paste or Select Receiver Address"
                             disabled={isValidating}
-                            sufix={
+                            suffix={
                               <WalletSelectPopover
                                 walletAddress={selectedWallet}
                                 onSubmit={(wallet) => {

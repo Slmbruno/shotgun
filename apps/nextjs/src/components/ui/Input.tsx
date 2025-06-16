@@ -35,7 +35,7 @@ const Wrapper = ({ error, children, className, size, disabled }: WrapperProps) =
 interface Props extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "prefix"> {
   error?: boolean
   prefix?: string | JSX.Element
-  sufix?: string | JSX.Element
+  suffix?: string | JSX.Element
   button?: boolean
   inputClassname?: string
   inputSize?: "small" | "medium" | "large"
@@ -49,7 +49,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
     inputClassname = "",
     inputSize = "medium",
     prefix,
-    sufix,
+    suffix,
     disabled,
     ...otherProps
   } = props
@@ -69,7 +69,7 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
         {...otherProps}
       />
 
-      {sufix && <span className="text-muted-foreground mr-3 shrink-0">{sufix}</span>}
+      {suffix && <span className="text-muted-foreground mr-3 shrink-0">{suffix}</span>}
     </Wrapper>
   )
 })

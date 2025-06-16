@@ -109,7 +109,7 @@ const TradePresetsDialog = () => {
               <Input
                 disabled={currentPreset.autoFee}
                 type="number"
-                sufix={
+                suffix={
                   <Image
                     src="/Solana.svg"
                     className="shrink-0"
@@ -130,7 +130,7 @@ const TradePresetsDialog = () => {
               </p>
               <Input
                 type="number"
-                sufix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
+                suffix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
                 value={currentPreset.bribe}
                 onChange={(e) => handleValueChange("bribe", Number(e.target.value))}
               />
@@ -144,7 +144,7 @@ const TradePresetsDialog = () => {
               <Input
                 type="number"
                 value={currentPreset.slippage}
-                sufix="%"
+                suffix="%"
                 onChange={(e) => handleValueChange("slippage", Number(e.target.value))}
               />
             </div>
@@ -166,7 +166,7 @@ const TradePresetsDialog = () => {
               placeholder="Max Fee"
               disabled={!currentPreset.autoFee}
               value={currentPreset.maxFee}
-              sufix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
+              suffix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
               onChange={(e) =>
                 handleValueChange(
                   "maxFee",

@@ -85,31 +85,31 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
                       <p className="font-semibold whitespace-nowrap">Authentication Method</p>
                       <p className="text-muted-foreground">Biometric</p>
                     </div>
-                    <Input value={1} sufix="SOL" className="w-28" />
+                    <Input value={1} suffix="SOL" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
                     <p className="font-semibold whitespace-nowrap">
                       Max trade size per transaction
                     </p>
-                    <Input value={1} sufix="SOL" className="w-28" />
+                    <Input value={1} suffix="SOL" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
                     <p className="font-semibold whitespace-nowrap">Total allowed trading amount</p>
-                    <Input value={10} sufix="SOL" className="w-28" />
+                    <Input value={10} suffix="SOL" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
                     <p className="font-semibold whitespace-nowrap">Trade Frequency</p>
-                    <Input value={5} sufix="tx/h" className="w-28" />
+                    <Input value={5} suffix="tx/h" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">
                     <p className="font-semibold whitespace-nowrap">
                       Execution Period without approval
                     </p>
-                    <Input value={12} sufix="h" className="w-28" />
+                    <Input value={12} suffix="h" className="w-28" />
                   </div>
 
                   <div className="flex items-center justify-between">

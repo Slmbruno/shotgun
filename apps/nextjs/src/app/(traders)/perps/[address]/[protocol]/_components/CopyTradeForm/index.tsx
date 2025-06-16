@@ -236,7 +236,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
                           <Input
                             {...field}
                             type="number"
-                            sufix="SOL"
+                            suffix="SOL"
                             placeholder="Pick a limit"
                             inputClassname="text-end"
                           />

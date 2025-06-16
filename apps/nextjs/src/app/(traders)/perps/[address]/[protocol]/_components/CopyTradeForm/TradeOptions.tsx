@@ -95,7 +95,7 @@ const TradeOptions = ({ type, options, onOptionsChange, totalSolAmount, totalSol
                       type="number"
                       inputClassname="text-end"
                       placeholder={options}
-                      sufix={options === CopyBuySellOptionKeys.FIXED ? "SOL" : "%"}
+                      suffix={options === CopyBuySellOptionKeys.FIXED ? "SOL" : "%"}
                       onChange={(e) => field.onChange(Number(e.target.value))}
                     />
                   </FormControl>
@@ -123,7 +123,7 @@ const TradeOptions = ({ type, options, onOptionsChange, totalSolAmount, totalSol
                       <Input
                         {...field}
                         type="number"
-                        sufix="%"
+                        suffix="%"
                         inputClassname="text-end"
                         onChange={(e) => field.onChange(Number(e.target.value))}
                       />
@@ -148,7 +148,7 @@ const TradeOptions = ({ type, options, onOptionsChange, totalSolAmount, totalSol
                       <Input
                         {...field}
                         type="number"
-                        sufix="SOL"
+                        suffix="SOL"
                         inputClassname="text-end"
                         onChange={(e) => field.onChange(Number(e.target.value))}
                       />

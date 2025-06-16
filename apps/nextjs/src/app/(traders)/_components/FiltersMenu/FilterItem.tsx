@@ -65,7 +65,7 @@ const FilterItem = ({
           type="number"
           value={inputValue}
           inputClassname="text-right"
-          sufix={filter.symbol}
+          suffix={filter.symbol}
           prefix={filterTypeLabelMap[filter.type]}
           onChange={(e) => {
             if (!filter.isActive) {

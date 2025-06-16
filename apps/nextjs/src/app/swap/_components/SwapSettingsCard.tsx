@@ -90,7 +90,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
               step="0.01"
               placeholder="0.00"
               value={customSlippage ?? ""}
-              sufix="%"
+              suffix="%"
               onChange={(e) => {
                 const value = e.target.value === "" ? undefined : Number(e.target.value)
 
@@ -160,7 +160,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                     placeholder="0.00"
                     inputClassname="text-end"
                     value={maxAutoFee}
-                    sufix="SOL"
+                    suffix="SOL"
                     prefix="Max"
                     onChange={(e) => {
                       const value = e.target.value === "" ? undefined : Number(e.target.value)
@@ -176,7 +176,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                   inputClassname="text-end"
                   placeholder="0.001"
                   value={prioFee}
-                  sufix="SOL"
+                  suffix="SOL"
                   disabled={autoFee}
                   onChange={(e) => {
                     const value = e.target.value === "" ? undefined : Number(e.target.value)
@@ -203,7 +203,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
               className="w-40"
               inputClassname="text-end"
               value={bribe}
-              sufix="SOL"
+              suffix="SOL"
               onChange={(e) => setBribe(Number(e.target.value))}
             />
             <p className="text-muted-foreground mt-1 text-xs">

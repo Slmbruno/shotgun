@@ -16,7 +16,7 @@ const useCurrencyFormatter = () => {
   const { id: currencyId, symbol, key } = useAccountStore((s) => s.currency)
 
   const prefix = symbol ?? ""
-  const sufix = symbol ? "" : ` ${key}`
+  const suffix = symbol ? "" : ` ${key}`
 
   const { data } = useCurrenciesApi()
 
@@ -50,9 +50,9 @@ const useCurrencyFormatter = () => {
         precision: options?.precision,
       })
 
-      return sign + prefix + formattedValue + sufix
+      return sign + prefix + formattedValue + suffix
     },
-    [prefix, sufix, switchCurrencies]
+    [prefix, suffix, switchCurrencies]
   )
 
   return {
