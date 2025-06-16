@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useMemo } from "react"
+import React, { useCallback, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { Search } from "lucide-react"
 
@@ -29,6 +29,8 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { columns } from "./columns"
 
 const SentimentTable = () => {
+  const [search, setSearch] = useState("")
+
   const isDesktop = useIsDesktop()
 
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
@@ -52,8 +54,14 @@ const SentimentTable = () => {
       return Array(10).fill({}) as Wallet[]
     }
 
-    return tableData ?? []
-  }, [isLoading, tableData])
+    return (
+      tableData?.filter(
+        (wallet) =>
+          wallet.address.toLowerCase().includes(search.toLowerCase()) ||
+          wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
+      ) ?? []
+    )
+  }, [isLoading, tableData, search])
 
   const columnsData = useMemo(
     () =>
@@ -78,6 +86,8 @@ const SentimentTable = () => {
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="border-border border-b">
           <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
             prefix={<Search size={16} />}
             inputClassname="placeholder:text-muted-foreground"
             placeholder="Search by Address or Wallet Name"
