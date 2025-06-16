@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { flexRender, Header } from "@tanstack/react-table"
 import { SetValues } from "nuqs"

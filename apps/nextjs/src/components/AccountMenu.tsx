@@ -61,7 +61,7 @@ const AccountMenu = () => {
             </DropdownMenuItem>
 
             <DropdownMenuItem asChild>
-              <Link href="/settings?tab=wallet-management">
+              <Link href="/wallet-management">
                 <span>Manage Wallets</span>
                 <WalletCards size={16} className="stroke-muted-foreground" />
               </Link>

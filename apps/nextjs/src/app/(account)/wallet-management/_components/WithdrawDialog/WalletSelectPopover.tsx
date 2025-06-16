@@ -27,7 +27,7 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
         <ChevronsUpDown size={20} />
       </PopoverTrigger>
 
-      <PopoverContent align="end">
+      <PopoverContent align="end" className="w-[430px]">
         {wallets
           ?.filter((wallet) => wallet.address !== walletAddress)
           .map((wallet) => (

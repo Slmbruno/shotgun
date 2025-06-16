@@ -53,8 +53,8 @@ const AddWalletDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" className="gap-2">
-          <Plus size={16} /> Create Wallet
+        <Button className="gap-2">
+          <Plus size={16} /> Create New Wallet
         </Button>
       </DialogTrigger>
 

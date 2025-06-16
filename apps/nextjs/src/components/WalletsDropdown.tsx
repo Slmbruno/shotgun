@@ -82,7 +82,7 @@ const WalletsDropdown = () => {
             <p>Trading Wallets</p>
 
             <Link
-              href="/settings?tab=wallet-management"
+              href="/wallet-management"
               className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-primary!")}
             >
               Manage

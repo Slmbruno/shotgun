@@ -1,15 +1,25 @@
 import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { CircleCheckIcon, XIcon } from "lucide-react"
+import {
+  ArrowDown,
+  CircleArrowUp,
+  CircleCheckIcon,
+  Search,
+  Wallet as WalletIcon,
+  XIcon,
+} from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useSolNativeTransferMutation } from "@shotgun/hooks/execution"
 import { useWalletBalances } from "~/hooks"
 
+import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
 import Loader from "~/components/Loader"
 import { Button, Image, Input, Separator } from "~/components/ui"
+import { buttonVariants } from "~/components/ui/Button"
 import {
   Dialog,
   DialogBody,
@@ -27,10 +37,10 @@ import {
   FormLabel,
   FormMessage,
 } from "~/components/ui/Form"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Wallet } from "@shotgun/types/account"
 import { BlockchainRes } from "@shotgun/types/execution"
-import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -40,7 +50,7 @@ import WalletSelectPopover from "./WalletSelectPopover"
 const SOL_FEE = 0.000005 // 5000 lamports
 
 const formSchema = z.object({
-  address: z
+  to_address: z
     .string()
     .trim()
     .min(1, "Address is required")
@@ -48,29 +58,36 @@ const formSchema = z.object({
   amount: z.number().min(0, "Amount must be greater than 0"),
 })
 
-const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
+type Props = {
+  wallet: Wallet
+  icon?: boolean
+}
+
+const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [isWithdrawing, setIsWithdrawing] = useState(false)
   const [confirmation, setConfirmation] = useState(false)
 
-  const [selectedWallet, setSelectedWallet] = useState<Wallet | null>(wallet)
+  const [selectedWallet, setSelectedWallet] = useState<string>(wallet.address)
+  const [selectedReceiverWallet, setSelectedReceiverWallet] = useState<string>("")
   const [isValidating, setIsValidating] = useState(false)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     mode: "onSubmit",
     defaultValues: {
-      address: "",
+      to_address: "",
       amount: 0,
     },
   })
+  const { formatCurrency } = useCurrencyFormatter()
 
   const { isSubmitted, errors } = form.formState
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
 
-  const { totalSolAmount } = useWalletBalances(wallet.address)
+  const { totalSolAmount, solValue } = useWalletBalances(selectedWallet)
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     try {
@@ -94,19 +111,19 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
 
     waitingToast()
 
-    const senderAddress = form.getValues("address")
     const amount = form.getValues("amount")
+    const receiverAddress = form.getValues("to_address")
 
     try {
       solNativeTransferMutation.mutate(
         {
-          to_address: senderAddress,
+          wallet_address: selectedWallet,
+          to_address: receiverAddress,
           sol_amount_in: (amount - SOL_FEE).toString(),
-          wallet_address: wallet.address,
         },
         {
           onSuccess: (data) => {
-            successToast(data, senderAddress, amount)
+            successToast(data, receiverAddress, amount)
             setIsWithdrawing(false)
             setIsOpen(false)
           },
@@ -116,7 +133,8 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
           onSettled: () => {
             form.reset()
             setConfirmation(false)
-            setSelectedWallet(null)
+            setSelectedWallet(wallet.address)
+            setSelectedReceiverWallet("")
           },
         }
       )
@@ -127,18 +145,38 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button className="w-full" variant="outline">
-          Withdraw
-        </Button>
-      </DialogTrigger>
+      {icon ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger className={buttonVariants({ variant: "ghost", size: "icon" })}>
+              <CircleArrowUp size={16} className="stroke-muted-foreground" />
+            </DialogTrigger>
+          </TooltipTrigger>
 
-      <DialogContent>
+          <TooltipContent>Withdraw</TooltipContent>
+        </Tooltip>
+      ) : (
+        <DialogTrigger asChild>
+          <Button>Withdraw</Button>
+        </DialogTrigger>
+      )}
+
+      <DialogContent width="md">
         <DialogHeader>
           <DialogTitle>Withdraw</DialogTitle>
         </DialogHeader>
         <DialogBody className="gap-4">
-          {confirmation && activeWallets.length > 0 && selectedWallet ? (
+          <div className="flex items-center justify-between">
+            <p>From</p>
+
+            <WalletSelectDropdown
+              wallet={selectedWallet}
+              setSelectedWallet={(wallet) => {
+                setSelectedWallet(wallet)
+              }}
+            />
+          </div>
+          {confirmation && activeWallets.length > 0 && selectedReceiverWallet ? (
             <>
               <div className="text-center">
                 <p className="mb-3 text-base">({formatAddress(wallet.address)}) sending</p>
@@ -150,7 +188,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
               <div className="space-y-2">
                 <div className="flex justify-between">
                   <p className="text-muted-foreground">Recipient</p>
-                  <p>{formatAddress(form.getValues("address"))}</p>
+                  <p>{formatAddress(form.getValues("to_address"))}</p>
                 </div>
                 <div className="flex justify-between">
                   <p className="text-muted-foreground">Network</p>
@@ -165,27 +203,97 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
           ) : (
             <>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="max-w-3xl space-y-8">
+                <form onSubmit={form.handleSubmit(onSubmit)}>
                   <FormField
                     control={form.control}
-                    name="address"
+                    name="amount"
+                    render={({ field }) => (
+                      <FormItem>
+                        <section className="border-border rounded-xl border p-4">
+                          <div className="mb-3 flex items-center justify-between">
+                            <FormLabel className="text-xs font-semibold">Sending</FormLabel>
+
+                            {activeWallets.length > 0 && (
+                              <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-1">
+                                  <WalletIcon className="stroke-muted-foreground size-3" />
+                                  <p className="text-muted-foreground">{totalSolAmount} SOL</p>
+                                </div>
+
+                                <div className="flex items-center gap-1.5">
+                                  <button className="bg-input rounded-md px-2 py-1 hover:bg-white/10">
+                                    HALF
+                                  </button>
+                                  <button className="bg-input rounded-md px-2 py-1 hover:bg-white/10">
+                                    MAX
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="flex items-center justify-between">
+                            {
+                              <>
+                                <div className="flex items-center gap-2">
+                                  <Image
+                                    src="https://assets.coingecko.com/coins/images/4128/standard/solana.png?1718769756"
+                                    alt=""
+                                    className="border-border size-6 shrink-0 rounded-full border"
+                                  />
+                                  SOL
+                                </div>
+                                <div>
+                                  <FormControl>
+                                    <Input
+                                      {...field}
+                                      type="number"
+                                      min={0}
+                                      max={totalSolAmount}
+                                      placeholder="0.00"
+                                      step={0.0000000001}
+                                      className="border-none hover:bg-transparent!"
+                                      inputClassname="text-3xl px-0 text-right"
+                                    />
+                                  </FormControl>
+                                  <p className="text-muted-foreground mt-2 text-end text-xs">
+                                    {formatCurrency(field.value * solValue)}
+                                  </p>
+                                  <FormMessage />
+                                </div>
+                              </>
+                            }
+                          </div>
+                        </section>
+                      </FormItem>
+                    )}
+                  />
+
+                  <button className="bg-background border-muted mx-auto my-4 grid size-9 shrink-0 place-content-center rounded-full border-2 hover:bg-white/10">
+                    <ArrowDown className="stroke-text-secondary size-4" />
+                  </button>
+
+                  <FormField
+                    control={form.control}
+                    name="to_address"
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>To</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
-                            className={isSubmitted && !errors.address ? "border-green-300" : ""}
+                            prefix={<Search size={16} />}
+                            className={isSubmitted && !errors.to_address ? "border-green-300" : ""}
                             inputSize="large"
                             inputClassname="items-center"
                             placeholder="Paste or Select Receiver Address"
                             disabled={isValidating}
                             sufix={
                               <WalletSelectPopover
-                                walletAddress={wallet.address}
+                                walletAddress={selectedWallet}
                                 onSubmit={(wallet) => {
-                                  setSelectedWallet(wallet)
-                                  form.setValue("address", wallet.address || "")
+                                  setSelectedReceiverWallet(wallet.address)
+                                  form.setValue("to_address", wallet.address)
                                 }}
                               />
                             }
@@ -194,72 +302,11 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
 
                         {isSubmitted && (
                           <FormMessage
-                            className={errors.address ? "text-red-500" : "text-green-300"}
+                            className={errors.to_address ? "text-red-500" : "text-green-300"}
                           >
-                            {errors.address ? errors.address.message : "Valid Solana address"}
+                            {errors.to_address ? errors.to_address.message : "Valid Solana address"}
                           </FormMessage>
                         )}
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="amount"
-                    render={({ field }) => (
-                      <FormItem>
-                        <div className="flex items-center justify-between">
-                          <FormLabel>Amount</FormLabel>
-
-                          {selectedWallet && (
-                            <div className="flex items-center gap-2">
-                              <p className="text-muted-foreground">{totalSolAmount} SOL</p>
-                              <Button
-                                variant="outline"
-                                onClick={() => form.setValue("amount", totalSolAmount / 2)}
-                              >
-                                Half
-                              </Button>
-                              <Button
-                                variant="outline"
-                                onClick={() => form.setValue("amount", totalSolAmount)}
-                              >
-                                Max
-                              </Button>
-                            </div>
-                          )}
-                        </div>
-
-                        <FormControl>
-                          <div className="flex items-center gap-4">
-                            <div
-                              className={cn(
-                                "flex items-center justify-between gap-3 rounded-lg border border-white/5 px-4 py-2"
-                              )}
-                            >
-                              <div className="flex items-center gap-2">
-                                <Image
-                                  src="https://assets.coingecko.com/coins/images/4128/standard/solana.png?1718769756"
-                                  alt=""
-                                  className="size-6 shrink-0 rounded-full"
-                                />
-                                SOL
-                              </div>
-                            </div>
-
-                            <Input
-                              type="number"
-                              step="any"
-                              min="0"
-                              {...field}
-                              onChange={(e) => field.onChange(Number(e.target.value))}
-                              className="w-full"
-                              inputClassname="text-end"
-                              inputSize="large"
-                            />
-                          </div>
-                        </FormControl>
-                        <FormMessage />
                       </FormItem>
                     )}
                   />
@@ -281,7 +328,7 @@ const WithdrawDialog = ({ wallet }: { wallet: Wallet }) => {
             disabled={!selectedWallet || form.getValues("amount") <= 0 || isWithdrawing}
             onClick={handleWithdraw}
           >
-            {isWithdrawing && <Loader size={16} />} Withdraw
+            {isWithdrawing ? <Loader size={16} /> : <CircleArrowUp size={16} />} Withdraw
           </Button>
         </DialogFooter>
       </DialogContent>

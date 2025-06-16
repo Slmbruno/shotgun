@@ -15,8 +15,8 @@ import {
 } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import DepositDialog from "~/app/(account)/_components/DepositDialog"
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
+import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
 
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
@@ -273,13 +273,13 @@ const Header = () => {
         <div className="ml-auto flex items-center gap-2">
           {primaryWallet && <DepositDialog address={primaryWallet} />}
 
-          <WalletsDropdown />
-
-          <SearchBar />
-
           <FeatureEnabled featureFlag="DEV_ENV">
             <NotificationsDialog />
           </FeatureEnabled>
+
+          <WalletsDropdown />
+
+          <SearchBar />
 
           <AccountMenu />
         </div>

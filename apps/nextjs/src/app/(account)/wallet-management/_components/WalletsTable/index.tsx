@@ -1,0 +1,130 @@
+"use client"
+
+import React, { useCallback, useMemo } from "react"
+import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { Search } from "lucide-react"
+
+import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
+import { useColumnVisibility } from "~/hooks"
+
+import { Input, Skeleton } from "~/components/ui"
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableFallback,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableWrapper,
+} from "~/components/ui/Table"
+
+import { Wallet } from "@shotgun/types/account"
+import { cn } from "@shotgun/utils"
+
+import { executionApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { columns } from "./columns"
+
+const SentimentTable = () => {
+  const isDesktop = useIsDesktop()
+
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(
+      () => ({
+        Size: !isDesktop,
+        Traders: isDesktop,
+        Volume: isDesktop,
+      }),
+      [isDesktop]
+    )
+  )
+
+  const { data: tableData, isLoading } = useGetUserWalletsQuery(executionApiBaseUrl)
+
+  //TODO => custom hook?
+  const data = useMemo(() => {
+    if (isLoading) {
+      return Array(10).fill({}) as Wallet[]
+    }
+
+    return tableData ?? []
+  }, [isLoading, tableData])
+
+  const columnsData = useMemo(
+    () =>
+      isLoading
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-4 w-full" /> }))
+        : columns,
+    [isLoading]
+  )
+
+  const table = useReactTable<Wallet>({
+    data,
+    columns: columnsData,
+    state: { columnVisibility },
+    getCoreRowModel: getCoreRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
+    debugTable: true,
+    manualPagination: true,
+  })
+
+  return (
+    <TableWrapper>
+      <div className="flex min-h-0 flex-1 flex-col">
+        <div className="border-border border-b">
+          <Input
+            prefix={<Search size={16} />}
+            inputClassname="placeholder:text-muted-foreground"
+            placeholder="Search by Address or Wallet Name"
+            className="border-none"
+          />
+        </div>
+
+        <table>
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <HeaderTableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead
+                    key={header.id}
+                    header={header}
+                    className={cn(header.id === "Checkbox" ? "w-12" : "flex-1", {
+                      ["justify-end"]: header.id === "Actions",
+                    })}
+                  />
+                ))}
+              </HeaderTableRow>
+            ))}
+          </TableHeader>
+        </table>
+
+        <Table>
+          <TableBody>
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn(cell.column.id === "Checkbox" ? "w-12" : "flex-1", {
+                        ["justify-end"]: cell.column.id === "Actions",
+                      })}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableFallback colSpan={columnsData.length} />
+            )}
+          </TableBody>
+        </Table>
+      </div>
+    </TableWrapper>
+  )
+}
+
+export default SentimentTable

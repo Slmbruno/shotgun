@@ -1,6 +1,7 @@
 import React from "react"
 import { Settings, Wallet as WalletIcon } from "lucide-react"
 
+import ExportPrivateKeyDialog from "../../wallet-management/_components/ExportPrivateKeyDialog"
 import Identicon from "~/components/Identicon"
 import { Button, Separator } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -9,8 +10,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "~/co
 
 import { Wallet } from "@shotgun/types/account"
 import { formatAddress } from "@shotgun/utils/format"
-
-import WalletMnemonicDialog from "./WalletMnemonicDialog"
 
 type Props = {
   wallet: Wallet
@@ -127,7 +126,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
               <div className="flex items-center justify-between">
                 <p className="font-semibold whitespace-nowrap">Export Wallet</p>
 
-                <WalletMnemonicDialog wallet={wallet} />
+                <ExportPrivateKeyDialog wallet={wallet} />
               </div>
               {/* )} */}
             </div>
