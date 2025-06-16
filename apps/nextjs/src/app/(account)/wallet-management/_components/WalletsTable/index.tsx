@@ -22,6 +22,7 @@ import {
 
 import { Wallet } from "@shotgun/types/account"
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -29,6 +30,8 @@ import { columns } from "./columns"
 
 const SentimentTable = () => {
   const isDesktop = useIsDesktop()
+
+  const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -104,7 +107,13 @@ const SentimentTable = () => {
           <TableBody>
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
+                <TableRow
+                  key={row.id}
+                  className={cn({
+                    "from-primary/[0.02] to-primary/10 bg-gradient-to-r":
+                      primaryWallet === row.original.address,
+                  })}
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
