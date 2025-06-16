@@ -101,18 +101,6 @@ const Hero = () => {
       </main>
 
       <footer className="relative mt-auto flex w-full items-end justify-between gap-[24px]">
-        <div className="mb-6 flex flex-col items-start">
-          <MarketLogo name="Hyperliquid" src="/protocols/HYPERLIQUID-logo.png" />
-          <MarketLogo name="Synthetix" src="/protocols/KWENTA-logo.png" />
-          <MarketLogo name="dYdX" src="/protocols/DYDX-logo.png" />
-          <MarketLogo name="GMX v2" src="/protocols/GMX_V2-logo.png" isLast />
-        </div>
-
-        <div className="absolute left-1/2 hidden -translate-x-1/2 flex-col items-center justify-center gap-3 lg:flex">
-          <Mouse className="size-5" />
-          <p className="text-lg font-medium">Explore our features</p>
-        </div>
-
         <Tooltip>
           <TooltipTrigger>
             <div
@@ -126,6 +114,18 @@ const Hero = () => {
             <p>Coming soon</p>
           </TooltipContent>
         </Tooltip>
+
+        <div className="absolute left-1/2 hidden -translate-x-1/2 flex-col items-center justify-center gap-3 lg:flex">
+          <Mouse className="size-5" />
+          <p className="text-lg font-medium">Explore our features</p>
+        </div>
+
+        <div className="mb-6 flex flex-col items-end">
+          <MarketLogo name="Hyperliquid" src="/protocols/HYPERLIQUID-logo.png" />
+          <MarketLogo name="Synthetix" src="/protocols/KWENTA-logo.png" />
+          <MarketLogo name="dYdX" src="/protocols/DYDX-logo.png" />
+          <MarketLogo name="GMX v2" src="/protocols/GMX_V2-logo.png" isLast />
+        </div>
       </footer>
     </section>
   )
