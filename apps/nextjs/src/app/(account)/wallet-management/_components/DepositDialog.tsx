@@ -24,9 +24,10 @@ import { formatAmount } from "@shotgun/utils/format"
 type Props = {
   title?: string
   address: string
+  secondary?: boolean
 }
 
-const DepositDialog = ({ address, title }: Props) => {
+const DepositDialog = ({ address, title, secondary = false }: Props) => {
   const [open, setOpen] = useState(false)
 
   // const { setShowWidget } = useMoonPay()
@@ -34,7 +35,7 @@ const DepositDialog = ({ address, title }: Props) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="w-fit" size="sm" variant="ghost">
+        <Button className="w-fit" size="sm" variant={secondary ? "ghost" : "default"}>
           {title ?? "Deposit"}
         </Button>
       </DialogTrigger>

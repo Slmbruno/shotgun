@@ -22,7 +22,7 @@ const ActionCell = ({ wallet }: Props) => {
 
   return (
     <div className="flex flex-[0.5] items-center justify-end gap-2">
-      <DepositDialog title="Deposit" address={wallet.address} />
+      <DepositDialog title="Deposit" address={wallet.address} secondary />
 
       <WithdrawDialog wallet={wallet} icon />
 
