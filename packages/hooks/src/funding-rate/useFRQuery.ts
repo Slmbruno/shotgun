@@ -41,7 +41,7 @@ const useFRQuery = (baseUrl: string, args: FRArgs) => {
       favorites.forEach((token) => url.searchParams.append("fav_tokens", token))
 
       args.tokenFilter && url.searchParams.append("token_filter", args.tokenFilter.toString())
-
+      url.searchParams.append("protocol", PerpsProtocolKeys.GMX_V2)
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)

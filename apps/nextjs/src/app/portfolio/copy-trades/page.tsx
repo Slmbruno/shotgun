@@ -22,7 +22,7 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"
 import { TableWrapper } from "~/components/ui/Table"
 
-import { PerpsProtocolKeys } from "@shotgun/types/protocols"
+import { allProtocols } from "@shotgun/constants/protocols"
 
 const tabs = ["copy-trade", "perps-activity", "spot-activity"] as const
 
@@ -33,7 +33,7 @@ const CopyTradingPage = () => {
     listIdx: parseAsInteger,
     activeTab: parseAsStringLiteral(tabs).withDefault("copy-trade"),
     openOrders: parseAsBoolean.withDefault(false),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(PerpsProtocolKeys))).withDefault([]),
+    protocols: parseAsArrayOf(parseAsStringEnum(allProtocols)).withDefault([]),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
   })

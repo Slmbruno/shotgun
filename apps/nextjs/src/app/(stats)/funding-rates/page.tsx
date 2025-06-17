@@ -12,14 +12,11 @@ import { TabButton } from "~/components/ui"
 
 import { allProtocols } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
-import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 function FundingRate() {
   const [{ token, protocols, exchange }, setParams] = useQueryStates({
     token: parseAsString.withDefault("BTC"),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(PerpsProtocolKeys))).withDefault(
-      allProtocols
-    ),
+    protocols: parseAsArrayOf(parseAsStringEnum(allProtocols)).withDefault(allProtocols),
     exchange: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH), //TODO
   })
 

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { Tier } from "@shotgun/types"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { EventsTimeSeries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -19,6 +20,7 @@ const useTokenPriceTimeSeriesQuery = (baseUrl: string, args: TokenPriceTimeSerie
 
       url.searchParams.append("token", args.token)
       url.searchParams.append("tier", args.tier.toString())
+      url.searchParams.append("protocol", PerpsProtocolKeys.GMX_V2)
 
       const res = await fetch(url.toString())
 

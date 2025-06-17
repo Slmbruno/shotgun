@@ -34,6 +34,7 @@ const useOIQuery = (baseUrl: string, args: OIArgs) => {
       url.searchParams.append("limit", args.limit.toString())
       url.searchParams.append("side", args.side.toString())
       url.searchParams.append("exchange", args.exchange.toString())
+      url.searchParams.append("protocol", PerpsProtocolKeys.GMX_V2)
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
       favorites.forEach((token) => url.searchParams.append("fav_tokens", token))
 

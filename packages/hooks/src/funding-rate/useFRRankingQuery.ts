@@ -27,7 +27,7 @@ const useFRRankingQuery = (baseUrl: string, args: FRRankingArgs) => {
       url.searchParams.append("ranking", args.ranking)
       url.searchParams.append("exchange", args.exchange)
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
-
+      url.searchParams.append("protocol", PerpsProtocolKeys.GMX_V2)
       const res = await fetch(url.toString())
 
       return handleApiResponse(res)

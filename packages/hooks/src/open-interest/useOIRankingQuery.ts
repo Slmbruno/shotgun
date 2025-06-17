@@ -27,6 +27,7 @@ const useOIRankingQuery = (baseUrl: string, args: OIRankingArgs) => {
       url.searchParams.append("side", args.side)
       url.searchParams.append("by_24h", args.by_24h.toString())
       url.searchParams.append("exchange", args.exchange)
+      url.searchParams.append("protocol", PerpsProtocolKeys.GMX_V2)
 
       args.protocols.forEach((protocol) => url.searchParams.append("protocols", protocol))
 
