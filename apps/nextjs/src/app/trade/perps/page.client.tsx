@@ -1,0 +1,1354 @@
+"use client"
+
+import React, { useEffect, useMemo, useState } from "react"
+import { useAutoAnimate } from "@formkit/auto-animate/react"
+import * as hl from "@nktkas/hyperliquid"
+import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { formatDistanceToNow } from "date-fns"
+import { ChevronDown, InfoIcon, Loader, StarIcon } from "lucide-react"
+import { useQueryState } from "nuqs"
+import { toast } from "sonner"
+import { privateKeyToAccount } from "viem/accounts" // or other wallet libraries
+
+import {
+  useCurrencyFormatter,
+  // useMarketTokens
+} from "@shotgun/hooks"
+
+import { StockChart } from "../_components"
+import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
+import { Card } from "~/components/Card"
+import LoginDialog from "~/components/LoginDialog"
+import { Badge } from "~/components/ui/Badge"
+import Button from "~/components/ui/Button"
+import Checkbox from "~/components/ui/Checkbox"
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "~/components/ui/Dialog"
+import Input from "~/components/ui/Input"
+import { Label } from "~/components/ui/Label"
+import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
+import Slider from "~/components/ui/Slider"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
+import UnderlineTab from "~/components/ui/UnderlineTab"
+
+import { cn } from "@shotgun/utils"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
+
+// import { perpsApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+
+const IS_DEBUG = false
+const OX_ADDRESS = "0x0000000000000000000000000000000000000000"
+const PRIVATE_KEY = process.env.NEXT_PUBLIC_HYPERLIQUID_PK as `0x${string}`
+
+const wallet = privateKeyToAccount(PRIVATE_KEY)
+
+const transport = new hl.HttpTransport()
+const infoClient = new hl.InfoClient({ transport })
+
+const websocketTransport = new hl.WebSocketTransport()
+const subscriptionClient = new hl.SubscriptionClient({ transport: websocketTransport })
+
+const exhangeClient = new hl.ExchangeClient({ transport, wallet })
+
+const getAssetLogoHyperliquid = (name: string) => {
+  return `https://app.hyperliquid.xyz/coins/${name}.svg`
+}
+
+// https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/tick-and-lot-size#perp-price-examples
+// formatters bellow are based on these docs
+// TODO: requires proper testing still
+const MAX_DECIMALS = 6
+const MAX_PRECISION = 5
+
+const formatHyperliquidPrice = (value: number, szDecimals: number) => {
+  const maxDecimalPlaces = value >= 10_000 ? 0 : MAX_DECIMALS - szDecimals
+
+  const parsedValue = Number(value.toFixed(maxDecimalPlaces))
+
+  // parseFloat is used to remove trailing 0s after decimal
+  return String(parseFloat(parsedValue.toPrecision(MAX_PRECISION)))
+}
+
+const formatHyperliquidSize = (value: number, szDecimals: number) => {
+  // parseFloat is used to remove trailing 0s after decimal
+  return String(parseFloat(value.toFixed(szDecimals)))
+}
+
+const tableTabs = [
+  {
+    key: "openPositions",
+    label: "Your Open Positions",
+  },
+  {
+    key: "limitOrders",
+    label: "Limit Orders",
+  },
+  {
+    key: "tradeHistory",
+    label: "Trade History",
+  },
+  {
+    key: "topTraders",
+    label: "Top Traders",
+  },
+  {
+    key: "topOpenPositions",
+    label: "Top Open Positions",
+  },
+] as const
+type TableTab = (typeof tableTabs)[number]["key"]
+
+const filterTabs = ["Market", "Limit"] as const
+type FilterTab = (typeof filterTabs)[number]
+
+const AccountTable = ({ allMids }: { allMids?: hl.AllMids }) => {
+  const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
+
+  // TODO: there's some additional data here which might be useful
+  const [webData2, setWebData2] = useState<hl.WsWebData2>()
+
+  const { formatCurrency } = useCurrencyFormatter()
+
+  useEffect(() => {
+    let sub: hl.Subscription | null = null
+
+    const subscribe = async () => {
+      sub = await subscriptionClient.webData2(
+        {
+          user: wallet.address,
+        },
+        (data) => {
+          setWebData2(data)
+        }
+      )
+    }
+
+    void subscribe()
+
+    return () => void sub?.unsubscribe()
+  }, [])
+
+  const activeWallets = useAccountStore((s) => s.activeWallets)
+
+  return (
+    <div>
+      <div className="flex justify-between px-4 py-[10px]">
+        <UnderlineTab
+          role="ordersFilter"
+          activeTab={activeTableTab}
+          onChange={setActiveTableTab}
+          tabs={tableTabs.map((tab) => {
+            let label = tab.label
+
+            if (tab.key === "openPositions") {
+              label += ` (${webData2?.clearinghouseState.assetPositions.length})`
+            }
+
+            if (tab.key === "limitOrders") {
+              label += ` (${webData2?.openOrders.length})`
+            }
+
+            return { value: tab.key, label }
+          })}
+        />
+      </div>
+
+      {activeTableTab === "openPositions" && (
+        <div>
+          <table className="w-full">
+            <thead>
+              <tr>
+                <th className="p-2 text-left">Asset</th>
+                <th className="p-2 text-left">Type</th>
+                <th className="p-2 text-left">Size</th>
+                <th className="p-2 text-left">Position Value</th>
+                <th className="p-2 text-left">Unr. PnL</th>
+                <th className="p-2 text-left">Entry Price</th>
+                <th className="p-2 text-left">Margin</th>
+                <th className="p-2 text-left">Liq. Price</th>
+                <th className="p-2 text-left">Close</th>
+              </tr>
+            </thead>
+            <tbody>
+              {webData2?.clearinghouseState.assetPositions.map((entry) => {
+                const size = Number(entry.position.szi)
+                const dir = size > 0 ? "long" : "short"
+
+                return (
+                  <tr key={entry.position.coin}>
+                    <td className="p-2">
+                      <div className="flex items-center gap-x-2">
+                        <img
+                          src={getAssetLogoHyperliquid(entry.position.coin)}
+                          className="h-5 w-5"
+                        />
+                        <div>
+                          <div className="font-medium">{entry.position.coin}</div>
+                          <div className="text-muted-foreground medium text-xs">
+                            {entry.position.leverage.value}x
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="p-2">
+                      <Badge
+                        className="inline-flex font-semibold uppercase"
+                        variant={dir === "short" ? "destructive" : "positive"}
+                      >
+                        {dir === "short" ? "Short" : "Long"}
+                      </Badge>
+                    </td>
+                    <td className="p-2 text-[var(--side-color)]">
+                      {Math.abs(size)} {entry.position.coin}
+                    </td>
+                    <td className="p-2">{formatCurrency(entry.position.positionValue)}</td>
+                    <td
+                      className={cn("p-2", {
+                        "text-destructive": Number(entry.position.unrealizedPnl) < 0,
+                        "text-primary": Number(entry.position.unrealizedPnl) > 0,
+                      })}
+                    >
+                      {formatCurrency(entry.position.unrealizedPnl)}
+                    </td>
+                    <td className="p-2">{formatCurrency(entry.position.entryPx)}</td>
+                    <td className="p-2">{formatCurrency(entry.position.marginUsed)}</td>
+                    <td className="p-2">{formatCurrency(entry.position.liquidationPx)}</td>
+                    <td className="p-2">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button size="sm" variant="link" className="text-primary">
+                            Market
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                          <DialogHeader>
+                            <DialogTitle>Market Close</DialogTitle>
+                          </DialogHeader>
+                          <DialogBody>
+                            <p>This will attempt to immediately close the position.</p>
+                          </DialogBody>
+                          <DialogFooter>
+                            <DialogClose asChild>
+                              <Button variant="outline">Cancel</Button>
+                            </DialogClose>
+                            <DialogClose asChild>
+                              <Button
+                                // looking into hyperliquid client, it seems canceling is just making an order on the opposite direction
+                                onClick={async () => {
+                                  // TODO: remove this fetch and get this data from parent
+                                  const meta = await infoClient.meta()
+                                  const assetIndex = meta.universe.findIndex(
+                                    (a) => a.name === entry.position.coin
+                                  )
+                                  const asset = meta.universe.find(
+                                    (a) => a.name === entry.position.coin
+                                  )
+
+                                  if (!asset) return
+
+                                  const midPrice = allMids?.[entry.position.coin]
+
+                                  // direction of the cancelation order
+                                  const oppositeDir = dir === "short" ? "long" : "short"
+
+                                  try {
+                                    await exhangeClient.order({
+                                      grouping: "na",
+                                      orders: [
+                                        {
+                                          a: assetIndex,
+                                          // closing should make the opposite direction
+                                          b: oppositeDir === "long",
+                                          p:
+                                            oppositeDir === "long"
+                                              ? formatHyperliquidPrice(
+                                                  Number(midPrice) * 1.1,
+                                                  asset.szDecimals
+                                                )
+                                              : formatHyperliquidPrice(
+                                                  Number(midPrice) * 0.9,
+                                                  asset.szDecimals
+                                                ),
+                                          r: true, // hyperliquid sets this to true when "cancelling"
+                                          s: String(Math.abs(Number(entry.position.szi))),
+                                          t: {
+                                            limit: {
+                                              tif: "FrontendMarket",
+                                            },
+                                          },
+                                        },
+                                      ],
+                                    })
+                                  } catch (e) {
+                                    if (e instanceof Error) {
+                                      toast.error(e.message)
+                                    } else {
+                                      toast.error("There was an error closing the order")
+                                    }
+                                  }
+                                }}
+                              >
+                                Confirm
+                              </Button>
+                            </DialogClose>
+                          </DialogFooter>
+                        </DialogContent>
+                      </Dialog>
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button size="sm" variant="link" className="text-primary">
+                            Limit
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                          <DialogHeader>
+                            <DialogTitle>Limit Close</DialogTitle>
+                          </DialogHeader>
+                          <DialogBody>
+                            <p>TODO: Not Implemented yet</p>
+                            <p>This will attempt to immediately close the position.</p>
+                          </DialogBody>
+                          <DialogFooter>
+                            <DialogClose asChild>
+                              <Button variant="outline">Cancel</Button>
+                            </DialogClose>
+                            <DialogClose asChild>
+                              <Button
+                                onClick={async () => {
+                                  alert("TODO: implement limit close")
+                                }}
+                              >
+                                Confirm
+                              </Button>
+                            </DialogClose>
+                          </DialogFooter>
+                        </DialogContent>
+                      </Dialog>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {activeTableTab === "limitOrders" && (
+        // <div>
+        //   {openOrdersQuery.data?.map((order) => {
+        //     return (
+        //       <div
+        //         key={order.oid}
+        //         className={cn("text-sm", {
+        //           "text-primary": order.side === "B",
+        //           "text-destructive": order.side === "A",
+        //         })}
+        //       >
+        //         {order.coin} Side: {order.side} Size: {order.sz}
+        //       </div>
+        //     )
+        //   })}
+        // </div>
+        <div>
+          <table className="w-full">
+            <thead>
+              <tr>
+                <th className="p-2 text-left">Date</th>
+                <th className="p-2 text-left">Asset</th>
+                <th className="p-2 text-left">Type</th>
+                <th className="p-2 text-left">Size</th>
+                <th className="p-2 text-left">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {webData2?.openOrders.map((entry) => {
+                return (
+                  <tr key={entry.oid}>
+                    <td className="p-2">{formatDistanceToNow(entry.timestamp)} ago</td>
+                    <td className="p-2">
+                      <div className="flex items-center gap-x-2">
+                        <img src={getAssetLogoHyperliquid(entry.coin)} className="h-5 w-5" />
+                        <div>
+                          <div className="font-medium">{entry.coin}</div>
+                          {/* <div className="text-muted-foreground medium text-xs">
+                          {entry.position.leverage.value}x
+                        </div> */}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="p-2">
+                      <Badge
+                        className="inline-flex font-semibold uppercase"
+                        variant={entry.side === "A" ? "destructive" : "positive"}
+                      >
+                        {entry.side === "A" ? "Buy" : "Sell"}
+                      </Badge>
+                    </td>
+                    <td className="p-2 text-[var(--side-color)]">
+                      {entry.sz} {entry.coin}
+                    </td>
+
+                    <td className="p-2">{formatCurrency(entry.limitPx)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* {activeWallets.length > 0 ? (
+              <OrdersTable withFilters={false} />
+            ) : (
+              <div className="border-border grid h-full place-content-center border-t">
+                <LoginDialog />
+              </div>
+            )} */}
+    </div>
+  )
+}
+
+type TakeProfitStopLossState = {
+  mode: "numerical" | "percentage"
+  value: string
+}
+
+const ActionsContainer = ({
+  assetName,
+  maxLeverage,
+  midPrice,
+  szDecimals,
+  assetId,
+}: {
+  assetName: string
+  maxLeverage: number
+  midPrice: string
+  szDecimals: number
+  assetId: number
+}) => {
+  const [intent, setIntent] = useState<"long" | "short">("long")
+  // this is currently not being used, we might want to toggle between base and usd similar to hyperliquid app
+  const [orderDisplayAsset, _setOrderDisplayAsset] = useState<"base" | "usd">("usd")
+
+  const [amount, setAmount] = useState("")
+  const [price, setPrice] = useState("")
+
+  const [filterTab, setFilterTab] = useState<FilterTab>(filterTabs[0])
+  const [localLeverage, setLocalLeverage] = useState(0)
+
+  // https://hyperliquid.gitbook.io/hyperliquid-docs/trading/order-types#order-options
+  const [reduceOnly, setReduceOnly] = useState(false)
+  const [tpSlEnabled, setTpSlEnabled] = useState(false)
+
+  const [takeProfitState, setTakeProfitState] = useState<TakeProfitStopLossState>({
+    mode: "numerical",
+    value: "",
+  })
+
+  const [stopLossState, setStopLossState] = useState<TakeProfitStopLossState>({
+    mode: "numerical",
+    value: "",
+  })
+
+  const [isLeverageDialogOpen, setIsLeverageDialogOpen] = useState(false)
+
+  const [activeAssetData, setActiveAssetData] = useState<hl.WsActiveAssetData>()
+
+  const updateLeverageMutation = useMutation({
+    mutationFn: async (args: hl.UpdateLeverageParameters) => {
+      await exhangeClient.updateLeverage(args)
+    },
+    onSuccess: () => {
+      toast.success("Leverage updated")
+      setIsLeverageDialogOpen(false)
+    },
+    onError: () => {
+      toast.error("There was an error adjusting leverage")
+    },
+  })
+
+  // TODO: improve this
+  // there's a bug where subscriptions might not be unsubscribed due to async
+  useEffect(() => {
+    let sub: hl.Subscription | null = null
+
+    const subscribe = async () => {
+      sub = await subscriptionClient.activeAssetData(
+        { coin: assetName, user: wallet.address },
+        (data) => {
+          setActiveAssetData(data)
+        }
+      )
+    }
+
+    void subscribe()
+
+    return () => void sub?.unsubscribe()
+  }, [assetName, wallet.address])
+
+  const { formatCurrency } = useCurrencyFormatter()
+
+  const availableToTrade =
+    intent === "long"
+      ? Number(activeAssetData?.availableToTrade[0] ?? 0)
+      : Number(activeAssetData?.availableToTrade[1] ?? 0)
+
+  const leverage = activeAssetData?.leverage.value ?? 1
+  const derivedPrice = filterTab === "Limit" ? price : midPrice
+
+  // if the asset is base (BTC, ETH, etc) then we want to display the size in base
+  // otherwise fallback to 2 which is the expected for USDC
+  const maxSizeInputDecimals = orderDisplayAsset === "base" ? szDecimals : 2
+
+  const { tpPrice, tpPercentage } = useMemo(() => {
+    return {
+      tpPrice:
+        takeProfitState.mode === "numerical"
+          ? takeProfitState.value
+          : formatHyperliquidPrice(
+              intent === "long"
+                ? Number(derivedPrice) * (1 + Number(takeProfitState.value) / leverage / 100)
+                : Number(derivedPrice) * (1 - Number(takeProfitState.value) / leverage / 100),
+              szDecimals
+            ),
+      tpPercentage:
+        takeProfitState.mode === "percentage"
+          ? takeProfitState.value
+          : // TODO: calculate percentage based on price
+            "",
+    }
+  }, [takeProfitState, intent, leverage, derivedPrice, szDecimals])
+
+  const { slPrice, slPercentage } = useMemo(() => {
+    return {
+      slPrice:
+        stopLossState.mode === "numerical"
+          ? stopLossState.value
+          : formatHyperliquidPrice(
+              intent === "long"
+                ? Number(derivedPrice) * (1 - Number(stopLossState.value) / leverage / 100)
+                : Number(derivedPrice) * (1 + Number(stopLossState.value) / leverage / 100),
+              szDecimals
+            ),
+      slPercentage:
+        stopLossState.mode === "percentage"
+          ? stopLossState.value
+          : // TODO: calculate percentage based on price
+            "",
+    }
+  }, [stopLossState, intent, leverage, derivedPrice, szDecimals])
+
+  // this might need to be updated to do additional validation checks like balances etc
+  const isFormValid =
+    filterTab === "Market" ? Number(amount) > 0 : Number(amount) > 0 && Number(price) > 0
+
+  return (
+    <Card className="flex h-full w-[364px] flex-col">
+      <div className="flex justify-center gap-1 px-4 py-3">
+        <button
+          onClick={() => {
+            setIntent("long")
+          }}
+          className={cn("w-full rounded-md px-3 py-2 font-semibold", {
+            "text-primary-foreground bg-primary": intent === "long",
+          })}
+        >
+          Long
+        </button>
+        <button
+          onClick={() => {
+            setIntent("short")
+          }}
+          className={cn("w-full rounded-md px-3 py-2 font-semibold", {
+            "text-primary-foreground bg-destructive": intent === "short",
+          })}
+        >
+          Short
+        </button>
+      </div>
+
+      {IS_DEBUG && <pre>{JSON.stringify(activeAssetData, null, 2)}</pre>}
+
+      <div className="flex items-center justify-between px-2">
+        <UnderlineTab
+          role="orderType"
+          activeTab={filterTab}
+          onChange={setFilterTab}
+          tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
+        />
+        <Dialog open={isLeverageDialogOpen} onOpenChange={setIsLeverageDialogOpen}>
+          <Button
+            variant="ghost"
+            className="text-xs"
+            onClick={() => {
+              setIsLeverageDialogOpen(true)
+              setLocalLeverage(leverage)
+            }}
+          >
+            Leverage <span className="font-semibold">{leverage}x</span>
+            <ChevronDown className="h-3 w-3" />
+          </Button>
+
+          <DialogContent closeButton={false}>
+            <DialogHeader>
+              <DialogTitle>Adjust Leverage</DialogTitle>
+            </DialogHeader>
+            <div className="mt-5 w-full p-2">
+              {leverage && (
+                <div className="flex gap-x-2">
+                  <Slider
+                    defaultValue={[leverage]}
+                    onValueChange={(v) => setLocalLeverage(v[0]!)}
+                    max={maxLeverage}
+                    min={1}
+                    step={1}
+                  />
+                  <Badge variant="outline">{localLeverage}x</Badge>
+                </div>
+              )}
+
+              <div className="mt-1 flex justify-between">
+                <p className="text-muted-foreground text-xs">1x</p>
+                <p className="text-primary text-xs">{maxLeverage}x</p>
+              </div>
+
+              <Button
+                className="mt-5 w-full"
+                disabled={updateLeverageMutation.isPending}
+                onClick={() => {
+                  updateLeverageMutation.mutate({
+                    asset: assetId,
+                    // TODO: is cross should be optional depending on user selection
+                    isCross: activeAssetData?.leverage.type === "cross",
+                    leverage: localLeverage,
+                  })
+                }}
+              >
+                Submit {updateLeverageMutation.isPending && <Loader size={16} />}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <div className="flex flex-col gap-2 px-4 py-3">
+        {filterTab === "Limit" && (
+          <div className="flex gap-2">
+            <Input
+              className="flex-1"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              placeholder="Price (USD)"
+            />
+            <Button
+              variant="outline"
+              onClick={() => {
+                setPrice(midPrice)
+              }}
+            >
+              Mid
+            </Button>
+          </div>
+        )}
+        <Input
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          suffix="USD"
+          placeholder="Size"
+        />
+
+        <div className="mt-4 mb-8 w-full">
+          <Slider
+            max={availableToTrade}
+            step={availableToTrade / 50}
+            onValueChange={(v) => {
+              if (v[0] === undefined) return
+
+              setAmount(String(v[0] > 0 ? v[0].toFixed(maxSizeInputDecimals) : 0))
+            }}
+            value={[Number(amount)]}
+          />
+
+          {/* TODO: this could be dynamic later on */}
+          <div className="relative mt-3">
+            <button
+              className={cn(
+                "text-muted-foreground absolute left-0 text-xs transition-all",
+                Number(amount) > 0 && "text-foreground"
+              )}
+              onClick={() => setAmount(String(0))}
+            >
+              0%
+            </button>
+            <button
+              className={cn(
+                "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
+                Number(amount) >= 0.25 * availableToTrade && "text-foreground"
+              )}
+              onClick={() => setAmount((0.25 * availableToTrade).toFixed(maxSizeInputDecimals))}
+            >
+              25%
+            </button>
+            <button
+              className={cn(
+                "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
+                Number(amount) >= 0.5 * availableToTrade && "text-foreground"
+              )}
+              onClick={() => setAmount((0.5 * availableToTrade).toFixed(maxSizeInputDecimals))}
+            >
+              50%
+            </button>
+            <button
+              className={cn(
+                "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
+                Number(amount) >= 0.75 * availableToTrade && "text-foreground"
+              )}
+              onClick={() => setAmount((0.75 * availableToTrade).toFixed(maxSizeInputDecimals))}
+            >
+              75%
+            </button>
+            <button
+              className={cn(
+                "text-muted-foreground absolute right-0 text-xs transition-all",
+                Number(amount) === availableToTrade && "text-foreground"
+              )}
+              onClick={() => setAmount(availableToTrade.toFixed(maxSizeInputDecimals))}
+            >
+              100%
+            </button>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <Checkbox
+            id="reduceOnly"
+            checked={reduceOnly}
+            onCheckedChange={(v) => setReduceOnly(Boolean(v))}
+          />
+
+          <Label htmlFor="reduceOnly" className="flex items-center">
+            Reduce Only{" "}
+            <Tooltip>
+              <TooltipTrigger>
+                <InfoIcon className="ml-2 h-3 w-3" />
+              </TooltipTrigger>
+              <TooltipContent className="max-w-[300px]">
+                Reduce Only: An order that reduces a current position as opposed to opening a new
+                position in the opposite direction
+              </TooltipContent>
+            </Tooltip>
+          </Label>
+        </div>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-3">
+            <Checkbox
+              id="tpSl"
+              checked={tpSlEnabled}
+              onCheckedChange={(v) => setTpSlEnabled(Boolean(v))}
+            />
+
+            <Label htmlFor="tpSl" className="flex items-center">
+              Take Profit / Stop Loss
+            </Label>
+          </div>
+          {tpSlEnabled && (
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-3">
+                <Input
+                  type="number"
+                  placeholder="TP Price"
+                  suffix="$"
+                  value={tpPrice}
+                  onChange={(v) => {
+                    setTakeProfitState({
+                      mode: "numerical",
+                      value: v.target.value,
+                    })
+                  }}
+                />
+                <Input
+                  type="number"
+                  placeholder="Gain"
+                  suffix="%"
+                  value={tpPercentage}
+                  onChange={(v) => {
+                    setTakeProfitState({
+                      mode: "percentage",
+                      value: v.target.value,
+                    })
+                  }}
+                />
+              </div>
+              <div className="flex items-center gap-3">
+                <Input
+                  type="number"
+                  placeholder="SL Price"
+                  suffix="$"
+                  value={slPrice}
+                  onChange={(v) => {
+                    setStopLossState({
+                      mode: "numerical",
+                      value: v.target.value,
+                    })
+                  }}
+                />
+                <Input
+                  type="number"
+                  placeholder="Loss"
+                  suffix="%"
+                  value={slPercentage}
+                  onChange={(v) => {
+                    setStopLossState({
+                      mode: "percentage",
+                      value: v.target.value,
+                    })
+                  }}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="mt-6 flex flex-col gap-3 px-4 py-3">
+        <Button
+          className="w-full"
+          disabled={!isFormValid}
+          onClick={async () => {
+            const size =
+              orderDisplayAsset === "base"
+                ? Number(amount)
+                : // if size is usd we need to convert it to base
+                  Number(amount) / Number(derivedPrice)
+
+            const isLong = intent === "long"
+            const formattedSize = formatHyperliquidSize(size, szDecimals)
+
+            try {
+              await exhangeClient.order({
+                grouping: "na",
+                orders: [
+                  {
+                    a: assetId,
+                    b: isLong,
+                    p: isLong
+                      ? formatHyperliquidPrice(Number(derivedPrice) * 1.1, szDecimals)
+                      : formatHyperliquidPrice(Number(derivedPrice) * 0.9, szDecimals),
+                    r: reduceOnly,
+                    s: formattedSize,
+                    t: {
+                      limit: {
+                        tif: filterTab === "Market" ? "FrontendMarket" : "Gtc",
+                      },
+                    } as const,
+                  },
+                  tpSlEnabled && tpPrice
+                    ? {
+                        a: assetId,
+                        // take profit and stop loss are the opposite of initial position
+                        b: !isLong,
+                        p: isLong
+                          ? formatHyperliquidPrice(Number(tpPrice) * 0.9, szDecimals)
+                          : formatHyperliquidPrice(Number(tpPrice) * 1.1, szDecimals),
+                        r: true,
+                        s: formattedSize,
+                        t: { trigger: { isMarket: true, tpsl: "tp", triggerPx: tpPrice } } as const,
+                      }
+                    : null,
+                  tpSlEnabled && slPrice
+                    ? {
+                        a: assetId,
+                        b: !isLong,
+                        p: isLong
+                          ? formatHyperliquidPrice(Number(slPrice) * 0.9, szDecimals)
+                          : formatHyperliquidPrice(Number(slPrice) * 1.1, szDecimals),
+                        r: true,
+                        s: formattedSize,
+                        t: { trigger: { isMarket: true, tpsl: "sl", triggerPx: slPrice } } as const,
+                      }
+                    : null,
+                ].filter((entry) => entry !== null),
+              })
+
+              toast.success("Order placed")
+            } catch (e) {
+              if (e instanceof Error) {
+                toast.error(e.message)
+              } else {
+                toast.error("There was an error placing the order")
+              }
+            }
+          }}
+        >
+          {intent === "long" ? "Long" : "Short"} {assetName} {leverage}x
+        </Button>
+      </div>
+      <div className="bg-background-surface flex flex-col gap-2 p-3">
+        <div className="flex justify-between">
+          <p className="text-muted-foreground">Available to trade</p>
+          <p>{formatCurrency(availableToTrade)}</p>
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+const OrderbookListing = ({ coin }: { coin: string }) => {
+  const [l2BookData, setL2BookData] = useState<hl.Book>()
+
+  // TODO: improve this
+  // there's a bug where subscriptions might not be unsubscribed due to async
+  useEffect(() => {
+    let sub: hl.Subscription | null = null
+
+    const subscribe = async () => {
+      sub = await subscriptionClient.l2Book({ coin }, (data) => {
+        console.log(data)
+        setL2BookData(data)
+      })
+    }
+
+    void subscribe()
+
+    return () => void sub?.unsubscribe()
+  }, [coin])
+
+  const bids = useMemo(() => {
+    if (!l2BookData) {
+      return []
+    }
+
+    let acc = 0
+
+    return l2BookData.levels[0].map((entry) => ({
+      ...entry,
+      total: (acc += Number(entry.sz)),
+    }))
+  }, [l2BookData])
+
+  const asks = useMemo(() => {
+    if (!l2BookData) {
+      return []
+    }
+
+    let acc = 0
+
+    const result: ((typeof l2BookData.levels)[number][number] & { total: number })[] = []
+
+    l2BookData.levels[1].forEach((entry) => {
+      result.unshift({
+        ...entry,
+        total: (acc += Number(entry.sz)),
+      })
+    })
+
+    return result
+  }, [l2BookData])
+
+  return (
+    <div className="flex h-full flex-col overflow-hidden py-1">
+      <div className="flex justify-between px-2 py-1">
+        <div className="text-xs">???</div>
+        <div className="text-xs">{coin} / USD Switch?</div>
+      </div>
+      <div className="border-border grid grid-cols-3 gap-2 border-t p-2 text-xs">
+        <div className="text-muted-foreground">Price</div>
+        <div className="text-muted-foreground">Size ({coin})</div>
+        <div className="text-muted-foreground">Total ({coin})</div>
+      </div>
+
+      <div
+        className="custom-scrollbar overflow-auto"
+        ref={(node) => {
+          // TODO
+          // this is visually glitched
+          // either we keep the scroll of asks always on the bottom
+          // or we limit the number of entries to display and disallow overflow/scrolling
+          // need to check other perps ux
+          node?.scrollTo({
+            top: 20000,
+          })
+        }}
+      >
+        {asks.map((entry, index) => (
+          <div key={index} className="grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs">
+            <div className="text-destructive truncate">{entry.px}</div>
+            <div className="truncate">{entry.sz}</div>
+            <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
+          </div>
+        ))}
+      </div>
+      <div className="border-border border-t border-b px-3 py-2 text-center text-xs">
+        Spread ???
+      </div>
+      <div className="custom-scrollbar overflow-auto py-1">
+        {bids.map((entry, index) => (
+          <div key={index} className="grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs">
+            <div className="text-primary truncate">{entry.px}</div>
+            <div className="truncate">{entry.sz}</div>
+            <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const useHyperliquidMetaQuery = () => {
+  return useQuery({
+    queryKey: ["hyperliquidMeta"],
+    queryFn: async () => {
+      const response = await infoClient.metaAndAssetCtxs()
+
+      return response[0].universe
+        .map((entry, index) => {
+          const assetContext = response[1][index]
+
+          if (!assetContext) {
+            return null
+          }
+
+          return {
+            // https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids
+            id: index,
+            ...entry,
+            ...assetContext,
+          }
+        })
+        .filter((entry) => entry !== null)
+    },
+    // TODO: we should probably remove this interval and get the data dynamically from somewhere else
+    refetchInterval: 3000,
+  })
+}
+
+const AssetsPopoverContent = ({
+  assets,
+  favoriteAssets,
+  setFavoriteAssets,
+  onSelect,
+  onClose,
+}: {
+  assets: ReturnType<typeof useHyperliquidMetaQuery>["data"]
+  favoriteAssets: string[]
+  setFavoriteAssets: (assets: string[]) => void
+  onSelect: (coin: string) => void
+  onClose: () => void
+}) => {
+  const [searchTerm, setSearchTerm] = useState("")
+
+  const [animateParent] = useAutoAnimate()
+  const { formatCurrency } = useCurrencyFormatter()
+
+  return (
+    <PopoverContent className="w-[830px]" align="start">
+      <div className="p-4">
+        <Input
+          placeholder="Search"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+      <div className="max-h-[400px] overflow-auto">
+        <table>
+          <thead>
+            <tr className="border-b-border border-b">
+              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
+                Symbol
+              </th>
+              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
+                Last Price
+              </th>
+              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
+                24h Change
+              </th>
+              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
+                8h Funding
+              </th>
+              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
+                Volume
+              </th>
+              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
+                Open Interest
+              </th>
+            </tr>
+          </thead>
+          <tbody ref={animateParent}>
+            {assets
+              ?.filter((entry) => {
+                return (
+                  !entry.isDelisted && entry.name.toLowerCase().includes(searchTerm.toLowerCase())
+                )
+              })
+              .map((entry) => {
+                return {
+                  ...entry,
+                  isFavorite: favoriteAssets.includes(entry.name),
+                }
+              })
+              .sort((a, b) => {
+                if (a.isFavorite && !b.isFavorite) {
+                  return -1
+                }
+
+                if (!a.isFavorite && b.isFavorite) {
+                  return 1
+                }
+
+                return Number(b.oraclePx) - Number(a.oraclePx)
+              })
+              .map((entry) => {
+                const priceChange =
+                  (Number(entry.oraclePx) - Number(entry.prevDayPx)) / Number(entry.oraclePx)
+
+                return (
+                  <tr
+                    key={entry.name}
+                    className="hover:bg-background/50 border-b-border cursor-pointer border-b text-xs"
+                    onClick={() => {
+                      onSelect(entry.name)
+                      onClose()
+                    }}
+                  >
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-x-3">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation()
+
+                            if (entry.isFavorite) {
+                              setFavoriteAssets(
+                                favoriteAssets.filter((asset) => asset !== entry.name)
+                              )
+                            } else {
+                              setFavoriteAssets([...favoriteAssets, entry.name])
+                            }
+                          }}
+                        >
+                          <StarIcon
+                            className={cn(
+                              "size-3",
+                              entry.isFavorite
+                                ? "stroke-primary"
+                                : "stroke-text-muted hover:stroke-text-secondary"
+                            )}
+                          />
+                        </button>
+                        <div className="flex items-center gap-x-2">
+                          <img src={getAssetLogoHyperliquid(entry.name)} className="h-5 w-5" />
+                          <div className="font-medium underline">{entry.name}</div>
+                          <Badge size="sm">{entry.maxLeverage}x</Badge>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-2.5">{formatCurrency(entry.oraclePx)}</td>
+                    <td
+                      className={cn("px-4 py-2.5", {
+                        "text-destructive": Number(priceChange) < 0,
+                        "text-primary": Number(priceChange) > 0,
+                      })}
+                    >
+                      {formatPercentage(priceChange)}
+                    </td>
+                    <td className="px-4 py-2.5">{(Number(entry.funding) * 100).toFixed(4)}%</td>
+                    <td className="px-4 py-2.5">{formatCurrency(entry.dayNtlVlm)}</td>
+                    <td className="px-4 py-2.5">{formatCurrency(entry.openInterest)}</td>
+                  </tr>
+                )
+              })}
+          </tbody>
+        </table>
+      </div>
+    </PopoverContent>
+  )
+}
+
+export default function TradeClient() {
+  const [selectedAsset, setSelectedAsset] = useQueryState("asset", {
+    defaultValue: "BTC",
+  })
+
+  const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
+  const [favoriteAssets, setFavoriteAssets] = useState<string[]>([])
+
+  const [allMidsData, setAllMidsData] = useState<hl.AllMids>()
+
+  const isDesktop = useIsDesktop()
+
+  // const queryClient = useQueryClient()
+
+  // useEffect(() => {
+  //   let sub: hl.Subscription | null = null
+
+  //   const subscribe = async () => {
+  //     sub = await subscriptionClient.webData2({ user: wallet.address }, (data) => {
+  //       queryClient.setQueryData(
+  //         [
+  //           "webData2",
+  //           {
+  //             user: wallet.address,
+  //           },
+  //         ],
+  //         data
+  //       )
+  //     })
+  //   }
+
+  //   void subscribe()
+
+  //   return () => void sub?.unsubscribe()
+  // }, [queryClient])
+
+  useEffect(() => {
+    let sub: hl.Subscription | null = null
+
+    const subscribe = async () => {
+      sub = await subscriptionClient.allMids((data) => {
+        setAllMidsData(data.mids)
+      })
+    }
+
+    void subscribe()
+
+    return () => void sub?.unsubscribe()
+  }, [])
+
+  const hyperliquidMetaQuery = useHyperliquidMetaQuery()
+
+  const derivedAsset =
+    hyperliquidMetaQuery.data?.find((entry) => entry.name === selectedAsset) ??
+    hyperliquidMetaQuery.data?.[0] ??
+    null
+
+  // const candleSnapshotQuery = useQuery({
+  //   queryKey: ["candleSnapshot", derivedAsset?.name],
+  //   queryFn: derivedAsset
+  //     ? () => {
+  //         return infoClient.candleSnapshot({
+  //           coin: derivedAsset.name,
+  //           interval: "1h",
+  //           startTime: Math.floor(Date.now() / 1000) - 3600,
+  //         })
+  //       }
+  //     : skipToken,
+  // })
+
+  const { formatCurrency } = useCurrencyFormatter()
+
+  const favoriteAssetsWithPrice = useMemo(() => {
+    return favoriteAssets.map((asset) => {
+      return {
+        name: asset,
+        price: hyperliquidMetaQuery.data?.find((entry) => entry.name === asset)?.oraclePx ?? 0,
+      }
+    })
+  }, [favoriteAssets, hyperliquidMetaQuery])
+
+  // TODO: return null for now. handle this later if needed
+  if (!derivedAsset) return null
+
+  return (
+    <div className="flex h-full flex-col gap-2">
+      <div className="border-border flex items-center gap-x-3 border-y px-6 py-2">
+        <StarIcon className="stroke-primary mr-1 size-3" />
+        {favoriteAssetsWithPrice.map((asset) => (
+          <Button
+            key={asset.name}
+            variant="ghost"
+            size="sm"
+            onClick={() => setSelectedAsset(asset.name)}
+          >
+            {asset.name}-USD
+            <span className="ml-2 font-mono font-medium">{formatCurrency(asset.price)}</span>
+          </Button>
+        ))}
+      </div>
+      <div className="flex flex-1 gap-1 overflow-hidden p-1">
+        <div className="flex h-full flex-1 flex-col gap-1">
+          <div className="flex h-7/10 flex-col gap-1">
+            <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
+              <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
+                <PopoverTrigger asChild>
+                  <Button variant="ghost" className="min-w-[140px] justify-start">
+                    <img className="size-6" src={getAssetLogoHyperliquid(derivedAsset.name)} />
+                    <span className="font-semibold">{derivedAsset.name}</span>
+                    <ChevronDown className="h-5 w-5" />
+                  </Button>
+                </PopoverTrigger>
+                <AssetsPopoverContent
+                  key={String(isAssetPopoverOpen)}
+                  assets={hyperliquidMetaQuery.data}
+                  favoriteAssets={favoriteAssets}
+                  setFavoriteAssets={setFavoriteAssets}
+                  onSelect={setSelectedAsset}
+                  onClose={() => setIsAssetPopoverOpen(false)}
+                />
+              </Popover>
+              <div className="font-mono">
+                <div>{formatCurrency(derivedAsset.markPx)}</div>
+                <div className="text-muted-foreground text-xs">Mark Price</div>
+              </div>
+              <div className="font-mono">
+                <div>{formatCurrency(derivedAsset.oraclePx)}</div>
+                <div className="text-muted-foreground text-xs">Oracle Price</div>
+              </div>
+              <div className="font-mono">
+                <div>{formatCurrency(derivedAsset.dayNtlVlm)}</div>
+                <div className="text-muted-foreground text-xs">24h Volume</div>
+              </div>
+              <div className="font-mono">
+                <div>{formatCurrency(derivedAsset.openInterest)}</div>
+                <div className="text-muted-foreground text-xs">Open Interest</div>
+              </div>
+              <div className="font-mono">
+                <div
+                  className={cn("text-foreground", {
+                    "text-destructive": Number(derivedAsset.funding) < 0,
+                    "text-primary": Number(derivedAsset.funding) > 0,
+                  })}
+                >
+                  {(Number(derivedAsset.funding) * 100).toPrecision(3)}%
+                </div>
+                <div className="text-muted-foreground text-xs">Funding Rate</div>
+              </div>
+            </Card>
+
+            <div className="flex flex-1 gap-1 overflow-hidden">
+              {/* TODO: adding padding here for now so we can work on built in trading view border later */}
+              <Card className="flex-1 p-1">
+                <StockChart />
+              </Card>
+
+              <Card className="flex h-full w-[310px] flex-col overflow-hidden">
+                <OrderbookListing coin={derivedAsset.name} />
+              </Card>
+            </div>
+          </div>
+
+          <Card className="flex h-3/10 flex-col">
+            <AccountTable allMids={allMidsData} />
+          </Card>
+        </div>
+
+        {/* {isDesktop && ( */}
+        <ActionsContainer
+          key={derivedAsset.name}
+          assetName={derivedAsset.name}
+          maxLeverage={derivedAsset.maxLeverage}
+          midPrice={allMidsData?.[derivedAsset.name] ?? "0"}
+          szDecimals={derivedAsset.szDecimals}
+          assetId={derivedAsset.id}
+        />
+        {/* )} */}
+      </div>
+    </div>
+  )
+}

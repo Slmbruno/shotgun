@@ -1,10 +1,8 @@
 // TradingViewWidget.jsx
-import React, { memo, useEffect, useRef } from "react"
+import React, { memo, useState } from "react"
 
 function TradingViewWidget() {
-  const container = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
+  const [scriptElement] = useState(() => {
     const script = document.createElement("script")
     script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"
     script.type = "text/javascript"
@@ -12,7 +10,7 @@ function TradingViewWidget() {
     script.innerHTML = `
         {
           "autosize": true,
-          "symbol": "NASDAQ:NVDA",
+          "symbol": "INDEX:BTCUSD",
           "interval": "D",
           "timezone": "Etc/UTC",
           "theme": "dark",
@@ -27,21 +25,14 @@ function TradingViewWidget() {
           "support_host": "https://www.tradingview.com"
         }`
 
-    if (container.current) {
-      container.current.appendChild(script)
-    }
-
-    return () => {
-      if (container.current) {
-        container.current.removeChild(script)
-      }
-    }
-  }, [])
-
+    return script
+  })
   return (
     <div
       className="tradingview-widget-container"
-      ref={container}
+      ref={(node) => {
+        node?.appendChild(scriptElement)
+      }}
       style={{ height: "100%", width: "100%" }}
     >
       <div

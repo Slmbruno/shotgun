@@ -10,29 +10,27 @@ interface Props<T> {
   tabs: { value: T; label: string; Icon?: LucideIcon }[]
   onChange: (tab: T) => void
   role?: string
-  color?: string
   className?: string
   size?: "small" | "medium" | "large"
 }
 
 const UnderlineTab = <T extends string | null>({
   tabs,
-  color = "bg-text",
   activeTab,
   role,
   onChange,
   className = "",
 }: Props<T>) => {
   return (
-    <div className={cn("relative flex border-b border-white/10", className)}>
+    <div className={cn("relative flex", className)}>
       {tabs.map((tab, index) => (
         <div
           key={index}
           onClick={() => onChange(tab.value)}
           className={cn(
-            "relative flex w-full cursor-pointer place-content-center items-center gap-1 p-3 whitespace-nowrap transition-all",
+            "relative flex w-full cursor-pointer place-content-center items-center gap-1 p-3 text-xs whitespace-nowrap transition-all",
             activeTab === tab.value
-              ? "pointer-events-none bg-linear-to-b from-[rgba(62,192,220,0)] to-[rgba(100,123,247,0.05)] font-bold"
+              ? "pointer-events-none bg-linear-to-b from-[rgba(62,192,220,0)] to-[rgba(100,123,247,0.05)] font-medium"
               : "text-muted-foreground"
           )}
         >
@@ -43,7 +41,7 @@ const UnderlineTab = <T extends string | null>({
             <motion.span
               layoutId={role ?? "underline-tab"}
               transition={{ duration: 0.3 }}
-              className={cn(color, "absolute inset-x-0 bottom-0 z-10 h-px")}
+              className="bg-primary absolute inset-x-0 bottom-0 z-10 h-px"
             />
           )}
         </div>
