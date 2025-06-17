@@ -3,6 +3,7 @@ import { Check } from "lucide-react"
 import { FavoritesButton } from "~/app/(traders)/favorites/_components"
 
 import { TraderStats, TraderType } from "@shotgun/types"
+import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { Spot } from "@shotgun/types/spot"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -22,12 +23,24 @@ const FavoritesCell = ({ data }: Props) => {
       </div>
     )
 
+  const isSpot = "number_buys" in data
+
+  const favoriteArgs = isSpot
+    ? {
+        type: TraderType.SPOT as const,
+        protocol: SpotProtocolKeys.SOLANA,
+      }
+    : {
+        type: TraderType.PERPS as const,
+        protocol: data.protocols[0]!,
+      }
+  console.log(favoriteArgs)
   return (
     <FavoritesButton
-      type={"number_buys" in data ? TraderType.SPOT : TraderType.PERPS}
       size={16}
       traderAddress={data.wallet_address}
-      tableType={"number_buys" in data ? "spot" : "perps"}
+      tableType={isSpot ? "spot" : "perps"}
+      {...favoriteArgs}
     />
   )
 }

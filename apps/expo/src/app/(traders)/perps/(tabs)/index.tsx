@@ -46,7 +46,6 @@ const Perps = () => {
     sortBy,
     sortDir,
     protocols: [],
-    traderAddresses: [],
     limit: 20,
     offset: 0,
     hasOpenTrade: false,

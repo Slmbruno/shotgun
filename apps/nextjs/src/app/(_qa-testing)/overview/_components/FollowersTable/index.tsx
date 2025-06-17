@@ -36,7 +36,6 @@ const FollowersTable = () => {
     sortBy: "number_followers",
     sortDir: SortDir.DESC,
     protocols: [],
-    traderAddresses: [],
     limit: PAGE_SIZE,
     hasOpenTrade: false,
     offset: 0,
@@ -97,7 +96,7 @@ const FollowersTable = () => {
                 onClick={() =>
                   !isLoading &&
                   router.push(
-                    `/perps/${row.original.wallet_address}?protocol=${row.original.protocol}`
+                    `/perps/${row.original.wallet_address}?protocol=${row.original.protocols[0]}`
                   )
                 }
               >

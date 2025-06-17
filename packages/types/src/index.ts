@@ -113,7 +113,6 @@ export interface AvgTraderStats {
 }
 
 export type TraderStats = {
-  protocol: PerpsProtocolKeys
   protocols: PerpsProtocolKeys[]
   wallet_address: string
   tier: Tier

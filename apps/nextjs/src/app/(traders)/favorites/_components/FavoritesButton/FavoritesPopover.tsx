@@ -107,7 +107,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
         list={{
           _id: "All Favorites",
           name: "All Favorites",
-          type: "PERPS",
+          type: TraderType.PERPS,
           favorites: favorites?.map((favorite) => favorite._id) ?? [],
         }}
         isChecked={isChecked}

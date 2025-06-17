@@ -7,8 +7,10 @@ import {
   useQueryStates,
 } from "nuqs"
 
-import { allProtocols } from "@shotgun/constants/protocols"
 import { SortDir, Tier, TraderType } from "@shotgun/types"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
+
+import { envEnabledProtocols } from "~/constants/protocols"
 
 // type SortOptions = PerpsSortType | SpotSortType
 
@@ -18,7 +20,9 @@ const useFavoritesQueryState = () => {
   return useQueryStates({
     listIdx: parseAsInteger.withDefault(0),
     tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
-    protocols: parseAsArrayOf(parseAsStringEnum(allProtocols)).withDefault([]),
+    protocols: parseAsArrayOf(parseAsStringEnum(envEnabledProtocols)).withDefault([
+      PerpsProtocolKeys.HYPERLIQUID,
+    ]),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsString.withDefault("pnl"), //TODO

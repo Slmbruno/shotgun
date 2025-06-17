@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
@@ -7,7 +8,7 @@ import { useAccountStore } from "@shotgun/zustand"
 import { queryKeys } from "./queryKeys"
 
 export type GetAllListsQueryArgs = {
-  type: "PERPS" | "SPOT"
+  type: TraderType
 }
 
 const useGetAllListsQuery = (baseUrl: string, args: GetAllListsQueryArgs) => {

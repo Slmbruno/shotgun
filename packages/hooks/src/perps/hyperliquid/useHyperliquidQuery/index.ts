@@ -241,7 +241,6 @@ function convertHyperStats(data: HyperStats, closedOrders: Trade[], address: str
   const totalVol = closedOrders.reduce((acc, trade) => acc + trade.size, 0)
 
   return {
-    protocol: PerpsProtocolKeys.HYPERLIQUID,
     protocols: [PerpsProtocolKeys.HYPERLIQUID],
     wallet_address: address,
     tier: Tier.ALL_TIME,

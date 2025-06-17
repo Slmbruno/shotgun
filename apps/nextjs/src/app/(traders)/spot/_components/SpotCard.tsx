@@ -9,6 +9,7 @@ import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
 
 import { TraderType } from "@shotgun/types"
+import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { Spot } from "@shotgun/types/spot"
 import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
@@ -73,6 +74,7 @@ const SpotCard = ({ data }: Props) => {
             tableType="spot"
             type={TraderType.SPOT}
             traderAddress={data.wallet_address}
+            protocol={SpotProtocolKeys.SOLANA}
           />
         </div>
 

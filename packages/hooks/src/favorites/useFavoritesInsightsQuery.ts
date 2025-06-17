@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { Tier, TraderInsights } from "@shotgun/types"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -10,7 +11,10 @@ export type FavoritesInsightsQueryArgs = {
   tier: Tier
   open_trades_limit: number
   activity_feed_limit: number
-  traderAddresses?: string[]
+  wallets?: {
+    wallet: string
+    protocol: PerpsProtocolKeys
+  }[]
 }
 
 const useFavoritesInsightsQuery = (baseUrl: string, args: FavoritesInsightsQueryArgs) => {
@@ -19,28 +23,25 @@ const useFavoritesInsightsQuery = (baseUrl: string, args: FavoritesInsightsQuery
   return useQuery<TraderInsights>({
     queryKey: queryKeys.favoritesInsights(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/favorites/insights`)
+      const url = new URL(`${baseUrl}/perps/agg-trader-insights-by-wallet-protocol`)
 
-      url.searchParams.append("open_trades_limit", args.open_trades_limit.toString())
-      url.searchParams.append("activity_feed_limit", args.activity_feed_limit.toString())
-
-      if (args.traderAddresses && args.traderAddresses.length > 0) {
-        args.traderAddresses.forEach((address) =>
-          url.searchParams.append("traders_address_list", address)
-        )
-      }
+      url.searchParams.append("tier", Tier.MONTH)
+      url.searchParams.append("open_trades_limit", "10")
+      url.searchParams.append("activity_feed_limit", "10")
 
       const res = await fetch(url.toString(), {
         method: "POST",
         headers: {
           accept: "application/json",
+          "Content-Type": "application/json",
           Authorization: `Bearer ${authToken}`,
         },
+        body: JSON.stringify(args.wallets),
       })
 
       return handleApiResponse(res)
     },
-    enabled: !!authToken && Boolean(args.traderAddresses?.length),
+    enabled: !!authToken && Boolean(args.wallets?.length),
   })
 }
 

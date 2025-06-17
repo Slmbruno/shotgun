@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { TraderType } from "@shotgun/types"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -7,7 +8,7 @@ import { queryKeys } from "./queryKeys"
 
 export type GetAllFavoritesQueryArgs = {
   wallet: string
-  type: "SPOT" | "PERPS"
+  type: TraderType
 }
 
 const useFollowersCountQuery = (baseUrl: string, args: GetAllFavoritesQueryArgs) => {

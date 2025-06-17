@@ -26,7 +26,11 @@ export type TradersQueryArgs = {
   filters: Filters<PerpsFilterKey>
   protocols: PerpsProtocolKeys[]
   hasOpenTrade: boolean
-  traderAddresses?: string[]
+  wallets?: {
+    wallet: string
+    protocol: PerpsProtocolKeys
+  }[]
+  tokenDenoms?: string[]
 }
 
 const useTradersQuery = (
@@ -51,12 +55,6 @@ const useTradersQuery = (
 
       url.searchParams.append("has_open_trade", args.hasOpenTrade.toString())
 
-      if (args.traderAddresses && args.traderAddresses.length > 0) {
-        args.traderAddresses.forEach((address) =>
-          url.searchParams.append("traders_address_list", address)
-        )
-      }
-
       const res = await fetch(`${url.toString()}`, {
         method: "POST",
         headers: {
@@ -65,6 +63,8 @@ const useTradersQuery = (
         },
         body: JSON.stringify({
           stats_filters: Object.values(args.filters).filter((filter) => filter.isActive),
+          traders_address_list: args.wallets,
+          token_denoms_list: args.tokenDenoms,
           pagination: pagination[args.page],
         }),
       })

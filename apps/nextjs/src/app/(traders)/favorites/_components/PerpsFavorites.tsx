@@ -27,9 +27,10 @@ import {
 } from "~/components/ui/Drawer"
 
 import { TraderType } from "@shotgun/types"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FavoritesCard from "./FavoritesCard"
 import FavoritesMenu from "./FavoritesMenu"
@@ -43,16 +44,21 @@ const PerpsFavorites = () => {
   const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.PERPS })
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
-  const traderAddresses = useMemo(() => {
+  const wallets = useMemo(() => {
     const selectedList = lists?.[listIdx - 1] ?? null
 
     if (selectedList) {
       const ids = selectedList.favorites
 
-      return favorites?.filter((list) => ids.includes(list._id)).map((list) => list.wallet)
+      return favorites
+        ?.filter((list) => ids.includes(list._id))
+        .map((list) => ({ wallet: list.wallet, protocol: list.protocol as PerpsProtocolKeys }))
     }
 
-    return favorites?.map((list) => list.wallet)
+    return favorites?.map((list) => ({
+      wallet: list.wallet,
+      protocol: list.protocol as PerpsProtocolKeys,
+    }))
   }, [favorites, listIdx, lists])
 
   const tradersQuery = useTradersQuery(
@@ -63,18 +69,18 @@ const PerpsFavorites = () => {
       sortBy,
       sortDir,
       protocols,
-      traderAddresses,
+      wallets,
       limit: pageSize,
       hasOpenTrade: false,
       offset: pageSize * page,
       filters: {},
     },
-    { enabled: Boolean(favorites) && traderAddresses?.length !== 0 }
+    { enabled: Boolean(favorites) && wallets?.length !== 0 }
   )
 
-  const insightsQuery = useFavoritesInsightsQuery(perpsApiBaseUrl, {
+  const insightsQuery = useFavoritesInsightsQuery(apiBaseUrl, {
     tier,
-    traderAddresses,
+    wallets,
     open_trades_limit: 10,
     activity_feed_limit: 10,
   })
@@ -82,7 +88,7 @@ const PerpsFavorites = () => {
   if (isDesktop) {
     return (
       <div className="flex min-h-0 flex-1 gap-2">
-        <PerpsTable query={tradersQuery} isEmpty={traderAddresses?.length === 0} />
+        <PerpsTable query={tradersQuery} isEmpty={wallets?.length === 0} />
 
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
           <FavoritesCard />

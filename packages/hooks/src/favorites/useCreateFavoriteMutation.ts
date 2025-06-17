@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { TraderType } from "@shotgun/types"
 import { Favorite } from "@shotgun/types/favorites"
+import { PerpsProtocolKeys, ProtocolKeys, SpotProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -9,20 +10,42 @@ import { queryKeys } from "./queryKeys"
 
 type InputArgs = {
   address: string
+  protocol: ProtocolKeys
   name?: string
 }
 
-const useCreateFavoriteMutation = (baseUrl: string, { type }: { type: TraderType }) => {
+const useCreateFavoriteMutation = (
+  baseUrl: string,
+  args:
+    | { type: TraderType.PERPS; protocol: PerpsProtocolKeys }
+    | { type: TraderType.SPOT; protocol: SpotProtocolKeys }
+) => {
   const authToken = useAccountStore((s) => s.authToken)
 
   const queryClient = useQueryClient()
-  const queryKey = queryKeys.allFavorites({ type })
+  const queryKey = queryKeys.allFavorites({ type: args.type })
 
   return useMutation<Favorite, unknown, InputArgs>({
     mutationFn: async ({ address, name }) => {
       const url = new URL(`${baseUrl}/favorites/create`)
 
-      const favoriteUser: Omit<Favorite, "_id"> = { wallet: address, name, type }
+      url.searchParams.append("protocol", args.protocol)
+
+      const favoriteUser: Omit<Favorite, "_id"> = {
+        wallet: address,
+        name,
+        ...(args.type === TraderType.PERPS //TODO: check all of these types
+          ? {
+              type: TraderType.PERPS,
+              protocol: args.protocol,
+            }
+          : {
+              type: TraderType.SPOT,
+              protocol: args.protocol,
+            }),
+      }
+
+      console.log(favoriteUser)
 
       const res = await fetch(url.toString(), {
         method: "POST",
@@ -44,14 +67,27 @@ const useCreateFavoriteMutation = (baseUrl: string, { type }: { type: TraderType
       const previous = queryClient.getQueryData<Favorite[]>(queryKey)
 
       if (previous) {
-        const newFavorite: Favorite = { wallet: address, name, type, _id: `temp-${Date.now()}` }
-
+        const newFavorite: Favorite =
+          args.type === TraderType.PERPS
+            ? {
+                wallet: address,
+                name,
+                type: args.type,
+                protocol: args.protocol,
+                _id: `temp-${Date.now()}`,
+              }
+            : {
+                wallet: address,
+                name,
+                type: args.type,
+                protocol: args.protocol,
+                _id: `temp-${Date.now()}`,
+              }
         // Optimistically update to the new value
         queryClient.setQueryData<Favorite[]>(queryKey, (old) => {
           if (old) {
             return [...old, newFavorite]
           }
-
           return [newFavorite]
         })
       }

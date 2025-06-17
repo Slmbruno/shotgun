@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
+import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
@@ -8,10 +9,10 @@ import { queryKeys } from "./queryKeys"
 
 export type CreateListMutationArgs = {
   name: string
-  type: "PERPS" | "SPOT"
+  type: TraderType
 }
 
-const useCreateListMutation = (baseUrl: string, type: "PERPS" | "SPOT") => {
+const useCreateListMutation = (baseUrl: string, type: TraderType) => {
   const queryClient = useQueryClient()
 
   const authToken = useAccountStore((s) => s.authToken)

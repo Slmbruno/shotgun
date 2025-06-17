@@ -40,7 +40,6 @@ const PerpsPage = () => {
     sortBy,
     sortDir,
     protocols,
-    traderAddresses: [],
     limit: pageSize,
     offset: pageSize * page,
     hasOpenTrade: openOrders,

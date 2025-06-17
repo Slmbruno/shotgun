@@ -18,6 +18,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
+import { SpotProtocolKeys } from "@shotgun/types/protocols"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -70,6 +71,7 @@ const SpotTraderHeader = () => {
             traderAddress={address}
             name={favoriteUser?.name}
             type={TraderType.SPOT}
+            protocol={SpotProtocolKeys.SOLANA}
           />
 
           <Tooltip>

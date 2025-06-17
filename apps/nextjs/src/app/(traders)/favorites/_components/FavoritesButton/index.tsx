@@ -23,6 +23,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
+import { PerpsProtocolKeys, SpotProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -34,12 +35,20 @@ type Props = {
   traderAddress: string
   name?: string
   size?: number
-  type: TraderType
   variant?: "default" | "muted"
   tableType: "perps" | "spot"
-}
+} & (
+  | {
+      type: TraderType.PERPS
+      protocol: PerpsProtocolKeys
+    }
+  | {
+      type: TraderType.SPOT
+      protocol: SpotProtocolKeys
+    }
+)
 
-const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) => {
+const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
   const isDesktop = useIsDesktop()
@@ -51,7 +60,10 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
     type,
   })
 
-  const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(apiBaseUrl, { type })
+  const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(
+    apiBaseUrl,
+    type === TraderType.PERPS ? { type, protocol } : { type, protocol }
+  )
   const { mutate: deleteFavoriteMutation } = useDeleteFavoriteMutation(apiBaseUrl, { type })
 
   const favoriteTrader = useMemo(() => {
@@ -73,14 +85,14 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType }: Props) =
       if (favoriteTrader) {
         deleteFavoriteMutation({ id: favoriteTrader._id })
       } else {
-        createFavoriteMutation({ address: traderAddress })
+        createFavoriteMutation({ address: traderAddress, protocol })
       }
 
       return
     }
 
     if (!favoriteTrader) {
-      createFavoriteMutation({ address: traderAddress })
+      createFavoriteMutation({ address: traderAddress, protocol })
     }
 
     setIsOpen(!isOpen)
