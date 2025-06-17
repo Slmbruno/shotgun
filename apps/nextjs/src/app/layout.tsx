@@ -35,7 +35,10 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Shotgun.fun",
+  title: {
+    default: "Shotgun.fun",
+    template: "%s – Shotgun.fun",
+  },
   description: "Shotgun.fun",
   keywords: [
     "Shotgun.fun",
@@ -116,7 +119,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={cn("antialiased", geistSans.variable, geistMono.variable)}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           themes={["light", "dark", "system", "acl-blue"]}
         >
