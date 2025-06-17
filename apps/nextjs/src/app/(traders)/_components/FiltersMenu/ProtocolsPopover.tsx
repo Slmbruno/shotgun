@@ -5,17 +5,17 @@ import { Check, ChevronDown } from "lucide-react"
 import { Button } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { Filter } from "@shotgun/types/filters"
 import { PerpsFilterKey } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey } from "@shotgun/types/spot"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 
 type Props<T extends PerpsFilterKey | SpotFilterKey> = {
-  selectedProtocols: ProtocolKeys[]
-  setSelectedProtocols: React.Dispatch<React.SetStateAction<ProtocolKeys[]>>
+  selectedProtocols: PerpsProtocolKeys[]
+  setSelectedProtocols: React.Dispatch<React.SetStateAction<PerpsProtocolKeys[]>>
   setActiveFilters: (value: React.SetStateAction<Filter<T>[]>) => void
 }
 
@@ -29,7 +29,7 @@ const ProtocolsPopover = <T extends PerpsFilterKey | SpotFilterKey>({
       onOpenChange={(open) =>
         !open &&
         setActiveFilters((prev) =>
-          selectedProtocols.includes(ProtocolKeys.HYPERLIQUID)
+          selectedProtocols.includes(PerpsProtocolKeys.HYPERLIQUID)
             ? prev.filter(
                 (filter) =>
                   filter.filter !== PerpsFilterKey.AVG_VOLUME &&
@@ -55,7 +55,7 @@ const ProtocolsPopover = <T extends PerpsFilterKey | SpotFilterKey>({
                 key={entry}
                 width={16}
                 height={16}
-                src={PROTOCOLS[entry].image}
+                src={PERPS_PROTOCOLS[entry].image}
                 className="size-4 rounded-full"
               />
             ))}
@@ -84,9 +84,9 @@ function ProtocolItem({
   selectedProtocols,
   setSelectedProtocols,
 }: {
-  entry: ProtocolKeys
-  selectedProtocols: ProtocolKeys[]
-  setSelectedProtocols: React.Dispatch<React.SetStateAction<ProtocolKeys[]>>
+  entry: PerpsProtocolKeys
+  selectedProtocols: PerpsProtocolKeys[]
+  setSelectedProtocols: React.Dispatch<React.SetStateAction<PerpsProtocolKeys[]>>
 }) {
   const handleClick = () => {
     setSelectedProtocols((prev) =>
@@ -105,10 +105,10 @@ function ProtocolItem({
           alt=""
           width={16}
           height={16}
-          src={PROTOCOLS[entry].image}
+          src={PERPS_PROTOCOLS[entry].image}
           className="size-4 rounded-full"
         />
-        <p>{PROTOCOLS[entry].name}</p>
+        <p>{PERPS_PROTOCOLS[entry].name}</p>
       </div>
 
       {selectedProtocols.includes(entry) && (

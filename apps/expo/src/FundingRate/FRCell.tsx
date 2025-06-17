@@ -4,13 +4,13 @@ import { View } from "react-native"
 import { Text } from "~/components/ui/text"
 
 import { FREntry } from "@shotgun/types/funding-rate"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 type Props = {
   data: FREntry
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const FRCell = ({ data, protocol }: Props) => {

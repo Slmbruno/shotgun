@@ -5,7 +5,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 import SentimentCell from "~/components/tableCells/SentimentCell"
 import { Image, ImagesStack } from "~/components/ui"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { MarketGlobalStats } from "@shotgun/types"
 import { formatAmount } from "@shotgun/utils/format"
 
@@ -29,10 +29,10 @@ export const mobileColumns = [
           <>
             <Image
               alt=""
-              src={PROTOCOLS[row.original.protocol].image}
+              src={PERPS_PROTOCOLS[row.original.protocol].image}
               className="size-4 rounded-full"
             />
-            <p>{PROTOCOLS[row.original.protocol].name}</p>
+            <p>{PERPS_PROTOCOLS[row.original.protocol].name}</p>
           </>
         )}
       </div>
@@ -45,7 +45,7 @@ export const mobileColumns = [
         {row.original.aggregate_by === "TOKEN" ? (
           <ImagesStack
             className="mt-1"
-            images={row.original.protocols.map((entry) => PROTOCOLS[entry].image)}
+            images={row.original.protocols.map((entry) => PERPS_PROTOCOLS[entry].image)}
           />
         ) : (
           <ImagesStack

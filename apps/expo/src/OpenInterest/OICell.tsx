@@ -8,13 +8,13 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { Text } from "~/components/ui/text"
 
 import { OIEntry } from "@shotgun/types/open-interest"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 type Props = {
   data: OIEntry
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const OICell = ({ data, protocol }: Props) => {

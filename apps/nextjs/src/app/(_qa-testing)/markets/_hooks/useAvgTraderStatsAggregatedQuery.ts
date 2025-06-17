@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { AggregationType, AvgTraderStats } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -9,7 +9,7 @@ import { queryKeys } from "./queryKeys"
 
 const useAvgTraderStatsAggregatedQuery = (
   tokens: string[],
-  protocols: ProtocolKeys[],
+  protocols: PerpsProtocolKeys[],
   aggregateBy: AggregationType
 ) => {
   return useQuery<AvgTraderStats[]>({

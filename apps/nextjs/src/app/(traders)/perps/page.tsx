@@ -17,7 +17,7 @@ import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { usePerpsStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
@@ -82,7 +82,7 @@ const PerpsPage = () => {
                 <CardTitle>
                   <Sparkles className="stroke-muted-foreground size-4" />
                   Insights
-                  {protocols.includes(ProtocolKeys.HYPERLIQUID) && (
+                  {protocols.includes(PerpsProtocolKeys.HYPERLIQUID) && (
                     <span className="text-alert-foreground ml-auto flex items-center gap-1 text-xs">
                       <Info className="size-4" />
                       Not considering Hyperliquid

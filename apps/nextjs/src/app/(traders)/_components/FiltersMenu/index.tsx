@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react"
 import { usePathname } from "next/navigation"
 import { Filter as FilterIcon } from "lucide-react"
-import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
 
 import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
 
@@ -21,7 +20,8 @@ import {
 
 import { SortDir, SpotTier, spotTierLabelMap, Tier, tierLabelMap } from "@shotgun/types"
 import { Filter, Filters } from "@shotgun/types/filters"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsFilterKey } from "@shotgun/types/perps"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey } from "@shotgun/types/spot"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -54,7 +54,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
 
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
-  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
+  const [selectedProtocols, setSelectedProtocols] = useState<PerpsProtocolKeys[]>(protocols)
 
   const pathname = usePathname()
   const isSpot = pathname.includes("spot")

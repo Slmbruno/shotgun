@@ -5,10 +5,10 @@ import PerpTraderHeader from "./_components/PerpTraderHeader"
 import PerpTraderOverview from "./_components/PerpTraderOverview"
 import PerpTraderTabs from "./_components/PerpTraderTabs"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 type Props = {
-  params: Promise<{ protocol: ProtocolKeys }>
+  params: Promise<{ protocol: PerpsProtocolKeys }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

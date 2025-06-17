@@ -14,7 +14,7 @@ import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -25,7 +25,7 @@ import OrdersHistoryTable from "./OrdersHistoryTable"
 const PerpTraderTabs = () => {
   const [{ page, pageSize, tab }, setParams] = usePerpTraderParams()
 
-  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
+  const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
 
   const isDesktop = useIsDesktop()
 
@@ -43,7 +43,7 @@ const PerpTraderTabs = () => {
       offset: page * pageSize,
       sortDir: SortDir.DESC,
     },
-    { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
+    { enabled: protocol !== PerpsProtocolKeys.HYPERLIQUID }
   )
 
   const { data: hyperliquidData, isLoading } = useHyperliquidQuery(
@@ -53,7 +53,7 @@ const PerpTraderTabs = () => {
   )
 
   const openTradesQuery = useMemo(() => {
-    if (protocol === ProtocolKeys.HYPERLIQUID) {
+    if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       return {
         data: {
           response: hyperliquidData?.openOrders ?? [],

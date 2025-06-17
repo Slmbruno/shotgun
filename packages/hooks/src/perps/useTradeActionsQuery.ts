@@ -1,7 +1,7 @@
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query"
 
 import { Trade, TradeAction } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
@@ -9,7 +9,7 @@ import { queryKeys } from "./queryKeys"
 export type TradeActionQueryArgs = {
   trade: Trade
   limit: number
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 interface TradeActionsResponse {
@@ -38,7 +38,7 @@ const useTradeActionsQuery = (baseUrl: string, args: TradeActionQueryArgs) => {
       return totalFetched < lastGroup.total ? groups.length : undefined
     },
     placeholderData: keepPreviousData,
-    enabled: args.trade.protocol !== ProtocolKeys.HYPERLIQUID,
+    enabled: args.trade.protocol !== PerpsProtocolKeys.HYPERLIQUID,
   })
 }
 

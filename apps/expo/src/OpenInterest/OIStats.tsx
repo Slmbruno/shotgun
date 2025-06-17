@@ -10,10 +10,10 @@ import TabButton from "~/components/TabButton"
 import { Skeleton } from "~/components/ui/skeleton"
 import { Text } from "~/components/ui/text"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { OIRanking, Side } from "@shotgun/types/open-interest"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -21,7 +21,7 @@ import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   denom: string
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const OIStats = ({ denom, protocols }: Props) => {
@@ -154,11 +154,11 @@ function StatsCard({
                     <View className="flex-row items-center gap-2">
                       <Image
                         alt=""
-                        source={PROTOCOLS[protocol as ProtocolKeys].image}
+                        source={PERPS_PROTOCOLS[protocol as PerpsProtocolKeys].image}
                         className="border-border-secondary size-4 rounded-full border"
                       />
                       <Text className="text-text-secondary">
-                        {PROTOCOLS[protocol as ProtocolKeys].name}
+                        {PERPS_PROTOCOLS[protocol as PerpsProtocolKeys].name}
                       </Text>
                     </View>
 

@@ -22,9 +22,9 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
-import { allProtocols, PROTOCOLS } from "@shotgun/constants/protocols"
+import { allProtocols, PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
@@ -39,7 +39,7 @@ const MIN_COLUMN_WIDTHS = [
 ]
 
 const OpenInterestTable = () => {
-  const [protocols] = useState<ProtocolKeys[]>(allProtocols)
+  const [protocols] = useState<PerpsProtocolKeys[]>(allProtocols)
 
   const [page] = useState(0)
   const [inputValue, setInputValue] = useState("")
@@ -105,14 +105,14 @@ const OpenInterestTable = () => {
               </TableHead>
 
               {protocols
-                .filter((key) => !PROTOCOLS[key].noOI)
+                .filter((key) => !PERPS_PROTOCOLS[key].noOI)
                 .map((key) => (
                   <TableHead key={key} style={{ width: columnWidths[1] }}>
                     <View className="w-full flex-row items-center gap-2">
                       <Image
                         alt=""
                         style={{ width: 16, height: 16 }}
-                        // src={PROTOCOLS[key].image}
+                        // src={PERPS_PROTOCOLS[key].image}
                         source={
                           // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-require-imports
                           require(`~/../assets/images/protocols/GMX_V1-logo.png`)
@@ -120,7 +120,7 @@ const OpenInterestTable = () => {
                         className="border-border size-4 rounded-full border"
                       />
 
-                      <Text>{PROTOCOLS[key].name}</Text>
+                      <Text>{PERPS_PROTOCOLS[key].name}</Text>
                     </View>
                   </TableHead>
                 ))}
@@ -162,14 +162,14 @@ const OpenInterestTable = () => {
                     </TableCell>
 
                     {protocols
-                      .filter((key) => !PROTOCOLS[key].noOI)
+                      .filter((key) => !PERPS_PROTOCOLS[key].noOI)
                       .map((key) => (
                         <TableCell
-                          key={PROTOCOLS[key].name}
+                          key={PERPS_PROTOCOLS[key].name}
                           style={{ width: columnWidths[1] }}
                           className="p-0!"
                         >
-                          <OICell data={item} protocol={PROTOCOLS[key].key} />
+                          <OICell data={item} protocol={PERPS_PROTOCOLS[key].key} />
                         </TableCell>
                       ))}
                   </TableRow>

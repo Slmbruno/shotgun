@@ -1,7 +1,8 @@
 import { X } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { SearchTokenData } from "node_modules/@shotgun/hooks/src/useSearchQuery"
+
+import { SearchTokenData } from "@shotgun/types/search"
 
 import { SearchHistory } from ".."
 import { Image } from "../../ui"

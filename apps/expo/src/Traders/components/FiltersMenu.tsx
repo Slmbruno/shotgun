@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react"
 import { ScrollView, View } from "react-native"
 import { usePathname } from "expo-router"
-import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
 
 import { Button } from "~/components/ui/button"
 import { Checkbox } from "~/components/ui/checkbox"
@@ -21,7 +20,8 @@ import { Text } from "~/components/ui/text"
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
 import { Filter, Filters } from "@shotgun/types/filters"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsFilterKey } from "@shotgun/types/perps"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey, spotFilterMap } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
@@ -39,10 +39,10 @@ type Props = {
 const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) => {
   const [openOrders, setOpenOrders] = useState(false)
   const [tier, setTier] = useState<Tier>(Tier.ALL_TIME)
-  const [protocols, setProtocols] = useState<ProtocolKeys[]>(envEnabledProtocols)
+  const [protocols, setProtocols] = useState<PerpsProtocolKeys[]>(envEnabledProtocols)
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
-  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
+  const [selectedProtocols, setSelectedProtocols] = useState<PerpsProtocolKeys[]>(protocols)
 
   const pathname = usePathname()
 

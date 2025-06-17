@@ -15,7 +15,7 @@ import {
 import { Text } from "~/components/ui/text"
 
 import { Tier, tierLabelMap } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { perpsApiBaseUrl } from "~/constants"
 
@@ -44,7 +44,7 @@ const COLORS = [
 
 type Props = {
   token: string
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const OIChart = ({ token, protocols }: Props) => {

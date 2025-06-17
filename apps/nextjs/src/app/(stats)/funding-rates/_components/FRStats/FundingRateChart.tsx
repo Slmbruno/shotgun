@@ -19,9 +19,9 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, tierLabelMap } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { formatPercentage } from "@shotgun/utils/format"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
@@ -39,7 +39,7 @@ const Y_AXIS_OPTIONS = {
 
 type Props = {
   token: string
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const FundingRateChart = ({ token, protocols }: Props) => {
@@ -102,7 +102,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       labelFormatter: function () {
         if (this.name.includes("Price")) return this.name
 
-        const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
+        const protocolInfo = PERPS_PROTOCOLS[this.name as PerpsProtocolKeys]
 
         return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
                       <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
@@ -148,7 +148,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
                   </p>`
 
         this.points.forEach((point) => {
-          const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
+          const protocolInfo = PERPS_PROTOCOLS[point.series.name as PerpsProtocolKeys]
 
           const isToken = point.series.name.includes("Price")
 

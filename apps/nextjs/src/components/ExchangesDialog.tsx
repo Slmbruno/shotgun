@@ -5,8 +5,8 @@ import { Filter, Globe } from "lucide-react"
 
 import FilterRow from "~/app/(_qa-testing)/markets/_components/FiltersDialog/FiltersRow"
 
-import { allProtocols, PROTOCOLS } from "@shotgun/constants/protocols"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { allProtocols, PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { Button } from "./ui"
 import { Badge } from "./ui/Badge"
@@ -22,11 +22,11 @@ import {
 } from "./ui/Dialog"
 
 type Props = {
-  setProtocols: (protocols: ProtocolKeys[]) => void
+  setProtocols: (protocols: PerpsProtocolKeys[]) => void
 }
 
 const ExchangesDialog = ({ setProtocols }: Props) => {
-  const [activeItems, setActiveItems] = useState<ProtocolKeys[]>([])
+  const [activeItems, setActiveItems] = useState<PerpsProtocolKeys[]>([])
 
   return (
     <Dialog>
@@ -49,7 +49,7 @@ const ExchangesDialog = ({ setProtocols }: Props) => {
           <FilterRow
             title="Exchanges"
             className="border-none"
-            items={allProtocols.map((key) => PROTOCOLS[key])}
+            items={allProtocols.map((key) => PERPS_PROTOCOLS[key])}
             selectedState={[activeItems, setActiveItems]}
           />
         </DialogBody>

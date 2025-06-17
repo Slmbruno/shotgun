@@ -25,7 +25,7 @@ import {
 
 import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
 import { HyperLiquidTier, hyperLiquidTierLabelMap } from "@shotgun/types/hyperliquid"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
@@ -36,13 +36,13 @@ import PnLTimeSeries from "./PnLTimeSeries"
 const PerpTraderStats = () => {
   const [{ tier, hyperliquidTier }, setParams] = usePerpTraderParams()
 
-  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
+  const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
 
   const { address } = useParams<{ address: string }>()
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const isHyperLiquid = protocol === ProtocolKeys.HYPERLIQUID
+  const isHyperLiquid = protocol === PerpsProtocolKeys.HYPERLIQUID
   const perpsAvailableTiersQuery = usePerpsAvailableTiersQuery(
     perpsApiBaseUrl,
     {
@@ -68,7 +68,7 @@ const PerpTraderStats = () => {
   )
 
   const tierStatsQuery = useMemo(() => {
-    if (protocol === ProtocolKeys.HYPERLIQUID) {
+    if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       return { isLoading: hyperStatsLoading, data: hyperliquidData?.stats }
     }
 
@@ -81,7 +81,7 @@ const PerpTraderStats = () => {
   })
 
   const availableTiers = useMemo(() => {
-    if (protocol === ProtocolKeys.HYPERLIQUID) {
+    if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       return Object.keys(hyperliquidTimeSeriesQuery.data ?? {})
     }
 
@@ -89,7 +89,7 @@ const PerpTraderStats = () => {
   }, [hyperliquidTimeSeriesQuery.data, perpsAvailableTiersQuery.data, protocol])
 
   const timeSeriesData = useMemo(() => {
-    if (protocol === ProtocolKeys.HYPERLIQUID) {
+    if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       if (hyperliquidTimeSeriesQuery.isLoading || !hyperliquidTimeSeriesQuery.data) return []
 
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
@@ -155,7 +155,7 @@ const PerpTraderStats = () => {
         <div className="mb-3 flex justify-between">
           <p className="text-base font-medium">PnL</p>
 
-          {protocol === ProtocolKeys.HYPERLIQUID ? (
+          {protocol === PerpsProtocolKeys.HYPERLIQUID ? (
             <Select
               defaultValue={hyperliquidTier}
               disabled={true}
@@ -268,7 +268,7 @@ const PerpTraderStats = () => {
               {getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}
             </Wrapper>
 
-            {protocol !== ProtocolKeys.HYPERLIQUID && (
+            {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
               <Wrapper title="L / S Ratio">
                 {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
                 {lsRatio.isLong ? "LONG" : "SHORT"}

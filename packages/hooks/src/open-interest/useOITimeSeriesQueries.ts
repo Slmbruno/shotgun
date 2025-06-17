@@ -2,14 +2,14 @@ import { useQueries } from "@tanstack/react-query"
 
 import { Tier } from "@shotgun/types"
 import { Side } from "@shotgun/types/open-interest"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { EventsTimeSeries } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
 export type OITimeSeriesArgs = {
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
   token: string
   tier: Tier
   side?: Side
@@ -36,7 +36,7 @@ const useOITimeSeriesQueries = (baseUrl: string, args: OITimeSeriesArgs) => {
           protocol,
         } as {
           data: EventsTimeSeries | undefined
-          protocol: ProtocolKeys
+          protocol: PerpsProtocolKeys
         }
       },
     })),

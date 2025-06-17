@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { PerpToken } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
-const useMarketTokens = (baseUrl: string, protocol: ProtocolKeys) => {
+const useMarketTokens = (baseUrl: string, protocol: PerpsProtocolKeys) => {
   return useQuery<Record<string, PerpToken>>({
     queryKey: queryKeys.marketTokens,
     queryFn: async () => {

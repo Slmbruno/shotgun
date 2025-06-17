@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 const useHyperliquidSearchQuery = (baseUrl: string, address: string) => {
-  return useQuery<{ protocol: ProtocolKeys; wallet_address: string }[]>({
+  return useQuery<{ protocol: PerpsProtocolKeys; wallet_address: string }[]>({
     queryKey: ["search-hyperliquid-address", address],
     queryFn: async () => {
       const url = new URL(`${baseUrl}/traders/search-traders-hyperliquid`)

@@ -1,7 +1,7 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Tier, TraderStats } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
@@ -9,7 +9,7 @@ import { queryKeys } from "./queryKeys"
 export type TierStatsQueryArgs = {
   address: string
   tier: Tier
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const useTraderTierStatsQuery = (

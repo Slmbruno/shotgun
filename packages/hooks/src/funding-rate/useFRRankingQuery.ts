@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { ExchangeType } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
@@ -11,10 +11,10 @@ export type FRRankingArgs = {
   limit: number
   ranking: "HIGHEST" | "LOWEST"
   exchange: ExchangeType
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
-export type FRRanking = Record<ProtocolKeys, number | null>
+export type FRRanking = Record<PerpsProtocolKeys, number | null>
 
 const useFRRankingQuery = (baseUrl: string, args: FRRankingArgs) => {
   return useQuery<FRRanking>({

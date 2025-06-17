@@ -2,7 +2,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import { Image, ImagesStack, Separator } from "~/components/ui"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { MarketGlobalStats } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
@@ -27,7 +27,7 @@ export const columns = [
     header: "Markets",
     cell: ({ row }) =>
       row.original.aggregate_by === "TOKEN" ? (
-        <ImagesStack images={row.original.protocols.map((e) => PROTOCOLS[e].image)} />
+        <ImagesStack images={row.original.protocols.map((e) => PERPS_PROTOCOLS[e].image)} />
       ) : (
         <>--/--</>
       ),

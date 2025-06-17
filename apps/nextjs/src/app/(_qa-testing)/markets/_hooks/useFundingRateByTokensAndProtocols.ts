@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { AggregationType } from "@shotgun/types"
 import { PerpToken } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -15,7 +15,7 @@ type FRByTokensAndProtocolsBase = {
 
 type FRByProtocols = {
   aggregate_by: "PROTOCOL"
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 } & FRByTokensAndProtocolsBase
 
 type FRByTokens = {
@@ -27,7 +27,7 @@ export type FRByTokensAndProtocols = FRByTokens | FRByProtocols
 
 export type FRByTokensAndProtocolsArgs = {
   tokens: string[]
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
   aggregateBy: AggregationType
 }
 

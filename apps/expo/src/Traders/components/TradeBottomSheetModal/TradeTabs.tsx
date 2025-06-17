@@ -124,7 +124,7 @@ const TradeTabs = ({ trade }: Props) => {
             >
               <Image
                 alt=""
-                // source={PROTOCOLS[trade.protocol].image}
+                // source={PERPS_PROTOCOLS[trade.protocol].image}
                 className="border-border size-4 rounded-full border"
               />
               <Text className="text-[#5689D6] underline">

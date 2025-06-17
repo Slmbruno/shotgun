@@ -9,12 +9,12 @@ import { TabButton } from "~/components/ui"
 
 import { allProtocols } from "@shotgun/constants/protocols"
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 function OpenInterest() {
   const [{ protocols, token, exchange }, setParams] = useQueryStates({
     token: parseAsString.withDefault("BTC"),
-    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(ProtocolKeys))).withDefault(
+    protocols: parseAsArrayOf(parseAsStringEnum(Object.values(PerpsProtocolKeys))).withDefault(
       allProtocols
     ),
     exchange: parseAsStringEnum(Object.values(ExchangeType)).withDefault(ExchangeType.BOTH), //TODO: DUPLICATED

@@ -15,9 +15,9 @@ import { EntryCell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import { DialogTitle } from "~/components/ui/Dialog"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { Trade, TradeStatus } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
@@ -40,7 +40,7 @@ interface Props {
 const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
 
-  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
+  const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
@@ -101,7 +101,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <div className="flex gap-3">
                 <Wrapper>
                   <p className="text-muted-foreground">Leverage</p>
-                  {protocol === ProtocolKeys.HYPERLIQUID ? (
+                  {protocol === PerpsProtocolKeys.HYPERLIQUID ? (
                     <p>Cross</p>
                   ) : (
                     <p>{formatAmount(trade.leverage, { precision: 4 })}x</p>
@@ -181,14 +181,14 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                   <p className="text-muted-foreground">Trader</p>
 
                   <a
-                    href={`${PROTOCOLS[trade.protocol].explorer}/address/${trade.wallet_address}`}
+                    href={`${PERPS_PROTOCOLS[trade.protocol].explorer}/address/${trade.wallet_address}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-1 lg:gap-2"
                   >
                     <Image
                       alt=""
-                      src={PROTOCOLS[trade.protocol].image}
+                      src={PERPS_PROTOCOLS[trade.protocol].image}
                       className="size-4 rounded-full"
                     />
                     <p className="underline">{formatAddress(trade.wallet_address)}</p>

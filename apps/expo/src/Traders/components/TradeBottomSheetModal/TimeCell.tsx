@@ -4,7 +4,7 @@ import { useDateFormatter, useTimeFormatter } from "@shotgun/hooks"
 
 import { Text } from "~/components/ui/text"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { TradeAction } from "@shotgun/types"
 
 import { ArrowUpRight } from "~/lib/icons/ArrowUpRight"
@@ -18,7 +18,7 @@ const TimeCell = ({ action }: Props) => {
   const formatTime = useTimeFormatter()
 
   const handlePress = () => {
-    const url = PROTOCOLS[action.protocol].explorer + action.tx_hash
+    const url = PERPS_PROTOCOLS[action.protocol].explorer + action.tx_hash
     Linking.openURL(url).catch((err) => console.error("Failed to open URL:", err))
   }
 

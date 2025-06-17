@@ -6,7 +6,7 @@ import CurrencyCell from "~/components/tableCells/CurrencyCell"
 import SentimentCell from "~/components/tableCells/SentimentCell"
 import { Image, ImagesStack } from "~/components/ui"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { MarketGlobalStats } from "@shotgun/types"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -28,7 +28,7 @@ export const columns = [
               <p>{row.original.token.denom}</p>
               <ImagesStack
                 className="mt-1"
-                images={row.original.protocols.map((entry) => PROTOCOLS[entry].image)}
+                images={row.original.protocols.map((entry) => PERPS_PROTOCOLS[entry].image)}
               />
             </div>
           </>
@@ -36,11 +36,11 @@ export const columns = [
           <>
             <Image
               alt=""
-              src={PROTOCOLS[row.original.protocol].image}
+              src={PERPS_PROTOCOLS[row.original.protocol].image}
               className="size-6 rounded-full"
             />
             <div>
-              <p>{PROTOCOLS[row.original.protocol].name}</p>
+              <p>{PERPS_PROTOCOLS[row.original.protocol].name}</p>
               <ImagesStack
                 className="mt-1"
                 images={row.original.tokens.map((token) => token.image ?? "")}

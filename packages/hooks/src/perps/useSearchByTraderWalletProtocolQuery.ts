@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
@@ -14,7 +14,7 @@ const useSearchByTraderWalletProtocolQuery = (
   baseUrl: string,
   args: SearchByTraderWalletProtocolQueryArgs
 ) => {
-  return useQuery<{ wallet: string; protocol: ProtocolKeys }[]>({
+  return useQuery<{ wallet: string; protocol: PerpsProtocolKeys }[]>({
     queryKey: queryKeys.searchByTraderWalletProtocol(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/search/by-trader-wallet-protocol`)

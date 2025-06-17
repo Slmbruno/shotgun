@@ -1,18 +1,24 @@
 import { ChainKeys } from "@shotgun/types/chains"
-import { ProtocolInfo, ProtocolKeys } from "@shotgun/types/protocols"
+import {
+  PerpsProtocolInfo,
+  PerpsProtocolKeys,
+  SpotProtocolInfo,
+  SpotProtocolKeys,
+} from "@shotgun/types/protocols"
 
-export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
-  [ProtocolKeys.SOLANA]: {
-    key: ProtocolKeys.SOLANA,
+export const SPOT_PROTOCOLS: Record<SpotProtocolKeys, SpotProtocolInfo> = {
+  [SpotProtocolKeys.SOLANA]: {
+    key: SpotProtocolKeys.SOLANA,
     name: "Solana",
     chain: ChainKeys.SOLANA,
-    noOI: true,
-    noFR: true,
     chainName: ChainKeys.SOLANA,
     image: "/protocols/SOLANA-logo.png",
   },
-  [ProtocolKeys.GMX]: {
-    key: ProtocolKeys.GMX,
+}
+
+export const PERPS_PROTOCOLS: Record<PerpsProtocolKeys, PerpsProtocolInfo> = {
+  [PerpsProtocolKeys.GMX]: {
+    key: PerpsProtocolKeys.GMX,
     name: "Gmx",
     chain: ChainKeys.ARBITRUM,
     chainName: ChainKeys.ARBITRUM,
@@ -20,47 +26,47 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     explorer: "https://arbiscan.io",
     noFR: true,
   },
-  [ProtocolKeys.HYPERLIQUID]: {
-    key: ProtocolKeys.HYPERLIQUID,
+  [PerpsProtocolKeys.HYPERLIQUID]: {
+    key: PerpsProtocolKeys.HYPERLIQUID,
     name: "Hyperliquid",
     chain: ChainKeys.HYPERLIQUID,
     chainName: ChainKeys.HYPERLIQUID,
     image: "/protocols/HYPERLIQUID-logo.png",
     explorer: "",
   },
-  [ProtocolKeys.GMX_V2]: {
-    key: ProtocolKeys.GMX_V2,
+  [PerpsProtocolKeys.GMX_V2]: {
+    key: PerpsProtocolKeys.GMX_V2,
     name: "Gmx v2",
     chain: ChainKeys.ARBITRUM,
     chainName: ChainKeys.ARBITRUM,
     image: "/protocols/GMX_V2-logo.png",
     explorer: "https://arbiscan.io",
   },
-  [ProtocolKeys.KWENTA]: {
-    key: ProtocolKeys.KWENTA,
+  [PerpsProtocolKeys.KWENTA]: {
+    key: PerpsProtocolKeys.KWENTA,
     name: "Synthetix",
     chain: ChainKeys.OPTIMISM,
     chainName: ChainKeys.OPTIMISM,
     image: "/protocols/KWENTA-logo.png",
     explorer: "https://optimistic.etherscan.io",
   },
-  [ProtocolKeys.CME]: {
-    key: ProtocolKeys.CME,
+  [PerpsProtocolKeys.CME]: {
+    key: PerpsProtocolKeys.CME,
     name: "CME",
     chain: ChainKeys.ARBITRUM,
     chainName: "CME",
     image: "/protocols/CME-logo.png",
     noFR: true,
   },
-  [ProtocolKeys.HTX]: {
-    key: ProtocolKeys.HTX,
+  [PerpsProtocolKeys.HTX]: {
+    key: PerpsProtocolKeys.HTX,
     name: "HTX",
     chain: ChainKeys.ARBITRUM,
     chainName: "HTX",
     image: "/protocols/HTX-logo.png",
   },
-  [ProtocolKeys.OKX]: {
-    key: ProtocolKeys.OKX,
+  [PerpsProtocolKeys.OKX]: {
+    key: PerpsProtocolKeys.OKX,
     name: "OKX",
     chain: ChainKeys.ARBITRUM,
     chainName: ChainKeys.OKX,
@@ -71,15 +77,15 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
       help: "https://www.okx.com/docs-v5/en/#overview-v5-api-key-creation",
     },
   },
-  [ProtocolKeys.DYDX]: {
-    key: ProtocolKeys.DYDX,
+  [PerpsProtocolKeys.DYDX]: {
+    key: PerpsProtocolKeys.DYDX,
     name: "dYdX",
     chain: ChainKeys.DYDX,
     chainName: ChainKeys.DYDX,
     image: "/protocols/DYDX-logo.png",
   },
-  [ProtocolKeys.GATE]: {
-    key: ProtocolKeys.GATE,
+  [PerpsProtocolKeys.GATE]: {
+    key: PerpsProtocolKeys.GATE,
     name: "Gate.io",
     chain: ChainKeys.GATE,
     chainName: ChainKeys.GATE,
@@ -91,8 +97,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
       help: "https://support.gate.io/hc/en-us/articles/900000114363-What-are-APIKey-and-APIV4keys-for-",
     },
   },
-  [ProtocolKeys.BINGX]: {
-    key: ProtocolKeys.BINGX,
+  [PerpsProtocolKeys.BINGX]: {
+    key: PerpsProtocolKeys.BINGX,
     name: "BingX",
     chain: ChainKeys.ARBITRUM,
     // chain: ChainKeys.BINGX,
@@ -104,8 +110,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
       help: "",
     },
   },
-  [ProtocolKeys.BYBIT]: {
-    key: ProtocolKeys.BYBIT,
+  [PerpsProtocolKeys.BYBIT]: {
+    key: PerpsProtocolKeys.BYBIT,
     name: "Bybit",
     chain: ChainKeys.BYBIT,
     chainName: ChainKeys.BYBIT,
@@ -116,8 +122,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
       help: "https://www.bybithelp.com/bybitHC_Article?language=en_US&id=000001352",
     },
   },
-  [ProtocolKeys.BITGET]: {
-    key: ProtocolKeys.BITGET,
+  [PerpsProtocolKeys.BITGET]: {
+    key: PerpsProtocolKeys.BITGET,
     name: "Bitget",
     chain: ChainKeys.ARBITRUM,
     // chain: ChainKeys.BITGET,
@@ -129,8 +135,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
       help: "",
     },
   },
-  [ProtocolKeys.BITMEX]: {
-    key: ProtocolKeys.BITMEX,
+  [PerpsProtocolKeys.BITMEX]: {
+    key: PerpsProtocolKeys.BITMEX,
     name: "BitMEX",
     chain: ChainKeys.ARBITRUM,
     // chain: ChainKeys.BITMEX,
@@ -138,8 +144,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     image: "/protocols/BITMEX-logo.png",
     noFR: true,
   },
-  [ProtocolKeys.KRAKEN]: {
-    key: ProtocolKeys.KRAKEN,
+  [PerpsProtocolKeys.KRAKEN]: {
+    key: PerpsProtocolKeys.KRAKEN,
     name: "Kraken",
     chain: ChainKeys.KRAKEN,
     chainName: ChainKeys.KRAKEN,
@@ -150,8 +156,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
       help: "https://support.kraken.com/hc/en-us/articles/360000919966-How-to-create-an-API-key",
     },
   },
-  [ProtocolKeys.VERTEX]: {
-    key: ProtocolKeys.VERTEX,
+  [PerpsProtocolKeys.VERTEX]: {
+    key: PerpsProtocolKeys.VERTEX,
     name: "Vertex",
     chain: ChainKeys.ARBITRUM,
     // chain: ChainKeys.VERTEX,
@@ -159,8 +165,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     image: "/protocols/VERTEX-logo.png",
     noOI: true,
   },
-  [ProtocolKeys.BINANCE]: {
-    key: ProtocolKeys.BINANCE,
+  [PerpsProtocolKeys.BINANCE]: {
+    key: PerpsProtocolKeys.BINANCE,
     name: "Binance",
     chain: ChainKeys.BINANCE,
     chainName: ChainKeys.BINANCE,
@@ -171,8 +177,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
       help: "https://www.binance.com/en/support/faq/how-to-create-api-360002502072",
     },
   },
-  [ProtocolKeys.DERIBIT]: {
-    key: ProtocolKeys.DERIBIT,
+  [PerpsProtocolKeys.DERIBIT]: {
+    key: PerpsProtocolKeys.DERIBIT,
     name: "Deribit",
     chain: ChainKeys.ARBITRUM,
     // chain: ChainKeys.DERIBIT,
@@ -180,8 +186,8 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
     image: "/protocols/DERIBIT-logo.png",
     noFR: true,
   },
-  [ProtocolKeys.COINBASE]: {
-    key: ProtocolKeys.COINBASE,
+  [PerpsProtocolKeys.COINBASE]: {
+    key: PerpsProtocolKeys.COINBASE,
     name: "Coinbase",
     chain: ChainKeys.COINBASE,
     chainName: ChainKeys.COINBASE,
@@ -192,24 +198,24 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
       help: "https://help.coinbase.com/en/exchange/managing-my-account/how-to-create-an-api-key",
     },
   },
-  [ProtocolKeys.CRYPTO_COM]: {
-    key: ProtocolKeys.CRYPTO_COM,
+  [PerpsProtocolKeys.CRYPTO_COM]: {
+    key: PerpsProtocolKeys.CRYPTO_COM,
     name: "Crypto.com",
     chain: ChainKeys.ARBITRUM,
     // chain: ChainKeys.CRYPTO_COM,
     chainName: "CRYPTO_COM",
     image: "/protocols/CRYPTO_COM-logo.png",
   },
-  [ProtocolKeys.COINEX]: {
-    key: ProtocolKeys.COINEX,
+  [PerpsProtocolKeys.COINEX]: {
+    key: PerpsProtocolKeys.COINEX,
     name: "CoinEx",
     chain: ChainKeys.ARBITRUM,
     // chain: ChainKeys.COINEX,
     chainName: "COINEX",
     image: "/protocols/COINEX-logo.png",
   },
-  [ProtocolKeys.BITFINEX]: {
-    key: ProtocolKeys.BITFINEX,
+  [PerpsProtocolKeys.BITFINEX]: {
+    key: PerpsProtocolKeys.BITFINEX,
     name: "Bitfinex",
     chain: ChainKeys.ARBITRUM,
     // chain: ChainKeys.BITFINEX,
@@ -218,4 +224,4 @@ export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
   },
 }
 
-export const allProtocols = Object.values(ProtocolKeys) as ProtocolKeys[]
+export const allProtocols = Object.values(PerpsProtocolKeys) as PerpsProtocolKeys[]

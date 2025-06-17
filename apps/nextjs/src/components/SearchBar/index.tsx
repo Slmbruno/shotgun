@@ -3,7 +3,8 @@ import { Info, Search, X } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
 import { useDebounce, useSearchQuery } from "@shotgun/hooks"
-import { SearchResponse } from "node_modules/@shotgun/hooks/src/useSearchQuery"
+
+import { SearchResponse } from "@shotgun/types/search"
 
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"

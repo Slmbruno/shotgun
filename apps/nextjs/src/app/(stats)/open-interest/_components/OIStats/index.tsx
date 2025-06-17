@@ -5,14 +5,14 @@ import { useOIRankingQuery } from "@shotgun/hooks/open-interest"
 
 import { ExchangeType } from "@shotgun/types"
 import { Side } from "@shotgun/types/open-interest"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { perpsApiBaseUrl } from "~/constants"
 import StatsGroup from "./StatsGroup"
 
 type Props = {
   denom: string
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const OIStats = ({ denom, protocols }: Props) => {

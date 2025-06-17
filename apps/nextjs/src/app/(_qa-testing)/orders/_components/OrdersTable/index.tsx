@@ -31,7 +31,7 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -45,7 +45,7 @@ export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
   tokens?: string[]
-  protocols?: ProtocolKeys[]
+  protocols?: PerpsProtocolKeys[]
   withFilters?: boolean
 }
 
@@ -53,7 +53,7 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
   const [selectedTokens, setSelectedTokens] = useState<string[]>(tokens)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
-  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>(protocols)
+  const [selectedProtocols, setSelectedProtocols] = useState<PerpsProtocolKeys[]>(protocols)
 
   const isDesktop = useIsDesktop()
 

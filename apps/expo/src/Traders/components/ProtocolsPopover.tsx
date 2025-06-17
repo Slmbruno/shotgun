@@ -7,16 +7,16 @@ import { Button } from "~/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover"
 import { Text } from "~/components/ui/text"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { envEnabledProtocols } from "~/app/(traders)/perps/[address]/stats"
 import { Check } from "~/lib/icons/Check"
 import { ChevronDown } from "~/lib/icons/ChevronDown"
 
 type Props = {
-  selectedProtocols: ProtocolKeys[]
-  setSelectedProtocols: React.Dispatch<React.SetStateAction<ProtocolKeys[]>>
+  selectedProtocols: PerpsProtocolKeys[]
+  setSelectedProtocols: React.Dispatch<React.SetStateAction<PerpsProtocolKeys[]>>
 }
 const ProtocolsPopover = ({ selectedProtocols, setSelectedProtocols }: Props) => {
   const insets = useSafeAreaInsets()
@@ -78,7 +78,7 @@ const ProtocolsPopover = ({ selectedProtocols, setSelectedProtocols }: Props) =>
                   }
                   className="border-border size-4 rounded-full border"
                 />
-                <Text className="text-white">{PROTOCOLS[entry].name}</Text>
+                <Text className="text-white">{PERPS_PROTOCOLS[entry].name}</Text>
               </View>
 
               {selectedProtocols.includes(entry) && (

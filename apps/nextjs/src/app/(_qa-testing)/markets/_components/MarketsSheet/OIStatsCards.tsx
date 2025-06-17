@@ -5,7 +5,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Image } from "../../../../../components/ui"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
@@ -34,10 +34,10 @@ const OIStatsCards = ({ data, className }: Props) => {
             <>
               <Image
                 alt=""
-                src={PROTOCOLS[data.protocol].image}
+                src={PERPS_PROTOCOLS[data.protocol].image}
                 className="border-border size-4 rounded-full border"
               />
-              <p>{PROTOCOLS[data.protocol].name}</p>
+              <p>{PERPS_PROTOCOLS[data.protocol].name}</p>
             </>
           ) : (
             <>

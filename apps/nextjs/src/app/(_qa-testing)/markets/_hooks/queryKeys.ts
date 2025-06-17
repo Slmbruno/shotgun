@@ -1,5 +1,5 @@
 import { AggregationType } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { FRByTokensAndProtocolsArgs } from "./useFundingRateByTokensAndProtocols"
 import { GlobalStatsQueryArgs } from "./useGlobalStatsAggregatedQuery"
@@ -8,7 +8,7 @@ import { OIByTokensAndProtocolsArgs } from "./useOpenInterestByTokensAndProtocol
 export const queryKeys = {
   avgTraderStatsAggregated: (
     aggregatedBy: AggregationType,
-    protocols: ProtocolKeys[],
+    protocols: PerpsProtocolKeys[],
     tokens: string[]
   ) => ["avgTraderStatsAggregated", aggregatedBy, protocols, tokens],
   globalStatsAggregated: (args: GlobalStatsQueryArgs) => ["globalStatsAggregated", args],

@@ -1,5 +1,5 @@
 import { Tier } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { PerpsAvailableTiersQueryArgs } from "./usePerpsAvailableTiersQuery"
 import { SearchByTraderWalletProtocolQueryArgs } from "./useSearchByTraderWalletProtocolQuery"
@@ -18,7 +18,7 @@ export const queryKeys = {
   trades: (args: TradesQueryArgs) => ["trades", args],
   tradeActions: (args: TradeActionQueryArgs) => ["tradeActions", args],
   traderInsights: (args: TraderInsightsQueryArgs) => ["traderInsights", args],
-  traderActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
+  traderActivityFeed: (limit: number, protocol: PerpsProtocolKeys | null) => [
     "traderActivityFeed",
     limit,
     protocol,
@@ -29,7 +29,7 @@ export const queryKeys = {
   traderTrades: (args: TraderTradesQueryArgs) => ["traderTrades", args],
   traderTimeSeries: (
     traderAddress: string,
-    protocol: ProtocolKeys | null,
+    protocol: PerpsProtocolKeys | null,
     tier: Tier,
     max_datapoints: number
   ) => ["traderTimeseries", traderAddress, protocol, tier, max_datapoints],

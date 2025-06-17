@@ -1,21 +1,21 @@
 import { SortDir, StatsKeys, Tier } from "@shotgun/types"
 import { Filter } from "@shotgun/types/filters"
 import { PerpsFilterKey } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 //TODO: cleanup
 export const queryKeys = {
   traderInsights: (
-    protocols: ProtocolKeys[] | null,
+    protocols: PerpsProtocolKeys[] | null,
     tier: Tier | null,
     filters: Filter<PerpsFilterKey>[]
   ) => ["traderInsights", protocols, tier, filters],
-  traderActivityFeed: (limit: number, protocol: ProtocolKeys | null) => [
+  traderActivityFeed: (limit: number, protocol: PerpsProtocolKeys | null) => [
     "traderActivityFeed",
     limit,
     protocol,
   ],
-  traderTierStats: (traderAddress: string, tier: Tier, protocol: ProtocolKeys | null) => [
+  traderTierStats: (traderAddress: string, tier: Tier, protocol: PerpsProtocolKeys | null) => [
     "traderTierStats",
     traderAddress,
     tier,
@@ -27,7 +27,7 @@ export const queryKeys = {
     sortDir: SortDir,
     offset: number,
     limit: number,
-    selectedProtocols: ProtocolKeys[],
+    selectedProtocols: PerpsProtocolKeys[],
     filters: Filter<PerpsFilterKey>[],
     traderAddresses?: string[],
     hasOpenTrade?: boolean
@@ -46,12 +46,12 @@ export const queryKeys = {
 
   traderTimeSeries: (
     traderAddress: string,
-    protocol: ProtocolKeys | null,
+    protocol: PerpsProtocolKeys | null,
     tier: Tier,
     max_datapoints: number
   ) => ["traderTimeseries", traderAddress, protocol, tier, max_datapoints],
 
-  traderGeneralStats: (traderAddress: string, protocol: ProtocolKeys | null) => [
+  traderGeneralStats: (traderAddress: string, protocol: PerpsProtocolKeys | null) => [
     "traderGeneralStats",
     traderAddress,
     protocol,

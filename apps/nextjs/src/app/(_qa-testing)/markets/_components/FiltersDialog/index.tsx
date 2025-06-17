@@ -16,8 +16,8 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -28,7 +28,7 @@ import FilterRow from "./FiltersRow"
 interface Props {
   protocolsOnly?: boolean
   tokensState: [string[], React.Dispatch<React.SetStateAction<string[]>>]
-  protocolsState: [ProtocolKeys[], React.Dispatch<React.SetStateAction<ProtocolKeys[]>>]
+  protocolsState: [PerpsProtocolKeys[], React.Dispatch<React.SetStateAction<PerpsProtocolKeys[]>>]
 }
 
 const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: Props) => {
@@ -44,7 +44,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
   const [selectedTokens, setSelectedTokens] = useState(activeTokens)
   const [selectedProtocols, setSelectedProtocols] = useState(activeProtocols)
 
-  const { data } = useMarketTokens(perpsApiBaseUrl, ProtocolKeys.GMX)
+  const { data } = useMarketTokens(perpsApiBaseUrl, PerpsProtocolKeys.GMX)
 
   const onSubmit = () => {
     setActiveTokens(selectedTokens)
@@ -93,7 +93,7 @@ const FiltersDialog = ({ protocolsOnly = false, tokensState, protocolsState }: P
           <FilterRow
             title="Protocols"
             className="border-none"
-            items={envEnabledProtocols.map((key) => PROTOCOLS[key])}
+            items={envEnabledProtocols.map((key) => PERPS_PROTOCOLS[key])}
             selectedState={[selectedProtocols, setSelectedProtocols]}
           />
 

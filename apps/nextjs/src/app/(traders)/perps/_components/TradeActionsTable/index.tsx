@@ -21,7 +21,7 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade, TradeAction, TradeStatus } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -39,7 +39,10 @@ const TradeActionsTable = ({ trade }: Props) => {
   const isDesktop = useIsDesktop()
   const { address } = useParams<{ address: string }>()
 
-  const isHyperliquid = useMemo(() => trade.protocol === ProtocolKeys.HYPERLIQUID, [trade.protocol])
+  const isHyperliquid = useMemo(
+    () => trade.protocol === PerpsProtocolKeys.HYPERLIQUID,
+    [trade.protocol]
+  )
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(

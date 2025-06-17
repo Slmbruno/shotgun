@@ -8,14 +8,14 @@ import { ActivityFeed } from "~/app/(traders)/perps/_components"
 import ExpandableCard from "~/components/ExpandableCard"
 import LoginDialog from "~/components/LoginDialog"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { useAccountStore } from "@shotgun/zustand"
 
 import MyOrdersTable from "./MyOrdersTable"
 import Referrals from "./Referrals"
 
 type Props = {
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const InfoPanel = ({ protocol }: Props) => {

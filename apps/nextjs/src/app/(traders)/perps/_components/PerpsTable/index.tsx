@@ -24,7 +24,7 @@ import {
 } from "~/components/ui/Table"
 
 import { Pagination, SortDir, TraderStats } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 
@@ -62,8 +62,8 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
-        avg_volume: !protocols.includes(ProtocolKeys.HYPERLIQUID),
-        roi: !protocols.includes(ProtocolKeys.HYPERLIQUID),
+        avg_volume: !protocols.includes(PerpsProtocolKeys.HYPERLIQUID),
+        roi: !protocols.includes(PerpsProtocolKeys.HYPERLIQUID),
         Copy: env.NEXT_PUBLIC_QA_TESTING === "true",
       }),
       [protocols]

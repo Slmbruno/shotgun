@@ -15,7 +15,7 @@ import { Text } from "~/components/ui/text"
 import Chart from "~/Traders/components/RadarChart"
 
 import { Tier } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatPercentage } from "@shotgun/utils/format"
 
@@ -44,10 +44,12 @@ type RootStackParamList = {
 
 type DetailsScreenRouteProp = RouteProp<RootStackParamList, "Trader">
 
-export const envEnabledProtocols = env.EXPO_PUBLIC_ENABLED_PROTOCOLS.split(",") as ProtocolKeys[]
+export const envEnabledProtocols = env.EXPO_PUBLIC_ENABLED_PROTOCOLS.split(
+  ","
+) as PerpsProtocolKeys[]
 
 const TraderPage = () => {
-  const { protocol } = useLocalSearchParams<{ protocol: ProtocolKeys }>()
+  const { protocol } = useLocalSearchParams<{ protocol: PerpsProtocolKeys }>()
 
   const { address } = useRoute<DetailsScreenRouteProp>().params
 

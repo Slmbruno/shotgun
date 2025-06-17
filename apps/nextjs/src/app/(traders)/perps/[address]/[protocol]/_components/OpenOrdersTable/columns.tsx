@@ -29,7 +29,7 @@ export const columns = [
   // columnHelper.display({
   //   header: "Protocol",
   //   cell: ({ row }) => (
-  //     <Image className="size-4 rounded-full" alt="" src={PROTOCOLS[row.original.protocol].image} />
+  //     <Image className="size-4 rounded-full" alt="" src={PERPS_PROTOCOLS[row.original.protocol].image} />
   //   ),
   // }),
   columnHelper.accessor("size", {

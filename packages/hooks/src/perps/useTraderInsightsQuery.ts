@@ -3,14 +3,14 @@ import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 import { Tier, TraderInsights } from "@shotgun/types"
 import { Filter } from "@shotgun/types/filters"
 import { PerpsFilterKey } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
 export type TraderInsightsQueryArgs = {
   tier: Tier
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
   filters: Partial<Record<PerpsFilterKey, Filter<PerpsFilterKey>>>
 }
 

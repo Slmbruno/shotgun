@@ -11,7 +11,7 @@ import { Image, ImagesStack, Separator, TabButton } from "../../../../../compone
 import { Sheet, SheetContent } from "../../../../../components/ui/Sheet"
 import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { MarketGlobalStats, SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -87,19 +87,21 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
               src={
                 data.aggregate_by === "TOKEN"
                   ? (data.token.image ?? "")
-                  : PROTOCOLS[data.protocol].image
+                  : PERPS_PROTOCOLS[data.protocol].image
               }
               className="border-border-secondary size-14 shrink-0 rounded-full border"
             />
             <div className="text-lg">
               <p>
-                {data.aggregate_by === "TOKEN" ? data.token.denom : PROTOCOLS[data.protocol].name}
+                {data.aggregate_by === "TOKEN"
+                  ? data.token.denom
+                  : PERPS_PROTOCOLS[data.protocol].name}
               </p>
               <ImagesStack
                 className="mt-1"
                 images={
                   data.aggregate_by === "TOKEN"
-                    ? data.protocols.map((entry) => PROTOCOLS[entry].image)
+                    ? data.protocols.map((entry) => PERPS_PROTOCOLS[entry].image)
                     : data.tokens.map((token) => token.image ?? "")
                 }
               />

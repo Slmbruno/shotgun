@@ -1,5 +1,5 @@
 import { PerpToken } from "./perps"
-import { ProtocolKeys } from "./protocols"
+import { PerpsProtocolKeys } from "./protocols"
 
 export enum TraderType {
   PERPS = "PERPS",
@@ -20,7 +20,7 @@ export type ActivityFeed = {
   type: "INCREASE" | "DECREASE" | "LIQUIDATE" | "MODIFY_COLLATERAL"
   block_number: number
   block_time: number
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   is_long: boolean
   is_open: boolean
   is_close: boolean
@@ -42,7 +42,7 @@ export const exchangeTypeLabelMap = {
 }
 
 export type Pagination = {
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   current_offset: number
   total_stats: number
 }[]
@@ -83,7 +83,7 @@ export const tierLabelMap = {
 export type AvgTraderStatsKeys = keyof AvgTraderStats
 
 export interface AvgTraderStats {
-  protocol: ProtocolKeys | null
+  protocol: PerpsProtocolKeys | null
   token: string
   is_long: boolean
   avg_pnl: number
@@ -113,8 +113,8 @@ export interface AvgTraderStats {
 }
 
 export type TraderStats = {
-  protocol: ProtocolKeys
-  protocols: ProtocolKeys[]
+  protocol: PerpsProtocolKeys
+  protocols: PerpsProtocolKeys[]
   wallet_address: string
   tier: Tier
   pnl: number
@@ -163,14 +163,14 @@ type GlobalStatsBase = {
 type MarketGlobalTokenStats = {
   aggregate_by: "TOKEN"
   token: PerpToken
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
   avg_funding_rate: number
 } & GlobalStatsBase
 
 type MarketGlobalProtocolStats = {
   aggregate_by: "PROTOCOL"
   tokens: PerpToken[]
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 } & GlobalStatsBase
 
 export type MarketGlobalStats = MarketGlobalProtocolStats | MarketGlobalTokenStats
@@ -197,7 +197,7 @@ interface TraderComparisons {
 }
 
 export interface TraderGeneralStats {
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   wallet_address: string
   trader_comparisons: TraderComparisons
 }
@@ -266,7 +266,7 @@ export interface Trade {
   order_count: number
   order_increase_count: number | null
   order_decrease_count: number | null
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   realised_pnl: number | null
   unrealised_pnl: number | null
   roi: number | null
@@ -285,7 +285,7 @@ export interface TradeAction {
   funding: number | null
   is_close: boolean
   is_limit_order: boolean | null
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   is_open: boolean
   leverage: number | null
   price: number

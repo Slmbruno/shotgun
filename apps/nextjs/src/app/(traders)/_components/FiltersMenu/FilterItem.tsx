@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
-import { PerpsFilterKey } from "node_modules/@shotgun/types/src/perps"
 
 import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
 
@@ -9,7 +8,8 @@ import { Checkbox, Input } from "~/components/ui"
 import { filterTypeLabelMap } from "@shotgun/constants/filters"
 import { statsKeysLabelMap } from "@shotgun/types"
 import { Filter } from "@shotgun/types/filters"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsFilterKey } from "@shotgun/types/perps"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey, spotFilterMap } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
@@ -34,7 +34,7 @@ const FilterItem = ({
   const pathname = usePathname()
 
   const disabled =
-    protocols.includes(ProtocolKeys.HYPERLIQUID) &&
+    protocols.includes(PerpsProtocolKeys.HYPERLIQUID) &&
     (filter.filter === PerpsFilterKey.AVG_VOLUME || filter.filter === PerpsFilterKey.ROI)
 
   useEffect(() => {

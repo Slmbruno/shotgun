@@ -1,4 +1,4 @@
-import { ProtocolKeys } from "../protocols"
+import { PerpsProtocolKeys } from "../protocols"
 
 export interface PerpToken {
   denom: string
@@ -42,7 +42,7 @@ export enum PerpsFilterKey {
 }
 
 export type TokenPerformance = {
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   wallet_address: string
   token_denom: string
   pnl: number

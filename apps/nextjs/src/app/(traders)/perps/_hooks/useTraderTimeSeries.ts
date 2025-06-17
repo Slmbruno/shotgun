@@ -1,7 +1,7 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Tier } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { TimeSeriesEvents, TimeSeriesResponse } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -10,7 +10,7 @@ import { queryKeys } from "./queryKeys"
 
 const useTraderTimeSeries = (
   traderAddress: string,
-  protocol: ProtocolKeys | null,
+  protocol: PerpsProtocolKeys | null,
   tier: Tier,
   max_datapoints: number,
   queryOptions?: Partial<

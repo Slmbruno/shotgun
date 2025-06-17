@@ -11,7 +11,7 @@ import MinMaxPopver from "~/components/MinMaxPopver"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { TradeAction } from "@shotgun/types"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
@@ -153,7 +153,7 @@ export const columns = [
     cell: ({ row }) => (
       <a
         target="_blank"
-        href={`${PROTOCOLS[row.original.protocol].explorer}/tx/${row.original.tx_hash}`}
+        href={`${PERPS_PROTOCOLS[row.original.protocol].explorer}/tx/${row.original.tx_hash}`}
       >
         <Image
           src="/Solscan-logo2.svg"

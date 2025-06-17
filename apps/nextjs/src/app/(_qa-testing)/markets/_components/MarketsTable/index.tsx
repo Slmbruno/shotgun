@@ -22,9 +22,9 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { MarketGlobalStats } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -39,7 +39,7 @@ const MarketsTable = () => {
   const [inputValue, setInputValue] = useState("")
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedTokens, setSelectedTokens] = useState<string[]>([])
-  const [selectedProtocols, setSelectedProtocols] = useState<ProtocolKeys[]>([])
+  const [selectedProtocols, setSelectedProtocols] = useState<PerpsProtocolKeys[]>([])
   const [selectedRow, setSelectedRow] = useState<MarketGlobalStats | null>(null)
 
   const isDesktop = useIsDesktop()
@@ -80,7 +80,7 @@ const MarketsTable = () => {
 
     const filteredData = data.filter((entry) => {
       const dataToSort =
-        entry.aggregate_by === "TOKEN" ? entry.token.denom : PROTOCOLS[entry.protocol].name
+        entry.aggregate_by === "TOKEN" ? entry.token.denom : PERPS_PROTOCOLS[entry.protocol].name
 
       return dataToSort.toLowerCase().includes(inputValue.toLowerCase())
     })
@@ -116,7 +116,8 @@ const MarketsTable = () => {
     if (marketProtocolId) {
       const market = tableData.find(
         (mkt) =>
-          mkt.aggregate_by === "PROTOCOL" && mkt.protocol === (marketProtocolId as ProtocolKeys)
+          mkt.aggregate_by === "PROTOCOL" &&
+          mkt.protocol === (marketProtocolId as PerpsProtocolKeys)
       )
 
       if (market) {

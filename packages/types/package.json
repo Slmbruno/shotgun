@@ -12,6 +12,7 @@
     "./perps": "./src/perps/index.ts",
     "./filters": "./src/filters.ts",
     "./pulsar": "./src/pulsar/index.ts",
+    "./search": "./src/search.ts",
     "./open-interest": "./src/open-interest/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",
     "./referrals": "./src/referrals/index.ts",

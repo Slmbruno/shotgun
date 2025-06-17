@@ -8,14 +8,14 @@ import {
   HyperStats,
   UserFill,
 } from "@shotgun/types/hyperliquid"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { fetchClearingHouseState } from "./fetchClearingHouseState"
 import { fetchHyperStats } from "./fetchHyperStats"
 import { fetchTokensMetadata, TokenMetadata } from "./fetchTokensMetadata"
 import { fetchUserFills } from "./fetchUserFills"
 
-const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: ProtocolKeys) => {
+const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: PerpsProtocolKeys) => {
   return useQuery({
     queryKey: ["hyperliquid", address],
     queryFn: async () => {
@@ -116,7 +116,7 @@ const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: Prot
         stats: convertHyperStats(hyperStats, closedOrders, address),
       }
     },
-    enabled: protocol === ProtocolKeys.HYPERLIQUID,
+    enabled: protocol === PerpsProtocolKeys.HYPERLIQUID,
     staleTime: 30000,
     // staleTime: 30000, // 30 seconds
     // gcTime: 5 * 60 * 1000, // 5 minutes
@@ -188,7 +188,7 @@ export function convertUserFill(data: UserFill, trade: Trade, isOpen: boolean, i
     block_time: Math.floor(data.time / 1000),
     fee: Number(data.fee),
     is_close: isClose,
-    protocol: ProtocolKeys.HYPERLIQUID,
+    protocol: PerpsProtocolKeys.HYPERLIQUID,
     is_open: isOpen,
     price: Number(data.px),
     size_delta: Number(data.sz) * Number(data.px) * (isIncrease ? 1 : -1),
@@ -241,8 +241,8 @@ function convertHyperStats(data: HyperStats, closedOrders: Trade[], address: str
   const totalVol = closedOrders.reduce((acc, trade) => acc + trade.size, 0)
 
   return {
-    protocol: ProtocolKeys.HYPERLIQUID,
-    protocols: [ProtocolKeys.HYPERLIQUID],
+    protocol: PerpsProtocolKeys.HYPERLIQUID,
+    protocols: [PerpsProtocolKeys.HYPERLIQUID],
     wallet_address: address,
     tier: Tier.ALL_TIME,
     pnl,
@@ -295,7 +295,7 @@ function convertHyperLiquidTrade(
 
   const baseTrade = {
     wallet_address: address,
-    protocol: ProtocolKeys.HYPERLIQUID,
+    protocol: PerpsProtocolKeys.HYPERLIQUID,
     collateral_token: "USDC",
     average_price: avgPrice,
     order_count: fills.length,

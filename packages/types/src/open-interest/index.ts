@@ -1,8 +1,8 @@
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { PerpToken } from "../perps"
 
-type OIStats = Partial<Record<ProtocolKeys, { value: number; change_24h: number }>>
+type OIStats = Partial<Record<PerpsProtocolKeys, { value: number; change_24h: number }>>
 
 export type OIEntry = {
   token: PerpToken
@@ -11,4 +11,4 @@ export type OIEntry = {
 
 export type Side = "SHORT" | "LONG" | "BOTH"
 
-export type OIRanking = Record<ProtocolKeys, { value: number; change_24h: number | null }>
+export type OIRanking = Record<PerpsProtocolKeys, { value: number; change_24h: number | null }>

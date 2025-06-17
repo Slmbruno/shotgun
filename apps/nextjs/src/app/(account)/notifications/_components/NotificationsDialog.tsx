@@ -19,7 +19,7 @@ import {
 } from "~/components/ui/Dialog"
 import { PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { useAccountStore } from "@shotgun/zustand"
 
 const NotificationsDialog = () => {
@@ -27,7 +27,7 @@ const NotificationsDialog = () => {
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
-  const activityFeedQuery = useGlobalActivityFeedQuery(10, ProtocolKeys.GMX, isOpen)
+  const activityFeedQuery = useGlobalActivityFeedQuery(10, PerpsProtocolKeys.GMX, isOpen)
 
   if (activeWallets.length > 0) {
     return (

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -18,7 +18,7 @@ interface Response {
   win_rate: TraderRank[]
 }
 
-export const useTraderRankQuery = (protocol: ProtocolKeys | null, limit: number) => {
+export const useTraderRankQuery = (protocol: PerpsProtocolKeys | null, limit: number) => {
   const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
   return useQuery<Response>({

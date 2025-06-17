@@ -17,9 +17,9 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { Tier, tierLabelMap } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { mapSeriesData } from "@shotgun/utils/timeSeries"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -63,7 +63,7 @@ const yAxisOptions = {
 }
 
 type Props = {
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
   token: string
 }
 
@@ -110,7 +110,7 @@ const OIChart = ({ protocols, token }: Props) => {
         labelFormatter: function () {
           if (this.name.includes("Price")) return this.name
 
-          const protocolInfo = PROTOCOLS[this.name as ProtocolKeys]
+          const protocolInfo = PERPS_PROTOCOLS[this.name as PerpsProtocolKeys]
 
           return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
                       <p style="margin: 0px;">${protocolInfo.name}</p>
@@ -167,7 +167,7 @@ const OIChart = ({ protocols, token }: Props) => {
                 </p>`
 
           this.points.forEach((point, index) => {
-            const protocolInfo = PROTOCOLS[point.series.name as ProtocolKeys]
+            const protocolInfo = PERPS_PROTOCOLS[point.series.name as PerpsProtocolKeys]
 
             let name = point.series.name
             let color = point.series.color

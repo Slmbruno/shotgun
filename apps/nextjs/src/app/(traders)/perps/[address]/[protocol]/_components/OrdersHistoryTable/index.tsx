@@ -26,7 +26,7 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -37,7 +37,7 @@ interface Props {
 }
 
 const OrdersHistoryTable = ({ address }: Props) => {
-  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
+  const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
 
   const [{ closedTradeId, page, pageSize, sortBy, sortDir }, setParams] = usePerpTraderParams()
 
@@ -46,7 +46,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
 
   const isDesktop = useIsDesktop()
 
-  const isHyperLiquid = useMemo(() => protocol === ProtocolKeys.HYPERLIQUID, [protocol])
+  const isHyperLiquid = useMemo(() => protocol === PerpsProtocolKeys.HYPERLIQUID, [protocol])
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(

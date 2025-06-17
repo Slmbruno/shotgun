@@ -12,7 +12,7 @@ import { useTraderGeneralStatsQuery } from "@shotgun/hooks/perps"
 import Loader from "~/components/Loader"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -24,7 +24,7 @@ if (typeof Highcharts === "object") {
 }
 
 type Props = {
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   traderAddress: string
 }
 

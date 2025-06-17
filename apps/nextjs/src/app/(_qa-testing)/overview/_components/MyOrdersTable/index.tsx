@@ -21,7 +21,7 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade, TradeStatus } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -29,7 +29,7 @@ import { perpsApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 type Props = {
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const MyOrdersTable = ({ protocol }: Props) => {

@@ -21,13 +21,13 @@ import {
 } from "~/components/ui/Table"
 
 import { MarketGlobalStats } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { columns } from "./columns"
 
 type Props = {
-  protocol: ProtocolKeys | null
+  protocol: PerpsProtocolKeys | null
 }
 
 const MarketStatsTable = ({ protocol }: Props) => {

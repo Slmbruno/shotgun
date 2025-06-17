@@ -17,7 +17,7 @@ import {
 } from "~/components/ui/Command"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -27,7 +27,7 @@ const Combobox = () => {
 
   const [open, setOpen] = useState(false)
 
-  const { data: tokens } = useMarketTokens(perpsApiBaseUrl, ProtocolKeys.GMX_V2)
+  const { data: tokens } = useMarketTokens(perpsApiBaseUrl, PerpsProtocolKeys.GMX_V2)
 
   const token = Object.values(tokens ?? {}).find((token) => token.denom === selectedToken)
 

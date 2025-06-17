@@ -1,9 +1,9 @@
 import { PerpToken } from "../perps"
-import { ProtocolKeys } from "../protocols"
+import { PerpsProtocolKeys } from "../protocols"
 
 export type FREntry = {
   token: PerpToken
-  stats: Partial<Record<ProtocolKeys, number>>
+  stats: Partial<Record<PerpsProtocolKeys, number>>
 }
 
-export type FRRanking = Record<ProtocolKeys, number | null>
+export type FRRanking = Record<PerpsProtocolKeys, number | null>

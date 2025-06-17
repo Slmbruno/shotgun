@@ -2,12 +2,12 @@ import React from "react"
 
 import { Card, CardContent } from "~/components/Card"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import PolarChart from "./PolarChart"
 
 type Props = {
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   traderAddress: string
 }
 

@@ -1,4 +1,4 @@
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 export type TokenMetadata = {
@@ -12,7 +12,7 @@ export async function fetchTokensMetadata(
   tokens: string[]
 ): Promise<Record<string, TokenMetadata>> {
   const url = new URL(
-    `${apiBaseUrl}/tokens/hyperliquid_tokens_metadata?protocol=${ProtocolKeys.HYPERLIQUID}`
+    `${apiBaseUrl}/tokens/hyperliquid_tokens_metadata?protocol=${PerpsProtocolKeys.HYPERLIQUID}`
   )
 
   const res = await fetch(url.toString(), {

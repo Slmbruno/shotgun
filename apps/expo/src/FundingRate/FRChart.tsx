@@ -15,14 +15,14 @@ import {
 import { Text } from "~/components/ui/text"
 
 import { Tier, tierLabelMap } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { TimeSeriesResponse } from "@shotgun/types/timeSeries"
 
 import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   token: string
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const FRChart = ({ token, protocols }: Props) => {

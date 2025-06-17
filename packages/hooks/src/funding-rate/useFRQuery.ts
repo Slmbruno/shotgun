@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { ExchangeType } from "@shotgun/types"
 import { PerpToken } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useSettingsStore } from "@shotgun/zustand"
 
@@ -10,14 +10,14 @@ import { queryKeys } from "./queryKeys"
 
 export type FREntry = {
   token: PerpToken
-  stats: Partial<Record<ProtocolKeys, number>>
+  stats: Partial<Record<PerpsProtocolKeys, number>>
 }
 
 export type FRArgs = {
   offset: number
   limit: number
   exchange: ExchangeType
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
   tokenFilter?: string
 }
 

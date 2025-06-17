@@ -3,7 +3,7 @@ import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 import { Pagination, SortDir, Tier, TraderStats } from "@shotgun/types"
 import { Filters } from "@shotgun/types/filters"
 import { PerpsFilterKey } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { usePerpsStore } from "@shotgun/zustand"
 
@@ -24,7 +24,7 @@ export type TradersQueryArgs = {
   sortBy: string // StatsKeys
   sortDir: SortDir
   filters: Filters<PerpsFilterKey>
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
   hasOpenTrade: boolean
   traderAddresses?: string[]
 }

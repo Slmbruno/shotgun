@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { ActivityFeed } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -10,7 +10,7 @@ import { queryKeys } from "./queryKeys"
 const useTraderActivityFeedQuery = (
   walletAddress: string,
   limit: number,
-  protocol: ProtocolKeys | null,
+  protocol: PerpsProtocolKeys | null,
   isOpen?: boolean
 ) => {
   return useQuery<ActivityFeed[]>({
@@ -25,7 +25,7 @@ const useTraderActivityFeedQuery = (
 
       return handleApiResponse(res)
     },
-    enabled: Boolean(isOpen && protocol !== ProtocolKeys.HYPERLIQUID),
+    enabled: Boolean(isOpen && protocol !== PerpsProtocolKeys.HYPERLIQUID),
   })
 }
 

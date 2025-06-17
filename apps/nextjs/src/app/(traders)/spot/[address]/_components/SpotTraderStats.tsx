@@ -3,8 +3,11 @@ import React from "react"
 import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useFollowersCountQuery } from "@shotgun/hooks/favorites"
-import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
-import useSpotAvailableTiersQuery from "node_modules/@shotgun/hooks/src/spot/useSpotAvailableTiersQuery"
+import {
+  useSpotAddressStatsQuery,
+  useSpotAvailableTiersQuery,
+  useSpotUnrealizedStatsQuery,
+} from "@shotgun/hooks/spot"
 
 import { Card, CardContent } from "~/components/Card"
 import { Cell } from "~/components/tableCells"

@@ -3,9 +3,9 @@ import { UseQueryResult } from "@tanstack/react-query"
 import { Card, CardContent } from "~/components/Card"
 import { Image, Skeleton } from "~/components/ui"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { FRRanking } from "@shotgun/types/funding-rate"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -31,11 +31,11 @@ const StatsGroup = ({ title, query }: Props) => {
                     <div className="flex items-center gap-1.5">
                       <Image
                         alt=""
-                        src={PROTOCOLS[protocol as ProtocolKeys].image}
+                        src={PERPS_PROTOCOLS[protocol as PerpsProtocolKeys].image}
                         className="size-4 rounded-full"
                       />
                       <p className="text-muted-foreground">
-                        {PROTOCOLS[protocol as ProtocolKeys].name}
+                        {PERPS_PROTOCOLS[protocol as PerpsProtocolKeys].name}
                       </p>
                     </div>
 

@@ -15,7 +15,7 @@ import { TabSwitch } from "~/components/ui"
 import { badgeVariants } from "~/components/ui/Badge"
 
 import { Trade, TradeStatus } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import {
   TimeSeriesEvents,
   TimeSeriesMap,
@@ -52,14 +52,14 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
       noisy: chartType === "fake",
       protocol,
     },
-    { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
+    { enabled: protocol !== PerpsProtocolKeys.HYPERLIQUID }
   )
 
   const { data: hyperliquidData, isLoading: hyperliquidLoading } =
     useHyperliquidTradeTimeSeries(trade)
 
   const data = useMemo<TradeTimeseries | undefined>(() => {
-    if (protocol === ProtocolKeys.HYPERLIQUID) {
+    if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       return hyperliquidData
     }
 
@@ -67,7 +67,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
   }, [hyperliquidData, perpsData, protocol])
 
   const isLoading = useMemo(() => {
-    if (protocol === ProtocolKeys.HYPERLIQUID) {
+    if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       return hyperliquidLoading
     }
 
@@ -204,7 +204,8 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
       variant: percentage === 0 ? "secondary" : percentage > 0 ? "positive" : "destructive",
     })
 
-    const pnlColorVal = protocol === ProtocolKeys.HYPERLIQUID ? Number(point.value) : percentage
+    const pnlColorVal =
+      protocol === PerpsProtocolKeys.HYPERLIQUID ? Number(point.value) : percentage
 
     label1.className = cn(
       "text-lg lg:text-2xl",

@@ -25,10 +25,10 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { ExchangeType } from "@shotgun/types"
 import { FREntry } from "@shotgun/types/funding-rate"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
@@ -41,8 +41,8 @@ const columnHelper = createColumnHelper<FREntry>()
 const PAGE_SIZE = 10
 
 type Props = {
-  protocols: ProtocolKeys[]
-  setProtocols: (protocols: ProtocolKeys[]) => void
+  protocols: PerpsProtocolKeys[]
+  setProtocols: (protocols: PerpsProtocolKeys[]) => void
 }
 
 const FundingRateTable = ({ protocols, setProtocols }: Props) => {
@@ -102,17 +102,17 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
         ),
       }),
       ...protocols
-        .filter((key) => !PROTOCOLS[key].noFR)
+        .filter((key) => !PERPS_PROTOCOLS[key].noFR)
         .map((key) =>
           columnHelper.display({
-            id: PROTOCOLS[key].name,
+            id: PERPS_PROTOCOLS[key].name,
             header: () => (
               <div className="flex w-full items-center gap-2">
-                <Image alt="" src={PROTOCOLS[key].image} className="size-4 rounded-full" />
-                <p>{PROTOCOLS[key].name}</p>
+                <Image alt="" src={PERPS_PROTOCOLS[key].image} className="size-4 rounded-full" />
+                <p>{PERPS_PROTOCOLS[key].name}</p>
               </div>
             ),
-            cell: ({ row }) => <FRCell data={row.original} protocol={PROTOCOLS[key].key} />,
+            cell: ({ row }) => <FRCell data={row.original} protocol={PERPS_PROTOCOLS[key].key} />,
           })
         ),
     ],

@@ -4,10 +4,10 @@ import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
+import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 import { PerpsSortType } from "~/app/(traders)/perps/_hooks/usePerpsQueryState"
 import { useColumnVisibility } from "~/hooks"
-import useTraderTradesQuery from "node_modules/@shotgun/hooks/src/perps/useTraderTradesQuery"
 
 import PerpsTradeDetailsSheet from "~/app/(traders)/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
@@ -24,7 +24,7 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -34,7 +34,7 @@ import { columns } from "./columns"
 
 interface Props {
   address: string
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const OpenOrdersTable = ({ address, protocol }: Props) => {
@@ -43,7 +43,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
 
   const isDesktop = useIsDesktop()
 
-  const isHyperLiquid = protocol === ProtocolKeys.HYPERLIQUID
+  const isHyperLiquid = protocol === PerpsProtocolKeys.HYPERLIQUID
 
   const [{ openTradeId, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     openTradeId: parseAsString,

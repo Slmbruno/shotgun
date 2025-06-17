@@ -5,7 +5,7 @@ import { useParams } from "next/navigation"
 
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import PerpTraderStats from "./PerpTraderStats"
@@ -14,7 +14,7 @@ import RankStats from "./RankStats"
 import TopTradedAssets from "./TopTradedAssets"
 
 const PerpTraderOverview = () => {
-  const { address, protocol } = useParams<{ address: string; protocol: ProtocolKeys }>()
+  const { address, protocol } = useParams<{ address: string; protocol: PerpsProtocolKeys }>()
 
   const isDesktop = useIsDesktop()
 
@@ -23,7 +23,7 @@ const PerpTraderOverview = () => {
       <div className="relative mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
         <PerpTraderStats />
 
-        {protocol === ProtocolKeys.HYPERLIQUID ? (
+        {protocol === PerpsProtocolKeys.HYPERLIQUID ? (
           <PositionBias />
         ) : (
           <RankStats protocol={protocol} traderAddress={address} />
@@ -45,7 +45,7 @@ const PerpTraderOverview = () => {
           <PerpTraderStats />
         </CarouselItem>
 
-        {protocol == ProtocolKeys.HYPERLIQUID ? (
+        {protocol == PerpsProtocolKeys.HYPERLIQUID ? (
           <CarouselItem>
             <PositionBias />
           </CarouselItem>

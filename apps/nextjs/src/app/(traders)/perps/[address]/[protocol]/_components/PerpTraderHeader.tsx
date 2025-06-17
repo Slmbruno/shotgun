@@ -16,7 +16,7 @@ import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Tier, TraderType } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -26,7 +26,7 @@ import CopyTradeSheet from "./CopyTradeSheet"
 const PerpTraderHeader = () => {
   const { address } = useParams<{ address: string }>()
 
-  const { protocol } = useParams<{ protocol: ProtocolKeys }>()
+  const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
 
   const router = useRouter()
   const isDesktop = useIsDesktop()
@@ -39,7 +39,7 @@ const PerpTraderHeader = () => {
       protocol,
       tier: Tier.ALL_TIME,
     },
-    { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
+    { enabled: protocol !== PerpsProtocolKeys.HYPERLIQUID }
   )
 
   const favoriteUser = useMemo(

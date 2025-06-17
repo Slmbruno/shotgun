@@ -6,7 +6,7 @@ import { usePathname } from "expo-router"
 import { useTraderGeneralStatsQuery } from "@shotgun/hooks/perps"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { perpsApiBaseUrl } from "~/constants"
 
@@ -19,7 +19,7 @@ const gridSection: GridSectionConfig = {
 
 type Props = {
   address: string
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const Chart = ({ address, protocol }: Props) => {

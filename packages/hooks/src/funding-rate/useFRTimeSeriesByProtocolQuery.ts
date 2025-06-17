@@ -1,7 +1,7 @@
 import { useQueries } from "@tanstack/react-query"
 
 import { Tier } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { TimeSeriesEvents, TimeSeriesResponse } from "@shotgun/types/timeSeries"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -15,7 +15,7 @@ type ApiResponse = {
 export type FRTimeSeriesByProtocolArgs = {
   tier: Tier
   token: string | null
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const useFRTimeSeriesByProtocolQuery = (baseUrl: string, args: FRTimeSeriesByProtocolArgs) => {

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { ExchangeType } from "@shotgun/types"
 import { OIEntry, Side } from "@shotgun/types/open-interest"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 import { useSettingsStore } from "@shotgun/zustand"
 
@@ -19,7 +19,7 @@ export type OIArgs = {
   tokenFilter: string
   side: Side
   exchange: ExchangeType
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const useOIQuery = (baseUrl: string, args: OIArgs) => {

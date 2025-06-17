@@ -1,14 +1,14 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { Tier } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
 export type PerpsAvailableTiersQueryArgs = {
   address: string
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const usePerpsAvailableTiersQuery = (

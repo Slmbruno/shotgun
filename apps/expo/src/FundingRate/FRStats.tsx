@@ -11,7 +11,7 @@ import { Text } from "~/components/ui/text"
 
 import { ExchangeType, exchangeTypeLabelMap } from "@shotgun/types"
 import { FRRanking } from "@shotgun/types/funding-rate"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -19,7 +19,7 @@ import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   denom: string
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const FRStats = ({ denom, protocols }: Props) => {
@@ -103,7 +103,7 @@ function StatsCard({
                 <View className="flex-row items-center gap-2">
                   <Image
                     alt=""
-                    // source={PROTOCOLS[protocol as ProtocolKeys].image}
+                    // source={PERPS_PROTOCOLS[protocol as PerpsProtocolKeys].image}
                     // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
                     source={require("~/../assets/images/protocols/GMX_V1-logo.png")}
                     style={{ width: 16, height: 16 }}

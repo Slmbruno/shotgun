@@ -12,7 +12,7 @@ import UnderlineTab from "../../../components/ui/UnderlineTab"
 import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
 import LoginDialog from "~/components/LoginDialog"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -35,7 +35,7 @@ function Trade() {
 
   const isDesktop = useIsDesktop()
 
-  const { data: tokens } = useMarketTokens(perpsApiBaseUrl, ProtocolKeys.GMX_V2)
+  const { data: tokens } = useMarketTokens(perpsApiBaseUrl, PerpsProtocolKeys.GMX_V2)
   const { formatCurrency } = useCurrencyFormatter()
 
   const activeWallets = useAccountStore((s) => s.activeWallets)

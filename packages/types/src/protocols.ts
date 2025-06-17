@@ -1,9 +1,12 @@
 import { ChainKeys } from "./chains"
 
-export enum ProtocolKeys {
+export enum SpotProtocolKeys {
+  SOLANA = "SOLANA",
+}
+
+export enum PerpsProtocolKeys {
   GMX_V2 = "GMX_V2",
   KWENTA = "KWENTA",
-  SOLANA = "SOLANA",
   HTX = "HTX",
   OKX = "OKX",
   DYDX = "DYDX",
@@ -25,29 +28,40 @@ export enum ProtocolKeys {
   HYPERLIQUID = "HYPERLIQUID",
 }
 
+export type ProtocolKeys = PerpsProtocolKeys | SpotProtocolKeys
+
+export type ProtocolWalletInfo =
+  | {
+      wallet: true
+      urls: {
+        help: string
+        createApi: string
+      }
+    }
+  | {
+      wallet?: false
+      urls?: never
+    }
+
 export type ProtocolInfoBase = {
-  key: ProtocolKeys
   name: string
   chain: ChainKeys
   chainName: string
   image: string
   explorer?: string
+  wallet?: boolean
+} & ProtocolWalletInfo
+
+export type PerpsProtocolInfo = {
+  key: PerpsProtocolKeys
   noOI?: boolean
   noFR?: boolean
-  wallet?: boolean
-}
-
-export type ProtocolInfoWithWallet = {
-  wallet: true
-  urls: {
-    help: string
-    createApi: string
-  }
 } & ProtocolInfoBase
 
-export type ProtocolInfoWithoutWallet = {
-  wallet?: false
-  urls?: never
+export type SpotProtocolInfo = {
+  key: SpotProtocolKeys
+  noOI?: never //TODO: check
+  noFR?: never
 } & ProtocolInfoBase
 
-export type ProtocolInfo = ProtocolInfoWithWallet | ProtocolInfoWithoutWallet
+export type ProtocolInfo = PerpsProtocolInfo | SpotProtocolInfo

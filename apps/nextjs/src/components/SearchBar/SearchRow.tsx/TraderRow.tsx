@@ -1,20 +1,16 @@
 import { useRouter } from "next/navigation"
 import { X } from "lucide-react"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { TraderType } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { SpotProtocolKeys } from "@shotgun/types/protocols"
+import { SearchWalletData } from "@shotgun/types/search"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { SearchHistory } from ".."
 import { Image } from "../../ui"
 import { Badge } from "../../ui/Badge"
-
-type SearchWalletData = {
-  wallet: string
-  protocol: ProtocolKeys
-}
 
 type Props = {
   data: SearchWalletData
@@ -26,13 +22,13 @@ type Props = {
 export function TraderRow({ data, showHistory = false, onClose, setHistory }: Props) {
   const router = useRouter()
 
-  const traderType = data.protocol === ProtocolKeys.SOLANA ? TraderType.SPOT : TraderType.PERPS
+  const traderType = data.protocol === SpotProtocolKeys.SOLANA ? TraderType.SPOT : TraderType.PERPS
 
   return (
     <li
       onClick={() => {
         router.push(
-          data.protocol === ProtocolKeys.SOLANA
+          data.protocol === SpotProtocolKeys.SOLANA
             ? `/spot/${data.wallet}`
             : `/perps/${data.wallet}/${data.protocol}`
         )
@@ -53,9 +49,9 @@ export function TraderRow({ data, showHistory = false, onClose, setHistory }: Pr
           <div className="absolute right-0 bottom-0 flex items-center justify-center">
             <Image
               src={
-                data.protocol === ProtocolKeys.SOLANA
+                data.protocol === SpotProtocolKeys.SOLANA
                   ? "/Solana.svg"
-                  : PROTOCOLS[data.protocol].image
+                  : PERPS_PROTOCOLS[data.protocol].image
               }
               alt={data.protocol}
               className="border-border size-3 shrink-0 rounded-full border"

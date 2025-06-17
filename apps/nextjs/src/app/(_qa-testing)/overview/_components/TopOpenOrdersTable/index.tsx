@@ -27,7 +27,7 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -37,7 +37,7 @@ const tradesSorting = ["open_block_time", "size"] as const
 export type TradesSortType = (typeof tradesSorting)[number]
 
 interface Props {
-  protocol: ProtocolKeys | null
+  protocol: PerpsProtocolKeys | null
 }
 
 const TopOpenOrdersTable = ({ protocol }: Props) => {

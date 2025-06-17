@@ -1,7 +1,7 @@
 import React from "react"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -11,7 +11,7 @@ import CopyButton from "../ui/CopyButton"
 
 interface Props {
   data: {
-    protocol: ProtocolKeys
+    protocol: PerpsProtocolKeys
     wallet_address: string
   }
   image?: boolean
@@ -26,7 +26,7 @@ const TraderAddressCell = ({ data, image }: Props) => {
         {image && (
           <Image
             alt=""
-            src={PROTOCOLS[data.protocol].image}
+            src={PERPS_PROTOCOLS[data.protocol].image}
             className="border-background-surface2 size-4 shrink-0 rounded-full border"
           />
         )}
@@ -50,11 +50,11 @@ const TraderAddressCell = ({ data, image }: Props) => {
         {image && (
           <Image
             alt=""
-            src={PROTOCOLS[data.protocol].image}
+            src={PERPS_PROTOCOLS[data.protocol].image}
             className="border-background-surface2 size-3 shrink-0 rounded-full border"
           />
         )}
-        <p className="text-muted-foreground">{PROTOCOLS[data.protocol].name}</p>
+        <p className="text-muted-foreground">{PERPS_PROTOCOLS[data.protocol].name}</p>
       </div>
     </button>
   )

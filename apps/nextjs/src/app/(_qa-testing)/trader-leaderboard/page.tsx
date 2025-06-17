@@ -8,7 +8,7 @@ import TraderRanksTable from "../../(traders)/perps/[address]/[protocol]/_compon
 import { TabSwitch } from "~/components/ui"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { useAccountStore } from "@shotgun/zustand"
 
 const tabs = ["pnl", "roi", "win_rate"] as const
@@ -19,7 +19,7 @@ const TraderLeaderboard = () => {
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
-  const traderRankQuery = useTraderRankQuery(ProtocolKeys.GMX, 20)
+  const traderRankQuery = useTraderRankQuery(PerpsProtocolKeys.GMX, 20)
 
   const data = useMemo(() => {
     let selectedData: TraderRank[] = []

@@ -31,8 +31,8 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -84,7 +84,7 @@ function Overview() {
               {env.NEXT_PUBLIC_DEV_ENV === "true" && (
                 <Select
                   value={protocol ?? "All"}
-                  onValueChange={(val: ProtocolKeys | "All") =>
+                  onValueChange={(val: PerpsProtocolKeys | "All") =>
                     setProtocol(val === "All" ? null : val)
                   }
                 >
@@ -100,12 +100,12 @@ function Overview() {
                           <div className="flex items-center gap-2">
                             <Image
                               alt=""
-                              src={PROTOCOLS[entry].image}
+                              src={PERPS_PROTOCOLS[entry].image}
                               width={16}
                               height={16}
                               className="rounded-full"
                             />
-                            {PROTOCOLS[entry].name}
+                            {PERPS_PROTOCOLS[entry].name}
                           </div>
                         </SelectItem>
                       ))}
@@ -179,7 +179,7 @@ function Overview() {
           </div>
         </div>
 
-        <InfoPanel protocol={protocol ?? ProtocolKeys.GMX} />
+        <InfoPanel protocol={protocol ?? PerpsProtocolKeys.GMX} />
       </div>
     )
   }
@@ -198,7 +198,7 @@ function Overview() {
 
               <Select
                 value={protocol ?? "All"}
-                onValueChange={(val: ProtocolKeys | "All") =>
+                onValueChange={(val: PerpsProtocolKeys | "All") =>
                   setProtocol(val === "All" ? null : val)
                 }
               >
@@ -207,7 +207,7 @@ function Overview() {
                     {protocol && (
                       <Image
                         alt=""
-                        src={PROTOCOLS[protocol].image}
+                        src={PERPS_PROTOCOLS[protocol].image}
                         className="size-4 shrink-0 rounded-full"
                       />
                     )}
@@ -222,10 +222,10 @@ function Overview() {
                       <div key={idx} className="flex items-center gap-2">
                         <Image
                           alt=""
-                          src={PROTOCOLS[entry].image}
+                          src={PERPS_PROTOCOLS[entry].image}
                           className="size-4 shrink-0 rounded-full"
                         />
-                        <SelectItem value={entry}>{PROTOCOLS[entry].name}</SelectItem>
+                        <SelectItem value={entry}>{PERPS_PROTOCOLS[entry].name}</SelectItem>
                       </div>
                     ))}
                   </SelectGroup>
@@ -255,7 +255,7 @@ function Overview() {
             </div>
           </>
         ) : selected === "My Orders" ? (
-          <MyOrdersTable protocol={protocol ?? ProtocolKeys.GMX} />
+          <MyOrdersTable protocol={protocol ?? PerpsProtocolKeys.GMX} />
         ) : selected === "Referrals" ? (
           <Referrals />
         ) : (

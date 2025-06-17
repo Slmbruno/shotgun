@@ -4,7 +4,7 @@ import { Search } from "lucide-react"
 import { Image, Input, OverflowTooltip, Switch } from "~/components/ui"
 import { Toggle } from "~/components/ui/Toggle"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 type Item<T> = {
   key: T
@@ -13,7 +13,7 @@ type Item<T> = {
   denom?: string
 }
 
-interface Props<T extends ProtocolKeys | string> {
+interface Props<T extends PerpsProtocolKeys | string> {
   className?: string
   disabled?: boolean
   title: string
@@ -21,7 +21,7 @@ interface Props<T extends ProtocolKeys | string> {
   selectedState: [T[], React.Dispatch<React.SetStateAction<T[]>>]
 }
 
-const FilterRow = <T extends ProtocolKeys | string>({ items, selectedState }: Props<T>) => {
+const FilterRow = <T extends PerpsProtocolKeys | string>({ items, selectedState }: Props<T>) => {
   const [inputValue, setInputValue] = useState("")
   const [selectedItems, setSelectedItems] = selectedState
 

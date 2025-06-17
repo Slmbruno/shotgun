@@ -22,9 +22,9 @@ import {
   SelectValue,
 } from "../../../../../components/ui/Select"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { AggregationType, Tier, tierLabelMap } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -34,7 +34,7 @@ const ITEMS_PER_SLIDE = 5
 
 type Props = {
   tokens: string[]
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
   aggregateBy: AggregationType
 }
 
@@ -119,11 +119,11 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                           <>
                             <Image
                               alt=""
-                              src={PROTOCOLS[entry.protocol].image}
+                              src={PERPS_PROTOCOLS[entry.protocol].image}
                               className="border-border-secondary size-4 shrink-0 rounded-full border"
                             />
                             <p className="text-muted-foreground">
-                              {PROTOCOLS[entry.protocol].name}
+                              {PERPS_PROTOCOLS[entry.protocol].name}
                             </p>
                           </>
                         )}

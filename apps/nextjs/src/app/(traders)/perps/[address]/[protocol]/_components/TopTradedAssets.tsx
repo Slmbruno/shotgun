@@ -16,7 +16,7 @@ import {
 
 import { SortDir } from "@shotgun/types"
 import { TokenPerformance } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -24,7 +24,7 @@ import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
   traderAddress: string
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
 }
 
 const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
@@ -44,7 +44,7 @@ const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
   })
 
   const data = useMemo<TokenPerformance[]>(() => {
-    if (protocol === ProtocolKeys.HYPERLIQUID) {
+    if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       return Object.entries(hyperliquidData?.topAssets ?? {})
         .map(([asset, value]) => ({
           asset,
@@ -59,7 +59,7 @@ const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
         })
         .slice(0, 5)
         .map(({ asset, value }) => ({
-          protocol: ProtocolKeys.HYPERLIQUID,
+          protocol: PerpsProtocolKeys.HYPERLIQUID,
           wallet_address: traderAddress,
           token_denom: asset,
           pnl: value.Net_PnL,
@@ -88,7 +88,7 @@ const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
             <SelectContent>
               <SelectItem value="trade_count">Trades</SelectItem>
               <SelectItem value="pnl">PnL</SelectItem>
-              {protocol !== ProtocolKeys.HYPERLIQUID && (
+              {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
                 <>
                   <SelectItem value="roi">ROI</SelectItem>
                   <SelectItem value="avg_volume">Avg Volume</SelectItem>

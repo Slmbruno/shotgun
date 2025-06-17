@@ -4,14 +4,14 @@ import { parseAsStringEnum, useQueryStates } from "nuqs"
 import { useFRRankingQuery } from "@shotgun/hooks/funding-rate"
 
 import { ExchangeType } from "@shotgun/types"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { perpsApiBaseUrl } from "~/constants"
 import StatsGroup from "./StatsGroup"
 
 type Props = {
   denom: string
-  protocols: ProtocolKeys[]
+  protocols: PerpsProtocolKeys[]
 }
 
 const FRStats = ({ denom, protocols }: Props) => {

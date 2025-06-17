@@ -5,9 +5,9 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { Card, CardContent } from "~/components/Card"
 import { Image, Skeleton } from "~/components/ui"
 
-import { PROTOCOLS } from "@shotgun/constants/protocols"
+import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { OIRanking } from "@shotgun/types/open-interest"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
@@ -20,11 +20,11 @@ type Props = {
 const StatsGroup = ({ title, query, percentage = false }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const Row = ({ protocol, value }: { protocol: ProtocolKeys; value: number | null }) => (
+  const Row = ({ protocol, value }: { protocol: PerpsProtocolKeys; value: number | null }) => (
     <div className="flex items-center justify-between text-xs lg:text-sm">
       <div className="flex items-center gap-1.5">
-        <Image alt="" src={PROTOCOLS[protocol].image} className="size-4 rounded-full" />
-        <p className="text-muted-foreground text-xs">{PROTOCOLS[protocol].name}</p>
+        <Image alt="" src={PERPS_PROTOCOLS[protocol].image} className="size-4 rounded-full" />
+        <p className="text-muted-foreground text-xs">{PERPS_PROTOCOLS[protocol].name}</p>
       </div>
 
       <p
@@ -54,7 +54,7 @@ const StatsGroup = ({ title, query, percentage = false }: Props) => {
                 .map(([protocol, entry], index) => (
                   <Row
                     key={index}
-                    protocol={protocol as ProtocolKeys}
+                    protocol={protocol as PerpsProtocolKeys}
                     value={percentage ? entry.change_24h : entry.value}
                   />
                 ))}

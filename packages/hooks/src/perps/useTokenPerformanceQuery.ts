@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query"
 
 import { SortDir } from "@shotgun/types"
 import { TokenPerformance } from "@shotgun/types/perps"
-import { ProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import handleApiResponse from "@shotgun/utils/api"
 
 type TokenPerformanceQueryArgs = {
-  protocol: ProtocolKeys
+  protocol: PerpsProtocolKeys
   sort_by: "pnl" | "roi" | "avg_volume" | "avg_leverage" | "trade_count"
   sort_direction: SortDir
   limit: number
