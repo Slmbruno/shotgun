@@ -16,7 +16,6 @@ import Identicon from "~/components/Identicon"
 import { Button, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { ProtocolKeys } from "@shotgun/types/protocols"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { executionApiBaseUrl } from "~/constants"
@@ -72,7 +71,7 @@ const MyWalletHeader = () => {
               ]}
             />
             {/* //TODO: remove this once we have a way to get the available protocols */}
-            {tab === "Perps" && <ProtocolToggle availableProtocols={[ProtocolKeys.KWENTA]} />}{" "}
+            {tab === "Perps" && <ProtocolToggle />}{" "}
           </div>
         </div>
 
@@ -115,7 +114,7 @@ const MyWalletHeader = () => {
 
         <div className="flex items-center gap-4">
           {/* TODO: remove this once we have a way to get the available protocols */}
-          {tab === "Perps" && <ProtocolToggle availableProtocols={[ProtocolKeys.KWENTA]} />}
+          {tab === "Perps" && <ProtocolToggle />}
           {myWallet && <WalletSettingsSheet wallet={myWallet} />}
           <FeatureEnabled featureFlag="QA_TESTING">
             <CopyTradeSheet>

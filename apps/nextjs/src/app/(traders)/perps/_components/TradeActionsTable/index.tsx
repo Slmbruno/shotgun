@@ -75,7 +75,8 @@ const TradeActionsTable = ({ trade }: Props) => {
 
   const { data: hyperliquidData, isLoading: isHyperliquidLoading } = useHyperliquidQuery(
     perpsApiBaseUrl,
-    address
+    address,
+    trade.protocol
   )
 
   const isLoading = useMemo(() => {

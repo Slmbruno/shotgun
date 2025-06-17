@@ -15,7 +15,7 @@ import { fetchHyperStats } from "./fetchHyperStats"
 import { fetchTokensMetadata, TokenMetadata } from "./fetchTokensMetadata"
 import { fetchUserFills } from "./fetchUserFills"
 
-const useHyperliquidQuery = (apiBaseUrl: string, address: string) => {
+const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: ProtocolKeys) => {
   return useQuery({
     queryKey: ["hyperliquid", address],
     queryFn: async () => {
@@ -116,6 +116,7 @@ const useHyperliquidQuery = (apiBaseUrl: string, address: string) => {
         stats: convertHyperStats(hyperStats, closedOrders, address),
       }
     },
+    enabled: protocol === ProtocolKeys.HYPERLIQUID,
     staleTime: 30000,
     // staleTime: 30000, // 30 seconds
     // gcTime: 5 * 60 * 1000, // 5 minutes

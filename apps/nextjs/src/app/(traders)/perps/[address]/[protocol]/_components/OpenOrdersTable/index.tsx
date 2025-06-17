@@ -81,7 +81,8 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
 
   const { data: hyperLiquidData, isLoading: isHyperLiquidLoading } = useHyperliquidQuery(
     perpsApiBaseUrl,
-    address
+    address,
+    protocol
   )
 
   const tableData = useMemo(() => {

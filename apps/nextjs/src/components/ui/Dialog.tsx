@@ -71,7 +71,7 @@ const DialogContent = React.forwardRef<
       className={cn(dialogVariants({ width }), className)}
       {...props}
     >
-      <div className="relative">
+      <div className="relative flex size-full flex-col">
         {children}
 
         {closeButton && (

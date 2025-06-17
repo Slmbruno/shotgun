@@ -2,6 +2,15 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { ProtocolInfo, ProtocolKeys } from "@shotgun/types/protocols"
 
 export const PROTOCOLS: Record<ProtocolKeys, ProtocolInfo> = {
+  [ProtocolKeys.SOLANA]: {
+    key: ProtocolKeys.SOLANA,
+    name: "Solana",
+    chain: ChainKeys.SOLANA,
+    noOI: true,
+    noFR: true,
+    chainName: ChainKeys.SOLANA,
+    image: "/protocols/SOLANA-logo.png",
+  },
   [ProtocolKeys.GMX]: {
     key: ProtocolKeys.GMX,
     name: "Gmx",

@@ -34,7 +34,7 @@ const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: hyperliquidData } = useHyperliquidQuery(perpsApiBaseUrl, traderAddress)
+  const { data: hyperliquidData } = useHyperliquidQuery(perpsApiBaseUrl, traderAddress, protocol)
   const { data: tokenPerformanceData } = useTokenPerformanceQuery(perpsApiBaseUrl, {
     protocol,
     sort_by: sortBy,

@@ -19,7 +19,6 @@ import { Tier, TraderType } from "@shotgun/types"
 import { ProtocolKeys } from "@shotgun/types/protocols"
 
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
-import { envEnabledProtocols } from "~/constants/protocols"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import CopyTradeSheet from "./CopyTradeSheet"
@@ -41,16 +40,6 @@ const PerpTraderHeader = () => {
       tier: Tier.ALL_TIME,
     },
     { enabled: protocol !== ProtocolKeys.HYPERLIQUID }
-  )
-
-  const availableProtocols = useMemo(
-    () =>
-      protocol === ProtocolKeys.HYPERLIQUID
-        ? [ProtocolKeys.HYPERLIQUID]
-        : envEnabledProtocols.filter((entry) =>
-            perpsAllTimeStatsQuery.data?.protocols.includes(entry)
-          ),
-    [perpsAllTimeStatsQuery.data?.protocols, protocol]
   )
 
   const favoriteUser = useMemo(
@@ -103,7 +92,7 @@ const PerpTraderHeader = () => {
 
           <Separator className="h-4" orientation="vertical" />
 
-          <ProtocolToggle availableProtocols={availableProtocols} />
+          <ProtocolToggle />
         </div>
 
         <FeatureEnabled featureFlag="QA_TESTING">
@@ -139,7 +128,7 @@ const PerpTraderHeader = () => {
         </FeatureEnabled>
       </div>
 
-      <ProtocolToggle availableProtocols={availableProtocols} />
+      <ProtocolToggle />
     </div>
   )
 }

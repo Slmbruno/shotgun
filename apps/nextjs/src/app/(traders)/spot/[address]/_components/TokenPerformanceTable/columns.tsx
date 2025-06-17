@@ -74,7 +74,7 @@ export const columns = [
       }
 
       return (
-        <div className="text-end">
+        <div className="flex flex-col text-end">
           <Cell value={row.original.unrealized_pnl} decimals={2} />
           <Cell value={row.original.unrealized_roi} percentage className="text-xs" />
         </div>
@@ -89,7 +89,7 @@ export const columns = [
       }
 
       return (
-        <div className="text-end">
+        <div className="flex flex-col text-end">
           <Cell value={row.original.realized_pnl} decimals={2} />
           <Cell value={row.original.realized_roi} percentage className="text-xs" />
         </div>

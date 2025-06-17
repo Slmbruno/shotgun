@@ -5,4 +5,5 @@ export const queryKeys = {
   marketTokens: ["marketTokens"],
   recentTrades: (protocol: ProtocolKeys) => ["recentTrades", protocol],
   searchTrader: (address: string) => ["searchTrader", address],
+  search: (query: string) => ["search", query],
 }

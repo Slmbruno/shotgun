@@ -4,13 +4,19 @@ import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 
 import { Card, CardContent } from "~/components/Card"
 
+import { ProtocolKeys } from "@shotgun/types/protocols"
+
 import { perpsApiBaseUrl } from "~/constants"
 import BiasChart from "./BiasChart"
 
 const PositionBias = () => {
   const { address } = useParams<{ address: string }>()
 
-  const { data: hyperliquidData, isLoading } = useHyperliquidQuery(perpsApiBaseUrl, address)
+  const { data: hyperliquidData, isLoading } = useHyperliquidQuery(
+    perpsApiBaseUrl,
+    address,
+    ProtocolKeys.HYPERLIQUID
+  )
 
   return (
     <Card className="h-[314px]">

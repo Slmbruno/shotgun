@@ -3,6 +3,7 @@ import { ChainKeys } from "./chains"
 export enum ProtocolKeys {
   GMX_V2 = "GMX_V2",
   KWENTA = "KWENTA",
+  SOLANA = "SOLANA",
   HTX = "HTX",
   OKX = "OKX",
   DYDX = "DYDX",

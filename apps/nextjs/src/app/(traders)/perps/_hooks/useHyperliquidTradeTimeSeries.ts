@@ -10,7 +10,8 @@ const useHyperliquidTradeTimeSeries = (
 ): { data: TradeTimeseries; isLoading: boolean } => {
   const { data: hyperliquidData, isLoading } = useHyperliquidQuery(
     perpsApiBaseUrl,
-    trade.wallet_address
+    trade.wallet_address,
+    trade.protocol
   )
 
   const fills = getTradeFills(
