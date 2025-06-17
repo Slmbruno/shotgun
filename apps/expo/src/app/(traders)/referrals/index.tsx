@@ -68,7 +68,7 @@ const StatsCard = ({
   </View>
 )
 
-const tabs = ["Global Referral System", "My Referrals"] as const
+const tabs = ["Global Leaderboard", "My Referrals"] as const
 type Tab = (typeof tabs)[number]
 
 export type ReferralSeriesData = {
@@ -79,7 +79,7 @@ export type ReferralSeriesData = {
 }
 
 const Referral = () => {
-  const [activeTab, setActiveTab] = useState<Tab>("Global Referral System")
+  const [activeTab, setActiveTab] = useState<Tab>("Global Leaderboard")
 
   const [tier, setTier] = useState(Tier.TWO_WEEKS)
 
@@ -210,7 +210,7 @@ const Referral = () => {
         ))}
       </View>
 
-      {activeTab === "Global Referral System" ? <GlobalReferralsTable /> : <MyReferralsTable />}
+      {activeTab === "Global Leaderboard" ? <GlobalReferralsTable /> : <MyReferralsTable />}
     </ScrollView>
   )
 }

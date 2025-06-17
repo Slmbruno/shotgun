@@ -84,7 +84,7 @@ const PerpsPage = () => {
                   Insights
                   {protocols.includes(PerpsProtocolKeys.HYPERLIQUID) && (
                     <span className="text-alert-foreground ml-auto flex items-center gap-1 text-xs">
-                      <Info className="size-4" />
+                      <Info className="size-3" />
                       Not considering Hyperliquid
                     </span>
                   )}

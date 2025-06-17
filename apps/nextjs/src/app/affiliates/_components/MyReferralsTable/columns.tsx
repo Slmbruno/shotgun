@@ -26,7 +26,7 @@ export const columns = [
   }),
 
   columnHelper.display({
-    header: "Orders",
+    header: "Trades",
     cell: ({ row }) => <p>{row.original.total_orders}</p>,
   }),
   columnHelper.display({

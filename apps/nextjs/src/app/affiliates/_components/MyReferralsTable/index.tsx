@@ -34,7 +34,7 @@ const sorting = ["total_orders", "total_points", "total_users", "total_volume"] 
 const MyReferralsTable = () => {
   const [{ page, pageSize, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
+    pageSize: parseAsInteger.withDefault(10),
     sortBy: parseAsStringLiteral(sorting).withDefault("total_orders"),
   })
 
@@ -58,7 +58,7 @@ const MyReferralsTable = () => {
   })
 
   const data = useMemo(
-    () => (isLoading ? (Array(20).fill({}) as UserReferralStats[]) : (tableData?.data ?? [])),
+    () => (isLoading ? (Array(10).fill({}) as UserReferralStats[]) : (tableData?.data ?? [])),
     [isLoading, tableData]
   )
 

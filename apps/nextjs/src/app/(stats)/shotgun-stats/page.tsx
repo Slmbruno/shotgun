@@ -1,6 +1,5 @@
 "use client"
 
-import { UseQueryResult } from "@tanstack/react-query"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import {
@@ -11,11 +10,9 @@ import {
   useUserTransactionsTimeSeriesQuery,
 } from "@shotgun/hooks/referrals"
 
-import { ReferralsChart } from "~/app/affiliates/_components"
+import GraphCard from "~/app/affiliates/_components/GraphCard"
+import StatsCard from "~/app/affiliates/_components/StatsCard"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
-import { Card, CardContent } from "~/components/Card"
-import Loader from "~/components/Loader"
-import { Skeleton } from "~/components/ui"
 import {
   Select,
   SelectContent,
@@ -24,57 +21,9 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { ReferralTier, referralTierLabelMap, ReferralTimeSeries } from "@shotgun/types/referrals"
-import { formatAmount } from "@shotgun/utils/format"
+import { ReferralTier, referralTierLabelMap } from "@shotgun/types/referrals"
 
 import { apiBaseUrl } from "~/constants"
-
-const GraphCard = ({
-  title,
-  subtitle,
-  query,
-}: {
-  title: string
-  query: UseQueryResult<ReferralTimeSeries, Error>
-  subtitle: string
-}) => (
-  <Card>
-    <CardContent className="p-5!">
-      <h2 className="mb-2 font-medium lg:text-base">{title}</h2>
-      <p className="text-muted-foreground mb-4 text-xs lg:mb-6 lg:text-sm">{subtitle}</p>
-
-      <div className="grid h-[400px] place-content-center">
-        {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
-      </div>
-    </CardContent>
-  </Card>
-)
-
-const StatsCard = ({
-  title,
-  value,
-  isLoading,
-  format,
-}: {
-  title: string
-  isLoading: boolean
-  value?: number
-  format?: boolean
-}) => (
-  <Card>
-    <CardContent>
-      <p className="text-muted-foreground text-xs lg:text-base">{title}</p>
-
-      {isLoading ? (
-        <Skeleton className="flex h-8 w-20" />
-      ) : (
-        <p className="text-sm font-medium lg:text-xl">
-          {formatAmount(value, { decimals: format ? 2 : 0 })}
-        </p>
-      )}
-    </CardContent>
-  </Card>
-)
 
 const Referral = () => {
   const [tier, setTier] = useQueryState(
@@ -134,26 +83,10 @@ const Referral = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-5">
-          <GraphCard
-            title="Users Registered"
-            query={usersTimeSeriesQuery}
-            subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-          />
-          <GraphCard
-            title="Total Orders"
-            query={ordersTimeSeriesQuery}
-            subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-          />
-          <GraphCard
-            title="Total Volume"
-            query={volumeTimeSeriesQuery}
-            subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-          />
-          <GraphCard
-            title="Total Earnings/Points"
-            query={pointsTimeSeriesQuery}
-            subtitle={`You will receive 10% of referred users' taker fees, less any fee discount.`}
-          />
+          <GraphCard title="Users Registered" query={usersTimeSeriesQuery} />
+          <GraphCard title="Total Orders" query={ordersTimeSeriesQuery} />
+          <GraphCard title="Total Volume" query={volumeTimeSeriesQuery} />
+          <GraphCard title="Total Earnings/Points" query={pointsTimeSeriesQuery} />
         </div>
       </AuthProtectionOverlay>
     </div>

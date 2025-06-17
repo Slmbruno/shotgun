@@ -47,7 +47,7 @@ const GlobalReferralsTable = () => {
 
   const [{ page, pageSize, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
+    pageSize: parseAsInteger.withDefault(10),
     sortBy: parseAsStringLiteral(sorting).withDefault("total_orders"),
   })
 
@@ -59,7 +59,7 @@ const GlobalReferralsTable = () => {
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(20).fill({}) as ReferralStats[]
+      return Array(10).fill({}) as ReferralStats[]
     }
 
     return tableData?.data ?? []
@@ -94,14 +94,7 @@ const GlobalReferralsTable = () => {
                   key={header.id}
                   header={header}
                   className={cn(
-                    {
-                      ["justify-end"]:
-                        header.id === "#" ||
-                        header.id === "Volume" ||
-                        header.id === "Total Orders" ||
-                        header.id === "Users Registered" ||
-                        header.column.id === "Earnings",
-                    },
+                    { ["justify-end"]: header.id !== "Referrer" },
                     header.id === "#" ? "w-8" : "flex-1"
                   )}
                 />
@@ -120,14 +113,7 @@ const GlobalReferralsTable = () => {
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      {
-                        ["justify-end"]:
-                          cell.column.id === "#" ||
-                          cell.column.id === "Total Orders" ||
-                          cell.column.id === "Volume" ||
-                          cell.column.id === "Users Registered" ||
-                          cell.column.id === "Earnings",
-                      },
+                      { ["justify-end"]: cell.column.id !== "Referrer" },
                       cell.column.id === "#" ? "w-8" : "flex-1"
                     )}
                   >
