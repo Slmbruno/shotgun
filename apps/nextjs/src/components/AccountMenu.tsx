@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import Link from "next/link"
-import { CircleUserRound, LogOut, Megaphone, Settings, Star, WalletCards } from "lucide-react"
+import { CircleUserRound, Gift, LogOut, Megaphone, Settings, Star, WalletCards } from "lucide-react"
 
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -79,6 +79,13 @@ const AccountMenu = () => {
               <Link href="/affiliates">
                 <span>Referrals</span>
                 <Megaphone size={16} className="stroke-muted-foreground" />
+              </Link>
+            </DropdownMenuItem>
+
+            <DropdownMenuItem asChild>
+              <Link href="/rewards">
+                <span>Rewards</span>
+                <Gift size={16} className="stroke-muted-foreground" />
               </Link>
             </DropdownMenuItem>
           </DropdownMenuGroup>
