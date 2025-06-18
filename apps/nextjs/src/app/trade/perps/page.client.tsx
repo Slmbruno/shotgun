@@ -40,6 +40,13 @@ import {
 import Input from "~/components/ui/Input"
 import { Label } from "~/components/ui/Label"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 import Slider from "~/components/ui/Slider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 import UnderlineTab from "~/components/ui/UnderlineTab"
@@ -917,12 +924,14 @@ const orderbookTabs = [
   },
 ] as const
 
-const OrderbookListing = ({ coin }: { coin: string }) => {
+const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }) => {
   const [activeTab, setActiveTab] = useState<(typeof orderbookTabs)[number]["key"]>(
     orderbookTabs[0].key
   )
   const [coinTrades, setCoinTrades] = useState<hl.WsTrade[]>([])
   const [l2BookData, setL2BookData] = useState<hl.Book>()
+
+  const [displayAsset, setDisplayAsset] = useState<"base" | "usd">("base")
 
   // TODO: improve this
   // there's a bug where subscriptions might not be unsubscribed due to async
@@ -1026,12 +1035,34 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
         <div className="flex flex-col overflow-hidden">
           <div className="flex justify-between px-2 py-1">
             <div className="text-xs">???</div>
-            <div className="text-xs">{coin} / USD Switch?</div>
+            <div className="text-xs">
+              <Select
+                defaultValue={displayAsset}
+                onValueChange={(val) => {
+                  setDisplayAsset(val as "base" | "usd")
+                }}
+              >
+                <SelectTrigger size="sm" className="border-none">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent align="end">
+                  {["base", "usd"].map((entry) => (
+                    <SelectItem key={entry} value={entry}>
+                      {entry === "base" ? coin : "USD"}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
           <div className="border-border grid grid-cols-3 gap-2 border-t p-2 text-xs">
             <div className="text-muted-foreground">Price</div>
-            <div className="text-muted-foreground">Size ({coin})</div>
-            <div className="text-muted-foreground">Total ({coin})</div>
+            <div className="text-muted-foreground">
+              Size ({displayAsset === "base" ? coin : "USD"})
+            </div>
+            <div className="text-muted-foreground">
+              Total ({displayAsset === "base" ? coin : "USD"})
+            </div>
           </div>
 
           <div>
@@ -1047,8 +1078,16 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
                   }}
                 />
                 <div className="text-destructive truncate">{entry.px}</div>
-                <div className="truncate">{entry.sz}</div>
-                <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
+                <div className="truncate">
+                  {displayAsset === "base"
+                    ? entry.sz
+                    : (Number(entry.sz) * Number(midPrice)).toFixed(2)}
+                </div>
+                <div className="truncate">
+                  {displayAsset === "base"
+                    ? new Intl.NumberFormat().format(entry.total)
+                    : (entry.total * Number(midPrice)).toFixed(2)}
+                </div>
               </div>
             ))}
           </div>
@@ -1068,8 +1107,16 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
                   }}
                 />
                 <div className="text-primary truncate">{entry.px}</div>
-                <div className="truncate">{entry.sz}</div>
-                <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
+                <div className="truncate">
+                  {displayAsset === "base"
+                    ? entry.sz
+                    : (Number(entry.sz) * Number(midPrice)).toFixed(2)}
+                </div>
+                <div className="truncate">
+                  {displayAsset === "base"
+                    ? new Intl.NumberFormat().format(entry.total)
+                    : (entry.total * Number(midPrice)).toFixed(2)}
+                </div>
               </div>
             ))}
           </div>
@@ -1414,7 +1461,10 @@ export default function TradeClient() {
               </Card>
 
               <Card className="flex h-full w-[310px] flex-col overflow-hidden">
-                <OrderbookListing coin={derivedAsset.name} />
+                <OrderbookListing
+                  coin={derivedAsset.name}
+                  midPrice={allMidsData?.[derivedAsset.name] ?? "0"}
+                />
               </Card>
             </div>
           </div>
