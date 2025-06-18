@@ -104,7 +104,7 @@ const tableTabs = [
   },
   {
     key: "topTraders",
-    label: "aksjdaksdjaskdaj",
+    label: "Top Traders",
   },
   {
     key: "topOpenPositions",
@@ -959,37 +959,59 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
     return () => void sub?.unsubscribe()
   }, [coin])
 
-  const bids = useMemo(() => {
+  const { bids, asks } = useMemo(() => {
     if (!l2BookData) {
-      return []
+      return {
+        bids: [],
+        asks: [],
+      }
     }
 
-    let acc = 0
+    const bidsFiltered = l2BookData.levels[0].filter((_, index) => index < 8)
+    const asksFiltered = l2BookData.levels[1].filter((_, index) => index < 8)
 
-    return l2BookData.levels[0].map((entry) => ({
+    let bidsSizeAcc = 0
+    let bidsNumberAcc = 0
+
+    const bidsResult = bidsFiltered.map((entry) => ({
       ...entry,
-      total: (acc += Number(entry.sz)),
+      total: (bidsSizeAcc += Number(entry.sz)),
+      nAcc: (bidsNumberAcc += entry.n),
     }))
-  }, [l2BookData])
 
-  const asks = useMemo(() => {
-    if (!l2BookData) {
-      return []
-    }
+    let asksSizeAcc = 0
+    let asksNumberAcc = 0
 
-    let acc = 0
+    const asksResult: ((typeof l2BookData.levels)[number][number] & {
+      total: number
+      nAcc: number
+    })[] = []
 
-    const result: ((typeof l2BookData.levels)[number][number] & { total: number })[] = []
-
-    l2BookData.levels[1].forEach((entry) => {
-      result.unshift({
+    asksFiltered.forEach((entry) => {
+      asksResult.unshift({
         ...entry,
-        total: (acc += Number(entry.sz)),
+        total: (asksSizeAcc += Number(entry.sz)),
+        nAcc: (asksNumberAcc += entry.n),
       })
     })
 
-    return result
+    return {
+      bids: bidsResult,
+      asks: asksResult,
+    }
   }, [l2BookData])
+
+  // this returns the max number of orders on bid side, and max on ask side
+  const { totalBidOrdersNumber, totalAskOrdersNumber } = useMemo(() => {
+    return {
+      totalBidOrdersNumber: bids.reduce((acc, entry) => acc + entry.n, 0) ?? 0,
+      totalAskOrdersNumber: asks.reduce((acc, entry) => acc + entry.n, 0) ?? 0,
+    }
+  }, [bids, asks])
+
+  // highest number between total bids and asks
+  // used for bar size calculation
+  const highestOrderCount = Math.max(totalBidOrdersNumber, totalAskOrdersNumber)
 
   return (
     <div className="flex h-full flex-col py-1">
@@ -1012,24 +1034,18 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
             <div className="text-muted-foreground">Total ({coin})</div>
           </div>
 
-          <div
-            className="custom-scrollbar overflow-auto"
-            ref={(node) => {
-              // TODO
-              // this is visually glitched
-              // either we keep the scroll of asks always on the bottom
-              // or we limit the number of entries to display and disallow overflow/scrolling
-              // need to check other perps ux
-              node?.scrollTo({
-                top: 20000,
-              })
-            }}
-          >
+          <div>
             {asks.map((entry, index) => (
               <div
                 key={index}
-                className="grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs"
+                className="transparent relative z-10 grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs"
               >
+                <div
+                  className="absolute -z-10 h-full bg-red-500 opacity-15"
+                  style={{
+                    width: `${(entry.nAcc / highestOrderCount) * 100}%`,
+                  }}
+                />
                 <div className="text-destructive truncate">{entry.px}</div>
                 <div className="truncate">{entry.sz}</div>
                 <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
@@ -1039,12 +1055,18 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
           <div className="border-border border-t border-b px-3 py-2 text-center text-xs">
             Spread ???
           </div>
-          <div className="custom-scrollbar overflow-auto py-1">
+          <div className="py-1">
             {bids.map((entry, index) => (
               <div
                 key={index}
-                className="grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs"
+                className="transparent relative z-10 grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs"
               >
+                <div
+                  className="absolute -z-10 h-full bg-green-500 opacity-15"
+                  style={{
+                    width: `${(entry.nAcc / highestOrderCount) * 100}%`,
+                  }}
+                />
                 <div className="text-primary truncate">{entry.px}</div>
                 <div className="truncate">{entry.sz}</div>
                 <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
@@ -1271,30 +1293,6 @@ export default function TradeClient() {
 
   const isDesktop = useIsDesktop()
 
-  // const queryClient = useQueryClient()
-
-  // useEffect(() => {
-  //   let sub: hl.Subscription | null = null
-
-  //   const subscribe = async () => {
-  //     sub = await subscriptionClient.webData2({ user: wallet.address }, (data) => {
-  //       queryClient.setQueryData(
-  //         [
-  //           "webData2",
-  //           {
-  //             user: wallet.address,
-  //           },
-  //         ],
-  //         data
-  //       )
-  //     })
-  //   }
-
-  //   void subscribe()
-
-  //   return () => void sub?.unsubscribe()
-  // }, [queryClient])
-
   useEffect(() => {
     let sub: hl.Subscription | null = null
 
@@ -1359,9 +1357,9 @@ export default function TradeClient() {
           </Button>
         ))}
       </div>
-      <div className="flex flex-1 gap-1 overflow-hidden p-1">
+      <div className="flex flex-1 gap-1 p-1">
         <div className="flex h-full flex-1 flex-col gap-1">
-          <div className="flex h-7/10 flex-col gap-1">
+          <div className="flex flex-col gap-1">
             <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
               <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
                 <PopoverTrigger asChild>
@@ -1409,7 +1407,7 @@ export default function TradeClient() {
               </div>
             </Card>
 
-            <div className="flex flex-1 gap-1 overflow-hidden">
+            <div className="flex h-[550px] gap-1 overflow-hidden">
               {/* TODO: adding padding here for now so we can work on built in trading view border later */}
               <Card className="flex-1 p-1">
                 <StockChart />
