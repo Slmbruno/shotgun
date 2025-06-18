@@ -9,7 +9,7 @@ import React, { useEffect, useMemo, useState } from "react"
 import { useAutoAnimate } from "@formkit/auto-animate/react"
 import * as hl from "@nktkas/hyperliquid"
 import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { formatDistanceToNow } from "date-fns"
+import { formatDate, formatDistanceToNow } from "date-fns"
 import { ChevronDown, InfoIcon, Loader, StarIcon } from "lucide-react"
 import { useQueryState } from "nuqs"
 import { toast } from "sonner"
@@ -906,8 +906,42 @@ const ActionsContainer = ({
   )
 }
 
+const orderbookTabs = [
+  {
+    key: "orderbook",
+    label: "Order Book",
+  },
+  {
+    key: "trades",
+    label: "Trades",
+  },
+] as const
+
 const OrderbookListing = ({ coin }: { coin: string }) => {
+  const [activeTab, setActiveTab] = useState<(typeof orderbookTabs)[number]["key"]>(
+    orderbookTabs[0].key
+  )
+  const [coinTrades, setCoinTrades] = useState<hl.WsTrade[]>([])
   const [l2BookData, setL2BookData] = useState<hl.Book>()
+
+  // TODO: improve this
+  // there's a bug where subscriptions might not be unsubscribed due to async
+  useEffect(() => {
+    let sub: hl.Subscription | null = null
+
+    const subscribe = async () => {
+      sub = await subscriptionClient.trades({ coin }, (data) => {
+        setCoinTrades((current) => [...data, ...current])
+      })
+    }
+
+    void subscribe()
+
+    return () => {
+      setCoinTrades([])
+      void sub?.unsubscribe()
+    }
+  }, [coin])
 
   // TODO: improve this
   // there's a bug where subscriptions might not be unsubscribed due to async
@@ -958,50 +992,100 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
   }, [l2BookData])
 
   return (
-    <div className="flex h-full flex-col overflow-hidden py-1">
-      <div className="flex justify-between px-2 py-1">
-        <div className="text-xs">???</div>
-        <div className="text-xs">{coin} / USD Switch?</div>
-      </div>
-      <div className="border-border grid grid-cols-3 gap-2 border-t p-2 text-xs">
-        <div className="text-muted-foreground">Price</div>
-        <div className="text-muted-foreground">Size ({coin})</div>
-        <div className="text-muted-foreground">Total ({coin})</div>
-      </div>
+    <div className="flex h-full flex-col py-1">
+      <UnderlineTab
+        className="pb-2"
+        role="orderbook-trades"
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={orderbookTabs.map((tab) => ({ value: tab.key, label: tab.label }))}
+      />
+      {activeTab === "orderbook" && (
+        <div className="flex flex-col overflow-hidden">
+          <div className="flex justify-between px-2 py-1">
+            <div className="text-xs">???</div>
+            <div className="text-xs">{coin} / USD Switch?</div>
+          </div>
+          <div className="border-border grid grid-cols-3 gap-2 border-t p-2 text-xs">
+            <div className="text-muted-foreground">Price</div>
+            <div className="text-muted-foreground">Size ({coin})</div>
+            <div className="text-muted-foreground">Total ({coin})</div>
+          </div>
 
-      <div
-        className="custom-scrollbar overflow-auto"
-        ref={(node) => {
-          // TODO
-          // this is visually glitched
-          // either we keep the scroll of asks always on the bottom
-          // or we limit the number of entries to display and disallow overflow/scrolling
-          // need to check other perps ux
-          node?.scrollTo({
-            top: 20000,
-          })
-        }}
-      >
-        {asks.map((entry, index) => (
-          <div key={index} className="grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs">
-            <div className="text-destructive truncate">{entry.px}</div>
-            <div className="truncate">{entry.sz}</div>
-            <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
+          <div
+            className="custom-scrollbar overflow-auto"
+            ref={(node) => {
+              // TODO
+              // this is visually glitched
+              // either we keep the scroll of asks always on the bottom
+              // or we limit the number of entries to display and disallow overflow/scrolling
+              // need to check other perps ux
+              node?.scrollTo({
+                top: 20000,
+              })
+            }}
+          >
+            {asks.map((entry, index) => (
+              <div
+                key={index}
+                className="grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs"
+              >
+                <div className="text-destructive truncate">{entry.px}</div>
+                <div className="truncate">{entry.sz}</div>
+                <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <div className="border-border border-t border-b px-3 py-2 text-center text-xs">
-        Spread ???
-      </div>
-      <div className="custom-scrollbar overflow-auto py-1">
-        {bids.map((entry, index) => (
-          <div key={index} className="grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs">
-            <div className="text-primary truncate">{entry.px}</div>
-            <div className="truncate">{entry.sz}</div>
-            <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
+          <div className="border-border border-t border-b px-3 py-2 text-center text-xs">
+            Spread ???
           </div>
-        ))}
-      </div>
+          <div className="custom-scrollbar overflow-auto py-1">
+            {bids.map((entry, index) => (
+              <div
+                key={index}
+                className="grid flex-1 grid-cols-3 gap-2 px-3 py-1 font-mono text-xs"
+              >
+                <div className="text-primary truncate">{entry.px}</div>
+                <div className="truncate">{entry.sz}</div>
+                <div className="truncate">{new Intl.NumberFormat().format(entry.total)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {activeTab === "trades" && (
+        <div>
+          <table className="w-full">
+            <thead>
+              <tr className="border-b-border border-b">
+                <th className="text-muted-foreground p-2 text-left text-xs font-normal">Price</th>
+                <th className="text-muted-foreground p-2 text-left text-xs font-normal">
+                  Size ({coin})
+                </th>
+                <th className="text-muted-foreground p-2 text-right text-xs font-normal">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {coinTrades?.map((entry) => {
+                return (
+                  <tr key={entry.tid} className="font-mono text-xs">
+                    <td
+                      className={cn("px-2", {
+                        "text-destructive": entry.side === "A",
+                        "text-primary": entry.side === "B",
+                      })}
+                    >
+                      {entry.px}
+                    </td>
+                    <td className="px-2">{entry.sz}</td>
+                    <td className="px-2 text-right">{formatDate(entry.time, "pp")}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   )
 }
