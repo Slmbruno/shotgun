@@ -1057,10 +1057,10 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
           </div>
           <div className="border-border grid grid-cols-3 gap-2 border-t p-2 text-xs">
             <div className="text-muted-foreground">Price</div>
-            <div className="text-muted-foreground">
+            <div className="text-muted-foreground text-right">
               Size ({displayAsset === "base" ? coin : "USD"})
             </div>
-            <div className="text-muted-foreground">
+            <div className="text-muted-foreground text-right">
               Total ({displayAsset === "base" ? coin : "USD"})
             </div>
           </div>
@@ -1078,12 +1078,12 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
                   }}
                 />
                 <div className="text-destructive truncate">{entry.px}</div>
-                <div className="truncate">
+                <div className="truncate text-right">
                   {displayAsset === "base"
                     ? entry.sz
                     : (Number(entry.sz) * Number(midPrice)).toFixed(2)}
                 </div>
-                <div className="truncate">
+                <div className="truncate text-right">
                   {displayAsset === "base"
                     ? new Intl.NumberFormat().format(entry.total)
                     : (entry.total * Number(midPrice)).toFixed(2)}
@@ -1107,12 +1107,12 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
                   }}
                 />
                 <div className="text-primary truncate">{entry.px}</div>
-                <div className="truncate">
+                <div className="truncate text-right">
                   {displayAsset === "base"
                     ? entry.sz
                     : (Number(entry.sz) * Number(midPrice)).toFixed(2)}
                 </div>
-                <div className="truncate">
+                <div className="truncate text-right">
                   {displayAsset === "base"
                     ? new Intl.NumberFormat().format(entry.total)
                     : (entry.total * Number(midPrice)).toFixed(2)}
