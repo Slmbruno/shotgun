@@ -70,7 +70,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const user = await fetchUser(authToken)
 
       if (!user) {
-        localStorage.removeItem("authToken")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticated(false)
@@ -79,7 +78,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
       setProfile(user)
       setAuthToken(authToken)
-      localStorage.setItem("authToken", authToken)
       return user
     },
     [setAuthToken, setProfile]
@@ -152,7 +150,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }
 
   const logout = () => {
-    localStorage.removeItem("authToken")
     setProfile(null)
     setAuthToken(null)
     setIsAuthenticated(false)

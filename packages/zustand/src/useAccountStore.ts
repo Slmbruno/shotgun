@@ -26,6 +26,8 @@ interface Actions {
   setActiveWallet: (address: string) => void
   setPrimaryWallet: (address: string) => void
 
+  setCustomCode: () => void
+
   formatDate: (format: DateFormat) => void
 
   toggleFlashBuy: () => void
@@ -39,6 +41,7 @@ export interface AccountStoreState {
   profile: UserProfile | null
   authToken: string | null
   username: string | null
+  customCode: boolean
   activeWallets: string[]
   dateFormat: DateFormat
   primaryWallet: string | null
@@ -52,6 +55,7 @@ const initialState: Omit<AccountStoreState, "actions"> = {
   profile: null,
   authToken: null,
   username: null,
+  customCode: false,
   activeWallets: [],
   dateFormat: DateFormat.EN_GB,
   primaryWallet: null,
@@ -73,6 +77,7 @@ const useAccountStore = create<AccountStoreState>()(
       immer((set, get) => ({
         ...initialState,
         actions: {
+          setCustomCode: () => set({ customCode: true }),
           setProfile: (profile) => set({ profile }),
           setAuthToken: (authToken) => set({ authToken }),
           setPrimaryWallet: (address) => set({ primaryWallet: address }),

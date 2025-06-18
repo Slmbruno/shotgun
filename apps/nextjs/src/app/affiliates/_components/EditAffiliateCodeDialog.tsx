@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Edit2 } from "lucide-react"
+import { AlertTriangle, Edit2 } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
@@ -8,6 +8,7 @@ import { z } from "zod"
 import { useUpdateAffiliateCodeMutation } from "@shotgun/hooks/affiliates"
 
 import { Button, Input } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 import {
   Dialog,
   DialogBody,
@@ -27,6 +28,8 @@ import {
   FormMessage,
 } from "~/components/ui/Form"
 
+import { useAccountStore } from "@shotgun/zustand"
+
 import { apiBaseUrl } from "~/constants"
 
 const formSchema = z.object({
@@ -35,17 +38,14 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>
 
-type Props = {
-  affiliateCode: string
-}
-
-const EditAffiliateCodeDialog = ({ affiliateCode }: Props) => {
+const EditAffiliateCodeDialog = () => {
   const [open, setOpen] = useState(false)
+
+  const { setCustomCode } = useAccountStore((s) => s.actions)
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: { affiliate_code: affiliateCode },
-    values: { affiliate_code: affiliateCode },
+    defaultValues: { affiliate_code: "" },
   })
 
   const updateAffiliateCodeMutation = useUpdateAffiliateCodeMutation(apiBaseUrl)
@@ -57,6 +57,7 @@ const EditAffiliateCodeDialog = ({ affiliateCode }: Props) => {
         onSuccess: (data) => {
           if (data.success) {
             toast.success("Affiliate code updated")
+            setCustomCode()
             handleOpenChange(false)
           } else {
             toast.error("Failed to update affiliate code")
@@ -76,7 +77,7 @@ const EditAffiliateCodeDialog = ({ affiliateCode }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger>
+      <DialogTrigger asChild>
         <Button variant="ghost" size="icon">
           <Edit2 className="stroke-muted-foreground size-4" />
         </Button>
@@ -84,43 +85,46 @@ const EditAffiliateCodeDialog = ({ affiliateCode }: Props) => {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit Affiliate Code</DialogTitle>
+          <DialogTitle>Set Your Affiliate Code</DialogTitle>
         </DialogHeader>
 
-        <DialogBody>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
-              <div className="p-4">
-                <FormField
-                  name="affiliate_code"
-                  control={form.control}
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>New Affiliate Code</FormLabel>
-                      <FormControl>
-                        <Input {...field} placeholder="Enter your new code" />
-                      </FormControl>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)}>
+            <DialogBody className="gap-4">
+              <FormField
+                name="affiliate_code"
+                control={form.control}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-muted-foreground">Affiliate Code</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Enter your custom code" />
+                    </FormControl>
 
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-              <DialogFooter>
-                <DialogClose asChild>
-                  <Button variant="outline" className="flex-1">
-                    Cancel
-                  </Button>
-                </DialogClose>
+              <Badge size="lg" variant="alert" className="gap-2">
+                <AlertTriangle className="size-4" />
+                Once you set up your affiliate link, you can’t change it!
+              </Badge>
+            </DialogBody>
 
-                <Button type="submit" className="flex-1">
-                  Save
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button variant="outline" className="flex-1">
+                  Cancel
                 </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        </DialogBody>
+              </DialogClose>
+
+              <Button type="submit" className="flex-1">
+                Save
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
       </DialogContent>
     </Dialog>
   )

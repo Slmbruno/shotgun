@@ -50,6 +50,7 @@ const ReferralsPage = () => {
 
   const authToken = useAccountStore((s) => s.authToken)
 
+  const customCode = useAccountStore((s) => s.customCode)
   const affiliateQuery = useAffiliateQuery(apiBaseUrl, authToken ?? "")
   const affiliateSummaryQuery = useAffiliateSummaryQuery(apiBaseUrl)
   const registrationsTimeseriesQuery = useAffiliateRegistrationsTimeseriesQuery(apiBaseUrl, {
@@ -87,9 +88,7 @@ const ReferralsPage = () => {
             <div className="flex items-center gap-5">
               <div className="flex items-center gap-2">
                 <p className="text-primary text-base font-semibold">{referralLink}</p>
-                <EditAffiliateCodeDialog
-                  affiliateCode={affiliateQuery.data?.affiliate_code ?? ""}
-                />
+                {!customCode && <EditAffiliateCodeDialog />}
               </div>
               <Button
                 variant="execution"
