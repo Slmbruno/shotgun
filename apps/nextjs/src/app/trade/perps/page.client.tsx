@@ -1575,7 +1575,7 @@ export default function TradeClient() {
           key={derivedAsset.name}
           assetName={derivedAsset.name}
           maxLeverage={derivedAsset.maxLeverage}
-          midPrice={allMidsData?.[derivedAsset.name] ?? "0"}
+          midPrice={allMidsData?.[derivedAsset.name] ?? derivedAsset.midPx ?? "0"}
           szDecimals={derivedAsset.szDecimals}
           assetId={derivedAsset.id}
         />
