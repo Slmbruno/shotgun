@@ -924,6 +924,29 @@ const orderbookTabs = [
   },
 ] as const
 
+const PRICE_TICK_CONFIGS = [
+  {
+    nSigFigs: 5 as const,
+  },
+  {
+    nSigFigs: 5 as const,
+    mantissa: 2 as const,
+  },
+  {
+    nSigFigs: 5 as const,
+    mantissa: 5 as const,
+  },
+  {
+    nSigFigs: 4 as const,
+  },
+  {
+    nSigFigs: 3 as const,
+  },
+  {
+    nSigFigs: 2 as const,
+  },
+]
+
 const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }) => {
   const [activeTab, setActiveTab] = useState<(typeof orderbookTabs)[number]["key"]>(
     orderbookTabs[0].key
@@ -932,6 +955,38 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
   const [l2BookData, setL2BookData] = useState<hl.Book>()
 
   const [displayAsset, setDisplayAsset] = useState<"base" | "usd">("base")
+  const [selectedTickOption, setSelectedTickOption] = useState<string | null>(null)
+
+  // first part of the formula was extracted to avoid re-running the effect whenever the midPrice changes
+  // isOneOffCase is a boolean to determine if we need to unshift an additional value at the beginning of the tick options
+  const [exponentDynamicFormulaPart, isOneOffCase] = useMemo(() => {
+    return [Math.floor(Math.log10(Number(midPrice))), Number(midPrice) > 100_000]
+  }, [midPrice])
+
+  const priceTicks = useMemo(() => {
+    const localTicks: { nSigFigs?: 2 | 3 | 4 | 5 | null; mantissa?: 2 | 5; label: number }[] =
+      PRICE_TICK_CONFIGS.map((entry) => {
+        const exponent = exponentDynamicFormulaPart - entry.nSigFigs + 1
+
+        return {
+          nSigFigs: entry.nSigFigs,
+          mantissa: entry.mantissa,
+          label: (entry.mantissa ?? 1) * 10 ** exponent,
+        }
+      })
+
+    if (isOneOffCase) {
+      localTicks.unshift({
+        nSigFigs: null,
+        label: 1,
+      })
+    }
+
+    return localTicks
+  }, [exponentDynamicFormulaPart, isOneOffCase])
+
+  const tickOptionsParams =
+    priceTicks.find((entry) => entry.label === Number(selectedTickOption)) ?? priceTicks[0]
 
   // TODO: improve this
   // there's a bug where subscriptions might not be unsubscribed due to async
@@ -958,15 +1013,22 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
     let sub: hl.Subscription | null = null
 
     const subscribe = async () => {
-      sub = await subscriptionClient.l2Book({ coin }, (data) => {
-        setL2BookData(data)
-      })
+      sub = await subscriptionClient.l2Book(
+        {
+          coin,
+          nSigFigs: tickOptionsParams?.nSigFigs,
+          mantissa: tickOptionsParams?.mantissa,
+        },
+        (data) => {
+          setL2BookData(data)
+        }
+      )
     }
 
     void subscribe()
 
     return () => void sub?.unsubscribe()
-  }, [coin])
+  }, [coin, tickOptionsParams])
 
   const { bids, asks } = useMemo(() => {
     if (!l2BookData) {
@@ -1021,6 +1083,11 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
   // highest number between total bids and asks
   // used for bar size calculation
   const highestOrderCount = Math.max(totalBidOrdersNumber, totalAskOrdersNumber)
+  const lowestAsk = Number(asks.at(-1)?.px)
+  const highestBid = Number(bids.at(0)?.px)
+
+  const spread = lowestAsk - highestBid
+  const spreadPercentage = (lowestAsk / highestBid - 1) * 100
 
   return (
     <div className="flex h-full flex-col py-1">
@@ -1034,7 +1101,25 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
       {activeTab === "orderbook" && (
         <div className="flex flex-col overflow-hidden">
           <div className="flex justify-between px-2 py-1">
-            <div className="text-xs">???</div>
+            <div className="text-xs">
+              <Select
+                defaultValue={String(priceTicks[0]?.label)}
+                onValueChange={(val) => {
+                  setSelectedTickOption(val)
+                }}
+              >
+                <SelectTrigger size="sm" className="border-none">
+                  <SelectValue>{tickOptionsParams?.label}</SelectValue>
+                </SelectTrigger>
+                <SelectContent align="start">
+                  {priceTicks.map((entry) => (
+                    <SelectItem key={entry.label} value={String(entry.label)}>
+                      {entry.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div className="text-xs">
               <Select
                 defaultValue={displayAsset}
@@ -1091,8 +1176,19 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
               </div>
             ))}
           </div>
-          <div className="border-border border-t border-b px-3 py-2 text-center text-xs">
-            Spread ???
+          <div className="border-border grid grid-cols-3 justify-center gap-4 border-t border-b px-3 py-2 text-center text-xs">
+            <div className="text-right">Spread</div>
+            <div>
+              {new Intl.NumberFormat("en-US", {
+                minimumFractionDigits: 1,
+              }).format(spread)}
+            </div>
+            <div className="text-left">
+              {new Intl.NumberFormat("en-US", {
+                maximumFractionDigits: 3,
+              }).format(spreadPercentage)}
+              %
+            </div>
           </div>
           <div className="py-1">
             {bids.map((entry, index) => (
@@ -1147,7 +1243,7 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
                       {entry.px}
                     </td>
                     <td className="px-2">{entry.sz}</td>
-                    <td className="px-2 text-right">{formatDate(entry.time, "pp")}</td>
+                    <td className="px-2 text-right">{formatDate(entry.time, "k:mm:ss")}</td>
                   </tr>
                 )
               })}
