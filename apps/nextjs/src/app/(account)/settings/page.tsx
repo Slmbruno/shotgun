@@ -6,7 +6,7 @@ import { useTheme } from "next-themes"
 import useAccountStore, { DateFormat } from "node_modules/@shotgun/zustand/src/useAccountStore"
 
 import { useUpdateUserSettingsMutation } from "@shotgun/hooks/account"
-import { useAffiliateQuery } from "@shotgun/hooks/referrals"
+import { useAffiliateQuery } from "@shotgun/hooks/affiliates"
 
 import CurrenciesDialog from "./_components/CurrenciesDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -89,7 +89,7 @@ const GeneralSettingsPage = () => {
     updateSettings({ settings: JSON.stringify({ dateFormat, currency }) })
   }
 
-  const referralLink = `${window.location.origin}?referral_code=${affiliateQuery.data?.affiliate_code ?? ""}`
+  const referralLink = `${window.location.host}/@${affiliateQuery.data?.affiliate_code ?? ""}`
 
   return (
     <div className="max-w-container mx-auto flex size-full flex-col">

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ReferralsSorting, UserReferralStats } from "@shotgun/types/referrals"
+import { ReferralsSorting, UserReferralStats } from "@shotgun/types/affiliates"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -18,7 +18,7 @@ const useUserLeaderboardQuery = (baseUrl: string, args: UserReferralStatsArgs) =
   return useQuery<{ data: UserReferralStats[]; total: number }>({
     queryKey: queryKeys.userLeaderboard(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user-leaderboard`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/leaderboard`)
 
       url.searchParams.append("sort_by", args.sortBy)
       url.searchParams.append("offset", args.offset.toString())

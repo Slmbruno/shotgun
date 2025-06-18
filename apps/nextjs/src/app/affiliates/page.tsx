@@ -4,19 +4,21 @@ import { useState } from "react"
 import Image from "next/image"
 import { UserPlus } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
+import { toast } from "sonner"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import {
+  useAffiliateFeesTimeseriesQuery,
   useAffiliateQuery,
-  useReferralStatsQuery,
-  useUserRegistersTimeSeriesQuery,
-  useUserTotalFeesTimeSeriesQuery,
-  useUserTotalVolumeTimeSeriesQuery,
-  useUserTransactionsTimeSeriesQuery,
-} from "@shotgun/hooks/referrals"
+  useAffiliateRegistrationsTimeseriesQuery,
+  useAffiliateSummaryQuery,
+  useAffiliateTransactionsTimeseriesQuery,
+  useAffiliateVolumeTimeseriesQuery,
+} from "@shotgun/hooks/affiliates"
 
 import { Button, TabButton } from "../../components/ui"
 import { GlobalReferralsTable, MyReferralsTable } from "./_components"
+import EditAffiliateCodeDialog from "./_components/EditAffiliateCodeDialog"
 import GraphCard from "./_components/GraphCard"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Card, CardContent } from "~/components/Card"
@@ -28,16 +30,16 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { ReferralTier, referralTierLabelMap } from "@shotgun/types/referrals"
+import { ReferralTier, referralTierLabelMap } from "@shotgun/types/affiliates"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 
-const tabs = ["Global Referral System", "My Referrals"] as const
+const tabs = ["Global Leaderboard", "My Referrals"] as const
 type Tab = (typeof tabs)[number]
 
 const ReferralsPage = () => {
-  const [activeTab, setActiveTab] = useState<Tab>("Global Referral System")
+  const [activeTab, setActiveTab] = useState<Tab>("Global Leaderboard")
 
   const [tier, setTier] = useQueryState(
     "tier",
@@ -49,13 +51,17 @@ const ReferralsPage = () => {
   const authToken = useAccountStore((s) => s.authToken)
 
   const affiliateQuery = useAffiliateQuery(apiBaseUrl, authToken ?? "")
-  const userTotalStatsQuery = useReferralStatsQuery(apiBaseUrl)
-  const usersTimeSeriesQuery = useUserRegistersTimeSeriesQuery(apiBaseUrl, { tier })
-  const ordersTimeSeriesQuery = useUserTransactionsTimeSeriesQuery(apiBaseUrl, { tier })
-  const volumeTimeSeriesQuery = useUserTotalVolumeTimeSeriesQuery(apiBaseUrl, { tier })
-  const pointsTimeSeriesQuery = useUserTotalFeesTimeSeriesQuery(apiBaseUrl, { tier })
+  const affiliateSummaryQuery = useAffiliateSummaryQuery(apiBaseUrl)
+  const registrationsTimeseriesQuery = useAffiliateRegistrationsTimeseriesQuery(apiBaseUrl, {
+    tier,
+  })
+  const transactionsTimeseriesQuery = useAffiliateTransactionsTimeseriesQuery(apiBaseUrl, {
+    tier,
+  })
+  const volumeTimeseriesQuery = useAffiliateVolumeTimeseriesQuery(apiBaseUrl, { tier })
+  const feesTimeseriesQuery = useAffiliateFeesTimeseriesQuery(apiBaseUrl, { tier })
 
-  const referralLink = `${window.location.origin}?referral_code=${affiliateQuery.data?.affiliate_code ?? ""}`
+  const referralLink = `${window.location.host}/@${affiliateQuery.data?.affiliate_code ?? ""}`
 
   return (
     <div className="max-w-container mx-auto flex w-full flex-col lg:py-10">
@@ -79,13 +85,18 @@ const ReferralsPage = () => {
             </div>
 
             <div className="flex items-center gap-5">
-              <p className="text-destructive text-base font-semibold">
-                {window.location.origin + "/" + affiliateQuery.data?.affiliate_code}
-              </p>
-
+              <div className="flex items-center gap-2">
+                <p className="text-primary text-base font-semibold">{referralLink}</p>
+                <EditAffiliateCodeDialog
+                  affiliateCode={affiliateQuery.data?.affiliate_code ?? ""}
+                />
+              </div>
               <Button
                 variant="execution"
-                onClick={() => navigator.clipboard.writeText(referralLink)}
+                onClick={async () => {
+                  await navigator.clipboard.writeText(referralLink)
+                  toast.success("Referral link copied to clipboard")
+                }}
               >
                 Copy Referral
               </Button>
@@ -100,7 +111,7 @@ const ReferralsPage = () => {
                 <CardContent>
                   <p className="text-muted-foreground">Users Registered</p>
                   <p className="text-2xl font-semibold">
-                    {userTotalStatsQuery.data?.users_registered}
+                    {affiliateSummaryQuery.data?.users_registered}
                   </p>
                 </CardContent>
               </Card>
@@ -108,7 +119,9 @@ const ReferralsPage = () => {
               <Card className="col-span-1">
                 <CardContent>
                   <p className="text-muted-foreground">Total Trades</p>
-                  <p className="text-2xl font-semibold">{userTotalStatsQuery.data?.total_orders}</p>
+                  <p className="text-2xl font-semibold">
+                    {affiliateSummaryQuery.data?.total_orders}
+                  </p>
                 </CardContent>
               </Card>
 
@@ -116,7 +129,7 @@ const ReferralsPage = () => {
                 <CardContent>
                   <p className="text-muted-foreground">Total Volume</p>
                   <p className="text-2xl font-semibold">
-                    {formatCurrency(userTotalStatsQuery.data?.total_volume)}
+                    {formatCurrency(affiliateSummaryQuery.data?.total_volume)}
                   </p>
                 </CardContent>
               </Card>
@@ -125,7 +138,7 @@ const ReferralsPage = () => {
                 <CardContent>
                   <p className="text-muted-foreground">Total Fees</p>
                   <p className="text-2xl font-semibold">
-                    {formatCurrency(userTotalStatsQuery.data?.total_fees)}
+                    {formatCurrency(affiliateSummaryQuery.data?.total_fees)}
                   </p>
                 </CardContent>
               </Card>
@@ -167,7 +180,7 @@ const ReferralsPage = () => {
           ))}
         </div>
 
-        {activeTab === "Global Referral System" ? <GlobalReferralsTable /> : <MyReferralsTable />}
+        {activeTab === "Global Leaderboard" ? <GlobalReferralsTable /> : <MyReferralsTable />}
       </div>
       <AuthProtectionOverlay>
         <div className="mt-10 mb-5 flex items-center justify-between">
@@ -189,10 +202,10 @@ const ReferralsPage = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-5">
-          <GraphCard title="Users Registered" query={usersTimeSeriesQuery} />
-          <GraphCard title="Total Orders" query={ordersTimeSeriesQuery} />
-          <GraphCard title="Total Volume" query={volumeTimeSeriesQuery} />
-          <GraphCard title="Total Earnings" query={pointsTimeSeriesQuery} />
+          <GraphCard title="Users Registered" query={registrationsTimeseriesQuery} />
+          <GraphCard title="Total Trades" query={transactionsTimeseriesQuery} />
+          <GraphCard title="Total Volume" query={volumeTimeseriesQuery} />
+          <GraphCard title="Total Earnings" query={feesTimeseriesQuery} />
         </div>
       </AuthProtectionOverlay>
     </div>

@@ -21,7 +21,7 @@
     "./trending": "./src/trending/index.ts",
     "./account": "./src/account/index.ts",
     "./execution": "./src/execution/index.ts",
-    "./referrals": "./src/referrals/index.ts"
+    "./affiliates": "./src/affiliates/index.ts"
   },
   "license": "MIT",
   "scripts": {

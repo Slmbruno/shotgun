@@ -5,7 +5,7 @@ import Highcharts from "highcharts"
 import HighchartsReact from "highcharts-react-official"
 import noData from "highcharts/modules/no-data-to-display"
 
-import { ReferralTimeSeries } from "@shotgun/types/referrals"
+import { ReferralTimeSeries } from "@shotgun/types/affiliates"
 import { TimeSeriesPoint } from "@shotgun/types/timeSeries"
 import { formatAmount } from "@shotgun/utils/format"
 

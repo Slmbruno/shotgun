@@ -6,7 +6,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Loader } from "lucide-react"
 
-import { useAffiliateQuery } from "@shotgun/hooks/referrals"
+import { useAffiliateQuery } from "@shotgun/hooks/affiliates"
 import { useWaitingListQuery } from "~/hooks"
 
 import Header from "~/components/Header"
@@ -56,7 +56,7 @@ const Waitlist = () => {
     }
   }, [router, isLoading, isAlpha])
 
-  const referralCode = `${window.location.origin}?referral_code=${data?.affiliate_code ?? ""}`
+  const referralCode = `${window.location.host}/@${data?.affiliate_code ?? ""}`
 
   if (isLoading || isWaitingListLoading)
     return (
@@ -67,7 +67,7 @@ const Waitlist = () => {
 
   return (
     <div className="bg-background from-background to-foreground/[0.07] flex h-dvh w-dvw flex-col bg-gradient-to-t to-90% p-4 lg:p-12">
-      <Header />
+      <Header referralCode={referralCode} />
 
       <div className="grid h-full w-full place-items-center">
         <div className="relative flex h-full w-fit flex-col items-center justify-center">
@@ -104,9 +104,9 @@ const Waitlist = () => {
 
             <div className="flex flex-col gap-5 text-center">
               <p className="text-xs font-medium md:text-lg">Early Access</p>
+              <p className="text-muted-foreground text-xs lg:text-base">Early</p>
               <p className="text-muted-foreground text-xs lg:text-base">One Day</p>
               <p className="text-muted-foreground text-xs lg:text-base">Maybe</p>
-              <p className="text-muted-foreground text-xs lg:text-base">When LUNC Reaches ATH</p>
             </div>
 
             <div className="flex flex-col gap-5 text-right">

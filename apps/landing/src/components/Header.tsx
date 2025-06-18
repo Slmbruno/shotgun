@@ -7,12 +7,12 @@ import Link from "next/link"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 
 import { useAuth } from "~/context/AuthContext"
+import AuthDialog from "./AuthDialog"
 import { WaitlistButton } from "./Hero"
-import LoginDialog from "./LoginDialog"
 import Button from "./ui/Button"
 import { DialogTrigger } from "./ui/Dialog"
 
-const Header = () => {
+const Header = ({ referralCode }: { referralCode?: string }) => {
   const { isAuthenticated } = useAuth()
 
   return (
@@ -44,21 +44,21 @@ const Header = () => {
           <WaitlistButton header={true} />
         ) : (
           <>
-            <LoginDialog>
+            <AuthDialog referralCode={referralCode}>
               <DialogTrigger asChild>
                 <Button variant="outline" className="w-fit">
                   LOG IN
                 </Button>
               </DialogTrigger>
-            </LoginDialog>
+            </AuthDialog>
 
-            <LoginDialog>
+            <AuthDialog referralCode={referralCode} type="register">
               <DialogTrigger asChild>
                 <Button variant="secondary" className="w-fit">
                   SIGN UP
                 </Button>
               </DialogTrigger>
-            </LoginDialog>
+            </AuthDialog>
           </>
         )}
       </div>

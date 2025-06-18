@@ -4,7 +4,7 @@ import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { useGlobalLeaderboardQuery } from "@shotgun/hooks/referrals"
+import { useGlobalLeaderboardQuery } from "@shotgun/hooks/affiliates"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -21,7 +21,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { ReferralStats } from "@shotgun/types/referrals"
+import { ReferralStats } from "@shotgun/types/affiliates"
 import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl } from "~/constants"

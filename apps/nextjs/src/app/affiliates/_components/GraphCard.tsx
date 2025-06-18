@@ -3,7 +3,7 @@ import { UseQueryResult } from "@tanstack/react-query"
 import { Card, CardContent } from "~/components/Card"
 import Loader from "~/components/Loader"
 
-import { ReferralTimeSeries } from "@shotgun/types/referrals"
+import { ReferralTimeSeries } from "@shotgun/types/affiliates"
 
 import { ReferralsChart } from "."
 

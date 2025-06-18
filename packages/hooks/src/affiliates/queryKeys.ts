@@ -1,9 +1,9 @@
+import { UserTotalFeesTimeSeriesQueryArgs } from "./useAffiliateFeesTimeseriesQuery"
+import { ReferralTimeSeriesQueryArgs } from "./useAffiliateRegistrationsTimeseriesQuery"
+import { UserTransactionsTimeSeriesQueryArgs } from "./useAffiliateTransactionsTimeseriesQuery"
+import { UserTransactionsVolumeTimeSeriesQueryArgs } from "./useAffiliateVolumeTimeseriesQuery"
 import { GlobalLeaderboardArgs } from "./useGlobalLeaderboardQuery"
 import { UserReferralStatsArgs } from "./useUserLeaderboardQuery"
-import { ReferralTimeSeriesQueryArgs } from "./useUserRegistersTimeSeriesQuery"
-import { UserTotalFeesTimeSeriesQueryArgs } from "./useUserTotalFeesTimeSeriesQuery"
-import { UserTotalVolumeTimeSeriesQueryArgs } from "./useUserTotalVolumeTimeSeriesQuery"
-import { UserTransactionsTimeSeriesQueryArgs } from "./useUserTransactionsTimeSeriesQuery"
 
 export const queryKeys = {
   affiliate: () => ["affiliate"],
@@ -15,8 +15,8 @@ export const queryKeys = {
     "userTransactionsTimeSeries",
     args,
   ],
-  userTotalVolumeTimeSeries: (args: UserTotalVolumeTimeSeriesQueryArgs) => [
-    "userTotalVolumeTimeSeries",
+  userTransactionsVolumeTimeSeries: (args: UserTransactionsVolumeTimeSeriesQueryArgs) => [
+    "userTransactionsVolumeTimeSeries",
     args,
   ],
   userTotalFeesTimeSeries: (args: UserTotalFeesTimeSeriesQueryArgs) => [

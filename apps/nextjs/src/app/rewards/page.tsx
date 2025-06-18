@@ -3,23 +3,23 @@
 import React from "react"
 
 import {
-  useUserTotalVolumeTimeSeriesQuery,
-  useUserTransactionsTimeSeriesQuery,
-} from "@shotgun/hooks/referrals"
+  useAffiliateTransactionsTimeseriesQuery,
+  useAffiliateVolumeTimeseriesQuery,
+} from "@shotgun/hooks/affiliates"
 
 import GraphCard from "../affiliates/_components/GraphCard"
 import { Card, CardContent } from "~/components/Card"
 import { Button } from "~/components/ui"
 
-import { ReferralTier } from "@shotgun/types/referrals"
+import { ReferralTier } from "@shotgun/types/affiliates"
 
 import { apiBaseUrl } from "~/constants"
 
 const RewardsPage = () => {
-  const ordersTimeSeriesQuery = useUserTransactionsTimeSeriesQuery(apiBaseUrl, {
+  const ordersTimeSeriesQuery = useAffiliateTransactionsTimeseriesQuery(apiBaseUrl, {
     tier: ReferralTier.ALL_TIME,
   })
-  const volumeTimeSeriesQuery = useUserTotalVolumeTimeSeriesQuery(apiBaseUrl, {
+  const volumeTimeSeriesQuery = useAffiliateVolumeTimeseriesQuery(apiBaseUrl, {
     tier: ReferralTier.ALL_TIME,
   })
   return (

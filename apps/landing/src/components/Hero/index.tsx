@@ -8,8 +8,8 @@ import { cn } from "@shotgun/utils"
 
 import { useAuth } from "~/context/AuthContext"
 import { env } from "~/env"
+import AuthDialog from "../AuthDialog"
 import Header from "../Header"
-import LoginDialog from "../LoginDialog"
 import Button, { buttonVariants } from "../ui/Button"
 import { DialogTrigger } from "../ui/Dialog"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
@@ -70,12 +70,12 @@ export const WaitlistButton = ({
   )
 }
 
-const Hero = () => {
+const Hero = ({ referralCode }: { referralCode?: string }) => {
   const { isAuthenticated } = useAuth()
 
   return (
     <section className="relative flex h-svh w-svw flex-col bg-[url(/Hero/640_1000.jpg)] bg-cover bg-center bg-repeat-space px-3 py-4 md:bg-[url(/Hero/640_800.jpg)] lg:bg-[url(/Hero/1536_1024.jpg)] lg:p-12 2xl:bg-[url(/Hero/4k_2667.jpg)]">
-      <Header />
+      <Header referralCode={referralCode} />
 
       <main className="relative m-auto flex w-full max-w-6xl flex-col gap-5 px-10 text-center md:gap-7 md:text-left lg:gap-8">
         {/* <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]"> */}
@@ -91,13 +91,13 @@ const Hero = () => {
         {isAuthenticated ? (
           <WaitlistButton />
         ) : (
-          <LoginDialog>
+          <AuthDialog referralCode={referralCode}>
             <DialogTrigger asChild>
               <Button variant="secondary" className="w-fit">
                 JOIN NOW
               </Button>
             </DialogTrigger>
-          </LoginDialog>
+          </AuthDialog>
         )}
       </main>
 

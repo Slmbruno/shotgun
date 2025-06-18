@@ -3,7 +3,7 @@ import { ScrollView, View } from "react-native"
 import { useHeaderHeight } from "@react-navigation/elements"
 
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
-import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
+import { useAffiliateSummaryQuery } from "@shotgun/hooks/affiliates"
 
 import TabButton from "~/components/TabButton"
 import {
@@ -85,7 +85,7 @@ const Referral = () => {
 
   const headerHeight = useHeaderHeight()
 
-  const referralStatsQuery = useReferralStatsQuery(perpsApiBaseUrl)
+  const referralStatsQuery = useAffiliateSummaryQuery(perpsApiBaseUrl)
   // const referralTimeSeriesQuery = useReferralTimeSeriesQuery(perpsApiBaseUrl, { tier })
 
   const userAccountQuery = useGetUserAccountQuery(perpsApiBaseUrl)

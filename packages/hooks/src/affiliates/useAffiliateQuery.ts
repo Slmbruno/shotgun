@@ -1,18 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { Affiliate } from "@shotgun/types/affiliates"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
-type Affiliate = {
-  _id: string
-  user_id: string
-  affiliate_code: string
-  affiliate_fee: number
-  affiliate_fee_2nd_tier: number
-  user_fees_discount: number
-  tier: number
-}
 const useAffiliateQuery = (baseUrl: string, authToken: string | null) => {
   return useQuery<Affiliate>({
     queryKey: queryKeys.affiliate(),

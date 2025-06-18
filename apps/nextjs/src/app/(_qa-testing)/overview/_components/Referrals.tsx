@@ -2,7 +2,7 @@ import React from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
-import { useReferralStatsQuery } from "@shotgun/hooks/referrals"
+import { useAffiliateSummaryQuery } from "@shotgun/hooks/affiliates"
 
 import LoginDialog from "~/components/LoginDialog"
 import { Separator, Skeleton } from "~/components/ui"
@@ -14,7 +14,7 @@ import { apiBaseUrl } from "~/constants"
 const Referrals = () => {
   const activeWallet = useAccountStore((s) => s.activeWallets)
 
-  const referralQuery = useReferralStatsQuery(apiBaseUrl)
+  const referralQuery = useAffiliateSummaryQuery(apiBaseUrl)
   const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   const { formatCurrency } = useCurrencyFormatter()

@@ -1,25 +1,25 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ReferralTier, ReferralTimeSeries } from "@shotgun/types/referrals"
+import { ReferralTier, ReferralTimeSeries } from "@shotgun/types/affiliates"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
 
-export type UserTotalVolumeTimeSeriesQueryArgs = {
+export type ReferralTimeSeriesQueryArgs = {
   tier: ReferralTier
 }
 
-const useUserTotalVolumeTimeSeriesQuery = (
+const useAffiliateRegistrationsTimeseriesQuery = (
   baseUrl: string,
-  args: UserTotalVolumeTimeSeriesQueryArgs
+  args: ReferralTimeSeriesQueryArgs
 ) => {
   const authToken = useAccountStore((s) => s.authToken)
 
   return useQuery<ReferralTimeSeries>({
-    queryKey: queryKeys.userTotalVolumeTimeSeries(args),
+    queryKey: queryKeys.referralTimeSeries(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user-total-volume`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/registrations`)
 
       url.searchParams.append("tier", args.tier)
 
@@ -37,4 +37,4 @@ const useUserTotalVolumeTimeSeriesQuery = (
   })
 }
 
-export default useUserTotalVolumeTimeSeriesQuery
+export default useAffiliateRegistrationsTimeseriesQuery

@@ -3,12 +3,12 @@
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import {
-  useReferralStatsQuery,
-  useUserRegistersTimeSeriesQuery,
-  useUserTotalFeesTimeSeriesQuery,
-  useUserTotalVolumeTimeSeriesQuery,
-  useUserTransactionsTimeSeriesQuery,
-} from "@shotgun/hooks/referrals"
+  useAffiliateFeesTimeseriesQuery,
+  useAffiliateRegistrationsTimeseriesQuery,
+  useAffiliateSummaryQuery,
+  useAffiliateTransactionsTimeseriesQuery,
+  useAffiliateVolumeTimeseriesQuery,
+} from "@shotgun/hooks/affiliates"
 
 import GraphCard from "~/app/affiliates/_components/GraphCard"
 import StatsCard from "~/app/affiliates/_components/StatsCard"
@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { ReferralTier, referralTierLabelMap } from "@shotgun/types/referrals"
+import { ReferralTier, referralTierLabelMap } from "@shotgun/types/affiliates"
 
 import { apiBaseUrl } from "~/constants"
 
@@ -30,14 +30,14 @@ const Referral = () => {
     "tier",
     parseAsStringEnum(Object.values(ReferralTier)).withDefault(ReferralTier.MONTH)
   )
-  const userTotalStatsQuery = useReferralStatsQuery(apiBaseUrl)
-  const usersTimeSeriesQuery = useUserRegistersTimeSeriesQuery(apiBaseUrl, { tier })
-  const ordersTimeSeriesQuery = useUserTransactionsTimeSeriesQuery(apiBaseUrl, { tier })
-  const volumeTimeSeriesQuery = useUserTotalVolumeTimeSeriesQuery(apiBaseUrl, { tier })
-  const pointsTimeSeriesQuery = useUserTotalFeesTimeSeriesQuery(apiBaseUrl, { tier })
+  const userTotalStatsQuery = useAffiliateSummaryQuery(apiBaseUrl)
+  const usersTimeSeriesQuery = useAffiliateRegistrationsTimeseriesQuery(apiBaseUrl, { tier })
+  const ordersTimeSeriesQuery = useAffiliateTransactionsTimeseriesQuery(apiBaseUrl, { tier })
+  const volumeTimeSeriesQuery = useAffiliateVolumeTimeseriesQuery(apiBaseUrl, { tier })
+  const pointsTimeSeriesQuery = useAffiliateFeesTimeseriesQuery(apiBaseUrl, { tier })
 
   return (
-    <div className="max-w-container text-destructive-focus mx-auto flex w-full flex-col px-4 py-10 lg:px-0">
+    <div className="max-w-container text-destructive! mx-auto flex w-full flex-col px-4 py-10 lg:px-0">
       <AuthProtectionOverlay>
         <h1 className="mb-7 text-2xl font-medium">Total Stats</h1>
 

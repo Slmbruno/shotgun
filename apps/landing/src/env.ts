@@ -13,6 +13,8 @@ export const env = createEnv({
     // API paths
     NEXT_PUBLIC_API_URL: z.string().url(),
 
+    NEXT_PUBLIC_ALPHA_CODE: z.string(),
+
     NEXT_PUBLIC_APP_URL: z.string().url(),
     NEXT_PUBLIC_LANDING_URL: z.string().url(),
 
@@ -23,6 +25,8 @@ export const env = createEnv({
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
+
+    NEXT_PUBLIC_ALPHA_CODE: process.env.NEXT_PUBLIC_ALPHA_CODE,
 
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_LANDING_URL: process.env.NEXT_PUBLIC_LANDING_URL,

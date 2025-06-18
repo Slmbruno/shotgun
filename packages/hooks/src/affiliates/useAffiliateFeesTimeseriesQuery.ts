@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ReferralTier, ReferralTimeSeries } from "@shotgun/types/referrals"
+import { ReferralTier, ReferralTimeSeries } from "@shotgun/types/affiliates"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -10,7 +10,7 @@ export type UserTotalFeesTimeSeriesQueryArgs = {
   tier: ReferralTier
 }
 
-const useUserTotalFeesTimeSeriesQuery = (
+const useAffiliateFeesTimeseriesQuery = (
   baseUrl: string,
   args: UserTotalFeesTimeSeriesQueryArgs
 ) => {
@@ -19,7 +19,7 @@ const useUserTotalFeesTimeSeriesQuery = (
   return useQuery<ReferralTimeSeries>({
     queryKey: queryKeys.userTotalFeesTimeSeries(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user-total-fees`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/fees`)
 
       url.searchParams.append("tier", args.tier)
 
@@ -37,4 +37,4 @@ const useUserTotalFeesTimeSeriesQuery = (
   })
 }
 
-export default useUserTotalFeesTimeSeriesQuery
+export default useAffiliateFeesTimeseriesQuery

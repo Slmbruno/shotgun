@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useState } from "react"
 import Image from "next/image"
 
 import { useAuth } from "~/context/AuthContext"
@@ -11,12 +11,30 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./ui/Dialog"
+import Input from "./ui/Input"
+import Separator from "./ui/Separator"
 
-const LoginDialog = ({ children }: { children: React.ReactNode }) => {
+type Props = {
+  children: React.ReactNode
+  referralCode?: string
+  type?: "register" | "login"
+}
+
+const AuthDialog = ({ children, referralCode, type = "login" }: Props) => {
+  const [dialogType, setDialogType] = useState<"login" | "register">(type)
+
+  const [input, setInput] = useState(referralCode ?? "")
+
   const { login } = useAuth()
 
+  const onOpenChange = (open: boolean) => {
+    if (!open) {
+      setDialogType(type)
+    }
+  }
+
   return (
-    <Dialog>
+    <Dialog onOpenChange={onOpenChange}>
       {children}
 
       <DialogContent>
@@ -29,13 +47,31 @@ const LoginDialog = ({ children }: { children: React.ReactNode }) => {
         />
 
         <DialogHeader className="border-none!">
-          <DialogTitle className="justify-center text-2xl font-medium">Sign In</DialogTitle>
+          <DialogTitle className="justify-center text-2xl font-medium">
+            {dialogType === "register" ? "Sign Up" : "Login"}
+          </DialogTitle>
           <DialogDescription className="text-muted-foreground text-center">
-            *Sign in to access the most exciting web3 trading terminal.
+            Login to access the most exciting web3 trading terminal.
           </DialogDescription>
         </DialogHeader>
 
         <DialogBody className="mb-2 gap-4">
+          {dialogType === "register" && (
+            <>
+              <Input
+                placeholder="Referral Code (Optional)"
+                className="w-full"
+                prefix="@"
+                disabled={!!referralCode}
+                inputClassname="placeholder:text-muted-foreground/60"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+              />
+
+              <Separator />
+            </>
+          )}
+
           <Button variant="outline" onClick={() => login("google-oauth2")} className="w-full">
             <Image width={16} height={16} alt="google" src="/Google.png" /> Continue with Google
           </Button>
@@ -48,6 +84,18 @@ const LoginDialog = ({ children }: { children: React.ReactNode }) => {
             <Image width={16} height={16} alt="google" src="/Discord.png" /> Continue with Discord
           </Button>
         </DialogBody>
+
+        <div className="mb-1 flex items-center justify-center">
+          <p className="text-muted-foreground">
+            {dialogType === "login" ? "Don't have an account? " : "Already have an account? "}
+            <span
+              onClick={() => setDialogType(dialogType === "login" ? "register" : "login")}
+              className="hover:text-foreground cursor-pointer underline"
+            >
+              {dialogType === "login" ? "Register" : "Login"}
+            </span>
+          </p>
+        </div>
 
         <div className="text-muted-foreground mb-5 text-center opacity-60">
           By creating an account, you agree to Shotgun.fun's{" "}
@@ -64,4 +112,4 @@ const LoginDialog = ({ children }: { children: React.ReactNode }) => {
   )
 }
 
-export default LoginDialog
+export default AuthDialog

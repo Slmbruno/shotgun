@@ -5,7 +5,7 @@ import { ScrollView, useWindowDimensions } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { FlashList } from "@shopify/flash-list"
 
-import { useGlobalLeaderboardQuery } from "@shotgun/hooks/referrals"
+import { useGlobalLeaderboardQuery } from "@shotgun/hooks/affiliates"
 
 import {
   Table,
@@ -17,7 +17,7 @@ import {
 } from "~/components/ui/table"
 import { Text } from "~/components/ui/text"
 
-import { ReferralsSorting } from "@shotgun/types/referrals"
+import { ReferralsSorting } from "@shotgun/types/affiliates"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 

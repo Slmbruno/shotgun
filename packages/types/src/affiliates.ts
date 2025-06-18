@@ -1,3 +1,32 @@
+import { ChainKeys } from "./chains"
+
+export type Affiliate = {
+  _id: string
+  user_id: string
+  affiliate_code: string
+  affiliate_fee: number
+  affiliate_fee_2nd_tier: number
+  user_fees_cashback: number
+  tier: number
+}
+
+export type AffiliateInfo = {
+  _id: string
+  user_id: string
+  name: string
+  country: string
+  billing_email: string
+  phone: string
+  address: string
+  company_name: string
+  tax_id: string
+  additional_invoice_info: string
+  wallet: {
+    address: string
+    chain: ChainKeys
+  }
+}
+
 export type UserReferralStats = {
   address: string | null
   user_registered: number

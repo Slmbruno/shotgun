@@ -15,7 +15,7 @@
     "./search": "./src/search.ts",
     "./open-interest": "./src/open-interest/index.ts",
     "./funding-rate": "./src/funding-rate/index.ts",
-    "./referrals": "./src/referrals/index.ts",
+    "./affiliates": "./src/affiliates.ts",
     "./favorites": "./src/favorites/index.ts",
     "./copy-trade": "./src/copy-trade/index.ts",
     "./chains": "./src/chains.ts",

@@ -1,18 +1,27 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { ReferralStats } from "@shotgun/types/referrals"
+import { ReferralTier, ReferralTimeSeries } from "@shotgun/types/affiliates"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
 
-const useReferralStatsQuery = (baseUrl: string) => {
+export type UserTransactionsTimeSeriesQueryArgs = {
+  tier: ReferralTier
+}
+
+const useAffiliateTransactionsTimeseriesQuery = (
+  baseUrl: string,
+  args: UserTransactionsTimeSeriesQueryArgs
+) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<ReferralStats>({
-    queryKey: queryKeys.referralStats(),
+  return useQuery<ReferralTimeSeries>({
+    queryKey: queryKeys.userTransactionsTimeSeries(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/affiliates/me/stats/user-total-stats`)
+      const url = new URL(`${baseUrl}/affiliates/me/stats/transactions`)
+
+      url.searchParams.append("tier", args.tier)
 
       const res = await fetch(url.toString(), {
         headers: {
@@ -28,4 +37,4 @@ const useReferralStatsQuery = (baseUrl: string) => {
   })
 }
 
-export default useReferralStatsQuery
+export default useAffiliateTransactionsTimeseriesQuery
