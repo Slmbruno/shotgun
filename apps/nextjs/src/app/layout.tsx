@@ -35,10 +35,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: {
-    default: "Shotgun.fun",
-    template: "%s – Shotgun.fun",
-  },
+  title: "Shotgun.fun",
   description: "Shotgun.fun",
   keywords: [
     "Shotgun.fun",
