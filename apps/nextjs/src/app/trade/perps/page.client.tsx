@@ -1,3 +1,8 @@
+// TODO: reenable and fix those at the end
+/* eslint-disable @typescript-eslint/no-unnecessary-condition */
+/* eslint-disable no-restricted-properties */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
@@ -99,7 +104,7 @@ const tableTabs = [
   },
   {
     key: "topTraders",
-    label: "Top Traders",
+    label: "aksjdaksdjaskdaj",
   },
   {
     key: "topOpenPositions",
@@ -324,7 +329,7 @@ const AccountTable = ({ allMids }: { allMids?: hl.AllMids }) => {
                             </DialogClose>
                             <DialogClose asChild>
                               <Button
-                                onClick={async () => {
+                                onClick={() => {
                                   alert("TODO: implement limit close")
                                 }}
                               >
@@ -911,7 +916,6 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
 
     const subscribe = async () => {
       sub = await subscriptionClient.l2Book({ coin }, (data) => {
-        console.log(data)
         setL2BookData(data)
       })
     }
@@ -1292,25 +1296,25 @@ export default function TradeClient() {
                   onClose={() => setIsAssetPopoverOpen(false)}
                 />
               </Popover>
-              <div className="font-mono">
-                <div>{formatCurrency(derivedAsset.markPx)}</div>
+              <div>
+                <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
                 <div className="text-muted-foreground text-xs">Mark Price</div>
               </div>
-              <div className="font-mono">
-                <div>{formatCurrency(derivedAsset.oraclePx)}</div>
+              <div>
+                <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
                 <div className="text-muted-foreground text-xs">Oracle Price</div>
               </div>
-              <div className="font-mono">
-                <div>{formatCurrency(derivedAsset.dayNtlVlm)}</div>
+              <div>
+                <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
                 <div className="text-muted-foreground text-xs">24h Volume</div>
               </div>
-              <div className="font-mono">
-                <div>{formatCurrency(derivedAsset.openInterest)}</div>
+              <div>
+                <div className="font-mono">{formatCurrency(derivedAsset.openInterest)}</div>
                 <div className="text-muted-foreground text-xs">Open Interest</div>
               </div>
-              <div className="font-mono">
+              <div>
                 <div
-                  className={cn("text-foreground", {
+                  className={cn("text-foreground font-mono", {
                     "text-destructive": Number(derivedAsset.funding) < 0,
                     "text-primary": Number(derivedAsset.funding) > 0,
                   })}
