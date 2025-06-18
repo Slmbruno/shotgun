@@ -123,32 +123,16 @@ type TableTab = (typeof tableTabs)[number]["key"]
 const filterTabs = ["Market", "Limit"] as const
 type FilterTab = (typeof filterTabs)[number]
 
-const AccountTable = ({ allMids }: { allMids?: hl.AllMids }) => {
+const AccountTable = ({
+  allMids,
+  webData2,
+}: {
+  allMids?: hl.AllMids
+  webData2?: hl.WsWebData2
+}) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
-  // TODO: there's some additional data here which might be useful
-  const [webData2, setWebData2] = useState<hl.WsWebData2>()
-
   const { formatCurrency } = useCurrencyFormatter()
-
-  useEffect(() => {
-    let sub: hl.Subscription | null = null
-
-    const subscribe = async () => {
-      sub = await subscriptionClient.webData2(
-        {
-          user: wallet.address,
-        },
-        (data) => {
-          setWebData2(data)
-        }
-      )
-    }
-
-    void subscribe()
-
-    return () => void sub?.unsubscribe()
-  }, [])
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
@@ -441,12 +425,14 @@ const ActionsContainer = ({
   midPrice,
   szDecimals,
   assetId,
+  webData2,
 }: {
   assetName: string
   maxLeverage: number
   midPrice: string
   szDecimals: number
   assetId: number
+  webData2?: hl.WsWebData2
 }) => {
   const [intent, setIntent] = useState<"long" | "short">("long")
   // this is currently not being used, we might want to toggle between base and usd similar to hyperliquid app
@@ -559,6 +545,10 @@ const ActionsContainer = ({
             "",
     }
   }, [stopLossState, intent, leverage, derivedPrice, szDecimals])
+
+  const currentPosition = webData2?.clearinghouseState.assetPositions.find(
+    (entry) => entry.position.coin === assetName
+  )?.position.szi
 
   // this might need to be updated to do additional validation checks like balances etc
   const isFormValid =
@@ -905,8 +895,23 @@ const ActionsContainer = ({
       </div>
       <div className="bg-background-surface flex flex-col gap-2 p-3">
         <div className="flex justify-between">
-          <p className="text-muted-foreground">Available to trade</p>
+          <p className="text-muted-foreground">Available to Trade</p>
           <p>{formatCurrency(availableToTrade)}</p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-muted-foreground">Current Position</p>
+          <p
+            className={cn({
+              "text-destructive": Number(currentPosition) < 0,
+              "text-primary": Number(currentPosition) > 0,
+            })}
+          >
+            {currentPosition} {assetName}
+          </p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-muted-foreground">Perps Account Value</p>
+          <p>{formatCurrency(webData2?.clearinghouseState.marginSummary.accountValue)}</p>
         </div>
       </div>
     </Card>
@@ -957,16 +962,16 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
   const [displayAsset, setDisplayAsset] = useState<"base" | "usd">("base")
   const [selectedTickOption, setSelectedTickOption] = useState<string | null>(null)
 
-  // first part of the formula was extracted to avoid re-running the effect whenever the midPrice changes
+  // order of magnitude was separated from the whole formula to avoid re-running the effect whenever the midPrice changes
   // isOneOffCase is a boolean to determine if we need to unshift an additional value at the beginning of the tick options
-  const [exponentDynamicFormulaPart, isOneOffCase] = useMemo(() => {
+  const [priceOrderOfMagnitude, isOneOffCase] = useMemo(() => {
     return [Math.floor(Math.log10(Number(midPrice))), Number(midPrice) > 100_000]
   }, [midPrice])
 
   const priceTicks = useMemo(() => {
     const localTicks: { nSigFigs?: 2 | 3 | 4 | 5 | null; mantissa?: 2 | 5; label: number }[] =
       PRICE_TICK_CONFIGS.map((entry) => {
-        const exponent = exponentDynamicFormulaPart - entry.nSigFigs + 1
+        const exponent = priceOrderOfMagnitude - entry.nSigFigs + 1
 
         return {
           nSigFigs: entry.nSigFigs,
@@ -983,7 +988,7 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
     }
 
     return localTicks
-  }, [exponentDynamicFormulaPart, isOneOffCase])
+  }, [priceOrderOfMagnitude, isOneOffCase])
 
   const tickOptionsParams =
     priceTicks.find((entry) => entry.label === Number(selectedTickOption)) ?? priceTicks[0]
@@ -1436,6 +1441,28 @@ export default function TradeClient() {
 
   const isDesktop = useIsDesktop()
 
+  // TODO: there's some additional data here which might be useful
+  const [webData2, setWebData2] = useState<hl.WsWebData2>()
+
+  useEffect(() => {
+    let sub: hl.Subscription | null = null
+
+    const subscribe = async () => {
+      sub = await subscriptionClient.webData2(
+        {
+          user: wallet.address,
+        },
+        (data) => {
+          setWebData2(data)
+        }
+      )
+    }
+
+    void subscribe()
+
+    return () => void sub?.unsubscribe()
+  }, [])
+
   useEffect(() => {
     let sub: hl.Subscription | null = null
 
@@ -1566,7 +1593,7 @@ export default function TradeClient() {
           </div>
 
           <Card className="flex h-3/10 flex-col">
-            <AccountTable allMids={allMidsData} />
+            <AccountTable allMids={allMidsData} webData2={webData2} />
           </Card>
         </div>
 
@@ -1578,6 +1605,7 @@ export default function TradeClient() {
           midPrice={allMidsData?.[derivedAsset.name] ?? derivedAsset.midPx ?? "0"}
           szDecimals={derivedAsset.szDecimals}
           assetId={derivedAsset.id}
+          webData2={webData2}
         />
         {/* )} */}
       </div>
