@@ -64,6 +64,7 @@ export enum SpotTier {
   DAY = "1d",
   WEEK = "7d",
   MONTH = "30d",
+  ALL_TIME = "ALL_TIME",
 }
 
 export const spotTierLabelMap = {
