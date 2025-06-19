@@ -5,7 +5,7 @@ import reactConfig from "@shotgun/eslint-config/react"
 /** @type {import('typescript-eslint').Config} */
 export default [
   {
-    ignores: [".next/**"],
+    ignores: [".next/**", "public/static/**"],
   },
   ...baseConfig,
   ...reactConfig,

@@ -20,10 +20,10 @@ import {
   // useMarketTokens
 } from "@shotgun/hooks"
 
-import { StockChart } from "../_components"
 import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
 import { Card } from "~/components/Card"
 import LoginDialog from "~/components/LoginDialog"
+import TVChartContainer from "~/components/TVChartContainer"
 import { Badge } from "~/components/ui/Badge"
 import Button from "~/components/ui/Button"
 import Checkbox from "~/components/ui/Checkbox"
@@ -555,7 +555,9 @@ const ActionsContainer = ({
     filterTab === "Market" ? Number(amount) > 0 : Number(amount) > 0 && Number(price) > 0
 
   return (
-    <Card className="flex h-full w-[364px] flex-col">
+    // TODO: This section was sligthly shrinked vs figma spec as it looks better imo
+    // confirm with salomanos
+    <Card className="flex h-full w-[320px] flex-col">
       <div className="flex justify-center gap-1 px-4 py-3">
         <button
           onClick={() => {
@@ -1117,8 +1119,8 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
                   <SelectValue>{tickOptionsParams?.label}</SelectValue>
                 </SelectTrigger>
                 <SelectContent align="start">
-                  {priceTicks.map((entry) => (
-                    <SelectItem key={entry.label} value={String(entry.label)}>
+                  {priceTicks.map((entry, index) => (
+                    <SelectItem key={index} value={String(entry.label)}>
                       {entry.label}
                     </SelectItem>
                   ))}
@@ -1578,9 +1580,8 @@ export default function TradeClient() {
             </Card>
 
             <div className="flex h-[550px] gap-1 overflow-hidden">
-              {/* TODO: adding padding here for now so we can work on built in trading view border later */}
-              <Card className="flex-1 p-1">
-                <StockChart />
+              <Card className="flex-1">
+                <TVChartContainer symbolName={derivedAsset.name} />
               </Card>
 
               <Card className="flex h-full w-[310px] flex-col overflow-hidden">

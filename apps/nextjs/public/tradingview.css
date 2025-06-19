@@ -1,0 +1,18 @@
+.theme-dark:root {
+  --tv-color-platform-background: transparent;
+  --tv-color-pane-background: rgba(0, 0, 0, 0.05);
+  --tv-color-toolbar-toggle-button-background-active: #b8afff;
+}
+
+/* html {
+  color-scheme: light !important;
+} */
+
+.chart-page {
+  background: transparent !important;
+}
+
+/* disable symbol search when clicking title */
+[data-name="legend-source-title"] {
+  pointer-events: none;
+}
