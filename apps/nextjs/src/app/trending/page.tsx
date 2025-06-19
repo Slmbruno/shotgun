@@ -42,7 +42,7 @@ const TokenDiscoveryPage = () => {
 
           <WalletsDropdown />
 
-          <TradeBar pageKey={TPageKey.TRENDING} />
+          <TradeBar pageKey={TPageKey.TRENDING} settings />
         </div>
       </div>
 

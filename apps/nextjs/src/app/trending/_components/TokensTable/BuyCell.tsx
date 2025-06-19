@@ -80,7 +80,7 @@ const BuyCell = ({ address, className = "" }: Props) => {
   )
 }
 
-function swappingToaster() {
+export function swappingToaster() {
   return toast.custom(() => (
     <div className="realtive bg-background text-foreground border-border w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
       <p className="text-base font-semibold">Txs Initialized</p>
@@ -93,7 +93,7 @@ function swappingToaster() {
   ))
 }
 
-function successToaster(data: SwapResponse[]) {
+export function successToaster(data: SwapResponse[]) {
   if (!data.length) return
 
   const firstTx = data[0]

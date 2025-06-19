@@ -1,193 +1,644 @@
 "use client"
 
-import { useState } from "react"
-import Head from "next/head"
-import { Settings } from "lucide-react"
+import { useEffect, useMemo, useState } from "react"
+import {
+  BananaIcon,
+  ChefHat,
+  ChevronDown,
+  File,
+  Flame,
+  Fuel,
+  Globe,
+  HandCoins,
+  Info,
+  Origami,
+  Pill,
+  Search,
+  Settings2,
+  Share,
+  Share2,
+  Shield,
+  ShieldOff,
+  Star,
+  Store,
+  Telescope,
+  UserRoundCheck,
+  UsersRound,
+  Wallet,
+} from "lucide-react"
+import { TPresetKey, TradingPreset } from "node_modules/@shotgun/zustand/src/useSettingsStore"
+import { parseAsString, useQueryState } from "nuqs"
+import { toast } from "sonner"
 
-import { useCurrencyFormatter, useMarketTokens } from "@shotgun/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useBatchSwapMutation, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
+import { useGetTokenInfo } from "@shotgun/hooks/trade"
 
 import { StockChart } from "../_components"
-import { Button, Image, Input, Slider, TabButton, TabSwitch } from "../../../components/ui"
+import {
+  Button,
+  Checkbox,
+  Image,
+  Input,
+  Separator,
+  Switch,
+  TabSwitch,
+} from "../../../components/ui"
 import UnderlineTab from "../../../components/ui/UnderlineTab"
-import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
-import LoginDialog from "~/components/LoginDialog"
+import AllTradesTable from "./_components/AllTradesTable"
+import TopHoldersTable from "./_components/TopHoldersTable"
+import TopTradersTable from "./_components/TopTradersTable"
+import { SOL_ADDRESS } from "~/app/swap/_components/Swap"
+import { successToaster, swappingToaster } from "~/app/trending/_components/TokensTable/BuyCell"
+import MainTab from "~/components/MainTab"
+import { Cell } from "~/components/tableCells"
+import CopyButton from "~/components/ui/CopyButton"
+import { Label } from "~/components/ui/Label"
+import { TableWrapper } from "~/components/ui/Table"
 
-import { PerpsProtocolKeys } from "@shotgun/types/protocols"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
+import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
-import { perpsApiBaseUrl } from "~/constants"
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 
-const tabs = ["Routes", "Order Book"] as const
-type Tab = (typeof tabs)[number]
-
-const tableTabs = ["Portfolio", "Current Orders", "Pending Orders", "History"] as const
+const tableTabs = [
+  "All Trades",
+  "Your Holdings",
+  "Top Holders",
+  "Top Traders",
+  "Dev Tokens",
+] as const
 type TableTab = (typeof tableTabs)[number]
 
-const filterTabs = ["Protocol", "Limit", "Stop Market"] as const
+const actionTabs = ["Buy", "Sell"] as const
+type ActionTab = (typeof actionTabs)[number]
+
+const filterTabs = ["Market", "Limit", "Adv."] as const
 type FilterTab = (typeof filterTabs)[number]
 
+const SOL_BUY_AMOUNTS = [0.25, 0.5, 1, 2, 5, 10]
+
 function Trade() {
-  const [activeTab, setActiveTab] = useState<Tab>("Routes")
-  const [filterTab, setFilterTab] = useState<FilterTab>("Protocol")
-  const [activeTableTab, setActiveTableTab] = useState<TableTab>("Portfolio")
-
-  const isDesktop = useIsDesktop()
-
-  const { data: tokens } = useMarketTokens(perpsApiBaseUrl, PerpsProtocolKeys.GMX_V2)
-  const { formatCurrency } = useCurrencyFormatter()
-
+  const [tokenAddress, setParams] = useQueryState(
+    "token",
+    parseAsString.withDefault("GY15RsMaKYaoD2PJrTCsJ5CV4yJNnN79czKgYK3zpump")
+  )
+  const [showPresetSettings, setShowPresetSettings] = useState(false)
+  const [amount, setAmount] = useState(0)
+  const [filterTab, setFilterTab] = useState<FilterTab>("Market")
+  const [activeTableTab, setActiveTableTab] = useState<TableTab>("Top Traders")
+  const [activeActionTab, setActiveActionTab] = useState<ActionTab>("Buy")
+  const [activeTab, setActiveTab] = useState("buy")
+  const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
   const activeWallets = useAccountStore((s) => s.activeWallets)
+  const { updateTPreset, setTPreset } = useSettingsStore((s) => s.actions)
+
+  const { data: recommendedFeeData } = useGetRecommendedFeeQuery(executionApiBaseUrl)
+
+  const [selectedPreset, setSelectedPreset] = useState<TPresetKey>(activePreset)
+
+  const { formatCurrency } = useCurrencyFormatter()
+  const recommendedFee = useMemo(() => {
+    return recommendedFeeData?.recommended_medium_fee
+      ? recommendedFeeData.recommended_medium_fee / 10 ** 9
+      : undefined
+  }, [recommendedFeeData])
+  const presets = useSettingsStore((s) => s.trading.presets)
+
+  const [presetStates, setPresetStates] = useState<Record<TPresetKey, TradingPreset>>({
+    P1: presets.P1,
+    P2: presets.P2,
+    P3: presets.P3,
+  })
+
+  const batchSwapMutation = useBatchSwapMutation(executionApiBaseUrl)
+
+  const { data: token } = useGetTokenInfo(solanaApiBaseUrl, {
+    token: tokenAddress,
+    timeframe: "1m",
+  })
+  const currentPreset = presetStates[activePreset]
+
+  useEffect(() => {
+    Object.entries(presetStates).forEach(([_, presetValue]) => {
+      updateTPreset(presetValue)
+    })
+  }, [presetStates, updateTPreset])
+
+  const handleValueChange = (
+    key: keyof TradingPreset,
+    value: TradingPreset[keyof TradingPreset]
+  ) => {
+    setPresetStates((prev) => ({
+      ...prev,
+      [selectedPreset]: {
+        ...prev[selectedPreset],
+        [key]: value,
+      },
+    }))
+  }
+
+  const onBuy = () => {
+    console.log("onBuy")
+    const args = activeWallets.map((wallet) => ({
+      wallet_address: wallet,
+      amount,
+      from_token: SOL_ADDRESS,
+      to_token: tokenAddress,
+      slippage: presets[activePreset].slippage,
+    }))
+
+    swappingToaster()
+
+    batchSwapMutation.mutate(args, {
+      onError: () => {
+        toast.error("Swap failed")
+      },
+      onSuccess: (data) => {
+        successToaster(data)
+      },
+    })
+  }
+
+  const renderTable = () => {
+    switch (activeTableTab) {
+      case "All Trades":
+        return <AllTradesTable address={tokenAddress} />
+      case "Top Holders":
+        return <TopHoldersTable address={tokenAddress} />
+      case "Top Traders":
+        return <TopTradersTable address={tokenAddress} tokenData={token} />
+      default:
+        return (
+          <div className="text-muted-foreground grid size-full place-content-center">
+            Unavailable
+          </div>
+        )
+    }
+  }
 
   return (
-    <div className="text-destructive-focus flex size-full">
-      <Head>
-        <title>Trade</title>
-      </Head>
-
-      <div className="custom-scrollbar flex h-full w-[80%] flex-col">
-        <div className="flex h-[60%] flex-col">
-          <div className="flex shrink-0 items-center gap-6 overflow-hidden px-5 py-[10px]">
-            <p className="text-muted-foreground">Watchlist</p>
-
-            {Object.values(tokens ?? {})
-              .filter((t) => t.denom.length < 6)
-              .map((token, index) => (
-                <div key={index} className="flex items-center gap-1 text-xs">
-                  <p className="text-muted-foreground">{token.denom}</p>
-                  <p>{formatCurrency(token.price)}</p>
+    <div className="grid size-full grid-cols-16 gap-1 p-1">
+      <section id="left" className="col-span-12 flex min-h-0 flex-1 flex-col gap-1">
+        <div className="border-border bg-card flex items-center justify-between rounded-md border px-4 py-3">
+          <div className="flex items-center gap-10">
+            <div className="flex items-center gap-2.5">
+              <Image
+                src={token?.metadata.image ?? undefined}
+                alt=""
+                width={40}
+                height={40}
+                className="border-border rounded-full border"
+              />
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <p className="text-base font-medium">{token?.metadata.symbol}</p>
+                  <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
+                  <CopyButton text={tokenAddress} />
                 </div>
-              ))}
-          </div>
+                <div className="flex items-center gap-3">
+                  <p className="text-positive-foreground">
+                    {getTimeDifference(Number(token?.metadata.created_time))}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <a
+                      target="_blank"
+                      rel="noopener,noreferer"
+                      href={`https://pump.fun/coin/${tokenAddress}`}
+                    >
+                      <Pill className="stroke-muted-foreground size-3" />
+                    </a>
+                    {token?.metadata.twitter && (
+                      <a target="_blank" rel="noopener,noreferer" href={token.metadata.twitter}>
+                        <Image
+                          src="/X.svg"
+                          alt=""
+                          width={16}
+                          height={16}
+                          className="stroke-muted-foreground size-3"
+                        />
+                      </a>
+                    )}
+                    {token?.metadata.telegram && (
+                      <a target="_blank" rel="noopener,noreferer" href={token.metadata.telegram}>
+                        <Telescope className="stroke-muted-foreground size-3" />
+                      </a>
+                    )}
+                    {token?.metadata.website && (
+                      <a target="_blank" rel="noopener,noreferer" href={token.metadata.website}>
+                        <Globe className="stroke-muted-foreground size-3" />
+                      </a>
+                    )}
 
-          <div className="border-border-background flex shrink-0 items-center gap-6 overflow-hidden border-y px-5 py-[10px]">
-            <Button variant="outline">ETH - PERPS</Button>
-            <p>
-              <span className="text-muted-foreground">Price: </span>
-              {formatCurrency(3604.543)}
-            </p>
-            <p>
-              <span className="text-muted-foreground">Total Open Interest: </span>
-              {formatCurrency(3892411.43)}
-            </p>
-            <p>
-              <span className="text-muted-foreground">Funding Rate: </span>
-              <span className="text-destructive-light">{formatPercentage(-12.42)}</span>
-            </p>
-            <p>
-              <span className="text-muted-foreground">Protocol: </span>Hyperliquid
-            </p>
-          </div>
-
-          <div className="flex h-full">
-            <StockChart />
-
-            <div className="border-border-background flex h-full w-[30%] flex-col border-b border-l">
-              <div className="border-border-background flex gap-2 border-b p-3">
-                {tabs.map((tab) => (
-                  <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
-                    {tab}
-                  </TabButton>
-                ))}
+                    <a
+                      target="_blank"
+                      rel="noopener,noreferer"
+                      className="text-muted-foreground! flex items-center text-xs"
+                      href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
+                    >
+                      <Search className="size-3" /> CA
+                    </a>
+                  </div>
+                </div>
               </div>
 
-              <div></div>
+              <Button variant="ghost" size="icon">
+                <ChevronDown className="size-6" />
+              </Button>
             </div>
+
+            <div className="flex gap-5">
+              <div>
+                <p className="text-muted-foreground text-xs">MCap</p>
+                <p className="font-medium">
+                  {formatCurrency(token?.pool.market_cap, { abbreviate: true })}
+                </p>
+              </div>
+              <div>
+                <p className="text-muted-foreground text-xs">Price</p>
+                <p className="font-medium">
+                  {formatCurrency(token?.stats.price, { abbreviate: true, precision: 2 })}
+                </p>
+              </div>
+              <div>
+                <p className="text-muted-foreground text-xs">Liquidity</p>
+                <p className="text-destructive-light font-medium">
+                  {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
+                </p>
+              </div>
+              <div>
+                <p className="text-destructive text-xs">Supply</p>
+                <p className="text-destructive font-medium">
+                  {formatCurrency(token?.pool.volume, { abbreviate: true })}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-primary flex items-center gap-2 p-2.5 font-medium">
+              <Share className="size-4" />
+              Share PnL
+            </p>
           </div>
-        </div>
 
-        <div className="flex h-[40%] flex-col">
-          <div className="flex justify-between px-4 py-[10px]">
-            <TabSwitch
-              role="tableTabs"
-              size="lg"
-              className="w-fit shrink-0"
-              activeTab={activeTableTab}
-              tabs={tableTabs.map((tab) => ({ value: tab, label: tab }))}
-              onChange={setActiveTableTab}
-            />
-
-            <Button className="grid place-content-center p-[10px]!" variant="outline">
-              <Settings size={16} className="stroke-text-secondary" />
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon">
+              <Share2 className="stroke-muted-foreground size-6" />
+            </Button>
+            <Button variant="ghost" size="icon">
+              <Star className="stroke-muted-foreground size-6" />
+            </Button>
+            <Button variant="ghost" size="icon">
+              <Settings2 className="stroke-muted-foreground size-6" />
             </Button>
           </div>
-
-          {activeWallets.length > 0 ? (
-            <OrdersTable withFilters={false} />
-          ) : (
-            <div className="border-border-background grid h-full place-content-center border-t">
-              <LoginDialog />
-            </div>
-          )}
         </div>
-      </div>
 
-      {isDesktop && (
-        <div className="border-border-background flex h-full w-[20%] flex-col border-l">
-          <div className="bg-background-surface flex justify-center gap-2 p-3">
-            <Image alt="" className="border-border size-4 rounded-full border" />
-            <p className="text-primary font-semibold">Hyperliquid</p>
+        <div className="bg-card border-border flex h-[60%] flex-col rounded-md border p-1">
+          <StockChart />
+        </div>
+
+        <TableWrapper className="flex min-h-0 flex-1 flex-col">
+          <div className="border-border border-b">
+            <MainTab
+              role="perps-trader-tab"
+              className="scrollbar-hide w-full overflow-scroll lg:w-fit"
+              activeTab={activeTableTab}
+              onChange={(tab) => setActiveTableTab(tab)}
+              tabs={tableTabs.map((tab) => ({ value: tab, label: tab }))}
+            />
           </div>
 
-          <div className="flex justify-center gap-2 px-4 py-3">
-            <button className="border-primary w-full rounded-full border px-3 py-2 font-semibold">
-              BUY/LONG
-            </button>
-            <button className="border-border w-full rounded-full border px-3 py-2 font-semibold">
-              SELL/SHORT
-            </button>
+          {renderTable()}
+        </TableWrapper>
+      </section>
+
+      <section id="right" className="col-span-4 flex min-h-0 flex-1 flex-col gap-1">
+        <div className="bg-card border-border grid grid-cols-4 rounded-md border p-3">
+          <div className="text-center">
+            <p className="text-xs">5m</p>
+            <Cell value={token?.stats.price_change["5m"]} percentage className="font-medium" />
+          </div>
+          <div className="text-center">
+            <p className="text-xs">1h</p>
+            <Cell value={token?.stats.price_change["1h"]} percentage className="font-medium" />
+          </div>
+          <div className="text-center">
+            <p className="text-xs">6h</p>
+            <Cell value={token?.stats.price_change["6h"]} percentage className="font-medium" />
+          </div>
+          <div className="text-center">
+            <p className="text-xs">24h</p>
+            <Cell value={token?.stats.price_change["24h"]} percentage className="font-medium" />
+          </div>
+        </div>
+
+        <div className="bg-card border-border col-span-4 flex flex-col rounded-md border">
+          <div className="p-2">
+            <TabSwitch
+              activeTab={activeActionTab}
+              onChange={setActiveActionTab}
+              tabs={actionTabs.map((tab) => ({ value: tab, label: tab }))}
+            />
           </div>
 
-          <UnderlineTab
-            activeTab={filterTab}
-            onChange={setFilterTab}
-            tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
-          />
+          <Separator />
 
-          <div className="bg-background-surface flex flex-col gap-2 p-3">
-            <div className="flex justify-between">
-              <p className="text-muted-foreground">Available to trade</p>
-              <p>{formatCurrency(0)}</p>
+          <div className="flex items-center justify-between">
+            <UnderlineTab
+              activeTab={filterTab}
+              onChange={setFilterTab}
+              tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
+            />
+
+            <div className="flex items-center gap-2">
+              <Wallet size={16} />
+              <p className="text-muted-foreground">2 SOL</p>
             </div>
-            <div className="flex justify-between">
-              <p className="text-muted-foreground">Current Position</p>
-              <p>{formatAmount(0)} ETH</p>
-            </div>
           </div>
 
-          <div className="flex flex-col gap-3 px-4 py-3">
-            <p>Price</p>
-            <Input />
-          </div>
-          <div className="flex flex-col gap-3 px-4 py-3">
-            <p>Amount</p>
-            <Input />
-          </div>
-          <div className="flex flex-col gap-3 px-4 py-3">
-            <p>Order Size</p>
-            <Input />
-          </div>
-          <div className="flex flex-col gap-3 px-4 py-3">
-            <p>Leverage</p>
-            <div className="flex items-center gap-4">
-              <Input />
-
-              <div className="w-full">
-                <Slider defaultValue={[33]} max={100} step={1} />
-
-                <div className="mt-1 flex justify-between">
-                  <p className="text-muted-foreground text-xs">0x</p>
-                  <p className="text-primary text-xs">50x</p>
-                </div>
+          <div className="px-3 py-2">
+            <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
+              <p className="text-muted-foreground text-xs">Amount</p>
+              <Input
+                type="number"
+                min={0}
+                placeholder="0.00"
+                step={0.0000000001}
+                className="border-none hover:bg-transparent!"
+                inputClassname="text-2xl font-medium px-0 "
+              />
+              <div className="flex items-center justify-between opacity-50">
+                <p className="text-muted-foreground text-xs">{formatCurrency(222322)}</p>
+                <p className="text-muted-foreground text-xs">
+                  ≈ {formatAmount(223424)} {token?.metadata.symbol}
+                </p>
               </div>
             </div>
-            <div className="border-border-background border-t p-4">
-              <Button className="w-full">Enter Amount</Button>
+
+            <p className="text-muted-foreground mt-2 text-xs">
+              1 {token?.metadata.symbol} ≈ {formatCurrency(202.32)} (<Cell value={23} percentage />)
+            </p>
+
+            <div className="mb-8 grid grid-cols-3 gap-1.5 py-2">
+              {SOL_BUY_AMOUNTS.map((amount) => (
+                <Button key={amount} variant="outline">
+                  <Image
+                    src="/Solana.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="border-border size-4 shrink-0 rounded-full border"
+                  />
+                  {amount}
+                </Button>
+              ))}
             </div>
+
+            <Button className="w-full" onClick={onBuy}>
+              BUY {token?.metadata.symbol}
+            </Button>
+
+            <div className="flex items-center justify-center gap-2 py-2">
+              <div className="text-muted-foreground flex items-center gap-1">
+                <BananaIcon className="size-3 opacity-50" />
+                {formatPercentage(presets[activePreset].slippage)}
+              </div>
+              <Separator orientation="vertical" />
+              <div className="text-muted-foreground flex items-center gap-1">
+                <Fuel className="size-3 opacity-50" />
+                {formatAmount(presets[activePreset].prioFee, { precision: 2 })}
+              </div>
+              <Separator orientation="vertical" />
+              <div className="text-muted-foreground flex items-center gap-1">
+                <HandCoins className="size-3 opacity-50" />
+                {formatAmount(presets[activePreset].bribe, { precision: 2 })}
+              </div>
+              <Separator orientation="vertical" />
+              <div className="text-muted-foreground flex items-center gap-1">
+                {presets[activePreset].antiMEV ? (
+                  <Shield className="size-3 opacity-50" />
+                ) : (
+                  <ShieldOff className="size-3 opacity-50" />
+                )}
+
+                {presets[activePreset].antiMEV ? "On" : "Off"}
+              </div>
+            </div>
+
+            <TabSwitch
+              role="preset-tab"
+              activeTab={activePreset}
+              onChange={(value) => {
+                setActivePreset(value)
+                setShowPresetSettings(value !== activePreset)
+              }}
+              tabs={[
+                { label: "Preset 1", value: TPresetKey.P1 },
+                { label: "Preset 2", value: TPresetKey.P2 },
+                { label: "Preset 3", value: TPresetKey.P3 },
+              ]}
+            />
+
+            {showPresetSettings && (
+              <>
+                <TabSwitch
+                  role="buy-sell-tab"
+                  activeTab={activeTab}
+                  variant="buy-sell"
+                  onChange={setActiveTab}
+                  className="mt-4"
+                  tabs={[
+                    { label: "Buy", value: "buy" },
+                    { label: "Sell", value: "sell" },
+                  ]}
+                />
+
+                <Separator className="my-4" />
+
+                <div className="flex flex-col gap-4">
+                  <div className="flex gap-3">
+                    <div className="flex flex-col gap-2">
+                      <p className="text-muted-foreground flex items-center gap-1 text-xs">
+                        <Fuel size={12} />
+                        Priority Fee
+                      </p>
+                      <Input
+                        disabled={currentPreset.autoFee}
+                        type="number"
+                        suffix={
+                          <Image
+                            src="/Solana.svg"
+                            className="shrink-0"
+                            width={16}
+                            height={16}
+                            alt="Solana"
+                          />
+                        }
+                        value={currentPreset.autoFee ? recommendedFee : currentPreset.prioFee}
+                        onChange={(e) => handleValueChange("prioFee", Number(e.target.value))}
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <p className="text-muted-foreground flex items-center gap-1 text-xs">
+                        <HandCoins size={12} />
+                        Bribe
+                      </p>
+                      <Input
+                        type="number"
+                        suffix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
+                        value={currentPreset.bribe}
+                        onChange={(e) => handleValueChange("bribe", Number(e.target.value))}
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <p className="text-muted-foreground flex items-center gap-1 text-xs">
+                        <BananaIcon size={12} />
+                        Slippage
+                      </p>
+                      <Input
+                        type="number"
+                        value={currentPreset.slippage}
+                        suffix="%"
+                        onChange={(e) => handleValueChange("slippage", Number(e.target.value))}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-5">
+                    <div className="flex items-center gap-2">
+                      <Checkbox
+                        checked={currentPreset.autoFee}
+                        onCheckedChange={(checked) =>
+                          handleValueChange(
+                            "autoFee",
+                            checked === "indeterminate" ? false : checked
+                          )
+                        }
+                      />
+                      <Label className="whitespace-nowrap">Auto Fee</Label>
+                    </div>
+
+                    <Input
+                      type="number"
+                      placeholder="Max Fee"
+                      disabled={!currentPreset.autoFee}
+                      value={currentPreset.maxFee}
+                      suffix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
+                      onChange={(e) =>
+                        handleValueChange(
+                          "maxFee",
+                          e.target.value === "" ? undefined : Number(e.target.value)
+                        )
+                      }
+                    />
+
+                    <div className="flex items-center gap-2">
+                      <p className="text-muted-foreground flex items-center gap-1 whitespace-nowrap">
+                        <ShieldOff className="size-3 shrink-0" />
+                        MEV Protection
+                        <Info className="size-3 shrink-0" />
+                      </p>
+
+                      <Switch
+                        checked={currentPreset.antiMEV}
+                        onCheckedChange={(checked) => handleValueChange("antiMEV", checked)}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </div>
-      )}
+
+        <div className="bg-card border-border col-span-4 flex flex-col rounded-md border">
+          <p className="text-destructive px-3 py-2">Your {token?.metadata.symbol} Stats</p>
+
+          <div className="grid grid-cols-2 p-3">
+            <p className="text-muted-foreground">
+              Bought <Cell value={0} />
+            </p>
+            <p className="text-muted-foreground">
+              Holdings <Cell value={0} />
+            </p>
+            <p className="text-muted-foreground">
+              Sold <Cell value={0} />
+            </p>
+            <p className="text-muted-foreground">
+              PnL <Cell value={0} /> (<Cell value={0} percentage />)
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-card border-border col-span-4 flex flex-col rounded-md border p-3">
+          <p className="">Token Info</p>
+
+          <div className="grid grid-cols-3 gap-4 py-3">
+            <div className="flex flex-col items-center gap-1">
+              <div className="flex items-center gap-1">
+                <UserRoundCheck className="size-3" />
+                <p className="font-medium">{formatPercentage(token?.pool.top_10)}</p>
+              </div>
+              <p className="text-muted-foreground text-xs">Top 10 H.</p>
+            </div>
+
+            <div className="text-destructive flex flex-col items-center gap-1">
+              <div className="flex items-center gap-1">
+                <ChefHat className="size-3" />
+                <p className="font-medium">{formatPercentage(token?.pool.dev_info)}</p>
+              </div>
+              <p className="text-muted-foreground text-xs">Dev H.</p>
+            </div>
+
+            <div className="flex flex-col items-center gap-1">
+              <div className="flex items-center gap-1">
+                <UsersRound className="size-3" />
+                <p className="font-medium">
+                  {formatAmount(token?.stats.holders, { abbreviate: true })}
+                </p>
+              </div>
+              <p className="text-muted-foreground text-xs">Holders</p>
+            </div>
+
+            <div className="flex flex-col items-center gap-1">
+              <div className="flex items-center gap-1">
+                <Flame className="size-3" />
+                <p className="font-medium">{formatPercentage(token?.pool.burnt)}</p>
+              </div>
+              <p className="text-muted-foreground text-xs">LP Burned</p>
+            </div>
+
+            <div className="text-destructive flex flex-col items-center gap-1">
+              <div className="flex items-center gap-1">
+                <Store className="size-3" />
+                <p className="font-medium">{formatPercentage(0)}</p>
+              </div>
+              <p className="text-muted-foreground text-xs">Dex Paid</p>
+            </div>
+
+            <div className="text-destructive flex flex-col items-center gap-1">
+              <div className="flex items-center gap-1">
+                <Origami className="size-3" />
+                <p className="font-medium">{formatPercentage(0)}</p>
+              </div>
+              <p className="text-muted-foreground text-xs">Migrated</p>
+            </div>
+          </div>
+
+          <Separator className="my-4" />
+
+          <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+            <div className="flex items-center gap-1">
+              <File className="size-3" />
+              <p>CA: {tokenAddress.slice(0, 26)}...</p>
+            </div>
+            <CopyButton text={tokenAddress} />
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

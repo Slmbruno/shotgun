@@ -20,6 +20,7 @@
     "./portfolio": "./src/portfolio/index.ts",
     "./trending": "./src/trending/index.ts",
     "./account": "./src/account/index.ts",
+    "./trade": "./src/trade/index.ts",
     "./execution": "./src/execution/index.ts",
     "./affiliates": "./src/affiliates/index.ts"
   },

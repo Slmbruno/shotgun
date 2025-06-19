@@ -16,12 +16,12 @@ import {
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import BuyCell from "~/app/trending/_components/TokensTable/BuyCell"
-import { calculateTimeElapsed } from "~/app/trending/_components/TokensTable/columns"
 import TradeBar from "~/app/trending/_components/TradeBar"
 import { Button, Image, Input } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
@@ -85,9 +85,7 @@ function GemCard({ data }: { data: Gem }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <p className="text-positive-foreground">
-              {calculateTimeElapsed(Number(data.createdAt))}
-            </p>
+            <p className="text-positive-foreground">{getTimeDifference(Number(data.createdAt))}</p>
             <div className="flex items-center gap-2">
               <a
                 target="_blank"
