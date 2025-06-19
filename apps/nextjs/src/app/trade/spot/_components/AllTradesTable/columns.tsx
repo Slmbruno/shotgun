@@ -1,18 +1,20 @@
 import { createColumnHelper } from "@tanstack/react-table"
-
-import { SpotTradingTrade } from "node_modules/@shotgun/hooks/src/trade/useTokenTradesQuery"
+import { ArrowUpRight, Filter } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 
-import { getTimeDifference } from "@shotgun/utils"
+import { cn, getTimeDifference } from "@shotgun/utils"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
-const columnHelper = createColumnHelper<SpotTradingTrade>()
+import { SpotTradingTradeWithMaxValue } from "."
+
+const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
 
 export const columns = [
   columnHelper.display({
     header: "Age",
-    cell: ({ row }) => <p>{getTimeDifference(row.original.time)}</p>,
+    cell: ({ row }) => <p>{getTimeDifference(row.original.time / 1000)}</p>,
   }),
   columnHelper.display({
     header: "Type",
@@ -32,25 +34,41 @@ export const columns = [
 
   columnHelper.display({
     header: "Token Amount",
-    cell: ({ row }) => <Cell value={row.original.amount} colorCoded={false} precision={2} />,
+    cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
   columnHelper.display({
     header: "Total USD",
     cell: ({ row }) => (
-      <div className="flex flex-col gap-1 text-end">
-        <Cell value={row.original.volume} decimals={2} className="text-base font-medium" />
+      <div className={cn("flex size-full items-center bg-gradient-to-r")}>
+        <span
+          style={{
+            width: `${(row.original.volume / row.original.maxValue) * 100}%`,
+          }}
+          className={cn(
+            "absolute top-0 left-0 h-full bg-gradient-to-r",
+            row.original.type === "buy"
+              ? "from-positive/[0.01] to-positive/10"
+              : "from-destructive/[0.01] to-destructive/10"
+          )}
+        />
         <Cell
-          value={row.original.volume_sol}
+          value={row.original.volume}
           decimals={2}
-          percentage
-          className="text-xs opacity-60"
+          className={cn(row.original.type === "buy" ? "text-positive" : "text-destructive")}
         />
       </div>
     ),
   }),
 
   columnHelper.display({
-    header: "TRADERS",
-    cell: ({ row }) => <p>{row.original.wallet}</p>,
+    header: "Trader",
+    cell: ({ row }) => (
+      <div className="flex items-center gap-2.5">
+        <p>{formatAddress(row.original.wallet)}</p>
+
+        <Filter className="text-destructive! size-4" />
+        <ArrowUpRight className="text-destructive! size-4" />
+      </div>
+    ),
   }),
 ]

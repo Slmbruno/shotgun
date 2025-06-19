@@ -1,17 +1,15 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Filter, Star } from "lucide-react"
 
-import { TokenInfo } from "node_modules/@shotgun/hooks/src/trade/useGetTokenInfo"
-import { TopTrader } from "node_modules/@shotgun/hooks/src/trade/useTopTradersQuery"
-
 import { Cell } from "~/components/tableCells"
 import { Button } from "~/components/ui"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
+import { TopTraderWithTokenInfo } from "."
 import RemainingCell from "../Cells/RemainingCell"
 
-const columnHelper = createColumnHelper<TopTrader & TokenInfo>()
+const columnHelper = createColumnHelper<TopTraderWithTokenInfo>()
 
 export const columns = [
   columnHelper.display({
@@ -42,7 +40,8 @@ export const columns = [
       <div>
         <Cell value={row.original.bought} colorCoded={false} className="text-destructive" />
         <p className="text-muted-foreground">
-          {formatAmount(row.original.bought, { abbreviate: true })} {row.original.metadata.symbol}
+          {formatAmount(row.original.bought, { abbreviate: true })}{" "}
+          {row.original.tokenInfo?.metadata.symbol}
         </p>
       </div>
     ),
@@ -53,7 +52,8 @@ export const columns = [
       <div>
         <Cell value={row.original.sold} colorCoded={false} className="text-destructive" />
         <p className="text-muted-foreground">
-          {formatAmount(row.original.sold, { abbreviate: true })} {row.original.metadata.symbol}
+          {formatAmount(row.original.sold, { abbreviate: true })}{" "}
+          {row.original.tokenInfo?.metadata.symbol}
         </p>
       </div>
     ),

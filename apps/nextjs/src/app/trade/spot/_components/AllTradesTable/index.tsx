@@ -19,10 +19,16 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import { cn } from "@shotgun/utils"
+
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
+
+export type SpotTradingTradeWithMaxValue = SpotTradingTrade & {
+  maxValue: number
+}
 
 interface Props {
   address: string
@@ -49,13 +55,20 @@ const AllTradesTable = ({ address }: Props) => {
     nextCursor: "",
   })
 
+  const maxUSDValue = useMemo(() => {
+    return Math.max(...(tableData?.trades.map((trade) => trade.volume) ?? []))
+  }, [tableData])
+
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(10).fill({}) as SpotTradingTrade[]
+      return Array(10).fill({}) as SpotTradingTradeWithMaxValue[]
     }
 
-    return tableData?.trades ?? []
-  }, [isLoading, tableData])
+    return tableData?.trades.map((trade) => ({ ...trade, maxValue: maxUSDValue })) ?? []
+  }, [isLoading, maxUSDValue, tableData?.trades])
+
+  console.log(maxUSDValue)
+  console.log(data)
 
   const columnsData = useMemo(
     () =>
@@ -65,7 +78,7 @@ const AllTradesTable = ({ address }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<SpotTradingTrade>({
+  const table = useReactTable<SpotTradingTradeWithMaxValue>({
     data,
     columns: columnsData,
     state: { columnVisibility },
@@ -82,7 +95,13 @@ const AllTradesTable = ({ address }: Props) => {
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead key={header.id} header={header} className="flex-1" />
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn(header.id === "Age" || header.id === "Type" ? "w-16" : "flex-1", {
+                    "justify-end": header.id === "Trader",
+                  })}
+                />
               ))}
             </HeaderTableRow>
           ))}
@@ -95,7 +114,16 @@ const AllTradesTable = ({ address }: Props) => {
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className="flex-1">
+                  <TableCell
+                    key={cell.id}
+                    className={cn(
+                      "relative",
+                      cell.column.id === "Age" || cell.column.id === "Type" ? "w-16" : "flex-1",
+                      {
+                        "justify-end": cell.column.id === "Trader",
+                      }
+                    )}
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

@@ -58,7 +58,7 @@
   --chartprimary-4: hsla(96 47% 42% / 1);
   --chartprimary-5: hsla(97 23% 29% / 1);
   --chartprimary-6: hsla(97 30% 88% / 1);
-  --destructive: hsla(359 56% 51% / 1);
+  --destructive: hsla(351 95% 71% / 1);
   --destructive-foreground: hsla(360 74% 65% / 1);
   --foreground: hsla(0 0% 98% / 1);
   --input: hsla(0 0% 98% / 0.12);
@@ -66,7 +66,7 @@
   --muted-foreground: hsla(140 2% 70% / 1);
   --popover: hsla(140 4% 16% / 1);
   --popover-foreground: hsla(0 0% 98% / 1);
-  --positive: hsla(96 65% 31% / 1);
+  --positive: hsla(115 54% 65% / 1);
   --positive-foreground: hsla(96 61% 70% / 1);
   --primary: hsla(115 54% 65% / 1);
   --chart-fill-primary: hsla(87 100% 55% / 0.1);

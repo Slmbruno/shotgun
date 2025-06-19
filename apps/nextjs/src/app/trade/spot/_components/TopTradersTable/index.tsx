@@ -27,9 +27,10 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 
+export type TopTraderWithTokenInfo = TopTrader & { tokenInfo: TokenInfo | undefined }
 interface Props {
   address: string
-  tokenData?: TokenInfo
+  tokenData: TokenInfo | undefined
 }
 
 const TopTradersTable = ({ address, tokenData }: Props) => {
@@ -54,10 +55,10 @@ const TopTradersTable = ({ address, tokenData }: Props) => {
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(10).fill({}) as (TopTrader & TokenInfo)[]
+      return Array(10).fill({}) as TopTraderWithTokenInfo[]
     }
 
-    return tableData?.map((e) => ({ ...e, ...tokenData })) ?? []
+    return tableData?.map((e) => ({ ...e, tokenInfo: tokenData })) ?? []
   }, [isLoading, tableData, tokenData])
 
   const columnsData = useMemo(
@@ -68,7 +69,7 @@ const TopTradersTable = ({ address, tokenData }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<TopTrader & TokenInfo>({
+  const table = useReactTable<TopTraderWithTokenInfo>({
     data,
     columns: columnsData,
     state: { columnVisibility },
