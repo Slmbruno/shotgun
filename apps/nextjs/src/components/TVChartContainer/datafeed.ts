@@ -8,27 +8,30 @@ import type {
 const transport = new hl.HttpTransport()
 const infoClient = new hl.InfoClient({ transport })
 
-// const websocketTransport = new hl.WebSocketTransport()
-// const subscriptionClient = new hl.SubscriptionClient({ transport: websocketTransport })
+// resolutions supported by hyperliquid
+type HyperliquidResolutions = hl.CandleSnapshotParameters["interval"]
+
+const RESOLUTIONS_MAP = {
+  "1": "1m",
+  "3": "3m",
+  "5": "5m",
+  "15": "15m",
+  "30": "30m",
+  "60": "1h",
+  "120": "2h",
+  "240": "4h",
+  "480": "8h",
+  "720": "12h",
+  "1D": "1d",
+  "3D": "3d",
+  "1W": "1w",
+  "1M": "1M",
+} as Record<ResolutionString, HyperliquidResolutions>
 
 export const datafeed: IBasicDataFeed = {
   onReady: (callback) => {
     callback({
-      supported_resolutions: [
-        "1",
-        "2",
-        "5",
-        "15",
-        "30",
-        "60",
-        "120",
-        "240",
-        "360",
-        "720",
-        "1D",
-        "1W",
-        "1M",
-      ] as ResolutionString[],
+      supported_resolutions: Object.keys(RESOLUTIONS_MAP) as ResolutionString[],
       supports_marks: true,
       supports_timescale_marks: false,
     })
@@ -46,11 +49,18 @@ export const datafeed: IBasicDataFeed = {
     console.log("HERE")
     console.log(symbolInfo)
 
+    const hlInterval = RESOLUTIONS_MAP[resolution]
+
+    if (!hlInterval) {
+      throw new Error("Invalid resolution")
+    }
+
     try {
       const data = await infoClient.candleSnapshot({
         coin: symbolInfo.name,
-        interval: "1h",
-        startTime: Math.floor(Date.now() / 1000) - 3600,
+        interval: hlInterval,
+        startTime: periodParams.from * 1000,
+        endTime: periodParams.to * 1000,
       })
 
       void onHistoryCallback(
@@ -116,18 +126,6 @@ export const datafeed: IBasicDataFeed = {
       has_intraday: true,
       description: `${symbolName}USD`,
       type: "crypto",
-      supported_resolutions: [
-        "1",
-        "2",
-        "5",
-        "15",
-        "30",
-        "60",
-        "120",
-        "240",
-        "360",
-        "720",
-      ] as ResolutionString[],
       pricescale: 100,
       ticker: symbolName,
       exchange: "Hyperliquid",
