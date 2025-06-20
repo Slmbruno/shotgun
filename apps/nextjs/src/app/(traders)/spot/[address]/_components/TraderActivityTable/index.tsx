@@ -42,7 +42,6 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     walletAddress: traderAddress ?? address,
     chain: ChainKeys.SOLANA,
-    limit: PAGE_SIZE,
   })
 
   const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
@@ -63,7 +62,7 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
       return Array(PAGE_SIZE).fill({}) as TradeActivity[]
     }
 
-    return data?.pages.flatMap((page) => page) ?? []
+    return data?.pages.flatMap((page) => page.swapActions) ?? []
   }, [data?.pages, isLoading])
 
   const columnsData = useMemo(

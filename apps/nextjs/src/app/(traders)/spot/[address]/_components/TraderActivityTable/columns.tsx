@@ -20,7 +20,7 @@ export const columns = [
     header: () => <DateHeader tableId="trader-activity-table" />,
     enableSorting: false,
     cell: ({ row }) => (
-      <DateCell timestamp={row.original.block_time} tableId="trader-activity-table" />
+      <DateCell timestamp={row.original.block_time / 1000} tableId="trader-activity-table" />
     ),
   }),
   columnHelper.display({

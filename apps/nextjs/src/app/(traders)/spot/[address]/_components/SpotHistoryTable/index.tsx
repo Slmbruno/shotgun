@@ -42,7 +42,6 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
     walletAddress,
     tokenAddress,
     chain: ChainKeys.SOLANA,
-    limit: PAGE_SIZE,
   })
 
   const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
@@ -70,7 +69,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
       return Array(PAGE_SIZE).fill({}) as TradeActivity[]
     }
 
-    return data?.pages.flatMap((page) => page) ?? []
+    return data?.pages.flatMap((page) => page.swapActions) ?? []
   }, [data?.pages, isLoading])
 
   const table = useReactTable<TradeActivity>({
