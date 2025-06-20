@@ -8,8 +8,14 @@ import type {
 const transport = new hl.HttpTransport()
 const infoClient = new hl.InfoClient({ transport })
 
+const websocketTransport = new hl.WebSocketTransport()
+const subscriptionClient = new hl.SubscriptionClient({ transport: websocketTransport })
+
 // resolutions supported by hyperliquid
 type HyperliquidResolutions = hl.CandleSnapshotParameters["interval"]
+
+// track subscriptions with a Map to handle multiple symbols/resolutions
+const subscriptions = new Map<string, hl.Subscription>()
 
 const RESOLUTIONS_MAP = {
   "1": "1m",
@@ -80,7 +86,7 @@ export const datafeed: IBasicDataFeed = {
       void onErrorCallback(error instanceof Error ? error.message : "Failed to fetch bars")
     }
   },
-  getMarks(symbolInfo, from, to, onDataCallback) {
+  getMarks(symbolInfo, _from, _to, onDataCallback) {
     infoClient
       .userFills({
         // TODO: remove this hardcoded value
@@ -103,15 +109,38 @@ export const datafeed: IBasicDataFeed = {
             })
         )
       })
-      .catch((error) => {
-        console.log(error)
+      .catch(() => {
+        // do nothing
       })
   },
-  subscribeBars() {
-    return
+  subscribeBars: async (symbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
+    const hlInterval = RESOLUTIONS_MAP[resolution]
+
+    if (!hlInterval) {
+      throw new Error("Invalid resolution")
+    }
+
+    const sub = await subscriptionClient.candle(
+      {
+        coin: symbolInfo.name,
+        interval: hlInterval,
+      },
+      (data) => {
+        onRealtimeCallback({
+          time: data.t,
+          open: Number(data.o),
+          high: Number(data.h),
+          low: Number(data.l),
+          close: Number(data.c),
+          volume: Number(data.v),
+        })
+      }
+    )
+
+    subscriptions.set(listenerGuid, sub)
   },
-  unsubscribeBars() {
-    return
+  unsubscribeBars(listenerGuid) {
+    subscriptions.get(listenerGuid)?.unsubscribe()
   },
   searchSymbols: () => {
     return
