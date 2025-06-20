@@ -156,7 +156,7 @@ const AccountTable = ({
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   return (
-    <div className="flex max-h-[500px] flex-col overflow-hidden">
+    <div className="flex flex-col overflow-hidden">
       <div className="flex justify-between px-4 py-[10px]">
         <UnderlineTab
           role="ordersFilter"
@@ -1647,7 +1647,7 @@ export default function TradeClient() {
             </div>
           </div>
 
-          <Card className="flex h-3/10 flex-col">
+          <Card className="flex h-[400px] flex-col">
             <AccountTable allMids={allMidsData} webData2={webData2} />
           </Card>
         </div>
