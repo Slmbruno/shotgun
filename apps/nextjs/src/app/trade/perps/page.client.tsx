@@ -825,6 +825,7 @@ const ActionsContainer = ({
       <div className="mt-6 flex flex-col gap-3 px-4 py-3">
         <Button
           className="w-full"
+          variant={intent === "long" ? "default" : "destructive"}
           disabled={!isFormValid}
           onClick={async () => {
             const size =
