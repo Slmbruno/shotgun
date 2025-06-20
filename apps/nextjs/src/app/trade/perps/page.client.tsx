@@ -109,14 +109,15 @@ const tableTabs = [
     key: "tradeHistory",
     label: "Trade History",
   },
-  {
-    key: "topTraders",
-    label: "Top Traders",
-  },
-  {
-    key: "topOpenPositions",
-    label: "Top Open Positions",
-  },
+  // TODO: add more tabs and relevant data
+  // {
+  //   key: "topTraders",
+  //   label: "Top Traders",
+  // },
+  // {
+  //   key: "topOpenPositions",
+  //   label: "Top Open Positions",
+  // },
 ] as const
 type TableTab = (typeof tableTabs)[number]["key"]
 
@@ -132,12 +133,30 @@ const AccountTable = ({
 }) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
+  const [userFills, setUserFills] = useState<hl.WsUserFills>()
+
+  // TODO: improve this
+  // there's a bug where subscriptions might not be unsubscribed due to async
+  useEffect(() => {
+    let sub: hl.Subscription | null = null
+
+    const subscribe = async () => {
+      sub = await subscriptionClient.userFills({ user: wallet.address }, (data) => {
+        setUserFills(data)
+      })
+    }
+
+    void subscribe()
+
+    return () => void sub?.unsubscribe()
+  }, [wallet.address])
+
   const { formatCurrency } = useCurrencyFormatter()
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   return (
-    <div>
+    <div className="flex max-h-[500px] flex-col overflow-hidden">
       <div className="flex justify-between px-4 py-[10px]">
         <UnderlineTab
           role="ordersFilter"
@@ -146,11 +165,11 @@ const AccountTable = ({
           tabs={tableTabs.map((tab) => {
             let label = tab.label
 
-            if (tab.key === "openPositions") {
-              label += ` (${webData2?.clearinghouseState.assetPositions.length})`
+            if (tab.key === "openPositions" && webData2?.clearinghouseState) {
+              label += ` (${webData2.clearinghouseState.assetPositions.length})`
             }
 
-            if (tab.key === "limitOrders") {
+            if (tab.key === "limitOrders" && webData2?.clearinghouseState) {
               label += ` (${webData2?.openOrders.length})`
             }
 
@@ -340,21 +359,6 @@ const AccountTable = ({
       )}
 
       {activeTableTab === "limitOrders" && (
-        // <div>
-        //   {openOrdersQuery.data?.map((order) => {
-        //     return (
-        //       <div
-        //         key={order.oid}
-        //         className={cn("text-sm", {
-        //           "text-primary": order.side === "B",
-        //           "text-destructive": order.side === "A",
-        //         })}
-        //       >
-        //         {order.coin} Side: {order.side} Size: {order.sz}
-        //       </div>
-        //     )
-        //   })}
-        // </div>
         <div>
           <table className="w-full">
             <thead>
@@ -403,13 +407,56 @@ const AccountTable = ({
         </div>
       )}
 
-      {/* {activeWallets.length > 0 ? (
-              <OrdersTable withFilters={false} />
-            ) : (
-              <div className="border-border grid h-full place-content-center border-t">
-                <LoginDialog />
-              </div>
-            )} */}
+      {activeTableTab === "tradeHistory" && (
+        <div className="overflow-auto">
+          <table className="w-full">
+            <thead>
+              <tr>
+                <th className="p-2 text-left">Date</th>
+                <th className="p-2 text-left">Asset</th>
+                <th className="p-2 text-left">Type</th>
+                <th className="p-2 text-left">Size</th>
+                <th className="p-2 text-left">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {userFills?.fills
+                .sort((a, b) => b.time - a.time)
+                .map((entry, index) => {
+                  return (
+                    <tr key={`${entry.oid}_${index}`}>
+                      <td className="p-2">{formatDistanceToNow(entry.time)} ago</td>
+                      <td className="p-2">
+                        <div className="flex items-center gap-x-2">
+                          <img src={getAssetLogoHyperliquid(entry.coin)} className="h-5 w-5" />
+                          <div>
+                            <div className="font-medium">{entry.coin}</div>
+                            {/* <div className="text-muted-foreground medium text-xs">
+                          {entry.position.leverage.value}x
+                        </div> */}
+                          </div>
+                        </div>
+                      </td>
+                      <td className="p-2">
+                        <Badge
+                          className="inline-flex font-semibold uppercase"
+                          variant={entry.side === "A" ? "destructive" : "positive"}
+                        >
+                          {entry.side === "A" ? "Buy" : "Sell"}
+                        </Badge>
+                      </td>
+                      <td className="p-2 text-[var(--side-color)]">
+                        {entry.sz} {entry.coin}
+                      </td>
+
+                      <td className="p-2">{formatCurrency(entry.px)}</td>
+                    </tr>
+                  )
+                })}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   )
 }
@@ -496,12 +543,15 @@ const ActionsContainer = ({
 
   const { formatCurrency } = useCurrencyFormatter()
 
+  const leverage = activeAssetData?.leverage.value ?? 1
+
   const availableToTrade =
     intent === "long"
       ? Number(activeAssetData?.availableToTrade[0] ?? 0)
       : Number(activeAssetData?.availableToTrade[1] ?? 0)
 
-  const leverage = activeAssetData?.leverage.value ?? 1
+  const availableToTradeLeverageAdjusted = availableToTrade * leverage
+
   const derivedPrice = filterTab === "Limit" ? price : midPrice
 
   // if the asset is base (BTC, ETH, etc) then we want to display the size in base
@@ -553,6 +603,8 @@ const ActionsContainer = ({
   // this might need to be updated to do additional validation checks like balances etc
   const isFormValid =
     filterTab === "Market" ? Number(amount) > 0 : Number(amount) > 0 && Number(price) > 0
+
+  const notEnoughMargin = Number(amount) > availableToTradeLeverageAdjusted
 
   return (
     // TODO: This section was sligthly shrinked vs figma spec as it looks better imo
@@ -673,8 +725,8 @@ const ActionsContainer = ({
 
         <div className="mt-4 mb-8 w-full">
           <Slider
-            max={availableToTrade}
-            step={availableToTrade / 50}
+            max={availableToTradeLeverageAdjusted}
+            step={availableToTradeLeverageAdjusted / 50}
             onValueChange={(v) => {
               if (v[0] === undefined) return
 
@@ -697,36 +749,44 @@ const ActionsContainer = ({
             <button
               className={cn(
                 "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
-                Number(amount) >= 0.25 * availableToTrade && "text-foreground"
+                Number(amount) >= 0.25 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
-              onClick={() => setAmount((0.25 * availableToTrade).toFixed(maxSizeInputDecimals))}
+              onClick={() =>
+                setAmount((0.25 * availableToTradeLeverageAdjusted).toFixed(maxSizeInputDecimals))
+              }
             >
               25%
             </button>
             <button
               className={cn(
                 "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
-                Number(amount) >= 0.5 * availableToTrade && "text-foreground"
+                Number(amount) >= 0.5 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
-              onClick={() => setAmount((0.5 * availableToTrade).toFixed(maxSizeInputDecimals))}
+              onClick={() =>
+                setAmount((0.5 * availableToTradeLeverageAdjusted).toFixed(maxSizeInputDecimals))
+              }
             >
               50%
             </button>
             <button
               className={cn(
                 "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
-                Number(amount) >= 0.75 * availableToTrade && "text-foreground"
+                Number(amount) >= 0.75 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
-              onClick={() => setAmount((0.75 * availableToTrade).toFixed(maxSizeInputDecimals))}
+              onClick={() =>
+                setAmount((0.75 * availableToTradeLeverageAdjusted).toFixed(maxSizeInputDecimals))
+              }
             >
               75%
             </button>
             <button
               className={cn(
                 "text-muted-foreground absolute right-0 text-xs transition-all",
-                Number(amount) === availableToTrade && "text-foreground"
+                Number(amount) === availableToTradeLeverageAdjusted && "text-foreground"
               )}
-              onClick={() => setAmount(availableToTrade.toFixed(maxSizeInputDecimals))}
+              onClick={() =>
+                setAmount(availableToTradeLeverageAdjusted.toFixed(maxSizeInputDecimals))
+              }
             >
               100%
             </button>
@@ -826,7 +886,7 @@ const ActionsContainer = ({
         <Button
           className="w-full"
           variant={intent === "long" ? "default" : "destructive"}
-          disabled={!isFormValid}
+          disabled={!isFormValid || notEnoughMargin}
           onClick={async () => {
             const size =
               orderDisplayAsset === "base"
@@ -893,7 +953,9 @@ const ActionsContainer = ({
             }
           }}
         >
-          {intent === "long" ? "Long" : "Short"} {assetName} {leverage}x
+          {notEnoughMargin
+            ? "Not Enough Margin"
+            : `${intent === "long" ? "Long" : "Short"} ${assetName} ${leverage}x`}
         </Button>
       </div>
       <div className="bg-background-surface flex flex-col gap-2 p-3">
@@ -1490,19 +1552,6 @@ export default function TradeClient() {
     hyperliquidMetaQuery.data?.find((entry) => entry.name === selectedAsset) ??
     hyperliquidMetaQuery.data?.[0] ??
     null
-
-  // const candleSnapshotQuery = useQuery({
-  //   queryKey: ["candleSnapshot", derivedAsset?.name],
-  //   queryFn: derivedAsset
-  //     ? () => {
-  //         return infoClient.candleSnapshot({
-  //           coin: derivedAsset.name,
-  //           interval: "1h",
-  //           startTime: Math.floor(Date.now() / 1000) - 3600,
-  //         })
-  //       }
-  //     : skipToken,
-  // })
 
   const { formatCurrency } = useCurrencyFormatter()
 
