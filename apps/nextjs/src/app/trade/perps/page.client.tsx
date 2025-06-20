@@ -1239,22 +1239,26 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
               </tr>
             </thead>
             <tbody>
-              {coinTrades?.map((entry) => {
-                return (
-                  <tr key={entry.tid} className="font-mono text-xs">
-                    <td
-                      className={cn("px-2", {
-                        "text-destructive": entry.side === "A",
-                        "text-primary": entry.side === "B",
-                      })}
-                    >
-                      {entry.px}
-                    </td>
-                    <td className="px-2">{entry.sz}</td>
-                    <td className="px-2 text-right">{formatDate(entry.time, "k:mm:ss")}</td>
-                  </tr>
-                )
-              })}
+              {coinTrades
+                // filtering for 30 trades to avoid performance issues due to rendering long lists
+                // if we need to display more in the future with scroll we need virtualization
+                ?.filter((_, index) => index < 30)
+                .map((entry) => {
+                  return (
+                    <tr key={entry.tid} className="font-mono text-xs">
+                      <td
+                        className={cn("px-2", {
+                          "text-destructive": entry.side === "A",
+                          "text-primary": entry.side === "B",
+                        })}
+                      >
+                        {entry.px}
+                      </td>
+                      <td className="px-2">{entry.sz}</td>
+                      <td className="px-2 text-right">{formatDate(entry.time, "k:mm:ss")}</td>
+                    </tr>
+                  )
+                })}
             </tbody>
           </table>
         </div>
