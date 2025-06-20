@@ -28,7 +28,7 @@ export const columns = [
     cell: ({ row }) => <p className="text-muted-foreground">{row.original.total_trades}</p>,
   }),
   columnHelper.accessor("last_trade", {
-    id: "Last Trade",
+    id: "last_action_timestamp",
     header: "Last Trade",
     cell: ({ row }) => (
       <p className="text-muted-foreground">

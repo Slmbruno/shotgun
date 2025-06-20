@@ -14,6 +14,7 @@ export type TokenInfo = {
     image: string
     website: string
     twitter: string
+    decimals: number
     telegram: string
     created_time: number
   }
@@ -33,7 +34,7 @@ export type TokenInfo = {
     txns: number
   }
   pool: {
-    id: string
+    address: string
     liquidity: number
     market_cap: number
     volume: number
@@ -42,9 +43,10 @@ export type TokenInfo = {
     blacklist: boolean
     burnt: number
     top_10: number
-    insiders: null
-    dev_info: null
-    initial_liquidity: null
+    insiders_holding: number | null
+    dev_address: string | null
+    dev_holding: number | null
+    initial_liquidity: number | null
   }
   risk: {
     rugged: false
@@ -54,6 +56,7 @@ export type TokenInfo = {
       description: string
       level: string
       score: number
+      value: number
     }[]
   }
 }

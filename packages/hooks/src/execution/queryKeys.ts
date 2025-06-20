@@ -8,7 +8,6 @@ export const queryKeys = {
     "importPrivateKeyMutations",
     args,
   ],
-  getSolPrice: ["getSolPrice"],
   getTokensSearch: (query: string) => ["getTokensSearch", query],
   getTokenSearchByTokenAddress: (tokenAddress: string) => [
     "getTokenSearchByTokenAddress",

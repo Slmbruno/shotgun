@@ -103,9 +103,7 @@ const SpotTraderPage = () => {
         )
 
       case "Trader Activity":
-        return (
-          <TraderActivityTable traderAddress={"Hdc1HbX5LyEmnG8xzJHUuc8dM39iN3HF1gVJV5JxgHwN"} />
-        )
+        return <TraderActivityTable traderAddress={selectedWallet} />
       default:
         return (
           <div className="text-muted-foreground grid size-full place-content-center rounded-lg bg-white/[0.02]">

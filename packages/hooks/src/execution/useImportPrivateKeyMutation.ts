@@ -20,7 +20,7 @@ const useImportPrivateKeyMutation = (baseUrl: string) => {
     mutationFn: async ({ private_key, wallet_name }) => {
       const url = new URL(`${baseUrl}/users/me/import-private-key`)
 
-      url.searchParams.set("private_key", private_key)
+      url.searchParams.set("private_key", btoa(private_key))
       url.searchParams.set("wallet_name", wallet_name)
 
       const res = await fetch(url.toString(), {

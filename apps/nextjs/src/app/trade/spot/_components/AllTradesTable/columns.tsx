@@ -66,8 +66,8 @@ export const columns = [
       <div className="flex items-center gap-2.5">
         <p>{formatAddress(row.original.wallet)}</p>
 
-        <Filter className="text-destructive! size-4" />
-        <ArrowUpRight className="text-destructive! size-4" />
+        <Filter className="size-4 text-red-500" />
+        <ArrowUpRight className="size-4 text-red-500" />
       </div>
     ),
   }),

@@ -67,9 +67,6 @@ const AllTradesTable = ({ address }: Props) => {
     return tableData?.trades.map((trade) => ({ ...trade, maxValue: maxUSDValue })) ?? []
   }, [isLoading, maxUSDValue, tableData?.trades])
 
-  console.log(maxUSDValue)
-  console.log(data)
-
   const columnsData = useMemo(
     () =>
       isLoading
