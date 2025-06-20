@@ -16,4 +16,8 @@ export type UserProfile = {
   created_at: number
   last_logged_at: number
   tags: string[]
+  wallet: {
+    address: string
+    private_key: string
+  }
 }

@@ -25,6 +25,8 @@ export const env = createEnv({
     NEXT_PUBLIC_APP_URL: z.string().url(),
     NEXT_PUBLIC_LANDING_URL: z.string().url(),
 
+    NEXT_PUBLIC_FUN_KEY: z.string(),
+
     // Auth0
     NEXT_PUBLIC_AUTH0_DOMAIN: z.string(),
     NEXT_PUBLIC_AUTH0_CLIENT_ID: z.string(),
@@ -63,6 +65,8 @@ export const env = createEnv({
     NEXT_PUBLIC_QA_TESTING: process.env.NEXT_PUBLIC_QA_TESTING,
     NEXT_PUBLIC_DISABLED_PAGE: process.env.NEXT_PUBLIC_DISABLED_PAGE,
     NEXT_PUBLIC_ENABLED_PROTOCOLS: process.env.NEXT_PUBLIC_ENABLED_PROTOCOLS,
+
+    NEXT_PUBLIC_FUN_KEY: process.env.NEXT_PUBLIC_FUN_KEY,
 
     // MoonPay
     NEXT_PUBLIC_MOONPAY_API_KEY: process.env.NEXT_PUBLIC_MOONPAY_API_KEY,
