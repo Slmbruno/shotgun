@@ -71,6 +71,7 @@ export const spotTierLabelMap = {
   [SpotTier.DAY]: "1 d",
   [SpotTier.WEEK]: "7 d",
   [SpotTier.MONTH]: "30 d",
+  [SpotTier.ALL_TIME]: "All Time",
 }
 
 export const tierLabelMap = {
