@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { AlertTriangle, Download, Eye, EyeOff, Key } from "lucide-react"
 
-import { useExportWalletMnemonicQuery } from "@shotgun/hooks/execution"
+import { useExportPrivateKeyQuery } from "@shotgun/hooks/execution"
 
 import { Button } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -34,7 +34,7 @@ const DEFAULT_PK =
 const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
   const [showPrivateKey, setShowPrivateKey] = useState(false)
 
-  const { data } = useExportWalletMnemonicQuery(executionApiBaseUrl, { wallet_id: wallet.id })
+  const { data } = useExportPrivateKeyQuery(executionApiBaseUrl)
 
   return (
     <Dialog>
@@ -87,7 +87,7 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
               </Button>
             </div>
             <div className="border-border flex justify-between rounded-md border p-2">
-              {showPrivateKey ? data?.detail : DEFAULT_PK} <CopyButton text={data?.detail ?? ""} />
+              {showPrivateKey ? data : DEFAULT_PK} <CopyButton text={data ?? ""} />
             </div>
           </div>
 

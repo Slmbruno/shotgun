@@ -147,7 +147,7 @@ const Swap = () => {
 
     return {
       wallet_address: swapWallet,
-      amount: sellAmount,
+      amount: sellAmount * 10 ** sellToken.decimals,
       from_token: sellToken.address === PULSAR_SOL_ADDRESS ? SOL_ADDRESS : sellToken.address,
       to_token: buyToken.address === PULSAR_SOL_ADDRESS ? SOL_ADDRESS : buyToken.address,
       slippage: presets[activePreset].slippage,

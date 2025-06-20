@@ -6,21 +6,13 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
 
-export type GetUserWalletsQueryArgs = {
-  orgId: string
-  userId: string
-}
-
 const useGetUserWalletsQuery = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id) ?? ""
-  const userId = useAccountStore((s) => s.profile?.execution?.user_id) ?? ""
-
   return useQuery<Wallet[]>({
-    queryKey: queryKeys.getUserWallets({ orgId, userId }),
+    queryKey: queryKeys.getUserWallets,
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/orgs/${orgId}/users/${userId}/wallets`)
+      const url = new URL(`${baseUrl}/users/me/wallets`)
 
       const res = await fetch(url.toString(), {
         headers: {
@@ -32,7 +24,7 @@ const useGetUserWalletsQuery = (baseUrl: string) => {
 
       return handleApiResponse(res)
     },
-    enabled: !!authToken && !!orgId && !!userId,
+    enabled: !!authToken,
   })
 }
 

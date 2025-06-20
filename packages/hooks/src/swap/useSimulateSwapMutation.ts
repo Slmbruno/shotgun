@@ -22,12 +22,9 @@ type Params = {
 const useSwapMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id ?? "")
-  const userId = useAccountStore((s) => s.profile?.execution?.user_id ?? "")
-
   return useMutation<Response, ExecutionApiError, Params>({
     mutationFn: async ({ wallet_address, from_token, to_token, amount, slippage }) => {
-      const url = new URL(`${baseUrl}/orgs/${orgId}/users/${userId}/swap/simulate`)
+      const url = new URL(`${baseUrl}/swap/simulate`)
 
       url.searchParams.set("wallet_address", wallet_address)
       url.searchParams.set("from_token", from_token)

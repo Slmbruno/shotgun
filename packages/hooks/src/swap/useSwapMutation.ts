@@ -6,8 +6,6 @@ import { executeSwap, SwapArgs, SwapResponse } from "./utils"
 
 const useSwapMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken) ?? ""
-  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id) ?? ""
-  const userId = useAccountStore((s) => s.profile?.execution?.user_id) ?? ""
   const selectedPreset = useSettingsStore((s) => s.trading.selectedPreset)
   const presets = useSettingsStore((s) => s.trading.presets)
 
@@ -19,8 +17,6 @@ const useSwapMutation = (baseUrl: string) => {
         { ...args, slippage },
         {
           baseUrl,
-          orgId,
-          userId,
           authToken,
           antiMEV,
           bribe,

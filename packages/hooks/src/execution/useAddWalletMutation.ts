@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
+import { Wallet } from "@shotgun/types/account"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -7,21 +8,15 @@ import { queryKeys } from "./queryKeys"
 
 const useAddWalletMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
+
   const queryClient = useQueryClient()
 
-  const orgId = useAccountStore((s) => s.profile?.execution?.organization_id) ?? ""
-  const userId = useAccountStore((s) => s.profile?.execution?.user_id) ?? ""
-
   //TODO: optimistic update
-  return useMutation<
-    { _id: string; user_id: string; wallet: string },
-    ApiError,
-    { wallet_name: string }
-  >({
+  return useMutation<Wallet, ApiError, { wallet_name: string }>({
     mutationFn: async ({ wallet_name }) => {
-      const url = new URL(
-        `${baseUrl}/orgs/${orgId}/users/${userId}/wallets?wallet_name=${wallet_name}`
-      )
+      const url = new URL(`${baseUrl}/users/me/add-wallet`)
+
+      url.searchParams.set("wallet_name", wallet_name)
 
       const res = await fetch(url.toString(), {
         method: "POST",
@@ -35,7 +30,7 @@ const useAddWalletMutation = (baseUrl: string) => {
       return handleApiResponse(res)
     },
     onSettled: async () => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.getUserWallets({ orgId, userId }) })
+      await queryClient.invalidateQueries({ queryKey: queryKeys.getUserWallets })
     },
   })
 }

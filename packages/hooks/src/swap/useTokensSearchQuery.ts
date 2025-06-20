@@ -32,6 +32,7 @@ const useTokensSearchQuery = (baseUrl: string, search: string, page: number) => 
         price: token.price_data.price,
         amount: 0,
         price_change_24h: null,
+        decimals: token.metadata.decimals,
       }))
     },
     enabled: !!authToken && search.length > 0,

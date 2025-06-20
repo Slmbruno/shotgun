@@ -1,5 +1,5 @@
 export { default as useAddWalletMutation } from "./useAddWalletMutation"
 export { default as useGetUserWalletsQuery } from "./useGetUserWalletsQuery"
+export { default as useExportPrivateKeyQuery } from "./useExportPrivateKeyQuery"
 export { default as useImportPrivateKeyMutation } from "./useImportPrivateKeyMutation"
 export { default as useSolNativeTransferMutation } from "./useSolNativeTransferMutation"
-export { default as useExportWalletMnemonicQuery } from "./useExportWalletMnemonicQuery"

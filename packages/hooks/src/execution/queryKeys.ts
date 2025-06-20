@@ -1,10 +1,9 @@
-import { ExportWalletMnemonicQueryArgs } from "./useExportWalletMnemonicQuery"
-import { GetUserWalletsQueryArgs } from "./useGetUserWalletsQuery"
+import { ExportPrivateKeyMutationsArgs } from "./useExportPrivateKeyQuery"
 import { ImportPrivateKeyMutationsArgs } from "./useImportPrivateKeyMutation"
 
 export const queryKeys = {
-  getUserWallets: (args: GetUserWalletsQueryArgs) => ["getUserWallets", args],
-  exportWalletMnemonic: (args: ExportWalletMnemonicQueryArgs) => ["exportWalletMnemonic", args],
+  getUserWallets: ["getUserWallets"],
+  exportWalletMnemonic: (args: ExportPrivateKeyMutationsArgs) => ["exportPrivateKey", args],
   importPrivateKeyMutations: (args: ImportPrivateKeyMutationsArgs) => [
     "importPrivateKeyMutations",
     args,
