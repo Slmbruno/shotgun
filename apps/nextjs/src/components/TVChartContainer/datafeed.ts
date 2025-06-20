@@ -4,12 +4,7 @@ import type {
   IBasicDataFeed,
   ResolutionString,
 } from "../../../public/static/charting_library/charting_library"
-
-const transport = new hl.HttpTransport()
-const infoClient = new hl.InfoClient({ transport })
-
-const websocketTransport = new hl.WebSocketTransport()
-const subscriptionClient = new hl.SubscriptionClient({ transport: websocketTransport })
+import { infoClient, subscriptionClient } from "~/app/trade/perps/utils"
 
 // resolutions supported by hyperliquid
 type HyperliquidResolutions = hl.CandleSnapshotParameters["interval"]

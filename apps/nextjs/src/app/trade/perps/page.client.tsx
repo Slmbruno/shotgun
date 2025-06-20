@@ -57,6 +57,7 @@ import { useAccountStore } from "@shotgun/zustand"
 
 // import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { infoClient, subscriptionClient } from "./utils"
 
 const IS_DEBUG = false
 const OX_ADDRESS = "0x0000000000000000000000000000000000000000"
@@ -65,11 +66,6 @@ const PRIVATE_KEY = process.env.NEXT_PUBLIC_HYPERLIQUID_PK as `0x${string}`
 const wallet = privateKeyToAccount(PRIVATE_KEY)
 
 const transport = new hl.HttpTransport()
-const infoClient = new hl.InfoClient({ transport })
-
-const websocketTransport = new hl.WebSocketTransport()
-const subscriptionClient = new hl.SubscriptionClient({ transport: websocketTransport })
-
 const exhangeClient = new hl.ExchangeClient({ transport, wallet })
 
 const getAssetLogoHyperliquid = (name: string) => {
