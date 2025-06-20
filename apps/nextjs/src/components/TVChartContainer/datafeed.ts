@@ -113,6 +113,7 @@ export const datafeed: IBasicDataFeed = {
         // do nothing
       })
   },
+  // eslint-disable-next-line @typescript-eslint/no-misused-promises
   subscribeBars: async (symbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
     const hlInterval = RESOLUTIONS_MAP[resolution]
 
@@ -140,7 +141,7 @@ export const datafeed: IBasicDataFeed = {
     subscriptions.set(listenerGuid, sub)
   },
   unsubscribeBars(listenerGuid) {
-    subscriptions.get(listenerGuid)?.unsubscribe()
+    void subscriptions.get(listenerGuid)?.unsubscribe()
   },
   searchSymbols: () => {
     return
