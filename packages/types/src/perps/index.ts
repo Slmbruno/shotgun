@@ -42,6 +42,7 @@ export enum PerpsFilterKey {
 }
 
 export type TokenPerformance = {
+  token?: PerpToken
   protocol: PerpsProtocolKeys
   wallet_address: string
   token_denom: string

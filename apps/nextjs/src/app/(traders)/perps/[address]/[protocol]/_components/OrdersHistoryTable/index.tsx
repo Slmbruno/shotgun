@@ -31,6 +31,7 @@ import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { env } from "~/env"
 
 interface Props {
   address: string
@@ -60,7 +61,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
         Protocol: isDesktop,
         size: isDesktop,
         average_price: isDesktop,
-        Fills: isHyperLiquid,
+        Fills: isHyperLiquid && env.NEXT_PUBLIC_DEV_ENV === "true",
       }),
       [isDesktop, isHyperLiquid]
     )
@@ -81,7 +82,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
 
   const { data: hyperLiquidData, isLoading: isHyperLiquidLoading } = useHyperliquidQuery(
     perpsApiBaseUrl,
-    address,
+    address as `0x${string}`,
     protocol
   )
 
@@ -191,7 +192,8 @@ const OrdersHistoryTable = ({ address }: Props) => {
                     ["justify-end"]:
                       header.id === "Entry Price" ||
                       header.id === "Unr. PnL" ||
-                      header.id === "PnL",
+                      header.id === "PnL" ||
+                      header.id === "Fills",
                   })}
                 />
               ))}
@@ -220,6 +222,7 @@ const OrdersHistoryTable = ({ address }: Props) => {
                       ["justify-end"]:
                         cell.column.id === "Entry Price" ||
                         cell.column.id === "Unr. PnL" ||
+                        cell.column.id === "Fills" ||
                         cell.column.id === "PnL",
                     })}
                   >

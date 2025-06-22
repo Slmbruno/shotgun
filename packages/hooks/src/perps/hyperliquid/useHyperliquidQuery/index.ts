@@ -1,38 +1,36 @@
+import * as hl from "@nktkas/hyperliquid"
 import { useQuery } from "@tanstack/react-query"
 
-import { Tier, Trade, TradeAction, TraderStats, TradeStatus } from "@shotgun/types"
-import {
-  AssetPosition,
-  HyperLiquidSide,
-  HyperLiquidTrade,
-  HyperStats,
-  UserFill,
-} from "@shotgun/types/hyperliquid"
+import { Trade, TradeAction, TradeStatus } from "@shotgun/types"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
-import { fetchClearingHouseState } from "./fetchClearingHouseState"
-import { fetchHyperStats } from "./fetchHyperStats"
+import { fetchHyperliquidData } from "./fetchHyperliquidData"
 import { fetchTokensMetadata, TokenMetadata } from "./fetchTokensMetadata"
-import { fetchUserFills } from "./fetchUserFills"
+
+const transport = new hl.HttpTransport()
+const infoClient = new hl.InfoClient({ transport })
 
 const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: PerpsProtocolKeys) => {
   return useQuery({
     queryKey: ["hyperliquid", address],
     queryFn: async () => {
-      const [fills, hyperStats, clearingHouseState] = await Promise.all([
-        fetchUserFills(address),
-        fetchHyperStats(address),
-        fetchClearingHouseState(address),
-      ])
+      const metaAndAssetCtxs = await infoClient.metaAndAssetCtxs()
 
-      const remainingFills: Record<string, UserFill[]> = {}
+      const hyperStats = await fetchHyperliquidData(address as `0x${string}`, apiBaseUrl)
 
-      const trades: Record<string, [HyperLiquidTrade, UserFill[]]> = hyperStats.all_trades.reduce(
+      const { closedTrades, topAssets, fills, traderStats } = hyperStats
+      const clearingHouseState = await infoClient.clearinghouseState({
+        user: address as `0x${string}`,
+      })
+
+      const remainingFills: Record<string, hl.Fill[]> = {}
+
+      const trades: Record<string, [Trade, hl.Fill[]]> = closedTrades.reduce(
         (acc, trade) => {
-          acc[getTradeId(trade)] = [trade, []]
+          acc[trade.id] = [trade, []]
           return acc
         },
-        {} as Record<string, [HyperLiquidTrade, UserFill[]]>
+        {} as Record<string, [Trade, hl.Fill[]]>
       )
 
       for (const fill of fills) {
@@ -44,12 +42,12 @@ const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: Perp
 
         // we need to cut fills that happen before the oldest trade
 
-        for (const trade of hyperStats.all_trades) {
+        for (const trade of closedTrades) {
           if (!fillMatchesTrade(fill, trade)) continue
 
           fillMatched = true
 
-          const tradeId = getTradeId(trade)
+          const tradeId = trade.id
 
           if (!trades[tradeId]) {
             trades[tradeId] = [trade, []]
@@ -74,26 +72,32 @@ const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: Perp
         getAllTokens(trades, clearingHouseState.assetPositions)
       )
 
-      const closedOrders = Object.entries(trades)
-        .map(([_, [trade, fills]]) =>
-          convertHyperLiquidTrade(trade, fills, address, tokensMetadata)
-        )
-        .sort((a, b) => (b.close_block_time ?? 0) - (a.close_block_time ?? 0))
-
       const openOrders = clearingHouseState.assetPositions
         .map((assetPos) => {
           const fills = remainingFills[assetPos.position.coin]
 
           if (!fills) return null
 
-          return convertHyperLiquidTrade(assetPos, fills, address, tokensMetadata)
+          const currPriceIdx = metaAndAssetCtxs[0].universe.findIndex(
+            (table) => table.name === assetPos.position.coin
+          )
+
+          const currPrice = metaAndAssetCtxs[1][currPriceIdx]?.markPx
+
+          return convertHyperLiquidTrade(
+            assetPos,
+            fills,
+            address,
+            tokensMetadata,
+            currPrice ? Number(currPrice) : null
+          )
         })
         .filter((trade) => trade !== null)
 
       let longs = 0
       let shorts = 0
 
-      closedOrders.forEach((trade) => {
+      closedTrades.forEach((trade) => {
         if (trade.is_long) {
           longs += 1
         } else {
@@ -102,18 +106,20 @@ const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: Perp
       })
 
       const bias = {
-        longPercentage: (longs / closedOrders.length) * 100,
-        shortPercentage: (shorts / closedOrders.length) * 100,
+        longPercentage: (longs / closedTrades.length) * 100,
+        shortPercentage: (shorts / closedTrades.length) * 100,
       }
 
       return {
         trades,
         bias,
-        topAssets: hyperStats.stats_per_asset,
+        topAssets,
         remainingFills,
-        closedOrders,
+        closedOrders: closedTrades.sort(
+          (a, b) => (b.close_block_time ?? 0) - (a.close_block_time ?? 0) //TODO: check if this is necessary
+        ),
         openOrders,
-        stats: convertHyperStats(hyperStats, closedOrders, address),
+        stats: traderStats,
       }
     },
     enabled: protocol === PerpsProtocolKeys.HYPERLIQUID,
@@ -125,8 +131,8 @@ const useHyperliquidQuery = (apiBaseUrl: string, address: string, protocol: Perp
 
 export const getTradeFills = (
   trade: Trade,
-  trades: Record<string, [HyperLiquidTrade, UserFill[]]>,
-  remainingFills: Record<string, UserFill[]>
+  trades: Record<string, [Trade, hl.Fill[]]>,
+  remainingFills: Record<string, hl.Fill[]>
 ) => {
   let fills = []
 
@@ -144,43 +150,32 @@ export const getTradeFills = (
   )
 }
 
-function getTradeId(trade: HyperLiquidTrade) {
-  return `${trade.coin}_${toTimestamp(trade.start_time)}_${toTimestamp(trade.end_time)}`
-}
-
-function fillMatchesTrade(fill: UserFill, trade: HyperLiquidTrade) {
+function fillMatchesTrade(fill: hl.Fill, trade: Trade) {
   const fillSide = fill.dir.toLowerCase().includes("long")
-  const tradeSide = trade.direction.toLowerCase().includes("long")
+  const tradeSide = trade.is_long
 
   if (fillSide !== tradeSide) return false
-  if (fill.coin !== trade.coin) return false
+  if (fill.coin !== trade.index_token.name) return false
   if (!timestampWithinRange(fill, trade)) return false
 
   return true
 }
 
-function timestampWithinRange(fill: UserFill, trade: HyperLiquidTrade) {
-  const fillTimestamp = Math.floor(fill.time / 1000)
-  const startTimestamp = toTimestamp(trade.start_time)
-  const endTimestamp = toTimestamp(trade.end_time)
+function timestampWithinRange(fill: hl.Fill, trade: Trade) {
+  const fillTime = Math.floor(fill.time / 1000)
+  const startTime = trade.open_block_time ?? 0
+  const endTime = trade.close_block_time ?? 0
 
-  return fillTimestamp >= startTimestamp && fillTimestamp <= endTimestamp
+  return fillTime >= startTime && fillTime <= endTime
 }
 
-function toTimestamp(dateStr: string): number {
-  // Convert "YYYY-MM-DD HH:MM:SS" to ISO 8601 by replacing the space with "T"
-  const isoString = dateStr.replace(" ", "T") + "Z" // Append "Z" to treat it as UTC
-
-  return Math.floor(new Date(isoString).getTime() / 1000)
-}
-
-export function convertUserFill(data: UserFill, trade: Trade, isOpen: boolean, isClose: boolean) {
+export function convertUserFill(data: hl.Fill, trade: Trade, isOpen: boolean, isClose: boolean) {
   let isIncrease = false
 
   if (trade.is_long) {
-    isIncrease = data.side === HyperLiquidSide.LONG
+    isIncrease = data.side === "B"
   } else {
-    isIncrease = data.side === HyperLiquidSide.SHORT
+    isIncrease = data.side === "A"
   }
 
   const tradeAction: TradeAction = {
@@ -209,171 +204,69 @@ export function convertUserFill(data: UserFill, trade: Trade, isOpen: boolean, i
 }
 
 function getAllTokens(
-  trades: Record<string, [HyperLiquidTrade, UserFill[]]>,
-  assetPositions: AssetPosition[]
+  trades: Record<string, [Trade, hl.Fill[]]>,
+  assetPositions: hl.AssetPosition[]
 ): string[] {
   const coins = new Set<string>()
 
-  Object.entries(trades).forEach(([_, [trade]]) => coins.add(trade.coin))
+  Object.entries(trades).forEach(([_, [trade]]) => coins.add(trade.index_token.name))
 
   assetPositions.forEach((assetPos) => coins.add(assetPos.position.coin))
 
   return Array.from(coins)
 }
 
-function convertHyperStats(data: HyperStats, closedOrders: Trade[], address: string): TraderStats {
-  let wins = 0
-  let losses = 0
-  let totalGain = 0
-  let totalLoss = 0
-
-  data.all_trades.forEach((trade) => {
-    if (trade.pnl > 0) {
-      wins += 1
-      totalGain += trade.pnl
-    } else {
-      losses += 1
-      totalLoss += trade.pnl
-    }
-  })
-
-  const pnl = data.completed_trade_pnl.net
-  const totalVol = closedOrders.reduce((acc, trade) => acc + trade.size, 0)
-
-  return {
-    protocols: [PerpsProtocolKeys.HYPERLIQUID],
-    wallet_address: address,
-    tier: Tier.ALL_TIME,
-    pnl,
-    total_gain: totalGain,
-    total_loss: totalLoss,
-    avg_volume: totalVol / closedOrders.length,
-    roi: (pnl / totalVol) * 100,
-    trade_count: data.all_trades.length,
-    wins,
-    losses,
-    win_rate: wins / data.all_trades.length,
-    avg_duration: data.duration_stats.avg_duration_minutes,
-    first_open_trade: data.start_date ? toTimestamp(data.start_date) : null,
-    last_closed_trade: data.end_date ? toTimestamp(data.end_date) : null,
-    has_open_trade: false,
-    profit_rate: Number((totalGain / totalVol) * 100),
-
-    // TODO
-    long_positions: null,
-    short_positions: null,
-    long_short_ratio: null,
-
-    // Unavailable
-    min_roi: null,
-    max_roi: null,
-    pnl_ratio: null,
-    avg_leverage: null,
-    min_leverage: null,
-    max_leverage: null,
-    min_duration: null,
-    max_duration: null,
-    max_drawdown: null,
-    profit_factor: null,
-    win_loss_ratio: null,
-    order_pos_ratio: null,
-    max_drawdown_pnl: null,
-    number_followers: null,
-  }
-}
-
 function convertHyperLiquidTrade(
-  trade: HyperLiquidTrade | AssetPosition,
-  fills: UserFill[],
+  trade: hl.AssetPosition,
+  fills: hl.Fill[],
   address: string,
-  tokensMetadata: Record<string, TokenMetadata>
+  tokensMetadata: Record<string, TokenMetadata>,
+  currPrice: number | null
 ): Trade {
-  const isOpen = "position" in trade
   const fee = fills.reduce((acc, action) => acc + Number(action.fee), 0)
   const avgPrice = fills.reduce((acc, action) => acc + Number(action.px), 0) / fills.length
 
-  const baseTrade = {
+  const position = trade.position
+
+  const startTime = Math.floor((fills[0]?.time ?? 0) / 1000)
+  const endTime = Math.floor((fills[fills.length - 1]?.time ?? 0) / 1000)
+
+  return {
+    id: `${position.coin}_${startTime}_${endTime}`,
     wallet_address: address,
     protocol: PerpsProtocolKeys.HYPERLIQUID,
-    collateral_token: "USDC",
     average_price: avgPrice,
     order_count: fills.length,
+    entry_price: Number(position.entryPx),
+    fee,
+    funding: Number(position.cumFunding.allTime),
+    index_token: {
+      denom: position.coin,
+      id: position.coin,
+      image: tokensMetadata[position.coin]?.image ?? undefined,
+      name: tokensMetadata[position.coin]?.name ?? position.coin,
+      price: currPrice,
+      price_24h_change: 0,
+    },
+    roi: (Number(position.unrealizedPnl) / Number(position.marginUsed)) * 100,
+    is_long: Number(position.szi) > 0,
+    leverage: position.leverage.value,
+    liquidation_price: position.liquidationPx ? Number(position.liquidationPx) : 0,
+    open_block_time: startTime,
+    unrealised_pnl: Number(position.unrealizedPnl),
+    size: Number(position.szi),
+    status: TradeStatus.OPEN,
 
     // Unavailable
-    roi: null,
+    is_win: null,
+    realised_pnl: null,
+    close_block_time: null,
     close_block_number: null,
     order_increase_count: null,
     order_decrease_count: null,
+    collateral_token: "",
     collateral: null,
-    duration_in_second: null,
     open_block_number: null,
-  }
-
-  if (isOpen) {
-    const position = trade.position
-
-    const startTime = Math.floor((fills[0]?.time ?? 0) / 1000)
-    const endTime = Math.floor((fills[fills.length - 1]?.time ?? 0) / 1000)
-
-    return {
-      ...baseTrade,
-      id: `${position.coin}_${startTime}_${endTime}`,
-      entry_price: Number(position.entryPx),
-      fee,
-      funding: Number(position.cumFunding.allTime),
-      index_token: getIndexToken(position.coin, avgPrice, tokensMetadata[position.coin]),
-      is_long: Number(position.szi) > 0,
-      leverage: position.leverage.value,
-      liquidation_price: position.liquidationPx ? Number(position.liquidationPx) : 0,
-      open_block_time: startTime,
-      unrealised_pnl: Number(position.unrealizedPnl),
-      size: Number(position.positionValue),
-      status: TradeStatus.OPEN,
-
-      // Unavailable
-      is_win: null,
-      realised_pnl: null,
-      close_block_time: null,
-    }
-  } else {
-    const size = fills.reduce(
-      (acc, action) =>
-        action.side === HyperLiquidSide.LONG ? acc + Number(action.sz) * Number(action.px) : acc,
-      0
-    )
-
-    return {
-      ...baseTrade,
-      id: `${trade.coin}_${trade.start_time}_${trade.end_time}`,
-      close_block_time: toTimestamp(trade.end_time),
-      entry_price: Number(fills[0]?.px),
-      fee,
-      index_token: getIndexToken(trade.coin, avgPrice, tokensMetadata[trade.coin]),
-      is_long: trade.direction === "Long",
-      is_win: trade.net_pnl > 0,
-      open_block_time: toTimestamp(trade.start_time),
-      realised_pnl: Number(trade.net_pnl),
-      size,
-      status: TradeStatus.CLOSE,
-      fills: trade.num_fills,
-
-      // Unavailable
-      funding: null,
-      leverage: null,
-      unrealised_pnl: null,
-      liquidation_price: null,
-    }
-  }
-}
-
-function getIndexToken(coin: string, avgPrice: number, tokenMetadata?: TokenMetadata) {
-  return {
-    denom: coin,
-    id: coin,
-    image: tokenMetadata?.image ?? undefined,
-    name: tokenMetadata?.name ?? coin,
-    price: avgPrice,
-    price_24h_change: 0,
   }
 }
 

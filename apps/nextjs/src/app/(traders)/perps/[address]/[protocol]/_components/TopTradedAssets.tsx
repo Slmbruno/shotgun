@@ -46,32 +46,19 @@ const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
   const data = useMemo<TokenPerformance[]>(() => {
     if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       return Object.entries(hyperliquidData?.topAssets ?? {})
-        .map(([asset, value]) => ({
-          asset,
-          value,
-        }))
+        .map(([_, value]) => value)
         .sort((a, b) => {
           if (sortBy === "trade_count") {
-            return b.value.Number_of_Trades - a.value.Number_of_Trades
+            return b.trade_count - a.trade_count
           }
 
-          return b.value.Net_PnL - a.value.Net_PnL
+          return b.pnl - a.pnl
         })
         .slice(0, 5)
-        .map(({ asset, value }) => ({
-          protocol: PerpsProtocolKeys.HYPERLIQUID,
-          wallet_address: traderAddress,
-          token_denom: asset,
-          pnl: value.Net_PnL,
-          roi: 0,
-          avg_volume: 0,
-          avg_leverage: 0,
-          trade_count: value.Number_of_Trades,
-        }))
     }
 
     return tokenPerformanceData ?? []
-  }, [protocol, tokenPerformanceData, hyperliquidData?.topAssets, sortBy, traderAddress])
+  }, [protocol, tokenPerformanceData, hyperliquidData?.topAssets, sortBy])
 
   return (
     <Card className="size-full h-[314px]">
@@ -126,7 +113,7 @@ const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
                   <div className="flex items-center gap-1">
                     {index === 0 && (
                       <Image
-                        src={undefined}
+                        src={asset.token?.image ?? undefined}
                         alt="Bull"
                         width={20}
                         height={20}

@@ -34,7 +34,7 @@ const FavoritesCell = ({ data }: Props) => {
         type: TraderType.PERPS as const,
         protocol: data.protocols[0]!,
       }
-  console.log(favoriteArgs)
+
   return (
     <FavoritesButton
       size={16}

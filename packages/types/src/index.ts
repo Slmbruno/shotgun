@@ -252,7 +252,6 @@ export interface Trade {
   close_block_time: number | null
   collateral: number | null
   collateral_token: string
-  duration_in_second: number | null
   entry_price: number
   fee: number
   funding: number | null

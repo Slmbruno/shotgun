@@ -2,22 +2,26 @@ import React from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
-import { SizeCell } from "~/components/tableCells"
-
 import { Trade } from "@shotgun/types"
-
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { formatAmount } from "@shotgun/utils/format"
 
 type Props = {
   data: Trade
 }
 const OrdersSizeCell = ({ data }: Props) => {
-  const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
-  if (isDesktop) return <p>{formatCurrency(data.size, { abbreviate: !isDesktop })}</p>
-
-  return <SizeCell data={data} />
+  return (
+    <div className="flex flex-col gap-1">
+      <p className="text-base font-medium">{formatCurrency(data.size, { precision: 2 })}</p>
+      <p className="text-muted-foreground text-xs">
+        {formatAmount(data.size / data.entry_price, {
+          precision: 2,
+        })}{" "}
+        {data.index_token.denom}
+      </p>
+    </div>
+  )
 }
 
 export default OrdersSizeCell
