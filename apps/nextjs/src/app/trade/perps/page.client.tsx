@@ -1544,10 +1544,24 @@ export default function TradeClient() {
 
   const hyperliquidMetaQuery = useHyperliquidMetaQuery()
 
-  const derivedAsset =
-    hyperliquidMetaQuery.data?.find((entry) => entry.name === selectedAsset) ??
-    hyperliquidMetaQuery.data?.[0] ??
-    null
+  const derivedAsset = useMemo(() => {
+    return (
+      hyperliquidMetaQuery.data?.find((entry) => entry.name === selectedAsset) ??
+      hyperliquidMetaQuery.data?.[0] ??
+      null
+    )
+  }, [hyperliquidMetaQuery.data, selectedAsset])
+
+  // next head doesn't work with app router
+  // this seems to be the best way to set the title dynamically
+  useEffect(() => {
+    if (derivedAsset) {
+      document.title = `${new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(Number(derivedAsset.oraclePx))} | ${derivedAsset.name} | Shotgun.fun`
+    }
+  }, [derivedAsset])
 
   const { formatCurrency } = useCurrencyFormatter()
 
