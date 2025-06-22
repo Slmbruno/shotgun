@@ -967,7 +967,7 @@ const ActionsContainer = ({
               "text-primary": Number(currentPosition) > 0,
             })}
           >
-            {currentPosition} {assetName}
+            {currentPosition ?? 0} {assetName}
           </p>
         </div>
         <div className="flex justify-between">
