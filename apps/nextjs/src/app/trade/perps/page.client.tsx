@@ -1559,7 +1559,7 @@ export default function TradeClient() {
       document.title = `${new Intl.NumberFormat("en-US", {
         style: "currency",
         currency: "USD",
-      }).format(Number(derivedAsset.oraclePx))} | ${derivedAsset.name} | Shotgun.fun`
+      }).format(Number(derivedAsset.midPx))} | ${derivedAsset.name} | Shotgun.fun`
     }
   }, [derivedAsset])
 
