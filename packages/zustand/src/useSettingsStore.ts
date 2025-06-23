@@ -1,31 +1,30 @@
 import { create } from "zustand"
-import { devtools } from "zustand/middleware"
+import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
 interface Actions {
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
-
   setTradingAmount: (amount: number, page: TPageKey) => void
-  setTPreset: (preset: TPresetKey) => void
-  updateTPreset: (preset: TradingPreset) => void
-  setCTActivePreset: (preset: CTPresetKey) => void
-  updateCTPreset: (preset: CTPresetKey, buySettings: Settings, sellSettings: Settings) => void
+  setTPreset: (key: TPresetKey) => void
+  updateTPreset: (key: TPresetKey, preset: TradingPreset) => void
+
+  setCTActivePreset: (key: CTPresetKey) => void
+  updateCTPreset: (key: CTPresetKey, preset: TradingPresetSettings) => void
 }
 
 export type TradingPreset = {
+  buyPreset: TradingPresetSettings
+  sellPreset: TradingPresetSettings
+}
+
+export type TradingPresetSettings = {
   antiMEV: boolean
   bribe: number
   slippage: number
   prioFee: number
   autoFee: boolean
   maxFee?: number
-}
-
-type Settings = {
-  slippage: number
-  priorityFee: number
-  mevProtection: boolean
 }
 
 export enum CTPresetKey {
@@ -39,6 +38,7 @@ export enum TPresetKey {
   P2 = "P2",
   P3 = "P3",
 }
+
 export enum TPageKey {
   TRENDING = "Trending",
   TRENCHES_NEW = "Trenches New",
@@ -54,7 +54,7 @@ export interface SettingsStoreState {
   }
   copyTrading: {
     ctActivePreset: CTPresetKey
-    ctPresets: Record<CTPresetKey, { buySettings: Settings; sellSettings: Settings }>
+    ctPresets: Record<CTPresetKey, TradingPreset>
   }
   favorites: {
     fr: string[]
@@ -63,33 +63,30 @@ export interface SettingsStoreState {
   actions: Actions
 }
 
-const DEFAULT_SWAP_PRESET = {
-  antiMEV: false,
+const BASE_PRESET: TradingPresetSettings = {
   bribe: 0,
   slippage: 0.5,
   prioFee: 0.001,
+  antiMEV: false,
   autoFee: false,
-} as const
-
-const BASE_PRESET = {
-  slippage: 20,
-  priorityFee: 0.001,
-  mevProtection: false,
 }
 
-const DEFAULT_PRESET = {
-  buySettings: BASE_PRESET,
-  sellSettings: BASE_PRESET,
+const initialPresetsState: Record<TPresetKey, TradingPreset> = {
+  P1: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
+  P2: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
+  P3: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
+}
+
+const initialCopyTradingState: Record<CTPresetKey, TradingPreset> = {
+  CT1: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
+  CT2: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
+  CT3: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
 }
 
 const initialState: Omit<SettingsStoreState, "actions"> = {
   trading: {
     selectedPreset: TPresetKey.P1,
-    presets: {
-      P1: DEFAULT_SWAP_PRESET,
-      P2: DEFAULT_SWAP_PRESET,
-      P3: DEFAULT_SWAP_PRESET,
-    },
+    presets: initialPresetsState,
     amount: Object.fromEntries(Object.values(TPageKey).map((page) => [page, 0.001])) as Record<
       TPageKey,
       number
@@ -97,11 +94,7 @@ const initialState: Omit<SettingsStoreState, "actions"> = {
   },
   copyTrading: {
     ctActivePreset: CTPresetKey.CT1,
-    ctPresets: {
-      CT1: DEFAULT_PRESET,
-      CT2: DEFAULT_PRESET,
-      CT3: DEFAULT_PRESET,
-    },
+    ctPresets: initialCopyTradingState,
   },
   favorites: {
     fr: [],
@@ -111,80 +104,81 @@ const initialState: Omit<SettingsStoreState, "actions"> = {
 
 const useSettingsStore = create<SettingsStoreState>()(
   devtools(
-    immer((set) => ({
-      ...initialState,
-      actions: {
-        setTradingAmount: (amount: number, page: TPageKey) => {
-          set((state) => ({
-            ...state,
-            trading: {
-              ...state.trading,
-              amount: { ...state.trading.amount, [page]: amount },
-            },
-          }))
-        },
-        setTPreset: (preset: TPresetKey) => {
-          set((state) => ({ ...state, trading: { ...state.trading, selectedPreset: preset } }))
-        },
-        updateTPreset: (preset: TradingPreset) => {
-          set((state) => ({
-            ...state,
-            trading: {
-              ...state.trading,
-              presets: { ...state.trading.presets, [state.trading.selectedPreset]: preset },
-            },
-          }))
-        },
-        setCTActivePreset: (preset: CTPresetKey) => {
-          set((state) => ({ ...state, ctActivePreset: preset }))
-        },
-        updateCTPreset: (preset: CTPresetKey, buySettings: Settings, sellSettings: Settings) => {
-          set((state) => ({
-            ...state,
-            copyTrading: {
-              ...state.copyTrading,
-              ctPresets: {
-                ...state.copyTrading.ctPresets,
-                [preset]: { buySettings, sellSettings },
-              },
-            },
-          }))
-        },
-        toggleFRFavorite: (denom: string) => {
-          set(
-            (state) => ({
+    persist(
+      immer((set) => ({
+        ...initialState,
+        actions: {
+          setTradingAmount: (amount: number, page: TPageKey) => {
+            set((state) => ({
               ...state,
-              favorites: {
-                ...state.favorites,
-                fr: state.favorites.fr.includes(denom)
-                  ? state.favorites.fr.filter((e) => e !== denom)
-                  : [...state.favorites.fr, denom],
+              trading: {
+                ...state.trading,
+                amount: { ...state.trading.amount, [page]: amount },
               },
-            }),
-            false,
-            `toggleFRFavorite: ${denom}`
-          )
-        },
-        toggleOIFavorite: (denom: string) => {
-          set(
-            (state) => ({
+            }))
+          },
+          setTPreset: (preset: TPresetKey) => {
+            set((state) => ({ ...state, trading: { ...state.trading, selectedPreset: preset } }))
+          },
+          updateTPreset: (key, preset) => {
+            set((state) => ({
               ...state,
-              favorites: {
-                ...state.favorites,
-                oi: state.favorites.oi.includes(denom)
-                  ? state.favorites.oi.filter((e) => e !== denom)
-                  : [...state.favorites.oi, denom],
+              trading: { ...state.trading, presets: { ...state.trading.presets, [key]: preset } },
+            }))
+          },
+          setCTActivePreset: (preset: CTPresetKey) => {
+            set((state) => ({ ...state, ctActivePreset: preset }))
+          },
+          updateCTPreset: (key, preset) => {
+            set((state) => ({
+              ...state,
+              copyTrading: {
+                ...state.copyTrading,
+                ctPresets: { ...state.copyTrading.ctPresets, [key]: preset },
               },
-            }),
-            false,
-            `toggleOIFavorite: ${denom}`
-          )
+            }))
+          },
+          toggleFRFavorite: (denom: string) => {
+            set(
+              (state) => ({
+                ...state,
+                favorites: {
+                  ...state.favorites,
+                  fr: state.favorites.fr.includes(denom)
+                    ? state.favorites.fr.filter((e) => e !== denom)
+                    : [...state.favorites.fr, denom],
+                },
+              }),
+              false,
+              `toggleFRFavorite: ${denom}`
+            )
+          },
+          toggleOIFavorite: (denom: string) => {
+            set(
+              (state) => ({
+                ...state,
+                favorites: {
+                  ...state.favorites,
+                  oi: state.favorites.oi.includes(denom)
+                    ? state.favorites.oi.filter((e) => e !== denom)
+                    : [...state.favorites.oi, denom],
+                },
+              }),
+              false,
+              `toggleOIFavorite: ${denom}`
+            )
+          },
         },
-      },
-    })),
+      })),
+      {
+        name: "persist: shotgun-settings",
+        partialize: (state) =>
+          Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
+      }
+    ),
     {
-      name: "shotgun-settings",
-      // enabled: env.NODE_ENV === "development",
+      name: "Settings Store",
+      enabled: process.env.NODE_ENV === "development",
       trace: true,
     }
   )

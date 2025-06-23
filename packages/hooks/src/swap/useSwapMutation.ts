@@ -1,31 +1,24 @@
 import { useMutation } from "@tanstack/react-query"
 
-import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { executeSwap, SwapArgs, SwapResponse } from "./utils"
 
 const useSwapMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken) ?? ""
-  const selectedPreset = useSettingsStore((s) => s.trading.selectedPreset)
-  const presets = useSettingsStore((s) => s.trading.presets)
 
-  return useMutation<SwapResponse, Error, Omit<SwapArgs, "slippage">>({
+  return useMutation<SwapResponse, Error, SwapArgs>({
     mutationFn: async (args) => {
-      const { antiMEV, bribe, slippage, prioFee, autoFee, maxFee } = presets[selectedPreset]
-
-      return executeSwap(
-        { ...args, slippage },
-        {
-          baseUrl,
-          authToken,
-          antiMEV,
-          bribe,
-          slippage,
-          prioFee,
-          autoFee,
-          maxFee,
-        }
-      )
+      return executeSwap(args, {
+        baseUrl,
+        authToken,
+        antiMEV: args.preset.antiMEV,
+        bribe: args.preset.bribe,
+        slippage: args.preset.slippage,
+        prioFee: args.preset.prioFee,
+        autoFee: args.preset.autoFee,
+        maxFee: args.preset.maxFee,
+      })
     },
   })
 }

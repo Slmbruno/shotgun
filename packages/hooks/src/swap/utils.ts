@@ -1,12 +1,13 @@
 import { BlockchainRes } from "@shotgun/types/execution"
 import handleApiResponse from "@shotgun/utils/api"
+import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 export type SwapArgs = {
   wallet_address: string
   from_token: string
   to_token: string
   amount: number
-  slippage: number
+  preset: TradingPresetSettings
 }
 
 export type SwapResponse = {

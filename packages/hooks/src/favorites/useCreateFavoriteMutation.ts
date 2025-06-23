@@ -45,8 +45,6 @@ const useCreateFavoriteMutation = (
             }),
       }
 
-      console.log(favoriteUser)
-
       const res = await fetch(url.toString(), {
         method: "POST",
         headers: {

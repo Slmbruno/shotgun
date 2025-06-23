@@ -125,7 +125,7 @@ function formatValue(value: number, decimals: number) {
 
 export function abbreviate(num: number, voting?: boolean) {
   // Prevent displaying 1.62k, since 1620 has the same character count
-  if (num < 10_000) {
+  if (num < 1_000) {
     return formatValue(num, 0)
   }
 

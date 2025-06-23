@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import {
   ChefHat,
   ChevronDown,
@@ -24,11 +24,9 @@ import { parseAsString, useQueryState } from "nuqs"
 import { toast } from "sonner"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
-import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 import { useGetTokenInfo } from "@shotgun/hooks/trade"
 
-import { Button, Image, Separator } from "../../../components/ui"
+import { Button, Image, Separator, Skeleton } from "../../../components/ui"
 import AllTradesTable from "./_components/AllTradesTable"
 import BuySellWidget from "./_components/BuySellWidget"
 import DevTokensTable from "./_components/DevTokensTable"
@@ -43,12 +41,11 @@ import TVChartContainer from "~/components/TVChartContainer"
 import CopyButton from "~/components/ui/CopyButton"
 import { TableWrapper } from "~/components/ui/Table"
 
-import { getTimeDifference } from "@shotgun/utils"
+import { TrendingTokenTimeframe } from "@shotgun/types/trending"
+import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { env } from "~/env"
 
 const tableTabs = [
   "All Trades",
@@ -60,9 +57,9 @@ const tableTabs = [
 type TableTab = (typeof tableTabs)[number]
 
 function Trade() {
-  const [tokenAddress, _] = useQueryState(
+  const [tokenAddress] = useQueryState(
     "token",
-    parseAsString.withDefault("ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY")
+    parseAsString.withDefault("7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs")
   )
 
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("All Trades")
@@ -74,59 +71,12 @@ function Trade() {
     timeframe: "1m",
   })
 
-  const primaryWallet = useAccountStore((s) => s.primaryWallet)
-
-  const portfolioQuery = useSpotPortfolioQuery(solanaApiBaseUrl, primaryWallet ?? "")
-
-  const { data: walletBalances } = useGetSolanaWalletTokenBalancesQuery(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    {
-      address: primaryWallet ?? "",
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    }
-  )
-
-  const { holdings } = useMemo(() => {
-    if (!portfolioQuery.data?.tokens) return { tokenData: [], holdings: [] }
-
-    const tokenData = Object.entries(portfolioQuery.data.tokens)
-      .map(([address, token]) => {
-        const pulsarData = walletBalances?.[address]
-
-        if (!pulsarData)
-          return {
-            ...token,
-            address,
-            token: undefined,
-            price: undefined,
-            balance: undefined,
-            balanceValue: undefined,
-          }
-
-        return {
-          ...token,
-          address,
-          token: pulsarData.metadata,
-          price: pulsarData.price,
-          balance: Number(pulsarData.balance),
-          balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
-        }
-      })
-      .sort((a, b) => b.realized - a.realized)
-
-    const holdings = tokenData
-      .filter((t) => t.balanceValue && t.balanceValue > 0)
-      .sort((a, b) => (b.balanceValue || 0) - (a.balanceValue || 0))
-
-    return { tokenData, holdings }
-  }, [portfolioQuery.data?.tokens, walletBalances])
-
   const renderTable = () => {
     switch (activeTableTab) {
       case "All Trades":
         return <AllTradesTable address={tokenAddress} />
       case "Your Holdings":
-        return <YourHoldingsTable data={holdings} isLoading={false} />
+        return <YourHoldingsTable />
       case "Top Holders":
         return <TopHoldersTable address={tokenAddress} />
       case "Top Traders":
@@ -143,8 +93,8 @@ function Trade() {
   }
 
   return (
-    <div className="grid size-full grid-cols-16 gap-1 p-1">
-      <section id="left" className="col-span-12 flex min-h-0 flex-1 flex-col gap-1">
+    <div className="flex size-full gap-1 p-1">
+      <section id="left" className="flex min-h-0 flex-1 flex-col gap-1">
         <div className="border-border bg-card flex items-center justify-between rounded-md border px-4 py-3">
           <div className="flex items-center gap-10">
             <div className="flex items-center gap-2.5">
@@ -234,7 +184,7 @@ function Trade() {
               <div>
                 <p className="text-xs text-red-500">Supply</p>
                 <p className="font-medium text-red-500">
-                  {formatCurrency(token?.pool.volume, { abbreviate: true })}
+                  {formatCurrency(token?.stats.volume, { abbreviate: true })}
                 </p>
               </div>
               <div>
@@ -247,7 +197,7 @@ function Trade() {
                     height={12}
                     className="border-border size-3 shrink-0 rounded-full border"
                   />
-                  {formatCurrency(token?.pool.volume, { abbreviate: true })}
+                  {formatCurrency(token?.stats.volume, { abbreviate: true })}
                 </div>
               </div>
             </div>
@@ -306,51 +256,7 @@ function Trade() {
         </TableWrapper>
       </section>
 
-      <section id="right" className="col-span-4 flex min-h-0 flex-1 flex-col gap-1">
-        <BuySellWidget token={token} />
-
-        <div className="bg-card border-border flex flex-col gap-4 rounded-md border p-3">
-          <p className="px-3 py-2">Volume Insights</p>
-
-          <div className="grid grid-cols-4 gap-2">
-            <button className="border-border rounded-md border p-1.5 text-center">
-              <p className="text-xs">5m</p>
-              <Cell value={token?.stats.price_change["5m"]} percentage className="font-medium" />
-            </button>
-            <button className="border-border rounded-md border p-1.5 text-center">
-              <p className="text-xs">1h</p>
-              <Cell value={token?.stats.price_change["1h"]} percentage className="font-medium" />
-            </button>
-            <button className="border-border rounded-md border p-1.5 text-center">
-              <p className="text-xs">6h</p>
-              <Cell value={token?.stats.price_change["6h"]} percentage className="font-medium" />
-            </button>
-            <button className="border-border rounded-md border p-1.5 text-center">
-              <p className="text-xs">24h</p>
-              <Cell value={token?.stats.price_change["24h"]} percentage className="font-medium" />
-            </button>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <div className="grid grid-cols-4">
-              <div>
-                <p>Vol</p>
-                <Cell value={token?.pool.volume} />
-              </div>
-              <div>
-                <p className="text-red-500">Buys</p>
-              </div>
-              <div>
-                <p className="text-red-500">Sells</p>
-              </div>
-              <div>
-                <p className="text-red-500">Net Vol</p>
-              </div>
-            </div>
-            <div className="bg-destructive h-1 w-full rounded-full"></div>
-          </div>
-        </div>
-
+      <section id="right" className="flex min-h-0 w-[364px] flex-col gap-1">
         <div className="bg-card border-border col-span-4 flex flex-col rounded-md border">
           <p className="px-3 py-2 text-red-500">Your {token?.metadata.symbol} Stats</p>
 
@@ -369,6 +275,10 @@ function Trade() {
             </p>
           </div>
         </div>
+
+        <BuySellWidget token={token} />
+
+        <VolumeInsights tokenAddress={tokenAddress} />
 
         <div className="bg-card border-border col-span-4 flex flex-col rounded-md border p-3">
           <p className="">Token Info</p>
@@ -444,6 +354,150 @@ function Trade() {
           </div>
         </div>
       </section>
+    </div>
+  )
+}
+
+const VolumeInsightsSkeleton = () => <Skeleton className="flex h-5 w-full" />
+
+const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
+  const [timeframe, setTimeframe] = useState<TrendingTokenTimeframe>("24h")
+
+  const { formatCurrency } = useCurrencyFormatter()
+
+  const { data: token, isLoading } = useGetTokenInfo(solanaApiBaseUrl, {
+    token: tokenAddress,
+    timeframe: timeframe,
+  })
+
+  return (
+    <div className="bg-card border-border flex flex-col gap-4 rounded-md border p-3">
+      <p className="">Volume Insights</p>
+
+      <div className="grid grid-cols-4 gap-2">
+        <button
+          className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+            "border-foreground/60": timeframe === "5m",
+          })}
+          onClick={() => setTimeframe("5m")}
+        >
+          <p className="text-xs">5m</p>
+
+          {isLoading ? (
+            <VolumeInsightsSkeleton />
+          ) : (
+            <Cell
+              value={token?.stats.price_change["5m"]}
+              percentage
+              decimals={2}
+              className="font-medium"
+            />
+          )}
+        </button>
+        <button
+          onClick={() => setTimeframe("1h")}
+          className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+            "border-foreground/60": timeframe === "1h",
+          })}
+        >
+          <p className="text-xs">1h</p>
+          {isLoading ? (
+            <VolumeInsightsSkeleton />
+          ) : (
+            <Cell
+              value={token?.stats.price_change["1h"]}
+              percentage
+              decimals={2}
+              className="font-medium"
+            />
+          )}
+        </button>
+        <button
+          onClick={() => setTimeframe("6h")}
+          className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+            "border-foreground/60": timeframe === "6h",
+          })}
+        >
+          <p className="text-xs">6h</p>
+          {isLoading ? (
+            <VolumeInsightsSkeleton />
+          ) : (
+            <Cell
+              value={token?.stats.price_change["6h"]}
+              percentage
+              decimals={2}
+              className="font-medium"
+            />
+          )}
+        </button>
+        <button
+          onClick={() => setTimeframe("24h")}
+          className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+            "border-foreground/60": timeframe === "24h",
+          })}
+        >
+          <p className="text-xs">24h</p>
+          {isLoading ? (
+            <VolumeInsightsSkeleton />
+          ) : (
+            <Cell
+              value={token?.stats.price_change["24h"]}
+              percentage
+              decimals={2}
+              className="font-medium"
+            />
+          )}
+        </button>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-10 gap-1">
+          <div className="col-span-2">
+            <p className="text-muted-foreground">Vol</p>
+            {isLoading ? (
+              <VolumeInsightsSkeleton />
+            ) : (
+              <Cell value={token?.stats.volume} colorCoded={false} />
+            )}
+          </div>
+          <div className="col-span-3 text-center">
+            <p className="text-muted-foreground">Buys</p>
+            {isLoading ? (
+              <VolumeInsightsSkeleton />
+            ) : (
+              <p className="text-positive">
+                <span>{formatAmount(token?.stats.buys, { abbreviate: true, decimals: 0 })}</span>/
+                <span>
+                  {formatCurrency(token?.stats.bought, { abbreviate: true, decimals: 0 })}
+                </span>
+              </p>
+            )}
+          </div>
+          <div className="col-span-3 text-center">
+            <p className="text-muted-foreground">Sells</p>
+            {isLoading ? (
+              <VolumeInsightsSkeleton />
+            ) : (
+              <p className="text-destructive">
+                <span>{formatAmount(token?.stats.sells, { abbreviate: true, decimals: 0 })}</span>/
+                <span>{formatCurrency(token?.stats.sold, { abbreviate: true, decimals: 0 })}</span>
+              </p>
+            )}
+          </div>
+          <div className="col-span-2 text-end">
+            <p className="text-muted-foreground">Net Vol</p>
+            {isLoading ? <VolumeInsightsSkeleton /> : <Cell value={token?.stats.net_volume} />}
+          </div>
+        </div>
+        <div className="bg-positive flex h-1 w-full justify-end rounded-full">
+          <span
+            className="bg-destructive flex h-full rounded-full"
+            style={{
+              width: `${((token?.stats.sold ?? 0) / ((token?.stats.bought ?? 0) + (token?.stats.sold ?? 0))) * 100}%`,
+            }}
+          />
+        </div>
+      </div>
     </div>
   )
 }

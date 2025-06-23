@@ -52,12 +52,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
   const ctActivePreset = useSettingsStore((s) => s.copyTrading.ctActivePreset)
   const { setCTActivePreset } = useSettingsStore((s) => s.actions)
 
-  const buySettings = useSettingsStore(
-    (s) => s.copyTrading.ctPresets[s.copyTrading.ctActivePreset].buySettings
-  )
-  const sellSettings = useSettingsStore(
-    (s) => s.copyTrading.ctPresets[s.copyTrading.ctActivePreset].sellSettings
-  )
+  const { buyPreset, sellPreset } = useSettingsStore((s) => s.copyTrading.ctPresets[ctActivePreset])
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -67,13 +62,13 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
       address: address ?? "",
       spendingLimitAmount: 0,
       buyAmount: 0,
-      buySlippage: buySettings.slippage,
-      buyPriorityFee: buySettings.priorityFee,
-      buyMevProtection: buySettings.mevProtection,
+      buySlippage: buyPreset.slippage,
+      buyPriorityFee: buyPreset.prioFee,
+      buyMevProtection: buyPreset.antiMEV,
       sellAmount: 0,
-      sellSlippage: sellSettings.slippage,
-      sellPriorityFee: sellSettings.priorityFee,
-      sellMevProtection: sellSettings.mevProtection,
+      sellSlippage: sellPreset.slippage,
+      sellPriorityFee: sellPreset.prioFee,
+      sellMevProtection: sellPreset.antiMEV,
     },
   })
 

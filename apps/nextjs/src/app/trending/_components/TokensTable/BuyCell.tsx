@@ -45,7 +45,7 @@ const BuyCell = ({ address, className = "" }: Props) => {
       amount,
       from_token: SOL_ADDRESS,
       to_token: address,
-      slippage: presets[activePreset].slippage,
+      preset: presets[activePreset].buyPreset,
     }))
 
     swappingToaster()

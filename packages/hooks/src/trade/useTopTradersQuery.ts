@@ -13,10 +13,8 @@ export type TopTrader = {
   pnl: number
   bought: number
   sold: number
-  txs: {
-    buys: number
-    sells: number
-  }
+  buys: number
+  sells: number
   remaining: number
   balance: {
     current: number

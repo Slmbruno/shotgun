@@ -14,12 +14,18 @@ export type TokenInfo = {
     image: string
     website: string
     twitter: string
+    discord: string
     decimals: number
     telegram: string
     created_time: number
   }
   stats: {
     holders: number
+    bought: number
+    sold: number
+    net_volume: number
+    volume: number
+    volume_24h: number
     buys: number
     sells: number
     price: number
@@ -37,9 +43,8 @@ export type TokenInfo = {
     address: string
     liquidity: number
     market_cap: number
-    volume: number
-    volume_24h: number
     no_mint: boolean
+    curve_percent: number | null
     blacklist: boolean
     burnt: number
     top_10: number
@@ -61,14 +66,14 @@ export type TokenInfo = {
   }
 }
 
-export type UseTokenTradesQueryArgs = {
+export type UseTokenInfoQueryArgs = {
   token: string
   timeframe: TrendingTokenTimeframe //TODO: check
 }
 
-const useGetTokenInfo = (baseUrl: string, args: UseTokenTradesQueryArgs) => {
+const useGetTokenInfo = (baseUrl: string, args: UseTokenInfoQueryArgs) => {
   return useQuery<TokenInfo>({
-    queryKey: queryKeys.tokenInfo(args.token),
+    queryKey: queryKeys.tokenInfo(args),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/tokens/${args.token}/info`)
 

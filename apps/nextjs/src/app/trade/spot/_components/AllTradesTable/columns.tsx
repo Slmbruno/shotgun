@@ -67,7 +67,14 @@ export const columns = [
         <p>{formatAddress(row.original.wallet)}</p>
 
         <Filter className="size-4 text-red-500" />
-        <ArrowUpRight className="size-4 text-red-500" />
+
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href={`https://solscan.io/tx/${row.original.tx}`}
+        >
+          <ArrowUpRight className="stroke-muted-foreground hover:stroke-foreground size-4" />
+        </a>
       </div>
     ),
   }),

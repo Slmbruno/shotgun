@@ -70,6 +70,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const user = await fetchUser(authToken)
 
       if (!user) {
+        alert("Catch getUser")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticated(false)
@@ -105,6 +106,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setIsAuthenticated(true)
         setIsAuthenticating(false)
       } catch (e) {
+        alert("Catch Initialization")
         console.log(e)
         setProfile(null)
         setAuthToken(null)
@@ -150,6 +152,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }
 
   const logout = () => {
+    alert("logout")
     setProfile(null)
     setAuthToken(null)
     setIsAuthenticated(false)

@@ -17,6 +17,7 @@ import useBuySellTokens from "../_hooks/useBuySellTokens"
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
 import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 import { useSimulateSwapMutation, useSwapMutation } from "@shotgun/hooks/swap"
+import { SwapArgs } from "node_modules/@shotgun/hooks/src/swap/utils"
 
 import TokenSelectDialog from "~/app/swap/_components/TokenSelectDialog"
 import Loader from "~/components/Loader"
@@ -145,13 +146,15 @@ const Swap = () => {
       return null
     }
 
-    return {
+    const args: SwapArgs = {
       wallet_address: swapWallet,
       amount: sellAmount * 10 ** sellToken.decimals,
       from_token: sellToken.address === PULSAR_SOL_ADDRESS ? SOL_ADDRESS : sellToken.address,
       to_token: buyToken.address === PULSAR_SOL_ADDRESS ? SOL_ADDRESS : buyToken.address,
-      slippage: presets[activePreset].slippage,
+      preset: presets[activePreset].buyPreset,
     }
+
+    return args
   }, [sellToken, buyToken, sellAmount, swapWallet, presets, activePreset])
 
   const handleSwapSimulation = useCallback(async () => {
@@ -449,7 +452,7 @@ const Swap = () => {
 
             <div className="flex items-center justify-between gap-2 px-2">
               <p className="text-muted-foreground">Max slippage</p>
-              <p>{presets[activePreset].slippage}%</p>
+              <p>{presets[activePreset].buyPreset.slippage}%</p>
             </div>
           </div>
         )}

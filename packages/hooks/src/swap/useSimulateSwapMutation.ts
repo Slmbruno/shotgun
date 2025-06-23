@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query"
 
 import { ExecutionApiError, handleExecutionApiResponse } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
+import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 type Response = {
   input_token_address: string
@@ -16,21 +17,21 @@ type Params = {
   from_token: string
   to_token: string
   amount: number
-  slippage: number
+  preset: TradingPresetSettings
 }
 
 const useSwapMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
   return useMutation<Response, ExecutionApiError, Params>({
-    mutationFn: async ({ wallet_address, from_token, to_token, amount, slippage }) => {
+    mutationFn: async ({ wallet_address, from_token, to_token, amount, preset }) => {
       const url = new URL(`${baseUrl}/swap/simulate`)
 
       url.searchParams.set("wallet_address", wallet_address)
       url.searchParams.set("from_token", from_token)
       url.searchParams.set("to_token", to_token)
       url.searchParams.set("amount", amount.toString())
-      url.searchParams.set("max_slippage_decimal", (slippage / 100).toString())
+      url.searchParams.set("max_slippage_decimal", (preset.slippage / 100).toString())
 
       const res = await fetch(url.toString(), {
         method: "POST",
