@@ -24,7 +24,6 @@ import {
 } from "~/components/ui/Select"
 
 import { Tier, tierLabelMap, TraderType } from "@shotgun/types"
-import { HyperLiquidTier, hyperLiquidTierLabelMap } from "@shotgun/types/hyperliquid"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -155,24 +154,24 @@ const PerpTraderStats = () => {
         <div className="mb-3 flex justify-between">
           <p className="text-base font-medium">PnL</p>
 
-          {protocol === PerpsProtocolKeys.HYPERLIQUID ? (
-            <Select
-              defaultValue={hyperliquidTier}
-              disabled={true}
-              onValueChange={(val) => setParams({ hyperliquidTier: val as HyperLiquidTier })}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Tier" />
-              </SelectTrigger>
-              <SelectContent align="end">
-                {Object.values(HyperLiquidTier).map((entry) => (
-                  <SelectItem key={entry} value={entry} disabled={!availableTiers.includes(entry)}>
-                    {hyperLiquidTierLabelMap[entry]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          ) : (
+          {protocol === PerpsProtocolKeys.HYPERLIQUID ? null : (
+            //   <Select
+            //     defaultValue={hyperliquidTier}
+            //     disabled={true}
+            //     onValueChange={(val) => setParams({ hyperliquidTier: val as HyperLiquidTier })}
+            //   >
+            //     <SelectTrigger>
+            //       <SelectValue placeholder="Tier" />
+            //     </SelectTrigger>
+            //     <SelectContent align="end">
+            //       {Object.values(HyperLiquidTier).map((entry) => (
+            //         <SelectItem key={entry} value={entry} disabled={!availableTiers.includes(entry)}>
+            //           {hyperLiquidTierLabelMap[entry]}
+            //         </SelectItem>
+            //       ))}
+            //     </SelectContent>
+            //   </Select>
+            // ) : (
             <Select
               defaultValue={tier}
               disabled={perpsStatsQuery.isLoading}
@@ -211,7 +210,9 @@ const PerpTraderStats = () => {
             </Badge>
           </div>
 
-          <PnLTimeSeries data={timeSeriesData} isLoading={hyperliquidTimeSeriesQuery.isLoading} />
+          {protocol !== PerpsProtocolKeys.HYPERLIQUID ? (
+            <PnLTimeSeries data={timeSeriesData} isLoading={hyperliquidTimeSeriesQuery.isLoading} />
+          ) : null}
         </div>
 
         <Separator className="my-4" />
@@ -263,19 +264,22 @@ const PerpTraderStats = () => {
             <Wrapper title="Last Trade">
               {getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}
             </Wrapper>
-            <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
+            {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
+              <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
+            )}
             <Wrapper title="Runtime">
               {getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}
             </Wrapper>
 
             {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
-              <Wrapper title="L / S Ratio">
-                {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
-                {lsRatio.isLong ? "LONG" : "SHORT"}
-              </Wrapper>
+              <>
+                <Wrapper title="L / S Ratio">
+                  {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
+                  {lsRatio.isLong ? "LONG" : "SHORT"}
+                </Wrapper>
+                <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
+              </>
             )}
-
-            <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
           </div>
         </div>
       </CardContent>

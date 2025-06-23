@@ -77,23 +77,25 @@ const BiasChart = ({ data, isLoading, isLong }: Props) => {
       {isLoading ? (
         <Loader contained />
       ) : (
-        <HighchartsReact highcharts={Highcharts} options={options} />
-      )}
-
-      {data.length === 0 ? (
-        <Overlay>
-          <p className="text-text-muted mb-1 font-semibold">N / A</p>
-          <p className="text-text-muted text-xs">N / A</p>
-        </Overlay>
-      ) : (
         <>
-          {displayItem?.y && (
+          <HighchartsReact highcharts={Highcharts} options={options} />
+
+          {data.length === 0 ? (
             <Overlay>
-              <p className="mb-1 font-semibold">
-                {formatPercentage(displayItem.x, { decimals: 0 })}
-              </p>
-              <p className="text-text-secondary text-lg font-medium">{displayItem.label}</p>
+              <p className="text-text-muted mb-1 font-semibold">N / A</p>
+              <p className="text-text-muted text-xs">N / A</p>
             </Overlay>
+          ) : (
+            <>
+              {displayItem?.y && (
+                <Overlay>
+                  <p className="mb-1 font-semibold">
+                    {formatPercentage(displayItem.x, { decimals: 0 })}
+                  </p>
+                  <p className="text-text-secondary text-lg font-medium">{displayItem.label}</p>
+                </Overlay>
+              )}
+            </>
           )}
         </>
       )}

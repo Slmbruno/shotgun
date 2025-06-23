@@ -3,6 +3,7 @@
 import React from "react"
 
 import { Trade } from "@shotgun/types"
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { formatAmount } from "@shotgun/utils/format"
 
 import { Image } from "../ui"
@@ -22,9 +23,11 @@ const AssetCell = ({ trade }: Props) => {
 
       <div>
         <p className="text-base font-medium">{trade.index_token.denom}</p>
-        <p className="text-muted-foreground text-xs">
-          {formatAmount(trade.leverage, { decimals: 0 })}x
-        </p>
+        {trade.protocol !== PerpsProtocolKeys.HYPERLIQUID && (
+          <p className="text-muted-foreground text-xs">
+            {formatAmount(trade.leverage, { decimals: 0 })}x
+          </p>
+        )}
       </div>
     </div>
   )
