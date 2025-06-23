@@ -56,8 +56,8 @@ const PerpTraderTabs = () => {
     if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
       return {
         data: {
-          response: hyperliquidData?.openOrders ?? [],
-          total: hyperliquidData?.openOrders.length ?? 0,
+          response: hyperliquidData?.trades.open ?? [],
+          total: hyperliquidData?.trades.open.length ?? 0,
         },
         isLoading,
       }

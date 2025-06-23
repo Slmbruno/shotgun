@@ -1,6 +1,8 @@
-import { getTradeFills, useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
+import * as hl from "@nktkas/hyperliquid"
 
-import { Trade, TradeAction } from "@shotgun/types"
+import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
+
+import { Trade } from "@shotgun/types"
 import { TradeTimeseries } from "@shotgun/types/timeSeries"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -14,22 +16,16 @@ const useHyperliquidTradeTimeSeries = (
     trade.protocol
   )
 
-  const fills = getTradeFills(
-    trade,
-    hyperliquidData?.trades ?? {},
-    hyperliquidData?.remainingFills ?? {}
-  )
+  const fills = hyperliquidData?.fillsByTrade[trade.id] ?? []
 
-  const timeseries: Record<string, { pnl: number; roi: number }> = {}
-
-  if (!fills.length) {
-    return { data: { timeseries, events: {} }, isLoading }
+  if (isLoading || !fills.length) {
+    return { data: { timeseries: {}, events: {} }, isLoading }
   }
 
-  const buckets: Record<number, TradeAction[]> = {}
+  const buckets: Record<number, hl.Fill[]> = {}
 
   fills.forEach((fill) => {
-    const timestamp = fill.block_time
+    const timestamp = Math.floor(fill.time / 1000)
 
     if (!buckets[timestamp]) {
       buckets[timestamp] = []
@@ -38,10 +34,10 @@ const useHyperliquidTradeTimeSeries = (
     buckets[timestamp].push(fill)
   })
 
+  let pnl = 0
   let size = 0
-  let tokenAmount = 0
-  let fees = 0
-  let initialPositionValue = 0
+
+  const timeseries: Record<string, { pnl: number; roi: number }> = {}
 
   for (const timestamp of Object.keys(buckets)) {
     const bucket = buckets[Number(timestamp)]
@@ -50,17 +46,11 @@ const useHyperliquidTradeTimeSeries = (
 
     const isFirstBucket = timestamp === Object.keys(buckets)[0]
 
-    let bucketPrice = 0
+    for (const fill of bucket) {
+      pnl += Number(fill.closedPnl) - Number(fill.fee)
 
-    for (const action of bucket) {
-      bucketPrice = action.price
-
-      fees += action.fee
-      size += action.size_delta
-      tokenAmount += action.size_delta / bucketPrice
-
-      if (isFirstBucket) {
-        initialPositionValue = Math.abs(size * bucketPrice)
+      if ((trade.is_long && fill.side === "B") || (!trade.is_long && fill.side === "A")) {
+        size += Number(fill.sz) * Number(fill.px)
       }
     }
 
@@ -69,10 +59,10 @@ const useHyperliquidTradeTimeSeries = (
       continue
     }
 
-    const pnl = (tokenAmount * bucketPrice - size) * (trade.is_long ? 1 : -1) - fees
-    const roi = (pnl / initialPositionValue) * 100
-
-    timeseries[timestamp] = { pnl, roi }
+    timeseries[timestamp] = {
+      pnl,
+      roi: (pnl / size) * 100,
+    }
   }
 
   return { data: { timeseries, events: {} }, isLoading }

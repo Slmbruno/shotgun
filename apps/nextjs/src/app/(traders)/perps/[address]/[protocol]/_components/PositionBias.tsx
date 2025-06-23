@@ -24,7 +24,7 @@ const PositionBias = () => {
         <div className="flex flex-col gap-1">
           <h1 className="text-center text-base font-medium">Position Bias</h1>
           <p className="text-muted-foreground text-center text-base opacity-60">
-            Across {hyperliquidData?.closedOrders.length} Closed Trades
+            Across {hyperliquidData?.trades.closed.length} Closed Trades
           </p>
         </div>
 

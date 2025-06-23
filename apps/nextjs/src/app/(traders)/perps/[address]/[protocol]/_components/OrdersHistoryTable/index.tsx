@@ -89,8 +89,8 @@ const OrdersHistoryTable = ({ address }: Props) => {
   const tableData = useMemo(() => {
     if (isHyperLiquid) {
       return {
-        response: hyperLiquidData?.closedOrders ?? [],
-        total: hyperLiquidData?.closedOrders.length ?? 0,
+        response: hyperLiquidData?.trades.closed ?? [],
+        total: hyperLiquidData?.trades.closed.length ?? 0,
       }
     }
 

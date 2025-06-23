@@ -68,7 +68,7 @@ const PerpTraderStats = () => {
 
   const tierStatsQuery = useMemo(() => {
     if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
-      return { isLoading: hyperStatsLoading, data: hyperliquidData?.stats }
+      return { isLoading: hyperStatsLoading, data: hyperliquidData?.traderStats }
     }
 
     return { isLoading: perpsStatsQuery.isLoading, data: perpsStatsQuery.data }

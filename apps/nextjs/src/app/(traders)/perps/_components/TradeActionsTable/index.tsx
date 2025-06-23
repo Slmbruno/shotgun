@@ -7,7 +7,7 @@ import { useVirtualizer } from "@tanstack/react-virtual"
 import { Loader } from "lucide-react"
 
 import { useTradeActionsQuery } from "@shotgun/hooks/perps"
-import { getTradeFills, useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
+import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 import { useColumnVisibility, useInfiniteScroll } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -99,12 +99,8 @@ const TradeActionsTable = ({ trade }: Props) => {
       return data?.pages.flatMap((page) => page.response) ?? []
     }
 
-    return getTradeFills(
-      trade,
-      hyperliquidData?.trades ?? {},
-      hyperliquidData?.remainingFills ?? {}
-    )
-  }, [isHyperliquid, trade, hyperliquidData?.trades, hyperliquidData?.remainingFills, data?.pages])
+    return hyperliquidData?.actionsByTrade[trade.id] ?? []
+  }, [isHyperliquid, trade, hyperliquidData?.actionsByTrade, data?.pages])
 
   const flatData = useMemo(() => {
     if (isLoading) {

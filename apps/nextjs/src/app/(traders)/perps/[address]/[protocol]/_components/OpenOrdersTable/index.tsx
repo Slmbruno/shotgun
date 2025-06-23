@@ -88,8 +88,8 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
   const tableData = useMemo(() => {
     if (isHyperLiquid) {
       return {
-        response: hyperLiquidData?.openOrders ?? [],
-        total: hyperLiquidData?.openOrders.length ?? 0,
+        response: hyperLiquidData?.trades.open ?? [],
+        total: hyperLiquidData?.trades.open.length ?? 0,
       }
     }
 
