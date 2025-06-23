@@ -53,7 +53,6 @@ import UnderlineTab from "~/components/ui/UnderlineTab"
 
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 
 // import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -149,7 +148,33 @@ const AccountTable = ({
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const activeWallets = useAccountStore((s) => s.activeWallets)
+  const tpSlOrdersPerCoin = useMemo(() => {
+    const coinOrderMap: Record<string, hl.FrontendOrder[]> = {}
+
+    webData2?.openOrders
+      .filter((order) => order.isPositionTpsl)
+      .forEach((order) => {
+        coinOrderMap[order.coin] = [...(coinOrderMap[order.coin] ?? []), order]
+      })
+
+    return coinOrderMap
+  }, [webData2])
+
+  const computedPositions = useMemo(() => {
+    return (
+      webData2?.clearinghouseState.assetPositions.map((entry) => {
+        const tpSlOrders = tpSlOrdersPerCoin[entry.position.coin] ?? []
+
+        return {
+          ...entry,
+          // match either 'Take Profit Market' or 'Take Profit Limit'
+          takeProfit: tpSlOrders.find((order) => order.orderType.includes("Take Profit")) ?? null,
+          // match either 'Stop Market' or 'Stop Limit'
+          stopLoss: tpSlOrders.find((order) => order.orderType.includes("Stop")) ?? null,
+        }
+      }) ?? []
+    )
+  }, [webData2, tpSlOrdersPerCoin])
 
   return (
     <div className="flex flex-col overflow-hidden">
@@ -188,10 +213,11 @@ const AccountTable = ({
                 <th className="p-2 text-left">Margin</th>
                 <th className="p-2 text-left">Liq. Price</th>
                 <th className="p-2 text-left">Close</th>
+                <th className="p-2 text-left">TP/SL</th>
               </tr>
             </thead>
             <tbody>
-              {webData2?.clearinghouseState.assetPositions.map((entry) => {
+              {computedPositions.map((entry) => {
                 const size = Number(entry.position.szi)
                 const dir = size > 0 ? "long" : "short"
 
@@ -345,6 +371,9 @@ const AccountTable = ({
                           </DialogFooter>
                         </DialogContent>
                       </Dialog>
+                    </td>
+                    <td className="p-2">
+                      {entry.takeProfit?.triggerPx ?? "--"} / {entry.stopLoss?.triggerPx ?? "--"}
                     </td>
                   </tr>
                 )
