@@ -130,20 +130,14 @@ const AccountTable = ({
 
   const [userFills, setUserFills] = useState<hl.WsUserFills>()
 
-  // TODO: improve this
-  // there's a bug where subscriptions might not be unsubscribed due to async
   useEffect(() => {
-    let sub: hl.Subscription | null = null
+    const sub = subscriptionClient.userFills({ user: wallet.address }, (data) => {
+      setUserFills(data)
+    })
 
-    const subscribe = async () => {
-      sub = await subscriptionClient.userFills({ user: wallet.address }, (data) => {
-        setUserFills(data)
-      })
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
     }
-
-    void subscribe()
-
-    return () => void sub?.unsubscribe()
   }, [wallet.address])
 
   const { formatCurrency } = useCurrencyFormatter()
@@ -547,23 +541,17 @@ const ActionsContainer = ({
     },
   })
 
-  // TODO: improve this
-  // there's a bug where subscriptions might not be unsubscribed due to async
   useEffect(() => {
-    let sub: hl.Subscription | null = null
+    const sub = subscriptionClient.activeAssetData(
+      { coin: assetName, user: wallet.address },
+      (data) => {
+        setActiveAssetData(data)
+      }
+    )
 
-    const subscribe = async () => {
-      sub = await subscriptionClient.activeAssetData(
-        { coin: assetName, user: wallet.address },
-        (data) => {
-          setActiveAssetData(data)
-        }
-      )
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
     }
-
-    void subscribe()
-
-    return () => void sub?.unsubscribe()
   }, [assetName, wallet.address])
 
   const { formatCurrency } = useCurrencyFormatter()
@@ -1083,46 +1071,32 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
   const tickOptionsParams =
     priceTicks.find((entry) => entry.label === Number(selectedTickOption)) ?? priceTicks[0]
 
-  // TODO: improve this
-  // there's a bug where subscriptions might not be unsubscribed due to async
   useEffect(() => {
-    let sub: hl.Subscription | null = null
-
-    const subscribe = async () => {
-      sub = await subscriptionClient.trades({ coin }, (data) => {
-        setCoinTrades((current) => [...data, ...current])
-      })
-    }
-
-    void subscribe()
+    const sub = subscriptionClient.trades({ coin }, (data) => {
+      setCoinTrades((current) => [...data, ...current])
+    })
 
     return () => {
       setCoinTrades([])
-      void sub?.unsubscribe()
+      void sub.then((sub) => sub.unsubscribe())
     }
   }, [coin])
 
-  // TODO: improve this
-  // there's a bug where subscriptions might not be unsubscribed due to async
   useEffect(() => {
-    let sub: hl.Subscription | null = null
+    const sub = subscriptionClient.l2Book(
+      {
+        coin,
+        nSigFigs: tickOptionsParams?.nSigFigs,
+        mantissa: tickOptionsParams?.mantissa,
+      },
+      (data) => {
+        setL2BookData(data)
+      }
+    )
 
-    const subscribe = async () => {
-      sub = await subscriptionClient.l2Book(
-        {
-          coin,
-          nSigFigs: tickOptionsParams?.nSigFigs,
-          mantissa: tickOptionsParams?.mantissa,
-        },
-        (data) => {
-          setL2BookData(data)
-        }
-      )
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
     }
-
-    void subscribe()
-
-    return () => void sub?.unsubscribe()
   }, [coin, tickOptionsParams])
 
   const { bids, asks } = useMemo(() => {
@@ -1539,36 +1513,28 @@ export default function TradeClient() {
   const [webData2, setWebData2] = useState<hl.WsWebData2>()
 
   useEffect(() => {
-    let sub: hl.Subscription | null = null
+    const sub = subscriptionClient.webData2(
+      {
+        user: wallet.address,
+      },
+      (data) => {
+        setWebData2(data)
+      }
+    )
 
-    const subscribe = async () => {
-      sub = await subscriptionClient.webData2(
-        {
-          user: wallet.address,
-        },
-        (data) => {
-          setWebData2(data)
-        }
-      )
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
     }
-
-    void subscribe()
-
-    return () => void sub?.unsubscribe()
-  }, [])
+  }, [wallet.address])
 
   useEffect(() => {
-    let sub: hl.Subscription | null = null
+    const sub = subscriptionClient.allMids((data) => {
+      setAllMidsData(data.mids)
+    })
 
-    const subscribe = async () => {
-      sub = await subscriptionClient.allMids((data) => {
-        setAllMidsData(data.mids)
-      })
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
     }
-
-    void subscribe()
-
-    return () => void sub?.unsubscribe()
   }, [])
 
   const hyperliquidMetaQuery = useHyperliquidMetaQuery()

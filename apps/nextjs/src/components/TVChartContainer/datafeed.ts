@@ -75,7 +75,7 @@ export const datafeed: IBasicDataFeed = {
             volume: Number(entry.v),
           }
         }),
-        { noData: true }
+        { noData: false }
       )
     } catch (error) {
       void onErrorCallback(error instanceof Error ? error.message : "Failed to fetch bars")
