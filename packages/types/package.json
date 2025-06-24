@@ -20,6 +20,7 @@
     "./copy-trade": "./src/copy-trade/index.ts",
     "./chains": "./src/chains.ts",
     "./execution": "./src/execution/index.ts",
+    "./trenches": "./src/trenches.ts",
     "./timeSeries": "./src/timeSeries.ts",
     "./portfolio": "./src/portfolio.ts",
     "./protocols": "./src/protocols.ts",

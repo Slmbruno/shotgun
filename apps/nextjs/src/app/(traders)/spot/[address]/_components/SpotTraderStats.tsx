@@ -74,7 +74,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
         />
 
         <div className="mb-3 flex justify-between">
-          <p className="text-base font-medium">Realised PnL</p>
+          <p className="text-base font-medium">Realized PnL</p>
 
           <Select
             defaultValue={tier}

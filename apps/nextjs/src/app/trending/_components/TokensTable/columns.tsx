@@ -11,6 +11,7 @@ import CopyButton from "~/components/ui/CopyButton"
 import { TrendingToken } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import BuyCell from "./BuyCell"
 
@@ -244,6 +245,6 @@ export const columns = [
   }),
   columnHelper.display({
     id: "action",
-    cell: ({ row }) => <BuyCell address={row.original.address} />,
+    cell: ({ row }) => <BuyCell address={row.original.address} pageKey={TPageKey.TRENDING} />,
   }),
 ]

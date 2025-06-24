@@ -1,67 +1,115 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import { BookmarkX, ChevronDown, Crosshair, List, Volume2 } from "lucide-react"
 
-import Gems from "./_components/Gems"
+import Trench from "./_components/Trench"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
+import { TrenchData, TrenchType } from "@shotgun/types/trenches"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import mockdata from "./mockdata.json"
-import { Gem } from "./types"
+import { useTrenchesQuery } from "./useTrenchesQuery"
+import { WebSocketClientProvider } from "./WebsocketClient"
 
-const HuntGems = () => {
+const TrenchesPage = () => {
+  const trenches = useTrenchesQuery()
+
+  const { graduated, graduating, latest } = useMemo(() => {
+    if (!trenches.data) {
+      return { graduated: [], graduating: [], latest: [] }
+    }
+
+    const graduated: TrenchData[] = []
+    const graduating: TrenchData[] = []
+    const latest: TrenchData[] = []
+
+    Object.values(trenches.data).forEach((trench) => {
+      switch (trench.trench) {
+        case TrenchType.GRADUATED:
+          graduated.push(trench)
+          break
+        case TrenchType.GRADUATING:
+          graduating.push(trench)
+          break
+        case TrenchType.LATEST:
+          latest.push(trench)
+          break
+      }
+    })
+
+    return {
+      graduated: graduated.sort((a, b) => (b.created_time ?? 0) - (a.created_time ?? 0)),
+      graduating: graduating.sort((a, b) => (b.curve_percent ?? 0) - (a.curve_percent ?? 0)),
+      latest: latest.sort((a, b) => (b.created_time ?? 0) - (a.created_time ?? 0)),
+    }
+  }, [trenches.data])
+
+  const headerButtons = useMemo(
+    () => (
+      <div className="flex items-center gap-2 text-red-500">
+        <Button variant="ghost" size="icon">
+          <BookmarkX className="size-4" />
+        </Button>
+
+        <Button variant="ghost" size="icon">
+          <Volume2 className="size-4" />
+        </Button>
+
+        <Button variant="ghost" size="icon">
+          <Crosshair className="size-4" />
+        </Button>
+      </div>
+    ),
+    []
+  )
+
   return (
-    <div className="mx-auto flex size-full flex-col gap-4 p-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl">Trenches</h1>
+    <WebSocketClientProvider>
+      <div className="mx-auto flex size-full flex-col gap-4 p-6">
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl">Trenches</h1>
 
-        <div className="flex items-center gap-4">
-          <Button variant="outline" className="gap-2">
-            <List className="size-4" />
-            Display
-            <ChevronDown className="size-4" />
-          </Button>
+          <div className="flex items-center gap-4">
+            <FeatureEnabled featureFlag="DEV_ENV">
+              <Button variant="outline" className="gap-2 text-red-500">
+                <List className="size-4" />
+                Display
+                <ChevronDown className="size-4" />
+              </Button>
 
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon">
-              <BookmarkX className="size-4" />
-            </Button>
+              {headerButtons}
+            </FeatureEnabled>
 
-            <Button variant="ghost" size="icon">
-              <Volume2 className="size-4" />
-            </Button>
-
-            <Button variant="ghost" size="icon">
-              <Crosshair className="size-4" />
-            </Button>
+            <WalletsDropdown />
           </div>
+        </div>
 
-          <WalletsDropdown />
+        <div className="flex min-h-0 flex-1 gap-5">
+          <Trench
+            title="New Pairs"
+            pageKey={TPageKey.TRENCHES_NEW}
+            data={latest}
+            trenchType={TrenchType.LATEST}
+          />
+          <Trench
+            title="Graduating"
+            pageKey={TPageKey.TRENCHES_GRADUATING}
+            data={graduating}
+            trenchType={TrenchType.GRADUATING}
+          />
+          <Trench
+            title="Graduated"
+            pageKey={TPageKey.TRENCHES_GRADUATED}
+            data={graduated}
+            trenchType={TrenchType.GRADUATED}
+          />
         </div>
       </div>
-
-      <div className="flex min-h-0 flex-1 gap-5">
-        <Gems
-          title="New Pairs"
-          pageKey={TPageKey.TRENCHES_NEW}
-          data={mockdata.new.pools as Gem[]}
-        />
-        <Gems
-          title="Graduating"
-          pageKey={TPageKey.TRENCHES_GRADUATING}
-          data={mockdata.aboutToGraduate.pools as Gem[]}
-        />
-        <Gems
-          title="Graduated"
-          pageKey={TPageKey.TRENCHES_GRADUATED}
-          data={mockdata.graduated.pools as Gem[]}
-        />
-      </div>
-    </div>
+    </WebSocketClientProvider>
   )
 }
 
-export default HuntGems
+export default TrenchesPage

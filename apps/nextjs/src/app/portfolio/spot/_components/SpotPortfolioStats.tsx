@@ -76,7 +76,7 @@ const SpotPortfolioStats = ({
         />
 
         <div className="mb-3 flex justify-between">
-          <p className="text-base font-medium">Realised PnL</p>
+          <p className="text-base font-medium">Realized PnL</p>
         </div>
 
         <div className="flex justify-between gap-4">

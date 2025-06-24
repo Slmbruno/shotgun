@@ -1,6 +1,5 @@
-import React from "react"
-import Image from "next/image"
-import { CircleCheckBig, Loader, XIcon, Zap } from "lucide-react"
+import React, { useCallback, useMemo } from "react"
+import { CircleCheckBig, Crosshair, Loader, XIcon, Zap } from "lucide-react"
 import { TPageKey } from "node_modules/@shotgun/zustand/src/useSettingsStore"
 import { toast } from "sonner"
 
@@ -10,6 +9,7 @@ import { SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { Button } from "~/components/ui"
 
 import { BlockchainRes } from "@shotgun/types/execution"
+import { TrenchType } from "@shotgun/types/trenches"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
@@ -24,61 +24,86 @@ type SwapResponse = {
 type Props = {
   address: string
   className?: string
+  isMigrating?: boolean
+  trenchType?: TrenchType
+  pageKey: TPageKey
 }
 
-const BuyCell = ({ address, className = "" }: Props) => {
-  const presets = useSettingsStore((s) => s.trading.presets)
-  const activeWallets = useAccountStore((s) => s.activeWallets)
-  const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
-  const amount = useSettingsStore((s) => s.trading.amount[TPageKey.TRENDING])
+const BuyCell = React.memo(
+  ({ address, className = "", isMigrating = false, trenchType, pageKey }: Props) => {
+    const presets = useSettingsStore((s) => s.trading.presets)
+    const activeWallets = useAccountStore((s) => s.activeWallets)
+    const selectedPreset = useSettingsStore((s) => s.trading.selectedPreset)
+    const trenchPresets = useSettingsStore((s) => s.trading.trenchPreset)
 
-  const batchSwapMutation = useBatchSwapMutation(executionApiBaseUrl)
+    const activePreset = trenchType ? trenchPresets[trenchType] : selectedPreset
 
-  const onSubmit = () => {
-    if (!activeWallets.length) {
-      toast.error("No active wallets")
+    const amount = useSettingsStore((s) => s.trading.amount[pageKey])
+
+    const batchSwapMutation = useBatchSwapMutation(executionApiBaseUrl)
+
+    // Memoize the formatted amount to prevent recalculation on every render
+    const formattedAmount = useMemo(
+      () => formatAmount(amount, { abbreviate: true, precision: 2 }),
+      [amount]
+    )
+
+    const onSubmit = useCallback(() => {
+      const preset = presets[activePreset].buyPreset
+      console.log("buy with preset", amount, activePreset, preset)
       return
-    }
+      if (!activeWallets.length) {
+        toast.error("No active wallets")
+        return
+      }
 
-    const args = activeWallets.map((wallet) => ({
-      wallet_address: wallet,
-      amount,
-      from_token: SOL_ADDRESS,
-      to_token: address,
-      preset: presets[activePreset].buyPreset,
-    }))
+      const args = activeWallets.map((wallet) => ({
+        wallet_address: wallet,
+        amount,
+        from_token: SOL_ADDRESS,
+        to_token: address,
+        preset,
+      }))
 
-    swappingToaster()
+      swappingToaster()
 
-    batchSwapMutation.mutate(args, {
-      onError: () => {
-        toast.error("Swap failed")
-      },
-      onSuccess: (data) => {
-        successToaster(data)
-      },
-    })
+      batchSwapMutation.mutate(args, {
+        onError: () => {
+          toast.error("Swap failed")
+        },
+        onSuccess: (data) => {
+          successToaster(data)
+        },
+      })
+    }, [activeWallets, amount, address, presets, activePreset, batchSwapMutation])
+
+    return (
+      <Button
+        onClick={(e) => {
+          e.stopPropagation()
+          onSubmit()
+        }}
+        variant={isMigrating ? "outline" : "execution"}
+        disabled={isMigrating}
+        className={cn(
+          "text-primary hover:bg-primary hover:text-background group flex w-full items-center gap-0 transition-colors",
+          className
+        )}
+      >
+        {isMigrating ? (
+          <Crosshair className="size-3 shrink-0 opacity-60" />
+        ) : (
+          <Zap className="fill-primary stroke-primary group-hover:fill-background group-hover:stroke-background size-3 shrink-0 opacity-60 transition-colors" />
+        )}
+        {/* TODO */}
+        <div className="bg-primary group-hover:bg-background mr-1 ml-2.5 h-[14px] w-[14px] transition-all [-webkit-mask:url('/Sol-green.svg')_no-repeat_center/contain] [mask:url('/Sol-green.svg')_no-repeat_center/contain]" />
+        <p className="text-base font-medium">{formattedAmount}</p>
+      </Button>
+    )
   }
+)
 
-  return (
-    <Button
-      onClick={onSubmit}
-      variant="execution"
-      className={cn("text-positive-foreground flex w-full items-center gap-0", className)}
-    >
-      <Zap
-        size={16}
-        className="fill-positive-foreground stroke-positive-foreground size-4 shrink-0 opacity-60"
-      />
-
-      <Image alt="" width={14} height={14} src="/Solana.svg" className="mr-1 ml-2.5" />
-
-      <p className="text-base font-medium">
-        {formatAmount(amount, { abbreviate: true, precision: 2 })}
-      </p>
-    </Button>
-  )
-}
+BuyCell.displayName = "BuyCell"
 
 export function swappingToaster() {
   return toast.custom(() => (

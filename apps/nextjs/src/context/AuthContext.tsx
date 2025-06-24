@@ -107,11 +107,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setIsAuthenticating(false)
       } catch (e) {
         alert("Catch Initialization")
-        console.log(e)
+        console.log("error", e)
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticating(false)
         params.delete("access_token")
+        alert("Catch Initialization finished")
       }
     }
 
