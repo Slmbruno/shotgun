@@ -13,6 +13,7 @@ import { formatDate, formatDistanceToNow } from "date-fns"
 import { ChevronDown, InfoIcon, Loader, StarIcon } from "lucide-react"
 import { useQueryState } from "nuqs"
 import { toast } from "sonner"
+import useLocalStorageState from "use-local-storage-state"
 import { privateKeyToAccount } from "viem/accounts" // or other wallet libraries
 
 import {
@@ -61,6 +62,8 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { decodeData } from "~/lib/decoder"
 import { httpTransport, infoClient, subscriptionClient } from "./utils"
 
+const TEST_WALLET_PRIVATE_KEY = process.env.NEXT_PUBLIC_HYPERLIQUID_PK as `0x${string}`
+
 const IS_DEBUG = false
 const OX_ADDRESS = "0x0000000000000000000000000000000000000000"
 
@@ -89,28 +92,43 @@ const formatHyperliquidSize = (value: number, szDecimals: number) => {
 }
 
 const useHyperliquidPrivateKey = () => {
+  const [forceTestWallet] = useLocalStorageState("force_test_wallet", {
+    defaultValue: false,
+  })
+
   const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   return useQuery({
-    queryKey: ["decoded", { id: userAccountQuery.data?.id }],
-    queryFn: userAccountQuery.data
-      ? async () => {
-          const data = await decodeData(userAccountQuery.data.wallet.private_key)
+    queryKey: ["decoded", { id: userAccountQuery.data?.wallet.address, isTest: forceTestWallet }],
+    queryFn: forceTestWallet
+      ? () => TEST_WALLET_PRIVATE_KEY
+      : userAccountQuery.data
+        ? async () => {
+            const data = await decodeData(userAccountQuery.data.wallet.private_key)
 
-          if (!data) {
-            throw new Error("Failed to decode data")
+            if (!data) {
+              throw new Error("Failed to decode data")
+            }
+
+            // would be better to do runtime validation with something like zod but we can just assume the hex string is valid for now
+            return data as `0x${string}`
           }
-
-          // would be better to do runtime validation with something like zod but we can just assume the hex string is valid for now
-          return data as `0x${string}`
-        }
-      : skipToken,
+        : skipToken,
     staleTime: Infinity,
   })
 }
 
 const useHyperliquidAddressWithFallback = () => {
+  const [forceTestWallet] = useLocalStorageState("force_test_wallet", {
+    defaultValue: false,
+  })
+
   const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
+
+  if (forceTestWallet) {
+    const wallet = privateKeyToAccount(TEST_WALLET_PRIVATE_KEY)
+    return wallet.address
+  }
 
   return userAccountQuery.data?.wallet.address ?? OX_ADDRESS
 }
@@ -119,7 +137,7 @@ const useExchangeClient = () => {
   const hyperliquidPrivateKey = useHyperliquidPrivateKey()
 
   return useQuery({
-    queryKey: ["exchangeClient"],
+    queryKey: ["exchangeClient", hyperliquidPrivateKey],
     queryFn: hyperliquidPrivateKey.data
       ? () => {
           const wallet = privateKeyToAccount(hyperliquidPrivateKey.data)
@@ -1562,6 +1580,10 @@ export default function TradeClient() {
     defaultValue: "BTC",
   })
 
+  const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force_test_wallet", {
+    defaultValue: false,
+  })
+
   const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
   const [favoriteAssets, setFavoriteAssets] = useState<string[]>([])
 
@@ -1731,6 +1753,18 @@ export default function TradeClient() {
         />
         {/* )} */}
       </div>
+      {(process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview") && (
+        <div className="bg-background border-border fixed bottom-4 left-[50%] flex -translate-x-[50%] items-center gap-4 rounded border p-2">
+          <Label htmlFor="force-test" className="text-sm">
+            Force test wallet
+          </Label>{" "}
+          <Checkbox
+            id="force-test"
+            checked={forceTestWallet}
+            onCheckedChange={(v) => setForceTestWallet(Boolean(v))}
+          />
+        </div>
+      )}
     </div>
   )
 }
