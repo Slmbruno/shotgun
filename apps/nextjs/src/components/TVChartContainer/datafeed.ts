@@ -1,7 +1,9 @@
 import * as hl from "@nktkas/hyperliquid"
+import { z } from "zod"
 
 import type {
   IBasicDataFeed,
+  LibrarySymbolInfo,
   ResolutionString,
 } from "../../../public/static/charting_library/charting_library"
 import { infoClient, subscriptionClient } from "~/app/trade/perps/utils"
@@ -29,6 +31,35 @@ const RESOLUTIONS_MAP = {
   "1M": "1M",
 } as Record<ResolutionString, HyperliquidResolutions>
 
+// override charting symbol info to make ticker non optional
+type SymbolInfo = LibrarySymbolInfo & {
+  ticker: string
+}
+
+const SymbolNameSchema = z
+  .string()
+  .refine(
+    (val) => val.includes(":") && val.split(":").length === 2,
+    "Symbol name must be in the format 'NAME:ADDRESS'"
+  )
+  .transform((val) => {
+    const [name, userAddress] = val.split(":")
+    return { name, userAddress }
+  })
+  .pipe(
+    z.object({
+      name: z.string(),
+      userAddress: z.string().startsWith("0x", "User address must start with '0x'"),
+    })
+  )
+  .transform((val) => {
+    return {
+      name: val.name,
+      // on zod 4 we could write a template literal and remove this last transform
+      userAddress: val.userAddress as `0x${string}`,
+    }
+  })
+
 export const datafeed: IBasicDataFeed = {
   onReady: (callback) => {
     callback({
@@ -38,18 +69,13 @@ export const datafeed: IBasicDataFeed = {
     })
   },
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
-  getBars: async (symbolInfo, resolution, periodParams, onHistoryCallback, onErrorCallback) => {
-    // const { from, to, firstDataRequest } = periodParams
-
-    // const [poolAddress, quote] = (symbolInfo.ticker ?? symbolInfo.name).split(".")
-
-    // if (!poolAddress || !quote) {
-    //   throw new Error("Invalid symbol ticker")
-    // }
-
-    console.log("HERE")
-    console.log(symbolInfo)
-
+  getBars: async (
+    symbolInfo: SymbolInfo,
+    resolution,
+    periodParams,
+    onHistoryCallback,
+    onErrorCallback
+  ) => {
     const hlInterval = RESOLUTIONS_MAP[resolution]
 
     if (!hlInterval) {
@@ -58,7 +84,7 @@ export const datafeed: IBasicDataFeed = {
 
     try {
       const data = await infoClient.candleSnapshot({
-        coin: symbolInfo.name,
+        coin: symbolInfo.ticker,
         interval: hlInterval,
         startTime: periodParams.from * 1000,
         endTime: periodParams.to * 1000,
@@ -82,15 +108,16 @@ export const datafeed: IBasicDataFeed = {
     }
   },
   getMarks(symbolInfo, _from, _to, onDataCallback) {
+    const parsedSymbol = SymbolNameSchema.parse(symbolInfo.name)
+
     infoClient
       .userFills({
-        // TODO: remove this hardcoded value
-        user: "0xD56b405c8BFf74f25D0E36C75418f9eBF0d34B77",
+        user: parsedSymbol.userAddress,
       })
       .then((data) => {
         onDataCallback(
           data
-            .filter((entry) => entry.coin === symbolInfo.name)
+            .filter((entry) => entry.coin === symbolInfo.ticker)
             .map((entry) => {
               return {
                 id: entry.oid,
@@ -109,7 +136,7 @@ export const datafeed: IBasicDataFeed = {
       })
   },
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
-  subscribeBars: async (symbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
+  subscribeBars: async (symbolInfo: SymbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
     const hlInterval = RESOLUTIONS_MAP[resolution]
 
     if (!hlInterval) {
@@ -118,7 +145,7 @@ export const datafeed: IBasicDataFeed = {
 
     const sub = await subscriptionClient.candle(
       {
-        coin: symbolInfo.name,
+        coin: symbolInfo.ticker,
         interval: hlInterval,
       },
       (data) => {
@@ -142,6 +169,8 @@ export const datafeed: IBasicDataFeed = {
     return
   },
   resolveSymbol: (symbolName, onResolve) => {
+    const parsedSymbol = SymbolNameSchema.parse(symbolName)
+
     onResolve({
       name: symbolName,
       timezone: "America/New_York",
@@ -149,13 +178,13 @@ export const datafeed: IBasicDataFeed = {
       listed_exchange: "",
       session: "24x7",
       has_intraday: true,
-      description: `${symbolName}USD`,
+      description: `${parsedSymbol.name}USD`,
       type: "crypto",
       pricescale: 100,
-      ticker: symbolName,
+      ticker: parsedSymbol.name,
       exchange: "Hyperliquid",
       has_daily: true,
       format: "price",
-    })
+    } satisfies SymbolInfo)
   },
 }

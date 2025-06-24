@@ -9,7 +9,7 @@ import { queryKeys } from "./queryKeys"
 const useGetUserAccountQuery = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<UserProfile>({
+  return useQuery({
     queryKey: queryKeys.userAccount(),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/users/me`)
@@ -22,7 +22,7 @@ const useGetUserAccountQuery = (baseUrl: string) => {
         },
       })
 
-      return handleApiResponse(res)
+      return handleApiResponse<UserProfile>(res)
     },
     enabled: !!authToken,
   })

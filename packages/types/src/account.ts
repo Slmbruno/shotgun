@@ -17,7 +17,7 @@ export type UserProfile = {
   last_logged_at: number
   tags: string[]
   wallet: {
-    address: string
+    address: `0x${string}`
     private_key: string
   }
 }

@@ -19,6 +19,7 @@ import {
   useCurrencyFormatter,
   // useMarketTokens
 } from "@shotgun/hooks"
+import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
 import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
 import { Card } from "~/components/Card"
@@ -54,18 +55,14 @@ import UnderlineTab from "~/components/ui/UnderlineTab"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
+import { apiBaseUrl } from "~/constants"
 // import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { infoClient, subscriptionClient } from "./utils"
+import { decodeData } from "~/lib/decoder"
+import { httpTransport, infoClient, subscriptionClient } from "./utils"
 
 const IS_DEBUG = false
 const OX_ADDRESS = "0x0000000000000000000000000000000000000000"
-const PRIVATE_KEY = process.env.NEXT_PUBLIC_HYPERLIQUID_PK as `0x${string}`
-
-const wallet = privateKeyToAccount(PRIVATE_KEY)
-
-const transport = new hl.HttpTransport()
-const exhangeClient = new hl.ExchangeClient({ transport, wallet })
 
 const getAssetLogoHyperliquid = (name: string) => {
   return `https://app.hyperliquid.xyz/coins/${name}.svg`
@@ -89,6 +86,48 @@ const formatHyperliquidPrice = (value: number, szDecimals: number) => {
 const formatHyperliquidSize = (value: number, szDecimals: number) => {
   // parseFloat is used to remove trailing 0s after decimal
   return String(parseFloat(value.toFixed(szDecimals)))
+}
+
+const useHyperliquidPrivateKey = () => {
+  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
+
+  return useQuery({
+    queryKey: ["decoded", { id: userAccountQuery.data?.id }],
+    queryFn: userAccountQuery.data
+      ? async () => {
+          const data = await decodeData(userAccountQuery.data.wallet.private_key)
+
+          if (!data) {
+            throw new Error("Failed to decode data")
+          }
+
+          // would be better to do runtime validation with something like zod but we can just assume the hex string is valid for now
+          return data as `0x${string}`
+        }
+      : skipToken,
+    staleTime: Infinity,
+  })
+}
+
+const useHyperliquidAddressWithFallback = () => {
+  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
+
+  return userAccountQuery.data?.wallet.address ?? OX_ADDRESS
+}
+
+const useExchangeClient = () => {
+  const hyperliquidPrivateKey = useHyperliquidPrivateKey()
+
+  return useQuery({
+    queryKey: ["exchangeClient"],
+    queryFn: hyperliquidPrivateKey.data
+      ? () => {
+          const wallet = privateKeyToAccount(hyperliquidPrivateKey.data)
+          return new hl.ExchangeClient({ transport: httpTransport, wallet })
+        }
+      : skipToken,
+    staleTime: Infinity,
+  })
 }
 
 const tableTabs = [
@@ -130,15 +169,19 @@ const AccountTable = ({
 
   const [userFills, setUserFills] = useState<hl.WsUserFills>()
 
+  const userAddress = useHyperliquidAddressWithFallback()
+
+  const exhangeClientQuery = useExchangeClient()
+
   useEffect(() => {
-    const sub = subscriptionClient.userFills({ user: wallet.address }, (data) => {
+    const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
       setUserFills(data)
     })
 
     return () => {
       void sub.then((sub) => sub.unsubscribe())
     }
-  }, [wallet.address])
+  }, [userAddress])
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -276,6 +319,10 @@ const AccountTable = ({
                               <Button
                                 // looking into hyperliquid client, it seems canceling is just making an order on the opposite direction
                                 onClick={async () => {
+                                  if (!exhangeClientQuery.data) {
+                                    return
+                                  }
+
                                   // TODO: remove this fetch and get this data from parent
                                   const meta = await infoClient.meta()
                                   const assetIndex = meta.universe.findIndex(
@@ -293,7 +340,7 @@ const AccountTable = ({
                                   const oppositeDir = dir === "short" ? "long" : "short"
 
                                   try {
-                                    await exhangeClient.order({
+                                    await exhangeClientQuery.data.order({
                                       grouping: "na",
                                       orders: [
                                         {
@@ -528,9 +575,16 @@ const ActionsContainer = ({
 
   const [activeAssetData, setActiveAssetData] = useState<hl.WsActiveAssetData>()
 
+  const userAddress = useHyperliquidAddressWithFallback()
+  const exhangeClientQuery = useExchangeClient()
+
   const updateLeverageMutation = useMutation({
     mutationFn: async (args: hl.UpdateLeverageParameters) => {
-      await exhangeClient.updateLeverage(args)
+      if (!exhangeClientQuery.data) {
+        return
+      }
+
+      await exhangeClientQuery.data.updateLeverage(args)
     },
     onSuccess: () => {
       toast.success("Leverage updated")
@@ -543,7 +597,7 @@ const ActionsContainer = ({
 
   useEffect(() => {
     const sub = subscriptionClient.activeAssetData(
-      { coin: assetName, user: wallet.address },
+      { coin: assetName, user: userAddress },
       (data) => {
         setActiveAssetData(data)
       }
@@ -552,7 +606,7 @@ const ActionsContainer = ({
     return () => {
       void sub.then((sub) => sub.unsubscribe())
     }
-  }, [assetName, wallet.address])
+  }, [assetName, userAddress])
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -901,6 +955,10 @@ const ActionsContainer = ({
           variant={intent === "long" ? "default" : "destructive"}
           disabled={!isFormValid || notEnoughMargin}
           onClick={async () => {
+            if (!exhangeClientQuery.data) {
+              return
+            }
+
             const size =
               orderDisplayAsset === "base"
                 ? Number(amount)
@@ -911,7 +969,7 @@ const ActionsContainer = ({
             const formattedSize = formatHyperliquidSize(size, szDecimals)
 
             try {
-              await exhangeClient.order({
+              await exhangeClientQuery.data.order({
                 grouping: "na",
                 orders: [
                   {
@@ -1245,20 +1303,22 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
               </div>
             ))}
           </div>
-          <div className="border-border grid grid-cols-3 justify-center gap-4 border-t border-b px-3 py-2 text-center text-xs">
-            <div className="text-right">Spread</div>
-            <div>
-              {new Intl.NumberFormat("en-US", {
-                minimumFractionDigits: 1,
-              }).format(spread)}
+          {spread > 0 && (
+            <div className="border-border grid grid-cols-3 justify-center gap-4 border-t border-b px-3 py-2 text-center text-xs">
+              <div className="text-right">Spread</div>
+              <div>
+                {new Intl.NumberFormat("en-US", {
+                  minimumFractionDigits: 1,
+                }).format(spread)}
+              </div>
+              <div className="text-left">
+                {new Intl.NumberFormat("en-US", {
+                  maximumFractionDigits: 3,
+                }).format(spreadPercentage)}
+                %
+              </div>
             </div>
-            <div className="text-left">
-              {new Intl.NumberFormat("en-US", {
-                maximumFractionDigits: 3,
-              }).format(spreadPercentage)}
-              %
-            </div>
-          </div>
+          )}
           <div className="py-1">
             {bids.map((entry, index) => (
               <div
@@ -1512,10 +1572,12 @@ export default function TradeClient() {
   // TODO: there's some additional data here which might be useful
   const [webData2, setWebData2] = useState<hl.WsWebData2>()
 
+  const userAddress = useHyperliquidAddressWithFallback()
+
   useEffect(() => {
     const sub = subscriptionClient.webData2(
       {
-        user: wallet.address,
+        user: userAddress,
       },
       (data) => {
         setWebData2(data)
@@ -1525,7 +1587,7 @@ export default function TradeClient() {
     return () => {
       void sub.then((sub) => sub.unsubscribe())
     }
-  }, [wallet.address])
+  }, [userAddress])
 
   useEffect(() => {
     const sub = subscriptionClient.allMids((data) => {
@@ -1640,7 +1702,7 @@ export default function TradeClient() {
 
             <div className="flex h-[550px] gap-1 overflow-hidden">
               <Card className="flex-1">
-                <TVChartContainer symbolName={derivedAsset.name} />
+                <TVChartContainer symbolName={`${derivedAsset.name}:${userAddress}`} />
               </Card>
 
               <Card className="flex h-full w-[310px] flex-col overflow-hidden">
