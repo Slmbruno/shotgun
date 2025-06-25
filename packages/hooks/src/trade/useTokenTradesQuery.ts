@@ -34,6 +34,7 @@ const useTokenTradesQuery = (baseUrl: string, args: UseTokenTradesQueryArgs) => 
 
       return handleApiResponse(res)
     },
+    enabled: !!args.tokenAddress && !!args.poolAddress,
     // Enable real-time updates via WebSocket
     refetchInterval: false, // Disable polling since WebSocket handles updates
     staleTime: 0, // Always consider data stale to allow WebSocket updates
