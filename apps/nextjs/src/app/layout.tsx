@@ -5,8 +5,6 @@ import "./globals.css"
 import { Geist, Geist_Mono } from "next/font/google"
 import Script from "next/script"
 
-import { FeatureEnabled } from "~/components/FeatureEnabled"
-
 import "./globals.css"
 
 import { Suspense } from "react"
@@ -23,6 +21,7 @@ import { cn } from "@shotgun/utils"
 import { AuthProvider } from "~/context/AuthContext"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
+import { env } from "~/env"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -108,9 +107,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <FeatureEnabled featureFlag="DEV_ENV">
+        {env.NODE_ENV === "development" && (
           <Script src="//unpkg.com/react-scan/dist/auto.global.js" strategy="beforeInteractive" />
-        </FeatureEnabled>
+        )}
       </head>
 
       <body className={cn("antialiased", geistSans.variable, geistMono.variable)}>

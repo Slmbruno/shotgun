@@ -1803,14 +1803,14 @@ export default function TradeClient() {
       {/* mobile navigation bar */}
       <div className="border-border bg-background fixed inset-x-0 bottom-0 flex justify-between border-t lg:hidden">
         <button
-          className="inline-flex h-10 flex-1 items-center justify-center gap-x-2"
+          className="inline-flex h-12 flex-1 items-center justify-center gap-x-2"
           onClick={() => setMobileView("markets")}
         >
           <BarChartBig className="text-primary size-4" />
           Markets
         </button>
         <button
-          className="inline-flex h-10 flex-1 items-center justify-center gap-x-2"
+          className="inline-flex h-12 flex-1 items-center justify-center gap-x-2"
           onClick={() => setMobileView("trade")}
         >
           <CoinsIcon className="text-primary size-4" />
