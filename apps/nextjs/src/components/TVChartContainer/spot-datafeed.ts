@@ -125,7 +125,6 @@ export const datafeed: IBasicDataFeed = {
       url.searchParams.set("time_from", periodParams.from.toFixed(0))
       url.searchParams.set("time_to", periodParams.to.toFixed(0))
       // url.searchParams.set("market_cap", "null")
-      url.searchParams.set("remove_outliers", "false")
 
       const data = (await fetch(url.toString()).then((res) => res.json())) as Candle[]
 
