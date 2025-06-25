@@ -10,7 +10,7 @@ import { useAutoAnimate } from "@formkit/auto-animate/react"
 import * as hl from "@nktkas/hyperliquid"
 import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { formatDate, formatDistanceToNow } from "date-fns"
-import { ChevronDown, InfoIcon, Loader, StarIcon } from "lucide-react"
+import { BarChartBig, ChevronDown, CoinsIcon, InfoIcon, Loader, StarIcon } from "lucide-react"
 import { useQueryState } from "nuqs"
 import { toast } from "sonner"
 import useLocalStorageState from "use-local-storage-state"
@@ -232,7 +232,7 @@ const AccountTable = ({
   }, [webData2, tpSlOrdersPerCoin])
 
   return (
-    <div className="flex flex-col overflow-hidden">
+    <div className="flex flex-col">
       <div className="flex justify-between px-4 py-[10px]">
         <UnderlineTab
           role="ordersFilter"
@@ -337,16 +337,14 @@ const AccountTable = ({
                               <Button
                                 // looking into hyperliquid client, it seems canceling is just making an order on the opposite direction
                                 onClick={async () => {
-                                  if (!exhangeClientQuery.data) {
+                                  if (!exhangeClientQuery.data || !webData2) {
                                     return
                                   }
 
-                                  // TODO: remove this fetch and get this data from parent
-                                  const meta = await infoClient.meta()
-                                  const assetIndex = meta.universe.findIndex(
+                                  const assetIndex = webData2.meta.universe.findIndex(
                                     (a) => a.name === entry.position.coin
                                   )
-                                  const asset = meta.universe.find(
+                                  const asset = webData2.meta.universe.find(
                                     (a) => a.name === entry.position.coin
                                   )
 
@@ -692,9 +690,7 @@ const ActionsContainer = ({
   const notEnoughMargin = Number(amount) > availableToTradeLeverageAdjusted
 
   return (
-    // TODO: This section was sligthly shrinked vs figma spec as it looks better imo
-    // confirm with salomanos
-    <Card className="flex h-full w-[320px] flex-col">
+    <div>
       <div className="flex justify-center gap-1 px-4 py-3">
         <button
           onClick={() => {
@@ -1014,7 +1010,9 @@ const ActionsContainer = ({
                           : formatHyperliquidPrice(Number(tpPrice) * 1.1, szDecimals),
                         r: true,
                         s: formattedSize,
-                        t: { trigger: { isMarket: true, tpsl: "tp", triggerPx: tpPrice } } as const,
+                        t: {
+                          trigger: { isMarket: true, tpsl: "tp", triggerPx: tpPrice },
+                        } as const,
                       }
                     : null,
                   tpSlEnabled && slPrice
@@ -1026,7 +1024,9 @@ const ActionsContainer = ({
                           : formatHyperliquidPrice(Number(slPrice) * 1.1, szDecimals),
                         r: true,
                         s: formattedSize,
-                        t: { trigger: { isMarket: true, tpsl: "sl", triggerPx: slPrice } } as const,
+                        t: {
+                          trigger: { isMarket: true, tpsl: "sl", triggerPx: slPrice },
+                        } as const,
                       }
                     : null,
                 ].filter((entry) => entry !== null),
@@ -1068,7 +1068,7 @@ const ActionsContainer = ({
           <p>{formatCurrency(webData2?.clearinghouseState.marginSummary.accountValue)}</p>
         </div>
       </div>
-    </Card>
+    </div>
   )
 }
 
@@ -1584,17 +1584,17 @@ export default function TradeClient() {
     defaultValue: false,
   })
 
+  const [mobileView, setMobileView] = useState<"markets" | "trade">("markets")
+
   const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
   const [favoriteAssets, setFavoriteAssets] = useState<string[]>([])
 
   const [allMidsData, setAllMidsData] = useState<hl.AllMids>()
-
-  const isDesktop = useIsDesktop()
-
-  // TODO: there's some additional data here which might be useful
   const [webData2, setWebData2] = useState<hl.WsWebData2>()
 
   const userAddress = useHyperliquidAddressWithFallback()
+
+  const isDesktop = useIsDesktop()
 
   useEffect(() => {
     const sub = subscriptionClient.webData2(
@@ -1658,7 +1658,7 @@ export default function TradeClient() {
 
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className="border-border flex items-center gap-x-3 border-y px-6 py-2">
+      <div className="border-border hidden items-center gap-x-3 border-y px-6 py-2 lg:flex">
         <StarIcon className="stroke-primary mr-1 size-3" />
         {favoriteAssetsWithPrice.map((asset) => (
           <Button
@@ -1672,89 +1672,153 @@ export default function TradeClient() {
           </Button>
         ))}
       </div>
-      <div className="flex flex-1 gap-1 p-1">
-        <div className="flex h-full flex-1 flex-col gap-1">
-          <div className="flex flex-col gap-1">
-            <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
-              <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
-                <PopoverTrigger asChild>
-                  <Button variant="ghost" className="min-w-[140px] justify-start">
+      {isDesktop ? (
+        <div className="flex flex-1 gap-1 p-1">
+          <div className="flex h-full flex-1 flex-col gap-1">
+            <div className="flex flex-col gap-1">
+              <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
+                <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
+                  <PopoverTrigger className="inline-flex min-w-[120px] items-center justify-start gap-2">
                     <img className="size-6" src={getAssetLogoHyperliquid(derivedAsset.name)} />
                     <span className="font-semibold">{derivedAsset.name}</span>
-                    <ChevronDown className="h-5 w-5" />
-                  </Button>
-                </PopoverTrigger>
-                <AssetsPopoverContent
-                  key={String(isAssetPopoverOpen)}
-                  assets={hyperliquidMetaQuery.data}
-                  favoriteAssets={favoriteAssets}
-                  setFavoriteAssets={setFavoriteAssets}
-                  onSelect={setSelectedAsset}
-                  onClose={() => setIsAssetPopoverOpen(false)}
-                />
-              </Popover>
-              <div>
-                <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
-                <div className="text-muted-foreground text-xs">Mark Price</div>
-              </div>
-              <div>
-                <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
-                <div className="text-muted-foreground text-xs">Oracle Price</div>
-              </div>
-              <div>
-                <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
-                <div className="text-muted-foreground text-xs">24h Volume</div>
-              </div>
-              <div>
-                <div className="font-mono">{formatCurrency(derivedAsset.openInterest)}</div>
-                <div className="text-muted-foreground text-xs">Open Interest</div>
-              </div>
-              <div>
-                <div
-                  className={cn("text-foreground font-mono", {
-                    "text-destructive": Number(derivedAsset.funding) < 0,
-                    "text-primary": Number(derivedAsset.funding) > 0,
-                  })}
-                >
-                  {(Number(derivedAsset.funding) * 100).toPrecision(3)}%
+                    <ChevronDown className="ml-auto h-5 w-5" />
+                  </PopoverTrigger>
+                  <AssetsPopoverContent
+                    key={String(isAssetPopoverOpen)}
+                    assets={hyperliquidMetaQuery.data}
+                    favoriteAssets={favoriteAssets}
+                    setFavoriteAssets={setFavoriteAssets}
+                    onSelect={setSelectedAsset}
+                    onClose={() => setIsAssetPopoverOpen(false)}
+                  />
+                </Popover>
+                <div>
+                  <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
+                  <div className="text-muted-foreground text-xs">Mark Price</div>
                 </div>
-                <div className="text-muted-foreground text-xs">Funding Rate</div>
+                <div>
+                  <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
+                  <div className="text-muted-foreground text-xs">Oracle Price</div>
+                </div>
+                <div>
+                  <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
+                  <div className="text-muted-foreground text-xs">24h Volume</div>
+                </div>
+                <div>
+                  <div className="font-mono">{formatCurrency(derivedAsset.openInterest)}</div>
+                  <div className="text-muted-foreground text-xs">Open Interest</div>
+                </div>
+                <div>
+                  <div
+                    className={cn("text-foreground font-mono", {
+                      "text-destructive": Number(derivedAsset.funding) < 0,
+                      "text-primary": Number(derivedAsset.funding) > 0,
+                    })}
+                  >
+                    {(Number(derivedAsset.funding) * 100).toPrecision(3)}%
+                  </div>
+                  <div className="text-muted-foreground text-xs">Funding Rate</div>
+                </div>
+              </Card>
+
+              <div className="flex h-[550px] gap-1 overflow-hidden">
+                <Card className="flex-1">
+                  <TVChartContainer symbolName={`${derivedAsset.name}:${userAddress}`} />
+                </Card>
+
+                <Card className="flex h-full w-[310px] flex-col overflow-hidden">
+                  <OrderbookListing
+                    coin={derivedAsset.name}
+                    midPrice={allMidsData?.[derivedAsset.name] ?? "0"}
+                  />
+                </Card>
               </div>
-            </Card>
-
-            <div className="flex h-[550px] gap-1 overflow-hidden">
-              <Card className="flex-1">
-                <TVChartContainer symbolName={`${derivedAsset.name}:${userAddress}`} />
-              </Card>
-
-              <Card className="flex h-full w-[310px] flex-col overflow-hidden">
-                <OrderbookListing
-                  coin={derivedAsset.name}
-                  midPrice={allMidsData?.[derivedAsset.name] ?? "0"}
-                />
-              </Card>
             </div>
+
+            <Card className="flex h-[400px] flex-col">
+              <AccountTable allMids={allMidsData} webData2={webData2} />
+            </Card>
           </div>
 
-          <Card className="flex h-[400px] flex-col">
+          {/* TODO: This section was sligthly shrinked vs figma spec as it looks better imo
+          confirm with salomanos  */}
+          <Card className="h-full w-[320px]">
+            <ActionsContainer
+              key={derivedAsset.name}
+              assetName={derivedAsset.name}
+              maxLeverage={derivedAsset.maxLeverage}
+              midPrice={allMidsData?.[derivedAsset.name] ?? derivedAsset.midPx ?? "0"}
+              szDecimals={derivedAsset.szDecimals}
+              assetId={derivedAsset.id}
+              webData2={webData2}
+            />
+          </Card>
+        </div>
+      ) : (
+        <div>
+          <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
+            <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
+              <div className="flex-1">
+                <PopoverTrigger className="inline-flex min-w-[120px] items-center justify-start gap-2">
+                  <img className="size-6" src={getAssetLogoHyperliquid(derivedAsset.name)} />
+                  <span className="font-semibold">{derivedAsset.name}</span>
+                  <ChevronDown className="ml-auto h-5 w-5" />
+                </PopoverTrigger>
+              </div>
+              <AssetsPopoverContent
+                key={String(isAssetPopoverOpen)}
+                assets={hyperliquidMetaQuery.data}
+                favoriteAssets={favoriteAssets}
+                setFavoriteAssets={setFavoriteAssets}
+                onSelect={setSelectedAsset}
+                onClose={() => setIsAssetPopoverOpen(false)}
+              />
+            </Popover>
+            <div className="flex-1">
+              <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
+              <div className="text-muted-foreground text-xs">Mark Price</div>
+            </div>
+          </Card>
+          {mobileView === "markets" ? (
+            <Card className="h-[500px]">
+              <TVChartContainer symbolName={`${derivedAsset.name}:${userAddress}`} />
+            </Card>
+          ) : (
+            <ActionsContainer
+              key={derivedAsset.name}
+              assetName={derivedAsset.name}
+              maxLeverage={derivedAsset.maxLeverage}
+              midPrice={allMidsData?.[derivedAsset.name] ?? derivedAsset.midPx ?? "0"}
+              szDecimals={derivedAsset.szDecimals}
+              assetId={derivedAsset.id}
+              webData2={webData2}
+            />
+          )}
+          {/* TODO: mobile - this overflow auto should be removed and we probably want cards instead of a table */}
+          <Card className="flex h-[400px] flex-col overflow-auto">
             <AccountTable allMids={allMidsData} webData2={webData2} />
           </Card>
         </div>
-
-        {/* {isDesktop && ( */}
-        <ActionsContainer
-          key={derivedAsset.name}
-          assetName={derivedAsset.name}
-          maxLeverage={derivedAsset.maxLeverage}
-          midPrice={allMidsData?.[derivedAsset.name] ?? derivedAsset.midPx ?? "0"}
-          szDecimals={derivedAsset.szDecimals}
-          assetId={derivedAsset.id}
-          webData2={webData2}
-        />
-        {/* )} */}
+      )}
+      {/* mobile navigation bar */}
+      <div className="border-border bg-background fixed inset-x-0 bottom-0 flex justify-between border-t lg:hidden">
+        <button
+          className="inline-flex h-10 flex-1 items-center justify-center gap-x-2"
+          onClick={() => setMobileView("markets")}
+        >
+          <BarChartBig className="text-primary size-4" />
+          Markets
+        </button>
+        <button
+          className="inline-flex h-10 flex-1 items-center justify-center gap-x-2"
+          onClick={() => setMobileView("trade")}
+        >
+          <CoinsIcon className="text-primary size-4" />
+          Trades
+        </button>
       </div>
       {(process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview") && (
-        <div className="bg-background border-border fixed bottom-4 left-[50%] flex -translate-x-[50%] items-center gap-4 rounded border p-2">
+        <div className="bg-background border-border fixed bottom-10 left-[50%] flex -translate-x-[50%] items-center gap-4 rounded border p-2 lg:bottom-4">
           <Label htmlFor="force-test" className="text-sm">
             Force test wallet
           </Label>{" "}
