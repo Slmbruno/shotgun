@@ -3,7 +3,7 @@
 import React, { useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useBatchSpotPortfolioQuery } from "node_modules/@shotgun/hooks/src/portfolio/useSpotPortfolioQuery"
+import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
 import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import { Skeleton } from "~/components/ui"
@@ -18,8 +18,6 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { PortfolioToken } from "@shotgun/types/portfolio"
-import { PulsarTokenData } from "@shotgun/types/pulsar"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -36,7 +34,7 @@ const getClassName = (id: string) =>
 const YourHoldingsTable = () => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
-  const { data: portfolioData, pending: isLoadingPortfolio } = useBatchSpotPortfolioQuery(
+  const { data: portfolioData, isLoading: isLoadingPortfolio } = useBatchPortfolioQuery(
     solanaApiBaseUrl,
     activeWallets
   )
@@ -47,129 +45,49 @@ const YourHoldingsTable = () => {
       authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
     }
   )
+  const tableData = useMemo(() => {
+    if (!portfolioData?.wallets) return []
 
-  const allPortfolioData = useMemo(() => {
-    if (isLoadingPortfolio) return {}
+    const temp: PortfolioTokenConverted[] = []
 
-    const tokenData: Record<string, PortfolioToken> = {}
+    Object.entries(portfolioData.wallets).forEach(([address, portfolio]) => {
+      Object.entries(portfolio.tokens).forEach(([tokenAddress, token]) => {
+        const pulsarData = walletBalances[address]?.[tokenAddress]
 
-    Object.entries(portfolioData).forEach(([_, portfolio]) => {
-      if (!portfolio) return
-
-      Object.entries(portfolio.tokens).forEach(([address, token]) => {
-        const currentPosition = tokenData[address]
-
-        if (!currentPosition) {
-          tokenData[address] = token
-        } else {
-          tokenData[address] = {
-            holding: token.holding + currentPosition.holding,
-            held: token.held + currentPosition.held,
-            sold: token.sold + currentPosition.sold,
-            sold_usd: token.sold_usd + currentPosition.sold_usd,
-            realized: token.realized + currentPosition.realized,
-            unrealized: token.unrealized + currentPosition.unrealized,
-            total: token.total + currentPosition.total,
-            total_sold: token.total_sold + currentPosition.total_sold,
-            total_invested: token.total_invested + currentPosition.total_invested,
-            average_buy_amount: token.average_buy_amount + currentPosition.average_buy_amount, //TODO
-            current_value: token.current_value + currentPosition.current_value,
-            cost_basis: token.cost_basis + currentPosition.cost_basis, //TODO
-            roi: token.roi + currentPosition.roi, //TODO
-            unrealized_roi: token.unrealized_roi + currentPosition.unrealized_roi, //TODO
-            first_buy_time:
-              token.first_buy_time < currentPosition.first_buy_time
-                ? token.first_buy_time
-                : currentPosition.first_buy_time,
-            last_buy_time:
-              token.last_buy_time > currentPosition.last_buy_time
-                ? token.last_buy_time
-                : currentPosition.last_buy_time,
-            last_sell_time:
-              token.last_sell_time > currentPosition.last_sell_time
-                ? token.last_sell_time
-                : currentPosition.last_sell_time,
-            last_trade_time:
-              token.last_trade_time > currentPosition.last_trade_time
-                ? token.last_trade_time
-                : currentPosition.last_trade_time,
-            buy_transactions: token.buy_transactions + currentPosition.buy_transactions,
-            sell_transactions: token.sell_transactions + currentPosition.sell_transactions,
-            total_transactions: token.total_transactions + currentPosition.total_transactions,
-          }
-        }
-      })
-    })
-
-    return tokenData
-  }, [isLoadingPortfolio, portfolioData])
-
-  const allWalletBalances = useMemo(() => {
-    const tokenData: Record<string, PulsarTokenData> = {}
-
-    Object.entries(walletBalances).forEach(([_, tokens]) => {
-      if (!tokens) return
-
-      Object.entries(tokens).forEach(([address, token]) => {
-        const currentPosition = tokenData[address]
-
-        if (!currentPosition) {
-          tokenData[address] = token
-        } else {
-          tokenData[address] = {
-            ...tokenData[address],
-            raw_balance: String(Number(currentPosition.raw_balance) + Number(token.raw_balance)),
-            balance: String(Number(currentPosition.balance) + Number(token.balance)),
-            decimals: token.decimals,
-            metadata: token.metadata,
-            price: token.price,
-          }
-        }
-      })
-    })
-    return tokenData
-  }, [walletBalances])
-
-  const holdings = useMemo(() => {
-    const tokenData = Object.entries(allPortfolioData)
-      .map(([address, token]) => {
-        const pulsarData = allWalletBalances[address]
-
-        if (!pulsarData)
-          return {
+        if (!pulsarData) {
+          temp.push({
             ...token,
             address,
             token: undefined,
             price: undefined,
             balance: undefined,
             balanceValue: undefined,
-          }
+          })
 
-        return {
+          return
+        }
+
+        temp.push({
           ...token,
           address,
           token: pulsarData.metadata,
           price: pulsarData.price,
           balance: Number(pulsarData.balance),
           balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
-        }
+        })
       })
-      .sort((a, b) => b.realized - a.realized)
+    })
 
-    const holdings = tokenData
-      .filter((t) => t.balanceValue && t.balanceValue > 0)
-      .sort((a, b) => (b.balanceValue || 0) - (a.balanceValue || 0))
-
-    return holdings
-  }, [allPortfolioData, allWalletBalances])
+    return temp
+  }, [portfolioData?.wallets, walletBalances])
 
   const data = useMemo(() => {
     if (isLoading || isLoadingPortfolio) {
       return Array(10).fill({}) as PortfolioTokenConverted[]
     }
 
-    return holdings
-  }, [holdings, isLoading, isLoadingPortfolio])
+    return tableData
+  }, [isLoadingPortfolio, tableData, isLoading])
 
   const columnsData = useMemo(
     () =>

@@ -46,10 +46,21 @@ export const useGetBatchSolanaWalletTokenBalancesQuery = (baseUrl: string, args:
     queries: args.addresses.map((address) => ({
       queryKey: ["get-solana-wallet-token-balances", address],
       queryFn: () => fetchWalletBalances(baseUrl, address, args.authToken),
+      enabled: !!address,
     })),
     combine: (results) => {
+      const balances = results.reduce(
+        (acc, result, index) => {
+          if (result.data) {
+            acc[args.addresses[index] ?? ""] = result.data
+          }
+          return acc
+        },
+        {} as Record<string, Record<string, PulsarTokenData>>
+      )
+
       return {
-        data: results.map((result) => result.data),
+        data: balances,
         pending: results.some((result) => result.isPending),
       }
     },

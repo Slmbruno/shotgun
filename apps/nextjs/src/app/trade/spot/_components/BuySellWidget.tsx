@@ -62,11 +62,9 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
     tradeType === "buy" ? presets[activePreset].buyPreset : presets[activePreset].sellPreset
 
   const batchBalances = useMemo(() => {
-    return walletBalances.map((entry) => {
-      if (!entry) return
-
-      return entry[PULSAR_SOL_ADDRESS]?.balance ?? 0
-    })
+    return Object.entries(walletBalances).map(
+      ([_, entry]) => entry[PULSAR_SOL_ADDRESS]?.balance ?? 0
+    )
   }, [walletBalances])
 
   const { amountInUSD, amountInTargetToken, targetTokenSymbol } = useMemo(() => {
@@ -93,11 +91,8 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
     }
   }, [tradeType, amount, token, walletBalances])
 
-  console.log("walletBalances", walletBalances[0]?.[token?.address ?? ""])
   const sellTokenBalance = useMemo(() => {
-    return walletBalances.reduce((acc, entry) => {
-      if (!entry) return acc
-
+    return Object.entries(walletBalances).reduce((acc, [_, entry]) => {
       return acc + Number(entry[token?.address ?? ""]?.balance ?? 0)
     }, 0)
   }, [walletBalances, token])

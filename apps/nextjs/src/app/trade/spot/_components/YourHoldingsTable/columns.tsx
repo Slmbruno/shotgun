@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Eye } from "lucide-react"
 
+import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 import { Button, Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -23,6 +24,8 @@ export const columns = [
     ),
     cell: ({ row }) => (
       <div className="flex items-center gap-2.5">
+        <Identicon string={row.original.address} size={32} />
+
         <Image
           alt=""
           src={decodeURIComponent(row.original.token?.image || "") || undefined}
