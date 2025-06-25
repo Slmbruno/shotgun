@@ -1,11 +1,11 @@
 "use client"
 
-import React, { useCallback, useMemo } from "react"
+import React, { useCallback, useEffect, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useTokenTradesQuery } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
-import { SpotTradingTrade } from "node_modules/@shotgun/hooks/src/trade/useTokenTradesQuery"
+import { SpotTransaction } from "node_modules/@shotgun/hooks/src/trade/useTokenTradesQuery"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -24,9 +24,10 @@ import { cn } from "@shotgun/utils"
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
+import useWebsocketClient from "../../WebsocketClient"
 import { columns } from "./columns"
 
-export type SpotTradingTradeWithMaxValue = SpotTradingTrade & {
+export type SpotTradingTradeWithMaxValue = SpotTransaction & {
   maxValue: number
 }
 
@@ -36,6 +37,12 @@ interface Props {
 
 const AllTradesTable = ({ address }: Props) => {
   const isDesktop = useIsDesktop()
+
+  const { subscribe } = useWebsocketClient()
+
+  useEffect(() => {
+    subscribe(`token:${address}`)
+  }, [address, subscribe])
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(

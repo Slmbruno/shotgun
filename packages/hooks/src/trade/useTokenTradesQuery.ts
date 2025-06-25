@@ -9,7 +9,7 @@ export type UseTokenTradesQueryArgs = {
   nextCursor: string
 }
 
-export type SpotTradingTrade = {
+export type SpotTransaction = {
   tx: string
   amount: number
   price_usd: number
@@ -23,7 +23,7 @@ export type SpotTradingTrade = {
 }
 
 type Response = {
-  trades: SpotTradingTrade[]
+  trades: SpotTransaction[]
   next_cursor: string
   has_next_page: boolean
 }
@@ -40,6 +40,10 @@ const useTokenTradesQuery = (baseUrl: string, args: UseTokenTradesQueryArgs) => 
 
       return handleApiResponse(res)
     },
+    enabled: !!args.tokenAddress,
+    // Enable real-time updates via WebSocket
+    refetchInterval: false, // Disable polling since WebSocket handles updates
+    staleTime: 0, // Always consider data stale to allow WebSocket updates
   })
 }
 

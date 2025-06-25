@@ -64,13 +64,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           },
         })
 
+        // TODO: when >500 don't throw error
         return await handleApiResponse(res)
       }
 
       const user = await fetchUser(authToken)
 
       if (!user) {
-        alert("Catch getUser")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticated(false)
@@ -106,13 +106,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setIsAuthenticated(true)
         setIsAuthenticating(false)
       } catch (e) {
-        alert("Catch Initialization")
-        console.log("error", e)
+        console.log(e)
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticating(false)
         params.delete("access_token")
-        alert("Catch Initialization finished")
       }
     }
 
@@ -153,7 +151,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }
 
   const logout = () => {
-    alert("logout")
     setProfile(null)
     setAuthToken(null)
     setIsAuthenticated(false)
