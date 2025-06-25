@@ -177,338 +177,284 @@ type TableTab = (typeof tableTabs)[number]["key"]
 const filterTabs = ["Market", "Limit"] as const
 type FilterTab = (typeof filterTabs)[number]
 
-const AccountTable = ({
-  allMids,
-  webData2,
-}: {
-  allMids?: hl.AllMids
-  webData2?: hl.WsWebData2
-}) => {
-  const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
+// TODO: wrapped this in memo just to avoid transitions with underline tab
+// this could be avoided by better composition but not mandatory for now
+const AccountTable = React.memo(
+  ({ allMids, webData2 }: { allMids?: hl.AllMids; webData2?: hl.WsWebData2 }) => {
+    const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
-  const [userFills, setUserFills] = useState<hl.WsUserFills>()
+    const [userFills, setUserFills] = useState<hl.WsUserFills>()
 
-  const userAddress = useHyperliquidAddressWithFallback()
+    const userAddress = useHyperliquidAddressWithFallback()
 
-  const exhangeClientQuery = useExchangeClient()
+    const exhangeClientQuery = useExchangeClient()
 
-  useEffect(() => {
-    const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
-      setUserFills(data)
-    })
-
-    return () => {
-      void sub.then((sub) => sub.unsubscribe())
-    }
-  }, [userAddress])
-
-  const { formatCurrency } = useCurrencyFormatter()
-
-  const tpSlOrdersPerCoin = useMemo(() => {
-    const coinOrderMap: Record<string, hl.FrontendOrder[]> = {}
-
-    webData2?.openOrders
-      .filter((order) => order.isPositionTpsl)
-      .forEach((order) => {
-        coinOrderMap[order.coin] = [...(coinOrderMap[order.coin] ?? []), order]
+    useEffect(() => {
+      const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
+        setUserFills(data)
       })
 
-    return coinOrderMap
-  }, [webData2])
+      return () => {
+        void sub.then((sub) => sub.unsubscribe())
+      }
+    }, [userAddress])
 
-  const computedPositions = useMemo(() => {
+    const { formatCurrency } = useCurrencyFormatter()
+
+    const tpSlOrdersPerCoin = useMemo(() => {
+      const coinOrderMap: Record<string, hl.FrontendOrder[]> = {}
+
+      webData2?.openOrders
+        .filter((order) => order.isPositionTpsl)
+        .forEach((order) => {
+          coinOrderMap[order.coin] = [...(coinOrderMap[order.coin] ?? []), order]
+        })
+
+      return coinOrderMap
+    }, [webData2])
+
+    const computedPositions = useMemo(() => {
+      return (
+        webData2?.clearinghouseState.assetPositions.map((entry) => {
+          const tpSlOrders = tpSlOrdersPerCoin[entry.position.coin] ?? []
+
+          return {
+            ...entry,
+            // match either 'Take Profit Market' or 'Take Profit Limit'
+            takeProfit: tpSlOrders.find((order) => order.orderType.includes("Take Profit")) ?? null,
+            // match either 'Stop Market' or 'Stop Limit'
+            stopLoss: tpSlOrders.find((order) => order.orderType.includes("Stop")) ?? null,
+          }
+        }) ?? []
+      )
+    }, [webData2, tpSlOrdersPerCoin])
+
     return (
-      webData2?.clearinghouseState.assetPositions.map((entry) => {
-        const tpSlOrders = tpSlOrdersPerCoin[entry.position.coin] ?? []
+      <div className="flex flex-col">
+        <div className="flex justify-between px-4 py-[10px]">
+          <UnderlineTab
+            role="ordersFilter"
+            activeTab={activeTableTab}
+            onChange={setActiveTableTab}
+            tabs={tableTabs.map((tab) => {
+              let label = tab.label
 
-        return {
-          ...entry,
-          // match either 'Take Profit Market' or 'Take Profit Limit'
-          takeProfit: tpSlOrders.find((order) => order.orderType.includes("Take Profit")) ?? null,
-          // match either 'Stop Market' or 'Stop Limit'
-          stopLoss: tpSlOrders.find((order) => order.orderType.includes("Stop")) ?? null,
-        }
-      }) ?? []
-    )
-  }, [webData2, tpSlOrdersPerCoin])
+              if (tab.key === "openPositions" && webData2?.clearinghouseState) {
+                label += ` (${webData2.clearinghouseState.assetPositions.length})`
+              }
 
-  return (
-    <div className="flex flex-col">
-      <div className="flex justify-between px-4 py-[10px]">
-        <UnderlineTab
-          role="ordersFilter"
-          activeTab={activeTableTab}
-          onChange={setActiveTableTab}
-          tabs={tableTabs.map((tab) => {
-            let label = tab.label
+              if (tab.key === "limitOrders" && webData2?.clearinghouseState) {
+                label += ` (${webData2?.openOrders.length})`
+              }
 
-            if (tab.key === "openPositions" && webData2?.clearinghouseState) {
-              label += ` (${webData2.clearinghouseState.assetPositions.length})`
-            }
+              return { value: tab.key, label }
+            })}
+          />
+        </div>
 
-            if (tab.key === "limitOrders" && webData2?.clearinghouseState) {
-              label += ` (${webData2?.openOrders.length})`
-            }
+        {activeTableTab === "openPositions" && (
+          <div>
+            <table className="w-full">
+              <thead>
+                <tr>
+                  <th className="p-2 text-left">Asset</th>
+                  <th className="p-2 text-left">Type</th>
+                  <th className="p-2 text-left">Size</th>
+                  <th className="p-2 text-left">Position Value</th>
+                  <th className="p-2 text-left">Unr. PnL</th>
+                  <th className="p-2 text-left">Entry Price</th>
+                  <th className="p-2 text-left">Margin</th>
+                  <th className="p-2 text-left">Liq. Price</th>
+                  <th className="p-2 text-left">Close</th>
+                  <th className="p-2 text-left">TP/SL</th>
+                </tr>
+              </thead>
+              <tbody>
+                {computedPositions.map((entry) => {
+                  const size = Number(entry.position.szi)
+                  const dir = size > 0 ? "long" : "short"
 
-            return { value: tab.key, label }
-          })}
-        />
-      </div>
-
-      {activeTableTab === "openPositions" && (
-        <div>
-          <table className="w-full">
-            <thead>
-              <tr>
-                <th className="p-2 text-left">Asset</th>
-                <th className="p-2 text-left">Type</th>
-                <th className="p-2 text-left">Size</th>
-                <th className="p-2 text-left">Position Value</th>
-                <th className="p-2 text-left">Unr. PnL</th>
-                <th className="p-2 text-left">Entry Price</th>
-                <th className="p-2 text-left">Margin</th>
-                <th className="p-2 text-left">Liq. Price</th>
-                <th className="p-2 text-left">Close</th>
-                <th className="p-2 text-left">TP/SL</th>
-              </tr>
-            </thead>
-            <tbody>
-              {computedPositions.map((entry) => {
-                const size = Number(entry.position.szi)
-                const dir = size > 0 ? "long" : "short"
-
-                return (
-                  <tr key={entry.position.coin}>
-                    <td className="p-2">
-                      <div className="flex items-center gap-x-2">
-                        <img
-                          src={getAssetLogoHyperliquid(entry.position.coin)}
-                          className="h-5 w-5"
-                        />
-                        <div>
-                          <div className="font-medium">{entry.position.coin}</div>
-                          <div className="text-muted-foreground medium text-xs">
-                            {entry.position.leverage.value}x
+                  return (
+                    <tr key={entry.position.coin}>
+                      <td className="p-2">
+                        <div className="flex items-center gap-x-2">
+                          <img
+                            src={getAssetLogoHyperliquid(entry.position.coin)}
+                            className="h-5 w-5"
+                          />
+                          <div>
+                            <div className="font-medium">{entry.position.coin}</div>
+                            <div className="text-muted-foreground medium text-xs">
+                              {entry.position.leverage.value}x
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="p-2">
-                      <Badge
-                        className="inline-flex font-semibold uppercase"
-                        variant={dir === "short" ? "destructive" : "positive"}
+                      </td>
+                      <td className="p-2">
+                        <Badge
+                          className="inline-flex font-semibold uppercase"
+                          variant={dir === "short" ? "destructive" : "positive"}
+                        >
+                          {dir === "short" ? "Short" : "Long"}
+                        </Badge>
+                      </td>
+                      <td className="p-2 text-[var(--side-color)]">
+                        {Math.abs(size)} {entry.position.coin}
+                      </td>
+                      <td className="p-2">{formatCurrency(entry.position.positionValue)}</td>
+                      <td
+                        className={cn("p-2", {
+                          "text-destructive": Number(entry.position.unrealizedPnl) < 0,
+                          "text-primary": Number(entry.position.unrealizedPnl) > 0,
+                        })}
                       >
-                        {dir === "short" ? "Short" : "Long"}
-                      </Badge>
-                    </td>
-                    <td className="p-2 text-[var(--side-color)]">
-                      {Math.abs(size)} {entry.position.coin}
-                    </td>
-                    <td className="p-2">{formatCurrency(entry.position.positionValue)}</td>
-                    <td
-                      className={cn("p-2", {
-                        "text-destructive": Number(entry.position.unrealizedPnl) < 0,
-                        "text-primary": Number(entry.position.unrealizedPnl) > 0,
-                      })}
-                    >
-                      {formatCurrency(entry.position.unrealizedPnl)}
-                    </td>
-                    <td className="p-2">{formatCurrency(entry.position.entryPx)}</td>
-                    <td className="p-2">{formatCurrency(entry.position.marginUsed)}</td>
-                    <td className="p-2">{formatCurrency(entry.position.liquidationPx)}</td>
-                    <td className="p-2">
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button size="sm" variant="link" className="text-primary">
-                            Market
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Market Close</DialogTitle>
-                          </DialogHeader>
-                          <DialogBody>
-                            <p>This will attempt to immediately close the position.</p>
-                          </DialogBody>
-                          <DialogFooter>
-                            <DialogClose asChild>
-                              <Button variant="outline">Cancel</Button>
-                            </DialogClose>
-                            <DialogClose asChild>
-                              <Button
-                                // looking into hyperliquid client, it seems canceling is just making an order on the opposite direction
-                                onClick={async () => {
-                                  if (!exhangeClientQuery.data || !webData2) {
-                                    return
-                                  }
+                        {formatCurrency(entry.position.unrealizedPnl)}
+                      </td>
+                      <td className="p-2">{formatCurrency(entry.position.entryPx)}</td>
+                      <td className="p-2">{formatCurrency(entry.position.marginUsed)}</td>
+                      <td className="p-2">{formatCurrency(entry.position.liquidationPx)}</td>
+                      <td className="p-2">
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button size="sm" variant="link" className="text-primary">
+                              Market
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent>
+                            <DialogHeader>
+                              <DialogTitle>Market Close</DialogTitle>
+                            </DialogHeader>
+                            <DialogBody>
+                              <p>This will attempt to immediately close the position.</p>
+                            </DialogBody>
+                            <DialogFooter>
+                              <DialogClose asChild>
+                                <Button variant="outline">Cancel</Button>
+                              </DialogClose>
+                              <DialogClose asChild>
+                                <Button
+                                  // looking into hyperliquid client, it seems canceling is just making an order on the opposite direction
+                                  onClick={async () => {
+                                    if (!exhangeClientQuery.data || !webData2) {
+                                      return
+                                    }
 
-                                  const assetIndex = webData2.meta.universe.findIndex(
-                                    (a) => a.name === entry.position.coin
-                                  )
-                                  const asset = webData2.meta.universe.find(
-                                    (a) => a.name === entry.position.coin
-                                  )
+                                    const assetIndex = webData2.meta.universe.findIndex(
+                                      (a) => a.name === entry.position.coin
+                                    )
+                                    const asset = webData2.meta.universe.find(
+                                      (a) => a.name === entry.position.coin
+                                    )
 
-                                  if (!asset) return
+                                    if (!asset) return
 
-                                  const midPrice = allMids?.[entry.position.coin]
+                                    const midPrice = allMids?.[entry.position.coin]
 
-                                  // direction of the cancelation order
-                                  const oppositeDir = dir === "short" ? "long" : "short"
+                                    // direction of the cancelation order
+                                    const oppositeDir = dir === "short" ? "long" : "short"
 
-                                  try {
-                                    await exhangeClientQuery.data.order({
-                                      grouping: "na",
-                                      orders: [
-                                        {
-                                          a: assetIndex,
-                                          // closing should make the opposite direction
-                                          b: oppositeDir === "long",
-                                          p:
-                                            oppositeDir === "long"
-                                              ? formatHyperliquidPrice(
-                                                  Number(midPrice) * 1.1,
-                                                  asset.szDecimals
-                                                )
-                                              : formatHyperliquidPrice(
-                                                  Number(midPrice) * 0.9,
-                                                  asset.szDecimals
-                                                ),
-                                          r: true, // hyperliquid sets this to true when "cancelling"
-                                          s: String(Math.abs(Number(entry.position.szi))),
-                                          t: {
-                                            limit: {
-                                              tif: "FrontendMarket",
+                                    try {
+                                      await exhangeClientQuery.data.order({
+                                        grouping: "na",
+                                        orders: [
+                                          {
+                                            a: assetIndex,
+                                            // closing should make the opposite direction
+                                            b: oppositeDir === "long",
+                                            p:
+                                              oppositeDir === "long"
+                                                ? formatHyperliquidPrice(
+                                                    Number(midPrice) * 1.1,
+                                                    asset.szDecimals
+                                                  )
+                                                : formatHyperliquidPrice(
+                                                    Number(midPrice) * 0.9,
+                                                    asset.szDecimals
+                                                  ),
+                                            r: true, // hyperliquid sets this to true when "cancelling"
+                                            s: String(Math.abs(Number(entry.position.szi))),
+                                            t: {
+                                              limit: {
+                                                tif: "FrontendMarket",
+                                              },
                                             },
                                           },
-                                        },
-                                      ],
-                                    })
-                                  } catch (e) {
-                                    if (e instanceof Error) {
-                                      toast.error(e.message)
-                                    } else {
-                                      toast.error("There was an error closing the order")
+                                        ],
+                                      })
+                                    } catch (e) {
+                                      if (e instanceof Error) {
+                                        toast.error(e.message)
+                                      } else {
+                                        toast.error("There was an error closing the order")
+                                      }
                                     }
-                                  }
-                                }}
-                              >
-                                Confirm
-                              </Button>
-                            </DialogClose>
-                          </DialogFooter>
-                        </DialogContent>
-                      </Dialog>
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button size="sm" variant="link" className="text-primary">
-                            Limit
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Limit Close</DialogTitle>
-                          </DialogHeader>
-                          <DialogBody>
-                            <p>TODO: Not Implemented yet</p>
-                            <p>This will attempt to immediately close the position.</p>
-                          </DialogBody>
-                          <DialogFooter>
-                            <DialogClose asChild>
-                              <Button variant="outline">Cancel</Button>
-                            </DialogClose>
-                            <DialogClose asChild>
-                              <Button
-                                onClick={() => {
-                                  alert("TODO: implement limit close")
-                                }}
-                              >
-                                Confirm
-                              </Button>
-                            </DialogClose>
-                          </DialogFooter>
-                        </DialogContent>
-                      </Dialog>
-                    </td>
-                    <td className="p-2">
-                      {entry.takeProfit?.triggerPx ?? "--"} / {entry.stopLoss?.triggerPx ?? "--"}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
+                                  }}
+                                >
+                                  Confirm
+                                </Button>
+                              </DialogClose>
+                            </DialogFooter>
+                          </DialogContent>
+                        </Dialog>
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button size="sm" variant="link" className="text-primary">
+                              Limit
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent>
+                            <DialogHeader>
+                              <DialogTitle>Limit Close</DialogTitle>
+                            </DialogHeader>
+                            <DialogBody>
+                              <p>TODO: Not Implemented yet</p>
+                              <p>This will attempt to immediately close the position.</p>
+                            </DialogBody>
+                            <DialogFooter>
+                              <DialogClose asChild>
+                                <Button variant="outline">Cancel</Button>
+                              </DialogClose>
+                              <DialogClose asChild>
+                                <Button
+                                  onClick={() => {
+                                    alert("TODO: implement limit close")
+                                  }}
+                                >
+                                  Confirm
+                                </Button>
+                              </DialogClose>
+                            </DialogFooter>
+                          </DialogContent>
+                        </Dialog>
+                      </td>
+                      <td className="p-2">
+                        {entry.takeProfit?.triggerPx ?? "--"} / {entry.stopLoss?.triggerPx ?? "--"}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
 
-      {activeTableTab === "limitOrders" && (
-        <div>
-          <table className="w-full">
-            <thead>
-              <tr>
-                <th className="p-2 text-left">Date</th>
-                <th className="p-2 text-left">Asset</th>
-                <th className="p-2 text-left">Type</th>
-                <th className="p-2 text-left">Size</th>
-                <th className="p-2 text-left">Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              {webData2?.openOrders.map((entry) => {
-                return (
-                  <tr key={entry.oid}>
-                    <td className="p-2">{formatDistanceToNow(entry.timestamp)} ago</td>
-                    <td className="p-2">
-                      <div className="flex items-center gap-x-2">
-                        <img src={getAssetLogoHyperliquid(entry.coin)} className="h-5 w-5" />
-                        <div>
-                          <div className="font-medium">{entry.coin}</div>
-                          {/* <div className="text-muted-foreground medium text-xs">
-                          {entry.position.leverage.value}x
-                        </div> */}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="p-2">
-                      <Badge
-                        className="inline-flex font-semibold uppercase"
-                        variant={entry.side === "A" ? "destructive" : "positive"}
-                      >
-                        {entry.side === "A" ? "Buy" : "Sell"}
-                      </Badge>
-                    </td>
-                    <td className="p-2 text-[var(--side-color)]">
-                      {entry.sz} {entry.coin}
-                    </td>
-
-                    <td className="p-2">{formatCurrency(entry.limitPx)}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {activeTableTab === "tradeHistory" && (
-        <div className="overflow-auto">
-          <table className="w-full">
-            <thead>
-              <tr>
-                <th className="p-2 text-left">Date</th>
-                <th className="p-2 text-left">Asset</th>
-                <th className="p-2 text-left">Type</th>
-                <th className="p-2 text-left">Size</th>
-                <th className="p-2 text-left">Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              {userFills?.fills
-                .sort((a, b) => b.time - a.time)
-                .map((entry, index) => {
+        {activeTableTab === "limitOrders" && (
+          <div>
+            <table className="w-full">
+              <thead>
+                <tr>
+                  <th className="p-2 text-left">Date</th>
+                  <th className="p-2 text-left">Asset</th>
+                  <th className="p-2 text-left">Type</th>
+                  <th className="p-2 text-left">Size</th>
+                  <th className="p-2 text-left">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {webData2?.openOrders.map((entry) => {
                   return (
-                    <tr key={`${entry.oid}_${index}`}>
-                      <td className="p-2">{formatDistanceToNow(entry.time)} ago</td>
+                    <tr key={entry.oid}>
+                      <td className="p-2">{formatDistanceToNow(entry.timestamp)} ago</td>
                       <td className="p-2">
                         <div className="flex items-center gap-x-2">
                           <img src={getAssetLogoHyperliquid(entry.coin)} className="h-5 w-5" />
@@ -532,17 +478,69 @@ const AccountTable = ({
                         {entry.sz} {entry.coin}
                       </td>
 
-                      <td className="p-2">{formatCurrency(entry.px)}</td>
+                      <td className="p-2">{formatCurrency(entry.limitPx)}</td>
                     </tr>
                   )
                 })}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </div>
-  )
-}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {activeTableTab === "tradeHistory" && (
+          <div className="overflow-auto">
+            <table className="w-full">
+              <thead>
+                <tr>
+                  <th className="p-2 text-left">Date</th>
+                  <th className="p-2 text-left">Asset</th>
+                  <th className="p-2 text-left">Type</th>
+                  <th className="p-2 text-left">Size</th>
+                  <th className="p-2 text-left">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {userFills?.fills
+                  .sort((a, b) => b.time - a.time)
+                  .map((entry, index) => {
+                    return (
+                      <tr key={`${entry.oid}_${index}`}>
+                        <td className="p-2">{formatDistanceToNow(entry.time)} ago</td>
+                        <td className="p-2">
+                          <div className="flex items-center gap-x-2">
+                            <img src={getAssetLogoHyperliquid(entry.coin)} className="h-5 w-5" />
+                            <div>
+                              <div className="font-medium">{entry.coin}</div>
+                              {/* <div className="text-muted-foreground medium text-xs">
+                          {entry.position.leverage.value}x
+                        </div> */}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="p-2">
+                          <Badge
+                            className="inline-flex font-semibold uppercase"
+                            variant={entry.side === "A" ? "destructive" : "positive"}
+                          >
+                            {entry.side === "A" ? "Buy" : "Sell"}
+                          </Badge>
+                        </td>
+                        <td className="p-2 text-[var(--side-color)]">
+                          {entry.sz} {entry.coin}
+                        </td>
+
+                        <td className="p-2">{formatCurrency(entry.px)}</td>
+                      </tr>
+                    )
+                  })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    )
+  }
+)
 
 type TakeProfitStopLossState = {
   mode: "numerical" | "percentage"
