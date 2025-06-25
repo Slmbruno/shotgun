@@ -91,7 +91,7 @@ const useGetTokenInfo = (baseUrl: string, args: UseTokenInfoQueryArgs) => {
 
       return handleApiResponse(res)
     },
-    enabled: !!args.token && !args.timeframe,
+    enabled: !!args.token,
     // Enable real-time updates via WebSocket
     refetchInterval: false, // Disable polling since WebSocket handles updates
     staleTime: 0, // Always consider data stale to allow WebSocket updates
