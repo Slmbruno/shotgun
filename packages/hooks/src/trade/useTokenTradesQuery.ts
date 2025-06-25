@@ -5,34 +5,28 @@ import handleApiResponse from "@shotgun/utils/api"
 import { queryKeys } from "./queryKeys"
 
 export type UseTokenTradesQueryArgs = {
-  tokenAddress: string
+  tokenAddress?: string
+  poolAddress?: string
   nextCursor: string
 }
 
 export type SpotTransaction = {
-  tx: string
-  amount: number
+  amount_usd: number
+  hash: string
+  kind: "sell" | "buy"
   price_usd: number
-  volume: number
-  volume_sol: number
-  type: "buy" | "sell"
-  wallet: string
-  time: number
   program: string
-  pools: string[]
-}
-
-type Response = {
-  trades: SpotTransaction[]
-  next_cursor: string
-  has_next_page: boolean
+  time: number
+  volume_sol: number
+  volume_usd: number
+  wallet: string
 }
 
 const useTokenTradesQuery = (baseUrl: string, args: UseTokenTradesQueryArgs) => {
-  return useQuery<Response>({
-    queryKey: queryKeys.tokenTrades(args.tokenAddress),
+  return useQuery<SpotTransaction[]>({
+    queryKey: queryKeys.tokenTrades(),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/tokens/${args.tokenAddress}/trades`)
+      const url = new URL(`${baseUrl}/tokens/${args.tokenAddress}/${args.poolAddress}/trades`)
 
       url.searchParams.append("next_cursor", args.nextCursor)
 
@@ -40,7 +34,6 @@ const useTokenTradesQuery = (baseUrl: string, args: UseTokenTradesQueryArgs) => 
 
       return handleApiResponse(res)
     },
-    enabled: !!args.tokenAddress,
     // Enable real-time updates via WebSocket
     refetchInterval: false, // Disable polling since WebSocket handles updates
     staleTime: 0, // Always consider data stale to allow WebSocket updates

@@ -30,7 +30,12 @@ const Tables = ({ token }: { token?: TokenInfo }) => {
   const renderTable = () => {
     switch (activeTableTab) {
       case "All Trades":
-        return <AllTradesTable address={token?.address ?? ""} />
+        return (
+          <AllTradesTable
+            tokenAddress={token?.address ?? ""}
+            poolAddress={token?.pool.address ?? ""}
+          />
+        )
       case "Your Holdings":
         return <YourHoldingsTable />
       case "Top Holders":

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   ChefHat,
   ChevronDown,
@@ -54,6 +54,17 @@ function SpotTradingPage() {
     token: tokenAddress,
     timeframe: "1m",
   })
+
+  // next head doesn't work with app router
+  // this seems to be the best way to set the title dynamically
+  useEffect(() => {
+    if (token) {
+      document.title = `${new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(Number(token.stats.price))} | ${token.metadata.symbol} | Shotgun.fun`
+    }
+  }, [token])
 
   return (
     <WebSocketClientProvider>
@@ -136,7 +147,7 @@ function SpotTradingPage() {
                 <div>
                   <p className="text-muted-foreground text-xs">Price</p>
                   <p className="font-medium">
-                    {formatCurrency(token?.stats.price, { abbreviate: true, precision: 2 })}
+                    {formatCurrency(token?.stats.price, { abbreviate: true, precision: 4 })}
                   </p>
                 </div>
                 <div>
@@ -201,7 +212,12 @@ function SpotTradingPage() {
             {isTokenLoading ? (
               <Loader contained />
             ) : (
-              <TVChartContainer symbolName={token?.metadata.symbol ?? ""} />
+              token && (
+                <TVChartContainer
+                  spot
+                  symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.pool.address}`}
+                />
+              )
             )}
           </Card>
 

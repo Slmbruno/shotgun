@@ -20,21 +20,21 @@ export const columns = [
     header: "Type",
     cell: ({ row }) => (
       <Badge
-        variant={row.original.type === "buy" ? "positive" : "destructive"}
+        variant={row.original.kind === "buy" ? "positive" : "destructive"}
         className="font-medium"
       >
-        {row.original.type === "buy" ? "BUY" : "SELL"}
+        {row.original.kind === "buy" ? "BUY" : "SELL"}
       </Badge>
     ),
   }),
   columnHelper.display({
     header: "Price",
-    cell: ({ row }) => <Cell value={row.original.price_usd} colorCoded={false} precision={2} />,
+    cell: ({ row }) => <Cell value={row.original.price_usd} colorCoded={false} precision={4} />,
   }),
 
   columnHelper.display({
     header: "Token Amount",
-    cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.amount_usd, { abbreviate: true })}</p>,
   }),
   columnHelper.display({
     header: "Total USD",
@@ -42,19 +42,19 @@ export const columns = [
       <div className={cn("flex size-full items-center bg-gradient-to-r")}>
         <span
           style={{
-            width: `${(row.original.volume / row.original.maxValue) * 100}%`,
+            width: `${(row.original.volume_usd / row.original.maxValue) * 100}%`,
           }}
           className={cn(
             "absolute top-0 left-0 h-full bg-gradient-to-r",
-            row.original.type === "buy"
+            row.original.kind === "buy"
               ? "from-positive/[0.01] to-positive/10"
               : "from-destructive/[0.01] to-destructive/10"
           )}
         />
         <Cell
-          value={row.original.volume}
+          value={row.original.volume_usd}
           decimals={2}
-          className={cn(row.original.type === "buy" ? "text-positive" : "text-destructive")}
+          className={cn(row.original.kind === "buy" ? "text-positive" : "text-destructive")}
         />
       </div>
     ),
@@ -71,7 +71,7 @@ export const columns = [
         <a
           target="_blank"
           rel="noopener noreferrer"
-          href={`https://solscan.io/tx/${row.original.tx}`}
+          href={`https://solscan.io/tx/${row.original.hash}`}
         >
           <ArrowUpRight className="stroke-muted-foreground hover:stroke-foreground size-4" />
         </a>

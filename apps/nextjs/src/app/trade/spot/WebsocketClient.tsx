@@ -37,17 +37,9 @@ type Holders = {
 
 type Transaction = {
   type: "transaction"
-  hash: string
-  kind: string
-  amount: number
-  volume: number
-  price: number
-  wallet: string
-  time: number
-  program: string
-}
+} & SpotTransaction
 
-type Room = `token:${string}` | `candles:${string}:${string}:${string}` | "trenches"
+type Room = `token:${string}:${string}` | `candles:${string}:${string}:${string}` | "trenches"
 
 type DataRecord = Pool | Price | Metadata | Holders | Transaction
 
@@ -71,7 +63,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const [isPaused, setIsPaused] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const [tempTransactions, setTempTransactions] = useState<Record<string, SpotTransaction>>({})
+  const [tempTransactions, setTempTransactions] = useState<SpotTransaction[]>([])
 
   const queryClient = useQueryClient()
 
@@ -89,10 +81,12 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   }, [])
 
   const handleResume = useCallback(() => {
-    queryClient.setQueryData<Record<string, SpotTransaction>>(["token-trades"], (old) => {
-      return { ...old, ...tempTransactions }
+    queryClient.setQueryData<SpotTransaction[]>(["token-trades"], (old) => {
+      if (!old) return
+
+      return [...tempTransactions, ...old].slice(0, 50)
     })
-    setTempTransactions({})
+    setTempTransactions([])
     setIsPaused(false)
   }, [queryClient, tempTransactions])
 
@@ -104,7 +98,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
       if (!payload) return
       const tokenAddress = data.room.split(":")[1]
-      const tokenInfoQueryKey = ["token-info", { timeframe: "1m", token: tokenAddress }]
+      const tokenInfoQueryKey = ["token-info", { interval: "1m", token: tokenAddress }]
 
       switch (type) {
         case "joined": {
@@ -113,6 +107,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         case "data": {
           switch (payload.type) {
             case "pool":
+              console.log("pool", tokenInfoQueryKey)
               queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
                 if (!old) return
                 return { ...old, pool: { ...old.pool, ...payload } }
@@ -153,37 +148,15 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
               })
               break
             case "transaction": {
-              const tokenAddress = data.room.split(":")[1]
-
-              const newTrade: SpotTransaction = {
-                tx: payload.hash,
-                amount: payload.amount,
-                price_usd: payload.price,
-                volume: payload.volume,
-                volume_sol: payload.volume,
-                type: payload.kind as "buy" | "sell",
-                wallet: payload.wallet,
-                time: payload.time,
-                program: payload.program,
-                pools: [],
-              }
-
               if (isPaused) {
-                setTempTransactions((old) => ({ ...old, [payload.hash]: newTrade }))
+                setTempTransactions((old) => [payload, ...old])
                 return
               }
 
-              queryClient.setQueryData<{
-                trades: SpotTransaction[]
-                next_cursor: string
-                has_next_page: boolean
-              }>(["token-trades", tokenAddress], (old) => {
+              queryClient.setQueryData<SpotTransaction[]>(["token-trades"], (old) => {
                 if (!old) return
 
-                return {
-                  ...old,
-                  trades: [newTrade, ...old.trades],
-                }
+                return [payload, ...old].slice(0, 50)
               })
 
               break

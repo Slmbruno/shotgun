@@ -38,6 +38,7 @@ type TokenStats = {
   }
   txns: number
 }
+
 type Pool = {
   address: string
   liquidity: number

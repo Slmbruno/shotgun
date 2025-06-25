@@ -10,11 +10,18 @@ import type {
 import { env } from "~/env"
 import { widget } from "../../../public/static/charting_library"
 import { datafeed } from "./datafeed"
+import { datafeed as spotDatafeed } from "./spot-datafeed"
 
-const defaultInterval = "60" as ResolutionString
-
-export default function TVChartContainer({ symbolName }: { symbolName: string }) {
+export default function TVChartContainer({
+  symbolName,
+  spot = false,
+}: {
+  symbolName: string
+  spot?: boolean
+}) {
   const [widgetState, setWidgetState] = useState<IChartingLibraryWidget>()
+
+  const defaultInterval = (spot ? "1" : "60") as ResolutionString
 
   // const { isMobile } = useScreenLayout()
 
@@ -31,7 +38,7 @@ export default function TVChartContainer({ symbolName }: { symbolName: string })
     } catch {
       // do nothing
     }
-  }, [widgetState, symbolName])
+  }, [widgetState, symbolName, defaultInterval])
 
   return (
     <div
@@ -40,7 +47,7 @@ export default function TVChartContainer({ symbolName }: { symbolName: string })
 
         const widgetOptions: ChartingLibraryWidgetOptions = {
           symbol: symbolName,
-          datafeed: datafeed,
+          datafeed: spot ? spotDatafeed : datafeed,
           interval: defaultInterval,
           container: node,
           library_path: "/static/charting_library/",

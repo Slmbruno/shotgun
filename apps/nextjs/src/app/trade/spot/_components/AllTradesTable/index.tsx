@@ -32,17 +32,20 @@ export type SpotTradingTradeWithMaxValue = SpotTransaction & {
 }
 
 interface Props {
-  address: string
+  tokenAddress?: string
+  poolAddress?: string
 }
 
-const AllTradesTable = ({ address }: Props) => {
+const AllTradesTable = ({ tokenAddress, poolAddress }: Props) => {
   const isDesktop = useIsDesktop()
 
   const { subscribe } = useWebsocketClient()
 
   useEffect(() => {
-    subscribe(`token:${address}`)
-  }, [address, subscribe])
+    if (tokenAddress && poolAddress) {
+      subscribe(`token:${tokenAddress}:${poolAddress}`)
+    }
+  }, [tokenAddress, poolAddress, subscribe])
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -58,12 +61,13 @@ const AllTradesTable = ({ address }: Props) => {
   )
 
   const { data: tableData, isLoading } = useTokenTradesQuery(solanaApiBaseUrl, {
-    tokenAddress: address,
+    tokenAddress,
+    poolAddress,
     nextCursor: "",
   })
 
   const maxUSDValue = useMemo(() => {
-    return Math.max(...(tableData?.trades.map((trade) => trade.volume) ?? []))
+    return Math.max(...(tableData?.map((trade) => trade.volume_usd) ?? []))
   }, [tableData])
 
   const data = useMemo(() => {
@@ -71,8 +75,8 @@ const AllTradesTable = ({ address }: Props) => {
       return Array(10).fill({}) as SpotTradingTradeWithMaxValue[]
     }
 
-    return tableData?.trades.map((trade) => ({ ...trade, maxValue: maxUSDValue })) ?? []
-  }, [isLoading, maxUSDValue, tableData?.trades])
+    return tableData?.map((trade) => ({ ...trade, maxValue: maxUSDValue })) ?? []
+  }, [isLoading, maxUSDValue, tableData])
 
   const columnsData = useMemo(
     () =>
