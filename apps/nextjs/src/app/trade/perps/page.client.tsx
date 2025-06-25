@@ -59,6 +59,7 @@ import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { apiBaseUrl } from "~/constants"
 // import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { env } from "~/env"
 import { decodeData } from "~/lib/decoder"
 import { httpTransport, infoClient, subscriptionClient } from "./utils"
 
@@ -1817,7 +1818,7 @@ export default function TradeClient() {
           Trades
         </button>
       </div>
-      {(process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview") && (
+      {(process.env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
         <div className="bg-background border-border fixed bottom-10 left-[50%] flex -translate-x-[50%] items-center gap-4 rounded border p-2 lg:bottom-4">
           <Label htmlFor="force-test" className="text-sm">
             Force test wallet
