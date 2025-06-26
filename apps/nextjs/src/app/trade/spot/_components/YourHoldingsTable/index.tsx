@@ -79,6 +79,8 @@ const YourHoldingsTable = () => {
     })
 
     return temp
+      .filter((entry) => entry.balanceValue)
+      .sort((a, b) => (b.balanceValue ?? 0) - (a.balanceValue ?? 0))
   }, [portfolioData?.wallets, walletBalances])
 
   const data = useMemo(() => {

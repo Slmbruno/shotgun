@@ -107,11 +107,11 @@ export const columns = [
           </p>
           <p>
             Amount:{" "}
-            <Cell
-              colorCoded={false}
-              value={row.original.average_buy_amount / calculatedPrice}
-              decimals={4}
-            />
+            {formatAmount(row.original.average_buy_amount / calculatedPrice, {
+              decimals: 4,
+              abbreviate: true,
+            })}{" "}
+            {row.original.token?.symbol}
           </p>
           <p className="text-muted-foreground">
             Price:{" "}

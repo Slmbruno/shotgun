@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
   ChefHat,
   ChevronDown,
@@ -24,8 +24,11 @@ import { parseAsString, useQueryState } from "nuqs"
 import { toast } from "sonner"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
 import { useGetTokenInfo } from "@shotgun/hooks/trade"
+import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
+import AssetsPopoverContent from "../_components/AssetPopover"
 import { Button, Image, Separator, Skeleton } from "../../../components/ui"
 import BuySellWidget from "./_components/BuySellWidget"
 import Tables from "./_components/Tables"
@@ -34,12 +37,16 @@ import Loader from "~/components/Loader"
 import { Cell } from "~/components/tableCells"
 import TVChartContainer from "~/components/TVChartContainer"
 import CopyButton from "~/components/ui/CopyButton"
+import { Popover, PopoverTrigger } from "~/components/ui/Popover"
 
+import { TraderType } from "@shotgun/types"
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
+import { env } from "~/env"
 import { WebSocketClientProvider } from "./WebsocketClient"
 
 function SpotTradingPage() {
@@ -48,8 +55,24 @@ function SpotTradingPage() {
     parseAsString.withDefault("9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump")
   )
 
+  const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
+
+  const activeWallets = useAccountStore((s) => s.activeWallets)
+
   const { formatCurrency } = useCurrencyFormatter()
 
+  const { data: portfolioData, isLoading: isPortfolioLoading } = useBatchPortfolioQuery(
+    solanaApiBaseUrl,
+    activeWallets
+  )
+
+  const { data: walletBalances, pending: isLoading } = useGetBatchSolanaWalletTokenBalancesQuery(
+    env.NEXT_PUBLIC_PULSAR_API_URL,
+    {
+      addresses: activeWallets,
+      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
+    }
+  )
   const { data: token, isLoading: isTokenLoading } = useGetTokenInfo(solanaApiBaseUrl, {
     token: tokenAddress,
     timeframe: "1m",
@@ -65,6 +88,29 @@ function SpotTradingPage() {
       }).format(Number(token.stats.price))} | ${token.metadata.symbol} | Shotgun.fun`
     }
   }, [token])
+
+  const walletStats = useMemo(() => {
+    const stats = { bought: 0, sold: 0, holdings: 0, pnl: 0, roi: 0 }
+
+    if (isPortfolioLoading || isLoading || !portfolioData?.wallets) return stats
+
+    Object.entries(portfolioData.wallets).forEach(([address, balances]) => {
+      const tokenStats = balances.tokens[tokenAddress]
+      const pulsarData = walletBalances[address]?.[tokenAddress]
+
+      if (!tokenStats || !pulsarData) return
+
+      const balanceUsd = Number(pulsarData.balance) * (pulsarData.price || 0)
+
+      stats.bought += tokenStats.total_invested
+      stats.sold += tokenStats.sold_usd
+      stats.holdings += balanceUsd
+      stats.pnl += tokenStats.realized
+      stats.roi = (stats.pnl / stats.bought) * 100
+    })
+
+    return stats
+  }, [isLoading, isPortfolioLoading, portfolioData?.wallets, tokenAddress, walletBalances])
 
   return (
     <WebSocketClientProvider>
@@ -92,49 +138,70 @@ function SpotTradingPage() {
                     </p>
                     <div className="flex items-center gap-2">
                       <a
+                        onClick={(e) => e.stopPropagation()}
                         target="_blank"
                         rel="noopener,noreferer"
                         href={`https://pump.fun/coin/${tokenAddress}`}
                       >
-                        <Pill className="stroke-muted-foreground size-3" />
+                        <Pill className="stroke-muted-foreground hover:stroke-foreground size-3" />
                       </a>
                       {token?.metadata.twitter && (
-                        <a target="_blank" rel="noopener,noreferer" href={token.metadata.twitter}>
+                        <a
+                          onClick={(e) => e.stopPropagation()}
+                          target="_blank"
+                          rel="noopener,noreferer"
+                          href={token.metadata.twitter}
+                        >
                           <Image
                             src="/X.svg"
                             alt=""
                             width={16}
                             height={16}
-                            className="stroke-muted-foreground size-3"
+                            className="stroke-muted-foreground hover:stroke-foreground size-3"
                           />
                         </a>
                       )}
                       {token?.metadata.telegram && (
-                        <a target="_blank" rel="noopener,noreferer" href={token.metadata.telegram}>
-                          <Telescope className="stroke-muted-foreground size-3" />
+                        <a
+                          onClick={(e) => e.stopPropagation()}
+                          target="_blank"
+                          rel="noopener,noreferer"
+                          href={token.metadata.telegram}
+                        >
+                          <Telescope className="stroke-muted-foreground hover:stroke-foreground size-3" />
                         </a>
                       )}
                       {token?.metadata.website && (
                         <a target="_blank" rel="noopener,noreferer" href={token.metadata.website}>
-                          <Globe className="stroke-muted-foreground size-3" />
+                          <Globe className="stroke-muted-foreground hover:stroke-foreground size-3" />
                         </a>
                       )}
 
                       <a
+                        onClick={(e) => e.stopPropagation()}
                         target="_blank"
                         rel="noopener,noreferer"
-                        className="text-muted-foreground! flex items-center text-xs"
+                        className="text-muted-foreground! group group-hover:text-foreground! flex items-center text-xs"
                         href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
                       >
-                        <Search className="size-3" /> CA
+                        <Search className="group-hover:stroke-foreground size-3" /> CA
                       </a>
                     </div>
                   </div>
                 </div>
 
-                <Button variant="ghost" size="icon">
-                  <ChevronDown className="size-6" />
-                </Button>
+                <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
+                  <PopoverTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                      <ChevronDown />
+                    </Button>
+                  </PopoverTrigger>
+
+                  <AssetsPopoverContent
+                    selectedTab={TraderType.SPOT}
+                    onClose={() => setIsAssetPopoverOpen(false)}
+                  />
+                </Popover>
               </div>
 
               <div className="flex gap-5">
@@ -208,7 +275,7 @@ function SpotTradingPage() {
             </div>
           </div>
 
-          <Card className="flex-1">
+          <Card className="flex min-h-0 flex-1 flex-col">
             {isTokenLoading ? (
               <Loader contained />
             ) : (
@@ -223,24 +290,26 @@ function SpotTradingPage() {
 
           <Tables token={token} />
         </section>
-
         <section id="right" className="flex min-h-0 w-[364px] flex-col gap-1">
-          <div className="bg-card border-border col-span-4 flex flex-col rounded-md border">
-            <p className="px-3 py-2 text-red-500">Your {token?.metadata.symbol} Stats</p>
-
-            <div className="grid grid-cols-2 p-3">
-              <p className="text-muted-foreground">
-                Bought <Cell value={0} />
-              </p>
-              <p className="text-muted-foreground">
-                Holdings <Cell value={0} />
-              </p>
-              <p className="text-muted-foreground">
-                Sold <Cell value={0} />
-              </p>
-              <p className="text-muted-foreground">
-                PnL <Cell value={0} /> (<Cell value={0} percentage />)
-              </p>
+          <div className="bg-card border-border col-span-4 flex rounded-md border py-2">
+            <div className="flex-1 space-y-1 px-2 text-center">
+              <p className="text-muted-foreground">Bought</p>
+              <Cell value={walletStats.bought} />
+            </div>
+            <Separator orientation="vertical" />
+            <div className="flex-1 space-y-1 px-2 text-center">
+              <p className="text-muted-foreground">Holdings</p>
+              <Cell value={walletStats.holdings} colorCoded={false} />
+            </div>
+            <Separator orientation="vertical" />
+            <div className="flex-1 space-y-1 px-2 text-center">
+              <p className="text-muted-foreground">Sold</p>
+              <Cell value={walletStats.sold} />
+            </div>
+            <Separator orientation="vertical" />
+            <div className="flex-1 space-y-1 px-2 text-center">
+              <p className="text-muted-foreground">PnL</p>
+              <Cell value={walletStats.pnl} /> (<Cell value={walletStats.roi} percentage />)
             </div>
           </div>
 
@@ -249,7 +318,7 @@ function SpotTradingPage() {
           <VolumeInsights tokenAddress={tokenAddress} />
 
           <div className="bg-card border-border col-span-4 flex flex-col rounded-md border p-3">
-            <p className="">Token Info</p>
+            <p className="">Token Information</p>
 
             <div className="grid grid-cols-3 gap-4 py-3">
               <div className="flex flex-col items-center gap-1">
@@ -305,20 +374,22 @@ function SpotTradingPage() {
 
             <Separator className="my-4" />
 
-            <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
-              <div className="flex items-center gap-1">
-                <File className="size-3" />
-                <p>CA: {tokenAddress.slice(0, 26)}...</p>
+            <div className="space-y-2">
+              <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                <div className="flex items-center gap-1">
+                  <File className="size-3" />
+                  <p>CA: {tokenAddress.slice(0, 26)}...</p>
+                </div>
+                <CopyButton text={tokenAddress} />
               </div>
-              <CopyButton text={tokenAddress} />
-            </div>
 
-            <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
-              <div className="flex items-center gap-1">
-                <File className="size-3" />
-                <p>DA: {token?.pool.dev_address ?? ""}</p>
+              <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                <div className="flex items-center gap-1">
+                  <File className="size-3" />
+                  <p>DA: {token?.pool.dev_address?.slice(0, 26)}...</p>
+                </div>
+                <CopyButton text={token?.pool.dev_address ?? ""} />
               </div>
-              <CopyButton text={token?.pool.dev_address ?? ""} />
             </div>
           </div>
         </section>

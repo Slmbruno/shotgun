@@ -21,6 +21,7 @@ import {
 } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
+import AssetsPopoverContent from "../_components/AssetPopover"
 import { OrdersTable } from "~/app/(_qa-testing)/orders/_components"
 import { Card } from "~/components/Card"
 import LoginDialog from "~/components/LoginDialog"
@@ -52,6 +53,7 @@ import Slider from "~/components/ui/Slider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 import UnderlineTab from "~/components/ui/UnderlineTab"
 
+import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
@@ -1405,7 +1407,7 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
   )
 }
 
-const useHyperliquidMetaQuery = () => {
+export const useHyperliquidMetaQuery = () => {
   return useQuery({
     queryKey: ["hyperliquidMeta"],
     queryFn: async () => {
@@ -1433,146 +1435,8 @@ const useHyperliquidMetaQuery = () => {
   })
 }
 
-const useFavoriteAssets = () => {
+export const useFavoriteAssets = () => {
   return useLocalStorageState<string[]>("favorite_assets", { defaultValue: [] })
-}
-
-const AssetsPopoverContent = ({
-  onSelect,
-  onClose,
-}: {
-  onSelect: (coin: string) => void
-  onClose: () => void
-}) => {
-  const [searchTerm, setSearchTerm] = useState("")
-
-  const hyperliquidMetaQuery = useHyperliquidMetaQuery()
-
-  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
-  const [animateParent] = useAutoAnimate()
-  const { formatCurrency } = useCurrencyFormatter()
-
-  return (
-    <PopoverContent className="w-[830px]" align="start">
-      <div className="p-4">
-        <Input
-          placeholder="Search"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
-      <div className="max-h-[400px] overflow-auto">
-        <table>
-          <thead>
-            <tr className="border-b-border border-b">
-              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-                Symbol
-              </th>
-              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-                Last Price
-              </th>
-              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-                24h Change
-              </th>
-              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-                8h Funding
-              </th>
-              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-                Volume
-              </th>
-              <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-                Open Interest
-              </th>
-            </tr>
-          </thead>
-          <tbody ref={animateParent}>
-            {hyperliquidMetaQuery.data
-              ?.filter((entry) => {
-                return (
-                  !entry.isDelisted && entry.name.toLowerCase().includes(searchTerm.toLowerCase())
-                )
-              })
-              .map((entry) => {
-                return {
-                  ...entry,
-                  isFavorite: favoriteAssets.includes(entry.name),
-                }
-              })
-              .sort((a, b) => {
-                if (a.isFavorite && !b.isFavorite) {
-                  return -1
-                }
-
-                if (!a.isFavorite && b.isFavorite) {
-                  return 1
-                }
-
-                return Number(b.oraclePx) - Number(a.oraclePx)
-              })
-              .map((entry) => {
-                const priceChange =
-                  (Number(entry.oraclePx) - Number(entry.prevDayPx)) / Number(entry.oraclePx)
-
-                return (
-                  <tr
-                    key={entry.name}
-                    className="hover:bg-background/50 border-b-border cursor-pointer border-b text-xs"
-                    onClick={() => {
-                      onSelect(entry.name)
-                      onClose()
-                    }}
-                  >
-                    <td className="px-4 py-2.5">
-                      <div className="flex items-center gap-x-3">
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation()
-
-                            if (entry.isFavorite) {
-                              setFavoriteAssets(
-                                favoriteAssets.filter((asset) => asset !== entry.name)
-                              )
-                            } else {
-                              setFavoriteAssets([...favoriteAssets, entry.name])
-                            }
-                          }}
-                        >
-                          <StarIcon
-                            className={cn(
-                              "size-3",
-                              entry.isFavorite
-                                ? "stroke-primary"
-                                : "stroke-text-muted hover:stroke-text-secondary"
-                            )}
-                          />
-                        </button>
-                        <div className="flex items-center gap-x-2">
-                          <img src={getAssetLogoHyperliquid(entry.name)} className="h-5 w-5" />
-                          <div className="font-medium underline">{entry.name}</div>
-                          <Badge size="sm">{entry.maxLeverage}x</Badge>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-2.5">{formatCurrency(entry.oraclePx)}</td>
-                    <td
-                      className={cn("px-4 py-2.5", {
-                        "text-destructive": Number(priceChange) < 0,
-                        "text-primary": Number(priceChange) > 0,
-                      })}
-                    >
-                      {formatPercentage(priceChange)}
-                    </td>
-                    <td className="px-4 py-2.5">{(Number(entry.funding) * 100).toFixed(4)}%</td>
-                    <td className="px-4 py-2.5">{formatCurrency(entry.dayNtlVlm)}</td>
-                    <td className="px-4 py-2.5">{formatCurrency(entry.openInterest)}</td>
-                  </tr>
-                )
-              })}
-          </tbody>
-        </table>
-      </div>
-    </PopoverContent>
-  )
 }
 
 export default function TradeClient() {
@@ -1684,6 +1548,7 @@ export default function TradeClient() {
                     <ChevronDown className="ml-auto h-5 w-5" />
                   </PopoverTrigger>
                   <AssetsPopoverContent
+                    selectedTab={TraderType.PERPS}
                     key={String(isAssetPopoverOpen)}
                     onSelect={setSelectedAsset}
                     onClose={() => setIsAssetPopoverOpen(false)}
@@ -1760,6 +1625,7 @@ export default function TradeClient() {
                 </PopoverTrigger>
               </div>
               <AssetsPopoverContent
+                selectedTab={TraderType.PERPS}
                 key={String(isAssetPopoverOpen)}
                 onSelect={setSelectedAsset}
                 onClose={() => setIsAssetPopoverOpen(false)}

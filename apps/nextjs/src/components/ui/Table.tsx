@@ -96,7 +96,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
         ref={ref}
         colSpan={header.colSpan}
         className={cn(
-          "flex w-full items-center gap-1 truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-4 [&:has([role=checkbox])]:pr-0",
+          "flex w-full items-center gap-1 truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0",
           isBeingSorted ? "text-foreground font-semibold" : "text-muted-foreground",
           className
         )}
