@@ -1031,8 +1031,8 @@ const ActionsContainer = ({
                 <InfoIcon className="ml-2 h-3 w-3" />
               </TooltipTrigger>
               <TooltipContent className="max-w-[300px]">
-                Reduce Only: An order that reduces a current position as opposed to opening a new
-                position in the opposite direction
+                This order will not open a new position no matter how large the order size is. It
+                will compare to the existing position at the time of execution
               </TooltipContent>
             </Tooltip>
           </Label>
@@ -1699,11 +1699,29 @@ export default function TradeClient() {
                 </Popover>
                 <div>
                   <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
-                  <div className="text-muted-foreground text-xs">Mark Price</div>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                        Mark Price
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-[300px]">
+                      Latest price of futures contract
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
                 <div>
                   <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
-                  <div className="text-muted-foreground text-xs">Oracle Price</div>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                        Oracle Price
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-[300px]">
+                      Real-time price from external price feed
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
                 <div>
                   <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
@@ -1711,7 +1729,16 @@ export default function TradeClient() {
                 </div>
                 <div>
                   <div className="font-mono">{formatCurrency(derivedAsset.openInterest)}</div>
-                  <div className="text-muted-foreground text-xs">Open Interest</div>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                        Open Interest
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-[300px]">
+                      The total outstanding position of all users on this contract
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
                 <div>
                   <div
@@ -1722,7 +1749,16 @@ export default function TradeClient() {
                   >
                     {(Number(derivedAsset.funding) * 100).toPrecision(3)}%
                   </div>
-                  <div className="text-muted-foreground text-xs">Funding Rate</div>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                        Funding Rate
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-[300px]">
+                      The hourly rate at which longs pay shorts (if negative, shorts pay longs)
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
               </Card>
 
