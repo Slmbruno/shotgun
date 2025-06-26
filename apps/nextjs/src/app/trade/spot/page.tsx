@@ -199,10 +199,12 @@ function SpotTradingPage() {
                     </Button>
                   </PopoverTrigger>
 
-                  <AssetsPopoverContent
-                    selectedTab={TraderType.SPOT}
-                    onClose={() => setIsAssetPopoverOpen(false)}
-                  />
+                  {isAssetPopoverOpen && (
+                    <AssetsPopoverContent
+                      selectedTab={TraderType.SPOT}
+                      onClose={() => setIsAssetPopoverOpen(false)}
+                    />
+                  )}
                 </Popover>
               </div>
 

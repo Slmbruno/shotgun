@@ -34,7 +34,7 @@ const TokenDiscoveryPage = () => {
             ]}
           />
 
-          <Button variant="outline" className="text-destructive gap-2">
+          <Button variant="outline" className="gap-2 text-red-500">
             <Settings2 size={16} />
             Filter
             <ChevronDown size={16} />

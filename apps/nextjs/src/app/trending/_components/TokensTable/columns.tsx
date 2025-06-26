@@ -185,30 +185,52 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Volume",
-    cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
+    cell: ({ row }) => (
+      <Cell value={row.original.pool.volume} colorCoded={false} className="text-red-500" />
+    ),
   }),
   columnHelper.display({
     header: "1m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["1m"]} percentage decimals={3} />
+      <Cell
+        value={row.original.stats.price_change["1m"]}
+        percentage
+        decimals={3}
+        className="text-red-500"
+      />
     ),
   }),
   columnHelper.display({
     header: "5m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["5m"]} percentage decimals={3} />
+      <Cell
+        value={row.original.stats.price_change["5m"]}
+        percentage
+        decimals={3}
+        className="text-red-500"
+      />
     ),
   }),
   columnHelper.display({
     header: "30m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["30m"]} percentage decimals={3} />
+      <Cell
+        value={row.original.stats.price_change["30m"]}
+        percentage
+        decimals={3}
+        className="text-red-500"
+      />
     ),
   }),
   columnHelper.display({
     header: "1h",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["1h"]} percentage decimals={3} />
+      <Cell
+        value={row.original.stats.price_change["1h"]}
+        percentage
+        decimals={3}
+        className="text-red-500"
+      />
     ),
   }),
   columnHelper.display({
