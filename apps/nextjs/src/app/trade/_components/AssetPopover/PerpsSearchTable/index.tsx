@@ -59,7 +59,7 @@ const PerpsSearchTable = ({ data, onSelect, onClose }: Props) => {
         <tbody ref={animateParent}>
           {data?.map((entry) => {
             const priceChange =
-              (Number(entry.oraclePx) - Number(entry.prevDayPx)) / Number(entry.oraclePx)
+              (Number(entry.midPx) - Number(entry.prevDayPx)) / Number(entry.midPx)
 
             return (
               <tr
@@ -102,14 +102,14 @@ const PerpsSearchTable = ({ data, onSelect, onClose }: Props) => {
                     </div>
                   </div>
                 </td>
-                <td className="px-4 py-2.5">{formatCurrency(entry.oraclePx)}</td>
+                <td className="px-4 py-2.5">{formatCurrency(entry.midPx)}</td>
                 <td
                   className={cn("px-4 py-2.5", {
                     "text-destructive": Number(priceChange) < 0,
                     "text-primary": Number(priceChange) > 0,
                   })}
                 >
-                  {formatPercentage(priceChange)}
+                  {formatPercentage(priceChange * 100)}
                 </td>
                 <td className="px-4 py-2.5">{(Number(entry.funding) * 100).toFixed(4)}%</td>
                 <td className="px-4 py-2.5">{formatCurrency(entry.dayNtlVlm)}</td>

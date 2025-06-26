@@ -150,6 +150,123 @@ const useExchangeClient = () => {
   })
 }
 
+const MarketCloseDialog = ({
+  position,
+  webData2,
+  midPrice,
+}: {
+  position: hl.AssetPosition["position"]
+  webData2?: hl.WsWebData2
+  midPrice: string
+}) => {
+  const maxSizeInputDecimals = 2
+  const maxSize = Number(position.positionValue)
+
+  const [amount, setAmount] = useState(maxSize.toFixed(2))
+
+  const exchangeClientQuery = useExchangeClient()
+
+  const isValid = Number(amount) > 0
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button size="sm" variant="link" className="text-primary">
+          Market
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Market Close</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <p className="mb-5">This will attempt to immediately close the position.</p>
+          <div>
+            <Input
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              suffix="USD"
+              placeholder="Size"
+            />
+
+            <div className="mt-6 w-full">
+              <Slider
+                max={maxSize}
+                step={maxSize / 50}
+                onValueChange={(v) => {
+                  if (v[0] === undefined) return
+
+                  setAmount(String(v[0] > 0 ? v[0].toFixed(maxSizeInputDecimals) : 0))
+                }}
+                value={[Number(amount)]}
+              />
+            </div>
+          </div>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button
+              disabled={!isValid}
+              onClick={async () => {
+                if (!exchangeClientQuery.data || !webData2) {
+                  return
+                }
+
+                const assetIndex = webData2.meta.universe.findIndex((a) => a.name === position.coin)
+                const asset = webData2.meta.universe.find((a) => a.name === position.coin)
+
+                if (!asset) return
+
+                const dir = Number(position.szi) > 0 ? "long" : "short"
+                // direction of the cancelation order
+                const oppositeDir = dir === "short" ? "long" : "short"
+
+                const size = Number(amount) / Number(midPrice)
+                const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
+
+                try {
+                  await exchangeClientQuery.data.order({
+                    grouping: "na",
+                    orders: [
+                      {
+                        a: assetIndex,
+                        // closing should make the opposite direction
+                        b: oppositeDir === "long",
+                        p:
+                          oppositeDir === "long"
+                            ? formatHyperliquidPrice(Number(midPrice) * 1.1, asset.szDecimals)
+                            : formatHyperliquidPrice(Number(midPrice) * 0.9, asset.szDecimals),
+                        r: true, // hyperliquid sets this to true when "cancelling"
+                        s: formattedSize,
+                        t: {
+                          limit: {
+                            tif: "FrontendMarket",
+                          },
+                        },
+                      },
+                    ],
+                  })
+                } catch (e) {
+                  if (e instanceof Error) {
+                    toast.error(e.message)
+                  } else {
+                    toast.error("There was an error closing the order")
+                  }
+                }
+              }}
+            >
+              Confirm
+            </Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 const LimitCloseDialog = ({
   position,
   webData2,
@@ -241,7 +358,7 @@ const LimitCloseDialog = ({
                 // direction of the cancelation order
                 const oppositeDir = dir === "short" ? "long" : "short"
 
-                const size = Number(amount) / Number(price)
+                const size = Number(amount) / Number(midPrice)
                 const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
 
                 try {
@@ -252,10 +369,7 @@ const LimitCloseDialog = ({
                         a: assetIndex,
                         // closing should make the opposite direction
                         b: oppositeDir === "long",
-                        p:
-                          oppositeDir === "long"
-                            ? formatHyperliquidPrice(Number(price) * 1.1, asset.szDecimals)
-                            : formatHyperliquidPrice(Number(price) * 0.9, asset.szDecimals),
+                        p: formatHyperliquidPrice(Number(price), asset.szDecimals),
                         r: true, // hyperliquid sets this to true when "cancelling"
                         s: formattedSize,
                         t: {
@@ -446,89 +560,11 @@ const AccountTable = React.memo(
                       <td className="p-2">{formatCurrency(entry.position.marginUsed)}</td>
                       <td className="p-2">{formatCurrency(entry.position.liquidationPx)}</td>
                       <td className="p-2">
-                        <Dialog>
-                          <DialogTrigger asChild>
-                            <Button size="sm" variant="link" className="text-primary">
-                              Market
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent>
-                            <DialogHeader>
-                              <DialogTitle>Market Close</DialogTitle>
-                            </DialogHeader>
-                            <DialogBody>
-                              <p>This will attempt to immediately close the position.</p>
-                            </DialogBody>
-                            <DialogFooter>
-                              <DialogClose asChild>
-                                <Button variant="outline">Cancel</Button>
-                              </DialogClose>
-                              <DialogClose asChild>
-                                <Button
-                                  // looking into hyperliquid client, it seems canceling is just making an order on the opposite direction
-                                  onClick={async () => {
-                                    if (!exhangeClientQuery.data || !webData2) {
-                                      return
-                                    }
-
-                                    const assetIndex = webData2.meta.universe.findIndex(
-                                      (a) => a.name === entry.position.coin
-                                    )
-                                    const asset = webData2.meta.universe.find(
-                                      (a) => a.name === entry.position.coin
-                                    )
-
-                                    if (!asset) return
-
-                                    const midPrice = allMids?.[entry.position.coin]
-
-                                    // direction of the cancelation order
-                                    const oppositeDir = dir === "short" ? "long" : "short"
-
-                                    try {
-                                      await exhangeClientQuery.data.order({
-                                        grouping: "na",
-                                        orders: [
-                                          {
-                                            a: assetIndex,
-                                            // closing should make the opposite direction
-                                            b: oppositeDir === "long",
-                                            p:
-                                              oppositeDir === "long"
-                                                ? formatHyperliquidPrice(
-                                                    Number(midPrice) * 1.1,
-                                                    asset.szDecimals
-                                                  )
-                                                : formatHyperliquidPrice(
-                                                    Number(midPrice) * 0.9,
-                                                    asset.szDecimals
-                                                  ),
-                                            r: true, // hyperliquid sets this to true when "cancelling"
-                                            s: String(Math.abs(Number(entry.position.szi))),
-                                            t: {
-                                              limit: {
-                                                tif: "FrontendMarket",
-                                              },
-                                            },
-                                          },
-                                        ],
-                                      })
-                                    } catch (e) {
-                                      if (e instanceof Error) {
-                                        toast.error(e.message)
-                                      } else {
-                                        toast.error("There was an error closing the order")
-                                      }
-                                    }
-                                  }}
-                                >
-                                  Confirm
-                                </Button>
-                              </DialogClose>
-                            </DialogFooter>
-                          </DialogContent>
-                        </Dialog>
                         <LimitCloseDialog
+                          position={entry.position}
+                          midPrice={allMids?.[entry.position.coin] ?? "0"}
+                        />
+                        <MarketCloseDialog
                           position={entry.position}
                           midPrice={allMids?.[entry.position.coin] ?? "0"}
                         />
