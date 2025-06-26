@@ -8,7 +8,7 @@ import { Badge } from "./ui/Badge"
 
 interface Props<T> {
   activeTab: T
-  tabs: { value: T; label: string }[]
+  tabs: { value: T; label: string | React.ReactNode }[]
   onChange: (tab: T) => void
   onClick?: () => void
   role?: string
@@ -38,7 +38,9 @@ const MainTab = <T extends string | null>({
           }}
           className={cn(
             "relative flex w-full cursor-pointer place-content-center items-center justify-center gap-2 px-3 py-2 whitespace-nowrap",
-            activeTab === tab.value ? "pointer-events-none" : "text-muted-foreground"
+            activeTab === tab.value
+              ? "pointer-events-none"
+              : "text-muted-foreground hover:text-foreground"
           )}
         >
           {tab.label}

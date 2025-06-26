@@ -106,7 +106,8 @@ const AllTradesTable = ({ tokenAddress, poolAddress }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "Age" || header.id === "Type" ? "w-16" : "flex-1", {
+                  sortBy="time"
+                  className={cn(header.id === "time" || header.id === "Type" ? "w-16" : "flex-1", {
                     "justify-end": header.id === "Trader",
                   })}
                 />
@@ -126,7 +127,7 @@ const AllTradesTable = ({ tokenAddress, poolAddress }: Props) => {
                     key={cell.id}
                     className={cn(
                       "relative",
-                      cell.column.id === "Age" || cell.column.id === "Type" ? "w-16" : "flex-1",
+                      cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1",
                       {
                         "justify-end": cell.column.id === "Trader",
                       }

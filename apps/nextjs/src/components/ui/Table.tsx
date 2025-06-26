@@ -89,15 +89,18 @@ type TableHeadProps<T> = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
   ({ className, sortBy, sortDir, header, onSortClick, ...props }, ref) => {
-    const isBeingSorted = header.column.getCanSort() && sortBy === header.id
+    const isBeingSorted = sortBy === header.id
+    const isSortable = header.column.getCanSort()
 
     return (
       <th
         ref={ref}
         colSpan={header.colSpan}
+        onClick={isSortable ? onSortClick : undefined}
         className={cn(
-          "flex w-full items-center gap-1 truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0",
+          "group flex w-full items-center gap-1 truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0",
           isBeingSorted ? "text-foreground font-semibold" : "text-muted-foreground",
+          isSortable ? "hover:text-foreground cursor-pointer" : "cursor-default",
           className
         )}
         {...props}
@@ -108,9 +111,8 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
 
             {isBeingSorted ? (
               <button
-                className={cn("shrink-0 space-y-0.5")}
-                disabled={!header.column.getCanSort()}
-                onClick={onSortClick}
+                className={cn("shrink-0 space-y-0.5 disabled:cursor-default")}
+                disabled={!isSortable}
               >
                 <TableChevronIcon
                   className={cn("fill-foreground transition-transform duration-150", {
@@ -129,11 +131,10 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                   )}
                 />
               </button>
-            ) : header.column.getCanSort() ? (
+            ) : isSortable ? (
               <button
-                className={cn("shrink-0 space-y-0.5")}
-                disabled={!header.column.getCanSort()}
                 onClick={onSortClick}
+                className={cn("invisible shrink-0 space-y-0.5 group-hover:visible")}
               >
                 <TableChevronIcon className="fill-muted-foreground shrink-0" />
                 <TableChevronIcon className="fill-muted-foreground shrink-0 rotate-180" />

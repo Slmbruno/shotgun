@@ -1,8 +1,9 @@
 "use client"
 
 import React from "react"
-import { Pause, Settings2 } from "lucide-react"
+import { Settings2 } from "lucide-react"
 
+import WebsocketStatusButton from "~/app/trade/spot/_components/WebsocketStatusButton"
 import TradeBar from "~/app/trending/_components/TradeBar"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
@@ -30,13 +31,7 @@ const Header = ({
       <div className="flex items-center gap-2">
         <h1 className="text-base font-medium">{title}</h1>
 
-        {isPaused ? (
-          <Pause className="text-primary size-4" />
-        ) : (
-          <div className="bg-primary/40 animate- relative flex size-3 items-center gap-1 rounded-full">
-            <div className="text-primary bg-primary absolute-center size-2 animate-ping rounded-full" />
-          </div>
-        )}
+        <WebsocketStatusButton isPaused={isPaused} />
       </div>
 
       <div className="flex items-center gap-2">

@@ -2,10 +2,20 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { useQueryClient } from "@tanstack/react-query"
 import useWebSocket, { ReadyState } from "react-use-websocket"
 
+import { useFavoriteAssets } from "./hooks"
 import { TokenInfo } from "node_modules/@shotgun/hooks/src/trade/useGetTokenInfo"
 import { SpotTransaction } from "node_modules/@shotgun/hooks/src/trade/useTokenTradesQuery"
 
 type WSMessageType = "join" | "joined" | "data" | "leave"
+
+export type SpotWatchlist = Record<
+  string,
+  {
+    denom: string
+    price: number
+    price_change: number
+  }
+>
 
 type Pool = {
   type: "pool"
@@ -16,6 +26,12 @@ type Pool = {
 type Price = {
   type: "price"
   price: number
+}
+
+type PriceUpdate = {
+  price: number
+  price_change: number
+  time: number
 }
 
 type Metadata = {
@@ -39,14 +55,33 @@ type Transaction = {
   type: "transaction"
 } & SpotTransaction
 
-type Room = `token:${string}:${string}` | `candles:${string}:${string}:${string}` | "trenches"
+type TokenRoom = `token:${string}:${string}`
+type PriceRoom = `price:${string}`
+type Room = TokenRoom | PriceRoom
 
 type DataRecord = Pool | Price | Metadata | Holders | Transaction
 
-type WebSocketMessage = {
-  room: Room
+type DataMessage = {
+  room: TokenRoom
   type: WSMessageType
   data: DataRecord | null
+}
+
+type PriceMessage = {
+  room: `price:${string}`
+  type: "data"
+  data: PriceUpdate | null
+}
+
+type WebSocketMessage = DataMessage | PriceMessage
+
+// Type predicates
+function isPriceMessage(data: WebSocketMessage): data is PriceMessage {
+  return data.room.startsWith("price:")
+}
+
+function isDataMessage(data: WebSocketMessage): data is DataMessage {
+  return !data.room.startsWith("price:")
 }
 
 const WebSocketClientContext = createContext<{
@@ -64,6 +99,8 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const [isLoading, setIsLoading] = useState(true)
 
   const [tempTransactions, setTempTransactions] = useState<SpotTransaction[]>([])
+
+  const [favoriteAssets] = useFavoriteAssets()
 
   const queryClient = useQueryClient()
 
@@ -91,87 +128,109 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   }, [queryClient, tempTransactions])
 
   const onWSMessage = useCallback(
-    (data: WebSocketMessage) => {
+    (message: WebSocketMessage) => {
       if (isLoading) setIsLoading(false)
 
-      const { data: payload, type } = data
+      if (!message.data) return
 
-      if (!payload) return
-      const tokenAddress = data.room.split(":")[1]
-      const tokenInfoQueryKey = ["token-info", { interval: "1m", token: tokenAddress }]
+      const tokenAddress = message.room.split(":")[1]
+      const tokenInfoQueryKey = ["token-info", { interval: "24h", token: tokenAddress }]
 
-      switch (type) {
-        case "joined": {
-          break
-        }
-        case "data": {
-          switch (payload.type) {
-            case "pool":
-              console.log("pool", tokenInfoQueryKey)
-              queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
-                if (!old) return
-                return { ...old, pool: { ...old.pool, ...payload } }
-              })
-              break
-            case "price":
-              queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
-                if (!old) return
-                return { ...old, stats: { ...old.stats, ...payload } }
-              })
-              break
-            case "metadata":
-              queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
-                if (!old) return
+      if (isPriceMessage(message)) {
+        // TypeScript now knows this is a PriceMessage with PriceUpdate data
+        const payload = message.data
+        queryClient.setQueryData<SpotWatchlist>(["spot-watchlist"], (old) => {
+          const asset = favoriteAssets.find((e) => e.address === tokenAddress)
 
-                return {
-                  ...old,
-                  metadata: {
-                    symbol: payload.symbol ?? "",
-                    name: payload.name ?? "",
-                    description: old.metadata.description,
-                    image: payload.image_url ?? "",
-                    website: payload.website ?? "",
-                    twitter: payload.twitter ?? "",
-                    discord: payload.discord ?? "",
-                    decimals: old.metadata.decimals,
-                    telegram: payload.telegram ?? "",
-                    created_time: payload.created_time ?? 0,
-                  },
+          if (!tokenAddress) return
+
+          return {
+            ...old,
+            [tokenAddress]: {
+              denom: asset?.denom ?? "",
+              price: payload.price,
+              price_change: payload.price_change,
+            },
+          }
+        })
+      } else if (isDataMessage(message)) {
+        // TypeScript now knows this is a DataMessage with DataRecord data
+        const { data, type } = message
+
+        switch (type) {
+          case "joined": {
+            break
+          }
+          case "data": {
+            switch (data.type) {
+              case "pool":
+                console.log("pool", tokenInfoQueryKey)
+                queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
+                  if (!old) return
+                  return { ...old, pool: { ...old.pool, ...data } }
+                })
+                break
+              case "price":
+                queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
+                  if (!old) return
+                  return { ...old, stats: { ...old.stats, ...data } }
+                })
+                break
+              case "metadata":
+                queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
+                  if (!old) return
+
+                  return {
+                    ...old,
+                    metadata: {
+                      symbol: data.symbol ?? "",
+                      name: data.name ?? "",
+                      description: old.metadata.description,
+                      image: data.image_url ?? "",
+                      website: data.website ?? "",
+                      twitter: data.twitter ?? "",
+                      discord: data.discord ?? "",
+                      decimals: old.metadata.decimals,
+                      telegram: data.telegram ?? "",
+                      created_time: data.created_time ?? 0,
+                    },
+                  }
+                })
+                break
+              case "holders":
+                queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
+                  if (!old) return
+
+                  return { ...old, stats: { ...old.stats, ...data } }
+                })
+                break
+              case "transaction": {
+                if (isPaused) {
+                  setTempTransactions((old) => [data, ...old])
+                  return
                 }
-              })
-              break
-            case "holders":
-              queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
-                if (!old) return
 
-                return { ...old, stats: { ...old.stats, ...payload } }
-              })
-              break
-            case "transaction": {
-              if (isPaused) {
-                setTempTransactions((old) => [payload, ...old])
-                return
+                queryClient.setQueryData<SpotTransaction[]>(["token-trades"], (old) => {
+                  if (!old) return
+
+                  return [data, ...old].slice(0, 50)
+                })
+
+                break
               }
 
-              queryClient.setQueryData<SpotTransaction[]>(["token-trades"], (old) => {
-                if (!old) return
-
-                return [payload, ...old].slice(0, 50)
-              })
-
-              break
+              default:
             }
-            default:
-          }
 
-          break
+            break
+          }
+          default:
+            console.error("Unknown message type:", type)
+            break
         }
-        default:
-          console.error("Unknown message type:", type)
-          break
       }
     },
-    [isLoading, isPaused, queryClient]
+    [favoriteAssets, isLoading, isPaused, queryClient]
   )
 
   useEffect(() => {
@@ -196,6 +255,12 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     },
     [readyState, sendJsonMessage]
   )
+
+  useEffect(() => {
+    favoriteAssets.forEach((asset) => {
+      subscribe(`price:${asset.address}`)
+    })
+  }, [favoriteAssets, subscribe])
 
   const contextValue = useMemo(
     () => ({

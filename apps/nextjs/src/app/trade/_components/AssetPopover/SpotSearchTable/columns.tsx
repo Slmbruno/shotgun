@@ -1,12 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import { createColumnHelper } from "@tanstack/react-table"
-import { StarIcon } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
 import { TrendingToken } from "@shotgun/types/trending"
 import { formatAmount } from "@shotgun/utils/format"
+
+import WatchlistButton from "./WatchlistButton"
 
 const columnHelper = createColumnHelper<TrendingToken>()
 
@@ -41,7 +42,7 @@ export const columns = [
     header: "Trending Tokens",
     cell: ({ row }) => (
       <div className="flex items-center">
-        <StarIcon className="stroke-muted-foreground size-3" />
+        <WatchlistButton data={row.original} />
 
         <Image
           className="border-border mr-1.5 ml-3 size-4 rounded-full border"

@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { Pause } from "lucide-react"
 
 import { useTokenTradesQuery } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
@@ -26,6 +25,7 @@ import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import useWebsocketClient from "../../WebsocketClient"
+import WebsocketStatusButton from "../WebsocketStatusButton"
 import { columns } from "./columns"
 
 export type SpotTradingTradeWithMaxValue = SpotTransaction & {
@@ -99,19 +99,11 @@ const TradesPanel = ({ tokenAddress, poolAddress }: Props) => {
   })
 
   return (
-    <div className="border-border flex w-[400px] flex-col border-l">
-      <div className="border-border flex items-center gap-2 border-b px-3 py-2">
+    <div className="border-border flex h-full w-[310px] flex-col border-l">
+      <div className="border-border flex items-center gap-2 border-b px-3 py-2.5">
         <p>Trades</p>
 
-        <div className="flex items-center gap-2 pr-4">
-          {isPaused ? (
-            <Pause className="text-primary size-4" />
-          ) : (
-            <div className="bg-primary/40 animate- relative flex size-3 items-center gap-1 rounded-full">
-              <div className="text-primary bg-primary absolute-center size-2 animate-ping rounded-full" />
-            </div>
-          )}
-        </div>
+        <WebsocketStatusButton isPaused={isPaused} />
       </div>
 
       <table>
@@ -121,10 +113,11 @@ const TradesPanel = ({ tokenAddress, poolAddress }: Props) => {
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
+                  sortBy={"time"}
                   header={header}
                   className={cn(
                     "px-2! py-1!",
-                    header.id === "Age" || header.id === "Type" ? "w-16" : "flex-1",
+                    header.id === "time" || header.id === "Type" ? "w-16" : "flex-1",
                     {
                       "justify-end": header.id !== "Amount",
                     }
@@ -140,18 +133,32 @@ const TradesPanel = ({ tokenAddress, poolAddress }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
-                {row.getVisibleCells().map((cell) => (
+              <TableRow key={row.id} className="relative">
+                {row.getVisibleCells().map((cell, index) => (
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      "relative px-2! py-1!",
-                      cell.column.id === "Age" || cell.column.id === "Type" ? "w-16" : "flex-1",
+                      "px-2! py-1!",
+                      cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1",
                       {
                         "justify-end": cell.column.id !== "Amount",
                       }
                     )}
                   >
+                    {index === 0 && (
+                      <span
+                        style={{
+                          width: `${(row.original.volume_usd / row.original.maxValue) * 100}%`,
+                        }}
+                        className={cn(
+                          "absolute top-0 left-0 h-full bg-gradient-to-r",
+                          row.original.kind === "buy"
+                            ? "from-positive/[0.01] to-positive/10"
+                            : "from-destructive/[0.01] to-destructive/10"
+                        )}
+                      />
+                    )}
+
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

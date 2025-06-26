@@ -28,19 +28,19 @@ import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import CurveIndicator from "./CurveIndicator"
 
-const marketImageMap = {
+export const marketImageMap = {
   Raydium: "/Raydium.jpg",
   "Pump.fun": "/Pumpdotfun.jpg",
   Meteora: "/Meteora.jpg",
 }
 
-const getMarketDef = (market: string) => {
+export const getMarketDef = (market: string) => {
   if (market.includes("pump")) return "Pump.fun"
   if (market.includes("raydium")) return "Raydium"
   return "Meteora"
 }
 
-const colorMap = {
+export const colorMap = {
   Raydium: ["#BC05FB", "#3571FF", "#49D3C4"],
   "Pump.fun": ["#97E190", "#42703D"],
   Meteora: ["#FD8B02", "#FD8B02"],

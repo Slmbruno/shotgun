@@ -1,50 +1,51 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { Cell } from "~/components/tableCells"
-
-import { cn, getTimeDifference } from "@shotgun/utils"
+import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { SpotTradingTradeWithMaxValue } from "."
+import AmountCell from "./AmountCell"
+import AmountHeader from "./AmountHeader"
+import PriceCell from "./PriceCell"
+import PriceHeader from "./PriceHeader"
 
 const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
 
 export const columns = [
   columnHelper.display({
-    header: "Amount",
+    id: "Amount",
+    header: () => <AmountHeader tableId="trades-panel-amount" />,
     cell: ({ row }) => (
-      <div className={cn("flex size-full items-center bg-gradient-to-r")}>
-        <span
-          style={{ width: `${(row.original.volume_usd / row.original.maxValue) * 100}%` }}
-          className={cn(
-            "absolute top-0 left-0 h-full bg-gradient-to-r",
-            row.original.kind === "buy"
-              ? "from-positive/[0.01] to-positive/10"
-              : "from-destructive/[0.01] to-destructive/10"
-          )}
-        />
-        <Cell
-          value={row.original.volume_usd}
-          precision={4}
-          className={cn(row.original.kind === "buy" ? "text-positive" : "text-destructive")}
-        />
-      </div>
+      <AmountCell
+        tableId="trades-panel-amount"
+        type={row.original.kind}
+        amount={row.original.volume_sol}
+        value={row.original.volume_usd}
+      />
     ),
   }),
   columnHelper.display({
-    header: "Price",
-    cell: ({ row }) => <Cell value={row.original.price_usd} colorCoded={false} precision={3} />,
+    id: "Price",
+    header: () => <PriceHeader tableId="trades-panel-price" />,
+    cell: ({ row }) => (
+      <PriceCell
+        tableId="trades-panel-price"
+        market_cap={row.original.maxValue}
+        value={row.original.price_usd}
+      />
+    ),
   }),
   columnHelper.display({
     header: "Trader",
     cell: ({ row }) => (
-      <div className="flex items-center gap-2.5">
-        <p>{formatAddress(row.original.wallet, 1)}</p>
-      </div>
+      <p className="text-muted-foreground">{formatAddress(row.original.wallet, 1)}</p>
     ),
   }),
-  columnHelper.display({
+  columnHelper.accessor("time", {
+    enableSorting: false,
     header: "Age",
-    cell: ({ row }) => <p>{getTimeDifference(row.original.time / 1000)}</p>,
+    cell: ({ row }) => (
+      <p className="text-muted-foreground opacity-60">{getTimeDifference(row.original.time)}</p>
+    ),
   }),
 ]

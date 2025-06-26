@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowUpRight, Filter } from "lucide-react"
 
@@ -11,10 +12,26 @@ import { SpotTradingTradeWithMaxValue } from "."
 
 const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
 
+// Component that updates time difference every second
+const TimeAgo = ({ timestamp }: { timestamp: number }) => {
+  const [timeAgo, setTimeAgo] = useState(getTimeDifference(timestamp))
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeAgo(getTimeDifference(timestamp))
+    }, 1000)
+
+    return () => clearInterval(interval)
+  }, [timestamp])
+
+  return <p>{timeAgo}</p>
+}
+
 export const columns = [
-  columnHelper.display({
+  columnHelper.accessor("time", {
+    enableSorting: false,
     header: "Age",
-    cell: ({ row }) => <p>{getTimeDifference(row.original.time / 1000)}</p>,
+    cell: ({ row }) => <TimeAgo timestamp={row.original.time} />,
   }),
   columnHelper.display({
     header: "Type",

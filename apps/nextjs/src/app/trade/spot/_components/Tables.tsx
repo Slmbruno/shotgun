@@ -1,16 +1,18 @@
 import React, { useState } from "react"
-import { Pause } from "lucide-react"
 
+import { useTopHoldersQuery } from "@shotgun/hooks/trade"
 import { TokenInfo } from "node_modules/@shotgun/hooks/src/trade/useGetTokenInfo"
 
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
+import { solanaApiBaseUrl } from "~/constants"
 import useWebsocketClient from "../WebsocketClient"
 import AllTradesTable from "./AllTradesTable"
 import DevTokensTable from "./DevTokensTable"
 import TopHoldersTable from "./TopHoldersTable"
 import TopTradersTable from "./TopTradersTable"
+import WebsocketStatusButton from "./WebsocketStatusButton"
 import YourHoldingsTable from "./YourHoldingsTable"
 
 const tableTabs = [
@@ -26,6 +28,10 @@ const Tables = ({ token }: { token?: TokenInfo }) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("All Trades")
 
   const { pause, resume, isPaused } = useWebsocketClient()
+
+  const { data: tableData } = useTopHoldersQuery(solanaApiBaseUrl, {
+    tokenAddress: token?.address ?? "",
+  })
 
   const renderTable = () => {
     switch (activeTableTab) {
@@ -61,20 +67,23 @@ const Tables = ({ token }: { token?: TokenInfo }) => {
           className="scrollbar-hide w-full overflow-scroll lg:w-fit"
           activeTab={activeTableTab}
           onChange={(tab) => setActiveTableTab(tab)}
-          tabs={tableTabs.map((tab) => ({ value: tab, label: tab }))}
+          tabs={tableTabs.map((tab) => ({
+            value: tab,
+            label:
+              tab === "All Trades" ? (
+                <>
+                  {tab}
+                  <WebsocketStatusButton isPaused={isPaused} />
+                </>
+              ) : tab === "Top Holders" ? (
+                <>
+                  {tab} ({tableData?.length ?? 0})
+                </>
+              ) : (
+                tab
+              ),
+          }))}
         />
-
-        {activeTableTab === "All Trades" && (
-          <div className="flex items-center gap-2 pr-4">
-            {isPaused ? (
-              <Pause className="text-primary size-4" />
-            ) : (
-              <div className="bg-primary/40 animate- relative flex size-3 items-center gap-1 rounded-full">
-                <div className="text-primary bg-primary absolute-center size-2 animate-ping rounded-full" />
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       <div

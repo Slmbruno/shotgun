@@ -1,13 +1,17 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 import {
+  ArrowDown,
+  ArrowUp,
   ChefHat,
   ChevronDown,
   Crown,
   File,
   Flame,
   Globe,
+  LineChart,
   Origami,
   Pill,
   Search,
@@ -23,6 +27,7 @@ import {
 import { parseAsString, useQueryState } from "nuqs"
 import { toast } from "sonner"
 
+import { useFavoriteAssets } from "./hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
 import { useGetTokenInfo } from "@shotgun/hooks/trade"
@@ -33,6 +38,8 @@ import { Button, Image, Separator, Skeleton } from "../../../components/ui"
 import BuySellWidget from "./_components/BuySellWidget"
 import Tables from "./_components/Tables"
 import TradesPanel from "./_components/TradesPanel"
+import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
+import { colorMap, getMarketDef, marketImageMap } from "~/app/trenches/_components/TokenRow"
 import { Card } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
@@ -49,7 +56,69 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import { WebSocketClientProvider } from "./WebsocketClient"
+import { SpotWatchlist, WebSocketClientProvider } from "./WebsocketClient"
+
+const WatchlistBar = () => {
+  const { formatCurrency } = useCurrencyFormatter()
+
+  const { data: watchlist } = useQuery<SpotWatchlist | undefined>({
+    queryKey: ["spot-watchlist"],
+    queryFn: () => {
+      return {}
+    },
+    // Enable real-time updates via WebSocket
+    refetchInterval: false, // Disable polling since WebSocket handles updates
+    staleTime: 0, // Always consider data stale to allow WebSocket updates
+  })
+
+  return (
+    <div className="border-border bg-foreground/[0.01] flex items-center gap-1.5 border-y px-6 py-2">
+      <div className="flex items-center gap-1">
+        <button
+          disabled
+          className="rounded-xs p-1"
+          // onClick={() => setIsWatchlistOpen(!isWatchlistOpen)}
+        >
+          <Star className="stroke-primary size-3" />
+        </button>
+
+        <FeatureEnabled featureFlag="DEV_ENV">
+          <button className="hover:bg-accent rounded-xs p-1">
+            <LineChart className="stroke-muted-foreground size-3" />
+          </button>
+        </FeatureEnabled>
+      </div>
+
+      <>
+        <Separator orientation="vertical" className="h-3" />
+        <div className="flex items-center gap-3">
+          {Object.entries(watchlist ?? {}).map(([address, asset]) => (
+            <div key={address} className="flex items-center gap-1 text-xs">
+              <p className="text-muted-foreground">{asset.denom}</p>
+              <p className="text-muted-foreground opacity-60">
+                {formatCurrency(asset.price, { abbreviate: true, precision: 4 })}
+              </p>
+
+              {asset.price_change > 0 ? (
+                <ArrowUp className="stroke-primary size-3" />
+              ) : (
+                <ArrowDown className="stroke-destructive size-3" />
+              )}
+              <p
+                className={cn(
+                  "text-xs",
+                  asset.price_change > 0 ? "text-primary" : "text-destructive"
+                )}
+              >
+                {formatPercentage(asset.price_change)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </>
+    </div>
+  )
+}
 
 function SpotTradingPage() {
   const [tokenAddress] = useQueryState(
@@ -68,6 +137,8 @@ function SpotTradingPage() {
     activeWallets
   )
 
+  const [favoriteAssets] = useFavoriteAssets()
+
   const { data: walletBalances, pending: isLoading } = useGetBatchSolanaWalletTokenBalancesQuery(
     env.NEXT_PUBLIC_PULSAR_API_URL,
     {
@@ -77,7 +148,7 @@ function SpotTradingPage() {
   )
   const { data: token, isLoading: isTokenLoading } = useGetTokenInfo(solanaApiBaseUrl, {
     token: tokenAddress,
-    timeframe: "1m",
+    timeframe: "24h",
   })
 
   // next head doesn't work with app router
@@ -114,89 +185,135 @@ function SpotTradingPage() {
     return stats
   }, [isLoading, isPortfolioLoading, portfolioData?.wallets, tokenAddress, walletBalances])
 
+  const [_, setFavoriteAssets] = useFavoriteAssets()
+  const isFavorite = favoriteAssets.some((asset) => asset.address === tokenAddress)
+
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation()
+
+    if (isFavorite) {
+      setFavoriteAssets((prev) => prev.filter((asset) => asset.address !== tokenAddress))
+    } else {
+      setFavoriteAssets((prev) => [
+        ...prev,
+        {
+          address: tokenAddress,
+          denom: token?.metadata.symbol ?? "",
+          poolAddress: token?.pool.address ?? "",
+        },
+      ])
+    }
+  }
+  console.log(token?.pool.market)
   return (
     <WebSocketClientProvider>
-      <div className="flex size-full gap-1 p-1">
-        <section id="left" className="flex min-h-0 flex-1 flex-col gap-1 overflow-auto">
-          <div className="border-border bg-card scrollbar-hide flex w-full items-center justify-between overflow-x-scroll rounded-md border px-4 py-3">
-            <div className="flex items-center gap-10">
-              <div className="flex items-center gap-2.5">
-                <Image
-                  src={token?.metadata.image ?? undefined}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="border-border rounded-full border"
-                />
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <p className="text-base font-medium">{token?.metadata.symbol}</p>
-                    <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
-                    <CopyButton text={tokenAddress} />
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <p className="text-positive-foreground">
-                      {getTimeDifference(Number(token?.metadata.created_time))}
-                    </p>
-                    <div className="flex items-center gap-2">
-                      <a
-                        onClick={(e) => e.stopPropagation()}
-                        target="_blank"
-                        rel="noopener,noreferer"
-                        href={`https://pump.fun/coin/${tokenAddress}`}
-                      >
-                        <Pill className="stroke-muted-foreground hover:stroke-foreground size-3" />
-                      </a>
-                      {token?.metadata.twitter && (
-                        <a
-                          onClick={(e) => e.stopPropagation()}
-                          target="_blank"
-                          rel="noopener,noreferer"
-                          href={token.metadata.twitter}
-                        >
-                          <Image
-                            src="/X.svg"
-                            alt=""
-                            width={16}
-                            height={16}
-                            className="stroke-muted-foreground hover:stroke-foreground size-3"
-                          />
-                        </a>
-                      )}
-                      {token?.metadata.telegram && (
-                        <a
-                          onClick={(e) => e.stopPropagation()}
-                          target="_blank"
-                          rel="noopener,noreferer"
-                          href={token.metadata.telegram}
-                        >
-                          <Telescope className="stroke-muted-foreground hover:stroke-foreground size-3" />
-                        </a>
-                      )}
-                      {token?.metadata.website && (
-                        <a target="_blank" rel="noopener,noreferer" href={token.metadata.website}>
-                          <Globe className="stroke-muted-foreground hover:stroke-foreground size-3" />
-                        </a>
-                      )}
+      <div className="flex size-full flex-col">
+        {favoriteAssets.length > 0 && <WatchlistBar />}
 
-                      <a
-                        onClick={(e) => e.stopPropagation()}
-                        target="_blank"
-                        rel="noopener,noreferer"
-                        className="text-muted-foreground! group group-hover:text-foreground! flex items-center text-xs"
-                        href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
-                      >
-                        <Search className="group-hover:stroke-foreground size-3" /> CA
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
+        <div className="relative flex size-full gap-1 overflow-y-auto p-1">
+          <section id="left" className="flex max-h-screen flex-1 flex-col gap-1 overflow-auto">
+            <div className="border-border bg-card scrollbar-hide flex w-full items-center justify-between overflow-x-scroll rounded-md border px-4 py-3">
+              <div className="flex items-center gap-10">
                 <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
                   <PopoverTrigger asChild>
-                    <Button variant="ghost" size="icon">
+                    <div className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
+                      <div className="relative size-10">
+                        <Image
+                          src={token?.metadata.image ?? undefined}
+                          alt=""
+                          width={36}
+                          height={36}
+                          className="border-border absolute-center size-9 rounded-full border"
+                        />
+                        {token?.pool.market && (
+                          <>
+                            <CurveIndicator
+                              size={40}
+                              opacity={0.6}
+                              borderSize={3}
+                              colors={colorMap[getMarketDef(token.pool.market)]}
+                              percent={token.pool.curve_percent ?? 0}
+                            />
+
+                            <Image
+                              alt=""
+                              src={marketImageMap[getMarketDef(token.pool.market)]}
+                              className="border-border absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
+                            />
+                          </>
+                        )}
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-base font-medium">{token?.metadata.symbol}</p>
+                          <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
+                          <CopyButton text={tokenAddress} size={12} />
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <p className="text-positive-foreground">
+                            {getTimeDifference(Number(token?.metadata.created_time))}
+                          </p>
+                          <div className="flex items-center gap-1.5">
+                            <a
+                              onClick={(e) => e.stopPropagation()}
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              href={`https://pump.fun/coin/${tokenAddress}`}
+                            >
+                              <Pill className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                            </a>
+                            {token?.metadata.twitter && (
+                              <a
+                                onClick={(e) => e.stopPropagation()}
+                                target="_blank"
+                                rel="noopener,noreferer"
+                                href={token.metadata.twitter}
+                              >
+                                <Image
+                                  src="/X.svg"
+                                  alt=""
+                                  width={16}
+                                  height={16}
+                                  className="stroke-muted-foreground hover:stroke-foreground size-2.5"
+                                />
+                              </a>
+                            )}
+                            {token?.metadata.telegram && (
+                              <a
+                                onClick={(e) => e.stopPropagation()}
+                                target="_blank"
+                                rel="noopener,noreferer"
+                                href={token.metadata.telegram}
+                              >
+                                <Telescope className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                              </a>
+                            )}
+                            {token?.metadata.website && (
+                              <a
+                                target="_blank"
+                                rel="noopener,noreferer"
+                                href={token.metadata.website}
+                              >
+                                <Globe className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                              </a>
+                            )}
+
+                            <a
+                              onClick={(e) => e.stopPropagation()}
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              className="text-muted-foreground! group group-hover:text-foreground! flex items-center text-xs"
+                              href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
+                            >
+                              <Search className="group-hover:stroke-foreground size-2.5" /> CA
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+
                       <ChevronDown />
-                    </Button>
+                    </div>
                   </PopoverTrigger>
 
                   {isAssetPopoverOpen && (
@@ -206,201 +323,218 @@ function SpotTradingPage() {
                     />
                   )}
                 </Popover>
-              </div>
 
-              <div className="flex gap-5">
-                <div>
-                  <p className="text-muted-foreground text-xs whitespace-nowrap">MCap</p>
-                  <p className="font-medium">
-                    {formatCurrency(token?.pool.market_cap, { abbreviate: true })}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-muted-foreground text-xs whitespace-nowrap">Price</p>
-                  <p className="font-medium">
-                    {formatCurrency(token?.stats.price, { abbreviate: true, precision: 4 })}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-muted-foreground text-xs whitespace-nowrap">Liquidity</p>
-                  <p className="text-destructive-light font-medium">
-                    {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs whitespace-nowrap text-red-500">Supply</p>
-                  <p className="font-medium text-red-500">
-                    {formatCurrency(token?.stats.volume, { abbreviate: true })}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs whitespace-nowrap text-red-500">Global Fees Paid</p>
-                  <div className="flex items-center gap-1 font-medium text-red-500">
-                    <Image
-                      src="/Solana.svg"
-                      alt=""
-                      width={12}
-                      height={12}
-                      className="border-border size-3 shrink-0 rounded-full border"
-                    />
-                    {formatCurrency(token?.stats.volume, { abbreviate: true })}
+                <div className="flex gap-5">
+                  <div>
+                    <p className="text-muted-foreground text-xs whitespace-nowrap">MCap</p>
+                    <p className="font-medium">
+                      {formatCurrency(token?.pool.market_cap, { abbreviate: true })}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs whitespace-nowrap">Price</p>
+                    <p className="font-medium">
+                      {formatCurrency(token?.stats.price, { abbreviate: true, precision: 4 })}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs whitespace-nowrap">Liquidity</p>
+                    <p className="text-destructive-light font-medium">
+                      {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs whitespace-nowrap text-red-500">Supply</p>
+                    <p className="font-medium text-red-500">
+                      {formatCurrency(token?.stats.volume, { abbreviate: true })}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs whitespace-nowrap text-red-500">Global Fees Paid</p>
+                    <div className="flex items-center gap-1 font-medium text-red-500">
+                      <Image
+                        src="/Solana.svg"
+                        alt=""
+                        width={12}
+                        height={12}
+                        className="border-border size-3 shrink-0 rounded-full border"
+                      />
+                      {formatCurrency(token?.stats.volume, { abbreviate: true })}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-xs whitespace-nowrap text-red-500">B. Curve</p>
+                    <Cell value={token?.pool.curve_percent} percentage className="text-red-500" />
                   </div>
                 </div>
-              </div>
 
-              <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
-                <Crown className="stroke-alert-foreground size-4" />
-                <p>0</p>
-              </div>
-
-              <FeatureEnabled featureFlag="DEV_ENV">
                 <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
-                  <Share className="size-4" />
-                  <p>Share PnL</p>
+                  <Crown className="stroke-alert-foreground size-4" />
+                  <p>0</p>
                 </div>
-              </FeatureEnabled>
-            </div>
 
-            <div className="flex items-center gap-1">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => {
-                  void navigator.clipboard.writeText(window.location.href)
-                  toast.success("Copied to clipboard")
-                }}
-              >
-                <Share2 className="stroke-muted-foreground size-6" />
-              </Button>
-              <Button variant="ghost" size="icon">
-                <Star className="size-6 stroke-red-500" />
-              </Button>
-              <Button variant="ghost" size="icon">
-                <Settings2 className="size-6 stroke-red-500" />
-              </Button>
-            </div>
-          </div>
-
-          <Card className="flex min-h-0 w-full flex-1">
-            {isTokenLoading ? (
-              <Loader contained />
-            ) : (
-              token && (
-                <TVChartContainer
-                  spot
-                  symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.pool.address}`}
-                />
-              )
-            )}
-
-            <TradesPanel />
-          </Card>
-
-          <Tables token={token} />
-        </section>
-        <section id="right" className="flex min-h-0 w-[364px] flex-col gap-1">
-          <div className="bg-card border-border col-span-4 flex rounded-md border py-2">
-            <div className="flex-1 space-y-1 px-2 text-center">
-              <p className="text-muted-foreground">Bought</p>
-              <Cell value={walletStats.bought} />
-            </div>
-            <Separator orientation="vertical" />
-            <div className="flex-1 space-y-1 px-2 text-center">
-              <p className="text-muted-foreground">Holdings</p>
-              <Cell value={walletStats.holdings} colorCoded={false} />
-            </div>
-            <Separator orientation="vertical" />
-            <div className="flex-1 space-y-1 px-2 text-center">
-              <p className="text-muted-foreground">Sold</p>
-              <Cell value={walletStats.sold} />
-            </div>
-            <Separator orientation="vertical" />
-            <div className="flex-1 space-y-1 px-2 text-center">
-              <p className="text-muted-foreground">PnL</p>
-              <Cell value={walletStats.pnl} /> (<Cell value={walletStats.roi} percentage />)
-            </div>
-          </div>
-
-          <BuySellWidget token={token} />
-
-          <VolumeInsights tokenAddress={tokenAddress} />
-
-          <div className="bg-card border-border col-span-4 flex flex-col rounded-md border p-3">
-            <p className="">Token Information</p>
-
-            <div className="grid grid-cols-3 gap-4 py-3">
-              <div className="flex flex-col items-center gap-1">
-                <div className="flex items-center gap-1">
-                  <UserRoundCheck className="size-3" />
-                  <p className="font-medium">{formatPercentage(token?.pool.top_10)}</p>
-                </div>
-                <p className="text-muted-foreground text-xs">Top 10 H.</p>
+                <FeatureEnabled featureFlag="DEV_ENV">
+                  <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
+                    <Share className="size-4" />
+                    <p>Share PnL</p>
+                  </div>
+                </FeatureEnabled>
               </div>
 
-              <div className="flex flex-col items-center gap-1 text-red-500">
-                <div className="flex items-center gap-1">
-                  <ChefHat className="size-3" />
-                  <p className="font-medium">{formatPercentage(token?.pool.dev_holding ?? 0)}</p>
-                </div>
-                <p className="text-muted-foreground text-xs">Dev H.</p>
-              </div>
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(window.location.href)
+                    toast.success("Copied to clipboard")
+                  }}
+                >
+                  <Share2 className="stroke-muted-foreground size-6" />
+                </Button>
+                <Button variant="ghost" size="icon" onClick={handleClick}>
+                  <Star
+                    className={cn(
+                      "size-6",
+                      isFavorite
+                        ? "stroke-primary"
+                        : "stroke-muted-foreground hover:stroke-foreground"
+                    )}
+                  />
+                </Button>
 
-              <div className="flex flex-col items-center gap-1">
-                <div className="flex items-center gap-1">
-                  <UsersRound className="size-3" />
-                  <p className="font-medium">
-                    {formatAmount(token?.stats.holders, { abbreviate: true })}
-                  </p>
-                </div>
-                <p className="text-muted-foreground text-xs">Holders</p>
-              </div>
-
-              <div className="flex flex-col items-center gap-1">
-                <div className="flex items-center gap-1">
-                  <Flame className="size-3" />
-                  <p className="font-medium">{formatPercentage(token?.pool.burnt)}</p>
-                </div>
-                <p className="text-muted-foreground text-xs">LP Burned</p>
-              </div>
-
-              <div className="flex flex-col items-center gap-1 text-red-500">
-                <div className="flex items-center gap-1">
-                  <Store className="size-3" />
-                  <p className="font-medium">{formatPercentage(0)}</p>
-                </div>
-                <p className="text-muted-foreground text-xs">Dex Paid</p>
-              </div>
-
-              <div className="flex flex-col items-center gap-1 text-red-500">
-                <div className="flex items-center gap-1">
-                  <Origami className="size-3" />
-                  <p className="font-medium">{formatPercentage(0)}</p>
-                </div>
-                <p className="text-muted-foreground text-xs">Migrated</p>
+                <FeatureEnabled featureFlag="DEV_ENV">
+                  <Button variant="ghost" size="icon">
+                    <Settings2 className="size-6 stroke-red-500" />
+                  </Button>
+                </FeatureEnabled>
               </div>
             </div>
 
-            <Separator className="my-4" />
+            <div className="flex min-h-0 w-full min-w-0 flex-1 gap-1">
+              <Card className="min-w-0 flex-1">
+                {isTokenLoading ? (
+                  <Loader contained />
+                ) : (
+                  token && (
+                    <TVChartContainer
+                      spot
+                      symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.pool.address}`}
+                    />
+                  )
+                )}
+              </Card>
+              <Card>
+                <TradesPanel />
+              </Card>
+            </div>
 
-            <div className="space-y-2">
-              <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
-                <div className="flex items-center gap-1">
-                  <File className="size-3" />
-                  <p>CA: {tokenAddress.slice(0, 26)}...</p>
-                </div>
-                <CopyButton text={tokenAddress} />
+            <Tables token={token} />
+          </section>
+          <section id="right" className="flex min-h-0 w-[364px] flex-col gap-1">
+            <div className="bg-card border-border col-span-4 flex rounded-md border py-2">
+              <div className="flex-1 space-y-1 px-2 text-center">
+                <p className="text-muted-foreground">Bought</p>
+                <Cell value={walletStats.bought} />
               </div>
-
-              <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
-                <div className="flex items-center gap-1">
-                  <File className="size-3" />
-                  <p>DA: {token?.pool.dev_address?.slice(0, 26)}...</p>
-                </div>
-                <CopyButton text={token?.pool.dev_address ?? ""} />
+              <Separator orientation="vertical" />
+              <div className="flex-1 space-y-1 px-2 text-center">
+                <p className="text-muted-foreground">Holdings</p>
+                <Cell value={walletStats.holdings} colorCoded={false} />
+              </div>
+              <Separator orientation="vertical" />
+              <div className="flex-1 space-y-1 px-2 text-center">
+                <p className="text-muted-foreground">Sold</p>
+                <Cell value={walletStats.sold} />
+              </div>
+              <Separator orientation="vertical" />
+              <div className="flex-1 space-y-1 px-2 text-center">
+                <p className="text-muted-foreground">PnL</p>
+                <Cell value={walletStats.pnl} /> (<Cell value={walletStats.roi} percentage />)
               </div>
             </div>
-          </div>
-        </section>
+
+            <BuySellWidget token={token} />
+
+            <VolumeInsights tokenAddress={tokenAddress} />
+
+            <div className="bg-card border-border col-span-4 flex flex-col rounded-md border p-3">
+              <p className="">Token Information</p>
+
+              <div className="grid grid-cols-3 gap-4 py-3">
+                <div className="flex flex-col items-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <UserRoundCheck className="size-3" />
+                    <p className="font-medium">{formatPercentage(token?.pool.top_10)}</p>
+                  </div>
+                  <p className="text-muted-foreground text-xs">Top 10 H.</p>
+                </div>
+
+                <div className="flex flex-col items-center gap-1 text-red-500">
+                  <div className="flex items-center gap-1">
+                    <ChefHat className="size-3" />
+                    <p className="font-medium">{formatPercentage(token?.pool.dev_holding ?? 0)}</p>
+                  </div>
+                  <p className="text-muted-foreground text-xs">Dev H.</p>
+                </div>
+
+                <div className="flex flex-col items-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <UsersRound className="size-3" />
+                    <p className="font-medium">
+                      {formatAmount(token?.stats.holders, { abbreviate: true })}
+                    </p>
+                  </div>
+                  <p className="text-muted-foreground text-xs">Holders</p>
+                </div>
+
+                <div className="flex flex-col items-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <Flame className="size-3" />
+                    <p className="font-medium">{formatPercentage(token?.pool.burnt)}</p>
+                  </div>
+                  <p className="text-muted-foreground text-xs">LP Burned</p>
+                </div>
+
+                <div className="flex flex-col items-center gap-1 text-red-500">
+                  <div className="flex items-center gap-1">
+                    <Store className="size-3" />
+                    <p className="font-medium">{formatPercentage(0)}</p>
+                  </div>
+                  <p className="text-muted-foreground text-xs">Dex Paid</p>
+                </div>
+
+                <div className="flex flex-col items-center gap-1 text-red-500">
+                  <div className="flex items-center gap-1">
+                    <Origami className="size-3" />
+                    <p className="font-medium">{formatPercentage(0)}</p>
+                  </div>
+                  <p className="text-muted-foreground text-xs">Migrated</p>
+                </div>
+              </div>
+
+              <Separator className="my-4" />
+
+              <div className="space-y-2">
+                <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                  <div className="flex items-center gap-1">
+                    <File className="size-3" />
+                    <p>CA: {tokenAddress.slice(0, 26)}...</p>
+                  </div>
+                  <CopyButton text={tokenAddress} />
+                </div>
+
+                <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                  <div className="flex items-center gap-1">
+                    <File className="size-3" />
+                    <p>DA: {token?.pool.dev_address?.slice(0, 26)}...</p>
+                  </div>
+                  <CopyButton text={token?.pool.dev_address ?? ""} />
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </WebSocketClientProvider>
   )

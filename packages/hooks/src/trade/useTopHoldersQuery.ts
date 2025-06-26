@@ -28,6 +28,7 @@ const useTopHoldersQuery = (baseUrl: string, args: UseTopHoldersQueryArgs) => {
 
       return handleApiResponse(res)
     },
+    enabled: !!args.tokenAddress,
   })
 }
 
