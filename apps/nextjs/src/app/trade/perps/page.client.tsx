@@ -1,6 +1,5 @@
 // TODO: reenable and fix those at the end
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
-/* eslint-disable no-restricted-properties */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 "use client"
@@ -63,6 +62,7 @@ import { env } from "~/env"
 import { decodeData } from "~/lib/decoder"
 import { httpTransport, infoClient, subscriptionClient } from "./utils"
 
+// eslint-disable-next-line no-restricted-properties
 const TEST_WALLET_PRIVATE_KEY = process.env.NEXT_PUBLIC_HYPERLIQUID_PK as `0x${string}`
 
 const IS_DEBUG = false
@@ -1433,21 +1433,22 @@ const useHyperliquidMetaQuery = () => {
   })
 }
 
+const useFavoriteAssets = () => {
+  return useLocalStorageState<string[]>("favorite_assets", { defaultValue: [] })
+}
+
 const AssetsPopoverContent = ({
-  assets,
-  favoriteAssets,
-  setFavoriteAssets,
   onSelect,
   onClose,
 }: {
-  assets: ReturnType<typeof useHyperliquidMetaQuery>["data"]
-  favoriteAssets: string[]
-  setFavoriteAssets: (assets: string[]) => void
   onSelect: (coin: string) => void
   onClose: () => void
 }) => {
   const [searchTerm, setSearchTerm] = useState("")
 
+  const hyperliquidMetaQuery = useHyperliquidMetaQuery()
+
+  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
   const [animateParent] = useAutoAnimate()
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -1485,7 +1486,7 @@ const AssetsPopoverContent = ({
             </tr>
           </thead>
           <tbody ref={animateParent}>
-            {assets
+            {hyperliquidMetaQuery.data
               ?.filter((entry) => {
                 return (
                   !entry.isDelisted && entry.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -1586,7 +1587,7 @@ export default function TradeClient() {
   const [mobileView, setMobileView] = useState<"markets" | "trade">("markets")
 
   const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
-  const [favoriteAssets, setFavoriteAssets] = useState<string[]>([])
+  const [favoriteAssets] = useFavoriteAssets()
 
   const [allMidsData, setAllMidsData] = useState<hl.AllMids>()
   const [webData2, setWebData2] = useState<hl.WsWebData2>()
@@ -1684,9 +1685,6 @@ export default function TradeClient() {
                   </PopoverTrigger>
                   <AssetsPopoverContent
                     key={String(isAssetPopoverOpen)}
-                    assets={hyperliquidMetaQuery.data}
-                    favoriteAssets={favoriteAssets}
-                    setFavoriteAssets={setFavoriteAssets}
                     onSelect={setSelectedAsset}
                     onClose={() => setIsAssetPopoverOpen(false)}
                   />
@@ -1738,9 +1736,6 @@ export default function TradeClient() {
               <AccountTable allMids={allMidsData} webData2={webData2} />
             </Card>
           </div>
-
-          {/* TODO: This section was sligthly shrinked vs figma spec as it looks better imo
-          confirm with salomanos  */}
           <Card className="h-full w-[320px]">
             <ActionsContainer
               key={derivedAsset.name}
@@ -1766,9 +1761,6 @@ export default function TradeClient() {
               </div>
               <AssetsPopoverContent
                 key={String(isAssetPopoverOpen)}
-                assets={hyperliquidMetaQuery.data}
-                favoriteAssets={favoriteAssets}
-                setFavoriteAssets={setFavoriteAssets}
                 onSelect={setSelectedAsset}
                 onClose={() => setIsAssetPopoverOpen(false)}
               />
@@ -1816,7 +1808,7 @@ export default function TradeClient() {
           Trades
         </button>
       </div>
-      {(process.env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
+      {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
         <div className="bg-background border-border fixed bottom-10 left-[50%] flex -translate-x-[50%] items-center gap-4 rounded border p-2 lg:bottom-4">
           <Label htmlFor="force-test" className="text-sm">
             Force test wallet
