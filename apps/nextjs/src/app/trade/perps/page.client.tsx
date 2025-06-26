@@ -5,7 +5,6 @@
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
-import { useAutoAnimate } from "@formkit/auto-animate/react"
 import * as hl from "@nktkas/hyperliquid"
 import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { formatDate, formatDistanceToNow } from "date-fns"
@@ -41,7 +40,7 @@ import {
 } from "~/components/ui/Dialog"
 import Input from "~/components/ui/Input"
 import { Label } from "~/components/ui/Label"
-import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
+import { Popover, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
   SelectContent,
@@ -151,6 +150,140 @@ const useExchangeClient = () => {
   })
 }
 
+const LimitCloseDialog = ({
+  position,
+  webData2,
+  midPrice,
+}: {
+  position: hl.AssetPosition["position"]
+  webData2?: hl.WsWebData2
+  midPrice: string
+}) => {
+  const maxSizeInputDecimals = 2
+  const maxSize = Number(position.positionValue)
+
+  const [price, setPrice] = useState("")
+  const [amount, setAmount] = useState(maxSize.toFixed(2))
+
+  const exchangeClientQuery = useExchangeClient()
+
+  const isValid = Number(amount) > 0 && Number(price) > 0
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button size="sm" variant="link" className="text-primary">
+          Limit
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Limit Close</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <p className="mb-5">This will attempt to immediately close the position.</p>
+          <div>
+            <div className="mb-2 flex gap-2">
+              <Input
+                className="flex-1"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                placeholder="Price (USD)"
+              />
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setPrice(midPrice)
+                }}
+              >
+                Mid
+              </Button>
+            </div>
+            <Input
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              suffix="USD"
+              placeholder="Size"
+            />
+
+            <div className="mt-6 w-full">
+              <Slider
+                max={maxSize}
+                step={maxSize / 50}
+                onValueChange={(v) => {
+                  if (v[0] === undefined) return
+
+                  setAmount(String(v[0] > 0 ? v[0].toFixed(maxSizeInputDecimals) : 0))
+                }}
+                value={[Number(amount)]}
+              />
+            </div>
+          </div>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button
+              disabled={!isValid}
+              onClick={async () => {
+                if (!exchangeClientQuery.data || !webData2) {
+                  return
+                }
+
+                const assetIndex = webData2.meta.universe.findIndex((a) => a.name === position.coin)
+                const asset = webData2.meta.universe.find((a) => a.name === position.coin)
+
+                if (!asset) return
+
+                const dir = Number(position.szi) > 0 ? "long" : "short"
+                // direction of the cancelation order
+                const oppositeDir = dir === "short" ? "long" : "short"
+
+                const size = Number(amount) / Number(price)
+                const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
+
+                try {
+                  await exchangeClientQuery.data.order({
+                    grouping: "na",
+                    orders: [
+                      {
+                        a: assetIndex,
+                        // closing should make the opposite direction
+                        b: oppositeDir === "long",
+                        p:
+                          oppositeDir === "long"
+                            ? formatHyperliquidPrice(Number(price) * 1.1, asset.szDecimals)
+                            : formatHyperliquidPrice(Number(price) * 0.9, asset.szDecimals),
+                        r: true, // hyperliquid sets this to true when "cancelling"
+                        s: formattedSize,
+                        t: {
+                          limit: {
+                            tif: "Gtc",
+                          },
+                        },
+                      },
+                    ],
+                  })
+                } catch (e) {
+                  if (e instanceof Error) {
+                    toast.error(e.message)
+                  } else {
+                    toast.error("There was an error closing the order")
+                  }
+                }
+              }}
+            >
+              Confirm
+            </Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 const tableTabs = [
   {
     key: "openPositions",
@@ -175,9 +308,6 @@ const tableTabs = [
   // },
 ] as const
 type TableTab = (typeof tableTabs)[number]["key"]
-
-const filterTabs = ["Market", "Limit"] as const
-type FilterTab = (typeof filterTabs)[number]
 
 // TODO: wrapped this in memo just to avoid transitions with underline tab
 // this could be avoided by better composition but not mandatory for now
@@ -398,36 +528,10 @@ const AccountTable = React.memo(
                             </DialogFooter>
                           </DialogContent>
                         </Dialog>
-                        <Dialog>
-                          <DialogTrigger asChild>
-                            <Button size="sm" variant="link" className="text-primary">
-                              Limit
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent>
-                            <DialogHeader>
-                              <DialogTitle>Limit Close</DialogTitle>
-                            </DialogHeader>
-                            <DialogBody>
-                              <p>TODO: Not Implemented yet</p>
-                              <p>This will attempt to immediately close the position.</p>
-                            </DialogBody>
-                            <DialogFooter>
-                              <DialogClose asChild>
-                                <Button variant="outline">Cancel</Button>
-                              </DialogClose>
-                              <DialogClose asChild>
-                                <Button
-                                  onClick={() => {
-                                    alert("TODO: implement limit close")
-                                  }}
-                                >
-                                  Confirm
-                                </Button>
-                              </DialogClose>
-                            </DialogFooter>
-                          </DialogContent>
-                        </Dialog>
+                        <LimitCloseDialog
+                          position={entry.position}
+                          midPrice={allMids?.[entry.position.coin] ?? "0"}
+                        />
                       </td>
                       <td className="p-2">
                         {entry.takeProfit?.triggerPx ?? "--"} / {entry.stopLoss?.triggerPx ?? "--"}
@@ -548,6 +652,9 @@ type TakeProfitStopLossState = {
   mode: "numerical" | "percentage"
   value: string
 }
+
+const filterTabs = ["Market", "Limit"] as const
+type FilterTab = (typeof filterTabs)[number]
 
 const ActionsContainer = ({
   assetName,
@@ -1660,17 +1767,23 @@ export default function TradeClient() {
       {/* mobile navigation bar */}
       <div className="border-border bg-background fixed inset-x-0 bottom-0 flex justify-between border-t lg:hidden">
         <button
-          className="inline-flex h-12 flex-1 items-center justify-center gap-x-2"
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            mobileView === "markets" && "text-primary"
+          )}
           onClick={() => setMobileView("markets")}
         >
-          <BarChartBig className="text-primary size-4" />
+          <BarChartBig className="size-4" />
           Markets
         </button>
         <button
-          className="inline-flex h-12 flex-1 items-center justify-center gap-x-2"
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            mobileView === "trade" && "text-primary"
+          )}
           onClick={() => setMobileView("trade")}
         >
-          <CoinsIcon className="text-primary size-4" />
+          <CoinsIcon className="size-4" />
           Trades
         </button>
       </div>
