@@ -171,7 +171,7 @@ const MarketCloseDialog = ({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size="sm" variant="link" className="text-primary">
+        <Button size="sm" variant="link" className="text-primary px-0">
           Market
         </Button>
       </DialogTrigger>
@@ -289,7 +289,7 @@ const LimitCloseDialog = ({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size="sm" variant="link" className="text-primary">
+        <Button size="sm" variant="link" className="text-primary px-0">
           Limit
         </Button>
       </DialogTrigger>
@@ -433,8 +433,6 @@ const AccountTable = React.memo(
 
     const userAddress = useHyperliquidAddressWithFallback()
 
-    const exhangeClientQuery = useExchangeClient()
-
     useEffect(() => {
       const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
         setUserFills(data)
@@ -447,7 +445,7 @@ const AccountTable = React.memo(
 
     const { formatCurrency } = useCurrencyFormatter()
 
-    const tpSlOrdersPerCoin = useMemo(() => {
+    const computedPositions = useMemo(() => {
       const coinOrderMap: Record<string, hl.FrontendOrder[]> = {}
 
       webData2?.openOrders
@@ -456,16 +454,19 @@ const AccountTable = React.memo(
           coinOrderMap[order.coin] = [...(coinOrderMap[order.coin] ?? []), order]
         })
 
-      return coinOrderMap
-    }, [webData2])
-
-    const computedPositions = useMemo(() => {
       return (
         webData2?.clearinghouseState.assetPositions.map((entry) => {
-          const tpSlOrders = tpSlOrdersPerCoin[entry.position.coin] ?? []
+          const tpSlOrders = coinOrderMap[entry.position.coin] ?? []
+
+          // TODO: there is some room for improvement here
+          // we could probably have a map of asset name and metadata for easier access
+          // for now this is "fine"
+          const assetIndex = webData2.meta.universe.findIndex((a) => a.name === entry.position.coin)
+          const assetCtx = webData2.assetCtxs[assetIndex]
 
           return {
             ...entry,
+            markPrice: assetCtx?.markPx ?? 0,
             // match either 'Take Profit Market' or 'Take Profit Limit'
             takeProfit: tpSlOrders.find((order) => order.orderType.includes("Take Profit")) ?? null,
             // match either 'Stop Market' or 'Stop Limit'
@@ -473,7 +474,7 @@ const AccountTable = React.memo(
           }
         }) ?? []
       )
-    }, [webData2, tpSlOrdersPerCoin])
+    }, [webData2])
 
     return (
       <div className="flex flex-col">
@@ -507,8 +508,9 @@ const AccountTable = React.memo(
                   <th className="p-2 text-left">Type</th>
                   <th className="p-2 text-left">Size</th>
                   <th className="p-2 text-left">Position Value</th>
-                  <th className="p-2 text-left">Unr. PnL</th>
                   <th className="p-2 text-left">Entry Price</th>
+                  <th className="p-2 text-left">Mark Price</th>
+                  <th className="p-2 text-left">PNL</th>
                   <th className="p-2 text-left">Margin</th>
                   <th className="p-2 text-left">Liq. Price</th>
                   <th className="p-2 text-left">Close</th>
@@ -548,6 +550,8 @@ const AccountTable = React.memo(
                         {Math.abs(size)} {entry.position.coin}
                       </td>
                       <td className="p-2">{formatCurrency(entry.position.positionValue)}</td>
+                      <td className="p-2">{formatCurrency(entry.position.entryPx)}</td>
+                      <td className="p-2">{formatCurrency(entry.markPrice)}</td>
                       <td
                         className={cn("p-2", {
                           "text-destructive": Number(entry.position.unrealizedPnl) < 0,
@@ -556,18 +560,23 @@ const AccountTable = React.memo(
                       >
                         {formatCurrency(entry.position.unrealizedPnl)}
                       </td>
-                      <td className="p-2">{formatCurrency(entry.position.entryPx)}</td>
                       <td className="p-2">{formatCurrency(entry.position.marginUsed)}</td>
-                      <td className="p-2">{formatCurrency(entry.position.liquidationPx)}</td>
                       <td className="p-2">
-                        <LimitCloseDialog
-                          position={entry.position}
-                          midPrice={allMids?.[entry.position.coin] ?? "0"}
-                        />
-                        <MarketCloseDialog
-                          position={entry.position}
-                          midPrice={allMids?.[entry.position.coin] ?? "0"}
-                        />
+                        {entry.position.liquidationPx
+                          ? formatCurrency(entry.position.liquidationPx)
+                          : "N/A"}
+                      </td>
+                      <td className="p-2">
+                        <div className="flex flex-nowrap items-center gap-x-2">
+                          <LimitCloseDialog
+                            position={entry.position}
+                            midPrice={allMids?.[entry.position.coin] ?? "0"}
+                          />
+                          <MarketCloseDialog
+                            position={entry.position}
+                            midPrice={allMids?.[entry.position.coin] ?? "0"}
+                          />
+                        </div>
                       </td>
                       <td className="p-2">
                         {entry.takeProfit?.triggerPx ?? "--"} / {entry.stopLoss?.triggerPx ?? "--"}
