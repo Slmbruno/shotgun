@@ -94,7 +94,7 @@ const formatHyperliquidSize = (value: number, szDecimals: number) => {
 }
 
 const useHyperliquidPrivateKey = () => {
-  const [forceTestWallet] = useLocalStorageState("force_test_wallet", {
+  const [forceTestWallet] = useLocalStorageState("force-test-wallet", {
     defaultValue: false,
   })
 
@@ -121,7 +121,7 @@ const useHyperliquidPrivateKey = () => {
 }
 
 const useHyperliquidAddressWithFallback = () => {
-  const [forceTestWallet] = useLocalStorageState("force_test_wallet", {
+  const [forceTestWallet] = useLocalStorageState("force-test-wallet", {
     defaultValue: false,
   })
 
@@ -1267,7 +1267,12 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
   const [l2BookData, setL2BookData] = useState<hl.Book>()
 
   const [displayAsset, setDisplayAsset] = useState<"base" | "usd">("base")
-  const [selectedTickOption, setSelectedTickOption] = useState<string | null>(null)
+  const [selectedTickOption, setSelectedTickOption] = useLocalStorageState<Record<string, string>>(
+    "tick-options",
+    {
+      defaultValue: {},
+    }
+  )
 
   // order of magnitude was separated from the whole formula to avoid re-running the effect whenever the midPrice changes
   // isOneOffCase is a boolean to determine if we need to unshift an additional value at the beginning of the tick options
@@ -1298,7 +1303,7 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
   }, [priceOrderOfMagnitude, isOneOffCase])
 
   const tickOptionsParams =
-    priceTicks.find((entry) => entry.label === Number(selectedTickOption)) ?? priceTicks[0]
+    priceTicks.find((entry) => entry.label === Number(selectedTickOption[coin])) ?? priceTicks[0]
 
   useEffect(() => {
     const sub = subscriptionClient.trades({ coin }, (data) => {
@@ -1403,7 +1408,10 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
               <Select
                 defaultValue={String(priceTicks[0]?.label)}
                 onValueChange={(val) => {
-                  setSelectedTickOption(val)
+                  setSelectedTickOption({
+                    ...selectedTickOption,
+                    [coin]: val,
+                  })
                 }}
               >
                 <SelectTrigger size="sm" className="border-none">
@@ -1588,7 +1596,7 @@ export const useHyperliquidMetaQuery = () => {
 }
 
 export const useFavoriteAssets = () => {
-  return useLocalStorageState<string[]>("favorite_assets", { defaultValue: [] })
+  return useLocalStorageState<string[]>("favorite-assets", { defaultValue: [] })
 }
 
 export default function TradeClient() {
@@ -1596,7 +1604,7 @@ export default function TradeClient() {
     defaultValue: "BTC",
   })
 
-  const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force_test_wallet", {
+  const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force-test-wallet", {
     defaultValue: false,
   })
 
