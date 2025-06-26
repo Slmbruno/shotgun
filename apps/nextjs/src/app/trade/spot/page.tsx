@@ -32,7 +32,9 @@ import AssetsPopoverContent from "../_components/AssetPopover"
 import { Button, Image, Separator, Skeleton } from "../../../components/ui"
 import BuySellWidget from "./_components/BuySellWidget"
 import Tables from "./_components/Tables"
+import TradesPanel from "./_components/TradesPanel"
 import { Card } from "~/components/Card"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
 import { Cell } from "~/components/tableCells"
 import TVChartContainer from "~/components/TVChartContainer"
@@ -115,8 +117,8 @@ function SpotTradingPage() {
   return (
     <WebSocketClientProvider>
       <div className="flex size-full gap-1 p-1">
-        <section id="left" className="flex min-h-0 flex-1 flex-col gap-1">
-          <div className="border-border bg-card flex items-center justify-between rounded-md border px-4 py-3">
+        <section id="left" className="flex min-h-0 flex-1 flex-col gap-1 overflow-auto">
+          <div className="border-border bg-card scrollbar-hide flex w-full items-center justify-between overflow-x-scroll rounded-md border px-4 py-3">
             <div className="flex items-center gap-10">
               <div className="flex items-center gap-2.5">
                 <Image
@@ -206,31 +208,31 @@ function SpotTradingPage() {
 
               <div className="flex gap-5">
                 <div>
-                  <p className="text-muted-foreground text-xs">MCap</p>
+                  <p className="text-muted-foreground text-xs whitespace-nowrap">MCap</p>
                   <p className="font-medium">
                     {formatCurrency(token?.pool.market_cap, { abbreviate: true })}
                   </p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground text-xs">Price</p>
+                  <p className="text-muted-foreground text-xs whitespace-nowrap">Price</p>
                   <p className="font-medium">
                     {formatCurrency(token?.stats.price, { abbreviate: true, precision: 4 })}
                   </p>
                 </div>
                 <div>
-                  <p className="text-muted-foreground text-xs">Liquidity</p>
+                  <p className="text-muted-foreground text-xs whitespace-nowrap">Liquidity</p>
                   <p className="text-destructive-light font-medium">
                     {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-red-500">Supply</p>
+                  <p className="text-xs whitespace-nowrap text-red-500">Supply</p>
                   <p className="font-medium text-red-500">
                     {formatCurrency(token?.stats.volume, { abbreviate: true })}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-red-500">Global Fees Paid</p>
+                  <p className="text-xs whitespace-nowrap text-red-500">Global Fees Paid</p>
                   <div className="flex items-center gap-1 font-medium text-red-500">
                     <Image
                       src="/Solana.svg"
@@ -249,10 +251,12 @@ function SpotTradingPage() {
                 <p>0</p>
               </div>
 
-              <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
-                <Share className="size-4" />
-                <p>Share PnL</p>
-              </div>
+              <FeatureEnabled featureFlag="DEV_ENV">
+                <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
+                  <Share className="size-4" />
+                  <p>Share PnL</p>
+                </div>
+              </FeatureEnabled>
             </div>
 
             <div className="flex items-center gap-1">
@@ -275,7 +279,7 @@ function SpotTradingPage() {
             </div>
           </div>
 
-          <Card className="flex min-h-0 flex-1 flex-col">
+          <Card className="flex min-h-0 w-full flex-1">
             {isTokenLoading ? (
               <Loader contained />
             ) : (
@@ -286,6 +290,8 @@ function SpotTradingPage() {
                 />
               )
             )}
+
+            <TradesPanel />
           </Card>
 
           <Tables token={token} />

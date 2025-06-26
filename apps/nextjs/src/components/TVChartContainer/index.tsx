@@ -91,7 +91,7 @@ export default function TVChartContainer({
           setWidgetState(tvWidget)
         }
       }}
-      className="h-full"
+      className="size-full"
     />
   )
 }

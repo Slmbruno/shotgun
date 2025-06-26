@@ -53,7 +53,7 @@ export const columns = [
         />
         <Cell
           value={row.original.volume_usd}
-          decimals={2}
+          precision={4}
           className={cn(row.original.kind === "buy" ? "text-positive" : "text-destructive")}
         />
       </div>
