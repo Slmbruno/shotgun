@@ -1660,11 +1660,11 @@ export default function TradeClient() {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const favoriteAssetsWithPrice = useMemo(() => {
+  const favoriteAssetsWithCtx = useMemo(() => {
     return favoriteAssets.map((asset) => {
       return {
         name: asset,
-        price: hyperliquidMetaQuery.data?.find((entry) => entry.name === asset)?.oraclePx ?? 0,
+        ctx: hyperliquidMetaQuery.data?.find((entry) => entry.name === asset),
       }
     })
   }, [favoriteAssets, hyperliquidMetaQuery])
@@ -1674,19 +1674,37 @@ export default function TradeClient() {
 
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className="border-border hidden items-center gap-x-3 border-y px-6 py-2 lg:flex">
+      <div className="border-border hidden items-center gap-x-3 border-y px-6 py-1 lg:flex">
         <StarIcon className="stroke-primary mr-1 size-3" />
-        {favoriteAssetsWithPrice.map((asset) => (
-          <Button
-            key={asset.name}
-            variant="ghost"
-            size="sm"
-            onClick={() => setSelectedAsset(asset.name)}
-          >
-            {asset.name}-USD
-            <span className="ml-2 font-mono font-medium">{formatCurrency(asset.price)}</span>
-          </Button>
-        ))}
+        {favoriteAssetsWithCtx.map((asset) => {
+          if (!asset.ctx) return null
+
+          const priceChange =
+            (Number(asset.ctx.midPx) - Number(asset.ctx.prevDayPx)) / Number(asset.ctx.midPx)
+
+          return (
+            <Button
+              key={asset.name}
+              className="text-xs"
+              variant="ghost"
+              size="sm"
+              onClick={() => setSelectedAsset(asset.name)}
+            >
+              {asset.name}-USD
+              <div className="ml-1 font-mono font-medium">
+                {formatCurrency(asset.ctx.midPx)}{" "}
+                <span
+                  className={cn({
+                    "text-destructive": Number(priceChange) < 0,
+                    "text-primary": Number(priceChange) > 0,
+                  })}
+                >
+                  {formatPercentage(priceChange * 100)}
+                </span>
+              </div>
+            </Button>
+          )
+        })}
       </div>
       {isDesktop ? (
         <div className="flex flex-1 gap-1 p-1">
