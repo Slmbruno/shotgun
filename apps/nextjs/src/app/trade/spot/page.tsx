@@ -407,7 +407,7 @@ function SpotTradingPage() {
 const VolumeInsightsSkeleton = () => <Skeleton className="flex h-5 w-full" />
 
 const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
-  const [timeframe, setTimeframe] = useState<TrendingTokenTimeframe>("1m")
+  const [timeframe, setTimeframe] = useState<TrendingTokenTimeframe>("24h")
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -436,7 +436,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
               value={token?.stats.price_change["5m"]}
               percentage
               decimals={2}
-              className="font-medium"
+              className="font-medium text-red-500"
             />
           )}
         </button>
@@ -454,7 +454,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
               value={token?.stats.price_change["1h"]}
               percentage
               decimals={2}
-              className="font-medium"
+              className="font-medium text-red-500"
             />
           )}
         </button>
@@ -472,7 +472,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
               value={token?.stats.price_change["6h"]}
               percentage
               decimals={2}
-              className="font-medium"
+              className="font-medium text-red-500"
             />
           )}
         </button>
@@ -490,7 +490,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
               value={token?.stats.price_change["24h"]}
               percentage
               decimals={2}
-              className="font-medium"
+              className="font-medium text-red-500"
             />
           )}
         </button>

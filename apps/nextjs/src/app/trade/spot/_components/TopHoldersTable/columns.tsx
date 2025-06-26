@@ -1,10 +1,8 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Filter } from "lucide-react"
 
 import { Holder } from "node_modules/@shotgun/hooks/src/trade/useTopHoldersQuery"
 
 import { Cell } from "~/components/tableCells"
-import { Button } from "~/components/ui"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
@@ -35,30 +33,18 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Bought",
-    cell: () => <></>,
+    cell: () => <p className="text-red-500">0</p>,
   }),
   columnHelper.display({
     header: "Sold",
-    cell: () => <></>,
+    cell: () => <p className="text-red-500">0</p>,
   }),
   columnHelper.display({
     header: "TXs",
-    cell: () => <></>,
+    cell: () => <p className="text-red-500">0</p>,
   }),
   columnHelper.display({
     header: "Remaining",
-    cell: () => <></>,
-  }),
-  columnHelper.display({
-    id: "Actions",
-    cell: () => (
-      <div>
-        <Button size="sm">CopyTrade</Button>
-
-        <Button variant="ghost" size="icon">
-          <Filter className="stroke-muted-foreground size-4" />
-        </Button>
-      </div>
-    ),
+    cell: () => <p className="text-red-500">0</p>,
   }),
 ]

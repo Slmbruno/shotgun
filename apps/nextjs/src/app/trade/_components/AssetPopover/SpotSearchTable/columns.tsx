@@ -6,6 +6,7 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
 import { TrendingToken } from "@shotgun/types/trending"
+import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TrendingToken>()
 
@@ -62,15 +63,21 @@ export const columns = [
   }),
   columnHelper.display({
     header: "24h Change",
-    cell: ({ row }) => <Cell value={row.original.stats.price_change["24h"]} />,
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["24h"]} className="text-red-500" />
+    ),
   }),
 
   columnHelper.display({
     header: "Volume",
-    cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
+    cell: ({ row }) => (
+      <Cell value={row.original.pool.volume} colorCoded={false} className="text-red-500" />
+    ),
   }),
   columnHelper.display({
     header: "Holders",
-    cell: ({ row }) => <Cell value={row.original.stats.holders} colorCoded={false} />,
+    cell: ({ row }) => {
+      return formatAmount(row.original.stats.holders, { decimals: 0, abbreviate: true })
+    },
   }),
 ]
