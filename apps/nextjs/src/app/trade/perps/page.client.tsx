@@ -59,12 +59,13 @@ import {
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
+import { useHyperliquidStore } from "./hyperliquid-store"
 
 const IS_DEBUG = false
 
 // we extracted this to a hook just to be able to get the type
 // maybe its better to explicity define the type
-const useComputePositions = (webData2?: hl.WsWebData2) => {
+const useComputePositions = (webData2?: hl.WsWebData2 | null) => {
   return useMemo(() => {
     const coinOrderMap: Record<string, hl.FrontendOrder[]> = {}
 
@@ -126,79 +127,79 @@ type TableTab = (typeof tableTabs)[number]["key"]
 
 // TODO: wrapped this in memo just to avoid transitions with underline tab
 // this could be avoided by better composition but not mandatory for now
-const AccountTable = React.memo(
-  ({ allMids, webData2 }: { allMids?: hl.AllMids; webData2?: hl.WsWebData2 }) => {
-    const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
+const AccountTable = React.memo(() => {
+  const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
-    const [userFills, setUserFills] = useState<hl.WsUserFills>()
+  const [userFills, setUserFills] = useState<hl.WsUserFills>()
 
-    const accountQuery = useGetUserAccountQuery(apiBaseUrl)
-    const userAddress = useHyperliquidAddressWithFallback()
+  const accountQuery = useGetUserAccountQuery(apiBaseUrl)
+  const userAddress = useHyperliquidAddressWithFallback()
 
-    useEffect(() => {
-      const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
-        setUserFills(data)
-      })
+  const webData2 = useHyperliquidStore((state) => state.webData2)
 
-      return () => {
-        void sub.then((sub) => sub.unsubscribe())
-      }
-    }, [userAddress])
+  useEffect(() => {
+    const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
+      setUserFills(data)
+    })
 
-    const computedPositions = useComputePositions(webData2)
-
-    if (!accountQuery.data) {
-      return (
-        <div className="mt-6 flex items-center justify-center">
-          <div className="text-center">
-            <p className="mb-4">Please connect your wallet to start trading</p>
-            <LoginDialog />
-          </div>
-        </div>
-      )
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
     }
+  }, [userAddress])
 
+  const computedPositions = useComputePositions(webData2)
+
+  if (!accountQuery.data) {
     return (
-      <div className="flex flex-col">
-        <div className="flex justify-between px-4 py-[10px]">
-          <UnderlineTab
-            role="ordersFilter"
-            activeTab={activeTableTab}
-            onChange={setActiveTableTab}
-            tabs={tableTabs.map((tab) => {
-              let label = tab.label
-
-              if (tab.key === "openPositions" && webData2?.clearinghouseState) {
-                label += ` (${webData2.clearinghouseState.assetPositions.length})`
-              }
-
-              if (tab.key === "limitOrders" && webData2?.clearinghouseState) {
-                label += ` (${webData2.openOrders.length})`
-              }
-
-              return { value: tab.key, label }
-            })}
-          />
+      <div className="mt-6 flex items-center justify-center">
+        <div className="text-center">
+          <p className="mb-4">Please connect your wallet to start trading</p>
+          <LoginDialog />
         </div>
-        {activeTableTab === "openPositions" && (
-          <div>
-            <PositionsTable data={computedPositions} allMids={allMids} />
-          </div>
-        )}
-        {activeTableTab === "limitOrders" && (
-          <div>
-            <OpenOrdersTable data={webData2?.openOrders} />
-          </div>
-        )}
-        {activeTableTab === "tradeHistory" && (
-          <div className="overflow-auto">
-            <TradeHistoryTable data={userFills} />
-          </div>
-        )}
       </div>
     )
   }
-)
+
+  return (
+    <div className="flex flex-col">
+      <div className="flex justify-between px-4 py-[10px]">
+        <UnderlineTab
+          role="ordersFilter"
+          activeTab={activeTableTab}
+          onChange={setActiveTableTab}
+          tabs={tableTabs.map((tab) => {
+            let label = tab.label
+
+            if (tab.key === "openPositions" && webData2?.clearinghouseState) {
+              label += ` (${webData2.clearinghouseState.assetPositions.length})`
+            }
+
+            if (tab.key === "limitOrders" && webData2?.clearinghouseState) {
+              label += ` (${webData2.openOrders.length})`
+            }
+
+            return { value: tab.key, label }
+          })}
+        />
+      </div>
+      {activeTableTab === "openPositions" && (
+        <div>
+          <PositionsTable data={computedPositions} />
+        </div>
+      )}
+      {activeTableTab === "limitOrders" && (
+        <div>
+          <OpenOrdersTable data={webData2?.openOrders} />
+        </div>
+      )}
+      {activeTableTab === "tradeHistory" && (
+        <div className="overflow-auto">
+          <TradeHistoryTable data={userFills} />
+        </div>
+      )}
+    </div>
+  )
+})
 
 type TakeProfitStopLossState = {
   mode: "numerical" | "percentage"
@@ -211,17 +212,13 @@ type FilterTab = (typeof filterTabs)[number]
 const ActionsContainer = ({
   assetName,
   maxLeverage,
-  midPrice,
   szDecimals,
   assetId,
-  webData2,
 }: {
   assetName: string
   maxLeverage: number
-  midPrice: string
   szDecimals: number
   assetId: number
-  webData2?: hl.WsWebData2
 }) => {
   const [intent, setIntent] = useState<"long" | "short">("long")
   // this is currently not being used, we might want to toggle between base and usd similar to hyperliquid app
@@ -249,10 +246,15 @@ const ActionsContainer = ({
 
   const [isLeverageDialogOpen, setIsLeverageDialogOpen] = useState(false)
 
+  const allMids = useHyperliquidStore((state) => state.allMids)
+  const midPrice = allMids?.[assetName] ?? "0"
+
   const [activeAssetData, setActiveAssetData] = useState<hl.WsActiveAssetData>()
 
   const userAddress = useHyperliquidAddressWithFallback()
   const exhangeClientQuery = useExchangeClient()
+
+  const webData2 = useHyperliquidStore((state) => state.webData2)
 
   const updateLeverageMutation = useMutation({
     mutationFn: async (args: hl.UpdateLeverageParameters) => {
@@ -766,7 +768,7 @@ const PRICE_TICK_CONFIGS = [
   },
 ]
 
-const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }) => {
+const OrderbookListing = ({ coin }: { coin: string }) => {
   const [activeTab, setActiveTab] = useState<(typeof orderbookTabs)[number]["key"]>(
     orderbookTabs[0].key
   )
@@ -780,6 +782,9 @@ const OrderbookListing = ({ coin, midPrice }: { coin: string; midPrice: string }
       defaultValue: {},
     }
   )
+
+  const allMids = useHyperliquidStore((state) => state.allMids)
+  const midPrice = allMids?.[coin] ?? "0"
 
   // order of magnitude was separated from the whole formula to avoid re-running the effect whenever the midPrice changes
   // isOneOffCase is a boolean to determine if we need to unshift an additional value at the beginning of the tick options
@@ -1120,10 +1125,10 @@ export default function TradeClient() {
   const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
   const [favoriteAssets] = useFavoriteAssets()
 
-  const [allMidsData, setAllMidsData] = useState<hl.AllMids>()
-  const [webData2, setWebData2] = useState<hl.WsWebData2>()
-
   const userAddress = useHyperliquidAddressWithFallback()
+
+  const setAllMids = useHyperliquidStore((state) => state.actions.setAllMids)
+  const setWebData2 = useHyperliquidStore((state) => state.actions.setWebData2)
 
   const isDesktop = useIsDesktop()
 
@@ -1140,17 +1145,17 @@ export default function TradeClient() {
     return () => {
       void sub.then((sub) => sub.unsubscribe())
     }
-  }, [userAddress])
+  }, [setWebData2, userAddress])
 
   useEffect(() => {
     const sub = subscriptionClient.allMids((data) => {
-      setAllMidsData(data.mids)
+      setAllMids(data.mids)
     })
 
     return () => {
       void sub.then((sub) => sub.unsubscribe())
     }
-  }, [])
+  }, [setAllMids])
 
   const hyperliquidMetaQuery = useHyperliquidMetaQuery()
 
@@ -1310,16 +1315,13 @@ export default function TradeClient() {
                 </Card>
 
                 <Card className="flex h-full w-[310px] flex-col overflow-hidden">
-                  <OrderbookListing
-                    coin={derivedAsset.name}
-                    midPrice={allMidsData?.[derivedAsset.name] ?? "0"}
-                  />
+                  <OrderbookListing coin={derivedAsset.name} />
                 </Card>
               </div>
             </div>
 
             <Card className="h-[400px]">
-              <AccountTable allMids={allMidsData} webData2={webData2} />
+              <AccountTable />
             </Card>
           </div>
           <Card className="h-full w-[320px]">
@@ -1327,10 +1329,8 @@ export default function TradeClient() {
               key={derivedAsset.name}
               assetName={derivedAsset.name}
               maxLeverage={derivedAsset.maxLeverage}
-              midPrice={allMidsData?.[derivedAsset.name] ?? derivedAsset.midPx ?? "0"}
               szDecimals={derivedAsset.szDecimals}
               assetId={derivedAsset.id}
-              webData2={webData2}
             />
           </Card>
         </div>
@@ -1366,15 +1366,13 @@ export default function TradeClient() {
               key={derivedAsset.name}
               assetName={derivedAsset.name}
               maxLeverage={derivedAsset.maxLeverage}
-              midPrice={allMidsData?.[derivedAsset.name] ?? derivedAsset.midPx ?? "0"}
               szDecimals={derivedAsset.szDecimals}
               assetId={derivedAsset.id}
-              webData2={webData2}
             />
           )}
           {/* TODO: mobile - this overflow auto should be removed and we probably want cards instead of a table */}
           <Card className="flex h-[400px] flex-col overflow-auto">
-            <AccountTable allMids={allMidsData} webData2={webData2} />
+            <AccountTable />
           </Card>
         </div>
       )}

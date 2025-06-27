@@ -45,6 +45,7 @@ import {
   getAssetLogoHyperliquid,
 } from "~/app/trade/perps/utils"
 import { env } from "~/env"
+import { useHyperliquidStore } from "../hyperliquid-store"
 import { ComputedPosition } from "../page.client"
 
 const MarketCloseDialog = ({
@@ -295,15 +296,20 @@ const LimitCloseDialog = ({
   )
 }
 
+const PositionActionsContainer = ({ position }: { position: hl.AssetPosition["position"] }) => {
+  const allMids = useHyperliquidStore((state) => state.allMids)
+
+  return (
+    <div className="flex flex-nowrap items-center gap-x-2">
+      <LimitCloseDialog position={position} midPrice={allMids?.[position.coin] ?? "0"} />
+      <MarketCloseDialog position={position} midPrice={allMids?.[position.coin] ?? "0"} />
+    </div>
+  )
+}
+
 const columnHelper = createColumnHelper<ComputedPosition>()
 
-export default function PositionsTable({
-  data,
-  allMids,
-}: {
-  data: ComputedPosition[]
-  allMids?: hl.AllMids
-}) {
+export default function PositionsTable({ data }: { data: ComputedPosition[] }) {
   const { formatCurrency } = useCurrencyFormatter()
 
   const columns = useMemo(() => {
@@ -401,18 +407,7 @@ export default function PositionsTable({
       columnHelper.display({
         header: "Close",
         cell: ({ row }) => {
-          return (
-            <div className="flex flex-nowrap items-center gap-x-2">
-              <LimitCloseDialog
-                position={row.original.position}
-                midPrice={allMids?.[row.original.position.coin] ?? "0"}
-              />
-              <MarketCloseDialog
-                position={row.original.position}
-                midPrice={allMids?.[row.original.position.coin] ?? "0"}
-              />
-            </div>
-          )
+          return <PositionActionsContainer position={row.original.position} />
         },
       }),
       columnHelper.display({
@@ -422,11 +417,7 @@ export default function PositionsTable({
         },
       }),
     ]
-  }, [
-    // TODO: all mids can be composed inside dialogs wrappers here to avoid re-renders on the whole table
-    allMids,
-    formatCurrency,
-  ])
+  }, [formatCurrency])
 
   const table = useReactTable({
     data,
