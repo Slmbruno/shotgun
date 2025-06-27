@@ -7,6 +7,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
+import { Edit2Icon } from "lucide-react"
 import { toast } from "sonner"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -47,6 +48,159 @@ import {
 import { env } from "~/env"
 import { useHyperliquidStore } from "../hyperliquid-store"
 import { ComputedPosition } from "../page.client"
+
+const TPSLDialog = ({
+  position,
+  markPrice,
+  takeProfit,
+  stopLoss,
+}: {
+  position: hl.AssetPosition["position"]
+  markPrice: string
+  takeProfit?: hl.FrontendOrder | null
+  stopLoss?: hl.FrontendOrder | null
+}) => {
+  // const maxSizeInputDecimals = 2
+  // const maxSize = Number(position.positionValue)
+
+  // const [amount, setAmount] = useState(maxSize.toFixed(2))
+
+  // const allMids = useHyperliquidStore((state) => state.allMids)
+  // const webData2 = useHyperliquidStore((state) => state.webData2)
+
+  // const exchangeClientQuery = useExchangeClient()
+
+  // const midPrice = allMids?.[position.coin] ?? "0"
+  // const isValid = Number(amount) > 0
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="ghost" size="sm">
+          <Edit2Icon className="size-3" />
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="w-full max-w-[500px]">
+        <DialogHeader>
+          <DialogTitle>TP/SL for Position</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <div className="flex flex-col gap-y-1">
+            <div className="flex justify-between">
+              <div className="text-muted-foreground">Coin</div>
+              <div>{position.coin}</div>
+            </div>
+            <div className="flex justify-between">
+              <div className="text-muted-foreground">Position</div>
+              <div
+                className={cn({
+                  "text-destructive": Number(position.szi) < 0,
+                  "text-primary": Number(position.szi) > 0,
+                })}
+              >
+                {position.szi} {position.coin}
+              </div>
+            </div>
+            <div className="flex justify-between">
+              <div className="text-muted-foreground">Entry Price</div>
+              <div>{position.entryPx}</div>
+            </div>
+            <div className="flex justify-between">
+              <div className="text-muted-foreground">Mark Price</div>
+              <div>{markPrice}</div>
+            </div>
+            {takeProfit ? (
+              <div className="flex justify-between">
+                <div className="text-muted-foreground">Take Profit</div>
+                <div>
+                  {takeProfit.triggerCondition}{" "}
+                  <Button variant="link" size="sm" className="text-primary ml-2 px-0">
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex justify-between">Take profit edit</div>
+            )}
+            {stopLoss ? (
+              <div className="flex justify-between">
+                <div className="text-muted-foreground">Stop Loss</div>
+                <div>
+                  {stopLoss.triggerCondition}{" "}
+                  <Button variant="link" size="sm" className="text-primary ml-2 px-0">
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex justify-between">Stop loss edit</div>
+            )}
+          </div>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button
+              // disabled={!isValid}
+              onClick={() => {
+                alert("TODO")
+                // if (!exchangeClientQuery.data || !webData2) {
+                //   return
+                // }
+
+                // const assetIndex = webData2.meta.universe.findIndex((a) => a.name === position.coin)
+                // const asset = webData2.meta.universe.find((a) => a.name === position.coin)
+
+                // if (!asset) return
+
+                // const dir = Number(position.szi) > 0 ? "long" : "short"
+                // // direction of the cancelation order
+                // const oppositeDir = dir === "short" ? "long" : "short"
+
+                // const size = Number(amount) / Number(midPrice)
+                // const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
+
+                // try {
+                //   await exchangeClientQuery.data.order({
+                //     grouping: "na",
+                //     orders: [
+                //       {
+                //         a: assetIndex,
+                //         // closing should make the opposite direction
+                //         b: oppositeDir === "long",
+                //         p:
+                //           oppositeDir === "long"
+                //             ? formatHyperliquidPrice(Number(midPrice) * 1.1, asset.szDecimals)
+                //             : formatHyperliquidPrice(Number(midPrice) * 0.9, asset.szDecimals),
+                //         r: true, // hyperliquid sets this to true when "cancelling"
+                //         s: formattedSize,
+                //         t: {
+                //           limit: {
+                //             tif: "FrontendMarket",
+                //           },
+                //         },
+                //       },
+                //     ],
+                //   })
+                // } catch (e) {
+                //   if (e instanceof Error) {
+                //     toast.error(e.message)
+                //   } else {
+                //     toast.error("There was an error closing the order")
+                //   }
+                // }
+              }}
+            >
+              Confirm
+            </Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
 
 const MarketCloseDialog = ({
   position,
@@ -413,7 +567,18 @@ export default function PositionsTable({ data }: { data: ComputedPosition[] }) {
       columnHelper.display({
         header: "TP/SL",
         cell: ({ row }) => {
-          return `${row.original.takeProfit?.triggerPx ?? "--"} / ${row.original.stopLoss?.triggerPx ?? "--"}`
+          return (
+            <div className="flex items-center gap-1">
+              {row.original.takeProfit?.triggerPx ?? "--"} /{" "}
+              {row.original.stopLoss?.triggerPx ?? "--"}
+              <TPSLDialog
+                position={row.original.position}
+                markPrice={row.original.markPrice}
+                takeProfit={row.original.takeProfit}
+                stopLoss={row.original.stopLoss}
+              />
+            </div>
+          )
         },
       }),
     ]

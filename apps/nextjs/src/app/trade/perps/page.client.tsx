@@ -42,6 +42,7 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 import Slider from "~/components/ui/Slider"
+import TabSwitch from "~/components/ui/TabSwitch"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 import UnderlineTab from "~/components/ui/UnderlineTab"
 
@@ -87,7 +88,7 @@ const useComputePositions = (webData2?: hl.WsWebData2 | null) => {
 
         return {
           ...entry,
-          markPrice: assetCtx?.markPx ?? 0,
+          markPrice: assetCtx?.markPx ?? "0",
           // match either 'Take Profit Market' or 'Take Profit Limit'
           takeProfit: tpSlOrders.find((order) => order.orderType.includes("Take Profit")) ?? null,
           // match either 'Stop Market' or 'Stop Limit'
@@ -183,7 +184,7 @@ const AccountTable = React.memo(() => {
         />
       </div>
       {activeTableTab === "openPositions" && (
-        <div>
+        <div className="w-full">
           <PositionsTable data={computedPositions} />
         </div>
       )}
@@ -353,27 +354,18 @@ const ActionsContainer = ({
 
   return (
     <div>
-      <div className="flex justify-center gap-1 px-4 py-3">
-        <button
-          onClick={() => {
-            setIntent("long")
-          }}
-          className={cn("w-full rounded-md px-3 py-2 font-semibold", {
-            "text-primary-foreground bg-primary": intent === "long",
-          })}
-        >
-          Long
-        </button>
-        <button
-          onClick={() => {
-            setIntent("short")
-          }}
-          className={cn("w-full rounded-md px-3 py-2 font-semibold", {
-            "text-primary-foreground bg-destructive": intent === "short",
-          })}
-        >
-          Short
-        </button>
+      <div className="flex justify-center gap-1 px-2 py-3">
+        <TabSwitch
+          role="long-short-tab-primary"
+          activeTab={intent}
+          variant="buy-sell"
+          onChange={setIntent}
+          className="bg-card w-full border-none"
+          tabs={[
+            { label: "Long", value: "long" },
+            { label: "Short", value: "short" },
+          ]}
+        />
       </div>
 
       {IS_DEBUG && <pre>{JSON.stringify(activeAssetData, null, 2)}</pre>}
@@ -1193,42 +1185,42 @@ export default function TradeClient() {
   if (!derivedAsset) return null
 
   return (
-    <div className="flex h-full flex-col gap-2">
-      <div className="border-border hidden items-center gap-x-3 border-y px-6 py-1 lg:flex">
-        <StarIcon className="stroke-primary mr-1 size-3" />
-        {favoriteAssetsWithCtx.map((asset) => {
-          if (!asset.ctx) return null
-
-          const priceChange =
-            (Number(asset.ctx.midPx) - Number(asset.ctx.prevDayPx)) / Number(asset.ctx.midPx)
-
-          return (
-            <Button
-              key={asset.name}
-              className="text-xs"
-              variant="ghost"
-              size="sm"
-              onClick={() => setSelectedAsset(asset.name)}
-            >
-              {asset.name}-USD
-              <div className="ml-1 font-mono font-medium">
-                {formatCurrency(asset.ctx.midPx)}{" "}
-                <span
-                  className={cn({
-                    "text-destructive": Number(priceChange) < 0,
-                    "text-primary": Number(priceChange) > 0,
-                  })}
-                >
-                  {formatPercentage(priceChange * 100)}
-                </span>
-              </div>
-            </Button>
-          )
-        })}
-      </div>
+    <div>
       {isDesktop ? (
-        <div className="flex flex-1 gap-1 p-1">
+        <div className="grid grid-cols-[minmax(900px,_1fr)_320px] gap-1 p-1">
           <div className="flex h-full flex-1 flex-col gap-1">
+            <Card className="flex h-10 items-center gap-x-3 px-6 py-1">
+              <StarIcon className="stroke-primary mr-1 size-3" />
+              {favoriteAssetsWithCtx.map((asset) => {
+                if (!asset.ctx) return null
+
+                const priceChange =
+                  (Number(asset.ctx.midPx) - Number(asset.ctx.prevDayPx)) / Number(asset.ctx.midPx)
+
+                return (
+                  <Button
+                    key={asset.name}
+                    className="text-xs"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setSelectedAsset(asset.name)}
+                  >
+                    {asset.name}-USD
+                    <div className="ml-1 font-mono font-medium">
+                      {formatCurrency(asset.ctx.midPx)}{" "}
+                      <span
+                        className={cn({
+                          "text-destructive": Number(priceChange) < 0,
+                          "text-primary": Number(priceChange) > 0,
+                        })}
+                      >
+                        {formatPercentage(priceChange * 100)}
+                      </span>
+                    </div>
+                  </Button>
+                )
+              })}
+            </Card>
             <div className="flex flex-col gap-1">
               <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
                 <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
@@ -1324,7 +1316,7 @@ export default function TradeClient() {
               <AccountTable />
             </Card>
           </div>
-          <Card className="h-full w-[320px]">
+          <Card className="h-full">
             <ActionsContainer
               key={derivedAsset.name}
               assetName={derivedAsset.name}

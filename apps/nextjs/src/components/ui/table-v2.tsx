@@ -370,7 +370,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "border-border hover:bg-accent w-full cursor-pointer lg:border-b lg:[&_td:first-child]:pl-6 lg:[&_td:last-child]:pr-6",
+        "border-border hover:bg-accent w-full lg:border-b lg:[&_td:first-child]:pl-6 lg:[&_td:last-child]:pr-6",
         className
       )}
       {...props}
