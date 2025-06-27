@@ -76,10 +76,12 @@ export const columns = [
     id: "Actions",
     cell: () => (
       <div className="flex items-center gap-2">
-        <Button size="sm">CopyTrade</Button>
+        <Button size="sm" className="text-red-500">
+          CopyTrade
+        </Button>
 
         <Button variant="ghost" size="icon">
-          <Filter className="stroke-muted-foreground size-4" />
+          <Filter className="size-4 stroke-red-500" />
         </Button>
       </div>
     ),

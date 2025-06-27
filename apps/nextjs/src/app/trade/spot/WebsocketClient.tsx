@@ -164,15 +164,16 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
           case "data": {
             switch (data.type) {
               case "pool":
-                console.log("pool", tokenInfoQueryKey)
                 queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
                   if (!old) return
+
                   return { ...old, pool: { ...old.pool, ...data } }
                 })
                 break
               case "price":
                 queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
                   if (!old) return
+
                   return { ...old, stats: { ...old.stats, ...data } }
                 })
                 break

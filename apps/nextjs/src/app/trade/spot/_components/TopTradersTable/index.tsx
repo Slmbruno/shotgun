@@ -23,7 +23,6 @@ import {
 import { cn } from "@shotgun/utils"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 
@@ -34,19 +33,8 @@ interface Props {
 }
 
 const TopTradersTable = ({ address, tokenData }: Props) => {
-  const isDesktop = useIsDesktop()
-
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(
-      () => ({
-        Protocols: env.NEXT_PUBLIC_DEV_ENV === "true",
-        Size: isDesktop,
-        Leverage: isDesktop,
-        Health: isDesktop,
-        Protocol: isDesktop,
-      }),
-      [isDesktop]
-    )
+    useCallback(() => ({ Actions: env.NEXT_PUBLIC_DEV_ENV === "true" }), [])
   )
 
   const { data: tableData, isLoading } = useTopTradersQuery(solanaApiBaseUrl, {

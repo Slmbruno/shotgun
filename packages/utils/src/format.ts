@@ -29,8 +29,8 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
 
   const prefix = numberValue < 0 && !options?.absolute ? "-" : options?.signal ? "+" : ""
 
-  if (options?.abbreviate && absValue >= 1000) {
-    return prefix + abbreviate(absValue)
+  if (options?.abbreviate && absValue >= 1_000) {
+    return prefix + abbreviate(absValue, options.decimals)
   }
 
   if (options?.precision) {
@@ -123,7 +123,7 @@ function formatValue(value: number, decimals: number) {
   return sign + formattedValue
 }
 
-export function abbreviate(num: number, voting?: boolean) {
+export function abbreviate(num: number, decimals?: number) {
   // Prevent displaying 1.62k, since 1620 has the same character count
   if (num < 1_000) {
     return formatValue(num, 0)
@@ -154,9 +154,5 @@ export function abbreviate(num: number, voting?: boolean) {
     throw new Error("Incompatible abbreviation")
   }
 
-  if (voting) {
-    return Math.trunc(num / val.v) + val.s
-  }
-
-  return (num / val.v).toFixed(2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1") + val.s
+  return (num / val.v).toFixed(decimals ?? 2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1") + val.s
 }

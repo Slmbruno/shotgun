@@ -47,6 +47,7 @@ import { Cell } from "~/components/tableCells"
 import TVChartContainer from "~/components/TVChartContainer"
 import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverTrigger } from "~/components/ui/Popover"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
@@ -126,6 +127,7 @@ function SpotTradingPage() {
     parseAsString.withDefault("9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump")
   )
 
+  const [showTokenInfo, setShowTokenInfo] = useState(true)
   const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
@@ -325,30 +327,71 @@ function SpotTradingPage() {
                 </Popover>
 
                 <div className="flex gap-5">
-                  <div>
-                    <p className="text-muted-foreground text-xs whitespace-nowrap">MCap</p>
+                  <div className="text-xs">
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted">
+                          MCap
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        Market Capitalization
+                      </TooltipContent>
+                    </Tooltip>
+
                     <p className="font-medium">
                       {formatCurrency(token?.pool.market_cap, { abbreviate: true })}
                     </p>
                   </div>
-                  <div>
-                    <p className="text-muted-foreground text-xs whitespace-nowrap">Price</p>
+
+                  <div className="text-xs">
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted">
+                          Price
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        Market Capitalization
+                      </TooltipContent>
+                    </Tooltip>
                     <p className="font-medium">
                       {formatCurrency(token?.stats.price, { abbreviate: true, precision: 4 })}
                     </p>
                   </div>
-                  <div>
-                    <p className="text-muted-foreground text-xs whitespace-nowrap">Liquidity</p>
+
+                  <div className="text-xs">
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted">
+                          Liquidity
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        Total liquidity in the pool
+                      </TooltipContent>
+                    </Tooltip>
                     <p className="text-destructive-light font-medium">
                       {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
                     </p>
                   </div>
-                  <div>
-                    <p className="text-xs whitespace-nowrap text-red-500">Supply</p>
+
+                  <div className="text-xs">
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted">
+                          Supply
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        Total Supply of the token
+                      </TooltipContent>
+                    </Tooltip>
                     <p className="font-medium text-red-500">
                       {formatCurrency(token?.stats.volume, { abbreviate: true })}
                     </p>
                   </div>
+
                   <div>
                     <p className="text-xs whitespace-nowrap text-red-500">Global Fees Paid</p>
                     <div className="flex items-center gap-1 font-medium text-red-500">
@@ -431,6 +474,7 @@ function SpotTradingPage() {
 
             <Tables token={token} />
           </section>
+
           <section id="right" className="flex min-h-0 w-[364px] flex-col gap-1">
             <div className="bg-card border-border col-span-4 flex rounded-md border py-2">
               <div className="flex-1 space-y-1 px-2 text-center">
@@ -458,81 +502,103 @@ function SpotTradingPage() {
 
             <VolumeInsights tokenAddress={tokenAddress} />
 
-            <div className="bg-card border-border col-span-4 flex flex-col rounded-md border p-3">
-              <p className="">Token Information</p>
-
-              <div className="grid grid-cols-3 gap-4 py-3">
-                <div className="flex flex-col items-center gap-1">
-                  <div className="flex items-center gap-1">
-                    <UserRoundCheck className="size-3" />
-                    <p className="font-medium">{formatPercentage(token?.pool.top_10)}</p>
-                  </div>
-                  <p className="text-muted-foreground text-xs">Top 10 H.</p>
-                </div>
-
-                <div className="flex flex-col items-center gap-1 text-red-500">
-                  <div className="flex items-center gap-1">
-                    <ChefHat className="size-3" />
-                    <p className="font-medium">{formatPercentage(token?.pool.dev_holding ?? 0)}</p>
-                  </div>
-                  <p className="text-muted-foreground text-xs">Dev H.</p>
-                </div>
-
-                <div className="flex flex-col items-center gap-1">
-                  <div className="flex items-center gap-1">
-                    <UsersRound className="size-3" />
-                    <p className="font-medium">
-                      {formatAmount(token?.stats.holders, { abbreviate: true })}
-                    </p>
-                  </div>
-                  <p className="text-muted-foreground text-xs">Holders</p>
-                </div>
-
-                <div className="flex flex-col items-center gap-1">
-                  <div className="flex items-center gap-1">
-                    <Flame className="size-3" />
-                    <p className="font-medium">{formatPercentage(token?.pool.burnt)}</p>
-                  </div>
-                  <p className="text-muted-foreground text-xs">LP Burned</p>
-                </div>
-
-                <div className="flex flex-col items-center gap-1 text-red-500">
-                  <div className="flex items-center gap-1">
-                    <Store className="size-3" />
-                    <p className="font-medium">{formatPercentage(0)}</p>
-                  </div>
-                  <p className="text-muted-foreground text-xs">Dex Paid</p>
-                </div>
-
-                <div className="flex flex-col items-center gap-1 text-red-500">
-                  <div className="flex items-center gap-1">
-                    <Origami className="size-3" />
-                    <p className="font-medium">{formatPercentage(0)}</p>
-                  </div>
-                  <p className="text-muted-foreground text-xs">Migrated</p>
-                </div>
+            <Card className="!p-0">
+              <div className="flex items-center justify-between px-3 py-2">
+                <p className="">Token Information</p>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setShowTokenInfo(!showTokenInfo)}
+                >
+                  <ChevronDown
+                    className={cn(
+                      "stroke-muted-foreground hover:stroke-foreground size-6 transition-transform",
+                      { "rotate-180": showTokenInfo }
+                    )}
+                  />
+                </Button>
               </div>
 
-              <Separator className="my-4" />
+              {showTokenInfo && (
+                <>
+                  <div className="grid grid-cols-3 gap-4 px-3 py-4">
+                    <div className="flex flex-col items-center gap-1">
+                      <div className="flex items-center gap-1">
+                        <UserRoundCheck className="size-3" />
+                        <p className="font-medium">{formatPercentage(token?.pool.top_10)}</p>
+                      </div>
+                      <p className="text-muted-foreground text-xs">Top 10 H.</p>
+                    </div>
 
-              <div className="space-y-2">
-                <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
-                  <div className="flex items-center gap-1">
-                    <File className="size-3" />
-                    <p>CA: {tokenAddress.slice(0, 26)}...</p>
-                  </div>
-                  <CopyButton text={tokenAddress} />
-                </div>
+                    <div className="flex flex-col items-center gap-1 text-red-500">
+                      <div className="flex items-center gap-1">
+                        <ChefHat className="size-3" />
+                        <p className="font-medium">
+                          {formatPercentage(token?.pool.dev_holding ?? 0)}
+                        </p>
+                      </div>
+                      <p className="text-muted-foreground text-xs">Dev H.</p>
+                    </div>
 
-                <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
-                  <div className="flex items-center gap-1">
-                    <File className="size-3" />
-                    <p>DA: {token?.pool.dev_address?.slice(0, 26)}...</p>
+                    <div className="flex flex-col items-center gap-1">
+                      <div className="flex items-center gap-1">
+                        <UsersRound className="size-3" />
+                        <p className="font-medium">
+                          {formatAmount(token?.stats.holders, { abbreviate: true })}
+                        </p>
+                      </div>
+                      <p className="text-muted-foreground text-xs">Holders</p>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-1">
+                      <div className="flex items-center gap-1">
+                        <Flame className="size-3" />
+                        <p className="font-medium">{formatPercentage(token?.pool.burnt)}</p>
+                      </div>
+                      <p className="text-muted-foreground text-xs">LP Burned</p>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-1 text-red-500">
+                      <div className="flex items-center gap-1">
+                        <Store className="size-3" />
+                        <p className="font-medium">{formatPercentage(0)}</p>
+                      </div>
+                      <p className="text-muted-foreground text-xs">Dex Paid</p>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-1 text-red-500">
+                      <div className="flex items-center gap-1">
+                        <Origami className="size-3" />
+                        <p className="font-medium">{formatPercentage(0)}</p>
+                      </div>
+                      <p className="text-muted-foreground text-xs">Migrated</p>
+                    </div>
                   </div>
-                  <CopyButton text={token?.pool.dev_address ?? ""} />
-                </div>
-              </div>
-            </div>
+
+                  <Separator />
+
+                  <div className="flex flex-col gap-2 px-3 py-4">
+                    <div className="space-y-2">
+                      <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                        <div className="flex items-center gap-1">
+                          <File className="size-3" />
+                          <p>CA: {tokenAddress.slice(0, 26)}...</p>
+                        </div>
+                        <CopyButton text={tokenAddress} />
+                      </div>
+
+                      <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                        <div className="flex items-center gap-1">
+                          <File className="size-3" />
+                          <p>DA: {token?.pool.dev_address?.slice(0, 26)}...</p>
+                        </div>
+                        <CopyButton text={token?.pool.dev_address ?? ""} />
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+            </Card>
           </section>
         </div>
       </div>
@@ -544,6 +610,7 @@ const VolumeInsightsSkeleton = () => <Skeleton className="flex h-5 w-full" />
 
 const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
   const [timeframe, setTimeframe] = useState<TrendingTokenTimeframe>("24h")
+  const [showVolumeInsights, setShowVolumeInsights] = useState(true)
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -553,134 +620,160 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
   })
 
   return (
-    <div className="bg-card border-border flex flex-col gap-4 rounded-md border p-3">
-      <p className="">Volume Insights</p>
-
-      <div className="grid grid-cols-4 gap-2">
-        <button
-          className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
-            "border-foreground/60": timeframe === "5m",
-          })}
-          onClick={() => setTimeframe("5m")}
+    <Card>
+      <div className="flex items-center justify-between px-3 py-2">
+        <p className="">Volume Insights</p>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setShowVolumeInsights(!showVolumeInsights)}
         >
-          <p className="text-xs">5m</p>
-
-          {isLoading ? (
-            <VolumeInsightsSkeleton />
-          ) : (
-            <Cell
-              value={token?.stats.price_change["5m"]}
-              percentage
-              decimals={2}
-              className="font-medium text-red-500"
-            />
-          )}
-        </button>
-        <button
-          onClick={() => setTimeframe("1h")}
-          className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
-            "border-foreground/60": timeframe === "1h",
-          })}
-        >
-          <p className="text-xs">1h</p>
-          {isLoading ? (
-            <VolumeInsightsSkeleton />
-          ) : (
-            <Cell
-              value={token?.stats.price_change["1h"]}
-              percentage
-              decimals={2}
-              className="font-medium text-red-500"
-            />
-          )}
-        </button>
-        <button
-          onClick={() => setTimeframe("6h")}
-          className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
-            "border-foreground/60": timeframe === "6h",
-          })}
-        >
-          <p className="text-xs">6h</p>
-          {isLoading ? (
-            <VolumeInsightsSkeleton />
-          ) : (
-            <Cell
-              value={token?.stats.price_change["6h"]}
-              percentage
-              decimals={2}
-              className="font-medium text-red-500"
-            />
-          )}
-        </button>
-        <button
-          onClick={() => setTimeframe("24h")}
-          className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
-            "border-foreground/60": timeframe === "24h",
-          })}
-        >
-          <p className="text-xs">24h</p>
-          {isLoading ? (
-            <VolumeInsightsSkeleton />
-          ) : (
-            <Cell
-              value={token?.stats.price_change["24h"]}
-              percentage
-              decimals={2}
-              className="font-medium text-red-500"
-            />
-          )}
-        </button>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <div className="grid grid-cols-10 gap-1">
-          <div className="col-span-2">
-            <p className="text-muted-foreground">Vol</p>
-            {isLoading ? (
-              <VolumeInsightsSkeleton />
-            ) : (
-              <Cell value={token?.stats.volume} colorCoded={false} />
+          <ChevronDown
+            className={cn(
+              "stroke-muted-foreground hover:stroke-foreground size-6 transition-transform",
+              { "rotate-180": showVolumeInsights }
             )}
-          </div>
-          <div className="col-span-3 text-center">
-            <p className="text-muted-foreground">Buys</p>
-            {isLoading ? (
-              <VolumeInsightsSkeleton />
-            ) : (
-              <p className="text-positive">
-                <span>{formatAmount(token?.stats.buys, { abbreviate: true, decimals: 0 })}</span>/
-                <span>
-                  {formatCurrency(token?.stats.bought, { abbreviate: true, decimals: 0 })}
-                </span>
-              </p>
-            )}
-          </div>
-          <div className="col-span-3 text-center">
-            <p className="text-muted-foreground">Sells</p>
-            {isLoading ? (
-              <VolumeInsightsSkeleton />
-            ) : (
-              <p className="text-destructive">
-                <span>{formatAmount(token?.stats.sells, { abbreviate: true, decimals: 0 })}</span>/
-                <span>{formatCurrency(token?.stats.sold, { abbreviate: true, decimals: 0 })}</span>
-              </p>
-            )}
-          </div>
-          <div className="col-span-2 text-end">
-            <p className="text-muted-foreground">Net Vol</p>
-            {isLoading ? <VolumeInsightsSkeleton /> : <Cell value={token?.stats.net_volume} />}
-          </div>
-        </div>
-        <div className="bg-positive flex h-1 w-full justify-end rounded-full">
-          <span
-            className="bg-destructive flex h-full rounded-full"
-            style={{
-              width: `${((token?.stats.sold ?? 0) / ((token?.stats.bought ?? 0) + (token?.stats.sold ?? 0))) * 100}%`,
-            }}
           />
-        </div>
+        </Button>
       </div>
-    </div>
+
+      {showVolumeInsights && (
+        <div className="flex flex-col gap-4 px-3 py-4">
+          <div className="grid grid-cols-4 gap-2">
+            <button
+              className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+                "border-foreground/60": timeframe === "5m",
+              })}
+              onClick={() => setTimeframe("5m")}
+            >
+              <p className="text-xs">5m</p>
+
+              {isLoading ? (
+                <VolumeInsightsSkeleton />
+              ) : (
+                <Cell
+                  value={token?.stats.price_change["5m"]}
+                  percentage
+                  decimals={2}
+                  className="font-medium text-red-500"
+                />
+              )}
+            </button>
+            <button
+              onClick={() => setTimeframe("1h")}
+              className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+                "border-foreground/60": timeframe === "1h",
+              })}
+            >
+              <p className="text-xs">1h</p>
+              {isLoading ? (
+                <VolumeInsightsSkeleton />
+              ) : (
+                <Cell
+                  value={token?.stats.price_change["1h"]}
+                  percentage
+                  decimals={2}
+                  className="font-medium text-red-500"
+                />
+              )}
+            </button>
+            <button
+              onClick={() => setTimeframe("6h")}
+              className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+                "border-foreground/60": timeframe === "6h",
+              })}
+            >
+              <p className="text-xs">6h</p>
+              {isLoading ? (
+                <VolumeInsightsSkeleton />
+              ) : (
+                <Cell
+                  value={token?.stats.price_change["6h"]}
+                  percentage
+                  decimals={2}
+                  className="font-medium text-red-500"
+                />
+              )}
+            </button>
+            <button
+              onClick={() => setTimeframe("24h")}
+              className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+                "border-foreground/60": timeframe === "24h",
+              })}
+            >
+              <p className="text-xs">24h</p>
+              {isLoading ? (
+                <VolumeInsightsSkeleton />
+              ) : (
+                <Cell
+                  value={token?.stats.price_change["24h"]}
+                  percentage
+                  decimals={2}
+                  className="font-medium text-red-500"
+                />
+              )}
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-10 gap-1">
+              <div className="col-span-2">
+                <p className="text-muted-foreground">Vol</p>
+                {isLoading ? (
+                  <VolumeInsightsSkeleton />
+                ) : (
+                  <Cell value={token?.stats.volume} colorCoded={false} decimals={1} />
+                )}
+              </div>
+              <div className="col-span-3 text-center">
+                <p className="text-muted-foreground">Buys</p>
+                {isLoading ? (
+                  <VolumeInsightsSkeleton />
+                ) : (
+                  <p className="text-positive">
+                    <span>
+                      {formatAmount(token?.stats.buys, { abbreviate: true, decimals: 0 })}
+                    </span>
+                    /
+                    <span>
+                      {formatCurrency(token?.stats.bought, { abbreviate: true, decimals: 1 })}
+                    </span>
+                  </p>
+                )}
+              </div>
+              <div className="col-span-3 text-center">
+                <p className="text-muted-foreground">Sells</p>
+                {isLoading ? (
+                  <VolumeInsightsSkeleton />
+                ) : (
+                  <p className="text-destructive">
+                    <span>
+                      {formatAmount(token?.stats.sells, { abbreviate: true, decimals: 0 })}
+                    </span>
+                    /
+                    <span>
+                      {formatCurrency(token?.stats.sold, { abbreviate: true, decimals: 1 })}
+                    </span>
+                  </p>
+                )}
+              </div>
+              <div className="col-span-2 text-end">
+                <p className="text-muted-foreground">Net Vol</p>
+                {isLoading ? <VolumeInsightsSkeleton /> : <Cell value={token?.stats.net_volume} />}
+              </div>
+            </div>
+            <div className="bg-positive flex h-1 w-full justify-end rounded-full">
+              <span
+                className="bg-destructive flex h-full rounded-full"
+                style={{
+                  width: `${((token?.stats.sold ?? 0) / ((token?.stats.bought ?? 0) + (token?.stats.sold ?? 0))) * 100}%`,
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </Card>
   )
 }
 

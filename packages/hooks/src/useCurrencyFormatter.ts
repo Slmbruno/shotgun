@@ -6,7 +6,6 @@ import { useAccountStore } from "@shotgun/zustand"
 import useCurrenciesApi from "./useCurrenciesApi"
 
 interface FormatCurrencyOptions {
-  withCode?: boolean
   abbreviate?: boolean
   decimals?: number
   precision?: number
@@ -43,12 +42,7 @@ const useCurrencyFormatter = () => {
 
       const sign = numberValue < 0 ? "-" : ""
 
-      const formattedValue = formatAmount(numberValue, {
-        decimals: options?.decimals,
-        abbreviate: options?.abbreviate,
-        absolute: true,
-        precision: options?.precision,
-      })
+      const formattedValue = formatAmount(numberValue, { ...options, absolute: true })
 
       return sign + prefix + formattedValue + suffix
     },
