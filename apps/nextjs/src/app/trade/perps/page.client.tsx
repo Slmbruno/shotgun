@@ -250,7 +250,8 @@ const ActionsContainer = ({
   const allMids = useHyperliquidStore((state) => state.allMids)
   const midPrice = allMids?.[assetName] ?? "0"
 
-  const [activeAssetData, setActiveAssetData] = useState<hl.WsActiveAssetData>()
+  const activeAssetData = useHyperliquidStore((state) => state.activeAssetData)
+  const setActiveAssetData = useHyperliquidStore((state) => state.actions.setActiveAssetData)
 
   const userAddress = useHyperliquidAddressWithFallback()
   const exchangeClientQuery = useExchangeClient()
@@ -285,7 +286,7 @@ const ActionsContainer = ({
     return () => {
       void sub.then((sub) => sub.unsubscribe())
     }
-  }, [assetName, userAddress])
+  }, [assetName, userAddress, setActiveAssetData])
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -305,6 +306,13 @@ const ActionsContainer = ({
   const maxSizeInputDecimals = orderDisplayAsset === "base" ? szDecimals : 2
 
   const { tpPrice, tpPercentage } = useMemo(() => {
+    if (takeProfitState.value === "") {
+      return {
+        tpPrice: "",
+        tpPercentage: "",
+      }
+    }
+
     return {
       tpPrice:
         takeProfitState.mode === "numerical"
@@ -324,6 +332,13 @@ const ActionsContainer = ({
   }, [takeProfitState, intent, leverage, derivedPrice, szDecimals])
 
   const { slPrice, slPercentage } = useMemo(() => {
+    if (stopLossState.value === "") {
+      return {
+        slPrice: "",
+        slPercentage: "",
+      }
+    }
+
     return {
       slPrice:
         stopLossState.mode === "numerical"

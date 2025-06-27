@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react"
 import * as hl from "@nktkas/hyperliquid"
+import { useMutation } from "@tanstack/react-query"
 import {
   createColumnHelper,
   flexRender,
@@ -26,6 +27,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 import Input from "~/components/ui/Input"
+import { Label } from "~/components/ui/Label"
 import Slider from "~/components/ui/Slider"
 import {
   HeaderTableRow,
@@ -49,6 +51,11 @@ import { env } from "~/env"
 import { useHyperliquidStore } from "../hyperliquid-store"
 import { ComputedPosition } from "../page.client"
 
+type TakeProfitStopLossState = {
+  mode: "numerical" | "percentage"
+  value: string
+}
+
 const TPSLDialog = ({
   position,
   markPrice,
@@ -60,32 +67,145 @@ const TPSLDialog = ({
   takeProfit?: hl.FrontendOrder | null
   stopLoss?: hl.FrontendOrder | null
 }) => {
-  // const maxSizeInputDecimals = 2
-  // const maxSize = Number(position.positionValue)
+  const [isOpen, setIsOpen] = useState(false)
 
-  // const [amount, setAmount] = useState(maxSize.toFixed(2))
+  const [takeProfitState, setTakeProfitState] = useState<TakeProfitStopLossState>({
+    mode: "numerical",
+    value: "",
+  })
 
-  // const allMids = useHyperliquidStore((state) => state.allMids)
-  // const webData2 = useHyperliquidStore((state) => state.webData2)
+  const [stopLossState, setStopLossState] = useState<TakeProfitStopLossState>({
+    mode: "numerical",
+    value: "",
+  })
 
-  // const exchangeClientQuery = useExchangeClient()
+  const webData2 = useHyperliquidStore((state) => state.webData2)
+  const activeAssetData = useHyperliquidStore((state) => state.activeAssetData)
 
-  // const midPrice = allMids?.[position.coin] ?? "0"
-  // const isValid = Number(amount) > 0
+  const exchangeClientQuery = useExchangeClient()
+
+  // cancel take profits and stop losses
+  const cancelOrderMutation = useMutation({
+    mutationFn: async (args: hl.CancelParameters) => {
+      if (!exchangeClientQuery.data) {
+        return
+      }
+
+      await exchangeClientQuery.data.cancel(args)
+    },
+    onSuccess: () => {
+      setIsOpen(false)
+      toast.success("Cancelled order")
+    },
+    onError: () => {
+      toast.error("There was an error cancelling the order")
+    },
+  })
+
+  // cancel take profits and stop losses
+  const createTpslOrderMutation = useMutation({
+    mutationFn: async (args: hl.OrderParameters) => {
+      if (!exchangeClientQuery.data) {
+        return
+      }
+
+      await exchangeClientQuery.data.order(args)
+    },
+    onSuccess: () => {
+      setIsOpen(false)
+      toast.success("Order placed")
+    },
+    onError: () => {
+      toast.error("There was an error placing the order")
+    },
+  })
+
+  // TODO: this is really inneficient
+  const assetIndex = webData2?.meta.universe.findIndex((a) => a.name === position.coin)
+  const asset = webData2?.meta.universe.find((a) => a.name === position.coin)
+
+  const szDecimals = asset?.szDecimals ?? 2
+  const leverage = activeAssetData?.leverage.value ?? 1
+  const originalOrderSide = Number(position.szi) > 0 ? "long" : "short"
+
+  const { formatCurrency } = useCurrencyFormatter()
+
+  const { tpPrice, tpPercentage, expectedProfit } = useMemo(() => {
+    let newPrice = ""
+
+    // this is necessary to handle when user deletes every character from the input
+    if (takeProfitState.value !== "") {
+      newPrice =
+        takeProfitState.mode === "numerical"
+          ? takeProfitState.value
+          : formatHyperliquidPrice(
+              originalOrderSide === "long"
+                ? Number(position.entryPx) * (1 + Number(takeProfitState.value) / leverage / 100)
+                : Number(position.entryPx) * (1 - Number(takeProfitState.value) / leverage / 100),
+              szDecimals
+            )
+    }
+
+    return {
+      tpPrice: newPrice,
+      tpPercentage:
+        takeProfitState.mode === "percentage"
+          ? takeProfitState.value
+          : // TODO: calculate percentage based on price
+            "",
+      expectedProfit:
+        Number(newPrice) > 0
+          ? Math.abs(Number(position.entryPx) - Number(newPrice)) * Number(position.szi)
+          : 0,
+    }
+  }, [takeProfitState, originalOrderSide, leverage, position.entryPx, position.szi, szDecimals])
+
+  const { slPrice, slPercentage, expectedLoss } = useMemo(() => {
+    let newPrice = ""
+
+    // this is necessary to handle when user deletes every character from the input
+    if (stopLossState.value !== "") {
+      newPrice =
+        stopLossState.mode === "numerical"
+          ? stopLossState.value
+          : formatHyperliquidPrice(
+              originalOrderSide === "long"
+                ? Number(position.entryPx) * (1 - Number(stopLossState.value) / leverage / 100)
+                : Number(position.entryPx) * (1 + Number(stopLossState.value) / leverage / 100),
+              szDecimals
+            )
+    }
+
+    return {
+      slPrice: newPrice,
+      slPercentage:
+        stopLossState.mode === "percentage"
+          ? stopLossState.value
+          : // TODO: calculate percentage based on price
+            "",
+      expectedLoss:
+        Number(newPrice) > 0
+          ? Math.abs(Number(position.entryPx) - Number(newPrice)) * Number(position.szi)
+          : 0,
+    }
+  }, [stopLossState, originalOrderSide, leverage, position.entryPx, position.szi, szDecimals])
+
+  const isValid = Number(tpPrice) > 0 || Number(slPrice) > 0
+  const pendingActions = cancelOrderMutation.isPending
 
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm">
           <Edit2Icon className="size-3" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="w-full max-w-[500px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>TP/SL for Position</DialogTitle>
         </DialogHeader>
         <DialogBody>
-          <div className="flex flex-col gap-y-1">
+          <div className="flex flex-col gap-y-2">
             <div className="flex justify-between">
               <div className="text-muted-foreground">Coin</div>
               <div>{position.coin}</div>
@@ -114,26 +234,156 @@ const TPSLDialog = ({
                 <div className="text-muted-foreground">Take Profit</div>
                 <div>
                   {takeProfit.triggerCondition}{" "}
-                  <Button variant="link" size="sm" className="text-primary ml-2 px-0">
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="text-primary ml-2 px-0"
+                    onClick={() => {
+                      if (assetIndex === undefined) {
+                        return
+                      }
+
+                      void cancelOrderMutation.mutate({
+                        cancels: [
+                          {
+                            a: assetIndex,
+                            o: takeProfit.oid,
+                          },
+                        ],
+                      })
+                    }}
+                  >
                     Cancel
                   </Button>
                 </div>
               </div>
             ) : (
-              <div className="flex justify-between">Take profit edit</div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <div>
+                    <Label className="text-muted-foreground mb-2 inline-block" htmlFor="tpPrice">
+                      TP Price{" "}
+                    </Label>
+                    <Input
+                      type="number"
+                      id="tpPrice"
+                      placeholder="TP Price"
+                      suffix="$"
+                      value={tpPrice}
+                      onChange={(v) => {
+                        setTakeProfitState({
+                          mode: "numerical",
+                          value: v.target.value,
+                        })
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <Label
+                      className="text-muted-foreground mb-2 inline-block"
+                      htmlFor="tpPercentage"
+                    >
+                      Gain
+                    </Label>
+                    <Input
+                      type="number"
+                      id="tpPercentage"
+                      placeholder="Gain"
+                      suffix="%"
+                      value={tpPercentage}
+                      onChange={(v) => {
+                        setTakeProfitState({
+                          mode: "percentage",
+                          value: v.target.value,
+                        })
+                      }}
+                    />
+                  </div>
+                </div>
+                {expectedProfit > 0 && (
+                  <p className="text-muted-foreground mt-1 text-right text-xs">
+                    Expected profit: {formatCurrency(expectedProfit)}
+                  </p>
+                )}
+              </div>
             )}
             {stopLoss ? (
               <div className="flex justify-between">
                 <div className="text-muted-foreground">Stop Loss</div>
                 <div>
                   {stopLoss.triggerCondition}{" "}
-                  <Button variant="link" size="sm" className="text-primary ml-2 px-0">
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="text-primary ml-2 px-0"
+                    onClick={() => {
+                      if (assetIndex === undefined) {
+                        return
+                      }
+
+                      void cancelOrderMutation.mutate({
+                        cancels: [
+                          {
+                            a: assetIndex,
+                            o: stopLoss.oid,
+                          },
+                        ],
+                      })
+                    }}
+                  >
                     Cancel
                   </Button>
                 </div>
               </div>
             ) : (
-              <div className="flex justify-between">Stop loss edit</div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <div>
+                    <Label className="text-muted-foreground mb-2 inline-block" htmlFor="slPrice">
+                      SL Price
+                    </Label>
+                    <Input
+                      type="number"
+                      id="slPrice"
+                      placeholder="SL Price"
+                      suffix="$"
+                      value={slPrice}
+                      onChange={(v) => {
+                        setStopLossState({
+                          mode: "numerical",
+                          value: v.target.value,
+                        })
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <Label
+                      className="text-muted-foreground mb-2 inline-block"
+                      htmlFor="slPercentage"
+                    >
+                      SL %
+                    </Label>
+                    <Input
+                      type="number"
+                      id="slPercentage"
+                      placeholder="Loss"
+                      suffix="%"
+                      value={slPercentage}
+                      onChange={(v) => {
+                        setStopLossState({
+                          mode: "percentage",
+                          value: v.target.value,
+                        })
+                      }}
+                    />
+                  </div>
+                </div>
+                {expectedLoss > 0 && (
+                  <p className="text-muted-foreground mt-1 text-right text-xs">
+                    Expected loss: {formatCurrency(expectedLoss)}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </DialogBody>
@@ -143,54 +393,48 @@ const TPSLDialog = ({
           </DialogClose>
           <DialogClose asChild>
             <Button
-              // disabled={!isValid}
+              disabled={!isValid || pendingActions}
               onClick={() => {
-                alert("TODO")
-                // if (!exchangeClientQuery.data || !webData2) {
-                //   return
-                // }
+                if (!exchangeClientQuery.data || !webData2 || assetIndex === undefined || !asset) {
+                  return
+                }
 
-                // const assetIndex = webData2.meta.universe.findIndex((a) => a.name === position.coin)
-                // const asset = webData2.meta.universe.find((a) => a.name === position.coin)
+                const isLong = originalOrderSide === "long"
 
-                // if (!asset) return
-
-                // const dir = Number(position.szi) > 0 ? "long" : "short"
-                // // direction of the cancelation order
-                // const oppositeDir = dir === "short" ? "long" : "short"
-
-                // const size = Number(amount) / Number(midPrice)
-                // const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
-
-                // try {
-                //   await exchangeClientQuery.data.order({
-                //     grouping: "na",
-                //     orders: [
-                //       {
-                //         a: assetIndex,
-                //         // closing should make the opposite direction
-                //         b: oppositeDir === "long",
-                //         p:
-                //           oppositeDir === "long"
-                //             ? formatHyperliquidPrice(Number(midPrice) * 1.1, asset.szDecimals)
-                //             : formatHyperliquidPrice(Number(midPrice) * 0.9, asset.szDecimals),
-                //         r: true, // hyperliquid sets this to true when "cancelling"
-                //         s: formattedSize,
-                //         t: {
-                //           limit: {
-                //             tif: "FrontendMarket",
-                //           },
-                //         },
-                //       },
-                //     ],
-                //   })
-                // } catch (e) {
-                //   if (e instanceof Error) {
-                //     toast.error(e.message)
-                //   } else {
-                //     toast.error("There was an error closing the order")
-                //   }
-                // }
+                createTpslOrderMutation.mutate({
+                  grouping: "positionTpsl",
+                  orders: [
+                    tpPrice
+                      ? {
+                          a: assetIndex,
+                          // take profit and stop loss are the opposite of initial position
+                          b: !isLong,
+                          p: isLong
+                            ? formatHyperliquidPrice(Number(tpPrice) * 0.9, szDecimals)
+                            : formatHyperliquidPrice(Number(tpPrice) * 1.1, szDecimals),
+                          r: true,
+                          s: "0",
+                          t: {
+                            trigger: { isMarket: true, tpsl: "tp", triggerPx: tpPrice },
+                          } as const,
+                        }
+                      : null,
+                    slPrice
+                      ? {
+                          a: assetIndex,
+                          b: !isLong,
+                          p: isLong
+                            ? formatHyperliquidPrice(Number(slPrice) * 0.9, szDecimals)
+                            : formatHyperliquidPrice(Number(slPrice) * 1.1, szDecimals),
+                          r: true,
+                          s: "0",
+                          t: {
+                            trigger: { isMarket: true, tpsl: "sl", triggerPx: slPrice },
+                          } as const,
+                        }
+                      : null,
+                  ].filter((entry) => entry !== null),
+                })
               }}
             >
               Confirm
