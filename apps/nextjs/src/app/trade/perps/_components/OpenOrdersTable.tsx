@@ -26,6 +26,8 @@ import {
 import { env } from "~/env"
 import { getAssetLogoHyperliquid } from "../utils"
 
+const STATIC_ARRAY: hl.WsWebData2["openOrders"] = []
+
 const columnHelper = createColumnHelper<hl.WsWebData2["openOrders"][number]>()
 
 export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOrders"] }) {
@@ -87,7 +89,7 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
   }, [formatCurrency])
 
   const table = useReactTable({
-    data: data ?? [],
+    data: data ?? STATIC_ARRAY,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -122,7 +124,7 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
             </TableRow>
           ))
         ) : (
-          <TableFallback text="No Trades Found" colSpan={columns.length} />
+          <TableFallback colSpan={columns.length} />
         )}
       </TableBody>
     </Table>

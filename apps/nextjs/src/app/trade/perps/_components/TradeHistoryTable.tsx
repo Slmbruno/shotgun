@@ -26,6 +26,8 @@ import {
 import { env } from "~/env"
 import { getAssetLogoHyperliquid } from "../utils"
 
+const STATIC_ARRAY: hl.WsUserFills["fills"] = []
+
 const columnHelper = createColumnHelper<hl.WsUserFills["fills"][number]>()
 
 export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills }) {
@@ -87,7 +89,7 @@ export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills }) {
   }, [formatCurrency])
 
   const table = useReactTable({
-    data: data?.fills ?? [],
+    data: data?.fills ?? STATIC_ARRAY,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -122,7 +124,7 @@ export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills }) {
             </TableRow>
           ))
         ) : (
-          <TableFallback text="No Trades Found" colSpan={columns.length} />
+          <TableFallback colSpan={columns.length} />
         )}
       </TableBody>
     </Table>

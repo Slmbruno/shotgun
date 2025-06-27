@@ -464,7 +464,7 @@ export default function PositionsTable({
             </TableRow>
           ))
         ) : (
-          <TableFallback text="No Trades Found" colSpan={columns.length} />
+          <TableFallback colSpan={columns.length} />
         )}
       </TableBody>
     </Table>

@@ -409,8 +409,8 @@ const TableFallback = React.forwardRef<
   HTMLTableRowElement,
   React.HTMLAttributes<HTMLTableRowElement> & { colSpan: number; text?: string }
 >(({ colSpan, className, text, ...props }, ref) => (
-  <tr ref={ref} className={cn("grid h-full place-content-center", className)} {...props}>
-    <td colSpan={colSpan} className="text-muted-foreground text-base">
+  <tr ref={ref} className={cn("h-full place-content-center", className)} {...props}>
+    <td colSpan={colSpan} className="text-muted-foreground py-10 text-center text-base">
       {text ?? "No results found."}
     </td>
   </tr>
