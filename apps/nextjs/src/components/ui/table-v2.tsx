@@ -61,7 +61,7 @@ const Table = React.forwardRef<
   >
     <table
       ref={ref}
-      className={cn("size-full caption-bottom border-collapse", className)}
+      className={cn("w-full caption-bottom border-collapse", className)}
       {...props}
     />
   </div>
@@ -75,7 +75,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "text-xxs border-border sticky top-0 z-10 border-b lg:text-sm lg:[&_th:first-child]:pl-6 lg:[&_th:last-child]:pr-6",
+      "text-xxs border-border sticky top-0 z-10 border-b backdrop-blur-lg lg:text-sm lg:[&_th:first-child]:pl-6 lg:[&_th:last-child]:pr-6",
       className
     )}
     {...props}

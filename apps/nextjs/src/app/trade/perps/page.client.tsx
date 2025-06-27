@@ -21,6 +21,7 @@ import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useExchangeClient, useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
 
 import AssetsPopoverContent from "../_components/AssetPopover"
+import FundingHistoryTable from "./_components/FundingHistoryTable"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import TradeHistoryTable from "./_components/TradeHistoryTable"
 import PositionsTable from "~/app/trade/perps/_components/PositionsTable"
@@ -114,11 +115,11 @@ const tableTabs = [
     key: "tradeHistory",
     label: "Trade History",
   },
+  {
+    key: "fundingHistory",
+    label: "Funding History",
+  },
   // TODO: add more tabs and relevant data
-  // {
-  //   key: "topTraders",
-  //   label: "Top Traders",
-  // },
   // {
   //   key: "topOpenPositions",
   //   label: "Top Open Positions",
@@ -132,6 +133,7 @@ const AccountTable = React.memo(() => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
   const [userFills, setUserFills] = useState<hl.WsUserFills>()
+  const [userFundings, setUserFundings] = useState<hl.WsUserFundings>()
 
   const accountQuery = useGetUserAccountQuery(apiBaseUrl)
   const userAddress = useHyperliquidAddressWithFallback()
@@ -141,6 +143,16 @@ const AccountTable = React.memo(() => {
   useEffect(() => {
     const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
       setUserFills(data)
+    })
+
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
+    }
+  }, [userAddress])
+
+  useEffect(() => {
+    const sub = subscriptionClient.userFundings({ user: userAddress }, (data) => {
+      setUserFundings(data)
     })
 
     return () => {
@@ -162,7 +174,7 @@ const AccountTable = React.memo(() => {
   }
 
   return (
-    <div className="flex flex-col">
+    <div className="flex h-full flex-col">
       <div className="flex justify-between px-4 py-[10px]">
         <UnderlineTab
           role="ordersFilter"
@@ -184,18 +196,23 @@ const AccountTable = React.memo(() => {
         />
       </div>
       {activeTableTab === "openPositions" && (
-        <div>
+        <div className="flex-1 overflow-auto">
           <PositionsTable data={computedPositions} />
         </div>
       )}
       {activeTableTab === "limitOrders" && (
-        <div>
+        <div className="flex-1 overflow-auto">
           <OpenOrdersTable data={webData2?.openOrders} />
         </div>
       )}
       {activeTableTab === "tradeHistory" && (
-        <div>
+        <div className="flex-1 overflow-auto">
           <TradeHistoryTable data={userFills} />
+        </div>
+      )}
+      {activeTableTab === "fundingHistory" && (
+        <div className="flex-1 overflow-auto">
+          <FundingHistoryTable data={userFundings?.fundings} />
         </div>
       )}
     </div>
