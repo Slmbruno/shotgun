@@ -214,7 +214,7 @@ function SpotTradingPage() {
 
         <div className="relative flex size-full gap-1 overflow-y-auto p-1">
           <section id="left" className="flex max-h-screen flex-1 flex-col gap-1 overflow-auto">
-            <div className="border-border bg-card scrollbar-hide flex w-full items-center justify-between overflow-x-scroll rounded-md border px-4 py-3">
+            <div className="border-border bg-card scrollbar-hide flex w-full items-center justify-between overflow-x-scroll rounded-md border p-2">
               <div className="flex items-center gap-10">
                 <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
                   <PopoverTrigger asChild>
@@ -326,11 +326,11 @@ function SpotTradingPage() {
                   )}
                 </Popover>
 
-                <div className="flex gap-5">
+                <div className="flex items-center gap-5">
                   <div className="text-xs">
                     <Tooltip>
                       <TooltipTrigger>
-                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted">
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
                           MCap
                         </div>
                       </TooltipTrigger>
@@ -347,7 +347,7 @@ function SpotTradingPage() {
                   <div className="text-xs">
                     <Tooltip>
                       <TooltipTrigger>
-                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted">
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
                           Price
                         </div>
                       </TooltipTrigger>
@@ -363,7 +363,7 @@ function SpotTradingPage() {
                   <div className="text-xs">
                     <Tooltip>
                       <TooltipTrigger>
-                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted">
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
                           Liquidity
                         </div>
                       </TooltipTrigger>
@@ -379,7 +379,7 @@ function SpotTradingPage() {
                   <div className="text-xs">
                     <Tooltip>
                       <TooltipTrigger>
-                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted">
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
                           Supply
                         </div>
                       </TooltipTrigger>
@@ -392,8 +392,8 @@ function SpotTradingPage() {
                     </p>
                   </div>
 
-                  <div>
-                    <p className="text-xs whitespace-nowrap text-red-500">Global Fees Paid</p>
+                  <div className="text-xs">
+                    <p className="whitespace-nowrap text-red-500">Global Fees Paid</p>
                     <div className="flex items-center gap-1 font-medium text-red-500">
                       <Image
                         src="/Solana.svg"
@@ -405,15 +405,23 @@ function SpotTradingPage() {
                       {formatCurrency(token?.stats.volume, { abbreviate: true })}
                     </div>
                   </div>
-                  <div>
-                    <p className="text-xs whitespace-nowrap text-red-500">B. Curve</p>
+
+                  <div className="text-xs">
+                    <p className="whitespace-nowrap text-red-500">B. Curve</p>
                     <Cell value={token?.pool.curve_percent} percentage className="text-red-500" />
                   </div>
-                </div>
 
-                <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
-                  <Crown className="stroke-alert-foreground size-4" />
-                  <p>0</p>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <div className="ml-1 flex items-center gap-1.5 font-medium text-red-500">
+                        <Crown className="stroke-alert-foreground size-4" />
+                        <p>0</p>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Dev Migrations</p>
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
 
                 <FeatureEnabled featureFlag="DEV_ENV">
