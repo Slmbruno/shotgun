@@ -8,7 +8,15 @@ import React, { useEffect, useMemo, useState } from "react"
 import * as hl from "@nktkas/hyperliquid"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { formatDate } from "date-fns"
-import { BarChartBig, ChevronDown, CoinsIcon, InfoIcon, Loader, StarIcon } from "lucide-react"
+import {
+  ArrowUpRight,
+  BarChartBig,
+  ChevronDown,
+  CoinsIcon,
+  InfoIcon,
+  Loader,
+  StarIcon,
+} from "lucide-react"
 import { useQueryState } from "nuqs"
 import { toast } from "sonner"
 import useLocalStorageState from "use-local-storage-state"
@@ -1222,7 +1230,7 @@ export default function TradeClient() {
         <div className="grid grid-cols-[minmax(900px,_1fr)_320px] gap-1 p-1">
           <div className="flex h-full flex-1 flex-col gap-1">
             <Card className="flex h-10 items-center gap-x-3 px-6 py-1">
-              <StarIcon className="stroke-primary mr-1 size-3" />
+              <StarIcon className="stroke-primary size-3" />
               {favoriteAssetsWithCtx.map((asset) => {
                 if (!asset.ctx) return null
 
@@ -1232,33 +1240,38 @@ export default function TradeClient() {
                 return (
                   <Button
                     key={asset.name}
-                    className="text-xs"
+                    className="px-1 text-xs"
                     variant="ghost"
                     size="sm"
                     onClick={() => setSelectedAsset(asset.name)}
                   >
-                    {asset.name}-USD
-                    <div className="ml-1 font-mono font-medium">
-                      {formatCurrency(asset.ctx.midPx)}{" "}
-                      <span
-                        className={cn({
+                    {asset.name}
+                    <div className="text-muted-foreground ml-1 flex gap-2 font-mono font-medium">
+                      {formatCurrency(asset.ctx.midPx)}
+                      <div
+                        className={cn("flex items-center gap-1", {
                           "text-destructive": Number(priceChange) < 0,
                           "text-primary": Number(priceChange) > 0,
                         })}
                       >
-                        {formatPercentage(priceChange * 100)}
-                      </span>
+                        <ArrowUpRight
+                          className={cn("size-3", {
+                            "rotate-90": Number(priceChange) < 0,
+                          })}
+                        />
+                        {formatPercentage(Math.abs(priceChange) * 100)}
+                      </div>
                     </div>
                   </Button>
                 )
               })}
             </Card>
             <div className="flex flex-col gap-1">
-              <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
+              <Card className="border-border flex shrink-0 items-center gap-10 overflow-hidden border-y px-5 py-[10px]">
                 <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
-                  <PopoverTrigger className="inline-flex min-w-[120px] items-center justify-start gap-2">
-                    <img className="size-6" src={getAssetLogoHyperliquid(derivedAsset.name)} />
-                    <span className="font-semibold">{derivedAsset.name}</span>
+                  <PopoverTrigger className="inline-flex h-full min-w-[120px] items-center justify-start gap-2.5">
+                    <img className="size-8" src={getAssetLogoHyperliquid(derivedAsset.name)} />
+                    <span className="text-base font-semibold">{derivedAsset.name}-USD</span>
                     <ChevronDown className="ml-auto h-5 w-5" />
                   </PopoverTrigger>
                   <AssetsPopoverContent
@@ -1268,68 +1281,70 @@ export default function TradeClient() {
                     onClose={() => setIsAssetPopoverOpen(false)}
                   />
                 </Popover>
-                <div>
-                  <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
-                        Mark Price
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-[300px]">
-                      Latest price of futures contract
-                    </TooltipContent>
-                  </Tooltip>
-                </div>
-                <div>
-                  <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
-                        Oracle Price
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-[300px]">
-                      Real-time price from external price feed
-                    </TooltipContent>
-                  </Tooltip>
-                </div>
-                <div>
-                  <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
-                  <div className="text-muted-foreground text-xs">24h Volume</div>
-                </div>
-                <div>
-                  <div className="font-mono">{formatCurrency(derivedAsset.openInterest)}</div>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
-                        Open Interest
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-[300px]">
-                      The total outstanding position of all users on this contract
-                    </TooltipContent>
-                  </Tooltip>
-                </div>
-                <div>
-                  <div
-                    className={cn("text-foreground font-mono", {
-                      "text-destructive": Number(derivedAsset.funding) < 0,
-                      "text-primary": Number(derivedAsset.funding) > 0,
-                    })}
-                  >
-                    {(Number(derivedAsset.funding) * 100).toPrecision(3)}%
+                <div className="flex items-center gap-4">
+                  <div>
+                    <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                          Mark Price
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        Latest price of futures contract
+                      </TooltipContent>
+                    </Tooltip>
                   </div>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
-                        Funding Rate
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-[300px]">
-                      The hourly rate at which longs pay shorts (if negative, shorts pay longs)
-                    </TooltipContent>
-                  </Tooltip>
+                  <div>
+                    <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                          Oracle Price
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        Real-time price from external price feed
+                      </TooltipContent>
+                    </Tooltip>
+                  </div>
+                  <div>
+                    <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
+                    <div className="text-muted-foreground text-xs">24h Volume</div>
+                  </div>
+                  <div>
+                    <div className="font-mono">{formatCurrency(derivedAsset.openInterest)}</div>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                          Open Interest
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        The total outstanding position of all users on this contract
+                      </TooltipContent>
+                    </Tooltip>
+                  </div>
+                  <div>
+                    <div
+                      className={cn("text-foreground font-mono", {
+                        "text-destructive": Number(derivedAsset.funding) < 0,
+                        "text-primary": Number(derivedAsset.funding) > 0,
+                      })}
+                    >
+                      {(Number(derivedAsset.funding) * 100).toPrecision(3)}%
+                    </div>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                          Funding Rate
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        The hourly rate at which longs pay shorts (if negative, shorts pay longs)
+                      </TooltipContent>
+                    </Tooltip>
+                  </div>
                 </div>
               </Card>
 

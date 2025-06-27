@@ -178,7 +178,7 @@ export const datafeed: IBasicDataFeed = {
       listed_exchange: "",
       session: "24x7",
       has_intraday: true,
-      description: `${parsedSymbol.name}USD`,
+      description: `${parsedSymbol.name}-USD`,
       type: "crypto",
       pricescale: 100,
       ticker: parsedSymbol.name,
