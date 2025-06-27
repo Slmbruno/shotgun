@@ -184,7 +184,7 @@ const AccountTable = React.memo(() => {
         />
       </div>
       {activeTableTab === "openPositions" && (
-        <div className="w-full">
+        <div>
           <PositionsTable data={computedPositions} />
         </div>
       )}
@@ -194,7 +194,7 @@ const AccountTable = React.memo(() => {
         </div>
       )}
       {activeTableTab === "tradeHistory" && (
-        <div className="overflow-auto">
+        <div>
           <TradeHistoryTable data={userFills} />
         </div>
       )}
@@ -253,17 +253,17 @@ const ActionsContainer = ({
   const [activeAssetData, setActiveAssetData] = useState<hl.WsActiveAssetData>()
 
   const userAddress = useHyperliquidAddressWithFallback()
-  const exhangeClientQuery = useExchangeClient()
+  const exchangeClientQuery = useExchangeClient()
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
 
   const updateLeverageMutation = useMutation({
     mutationFn: async (args: hl.UpdateLeverageParameters) => {
-      if (!exhangeClientQuery.data) {
+      if (!exchangeClientQuery.data) {
         return
       }
 
-      await exhangeClientQuery.data.updateLeverage(args)
+      await exchangeClientQuery.data.updateLeverage(args)
     },
     onSuccess: () => {
       toast.success("Leverage updated")
@@ -623,7 +623,7 @@ const ActionsContainer = ({
           variant={intent === "long" ? "default" : "destructive"}
           disabled={!isFormValid || notEnoughMargin}
           onClick={async () => {
-            if (!exhangeClientQuery.data) {
+            if (!exchangeClientQuery.data) {
               return
             }
 
@@ -637,7 +637,7 @@ const ActionsContainer = ({
             const formattedSize = formatHyperliquidSize(size, szDecimals)
 
             try {
-              await exhangeClientQuery.data.order({
+              await exchangeClientQuery.data.order({
                 grouping: "na",
                 orders: [
                   {
