@@ -1,6 +1,5 @@
 import React from "react"
 import { useRouter } from "next/navigation"
-import { useAutoAnimate } from "@formkit/auto-animate/react"
 import { StarIcon } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -24,7 +23,6 @@ type Props = {
 }
 
 const PerpsSearchTable = ({ data, onSelect, onClose }: Props) => {
-  const [animateParent] = useAutoAnimate()
   const { formatCurrency } = useCurrencyFormatter()
 
   const router = useRouter()
@@ -56,7 +54,7 @@ const PerpsSearchTable = ({ data, onSelect, onClose }: Props) => {
             </th>
           </tr>
         </thead>
-        <tbody ref={animateParent}>
+        <tbody>
           {data?.map((entry) => {
             const priceChange =
               (Number(entry.midPx) - Number(entry.prevDayPx)) / Number(entry.midPx)
