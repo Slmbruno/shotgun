@@ -17,6 +17,7 @@ import {
   useCurrencyFormatter,
   // useMarketTokens
 } from "@shotgun/hooks"
+import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useExchangeClient, useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
 
 import AssetsPopoverContent from "../_components/AssetPopover"
@@ -55,6 +56,7 @@ import {
   infoClient,
   subscriptionClient,
 } from "~/app/trade/perps/utils"
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 
@@ -130,6 +132,7 @@ const AccountTable = React.memo(
 
     const [userFills, setUserFills] = useState<hl.WsUserFills>()
 
+    const accountQuery = useGetUserAccountQuery(apiBaseUrl)
     const userAddress = useHyperliquidAddressWithFallback()
 
     useEffect(() => {
@@ -143,6 +146,17 @@ const AccountTable = React.memo(
     }, [userAddress])
 
     const computedPositions = useComputePositions(webData2)
+
+    if (!accountQuery.data) {
+      return (
+        <div className="mt-6 flex items-center justify-center">
+          <div className="text-center">
+            <p className="mb-4">Please connect your wallet to start trading</p>
+            <LoginDialog />
+          </div>
+        </div>
+      )
+    }
 
     return (
       <div className="flex flex-col">
@@ -1304,7 +1318,7 @@ export default function TradeClient() {
               </div>
             </div>
 
-            <Card className="flex h-[400px] flex-col">
+            <Card className="h-[400px]">
               <AccountTable allMids={allMidsData} webData2={webData2} />
             </Card>
           </div>

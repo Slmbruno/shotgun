@@ -1,5 +1,12 @@
-import React, { useState } from "react"
+import React, { useMemo, useState } from "react"
 import * as hl from "@nktkas/hyperliquid"
+import {
+  createColumnHelper,
+  flexRender,
+  getCoreRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from "@tanstack/react-table"
 import { toast } from "sonner"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -19,6 +26,16 @@ import {
 } from "~/components/ui/Dialog"
 import Input from "~/components/ui/Input"
 import Slider from "~/components/ui/Slider"
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableFallback,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table-v2"
 
 import { cn } from "@shotgun/utils"
 
@@ -27,6 +44,7 @@ import {
   formatHyperliquidSize,
   getAssetLogoHyperliquid,
 } from "~/app/trade/perps/utils"
+import { env } from "~/env"
 import { ComputedPosition } from "../page.client"
 
 const MarketCloseDialog = ({
@@ -277,6 +295,8 @@ const LimitCloseDialog = ({
   )
 }
 
+const columnHelper = createColumnHelper<ComputedPosition>()
+
 export default function PositionsTable({
   data,
   allMids,
@@ -286,88 +306,167 @@ export default function PositionsTable({
 }) {
   const { formatCurrency } = useCurrencyFormatter()
 
-  return (
-    <table className="w-full">
-      <thead>
-        <tr>
-          <th className="p-2 text-left">Asset</th>
-          <th className="p-2 text-left">Type</th>
-          <th className="p-2 text-left">Size</th>
-          <th className="p-2 text-left">Position Value</th>
-          <th className="p-2 text-left">Entry Price</th>
-          <th className="p-2 text-left">Mark Price</th>
-          <th className="p-2 text-left">PNL</th>
-          <th className="p-2 text-left">Margin</th>
-          <th className="p-2 text-left">Liq. Price</th>
-          <th className="p-2 text-left">Close</th>
-          <th className="p-2 text-left">TP/SL</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((entry) => {
-          const size = Number(entry.position.szi)
-          const dir = size > 0 ? "long" : "short"
+  const columns = useMemo(() => {
+    return [
+      columnHelper.accessor("position.coin", {
+        header: "Asset",
+        cell: ({ row }) => (
+          <div className="flex items-center gap-x-2">
+            <img src={getAssetLogoHyperliquid(row.original.position.coin)} className="h-5 w-5" />
+            <div>
+              <div className="font-medium">{row.original.position.coin}</div>
+              <div className="text-muted-foreground medium text-xs">
+                {row.original.position.leverage.value}x
+              </div>
+            </div>
+          </div>
+        ),
+      }),
+      columnHelper.display({
+        header: "Type",
+        cell: ({ row }) => {
+          const dir = Number(row.original.position.szi) > 0 ? "long" : "short"
 
           return (
-            <tr key={entry.position.coin}>
-              <td className="p-2">
-                <div className="flex items-center gap-x-2">
-                  <img src={getAssetLogoHyperliquid(entry.position.coin)} className="h-5 w-5" />
-                  <div>
-                    <div className="font-medium">{entry.position.coin}</div>
-                    <div className="text-muted-foreground medium text-xs">
-                      {entry.position.leverage.value}x
-                    </div>
-                  </div>
-                </div>
-              </td>
-              <td className="p-2">
-                <Badge
-                  className="inline-flex font-semibold uppercase"
-                  variant={dir === "short" ? "destructive" : "positive"}
-                >
-                  {dir === "short" ? "Short" : "Long"}
-                </Badge>
-              </td>
-              <td className="p-2 text-[var(--side-color)]">
-                {Math.abs(size)} {entry.position.coin}
-              </td>
-              <td className="p-2">{formatCurrency(entry.position.positionValue)}</td>
-              <td className="p-2">{formatCurrency(entry.position.entryPx)}</td>
-              <td className="p-2">{formatCurrency(entry.markPrice)}</td>
-              <td
-                className={cn("p-2", {
-                  "text-destructive": Number(entry.position.unrealizedPnl) < 0,
-                  "text-primary": Number(entry.position.unrealizedPnl) > 0,
-                })}
-              >
-                {formatCurrency(entry.position.unrealizedPnl)}
-              </td>
-              <td className="p-2">{formatCurrency(entry.position.marginUsed)}</td>
-              <td className="p-2">
-                {entry.position.liquidationPx
-                  ? formatCurrency(entry.position.liquidationPx)
-                  : "N/A"}
-              </td>
-              <td className="p-2">
-                <div className="flex flex-nowrap items-center gap-x-2">
-                  <LimitCloseDialog
-                    position={entry.position}
-                    midPrice={allMids?.[entry.position.coin] ?? "0"}
-                  />
-                  <MarketCloseDialog
-                    position={entry.position}
-                    midPrice={allMids?.[entry.position.coin] ?? "0"}
-                  />
-                </div>
-              </td>
-              <td className="p-2">
-                {entry.takeProfit?.triggerPx ?? "--"} / {entry.stopLoss?.triggerPx ?? "--"}
-              </td>
-            </tr>
+            <Badge
+              className="inline-flex font-semibold uppercase"
+              variant={dir === "short" ? "destructive" : "positive"}
+            >
+              {dir === "short" ? "Short" : "Long"}
+            </Badge>
           )
-        })}
-      </tbody>
-    </table>
+        },
+      }),
+      columnHelper.accessor("position.szi", {
+        header: "Size",
+        cell: ({ row }) => {
+          return (
+            <div>
+              {Math.abs(Number(row.original.position.szi))} {row.original.position.coin}
+            </div>
+          )
+        },
+      }),
+      columnHelper.accessor("position.positionValue", {
+        header: "Position Value",
+        cell: ({ row }) => {
+          return <div>{formatCurrency(row.original.position.positionValue)}</div>
+        },
+      }),
+      columnHelper.accessor("position.entryPx", {
+        header: "Entry Price",
+        cell: ({ row }) => {
+          return <div>{formatCurrency(row.original.position.entryPx)}</div>
+        },
+      }),
+      columnHelper.accessor("markPrice", {
+        header: "Mark Price",
+        cell: ({ row }) => {
+          return <div>{formatCurrency(row.original.markPrice)}</div>
+        },
+      }),
+      columnHelper.accessor("position.unrealizedPnl", {
+        header: "PNL",
+        cell: ({ row }) => {
+          return (
+            <div
+              className={cn("p-2", {
+                "text-destructive": Number(row.original.position.unrealizedPnl) < 0,
+                "text-primary": Number(row.original.position.unrealizedPnl) > 0,
+              })}
+            >
+              {formatCurrency(row.original.position.unrealizedPnl)}
+            </div>
+          )
+        },
+      }),
+      columnHelper.accessor("position.marginUsed", {
+        header: "Margin",
+        cell: ({ row }) => {
+          return <div>{formatCurrency(row.original.position.marginUsed)}</div>
+        },
+      }),
+      columnHelper.accessor("position.liquidationPx", {
+        header: "Liq. Price",
+        cell: ({ row }) => {
+          return (
+            <div>
+              {row.original.position.liquidationPx
+                ? formatCurrency(row.original.position.liquidationPx)
+                : "N/A"}
+            </div>
+          )
+        },
+      }),
+      columnHelper.display({
+        header: "Close",
+        cell: ({ row }) => {
+          return (
+            <div className="flex flex-nowrap items-center gap-x-2">
+              <LimitCloseDialog
+                position={row.original.position}
+                midPrice={allMids?.[row.original.position.coin] ?? "0"}
+              />
+              <MarketCloseDialog
+                position={row.original.position}
+                midPrice={allMids?.[row.original.position.coin] ?? "0"}
+              />
+            </div>
+          )
+        },
+      }),
+      columnHelper.display({
+        header: "TP/SL",
+        cell: ({ row }) => {
+          return `${row.original.takeProfit?.triggerPx ?? "--"} / ${row.original.stopLoss?.triggerPx ?? "--"}`
+        },
+      }),
+    ]
+  }, [
+    // TODO: all mids can be composed inside dialogs wrappers here to avoid re-renders on the whole table
+    allMids,
+    formatCurrency,
+  ])
+
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    debugTable: env.NODE_ENV === "development",
+  })
+
+  return (
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <HeaderTableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                className="table-cell"
+                key={header.id}
+                header={header}
+                onSortClick={header.column.getToggleSortingHandler()}
+              />
+            ))}
+          </HeaderTableRow>
+        ))}
+      </TableHeader>
+      <TableBody>
+        {table.getRowModel().rows.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow key={row.id}>
+              {row.getVisibleCells().map((cell) => (
+                <TableCell key={cell.id}>
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback text="No Trades Found" colSpan={columns.length} />
+        )}
+      </TableBody>
+    </Table>
   )
 }

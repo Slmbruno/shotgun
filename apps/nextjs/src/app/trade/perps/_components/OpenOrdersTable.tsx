@@ -1,60 +1,130 @@
-import React from "react"
+import React, { useMemo } from "react"
 import * as hl from "@nktkas/hyperliquid"
+import {
+  createColumnHelper,
+  flexRender,
+  getCoreRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from "@tanstack/react-table"
 import { formatDistanceToNow } from "date-fns"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Badge } from "~/components/ui/Badge"
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableFallback,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table-v2"
 
+import { env } from "~/env"
 import { getAssetLogoHyperliquid } from "../utils"
+
+const columnHelper = createColumnHelper<hl.WsWebData2["openOrders"][number]>()
 
 export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOrders"] }) {
   const { formatCurrency } = useCurrencyFormatter()
 
-  return (
-    <table className="w-full">
-      <thead>
-        <tr>
-          <th className="p-2 text-left">Date</th>
-          <th className="p-2 text-left">Asset</th>
-          <th className="p-2 text-left">Type</th>
-          <th className="p-2 text-left">Size</th>
-          <th className="p-2 text-left">Price</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data?.map((entry) => {
+  const columns = useMemo(() => {
+    return [
+      columnHelper.accessor("timestamp", {
+        header: "Date",
+        cell: ({ row }) => (
+          <div className="flex items-center gap-x-2">
+            <div className="text-muted-foreground text-xs">
+              {formatDistanceToNow(row.original.timestamp)}
+            </div>
+          </div>
+        ),
+      }),
+      columnHelper.accessor("coin", {
+        header: "Asset",
+        cell: ({ row }) => {
           return (
-            <tr key={entry.oid}>
-              <td className="p-2">{formatDistanceToNow(entry.timestamp)} ago</td>
-              <td className="p-2">
-                <div className="flex items-center gap-x-2">
-                  <img src={getAssetLogoHyperliquid(entry.coin)} className="h-5 w-5" />
-                  <div>
-                    <div className="font-medium">{entry.coin}</div>
-                    {/* <div className="text-muted-foreground medium text-xs">
-                          {entry.position.leverage.value}x
-                        </div> */}
-                  </div>
-                </div>
-              </td>
-              <td className="p-2">
-                <Badge
-                  className="inline-flex font-semibold uppercase"
-                  variant={entry.side === "A" ? "destructive" : "positive"}
-                >
-                  {entry.side === "A" ? "Buy" : "Sell"}
-                </Badge>
-              </td>
-              <td className="p-2 text-[var(--side-color)]">
-                {entry.sz} {entry.coin}
-              </td>
-
-              <td className="p-2">{formatCurrency(entry.limitPx)}</td>
-            </tr>
+            <div className="flex items-center gap-x-2">
+              <img src={getAssetLogoHyperliquid(row.original.coin)} className="h-5 w-5" />
+              <div className="font-medium">{row.original.coin}</div>
+            </div>
           )
-        })}
-      </tbody>
-    </table>
+        },
+      }),
+      columnHelper.accessor("side", {
+        header: "Type",
+        cell: ({ row }) => {
+          return (
+            <Badge
+              className="inline-flex font-semibold uppercase"
+              variant={row.original.side === "A" ? "destructive" : "positive"}
+            >
+              {row.original.side === "A" ? "Buy" : "Sell"}
+            </Badge>
+          )
+        },
+      }),
+      columnHelper.accessor("sz", {
+        header: "Size",
+        cell: ({ row }) => {
+          return (
+            <div>
+              {row.original.sz} {row.original.coin}
+            </div>
+          )
+        },
+      }),
+      columnHelper.accessor("limitPx", {
+        header: "Price",
+        cell: ({ row }) => {
+          return <div>{formatCurrency(row.original.limitPx)}</div>
+        },
+      }),
+    ]
+  }, [formatCurrency])
+
+  const table = useReactTable({
+    data: data ?? [],
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    debugTable: env.NODE_ENV === "development",
+  })
+
+  return (
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <HeaderTableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                className="table-cell"
+                key={header.id}
+                header={header}
+                onSortClick={header.column.getToggleSortingHandler()}
+              />
+            ))}
+          </HeaderTableRow>
+        ))}
+      </TableHeader>
+      <TableBody>
+        {table.getRowModel().rows.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow key={row.id}>
+              {row.getVisibleCells().map((cell) => (
+                <TableCell key={cell.id}>
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback text="No Trades Found" colSpan={columns.length} />
+        )}
+      </TableBody>
+    </Table>
   )
 }
