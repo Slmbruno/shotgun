@@ -35,6 +35,7 @@ import TradeHistoryTable from "./_components/TradeHistoryTable"
 import PositionsTable from "~/app/trade/perps/_components/PositionsTable"
 import { Card } from "~/components/Card"
 import LoginDialog from "~/components/LoginDialog"
+import ResizableDiv from "~/components/ResizeableDiv"
 import TVChartContainer from "~/components/TVChartContainer"
 import { Badge } from "~/components/ui/Badge"
 import Button from "~/components/ui/Button"
@@ -800,6 +801,9 @@ const PRICE_TICK_CONFIGS = [
   },
 ]
 
+// more than 20 is useless as hyperliquid will only return the top 20 bids and asks
+const MAX_ORDERBOOK_ENTRIES = 15
+
 const OrderbookListing = ({ coin }: { coin: string }) => {
   const [activeTab, setActiveTab] = useState<(typeof orderbookTabs)[number]["key"]>(
     orderbookTabs[0].key
@@ -885,8 +889,8 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
       }
     }
 
-    const bidsFiltered = l2BookData.levels[0].filter((_, index) => index < 8)
-    const asksFiltered = l2BookData.levels[1].filter((_, index) => index < 8)
+    const bidsFiltered = l2BookData.levels[0].filter((_, index) => index < MAX_ORDERBOOK_ENTRIES)
+    const asksFiltered = l2BookData.levels[1].filter((_, index) => index < MAX_ORDERBOOK_ENTRIES)
 
     let bidsSizeAcc = 0
     let bidsNumberAcc = 0
@@ -1000,7 +1004,7 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
             </div>
           </div>
 
-          <div>
+          <div className="flex-1 overflow-y-auto">
             {asks.map((entry, index) => (
               <div
                 key={index}
@@ -1042,7 +1046,7 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
               </div>
             </div>
           )}
-          <div className="py-1">
+          <div className="flex-1 overflow-y-auto py-1">
             {bids.map((entry, index) => (
               <div
                 key={index}
@@ -1348,15 +1352,23 @@ export default function TradeClient() {
                 </div>
               </Card>
 
-              <div className="flex h-[550px] gap-1 overflow-hidden">
-                <Card className="flex-1">
-                  <TVChartContainer symbolName={`${derivedAsset.name}:${userAddress}`} />
-                </Card>
+              {/* 890 is somewhat of a magic number here which represents the entries orderbook is displaying without scrolling */}
+              <ResizableDiv
+                initialHeight={550}
+                minHeight={200}
+                maxHeight={890}
+                persistKey="trade-perps"
+              >
+                <div className="flex h-full gap-1">
+                  <Card className="flex-1">
+                    <TVChartContainer symbolName={`${derivedAsset.name}:${userAddress}`} />
+                  </Card>
 
-                <Card className="flex h-full w-[310px] flex-col overflow-hidden">
-                  <OrderbookListing coin={derivedAsset.name} />
-                </Card>
-              </div>
+                  <Card className="flex h-full w-[310px] flex-col overflow-hidden">
+                    <OrderbookListing coin={derivedAsset.name} />
+                  </Card>
+                </div>
+              </ResizableDiv>
             </div>
 
             <Card className="h-[400px]">

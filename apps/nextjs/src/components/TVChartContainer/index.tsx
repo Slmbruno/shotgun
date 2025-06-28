@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react"
 
-// import { useScreenLayout } from "~/hooks/use-screen-layout"
-
 import type {
   ChartingLibraryWidgetOptions,
   IChartingLibraryWidget,
@@ -22,8 +20,6 @@ export default function TVChartContainer({
   const [widgetState, setWidgetState] = useState<IChartingLibraryWidget>()
 
   const defaultInterval = (spot ? "1" : "60") as ResolutionString
-
-  // const { isMobile } = useScreenLayout()
 
   useEffect(() => {
     return () => {
@@ -73,14 +69,11 @@ export default function TVChartContainer({
               "header_settings",
               "header_undo_redo",
             ],
-            // enabled_features: isMobile ? ["hide_left_toolbar_by_default"] : [],
-            enabled_features: [],
+            enabled_features: ["timeframes_toolbar"],
             overrides: {
               // https://www.tradingview.com/charting-library-docs/latest/customization/styles/
               "paneProperties.background": "#000",
               "paneProperties.backgroundType": "solid",
-              // "mainSeriesProperties.candleStyle.upColor": "#A1F4EF",
-              // "mainSeriesProperties.candleStyle.downColor": "#EF5177",
               "mainSeriesProperties.candleStyle.drawBorder": false,
             },
             custom_css_url: "/tradingview.css",
