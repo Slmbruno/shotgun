@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { StarIcon } from "lucide-react"
 
@@ -9,25 +9,43 @@ import { Badge } from "~/components/ui/Badge"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
+import { getAssetLogoHyperliquid } from "~/app/trade/perps/utils"
 import { useFavoriteAssets, useHyperliquidMetaQuery } from "../../../perps/page.client"
-
-//TODO: duplicated
-const getAssetLogoHyperliquid = (name: string) => {
-  return `https://app.hyperliquid.xyz/coins/${name}.svg`
-}
 
 type Props = {
   data: ReturnType<typeof useHyperliquidMetaQuery>["data"]
+  searchTerm: string
   onSelect?: (coin: string) => void
   onClose: () => void
 }
 
-const PerpsSearchTable = ({ data, onSelect, onClose }: Props) => {
+const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const router = useRouter()
 
   const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
+
+  const parsedData = useMemo(() => {
+    if (!data) return []
+
+    return data
+      .filter((entry) => {
+        return !entry.isDelisted && entry.name.toLowerCase().includes(searchTerm.toLowerCase())
+      })
+      .map((entry) => ({ ...entry, isFavorite: favoriteAssets.includes(entry.name) }))
+      .sort((a, b) => {
+        if (a.isFavorite && !b.isFavorite) {
+          return -1
+        }
+
+        if (!a.isFavorite && b.isFavorite) {
+          return 1
+        }
+
+        return Number(b.oraclePx) - Number(a.oraclePx)
+      })
+  }, [favoriteAssets, data, searchTerm])
 
   return (
     <div className="max-h-[400px] overflow-auto">
@@ -55,7 +73,7 @@ const PerpsSearchTable = ({ data, onSelect, onClose }: Props) => {
           </tr>
         </thead>
         <tbody>
-          {data?.map((entry) => {
+          {parsedData.map((entry) => {
             const priceChange =
               (Number(entry.midPx) - Number(entry.prevDayPx)) / Number(entry.midPx)
 

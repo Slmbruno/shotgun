@@ -28,7 +28,7 @@ import {
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useExchangeClient, useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
 
-import AssetsPopoverContent from "../_components/AssetPopover"
+import AssetPopover from "../_components/AssetPopover"
 import FundingHistoryTable from "./_components/FundingHistoryTable"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import TradeHistoryTable from "./_components/TradeHistoryTable"
@@ -1158,7 +1158,6 @@ export default function TradeClient() {
 
   const [mobileView, setMobileView] = useState<"markets" | "trade">("markets")
 
-  const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
   const [favoriteAssets] = useFavoriteAssets()
 
   const userAddress = useHyperliquidAddressWithFallback()
@@ -1272,19 +1271,13 @@ export default function TradeClient() {
             </Card>
             <div className="flex flex-col gap-1">
               <Card className="border-border flex shrink-0 items-center gap-10 overflow-hidden border-y px-5 py-[10px]">
-                <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
-                  <PopoverTrigger className="inline-flex h-full min-w-[120px] items-center justify-start gap-2.5">
+                <AssetPopover selectedTab={TraderType.PERPS} onSelect={setSelectedAsset}>
+                  <button className="inline-flex h-full min-w-[120px] items-center justify-start gap-2.5">
                     <img className="size-8" src={getAssetLogoHyperliquid(derivedAsset.name)} />
                     <span className="text-base font-semibold">{derivedAsset.name}-USD</span>
                     <ChevronDown className="ml-auto h-5 w-5" />
-                  </PopoverTrigger>
-                  <AssetsPopoverContent
-                    selectedTab={TraderType.PERPS}
-                    key={String(isAssetPopoverOpen)}
-                    onSelect={setSelectedAsset}
-                    onClose={() => setIsAssetPopoverOpen(false)}
-                  />
-                </Popover>
+                  </button>
+                </AssetPopover>
                 <div className="flex items-center gap-4">
                   <div>
                     <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
@@ -1388,21 +1381,15 @@ export default function TradeClient() {
       ) : (
         <div>
           <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
-            <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
-              <div className="flex-1">
-                <PopoverTrigger className="inline-flex min-w-[120px] items-center justify-start gap-2">
+            <div className="flex-1">
+              <AssetPopover selectedTab={TraderType.PERPS} onSelect={setSelectedAsset}>
+                <button className="inline-flex min-w-[120px] items-center justify-start gap-2">
                   <img className="size-6" src={getAssetLogoHyperliquid(derivedAsset.name)} />
                   <span className="font-semibold">{derivedAsset.name}</span>
                   <ChevronDown className="ml-auto h-5 w-5" />
-                </PopoverTrigger>
-              </div>
-              <AssetsPopoverContent
-                selectedTab={TraderType.PERPS}
-                key={String(isAssetPopoverOpen)}
-                onSelect={setSelectedAsset}
-                onClose={() => setIsAssetPopoverOpen(false)}
-              />
-            </Popover>
+                </button>
+              </AssetPopover>
+            </div>
             <div className="flex-1">
               <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
               <div className="text-muted-foreground text-xs">Mark Price</div>

@@ -33,7 +33,7 @@ import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
 import { useGetTokenInfo } from "@shotgun/hooks/trade"
 import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
-import AssetsPopoverContent from "../_components/AssetPopover"
+import AssetPopover from "../_components/AssetPopover"
 import { Button, Image, Separator, Skeleton } from "../../../components/ui"
 import BuySellWidget from "./_components/BuySellWidget"
 import Tables from "./_components/Tables"
@@ -46,7 +46,6 @@ import Loader from "~/components/Loader"
 import { Cell } from "~/components/tableCells"
 import TVChartContainer from "~/components/TVChartContainer"
 import CopyButton from "~/components/ui/CopyButton"
-import { Popover, PopoverTrigger } from "~/components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
@@ -128,7 +127,6 @@ function SpotTradingPage() {
   )
 
   const [showTokenInfo, setShowTokenInfo] = useState(true)
-  const [isAssetPopoverOpen, setIsAssetPopoverOpen] = useState(false)
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
@@ -216,115 +214,106 @@ function SpotTradingPage() {
           <section id="left" className="flex max-h-screen flex-1 flex-col gap-1 overflow-auto">
             <div className="border-border bg-card scrollbar-hide flex w-full items-center justify-between overflow-x-scroll rounded-md border p-2">
               <div className="flex items-center gap-10">
-                <Popover open={isAssetPopoverOpen} onOpenChange={setIsAssetPopoverOpen}>
-                  <PopoverTrigger asChild>
-                    <div className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
-                      <div className="relative size-10">
-                        <Image
-                          src={token?.metadata.image ?? undefined}
-                          alt=""
-                          width={36}
-                          height={36}
-                          className="border-border absolute-center size-9 rounded-full border"
-                        />
-                        {token?.pool.market && (
-                          <>
-                            <CurveIndicator
-                              size={40}
-                              opacity={0.6}
-                              borderSize={3}
-                              colors={colorMap[getMarketDef(token.pool.market)]}
-                              percent={token.pool.curve_percent ?? 0}
-                            />
+                <AssetPopover selectedTab={TraderType.SPOT}>
+                  <div className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
+                    <div className="relative size-10">
+                      <Image
+                        src={token?.metadata.image ?? undefined}
+                        alt=""
+                        width={36}
+                        height={36}
+                        className="border-border absolute-center size-9 rounded-full border"
+                      />
+                      {token?.pool.market && (
+                        <>
+                          <CurveIndicator
+                            size={40}
+                            opacity={0.6}
+                            borderSize={3}
+                            colors={colorMap[getMarketDef(token.pool.market)]}
+                            percent={token.pool.curve_percent ?? 0}
+                          />
 
-                            <Image
-                              alt=""
-                              src={marketImageMap[getMarketDef(token.pool.market)]}
-                              className="border-border absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
-                            />
-                          </>
-                        )}
-                      </div>
-
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-1.5">
-                          <p className="text-base font-medium">{token?.metadata.symbol}</p>
-                          <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
-                          <CopyButton text={tokenAddress} size={12} />
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <p className="text-positive-foreground">
-                            {getTimeDifference(Number(token?.metadata.created_time))}
-                          </p>
-                          <div className="flex items-center gap-1.5">
-                            <a
-                              onClick={(e) => e.stopPropagation()}
-                              target="_blank"
-                              rel="noopener,noreferer"
-                              href={`https://pump.fun/coin/${tokenAddress}`}
-                            >
-                              <Pill className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                            </a>
-                            {token?.metadata.twitter && (
-                              <a
-                                onClick={(e) => e.stopPropagation()}
-                                target="_blank"
-                                rel="noopener,noreferer"
-                                href={token.metadata.twitter}
-                              >
-                                <Image
-                                  src="/X.svg"
-                                  alt=""
-                                  width={16}
-                                  height={16}
-                                  className="stroke-muted-foreground hover:stroke-foreground size-2.5"
-                                />
-                              </a>
-                            )}
-                            {token?.metadata.telegram && (
-                              <a
-                                onClick={(e) => e.stopPropagation()}
-                                target="_blank"
-                                rel="noopener,noreferer"
-                                href={token.metadata.telegram}
-                              >
-                                <Telescope className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                              </a>
-                            )}
-                            {token?.metadata.website && (
-                              <a
-                                target="_blank"
-                                rel="noopener,noreferer"
-                                href={token.metadata.website}
-                              >
-                                <Globe className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                              </a>
-                            )}
-
-                            <a
-                              onClick={(e) => e.stopPropagation()}
-                              target="_blank"
-                              rel="noopener,noreferer"
-                              className="text-muted-foreground! group group-hover:text-foreground! flex items-center text-xs"
-                              href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
-                            >
-                              <Search className="group-hover:stroke-foreground size-2.5" /> CA
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-
-                      <ChevronDown />
+                          <Image
+                            alt=""
+                            src={marketImageMap[getMarketDef(token.pool.market)]}
+                            className="border-border absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
+                          />
+                        </>
+                      )}
                     </div>
-                  </PopoverTrigger>
 
-                  {isAssetPopoverOpen && (
-                    <AssetsPopoverContent
-                      selectedTab={TraderType.SPOT}
-                      onClose={() => setIsAssetPopoverOpen(false)}
-                    />
-                  )}
-                </Popover>
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-1.5">
+                        <p className="text-base font-medium">{token?.metadata.symbol}</p>
+                        <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
+                        <CopyButton text={tokenAddress} size={12} />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <p className="text-positive-foreground">
+                          {getTimeDifference(Number(token?.metadata.created_time))}
+                        </p>
+                        <div className="flex items-center gap-1.5">
+                          <a
+                            onClick={(e) => e.stopPropagation()}
+                            target="_blank"
+                            rel="noopener,noreferer"
+                            href={`https://pump.fun/coin/${tokenAddress}`}
+                          >
+                            <Pill className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                          </a>
+                          {token?.metadata.twitter && (
+                            <a
+                              onClick={(e) => e.stopPropagation()}
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              href={token.metadata.twitter}
+                            >
+                              <Image
+                                src="/X.svg"
+                                alt=""
+                                width={16}
+                                height={16}
+                                className="stroke-muted-foreground hover:stroke-foreground size-2.5"
+                              />
+                            </a>
+                          )}
+                          {token?.metadata.telegram && (
+                            <a
+                              onClick={(e) => e.stopPropagation()}
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              href={token.metadata.telegram}
+                            >
+                              <Telescope className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                            </a>
+                          )}
+                          {token?.metadata.website && (
+                            <a
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              href={token.metadata.website}
+                            >
+                              <Globe className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                            </a>
+                          )}
+
+                          <a
+                            onClick={(e) => e.stopPropagation()}
+                            target="_blank"
+                            rel="noopener,noreferer"
+                            className="text-muted-foreground! group group-hover:text-foreground! flex items-center text-xs"
+                            href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
+                          >
+                            <Search className="group-hover:stroke-foreground size-2.5" /> CA
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    <ChevronDown />
+                  </div>
+                </AssetPopover>
 
                 <div className="flex items-center gap-5">
                   <div className="text-xs">

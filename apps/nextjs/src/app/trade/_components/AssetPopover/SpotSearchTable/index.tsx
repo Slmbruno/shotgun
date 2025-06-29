@@ -25,12 +25,13 @@ import { columns } from "./columns"
 const pageSize = 20
 
 type Props = {
-  tableData: TrendingToken[]
+  tableData?: TrendingToken[]
+  searchTerm: string
   isLoading: boolean
   onClose: () => void
 }
 
-const SpotSearchTable = ({ tableData, isLoading, onClose }: Props) => {
+const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose }: Props) => {
   const router = useRouter()
 
   const data = useMemo(() => {
@@ -38,8 +39,20 @@ const SpotSearchTable = ({ tableData, isLoading, onClose }: Props) => {
       return Array(pageSize).fill({}) as TrendingToken[]
     }
 
-    return tableData
-  }, [isLoading, tableData])
+    if (!tableData) return []
+
+    const searchTermLower = searchTerm.toLowerCase()
+
+    if (!searchTermLower) return tableData
+
+    return tableData.filter((entry) => {
+      return (
+        entry.metadata.symbol.toLowerCase().includes(searchTermLower) ||
+        entry.metadata.name.toLowerCase().includes(searchTermLower) ||
+        entry.address.toLowerCase().includes(searchTermLower)
+      )
+    })
+  }, [isLoading, searchTerm, tableData])
 
   const columnsData = useMemo(
     () =>
