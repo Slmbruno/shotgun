@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Shotgun - Your Crypto Trading Terminal",
+  title: "Shotgun.fun - Your Crypto Trading Terminal",
   description:
     "Discover top traders, copy trade them and invest in the next moonshots. Join now and get cashback on every trade. Low fees, fast execution trading bot.",
   keywords: [
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     siteName: "Shotgun.fun",
     title: "Shotgun.fun",
     description: "Shotgun.fun",
-    url: "https://app.shotgun.fun",
-    images: [{ url: "https://app.shotgun.fun/Thumbnail.jpg" }],
+    url: "https://shotgun.fun",
+    images: [{ url: "https://shotgun.fun/Thumbnail.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     description: "Shotgun.fun",
     creator: "@shotgundotfun",
     site: SOCIAL_LINKS.TWITTER,
-    images: [{ url: "https://app.shotgun.fun/Thumbnail.jpg" }],
+    images: [{ url: "https://shotgun.fun/Thumbnail.jpg" }],
   },
   icons: [
     {
