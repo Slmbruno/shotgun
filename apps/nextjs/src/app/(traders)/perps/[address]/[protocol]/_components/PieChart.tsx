@@ -106,40 +106,48 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
   }
 
   return (
-    <div className="relative flex flex-1 gap-3">
-      <div className="relative my-auto grid size-20">
-        {isLoading ? (
-          <Loader contained />
-        ) : (
-          <HighchartsReact highcharts={Highcharts} options={options} />
-        )}
+    <div className="w-full">
+      <div className="flex w-full justify-end">
+        <p className="text-muted-foreground w-1/2 text-center text-xs font-medium">
+          Token Allocation
+        </p>
       </div>
 
-      <div className="my-auto grid h-fit w-full flex-2 grid-cols-2 justify-center gap-x-3 gap-y-2">
-        {isLoading ? (
-          Array.from({ length: 6 }).map((_, index) => (
-            <Skeleton key={index} className="flex h-4 w-full" />
-          ))
-        ) : data.length === 0 ? (
-          <>
-            {Array(6 - data.length)
-              .fill({})
-              .map((_, index) => (
-                <AssetIndicator key={index} />
-              ))}
-          </>
-        ) : (
-          data.map((asset, index) => (
-            <AssetIndicator
-              key={index}
-              label={asset.label}
-              color={COLORS[index]}
-              percentage={formatPercentage(
-                Number(asset.y) !== 0 ? (Number(asset.y) / totalValue) * 100 : 0
-              )}
-            />
-          ))
-        )}
+      <div className="relative flex flex-1 gap-3">
+        <div className="my-auto grid h-fit flex-1 grid-cols-1 justify-center gap-x-3 gap-y-2">
+          {isLoading ? (
+            Array.from({ length: 6 }).map((_, index) => (
+              <Skeleton key={index} className="flex h-4 w-full" />
+            ))
+          ) : data.length === 0 ? (
+            <>
+              {Array(6 - data.length)
+                .fill({})
+                .map((_, index) => (
+                  <AssetIndicator key={index} />
+                ))}
+            </>
+          ) : (
+            data.map((asset, index) => (
+              <AssetIndicator
+                key={index}
+                label={asset.label}
+                color={COLORS[index]}
+                percentage={formatPercentage(
+                  Number(asset.y) !== 0 ? (Number(asset.y) / totalValue) * 100 : 0
+                )}
+              />
+            ))
+          )}
+        </div>
+
+        <div className="relative my-auto grid size-32 flex-1">
+          {isLoading ? (
+            <Loader contained />
+          ) : (
+            <HighchartsReact highcharts={Highcharts} options={options} />
+          )}
+        </div>
       </div>
     </div>
   )

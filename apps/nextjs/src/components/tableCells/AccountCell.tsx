@@ -29,7 +29,7 @@ const AccountCell = ({ data, size }: Props) => {
       <UserAvatar
         size={size}
         address={data.wallet_address}
-        volume={isPerp ? data.avg_volume : data.avg_order}
+        volume={isPerp ? data.avg_volume : data.avg_buy_amount}
         hasOpenTrade={isPerp ? data.has_open_trade : false}
       />
 

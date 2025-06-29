@@ -3,11 +3,15 @@
 import React from "react"
 import { useParams } from "next/navigation"
 
+import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
+
 import PortfolioStats from "~/app/(traders)/perps/[address]/[protocol]/_components/PortfolioStats"
+import SpotPortfolioStats from "~/app/portfolio/spot/_components/SpotPortfolioStats"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
 import { ChainKeys } from "@shotgun/types/chains"
 
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import SpotTraderStats from "./SpotTraderStats"
 
@@ -16,10 +20,14 @@ const SpotTraderOverview = () => {
 
   const isDesktop = useIsDesktop()
 
+  const statsQuery = useSpotPortfolioQuery(solanaApiBaseUrl, address)
+
   if (isDesktop) {
     return (
       <div className="mb-2 grid w-full grid-cols-2 gap-2">
-        <SpotTraderStats address={address} />
+        {/* <SpotTraderStats address={address} /> */}
+
+        <SpotPortfolioStats summary={statsQuery.data?.summary} isLoading={statsQuery.isLoading} />
 
         <PortfolioStats traderAddress={address} chains={[ChainKeys.SOLANA]} />
       </div>

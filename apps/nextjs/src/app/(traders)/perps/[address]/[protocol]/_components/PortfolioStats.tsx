@@ -1,4 +1,5 @@
 import React, { useMemo } from "react"
+import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
@@ -32,7 +33,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
     const parsedData = Object.entries(walletBalances || {}).map(([_, value]) => {
       const usdValue = value.price * Number(value.balance)
 
-      return { denom: value.metadata.symbol, usdValue, amount: Number(value.balance) }
+      return { denom: value.metadata?.symbol, usdValue, amount: Number(value.balance) }
     })
 
     const totalAssetsValue = parsedData.reduce((acc, curr) => acc + curr.usdValue, 0)
@@ -57,6 +58,10 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
           <div className="mb-3 flex items-center justify-between font-medium whitespace-nowrap">
             <div className="flex items-center gap-2">
               <p className="text-base font-medium">Portfolio</p>
+              <div className="text-muted-foreground flex items-center gap-1 text-xs opacity-60">
+                <p>by Pulsar Finance</p>
+                <ArrowUpRight className="size-3" />
+              </div>
             </div>
 
             <div className="flex items-center gap-1">
@@ -84,11 +89,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
 
           <Separator className="my-4" />
 
-          <div>
-            <p className="text-muted-foreground text-xs font-medium">Token Allocation</p>
-
-            <PieChart data={tokenData} totalValue={totalAssetsValue} isLoading={isLoading} />
-          </div>
+          <PieChart data={tokenData} totalValue={totalAssetsValue} isLoading={isLoading} />
         </div>
       </CardContent>
     </Card>

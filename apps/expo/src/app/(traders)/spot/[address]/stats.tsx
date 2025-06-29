@@ -58,7 +58,7 @@ const SpotPage = () => {
     tier: SpotTier.WEEK,
   })
 
-  const tag = getSpotTag(spotAddressStatsQuery.data?.avg_order ?? 0)
+  const tag = getSpotTag(spotAddressStatsQuery.data?.avg_buy_amount ?? 0)
 
   return (
     <ScrollView style={{ marginTop: headerHeight }} className="bg-background h-full p-3">
@@ -168,7 +168,9 @@ const SpotPage = () => {
           <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
             <Text className="text-[#ABAEB9]">Avg. Order</Text>
             <Text>
-              {formatCurrency(spotAddressStatsQuery.data?.avg_order ?? null, { abbreviate: true })}
+              {formatCurrency(spotAddressStatsQuery.data?.avg_buy_amount ?? null, {
+                abbreviate: true,
+              })}
             </Text>
           </View>
 

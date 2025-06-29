@@ -1,56 +1,46 @@
 "use client"
 
-import React from "react"
-// import { usePathname } from "next/navigation"
+import React, { useMemo } from "react"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
+
+import useSpotWalletData from "../_hooks/useSpotWalletData"
 
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-// import { env } from "~/env"
+import TokenHoldingsTable from "./TokenHoldingsTable"
 import TokenPerformanceTable from "./TokenPerformanceTable"
 import TraderActivityTable from "./TraderActivityTable"
 
-const tabs = ["Token Performance", "Trader Activity"] as const
+const tabs = ["Token Holdings", "Token Performance", "Trader Activity"] as const
 
-const SpotTraderTabs = () => {
+const SpotTraderTabs = ({ address }: { address: string }) => {
   const [tab, setTab] = useQueryState(
     "tab",
-    parseAsStringLiteral(tabs).withDefault("Token Performance")
+    parseAsStringLiteral(tabs).withDefault("Token Holdings")
   )
 
   const isDesktop = useIsDesktop()
 
-  // const pathname = usePathname()
+  // Lift data fetching to parent to avoid re-fetching on tab switches
+  const walletData = useSpotWalletData(address)
 
-  // if (pathname.includes("my-wallet")) {
-  //   tabs.push("Deposit / Withdrawal", "Transaction History")
-  // }
-  // if (env.NEXT_PUBLIC_DEV_ENV === "true") {
-  //   tabs.push("Trader Stats", "Related Wallets", "Copy Trade")
-  // }
-
-  const renderSelectedTab = () => {
-    switch (tab) {
-      case "Token Performance":
-        return <TokenPerformanceTable />
-      case "Trader Activity":
-        return <TraderActivityTable />
-      default:
-        return (
-          <div className="text-muted-foreground grid size-full place-content-center rounded-lg bg-white/[0.02]">
-            Unavailable
-          </div>
-        )
-    }
-  }
+  // Memoize the table components to prevent re-creation on every render
+  const tableComponents = useMemo(
+    () => ({
+      "Token Holdings": <TokenHoldingsTable walletData={walletData} />,
+      "Token Performance": <TokenPerformanceTable walletData={walletData} />,
+      "Trader Activity": <TraderActivityTable />,
+    }),
+    [walletData]
+  )
 
   const Wrapper = isDesktop ? TableWrapper : "div"
 
   return (
-    <Wrapper className="flex min-h-0 flex-1 flex-col">
-      <div className="border-b border-white/[0.03]">
+    <Wrapper className="bg-foreground/[0.01]! flex min-h-0 flex-1 flex-col">
+      <div className="bg-card border-b border-white/[0.03]">
         <MainTab
           role="spot-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit lg:overflow-hidden"
@@ -60,7 +50,7 @@ const SpotTraderTabs = () => {
         />
       </div>
 
-      {renderSelectedTab()}
+      {tableComponents[tab]}
     </Wrapper>
   )
 }

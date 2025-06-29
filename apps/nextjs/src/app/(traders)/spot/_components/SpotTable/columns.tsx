@@ -20,7 +20,11 @@ export const columns = [
   columnHelper.display({
     header: "Avg. Order",
     cell: ({ row }) => (
-      <Cell colorCoded={false} value={row.original.avg_order} className="text-muted-foreground" />
+      <Cell
+        colorCoded={false}
+        value={row.original.avg_buy_amount}
+        className="text-muted-foreground"
+      />
     ),
   }),
   columnHelper.display({

@@ -22,9 +22,9 @@ const useBuySellTokens = (swapWallet: string) => {
     () =>
       Object.entries(tokenBalances ?? {}).map(([address, token]) => ({
         address,
-        name: token.metadata.name ?? token.metadata["name:"],
-        denom: token.metadata.symbol,
-        image: decodeURIComponent(token.metadata.image),
+        name: token.metadata?.name ?? token.metadata?.["name:"] ?? "",
+        denom: token.metadata?.symbol ?? "",
+        image: decodeURIComponent(token.metadata?.image ?? ""),
         price: token.price,
         amount: Number(token.balance),
         price_change_24h: null,

@@ -41,9 +41,9 @@ const Cell = ({
       <span
         className={cn(
           {
-            "text-destructive-foreground": numberValue < 0,
+            "text-destructive": numberValue < 0,
             "text-muted-foreground": numberValue === 0,
-            "text-positive-foreground": numberValue > 0,
+            "text-positive": numberValue > 0,
           },
           className
         )}

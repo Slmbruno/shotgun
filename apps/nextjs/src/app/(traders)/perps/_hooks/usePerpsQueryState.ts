@@ -1,4 +1,3 @@
-import { usePathname } from "next/navigation"
 import {
   parseAsArrayOf,
   parseAsBoolean,
@@ -18,13 +17,9 @@ export const perpsSortArray = ["roi", "pnl", "trade_count", "win_rate"] as const
 export type PerpsSortType = (typeof perpsSortArray)[number]
 
 const usePerpsQueryState = () => {
-  const pathname = usePathname()
-
-  const isSpot = pathname.includes("spot")
-
   return useQueryStates({
     tab: parseAsStringLiteral(["discovery", "favorites"]).withDefault("discovery"),
-    tier: parseAsStringEnum(Object.values(Tier)).withDefault(isSpot ? Tier.WEEK : Tier.ALL_TIME),
+    tier: parseAsStringEnum(Object.values(Tier)).withDefault(Tier.ALL_TIME),
     openOrders: parseAsBoolean.withDefault(false),
     protocols: parseAsArrayOf(parseAsStringEnum(envEnabledProtocols)).withDefault(
       envEnabledProtocols

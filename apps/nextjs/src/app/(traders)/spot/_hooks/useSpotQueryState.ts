@@ -18,7 +18,7 @@ const useSpotQueryState = () => {
     tab: parseAsStringLiteral(["discovery", "favorites"]).withDefault("discovery"),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(50),
-    tier: parseAsStringLiteral(Object.values(SpotTier)).withDefault(SpotTier.WEEK),
+    tier: parseAsStringLiteral(Object.values(SpotTier)).withDefault(SpotTier.ALL_TIME),
     sortBy: parseAsStringLiteral(spotSortArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })

@@ -97,10 +97,10 @@ const Swap = () => {
 
     return {
       sellTokenAmount: sellToken
-        ? Number(balances.find((token) => token.metadata.symbol === sellToken.denom)?.balance ?? 0)
+        ? Number(balances.find((token) => token.metadata?.symbol === sellToken.denom)?.balance ?? 0)
         : 0,
       buyTokenAmount: buyToken
-        ? Number(balances.find((token) => token.metadata.symbol === buyToken.denom)?.balance ?? 0)
+        ? Number(balances.find((token) => token.metadata?.symbol === buyToken.denom)?.balance ?? 0)
         : 0,
     }
   }, [sellToken, buyToken, walletBalances])

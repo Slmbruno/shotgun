@@ -179,4 +179,5 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
     </>
   )
 }
+
 export default TraderActivityTable

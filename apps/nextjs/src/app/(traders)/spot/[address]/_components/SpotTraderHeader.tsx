@@ -60,7 +60,7 @@ const SpotTraderHeader = () => {
             favoriteUser={favoriteUser}
             statsQuery={spotAddressStatsQuery}
             favoritesQuery={favoritesQuery}
-            volumeField="avg_order"
+            volumeField="avg_buy_amount"
           />
 
           <Separator orientation="vertical" className="h-4" />
@@ -122,7 +122,7 @@ const SpotTraderHeader = () => {
           favoriteUser={favoriteUser}
           statsQuery={spotAddressStatsQuery}
           favoritesQuery={favoritesQuery}
-          volumeField="avg_order"
+          volumeField="avg_buy_amount"
         />
 
         <TraderOptions />

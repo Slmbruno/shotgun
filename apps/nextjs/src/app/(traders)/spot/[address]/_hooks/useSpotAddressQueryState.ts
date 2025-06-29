@@ -4,7 +4,7 @@ import { SpotTier } from "@shotgun/types"
 
 const useSpotAddressQueryState = () => {
   return useQueryStates({
-    tier: parseAsStringEnum(Object.values(SpotTier)).withDefault(SpotTier.WEEK),
+    tier: parseAsStringEnum(Object.values(SpotTier)).withDefault(SpotTier.ALL_TIME),
   })
 }
 

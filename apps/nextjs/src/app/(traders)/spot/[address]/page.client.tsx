@@ -1,0 +1,24 @@
+"use client"
+
+import React from "react"
+import { useParams } from "next/navigation"
+
+import SpotTraderHeader from "./_components/SpotTraderHeader"
+import SpotTraderOverview from "./_components/SpotTraderOverview"
+import SpotTraderTabs from "./_components/SpotTraderTabs"
+
+const SpotTraderPageClient = () => {
+  const { address } = useParams<{ address: string }>()
+
+  return (
+    <div className="mx-auto flex size-full max-w-[1550px] flex-col gap-2 pt-4 lg:gap-0 lg:p-5">
+      <SpotTraderHeader />
+
+      <SpotTraderOverview />
+
+      <SpotTraderTabs address={address} />
+    </div>
+  )
+}
+
+export default SpotTraderPageClient

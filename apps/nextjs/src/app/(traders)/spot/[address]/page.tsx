@@ -1,17 +1,15 @@
 import React from "react"
 import { Metadata } from "next"
 
-import SpotTraderHeader from "./_components/SpotTraderHeader"
-import SpotTraderOverview from "./_components/SpotTraderOverview"
-import SpotTraderTabs from "./_components/SpotTraderTabs"
-
 import { formatAddress } from "@shotgun/utils/format"
 
-type Props = {
-  params: Promise<{ address: string }>
-}
+import SpotTraderPageClient from "./page.client"
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ address: string }>
+}): Promise<Metadata> {
   const address = (await params).address
 
   return {
@@ -20,15 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const SpotTraderPage = () => {
-  return (
-    <div className="mx-auto flex size-full max-w-6xl flex-col gap-2 pt-4 lg:gap-0 lg:p-5">
-      <SpotTraderHeader />
-
-      <SpotTraderOverview />
-
-      <SpotTraderTabs />
-    </div>
-  )
+  return <SpotTraderPageClient />
 }
 
 export default SpotTraderPage

@@ -60,7 +60,11 @@ const SpotCard = ({ data }: Props) => {
         }}
       >
         <div className="flex items-center gap-1">
-          <UserAvatar address={data.wallet_address} volume={data.avg_order} hasOpenTrade={false} />
+          <UserAvatar
+            address={data.wallet_address}
+            volume={data.avg_buy_amount}
+            hasOpenTrade={false}
+          />
 
           <button
             className="group flex items-center gap-1 truncate lg:gap-2"
@@ -84,7 +88,7 @@ const SpotCard = ({ data }: Props) => {
       <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
           <p className="text-muted-foreground text-xs whitespace-nowrap">Avg Order</p>
-          <p>{formatAmount(data.avg_order, { abbreviate: true })}</p>
+          <p>{formatAmount(data.avg_buy_amount, { abbreviate: true })}</p>
         </div>
 
         <div className="flex items-center gap-2">

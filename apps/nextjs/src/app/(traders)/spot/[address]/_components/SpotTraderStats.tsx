@@ -24,7 +24,7 @@ import {
 import { SpotTier, spotTierLabelMap, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { cn, getTimeDifference } from "@shotgun/utils"
-import { formatPercentage } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
 
@@ -152,15 +152,25 @@ const SpotTraderStats = ({ address }: { address: string }) => {
                   <Skeleton className="flex h-4 w-32" />
                 ) : (
                   <div className="flex items-end">
-                    <p className="pr-2">{Number(statsQuery.data?.total_trades)} </p>
+                    <p className="pr-2">
+                      {formatAmount(
+                        Number(statsQuery.data?.number_buys) +
+                          Number(statsQuery.data?.number_sells),
+                        { decimals: 0 }
+                      )}{" "}
+                    </p>
                     <p className="text-xxs text-muted-foreground">
                       <span className="text-positive-foreground">
-                        {statsQuery.data?.number_buys}
+                        {formatAmount(statsQuery.data?.number_buys, {
+                          decimals: 0,
+                        })}
                       </span>
                       {" / "}
                       <span className="text-destructive-foreground">
                         {" "}
-                        {statsQuery.data?.number_sells}
+                        {formatAmount(statsQuery.data?.number_sells, {
+                          decimals: 0,
+                        })}
                       </span>
                     </p>
                   </div>
@@ -213,7 +223,9 @@ const SpotTraderStats = ({ address }: { address: string }) => {
               {statsQuery.isLoading ? (
                 <Skeleton className="flex h-4 w-full" />
               ) : (
-                <p className="font-semibold">{formatCurrency(statsQuery.data?.avg_order ?? 0)}</p>
+                <p className="font-semibold">
+                  {formatCurrency(statsQuery.data?.avg_buy_amount ?? 0)}
+                </p>
               )}
             </div>
 
@@ -230,15 +242,6 @@ const SpotTraderStats = ({ address }: { address: string }) => {
                     <span>--/--</span>
                   )}
                 </p>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-              <p className="text-muted-foreground text-xs">Profit Rate</p>
-              {statsQuery.isLoading ? (
-                <Skeleton className="h-4 w-14" />
-              ) : (
-                <p className="font-semibold">{formatPercentage(statsQuery.data?.profit_rate)}</p>
               )}
             </div>
 

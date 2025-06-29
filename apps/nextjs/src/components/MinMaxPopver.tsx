@@ -10,7 +10,7 @@ const MinMaxPopver = ({ title }: { title: string }) => {
     <div className="flex items-center gap-1">
       <p>{title}</p>
 
-      <FeatureEnabled featureFlag="QA_TESTING">
+      <FeatureEnabled featureFlag="DEV_ENV">
         <Popover>
           <PopoverTrigger>
             <Filter size={12} className="stroke-text-muted hover:stroke-white" />

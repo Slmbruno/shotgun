@@ -8,17 +8,16 @@ export type SpotToken = {
 }
 
 export type Spot = {
-  wallet_address: string
-  pnl: number
-  roi: number
-  avg_order: number
+  avg_buy_amount: number
+  last_trade: number
   number_buys: number
   number_sells: number
-  total_trades: number
-  win_rate: number
+  pnl: number
+  roi: number
   runtime: number
-  last_trade: number
-  profit_rate: number
+  total_trades: number
+  wallet_address: string
+  win_rate: number
 }
 
 export type TokenAction = {
@@ -64,7 +63,7 @@ export enum SpotFilterKey {
   PNL = "pnl",
   ROI = "roi",
   WIN_RATE = "win_rate",
-  AVG_ORDER = "avg_order",
+  AVG_ORDER = "avg_buy_amount",
   TOTAL_TRADES = "total_trades",
   LAST_ACTION_TIMESTAMP = "last_action_timestamp",
 }
