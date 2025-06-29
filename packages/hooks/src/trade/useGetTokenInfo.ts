@@ -48,6 +48,7 @@ type Pool = {
   blacklist: boolean
   burnt: number
   top_10: number
+  supply: number
   market: string
   insiders_holding: number | null
   dev_address: string | null

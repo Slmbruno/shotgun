@@ -377,8 +377,8 @@ function SpotTradingPage() {
                         Total Supply of the token
                       </TooltipContent>
                     </Tooltip>
-                    <p className="font-medium text-red-500">
-                      {formatCurrency(token?.stats.volume, { abbreviate: true })}
+                    <p className="font-medium">
+                      {formatCurrency(token?.pool.supply, { abbreviate: true })}
                     </p>
                   </div>
 
