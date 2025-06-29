@@ -1,15 +1,35 @@
 import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
+import {
+  createColumnHelper,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from "@tanstack/react-table"
 import { StarIcon } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Badge } from "~/components/ui/Badge"
+import {
+  HeaderTableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableFallback,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table-v2"
 
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { getAssetLogoHyperliquid } from "~/app/trade/perps/utils"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { env } from "~/env"
 import { useFavoriteAssets, useHyperliquidMetaQuery } from "../../../perps/page.client"
 
 type Props = {
@@ -20,12 +40,101 @@ type Props = {
   className?: string
 }
 
+const columnHelper = createColumnHelper<
+  NonNullable<ReturnType<typeof useHyperliquidMetaQuery>["data"]>[number] & {
+    priceChange: number
+  }
+>()
+
+// TODO: virtualizing this would considerably improve performance
 const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const router = useRouter()
 
   const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
+
+  const isDesktop = useIsDesktop()
+
+  const columns = useMemo(() => {
+    return [
+      columnHelper.accessor("name", {
+        header: "Symbol",
+        cell: ({ row }) => {
+          return (
+            <div className="flex items-center gap-x-3">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation()
+
+                  const isFavorite = favoriteAssets.includes(row.original.name)
+
+                  if (isFavorite) {
+                    setFavoriteAssets(favoriteAssets.filter((asset) => asset !== row.original.name))
+                  } else {
+                    setFavoriteAssets([...favoriteAssets, row.original.name])
+                  }
+                }}
+              >
+                <StarIcon
+                  className={cn(
+                    "size-3",
+                    favoriteAssets.includes(row.original.name)
+                      ? "stroke-primary"
+                      : "stroke-text-muted hover:stroke-text-secondary"
+                  )}
+                />
+              </button>
+              <div className="flex items-center gap-x-2">
+                <img src={getAssetLogoHyperliquid(row.original.name)} className="size-3" />
+                <div className="text-xs font-medium underline">{row.original.name}</div>
+                <Badge size="sm">{row.original.maxLeverage}x</Badge>
+              </div>
+            </div>
+          )
+        },
+      }),
+      columnHelper.accessor("midPx", {
+        header: "Last Price",
+        cell: ({ row }) => {
+          return formatCurrency(row.original.midPx)
+        },
+      }),
+      columnHelper.accessor("priceChange", {
+        header: "24h Change",
+        cell: ({ row }) => {
+          return (
+            <div
+              className={cn({
+                "text-destructive": Number(row.original.priceChange) < 0,
+                "text-primary": Number(row.original.priceChange) > 0,
+              })}
+            >
+              {formatPercentage(row.original.priceChange * 100)}
+            </div>
+          )
+        },
+      }),
+      columnHelper.accessor("funding", {
+        header: "8h Funding",
+        cell: ({ row }) => {
+          return <div>{(Number(row.original.funding) * 100).toFixed(4)}%</div>
+        },
+      }),
+      columnHelper.accessor("dayNtlVlm", {
+        header: "Volume",
+        cell: ({ row }) => {
+          return formatCurrency(row.original.dayNtlVlm)
+        },
+      }),
+      columnHelper.accessor("openInterest", {
+        header: "Open Interest",
+        cell: ({ row }) => {
+          return formatCurrency(row.original.openInterest)
+        },
+      }),
+    ]
+  }, [favoriteAssets, formatCurrency, setFavoriteAssets])
 
   const parsedData = useMemo(() => {
     if (!data) return []
@@ -34,7 +143,11 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
       .filter((entry) => {
         return !entry.isDelisted && entry.name.toLowerCase().includes(searchTerm.toLowerCase())
       })
-      .map((entry) => ({ ...entry, isFavorite: favoriteAssets.includes(entry.name) }))
+      .map((entry) => ({
+        ...entry,
+        priceChange: (Number(entry.midPx) - Number(entry.prevDayPx)) / Number(entry.midPx),
+        isFavorite: favoriteAssets.includes(entry.name),
+      }))
       .sort((a, b) => {
         if (a.isFavorite && !b.isFavorite) {
           return -1
@@ -48,95 +161,65 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
       })
   }, [favoriteAssets, data, searchTerm])
 
+  const table = useReactTable({
+    data: parsedData,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    state: {
+      columnVisibility: isDesktop
+        ? undefined
+        : {
+            midPx: false,
+            funding: false,
+            openInterest: false,
+          },
+    },
+    debugTable: env.NODE_ENV === "development",
+  })
+
   return (
     <div className={cn("overflow-auto", className)}>
-      <table>
-        <thead>
-          <tr className="border-b-border border-b">
-            <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-              Symbol
-            </th>
-            <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-              Last Price
-            </th>
-            <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-              24h Change
-            </th>
-            <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-              8h Funding
-            </th>
-            <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-              Volume
-            </th>
-            <th className="text-muted-foreground px-4 py-2.5 text-left text-xs font-normal">
-              Open Interest
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {parsedData.map((entry) => {
-            const priceChange =
-              (Number(entry.midPx) - Number(entry.prevDayPx)) / Number(entry.midPx)
-
-            return (
-              <tr
-                key={entry.name}
-                className="hover:bg-background/50 border-b-border cursor-pointer border-b text-xs"
+      <Table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  className="px-4!"
+                  header={header}
+                  onSortClick={header.column.getToggleSortingHandler()}
+                />
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+        <TableBody>
+          {table.getRowModel().rows.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow
+                key={row.id}
                 style={{ contentVisibility: "auto" }}
                 onClick={() => {
-                  onSelect?.(entry.name)
-                  router.push(`/trade/perps?asset=${entry.name}`)
+                  onSelect?.(row.original.name)
+                  router.push(`/trade/perps?asset=${row.original.name}`)
                   onClose()
                 }}
               >
-                <td className="px-4 py-2.5">
-                  <div className="flex items-center gap-x-3">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation()
-
-                        const isFavorite = favoriteAssets.includes(entry.name)
-
-                        if (isFavorite) {
-                          setFavoriteAssets(favoriteAssets.filter((asset) => asset !== entry.name))
-                        } else {
-                          setFavoriteAssets([...favoriteAssets, entry.name])
-                        }
-                      }}
-                    >
-                      <StarIcon
-                        className={cn(
-                          "size-3",
-                          favoriteAssets.includes(entry.name)
-                            ? "stroke-primary"
-                            : "stroke-text-muted hover:stroke-text-secondary"
-                        )}
-                      />
-                    </button>
-                    <div className="flex items-center gap-x-2">
-                      <img src={getAssetLogoHyperliquid(entry.name)} className="h-5 w-5" />
-                      <div className="font-medium underline">{entry.name}</div>
-                      <Badge size="sm">{entry.maxLeverage}x</Badge>
-                    </div>
-                  </div>
-                </td>
-                <td className="px-4 py-2.5">{formatCurrency(entry.midPx)}</td>
-                <td
-                  className={cn("px-4 py-2.5", {
-                    "text-destructive": Number(priceChange) < 0,
-                    "text-primary": Number(priceChange) > 0,
-                  })}
-                >
-                  {formatPercentage(priceChange * 100)}
-                </td>
-                <td className="px-4 py-2.5">{(Number(entry.funding) * 100).toFixed(4)}%</td>
-                <td className="px-4 py-2.5">{formatCurrency(entry.dayNtlVlm)}</td>
-                <td className="px-4 py-2.5">{formatCurrency(entry.openInterest)}</td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell key={cell.id} className="px-4! py-2.5!">
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback colSpan={columns.length} />
+          )}
+        </TableBody>
+      </Table>
     </div>
   )
 }

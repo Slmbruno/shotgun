@@ -117,7 +117,6 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
           <HeaderTableRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => (
               <TableHead
-                className="table-cell"
                 key={header.id}
                 header={header}
                 onSortClick={header.column.getToggleSortingHandler()}

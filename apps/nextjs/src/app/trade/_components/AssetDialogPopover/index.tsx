@@ -37,7 +37,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>{children}</PopoverTrigger>
-        <PopoverContent className="w-[830px]" align="start">
+        <PopoverContent className="w-[900px]" align="start">
           <div className="px-4 pt-4 pb-2">
             <Input
               prefix={<SearchIcon className="size-4" />}
