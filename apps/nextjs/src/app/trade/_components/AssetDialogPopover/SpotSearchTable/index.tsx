@@ -29,9 +29,10 @@ type Props = {
   searchTerm: string
   isLoading: boolean
   onClose: () => void
+  className?: string
 }
 
-const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose }: Props) => {
+const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose, className }: Props) => {
   const router = useRouter()
 
   const data = useMemo(() => {
@@ -76,7 +77,7 @@ const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose }: Props) =
   }
 
   return (
-    <TableWrapper className="h-[400px] border-none bg-transparent!">
+    <TableWrapper className={cn("border-none bg-transparent!", className)}>
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (

@@ -17,9 +17,10 @@ type Props = {
   searchTerm: string
   onSelect?: (coin: string) => void
   onClose: () => void
+  className?: string
 }
 
-const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose }: Props) => {
+const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const router = useRouter()
@@ -48,7 +49,7 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose }: Props) => {
   }, [favoriteAssets, data, searchTerm])
 
   return (
-    <div className="max-h-[400px] overflow-auto">
+    <div className={cn("overflow-auto", className)}>
       <table>
         <thead>
           <tr className="border-b-border border-b">
@@ -81,6 +82,7 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose }: Props) => {
               <tr
                 key={entry.name}
                 className="hover:bg-background/50 border-b-border cursor-pointer border-b text-xs"
+                style={{ contentVisibility: "auto" }}
                 onClick={() => {
                   onSelect?.(entry.name)
                   router.push(`/trade/perps?asset=${entry.name}`)

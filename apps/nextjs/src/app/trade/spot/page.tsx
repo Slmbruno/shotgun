@@ -33,7 +33,7 @@ import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
 import { useGetTokenInfo } from "@shotgun/hooks/trade"
 import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
-import AssetPopover from "../_components/AssetPopover"
+import AssetDialogPopover from "../_components/AssetDialogPopover"
 import { Button, Image, Separator, Skeleton } from "../../../components/ui"
 import BuySellWidget from "./_components/BuySellWidget"
 import Tables from "./_components/Tables"
@@ -215,7 +215,7 @@ function SpotTradingPage() {
           <section id="left" className="flex max-h-screen flex-1 flex-col gap-1 overflow-auto">
             <Card className="scrollbar-hide flex w-full items-center justify-between overflow-x-scroll p-2">
               <div className="flex items-center gap-10">
-                <AssetPopover selectedTab={TraderType.SPOT}>
+                <AssetDialogPopover selectedTab={TraderType.SPOT}>
                   <div className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
                     <div className="relative size-10">
                       <Image
@@ -314,7 +314,7 @@ function SpotTradingPage() {
 
                     <ChevronDown />
                   </div>
-                </AssetPopover>
+                </AssetDialogPopover>
 
                 <div className="flex items-center gap-5">
                   <div className="text-xs">
