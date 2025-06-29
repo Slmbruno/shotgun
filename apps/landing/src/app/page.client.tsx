@@ -139,7 +139,7 @@ function HomePageClient({ referralCode }: { referralCode?: string }) {
             ) : (
               <AuthDialog referralCode={referralCode}>
                 <DialogTrigger asChild>
-                  <Button variant="secondary" className="w-fit">
+                  <Button variant="white" className="w-fit">
                     JOIN NOW
                   </Button>
                 </DialogTrigger>

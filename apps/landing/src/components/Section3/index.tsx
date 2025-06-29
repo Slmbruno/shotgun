@@ -80,7 +80,7 @@ const Section3 = () => {
               <span className="font-bold">Zero effort, real gains.</span>
             </p>
 
-            <WaitlistButton className="bg-black" />
+            <WaitlistButton className="bg-black text-white" />
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight, Mouse, User2 } from "lucide-react"
 
@@ -62,7 +63,7 @@ export const WaitlistButton = ({
           <span className="font-semibold">#{waitingListData?.position}</span>
         </Button>
       ) : (
-        <Button variant="secondary" className={className}>
+        <Button variant="white" className={className}>
           JOIN NOW
         </Button>
       )}
@@ -74,31 +75,52 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
   const { isAuthenticated } = useAuth()
 
   return (
-    <section className="relative flex h-svh w-svw flex-col bg-[url(/Hero/640_1000.jpg)] bg-cover bg-center bg-repeat-space px-3 py-4 md:bg-[url(/Hero/640_800.jpg)] lg:bg-[url(/Hero/1536_1024.jpg)] lg:p-12 2xl:bg-[url(/Hero/4k_2667.jpg)]">
+    <section className="relative flex h-svh w-svw flex-col bg-[url(/Hero/LP_Mobile.jpg)] bg-cover bg-center bg-repeat-space px-3 py-4 lg:bg-[url(/Hero/LP_Main.jpg)] lg:p-12">
       <Header referralCode={referralCode} />
 
       <main className="relative m-auto flex w-full max-w-6xl flex-col gap-5 px-10 text-center md:gap-7 md:text-left lg:gap-8">
         {/* <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]"> */}
+        {/* <div className="from-primary/20 animate-border shadow-primary/10 mb-10 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg">
+          <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 font-medium">
+            Built for insiders. Unlocked for you. <Sparkles className="stroke-primary" />
+          </div>
+        </div> */}
 
         <h1 className="font-funnel text-primary text-[16vw] leading-none font-semibold whitespace-nowrap md:text-[10vw] lg:text-[7vw]">
-          TRADE <br /> LIKE a PRO
+          <span className="text-foreground">Trade</span> <br /> Like a Pro
         </h1>
 
-        <p className="text-muted-foreground lg:text-2xl">
-          <span className="font-bold">THE COPY TRADING TERMINAL</span> OF WEB3
-        </p>
+        <p className="text-muted-foreground lg:text-2xl">Find top traders. Copy their profits.</p>
 
         {isAuthenticated ? (
           <WaitlistButton />
         ) : (
           <AuthDialog referralCode={referralCode}>
             <DialogTrigger asChild>
-              <Button variant="secondary" className="w-fit">
+              <Button variant="white" className="w-fit">
                 JOIN NOW
               </Button>
             </DialogTrigger>
           </AuthDialog>
         )}
+
+        <div className="mt-10 space-y-2">
+          <div className="from-primary/20 animate-border shadow-primary/10 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg">
+            <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 font-medium">
+              <p>Backed by</p>
+              <Image
+                src="/pulsar-logo-default.svg"
+                alt="pulsar-logo"
+                className="cursor-pointer"
+                width={60}
+                height={20}
+              />
+            </div>
+          </div>
+          <p className="text-muted-foreground mx-auto ml-8 text-[8px] opacity-50">
+            *JK. We also built Pulsar Finance.
+          </p>
+        </div>
       </main>
 
       <footer className="relative mt-auto flex w-full items-end justify-between gap-[24px]">

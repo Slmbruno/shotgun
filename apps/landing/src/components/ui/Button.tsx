@@ -23,6 +23,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-foreground/[0.03]",
         link: "underline-offset-4 hover:underline",
         positive: "from-positive to-positive/80 bg-gradient-to-b hover:opacity-90",
+        white: "bg-accent-foreground text-primary text-black",
       },
       size: {
         default: "h-9 gap-2 px-4 py-2",

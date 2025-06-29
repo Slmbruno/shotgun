@@ -54,8 +54,8 @@ const Header = ({ referralCode }: { referralCode?: string }) => {
 
             <AuthDialog referralCode={referralCode} type="register">
               <DialogTrigger asChild>
-                <Button variant="secondary" className="w-fit">
-                  SIGN UP
+                <Button variant="white" className="w-fit">
+                  GET STARTED
                 </Button>
               </DialogTrigger>
             </AuthDialog>

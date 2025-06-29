@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: "Shotgun.fun",
     description: "Shotgun.fun",
     url: "https://app.shotgun.fun",
-    images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
+    images: [{ url: "https://app.shotgun.fun/Thumbnail.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     description: "Shotgun.fun",
     creator: "@shotgundotfun",
     site: SOCIAL_LINKS.TWITTER,
-    images: [{ url: "https://app.shotgun.fun/Shotgun.Fun_Thumbnail.jpg" }],
+    images: [{ url: "https://app.shotgun.fun/Thumbnail.jpg" }],
   },
   icons: [
     {
