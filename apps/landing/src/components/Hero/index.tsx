@@ -118,7 +118,7 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
             </div>
           </div>
           <p className="text-muted-foreground mx-auto ml-8 text-[8px] opacity-50">
-            *JK. We also built Pulsar Finance.
+            jk lol we also built Pulsar Finance
           </p>
         </div>
       </main>
