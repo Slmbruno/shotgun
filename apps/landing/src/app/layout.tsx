@@ -45,14 +45,16 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Shotgun.fun",
     title: "Shotgun.fun",
-    description: "Shotgun.fun",
+    description:
+      "Discover top traders, copy trade them and invest in the next moonshots. Join now and get cashback on every trade. Low fees, fast execution trading bot.",
     url: "https://shotgun.fun",
     images: [{ url: "https://shotgun.fun/Thumbnail.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Shotgun.fun",
-    description: "Shotgun.fun",
+    description:
+      "Discover top traders, copy trade them and invest in the next moonshots. Join now and get cashback on every trade. Low fees, fast execution trading bot.",
     creator: "@shotgundotfun",
     site: SOCIAL_LINKS.TWITTER,
     images: [{ url: "https://shotgun.fun/Thumbnail.jpg" }],
