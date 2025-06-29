@@ -43,6 +43,7 @@ import { colorMap, getMarketDef, marketImageMap } from "~/app/trenches/_componen
 import { Card } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
+import ResizableDiv from "~/components/ResizeableDiv"
 import { Cell } from "~/components/tableCells"
 import TVChartContainer from "~/components/TVChartContainer"
 import CopyButton from "~/components/ui/CopyButton"
@@ -212,7 +213,7 @@ function SpotTradingPage() {
 
         <div className="relative flex size-full gap-1 overflow-y-auto p-1">
           <section id="left" className="flex max-h-screen flex-1 flex-col gap-1 overflow-auto">
-            <div className="border-border bg-card scrollbar-hide flex w-full items-center justify-between overflow-x-scroll rounded-md border p-2">
+            <Card className="scrollbar-hide flex w-full items-center justify-between overflow-x-scroll p-2">
               <div className="flex items-center gap-10">
                 <AssetPopover selectedTab={TraderType.SPOT}>
                   <div className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
@@ -449,25 +450,34 @@ function SpotTradingPage() {
                   </Button>
                 </FeatureEnabled>
               </div>
-            </div>
+            </Card>
 
-            <div className="flex min-h-0 w-full min-w-0 flex-1 gap-1">
-              <Card className="min-w-0 flex-1">
-                {isTokenLoading ? (
-                  <Loader contained />
-                ) : (
-                  token && (
-                    <TVChartContainer
-                      spot
-                      symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.pool.address}`}
-                    />
-                  )
-                )}
-              </Card>
-              <Card>
-                <TradesPanel />
-              </Card>
-            </div>
+            {/* 890 is somewhat of a magic number here which represents the entries orderbook is displaying without scrolling */}
+            <ResizableDiv
+              initialHeight={550}
+              minHeight={200}
+              maxHeight={890}
+              persistKey="trade-spot"
+            >
+              <div className="flex h-full gap-1">
+                <Card className="flex-1">
+                  {isTokenLoading ? (
+                    <Loader contained />
+                  ) : (
+                    token && (
+                      <TVChartContainer
+                        spot
+                        symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.pool.address}`}
+                      />
+                    )
+                  )}
+                </Card>
+
+                <Card>
+                  <TradesPanel />
+                </Card>
+              </div>
+            </ResizableDiv>
 
             <Tables token={token} />
           </section>
