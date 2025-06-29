@@ -1,12 +1,8 @@
-// TODO: reenable and fix those at the end
-/* eslint-disable @typescript-eslint/no-unnecessary-condition */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
 import * as hl from "@nktkas/hyperliquid"
-import { useMutation, useQuery } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 import { formatDate } from "date-fns"
 import {
   ArrowUpRight,
@@ -21,12 +17,13 @@ import { useQueryState } from "nuqs"
 import { toast } from "sonner"
 import useLocalStorageState from "use-local-storage-state"
 
-import {
-  useCurrencyFormatter,
-  // useMarketTokens
-} from "@shotgun/hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
-import { useExchangeClient, useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
+import {
+  useExchangeClient,
+  useHyperliquidAddressWithFallback,
+  useHyperliquidAssets,
+} from "~/app/trade/perps/_hooks"
 
 import AssetDialogPopover from "../_components/AssetDialogPopover"
 import FundingHistoryTable from "./_components/FundingHistoryTable"
@@ -43,7 +40,6 @@ import Checkbox from "~/components/ui/Checkbox"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import Input from "~/components/ui/Input"
 import { Label } from "~/components/ui/Label"
-import { Popover, PopoverTrigger } from "~/components/ui/Popover"
 import {
   Select,
   SelectContent,
@@ -64,15 +60,12 @@ import {
   formatHyperliquidPrice,
   formatHyperliquidSize,
   getAssetLogoHyperliquid,
-  infoClient,
   subscriptionClient,
 } from "~/app/trade/perps/utils"
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { useHyperliquidStore } from "./hyperliquid-store"
-
-const IS_DEBUG = false
 
 // we extracted this to a hook just to be able to get the type
 // maybe its better to explicity define the type
@@ -408,8 +401,6 @@ const ActionsContainer = ({
           ]}
         />
       </div>
-
-      {IS_DEBUG && <pre>{JSON.stringify(activeAssetData, null, 2)}</pre>}
 
       <div className="flex items-center justify-between px-2">
         <UnderlineTab
@@ -926,8 +917,8 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
   // this returns the max number of orders on bid side, and max on ask side
   const { totalBidOrdersNumber, totalAskOrdersNumber } = useMemo(() => {
     return {
-      totalBidOrdersNumber: bids.reduce((acc, entry) => acc + entry.n, 0) ?? 0,
-      totalAskOrdersNumber: asks.reduce((acc, entry) => acc + entry.n, 0) ?? 0,
+      totalBidOrdersNumber: bids.reduce((acc, entry) => acc + entry.n, 0),
+      totalAskOrdersNumber: asks.reduce((acc, entry) => acc + entry.n, 0),
     }
   }, [bids, asks])
 
@@ -1090,7 +1081,7 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
               {coinTrades
                 // filtering for 30 trades to avoid performance issues due to rendering long lists
                 // if we need to display more in the future with scroll we need virtualization
-                ?.filter((_, index) => index < 30)
+                .filter((_, index) => index < 30)
                 .map((entry) => {
                   return (
                     <tr key={entry.tid} className="font-mono text-xs">
@@ -1113,34 +1104,6 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
       )}
     </div>
   )
-}
-
-export const useHyperliquidMetaQuery = () => {
-  return useQuery({
-    queryKey: ["hyperliquidMeta"],
-    queryFn: async () => {
-      const response = await infoClient.metaAndAssetCtxs()
-
-      return response[0].universe
-        .map((entry, index) => {
-          const assetContext = response[1][index]
-
-          if (!assetContext) {
-            return null
-          }
-
-          return {
-            // https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids
-            id: index,
-            ...entry,
-            ...assetContext,
-          }
-        })
-        .filter((entry) => entry !== null)
-    },
-    // TODO: we should probably remove this interval and get the data dynamically from somewhere else
-    refetchInterval: 3000,
-  })
 }
 
 export const useFavoriteAssets = () => {
@@ -1192,15 +1155,15 @@ export default function TradeClient() {
     }
   }, [setAllMids])
 
-  const hyperliquidMetaQuery = useHyperliquidMetaQuery()
+  const hyperliquidAssets = useHyperliquidAssets()
 
   const derivedAsset = useMemo(() => {
     return (
-      hyperliquidMetaQuery.data?.find((entry) => entry.name === selectedAsset) ??
-      hyperliquidMetaQuery.data?.[0] ??
+      hyperliquidAssets.find((entry) => entry.name === selectedAsset) ??
+      hyperliquidAssets[0] ??
       null
     )
-  }, [hyperliquidMetaQuery.data, selectedAsset])
+  }, [hyperliquidAssets, selectedAsset])
 
   // next head doesn't work with app router
   // this seems to be the best way to set the title dynamically
@@ -1219,10 +1182,10 @@ export default function TradeClient() {
     return favoriteAssets.map((asset) => {
       return {
         name: asset,
-        ctx: hyperliquidMetaQuery.data?.find((entry) => entry.name === asset),
+        ctx: hyperliquidAssets.find((entry) => entry.name === asset),
       }
     })
-  }, [favoriteAssets, hyperliquidMetaQuery])
+  }, [favoriteAssets, hyperliquidAssets])
 
   // TODO: return null for now. handle this later if needed
   if (!derivedAsset) return null

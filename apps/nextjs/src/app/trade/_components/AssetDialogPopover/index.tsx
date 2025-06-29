@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { SearchIcon } from "lucide-react"
 
+import { useHyperliquidAssets } from "../../perps/_hooks"
 import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
 
 import MainTab from "~/components/MainTab"
@@ -12,7 +13,6 @@ import { TraderType } from "@shotgun/types"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { useHyperliquidMetaQuery } from "../../perps/page.client"
 import PerpsSearchTable from "./PerpsSearchTable"
 import SpotSearchTable from "./SpotSearchTable"
 
@@ -28,7 +28,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
   const [activeTab, setActiveTab] = useState(selectedTab)
   const [searchTerm, setSearchTerm] = useState("")
 
-  const hyperliquidMetaQuery = useHyperliquidMetaQuery()
+  const hyperliquidAssets = useHyperliquidAssets()
   const trendingTokensQuery = useTrendingTokensQuery(solanaApiBaseUrl, "5m")
 
   const isDesktop = useIsDesktop()
@@ -62,7 +62,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
           {activeTab === TraderType.PERPS ? (
             <PerpsSearchTable
               className="h-[400px]"
-              data={hyperliquidMetaQuery.data}
+              data={hyperliquidAssets}
               searchTerm={searchTerm}
               onSelect={onSelect}
               onClose={() => setIsOpen(false)}
@@ -109,7 +109,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
 
         {activeTab === TraderType.PERPS ? (
           <PerpsSearchTable
-            data={hyperliquidMetaQuery.data}
+            data={hyperliquidAssets}
             searchTerm={searchTerm}
             onSelect={onSelect}
             onClose={() => setIsOpen(false)}

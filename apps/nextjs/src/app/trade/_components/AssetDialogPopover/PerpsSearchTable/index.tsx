@@ -11,6 +11,7 @@ import {
 import { StarIcon } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useHyperliquidAssets } from "~/app/trade/perps/_hooks"
 
 import { Badge } from "~/components/ui/Badge"
 import {
@@ -30,10 +31,10 @@ import { formatPercentage } from "@shotgun/utils/format"
 import { getAssetLogoHyperliquid } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
-import { useFavoriteAssets, useHyperliquidMetaQuery } from "../../../perps/page.client"
+import { useFavoriteAssets } from "../../../perps/page.client"
 
 type Props = {
-  data: ReturnType<typeof useHyperliquidMetaQuery>["data"]
+  data: ReturnType<typeof useHyperliquidAssets>
   searchTerm: string
   onSelect?: (coin: string) => void
   onClose: () => void
@@ -41,7 +42,7 @@ type Props = {
 }
 
 const columnHelper = createColumnHelper<
-  NonNullable<ReturnType<typeof useHyperliquidMetaQuery>["data"]>[number] & {
+  ReturnType<typeof useHyperliquidAssets>[number] & {
     priceChange: number
   }
 >()
@@ -137,8 +138,6 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
   }, [favoriteAssets, formatCurrency, setFavoriteAssets])
 
   const parsedData = useMemo(() => {
-    if (!data) return []
-
     return data
       .filter((entry) => {
         return !entry.isDelisted && entry.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -157,7 +156,8 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
           return 1
         }
 
-        return Number(b.oraclePx) - Number(a.oraclePx)
+        // preserve default sort order
+        return 0
       })
   }, [favoriteAssets, data, searchTerm])
 
@@ -175,6 +175,9 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
             funding: false,
             openInterest: false,
           },
+    },
+    initialState: {
+      sorting: [{ id: "dayNtlVlm", desc: true }],
     },
     debugTable: env.NODE_ENV === "development",
   })

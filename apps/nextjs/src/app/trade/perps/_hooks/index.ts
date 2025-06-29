@@ -1,3 +1,4 @@
+import { useMemo } from "react"
 import * as hl from "@nktkas/hyperliquid"
 import { skipToken, useQuery } from "@tanstack/react-query"
 import useLocalStorageState from "use-local-storage-state"
@@ -7,6 +8,7 @@ import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
 import { apiBaseUrl } from "~/constants"
 import { decodeData } from "~/lib/decoder"
+import { useHyperliquidStore } from "../hyperliquid-store"
 import { httpTransport } from "../utils"
 
 // eslint-disable-next-line no-restricted-properties
@@ -69,4 +71,30 @@ export const useExchangeClient = () => {
       : skipToken,
     staleTime: Infinity,
   })
+}
+
+// derived state from webData2 websockets. there might be some possible improvements where the data is transformed on the handler
+export const useHyperliquidAssets = () => {
+  const webData2 = useHyperliquidStore((state) => state.webData2)
+
+  return useMemo(() => {
+    if (!webData2) return []
+
+    return webData2.meta.universe
+      .map((entry, index) => {
+        const assetContext = webData2.assetCtxs[index]
+
+        if (!assetContext) {
+          return null
+        }
+
+        return {
+          // https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids
+          id: index,
+          ...entry,
+          ...assetContext,
+        }
+      })
+      .filter((entry) => entry !== null)
+  }, [webData2])
 }

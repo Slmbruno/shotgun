@@ -43,7 +43,7 @@ export default function ResizableDiv({
       const containerRect = container.getBoundingClientRect()
       const mouseY = e.clientY - containerRect.top
 
-      // Calculate absolute height in pixels, constrain between 50px and 800px
+      // Calculate absolute height in pixels, constrain between min and max heights
       const newHeight = Math.min(Math.max(mouseY, minHeight), maxHeight)
       setHeight(newHeight)
     },
