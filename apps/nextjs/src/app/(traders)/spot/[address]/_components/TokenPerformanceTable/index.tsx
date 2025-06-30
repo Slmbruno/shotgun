@@ -33,7 +33,7 @@ const getClassName = (id: string) =>
     "sticky left-0 z-20": id === "Token",
   })
 
-const sortBy = "PnL"
+const sortBy = "Holdings"
 
 type TokenPerformanceTableProps = {
   walletData: SpotWalletData | null
@@ -52,7 +52,7 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     useCallback(
       () => ({
         Actions: env.NEXT_PUBLIC_QA_TESTING === "true",
-        Holdings: false,
+        Holdings: true,
       }),
       []
     )
@@ -66,14 +66,14 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     if (!walletData?.data?.allTokens) return []
 
     const sortedTokens = [...walletData.data.allTokens].sort((a, b) => {
-      const aRealized = a.realized || 0
-      const bRealized = b.realized || 0
+      const aBalance = a.balanceValue ? a.balanceValue : a.holding
+      const bBalance = b.balanceValue ? b.balanceValue : b.holding
 
-      if (aRealized === bRealized) {
+      if (aBalance === bBalance) {
         return a.address.localeCompare(b.address)
       }
 
-      return sortDir === SortDir.ASC ? aRealized - bRealized : bRealized - aRealized
+      return sortDir === SortDir.ASC ? aBalance - bBalance : bBalance - aBalance
     })
 
     return sortedTokens.slice(page * pageSize, (page + 1) * pageSize)

@@ -72,12 +72,12 @@ export const columns = [
   }),
   columnHelper.accessor("holding", {
     id: "Holdings",
-    header: () => <MinMaxPopver title="Holdings" />,
+    header: () => <MinMaxPopver title="Holdings Pulsar??Soltracker" />,
     cell: ({ row }) => (
       <div className="flex flex-col gap-0.5">
         <Cell
           colorCoded={false}
-          value={row.original.balanceValue}
+          value={row.original.balanceValue ?? row.original.holding} //TODO
           decimals={2}
           className="text-base"
         />
