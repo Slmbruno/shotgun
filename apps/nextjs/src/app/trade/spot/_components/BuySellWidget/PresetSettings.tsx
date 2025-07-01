@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Banana, Fuel, HandCoins, Info, ShieldOff } from "lucide-react"
 
@@ -15,8 +15,8 @@ import { TPresetKey, TradingPreset, TradingPresetSettings } from "@shotgun/zusta
 import { executionApiBaseUrl } from "~/constants"
 import { parseInputValue } from "./utils"
 
-const PresetSettings = () => {
-  const [presetType, setPresetType] = useState<"buy" | "sell">("buy")
+const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
+  const [presetType, setPresetType] = useState<"buy" | "sell">(tradeType)
   const [showPresetSettings, setShowPresetSettings] = useState(false)
 
   const presets = useSettingsStore((s) => s.trading.presets)
@@ -30,6 +30,11 @@ const PresetSettings = () => {
 
   const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
   const { data: recommendedBribe } = useGetRecommendedBribeQuery(executionApiBaseUrl)
+
+  // update tab without re-rendering the component
+  useEffect(() => {
+    setPresetType(tradeType)
+  }, [tradeType])
 
   const handleValueChange = (key: keyof TradingPresetSettings, value: string | boolean) => {
     let newPreset = presetStates[selectedPreset]

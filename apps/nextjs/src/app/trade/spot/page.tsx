@@ -205,7 +205,7 @@ function SpotTradingPage() {
       ])
     }
   }
-  console.log(token?.pool.market)
+
   return (
     <WebSocketClientProvider>
       <div className="flex size-full flex-col">

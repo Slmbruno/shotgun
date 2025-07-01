@@ -9,6 +9,7 @@ import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun
 import { TokenInfo } from "node_modules/@shotgun/hooks/src/trade/useGetTokenInfo"
 
 import { PULSAR_SOL_ADDRESS, SOL_ADDRESS } from "~/app/swap/_components/Swap"
+import { swapWalletErrorToaster } from "~/app/swap/_components/SwapToaster"
 import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator, UnderlineTab } from "~/components/ui"
 
@@ -18,7 +19,6 @@ import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import TabSwitchV2 from "../TabSwitchV2"
 import WalletSelectionDropdown from "../WalletSelectionDropdown"
 import { parseInputValue } from "./utils"
 
@@ -28,10 +28,9 @@ type FilterTab = (typeof filterTabs)[number]
 const SOL_BUY_AMOUNTS = ["0.25", "0.5", "1", "2", "5", "10"]
 const SELL_PERCENTAGES = ["10", "25", "50", "100"]
 
-const BuySellForm = ({ token }: { token?: TokenInfo }) => {
+const BuySellForm = ({ token, tradeType }: { token?: TokenInfo; tradeType: "buy" | "sell" }) => {
   const [amount, setAmount] = useState<string>("")
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
-  const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
 
   const authToken = useAccountStore((s) => s.authToken)
   const { formatCurrency } = useCurrencyFormatter()
@@ -124,7 +123,7 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
       const balance = Number(inToken.balance)
 
       if (!balance) {
-        invalidWallets.push({ address: wallet, error: "No Balance" })
+        invalidWallets.push({ address: wallet, error: `No ${token?.metadata.symbol} in wallet` })
         return false
       }
 
@@ -135,8 +134,7 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
 
       return true
     })
-
-    invalidWallets.forEach((wallet) => toast.error(wallet.error))
+    swapWalletErrorToaster(invalidWallets)
 
     if (validWallets.length <= 0) return
 
@@ -185,7 +183,7 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
       return true
     })
 
-    invalidWallets.forEach((wallet) => toast.error(wallet.error))
+    swapWalletErrorToaster(invalidWallets)
 
     if (validWallets.length <= 0) return
 
@@ -261,19 +259,6 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
 
   return (
     <>
-      <div className="p-2">
-        <TabSwitchV2
-          role="buy-sell-tab-primary"
-          activeTab={tradeType}
-          onChange={setTradeType}
-          className="bg-card border-none"
-          tabs={[
-            { label: "Buy", value: "buy" },
-            { label: "Sell", value: "sell" },
-          ]}
-        />
-      </div>
-
       <Separator />
 
       <div className="border-border flex items-center justify-between border-b">
@@ -336,7 +321,7 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
         </p>
 
         <div
-          className={cn("mb-8 grid gap-1.5 py-2", {
+          className={cn("mb-8 grid h-[94px] gap-1.5 py-2", {
             "grid-cols-3": tradeType === "buy",
             "grid-cols-4": tradeType === "sell",
           })}
