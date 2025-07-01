@@ -1,16 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import {
-  ArrowRightLeft,
-  ArrowUpDown,
-  CircleCheckBig,
-  RefreshCcw,
-  Rocket,
-  Settings,
-  Wallet,
-  XIcon,
-} from "lucide-react"
+import { ArrowRightLeft, ArrowUpDown, RefreshCcw, Rocket, Settings, Wallet } from "lucide-react"
 import { toast } from "sonner"
 
 import useBuySellTokens from "../_hooks/useBuySellTokens"
@@ -24,7 +15,6 @@ import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
 import { Button, Input, Skeleton } from "~/components/ui"
 
-import { BlockchainRes } from "@shotgun/types/execution"
 import { SwapToken } from "@shotgun/types/swap"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
@@ -151,7 +141,7 @@ const Swap = () => {
       amount: sellAmount * 10 ** sellToken.decimals,
       from_token: sellToken.address === PULSAR_SOL_ADDRESS ? SOL_ADDRESS : sellToken.address,
       to_token: buyToken.address === PULSAR_SOL_ADDRESS ? SOL_ADDRESS : buyToken.address,
-      preset: presets[activePreset].buyPreset,
+      preset: presets[activePreset].buy,
     }
 
     return args
@@ -189,46 +179,46 @@ const Swap = () => {
     ))
   }
 
-  const successToaster = (data: { transaction_hash: string; blockchain_res: BlockchainRes }) => {
-    return toast.custom((t) => (
-      <div className="realtive bg-muted text-foreground border-border w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
-        <div className="flex justify-between">
-          <div className="space-y-2">
-            <p className="text-base font-semibold">
-              Transaction {data.blockchain_res.result.value[0].confirmationStatus}
-            </p>
-            <p className="text-muted-foreground">
-              Successfully swapped {sellAmount} {sellToken?.denom} for {buyAmount} {buyToken?.denom}
-            </p>
-          </div>
-          <Button
-            variant="ghost"
-            className="group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent"
-            onClick={() => toast.dismiss(t)}
-            aria-label="Close banner"
-          >
-            <XIcon
-              size={16}
-              className="opacity-60 transition-opacity group-hover:opacity-100"
-              aria-hidden="true"
-            />
-          </Button>
-        </div>
+  // const successToaster = (data: { transaction_hash: string; blockchain_res: BlockchainRes }) => {
+  //   return toast.custom((t) => (
+  //     <div className="realtive bg-muted text-foreground border-border w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
+  //       <div className="flex justify-between">
+  //         <div className="space-y-2">
+  //           <p className="text-base font-semibold">
+  //             Transaction {data.blockchain_res.result.value[0].confirmationStatus}
+  //           </p>
+  //           <p className="text-muted-foreground">
+  //             Successfully swapped {sellAmount} {sellToken?.denom} for {buyAmount} {buyToken?.denom}
+  //           </p>
+  //         </div>
+  //         <Button
+  //           variant="ghost"
+  //           className="group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent"
+  //           onClick={() => toast.dismiss(t)}
+  //           aria-label="Close banner"
+  //         >
+  //           <XIcon
+  //             size={16}
+  //             className="opacity-60 transition-opacity group-hover:opacity-100"
+  //             aria-hidden="true"
+  //           />
+  //         </Button>
+  //       </div>
 
-        <div className="flex items-center gap-2">
-          <CircleCheckBig className="stroke-positive shrink-0" size={16} aria-hidden="true" />
-          <a
-            target="_blank"
-            rel="noreferrer noopener"
-            href={`https://solscan.io/tx/${data.transaction_hash}`}
-            className="text-muted-foreground! hover:text-foreground! underline!"
-          >
-            View Transaction
-          </a>
-        </div>
-      </div>
-    ))
-  }
+  //       <div className="flex items-center gap-2">
+  //         <CircleCheckBig className="stroke-positive shrink-0" size={16} aria-hidden="true" />
+  //         <a
+  //           target="_blank"
+  //           rel="noreferrer noopener"
+  //           href={`https://solscan.io/tx/${data.transaction_hash}`}
+  //           className="text-muted-foreground! hover:text-foreground! underline!"
+  //         >
+  //           View Transaction
+  //         </a>
+  //       </div>
+  //     </div>
+  //   ))
+  // }
 
   const onSubmit = () => {
     const args = validateSwapArgs()
@@ -243,9 +233,9 @@ const Swap = () => {
         toast.error("Swap failed")
         setIsSwapLoading(false)
       },
-      onSuccess: (data) => {
+      onSuccess: () => {
         setIsSwapLoading(false)
-        successToaster(data)
+        // successToaster(data)
       },
     })
   }
@@ -452,7 +442,7 @@ const Swap = () => {
 
             <div className="flex items-center justify-between gap-2 px-2">
               <p className="text-muted-foreground">Max slippage</p>
-              <p>{presets[activePreset].buyPreset.slippage}%</p>
+              <p>{presets[activePreset].buy.slippage}%</p>
             </div>
           </div>
         )}

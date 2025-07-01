@@ -24,10 +24,10 @@ const formSchema = z.object({
   buyAmount: z.number(),
   sellAmount: z.number(),
   spendingLimitAmount: z.number().optional(),
-  buySlippage: z.number(),
-  sellSlippage: z.number(),
-  buyPriorityFee: z.number(),
-  sellPriorityFee: z.number(),
+  buySlippage: z.string(),
+  sellSlippage: z.string(),
+  buyPriorityFee: z.string(),
+  sellPriorityFee: z.string(),
   buyMevProtection: z.boolean(),
   sellMevProtection: z.boolean(),
 })
@@ -52,7 +52,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
   const ctActivePreset = useSettingsStore((s) => s.copyTrading.ctActivePreset)
   const { setCTActivePreset } = useSettingsStore((s) => s.actions)
 
-  const { buyPreset, sellPreset } = useSettingsStore((s) => s.copyTrading.ctPresets[ctActivePreset])
+  const { buy, sell } = useSettingsStore((s) => s.copyTrading.ctPresets[ctActivePreset])
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -62,13 +62,13 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
       address: address ?? "",
       spendingLimitAmount: 0,
       buyAmount: 0,
-      buySlippage: buyPreset.slippage,
-      buyPriorityFee: buyPreset.prioFee,
-      buyMevProtection: buyPreset.antiMEV,
+      buySlippage: buy.slippage,
+      buyPriorityFee: buy.prioFee,
+      buyMevProtection: buy.antiMEV,
       sellAmount: 0,
-      sellSlippage: sellPreset.slippage,
-      sellPriorityFee: sellPreset.prioFee,
-      sellMevProtection: sellPreset.antiMEV,
+      sellSlippage: sell.slippage,
+      sellPriorityFee: sell.prioFee,
+      sellMevProtection: sell.antiMEV,
     },
   })
 
@@ -98,20 +98,22 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
         },
         buy_settings: {
           anti_mev: values.buyMevProtection,
-          use_bloxroute: values.buyPriorityFee && values.buyPriorityFee > 0.001 ? true : false,
-          gas_fee: values.buyPriorityFee * 10 ** 9,
-          prio_fee: values.buyPriorityFee * 10 ** 9,
-          slippage: values.buySlippage / 100,
+          use_bloxroute:
+            values.buyPriorityFee && Number(values.buyPriorityFee) > 0.001 ? true : false,
+          gas_fee: Number(values.buyPriorityFee) * 10 ** 9,
+          prio_fee: Number(values.buyPriorityFee) * 10 ** 9,
+          slippage: Number(values.buySlippage) / 100,
           trade_option: buyOptions,
           fixed_amount: values.buyAmount,
           trade_percentage: values.buyAmount ? values.buyAmount / 100 : null,
         },
         sell_settings: {
           anti_mev: values.sellMevProtection,
-          use_bloxroute: values.sellPriorityFee && values.sellPriorityFee > 0.001 ? true : false,
-          gas_fee: values.sellPriorityFee * 10 ** 9,
-          prio_fee: values.sellPriorityFee * 10 ** 9,
-          slippage: values.sellSlippage / 100,
+          use_bloxroute:
+            values.sellPriorityFee && Number(values.sellPriorityFee) > 0.001 ? true : false,
+          gas_fee: Number(values.sellPriorityFee) * 10 ** 9,
+          prio_fee: Number(values.sellPriorityFee) * 10 ** 9,
+          slippage: Number(values.sellSlippage) / 100,
           trade_option: sellOptions,
           fixed_amount: values.sellAmount,
           trade_percentage: values.sellAmount ? values.sellAmount / 100 : null,

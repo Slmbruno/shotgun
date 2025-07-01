@@ -31,7 +31,7 @@ const useSwapMutation = (baseUrl: string) => {
       url.searchParams.set("from_token", from_token)
       url.searchParams.set("to_token", to_token)
       url.searchParams.set("amount", amount.toString())
-      url.searchParams.set("max_slippage_decimal", (preset.slippage / 100).toString())
+      url.searchParams.set("max_slippage_decimal", (Number(preset.slippage) / 100).toString())
 
       const res = await fetch(url.toString(), {
         method: "POST",

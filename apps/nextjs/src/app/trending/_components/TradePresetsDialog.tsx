@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import Image from "next/image"
 import { Banana, Fuel, HandCoins, Info, Settings, ShieldOff } from "lucide-react"
 import {
@@ -37,13 +37,7 @@ const TradePresetsDialog = () => {
   const [selectedPreset, setSelectedPreset] = useState<TPresetKey>(activePreset)
   const [presetStates, setPresetStates] = useState<Record<TPresetKey, TradingPreset>>(presets)
 
-  const { data: recommendedFeeData } = useGetRecommendedFeeQuery(executionApiBaseUrl)
-
-  const recommendedFee = useMemo(() => {
-    return recommendedFeeData?.recommended_medium_fee
-      ? recommendedFeeData.recommended_medium_fee / 10 ** 9
-      : undefined
-  }, [recommendedFeeData])
+  const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
 
   const currentPreset = presetStates[selectedPreset]
 
@@ -107,7 +101,7 @@ const TradePresetsDialog = () => {
                 Priority Fee
               </p>
               <Input
-                disabled={currentPreset.buyPreset.autoFee}
+                disabled={currentPreset.buy.autoFee}
                 type="number"
                 suffix={
                   <Image
@@ -119,9 +113,11 @@ const TradePresetsDialog = () => {
                   />
                 }
                 value={
-                  currentPreset.buyPreset.autoFee ? recommendedFee : currentPreset.buyPreset.prioFee
+                  currentPreset.buy.autoFee
+                    ? (recommendedFee?.medium.toString() ?? "")
+                    : currentPreset.buy.prioFee.toString()
                 }
-                onChange={(e) => handleValueChange("prioFee", Number(e.target.value))}
+                onChange={(e) => handleValueChange("prioFee", e.target.value)}
               />
             </div>
 
@@ -133,8 +129,8 @@ const TradePresetsDialog = () => {
               <Input
                 type="number"
                 suffix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
-                value={currentPreset.buyPreset.bribe}
-                onChange={(e) => handleValueChange("bribe", Number(e.target.value))}
+                value={currentPreset.buy.bribe}
+                onChange={(e) => handleValueChange("bribe", e.target.value)}
               />
             </div>
 
@@ -145,9 +141,9 @@ const TradePresetsDialog = () => {
               </p>
               <Input
                 type="number"
-                value={currentPreset.buyPreset.slippage}
+                value={currentPreset.buy.slippage}
                 suffix="%"
-                onChange={(e) => handleValueChange("slippage", Number(e.target.value))}
+                onChange={(e) => handleValueChange("slippage", e.target.value)}
               />
             </div>
           </div>
@@ -155,7 +151,7 @@ const TradePresetsDialog = () => {
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-2">
               <Checkbox
-                checked={currentPreset.buyPreset.autoFee}
+                checked={currentPreset.buy.autoFee}
                 onCheckedChange={(checked) =>
                   handleValueChange("autoFee", checked === "indeterminate" ? false : checked)
                 }
@@ -164,17 +160,12 @@ const TradePresetsDialog = () => {
             </div>
 
             <Input
-              type="number"
+              type=""
               placeholder="Max Fee"
-              disabled={!currentPreset.buyPreset.autoFee}
-              value={currentPreset.buyPreset.maxFee}
+              disabled={!currentPreset.buy.autoFee}
+              value={currentPreset.buy.maxFee}
               suffix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
-              onChange={(e) =>
-                handleValueChange(
-                  "maxFee",
-                  e.target.value === "" ? undefined : Number(e.target.value)
-                )
-              }
+              onChange={(e) => handleValueChange("maxFee", e.target.value)}
             />
 
             <div className="flex items-center gap-2">
@@ -185,7 +176,7 @@ const TradePresetsDialog = () => {
               </p>
 
               <Switch
-                checked={currentPreset.buyPreset.antiMEV}
+                checked={currentPreset.buy.antiMEV}
                 onCheckedChange={(checked) => handleValueChange("antiMEV", checked)}
               />
             </div>

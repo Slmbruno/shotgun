@@ -105,23 +105,23 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
               <div className="text-muted-foreground flex flex-col gap-1 text-xs">
                 <div className="flex items-center gap-1">
                   <Banana className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].buyPreset.slippage}%</p>
+                  <p>{tabs[key as TPresetKey].sell.slippage}%</p>
                 </div>
                 <div className="flex items-center gap-1">
                   <Fuel className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].sellPreset.prioFee}%</p>
+                  <p>{tabs[key as TPresetKey].sell.prioFee}%</p>
                 </div>
                 <div className="flex items-center gap-1">
                   <HandCoins className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].sellPreset.bribe}%</p>
+                  <p>{tabs[key as TPresetKey].sell.bribe}%</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  {tabs[key as TPresetKey].sellPreset.antiMEV ? (
+                  {tabs[key as TPresetKey].sell.antiMEV ? (
                     <Shield className="size-2.5 opacity-60" />
                   ) : (
                     <ShieldOff className="size-2.5 opacity-60" />
                   )}
-                  <p>{tabs[key as TPresetKey].sellPreset.antiMEV ? "On" : "Off"}</p>
+                  <p>{tabs[key as TPresetKey].sell.antiMEV ? "On" : "Off"}</p>
                 </div>
               </div>
             </TooltipContent>

@@ -27,7 +27,7 @@ const WalletSelectionDropdown = () => {
 
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
-  const { totalSolAmount } = usePortfolioBalances(wallets?.map((wallet) => wallet.address) ?? [])
+  const { totalSolAmount } = usePortfolioBalances(activeWallets)
 
   // TODO: this is a hack to set the primary wallet and active wallet when the user has no wallets
   useEffect(() => {

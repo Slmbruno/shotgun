@@ -3,28 +3,40 @@ import { useQuery } from "@tanstack/react-query"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+export function fetchRecommendedFee(baseUrl: string, authToken: string) {
+  return fetch(`${baseUrl}/transactions/recommended_fee`, {
+    method: "GET",
+    headers: {
+      accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${authToken}`,
+    },
+  })
+}
+
+type RecommendedFee = {
+  recommended_low_fee: number
+  recommended_high_fee: number
+  recommended_medium_fee: number
+}
+
 const useGetRecommendedFeeQuery = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<{
-    recommended_low_fee: number
-    recommended_high_fee: number
-    recommended_medium_fee: number
-  }>({
+  return useQuery({
     queryKey: ["recommended-fee"],
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/transactions/recommended_fee`)
+      const res = await fetchRecommendedFee(baseUrl, authToken ?? "")
 
-      const res = await fetch(url.toString(), {
-        headers: {
-          accept: "application/json",
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${authToken}`,
-        },
+      return handleApiResponse<RecommendedFee>(res).then((data) => {
+        return {
+          low: data.recommended_low_fee / 10 ** 9,
+          high: data.recommended_high_fee / 10 ** 9,
+          medium: data.recommended_medium_fee / 10 ** 9,
+        }
       })
-
-      return handleApiResponse(res)
     },
+
     enabled: !!authToken,
   })
 }

@@ -16,17 +16,17 @@ interface Actions {
 }
 
 export type TradingPreset = {
-  buyPreset: TradingPresetSettings
-  sellPreset: TradingPresetSettings
+  buy: TradingPresetSettings
+  sell: TradingPresetSettings
 }
 
 export type TradingPresetSettings = {
   antiMEV: boolean
-  bribe: number
-  slippage: number
-  prioFee: number
+  slippage: string
+  prioFee: string
+  bribe: string
   autoFee: boolean
-  maxFee?: number
+  maxFee: string
 }
 
 export enum CTPresetKey {
@@ -67,23 +67,24 @@ export interface SettingsStoreState {
 }
 
 const BASE_PRESET: TradingPresetSettings = {
-  bribe: 0,
-  slippage: 0.5,
-  prioFee: 0.001,
   antiMEV: false,
+  slippage: "0.5",
+  prioFee: "0.001",
+  bribe: "",
   autoFee: false,
+  maxFee: "",
 }
 
 const initialPresetsState: Record<TPresetKey, TradingPreset> = {
-  P1: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
-  P2: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
-  P3: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
+  P1: { buy: BASE_PRESET, sell: BASE_PRESET },
+  P2: { buy: BASE_PRESET, sell: BASE_PRESET },
+  P3: { buy: BASE_PRESET, sell: BASE_PRESET },
 }
 
 const initialCopyTradingState: Record<CTPresetKey, TradingPreset> = {
-  CT1: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
-  CT2: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
-  CT3: { buyPreset: BASE_PRESET, sellPreset: BASE_PRESET },
+  CT1: { buy: BASE_PRESET, sell: BASE_PRESET },
+  CT2: { buy: BASE_PRESET, sell: BASE_PRESET },
+  CT3: { buy: BASE_PRESET, sell: BASE_PRESET },
 }
 
 const initialState: Omit<SettingsStoreState, "actions"> = {

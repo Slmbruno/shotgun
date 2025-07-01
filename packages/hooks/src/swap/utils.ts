@@ -1,5 +1,3 @@
-import { BlockchainRes } from "@shotgun/types/execution"
-import handleApiResponse from "@shotgun/utils/api"
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 export type SwapArgs = {
@@ -8,11 +6,6 @@ export type SwapArgs = {
   to_token: string
   amount: number
   preset: TradingPresetSettings
-}
-
-export type SwapResponse = {
-  transaction_hash: string
-  blockchain_res: BlockchainRes
 }
 
 export type SwapConfig = {
@@ -56,7 +49,7 @@ export async function getComputedPrioFee(config: SwapConfig): Promise<number> {
   return computedPrioFee
 }
 
-export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<SwapResponse> {
+export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<void> {
   const url = new URL(`${config.baseUrl}/users/me/swap`)
 
   url.searchParams.set("wallet_address", args.wallet_address)
@@ -87,5 +80,61 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<S
     }),
   })
 
-  return handleApiResponse<SwapResponse>(res)
+  if (!res.ok) {
+    const errorData = (await res.json()) as { error?: string }
+
+    throw new Error(errorData.error || "Swap failed")
+  }
+
+  if (!res.body) {
+    throw new Error("No response body")
+  }
+
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+
+  let buffer = ""
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+
+      if (done) break
+
+      buffer += decoder.decode(value, { stream: true })
+    }
+
+    if (buffer.trim()) {
+      try {
+        const jsonObjects = buffer.split("}{").map((obj, index, array) => {
+          if (index === 0) return obj + "}"
+          if (index === array.length - 1) return "{" + obj
+          return "{" + obj + "}"
+        })
+
+        jsonObjects.forEach((jsonStr) => {
+          try {
+            const data = JSON.parse(jsonStr) as { message: string } | { status: string }
+
+            if (typeof data === "object" && "message" in data) {
+              return data as { message: string }
+            }
+            if (typeof data === "object" && "status" in data) {
+              return data as { status: string }
+            }
+          } catch (parseError) {
+            alert(`Failed to parse JSON object: ${jsonStr} `)
+            console.log("Failed to parse JSON object:", jsonStr, parseError)
+          }
+        })
+      } catch {
+        alert("Invalid JSON in response")
+        throw new Error("Invalid JSON in response")
+      }
+    }
+  } catch (error) {
+    console.log("Failed to parse JSON object:", error)
+  } finally {
+    reader.releaseLock()
+  }
 }

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import { Info } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -12,18 +12,18 @@ import { useSettingsStore } from "@shotgun/zustand"
 import { executionApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS } from "./Swap"
 
-const DEFAULT_PRIORITY_FEE = 0.001
-const DEFAULT_SLIPPAGE = 0.5
-const DEFAULT_BRIE = 0.0
+const DEFAULT_PRIORITY_FEE = "0.001"
+const DEFAULT_SLIPPAGE = "0.5"
+const DEFAULT_BRIE = "0.0"
 
 const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }) => {
-  const [bribe, setBribe] = useState<number | undefined>(DEFAULT_BRIE)
+  const [bribe, setBribe] = useState<string>(DEFAULT_BRIE)
   const [autoFee, setAutoFee] = useState(false)
-  const [prioFee, setPrioFee] = useState<number | undefined>(DEFAULT_PRIORITY_FEE)
-  const [slippage, setSlippage] = useState<number | undefined>(DEFAULT_SLIPPAGE)
-  const [customSlippage, setCustomSlippage] = useState<number | undefined>(undefined)
+  const [prioFee, setPrioFee] = useState<string>(DEFAULT_PRIORITY_FEE)
+  const [slippage, setSlippage] = useState<string>(DEFAULT_SLIPPAGE)
+  const [customSlippage, setCustomSlippage] = useState<string>("")
   const [mevProtection, setMevProtection] = useState(false)
-  const [maxAutoFee, setMaxAutoFee] = useState<number | undefined>(undefined)
+  const [maxAutoFee, setMaxAutoFee] = useState<string>("")
 
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
   const presets = useSettingsStore((s) => s.trading.presets)
@@ -33,25 +33,19 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
   const { formatCurrency } = useCurrencyFormatter()
 
   const { data: solPrice } = useGetTokenQuery(executionApiBaseUrl, SOL_ADDRESS)
-  const { data: recommendedFeeData } = useGetRecommendedFeeQuery(executionApiBaseUrl)
-
-  const recommendedFee = useMemo(() => {
-    return recommendedFeeData?.recommended_medium_fee
-      ? recommendedFeeData.recommended_medium_fee / 10 ** 9
-      : 0
-  }, [recommendedFeeData])
+  const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
 
   const onSave = () => {
     updateTPreset(activePreset, {
-      buyPreset: {
-        slippage: customSlippage ?? slippage ?? 0,
-        prioFee: prioFee ?? 0,
+      buy: {
+        slippage: customSlippage ? customSlippage : slippage,
+        prioFee: prioFee,
         antiMEV: mevProtection,
-        bribe: bribe ?? 0,
+        bribe: bribe,
         autoFee,
         maxFee: maxAutoFee,
       },
-      sellPreset: presets[activePreset].sellPreset,
+      sell: presets[activePreset].sell,
     })
 
     onClose()
@@ -78,10 +72,10 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
               activeTab={String(slippage)}
               onChange={(tab) => {
                 if (customSlippage) {
-                  setCustomSlippage(undefined)
+                  setCustomSlippage("")
                 }
 
-                setSlippage(Number(tab))
+                setSlippage(tab)
               }}
               tabs={[
                 { label: `0.5%`, value: "0.5" },
@@ -95,16 +89,17 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
               type="number"
               step="0.01"
               placeholder="0.00"
-              value={customSlippage ?? ""}
+              value={customSlippage}
               suffix="%"
               onChange={(e) => {
                 const value = e.target.value === "" ? undefined : Number(e.target.value)
 
                 if (slippage) {
-                  setSlippage(undefined)
+                  setSlippage("")
                 }
-                if (value === undefined || value <= 100) {
-                  setCustomSlippage(value)
+
+                if (!value || Number(value) <= 100) {
+                  setCustomSlippage(e.target.value)
                 }
               }}
             />
@@ -150,7 +145,9 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                 checked={autoFee}
                 onCheckedChange={(checked) => {
                   setAutoFee(checked)
-                  setPrioFee(checked ? recommendedFee : DEFAULT_PRIORITY_FEE)
+                  setPrioFee(
+                    checked ? (recommendedFee?.medium.toString() ?? "") : DEFAULT_PRIORITY_FEE
+                  )
                 }}
               />
               <p className="text-muted-foreground text-xs">Auto</p>
@@ -168,11 +165,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                     value={maxAutoFee}
                     suffix="SOL"
                     prefix="Max"
-                    onChange={(e) => {
-                      const value = e.target.value === "" ? undefined : Number(e.target.value)
-
-                      setMaxAutoFee(value)
-                    }}
+                    onChange={(e) => setMaxAutoFee(e.target.value)}
                   />
                 )}
                 <Input
@@ -184,16 +177,12 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                   value={prioFee}
                   suffix="SOL"
                   disabled={autoFee}
-                  onChange={(e) => {
-                    const value = e.target.value === "" ? undefined : Number(e.target.value)
-
-                    setPrioFee(value)
-                  }}
+                  onChange={(e) => setPrioFee(e.target.value)}
                 />
               </div>
 
               <p className="text-muted-foreground mt-1 text-xs">
-                ≈{formatCurrency(prioFee ? prioFee * (solPrice?.price_data.price ?? 0) : 0)}
+                ≈{formatCurrency(prioFee ? Number(prioFee) * (solPrice?.price_data.price ?? 0) : 0)}
               </p>
             </div>
           </div>
@@ -210,10 +199,10 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
               inputClassname="text-end"
               value={bribe}
               suffix="SOL"
-              onChange={(e) => setBribe(Number(e.target.value))}
+              onChange={(e) => setBribe(e.target.value)}
             />
             <p className="text-muted-foreground mt-1 text-xs">
-              ≈{formatCurrency(bribe ? bribe * (solPrice?.price_data.price ?? 0) : 0)}
+              ≈{formatCurrency(bribe ? Number(bribe) * (solPrice?.price_data.price ?? 0) : 0)}
             </p>
           </div>
         </div>

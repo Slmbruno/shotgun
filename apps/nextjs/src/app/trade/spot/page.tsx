@@ -499,7 +499,7 @@ function SpotTradingPage() {
                 <Cell value={walletStats.sold} />
               </div>
               <Separator orientation="vertical" />
-              <div className="flex-1 space-y-1 px-2 text-center">
+              <div className="flex-1 space-y-1 px-2 text-center whitespace-nowrap">
                 <p className="text-muted-foreground">PnL</p>
                 <Cell value={walletStats.pnl} /> (<Cell value={walletStats.roi} percentage />)
               </div>
