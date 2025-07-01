@@ -19,7 +19,9 @@ const PriceCell = ({ market_cap, value, tableId }: Props) => {
     return <Cell value={value} colorCoded={false} precision={3} className="text-muted-foreground" />
   }
 
-  return <Cell value={market_cap} colorCoded={false} precision={3} className="text-red-500" />
+  return (
+    <Cell value={market_cap} colorCoded={false} decimals={2} className="text-muted-foreground" />
+  )
 }
 
 export default PriceCell

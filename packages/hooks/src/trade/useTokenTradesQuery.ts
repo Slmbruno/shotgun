@@ -11,15 +11,18 @@ export type UseTokenTradesQueryArgs = {
 }
 
 export type SpotTransaction = {
-  amount_usd: number
   hash: string
   kind: "sell" | "buy"
-  price_usd: number
-  program: string
-  time: number
-  volume_sol: number
+  amount: number
   volume_usd: number
+  volume_sol: number
+  price_usd: number
+  price_sol: number
+  market_cap_usd: number
+  market_cap_sol: number
   wallet: string
+  time: number
+  program: string
 }
 
 const useTokenTradesQuery = (baseUrl: string, args: UseTokenTradesQueryArgs) => {

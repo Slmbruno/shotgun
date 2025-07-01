@@ -6,6 +6,8 @@ import { useFavoriteAssets } from "./hooks"
 import { TokenInfo } from "node_modules/@shotgun/hooks/src/trade/useGetTokenInfo"
 import { SpotTransaction } from "node_modules/@shotgun/hooks/src/trade/useTokenTradesQuery"
 
+import { env } from "~/env"
+
 type WSMessageType = "join" | "joined" | "data" | "leave"
 
 export type SpotWatchlist = Record<
@@ -104,14 +106,11 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   const queryClient = useQueryClient()
 
-  const { sendJsonMessage, readyState, lastMessage } = useWebSocket(
-    "wss://soltracker.pulsar.finance/ws",
-    {
-      shouldReconnect: () => true,
-      reconnectInterval: 3000,
-      reconnectAttempts: 10,
-    }
-  )
+  const { sendJsonMessage, readyState, lastMessage } = useWebSocket(env.NEXT_PUBLIC_WS_URL, {
+    shouldReconnect: () => true,
+    reconnectInterval: 3000,
+    reconnectAttempts: 10,
+  })
 
   const handlePause = useCallback(() => {
     setIsPaused(true)

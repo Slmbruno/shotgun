@@ -30,7 +30,7 @@ export const columns = [
     cell: ({ row }) => (
       <PriceCell
         tableId="trades-panel-price"
-        market_cap={row.original.maxValue}
+        market_cap={row.original.market_cap_usd}
         value={row.original.price_usd}
       />
     ),

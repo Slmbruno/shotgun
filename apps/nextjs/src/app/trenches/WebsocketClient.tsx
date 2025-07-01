@@ -4,6 +4,8 @@ import useWebSocket, { ReadyState } from "react-use-websocket"
 
 import { TrenchData, TrenchType } from "@shotgun/types/trenches"
 
+import { env } from "~/env"
+
 type WebSocketMessage =
   | {
       room: string
@@ -31,7 +33,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   const queryClient = useQueryClient()
 
-  const { sendJsonMessage, readyState, lastMessage } = useWebSocket("wss://solana.shotgun.fun/ws", {
+  const { sendJsonMessage, readyState, lastMessage } = useWebSocket(env.NEXT_PUBLIC_WS_URL, {
     shouldReconnect: () => true,
     reconnectInterval: 3000,
     reconnectAttempts: 10,
