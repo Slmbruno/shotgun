@@ -192,9 +192,10 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]*[.,]?[0-9]*"
-                placeholder="Max Fee"
+                placeholder="0.0"
                 disabled={!currentPreset.autoFee}
                 value={currentPreset.maxFee}
+                prefix="Max Fee"
                 suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
                 className="w-1/2"
                 onChange={(e) => handleValueChange("maxFee", e.target.value)}

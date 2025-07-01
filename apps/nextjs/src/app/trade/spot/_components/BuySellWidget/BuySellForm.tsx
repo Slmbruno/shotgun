@@ -241,7 +241,7 @@ const BuySellForm = ({ token, tradeType }: { token?: TokenInfo; tradeType: "buy"
       <Button
         className={cn("w-full text-black transition-colors")}
         variant={tradeType === "sell" ? "destructive" : "default"}
-        onClick={tradeType === "sell" ? onSell : onBuy}
+        onClick={!token || tradeType === "sell" ? onSell : onBuy}
         disabled={message !== ""}
       >
         {tradeType === "sell" ? "Sell " + token?.metadata.symbol : "Buy " + token?.metadata.symbol}
