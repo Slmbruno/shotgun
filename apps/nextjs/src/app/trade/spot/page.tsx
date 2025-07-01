@@ -662,7 +662,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                   value={token?.stats.price_change["5m"]}
                   percentage
                   decimals={2}
-                  className="font-medium text-red-500"
+                  className="font-medium"
                 />
               )}
             </button>
@@ -680,7 +680,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                   value={token?.stats.price_change["1h"]}
                   percentage
                   decimals={2}
-                  className="font-medium text-red-500"
+                  className="font-medium"
                 />
               )}
             </button>
@@ -698,7 +698,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                   value={token?.stats.price_change["6h"]}
                   percentage
                   decimals={2}
-                  className="font-medium text-red-500"
+                  className="font-medium"
                 />
               )}
             </button>
@@ -716,7 +716,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                   value={token?.stats.price_change["24h"]}
                   percentage
                   decimals={2}
-                  className="font-medium text-red-500"
+                  className="font-medium"
                 />
               )}
             </button>

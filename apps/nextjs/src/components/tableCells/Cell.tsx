@@ -33,7 +33,7 @@ const Cell = ({
   const numberValue = Number(value)
 
   const formattedVal = percentage
-    ? formatPercentage(numberValue, { decimals })
+    ? formatPercentage(numberValue, { decimals, abbreviate: true })
     : formatCurrency(numberValue, { decimals, abbreviate: true, precision })
 
   if (colorCoded)
