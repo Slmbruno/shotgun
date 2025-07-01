@@ -32,13 +32,15 @@ const BuySellForm = ({ token, tradeType }: { token?: TokenInfo; tradeType: "buy"
   const [amount, setAmount] = useState<string>("")
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
 
-  const authToken = useAccountStore((s) => s.authToken)
   const { formatCurrency } = useCurrencyFormatter()
 
+  const authToken = useAccountStore((s) => s.authToken)
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
-  const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
   const presets = useSettingsStore((s) => s.trading.presets)
+  const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
+
+  const currentPreset = presets[activePreset][tradeType]
 
   const batchSwapMutation = useMutation<unknown, Error, SwapArgs[]>({
     mutationFn: async (args) => {
@@ -66,8 +68,6 @@ const BuySellForm = ({ token, tradeType }: { token?: TokenInfo; tradeType: "buy"
       authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
     }
   )
-
-  const currentPreset = presets[activePreset][tradeType]
 
   const { amountInUSD, amountInTargetToken, targetTokenSymbol } = useMemo(() => {
     const inputAmount = Number(amount) || 0
@@ -237,22 +237,14 @@ const BuySellForm = ({ token, tradeType }: { token?: TokenInfo; tradeType: "buy"
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     const message = insufficientBalance ? "Insufficient Balance" : noBalances ? "No Balances" : ""
 
-    if (tradeType === "buy") {
-      return (
-        <Button className="w-full" variant="default" onClick={onBuy} disabled={message !== ""}>
-          {message ? message : "Buy " + token?.metadata.symbol}
-        </Button>
-      )
-    }
-
     return (
       <Button
-        className="w-full text-black"
-        variant="destructive"
-        onClick={onSell}
+        className={cn("w-full text-black transition-colors")}
+        variant={tradeType === "sell" ? "destructive" : "default"}
+        onClick={tradeType === "sell" ? onSell : onBuy}
         disabled={message !== ""}
       >
-        {message ? message : "Sell " + token?.metadata.symbol}
+        {tradeType === "sell" ? "Sell " + token?.metadata.symbol : "Buy " + token?.metadata.symbol}
       </Button>
     )
   }
