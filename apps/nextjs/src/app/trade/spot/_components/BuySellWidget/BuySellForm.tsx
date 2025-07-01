@@ -142,7 +142,7 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
 
     const args = validWallets.map((wallet) => ({
       wallet_address: wallet,
-      amount: Number(amount) * 10 ** 9 || 0,
+      amount: Number(amount),
       from_token: SOL_ADDRESS,
       to_token: token?.address ?? "",
       preset: currentPreset,
@@ -152,7 +152,52 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
   }
 
   const onSell = () => {
-    console.log("onSell")
+    if (!token) {
+      throw new Error("token not found")
+    }
+
+    if (Number(amount) < 0) {
+      toast.error("Enter a valid amount")
+      return
+    }
+
+    const invalidWallets: { address: string; error: string }[] = []
+
+    const validWallets = activeWallets.filter((wallet) => {
+      const walletBalance = walletBalances[wallet]
+
+      if (!walletBalance) {
+        throw new Error("wallet not found")
+      }
+
+      const inToken = walletBalance[token.address]
+
+      if (!inToken || !Number(inToken.balance)) {
+        invalidWallets.push({ address: wallet, error: "No Balance" })
+        return false
+      }
+
+      if (Number(inToken.balance) < Number(amount)) {
+        invalidWallets.push({ address: wallet, error: "Insufficient Balance" })
+        return false
+      }
+
+      return true
+    })
+
+    invalidWallets.forEach((wallet) => toast.error(wallet.error))
+
+    if (validWallets.length <= 0) return
+
+    const args = validWallets.map((wallet) => ({
+      wallet_address: wallet,
+      amount: Number(amount),
+      from_token: token.address,
+      to_token: SOL_ADDRESS,
+      preset: currentPreset,
+    }))
+
+    batchSwapMutation.mutate(args)
   }
 
   const renderActionButton = () => {

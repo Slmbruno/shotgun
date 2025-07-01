@@ -58,10 +58,12 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: number
 export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<void> {
   const url = new URL(`${config.baseUrl}/users/me/swap`)
 
+  const amountWithDecimals = args.amount * SOL_TOKEN_DECIMALS
+
   url.searchParams.set("wallet_address", args.wallet_address)
   url.searchParams.set("from_token", args.from_token)
   url.searchParams.set("to_token", args.to_token)
-  url.searchParams.set("amount", args.amount.toString())
+  url.searchParams.set("amount", amountWithDecimals.toString())
   url.searchParams.set("max_slippage_decimal", (Number(config.slippage) / 100).toString())
 
   const { bribe, prioFee } = await getAutoFees(config)
