@@ -101,6 +101,11 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
   }, [walletBalances, token])
 
   const onBuy = () => {
+    if (Number(amount) < 0.00001) {
+      toast.info("Minimum buy amount is 0.00001 SOL")
+      return
+    }
+
     const invalidWallets: { address: string; error: string }[] = []
 
     const validWallets = activeWallets.filter((wallet) => {
@@ -185,6 +190,7 @@ const BuySellForm = ({ token }: { token?: TokenInfo }) => {
         }
       })
     }
+
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     const message = insufficientBalance ? "Insufficient Balance" : noBalances ? "No Balances" : ""
 

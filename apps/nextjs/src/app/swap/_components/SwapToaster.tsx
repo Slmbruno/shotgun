@@ -38,6 +38,7 @@ export function successToaster(hash: string) {
     </div>
   ))
 }
+
 export function errorToaster() {
   return toast.custom((t) => (
     <div className="realtive bg-muted text-foreground border-border w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
