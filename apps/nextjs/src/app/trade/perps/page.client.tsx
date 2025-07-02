@@ -490,8 +490,9 @@ const ActionsContainer = ({
           placeholder="Size"
         />
 
-        <div className="mt-4 mb-8 w-full">
+        <div className="relative z-10 mt-4 mb-6 w-full">
           <Slider
+            className="cursor-pointer bg-transparent pb-8"
             max={availableToTradeLeverageAdjusted}
             step={availableToTradeLeverageAdjusted / 50}
             onValueChange={(v) => {
@@ -503,60 +504,49 @@ const ActionsContainer = ({
           />
 
           {/* TODO: this could be dynamic later on */}
-          <div className="relative mt-3">
-            <button
+          <div className="absolute inset-0 -z-10 mt-4">
+            <div
               className={cn(
                 "text-muted-foreground absolute left-0 text-xs transition-all",
                 Number(amount) > 0 && "text-foreground"
               )}
-              onClick={() => setAmount(String(0))}
             >
               0%
-            </button>
-            <button
+            </div>
+            <div
               className={cn(
                 "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
                 Number(amount) >= 0.25 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
-              onClick={() =>
-                setAmount((0.25 * availableToTradeLeverageAdjusted).toFixed(maxSizeInputDecimals))
-              }
             >
               25%
-            </button>
-            <button
+            </div>
+            <div
               className={cn(
                 "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
                 Number(amount) >= 0.5 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
-              onClick={() =>
-                setAmount((0.5 * availableToTradeLeverageAdjusted).toFixed(maxSizeInputDecimals))
-              }
             >
               50%
-            </button>
-            <button
+            </div>
+            <div
               className={cn(
                 "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
                 Number(amount) >= 0.75 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
-              onClick={() =>
-                setAmount((0.75 * availableToTradeLeverageAdjusted).toFixed(maxSizeInputDecimals))
-              }
             >
               75%
-            </button>
-            <button
+            </div>
+            <div
               className={cn(
                 "text-muted-foreground absolute right-0 text-xs transition-all",
-                Number(amount) === availableToTradeLeverageAdjusted && "text-foreground"
+                Number(amount) ===
+                  Number(availableToTradeLeverageAdjusted.toFixed(maxSizeInputDecimals)) &&
+                  "text-foreground"
               )}
-              onClick={() =>
-                setAmount(availableToTradeLeverageAdjusted.toFixed(maxSizeInputDecimals))
-              }
             >
               100%
-            </button>
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-3">
