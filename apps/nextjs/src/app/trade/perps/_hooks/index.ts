@@ -73,6 +73,10 @@ export const useExchangeClient = () => {
   })
 }
 
+export const usePerpsFavoriteAssets = () => {
+  return useLocalStorageState<string[]>("favorite-assets-perps", { defaultValue: [] })
+}
+
 // derived state from webData2 websockets. there might be some possible improvements where the data is transformed on the handler
 export const useHyperliquidAssets = () => {
   const webData2 = useHyperliquidStore((state) => state.webData2)

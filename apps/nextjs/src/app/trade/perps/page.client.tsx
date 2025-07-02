@@ -23,6 +23,7 @@ import {
   useExchangeClient,
   useHyperliquidAddressWithFallback,
   useHyperliquidAssets,
+  usePerpsFavoriteAssets,
 } from "~/app/trade/perps/_hooks"
 
 import AssetDialogPopover from "../_components/AssetDialogPopover"
@@ -1096,10 +1097,6 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
   )
 }
 
-export const useFavoriteAssets = () => {
-  return useLocalStorageState<string[]>("favorite-assets", { defaultValue: [] })
-}
-
 export default function TradeClient() {
   const [selectedAsset, setSelectedAsset] = useQueryState("asset", {
     defaultValue: "BTC",
@@ -1111,7 +1108,7 @@ export default function TradeClient() {
 
   const [mobileView, setMobileView] = useState<"markets" | "trade">("markets")
 
-  const [favoriteAssets] = useFavoriteAssets()
+  const [favoriteAssets] = usePerpsFavoriteAssets()
 
   const userAddress = useHyperliquidAddressWithFallback()
 

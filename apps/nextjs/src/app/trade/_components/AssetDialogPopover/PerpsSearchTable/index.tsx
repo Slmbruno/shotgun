@@ -11,7 +11,7 @@ import {
 import { StarIcon } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useHyperliquidAssets } from "~/app/trade/perps/_hooks"
+import { useHyperliquidAssets, usePerpsFavoriteAssets } from "~/app/trade/perps/_hooks"
 
 import { Badge } from "~/components/ui/Badge"
 import {
@@ -31,7 +31,6 @@ import { formatPercentage } from "@shotgun/utils/format"
 import { getAssetLogoHyperliquid } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
-import { useFavoriteAssets } from "../../../perps/page.client"
 
 type Props = {
   data: ReturnType<typeof useHyperliquidAssets>
@@ -53,7 +52,7 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
 
   const router = useRouter()
 
-  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
+  const [favoriteAssets, setFavoriteAssets] = usePerpsFavoriteAssets()
 
   const isDesktop = useIsDesktop()
 
