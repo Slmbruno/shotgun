@@ -20,7 +20,7 @@ import { spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const SpotTradersPage = () => {
-  const [{ sortBy, sortDir, tier, page, pageSize }] = useSpotQueryState()
+  const [{ sortBy, sortDir, tier, page, pageSize, topTraders }] = useSpotQueryState()
 
   const isDesktop = useIsDesktop()
 
@@ -36,6 +36,7 @@ const SpotTradersPage = () => {
     sortDir,
     filters,
     traderAddresses: undefined,
+    topTraders,
   })
 
   if (isDesktop) {

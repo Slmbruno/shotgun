@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { Filter as FilterIcon } from "lucide-react"
 
 import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
+import useSpotQueryState from "../../spot/_hooks/useSpotQueryState"
 
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -51,6 +52,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   defaults,
 }: Props<T>) => {
   const [{ openOrders, tier, protocols }, setParams] = usePerpsQueryState()
+  const [{ topTraders }, setSpotParams] = useSpotQueryState()
 
   const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
   const [selectedTier, setSelectedTier] = useState(tier)
@@ -221,6 +223,19 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
                   selectedProtocols={selectedProtocols}
                   setSelectedProtocols={setSelectedProtocols}
                   setActiveFilters={setActiveFilters}
+                />
+              </div>
+            </div>
+          )}
+
+          {isSpot && (
+            <div className="flex w-full items-center gap-4 px-4 py-2">
+              <p className="text-muted-foreground flex-1">Top Traders Only</p>
+
+              <div className="flex flex-1 justify-end">
+                <Switch
+                  checked={topTraders}
+                  onCheckedChange={() => setSpotParams({ topTraders: !topTraders })}
                 />
               </div>
             </div>

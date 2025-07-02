@@ -1,4 +1,4 @@
-import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
+import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { SortDir, SpotTier } from "@shotgun/types"
 
@@ -20,6 +20,7 @@ const useSpotQueryState = () => {
     pageSize: parseAsInteger.withDefault(50),
     tier: parseAsStringLiteral(Object.values(SpotTier)).withDefault(SpotTier.ALL_TIME),
     sortBy: parseAsStringLiteral(spotSortArray).withDefault("pnl"),
+    topTraders: parseAsBoolean.withDefault(false),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 }
