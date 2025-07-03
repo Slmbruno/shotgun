@@ -2,17 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react"
 import * as hl from "@nktkas/hyperliquid"
-import { useMutation } from "@tanstack/react-query"
 import { formatDate } from "date-fns"
-import {
-  ArrowUpRight,
-  BarChartBig,
-  ChevronDown,
-  CoinsIcon,
-  InfoIcon,
-  Loader,
-  StarIcon,
-} from "lucide-react"
+import { ArrowUpRight, BarChartBig, ChevronDown, CoinsIcon, InfoIcon, StarIcon } from "lucide-react"
 import { useQueryState } from "nuqs"
 import { toast } from "sonner"
 import useLocalStorageState from "use-local-storage-state"
@@ -28,6 +19,7 @@ import {
 
 import AssetDialogPopover from "../_components/AssetDialogPopover"
 import FundingHistoryTable from "./_components/FundingHistoryTable"
+import LeverageDialog from "./_components/leverage-dialog"
 import OpenOrdersTable from "./_components/OpenOrdersTable"
 import TradeHistoryTable from "./_components/TradeHistoryTable"
 import PositionsTable from "~/app/trade/perps/_components/PositionsTable"
@@ -35,10 +27,8 @@ import { Card } from "~/components/Card"
 import LoginDialog from "~/components/LoginDialog"
 import ResizableDiv from "~/components/ResizeableDiv"
 import TVChartContainer from "~/components/TVChartContainer"
-import { Badge } from "~/components/ui/Badge"
 import Button from "~/components/ui/Button"
 import Checkbox from "~/components/ui/Checkbox"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import Input from "~/components/ui/Input"
 import { Label } from "~/components/ui/Label"
 import {
@@ -249,7 +239,6 @@ const ActionsContainer = ({
   const [price, setPrice] = useState("")
 
   const [filterTab, setFilterTab] = useState<FilterTab>(filterTabs[0])
-  const [localLeverage, setLocalLeverage] = useState(0)
 
   // https://hyperliquid.gitbook.io/hyperliquid-docs/trading/order-types#order-options
   const [reduceOnly, setReduceOnly] = useState(false)
@@ -265,8 +254,6 @@ const ActionsContainer = ({
     value: "",
   })
 
-  const [isLeverageDialogOpen, setIsLeverageDialogOpen] = useState(false)
-
   const allMids = useHyperliquidStore((state) => state.allMids)
   const midPrice = allMids?.[assetName] ?? "0"
 
@@ -277,23 +264,6 @@ const ActionsContainer = ({
   const exchangeClientQuery = useExchangeClient()
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
-
-  const updateLeverageMutation = useMutation({
-    mutationFn: async (args: hl.UpdateLeverageParameters) => {
-      if (!exchangeClientQuery.data) {
-        return
-      }
-
-      await exchangeClientQuery.data.updateLeverage(args)
-    },
-    onSuccess: () => {
-      toast.success("Leverage updated")
-      setIsLeverageDialogOpen(false)
-    },
-    onError: () => {
-      toast.error("There was an error adjusting leverage")
-    },
-  })
 
   useEffect(() => {
     const sub = subscriptionClient.activeAssetData(
@@ -310,6 +280,10 @@ const ActionsContainer = ({
 
   const { formatCurrency } = useCurrencyFormatter()
 
+  // if the asset is base (BTC, ETH, etc) then we want to display the size in base
+  // otherwise fallback to 2 which is the expected for USDC
+  const maxSizeInputDecimals = orderDisplayAsset === "base" ? szDecimals : 2
+
   const leverage = activeAssetData?.leverage.value ?? 1
 
   const availableToTrade =
@@ -317,13 +291,14 @@ const ActionsContainer = ({
       ? Number(activeAssetData?.availableToTrade[0] ?? 0)
       : Number(activeAssetData?.availableToTrade[1] ?? 0)
 
-  const availableToTradeLeverageAdjusted = availableToTrade * leverage
+  // goal here is to round numbers like 4.337 to 4.33 thus why toFixed won't work
+  // TODO: there is still a possible UX improvement
+  // lets say user sets max which by that time is 9.88
+  // max can change in the mean time to a lower value due to asset price shifts which causes the form to be invalid
+  const scale = Math.pow(10, maxSizeInputDecimals)
+  const availableToTradeLeverageAdjusted = Math.floor(availableToTrade * leverage * scale) / scale
 
   const derivedPrice = filterTab === "Limit" ? price : midPrice
-
-  // if the asset is base (BTC, ETH, etc) then we want to display the size in base
-  // otherwise fallback to 2 which is the expected for USDC
-  const maxSizeInputDecimals = orderDisplayAsset === "base" ? szDecimals : 2
 
   const { tpPrice, tpPercentage } = useMemo(() => {
     if (takeProfitState.value === "") {
@@ -410,59 +385,12 @@ const ActionsContainer = ({
           onChange={setFilterTab}
           tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
         />
-        <Dialog open={isLeverageDialogOpen} onOpenChange={setIsLeverageDialogOpen}>
-          <Button
-            variant="ghost"
-            className="text-xs"
-            onClick={() => {
-              setIsLeverageDialogOpen(true)
-              setLocalLeverage(leverage)
-            }}
-          >
-            Leverage <span className="font-semibold">{leverage}x</span>
-            <ChevronDown className="h-3 w-3" />
-          </Button>
-
-          <DialogContent closeButton={false}>
-            <DialogHeader>
-              <DialogTitle>Adjust Leverage</DialogTitle>
-            </DialogHeader>
-            <div className="mt-5 w-full p-2">
-              {leverage && (
-                <div className="flex gap-x-2">
-                  <Slider
-                    defaultValue={[leverage]}
-                    onValueChange={(v) => setLocalLeverage(v[0]!)}
-                    max={maxLeverage}
-                    min={1}
-                    step={1}
-                  />
-                  <Badge variant="outline">{localLeverage}x</Badge>
-                </div>
-              )}
-
-              <div className="mt-1 flex justify-between">
-                <p className="text-muted-foreground text-xs">1x</p>
-                <p className="text-primary text-xs">{maxLeverage}x</p>
-              </div>
-
-              <Button
-                className="mt-5 w-full"
-                disabled={updateLeverageMutation.isPending}
-                onClick={() => {
-                  updateLeverageMutation.mutate({
-                    asset: assetId,
-                    // TODO: is cross should be optional depending on user selection
-                    isCross: activeAssetData?.leverage.type === "cross",
-                    leverage: localLeverage,
-                  })
-                }}
-              >
-                Submit {updateLeverageMutation.isPending && <Loader size={16} />}
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
+        <LeverageDialog
+          leverage={leverage}
+          maxLeverage={maxLeverage}
+          assetId={assetId}
+          leverageType={activeAssetData?.leverage.type}
+        />
       </div>
 
       <div className="flex flex-col gap-2 px-4 py-3">
@@ -493,7 +421,7 @@ const ActionsContainer = ({
 
         <div className="relative z-10 mt-4 mb-6 w-full">
           <Slider
-            className="cursor-pointer bg-transparent pb-8"
+            className="pb-8"
             max={availableToTradeLeverageAdjusted}
             step={availableToTradeLeverageAdjusted / 50}
             onValueChange={(v) => {
