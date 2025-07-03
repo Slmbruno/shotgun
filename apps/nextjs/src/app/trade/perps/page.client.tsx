@@ -645,8 +645,16 @@ const ActionsContainer = ({
           className="w-full"
           variant={intent === "long" ? "default" : "destructive"}
           disabled={!isFormValid || notEnoughMargin}
-          onClick={async () => {
+          onClick={() => {
+            // TODO: move this to use mutation
             if (!exchangeClientQuery.data) {
+              return
+            }
+
+            // Not sure if validating this makes sense because the validation logic on the api side is not as trivial
+            // and sometimes conditions might mismatch
+            if (Number(amount) < 10) {
+              toast.error("Order must have minimum value of $10")
               return
             }
 
@@ -659,64 +667,70 @@ const ActionsContainer = ({
             const isLong = intent === "long"
             const formattedSize = formatHyperliquidSize(size, szDecimals)
 
-            try {
-              await exchangeClientQuery.data.order({
-                grouping: "na",
-                orders: [
-                  {
-                    a: assetId,
-                    b: isLong,
-                    p: isLong
-                      ? formatHyperliquidPrice(Number(derivedPrice) * 1.1, szDecimals)
-                      : formatHyperliquidPrice(Number(derivedPrice) * 0.9, szDecimals),
-                    r: reduceOnly,
-                    s: formattedSize,
-                    t: {
-                      limit: {
-                        tif: filterTab === "Market" ? "FrontendMarket" : "Gtc",
-                      },
-                    } as const,
-                  },
-                  tpSlEnabled && tpPrice
-                    ? {
-                        a: assetId,
-                        // take profit and stop loss are the opposite of initial position
-                        b: !isLong,
-                        p: isLong
-                          ? formatHyperliquidPrice(Number(tpPrice) * 0.9, szDecimals)
-                          : formatHyperliquidPrice(Number(tpPrice) * 1.1, szDecimals),
-                        r: true,
-                        s: formattedSize,
-                        t: {
-                          trigger: { isMarket: true, tpsl: "tp", triggerPx: tpPrice },
-                        } as const,
-                      }
-                    : null,
-                  tpSlEnabled && slPrice
-                    ? {
-                        a: assetId,
-                        b: !isLong,
-                        p: isLong
-                          ? formatHyperliquidPrice(Number(slPrice) * 0.9, szDecimals)
-                          : formatHyperliquidPrice(Number(slPrice) * 1.1, szDecimals),
-                        r: true,
-                        s: formattedSize,
-                        t: {
-                          trigger: { isMarket: true, tpsl: "sl", triggerPx: slPrice },
-                        } as const,
-                      }
-                    : null,
-                ].filter((entry) => entry !== null),
-              })
+            const orderResponse = exchangeClientQuery.data.order({
+              grouping: "na",
+              orders: [
+                {
+                  a: assetId,
+                  b: isLong,
+                  p: isLong
+                    ? formatHyperliquidPrice(Number(derivedPrice) * 1.1, szDecimals)
+                    : formatHyperliquidPrice(Number(derivedPrice) * 0.9, szDecimals),
+                  r: reduceOnly,
+                  s: formattedSize,
+                  t: {
+                    limit: {
+                      tif: filterTab === "Market" ? "FrontendMarket" : "Gtc",
+                    },
+                  } as const,
+                },
+                tpSlEnabled && tpPrice
+                  ? {
+                      a: assetId,
+                      // take profit and stop loss are the opposite of initial position
+                      b: !isLong,
+                      p: isLong
+                        ? formatHyperliquidPrice(Number(tpPrice) * 0.9, szDecimals)
+                        : formatHyperliquidPrice(Number(tpPrice) * 1.1, szDecimals),
+                      r: true,
+                      s: formattedSize,
+                      t: {
+                        trigger: { isMarket: true, tpsl: "tp", triggerPx: tpPrice },
+                      } as const,
+                    }
+                  : null,
+                tpSlEnabled && slPrice
+                  ? {
+                      a: assetId,
+                      b: !isLong,
+                      p: isLong
+                        ? formatHyperliquidPrice(Number(slPrice) * 0.9, szDecimals)
+                        : formatHyperliquidPrice(Number(slPrice) * 1.1, szDecimals),
+                      r: true,
+                      s: formattedSize,
+                      t: {
+                        trigger: { isMarket: true, tpsl: "sl", triggerPx: slPrice },
+                      } as const,
+                    }
+                  : null,
+              ].filter((entry) => entry !== null),
+            })
 
-              toast.success("Order placed")
-            } catch (e) {
-              if (e instanceof Error) {
-                toast.error(e.message)
-              } else {
-                toast.error("There was an error placing the order")
-              }
-            }
+            toast.promise(orderResponse, {
+              loading: "Placing order...",
+              success: "Order placed",
+              error: (e) => {
+                if (e instanceof Error) {
+                  if (e.message.includes("Order must have minimum value of $10")) {
+                    return "Order must have minimum value of $10"
+                  } else {
+                    return e.message
+                  }
+                } else {
+                  return "There was an error placing the order"
+                }
+              },
+            })
           }}
         >
           {notEnoughMargin
