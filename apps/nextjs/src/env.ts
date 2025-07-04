@@ -8,6 +8,7 @@ export const env = createEnv({
   server: {
     AUTH_USERNAME: z.string(),
     AUTH_PASSWORD: z.string(),
+    REQUIRE_AUTH: z.string(),
   },
   client: {
     // Pulsar
@@ -40,9 +41,6 @@ export const env = createEnv({
     NEXT_PUBLIC_DEV_ENV: z.string().optional(),
     NEXT_PUBLIC_QA_TESTING: z.string().optional(),
     NEXT_PUBLIC_DISABLED_PAGE: z.string().optional(),
-
-    // MoonPay
-    NEXT_PUBLIC_MOONPAY_API_KEY: z.string(),
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
@@ -72,9 +70,6 @@ export const env = createEnv({
     NEXT_PUBLIC_ENABLED_PROTOCOLS: process.env.NEXT_PUBLIC_ENABLED_PROTOCOLS,
 
     NEXT_PUBLIC_FUN_KEY: process.env.NEXT_PUBLIC_FUN_KEY,
-
-    // MoonPay
-    NEXT_PUBLIC_MOONPAY_API_KEY: process.env.NEXT_PUBLIC_MOONPAY_API_KEY,
   },
   skipValidation: !!process.env.CI || process.env.npm_lifecycle_event === "lint",
 })

@@ -3,6 +3,8 @@ import { NextResponse } from "next/server"
 
 import { env } from "./env"
 
+const requireAuth = env.REQUIRE_AUTH === "true"
+
 export function middleware(req: NextRequest) {
   const url = req.nextUrl.clone()
 
@@ -26,7 +28,7 @@ export function middleware(req: NextRequest) {
     return res
   }
 
-  if (env.NODE_ENV === "development") {
+  if (!requireAuth || env.NODE_ENV === "development") {
     return NextResponse.next()
   }
 
