@@ -216,12 +216,14 @@ const Header = () => {
                           />
                         </Link>
                       </NavigationMenuLink>
-                      <NavigationMenuLink asChild>
-                        <Link href="/portfolio/copy-trades">
-                          Copy Trades
-                          <Link2 size={16} className="stroke-muted-foreground" />
-                        </Link>
-                      </NavigationMenuLink>
+                      <FeatureEnabled featureFlag="DEV_ENV">
+                        <NavigationMenuLink asChild>
+                          <Link href="/portfolio/copy-trades">
+                            Copy Trades
+                            <Link2 size={16} className="stroke-muted-foreground" />
+                          </Link>
+                        </NavigationMenuLink>
+                      </FeatureEnabled>
                     </li>
                   </ul>
                 </NavigationMenuContent>
@@ -239,33 +241,35 @@ const Header = () => {
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>Stats</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[190px] gap-4">
-                    <li>
-                      <NavigationMenuLink asChild>
-                        <Link href="/open-interest">
-                          Open Interest
-                          <Layers2 size={16} className="stroke-muted-foreground" />
-                        </Link>
-                      </NavigationMenuLink>
-                      <NavigationMenuLink asChild>
-                        <Link href="/funding-rates">
-                          Funding Rates
-                          <CircleDollarSign size={16} className="stroke-muted-foreground" />
-                        </Link>
-                      </NavigationMenuLink>
-                      <NavigationMenuLink asChild>
-                        <Link href="/shotgun-stats">
-                          Shotgun Stats
-                          <PieChart size={16} className="stroke-muted-foreground" />
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
+              <FeatureEnabled featureFlag="DEV_ENV">
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Stats</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[190px] gap-4">
+                      <li>
+                        <NavigationMenuLink asChild>
+                          <Link href="/open-interest">
+                            Open Interest
+                            <Layers2 size={16} className="stroke-muted-foreground" />
+                          </Link>
+                        </NavigationMenuLink>
+                        <NavigationMenuLink asChild>
+                          <Link href="/funding-rates">
+                            Funding Rates
+                            <CircleDollarSign size={16} className="stroke-muted-foreground" />
+                          </Link>
+                        </NavigationMenuLink>
+                        <NavigationMenuLink asChild>
+                          <Link href="/shotgun-stats">
+                            Shotgun Stats
+                            <PieChart size={16} className="stroke-muted-foreground" />
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </FeatureEnabled>
             </NavigationMenuList>
           </NavigationMenu>
         </nav>
