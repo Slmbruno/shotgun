@@ -1,6 +1,6 @@
 "use client"
 
-import { Zap } from "lucide-react"
+import { TrendingUp, Zap } from "lucide-react"
 
 import useSpotQueryState from "./_hooks/useSpotQueryState"
 import { useSpotsQuery } from "@shotgun/hooks/spot"
@@ -10,6 +10,8 @@ import FiltersSheet from "../perps/_components/FiltersSheet"
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
 import SpotCard, { SkeletonSpotCard } from "./_components/SpotCard"
 import SpotTable from "./_components/SpotTable"
+import TrendingTokensInsights from "./_components/TrendingTokensInsights"
+import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 import { SPOT_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
@@ -69,6 +71,16 @@ const SpotTradersPage = () => {
               defaults={SPOT_FILTERS_DEFAULTS}
             />
             {/* </Card> */}
+
+            <Card title="Insights" className="min-h-0 flex-1">
+              <CardHeader>
+                <CardTitle>
+                  <TrendingUp className="stroke-muted-foreground size-4" />
+                  Trending Tokens <span className="text-muted-foreground">24h</span>
+                </CardTitle>
+              </CardHeader>
+              <TrendingTokensInsights />
+            </Card>
           </div>
         </div>
       </div>

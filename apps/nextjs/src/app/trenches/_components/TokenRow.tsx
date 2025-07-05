@@ -47,28 +47,31 @@ export const colorMap = {
   GRADUATED: ["#E2AC4B", "#E1BA86", "#B27520"],
 }
 
-const Avatar = ({
+export const SpotAvatar = ({
   token,
   market,
   percent,
   image,
+  size = 64,
 }: {
   token: string
   market: string
   percent: number
+  size?: number
   image?: string
 }) => {
   const marketDef = useMemo(() => getMarketDef(market), [market])
   const colors = useMemo(() => colorMap[marketDef], [marketDef])
 
   return (
-    <div className="relative size-16">
-      <CurveIndicator colors={colors} percent={percent} borderSize={3} size={64} opacity={0.6} />
+    <div className="relative" style={{ width: size, height: size }}>
+      <CurveIndicator colors={colors} percent={percent} borderSize={3} size={size} opacity={0.6} />
 
       <Image
         alt=""
         src={marketImageMap[marketDef]}
-        className="border-border absolute right-0 bottom-0 z-10 size-5 shrink-0 rounded-full border-2"
+        style={{ width: size / 3, height: size / 3 }}
+        className="border-border absolute right-0 bottom-0 z-10 shrink-0 rounded-full border-2"
       />
 
       {image ? (
@@ -76,9 +79,13 @@ const Avatar = ({
           alt=""
           src={image}
           className="absolute-center border-background size-[58px] shrink-0 rounded-full border"
+          style={{ width: size - 4, height: size - 4 }}
         />
       ) : (
-        <div className="absolute-center border-background size-[58px] rounded-full border-2">
+        <div
+          style={{ width: size - 4, height: size - 4 }}
+          className="absolute-center border-background rounded-full border-2"
+        >
           <p className="absolute-center text-muted-foreground text-4xl capitalize">
             {token.slice(0, 1)}
           </p>
@@ -128,7 +135,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           {data.curve_percent === 100 && data.trench === TrenchType.GRADUATING && (
             <div className="via-primary/20 animate-wave absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
           )}
-          <Avatar
+          <SpotAvatar
             token={data.symbol ?? ""}
             market={data.market}
             percent={data.curve_percent ?? 0}
