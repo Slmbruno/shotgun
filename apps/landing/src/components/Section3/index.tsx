@@ -1,6 +1,6 @@
 import React from "react"
 import Image from "next/image"
-import { Clock, Copy, Crosshair, Currency, Rocket, Smartphone } from "lucide-react"
+import { Clock, Copy, Crosshair, Currency, EyeOff, Zap } from "lucide-react"
 
 import { WaitlistButton } from "../Hero"
 import { FeatureCard } from "./FeatureCard"
@@ -25,24 +25,24 @@ const Section3 = () => {
 
         <main className="mx-auto grid grid-cols-[repeat(1,310px)] gap-12 md:grid-cols-[repeat(2,310px)] xl:gap-24 2xl:grid-cols-[repeat(3,310px)]">
           <FeatureCard
-            icon={Smartphone}
-            title="Trade On The Go"
-            description="All the power now in your hands. The Telegram Bot gives you a fast, intuitive interface built for on-the-fly trading."
+            icon={Zap}
+            title="Fastest Execution"
+            description="Be the king of the trenches. With our execution you’ll snipe all the best tokens before everyone else."
           />
           <FeatureCard
             icon={Currency}
             title=" Spot & Leverage"
-            description="Trade spot or with leverage from a single, streamlined interface. Fast, flexible, and frictionless."
+            description="Trade spot and perps from a single platform. From punting memes to bluechips in size, we got you covered."
           />
           <FeatureCard
-            icon={Rocket}
-            title="Autopilot"
-            description="Activate autopilot. Copy top traders instantly with one click, and share in their returns effortlessly."
+            icon={EyeOff}
+            title="Hide Wallets"
+            description="Stay ahead and make sure others aren't following your moves. Shield your trades."
           />
           <FeatureCard
             icon={Copy}
             title="Advanced Copy Trading"
-            description="Make money on autopilot by copying profitable wallets, automatically optimize your porfolio with smart rebalancing"
+            description="Make money on autopilot by copying profitable wallets and optimise your portfolio with smart rebalancing."
           />
           <FeatureCard
             icon={Crosshair}
@@ -67,7 +67,7 @@ const Section3 = () => {
             className="absolute -bottom-4 left-0 w-[136px] scale-x-[-1] md:-top-2 md:bottom-0 md:w-[220px] lg:w-[280px] xl:w-[415px]"
           />
 
-          <h1 className="font-funnel text-4xl font-semibold md:mt-auto md:text-5xl lg:w-1/2 xl:w-2/3">
+          <h1 className="font-funnel text-4xl font-semibold md:mt-auto md:text-6xl lg:w-1/2 xl:w-2/3">
             Share your referral & get discounts.
           </h1>
 

@@ -1,109 +1,261 @@
 import React from "react"
 
-const PrivacyPolicy = () => {
+const PrivacyPage = () => {
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-lg font-bold">Terms and Conditions</h1>
-      <p>
-        Welcome to <strong>Shotgun.fun</strong>. By accessing or using our website,{" "}
-        <a href="https://www.shotgun.fun">www.shotgun.fun</a>, you agree to these Terms and
-        Conditions. Please read them carefully.
-      </p>
-      <div>
-        <h2 className="mb-2 text-base font-semibold">1. Use of the Website</h2>
-        <p>By using this website, you agree to:</p>
-        <ul>
-          <li>Use the website only for lawful purposes.</li>
-          <li>
-            {`Not engage in any activity that could damage the website or interfere with others' use
-            of the site.`}
-          </li>
-          <li>Not attempt to gain unauthorized access to any part of the site.</li>
-        </ul>
-        <p>We reserve the right to modify or discontinue the website at any time without notice.</p>
-      </div>
-      <div>
-        <h2 className="mb-2 text-base font-semibold">2. Intellectual Property</h2>
+    <div className="max-6xl mx-auto mt-6 flex w-full flex-col gap-10 p-10">
+      <h1 className="text-6xl font-bold">Privacy Policy</h1>
+
+      <div className="flex flex-col gap-4 text-base">
+        <i>Last updated: July 3, 2025</i>
         <p>
-          All content on this website, including text, images, logos, and designs, is the property
-          of <strong>Shotgun.fun</strong> unless otherwise stated. You may not use, copy, or
-          distribute any of this content without our written permission.
+          In this Privacy Policy (the “<strong>Policy</strong>”), we describe how Shotgun (“
+          <strong>Shotgun</strong>
+          ”, “<strong>Company</strong>”, ”<strong>we</strong>”, ”<strong>us</strong>”, or ”
+          <strong>our</strong>”) collects, uses, and discloses information about individuals who
+          visit our website located at{" "}
+          <a className="underline!" href="https://shotgun.fun">
+            https://shotgun.fun
+          </a>{" "}
+          (the “Site”) and who use the features accessible through the Site, including any Services
+          (as defined in Shotgun’s Terms of Use).
+        </p>
+        <p>
+          By visiting the Site or using any of the Services, you consent to Shotgun’s handling of
+          your personal information as described in this Policy. Your use of the Site or the
+          Services, and any dispute concerning privacy, are subject to this Policy (as amended from
+          time to time) and the applicable Terms of Use, which include specific limitations on
+          damages and provisions for resolving disputes.
         </p>
       </div>
-      <div>
-        <h2 className="mb-2 text-base font-semibold">3. Limitation of Liability</h2>
+
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Overview</h2>
         <p>
-          <strong>Shotgun.fun</strong> is not liable for any damages resulting from the use of our
-          website, including but not limited to:
+          Privacy is a core value of Shotgun. We employ appropriate measures to safeguard user
+          privacy and strive to be transparent about how we handle any data we collect or that you
+          provide to us.
         </p>
-        <ul>
-          <li>Loss of data</li>
-          <li>Business interruptions</li>
-          <li>Viruses or other harmful software</li>
-        </ul>
-      </div>
-      <h1 className="text-lg font-bold">Privacy Policy</h1>
-      <p>
-        At <strong>Shotgun.fun</strong>, we respect your privacy and are committed to protecting
-        your personal information. This Privacy Policy outlines what information we collect and how
-        we handle it.
-      </p>
-      <div>
-        <h2 className="mb-2 text-base font-semibold">1. Information We Collect</h2>
         <p>
-          <strong>Shotgun.fun</strong> does not collect or store any sensitive user information such
-          as:
+          Shotgun does not require you to provide personally identifiable information—such as your
+          name, email address, tax identification number, or telephone number—in order to access the
+          Site or use the Services.
         </p>
-        <ul>
-          <li>IP addresses</li>
-          <li>Browser details</li>
-          <li>Location data</li>
-          <li>Email addresses</li>
-        </ul>
         <p>
-          We aim to provide a service that respects your privacy, and we do not track or store any
-          personally identifiable information.
+          When you interact with the Site or the Services, Shotgun may automatically log limited
+          technical information such as wallet address and public blockchain data, solely for the
+          purpose of providing and improving the Services and ensuring compliance with applicable
+          laws and regulations.
         </p>
-      </div>
-      <div>
-        <h2 className="mb-2 text-base font-semibold">2. Data Security</h2>
         <p>
-          While we do not collect sensitive user information, we still take security seriously. Our
-          website is designed with security features to protect the platform from potential threats.
-          However, no online platform is completely immune to risks, so we encourage users to ensure
-          their own security while browsing.
+          This Policy will be updated whenever material changes occur in Shotgun’s privacy practices
+          or relevant legislation.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">How We Protect Your Privacy</h2>
+        <p>
+          Shotgun will never ask you for your password, bank account information, or credit-card
+          details. If you receive any communication requesting such information, do not respond;
+          instead, forward the communication to <strong>support@shotgun.fun</strong>.
+        </p>
+        <p>
+          We employ industry-standard safeguards designed to prevent unauthorized access to, or
+          unauthorized alteration, disclosure, or destruction of, data in our possession. These
+          safeguards include internal reviews of our data-collection, storage, and processing
+          practices and standard security protocols.
+        </p>
+        <p>
+          You agree that no individual officer, director, employee, developer, contractor, or
+          affiliate of Shotgun shall be held personally liable for any claims, damages, or
+          liabilities arising out of or related to the collection, processing, or storage of your
+          personal information.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Information We Collect</h2>
+        <p>
+          We obtain information about you directly from you, from public blockchain data, and
+          automatically through your use of the Site or Services.
+        </p>
+        <h3 className="text-lg font-bold">Information We Collect Directly From You</h3>
+        <p>
+          We collect publicly available data such as your digital-asset wallet address and on-chain
+          information, which we use only to provide and enhance the Services and to comply with
+          applicable laws and regulations.
+        </p>
+        <p>
+          Information that is publicly available on a blockchain, including wallet addresses and
+          transaction histories, is not considered personal information under this Policy, even if
+          such data may, through separate means, be linked to an individual.
+        </p>
+        <h3 className="text-lg font-bold">Information We Collect Automatically</h3>
+        <p>
+          Shotgun does not automatically collect or store personally identifying information such as
+          IP addresses. Limited technical data may be recorded for security, anti-fraud, or
+          compliance purposes consistent with this Policy.
+        </p>
+        <p>
+          Shotgun reserves the right to temporarily log limited metadata, such as request timing or
+          traffic patterns, solely for the purposes of abuse detection, fraud prevention, or service
+          stability. Such data is anonymized and deleted regularly.
+        </p>
+        <p>
+          Additional details regarding Shotgun’s use of cookies and other tracking mechanisms appear
+          in the section titled “Our Use of Cookies and Other Tracking Mechanisms” below.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">How We Use the Information We Collect</h2>
+        <p>We use information we collect for the following purposes:</p>
+
+        <p>
+          <strong>Providing the Services.</strong> We use information to communicate with you about
+          your use of the Site and the Services, to respond to inquiries, and to provide customer
+          support.
         </p>
 
-        <h2 className="mb-2 text-base font-semibold">3. Your Rights</h2>
         <p>
-          Since we do not collect any personal information, there is no user data to access, modify,
-          or delete. You have complete privacy when using our services.
+          <strong>Personalizing your experience.</strong> We may tailor content and information
+          presented to you, offer localized settings, and otherwise enhance your experience on the
+          Site and within the Services.
         </p>
-      </div>
-      <div>
-        <h2 className="mb-2 text-base font-semibold">4. Changes to This Policy</h2>
         <p>
-          We may update this Privacy Policy from time to time. Any changes will be posted on this
-          page, and the effective date will be updated.
+          <strong>Improving and developing the Services.</strong> We analyze information to verify
+          that the Site and Services are functioning as intended, to understand usage patterns, to
+          implement enhancements, and to develop new features. Shotgun does not rely on IP addresses
+          for analytic purposes.
         </p>
-      </div>
-      <div>
-        <h2 className="mb-2 text-base font-semibold">
-          5. Contact For any questions or support inquiries, please reach out to us via email at
-          support@shotgun.fun
-        </h2>
-      </div>
-      <div>
-        <h2 className="mb-2 text-base font-semibold">
-          6. Company “Quickoffer LDA” (referred to as “Company”, “we”, “us” or “our”) is a
-          corporation organized under the laws of Portugal, with its principal place of business and
-          registered office located at Edificio LACS - Rocha Conde D' Obidos, Lisbon. All references
-          to “Company” in these Terms and Policies shall be deemed to refer to Quickoffer LDA at the
-          address specified above.
-        </h2>
-      </div>
+        <p>
+          <strong>Other legitimate uses.</strong> We may use information to enforce our Terms of
+          Use, comply with legal or regulatory obligations, exercise or defend legal claims, prevent
+          or address fraud, respond to law-enforcement requests, and protect the rights, property,
+          or safety of Shotgun, our users, or others.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">How We Share the Information We Collect</h2>
+        <p>We may share information in the following circumstances:</p>
+
+        <p>
+          <strong>Business transfers.</strong> If Shotgun is merged, acquired, or undergoes an asset
+          transfer or bankruptcy, information may be transferred to counterparties as part of that
+          transaction.
+        </p>
+        <p>
+          <strong>Legal process or to protect rights.</strong> We may disclose information where we
+          believe it necessary to comply with law, court orders, or regulatory requests, to
+          investigate or prevent fraud or illegal activity, to protect the safety of individuals, or
+          as evidence in litigation.
+        </p>
+        <p>
+          <strong>Aggregate or de-identified data.</strong> We may publish or share aggregate or
+          de-identified information about Site and Service usage for research, marketing, or similar
+          purposes.
+        </p>
+        <p>
+          Except as described in this Policy, we do not sell or share your personal information with
+          third parties for their direct-marketing purposes without your consent.
+        </p>
+        <p>
+          Shotgun is not responsible for the data collection or privacy practices of any third-party
+          service or website, including but not limited to embedded tools, blockchain explorers,
+          wallet providers, or analytics platforms.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Our Use of Cookies and Other Tracking Mechanisms</h2>
+        <p>
+          Shotgun and its service providers may employ cookies or similar technologies to monitor
+          Site usage. We may combine such data with other information we collect. At present, our
+          systems do not recognize browser “do-not-track” signals. You may disable cookies in your
+          browser settings; however, doing so may impair the functionality of the Site and Services.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Third-Party Links</h2>
+        <p>
+          The Site and Services may contain links to third-party websites. Your access to and use of
+          such websites are governed by the privacy policies of those third parties, not this
+          Policy.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Security of Personal Information</h2>
+        <p>
+          We have implemented commercially reasonable precautions to protect information in our
+          possession from loss, misuse, unauthorized access, disclosure, alteration, or destruction.
+          No security measures are infallible; you are responsible for safeguarding your wallet
+          credentials and devices. Shotgun is not liable for lost or compromised credentials or
+          unauthorized activity resulting from their misuse.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Your Rights</h2>
+        <p>
+          You may request access to, copies of, modification of, or deletion of personal information
+          you have provided to Shotgun by contacting <strong>support@shotgun.fun</strong>. We will
+          accommodate such requests to the extent required by law, subject to any obligations to
+          retain certain data. We may request additional information to verify your identity before
+          responding.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Location of Information</h2>
+        <p>
+          Shotgun’s Site and Services are operated from, and information is stored in, the{" "}
+          <strong>Republic of Panama</strong> or other jurisdictions selected by Shotgun. By
+          accessing the Services, you consent to the transfer and processing of your information in
+          jurisdictions that may have data-protection laws different from those in your country of
+          residence.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">DAO and Governance</h2>
+        <p>
+          The rights and responsibilities described in this Policy may be assigned to, or
+          administered by, a decentralized autonomous organization (“DAO”) or other successor entity
+          governing the Shotgun protocol or Services. Such assignment shall not affect the scope of
+          protections or disclosures herein.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Children</h2>
+        <p>
+          The Site and Services are not directed to children under 13. If we discover that a child
+          under 13 has provided personal information, we will delete that information.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Contact Us</h2>
+        <p>
+          Questions or complaints regarding privacy may be directed to{" "}
+          <strong>support@shotgun.fun</strong>.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Changes to this Policy</h2>
+        <p>
+          This Policy is current as of the “Last updated” date above. We may modify this Policy from
+          time to time and will post any changes on the Site. Continued use of the Site or Services
+          after changes are posted constitutes acceptance of the revised Policy.
+        </p>
+      </section>
+      <section className="flex flex-col gap-4 text-base">
+        <h2 className="text-3xl font-bold">Panama Privacy Notice</h2>
+        <p>
+          Residents of jurisdictions that grant specific privacy rights may submit requests
+          regarding Shotgun’s disclosures of personal information by emailing{" "}
+          <strong>support@shotgun.fun</strong>. Shotgun will respond within the timeframe required
+          by applicable law and no more than once per calendar year per requester.
+        </p>
+      </section>
     </div>
   )
 }
 
-export default PrivacyPolicy
+export default PrivacyPage

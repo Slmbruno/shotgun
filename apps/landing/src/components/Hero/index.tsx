@@ -90,7 +90,7 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
           <span className="text-foreground">Trade</span> <br /> Like a Pro
         </h1>
 
-        <p className="text-muted-foreground lg:text-2xl">Find top traders. Copy their profits.</p>
+        <p className="text-accent-foreground lg:text-2xl">Find top traders. Copy their profits.</p>
 
         {isAuthenticated ? (
           <WaitlistButton />
@@ -104,21 +104,21 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
           </AuthDialog>
         )}
 
-        <div className="mt-10 space-y-2">
+        <div className="mt-10 w-fit space-y-3.5">
           <div className="from-primary/20 animate-border shadow-primary/10 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg">
             <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 font-medium">
-              <p>Backed by</p>
+              <p className="text-lg">Backed by</p>
               <Image
                 src="/pulsar-logo-default.svg"
                 alt="pulsar-logo"
                 className="cursor-pointer"
-                width={60}
-                height={20}
+                width={100}
+                height={28}
               />
             </div>
           </div>
-          <p className="text-muted-foreground mx-auto ml-8 text-[8px] opacity-50">
-            jk lol we also built Pulsar Finance
+          <p className="text-foreground/30 w-full text-center text-xs">
+            *Kidding. We also built Pulsar.Finance.
           </p>
         </div>
       </main>
@@ -144,10 +144,15 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
         </div>
 
         <div className="absolute right-0 mb-6 flex flex-col items-end">
-          <MarketLogo name="Hyperliquid" src="/protocols/HYPERLIQUID-logo.png" />
-          <MarketLogo name="Synthetix" src="/protocols/KWENTA-logo.png" />
-          <MarketLogo name="dYdX" src="/protocols/DYDX-logo.png" />
-          <MarketLogo name="GMX v2" src="/protocols/GMX_V2-logo.png" isLast />
+          <MarketLogo name="Moonshot" src="/markets/moonshot.jpg" />
+          <MarketLogo name="Meteora" src="/markets/meteora.jpg" />
+          <MarketLogo name="dYdX" src="/markets/dydx.jpg" />
+          <MarketLogo name="Synthetix" src="/markets/synthetix.png" />
+          <MarketLogo name="GMX" src="/markets/gmx.jpg" />
+          <MarketLogo name="Jito" src="/markets/jito.jpg" />
+          <MarketLogo name="Jupiter" src="/markets/jupiter.jpg" />
+          <MarketLogo name="Pumpdotfun" src="/markets/pumpfun.jpg" />
+          <MarketLogo name="Hyperliquid" src="/markets/hyperliquid.png" isLast />
         </div>
       </footer>
     </section>

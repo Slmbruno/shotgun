@@ -52,8 +52,8 @@ const Section2 = () => {
           />
           <FeatureCard
             title="Get Cashback"
-            value="40%"
-            description="Up to 40% cashback on all your trading fees, no strings attached."
+            value="30%"
+            description="Up to 30% cashback on all your trading fees, no strings attached."
           />
         </div>
       </div>

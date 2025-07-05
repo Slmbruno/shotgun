@@ -99,11 +99,11 @@ const AuthDialog = ({ children, referralCode, type = "login" }: Props) => {
 
         <div className="text-muted-foreground mb-5 text-center opacity-60">
           By creating an account, you agree to Shotgun.fun's{" "}
-          <a className="underline" target="_blank" rel="noopener noreferrer" href="/privacy">
+          <a className="underline" target="_blank" rel="noopener noreferrer" href="/privacy-policy">
             Privacy Policy
           </a>{" "}
           and{" "}
-          <a className="underline" target="_blank" rel="noopener noreferrer" href="/terms">
+          <a className="underline" target="_blank" rel="noopener noreferrer" href="/terms-of-use">
             Terms of Service
           </a>{" "}
         </div>

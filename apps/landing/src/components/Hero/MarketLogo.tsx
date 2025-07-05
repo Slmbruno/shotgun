@@ -23,13 +23,16 @@ const MarketLogo = ({ name, src, className = "", isLast = false }: Props) => {
         <p className="whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           {name}
         </p>
-        <Image
-          src={src}
-          alt={`${name}-logo`}
-          width={40}
-          height={40}
-          className={cn("border-primary shrink-0 rounded-full border-2 bg-black", className)}
-        />
+        <div className="border-muted-foreground relative overflow-hidden rounded-full border-2">
+          <Image
+            src={src}
+            alt={`${name}`}
+            width={40}
+            height={40}
+            className={cn("shrink-0 rounded-full bg-black", className)}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
+        </div>
       </div>
     </div>
   )
