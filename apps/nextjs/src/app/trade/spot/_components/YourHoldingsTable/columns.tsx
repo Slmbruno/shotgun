@@ -24,7 +24,7 @@ export const columns = [
     ),
     cell: ({ row }) => (
       <div className="flex items-center gap-2.5">
-        <Identicon string={row.original.address} size={32} />
+        <Identicon string={row.original.address} size={12} simple />
 
         <Image
           alt=""
