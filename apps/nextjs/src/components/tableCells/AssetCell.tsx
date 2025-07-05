@@ -25,7 +25,7 @@ const AssetCell = ({ trade }: Props) => {
         <p className="text-base font-medium">{trade.index_token.denom}</p>
         {trade.protocol !== PerpsProtocolKeys.HYPERLIQUID && (
           <p className="text-muted-foreground text-xs">
-            {formatAmount(trade.leverage, { decimals: 0 })}x
+            {formatAmount(trade.leverage, { decimals: 1 })}x
           </p>
         )}
       </div>

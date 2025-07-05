@@ -17,23 +17,19 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
 
-const WalletSelectionDropdown = ({
-  selectedWallets,
-  setSelectedWallets,
-}: {
-  selectedWallets: string[]
-  setSelectedWallets: (wallets: string[]) => void
-}) => {
+const WalletSelectionDropdown = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   const profile = useAccountStore((s) => s.profile)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
-
+  const activeWallets = useAccountStore((s) => s.activeWallets)
   const { balancesByWallet } = usePortfolioBalances(wallets?.map((wallet) => wallet.address) ?? [])
 
-  const selectedWalletsBalances = selectedWallets.reduce((acc, wallet) => {
+  const { setActiveWallet } = useAccountStore((s) => s.actions)
+
+  const selectedWalletsBalances = activeWallets.reduce((acc, wallet) => {
     return acc + (balancesByWallet[wallet]?.solAmount ?? 0)
   }, 0)
 
@@ -48,7 +44,7 @@ const WalletSelectionDropdown = ({
         className="hover:bg-accent flex items-center gap-2 rounded-md px-3 py-2"
       >
         <Wallet size={16} />
-        <p className="font-medium">{selectedWallets.length}</p>
+        <p className="font-medium">{activeWallets.length}</p>
 
         <div className="hidden items-center lg:flex">
           <p className="text-muted-foreground mx-2">·</p>
@@ -71,30 +67,18 @@ const WalletSelectionDropdown = ({
             className={cn(
               "hover:bg-accent flex w-full cursor-pointer items-center justify-between p-3",
               {
-                "from-primary/[0.02] to-primary/10 bg-gradient-to-r": selectedWallets.includes(
+                "from-primary/[0.02] to-primary/10 bg-gradient-to-r": activeWallets.includes(
                   entry.address
                 ),
               }
             )}
             onClick={() => {
-              setSelectedWallets(
-                selectedWallets.includes(entry.address)
-                  ? selectedWallets.filter((w) => w !== entry.address)
-                  : [...selectedWallets, entry.address]
-              )
+              console.log("entry.address", entry.address)
+              setActiveWallet(entry.address)
             }}
           >
             <div className="flex items-center gap-2">
-              <Checkbox
-                checked={selectedWallets.includes(entry.address)}
-                onCheckedChange={() =>
-                  setSelectedWallets(
-                    selectedWallets.includes(entry.address)
-                      ? selectedWallets.filter((w) => w !== entry.address)
-                      : [...selectedWallets, entry.address]
-                  )
-                }
-              />
+              <Checkbox checked={activeWallets.includes(entry.address)} />
               <Identicon size={32} string={entry.address} />
 
               <div>

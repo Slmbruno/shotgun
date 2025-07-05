@@ -86,9 +86,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
   const [isValidSwap, setIsValidSwap] = useState<string | null>("Enter an amount")
   const debouncedInAmount = useDebounce(amount, 500)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
-  const [tradingWallets, setTradingWallets] = useState<string[]>(
-    primaryWallet ? [primaryWallet] : []
-  )
+  const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const validArgs = useRef<SwapArgs[] | null>(null)
   const invalidWallets = useRef<{ address: string; error: string }[]>([])
@@ -184,7 +182,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
       const valid: string[] = []
       const invalid: { address: string; error: string }[] = []
 
-      for (const wallet of tradingWallets) {
+      for (const wallet of activeWallets) {
         const walletBalance = walletBalances[wallet]
 
         if (!walletBalance) {
@@ -250,7 +248,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     }
 
     validateSwap()
-  }, [amount, token, tradeType, currentPreset, tradingWallets, walletBalances])
+  }, [amount, token, tradeType, currentPreset, activeWallets, walletBalances])
 
   useEffect(() => {
     if (txHashes.length === 0 || !txHashes[0]) return
@@ -383,10 +381,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
           tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
         />
 
-        <WalletSelectionDropdown
-          selectedWallets={tradingWallets}
-          setSelectedWallets={setTradingWallets}
-        />
+        <WalletSelectionDropdown />
       </div>
 
       <div className="px-3 pt-2">

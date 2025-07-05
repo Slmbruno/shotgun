@@ -88,21 +88,16 @@ const useAccountStore = create<AccountStoreState>()(
             set({ currency: newCurrency }, false, `updateCurrency (${newCurrency.id})`)
           },
           setActiveWallet(address: string) {
-            if (get().activeWallets.includes(address)) {
-              set(
-                {
-                  activeWallets: get().activeWallets.filter((w) => w !== address),
-                },
-                false,
-                `setActiveWallet(${address})`
-              )
-            } else {
-              set(
-                { activeWallets: [...get().activeWallets, address] },
-                false,
-                `setActiveWallet(${address})`
-              )
-            }
+            set(
+              (state) => ({
+                ...state,
+                activeWallets: state.activeWallets.includes(address)
+                  ? state.activeWallets.filter((w) => w !== address)
+                  : [...state.activeWallets, address],
+              }),
+              false,
+              `setActiveWallet(${address})`
+            )
           },
           formatDate(format) {
             set({ dateFormat: format }, false, `formatDate (${format})`)

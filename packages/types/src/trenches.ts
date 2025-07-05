@@ -38,7 +38,7 @@ export type TrenchData = {
   rugged: boolean
   sells: number
   snipers: number
-  symbol: string
+  symbol: string | null
   telegram: string | null
   token_address: string
   top_10_holders: number

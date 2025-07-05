@@ -25,7 +25,10 @@ const tableTabs = [
 ] as const
 type TableTab = (typeof tableTabs)[number]
 
-const Tables = ({ token }: { token?: TokenInfo }) => {
+type Props = {
+  token?: TokenInfo
+}
+const Tables = ({ token }: Props) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("All Trades")
 
   const { pause, resume, isPaused } = useWebsocketClient()
