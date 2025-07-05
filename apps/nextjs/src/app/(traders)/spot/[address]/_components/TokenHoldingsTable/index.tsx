@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
@@ -47,6 +48,7 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
   })
 
   const isDesktop = useIsDesktop()
+  const router = useRouter()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
@@ -109,6 +111,21 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
     [page, pageSize, sortDir, setParams]
   )
 
+  const handleRowClick = (row: PortfolioTokenConverted, event: React.MouseEvent) => {
+    if (walletData?.isLoading) return
+
+    const isCtrlClick = event.ctrlKey || event.metaKey
+    const isMouseMiddleClick = event.button === 1
+
+    const url = `/trade/spot?token=${row.address}`
+
+    if (isCtrlClick || isMouseMiddleClick) {
+      window.open(url, "_blank")
+    } else {
+      router.push(url)
+    }
+  }
+
   if (isDesktop)
     return (
       <>
@@ -134,7 +151,7 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
           <TableBody>
             {rows.length > 0 ? (
               rows.map((row) => (
-                <TableRow key={row.id} /*  onClick={(e) => handleRowClick(e, row.original)} */>
+                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className={getClassName(cell.column.id)}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

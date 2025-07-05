@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
@@ -28,6 +29,8 @@ const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
   const { data: tableData, isLoading } = useTrendingTokensQuery(solanaApiBaseUrl, tier)
   const pageSize = 30
 
+  const router = useRouter()
+
   const data = useMemo(() => {
     if (isLoading) {
       return Array(pageSize).fill({}) as TokenInfo[]
@@ -51,6 +54,19 @@ const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
     debugTable: true,
     manualPagination: true,
   })
+
+  const handleClick = (row: TokenInfo, event: React.MouseEvent) => {
+    const isCtrlClick = event.ctrlKey || event.metaKey
+    const isMouseMiddleClick = event.button === 1
+
+    const url = `/trade/spot?token=${row.metadata.address}`
+
+    if (isCtrlClick || isMouseMiddleClick) {
+      window.open(url, "_blank")
+    } else {
+      router.push(url)
+    }
+  }
 
   return (
     <TableWrapper>
@@ -81,7 +97,7 @@ const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow key={row.id} onMouseUp={(e) => handleClick(row.original, e)}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
