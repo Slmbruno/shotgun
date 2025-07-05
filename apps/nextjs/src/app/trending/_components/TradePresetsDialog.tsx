@@ -1,11 +1,6 @@
 import React, { useState } from "react"
 import Image from "next/image"
 import { Banana, Fuel, HandCoins, Info, Settings, ShieldOff } from "lucide-react"
-import {
-  TPresetKey,
-  TradingPreset,
-  TradingPresetSettings,
-} from "node_modules/@shotgun/zustand/src/useSettingsStore"
 
 import { useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
@@ -22,6 +17,7 @@ import {
 import { Label } from "~/components/ui/Label"
 
 import { useSettingsStore } from "@shotgun/zustand"
+import { TPresetKey, TradingPreset, TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
 

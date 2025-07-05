@@ -4,12 +4,11 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
-import { TrendingToken } from "@shotgun/types/trending"
-import { formatAmount } from "@shotgun/utils/format"
+import { TokenInfo } from "@shotgun/types/trending"
 
 import WatchlistButton from "./WatchlistButton"
 
-const columnHelper = createColumnHelper<TrendingToken>()
+const columnHelper = createColumnHelper<TokenInfo>()
 
 export const calculateTimeElapsed = (updatedAt: number) => {
   const updatedDate = new Date(updatedAt)
@@ -60,13 +59,11 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Last Price",
-    cell: ({ row }) => <Cell value={row.original.stats.price} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.pool.price} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "24h Change",
-    cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["24h"]} className="text-red-500" />
-    ),
+    cell: () => <Cell value={0} className="text-red-500" />,
   }),
 
   columnHelper.display({
@@ -77,8 +74,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Holders",
-    cell: ({ row }) => {
-      return formatAmount(row.original.stats.holders, { decimals: 0, abbreviate: true })
-    },
+    cell: () => <p className="text-red-500">--</p>,
   }),
 ]

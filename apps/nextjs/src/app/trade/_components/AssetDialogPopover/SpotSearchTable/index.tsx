@@ -17,7 +17,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { TrendingToken } from "@shotgun/types/trending"
+import { TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
 import { columns } from "./columns"
@@ -25,7 +25,7 @@ import { columns } from "./columns"
 const pageSize = 20
 
 type Props = {
-  tableData?: TrendingToken[]
+  tableData?: TokenInfo[]
   searchTerm: string
   isLoading: boolean
   onClose: () => void
@@ -37,7 +37,7 @@ const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose, className 
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(pageSize).fill({}) as TrendingToken[]
+      return Array(pageSize).fill({}) as TokenInfo[]
     }
 
     if (!tableData) return []
@@ -48,9 +48,9 @@ const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose, className 
 
     return tableData.filter((entry) => {
       return (
-        entry.metadata.symbol.toLowerCase().includes(searchTermLower) ||
-        entry.metadata.name.toLowerCase().includes(searchTermLower) ||
-        entry.address.toLowerCase().includes(searchTermLower)
+        entry.metadata.symbol?.toLowerCase().includes(searchTermLower) ||
+        entry.metadata.name?.toLowerCase().includes(searchTermLower) ||
+        entry.metadata.address.toLowerCase().includes(searchTermLower)
       )
     })
   }, [isLoading, searchTerm, tableData])
@@ -63,7 +63,7 @@ const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose, className 
     [isLoading]
   )
 
-  const table = useReactTable<TrendingToken>({
+  const table = useReactTable({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
@@ -71,8 +71,8 @@ const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose, className 
     manualPagination: true,
   })
 
-  const handleRowClick = (row: Row<TrendingToken>) => {
-    router.push(`/trade/spot?token=${row.original.address}`)
+  const handleRowClick = (row: Row<TokenInfo>) => {
+    router.push(`/trade/spot?token=${row.original.metadata.address}`)
     onClose()
   }
 

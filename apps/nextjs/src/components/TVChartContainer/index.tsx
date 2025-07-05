@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react"
+import { useTheme } from "next-themes"
 
 import type {
   ChartingLibraryWidgetOptions,
@@ -18,6 +19,8 @@ export default function TVChartContainer({
   spot?: boolean
 }) {
   const [widgetState, setWidgetState] = useState<IChartingLibraryWidget>()
+
+  const { theme } = useTheme()
 
   const defaultInterval = (spot ? "1" : "60") as ResolutionString
 
@@ -51,7 +54,7 @@ export default function TVChartContainer({
             locale: "en",
             fullscreen: false,
             autosize: true,
-            theme: "dark",
+            theme: theme === "system" ? "dark" : theme === "dark" ? "dark" : "light",
             disabled_features: [
               "timeframes_toolbar",
               "go_to_date",
@@ -72,7 +75,8 @@ export default function TVChartContainer({
             enabled_features: ["timeframes_toolbar"],
             overrides: {
               // https://www.tradingview.com/charting-library-docs/latest/customization/styles/
-              "paneProperties.background": "#000",
+              "paneProperties.background":
+                theme === "system" ? "#1E1D1D" : theme === "dark" ? "#1E1D1D" : "#fff",
               "paneProperties.backgroundType": "solid",
               "mainSeriesProperties.candleStyle.drawBorder": false,
             },

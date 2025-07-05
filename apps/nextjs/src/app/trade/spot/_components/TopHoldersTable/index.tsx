@@ -5,7 +5,6 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 
 import { useTopHoldersQuery } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
-import { Holder } from "node_modules/@shotgun/hooks/src/trade/useTopHoldersQuery"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -18,6 +17,8 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/ui/Table"
+
+import { Holder } from "@shotgun/types/trending"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"

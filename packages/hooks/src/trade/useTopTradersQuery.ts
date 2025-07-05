@@ -1,25 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { TopTrader } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
 export type UseTopTradersQueryArgs = {
   tokenAddress: string
-}
-
-export type TopTrader = {
-  wallet_address: string
-  pnl: number
-  bought: number
-  sold: number
-  buys: number
-  sells: number
-  remaining: number
-  balance: {
-    current: number
-    max: number
-  }
 }
 
 const useTopTradersQuery = (baseUrl: string, args: UseTopTradersQueryArgs) => {

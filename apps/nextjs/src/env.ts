@@ -41,6 +41,8 @@ export const env = createEnv({
     NEXT_PUBLIC_DEV_ENV: z.string().optional(),
     NEXT_PUBLIC_QA_TESTING: z.string().optional(),
     NEXT_PUBLIC_DISABLED_PAGE: z.string().optional(),
+
+    NEXT_PUBLIC_SOLANA_RPC_URL: z.string(),
   },
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
@@ -70,6 +72,8 @@ export const env = createEnv({
     NEXT_PUBLIC_ENABLED_PROTOCOLS: process.env.NEXT_PUBLIC_ENABLED_PROTOCOLS,
 
     NEXT_PUBLIC_FUN_KEY: process.env.NEXT_PUBLIC_FUN_KEY,
+
+    NEXT_PUBLIC_SOLANA_RPC_URL: process.env.NEXT_PUBLIC_SOLANA_RPC_URL,
   },
   skipValidation: !!process.env.CI || process.env.npm_lifecycle_event === "lint",
 })

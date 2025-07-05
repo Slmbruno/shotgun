@@ -43,6 +43,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
               prefix={<SearchIcon className="size-4" />}
               placeholder="Search for Token or CA"
               value={searchTerm}
+              inputClassname="placeholder:text-red-500"
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>

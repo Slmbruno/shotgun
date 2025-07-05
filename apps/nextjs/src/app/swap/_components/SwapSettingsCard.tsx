@@ -1,51 +1,46 @@
-import React, { useState } from "react"
+import React, { useMemo, useState } from "react"
 import { Info } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useGetRecommendedFeeQuery, useGetTokenQuery } from "@shotgun/hooks/swap"
+import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
+import { useWatchlist } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
+import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import { Button, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { useSettingsStore } from "@shotgun/zustand"
+import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS } from "./Swap"
-
-const DEFAULT_PRIORITY_FEE = "0.001"
-const DEFAULT_SLIPPAGE = "0.5"
-const DEFAULT_BRIE = "0.0"
+import { EXECUTION_SOL_ADDRESS } from "./Swap"
 
 const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }) => {
-  const [bribe, setBribe] = useState<string>(DEFAULT_BRIE)
-  const [autoFee, setAutoFee] = useState(false)
-  const [prioFee, setPrioFee] = useState<string>(DEFAULT_PRIORITY_FEE)
-  const [slippage, setSlippage] = useState<string>(DEFAULT_SLIPPAGE)
+  const swapPreset = useSettingsStore((s) => s.swap)
+
   const [customSlippage, setCustomSlippage] = useState<string>("")
-  const [mevProtection, setMevProtection] = useState(false)
-  const [maxAutoFee, setMaxAutoFee] = useState<string>("")
 
-  const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
-  const presets = useSettingsStore((s) => s.trading.presets)
+  const [preset, setPreset] = useState<TradingPresetSettings>(swapPreset)
+  const { antiMEV, autoFee, bribe, maxFee, prioFee, slippage } = preset
 
-  const { updateTPreset } = useSettingsStore((s) => s.actions)
+  const { data: watchlist } = useWatchlist()
+  const solPrice = useMemo(() => watchlist?.[EXECUTION_SOL_ADDRESS]?.price ?? 0, [watchlist])
+
+  const { updateSwapPreset } = useSettingsStore((s) => s.actions)
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: solPrice } = useGetTokenQuery(executionApiBaseUrl, SOL_ADDRESS)
   const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
+  const { data: recommendedBribe } = useGetRecommendedBribeQuery(executionApiBaseUrl)
 
   const onSave = () => {
-    updateTPreset(activePreset, {
-      buy: {
-        slippage: customSlippage ? customSlippage : slippage,
-        prioFee: prioFee,
-        antiMEV: mevProtection,
-        bribe: bribe,
-        autoFee,
-        maxFee: maxAutoFee,
-      },
-      sell: presets[activePreset].sell,
+    updateSwapPreset({
+      slippage: customSlippage ? customSlippage : slippage,
+      prioFee: prioFee,
+      antiMEV: antiMEV,
+      bribe: bribe,
+      autoFee,
+      maxFee: maxFee,
     })
 
     onClose()
@@ -63,7 +58,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
       <div className="flex flex-col gap-6 p-4">
         <div className="flex items-center justify-between">
           <div className="text-muted-foreground flex items-center gap-1">
-            <p>Slippage Settings</p>
+            <p>Slippage</p>
           </div>
 
           <div className="flex gap-2">
@@ -75,31 +70,26 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                   setCustomSlippage("")
                 }
 
-                setSlippage(tab)
+                setPreset({ ...preset, slippage: tab })
               }}
               tabs={[
-                { label: `0.5%`, value: "0.5" },
-                { label: "1%", value: "1" },
+                { label: `5%`, value: "5" },
+                { label: "10%", value: "10" },
               ]}
             />
 
             <Input
               className="w-24"
               inputClassname="text-end"
-              type="number"
-              step="0.01"
-              placeholder="0.00"
+              type="text"
+              placeholder="0.0"
               value={customSlippage}
               suffix="%"
               onChange={(e) => {
-                const value = e.target.value === "" ? undefined : Number(e.target.value)
+                if (slippage) setPreset({ ...preset, slippage: "" })
 
-                if (slippage) {
-                  setSlippage("")
-                }
-
-                if (!value || Number(value) <= 100) {
-                  setCustomSlippage(e.target.value)
+                if (!e.target.value || Number(e.target.value) <= 100) {
+                  setCustomSlippage(parseInputValue(e.target.value))
                 }
               }}
             />
@@ -114,14 +104,14 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
 
         <div className="flex items-start justify-between">
           <div className="text-muted-foreground flex items-center gap-1">
-            <p className="text-destructive">MEV Protection</p>
+            <p className="text-muted-foreground">MEV Protection</p>
             <Tooltip>
               <TooltipTrigger>
                 <Info className="size-3" />
               </TooltipTrigger>
               <TooltipContent>
                 <p>
-                  Send your transactions via either Priority Fee, MEVProtection or Both!<br></br>
+                  Send your transactions via either Priority Fee, antiMEV or Both!<br></br>
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -130,59 +120,70 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
           <div className="flex items-center gap-3">
             <Switch
               disabled
-              checked={mevProtection}
-              onCheckedChange={(checked) => setMevProtection(checked)}
+              checked={antiMEV}
+              onCheckedChange={(checked) => setPreset({ ...preset, antiMEV: checked })}
             />
           </div>
         </div>
 
+        <Separator />
+
         <div className="flex flex-col gap-3">
           <div className="text-muted-foreground flex items-center justify-between gap-1">
-            <p>Priority Fee</p>
+            <div className="flex items-center gap-3">
+              <p className="text-foreground">Fees</p>
 
-            <div className="flex items-center gap-2">
-              <Switch
-                checked={autoFee}
-                onCheckedChange={(checked) => {
-                  setAutoFee(checked)
-                  setPrioFee(
-                    checked ? (recommendedFee?.medium.toString() ?? "") : DEFAULT_PRIORITY_FEE
-                  )
-                }}
-              />
-              <p className="text-muted-foreground text-xs">Auto</p>
+              <div className="flex items-center gap-2">
+                <Switch
+                  checked={autoFee}
+                  onCheckedChange={(checked) => {
+                    setPreset({
+                      ...preset,
+                      autoFee: checked,
+                      prioFee: checked ? (recommendedFee?.medium.toString() ?? "") : "0.001",
+                      bribe: checked ? (recommendedBribe?.medium.toString() ?? "") : "0.0",
+                    })
+                  }}
+                />
+                <p className="text-muted-foreground text-xs">{autoFee ? "Auto" : "Manual"}</p>
+              </div>
             </div>
+
+            {autoFee && (
+              <Input
+                className="w-52"
+                type="text"
+                placeholder="0.00"
+                inputClassname="text-end"
+                value={maxFee}
+                suffix="SOL"
+                prefix="Max Fee"
+                onChange={(e) => setPreset({ ...preset, maxFee: parseInputValue(e.target.value) })}
+              />
+            )}
           </div>
-          <div className="flex items-center justify-end">
+
+          <div className="flex items-center justify-between">
+            <div className="text-muted-foreground flex items-center gap-1">
+              <p>Priority</p>
+            </div>
             <div className="text-end">
               <div className="flex items-center gap-2">
-                {autoFee && (
-                  <Input
-                    className="w-52"
-                    type="number"
-                    placeholder="0.00"
-                    inputClassname="text-end"
-                    value={maxAutoFee}
-                    suffix="SOL"
-                    prefix="Max"
-                    onChange={(e) => setMaxAutoFee(e.target.value)}
-                  />
-                )}
                 <Input
                   className="w-40"
-                  type="number"
-                  step="0.001"
+                  type="text"
                   inputClassname="text-end"
                   placeholder="0.001"
                   value={prioFee}
                   suffix="SOL"
                   disabled={autoFee}
-                  onChange={(e) => setPrioFee(e.target.value)}
+                  onChange={(e) =>
+                    setPreset({ ...preset, prioFee: parseInputValue(e.target.value) })
+                  }
                 />
               </div>
-
               <p className="text-muted-foreground mt-1 text-xs">
-                ≈{formatCurrency(prioFee ? Number(prioFee) * (solPrice?.price_data.price ?? 0) : 0)}
+                ≈{formatCurrency(prioFee ? Number(prioFee) * solPrice : 0)}
               </p>
             </div>
           </div>
@@ -198,11 +199,12 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
               className="w-40"
               inputClassname="text-end"
               value={bribe}
+              disabled={autoFee}
               suffix="SOL"
-              onChange={(e) => setBribe(e.target.value)}
+              onChange={(e) => setPreset({ ...preset, bribe: parseInputValue(e.target.value) })}
             />
             <p className="text-muted-foreground mt-1 text-xs">
-              ≈{formatCurrency(bribe ? Number(bribe) * (solPrice?.price_data.price ?? 0) : 0)}
+              ≈{formatCurrency(bribe ? Number(bribe) * solPrice : 0)}
             </p>
           </div>
         </div>

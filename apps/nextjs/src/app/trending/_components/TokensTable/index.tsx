@@ -18,7 +18,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { TrendingToken, TrendingTokenTimeframe } from "@shotgun/types/trending"
+import { TokenInfo, TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
 import { solanaApiBaseUrl } from "~/constants"
@@ -30,7 +30,7 @@ const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(pageSize).fill({}) as TrendingToken[]
+      return Array(pageSize).fill({}) as TokenInfo[]
     }
 
     return tableData ?? []
@@ -44,7 +44,7 @@ const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
     [isLoading]
   )
 
-  const table = useReactTable<TrendingToken>({
+  const table = useReactTable({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),

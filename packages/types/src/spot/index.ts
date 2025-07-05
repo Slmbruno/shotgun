@@ -76,3 +76,18 @@ export const spotFilterMap: Record<SpotFilterKey, string> = {
   [SpotFilterKey.TOTAL_TRADES]: "Total Trades",
   [SpotFilterKey.LAST_ACTION_TIMESTAMP]: "Last Trade",
 }
+
+export type SpotTransaction = {
+  hash: string
+  kind: "sell" | "buy"
+  amount: number
+  volume_usd: number
+  volume_sol: number
+  price_usd: number
+  price_sol: number
+  market_cap_usd: number
+  market_cap_sol: number
+  wallet: string
+  time: number
+  program: string
+}

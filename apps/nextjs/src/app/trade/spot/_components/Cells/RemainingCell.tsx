@@ -1,10 +1,10 @@
 import React from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { TopTrader } from "node_modules/@shotgun/hooks/src/trade/useTopTradersQuery"
 
 import { Badge } from "~/components/ui/Badge"
 
+import { TopTrader } from "@shotgun/types/trending"
 import { formatPercentage } from "@shotgun/utils/format"
 
 const RemainingCell = ({ data }: { data: TopTrader }) => {

@@ -3,8 +3,11 @@ import { useQueryClient } from "@tanstack/react-query"
 import useWebSocket, { ReadyState } from "react-use-websocket"
 
 import { useFavoriteAssets } from "./hooks"
-import { TokenInfo } from "node_modules/@shotgun/hooks/src/trade/useGetTokenInfo"
-import { SpotTransaction } from "node_modules/@shotgun/hooks/src/trade/useTokenTradesQuery"
+
+import { EXECUTION_SOL_ADDRESS } from "~/app/swap/_components/Swap"
+
+import { SpotTransaction } from "@shotgun/types/spot"
+import { HoldersInfo, TokenInfo } from "@shotgun/types/trending"
 
 import { env } from "~/env"
 
@@ -93,6 +96,7 @@ const WebSocketClientContext = createContext<{
   pause: () => void
   resume: () => void
   subscribe: (room: Room) => void
+  unsubscribe: (room: Room) => void
 } | null>(null)
 
 // TODO: merge with trenches websocket client
@@ -134,6 +138,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
       const tokenAddress = message.room.split(":")[1]
       const tokenInfoQueryKey = ["token-info", { interval: "24h", token: tokenAddress }]
+      const holdersInfoQueryKey = ["token-holders", { token: tokenAddress }]
 
       if (isPriceMessage(message)) {
         // TypeScript now knows this is a PriceMessage with PriceUpdate data
@@ -166,14 +171,21 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                 queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
                   if (!old) return
 
-                  return { ...old, pool: { ...old.pool, ...data } }
+                  return {
+                    ...old,
+                    pool: {
+                      ...old.pool,
+                      liquidity: data.liquidity,
+                      market_cap: data.market_cap,
+                    },
+                  }
                 })
                 break
               case "price":
                 queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
                   if (!old) return
 
-                  return { ...old, stats: { ...old.stats, ...data } }
+                  return { ...old, pool: { ...old.pool, price: data.price } }
                 })
                 break
               case "metadata":
@@ -183,6 +195,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                   return {
                     ...old,
                     metadata: {
+                      address: old.metadata.address,
                       symbol: data.symbol ?? "",
                       name: data.name ?? "",
                       description: old.metadata.description,
@@ -198,10 +211,10 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                 })
                 break
               case "holders":
-                queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
+                queryClient.setQueryData<HoldersInfo>(holdersInfoQueryKey, (old) => {
                   if (!old) return
 
-                  return { ...old, stats: { ...old.stats, ...data } }
+                  return { ...old, holders: data.holders }
                 })
                 break
               case "transaction": {
@@ -256,11 +269,21 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     [readyState, sendJsonMessage]
   )
 
+  const unsubscribe = useCallback(
+    (room: Room) => {
+      if (readyState === ReadyState.OPEN) {
+        sendJsonMessage({ type: "leave", room })
+      }
+    },
+    [readyState, sendJsonMessage]
+  )
   useEffect(() => {
-    favoriteAssets.forEach((asset) => {
-      subscribe(`price:${asset.address}`)
-    })
-  }, [favoriteAssets, subscribe])
+    subscribe(`price:${EXECUTION_SOL_ADDRESS}`)
+    // favoriteAssets.forEach((asset) => {
+    //   subscribe(`price:${asset.address}`)
+    // })
+    return () => unsubscribe(`price:${EXECUTION_SOL_ADDRESS}`)
+  }, [subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({
@@ -268,10 +291,11 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       isPaused,
       readyState,
       subscribe,
+      unsubscribe,
       pause: handlePause,
       resume: handleResume,
     }),
-    [isLoading, isPaused, readyState, subscribe, handlePause, handleResume]
+    [isLoading, isPaused, readyState, subscribe, handlePause, handleResume, unsubscribe]
   )
 
   return (

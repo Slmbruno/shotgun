@@ -50,21 +50,34 @@ const usePortfolioBalances = (addresses: string[]) => {
     })),
   })
 
-  const totalWalletBalances = useMemo(() => {
-    return queries.reduce(
-      (acc, query) => {
+  return useMemo(() => {
+    const balancesByWallet: Record<string, { solValue: number; solAmount: number }> = {}
+
+    const totalWalletBalances = queries.reduce(
+      (acc, query, index) => {
         if (!query.data) return acc
+        const address = addresses[index]
+
+        if (!address) return acc
+
         const solData = query.data[PULSAR_SOL_ADDRESS]
+
+        const solAmount = Number(solData?.balance ?? 0)
+
+        const solValue = solAmount * (solData?.price ?? 0)
+
+        balancesByWallet[address] = { solValue, solAmount }
+
         return {
-          totalSolAmount: acc.totalSolAmount + Number(solData?.balance ?? 0),
-          totalSolValue: acc.totalSolValue + Number(solData?.price ?? 0),
+          totalSolAmount: acc.totalSolAmount + solAmount,
+          totalSolValue: acc.totalSolValue + solValue,
         }
       },
       { totalSolAmount: 0, totalSolValue: 0 }
     )
-  }, [queries])
 
-  return totalWalletBalances
+    return { totalWalletBalances, balancesByWallet }
+  }, [queries, addresses])
 }
 
 export default usePortfolioBalances

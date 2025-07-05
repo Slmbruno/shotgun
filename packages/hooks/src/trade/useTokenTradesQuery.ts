@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { SpotTransaction } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
@@ -8,21 +9,6 @@ export type UseTokenTradesQueryArgs = {
   tokenAddress?: string
   poolAddress?: string
   nextCursor: string
-}
-
-export type SpotTransaction = {
-  hash: string
-  kind: "sell" | "buy"
-  amount: number
-  volume_usd: number
-  volume_sol: number
-  price_usd: number
-  price_sol: number
-  market_cap_usd: number
-  market_cap_sol: number
-  wallet: string
-  time: number
-  program: string
 }
 
 const useTokenTradesQuery = (baseUrl: string, args: UseTokenTradesQueryArgs) => {

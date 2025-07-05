@@ -129,12 +129,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             >
               <ScreenWidthProvider>
                 <AuthProvider>
-                  {/* <MoonPayContextProvider> */}
                   <TooltipProvider delayDuration={0}>
                     <Layout>{children}</Layout>
                   </TooltipProvider>
                   <Toaster richColors visibleToasts={9} />
-                  {/* </MoonPayContextProvider> */}
                 </AuthProvider>
               </ScreenWidthProvider>
             </Suspense>

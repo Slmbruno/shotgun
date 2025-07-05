@@ -1,9 +1,8 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { Holder } from "node_modules/@shotgun/hooks/src/trade/useTopHoldersQuery"
-
 import { Cell } from "~/components/tableCells"
 
+import { Holder } from "@shotgun/types/trending"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<Holder>()

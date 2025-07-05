@@ -7,6 +7,7 @@ import {
   ArrowUp,
   ChefHat,
   ChevronDown,
+  Crosshair,
   Crown,
   File,
   Flame,
@@ -30,7 +31,12 @@ import { toast } from "sonner"
 import { useFavoriteAssets } from "./hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
-import { useGetTokenInfo } from "@shotgun/hooks/trade"
+import {
+  useGetDevInfo,
+  useGetTokenHolders,
+  useGetTokenInfo,
+  useGetTokenStats,
+} from "@shotgun/hooks/trade"
 import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import AssetDialogPopover from "../_components/AssetDialogPopover"
@@ -126,20 +132,18 @@ function SpotTradingPage() {
     "token",
     parseAsString.withDefault("9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump")
   )
-
   const [showTokenInfo, setShowTokenInfo] = useState(true)
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const { formatCurrency } = useCurrencyFormatter()
 
+  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
+
   const { data: portfolioData, isLoading: isPortfolioLoading } = useBatchPortfolioQuery(
     solanaApiBaseUrl,
     activeWallets
   )
-
-  const [favoriteAssets] = useFavoriteAssets()
-
   const { data: walletBalances, pending: isLoading } = useGetBatchSolanaWalletTokenBalancesQuery(
     env.NEXT_PUBLIC_PULSAR_API_URL,
     {
@@ -147,21 +151,20 @@ function SpotTradingPage() {
       authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
     }
   )
+  const { data: holders, isLoading: isHoldersLoading } = useGetTokenHolders(solanaApiBaseUrl, {
+    token: tokenAddress,
+  })
   const { data: token, isLoading: isTokenLoading } = useGetTokenInfo(solanaApiBaseUrl, {
     token: tokenAddress,
-    timeframe: "24h",
+  })
+  const { data: devInfo, isLoading: isDevInfoLoading } = useGetDevInfo(solanaApiBaseUrl, {
+    token: tokenAddress,
   })
 
-  // next head doesn't work with app router
-  // this seems to be the best way to set the title dynamically
-  useEffect(() => {
-    if (token) {
-      document.title = `${new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(Number(token.stats.price))} | ${token.metadata.symbol} | Shotgun.fun`
-    }
-  }, [token])
+  const isFavorite = useMemo(
+    () => favoriteAssets.some((asset) => asset.address === tokenAddress),
+    [favoriteAssets, tokenAddress]
+  )
 
   const walletStats = useMemo(() => {
     const stats = { bought: 0, sold: 0, holdings: 0, pnl: 0, roi: 0 }
@@ -186,8 +189,16 @@ function SpotTradingPage() {
     return stats
   }, [isLoading, isPortfolioLoading, portfolioData?.wallets, tokenAddress, walletBalances])
 
-  const [_, setFavoriteAssets] = useFavoriteAssets()
-  const isFavorite = favoriteAssets.some((asset) => asset.address === tokenAddress)
+  // next head doesn't work with app router
+  // this seems to be the best way to set the title dynamically
+  useEffect(() => {
+    if (token) {
+      document.title = `${new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(Number(token.pool.price))} | ${token.metadata.symbol} | Shotgun.fun`
+    }
+  }, [token])
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
@@ -232,7 +243,7 @@ function SpotTradingPage() {
                             opacity={0.6}
                             borderSize={3}
                             colors={colorMap[getMarketDef(token.pool.market)]}
-                            percent={token.pool.curve_percent ?? 0}
+                            percent={token.pool.curve_percent}
                           />
 
                           <Image
@@ -245,7 +256,7 @@ function SpotTradingPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 whitespace-nowrap">
                         <p className="text-base font-medium">{token?.metadata.symbol}</p>
                         <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
                         <CopyButton text={tokenAddress} size={12} />
@@ -346,7 +357,7 @@ function SpotTradingPage() {
                       </TooltipContent>
                     </Tooltip>
                     <p className="font-medium">
-                      {formatCurrency(token?.stats.price, { abbreviate: true, precision: 4 })}
+                      {formatCurrency(token?.pool.price, { abbreviate: true, precision: 4 })}
                     </p>
                   </div>
 
@@ -383,8 +394,10 @@ function SpotTradingPage() {
                   </div>
 
                   <div className="text-xs">
-                    <p className="whitespace-nowrap text-red-500">Global Fees Paid</p>
-                    <div className="flex items-center gap-1 font-medium text-red-500">
+                    <p className="text-muted-foreground whitespace-nowrap opacity-60">
+                      Global Fees Paid
+                    </p>
+                    <div className="flex items-center gap-1 font-medium">
                       <Image
                         src="/Solana.svg"
                         alt=""
@@ -392,20 +405,26 @@ function SpotTradingPage() {
                         height={12}
                         className="border-border size-3 shrink-0 rounded-full border"
                       />
-                      {formatCurrency(token?.stats.volume, { abbreviate: true })}
+                      {formatCurrency(token?.pool.global_fees, { abbreviate: true })}
                     </div>
                   </div>
 
-                  <div className="text-xs">
-                    <p className="whitespace-nowrap text-red-500">B. Curve</p>
-                    <Cell value={token?.pool.curve_percent} percentage className="text-red-500" />
-                  </div>
+                  {token?.pool.curve_percent !== 100 && (
+                    <div className="text-xs">
+                      <p className="whitespace-nowrap">B. Curve</p>
+                      <Cell value={token?.pool.curve_percent} percentage />
+                    </div>
+                  )}
 
                   <Tooltip>
                     <TooltipTrigger>
-                      <div className="ml-1 flex items-center gap-1.5 font-medium text-red-500">
+                      <div className="ml-1 flex items-center gap-1.5 font-medium">
                         <Crown className="stroke-alert-foreground size-4" />
-                        <p>0</p>
+                        {isDevInfoLoading ? (
+                          <Skeleton className="h-4 w-4" />
+                        ) : (
+                          <p>{devInfo?.migrated}</p>
+                        )}
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>
@@ -417,7 +436,7 @@ function SpotTradingPage() {
                 <FeatureEnabled featureFlag="DEV_ENV">
                   <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
                     <Share className="size-4" />
-                    <p>Share PnL</p>
+                    <p className="whitespace-nowrap">Share PnL</p>
                   </div>
                 </FeatureEnabled>
               </div>
@@ -459,7 +478,7 @@ function SpotTradingPage() {
               maxHeight={890}
               persistKey="trade-spot"
             >
-              <div className="flex h-full gap-1">
+              <div className="flex h-full gap-1 pb-2">
                 <Card className="flex-1">
                   {isTokenLoading ? (
                     <Loader contained />
@@ -532,17 +551,23 @@ function SpotTradingPage() {
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex items-center gap-1">
                         <UserRoundCheck className="size-3" />
-                        <p className="font-medium">{formatPercentage(token?.pool.top_10)}</p>
+                        {isHoldersLoading ? (
+                          <Skeleton className="h-5 w-12" />
+                        ) : (
+                          <p className="font-medium">{formatPercentage(holders?.top_10_percent)}</p>
+                        )}
                       </div>
                       <p className="text-muted-foreground text-xs">Top 10 H.</p>
                     </div>
 
-                    <div className="flex flex-col items-center gap-1 text-red-500">
+                    <div className="flex flex-col items-center gap-1">
                       <div className="flex items-center gap-1">
                         <ChefHat className="size-3" />
-                        <p className="font-medium">
-                          {formatPercentage(token?.pool.dev_holding ?? 0)}
-                        </p>
+                        {isHoldersLoading ? (
+                          <Skeleton className="h-5 w-12" />
+                        ) : (
+                          <p className="font-medium">{formatPercentage(holders?.dev_percent)}</p>
+                        )}
                       </div>
                       <p className="text-muted-foreground text-xs">Dev H.</p>
                     </div>
@@ -550,11 +575,29 @@ function SpotTradingPage() {
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex items-center gap-1">
                         <UsersRound className="size-3" />
-                        <p className="font-medium">
-                          {formatAmount(token?.stats.holders, { abbreviate: true })}
-                        </p>
+                        {isHoldersLoading ? (
+                          <Skeleton className="h-5 w-12" />
+                        ) : (
+                          <p className="font-medium">
+                            {formatAmount(holders?.holders, { abbreviate: true })}
+                          </p>
+                        )}
                       </div>
                       <p className="text-muted-foreground text-xs">Holders</p>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-1">
+                      <div className="flex items-center gap-1">
+                        <Crosshair className="size-3" />
+                        {isHoldersLoading ? (
+                          <Skeleton className="h-5 w-12" />
+                        ) : (
+                          <p className="font-medium">
+                            {formatPercentage(holders?.snipers_percent)}
+                          </p>
+                        )}
+                      </div>
+                      <p className="text-muted-foreground text-xs">Snipers</p>
                     </div>
 
                     <div className="flex flex-col items-center gap-1">
@@ -565,18 +608,28 @@ function SpotTradingPage() {
                       <p className="text-muted-foreground text-xs">LP Burned</p>
                     </div>
 
-                    <div className="flex flex-col items-center gap-1 text-red-500">
-                      <div className="flex items-center gap-1">
-                        <Store className="size-3" />
-                        <p className="font-medium">{formatPercentage(0)}</p>
+                    <div className="flex flex-col items-center gap-1">
+                      <div
+                        className={cn(
+                          "flex items-center gap-1",
+                          token?.dex_paid ? "text-positive" : "text-destructive"
+                        )}
+                      >
+                        <Store className={cn("size-3")} />
+                        <p className="font-medium">{token?.dex_paid ? "Paid" : "Unpaid"}</p>
                       </div>
                       <p className="text-muted-foreground text-xs">Dex Paid</p>
                     </div>
 
-                    <div className="flex flex-col items-center gap-1 text-red-500">
+                    <div className="flex flex-col items-center gap-1">
                       <div className="flex items-center gap-1">
-                        <Origami className="size-3" />
-                        <p className="font-medium">{formatPercentage(0)}</p>
+                        <div className={cn("text-positive flex items-center gap-1")}>
+                          <Origami className="size-3" />
+                          <p className="font-medium">
+                            {formatAmount(devInfo?.migrated ?? 0, { decimals: 0 })}
+                          </p>
+                        </div>
+                        /<p>{formatAmount(devInfo?.total ?? 0, { decimals: 0 })}</p>
                       </div>
                       <p className="text-muted-foreground text-xs">Migrated</p>
                     </div>
@@ -621,7 +674,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: token, isLoading } = useGetTokenInfo(solanaApiBaseUrl, {
+  const { data: stats, isLoading } = useGetTokenStats(solanaApiBaseUrl, {
     token: tokenAddress,
     timeframe: timeframe,
   })
@@ -659,7 +712,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                 <VolumeInsightsSkeleton />
               ) : (
                 <Cell
-                  value={token?.stats.price_change["5m"]}
+                  value={stats?.price_change["5m"]}
                   percentage
                   decimals={2}
                   className="font-medium"
@@ -677,7 +730,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                 <VolumeInsightsSkeleton />
               ) : (
                 <Cell
-                  value={token?.stats.price_change["1h"]}
+                  value={stats?.price_change["1h"]}
                   percentage
                   decimals={2}
                   className="font-medium"
@@ -695,7 +748,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                 <VolumeInsightsSkeleton />
               ) : (
                 <Cell
-                  value={token?.stats.price_change["6h"]}
+                  value={stats?.price_change["6h"]}
                   percentage
                   decimals={2}
                   className="font-medium"
@@ -713,7 +766,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                 <VolumeInsightsSkeleton />
               ) : (
                 <Cell
-                  value={token?.stats.price_change["24h"]}
+                  value={stats?.price_change["24h"]}
                   percentage
                   decimals={2}
                   className="font-medium"
@@ -729,7 +782,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                 {isLoading ? (
                   <VolumeInsightsSkeleton />
                 ) : (
-                  <Cell value={token?.stats.volume} colorCoded={false} decimals={1} />
+                  <Cell value={stats?.volume} colorCoded={false} decimals={1} />
                 )}
               </div>
               <div className="col-span-3 text-center">
@@ -738,13 +791,8 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                   <VolumeInsightsSkeleton />
                 ) : (
                   <p className="text-positive">
-                    <span>
-                      {formatAmount(token?.stats.buys, { abbreviate: true, decimals: 0 })}
-                    </span>
-                    /
-                    <span>
-                      {formatCurrency(token?.stats.bought, { abbreviate: true, decimals: 1 })}
-                    </span>
+                    <span>{formatAmount(stats?.buys, { abbreviate: true, decimals: 0 })}</span>/
+                    <span>{formatCurrency(stats?.bought, { abbreviate: true, decimals: 1 })}</span>
                   </p>
                 )}
               </div>
@@ -754,26 +802,21 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                   <VolumeInsightsSkeleton />
                 ) : (
                   <p className="text-destructive">
-                    <span>
-                      {formatAmount(token?.stats.sells, { abbreviate: true, decimals: 0 })}
-                    </span>
-                    /
-                    <span>
-                      {formatCurrency(token?.stats.sold, { abbreviate: true, decimals: 1 })}
-                    </span>
+                    <span> {formatAmount(stats?.sells, { abbreviate: true, decimals: 0 })}</span>/
+                    <span>{formatCurrency(stats?.sold, { abbreviate: true, decimals: 1 })}</span>
                   </p>
                 )}
               </div>
               <div className="col-span-2 text-end">
                 <p className="text-muted-foreground">Net Vol</p>
-                {isLoading ? <VolumeInsightsSkeleton /> : <Cell value={token?.stats.net_volume} />}
+                {isLoading ? <VolumeInsightsSkeleton /> : <Cell value={stats?.net_volume} />}
               </div>
             </div>
             <div className="bg-positive flex h-1 w-full justify-end rounded-full">
               <span
                 className="bg-destructive flex h-full rounded-full"
                 style={{
-                  width: `${((token?.stats.sold ?? 0) / ((token?.stats.bought ?? 0) + (token?.stats.sold ?? 0))) * 100}%`,
+                  width: `${((stats?.sold ?? 0) / ((stats?.bought ?? 0) + (stats?.sold ?? 0))) * 100}%`,
                 }}
               />
             </div>

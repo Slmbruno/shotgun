@@ -13,6 +13,7 @@ interface Actions {
   setTrenchPreset: (trench: TrenchType, preset: TPresetKey) => void
   setCTActivePreset: (key: CTPresetKey) => void
   updateCTPreset: (key: CTPresetKey, preset: TradingPresetSettings) => void
+  updateSwapPreset: (preset: TradingPresetSettings) => void
 }
 
 export type TradingPreset = {
@@ -55,6 +56,7 @@ export interface SettingsStoreState {
     presets: Record<TPresetKey, TradingPreset>
     amount: Record<TPageKey, number>
   }
+  swap: TradingPresetSettings
   copyTrading: {
     ctActivePreset: CTPresetKey
     ctPresets: Record<CTPresetKey, TradingPreset>
@@ -68,11 +70,11 @@ export interface SettingsStoreState {
 
 const BASE_PRESET: TradingPresetSettings = {
   antiMEV: false,
-  slippage: "0.5",
+  slippage: "10",
   prioFee: "0.001",
-  bribe: "",
+  bribe: "0.001",
   autoFee: false,
-  maxFee: "",
+  maxFee: "0.1",
 }
 
 const initialPresetsState: Record<TPresetKey, TradingPreset> = {
@@ -109,6 +111,7 @@ const initialState: Omit<SettingsStoreState, "actions"> = {
     fr: [],
     oi: [],
   },
+  swap: BASE_PRESET,
 }
 
 const useSettingsStore = create<SettingsStoreState>()(
@@ -185,6 +188,9 @@ const useSettingsStore = create<SettingsStoreState>()(
               false,
               `toggleOIFavorite: ${denom}`
             )
+          },
+          updateSwapPreset: (preset: TradingPresetSettings) => {
+            set((state) => ({ ...state, swap: preset }))
           },
         },
       })),

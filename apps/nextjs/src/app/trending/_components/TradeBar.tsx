@@ -4,7 +4,6 @@ import React, { useCallback, useMemo } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Banana, Fuel, HandCoins, Shield, ShieldOff, Zap } from "lucide-react"
-import { TPageKey, TPresetKey } from "node_modules/@shotgun/zustand/src/useSettingsStore"
 
 import { Input, Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -12,6 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { TrenchType } from "@shotgun/types/trenches"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
+import { TPageKey, TPresetKey } from "@shotgun/zustand/useSettingsStore"
 
 import TradePresetsDialog from "./TradePresetsDialog"
 

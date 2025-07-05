@@ -1,19 +1,13 @@
 import React, { useCallback, useMemo } from "react"
-import { Crosshair, Loader, Zap } from "lucide-react"
-import { TPageKey } from "node_modules/@shotgun/zustand/src/useSettingsStore"
-import { toast } from "sonner"
+import { Crosshair, Zap } from "lucide-react"
 
-import { useBatchSwapMutation } from "@shotgun/hooks/swap"
-
-import { SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { Button } from "~/components/ui"
 
 import { TrenchType } from "@shotgun/types/trenches"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
-import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
-
-import { executionApiBaseUrl } from "~/constants"
+import { useSettingsStore } from "@shotgun/zustand"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 type Props = {
   address: string
@@ -24,9 +18,8 @@ type Props = {
 }
 
 const BuyCell = React.memo(
-  ({ address, className = "", isMigrating = false, trenchType, pageKey }: Props) => {
+  ({ className = "", isMigrating = false, trenchType, pageKey }: Props) => {
     const presets = useSettingsStore((s) => s.trading.presets)
-    const activeWallets = useAccountStore((s) => s.activeWallets)
     const selectedPreset = useSettingsStore((s) => s.trading.selectedPreset)
     const trenchPresets = useSettingsStore((s) => s.trading.trenchPreset)
 
@@ -34,7 +27,7 @@ const BuyCell = React.memo(
 
     const amount = useSettingsStore((s) => s.trading.amount[pageKey])
 
-    const batchSwapMutation = useBatchSwapMutation(executionApiBaseUrl)
+    // const batchSwapMutation = useBatchSwapMutation(executionApiBaseUrl)
 
     // Memoize the formatted amount to prevent recalculation on every render
     const formattedAmount = useMemo(
@@ -46,23 +39,23 @@ const BuyCell = React.memo(
       const preset = presets[activePreset].buy
       console.log("buy with preset", amount, activePreset, preset)
       return
-      if (!activeWallets.length) {
-        toast.error("No active wallets")
-        return
-      }
+      // if (!activeWallets.length) {
+      //   toast.error("No active wallets")
+      //   return
+      // }
 
-      const args = activeWallets.map((wallet) => ({
-        wallet_address: wallet,
-        amount,
-        from_token: SOL_ADDRESS,
-        to_token: address,
-        preset,
-      }))
+      // const args = activeWallets.map((wallet) => ({
+      //   wallet_address: wallet,
+      //   amountWithDecimals: amount * 10 ** 9,
+      //   from_token: SOL_ADDRESS,
+      //   to_token: address,
+      //   preset,
+      // }))
 
-      swappingToaster()
+      // txProcessingToaster()
 
-      batchSwapMutation.mutate(args)
-    }, [activeWallets, amount, address, presets, activePreset, batchSwapMutation])
+      // batchSwapMutation.mutate(args)
+    }, [amount, presets, activePreset])
 
     return (
       <Button
@@ -91,18 +84,5 @@ const BuyCell = React.memo(
 )
 
 BuyCell.displayName = "BuyCell"
-
-export function swappingToaster() {
-  return toast.custom(() => (
-    <div className="realtive bg-background text-foreground border-border w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
-      <p className="text-base font-semibold">Txs Initialized</p>
-
-      <div className="flex items-center gap-2">
-        <Loader size={16} />
-        <p className="text-muted-foreground">Processing Transactions</p>
-      </div>
-    </div>
-  ))
-}
 
 export default BuyCell

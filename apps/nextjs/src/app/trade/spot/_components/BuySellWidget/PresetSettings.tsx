@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
-import { Banana, Fuel, HandCoins, Info, ShieldOff } from "lucide-react"
+import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
 import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
@@ -127,9 +127,7 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                   placeholder="0.0"
                   suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
                   value={
-                    currentPreset.autoFee
-                      ? (recommendedFee?.medium.toString() ?? "")
-                      : currentPreset.prioFee
+                    currentPreset.autoFee ? (recommendedFee?.medium.toString() ?? "0.001") : "0.001"
                   }
                   onChange={(e) => handleValueChange("prioFee", e.target.value)}
                 />
@@ -149,8 +147,8 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                   suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
                   value={
                     currentPreset.autoFee
-                      ? (recommendedBribe?.medium.toString() ?? "")
-                      : currentPreset.bribe
+                      ? (recommendedBribe?.medium.toString() ?? "0.001")
+                      : "0.001"
                   }
                   onChange={(e) => handleValueChange("bribe", e.target.value)}
                 />
@@ -204,9 +202,12 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
 
             <div className="flex items-center justify-between gap-2">
               <p className="text-muted-foreground flex items-center gap-1 whitespace-nowrap">
-                <ShieldOff className="size-3 shrink-0" />
+                {currentPreset.antiMEV ? (
+                  <Shield className="size-3 shrink-0" />
+                ) : (
+                  <ShieldOff className="size-3 shrink-0" />
+                )}
                 MEV Protection
-                <Info className="size-3 shrink-0" />
               </p>
 
               <Switch

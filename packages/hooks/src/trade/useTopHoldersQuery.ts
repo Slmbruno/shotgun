@@ -1,21 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { Holder } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
 export type UseTopHoldersQueryArgs = {
   tokenAddress: string
-}
-
-export type Holder = {
-  wallet_address: string
-  amount: number
-  percentage: number
-  value: {
-    usd: number
-    quote: number
-  }
 }
 
 const useTopHoldersQuery = (baseUrl: string, args: UseTopHoldersQueryArgs) => {

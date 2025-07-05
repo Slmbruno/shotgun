@@ -5,7 +5,6 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 
 import { useTokenTradesQuery } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
-import { SpotTransaction } from "node_modules/@shotgun/hooks/src/trade/useTokenTradesQuery"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -19,6 +18,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import { SpotTransaction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { solanaApiBaseUrl } from "~/constants"

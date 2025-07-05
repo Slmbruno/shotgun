@@ -1,34 +1,50 @@
-import React, { useMemo } from "react"
+import React, { useEffect, useMemo } from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useGetTokenPriceQuery } from "@shotgun/hooks/swap"
+
+import { useWatchlist } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 
 import { SwapToken } from "@shotgun/types/swap"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import { executionApiBaseUrl } from "~/constants"
+import useWebsocketClient from "~/app/trade/spot/WebsocketClient"
+import { EXECUTION_SOL_ADDRESS } from "./Swap"
+
+function parseTokenAddress(address: string) {
+  return address.includes("So1111111") ? EXECUTION_SOL_ADDRESS : address
+}
 
 const TokenPricesCard = ({
   showSettings,
-  sellToken,
-  buyToken,
+  inToken,
+  outToken,
 }: {
   showSettings: boolean
-  sellToken: SwapToken
-  buyToken: SwapToken
+  inToken: SwapToken
+  outToken: SwapToken
 }) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: buyTokenData } = useGetTokenPriceQuery(executionApiBaseUrl, buyToken.address)
-  const { data: sellTokenData } = useGetTokenPriceQuery(executionApiBaseUrl, sellToken.address)
+  const { data: watchlist } = useWatchlist()
 
-  const { sellTokenChange, buyTokenChange } = useMemo(() => {
-    return {
-      sellTokenChange: (sellTokenData?.price_change_24h ?? 0) * 100,
-      buyTokenChange: (buyTokenData?.price_change_24h ?? 0) * 100,
+  const { subscribe, unsubscribe } = useWebsocketClient()
+
+  useEffect(() => {
+    subscribe(`price:${parseTokenAddress(inToken.address)}`)
+    subscribe(`price:${parseTokenAddress(outToken.address)}`)
+    return () => {
+      unsubscribe(`price:${parseTokenAddress(inToken.address)}`)
+      unsubscribe(`price:${parseTokenAddress(outToken.address)}`)
     }
-  }, [sellTokenData, buyTokenData])
+  }, [inToken.address, outToken.address, subscribe, unsubscribe])
+
+  const { inTokenChange, outTokenChange } = useMemo(() => {
+    return {
+      inTokenChange: (watchlist?.[parseTokenAddress(inToken.address)]?.price_change ?? 0) * 100,
+      outTokenChange: (watchlist?.[parseTokenAddress(outToken.address)]?.price_change ?? 0) * 100,
+    }
+  }, [watchlist, inToken.address, outToken.address])
 
   return (
     <div
@@ -39,12 +55,12 @@ const TokenPricesCard = ({
       )}
     >
       <div className="flex items-center gap-1">
-        <p>{sellToken.denom}</p>
-        <p>≈ {formatCurrency(sellToken.price ?? 0)}</p>
+        <p>{inToken.denom}</p>
+        <p>≈ {formatCurrency(inToken.price ?? 0)}</p>
 
-        {sellTokenChange !== 0 ? (
-          <p className={cn(sellTokenChange > 0 ? "text-positive" : "text-destructive")}>
-            ({formatPercentage(sellTokenChange)})
+        {inTokenChange !== 0 ? (
+          <p className={cn(inTokenChange > 0 ? "text-positive" : "text-destructive")}>
+            ({formatPercentage(inTokenChange)})
           </p>
         ) : (
           <p className="text-muted-foreground">-- / --</p>
@@ -52,12 +68,12 @@ const TokenPricesCard = ({
       </div>
 
       <div className="flex items-center gap-1">
-        <p>{buyToken.denom}</p>
-        <p>≈ {formatCurrency(buyToken.price ?? 0)}</p>
+        <p>{outToken.denom}</p>
+        <p>≈ {formatCurrency(outToken.price ?? 0)}</p>
 
-        {buyTokenChange !== 0 ? (
-          <p className={cn(buyTokenChange > 0 ? "text-positive" : "text-destructive")}>
-            ({formatPercentage(buyTokenChange)})
+        {outTokenChange !== 0 ? (
+          <p className={cn(outTokenChange > 0 ? "text-positive" : "text-destructive")}>
+            ({formatPercentage(outTokenChange)})
           </p>
         ) : (
           <p className="text-muted-foreground">-- / --</p>

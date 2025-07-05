@@ -28,7 +28,9 @@ const WalletsDropdown = () => {
 
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
-  const { totalSolAmount } = usePortfolioBalances(wallets?.map((wallet) => wallet.address) ?? [])
+  const { totalWalletBalances } = usePortfolioBalances(
+    wallets?.map((wallet) => wallet.address) ?? []
+  )
 
   // TODO: this is a hack to set the primary wallet and active wallet when the user has no wallets
   useEffect(() => {
@@ -59,7 +61,9 @@ const WalletsDropdown = () => {
 
           <div className="hidden items-center lg:flex">
             <p className="text-muted-foreground mx-2">·</p>
-            <p className="font-medium">{formatAmount(totalSolAmount, { precision: 3 })} SOL</p>
+            <p className="font-medium">
+              {formatAmount(totalWalletBalances.totalSolAmount, { precision: 3 })} SOL
+            </p>
           </div>
         </div>
       </button>

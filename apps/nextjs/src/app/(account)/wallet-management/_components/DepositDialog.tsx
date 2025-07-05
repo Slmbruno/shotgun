@@ -19,8 +19,6 @@ import {
 
 import { formatAmount } from "@shotgun/utils/format"
 
-// import { useMoonPay } from "~/context/MoonPayProvider"
-
 type Props = {
   title?: string
   address: string
@@ -29,8 +27,6 @@ type Props = {
 
 const DepositDialog = ({ address, title, secondary = false }: Props) => {
   const [open, setOpen] = useState(false)
-
-  // const { setShowWidget } = useMoonPay()
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -101,23 +97,6 @@ const DepositDialog = ({ address, title, secondary = false }: Props) => {
             <Copy size={16} />
             Copy Address
           </Button>
-
-          {/* <div className="flex items-center gap-2">
-            <Separator className="my-4 flex-1" />
-            <p>OR</p>
-            <Separator className="my-4 flex-1" />
-          </div>
-
-          <Button
-            variant="outline"
-            onClick={() => {
-              setShowWidget(true)
-              setOpen(false)
-            }}
-          >
-            <Image alt="" className="size-4 rounded-full" src="/Moonpay.png" />
-            Continue with MoonPay
-          </Button> */}
         </DialogFooter>
       </DialogContent>
     </Dialog>

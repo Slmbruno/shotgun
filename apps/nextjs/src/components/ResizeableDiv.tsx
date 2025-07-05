@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState } from "react"
+import { Ellipsis } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
 import { cn } from "@shotgun/utils"
@@ -79,14 +80,19 @@ export default function ResizableDiv({
 
       {/* Resizable Handle at Bottom */}
       <div
-        className={`bg-background absolute right-0 bottom-0 left-0 h-2 cursor-row-resize transition-colors hover:bg-gray-500 ${
-          isResizing ? "bg-gray-500" : ""
+        className={`hover:bg-input/80 group absolute right-0 bottom-0 left-0 h-1 cursor-row-resize transition-colors ${
+          isResizing ? "bg-input" : "bg-input/50"
         }`}
         onMouseDown={handleMouseDown}
       >
         {/* Visual indicator */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-          <div className="h-1 w-8 rounded-full bg-gray-700 opacity-60"></div>
+        <div className="absolute-center transform">
+          <Ellipsis
+            className={cn(
+              "absolute-center text-input group-hover:text-foreground size-3",
+              isResizing ? "text-foreground" : "text-input"
+            )}
+          />
         </div>
       </div>
     </div>

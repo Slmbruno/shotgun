@@ -5,8 +5,6 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 
 import { useTopTradersQuery } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
-import { TokenInfo } from "node_modules/@shotgun/hooks/src/trade/useGetTokenInfo"
-import { TopTrader } from "node_modules/@shotgun/hooks/src/trade/useTopTradersQuery"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -20,6 +18,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import { TokenInfo, TopTrader } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
 import { solanaApiBaseUrl } from "~/constants"

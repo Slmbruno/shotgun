@@ -3,23 +3,27 @@ import { StarIcon } from "lucide-react"
 
 import { useFavoriteAssets } from "~/app/trade/spot/hooks"
 
-import { TrendingToken } from "@shotgun/types/trending"
+import { TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
-const WatchlistButton = ({ data }: { data: TrendingToken }) => {
+const WatchlistButton = ({ data }: { data: TokenInfo }) => {
   const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
 
-  const isFavorite = favoriteAssets.some((asset) => asset.address === data.address)
+  const isFavorite = favoriteAssets.some((asset) => asset.address === data.metadata.address)
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
 
     if (isFavorite) {
-      setFavoriteAssets((prev) => prev.filter((asset) => asset.address !== data.address))
+      setFavoriteAssets((prev) => prev.filter((asset) => asset.address !== data.metadata.address))
     } else {
       setFavoriteAssets((prev) => [
         ...prev,
-        { address: data.address, denom: data.metadata.symbol, poolAddress: data.pool.id },
+        {
+          address: data.metadata.address,
+          denom: data.metadata.symbol ?? "",
+          poolAddress: data.pool.address,
+        },
       ])
     }
   }

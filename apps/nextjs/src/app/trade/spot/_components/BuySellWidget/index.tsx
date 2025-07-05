@@ -1,8 +1,8 @@
 import { useState } from "react"
 
-import { TokenInfo } from "node_modules/@shotgun/hooks/src/trade/useGetTokenInfo"
-
 import { Separator } from "~/components/ui"
+
+import { TokenInfo } from "@shotgun/types/trending"
 
 import TabSwitchV2 from "../TabSwitchV2"
 import BuySellForm from "./BuySellForm"
@@ -26,7 +26,7 @@ const BuySellWidget = ({ token }: { token?: TokenInfo }) => {
         />
       </div>
 
-      <BuySellForm token={token} tradeType={tradeType} />
+      <BuySellForm token={token} initialTradeType={tradeType} />
 
       <Separator />
 

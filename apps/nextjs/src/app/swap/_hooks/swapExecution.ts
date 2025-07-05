@@ -1,7 +1,7 @@
 import { fetchRecommendedBribe } from "node_modules/@shotgun/hooks/src/swap/useGetRecommendedBribeQuery"
 import { fetchRecommendedFee } from "node_modules/@shotgun/hooks/src/swap/useGetRecommendedFeeQuery"
 
-import { errorToaster, successToaster } from "../_components/SwapToaster"
+import { txFailedToaster, txSubmittedToaster } from "../_components/SwapToaster"
 
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
@@ -9,7 +9,7 @@ export type SwapArgs = {
   wallet_address: string
   from_token: string
   to_token: string
-  amount: number
+  amountWithDecimals: number
   preset: TradingPresetSettings
 }
 
@@ -55,15 +55,13 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: number
   }
 }
 
-export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<void> {
+export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<string | null> {
   const url = new URL(`${config.baseUrl}/users/me/swap`)
-
-  const amountWithDecimals = args.amount * SOL_TOKEN_DECIMALS
 
   url.searchParams.set("wallet_address", args.wallet_address)
   url.searchParams.set("from_token", args.from_token)
   url.searchParams.set("to_token", args.to_token)
-  url.searchParams.set("amount", amountWithDecimals.toString())
+  url.searchParams.set("amount", args.amountWithDecimals.toString())
   url.searchParams.set("max_slippage_decimal", (Number(config.slippage) / 100).toString())
 
   const { bribe, prioFee } = await getAutoFees(config)
@@ -101,6 +99,7 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<v
   const decoder = new TextDecoder()
 
   let buffer = ""
+  let txHash = ""
 
   try {
     while (true) {
@@ -111,30 +110,32 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<v
       buffer += decoder.decode(value, { stream: true })
     }
 
+    console.log("buffer", buffer)
     if (buffer.trim()) {
       try {
         const jsonObjects = buffer.split("}{").map((obj, index, array) => {
+          if (array.length === 1) return obj // Single JSON object, no reconstruction needed
           if (index === 0) return obj + "}"
           if (index === array.length - 1) return "{" + obj
           return "{" + obj + "}"
         })
 
         console.log("jsonObjects", jsonObjects)
-        let txHash = ""
-
         jsonObjects.forEach((jsonStr) => {
           try {
             const data = JSON.parse(jsonStr) as { message: string }
 
-            if (data.message.includes("submitted")) {
-              successToaster(txHash)
-            } else if (data.message.includes("failed")) {
-              errorToaster()
-            } else {
-              txHash = data.message
+            if (data.message.includes("failed")) {
+              txFailedToaster(txHash)
+              return null
             }
 
-            return txHash
+            if (data.message.includes("submitted")) {
+              txSubmittedToaster(txHash)
+              return txHash
+            }
+
+            txHash = data.message
           } catch (parseError) {
             alert(`Failed to parse JSON object: ${jsonStr} `)
             console.log("Failed to parse JSON object:", jsonStr, parseError)
@@ -146,8 +147,10 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<v
       }
     }
   } catch (error) {
-    console.log("Final", error)
+    console.log("error", error)
   } finally {
     reader.releaseLock()
   }
+
+  return txHash
 }

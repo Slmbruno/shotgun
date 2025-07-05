@@ -8,14 +8,14 @@ import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { TrendingToken } from "@shotgun/types/trending"
+import { TokenInfo } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import BuyCell from "./BuyCell"
 
-const columnHelper = createColumnHelper<TrendingToken>()
+const columnHelper = createColumnHelper<TokenInfo>()
 
 export const calculateTimeElapsed = (updatedAt: number) => {
   const updatedDate = new Date(updatedAt)
@@ -56,7 +56,7 @@ export const columns = [
         <div className="flex flex-col gap-2 truncate">
           <div className="flex items-center gap-1">
             <p className="truncate text-base font-medium">{row.original.metadata.symbol} </p>
-            <CopyButton text={row.original.address} size={12} />
+            <CopyButton text={row.original.metadata.address} size={12} />
             <Star className="stroke-destructive size-3" />
           </div>
 
@@ -79,11 +79,11 @@ export const columns = [
               </a>
             )}
 
-            {row.original.address.endsWith("pump") && (
+            {row.original.metadata.address.endsWith("pump") && (
               <a
                 target="_blank"
                 rel="noopener,noreferer"
-                href={`https://pump.fun/coin/${row.original.address}`}
+                href={`https://pump.fun/coin/${row.original.metadata.address}`}
               >
                 <Pill className="stroke-muted-foreground size-3" />
               </a>
@@ -114,7 +114,7 @@ export const columns = [
               target="_blank"
               rel="noopener,noreferer"
               className="text-muted-foreground! flex items-center text-xs"
-              href={`https://x.com/search?q=${row.original.address}&src=typed_query&f=live`}
+              href={`https://x.com/search?q=${row.original.metadata.address}&src=typed_query&f=live`}
             >
               <Search className="size-3" /> CA
             </a>
@@ -140,7 +140,7 @@ export const columns = [
           <Cell value={row.original.pool.liquidity} colorCoded={false} className="font-medium" />
         </div>
         <p className="text-muted-foreground text-xs">
-          {formatAmount(row.original.pool.liquidity / row.original.stats.price, {
+          {formatAmount(row.original.pool.liquidity / row.original.pool.price, {
             abbreviate: true,
           })}
         </p>
@@ -169,31 +169,29 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Price",
-    cell: ({ row }) => <Cell value={row.original.stats.price} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.pool.price} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "Txs",
     cell: ({ row }) => (
       <div>
-        <p>{row.original.stats.transactions}</p>
+        <p>{row.original.pool.txns}</p>
         <p className="text-muted-foreground text-xs">
-          <span className="text-positive-foreground">{row.original.stats.buys}</span>/
-          <span className="text-destructive-foreground">{row.original.stats.sells}</span>
+          <span className="text-positive-foreground">{row.original.pool.buys}</span>/
+          <span className="text-destructive-foreground">{row.original.pool.sells}</span>
         </p>
       </div>
     ),
   }),
   columnHelper.display({
     header: "Volume",
-    cell: ({ row }) => (
-      <Cell value={row.original.pool.volume} colorCoded={false} className="text-red-500" />
-    ),
+    cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "1m",
-    cell: ({ row }) => (
+    cell: () => (
       <Cell
-        value={row.original.stats.price_change["1m"]}
+        value={0 /* row.original.stats.price_change["1m"] */}
         percentage
         decimals={3}
         className="text-red-500"
@@ -202,9 +200,9 @@ export const columns = [
   }),
   columnHelper.display({
     header: "5m",
-    cell: ({ row }) => (
+    cell: () => (
       <Cell
-        value={row.original.stats.price_change["5m"]}
+        value={0 /* row.original.stats.price_change["5m"] */}
         percentage
         decimals={3}
         className="text-red-500"
@@ -213,9 +211,9 @@ export const columns = [
   }),
   columnHelper.display({
     header: "30m",
-    cell: ({ row }) => (
+    cell: () => (
       <Cell
-        value={row.original.stats.price_change["30m"]}
+        value={0 /* row.original.stats.price_change["30m"] */}
         percentage
         decimals={3}
         className="text-red-500"
@@ -224,9 +222,9 @@ export const columns = [
   }),
   columnHelper.display({
     header: "1h",
-    cell: ({ row }) => (
+    cell: () => (
       <Cell
-        value={row.original.stats.price_change["1h"]}
+        value={0 /* row.original.stats.price_change["1h"] */}
         percentage
         decimals={3}
         className="text-red-500"
@@ -242,12 +240,13 @@ export const columns = [
             size="sm"
             variant="outline"
             className={cn(
-              "justify-start",
-              row.original.pool.top_10 < 50 ? "text-positive" : "text-destructive"
+              "justify-start"
+              /*               row.original.pool.top_10 < 50 ? "text-positive" : "text-destructive"
+               */
             )}
           >
             <User2 className="size-3" />
-            <p className="text-muted-foreground">{formatPercentage(row.original.pool.top_10)}</p>
+            <p className="text-red-500">--{/* {formatPercentage(row.original.pool.top_10)} */}</p>
           </Badge>
 
           <Badge
@@ -267,6 +266,8 @@ export const columns = [
   }),
   columnHelper.display({
     id: "action",
-    cell: ({ row }) => <BuyCell address={row.original.address} pageKey={TPageKey.TRENDING} />,
+    cell: ({ row }) => (
+      <BuyCell address={row.original.metadata.address} pageKey={TPageKey.TRENDING} />
+    ),
   }),
 ]

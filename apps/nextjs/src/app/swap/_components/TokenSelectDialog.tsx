@@ -150,7 +150,7 @@ const TokenSelectDialog = ({
             })}
           </div>
 
-          <div className="custom-scrollbar grid size-full flex-col gap-2 overflow-y-scroll px-2">
+          <div className="custom-scrollbar flex size-full flex-col gap-2 overflow-y-scroll px-2">
             {isLoading ? (
               <Loader contained />
             ) : (

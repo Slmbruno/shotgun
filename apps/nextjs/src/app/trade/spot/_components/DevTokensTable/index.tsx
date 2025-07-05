@@ -3,10 +3,8 @@
 import React, { useCallback, useMemo } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
+import { useGetDevInfo } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
-import useDevTokensQuery, {
-  DevToken,
-} from "node_modules/@shotgun/hooks/src/trade/useDevTokensQuery"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -20,16 +18,18 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import { TokenInfo } from "@shotgun/types/trending"
+
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 
 interface Props {
-  deployerAddress: string
+  tokenAddress: string
 }
 
-const DevTokensTable = ({ deployerAddress }: Props) => {
+const DevTokensTable = ({ tokenAddress }: Props) => {
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -45,13 +45,13 @@ const DevTokensTable = ({ deployerAddress }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useDevTokensQuery(solanaApiBaseUrl, {
-    tokenAddress: deployerAddress,
+  const { data: tableData, isLoading } = useGetDevInfo(solanaApiBaseUrl, {
+    token: tokenAddress,
   })
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(10).fill({}) as DevToken[]
+      return Array(10).fill({}) as TokenInfo[]
     }
 
     return tableData?.tokens ?? []
@@ -65,7 +65,7 @@ const DevTokensTable = ({ deployerAddress }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<DevToken>({
+  const table = useReactTable({
     data,
     columns: columnsData,
     state: { columnVisibility },

@@ -12,42 +12,85 @@ export type TrendingTokenTimeframe =
   | "12h"
   | "24h"
 
-type TrendingTokenStats = {
-  holders: number
+type TokenMetadata = {
+  address: string
+  symbol: string | null
+  name: string | null
+  description: string
+  image: string | null
+  website: string | null
+  twitter: string | null
+  discord: string | null
+  decimals: number
+  telegram: string | null
+  created_time: number | null
+}
+
+type Pool = {
+  address: string
+  market: string | null
+  liquidity: number
+  price: number
+  market_cap: number
+  supply: number
   buys: number
   sells: number
-  price: number
-  price_change: Record<string, number>
-  transactions: number
-}
-
-type TrendingTokenMetadata = {
-  symbol: string
-  name: string
-  description: string
-  image: string
-  website: string
-  twitter: string
-  telegram: string
-  created_time: number
-}
-
-type TrendingTokenPool = {
-  id: string
-  liquidity: number
-  market_cap: number
   volume: number
-  no_mint: true
-  blacklist: true
+  no_mint: boolean
+  blacklist: boolean
   burnt: number
-  top_10: number
-  insiders: null
-  dev_info: null
+  dev_address: string | null
+  curve_percent: number
+  txns: number
+  global_fees: number
 }
 
-export type TrendingToken = {
-  address: string
-  metadata: TrendingTokenMetadata
-  stats: TrendingTokenStats
-  pool: TrendingTokenPool
+type Risk = {
+  rugged: false
+  risks: {
+    name: string
+    description: string
+    level: string
+    score: number
+    value: number
+  }[]
+  score: number
+}
+
+export type TokenInfo = {
+  metadata: TokenMetadata
+  pool: Pool
+  risk: Risk
+  dex_paid: boolean
+}
+
+export type Holder = {
+  wallet_address: string
+  amount: number
+  percentage: number
+  value: {
+    usd: number
+    quote: number
+  }
+}
+
+export type HoldersInfo = {
+  holders: number
+  dev_percent: number
+  top_10_percent: number
+  snipers_percent: number
+}
+
+export type TopTrader = {
+  wallet_address: string
+  pnl: number
+  bought: number
+  sold: number
+  buys: number
+  sells: number
+  remaining: number
+  balance: {
+    current: number
+    max: number
+  }
 }

@@ -1,88 +1,122 @@
 "use client"
 
-import { useEffect } from "react"
-import Link from "next/link"
-import { ChevronDown, Wallet } from "lucide-react"
+import { useState } from "react"
+import { ChevronDown, Star, Wallet } from "lucide-react"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import usePortfolioBalances from "~/hooks/usePortfolioBalances"
 
-import { Separator } from "~/components/ui"
-import { buttonVariants } from "~/components/ui/Button"
+import Identicon from "~/components/Identicon"
+import { Checkbox } from "~/components/ui"
+import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
-import WalletDropdownRow from "~/components/WalletDropdownRow"
 
 import { cn } from "@shotgun/utils"
-import { formatAmount } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
 
-//TODO : this is a copy of WalletsDropdown, we should refactor it
-const WalletSelectionDropdown = () => {
+const WalletSelectionDropdown = ({
+  selectedWallets,
+  setSelectedWallets,
+}: {
+  selectedWallets: string[]
+  setSelectedWallets: (wallets: string[]) => void
+}) => {
+  const [isOpen, setIsOpen] = useState(false)
+
   const profile = useAccountStore((s) => s.profile)
-  const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
-  const { setPrimaryWallet, setActiveWallet } = useAccountStore((s) => s.actions)
 
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
-  const { totalSolAmount } = usePortfolioBalances(activeWallets)
+  const { balancesByWallet } = usePortfolioBalances(wallets?.map((wallet) => wallet.address) ?? [])
 
-  // TODO: this is a hack to set the primary wallet and active wallet when the user has no wallets
-  useEffect(() => {
-    if (!wallets || wallets.length === 0) return
-
-    if (activeWallets.length === 0) {
-      setActiveWallet(wallets[0]?.address ?? "")
-    }
-
-    if (!primaryWallet) {
-      setPrimaryWallet(wallets[0]?.address ?? "")
-    }
-  }, [wallets, primaryWallet, setPrimaryWallet, activeWallets.length, setActiveWallet])
+  const selectedWalletsBalances = selectedWallets.reduce((acc, wallet) => {
+    return acc + (balancesByWallet[wallet]?.solAmount ?? 0)
+  }, 0)
 
   if (!wallets || wallets.length === 0 || !profile) {
     return <></>
   }
 
   return (
-    <Popover>
-      <PopoverTrigger aria-label="Options" className="flex items-center gap-2 px-4 py-1">
-        <div className="flex items-center gap-1 text-xs">
-          <Wallet className="stroke-muted-foreground size-3" />
-          <p className="text-muted-foreground font-medium">{wallets.length}</p>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger
+        aria-label="Options"
+        className="hover:bg-accent flex items-center gap-2 rounded-md px-3 py-2"
+      >
+        <Wallet size={16} />
+        <p className="font-medium">{selectedWallets.length}</p>
+
+        <div className="hidden items-center lg:flex">
+          <p className="text-muted-foreground mx-2">·</p>
+          <p className="font-medium">
+            {formatAmount(selectedWalletsBalances, { precision: 3 })} SOL
+          </p>
         </div>
-
-        <p className="font-semibold">{formatAmount(totalSolAmount, { precision: 3 })} SOL</p>
-
-        <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+        <ChevronDown className="stroke-muted-foreground size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
       </PopoverTrigger>
 
       <PopoverContent
-        className="ml-[20%] w-72 md:max-w-xs lg:ml-0"
+        className="ml-[20%] w-72 md:max-w-[300px] lg:ml-0"
         side="bottom"
         sideOffset={4}
         align="end"
       >
-        <div className="flex items-center justify-between py-1 pr-1 pl-3">
-          <p>Trading Wallets</p>
-
-          <Link
-            href="/wallet-management"
-            className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-primary!")}
+        {wallets.map((entry) => (
+          <div
+            key={entry.address}
+            className={cn(
+              "hover:bg-accent flex w-full cursor-pointer items-center justify-between p-3",
+              {
+                "from-primary/[0.02] to-primary/10 bg-gradient-to-r": selectedWallets.includes(
+                  entry.address
+                ),
+              }
+            )}
+            onClick={() => {
+              setSelectedWallets(
+                selectedWallets.includes(entry.address)
+                  ? selectedWallets.filter((w) => w !== entry.address)
+                  : [...selectedWallets, entry.address]
+              )
+            }}
           >
-            Manage
-          </Link>
-        </div>
+            <div className="flex items-center gap-2">
+              <Checkbox
+                checked={selectedWallets.includes(entry.address)}
+                onCheckedChange={() =>
+                  setSelectedWallets(
+                    selectedWallets.includes(entry.address)
+                      ? selectedWallets.filter((w) => w !== entry.address)
+                      : [...selectedWallets, entry.address]
+                  )
+                }
+              />
+              <Identicon size={32} string={entry.address} />
 
-        <Separator />
+              <div>
+                <div className="flex items-center gap-1">
+                  <p className="font-medium">
+                    {entry.wallet_name !== "" ? entry.wallet_name : formatAddress(entry.address)}
+                  </p>
+                  {primaryWallet === entry.address && <Star size={12} className="stroke-primary" />}
+                </div>
 
-        <div>
-          {wallets.map((wallet) => (
-            <WalletDropdownRow key={wallet.id} wallet={wallet} />
-          ))}
-        </div>
+                <div className="flex items-center gap-1">
+                  <p className="text-muted-foreground text-xs">{formatAddress(entry.address)}</p>
+                  <CopyButton text={entry.address} size={12} />
+                </div>
+              </div>
+            </div>
+
+            <p className="text-muted-foreground text-xs">
+              {formatAmount(balancesByWallet[entry.address]?.solAmount ?? 0, { precision: 3 })} SOL
+            </p>
+          </div>
+        ))}
       </PopoverContent>
     </Popover>
   )

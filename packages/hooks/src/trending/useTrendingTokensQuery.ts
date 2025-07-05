@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { TrendingToken, TrendingTokenTimeframe } from "@shotgun/types/trending"
+import { TokenInfo, TrendingTokenTimeframe } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 const useTrendingTokensQuery = (baseUrl: string, timeframe: TrendingTokenTimeframe) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<TrendingToken[]>({
+  return useQuery<TokenInfo[]>({
     queryKey: ["getTrendingTokens", timeframe],
     queryFn: async () => {
       const url = new URL(`${baseUrl}/tokens/trending`)
