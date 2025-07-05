@@ -26,7 +26,7 @@ interface Props {
   header?: boolean
 }
 
-const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Props) => {
+const TradersComparison = ({ data, header = true }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const { longStats, shortStats } = useMemo(() => {
@@ -129,13 +129,10 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
         </div>
       )}
 
-      <ComparisonRow
-        currency
-        name="avg_duration" // just as placeholder
-        title="Total Size"
-        longVol={longVolume}
-        shortVol={shortVolume}
-      />
+      <div className="border-border border-b py-2.5 text-center text-xs font-medium">
+        Trader Breakdown
+      </div>
+
       <ComparisonRow name="avg_win_rate" percentage />
       <ComparisonRow name="avg_volume" currency />
       <ComparisonRow name="avg_leverage" leverage />

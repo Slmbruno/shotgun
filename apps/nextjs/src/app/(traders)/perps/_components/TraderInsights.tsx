@@ -1,6 +1,8 @@
 import React, { useMemo } from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
+import { useCurrencyFormatter } from "@shotgun/hooks"
+
 import TradersComparison from "~/app/(_qa-testing)/markets/_components/MarketsSheet/TradersComparison"
 import NoDataOverlay from "~/components/NoDataOverlay"
 import { Skeleton } from "~/components/ui"
@@ -15,6 +17,8 @@ type Props = {
 
 const TraderInsights = ({ query }: Props) => {
   const { data, isLoading } = query
+
+  const { formatCurrency } = useCurrencyFormatter()
 
   const {
     hasData,
@@ -72,48 +76,26 @@ const TraderInsights = ({ query }: Props) => {
 
         <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
-            <div
-              className={cn(
-                "text-primary flex items-center gap-2 font-medium whitespace-nowrap",
-                isLongSentiment ? "text-primary" : "text-muted-foreground"
-              )}
-            >
-              LONG{" "}
+            <div className="text-primary flex items-center gap-2 font-medium whitespace-nowrap">
+              LONGS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span
-                  className={cn(
-                    "font-bold",
-                    isLongSentiment ? "text-foreground" : "text-muted-foreground"
-                  )}
-                >
-                  {formatPercentage(bullSentiment, { decimals: 0 })}
+                <span className="text-foreground font-bold">
+                  {formatCurrency(longVolume, { decimals: 0, abbreviate: true })}
                 </span>
               )}
             </div>
 
-            <div
-              className={cn(
-                "flex items-center gap-2 font-medium whitespace-nowrap",
-                shortSentiment > bullSentiment
-                  ? "text-destructive-foreground"
-                  : "text-muted-foreground"
-              )}
-            >
+            <div className="text-destructive-foreground flex items-center gap-2 font-medium whitespace-nowrap">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                <span
-                  className={cn(
-                    "font-bold",
-                    isLongSentiment ? "text-muted-foreground" : "text-foreground"
-                  )}
-                >
-                  {formatPercentage(shortSentiment, { decimals: 0 })}
+                <span className="text-foreground font-bold">
+                  {formatCurrency(shortVolume, { decimals: 0, abbreviate: true })}
                 </span>
               )}{" "}
-              SHORT
+              SHORTS
             </div>
           </div>
 
@@ -128,23 +110,35 @@ const TraderInsights = ({ query }: Props) => {
             />
           </div>
 
-          <div className="flex justify-between">
-            <div className="text-muted-foreground flex items-center gap-1">
+          <div className="text-muted-foreground flex justify-between">
+            <div className="flex items-center gap-1">
               {isLoading ? (
-                <Skeleton className="h-4 w-12" />
+                <Skeleton className="h-4 w-24" />
               ) : (
-                formatAmount(bullOrders, { decimals: 0 })
-              )}{" "}
-              Open Orders
+                <>
+                  <span className="font-bold">
+                    {formatPercentage(bullSentiment, { decimals: 0 })}
+                  </span>
+                  <span className="text-xs opacity-60">
+                    {formatAmount(bullOrders, { decimals: 2, abbreviate: true })} Open Orders
+                  </span>
+                </>
+              )}
             </div>
 
-            <div className="text-muted-foreground flex items-center gap-1">
+            <div className="flex items-center gap-1">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
-                formatAmount(bearOrders, { decimals: 0 })
+                <>
+                  <span className="text-xs opacity-60">
+                    {formatAmount(bearOrders, { decimals: 2, abbreviate: true })} Open Orders
+                  </span>
+                  <span className="font-bold">
+                    {formatPercentage(shortSentiment, { decimals: 0 })}
+                  </span>
+                </>
               )}{" "}
-              Open Orders
             </div>
           </div>
         </div>
