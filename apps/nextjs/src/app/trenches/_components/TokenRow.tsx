@@ -47,7 +47,17 @@ export const colorMap = {
   GRADUATED: ["#E2AC4B", "#E1BA86", "#B27520"],
 }
 
-const Avatar = ({ market, percent, image }: { market: string; percent: number; image: string }) => {
+const Avatar = ({
+  token,
+  market,
+  percent,
+  image,
+}: {
+  token: string
+  market: string
+  percent: number
+  image?: string
+}) => {
   const marketDef = useMemo(() => getMarketDef(market), [market])
   const colors = useMemo(() => colorMap[marketDef], [marketDef])
 
@@ -61,11 +71,19 @@ const Avatar = ({ market, percent, image }: { market: string; percent: number; i
         className="border-border absolute right-0 bottom-0 z-10 size-5 shrink-0 rounded-full border-2"
       />
 
-      <Image
-        alt=""
-        src={image}
-        className="absolute-center border-background size-[58px] shrink-0 rounded-full border"
-      />
+      {image ? (
+        <Image
+          alt=""
+          src={image}
+          className="absolute-center border-background size-[58px] shrink-0 rounded-full border"
+        />
+      ) : (
+        <div className="absolute-center border-background size-[58px] rounded-full border-2">
+          <p className="absolute-center text-muted-foreground text-4xl capitalize">
+            {token.slice(0, 1)}
+          </p>
+        </div>
+      )}
     </div>
   )
 }
@@ -97,13 +115,17 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           {data.curve_percent === 100 && data.trench === TrenchType.GRADUATING && (
             <div className="via-primary/20 animate-wave absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
           )}
+          <Avatar
+            token={data.symbol ?? ""}
+            market={data.market}
+            percent={data.curve_percent ?? 0}
+            image={data.image_url}
+          />
 
-          <Avatar market={data.market} percent={data.curve_percent ?? 0} image={data.image_url} />
-
-          <div className="flex flex-1 flex-col gap-1.5">
-            <div className="flex items-center justify-between truncate">
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-1">
+          <div className="flex flex-1 flex-col gap-1.5 truncate">
+            <div className="flex items-center justify-between gap-5 truncate">
+              <div className="space-y-0.5 truncate">
+                <div className="flex items-center gap-1 truncate">
                   <p className="truncate text-base">
                     {data.symbol}{" "}
                     <span className="text-muted-foreground truncate">{data.name}</span>
@@ -156,8 +178,8 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
               />
             </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <Tooltip>
                   <TooltipTrigger>
                     <Badge
