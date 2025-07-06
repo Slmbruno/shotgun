@@ -6,6 +6,7 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { SpotWalletData } from "../../_hooks/useSpotWalletData"
+import { useGetMultipleTokensMetadata } from "@shotgun/hooks/spot"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -25,6 +26,7 @@ import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/spot/page"
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
@@ -60,11 +62,7 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     )
   )
 
-  const data = useMemo(() => {
-    if (walletData?.isLoading) {
-      return Array(20).fill({}) as PortfolioTokenConverted[]
-    }
-
+  const tableData = useMemo(() => {
     if (!walletData?.data?.allTokens) return []
 
     const sortedTokens = [...walletData.data.allTokens].sort((a, b) => {
@@ -79,7 +77,30 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     })
 
     return sortedTokens.slice(page * pageSize, (page + 1) * pageSize)
-  }, [walletData?.data?.allTokens, walletData?.isLoading, sortDir, page, pageSize])
+  }, [walletData?.data?.allTokens, sortDir, page, pageSize])
+
+  const { data: tokensMetadata } = useGetMultipleTokensMetadata(
+    solanaApiBaseUrl,
+    Array.from(new Set(tableData.map((token) => token.address)))
+  )
+  console.log("tokensMetadata", tokensMetadata)
+
+  const data = useMemo(() => {
+    if (walletData?.isLoading) {
+      return Array(20).fill({}) as PortfolioTokenConverted[]
+    }
+
+    return tableData.map((token) => ({
+      ...token,
+      token: {
+        ...token.token,
+        name: tokensMetadata[token.address]?.name ?? token.token?.name ?? "",
+        symbol: tokensMetadata[token.address]?.denom ?? token.token?.symbol ?? "",
+        image: tokensMetadata[token.address]?.image ?? token.token?.image ?? "",
+        "name:": tokensMetadata[token.address]?.name ?? token.token?.name ?? "",
+      },
+    }))
+  }, [tableData, tokensMetadata, walletData?.isLoading])
 
   const columnsData = useMemo(() => {
     if (walletData?.isLoading)
