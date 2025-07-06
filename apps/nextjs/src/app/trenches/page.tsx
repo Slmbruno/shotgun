@@ -41,7 +41,7 @@ const TrenchesPage = () => {
     })
 
     return {
-      graduated: graduated.sort((a, b) => (b.created_time ?? 0) - (a.created_time ?? 0)),
+      graduated: graduated.sort((a, b) => (b.migrated_time ?? 0) - (a.migrated_time ?? 0)),
       graduating: graduating.sort((a, b) => (b.curve_percent ?? 0) - (a.curve_percent ?? 0)),
       latest: latest.sort((a, b) => (b.created_time ?? 0) - (a.created_time ?? 0)),
     }

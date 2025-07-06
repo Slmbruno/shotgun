@@ -24,6 +24,7 @@ type TokenMetadata = {
   decimals: number
   telegram: string | null
   created_time: number | null
+  migrated_time: number | null
 }
 
 type Pool = {

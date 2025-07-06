@@ -34,6 +34,7 @@ export const marketLabelMap: Record<Market, string> = {
 export type TrenchData = {
   buys: number
   created_time: number | null
+  migrated_time: number | null
   curve_percent: number | null
   dev_holding: number
   discord: string | null

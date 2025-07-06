@@ -179,7 +179,9 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                 <div className="flex items-center gap-3">
                   <p className="text-positive-foreground">
                     {getTimeDifference(
-                      data.created_time ? data.created_time * 1000 : null,
+                      data.trench === TrenchType.GRADUATED
+                        ? (data.migrated_time ?? 0) * 1000
+                        : (data.created_time ?? 0) * 1000,
                       undefined,
                       true
                     )}
@@ -379,7 +381,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
       </TooltipTrigger>
 
       <TooltipContent side="top" sideOffset={-36}>
-        {data.curve_percent && data.curve_percent < 100 ? (
+        {data.trench === TrenchType.GRADUATED ? (
           <p className="text-primary">Bonding: {formatPercentage(data.curve_percent)}</p>
         ) : (
           <p>{marketLabelMap[data.market]}</p>
