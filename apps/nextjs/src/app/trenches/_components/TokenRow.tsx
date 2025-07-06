@@ -382,9 +382,9 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
 
       <TooltipContent side="top" sideOffset={-36}>
         {data.trench === TrenchType.GRADUATED ? (
-          <p className="text-primary">Bonding: {formatPercentage(data.curve_percent)}</p>
-        ) : (
           <p>{marketLabelMap[data.market]}</p>
+        ) : (
+          <p className="text-primary">Bonding: {formatPercentage(data.curve_percent)}</p>
         )}
       </TooltipContent>
     </Tooltip>
