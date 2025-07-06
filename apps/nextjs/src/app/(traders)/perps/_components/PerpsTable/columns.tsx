@@ -32,7 +32,7 @@ export const columns = [
     cell: ({ row }) => (
       <p className="text-muted-foreground">
         {row.original.last_closed_trade
-          ? getTimeDifference(row.original.last_closed_trade)
+          ? getTimeDifference(row.original.last_closed_trade) + " ago"
           : "--/--"}
       </p>
     ),
