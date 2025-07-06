@@ -34,9 +34,8 @@ export const marketLabelMap: Record<Market, string> = {
 export type TrenchData = {
   buys: number
   created_time: number | null
-  migrated_time: number | null
   curve_percent: number | null
-  dev_holding: number
+  dev_percent: number
   discord: string | null
   global_fees: number
   holders: number
@@ -44,26 +43,19 @@ export type TrenchData = {
   liquidity: number
   market: Market
   market_cap: number
+  migrated_time: number | null
   name: string
+  on_curve: boolean
   pool_address: string
-  price: number
-  risk: {
-    rugged: boolean
-    risks: Risk[]
-    score: number
-  }
   risks: Risk[]
-  description: string
-  level: string
-  score: number
-  value: string
-  rugged: boolean
+  price: number
+  price_sol: number
   sells: number
-  snipers: number
+  snipers_percent: number
   symbol: string | null
   telegram: string | null
   token_address: string
-  top_10_holders: number
+  top_10_percent: number
   trench: TrenchType
   twitter: string
   txns: number

@@ -229,10 +229,10 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                   <TooltipTrigger>
                     <Badge
                       variant="outline"
-                      className={cn(data.top_10_holders > 15 ? "text-destructive" : "text-primary")}
+                      className={cn(data.top_10_percent > 15 ? "text-destructive" : "text-primary")}
                     >
                       <UserRoundCheck className="size-3" />
-                      {formatPercentage(data.top_10_holders, { decimals: 0 })}
+                      {formatPercentage(data.top_10_percent, { decimals: 0 })}
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
@@ -244,10 +244,10 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                   <TooltipTrigger>
                     <Badge
                       variant="outline"
-                      className={cn(data.dev_holding > 25 ? "text-destructive" : "text-primary")}
+                      className={cn(data.dev_percent > 25 ? "text-destructive" : "text-primary")}
                     >
                       <ChefHat className="size-3" />
-                      {formatPercentage(data.dev_holding, { decimals: 0 })}
+                      {formatPercentage(data.dev_percent, { decimals: 0 })}
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
@@ -259,10 +259,10 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                   <TooltipTrigger>
                     <Badge
                       variant="outline"
-                      className={cn(data.dev_holding > 5 ? "text-destructive" : "text-primary")}
+                      className={cn(data.snipers_percent > 5 ? "text-destructive" : "text-primary")}
                     >
                       <Target className="size-3" />
-                      {formatPercentage(data.snipers, { decimals: 0 })}
+                      {formatPercentage(data.snipers_percent, { decimals: 0 })}
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
@@ -274,7 +274,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                     <Badge
                       variant="outline"
                       className={cn(
-                        /* data.dev_migrations < 1 ? */ "text-destructive" /* : "text-primary" */
+                        /* data.dev_migrations < 1 ? */ "text-red-500" /* : "text-primary" */
                       )}
                     >
                       <Crown className="size-3" />0
