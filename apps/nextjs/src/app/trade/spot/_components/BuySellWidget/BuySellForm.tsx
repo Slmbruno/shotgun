@@ -125,7 +125,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     setTradeType(initialTradeType)
   }, [initialTradeType])
 
-  const { inAmountUSD, outSymbol } = useMemo(() => {
+  const { inAmountUSD, outSymbol, inSymbol } = useMemo(() => {
     const solPrice = watchlist?.[EXECUTION_SOL_ADDRESS]?.price
 
     if (!solPrice) return { inAmountUSD: 0, outSymbol: "SOL" }
@@ -136,6 +136,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     return {
       inAmountUSD: inputAmount * (tradeType === "buy" ? solPrice : tokenPrice),
       outSymbol: tradeType === "buy" ? token?.metadata.symbol : "SOL",
+      inSymbol: tradeType === "buy" ? "SOL" : token?.metadata.symbol,
     }
   }, [tradeType, amount, token, watchlist])
 
@@ -418,23 +419,15 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
               inputClassname="text-2xl text-foreground font-medium px-0"
             />
 
-            <Image
-              alt={outSymbol ?? ""}
-              src={outSymbol === "SOL" ? (token?.metadata.image ?? undefined) : "/Solana.svg"}
-              className="border-border size-5 shrink-0 rounded-full border"
-            />
+            <p>{inSymbol}</p>
           </div>
 
           <div className="flex items-center justify-between opacity-50">
             <p className="text-muted-foreground text-xs">{formatCurrency(inAmountUSD)}</p>
 
-            {/* {isSimulating ? (
-              <Skeleton className="h-4 w-12" />
-            ) : ( */}
             <p className="text-muted-foreground text-xs">
               ≈ {formatAmount(outAmount, { precision: 2 })} {outSymbol}
             </p>
-            {/* )} */}
           </div>
         </div>
 

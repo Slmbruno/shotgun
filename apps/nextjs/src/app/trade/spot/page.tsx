@@ -549,7 +549,14 @@ function SpotTradingPage() {
                 <>
                   <div className="grid grid-cols-3 gap-4 px-3 py-4">
                     <div className="flex flex-col items-center gap-1">
-                      <div className="flex items-center gap-1">
+                      <div
+                        className={cn(
+                          "flex items-center gap-1",
+                          holders?.top_10_percent && holders.top_10_percent > 15
+                            ? "text-destructive"
+                            : "text-primary"
+                        )}
+                      >
                         <UserRoundCheck className="size-3" />
                         {isHoldersLoading ? (
                           <Skeleton className="h-5 w-12" />
@@ -561,7 +568,14 @@ function SpotTradingPage() {
                     </div>
 
                     <div className="flex flex-col items-center gap-1">
-                      <div className="flex items-center gap-1">
+                      <div
+                        className={cn(
+                          "flex items-center gap-1",
+                          holders?.dev_percent && holders.dev_percent > 25
+                            ? "text-destructive"
+                            : "text-primary"
+                        )}
+                      >
                         <ChefHat className="size-3" />
                         {isHoldersLoading ? (
                           <Skeleton className="h-5 w-12" />
@@ -572,21 +586,14 @@ function SpotTradingPage() {
                       <p className="text-muted-foreground text-xs">Dev H.</p>
                     </div>
 
-                    <div className="flex flex-col items-center gap-1">
-                      <div className="flex items-center gap-1">
-                        <UsersRound className="size-3" />
-                        {isHoldersLoading ? (
-                          <Skeleton className="h-5 w-12" />
-                        ) : (
-                          <p className="font-medium">
-                            {formatAmount(holders?.holders, { abbreviate: true })}
-                          </p>
-                        )}
-                      </div>
-                      <p className="text-muted-foreground text-xs">Holders</p>
-                    </div>
-
-                    <div className="flex flex-col items-center gap-1">
+                    <div
+                      className={cn(
+                        "flex flex-col items-center gap-1",
+                        holders?.snipers_percent && holders.snipers_percent > 5
+                          ? "text-destructive"
+                          : "text-primary"
+                      )}
+                    >
                       <div className="flex items-center gap-1">
                         <Crosshair className="size-3" />
                         {isHoldersLoading ? (
@@ -601,11 +608,32 @@ function SpotTradingPage() {
                     </div>
 
                     <div className="flex flex-col items-center gap-1">
-                      <div className="flex items-center gap-1">
+                      <div
+                        className={cn(
+                          "flex items-center gap-1",
+                          token?.pool.burnt && token.pool.burnt > 50
+                            ? "text-positive"
+                            : "text-destructive"
+                        )}
+                      >
                         <Flame className="size-3" />
                         <p className="font-medium">{formatPercentage(token?.pool.burnt)}</p>
                       </div>
                       <p className="text-muted-foreground text-xs">LP Burned</p>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-1">
+                      <div className="flex items-center gap-1">
+                        <UsersRound className="size-3" />
+                        {isHoldersLoading ? (
+                          <Skeleton className="h-5 w-12" />
+                        ) : (
+                          <p className="font-medium">
+                            {formatAmount(holders?.holders, { abbreviate: true })}
+                          </p>
+                        )}
+                      </div>
+                      <p className="text-muted-foreground text-xs">Holders</p>
                     </div>
 
                     <div className="flex flex-col items-center gap-1">
