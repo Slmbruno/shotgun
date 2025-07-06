@@ -10,6 +10,27 @@ export enum TrenchType {
   GRADUATED = "graduated",
 }
 
+type Market =
+  | "pumpfun"
+  | "pumpfun-amm"
+  | "raydium-launchpad"
+  | "raydium-cpmm"
+  | "meteora-curve"
+  | "meteora-dyn"
+  | "moonshot"
+  | "boop"
+
+export const marketLabelMap: Record<Market, string> = {
+  pumpfun: "Pump.fun",
+  "pumpfun-amm": "Pump.fun AMM",
+  "raydium-launchpad": "Raydium Launchpad",
+  "raydium-cpmm": "Raydium CPMM",
+  "meteora-curve": "Meteora Curve",
+  "meteora-dyn": "Meteora Dyn",
+  moonshot: "Moonshot",
+  boop: "Boop",
+}
+
 export type TrenchData = {
   buys: number
   created_time: number | null
@@ -20,7 +41,7 @@ export type TrenchData = {
   holders: number
   image_url: string
   liquidity: number
-  market: string
+  market: Market
   market_cap: number
   name: string
   pool_address: string

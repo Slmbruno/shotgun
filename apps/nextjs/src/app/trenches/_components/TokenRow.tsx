@@ -22,7 +22,7 @@ import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { TrenchData, TrenchType } from "@shotgun/types/trenches"
+import { marketLabelMap, TrenchData, TrenchType } from "@shotgun/types/trenches"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
@@ -379,7 +379,11 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
       </TooltipTrigger>
 
       <TooltipContent side="top" sideOffset={-36}>
-        <p className="text-primary">Bonding: {formatPercentage(data.curve_percent)}</p>
+        {data.curve_percent && data.curve_percent < 100 ? (
+          <p className="text-primary">Bonding: {formatPercentage(data.curve_percent)}</p>
+        ) : (
+          <p>{marketLabelMap[data.market]}</p>
+        )}
       </TooltipContent>
     </Tooltip>
   )
