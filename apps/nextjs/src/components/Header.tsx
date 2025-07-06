@@ -93,6 +93,7 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   const isDesktop = useIsDesktop()
+  const pathname = usePathname()
 
   const authToken = useAccountStore((s) => s.authToken)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
@@ -136,23 +137,24 @@ const Header = () => {
           <NavigationMenu viewport={false}>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Trade</NavigationMenuTrigger>
+                <NavigationMenuTrigger
+                  className={cn({ "text-foreground!": pathname.includes("/trade") })}
+                >
+                  Trade
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
                         <Link href="/trade/spot">
                           Spot
-                          <Coins size={16} className="stroke-muted-foreground" />
+                          <Coins size={16} />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
                         <Link href="/trade/perps">
                           Perps
-                          <AlignHorizontalDistributeCenter
-                            size={16}
-                            className="stroke-muted-foreground"
-                          />
+                          <AlignHorizontalDistributeCenter size={16} />
                         </Link>
                       </NavigationMenuLink>
                     </li>
@@ -161,22 +163,23 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Top Traders</NavigationMenuTrigger>
+                <NavigationMenuTrigger
+                  className={cn({ "text-foreground!": pathname.includes("/traders") })}
+                >
+                  Top Traders
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
                         <Link href="/spot">
-                          Spot <Coins size={16} className="stroke-muted-foreground" />
+                          Spot <Coins size={16} />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/perps">
+                        <Link href="/perps" className="group! relative">
                           Perps
-                          <AlignHorizontalDistributeCenter
-                            size={16}
-                            className="stroke-muted-foreground"
-                          />
+                          <AlignHorizontalDistributeCenter size={16} />
                         </Link>
                       </NavigationMenuLink>
                     </li>
@@ -185,42 +188,53 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(navigationMenuTriggerStyle(), {
+                    "text-foreground!": pathname.includes("/trenches"),
+                  })}
+                >
                   <Link href="/trenches">Trenches</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(navigationMenuTriggerStyle(), {
+                    "text-foreground!": pathname.includes("/trending"),
+                  })}
+                >
                   <Link href="/trending">Trending</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Portfolio</NavigationMenuTrigger>
+                <NavigationMenuTrigger
+                  className={cn({ "text-foreground!": pathname.includes("/portfolio") })}
+                >
+                  Portfolio
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
                         <Link href="/portfolio/spot">
                           Spot
-                          <Coins size={16} className="stroke-muted-foreground" />
+                          <Coins size={16} />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
                         <Link href="/portfolio/perps">
                           Perps
-                          <AlignHorizontalDistributeCenter
-                            size={16}
-                            className="stroke-muted-foreground"
-                          />
+                          <AlignHorizontalDistributeCenter size={16} />
                         </Link>
                       </NavigationMenuLink>
                       <FeatureEnabled featureFlag="DEV_ENV">
                         <NavigationMenuLink asChild>
                           <Link href="/portfolio/copy-trades">
                             Copy Trades
-                            <Link2 size={16} className="stroke-muted-foreground" />
+                            <Link2 size={16} />
                           </Link>
                         </NavigationMenuLink>
                       </FeatureEnabled>
@@ -230,39 +244,53 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(navigationMenuTriggerStyle(), {
+                    "text-foreground!": pathname.includes("/affiliates"),
+                  })}
+                >
                   <Link href="/affiliates">Affiliates</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(navigationMenuTriggerStyle(), {
+                    "text-foreground!": pathname.includes("/swap"),
+                  })}
+                >
                   <Link href="/swap">Swap</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
               <FeatureEnabled featureFlag="DEV_ENV">
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger>Stats</NavigationMenuTrigger>
+                  <NavigationMenuTrigger
+                    className={cn({ "text-foreground!": pathname.includes("/stats") })}
+                  >
+                    Stats
+                  </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <ul className="grid w-[190px] gap-4">
                       <li>
                         <NavigationMenuLink asChild>
                           <Link href="/open-interest">
                             Open Interest
-                            <Layers2 size={16} className="stroke-muted-foreground" />
+                            <Layers2 size={16} />
                           </Link>
                         </NavigationMenuLink>
                         <NavigationMenuLink asChild>
                           <Link href="/funding-rates">
                             Funding Rates
-                            <CircleDollarSign size={16} className="stroke-muted-foreground" />
+                            <CircleDollarSign size={16} />
                           </Link>
                         </NavigationMenuLink>
                         <NavigationMenuLink asChild>
                           <Link href="/shotgun-stats">
                             Shotgun Stats
-                            <PieChart size={16} className="stroke-muted-foreground" />
+                            <PieChart size={16} />
                           </Link>
                         </NavigationMenuLink>
                       </li>
@@ -273,7 +301,6 @@ const Header = () => {
             </NavigationMenuList>
           </NavigationMenu>
         </nav>
-
         <div className="ml-auto flex items-center gap-2">
           {primaryWallet && <DepositDialog address={primaryWallet} />}
 
