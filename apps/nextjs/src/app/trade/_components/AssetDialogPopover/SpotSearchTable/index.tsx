@@ -26,13 +26,12 @@ const pageSize = 20
 
 type Props = {
   tableData?: TokenInfo[]
-  searchTerm: string
   isLoading: boolean
   onClose: () => void
   className?: string
 }
 
-const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose, className }: Props) => {
+const SpotSearchTable = ({ tableData, isLoading, onClose, className }: Props) => {
   const router = useRouter()
 
   const data = useMemo(() => {
@@ -40,20 +39,8 @@ const SpotSearchTable = ({ tableData, searchTerm, isLoading, onClose, className 
       return Array(pageSize).fill({}) as TokenInfo[]
     }
 
-    if (!tableData) return []
-
-    const searchTermLower = searchTerm.toLowerCase()
-
-    if (!searchTermLower) return tableData
-
-    return tableData.filter((entry) => {
-      return (
-        entry.metadata.symbol?.toLowerCase().includes(searchTermLower) ||
-        entry.metadata.name?.toLowerCase().includes(searchTermLower) ||
-        entry.metadata.address.toLowerCase().includes(searchTermLower)
-      )
-    })
-  }, [isLoading, searchTerm, tableData])
+    return tableData ?? []
+  }, [isLoading, tableData])
 
   const columnsData = useMemo(
     () =>

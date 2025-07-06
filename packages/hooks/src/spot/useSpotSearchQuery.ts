@@ -1,21 +1,21 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { PerpsProtocolKeys } from "@shotgun/types/protocols"
+import { TokenInfo } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 
-const useSpotSearchQuery = (baseUrl: string, address: string) => {
-  return useQuery<{ protocol: PerpsProtocolKeys; wallet_address: string }[]>({
-    queryKey: ["search-spot-address", address],
+const useSpotSearchQuery = (baseUrl: string, query: string) => {
+  return useQuery({
+    queryKey: ["spot-search", query],
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/spot/search-traders`)
+      const url = new URL(`${baseUrl}/tokens/search`)
 
-      url.searchParams.append("wallet_address", address.toString())
+      url.searchParams.append("query", query)
 
       const res = await fetch(url.toString())
 
-      return handleApiResponse(res)
+      return handleApiResponse<TokenInfo[]>(res)
     },
-    enabled: address !== "",
+    enabled: query !== "",
   })
 }
 
