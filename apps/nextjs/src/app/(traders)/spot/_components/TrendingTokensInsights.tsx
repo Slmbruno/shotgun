@@ -23,6 +23,7 @@ const TrendingTokensInsights = () => {
         >
           <div className="flex items-center gap-2">
             <SpotAvatar
+              address={token.metadata.address}
               size={28}
               token={token.metadata.symbol ?? ""}
               market={token.pool.market ?? ""}

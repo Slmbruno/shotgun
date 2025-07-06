@@ -16,6 +16,7 @@ import {
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import BuyCell from "~/app/trending/_components/TokensTable/BuyCell"
+import { generateColorFromText } from "~/components/Identicon"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
@@ -53,12 +54,14 @@ export const SpotAvatar = ({
   percent,
   image,
   size = 64,
+  address,
 }: {
   token: string
   market: string
   percent: number
   size?: number
-  image?: string
+  image: string | undefined
+  address: string | undefined
 }) => {
   const marketDef = useMemo(() => getMarketDef(market), [market])
   const colors = useMemo(() => colorMap[marketDef], [marketDef])
@@ -81,7 +84,7 @@ export const SpotAvatar = ({
           className="absolute-center border-background size-[58px] shrink-0 rounded-full border"
           style={{ width: size - 4, height: size - 4 }}
         />
-      ) : (
+      ) : token.length > 0 ? (
         <div
           style={{ width: size - 4, height: size - 4 }}
           className="absolute-center border-background rounded-full border-2"
@@ -89,6 +92,25 @@ export const SpotAvatar = ({
           <p className="absolute-center text-muted-foreground text-4xl capitalize">
             {token.slice(0, 1)}
           </p>
+        </div>
+      ) : (
+        <div
+          style={{
+            width: size - 4,
+            height: size - 4,
+            backgroundColor: generateColorFromText(address ?? ""),
+          }}
+          className="absolute-center border-background rounded-full border-2"
+        >
+          <Image
+            alt=""
+            src="/Shotgun.Fun_Logomark_40x40.svg"
+            className="absolute-center border-background size-[58px] shrink-0 rounded-full border"
+            style={{
+              width: size - 4,
+              height: size - 4,
+            }}
+          />
         </div>
       )}
     </div>
@@ -136,6 +158,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
             <div className="via-primary/20 animate-wave absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
           )}
           <SpotAvatar
+            address={data.token_address}
             token={data.symbol ?? ""}
             market={data.market}
             percent={data.curve_percent ?? 0}

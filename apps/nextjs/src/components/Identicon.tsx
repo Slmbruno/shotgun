@@ -3,7 +3,7 @@ import { Wallet } from "lucide-react"
 
 import { cn } from "@shotgun/utils"
 
-function generateColorFromText(text: string): string {
+export function generateColorFromText(text: string): string {
   let hash = 0
 
   for (let i = 0; i < text.length; i++) {
