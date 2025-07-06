@@ -1,8 +1,11 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
 @import "./styles/themes.css";
 
 @config '../../tailwind.config.ts';
 
+@custom-variant dark (&:is(.dark *));
 @custom-variant acl-blue (&:where(.acl-blue, .acl-blue *));
 
 @theme inline {
@@ -12,20 +15,10 @@
   --spacing-mobile-header: 56px;
 }
 
-/*
-  If we ever want to remove these styles, we need to add an explicit border color utility to any element that depends on these defaults.
-*/
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-@layer base {
   body {
     @apply bg-background text-foreground text-sm;
   }
