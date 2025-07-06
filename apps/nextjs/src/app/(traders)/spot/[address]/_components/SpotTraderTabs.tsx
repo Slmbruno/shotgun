@@ -1,12 +1,14 @@
 "use client"
 
 import React, { useMemo } from "react"
-import { parseAsStringLiteral, useQueryState } from "nuqs"
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import useSpotWalletData from "../_hooks/useSpotWalletData"
 
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
+
+import { SortDir } from "@shotgun/types"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import TokenHoldingsTable from "./TokenHoldingsTable"
@@ -16,17 +18,17 @@ import TraderActivityTable from "./TraderActivityTable"
 const tabs = ["Token Holdings", "Token Performance", "Trader Activity"] as const
 
 const SpotTraderTabs = ({ address }: { address: string }) => {
-  const [tab, setTab] = useQueryState(
-    "tab",
-    parseAsStringLiteral(tabs).withDefault("Token Holdings")
-  )
+  const [{ tab }, setParams] = useQueryStates({
+    tab: parseAsStringLiteral(tabs).withDefault("Token Holdings"),
+    page: parseAsInteger.withDefault(0),
+    pageSize: parseAsInteger.withDefault(20),
+    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+  })
 
   const isDesktop = useIsDesktop()
 
-  // Lift data fetching to parent to avoid re-fetching on tab switches
   const walletData = useSpotWalletData(address)
 
-  // Memoize the table components to prevent re-creation on every render
   const tableComponents = useMemo(
     () => ({
       "Token Holdings": <TokenHoldingsTable walletData={walletData} />,
@@ -45,8 +47,10 @@ const SpotTraderTabs = ({ address }: { address: string }) => {
           role="spot-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit lg:overflow-hidden"
           activeTab={tab}
-          onChange={setTab}
           tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+          onChange={async (tab) => {
+            await setParams({ tab, page: 0, pageSize: 20, sortDir: SortDir.DESC })
+          }}
         />
       </div>
 
