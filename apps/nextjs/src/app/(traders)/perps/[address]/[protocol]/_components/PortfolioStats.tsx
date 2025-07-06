@@ -30,10 +30,10 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
   )
 
   const { tokenData, totalAssetsValue } = useMemo(() => {
-    const parsedData = Object.entries(walletBalances || {}).map(([_, value]) => {
+    const parsedData = Object.entries(walletBalances || {}).map(([address, value]) => {
       const usdValue = value.price * Number(value.balance)
 
-      return { denom: value.metadata?.symbol, usdValue, amount: Number(value.balance) }
+      return { denom: value.metadata?.symbol, usdValue, amount: Number(value.balance), address }
     })
 
     const totalAssetsValue = parsedData.reduce((acc, curr) => acc + curr.usdValue, 0)
@@ -46,6 +46,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
         x: entry.amount,
         y: entry.usdValue,
         label: entry.denom,
+        address: entry.address,
       }))
 
     return { tokenData: mappedEntries, totalAssetsValue }

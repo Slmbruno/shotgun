@@ -8,6 +8,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import Loader from "~/components/Loader"
 import NoDataOverlay from "~/components/NoDataOverlay"
 import { Skeleton } from "~/components/ui"
+import CopyButton from "~/components/ui/CopyButton"
 
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -32,24 +33,36 @@ type AssetIndicatorProps = {
   label?: string
   color?: string
   percentage?: string
+  address?: string
+  amount?: number
 }
 
-const AssetIndicator = ({ label, percentage, color }: AssetIndicatorProps) => (
-  <div className="flex w-full items-center justify-between gap-2 text-xs whitespace-nowrap">
-    <div className="flex items-center truncate">
-      <div
-        className="h-0.5 w-2 shrink-0 rounded-full"
-        style={{ backgroundColor: color ?? "var(--muted)" }}
-      />
-      <span className={cn("text-muted-foreground ml-2")}>{label ?? "N / A"}</span>
-    </div>
+const AssetIndicator = ({ label, percentage, color, address, amount }: AssetIndicatorProps) => {
+  const { formatCurrency } = useCurrencyFormatter()
 
-    <p className={cn("text-left")}>{percentage ?? "N / A"}</p>
-  </div>
-)
+  return (
+    <div className="flex w-full items-center justify-between gap-2 text-xs whitespace-nowrap">
+      <div className="flex items-center gap-1 truncate">
+        <div
+          className="h-0.5 w-2 shrink-0 rounded-full"
+          style={{ backgroundColor: color ?? "var(--muted)" }}
+        />
+        <span className={cn("text-muted-foreground ml-2")}>{label ?? "N / A"}</span>
+        {address && <CopyButton text={address} size={12} />}
+      </div>
+
+      <div className="flex items-center gap-2">
+        <p className="text-muted-foreground">
+          {formatCurrency(Number(amount), { decimals: 2, abbreviate: true })}
+        </p>
+        <p className={cn("text-left")}>{percentage ?? "N / A"}</p>
+      </div>
+    </div>
+  )
+}
 
 interface Props {
-  data: Highcharts.PointOptionsObject[]
+  data: (Highcharts.PointOptionsObject & { address?: string })[]
   totalValue: number
   isLoading: boolean
 }
@@ -133,9 +146,11 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
                 key={index}
                 label={asset.label}
                 color={COLORS[index]}
+                address={asset.address}
                 percentage={formatPercentage(
                   Number(asset.y) !== 0 ? (Number(asset.y) / totalValue) * 100 : 0
                 )}
+                amount={Number(asset.y)}
               />
             ))
           )}
