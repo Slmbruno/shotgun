@@ -102,7 +102,7 @@ export const SpotAvatar = ({
           }}
           className="absolute-center border-background rounded-full border-2"
         >
-          <Image
+          {/* <Image
             alt=""
             src="/Shotgun.Fun_Logomark_40x40.svg"
             className="absolute-center border-background size-[58px] shrink-0 rounded-full border"
@@ -110,7 +110,7 @@ export const SpotAvatar = ({
               width: size - 4,
               height: size - 4,
             }}
-          />
+          /> */}
         </div>
       )}
     </div>
