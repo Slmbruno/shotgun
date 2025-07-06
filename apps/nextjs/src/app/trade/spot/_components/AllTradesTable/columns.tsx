@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowUpRight, Filter } from "lucide-react"
 
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 
@@ -83,7 +84,9 @@ export const columns = [
       <div className="flex items-center gap-2.5">
         <p>{formatAddress(row.original.wallet)}</p>
 
-        <Filter className="size-4 text-red-500" />
+        <FeatureEnabled featureFlag="DEV_ENV">
+          <Filter className="size-4 text-red-500" />
+        </FeatureEnabled>
 
         <a
           target="_blank"

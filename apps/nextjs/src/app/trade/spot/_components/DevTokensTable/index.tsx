@@ -19,6 +19,7 @@ import {
 } from "~/components/ui/Table"
 
 import { TokenInfo } from "@shotgun/types/trending"
+import { cn } from "@shotgun/utils"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -64,7 +65,7 @@ const DevTokensTable = ({ tokenAddress }: Props) => {
         : columns,
     [isLoading]
   )
-
+  console.log(data)
   const table = useReactTable({
     data,
     columns: columnsData,
@@ -82,7 +83,18 @@ const DevTokensTable = ({ tokenAddress }: Props) => {
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead key={header.id} header={header} className="flex-1" />
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn("flex-1", {
+                    "justify-end":
+                      header.id === "Liquidity" ||
+                      header.id === "MCap" ||
+                      header.id === "Volume" ||
+                      header.id === "Txns",
+                    "justify-center": header.id === "Migrated",
+                  })}
+                />
               ))}
             </HeaderTableRow>
           ))}
@@ -95,7 +107,17 @@ const DevTokensTable = ({ tokenAddress }: Props) => {
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className="flex-1">
+                  <TableCell
+                    key={cell.id}
+                    className={cn("flex-1", {
+                      "justify-end":
+                        cell.column.id === "Liquidity" ||
+                        cell.column.id === "MCap" ||
+                        cell.column.id === "Volume" ||
+                        cell.column.id === "Txns",
+                      "justify-center": cell.column.id === "Migrated",
+                    })}
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

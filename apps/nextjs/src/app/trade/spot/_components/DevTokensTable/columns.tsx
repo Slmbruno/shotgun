@@ -1,22 +1,43 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import { getMarketDef, SpotAvatar } from "~/app/trenches/_components/TokenRow"
 import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
+import CopyButton from "~/components/ui/CopyButton"
 
 import { TokenInfo } from "@shotgun/types/trending"
 import { getTimeDifference } from "@shotgun/utils"
-import { formatPercentage } from "@shotgun/utils/format"
+import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TokenInfo>()
 
 export const columns = [
   columnHelper.display({
-    header: "Rank",
-    cell: ({ row }) => <p>{row.index + 1}</p>,
+    header: "Pair Info",
+    cell: ({ row }) => (
+      <div className="flex items-center gap-2.5">
+        <SpotAvatar
+          market={getMarketDef(row.original.pool.market ?? "")}
+          percent={row.original.pool.curve_percent}
+          token={row.original.metadata.address}
+          image={row.original.metadata.image ?? undefined}
+          size={40}
+        />
+        <div>
+          <p className="text-base font-medium">{row.original.metadata.symbol}</p>
+          <div className="flex items-center gap-1">
+            <p className="text-muted-foreground text-xs">
+              {formatAddress(row.original.metadata.address, 3)}
+            </p>
+            <CopyButton text={row.original.metadata.address} size={12} />
+          </div>
+        </div>
+      </div>
+    ),
   }),
   columnHelper.display({
     header: "Created",
-    cell: ({ row }) => <p>{getTimeDifference(row.original.metadata.created_time ?? 0)}</p>,
+    cell: ({ row }) => <p>{getTimeDifference(row.original.metadata.created_time ?? 0)} ago</p>,
   }),
   columnHelper.display({
     header: "Migrated",
@@ -35,20 +56,12 @@ export const columns = [
     cell: ({ row }) => <Cell value={row.original.pool.market_cap} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: "TXs",
-    cell: ({ row }) => <p>{row.original.pool.txns}</p>,
+    header: "Txns",
+    cell: ({ row }) => <p>{formatAmount(row.original.pool.txns, { decimals: 0 })}</p>,
   }),
   columnHelper.display({
     header: "Volume",
     cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
-  }),
-  columnHelper.display({
-    header: "Holders Count",
-    cell: () => (
-      <p className="text-red-500">
-        --{/* {formatAmount(row.original.pool.holders, { decimals: 0 })} */}
-      </p>
-    ),
   }),
   columnHelper.display({
     header: "Bonding Curve",
