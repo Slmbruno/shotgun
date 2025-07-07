@@ -16,6 +16,19 @@ type Candle = {
   start: number
   volume: number
 }
+
+type Event = {
+  kind: "DEV_BOUGHT" | "DEV_SOLD"
+  price: number
+  time: number
+  volume: number
+}
+
+type ChartData = {
+  candles: Candle[]
+  events: Event[]
+}
+
 // track subscriptions with a Map to handle multiple symbols/resolutions
 type SHOTGUN_RESOLUTIONS =
   | "1s"
@@ -124,15 +137,19 @@ export const datafeed: IBasicDataFeed = {
 
       if (!interval) throw new Error("Invalid resolution")
 
-      url.searchParams.set("interval", interval)
-      url.searchParams.set("time_from", periodParams.from.toFixed(0))
-      url.searchParams.set("time_to", periodParams.to.toFixed(0))
+      if (periodParams.firstDataRequest) {
+        url.searchParams.set("interval", interval)
+      } else {
+        url.searchParams.set("interval", interval)
+        url.searchParams.set("time_from", periodParams.from.toFixed(0))
+        url.searchParams.set("time_to", periodParams.to.toFixed(0))
+      }
       // url.searchParams.set("market_cap", "null")
 
-      const data = (await fetch(url.toString()).then((res) => res.json())) as Candle[]
+      const data = (await fetch(url.toString()).then((res) => res.json())) as ChartData
 
       onHistoryCallback(
-        data.map((entry) => {
+        data.candles.map((entry) => {
           return {
             time: entry.start * 1000,
             open: entry.open,
@@ -148,7 +165,59 @@ export const datafeed: IBasicDataFeed = {
       void onErrorCallback(error instanceof Error ? error.message : "Failed to fetch bars")
     }
   },
-  getMarks(_symbolInfo, _from, _to, _onDataCallback) {},
+  // eslint-disable-next-line @typescript-eslint/no-misused-promises
+  getMarks: async (symbolInfo, from, to, onDataCallback, resolution) => {
+    const parsedSymbol = SymbolNameSchema.parse(symbolInfo.name)
+
+    try {
+      const url = new URL(
+        `${solanaApiBaseUrl}/tokens/${parsedSymbol.tokenAddress}/${parsedSymbol.poolAddress}/chart`
+      )
+
+      const interval = RESOLUTIONS_MAP[resolution]
+
+      if (!interval) throw new Error("Invalid resolution")
+
+      url.searchParams.set("interval", interval)
+      url.searchParams.set("time_from", from.toFixed(0))
+      url.searchParams.set("time_to", to.toFixed(0))
+
+      await fetch(url.toString())
+        .then((res) => res.json())
+        .then((data) => data as ChartData)
+        .then((data) => {
+          onDataCallback(
+            data.events.map((entry) => {
+              const volume = new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "USD",
+              }).format(Number(entry.volume))
+
+              const price = new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "USD",
+                maximumFractionDigits: 6,
+              }).format(Number(entry.price))
+
+              return {
+                id: entry.time + entry.kind + entry.price + entry.volume,
+                time: entry.time,
+                text:
+                  entry.kind === "DEV_BOUGHT"
+                    ? `Dev Bought ${volume} at ${price}`
+                    : `Dev Sold ${volume} at ${price}`,
+                color: entry.kind === "DEV_BOUGHT" ? "green" : "red",
+                label: entry.kind === "DEV_BOUGHT" ? "DB" : "DS",
+                labelFontColor: "white",
+                minSize: 24,
+              }
+            })
+          )
+        })
+    } catch (e) {
+      void console.log(e)
+    }
+  },
   subscribeBars: (symbolInfo: SymbolInfo, resolution, onRealtimeCallback) => {
     const parsedSymbol = SymbolNameSchema.parse(symbolInfo.name)
     const interval = RESOLUTIONS_MAP[resolution]
