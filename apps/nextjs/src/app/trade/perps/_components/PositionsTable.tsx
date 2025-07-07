@@ -14,6 +14,7 @@ import { toast } from "sonner"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useExchangeClient } from "~/app/trade/perps/_hooks"
 
+import { ComputedPosition } from "~/app/trade/perps/_components/account-table"
 import { Badge } from "~/components/ui/Badge"
 import Button from "~/components/ui/Button"
 import {
@@ -49,7 +50,6 @@ import {
 } from "~/app/trade/perps/utils"
 import { env } from "~/env"
 import { useHyperliquidStore } from "../hyperliquid-store"
-import { ComputedPosition } from "../page.client"
 
 type TPSLDialogProps = {
   position: hl.AssetPosition["position"]

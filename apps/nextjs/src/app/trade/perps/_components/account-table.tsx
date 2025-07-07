@@ -78,7 +78,7 @@ const tableTabs = [
 ] as const
 type TableTab = (typeof tableTabs)[number]["key"]
 
-const AccountTable = ({ onAssetClick }: { onAssetClick: (asset: string) => void }) => {
+const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void }) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
   const [userFills, setUserFills] = useState<hl.WsUserFills>()
