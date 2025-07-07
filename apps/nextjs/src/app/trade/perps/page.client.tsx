@@ -122,7 +122,7 @@ type TableTab = (typeof tableTabs)[number]["key"]
 
 // TODO: wrapped this in memo just to avoid transitions with underline tab
 // this could be avoided by better composition but not mandatory for now
-const AccountTable = React.memo(() => {
+const AccountTable = React.memo(({ onAssetClick }: { onAssetClick: (asset: string) => void }) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
   const [userFills, setUserFills] = useState<hl.WsUserFills>()
@@ -190,7 +190,7 @@ const AccountTable = React.memo(() => {
       </div>
       {activeTableTab === "openPositions" && (
         <div className="flex-1 overflow-auto">
-          <PositionsTable data={computedPositions} />
+          <PositionsTable data={computedPositions} onAssetClick={onAssetClick} />
         </div>
       )}
       {activeTableTab === "limitOrders" && (
@@ -1257,7 +1257,7 @@ export default function TradeClient() {
             </div>
 
             <Card className="h-[400px]">
-              <AccountTable />
+              <AccountTable onAssetClick={setSelectedAsset} />
             </Card>
           </div>
           <Card className="h-full">
@@ -1302,7 +1302,7 @@ export default function TradeClient() {
           )}
           {/* TODO: mobile - this overflow auto should be removed and we probably want cards instead of a table */}
           <Card className="flex h-[400px] flex-col overflow-auto">
-            <AccountTable />
+            <AccountTable onAssetClick={setSelectedAsset} />
           </Card>
         </div>
       )}

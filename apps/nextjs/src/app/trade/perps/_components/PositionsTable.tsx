@@ -719,7 +719,13 @@ const PositionActionsContainer = ({ position }: { position: hl.AssetPosition["po
 
 const columnHelper = createColumnHelper<ComputedPosition>()
 
-export default function PositionsTable({ data }: { data: ComputedPosition[] }) {
+export default function PositionsTable({
+  data,
+  onAssetClick,
+}: {
+  data: ComputedPosition[]
+  onAssetClick?: (asset: string) => void
+}) {
   const { formatCurrency } = useCurrencyFormatter()
 
   const columns = useMemo(() => {
@@ -730,7 +736,16 @@ export default function PositionsTable({ data }: { data: ComputedPosition[] }) {
           <div className="flex items-center gap-x-2">
             <img src={getAssetLogoHyperliquid(row.original.position.coin)} className="h-5 w-5" />
             <div>
-              <div className="font-medium">{row.original.position.coin}</div>
+              {onAssetClick ? (
+                <button
+                  className="hover:text-foreground/90 cursor-pointer font-medium hover:underline"
+                  onClick={() => onAssetClick(row.original.position.coin)}
+                >
+                  {row.original.position.coin}
+                </button>
+              ) : (
+                <div className="font-medium">{row.original.position.coin}</div>
+              )}
               <div className="text-muted-foreground medium text-xs">
                 {row.original.position.leverage.value}x
               </div>
@@ -838,7 +853,7 @@ export default function PositionsTable({ data }: { data: ComputedPosition[] }) {
         },
       }),
     ]
-  }, [formatCurrency])
+  }, [formatCurrency, onAssetClick])
 
   const table = useReactTable({
     data,
