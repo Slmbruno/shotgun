@@ -33,13 +33,14 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
       return null
     }
 
-    const allTokens = Object.entries(portfolioData.tokens).reduce((acc, [address, token]) => {
-      const pulsarData = walletBalances[address]
+    const allTokens = Object.entries(portfolioData.tokens).reduce((acc, [tokenAddress, token]) => {
+      const pulsarData = walletBalances[tokenAddress]
 
       const mappedToken = pulsarData
         ? {
             ...token,
-            address,
+            wallet_address: address,
+            token_address: tokenAddress,
             token: pulsarData.metadata,
             price: pulsarData.price,
             balance: Number(pulsarData.balance),
@@ -47,7 +48,8 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
           }
         : {
             ...token,
-            address,
+            wallet_address: address,
+            token_address: tokenAddress,
             token: undefined,
             price: undefined,
             balance: undefined,
@@ -60,7 +62,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
     const tokensWithHoldings = allTokens.filter((t) => t.balanceValue && t.balanceValue > 0)
 
     return { tokensWithHoldings, allTokens }
-  }, [portfolioData?.tokens, walletBalances])
+  }, [address, portfolioData?.tokens, walletBalances])
 
   return {
     data: processedData,

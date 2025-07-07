@@ -59,7 +59,7 @@ const SpotTraderStats = ({ address }: { address: string }) => {
     <Card className="size-full">
       <CardContent className="size-full">
         <div
-          className={cn("absolute -top-px left-6 z-20 h-0.5 w-1/3", {
+          className={cn("absolute -top-px left-6 z-10 h-0.5 w-1/3", {
             "bg-[linear-gradient(90deg,rgba(43,129,79,0)_0%,rgba(43,129,79,0.5)_50.5%,rgba(43,129,79,0)_100%)]":
               Number(statsQuery.data?.roi) > 0,
             "bg-[linear-gradient(90deg,rgba(255,0,0,0)_0%,rgba(255,0,0,0.5)_50.5%,rgba(255,0,0,0)_100%)]":

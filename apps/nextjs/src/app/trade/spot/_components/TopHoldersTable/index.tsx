@@ -57,6 +57,7 @@ const TopHoldersTable = ({ address }: Props) => {
     return tableData ?? []
   }, [isLoading, tableData])
 
+  console.log(data)
   const columnsData = useMemo(
     () =>
       isLoading

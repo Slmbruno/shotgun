@@ -36,16 +36,24 @@ const getClassName = (id: string) =>
     "sticky left-0 z-20": id === "Token",
   })
 
-const sortBy = "Holdings"
-
 type TokenPerformanceTableProps = {
   walletData: SpotWalletData | null
 }
 
+const sortableKeys = [
+  "holding",
+  "balanceValue",
+  "realized",
+  "unrealized",
+  "total_transactions",
+  "total_invested",
+  "total_sold",
+] as const satisfies readonly (keyof PortfolioTokenConverted)[]
 const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
-  const [{ page, pageSize, sortDir }, setParams] = useQueryStates({
+  const [{ page, pageSize, sortDir, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
+    sortBy: parseAsStringLiteral(sortableKeys).withDefault("holding"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
@@ -66,24 +74,28 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     if (!walletData?.data?.allTokens) return []
 
     const sortedTokens = [...walletData.data.allTokens].sort((a, b) => {
-      const aBalance = a.balanceValue ? a.balanceValue : a.holding
-      const bBalance = b.balanceValue ? b.balanceValue : b.holding
+      let aValue = a[sortBy as keyof PortfolioTokenConverted] as number
+      let bValue = b[sortBy as keyof PortfolioTokenConverted] as number
 
-      if (aBalance === bBalance) {
-        return a.address.localeCompare(b.address)
+      if (sortBy === "balanceValue") {
+        aValue = a.balanceValue ? a.balanceValue : a.holding
+        bValue = b.balanceValue ? b.balanceValue : b.holding
       }
 
-      return sortDir === SortDir.ASC ? aBalance - bBalance : bBalance - aBalance
+      if (aValue === bValue) {
+        return a.token_address.localeCompare(b.token_address)
+      }
+
+      return sortDir === SortDir.ASC ? aValue - bValue : bValue - aValue
     })
 
     return sortedTokens.slice(page * pageSize, (page + 1) * pageSize)
-  }, [walletData?.data?.allTokens, sortDir, page, pageSize])
+  }, [walletData?.data?.allTokens, page, pageSize, sortBy, sortDir])
 
   const { data: tokensMetadata } = useGetMultipleTokensMetadata(
     solanaApiBaseUrl,
-    Array.from(new Set(tableData.map((token) => token.address)))
+    Array.from(new Set(tableData.map((token) => token.token_address)))
   )
-  console.log("tokensMetadata", tokensMetadata)
 
   const data = useMemo(() => {
     if (walletData?.isLoading) {
@@ -94,10 +106,10 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
       ...token,
       token: {
         ...token.token,
-        name: tokensMetadata[token.address]?.name ?? token.token?.name ?? "",
-        symbol: tokensMetadata[token.address]?.denom ?? token.token?.symbol ?? "",
-        image: tokensMetadata[token.address]?.image ?? token.token?.image ?? "",
-        "name:": tokensMetadata[token.address]?.name ?? token.token?.name ?? "",
+        name: tokensMetadata[token.token_address]?.name ?? token.token?.name ?? "",
+        symbol: tokensMetadata[token.token_address]?.denom ?? token.token?.symbol ?? "",
+        image: tokensMetadata[token.token_address]?.image ?? token.token?.image ?? "",
+        "name:": tokensMetadata[token.token_address]?.name ?? token.token?.name ?? "",
       },
     }))
   }, [tableData, tokensMetadata, walletData?.isLoading])
@@ -135,9 +147,14 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
         }
       }
 
-      void setParams({ page, pageSize, sortDir: newSortDir })
+      void setParams({
+        page,
+        pageSize,
+        sortBy: headerName as (typeof sortableKeys)[number],
+        sortDir: newSortDir,
+      })
     },
-    [page, pageSize, sortDir, setParams]
+    [sortBy, setParams, page, pageSize, sortDir]
   )
 
   const handleRowClick = (row: PortfolioTokenConverted, event: React.MouseEvent) => {
@@ -146,7 +163,7 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     const isCtrlClick = event.ctrlKey || event.metaKey
     const isMouseMiddleClick = event.button === 1
 
-    const url = `/trade/spot?token=${row.address}`
+    const url = `/trade/spot?token=${row.token_address}`
 
     if (isCtrlClick || isMouseMiddleClick) {
       window.open(url, "_blank")

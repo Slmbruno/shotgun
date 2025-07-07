@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 
-import { useTopHoldersQuery } from "@shotgun/hooks/trade"
+import { useGetDevInfo, useTopHoldersQuery } from "@shotgun/hooks/trade"
 
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
@@ -35,6 +35,9 @@ const Tables = ({ token }: Props) => {
 
   const { data: tableData } = useTopHoldersQuery(solanaApiBaseUrl, {
     tokenAddress: token?.metadata.address ?? "",
+  })
+  const { data: devInfo } = useGetDevInfo(solanaApiBaseUrl, {
+    token: token?.metadata.address ?? "",
   })
 
   const renderTable = () => {
@@ -82,6 +85,10 @@ const Tables = ({ token }: Props) => {
               ) : tab === "Top Holders" ? (
                 <>
                   {tab} ({tableData?.length ?? 0})
+                </>
+              ) : tab === "Dev Tokens" ? (
+                <>
+                  {tab} ({devInfo?.migrated ?? "--"}/{devInfo?.total ?? "--"})
                 </>
               ) : (
                 tab

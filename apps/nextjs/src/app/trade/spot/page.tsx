@@ -13,7 +13,6 @@ import {
   Flame,
   Globe,
   LineChart,
-  Origami,
   Pill,
   Search,
   Settings2,
@@ -647,19 +646,6 @@ function SpotTradingPage() {
                         <p className="font-medium">{token?.dex_paid ? "Paid" : "Unpaid"}</p>
                       </div>
                       <p className="text-muted-foreground text-xs">Dex Paid</p>
-                    </div>
-
-                    <div className="flex flex-col items-center gap-1">
-                      <div className="flex items-center gap-1">
-                        <div className={cn("text-positive flex items-center gap-1")}>
-                          <Origami className="size-3" />
-                          <p className="font-medium">
-                            {formatAmount(devInfo?.migrated ?? 0, { decimals: 0 })}
-                          </p>
-                        </div>
-                        /<p>{formatAmount(devInfo?.total ?? 0, { decimals: 0 })}</p>
-                      </div>
-                      <p className="text-muted-foreground text-xs">Migrated</p>
                     </div>
                   </div>
 

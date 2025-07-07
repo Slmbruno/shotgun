@@ -30,16 +30,15 @@ export const columns = [
           <p className="text-base font-medium">{row.original.token?.symbol}</p>
 
           <div className="text-muted-foreground flex items-center gap-1 text-xs">
-            <p>{formatAddress(row.original.address, 3)}</p>
-            <CopyButton size={12} text={row.original.address} />
+            <p>{formatAddress(row.original.token_address, 3)}</p>
+            <CopyButton size={12} text={row.original.token_address} />
           </div>
         </div>
       </div>
     ),
   }),
   columnHelper.accessor("unrealized", {
-    id: "uPnl",
-    enableSorting: false,
+    enableSorting: true,
     header: () => <MinMaxPopver title="uPnL" />,
     cell: ({ row }) => {
       if (row.original.unrealized === 0 && row.original.unrealized_roi === 0) {
@@ -55,7 +54,6 @@ export const columns = [
     },
   }),
   columnHelper.accessor("realized", {
-    id: "PnL",
     header: () => <MinMaxPopver title="PnL" />,
     cell: ({ row }) => {
       if (row.original.realized === 0 && row.original.roi === 0) {
@@ -71,7 +69,6 @@ export const columns = [
     },
   }),
   columnHelper.accessor("holding", {
-    id: "Holdings",
     header: () => <MinMaxPopver title="Holdings Pulsar??Soltracker" />,
     cell: ({ row }) => (
       <div className="flex flex-col gap-0.5">
@@ -89,8 +86,6 @@ export const columns = [
     ),
   }),
   columnHelper.accessor("total_invested", {
-    id: "Avg Buy",
-    enableSorting: false,
     header: () => <MinMaxPopver title="Avg Buy" />,
     cell: ({ row }) => {
       const calculatedPrice = row.original.current_value / row.original.holding
@@ -127,8 +122,6 @@ export const columns = [
     },
   }),
   columnHelper.accessor("total_sold", {
-    id: "Avg Sell",
-    enableSorting: false,
     header: () => <MinMaxPopver title="Avg Sell" />,
     cell: ({ row }) => {
       const price = row.original.current_value / row.original.holding
@@ -153,8 +146,6 @@ export const columns = [
     },
   }),
   columnHelper.accessor("total_transactions", {
-    id: "Trades",
-    enableSorting: false,
     header: () => <MinMaxPopver title="Trades" />,
     cell: ({ row }) => (
       <div className="text-muted-foreground">

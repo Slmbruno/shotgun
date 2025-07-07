@@ -41,7 +41,7 @@ export const columns = [
     id: "Unr. PnL",
     header: () => <MinMaxPopver title="Unr. PnL" />,
     cell: ({ row }) => (
-      <div className="flex flex-col gap-1 text-end">
+      <div className="flex flex-col gap-1">
         <Cell value={row.original.unrealised_pnl} decimals={2} className="text-base font-medium" />
         <Cell value={row.original.roi} decimals={2} percentage className="text-xs opacity-60" />
       </div>

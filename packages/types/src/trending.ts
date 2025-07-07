@@ -66,13 +66,17 @@ export type TokenInfo = {
 }
 
 export type Holder = {
-  wallet_address: string
-  amount: number
-  percentage: number
-  value: {
-    usd: number
-    quote: number
-  }
+  address: string
+  remaining: number
+  remaining_percent: number
+  bought: number
+  sold: number
+  bought_usd: number
+  sold_usd: number
+  pnl: number
+  buys: number
+  sells: number
+  txns: number
 }
 
 export type HoldersInfo = {

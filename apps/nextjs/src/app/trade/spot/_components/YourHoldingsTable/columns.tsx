@@ -24,7 +24,7 @@ export const columns = [
     ),
     cell: ({ row }) => (
       <div className="flex items-center gap-2.5">
-        <Identicon string={row.original.address} size={12} simple />
+        <Identicon string={row.original.wallet_address} size={12} simple />
 
         <Image
           alt=""
@@ -36,8 +36,8 @@ export const columns = [
           <p className="font-medium">{row.original.token?.symbol}</p>
 
           <div className="text-muted-foreground flex items-center gap-1">
-            <p>{formatAddress(row.original.address, 3)}</p>
-            <CopyButton size={12} text={row.original.address} />
+            <p>{formatAddress(row.original.token_address, 3)}</p>
+            <CopyButton size={12} text={row.original.token_address} />
           </div>
         </div>
       </div>

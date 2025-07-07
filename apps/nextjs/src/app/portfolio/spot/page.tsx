@@ -17,7 +17,8 @@ import { useAccountStore } from "@shotgun/zustand"
 import { solanaApiBaseUrl } from "~/constants"
 
 export type PortfolioTokenConverted = {
-  address: string
+  wallet_address: string
+  token_address: string
   balance?: number
   balanceValue?: number
   token?: PulsarTokenMetadata

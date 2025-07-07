@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
@@ -34,6 +35,8 @@ const getClassName = (id: string) =>
 const YourHoldingsTable = () => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
+  const router = useRouter()
+
   const { data: portfolioData, isLoading: isLoadingPortfolio } = useBatchPortfolioQuery(
     solanaApiBaseUrl,
     activeWallets
@@ -50,14 +53,16 @@ const YourHoldingsTable = () => {
 
     const temp: PortfolioTokenConverted[] = []
 
-    Object.entries(portfolioData.wallets).forEach(([address, portfolio]) => {
+    //todo: duplicated  logic
+    Object.entries(portfolioData.wallets).forEach(([walletAddress, portfolio]) => {
       Object.entries(portfolio.tokens).forEach(([tokenAddress, token]) => {
-        const pulsarData = walletBalances[address]?.[tokenAddress]
+        const pulsarData = walletBalances[walletAddress]?.[tokenAddress]
 
         if (!pulsarData) {
           temp.push({
             ...token,
-            address,
+            wallet_address: walletAddress,
+            token_address: tokenAddress,
             token: undefined,
             price: undefined,
             balance: undefined,
@@ -69,7 +74,8 @@ const YourHoldingsTable = () => {
 
         temp.push({
           ...token,
-          address,
+          wallet_address: walletAddress,
+          token_address: tokenAddress,
           token: pulsarData.metadata,
           price: pulsarData.price,
           balance: Number(pulsarData.balance),
@@ -107,42 +113,58 @@ const YourHoldingsTable = () => {
     manualPagination: true,
   })
 
-  const rows = table.getRowModel().rows
+  const handleMouseUp = (event: React.MouseEvent, row: PortfolioTokenConverted) => {
+    if (event.button === 1) {
+      window.open(`/trade/spot?token=${row.token_address}`, "_blank")
+    }
+  }
 
-  const renderTableHeader = () => (
-    <TableHeader>
-      {table.getHeaderGroups().map((headerGroup) => (
-        <HeaderTableRow key={headerGroup.id}>
-          {headerGroup.headers.map((header) => (
-            <TableHead key={header.id} header={header} className={getClassName(header.id)} />
-          ))}
-        </HeaderTableRow>
-      ))}
-    </TableHeader>
-  )
+  const handleRowClick = (event: React.MouseEvent, row: PortfolioTokenConverted) => {
+    if (isLoading) return
 
-  const renderTableBody = () => (
-    <TableBody>
-      {rows.length > 0 ? (
-        rows.map((row) => (
-          <TableRow key={row.id}>
-            {row.getVisibleCells().map((cell) => (
-              <TableCell key={cell.id} className={getClassName(cell.column.id)}>
-                {flexRender(cell.column.columnDef.cell, cell.getContext())}
-              </TableCell>
-            ))}
-          </TableRow>
-        ))
-      ) : (
-        <TableFallback text="No Holdings Detected" colSpan={columns.length} />
-      )}
-    </TableBody>
-  )
+    const url = `/trade/spot?token=${row.token_address}`
+
+    if (event.ctrlKey || event.metaKey) {
+      window.open(url, "_blank")
+    } else {
+      router.push(url)
+    }
+  }
 
   return (
     <>
-      <table>{renderTableHeader()}</table>
-      <Table>{renderTableBody()}</Table>
+      <table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <HeaderTableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead key={header.id} header={header} className={getClassName(header.id)} />
+              ))}
+            </HeaderTableRow>
+          ))}
+        </TableHeader>
+      </table>
+      <Table>
+        <TableBody>
+          {table.getRowModel().rows.length > 0 ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow
+                key={row.id}
+                onMouseUp={(e) => handleMouseUp(e, row.original)}
+                onClick={(e) => handleRowClick(e, row.original)}
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell key={cell.id} className={getClassName(cell.column.id)}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableFallback text="No Holdings Detected" colSpan={columns.length} />
+          )}
+        </TableBody>
+      </Table>
     </>
   )
 }

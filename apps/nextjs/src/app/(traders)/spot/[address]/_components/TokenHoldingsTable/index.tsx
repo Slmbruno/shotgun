@@ -64,7 +64,7 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
       const bBalance = b.balanceValue || 0
 
       if (aBalance === bBalance) {
-        return a.address.localeCompare(b.address)
+        return a.token_address.localeCompare(b.token_address)
       }
 
       return sortDir === SortDir.ASC ? aBalance - bBalance : bBalance - aBalance
@@ -117,7 +117,7 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
     const isCtrlClick = event.ctrlKey || event.metaKey
     const isMouseMiddleClick = event.button === 1
 
-    const url = `/trade/spot?token=${row.address}`
+    const url = `/trade/spot?token=${row.token_address}`
 
     if (isCtrlClick || isMouseMiddleClick) {
       window.open(url, "_blank")

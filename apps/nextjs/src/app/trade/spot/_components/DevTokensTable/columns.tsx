@@ -43,8 +43,8 @@ export const columns = [
   columnHelper.display({
     header: "Migrated",
     cell: ({ row }) => (
-      <Badge variant={row.original.pool.curve_percent ? "positive" : "destructive"}>
-        {row.original.pool.curve_percent ? "Yes" : "No"}
+      <Badge variant={row.original.pool.curve_percent === 100 ? "positive" : "destructive"}>
+        {row.original.pool.curve_percent === 100 ? "Yes" : "No"}
       </Badge>
     ),
   }),

@@ -72,10 +72,7 @@ const WalletSelectionDropdown = () => {
                 ),
               }
             )}
-            onClick={() => {
-              console.log("entry.address", entry.address)
-              setActiveWallet(entry.address)
-            }}
+            onClick={() => setActiveWallet(entry.address)}
           >
             <div className="flex items-center gap-2">
               <Checkbox checked={activeWallets.includes(entry.address)} />
