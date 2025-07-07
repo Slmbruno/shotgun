@@ -85,6 +85,12 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
           return <div>{formatCurrency(row.original.limitPx)}</div>
         },
       }),
+      columnHelper.accessor("triggerCondition", {
+        header: "Trigger Conditions",
+        cell: ({ row }) => {
+          return row.original.triggerCondition
+        },
+      }),
     ]
   }, [formatCurrency])
 
