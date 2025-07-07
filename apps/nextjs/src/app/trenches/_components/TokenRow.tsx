@@ -128,16 +128,19 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
 
   const marketDef = getMarketDef(data.market)
 
+  const redirectUrl = `/trade/spot?token=${data.token_address}`
+
+  const onMouseUp = (event: React.MouseEvent) => {
+    if (event.button === 1) {
+      window.open(redirectUrl, "_blank")
+    }
+  }
+
   const handleClick = (event: React.MouseEvent) => {
-    const isCtrlClick = event.ctrlKey || event.metaKey
-    const isMouseMiddleClick = event.button === 1
-
-    const url = `/trade/spot?token=${data.token_address}`
-
-    if (isCtrlClick || isMouseMiddleClick) {
-      window.open(url, "_blank")
+    if (event.ctrlKey || event.metaKey) {
+      window.open(redirectUrl, "_blank")
     } else {
-      router.push(url)
+      router.push(redirectUrl)
     }
   }
 
@@ -145,7 +148,8 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
     <Tooltip>
       <TooltipTrigger asChild>
         <div
-          onMouseUp={handleClick}
+          onMouseUp={onMouseUp}
+          onClick={handleClick}
           className={cn(
             "hover:bg-accent relative flex w-full cursor-pointer items-center gap-3 border-b px-4 py-3 transition-colors",
             {

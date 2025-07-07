@@ -13,8 +13,10 @@ export enum TrenchType {
 type Market =
   | "pumpfun"
   | "pumpfun-amm"
+  | "raydium"
   | "raydium-launchpad"
   | "raydium-cpmm"
+  | "meteora"
   | "meteora-curve"
   | "meteora-dyn"
   | "moonshot"
@@ -23,8 +25,10 @@ type Market =
 export const marketLabelMap: Record<Market, string> = {
   pumpfun: "Pump.fun",
   "pumpfun-amm": "Pump.fun AMM",
+  raydium: "Raydium",
   "raydium-launchpad": "Raydium Launchpad",
   "raydium-cpmm": "Raydium CPMM",
+  meteora: "Meteora",
   "meteora-curve": "Meteora Curve",
   "meteora-dyn": "Meteora Dyn",
   moonshot: "Moonshot",
