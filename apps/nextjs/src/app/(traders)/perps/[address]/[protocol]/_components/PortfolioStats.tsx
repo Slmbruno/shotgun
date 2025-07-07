@@ -31,7 +31,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
 
   const { tokenData, totalAssetsValue } = useMemo(() => {
     const parsedData = Object.entries(walletBalances || {}).map(([address, value]) => {
-      const usdValue = value.price * Number(value.balance)
+      const usdValue = (value.price ?? 0) * Number(value.balance)
 
       return { denom: value.metadata?.symbol, usdValue, amount: Number(value.balance), address }
     })

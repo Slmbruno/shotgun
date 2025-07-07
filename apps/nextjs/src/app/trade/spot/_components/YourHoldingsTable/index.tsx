@@ -64,7 +64,7 @@ const YourHoldingsTable = () => {
             wallet_address: walletAddress,
             token_address: tokenAddress,
             token: undefined,
-            price: undefined,
+            price: null,
             balance: undefined,
             balanceValue: undefined,
           })

@@ -22,7 +22,7 @@ export type PortfolioTokenConverted = {
   balance?: number
   balanceValue?: number
   token?: PulsarTokenMetadata
-  price?: number
+  price: number | null
 } & PortfolioToken
 
 const SpotTraderPage = () => {

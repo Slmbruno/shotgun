@@ -51,7 +51,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
             wallet_address: address,
             token_address: tokenAddress,
             token: undefined,
-            price: undefined,
+            price: null,
             balance: undefined,
             balanceValue: undefined,
           }

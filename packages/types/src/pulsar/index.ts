@@ -312,5 +312,5 @@ export type PulsarTokenData = {
   balance: string
   decimals: number
   metadata: PulsarTokenMetadata | undefined
-  price: number
+  price: number | null
 }

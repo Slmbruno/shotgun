@@ -37,7 +37,8 @@ function formatOpenTrade(
     order_count: fills.length,
     entry_price: Number(position.entryPx),
     fee,
-    roi: (Number(position.unrealizedPnl) / Number(position.marginUsed)) * 100,
+    roi: null,
+    unrealised_roi: (Number(position.unrealizedPnl) / Number(position.marginUsed)) * 100,
     open_block_time: first.time / 1000, // TODO: check if this removes necessary precision
     close_block_time: null,
     funding: Number(position.cumFunding.allTime),
@@ -107,6 +108,7 @@ function formatClosedTrade(
     entry_price: Number(first.px),
     fee,
     roi,
+    unrealised_roi: null,
     open_block_time: first.time / 1000, // TODO: check if this removes necessary precision
     close_block_time: last.time / 1000, // TODO: check if this removes necessary precision
     index_token: {

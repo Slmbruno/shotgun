@@ -205,6 +205,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                       discord: data.discord ?? "",
                       decimals: old.metadata.decimals,
                       telegram: data.telegram ?? "",
+                      migrated_time: old.metadata.migrated_time,
                       created_time: data.created_time ?? 0,
                     },
                   }
