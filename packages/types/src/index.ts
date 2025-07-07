@@ -270,6 +270,7 @@ export interface Trade {
   realised_pnl: number | null
   unrealised_pnl: number | null
   roi: number | null
+  unrealised_roi: number | null
   size: number
   status: TradeStatus
   fills?: number
