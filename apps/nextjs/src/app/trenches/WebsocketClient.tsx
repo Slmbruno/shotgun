@@ -2,7 +2,8 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { useQueryClient } from "@tanstack/react-query"
 import useWebSocket, { ReadyState } from "react-use-websocket"
 
-import { TrenchData, TrenchType } from "@shotgun/types/trenches"
+import { TrenchData } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
 
 import { env } from "~/env"
 
@@ -21,14 +22,14 @@ type WebSocketMessage =
 const WebSocketClientContext = createContext<{
   isLoading: boolean
   readyState: ReadyState
-  isPaused: TrenchType | null
-  pause: (trenchType: TrenchType) => void
+  isPaused: CurveStatus | null
+  pause: (trenchType: CurveStatus) => void
   resume: () => void
 } | null>(null)
 
 export const WebSocketClientProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoading, setIsLoading] = useState(true)
-  const [isPaused, setIsPaused] = useState<TrenchType | null>(null)
+  const [isPaused, setIsPaused] = useState<CurveStatus | null>(null)
   const [tempTrenches, setTempTrenches] = useState<Record<string, TrenchData>>({})
 
   const queryClient = useQueryClient()
@@ -39,7 +40,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     reconnectAttempts: 10,
   })
 
-  const handlePause = useCallback((trenchType: TrenchType) => {
+  const handlePause = useCallback((trenchType: CurveStatus) => {
     setIsPaused(trenchType)
   }, [])
 
@@ -68,7 +69,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
           break
         }
         case "data": {
-          if (isPaused && payload.trench === isPaused) {
+          if (isPaused && payload.curve_status === isPaused) {
             queryClient.setQueryData<Record<string, TrenchData>>(["trenches"], (old) => {
               if (!old) return
 

@@ -8,7 +8,8 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
-import { TrenchData, TrenchType } from "@shotgun/types/trenches"
+import { TrenchData } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { useTrenchesQuery } from "./useTrenchesQuery"
@@ -27,14 +28,14 @@ const TrenchesPage = () => {
     const latest: TrenchData[] = []
 
     Object.values(trenches.data).forEach((trench) => {
-      switch (trench.trench) {
-        case TrenchType.GRADUATED:
+      switch (trench.curve_status) {
+        case CurveStatus.GRADUATED:
           graduated.push(trench)
           break
-        case TrenchType.GRADUATING:
+        case CurveStatus.GRADUATING:
           graduating.push(trench)
           break
-        case TrenchType.LATEST:
+        case CurveStatus.LATEST:
           latest.push(trench)
           break
       }
@@ -92,19 +93,19 @@ const TrenchesPage = () => {
             title="New Pairs"
             pageKey={TPageKey.TRENCHES_NEW}
             data={latest}
-            trenchType={TrenchType.LATEST}
+            trenchType={CurveStatus.LATEST}
           />
           <Trench
             title="Graduating"
             pageKey={TPageKey.TRENCHES_GRADUATING}
             data={graduating}
-            trenchType={TrenchType.GRADUATING}
+            trenchType={CurveStatus.GRADUATING}
           />
           <Trench
             title="Graduated"
             pageKey={TPageKey.TRENCHES_GRADUATED}
             data={graduated}
-            trenchType={TrenchType.GRADUATED}
+            trenchType={CurveStatus.GRADUATED}
           />
         </div>
       </div>

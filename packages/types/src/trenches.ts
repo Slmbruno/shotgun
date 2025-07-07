@@ -1,27 +1,26 @@
+import { CurveStatus } from "./trending"
+
 type Risk = {
   name: string
   description: string
   value: string
 }
 
-export enum TrenchType {
-  LATEST = "latest",
-  GRADUATING = "graduating",
-  GRADUATED = "graduated",
-}
-
-type Market =
+export type Market =
+  | "boop"
   | "pumpfun"
   | "pumpfun-amm"
   | "raydium"
   | "raydium-launchpad"
   | "raydium-launchpad-bonk"
+  | "raydium-clmm"
   | "raydium-cpmm"
   | "meteora"
   | "meteora-curve"
+  | "meteora-curve-moonshot"
   | "meteora-dyn"
   | "moonshot"
-  | "boop"
+  | ""
 
 export const marketLabelMap: Record<Market, string> = {
   pumpfun: "Pump.fun",
@@ -29,12 +28,15 @@ export const marketLabelMap: Record<Market, string> = {
   raydium: "Raydium",
   "raydium-launchpad": "Raydium Launchpad",
   "raydium-cpmm": "Raydium CPMM",
+  "raydium-clmm": "Raydium CLMM",
   "raydium-launchpad-bonk": "Bonk Launchpad",
   meteora: "Meteora",
   "meteora-curve": "Meteora Curve",
+  "meteora-curve-moonshot": "Moonshot",
   "meteora-dyn": "Meteora Dyn",
-  moonshot: "Moonshot",
+  moonshot: "Moonit",
   boop: "Boop",
+  "": "Unknown",
 }
 
 export type TrenchData = {
@@ -62,7 +64,7 @@ export type TrenchData = {
   telegram: string | null
   token_address: string
   top_10_percent: number
-  trench: TrenchType
+  curve_status: CurveStatus | null
   twitter: string
   txns: number
   volume: number

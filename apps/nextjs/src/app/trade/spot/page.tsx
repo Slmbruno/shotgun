@@ -664,9 +664,9 @@ function SpotTradingPage() {
                       <div className="bg-card text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
                         <div className="flex items-center gap-1">
                           <File className="size-3" />
-                          <p>DA: {token?.pool.dev_address?.slice(0, 26)}...</p>
+                          <p>DA: {token?.metadata.dev_address?.slice(0, 26)}...</p>
                         </div>
-                        <CopyButton text={token?.pool.dev_address ?? ""} />
+                        <CopyButton text={token?.metadata.dev_address ?? ""} />
                       </div>
                     </div>
                   </div>

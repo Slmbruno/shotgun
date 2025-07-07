@@ -9,7 +9,8 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
 import { Button } from "~/components/ui"
 
-import { TrenchData, TrenchType } from "@shotgun/types/trenches"
+import { TrenchData } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import useWebsocketClient from "../WebsocketClient"
@@ -23,7 +24,7 @@ const Header = ({
 }: {
   title: string
   pageKey: TPageKey
-  trenchType: TrenchType
+  trenchType: CurveStatus
   isPaused: boolean
 }) => {
   return (
@@ -53,7 +54,7 @@ type Props = {
   title: string
   data: TrenchData[]
   pageKey: TPageKey
-  trenchType: TrenchType
+  trenchType: CurveStatus
 }
 
 const Trench = ({ title, data, pageKey, trenchType }: Props) => {

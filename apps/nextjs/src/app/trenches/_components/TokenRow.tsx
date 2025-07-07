@@ -22,7 +22,8 @@ import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { marketLabelMap, TrenchData, TrenchType } from "@shotgun/types/trenches"
+import { marketLabelMap, TrenchData } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
@@ -154,11 +155,11 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
             "hover:bg-accent relative flex w-full cursor-pointer items-center gap-3 border-b px-4 py-3 transition-colors",
             {
               // "via-primary/10 animate-wave bg-gradient-to-r from-transparent to-transparent":
-              //   data.curve_percent === 100 && data.trench === TrenchType.GRADUATING,
+              //   data.curve_percent === 100 && data.trench === CurveStatus.GRADUATING,
             }
           )}
         >
-          {data.curve_percent === 100 && data.trench === TrenchType.GRADUATING && (
+          {data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING && (
             <div className="via-primary/20 animate-wave absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
           )}
           <SpotAvatar
@@ -183,7 +184,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                 <div className="flex items-center gap-3">
                   <p className="text-positive-foreground">
                     {getTimeDifference(
-                      data.trench === TrenchType.GRADUATED
+                      data.curve_status === CurveStatus.GRADUATED
                         ? (data.migrated_time ?? 0) * 1000
                         : (data.created_time ?? 0) * 1000,
                       undefined,
@@ -221,9 +222,11 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
               <BuyCell
                 address={data.token_address}
                 className="w-fit"
-                trenchType={data.trench}
+                trenchType={data.curve_status}
                 pageKey={pageKey}
-                isMigrating={data.trench === TrenchType.GRADUATING && data.curve_percent === 100}
+                isMigrating={
+                  data.curve_status === CurveStatus.GRADUATING && data.curve_percent === 100
+                }
               />
             </div>
 
@@ -312,7 +315,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
             </div>
 
             <div className="flex items-center justify-end gap-2">
-              {data.curve_percent === 100 && data.trench === TrenchType.GRADUATING ? (
+              {data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING ? (
                 <div className="flex items-center gap-2">
                   <div className="relative">
                     <Image

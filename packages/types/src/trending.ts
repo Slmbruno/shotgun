@@ -1,3 +1,5 @@
+import { Market } from "./trenches"
+
 export type TrendingTokenTimeframe =
   | "1m"
   | "5m"
@@ -12,8 +14,15 @@ export type TrendingTokenTimeframe =
   | "12h"
   | "24h"
 
-type TokenMetadata = {
+export enum CurveStatus {
+  LATEST = "latest",
+  GRADUATING = "graduating",
+  GRADUATED = "graduated",
+}
+
+export type TokenMetadata = {
   address: string
+  dev_address: string | null
   symbol: string | null
   name: string | null
   description: string
@@ -25,11 +34,12 @@ type TokenMetadata = {
   telegram: string | null
   created_time: number | null
   migrated_time: number | null
+  curve_status: CurveStatus | null
 }
 
-type Pool = {
+export type Pool = {
   address: string
-  market: string | null
+  market: Market
   liquidity: number
   price: number
   market_cap: number
@@ -40,7 +50,6 @@ type Pool = {
   no_mint: boolean
   blacklist: boolean
   burnt: number
-  dev_address: string | null
   curve_percent: number
   txns: number
   global_fees: number

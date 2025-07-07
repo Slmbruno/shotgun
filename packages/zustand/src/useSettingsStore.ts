@@ -2,7 +2,7 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { TrenchType } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
 
 interface Actions {
   toggleFRFavorite: (denom: string) => void
@@ -10,7 +10,7 @@ interface Actions {
   setTradingAmount: (amount: number, page: TPageKey) => void
   setTPreset: (key: TPresetKey) => void
   updateTPreset: (key: TPresetKey, preset: TradingPreset) => void
-  setTrenchPreset: (trench: TrenchType, preset: TPresetKey) => void
+  setTrenchPreset: (trench: CurveStatus, preset: TPresetKey) => void
   setCTActivePreset: (key: CTPresetKey) => void
   updateCTPreset: (key: CTPresetKey, preset: TradingPresetSettings) => void
   updateSwapPreset: (preset: TradingPresetSettings) => void
@@ -52,7 +52,7 @@ export enum TPageKey {
 export interface SettingsStoreState {
   trading: {
     selectedPreset: TPresetKey
-    trenchPreset: Record<TrenchType, TPresetKey>
+    trenchPreset: Record<CurveStatus, TPresetKey>
     presets: Record<TPresetKey, TradingPreset>
     amount: Record<TPageKey, number>
   }
@@ -93,9 +93,9 @@ const initialState: Omit<SettingsStoreState, "actions"> = {
   trading: {
     selectedPreset: TPresetKey.P1,
     trenchPreset: {
-      [TrenchType.LATEST]: TPresetKey.P1,
-      [TrenchType.GRADUATING]: TPresetKey.P1,
-      [TrenchType.GRADUATED]: TPresetKey.P1,
+      [CurveStatus.LATEST]: TPresetKey.P1,
+      [CurveStatus.GRADUATING]: TPresetKey.P1,
+      [CurveStatus.GRADUATED]: TPresetKey.P1,
     },
     presets: initialPresetsState,
     amount: Object.fromEntries(Object.values(TPageKey).map((page) => [page, 0.001])) as Record<
@@ -120,7 +120,7 @@ const useSettingsStore = create<SettingsStoreState>()(
       immer((set) => ({
         ...initialState,
         actions: {
-          setTrenchPreset: (trench: TrenchType, preset: TPresetKey) => {
+          setTrenchPreset: (trench: CurveStatus, preset: TPresetKey) => {
             set((state) => ({
               ...state,
               trading: {

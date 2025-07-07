@@ -3,7 +3,7 @@ import { Crosshair, Zap } from "lucide-react"
 
 import { Button } from "~/components/ui"
 
-import { TrenchType } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useSettingsStore } from "@shotgun/zustand"
@@ -13,7 +13,7 @@ type Props = {
   address: string
   className?: string
   isMigrating?: boolean
-  trenchType?: TrenchType
+  trenchType?: CurveStatus | null
   pageKey: TPageKey
 }
 

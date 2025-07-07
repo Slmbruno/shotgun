@@ -7,7 +7,7 @@ import { useFavoriteAssets } from "./hooks"
 import { EXECUTION_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 
 import { SpotTransaction } from "@shotgun/types/spot"
-import { HoldersInfo, TokenInfo } from "@shotgun/types/trending"
+import { HoldersInfo, Pool, TokenInfo, TokenMetadata } from "@shotgun/types/trending"
 
 import { env } from "~/env"
 
@@ -22,49 +22,21 @@ export type SpotWatchlist = Record<
   }
 >
 
-type Pool = {
-  type: "pool"
-  market_cap: number
-  liquidity: number
-}
-
-type Price = {
-  type: "price"
-  price: number
-}
-
 type PriceUpdate = {
   price: number
   price_change: number
-  time: number
 }
-
-type Metadata = {
-  type: "metadata"
-  symbol: string | null
-  name: string | null
-  image_url: string | null
-  created_time: number | null
-  discord: string | null
-  twitter: string | null
-  telegram: string | null
-  website: string | null
-}
-
-type Holders = {
-  type: "holders"
-  holders: number
-}
-
-type Transaction = {
-  type: "transaction"
-} & SpotTransaction
 
 type TokenRoom = `token:${string}:${string}`
 type PriceRoom = `price:${string}`
 type Room = TokenRoom | PriceRoom
 
-type DataRecord = Pool | Price | Metadata | Holders | Transaction
+type DataRecord =
+  | (Pool & { type: "pool" })
+  | { price: number; type: "price" }
+  | { holders: number; type: "holders" }
+  | (TokenMetadata & { type: "metadata" })
+  | (SpotTransaction & { type: "transaction" })
 
 type DataMessage = {
   room: TokenRoom
@@ -171,14 +143,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                 queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
                   if (!old) return
 
-                  return {
-                    ...old,
-                    pool: {
-                      ...old.pool,
-                      liquidity: data.liquidity,
-                      market_cap: data.market_cap,
-                    },
-                  }
+                  return { ...old, pool: data }
                 })
                 break
               case "price":
@@ -192,23 +157,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                 queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
                   if (!old) return
 
-                  return {
-                    ...old,
-                    metadata: {
-                      address: old.metadata.address,
-                      symbol: data.symbol ?? "",
-                      name: data.name ?? "",
-                      description: old.metadata.description,
-                      image: data.image_url ?? "",
-                      website: data.website ?? "",
-                      twitter: data.twitter ?? "",
-                      discord: data.discord ?? "",
-                      decimals: old.metadata.decimals,
-                      telegram: data.telegram ?? "",
-                      migrated_time: old.metadata.migrated_time,
-                      created_time: data.created_time ?? 0,
-                    },
-                  }
+                  return { ...old, metadata: data }
                 })
                 break
               case "holders":

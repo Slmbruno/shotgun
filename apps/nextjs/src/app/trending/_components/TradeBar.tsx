@@ -8,7 +8,7 @@ import { Banana, Fuel, HandCoins, Shield, ShieldOff, Zap } from "lucide-react"
 import { Input, Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { TrenchType } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 import { TPageKey, TPresetKey } from "@shotgun/zustand/useSettingsStore"
@@ -18,7 +18,7 @@ import TradePresetsDialog from "./TradePresetsDialog"
 type Props = {
   settings?: boolean
   amountPresetKey: TPageKey
-  trenchType?: TrenchType
+  trenchType?: CurveStatus
 }
 
 //TODO: reuse components
