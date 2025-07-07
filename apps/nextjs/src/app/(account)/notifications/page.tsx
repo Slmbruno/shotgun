@@ -15,10 +15,7 @@ const SettingsToggle = ({ label }: { label: string }) => (
 const NotificationsPage = () => {
   return (
     <div className="text-destructive-focus">
-      <section
-        id="#price-movements"
-        className="border-border-background flex flex-col gap-4 border-b p-4"
-      >
+      <section id="#price-movements" className="-background flex flex-col gap-4 border-b p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Price Movements</p>
           <button className="text-primary">Activate All</button>
@@ -48,7 +45,7 @@ const NotificationsPage = () => {
 
       <section
         id="#favorite-traders-movements"
-        className="border-border-background flex flex-col gap-4 border-b p-4"
+        className="-background flex flex-col gap-4 border-b p-4"
       >
         <div className="flex justify-between">
           <p className="text-base font-semibold">Favorite Traders Movements</p>
@@ -75,10 +72,7 @@ const NotificationsPage = () => {
         </div>
       </section>
 
-      <section
-        id="#traders-im-copying"
-        className="border-border-background flex flex-col gap-4 border-b p-4"
-      >
+      <section id="#traders-im-copying" className="-background flex flex-col gap-4 border-b p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">{`Traders I'm Copying Movements`}</p>
           <button className="text-primary">Activate All</button>
@@ -104,7 +98,7 @@ const NotificationsPage = () => {
         </div>
       </section>
 
-      <section id="#system" className="border-border-background flex flex-col gap-4 border-b p-4">
+      <section id="#system" className="-background flex flex-col gap-4 border-b p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">System</p>
           <button className="text-primary">Activate All</button>
@@ -117,7 +111,7 @@ const NotificationsPage = () => {
         <SettingsToggle label="About to be Liquidated" />
       </section>
 
-      <section id="#channels" className="border-border-background flex flex-col gap-4 border-b p-4">
+      <section id="#channels" className="-background flex flex-col gap-4 border-b p-4">
         <div className="flex justify-between">
           <p className="text-base font-semibold">Channels</p>
           <button className="text-primary">Activate All</button>

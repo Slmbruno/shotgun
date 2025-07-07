@@ -29,7 +29,7 @@ const AdminTable = ({ status, title, filter }: Props) => {
   const { data } = useProposalsQuery({ status, sortingMode })
 
   return (
-    <div className="border-border bg-background-surface flex h-[450px] flex-1 flex-col gap-4 rounded-xl px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:rounded-[20px]">
+    <div className="bg-background-surface flex h-[450px] flex-1 flex-col gap-4 rounded-xl px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:rounded-[20px]">
       <div className="flex items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <div className="h-3 w-3 rounded-full" style={{ background: statusColor[status] }} />

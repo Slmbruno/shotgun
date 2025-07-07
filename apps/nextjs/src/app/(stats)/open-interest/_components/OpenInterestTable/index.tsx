@@ -219,12 +219,9 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                     {row.getVisibleCells().map((cell) => (
                       <td
                         key={cell.id}
-                        className={cn(
-                          "border-border flex min-w-[136px] flex-1 items-center truncate border",
-                          {
-                            ["justify-end"]: cell.column.id !== "Token",
-                          }
-                        )}
+                        className={cn("flex min-w-[136px] flex-1 items-center truncate border", {
+                          ["justify-end"]: cell.column.id !== "Token",
+                        })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>

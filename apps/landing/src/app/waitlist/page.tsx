@@ -94,7 +94,7 @@ const Waitlist = () => {
             </p>
           </div>
 
-          <div className="border-border mt-10 grid w-full grid-cols-3 rounded-xl border p-5 md:mt-14 md:mb-20">
+          <div className="mt-10 grid w-full grid-cols-3 rounded-xl border p-5 md:mt-14 md:mb-20">
             <div className="flex flex-col gap-5">
               <p className="text-xs font-medium md:text-lg">Position</p>
               <p className="text-muted-foreground text-xs lg:text-base">#0 - #100</p>

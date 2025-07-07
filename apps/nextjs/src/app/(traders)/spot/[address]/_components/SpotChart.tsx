@@ -334,7 +334,7 @@ const SpotChart = ({ query }: Props) => {
   }
 
   return (
-    <div className="border-border-background relative flex h-60 shrink-0 flex-col border-t p-4 lg:h-80 lg:border-none">
+    <div className="-background relative flex h-60 shrink-0 flex-col border-t p-4 lg:h-80 lg:border-none">
       <div className="flex justify-between">
         <div className="flex items-end gap-2 font-bold">
           <p id="label1"></p>

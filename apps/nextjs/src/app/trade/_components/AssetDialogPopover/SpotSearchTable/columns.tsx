@@ -44,7 +44,7 @@ export const columns = [
         <WatchlistButton data={row.original} />
 
         <Image
-          className="border-border mr-1.5 ml-3 size-4 rounded-full border"
+          className="mr-1.5 ml-3 size-4 rounded-full border"
           alt=""
           src={row.original.metadata.image ? row.original.metadata.image : undefined}
         />

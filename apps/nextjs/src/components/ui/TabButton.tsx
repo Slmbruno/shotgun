@@ -30,7 +30,7 @@ const TabButton = ({ active, children, secondary, ...props }: Props) => {
         "h-7 rounded-full border px-3 text-xs whitespace-nowrap",
         active
           ? "bg-background-surface3 text-primary border-transparent lg:font-semibold"
-          : "border-border hover:bg-[#34384E]"
+          : "hover:bg-[#34384E]"
       )}
     >
       {children}

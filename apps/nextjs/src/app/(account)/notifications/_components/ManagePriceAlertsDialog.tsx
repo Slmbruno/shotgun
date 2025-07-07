@@ -30,7 +30,7 @@ const ManagePriceAlertsDialog = () => {
           <DialogTitle>Select Token</DialogTitle>
         </DialogHeader>
 
-        <div className="border-border-secondary border-b px-4 py-3">
+        <div className="-secondary border-b px-4 py-3">
           <Input placeholder="Search for a Token" />
         </div>
 

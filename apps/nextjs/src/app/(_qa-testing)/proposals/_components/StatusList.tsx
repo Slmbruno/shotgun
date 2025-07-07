@@ -41,7 +41,7 @@ const StatusList = ({ filter, status, title }: Props) => {
   }, [data, filter])
 
   return (
-    <div className="border-border-background flex h-[630px] flex-1 flex-col gap-4 rounded-[20px] border px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)]">
+    <div className="-background flex h-[630px] flex-1 flex-col gap-4 rounded-[20px] border px-0 py-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)]">
       <div className="flex items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <div className="size-3 rounded-full" style={{ background: statusColor[status] }} />

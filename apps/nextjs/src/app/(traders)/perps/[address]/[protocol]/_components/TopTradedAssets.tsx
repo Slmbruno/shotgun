@@ -117,7 +117,7 @@ const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
                         alt="Bull"
                         width={20}
                         height={20}
-                        className="border-border size-5 rounded-full border"
+                        className="size-5 rounded-full border"
                       />
                     )}
                     <p

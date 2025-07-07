@@ -35,17 +35,13 @@ const OIStatsCards = ({ data, className }: Props) => {
               <Image
                 alt=""
                 src={PERPS_PROTOCOLS[data.protocol].image}
-                className="border-border size-4 rounded-full border"
+                className="size-4 rounded-full border"
               />
               <p>{PERPS_PROTOCOLS[data.protocol].name}</p>
             </>
           ) : (
             <>
-              <Image
-                src={data.token.image ?? ""}
-                alt=""
-                className="border-border size-4 rounded-full border"
-              />
+              <Image src={data.token.image ?? ""} alt="" className="size-4 rounded-full border" />
               <p>{data.token.denom}</p>
             </>
           )}

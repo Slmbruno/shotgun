@@ -209,7 +209,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                     name="amount"
                     render={({ field }) => (
                       <FormItem>
-                        <section className="border-border rounded-xl border p-4">
+                        <section className="rounded-xl border p-4">
                           <div className="mb-3 flex items-center justify-between">
                             <FormLabel className="text-xs font-semibold">Sending</FormLabel>
 
@@ -239,7 +239,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                                   <Image
                                     src="https://assets.coingecko.com/coins/images/4128/standard/solana.png?1718769756"
                                     alt=""
-                                    className="border-border size-6 shrink-0 rounded-full border"
+                                    className="size-6 shrink-0 rounded-full border"
                                   />
                                   SOL
                                 </div>
@@ -338,7 +338,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
 
 function waitingToast() {
   return toast.custom((t) => (
-    <div className="realtive bg-background text-foreground border-border w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
+    <div className="realtive bg-background text-foreground w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
       <div className="flex justify-between">
         <p className="text-base font-semibold">Waiting for transaction to complete</p>
 
@@ -368,7 +368,7 @@ function successToast(
   amount: number
 ) {
   return toast.custom((t) => (
-    <div className="realtive bg-background text-foreground border-border w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
+    <div className="realtive bg-background text-foreground w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
       <div className="flex justify-between">
         <div className="space-y-2">
           <p className="text-base font-semibold">

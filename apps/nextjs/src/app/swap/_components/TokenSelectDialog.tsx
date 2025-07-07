@@ -83,11 +83,7 @@ const TokenSelectDialog = ({
       <DialogTrigger className="bg-input hover:bg-secondary flex shrink-0 items-center justify-between gap-2 rounded-xl p-2">
         {token ? (
           <div className="flex items-center gap-2">
-            <Image
-              src={token.image}
-              alt=""
-              className="border-border size-6 shrink-0 rounded-full border"
-            />
+            <Image src={token.image} alt="" className="size-6 shrink-0 rounded-full border" />
             <p className="text-base font-semibold">{token.denom}</p>
           </div>
         ) : (
@@ -142,7 +138,7 @@ const TokenSelectDialog = ({
                   <Image
                     src={token.image ? decodeURIComponent(token.image) : undefined}
                     alt=""
-                    className="border-border size-4 shrink-0 rounded-full border"
+                    className="size-4 shrink-0 rounded-full border"
                   />
                   <p className="font-medium">{token.denom}</p>
                 </Button>
@@ -170,7 +166,7 @@ const TokenSelectDialog = ({
                       <Image
                         src={token.image}
                         alt=""
-                        className="border-border size-10 shrink-0 rounded-full border"
+                        className="size-10 shrink-0 rounded-full border"
                       />
 
                       <div className="text-start">

@@ -42,7 +42,7 @@ const FavoritesMenu = () => {
 
   if (!profile)
     return (
-      <div className="border-border grid h-full place-content-center border-t">
+      <div className="grid h-full place-content-center border-t">
         <LoginDialog />
       </div>
     )

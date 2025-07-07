@@ -71,7 +71,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
             />
           </div>
 
-          <div className="border-border w-full border-b">
+          <div className="w-full border-b">
             <MainTab
               activeTab={activeTab}
               className="w-fit"
@@ -118,7 +118,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
           />
         </div>
 
-        <div className="border-border w-full border-b">
+        <div className="w-full border-b">
           <MainTab
             activeTab={activeTab}
             className="w-fit"

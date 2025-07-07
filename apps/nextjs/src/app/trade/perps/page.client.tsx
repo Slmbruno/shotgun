@@ -918,7 +918,7 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
               </Select>
             </div>
           </div>
-          <div className="border-border grid grid-cols-3 gap-2 border-t p-2 text-xs">
+          <div className="grid grid-cols-3 gap-2 border-t p-2 text-xs">
             <div className="text-muted-foreground">Price</div>
             <div className="text-muted-foreground text-right">
               Size ({displayAsset === "base" ? coin : "USD"})
@@ -955,7 +955,7 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
             ))}
           </div>
           {spread > 0 && (
-            <div className="border-border grid grid-cols-3 justify-center gap-4 border-t border-b px-3 py-2 text-center text-xs">
+            <div className="grid grid-cols-3 justify-center gap-4 border-t border-b px-3 py-2 text-center text-xs">
               <div className="text-right">Spread</div>
               <div>
                 {new Intl.NumberFormat("en-US", {
@@ -1162,7 +1162,7 @@ export default function TradeClient() {
               })}
             </Card>
             <div className="flex flex-col gap-1">
-              <Card className="border-border flex shrink-0 items-center gap-10 overflow-hidden border-y px-5 py-[10px]">
+              <Card className="flex shrink-0 items-center gap-10 overflow-hidden border-y px-5 py-[10px]">
                 <AssetDialogPopover selectedTab={TraderType.PERPS} onSelect={setSelectedAsset}>
                   <button className="inline-flex h-full min-w-[120px] items-center justify-start gap-2.5">
                     <img className="size-8" src={getAssetLogoHyperliquid(derivedAsset.name)} />
@@ -1272,7 +1272,7 @@ export default function TradeClient() {
         </div>
       ) : (
         <div>
-          <Card className="border-border flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
+          <Card className="flex shrink-0 items-center gap-4 overflow-hidden border-y px-5 py-[10px]">
             <div className="flex-1">
               <AssetDialogPopover selectedTab={TraderType.PERPS} onSelect={setSelectedAsset}>
                 <button className="inline-flex min-w-[120px] items-center justify-start gap-2">
@@ -1307,7 +1307,7 @@ export default function TradeClient() {
         </div>
       )}
       {/* mobile navigation bar */}
-      <div className="border-border bg-background fixed inset-x-0 bottom-0 flex justify-between border-t lg:hidden">
+      <div className="bg-background fixed inset-x-0 bottom-0 flex justify-between border-t lg:hidden">
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
@@ -1330,7 +1330,7 @@ export default function TradeClient() {
         </button>
       </div>
       {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
-        <div className="bg-background border-border fixed bottom-10 left-[50%] flex -translate-x-[50%] items-center gap-4 rounded border p-2 lg:bottom-4">
+        <div className="bg-background fixed bottom-10 left-[50%] flex -translate-x-[50%] items-center gap-4 rounded border p-2 lg:bottom-4">
           <Label htmlFor="force-test" className="text-sm">
             Force test wallet
           </Label>{" "}

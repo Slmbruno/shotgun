@@ -42,7 +42,7 @@ const ImagesStack = ({ className = "", threshold = 5, images }: Props) => {
       {firstImagesToShow.map((img, index) => (
         <ImageIcon key={index} src={img} index={index} />
       ))}
-      <div className="border-border bg-border -ml-[6px] flex size-[14px] items-center justify-center rounded-full border text-[8px] font-light">
+      <div className="bg-border -ml-[6px] flex size-[14px] items-center justify-center rounded-full border text-[8px] font-light">
         {additionalImagesCount}
       </div>
     </div>

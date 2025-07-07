@@ -50,7 +50,7 @@ const PerpsCard = ({ data }: Props) => {
   }
 
   return (
-    <div className="border-border flex items-center border-b" onClick={handleRowClick}>
+    <div className="flex items-center border-b" onClick={handleRowClick}>
       <div className="flex flex-1 flex-col truncate px-2 py-2.5">
         <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
           <UserAvatar

@@ -64,7 +64,7 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
         <DialogBody className="gap-3">
           <div className="space-y-2">
             <p className="text-muted-foreground text-base">Wallet Address</p>
-            <div className="border-border flex justify-between rounded-md border p-2">
+            <div className="flex justify-between rounded-md border p-2">
               {wallet.address} <CopyButton text={wallet.address} />
             </div>
           </div>
@@ -86,7 +86,7 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
                 )}
               </Button>
             </div>
-            <div className="border-border flex justify-between rounded-md border p-2">
+            <div className="flex justify-between rounded-md border p-2">
               {showPrivateKey ? data : DEFAULT_PK} <CopyButton text={data ?? ""} />
             </div>
           </div>

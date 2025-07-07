@@ -79,7 +79,7 @@ const WatchlistBar = () => {
   })
 
   return (
-    <div className="border-border bg-foreground/[0.01] flex items-center gap-1.5 border-y px-6 py-2">
+    <div className="bg-foreground/[0.01] flex items-center gap-1.5 border-y px-6 py-2">
       <div className="flex items-center gap-1">
         <button
           disabled
@@ -234,7 +234,7 @@ function SpotTradingPage() {
                         alt=""
                         width={36}
                         height={36}
-                        className="border-border absolute-center size-9 rounded-full border"
+                        className="absolute-center size-9 rounded-full border"
                       />
                       {token?.pool.market && (
                         <>
@@ -249,7 +249,7 @@ function SpotTradingPage() {
                           <Image
                             alt=""
                             src={marketImageMap[getMarketDef(token.pool.market)]}
-                            className="border-border absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
+                            className="absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
                           />
                         </>
                       )}
@@ -403,7 +403,7 @@ function SpotTradingPage() {
                         alt=""
                         width={12}
                         height={12}
-                        className="border-border size-3 shrink-0 rounded-full border"
+                        className="size-3 shrink-0 rounded-full border"
                       />
                       {formatCurrency(token?.pool.global_fees, { abbreviate: true })}
                     </div>
@@ -502,7 +502,7 @@ function SpotTradingPage() {
           </section>
 
           <section id="right" className="flex min-h-0 w-[364px] flex-col gap-1">
-            <div className="bg-card border-border col-span-4 flex rounded-md border py-2">
+            <div className="bg-card col-span-4 flex rounded-md border py-2">
               <div className="flex-1 space-y-1 px-2 text-center">
                 <p className="text-muted-foreground">Bought</p>
                 <Cell value={walletStats.bought} />
@@ -667,7 +667,7 @@ function SpotTradingPage() {
 
                   <div className="flex flex-col gap-2 px-3 py-4">
                     <div className="space-y-2">
-                      <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                      <div className="bg-card text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
                         <div className="flex items-center gap-1">
                           <File className="size-3" />
                           <p>CA: {tokenAddress.slice(0, 26)}...</p>
@@ -675,7 +675,7 @@ function SpotTradingPage() {
                         <CopyButton text={tokenAddress} />
                       </div>
 
-                      <div className="bg-card border-border text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                      <div className="bg-card text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
                         <div className="flex items-center gap-1">
                           <File className="size-3" />
                           <p>DA: {token?.pool.dev_address?.slice(0, 26)}...</p>
@@ -729,7 +729,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
         <div className="flex flex-col gap-4 px-3 py-4">
           <div className="grid grid-cols-4 gap-2">
             <button
-              className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+              className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
                 "border-foreground/60": timeframe === "5m",
               })}
               onClick={() => setTimeframe("5m")}
@@ -749,7 +749,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
             </button>
             <button
               onClick={() => setTimeframe("1h")}
-              className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+              className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
                 "border-foreground/60": timeframe === "1h",
               })}
             >
@@ -767,7 +767,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
             </button>
             <button
               onClick={() => setTimeframe("6h")}
-              className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+              className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
                 "border-foreground/60": timeframe === "6h",
               })}
             >
@@ -785,7 +785,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
             </button>
             <button
               onClick={() => setTimeframe("24h")}
-              className={cn("border-border hover:bg-accent rounded-md border p-1.5 text-center", {
+              className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
                 "border-foreground/60": timeframe === "24h",
               })}
             >

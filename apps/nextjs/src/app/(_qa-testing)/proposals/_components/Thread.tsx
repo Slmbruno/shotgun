@@ -24,8 +24,8 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
 
   return (
     <div
-      className={`border-background-surface1 bg-background-surface hover:border-border flex flex-col gap-5 rounded-2xl border border-transparent p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:gap-6 lg:rounded-[20px] ${
-        !detailed ? "hover:border-border cursor-pointer" : ""
+      className={`border-background-surface1 bg-background-surface hover: flex flex-col gap-5 rounded-2xl border border-transparent p-4 shadow-[0_1px_3px_1px_rgb(17,20,34,15%),0_1px_2px_rgba(17,20,34,0.3)] lg:gap-6 lg:rounded-[20px] ${
+        !detailed ? "hover: cursor-pointer" : ""
       }`}
       onClick={onThreadClick}
     >
@@ -70,7 +70,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
         <div className="flex items-center justify-end gap-2">
           <p className="text-muted-foreground text-xs">Reported address:</p>
 
-          <div className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
+          <div className="-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
             <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
             <CopyButton size={14} text={address} />
           </div>
@@ -87,7 +87,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
             <p className="text-muted-foreground text-xs">Proposed by:</p>
 
             <div
-              className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1"
+              className="-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1"
               onClick={() => copyClipboard(creator)}
             >
               <p className="text-muted-foreground text-xs">{formatAddress(creator)}</p>

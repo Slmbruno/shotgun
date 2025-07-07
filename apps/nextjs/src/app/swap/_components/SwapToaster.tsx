@@ -103,7 +103,7 @@ export function txToaster(
 
 export function txSubmittedToaster(hash: string) {
   return toast.custom((t) => (
-    <div className="bg-muted text-foreground border-border relative w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
+    <div className="bg-muted text-foreground relative w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
       <div className="flex justify-between">
         <div className="space-y-2">
           <p className="text-base font-semibold">Transaction Submitted</p>
@@ -139,7 +139,7 @@ export function txSubmittedToaster(hash: string) {
 
 export function txFailedToaster(hash: string) {
   return toast.custom((t) => (
-    <div className="bg-muted text-foreground border-border relative w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
+    <div className="bg-muted text-foreground relative w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
       <div className="flex justify-between">
         <div className="space-y-2">
           <p className="text-base font-semibold">Transaction Failed</p>
@@ -175,7 +175,7 @@ export function txFailedToaster(hash: string) {
 
 export function txInvalidWalletsToaster(invalidWallets: { address: string; error: string }[]) {
   return toast.custom((t) => (
-    <div className="bg-muted text-foreground border-border relative w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
+    <div className="bg-muted text-foreground relative w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
       <div className="flex justify-between">
         <div className="space-y-2">
           <p className="text-base font-semibold">Transaction Failed</p>

@@ -30,7 +30,7 @@ function ExpandableCard({ className = "", tab, title, children, Icon }: Props) {
   return (
     <div
       className={cn(
-        "border-border-secondary flex flex-col overflow-clip rounded-xl border bg-white/[0.02]",
+        "-secondary flex flex-col overflow-clip rounded-xl border bg-white/[0.02]",
         isExpanded ? "min-h-0 flex-1" : "",
         className
       )}

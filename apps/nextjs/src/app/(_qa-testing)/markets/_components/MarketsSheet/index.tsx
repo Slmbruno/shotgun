@@ -89,7 +89,7 @@ const MarketsSheet = ({ data, isOpen, onClose }: Props) => {
                   ? (data.token.image ?? "")
                   : PERPS_PROTOCOLS[data.protocol].image
               }
-              className="border-border-secondary size-14 shrink-0 rounded-full border"
+              className="-secondary size-14 shrink-0 rounded-full border"
             />
             <div className="text-lg">
               <p>

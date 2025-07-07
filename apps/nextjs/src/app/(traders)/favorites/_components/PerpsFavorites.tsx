@@ -110,7 +110,7 @@ const PerpsFavorites = () => {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
-      <div className="border-border flex justify-between border-y p-2">
+      <div className="flex justify-between border-y p-2">
         <Drawer>
           <DrawerTrigger asChild>
             <div className="flex items-center gap-2 p-2 text-sm font-medium">

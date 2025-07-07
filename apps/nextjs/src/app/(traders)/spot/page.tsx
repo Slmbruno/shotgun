@@ -89,7 +89,7 @@ const SpotTradersPage = () => {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="border-border flex items-center justify-between border-b p-2 lg:p-0">
+      <div className="flex items-center justify-between border-b p-2 lg:p-0">
         <p className="p-2 font-medium">Spot Discovery</p>
 
         <div className="flex">

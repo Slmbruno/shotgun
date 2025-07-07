@@ -24,7 +24,7 @@ function TokenRow({ showHistory = false, tokenData, setHistory }: Props) {
         <Image
           src={tokenData.image_url !== "" ? tokenData.image_url : undefined}
           alt={tokenData.symbol}
-          className="border-border size-14 shrink-0 rounded-full border"
+          className="size-14 shrink-0 rounded-full border"
         />
 
         <div className="space-y-1 truncate">

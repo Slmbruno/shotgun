@@ -15,7 +15,7 @@ const badgeVariants = cva(
         positive: "bg-positive/10 text-positive-foreground",
         destructive: "bg-destructive/10 text-destructive-foreground",
         chart2: "bg-primary/10 text-primary",
-        outline: "text-foreground border-border border",
+        outline: "text-foreground border",
       },
       size: {
         sm: "px-1.5 py-0.5",

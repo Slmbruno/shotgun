@@ -63,7 +63,7 @@ const TraderInsights = ({ query }: Props) => {
       )}
 
       <div
-        className={cn("border-border relative flex items-center justify-between border-b p-4", {
+        className={cn("relative flex items-center justify-between border-b p-4", {
           "from-primary/[0.02] to-background/0 bg-gradient-to-r": isLongSentiment,
           "from-destructive/[0.02] to-background/0 bg-gradient-to-l": !isLongSentiment,
         })}

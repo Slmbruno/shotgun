@@ -60,7 +60,7 @@ function GroupSkeleton() {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <Skeleton className="border-border-secondary size-4 rounded-full border" />
+        <Skeleton className="-secondary size-4 rounded-full border" />
         <Skeleton className="h-5 w-20" />
       </div>
 

@@ -84,7 +84,7 @@ const SentimentTable = () => {
   return (
     <TableWrapper>
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="border-border border-b">
+        <div className="border-b">
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}

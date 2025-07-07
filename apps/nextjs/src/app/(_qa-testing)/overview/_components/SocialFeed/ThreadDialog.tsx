@@ -90,7 +90,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
           <VoteButtons comment={comment} />
         </div>
 
-        <div className="border-border-background flex flex-col border-y">
+        <div className="-background flex flex-col border-y">
           {commentAreaVisible ? (
             <form
               onSubmit={handleSubmit(onSubmit)}

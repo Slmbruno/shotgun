@@ -111,7 +111,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                             <Image
                               alt=""
                               src={entry.token.image ?? ""}
-                              className="border-border-secondary size-4 shrink-0 rounded-full border"
+                              className="-secondary size-4 shrink-0 rounded-full border"
                             />
                             <p className="text-muted-foreground">{entry.token.denom}</p>
                           </>
@@ -120,7 +120,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                             <Image
                               alt=""
                               src={PERPS_PROTOCOLS[entry.protocol].image}
-                              className="border-border-secondary size-4 shrink-0 rounded-full border"
+                              className="-secondary size-4 shrink-0 rounded-full border"
                             />
                             <p className="text-muted-foreground">
                               {PERPS_PROTOCOLS[entry.protocol].name}
@@ -158,7 +158,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                 .map((_, index) => (
                   <div key={index} className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Skeleton className="size-4 shrink-0 rounded-full border border-border-secondary" />
+                      <Skeleton className="size-4 shrink-0 rounded-full border -secondary" />
                       <Skeleton className="h-5 w-8" />
                     </div>
 

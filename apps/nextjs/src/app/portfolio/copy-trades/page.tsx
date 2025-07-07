@@ -47,7 +47,7 @@ const CopyTradingPage = () => {
       <div className="flex w-full flex-col-reverse justify-between lg:flex-row lg:items-center">
         <MainTab
           activeTab={activeTab}
-          className="border-border border-b lg:ml-4 lg:w-fit"
+          className="border-b lg:ml-4 lg:w-fit"
           onChange={(val) => setParams({ activeTab: val })}
           tabs={[
             { label: "CopyTrade", value: "copy-trade" },

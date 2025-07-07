@@ -27,7 +27,7 @@ const Header = ({
   isPaused: boolean
 }) => {
   return (
-    <div className="bg-card border-border flex items-center justify-between border-b py-3 pr-2 pl-4">
+    <div className="bg-card flex items-center justify-between border-b py-3 pr-2 pl-4">
       <div className="flex items-center gap-2">
         <h1 className="text-base font-medium">{title}</h1>
 
@@ -60,7 +60,7 @@ const Trench = ({ title, data, pageKey, trenchType }: Props) => {
   const { pause, resume, isPaused, isLoading } = useWebsocketClient()
 
   return (
-    <div className="border-border relative w-full overflow-hidden rounded-md border">
+    <div className="relative w-full overflow-hidden rounded-md border">
       <Header
         title={title}
         pageKey={pageKey}

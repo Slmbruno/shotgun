@@ -12,7 +12,7 @@ const BuySellWidget = ({ token }: { token?: TokenInfo }) => {
   const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
 
   return (
-    <div className="bg-card border-border col-span-4 flex flex-col rounded-md border">
+    <div className="bg-card col-span-4 flex flex-col rounded-md border">
       <div className="p-2">
         <TabSwitchV2
           role="buy-sell-tab-primary"

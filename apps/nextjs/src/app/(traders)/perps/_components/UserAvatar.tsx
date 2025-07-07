@@ -27,7 +27,7 @@ const UserAvatar = ({ address, hasOpenTrade, volume, size = 18 }: Props) => {
 
   return (
     <div
-      className="bg-foreground/[0.02] border-border relative grid shrink-0 place-content-center rounded-full border"
+      className="bg-foreground/[0.02] relative grid shrink-0 place-content-center rounded-full border"
       style={{ width: size, height: size }}
     >
       {isMyWallet ? (

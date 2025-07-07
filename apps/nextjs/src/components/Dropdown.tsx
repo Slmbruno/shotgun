@@ -22,13 +22,13 @@ const Dropdown = ({
   return (
     <div
       className={cn(
-        "border-border-secondary overflow-hidden rounded-xl border",
+        "-secondary overflow-hidden rounded-xl border",
         showDropdown ? "min-h-0 flex-1" : "" // apply flex-1 only when the dropdown is open
       )}
     >
       <header
         onClick={() => setShowDropdown(!showDropdown)}
-        className="border-border-background flex w-full cursor-pointer justify-between border-b bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-2"
+        className="-background flex w-full cursor-pointer justify-between border-b bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-2"
       >
         <p>{name}</p>
 

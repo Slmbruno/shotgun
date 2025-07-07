@@ -39,7 +39,7 @@ const TableWrapper = ({
   <div
     ref={ref}
     className={cn(
-      "bg-card border-border relative flex size-full flex-col overflow-auto border lg:rounded-md",
+      "bg-card relative flex size-full flex-col overflow-auto border lg:rounded-md",
       className
     )}
   >
@@ -75,7 +75,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "text-xxs border-border sticky top-0 z-10 border-b backdrop-blur-lg lg:text-sm lg:[&_th:first-child]:pl-6 lg:[&_th:last-child]:pr-6",
+      "text-xxs sticky top-0 z-10 border-b backdrop-blur-lg lg:text-sm lg:[&_th:first-child]:pl-6 lg:[&_th:last-child]:pr-6",
       className
     )}
     {...props}
@@ -217,7 +217,7 @@ const TableFooter = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "border-border flex items-center border-t px-4 py-1 text-xs whitespace-nowrap lg:px-4",
+          "flex items-center border-t px-4 py-1 text-xs whitespace-nowrap lg:px-4",
           showTotal ? "justify-between" : "justify-end",
           className
         )}
@@ -370,7 +370,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
     <tr
       ref={ref}
       className={cn(
-        "border-border hover:bg-accent w-full lg:border-b lg:[&_td:first-child]:pl-6 lg:[&_td:last-child]:pr-6",
+        "hover:bg-accent w-full lg:border-b lg:[&_td:first-child]:pl-6 lg:[&_td:last-child]:pr-6",
         className
       )}
       {...props}

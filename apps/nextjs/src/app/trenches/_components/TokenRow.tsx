@@ -74,7 +74,7 @@ export const SpotAvatar = ({
         alt=""
         src={marketImageMap[marketDef]}
         style={{ width: size / 3, height: size / 3 }}
-        className="border-border absolute right-0 bottom-0 z-10 shrink-0 rounded-full border-2"
+        className="absolute right-0 bottom-0 z-10 shrink-0 rounded-full border-2"
       />
 
       {image ? (
@@ -147,7 +147,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
         <div
           onMouseUp={handleClick}
           className={cn(
-            "border-border hover:bg-accent relative flex w-full cursor-pointer items-center gap-3 border-b px-4 py-3 transition-colors",
+            "hover:bg-accent relative flex w-full cursor-pointer items-center gap-3 border-b px-4 py-3 transition-colors",
             {
               // "via-primary/10 animate-wave bg-gradient-to-r from-transparent to-transparent":
               //   data.curve_percent === 100 && data.trench === TrenchType.GRADUATING,
@@ -314,7 +314,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                     <Image
                       alt=""
                       src={marketImageMap[marketDef]}
-                      className="border-border absolute-center size-4 shrink-0 rounded-full border-2"
+                      className="absolute-center size-4 shrink-0 rounded-full border-2"
                     />
                     <CurveIndicator
                       colors={colorMap[marketDef]}
@@ -345,7 +345,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                     <Image
                       alt=""
                       src={marketImageMap[marketDef]}
-                      className="absolute-center border-border size-4 shrink-0 rounded-full border-2"
+                      className="absolute-center size-4 shrink-0 rounded-full border-2"
                     />
                   </div>
                 </div>

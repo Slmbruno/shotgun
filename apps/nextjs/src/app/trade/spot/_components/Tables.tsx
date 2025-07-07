@@ -65,7 +65,7 @@ const Tables = ({ token }: Props) => {
 
   return (
     <TableWrapper className="flex min-h-0 flex-1 flex-col">
-      <div className="border-border flex items-center justify-between border-b">
+      <div className="flex items-center justify-between border-b">
         <MainTab
           role="perps-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit"

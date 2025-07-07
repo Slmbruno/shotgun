@@ -12,7 +12,7 @@ const BullsVSBearsCard = ({ data }: Props) => {
     (data.long_total_count * 100) / (data.long_total_count + data.short_total_count)
 
   return (
-    <div className="border-border-secondary border-y px-4 py-3 lg:py-4">
+    <div className="-secondary border-y px-4 py-3 lg:py-4">
       <div className="flex w-full items-center justify-between">
         <p className="text-positive whitespace-nowrap">
           BULLS <span className="text-foreground">{formatPercentage(longPercentage)}</span>

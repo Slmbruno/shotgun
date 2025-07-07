@@ -374,7 +374,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     <>
       <Separator />
 
-      <div className="border-border flex items-center justify-between border-b">
+      <div className="flex items-center justify-between border-b">
         <UnderlineTab
           disabled
           activeTab={filterTab}
@@ -450,7 +450,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
                     alt=""
                     width={16}
                     height={16}
-                    className="border-border size-4 shrink-0 rounded-full border"
+                    className="size-4 shrink-0 rounded-full border"
                   />
                   {amountValue}
                 </Button>

@@ -30,7 +30,7 @@ const Identicon = ({ string, size = 28, className, simple = false }: Props) => {
   return (
     <div
       style={{ height: size, width: size, color: color }}
-      className={cn("border-border relative grid place-content-center rounded border", className)}
+      className={cn("relative grid place-content-center rounded border", className)}
     >
       <div style={{ height: size, width: size, backgroundColor: color, opacity: 0.1 }} />
 

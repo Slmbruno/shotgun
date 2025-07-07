@@ -39,7 +39,7 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const dialogVariants = cva(
   cn(
-    "border-border absolute-center bg-background from-background/0 to-foreground/[0.04] fixed z-50 flex w-full flex-col gap-4 border bg-gradient-to-b shadow-lg duration-200 sm:rounded-lg",
+    "absolute-center bg-background from-background/0 to-foreground/[0.04] fixed z-50 flex w-full flex-col gap-4 border bg-gradient-to-b shadow-lg duration-200 sm:rounded-lg",
     "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-center data-[state=open]:slide-in-from-center"
   ),
   {
@@ -88,10 +88,7 @@ DialogContent.displayName = DialogPrimitive.Content.displayName
 
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(
-      "border-border flex flex-col space-y-1.5 border-b p-3 text-center sm:text-left",
-      className
-    )}
+    className={cn("flex flex-col space-y-1.5 border-b p-3 text-center sm:text-left", className)}
     {...props}
   />
 )
@@ -103,10 +100,7 @@ const DialogBody = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement
 DialogBody.displayName = "DialogBody"
 
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={cn("border-border flex space-x-3 border-t p-3 lg:justify-end", className)}
-    {...props}
-  />
+  <div className={cn("flex space-x-3 border-t p-3 lg:justify-end", className)} {...props} />
 )
 DialogFooter.displayName = "DialogFooter"
 

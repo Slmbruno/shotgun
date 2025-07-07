@@ -128,7 +128,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
 
   return (
     <div className="flex h-full flex-col">
-      {/* <div className="flex gap-2 border-b border-border-background p-3">
+      {/* <div className="flex gap-2 border-b -background p-3">
         {tabs.map((tab) => (
           <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
             {tab}

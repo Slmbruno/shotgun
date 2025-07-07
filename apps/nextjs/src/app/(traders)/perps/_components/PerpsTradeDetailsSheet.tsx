@@ -54,7 +54,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <SheetDescription />
           </SheetHeader>
 
-          <div className="border-border flex w-full justify-between border-y px-4 py-3">
+          <div className="flex w-full justify-between border-y px-4 py-3">
             <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2">
               <EntryCell trade={trade} />
 
@@ -90,7 +90,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
           <MainTab
             role="perps-trade-details-sheet-tab"
-            className="border-border mt-2 border-b"
+            className="mt-2 border-b"
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={tabs.map((tab) => ({ value: tab, label: tab }))}

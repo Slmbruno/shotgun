@@ -47,7 +47,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
   }
 
   return (
-    <div className="bg-background border-border from-background/0 to-foreground/[0.04] w-lg overflow-clip rounded-xl border bg-gradient-to-b p-3">
+    <div className="bg-background from-background/0 to-foreground/[0.04] w-lg overflow-clip rounded-xl border bg-gradient-to-b p-3">
       <div className="">
         <h3 className="text-lg font-semibold">Advanced Settings</h3>
         <p className="text-muted-foreground text-sm">

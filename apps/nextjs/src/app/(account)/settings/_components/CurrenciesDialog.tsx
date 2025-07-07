@@ -38,7 +38,7 @@ const CurrenciesDialog = ({ selectedCurrency, onChange, onSubmit }: Props) => {
               src={CURRENCIES[selectedCurrency.denom]?.image ?? ""}
               height={18}
               width={18}
-              className="border-border rounded-full border"
+              className="rounded-full border"
             />
           )}
           {selectedCurrency?.denom}
@@ -125,7 +125,7 @@ function CurrencyButton({
         width={20}
         height={20}
         src={CURRENCIES[currency.denom]?.image ?? ""}
-        className="border-border size-5 shrink-0 rounded-full border"
+        className="size-5 shrink-0 rounded-full border"
       />
       {currency.denom}
     </Button>

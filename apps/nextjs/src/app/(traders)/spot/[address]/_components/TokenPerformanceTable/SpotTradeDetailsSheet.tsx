@@ -65,7 +65,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
             <SheetDescription />
           </SheetHeader>
 
-          <div className="border-border flex items-center justify-between border-y px-4 py-3">
+          <div className="flex items-center justify-between border-y px-4 py-3">
             <div className="flex items-center gap-1.5">
               <Image
                 alt=""
@@ -117,7 +117,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
           <MainTab
             role="spot-trade-details-sheet-tab"
-            className="border-border mt-2 border-b"
+            className="mt-2 border-b"
             activeTab={activeTab}
             onChange={setActiveTab}
             tabs={tabs.map((tab) => ({ value: tab, label: tab }))}

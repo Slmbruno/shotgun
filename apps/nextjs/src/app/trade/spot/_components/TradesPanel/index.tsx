@@ -99,8 +99,8 @@ const TradesPanel = ({ tokenAddress, poolAddress }: Props) => {
   })
 
   return (
-    <div className="border-border flex h-full w-[310px] flex-col border-l">
-      <div className="border-border flex items-center gap-2 border-b px-3 py-2.5">
+    <div className="flex h-full w-[310px] flex-col border-l">
+      <div className="flex items-center gap-2 border-b px-3 py-2.5">
         <p>Trades</p>
 
         <WebsocketStatusButton isPaused={isPaused} />

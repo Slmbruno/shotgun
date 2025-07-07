@@ -39,7 +39,7 @@ const NotificationsDialog = () => {
         </PopoverTrigger>
 
         <PopoverContent align="end" className="text-destructive-focus w-96!">
-          <header className="border-border-background flex items-center justify-between gap-3 border-b px-4 py-3">
+          <header className="-background flex items-center justify-between gap-3 border-b px-4 py-3">
             <div className="flex gap-3">
               <Bell size={16} className="stroke-primary" />
 

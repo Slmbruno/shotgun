@@ -273,7 +273,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
           <div className="mt-6 flex items-center justify-end gap-2">
             <p className="text-muted-foreground text-xs font-medium">Proposed by:</p>
 
-            <div className="border-border-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
+            <div className="-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
               <p className="text-muted-foreground text-xs">{formatAddress(activeWallet ?? "")}</p>
               <CopyButton size={14} text={activeWallet ?? ""} />
             </div>

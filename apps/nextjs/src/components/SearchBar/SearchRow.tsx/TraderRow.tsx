@@ -54,7 +54,7 @@ export function TraderRow({ data, showHistory = false, onClose, setHistory }: Pr
                   : PERPS_PROTOCOLS[data.protocol].image
               }
               alt={data.protocol}
-              className="border-border size-3 shrink-0 rounded-full border"
+              className="size-3 shrink-0 rounded-full border"
             />
           </div>
         </div>

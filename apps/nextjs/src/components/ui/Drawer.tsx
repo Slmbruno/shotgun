@@ -54,10 +54,7 @@ DrawerContent.displayName = "DrawerContent"
 
 const DrawerHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(
-      "border-border flex items-center gap-2 border-b px-4 py-3.5 text-left",
-      className
-    )}
+    className={cn("flex items-center gap-2 border-b px-4 py-3.5 text-left", className)}
     {...props}
   />
 )

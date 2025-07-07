@@ -49,7 +49,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         <Image
-          className="border-border size-14 rounded-full border"
+          className="size-14 rounded-full border"
           alt=""
           src={row.original.metadata.image ? row.original.metadata.image : undefined}
         />

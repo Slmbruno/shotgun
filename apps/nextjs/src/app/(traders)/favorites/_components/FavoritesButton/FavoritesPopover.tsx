@@ -90,10 +90,10 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
 
   return (
     <>
-      <p className="border-border border-b px-3 py-2 text-xs font-medium">Saved In</p>
+      <p className="border-b px-3 py-2 text-xs font-medium">Saved In</p>
 
       {lists.length > 5 && (
-        <div className="border-border border-b p-2">
+        <div className="border-b p-2">
           <Input
             placeholder="Search for a list"
             prefix={<Search className="size-4" />}
@@ -122,7 +122,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
         }}
       />
 
-      <div className="border-border flex items-center justify-between border-y py-1 pr-1 pl-3">
+      <div className="flex items-center justify-between border-y py-1 pr-1 pl-3">
         <div className="flex items-center gap-1.5">
           <Star size={16} className="stroke-muted-foreground" />
           <p className="text-xs font-medium">My Favorites Lists</p>
@@ -146,7 +146,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
         ))}
       </div>
 
-      <div className="border-border border-t p-2">
+      <div className="border-t p-2">
         <Button variant="secondary" className="w-full" onClick={handleSave}>
           Save
         </Button>
