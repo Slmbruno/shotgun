@@ -24,7 +24,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { marketLabelMap, TrenchData, TrenchType } from "@shotgun/types/trenches"
 import { cn, getTimeDifference } from "@shotgun/utils"
-import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import CurveIndicator from "./CurveIndicator"
@@ -170,7 +170,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
               <div className="space-y-0.5 truncate">
                 <div className="flex items-center gap-1 truncate">
                   <p className="truncate text-base">
-                    {data.symbol}{" "}
+                    {data.symbol ?? formatAddress(data.token_address)}{" "}
                     <span className="text-muted-foreground truncate">{data.name}</span>
                   </p>
                   <CopyButton text={data.token_address} size={12} />
