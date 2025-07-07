@@ -81,8 +81,10 @@ type TableTab = (typeof tableTabs)[number]["key"]
 const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void }) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
-  const [userFills, setUserFills] = useState<hl.WsUserFills>()
-  const [userFundings, setUserFundings] = useState<hl.WsUserFundings>()
+  const userFills = useHyperliquidStore((state) => state.userFills)
+  const userFundings = useHyperliquidStore((state) => state.userFundings)
+  const setUserFills = useHyperliquidStore((state) => state.actions.setUserFills)
+  const setUserFundings = useHyperliquidStore((state) => state.actions.setUserFundings)
 
   const accountQuery = useGetUserAccountQuery(apiBaseUrl)
   const userAddress = useHyperliquidAddressWithFallback()
@@ -97,7 +99,7 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
     return () => {
       void sub.then((sub) => sub.unsubscribe())
     }
-  }, [userAddress])
+  }, [setUserFills, userAddress])
 
   useEffect(() => {
     const sub = subscriptionClient.userFundings({ user: userAddress }, (data) => {
@@ -107,7 +109,7 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
     return () => {
       void sub.then((sub) => sub.unsubscribe())
     }
-  }, [userAddress])
+  }, [setUserFundings, userAddress])
 
   const computedPositions = useComputePositions(webData2)
 

@@ -30,7 +30,7 @@ const STATIC_ARRAY: hl.WsUserFills["fills"] = []
 
 const columnHelper = createColumnHelper<hl.WsUserFills["fills"][number]>()
 
-export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills }) {
+export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills | null }) {
   const { formatCurrency } = useCurrencyFormatter()
 
   const columns = useMemo(() => {
