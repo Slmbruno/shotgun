@@ -29,7 +29,7 @@ export const marketLabelMap: Record<Market, string> = {
   raydium: "Raydium",
   "raydium-launchpad": "Raydium Launchpad",
   "raydium-cpmm": "Raydium CPMM",
-  "raydium-launchpad-bonk": "Raydium Launchpad Bonk",
+  "raydium-launchpad-bonk": "Bonk Launchpad",
   meteora: "Meteora",
   "meteora-curve": "Meteora Curve",
   "meteora-dyn": "Meteora Dyn",
