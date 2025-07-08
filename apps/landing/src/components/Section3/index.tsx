@@ -2,10 +2,12 @@ import React from "react"
 import Image from "next/image"
 import { Clock, Copy, Crosshair, Currency, EyeOff, Zap } from "lucide-react"
 
-import { WaitlistButton } from "../Hero"
+import AuthDialog from "../AuthDialog"
+import Button from "../ui/Button"
+import { DialogTrigger } from "../ui/Dialog"
 import { FeatureCard } from "./FeatureCard"
 
-const Section3 = () => {
+const Section3 = ({ referralCode }: { referralCode?: string }) => {
   return (
     <>
       <section className="mx-auto flex w-full max-w-6xl flex-col">
@@ -58,7 +60,7 @@ const Section3 = () => {
       </section>
 
       <section className="relative mx-auto flex w-full max-w-6xl flex-col px-8 lg:px-32 xl:px-0">
-        <div className="bg-primary lf:jus relative flex w-full flex-col gap-7 overflow-clip rounded-md px-8 py-7 pb-24 text-center text-black md:flex-row md:overflow-visible md:px-8 md:pt-36 md:pb-11 md:text-start lg:px-11 xl:gap-0 xl:gap-20 xl:px-[70px] xl:py-20 xl:pt-48 xl:pb-20">
+        <div className="bg-primary relative flex w-full flex-col gap-7 overflow-clip rounded-md px-8 py-7 pb-24 text-center text-black md:flex-row md:overflow-visible md:px-8 md:pt-36 md:pb-11 md:text-start lg:px-11 xl:gap-0 xl:gap-20 xl:px-[70px] xl:py-20 xl:pt-48 xl:pb-20">
           <Image
             alt="logo"
             src="/Shotgun.Fun_Shotgun.png"
@@ -80,7 +82,13 @@ const Section3 = () => {
               <span className="font-bold">Zero effort, real gains.</span>
             </p>
 
-            <WaitlistButton className="bg-black text-white" />
+            <AuthDialog referralCode={referralCode}>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="w-fit bg-black! text-white!">
+                  JOIN NOW
+                </Button>
+              </DialogTrigger>
+            </AuthDialog>
           </div>
         </div>
       </section>

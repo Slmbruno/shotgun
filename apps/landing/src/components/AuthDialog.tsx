@@ -51,7 +51,8 @@ const AuthDialog = ({ children, referralCode, type = "login" }: Props) => {
             {dialogType === "register" ? "Sign Up" : "Login"}
           </DialogTitle>
           <DialogDescription className="text-muted-foreground text-center">
-            Login to access the most exciting web3 trading terminal.
+            {dialogType === "register" ? "Create an account" : "Login"} to access the most exciting
+            web3 trading terminal.
           </DialogDescription>
         </DialogHeader>
 
@@ -99,11 +100,21 @@ const AuthDialog = ({ children, referralCode, type = "login" }: Props) => {
 
         <div className="text-muted-foreground mb-5 text-center opacity-60">
           By creating an account, you agree to Shotgun.fun's{" "}
-          <a className="underline" target="_blank" rel="noopener noreferrer" href="/privacy-policy">
+          <a
+            className="hover:text-foreground! underline!"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="/privacy-policy"
+          >
             Privacy Policy
           </a>{" "}
           and{" "}
-          <a className="underline" target="_blank" rel="noopener noreferrer" href="/terms-of-use">
+          <a
+            className="hover:text-foreground! underline!"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="/terms-of-use"
+          >
             Terms of Service
           </a>{" "}
         </div>

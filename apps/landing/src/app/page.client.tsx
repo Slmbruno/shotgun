@@ -43,9 +43,9 @@ function HomePageClient({ referralCode }: { referralCode?: string }) {
       )}
 
       <Hero referralCode={referralCode} />
-      <Section1 />
+      <Section1 referralCode={referralCode} />
       <Section2 />
-      <Section3 />
+      <Section3 referralCode={referralCode} />
 
       <section className="relative mx-auto flex w-full max-w-6xl flex-col px-4 lg:px-0 lg:py-14">
         <div className="flex flex-col gap-10">
@@ -74,7 +74,7 @@ function HomePageClient({ referralCode }: { referralCode?: string }) {
                 alt="Newbie Cat"
                 className="peer w-[240px] hover:grayscale-0 lg:w-[272px] lg:grayscale"
               />
-              <Tag name="NEWBIE" />
+              <Tag name="THE NEWBIE" />
             </div>
 
             <div className="relative flex shrink-0 flex-col items-center">

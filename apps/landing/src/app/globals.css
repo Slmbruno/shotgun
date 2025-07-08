@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
   --accent: hsla(0 0% 98% / 0.04);
@@ -84,20 +85,10 @@
   --color-gradient-stops: var(--gradient-stops);
 }
 
-/*
-  If we ever want to remove these styles, we need to add an explicit border color utility to any element that depends on these defaults.
-*/
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-@layer base {
   body {
     @apply bg-background text-foreground text-sm;
   }

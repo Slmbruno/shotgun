@@ -1,7 +1,6 @@
 import React from "react"
-import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Mouse, User2 } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Mouse, Sparkles, User2 } from "lucide-react"
 
 import { useWaitingListQuery } from "~/hooks"
 
@@ -80,11 +79,12 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
 
       <main className="relative m-auto flex w-full max-w-6xl flex-col gap-5 px-10 text-center md:gap-7 md:text-left lg:gap-8">
         {/* <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]"> */}
-        {/* <div className="from-primary/20 animate-border shadow-primary/10 mb-10 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg">
-          <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 font-medium">
-            Built for insiders. Unlocked for you. <Sparkles className="stroke-primary" />
+
+        <div className="from-primary/20 animate-border shadow-primary/10 mb-8 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg">
+          <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 text-lg font-medium">
+            Built for insiders. Unlocked for you. <Sparkles className="stroke-primary size-4" />
           </div>
-        </div> */}
+        </div>
 
         <h1 className="font-funnel text-primary text-[16vw] leading-none font-semibold whitespace-nowrap md:text-[10vw] lg:text-[7vw]">
           <span className="text-foreground">Trade</span> <br /> Like a Pro
@@ -103,24 +103,6 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
             </DialogTrigger>
           </AuthDialog>
         )}
-
-        <div className="mt-10 w-fit space-y-3.5">
-          <div className="from-primary/20 animate-border shadow-primary/10 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg">
-            <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 font-medium">
-              <p className="text-lg">Backed by</p>
-              <Image
-                src="/pulsar-logo-default.svg"
-                alt="pulsar-logo"
-                className="cursor-pointer"
-                width={100}
-                height={28}
-              />
-            </div>
-          </div>
-          <p className="text-foreground/30 w-full text-center text-xs">
-            *Kidding. We also built Pulsar.Finance.
-          </p>
-        </div>
       </main>
 
       <footer className="relative mt-auto flex w-full items-end justify-between gap-[24px]">

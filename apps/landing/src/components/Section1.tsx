@@ -1,9 +1,11 @@
 import React from "react"
 import Image from "next/image"
 
-import { WaitlistButton } from "./Hero"
+import AuthDialog from "./AuthDialog"
+import Button from "./ui/Button"
+import { DialogTrigger } from "./ui/Dialog"
 
-const Section1 = () => {
+const Section1 = ({ referralCode }: { referralCode?: string }) => {
   return (
     <section className="relative mx-auto flex w-full flex-col">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-9 md:flex-row md:gap-14 md:px-10 lg:gap-16 lg:px-32 xl:gap-28 xl:px-0">
@@ -34,7 +36,13 @@ const Section1 = () => {
           </p>
 
           <div className="px-5">
-            <WaitlistButton />
+            <AuthDialog referralCode={referralCode}>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="w-fit">
+                  JOIN NOW
+                </Button>
+              </DialogTrigger>
+            </AuthDialog>
           </div>
         </div>
 
