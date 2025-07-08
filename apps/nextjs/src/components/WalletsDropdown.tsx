@@ -4,21 +4,31 @@ import { useEffect } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ChevronDown, Wallet } from "lucide-react"
+import useLocalStorageState from "use-local-storage-state"
 
+import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import usePortfolioBalances from "~/hooks/usePortfolioBalances"
 
 import { cn } from "@shotgun/utils"
-import { formatAmount } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { executionApiBaseUrl } from "~/constants"
-import { Separator } from "./ui"
+import { apiBaseUrl, executionApiBaseUrl } from "~/constants"
+import { env } from "~/env"
 import { buttonVariants } from "./ui/Button"
+import Checkbox from "./ui/Checkbox"
+import CopyButton from "./ui/CopyButton"
+import { Label } from "./ui/Label"
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/Popover"
+import Separator from "./ui/Separator"
 import WalletDropdownRow from "./WalletDropdownRow"
 
 const WalletsDropdown = () => {
+  const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force-test-wallet", {
+    defaultValue: false,
+  })
+
   const router = useRouter()
 
   const profile = useAccountStore((s) => s.profile)
@@ -27,6 +37,7 @@ const WalletsDropdown = () => {
   const { setPrimaryWallet, setActiveWallet } = useAccountStore((s) => s.actions)
 
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
+  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   const { totalWalletBalances } = usePortfolioBalances(
     wallets?.map((wallet) => wallet.address) ?? []
@@ -101,9 +112,31 @@ const WalletsDropdown = () => {
             ))}
           </div>
 
-          <button className="text-destructive button hover:bg-accent flex items-center gap-2 p-4">
-            <p> Hyperliquid wallet</p>
-          </button>
+          <div className="flex items-center justify-between gap-2 p-4">
+            <div>
+              <p>Hyperliquid Wallet</p>
+              {userAccountQuery.data && (
+                <div className="flex items-center gap-1">
+                  <p className="text-muted-foreground text-xs">
+                    {formatAddress(userAccountQuery.data.wallet.address)}
+                  </p>
+                  <CopyButton text={userAccountQuery.data.wallet.address} size={12} />
+                </div>
+              )}
+            </div>
+            {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
+              <div className="flex items-center gap-2">
+                <Label htmlFor="force-test" className="text-sm">
+                  Test wallet
+                </Label>{" "}
+                <Checkbox
+                  id="force-test"
+                  checked={forceTestWallet}
+                  onCheckedChange={(v) => setForceTestWallet(Boolean(v))}
+                />
+              </div>
+            )}
+          </div>
         </PopoverContent>
       </Popover>
     </div>

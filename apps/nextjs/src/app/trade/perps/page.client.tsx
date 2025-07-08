@@ -49,7 +49,6 @@ import {
   subscriptionClient,
 } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
 import { useHyperliquidStore } from "./hyperliquid-store"
 
 type TakeProfitStopLossState = {
@@ -884,45 +883,13 @@ export default function TradeClient() {
     defaultValue: "BTC",
   })
 
-  const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force-test-wallet", {
-    defaultValue: false,
-  })
-
   const [mobileView, setMobileView] = useState<"markets" | "trade">("markets")
 
   const [favoriteAssets] = usePerpsFavoriteAssets()
 
   const userAddress = useHyperliquidAddressWithFallback()
 
-  const setAllMids = useHyperliquidStore((state) => state.actions.setAllMids)
-  const setWebData2 = useHyperliquidStore((state) => state.actions.setWebData2)
-
   const isDesktop = useIsDesktop()
-
-  useEffect(() => {
-    const sub = subscriptionClient.webData2(
-      {
-        user: userAddress,
-      },
-      (data) => {
-        setWebData2(data)
-      }
-    )
-
-    return () => {
-      void sub.then((sub) => sub.unsubscribe())
-    }
-  }, [setWebData2, userAddress])
-
-  useEffect(() => {
-    const sub = subscriptionClient.allMids((data) => {
-      setAllMids(data.mids)
-    })
-
-    return () => {
-      void sub.then((sub) => sub.unsubscribe())
-    }
-  }, [setAllMids])
 
   const hyperliquidAssets = useHyperliquidAssets()
 
@@ -1169,18 +1136,6 @@ export default function TradeClient() {
           Trades
         </button>
       </div>
-      {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
-        <div className="bg-background fixed bottom-10 left-[50%] flex -translate-x-[50%] items-center gap-4 rounded border p-2 lg:bottom-4">
-          <Label htmlFor="force-test" className="text-sm">
-            Force test wallet
-          </Label>{" "}
-          <Checkbox
-            id="force-test"
-            checked={forceTestWallet}
-            onCheckedChange={(v) => setForceTestWallet(Boolean(v))}
-          />
-        </div>
-      )}
     </div>
   )
 }
