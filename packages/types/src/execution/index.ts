@@ -22,7 +22,7 @@ export type BlockchainRes = {
 
 type TokenMetadata = {
   address: string
-  decimals: number
+  decimals: number | null
   chain: string
   name: string
   denom: string

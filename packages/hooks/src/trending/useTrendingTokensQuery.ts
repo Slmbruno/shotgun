@@ -1,18 +1,24 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { TokenInfo, TrendingTokenTimeframe } from "@shotgun/types/trending"
+import { TrendingTokenInfo, TrendingTokenTimeframe } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
-const useTrendingTokensQuery = (baseUrl: string, timeframe: TrendingTokenTimeframe) => {
+type TrendingTokensQueryArgs = {
+  timeframe: TrendingTokenTimeframe
+  sortBy?: string
+}
+
+const useTrendingTokensQuery = (baseUrl: string, args: TrendingTokensQueryArgs) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<TokenInfo[]>({
-    queryKey: ["getTrendingTokens", timeframe],
+  return useQuery<TrendingTokenInfo[]>({
+    queryKey: ["getTrendingTokens", args.timeframe],
     queryFn: async () => {
       const url = new URL(`${baseUrl}/tokens/trending`)
 
-      url.searchParams.set("timeframe", timeframe)
+      url.searchParams.set("interval", args.timeframe)
+      args.sortBy && url.searchParams.set("sort_by", args.sortBy)
 
       const res = await fetch(url.toString(), {
         headers: {
@@ -24,7 +30,7 @@ const useTrendingTokensQuery = (baseUrl: string, timeframe: TrendingTokenTimefra
 
       return handleApiResponse(res)
     },
-    enabled: !!authToken && !!timeframe,
+    enabled: !!authToken && !!args.timeframe,
     retry: false,
   })
 }

@@ -18,7 +18,7 @@ export const columns = [
       <div className="flex items-center gap-2.5">
         <SpotAvatar
           address={row.original.metadata.address}
-          market={getMarketDef(row.original.pool.market ?? "")}
+          market={getMarketDef(row.original.pool.market)}
           percent={row.original.pool.curve_percent}
           token={row.original.metadata.address}
           image={row.original.metadata.image ?? undefined}
@@ -61,7 +61,7 @@ export const columns = [
     cell: ({ row }) => <p>{formatAmount(row.original.pool.txns, { decimals: 0 })}</p>,
   }),
   columnHelper.display({
-    header: "Volume",
+    header: "Volume 24h",
     cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
   }),
   columnHelper.display({

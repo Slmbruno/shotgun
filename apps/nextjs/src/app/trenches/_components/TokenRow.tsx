@@ -15,7 +15,7 @@ import {
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
-import BuyCell from "~/app/trending/_components/TokensTable/BuyCell"
+import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import { generateColorFromText } from "~/components/Identicon"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -220,13 +220,16 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
               </div>
 
               <BuyCell
-                address={data.token_address}
-                className="w-fit"
-                trenchType={data.curve_status}
                 pageKey={pageKey}
+                trenchType={data.curve_status}
                 isMigrating={
                   data.curve_status === CurveStatus.GRADUATING && data.curve_percent === 100
                 }
+                token={{
+                  address: data.token_address,
+                  symbol: data.symbol ?? "",
+                  decimals: data.decimals,
+                }}
               />
             </div>
 
@@ -388,7 +391,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
       </TooltipTrigger>
 
       <TooltipContent side="top" sideOffset={-36}>
-        {data.on_curve ? (
+        {data.curve_status !== CurveStatus.GRADUATED ? (
           <p className="text-primary">Bonding: {formatPercentage(data.curve_percent)}</p>
         ) : (
           <p>{marketLabelMap[data.market]}</p>

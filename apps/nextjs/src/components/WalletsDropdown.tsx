@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect } from "react"
+import Image from "next/image"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { ChevronDown, Wallet } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
@@ -24,12 +24,15 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/Popover"
 import Separator from "./ui/Separator"
 import WalletDropdownRow from "./WalletDropdownRow"
 
-const WalletsDropdown = () => {
+type Props = {
+  trading?: boolean
+  selectedWallet?: string
+}
+
+const WalletsDropdown = ({ trading }: Props) => {
   const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force-test-wallet", {
     defaultValue: false,
   })
-
-  const router = useRouter()
 
   const profile = useAccountStore((s) => s.profile)
   const activeWallets = useAccountStore((s) => s.activeWallets)
@@ -39,9 +42,13 @@ const WalletsDropdown = () => {
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
   const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
-  const { totalWalletBalances } = usePortfolioBalances(
+  const { totalWalletBalances, balancesByWallet } = usePortfolioBalances(
     wallets?.map((wallet) => wallet.address) ?? []
   )
+
+  const selectedWalletsBalances = activeWallets.reduce((acc, wallet) => {
+    return acc + (balancesByWallet[wallet]?.solAmount ?? 0)
+  }, 0)
 
   // TODO: this is a hack to set the primary wallet and active wallet when the user has no wallets
   useEffect(() => {
@@ -61,57 +68,81 @@ const WalletsDropdown = () => {
   }
 
   return (
-    <div className="border-input bg-background/[0.01] divide-input inline-flex h-9 -space-x-px rounded-lg lg:divide-x lg:border lg:shadow-xs rtl:space-x-reverse">
-      <button
-        onClick={() => router.push(`/my-wallet/${activeWallets[0]}`)}
-        className="flex items-center gap-2 rounded-none px-4 whitespace-nowrap shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10"
+    <Popover>
+      <PopoverTrigger
+        className={cn(
+          "hover:bg-accent flex h-fit shrink-0 items-center gap-2 rounded-md border px-3 py-2.5 text-xs whitespace-nowrap"
+        )}
       >
-        <div className="flex items-center gap-2">
-          <Wallet size={16} />
-          <p className="font-medium">{wallets.length}</p>
+        {trading ? (
+          <>
+            <Wallet size={16} className="stroke-muted-foreground" />
+            <p className="text-muted-foreground font-medium">{activeWallets.length}</p>
+            <div className="flex items-center gap-1">
+              <p className="font-medium">
+                {formatAmount(selectedWalletsBalances, { precision: 2 })} SOL
+              </p>
+            </div>
+          </>
+        ) : (
+          <>
+            <Wallet size={16} className="stroke-muted-foreground" />
+            <p className="text-muted-foreground font-medium">{activeWallets.length}</p>
 
-          <div className="hidden items-center lg:flex">
-            <p className="text-muted-foreground mx-2">·</p>
-            <p className="font-medium">
-              {formatAmount(totalWalletBalances.totalSolAmount, { precision: 3 })} SOL
-            </p>
-          </div>
-        </div>
-      </button>
+            <div className="flex items-center gap-1">
+              <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
+              <p className="font-medium">
+                {formatAmount(totalWalletBalances.totalSolAmount, { precision: 3 })} SOL
+              </p>
+            </div>
 
-      <Popover>
-        <PopoverTrigger
-          aria-label="Options"
-          className="grid place-content-center rounded-none shadow-none first:rounded-s-lg last:rounded-e-lg hover:bg-white/[0.02] focus-visible:z-10 lg:size-[34px]"
-        >
-          <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
-        </PopoverTrigger>
+            <Separator orientation="vertical" className="mx-2 h-3" />
 
-        <PopoverContent
-          className="ml-[20%] w-72 md:max-w-xs lg:ml-0"
-          side="bottom"
-          sideOffset={4}
-          align="end"
-        >
-          <div className="flex items-center justify-between py-1 pr-1 pl-3">
-            <p>Trading Wallets</p>
+            <div className="flex items-center gap-1">
+              <Image
+                src="/USD.png"
+                alt="USD"
+                width={12}
+                height={12}
+                className="rounded-full border"
+              />
+              <p className="text-xs font-medium text-red-500">
+                {formatAmount(totalWalletBalances.totalSolValue, { precision: 2 })}
+              </p>
+            </div>
+          </>
+        )}
+        <ChevronDown size={16} />
+      </PopoverTrigger>
 
-            <Link
-              href="/wallet-management"
-              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-primary!")}
-            >
-              Manage
-            </Link>
-          </div>
+      <PopoverContent
+        className="ml-[20%] w-72 md:max-w-xs lg:ml-0"
+        side="bottom"
+        sideOffset={4}
+        align="end"
+      >
+        {!trading && (
+          <>
+            <div className="flex items-center justify-between py-1 pr-1 pl-3">
+              <p className="text-xs font-medium">Trading Wallets</p>
 
-          <Separator />
+              <Link
+                href="/wallet-management"
+                className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-primary!")}
+              >
+                Manage
+              </Link>
+            </div>
 
-          <div>
-            {wallets.map((wallet) => (
-              <WalletDropdownRow key={wallet.id} wallet={wallet} />
-            ))}
-          </div>
+            <Separator />
+          </>
+        )}
 
+        {wallets.map((wallet, index) => (
+          <WalletDropdownRow key={index} wallet={wallet} />
+        ))}
+
+        {!trading && (
           <div className="flex items-center justify-between gap-2 p-4">
             <div>
               <p>Hyperliquid Wallet</p>
@@ -137,9 +168,9 @@ const WalletsDropdown = () => {
               </div>
             )}
           </div>
-        </PopoverContent>
-      </Popover>
-    </div>
+        )}
+      </PopoverContent>
+    </Popover>
   )
 }
 export default WalletsDropdown

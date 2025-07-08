@@ -1,6 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import BuySellDialog from "~/app/(traders)/_components/BuySellDialog"
+import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import { DateHeader } from "~/components/DateHeader"
 import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
@@ -11,6 +11,7 @@ import CopyButton from "~/components/ui/CopyButton"
 
 import { TradeActivity } from "@shotgun/types/spot"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 const columnHelper = createColumnHelper<TradeActivity>()
 
@@ -84,13 +85,15 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Actions",
-    cell: () => (
-      <div
-        className="text-muted-foreground flex items-center gap-3"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <BuySellDialog />
-      </div>
+    cell: ({ row }) => (
+      <BuyCell
+        pageKey={TPageKey.SPOT_ADDRESS}
+        token={{
+          address: row.original.token.token_address,
+          symbol: row.original.token.denom ?? "",
+          decimals: row.original.token.decimals,
+        }}
+      />
     ),
   }),
   columnHelper.display({

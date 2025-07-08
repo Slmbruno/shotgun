@@ -20,6 +20,7 @@ export type PortfolioToken = {
   total_transactions: number
   unrealized: number
   unrealized_roi: number
+  decimals: number | null
 }
 
 export type PortfolioSummary = {

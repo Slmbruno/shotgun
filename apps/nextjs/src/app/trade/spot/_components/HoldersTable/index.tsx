@@ -29,7 +29,7 @@ interface Props {
   address: string
 }
 
-const TopHoldersTable = ({ address }: Props) => {
+const HoldersTable = ({ address }: Props) => {
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -111,4 +111,4 @@ const TopHoldersTable = ({ address }: Props) => {
   )
 }
 
-export default TopHoldersTable
+export default HoldersTable

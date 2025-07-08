@@ -19,21 +19,23 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { TokenInfo, TrendingTokenTimeframe } from "@shotgun/types/trending"
+import { TokenInfo, TrendingTokenInfo, TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
-const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
-  const { data: tableData, isLoading } = useTrendingTokensQuery(solanaApiBaseUrl, tier)
+const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
+  const { data: tableData, isLoading } = useTrendingTokensQuery(solanaApiBaseUrl, {
+    timeframe: tier,
+  })
   const pageSize = 30
 
   const router = useRouter()
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(pageSize).fill({}) as TokenInfo[]
+      return Array(pageSize).fill({}) as TrendingTokenInfo[]
     }
 
     return tableData ?? []
@@ -84,7 +86,7 @@ const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
                       header.id !== "Liquidity" &&
                       header.id !== "Initial Liquidity" &&
                       header.id !== "Created" &&
-                      header.id !== "Txs",
+                      header.id !== "TXNs",
                   })}
                 />
               ))}
@@ -107,7 +109,7 @@ const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
                         cell.column.id !== "Liquidity" &&
                         cell.column.id !== "Initial Liquidity" &&
                         cell.column.id !== "Created" &&
-                        cell.column.id !== "Txs",
+                        cell.column.id !== "TXNs",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -124,4 +126,4 @@ const TokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
   )
 }
 
-export default TokensTable
+export default TrendingTokensTable

@@ -8,14 +8,14 @@ import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { TokenInfo } from "@shotgun/types/trending"
+import { TrendingTokenInfo } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import BuyCell from "./BuyCell"
 
-const columnHelper = createColumnHelper<TokenInfo>()
+const columnHelper = createColumnHelper<TrendingTokenInfo>()
 
 export const calculateTimeElapsed = (updatedAt: number) => {
   const updatedDate = new Date(updatedAt)
@@ -57,7 +57,7 @@ export const columns = [
           <div className="flex items-center gap-1">
             <p className="truncate text-base font-medium">{row.original.metadata.symbol} </p>
             <CopyButton text={row.original.metadata.address} size={12} />
-            <Star className="stroke-destructive size-3" />
+            <Star className="size-3 stroke-red-500" />
           </div>
 
           <div className="flex items-center gap-1">
@@ -147,22 +147,6 @@ export const columns = [
       </div>
     ),
   }),
-  // columnHelper.display({
-  //   header: "Initial Liquidity",
-  //   cell: ({ row }) => (
-  //     <div className="text-destructive!">
-  //       <div className="flex items-center gap-1">
-  //         <Image className="size-3 rounded-full" alt="" src={"/SOL.jpg"} />
-  //         <Cell value={row.original.pool.liquidity} colorCoded={false} className="font-medium" />
-  //       </div>
-  //       <p className="text-xs">
-  //         {formatAmount(row.original.pool.liquidity / row.original.stats.price, {
-  //           abbreviate: true,
-  //         })}
-  //       </p>
-  //     </div>
-  //   ),
-  // }),
   columnHelper.display({
     header: "MCap",
     cell: ({ row }) => <Cell value={row.original.pool.market_cap} colorCoded={false} />,
@@ -172,13 +156,18 @@ export const columns = [
     cell: ({ row }) => <Cell value={row.original.pool.price} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: "Txs",
+    header: "TXNs",
     cell: ({ row }) => (
       <div>
-        <p>{row.original.pool.txns}</p>
+        <p>{formatAmount(row.original.pool.txns, { abbreviate: true, precision: 1 })}</p>
         <p className="text-muted-foreground text-xs">
-          <span className="text-positive-foreground">{row.original.pool.buys}</span>/
-          <span className="text-destructive-foreground">{row.original.pool.sells}</span>
+          <span className="text-positive-foreground">
+            {formatAmount(row.original.pool.buys, { abbreviate: true, precision: 1 })}
+          </span>
+          /
+          <span className="text-destructive-foreground">
+            {formatAmount(row.original.pool.sells, { abbreviate: true, precision: 1 })}
+          </span>
         </p>
       </div>
     ),
@@ -189,46 +178,26 @@ export const columns = [
   }),
   columnHelper.display({
     header: "1m",
-    cell: () => (
-      <Cell
-        value={0 /* row.original.stats.price_change["1m"] */}
-        percentage
-        decimals={3}
-        className="text-red-500"
-      />
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["1m"] * 100} percentage precision={3} />
     ),
   }),
   columnHelper.display({
     header: "5m",
-    cell: () => (
-      <Cell
-        value={0 /* row.original.stats.price_change["5m"] */}
-        percentage
-        decimals={3}
-        className="text-red-500"
-      />
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["5m"] * 100} percentage precision={3} />
     ),
   }),
   columnHelper.display({
     header: "30m",
-    cell: () => (
-      <Cell
-        value={0 /* row.original.stats.price_change["30m"] */}
-        percentage
-        decimals={3}
-        className="text-red-500"
-      />
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["30m"] * 100} percentage precision={3} />
     ),
   }),
   columnHelper.display({
     header: "1h",
-    cell: () => (
-      <Cell
-        value={0 /* row.original.stats.price_change["1h"] */}
-        percentage
-        decimals={3}
-        className="text-red-500"
-      />
+    cell: ({ row }) => (
+      <Cell value={row.original.stats.price_change["1h"] * 100} percentage precision={3} />
     ),
   }),
   columnHelper.display({
@@ -240,13 +209,14 @@ export const columns = [
             size="sm"
             variant="outline"
             className={cn(
-              "justify-start"
-              /*               row.original.pool.top_10 < 50 ? "text-positive" : "text-destructive"
-               */
+              "justify-start",
+              row.original.holders.top_10_percent < 50 ? "text-positive" : "text-destructive"
             )}
           >
             <User2 className="size-3" />
-            <p className="text-red-500">--{/* {formatPercentage(row.original.pool.top_10)} */}</p>
+            <p className="text-muted-foreground">
+              {formatPercentage(row.original.holders.top_10_percent)}
+            </p>
           </Badge>
 
           <Badge
@@ -267,7 +237,14 @@ export const columns = [
   columnHelper.display({
     id: "action",
     cell: ({ row }) => (
-      <BuyCell address={row.original.metadata.address} pageKey={TPageKey.TRENDING} />
+      <BuyCell
+        pageKey={TPageKey.TRENDING}
+        token={{
+          address: row.original.metadata.address,
+          symbol: row.original.metadata.symbol ?? "",
+          decimals: row.original.metadata.decimals,
+        }}
+      />
     ),
   }),
 ]

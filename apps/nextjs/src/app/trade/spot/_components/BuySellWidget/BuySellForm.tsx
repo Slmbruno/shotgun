@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import { Banana, Fuel, HandCoins, Shield, ShieldOff, Wallet } from "lucide-react"
 import { toast } from "sonner"
 
@@ -11,11 +11,7 @@ import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
 import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
-import {
-  txFailedToaster,
-  txInvalidWalletsToaster,
-  txToaster,
-} from "~/app/swap/_components/SwapToaster"
+import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator, UnderlineTab } from "~/components/ui"
 
@@ -25,10 +21,10 @@ import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
+import useTxClient from "~/context/TransactionsClientProvider"
 import { env } from "~/env"
 import { SpotWatchlist } from "../../WebsocketClient"
 import WalletSelectionDropdown from "../WalletSelectionDropdown"
-import { checkTransactionStatus } from "./transactions"
 import { parseInputValue } from "./utils"
 
 const filterTabs = ["Market", "Limit", "Adv."] as const
@@ -37,7 +33,7 @@ type FilterTab = (typeof filterTabs)[number]
 const SOL_BUY_AMOUNTS = ["0.25", "0.5", "1", "2", "5", "10"]
 const SELL_PERCENTAGES = ["10", "25", "50", "100"]
 
-const useBatchSwapMutation = () => {
+export const useBatchSwapMutation = () => {
   const authToken = useAccountStore((s) => s.authToken)
 
   return useMutation<(string | null)[], Error, SwapArgs[]>({
@@ -80,7 +76,6 @@ export const useWatchlist = () => {
 const BuySellForm = ({ token, initialTradeType }: Props) => {
   const [amount, setAmount] = useState<string>("")
   const [outAmount, setOutAmount] = useState<number>(0)
-  const [txHashes, setTxHashes] = useState<string[]>([])
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
   const [tradeType, setTradeType] = useState<"buy" | "sell">(initialTradeType)
   const [isValidSwap, setIsValidSwap] = useState<string | null>("Enter an amount")
@@ -99,11 +94,12 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     [presets, activePreset, tradeType]
   )
 
-  const queryClient = useQueryClient()
   const { formatCurrency } = useCurrencyFormatter()
 
   const batchSwapMutation = useBatchSwapMutation()
   const { mutateAsync: simulateSwapMutation } = useSimulateSwapMutation(executionApiBaseUrl)
+
+  const { sendTx } = useTxClient()
 
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
   const { data: walletBalances } = useGetBatchSolanaWalletTokenBalancesQuery(
@@ -177,6 +173,8 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
       //   setOutAmount(calculatedOutAmount)
       // }
 
+      const buy = tradeType === "buy"
+
       let noBalances = true
       let insufficientBalance = true
 
@@ -190,8 +188,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
           throw new Error("wallet not found")
         }
 
-        const inToken =
-          walletBalance[tradeType === "buy" ? PULSAR_SOL_ADDRESS : token.metadata.address]
+        const inToken = walletBalance[buy ? PULSAR_SOL_ADDRESS : token.metadata.address]
 
         if (!inToken || !Number(inToken.balance)) {
           invalid.push({ address: wallet, error: `No ${token.metadata.symbol} in wallet` })
@@ -210,7 +207,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         valid.push(wallet)
       }
 
-      const tokenSymbol = tradeType === "buy" ? "SOL" : token.metadata.symbol
+      const tokenSymbol = buy ? "SOL" : token.metadata.symbol
 
       setIsValidSwap(
         noBalances
@@ -233,7 +230,12 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         preset: currentPreset,
       }
 
-      if (tradeType === "sell") {
+      if (!buy) {
+        if (!token.metadata.decimals) {
+          toast.error("No token decimals found for this token")
+          return
+        }
+
         args = {
           amountWithDecimals: Number(amount) * 10 ** token.metadata.decimals,
           from_token: token.metadata.address,
@@ -252,56 +254,6 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
   }, [amount, token, tradeType, currentPreset, activeWallets, walletBalances])
 
   useEffect(() => {
-    if (txHashes.length === 0 || !txHashes[0]) return
-
-    const res = new Promise<{
-      status: string
-      hash: string
-      inAmount?: number | null
-      outAmount?: number | null
-      inTokenSymbol?: string
-      outTokenSymbol?: string
-    }>((resolve) => {
-      const interval = setInterval(() => {
-        const inDecimals = tradeType === "buy" ? 9 : (token?.metadata.decimals ?? 0)
-        const outDecimals = tradeType === "buy" ? (token?.metadata.decimals ?? 0) : 9
-
-        txHashes.forEach((hash) => {
-          void checkTransactionStatus(hash).then(({ status, inAmount, outAmount }) => {
-            if (status === "pending") return
-
-            if (status === "failed") {
-              resolve({ hash, status })
-              txFailedToaster(hash)
-              clearInterval(interval)
-              return
-            }
-
-            if (status === "confirmed") {
-              resolve({
-                hash,
-                status,
-                inAmount: Number(inAmount) / 10 ** inDecimals,
-                outAmount: Number(outAmount) / 10 ** outDecimals,
-                inTokenSymbol: tradeType === "buy" ? "SOL" : (token?.metadata.symbol ?? ""),
-                outTokenSymbol: tradeType === "buy" ? (token?.metadata.symbol ?? "") : "SOL",
-              })
-
-              // Update wallet balances
-              void queryClient.invalidateQueries({ queryKey: ["get-solana-wallet-token-balances"] })
-
-              setTxHashes((prev) => prev.filter((h) => h !== hash))
-              clearInterval(interval)
-            }
-          })
-        })
-      }, 2000)
-    })
-
-    txToaster(res)
-  }, [queryClient, token?.metadata.decimals, token?.metadata.symbol, tradeType, txHashes])
-
-  useEffect(() => {
     if (!token || !primaryWallet) return
 
     if (!debouncedInAmount) {
@@ -312,18 +264,24 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     const runSimulation = async () => {
       if (!debouncedInAmount) return
 
-      const restArgs =
-        tradeType === "buy"
-          ? {
-              from_token: EXECUTION_SOL_ADDRESS,
-              to_token: token.metadata.address,
-              amountWithDecimals: Number(debouncedInAmount) * 10 ** 9,
-            }
-          : {
-              from_token: token.metadata.address,
-              to_token: EXECUTION_SOL_ADDRESS,
-              amountWithDecimals: Number(debouncedInAmount) * 10 ** token.metadata.decimals,
-            }
+      const buy = tradeType === "buy"
+
+      if (!token.metadata.decimals) {
+        toast.error("No token decimals found for this token")
+        return
+      }
+
+      const restArgs = buy
+        ? {
+            from_token: EXECUTION_SOL_ADDRESS,
+            to_token: token.metadata.address,
+            amountWithDecimals: Number(debouncedInAmount) * 10 ** 9,
+          }
+        : {
+            from_token: token.metadata.address,
+            to_token: EXECUTION_SOL_ADDRESS,
+            amountWithDecimals: Number(debouncedInAmount) * 10 ** token.metadata.decimals,
+          }
 
       try {
         const res = await simulateSwapMutation({
@@ -332,7 +290,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
           ...restArgs,
         })
 
-        const newAmount = res.amount_out / 10 ** (tradeType === "buy" ? token.metadata.decimals : 9)
+        const newAmount = res.amount_out / 10 ** (buy ? token.metadata.decimals : 9)
 
         setOutAmount(newAmount)
       } catch (error) {
@@ -356,15 +314,39 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
 
   const onSwap = async () => {
     if (invalidWallets.current.length > 0) {
-      txInvalidWalletsToaster(invalidWallets.current)
+      txSendFailedToaster(invalidWallets.current)
     }
 
     if (!validArgs.current) return
 
     try {
-      const result = await batchSwapMutation.mutateAsync(validArgs.current)
+      if (!token) return
 
-      setTxHashes((prev) => [...prev, ...result.filter((hash) => hash !== null)])
+      const tokenDecimals = token.metadata.decimals
+      const tokenSymbol = token.metadata.symbol ?? token.metadata.address
+
+      if (!tokenDecimals) {
+        toast.error("No token decimals found for this token")
+        return
+      }
+
+      const res = await batchSwapMutation.mutateAsync(validArgs.current)
+
+      res
+        .filter((hash) => hash !== null)
+        .forEach((hash) => {
+          sendTx({
+            hash,
+            inToken: {
+              decimals: tradeType === "buy" ? 9 : tokenDecimals,
+              symbol: tradeType === "buy" ? "SOL" : tokenSymbol,
+            },
+            outToken: {
+              decimals: tradeType === "buy" ? tokenDecimals : 9,
+              symbol: tradeType === "buy" ? tokenSymbol : "SOL",
+            },
+          })
+        })
     } catch (error) {
       console.log("Error: batch swap", error)
     }
@@ -411,7 +393,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
                 setAmount(
                   parseInputValue(
                     e.target.value,
-                    tradeType === "buy" ? 9 : token?.metadata.decimals
+                    tradeType === "buy" ? 9 : (token?.metadata.decimals ?? 0)
                   )
                 )
               }}
@@ -432,7 +414,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         </div>
 
         <p className="text-muted-foreground mt-2 text-xs">
-          1 {token?.metadata.symbol} ≈ {formatCurrency(token?.pool.price ?? 0)} (
+          1 {token?.metadata.symbol} ≈ {formatCurrency(token?.pool.price ?? 0, { precision: 2 })} (
           <Cell value={tokenStats?.price_change["24h"]} percentage />)
         </p>
 

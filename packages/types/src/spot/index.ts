@@ -5,6 +5,7 @@ export type SpotToken = {
   image: string | null
   chain: ChainKeys
   token_address: string
+  decimals: number | null
 }
 
 export type Spot = {

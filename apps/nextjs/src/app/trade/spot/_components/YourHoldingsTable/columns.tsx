@@ -1,13 +1,14 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Eye } from "lucide-react"
 
+import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
-import { Button, Image } from "~/components/ui"
+import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/spot/page"
 
@@ -166,18 +167,15 @@ export const columns = [
   }),
   columnHelper.display({
     id: "Actions",
-    cell: () => (
-      <div
-        className="text-muted-foreground flex items-center gap-3"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <Button variant="ghost" size="sm">
-          Sell
-        </Button>
-        <Button variant="ghost" size="icon">
-          <Eye />
-        </Button>
-      </div>
+    cell: ({ row }) => (
+      <BuyCell
+        pageKey={TPageKey.SPOT_ADDRESS}
+        token={{
+          address: row.original.token_address,
+          symbol: row.original.token?.symbol ?? "",
+          decimals: row.original.decimals,
+        }}
+      />
     ),
   }),
 ]

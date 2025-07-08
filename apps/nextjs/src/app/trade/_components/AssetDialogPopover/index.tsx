@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "~/components/
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { TraderType } from "@shotgun/types"
+import { TrendingTokenInfo } from "@shotgun/types/trending"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -31,7 +32,10 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
   const [searchTerm, setSearchTerm] = useState("")
 
   const hyperliquidAssets = useHyperliquidAssets()
-  const trendingTokensQuery = useTrendingTokensQuery(solanaApiBaseUrl, "5m")
+  const trendingTokensQuery = useTrendingTokensQuery(solanaApiBaseUrl, {
+    timeframe: "5m",
+    sortBy: "market_cap",
+  })
 
   const debouncedSearchTerm = useDebounce(searchTerm, 500)
 
@@ -63,6 +67,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
         <PopoverContent className="w-[900px]" align="start">
           <div className="px-4 pt-4 pb-2">
             <Input
+              disabled
               prefix={<SearchIcon className="size-4" />}
               placeholder="Search for Token or CA"
               value={searchTerm}
@@ -94,7 +99,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
           ) : (
             <SpotSearchTable
               className="h-[400px]"
-              tableData={spotData.data}
+              tableData={spotData.data as TrendingTokenInfo[]}
               isLoading={spotData.isLoading}
               onClose={() => setIsOpen(false)}
             />
@@ -139,7 +144,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
           />
         ) : (
           <SpotSearchTable
-            tableData={spotData.data}
+            tableData={spotData.data as TrendingTokenInfo[]}
             isLoading={spotData.isLoading}
             onClose={() => setIsOpen(false)}
           />

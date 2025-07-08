@@ -21,6 +21,7 @@ import { cn } from "@shotgun/utils"
 import { AuthProvider } from "~/context/AuthContext"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
+import { TxClientProvider } from "~/context/TransactionsClientProvider"
 import { env } from "~/env"
 
 const geistSans = Geist({
@@ -120,22 +121,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           themes={["light", "dark", "system", "acl-blue"]}
         >
           <TanstackQueryClientProvider>
-            <Suspense //TODO: CHECK
-              fallback={
-                <div className="grid h-screen w-screen place-content-center">
-                  <Loader contained />
-                </div>
-              }
-            >
-              <ScreenWidthProvider>
-                <AuthProvider>
-                  <TooltipProvider delayDuration={0}>
-                    <Layout>{children}</Layout>
-                  </TooltipProvider>
-                  <Toaster richColors visibleToasts={9} />
-                </AuthProvider>
-              </ScreenWidthProvider>
-            </Suspense>
+            <TxClientProvider>
+              <Suspense //TODO: CHECK
+                fallback={
+                  <div className="grid h-screen w-screen place-content-center">
+                    <Loader contained />
+                  </div>
+                }
+              >
+                <ScreenWidthProvider>
+                  <AuthProvider>
+                    <TooltipProvider delayDuration={0}>
+                      <Layout>{children}</Layout>
+                    </TooltipProvider>
+                    <Toaster richColors visibleToasts={9} />
+                  </AuthProvider>
+                </ScreenWidthProvider>
+              </Suspense>
+            </TxClientProvider>
           </TanstackQueryClientProvider>
         </ThemeProvider>
       </body>

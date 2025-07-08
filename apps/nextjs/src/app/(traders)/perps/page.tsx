@@ -15,9 +15,9 @@ import PerpsCard, { SkeletonTraderCard } from "./_components/PerpsCard"
 import SortDrawer from "./_components/SortDrawer"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
-import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { usePerpsStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
@@ -80,13 +80,18 @@ const PerpsPage = () => {
               <CardHeader>
                 <CardTitle>
                   <Sparkles className="stroke-muted-foreground size-4" />
-                  Insights
-                  {protocols.includes(PerpsProtocolKeys.HYPERLIQUID) && (
-                    <span className="text-alert-foreground ml-auto flex items-center gap-1 text-xs">
-                      <Info className="size-3" />
-                      Not considering Hyperliquid
-                    </span>
-                  )}
+                  Trader Insights
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <Info className="size-3 opacity-60" />
+                    </TooltipTrigger>
+                    <TooltipContent className="flex max-w-[330px] flex-col gap-1">
+                      <p>
+                        Trader insights breakdown and their average performance - Long VS Short. Not
+                        considering Hyperliquid.
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
                 </CardTitle>
               </CardHeader>
               <TraderInsights query={insightsQuery} />

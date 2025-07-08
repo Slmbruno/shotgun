@@ -53,10 +53,10 @@ export type TrenchData = {
   market_cap: number
   migrated_time: number | null
   name: string
-  on_curve: boolean
   pool_address: string
   risks: Risk[]
   price: number
+  decimals: number | null
   price_sol: number
   sells: number
   snipers_percent: number

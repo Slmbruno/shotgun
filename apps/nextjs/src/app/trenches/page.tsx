@@ -84,7 +84,7 @@ const TrenchesPage = () => {
               {headerButtons}
             </FeatureEnabled>
 
-            <WalletsDropdown />
+            <WalletsDropdown trading />
           </div>
         </div>
 

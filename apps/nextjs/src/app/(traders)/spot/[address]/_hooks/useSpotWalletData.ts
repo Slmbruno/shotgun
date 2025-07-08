@@ -36,13 +36,14 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
     const allTokens = Object.entries(portfolioData.tokens).reduce((acc, [tokenAddress, token]) => {
       const pulsarData = walletBalances[tokenAddress]
 
-      const mappedToken = pulsarData
+      const mappedToken: PortfolioTokenConverted = pulsarData
         ? {
             ...token,
             wallet_address: address,
             token_address: tokenAddress,
             token: pulsarData.metadata,
             price: pulsarData.price,
+            decimals: pulsarData.decimals,
             balance: Number(pulsarData.balance),
             balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
           }

@@ -1,4 +1,4 @@
-import { Connection } from "@solana/web3.js"
+import { Connection, ParsedInnerInstruction } from "@solana/web3.js"
 
 import { env } from "~/env"
 
@@ -34,109 +34,191 @@ type InstructionInfo = {
   stackHeight: number
 }
 
-// TODO: remove debug console.logs
-export const checkTransactionStatus = async (signature: string) => {
+type TxError = {
+  InstructionError: (number | { Custom: number })[]
+}
+
+const txErrorMap = {
+  6001: {
+    name: "Slippage Tolerance Exceeded",
+    msg: "Try higher fixed slippage or try dynamicSlippage",
+  },
+  6008: {
+    name: "Not Enough Account Keys",
+    msg: "Likely modified swap transaction causing missing account keys",
+  },
+  6014: {
+    name: "Incorrect Token Program ID",
+    msg: "Likely attempted to take platform fees on a Token2022 token (This is also 0x177e)",
+  },
+  6017: {
+    name: "Exact Out Amount Not Matched",
+    msg: "Similar to slippage",
+  },
+}
+
+type TxStatusCheckResult =
+  | { status: "pending" }
+  | { status: "failed"; error: string; message: string }
+  | { status: "success"; inAmount: string; outAmount: string }
+  | null
+
+export const checkTransactionStatus = async (
+  signature: string
+): Promise<TxStatusCheckResult | null> => {
   try {
-    try {
-      const tx = await connection.getParsedTransaction(signature, "confirmed")
-      console.log("tx", tx)
-      if (!tx) {
-        console.log("Transaction not found or still processing.")
-        return { status: "pending" }
-      }
+    const tx = await connection.getParsedTransaction(signature, {
+      commitment: "confirmed",
+      maxSupportedTransactionVersion: 0,
+    })
 
-      if (tx.meta?.err) {
-        console.log("Transaction failed:", tx.meta.err)
-        return { status: "failed" }
-      }
+    console.log("tx", tx)
 
-      const allInstructions: InstructionInfo[] = []
+    if (!tx) return { status: "pending" }
 
-      for (const innerInstruction of tx.meta?.innerInstructions ?? []) {
-        const instructions = innerInstruction.instructions.filter((i) => "parsed" in i)
-
-        console.log("instructions", instructions)
-        allInstructions.push(...(instructions as unknown as InstructionInfo[]))
-      }
-
-      console.log("allInstructions", allInstructions)
-
-      if (allInstructions.length === 0) {
-        console.log("Transaction has no instructions.")
-        return { status: "no instructions" }
-      }
-
-      let firstInstruction = null
-      for (const instruction of allInstructions) {
-        if (instruction.parsed.type === "transfer") {
-          firstInstruction = instruction
-          break
-        }
-
-        if ((instruction.parsed as ParsedInfo).type === "transferChecked") {
-          firstInstruction = instruction
-          break
-        }
-      }
-
-      const lastInstruction = allInstructions[allInstructions.length - 1]
-
-      if (!firstInstruction || !lastInstruction) {
-        throw new Error("Missing Instruction")
-      }
-
-      const firstParsed = firstInstruction.parsed
-      const lastParsed = lastInstruction.parsed
-
-      const inAmount =
-        "tokenAmount" in firstParsed.info
-          ? firstParsed.info.tokenAmount.amount
-          : firstParsed.info.amount
-      const outAmount =
-        "tokenAmount" in lastParsed.info
-          ? lastParsed.info.tokenAmount.amount
-          : lastParsed.info.amount
-
-      return { status: "confirmed", inAmount, outAmount }
-    } catch (error) {
-      console.error("Error fetching transaction:", error)
-      return { status: "error" }
+    if (tx.meta?.err) {
+      return handleTxError(tx.meta.err as TxError)
     }
+
+    const innerInstructions = tx.meta?.innerInstructions
+
+    if (!innerInstructions)
+      return {
+        status: "failed",
+        error: "Missing Inner Instructions",
+        message: "Missing Inner Instructions",
+      }
+
+    const instructions = processTxInstructions(innerInstructions)
+
+    if (!instructions)
+      return { status: "failed", error: "Missing Instruction", message: "Missing Instruction" }
+
+    const first = instructions.first
+    const last = instructions.last
+
+    const inAmount = "tokenAmount" in first.info ? first.info.tokenAmount.amount : first.info.amount
+    const outAmount = "tokenAmount" in last.info ? last.info.tokenAmount.amount : last.info.amount
+
+    return { status: "success", inAmount, outAmount }
   } catch (error) {
-    console.error("Error checking transaction status:", error)
-    return { status: "error" }
+    return { status: "failed", error: "GetParsedTransactionError", message: JSON.stringify(error) }
   }
 }
 
-// Function to check transaction commitment level
-export const checkTransactionCommitment = async (signature: string) => {
-  try {
-    const response = await connection.getSignatureStatus(signature, {
-      searchTransactionHistory: true,
-    })
+const FEE_PERCENT = 0.01
+const RENT_EXEMPTION_TOKEN_ACCOUNT = 2039280 // 0.00203928 SOL
 
-    if (!response.value) {
-      return { status: "not_found", commitment: null }
+type ArgsBase = {
+  solBalance: number
+  wsolBalance: number
+  priorityFee: number
+  bribe: number
+  outputTokenBalance: number
+  priceSol: number
+  buyWithSol: boolean
+}
+
+type Args =
+  | {
+      buyWithSol: true
+      solAmount: number
+    }
+  | {
+      buyWithSol: false
+      tokenAmount: number
+      tokenDecimals: number
+      tokenPrice: number
     }
 
-    const { confirmationStatus, confirmations, err, slot } = response.value
+export function hasEnoughSolanaForTx(args: ArgsBase & Args): boolean {
+  const { solBalance, wsolBalance, priorityFee, bribe, outputTokenBalance, priceSol } = args
 
-    if (err) {
-      return {
-        status: "failed",
-        commitment: confirmationStatus || null,
-        error: err,
-      }
-    }
+  let solExpected = priorityFee + bribe
 
-    return {
-      status: "success",
-      commitment: confirmationStatus, // 'processed' | 'confirmed' | 'finalized'
-      confirmations,
-      slot,
+  if (wsolBalance == 0) {
+    solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
+  }
+
+  if (outputTokenBalance == 0) {
+    solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
+  }
+
+  if (args.buyWithSol) {
+    solExpected += args.solAmount
+    solExpected += Math.floor(args.solAmount * FEE_PERCENT)
+  } else {
+    const tokenAmount = args.tokenAmount / 10 ** args.tokenDecimals
+    const costInUSD = tokenAmount * args.tokenPrice
+    const costInSol = costInUSD / priceSol
+
+    solExpected += Math.floor(costInSol * FEE_PERCENT)
+  }
+
+  return solBalance + wsolBalance > solExpected
+}
+
+function handleTxError(err: TxError): TxStatusCheckResult | null {
+  const errorCode = err.InstructionError.find((e) => typeof e === "object" && "Custom" in e)
+    ?.Custom as keyof typeof txErrorMap | undefined
+
+  if (!errorCode) return { status: "failed", error: "Unknown Error", message: "Unknown Error" }
+
+  return { status: "failed", error: txErrorMap[errorCode].name, message: txErrorMap[errorCode].msg }
+}
+
+function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
+  const allInstructions: InstructionInfo[] = []
+
+  for (const innerInstruction of innerInstructions) {
+    const instructions = innerInstruction.instructions.filter((i) => "parsed" in i)
+
+    console.log("instructions", instructions)
+    allInstructions.push(...(instructions as unknown as InstructionInfo[]))
+  }
+
+  console.log("allInstructions", allInstructions)
+
+  if (allInstructions.length === 0) {
+    console.log("Transaction has no instructions.")
+    return null
+  }
+
+  let first: InstructionInfo | null = null
+
+  for (const instruction of allInstructions) {
+    if (isInstructionValid(instruction)) {
+      first = instruction
+      break
     }
-  } catch (error) {
-    console.error("Error checking transaction commitment:", error)
-    return { status: "error", commitment: null, error }
+  }
+
+  let last: InstructionInfo | null = null
+
+  for (let i = allInstructions.length - 1; i >= 0; i--) {
+    const instruction = allInstructions[i]
+
+    if (!instruction) continue
+
+    if (isInstructionValid(instruction)) {
+      last = instruction
+      break
+    }
+  }
+
+  if (!first?.parsed || !last?.parsed) {
+    throw new Error("Missing Instruction")
+  }
+
+  return { first: first.parsed, last: last.parsed }
+}
+
+function isInstructionValid(instruction: InstructionInfo) {
+  if (instruction.parsed.type === "transfer") {
+    return true
+  }
+
+  if ((instruction.parsed as ParsedInfo).type === "transferChecked") {
+    return true
   }
 }

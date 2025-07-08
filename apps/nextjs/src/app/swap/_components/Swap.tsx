@@ -1,8 +1,9 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 import { ArrowRightLeft, ArrowUpDown, RefreshCcw, Rocket, Settings, Wallet } from "lucide-react"
+import { toast } from "sonner"
 
 import { executeSwap, SwapArgs } from "../_hooks/swapExecution"
 import useBuySellTokens from "../_hooks/useBuySellTokens"
@@ -11,7 +12,6 @@ import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
 
 import TokenSelectDialog from "~/app/swap/_components/TokenSelectDialog"
-import { checkTransactionStatus } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
@@ -24,9 +24,9 @@ import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { WebSocketClientProvider } from "~/app/trade/spot/WebsocketClient"
 import { executionApiBaseUrl } from "~/constants"
+import useTxClient from "~/context/TransactionsClientProvider"
 import { env } from "~/env"
 import SwapSettingsCard from "./SwapSettingsCard"
-import { txFailedToaster, txToaster } from "./SwapToaster"
 import TokenPricesCard from "./TokenPricesCard"
 import WalletSelectDropdown from "./WalletSelectDropdown"
 
@@ -73,9 +73,8 @@ const Swap = () => {
     | "Enter an amount"
     | "Please select a token"
   >("Enter an amount")
-  const [txHashes, setTxHashes] = useState<string[]>([])
 
-  const queryClient = useQueryClient()
+  const { sendTx } = useTxClient()
 
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const [swapWallet, setSwapWallet] = useState<string>(primaryWallet ?? "")
@@ -141,6 +140,12 @@ const Swap = () => {
       return
     }
 
+    if (!inToken.decimals) {
+      toast.error("No token decimals found for this token")
+      setArgs(null)
+      return
+    }
+
     setArgs({
       wallet_address: swapWallet,
       amountWithDecimals: Number(inAmount) * 10 ** inToken.decimals,
@@ -158,58 +163,17 @@ const Swap = () => {
     setMessage("valid")
   }, [inToken, outToken, inAmount, inTokenBalance, swapWallet, swapPreset])
 
-  useEffect(() => {
-    if (txHashes.length === 0 || !txHashes[0]) return
-
-    const res = new Promise<{
-      status: string
-      hash: string
-      inAmount?: number | null
-      outAmount?: number | null
-      inTokenSymbol?: string
-      outTokenSymbol?: string
-    }>((resolve) => {
-      const interval = setInterval(() => {
-        void checkTransactionStatus(txHashes[0]!).then((data) => {
-          if (data.status === "pending") return
-
-          if (data.status === "failed") {
-            resolve({ hash: txHashes[0]!, status: data.status })
-            txFailedToaster(txHashes[0]!)
-            clearInterval(interval)
-            setTxHashes((prev) => prev.filter((hash) => hash !== txHashes[0]))
-            return
-          }
-
-          if (data.status === "confirmed") {
-            resolve({
-              hash: txHashes[0]!,
-              status: data.status,
-              inAmount: Number(data.inAmount) / 10 ** (inToken?.decimals ?? 0),
-              outAmount: Number(data.outAmount) / 10 ** (outToken?.decimals ?? 0),
-              inTokenSymbol: inToken?.denom ?? "",
-              outTokenSymbol: outToken?.denom ?? "",
-            })
-
-            // Update wallet balances
-            void queryClient.invalidateQueries({ queryKey: ["get-solana-wallet-token-balances"] })
-
-            clearInterval(interval)
-            setTxHashes((prev) => prev.filter((hash) => hash !== txHashes[0]))
-          }
-        })
-      }, 2000)
-    })
-
-    txToaster(res)
-  }, [inToken, outToken, queryClient, txHashes])
-
   const runSimulation = useCallback(async () => {
     if (!inToken || !outToken || !swapWallet || !debouncedInAmount) return
 
     setIsSimulating(true)
 
     try {
+      if (!inToken.decimals || !outToken.decimals) {
+        toast.error("No token decimals found for this token")
+        return
+      }
+
       const res = await simulateSwapMutation({
         wallet_address: swapWallet,
         amountWithDecimals: Number(inAmount) * 10 ** inToken.decimals,
@@ -243,6 +207,7 @@ const Swap = () => {
 
     return () => clearInterval(interval)
   }, [runSimulation, debouncedInAmount])
+
   useEffect(() => {
     if (!inAmount || !inToken || !outToken) return
 
@@ -258,11 +223,31 @@ const Swap = () => {
     setIsSwapLoading(true)
 
     try {
-      const res = await swapMutation.mutateAsync(args)
-      console.log("res", res)
-      if (res) {
-        setTxHashes((prev) => [...prev, res])
+      if (!inToken || !outToken) return
+
+      const inDecimals = inToken.decimals
+      const outDecimals = outToken.decimals
+
+      if (!inDecimals || !outDecimals) {
+        toast.error("No token decimals found for this token")
+        return
       }
+
+      const res = await swapMutation.mutateAsync(args)
+
+      if (!res) return
+
+      sendTx({
+        hash: res,
+        inToken: {
+          decimals: inDecimals,
+          symbol: inToken.denom ?? inToken.address,
+        },
+        outToken: {
+          decimals: outDecimals,
+          symbol: outToken.denom ?? outToken.address,
+        },
+      })
     } catch (error) {
       console.log("Error:", error)
       setIsSwapLoading(false)

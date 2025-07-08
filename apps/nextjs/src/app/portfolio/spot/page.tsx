@@ -19,6 +19,7 @@ import { solanaApiBaseUrl } from "~/constants"
 export type PortfolioTokenConverted = {
   wallet_address: string
   token_address: string
+  decimals: number | null
   balance?: number
   balanceValue?: number
   token?: PulsarTokenMetadata
@@ -47,7 +48,7 @@ const SpotTraderPage = () => {
         <PortfolioStats traderAddress={selectedWallet} chains={[ChainKeys.SOLANA]} />
       </div>
 
-      <SpotTraderTabs address={selectedWallet} />
+      <SpotTraderTabs walletAddress={selectedWallet} />
     </div>
   )
 }

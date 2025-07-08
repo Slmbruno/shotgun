@@ -1,11 +1,12 @@
 import React from "react"
+import Image from "next/image"
 import { Star } from "lucide-react"
 
 import { useWalletBalances } from "~/hooks"
 
 import { Wallet } from "@shotgun/types/account"
 import { cn } from "@shotgun/utils"
-import { formatAddress } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import Identicon from "./Identicon"
@@ -27,23 +28,25 @@ const WalletDropdownRow = ({ wallet }: Props) => {
   return (
     <div
       className={cn("flex w-full items-center justify-between px-4 py-3", {
-        "from-primary/10 to-background/0 bg-gradient-to-r": activeWallets.includes(wallet.address),
+        // "from-primary/10 to-background/0 bg-gradient-to-r": activeWallets.includes(wallet.address),
       })}
     >
-      <div className="flex items-center gap-2">
+      <div className="flex items-center">
         <Checkbox
           checked={activeWallets.includes(wallet.address)}
           onCheckedChange={() => setActiveWallet(wallet.address)}
         />
 
-        <Identicon size={32} string={wallet.address} />
+        <Identicon size={32} string={wallet.address} className="mr-2.5 ml-4" />
 
         <div>
           <div className="flex items-center gap-1">
             <p className="font-medium">
               {wallet.wallet_name !== "" ? wallet.wallet_name : formatAddress(wallet.address)}
             </p>
-            {primaryWallet === wallet.address && <Star size={12} className="stroke-primary" />}
+            {primaryWallet === wallet.address && (
+              <Star size={12} className="stroke-muted-foreground fill-muted-foreground" />
+            )}
           </div>
 
           <div className="flex items-center gap-1">
@@ -53,7 +56,12 @@ const WalletDropdownRow = ({ wallet }: Props) => {
         </div>
       </div>
 
-      <p className="text-muted-foreground text-xs">{totalSolAmount} SOL</p>
+      <div className="flex items-center gap-1">
+        <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
+        <p className="text-muted-foreground text-xs">
+          {formatAmount(totalSolAmount, { precision: 2 })} SOL
+        </p>
+      </div>
     </div>
   )
 }

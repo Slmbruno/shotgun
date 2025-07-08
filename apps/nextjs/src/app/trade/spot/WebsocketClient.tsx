@@ -255,7 +255,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   )
 }
 
-export const useWebsocketClient = () => {
+const useWebsocketClient = () => {
   const context = useContext(WebSocketClientContext)
 
   if (!context) {

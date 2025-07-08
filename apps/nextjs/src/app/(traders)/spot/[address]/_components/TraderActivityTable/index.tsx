@@ -35,10 +35,11 @@ type Props = {
 }
 
 const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
-  const address = useParams<{ address: string }>().address
+  const { address } = useParams<{ address: string }>()
 
   const isDesktop = useIsDesktop()
 
+  console.log(traderAddress, address)
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     walletAddress: traderAddress ?? address,
     chain: ChainKeys.SOLANA,

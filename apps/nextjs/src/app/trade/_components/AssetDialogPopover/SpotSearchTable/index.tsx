@@ -17,7 +17,7 @@ import {
   TableWrapper,
 } from "~/components/ui/Table"
 
-import { TokenInfo } from "@shotgun/types/trending"
+import { TokenInfo, TrendingTokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
 import { columns } from "./columns"
@@ -25,7 +25,7 @@ import { columns } from "./columns"
 const pageSize = 20
 
 type Props = {
-  tableData?: TokenInfo[]
+  tableData?: TrendingTokenInfo[]
   isLoading: boolean
   onClose: () => void
   className?: string
@@ -36,7 +36,7 @@ const SpotSearchTable = ({ tableData, isLoading, onClose, className }: Props) =>
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(pageSize).fill({}) as TokenInfo[]
+      return Array(pageSize).fill({}) as TrendingTokenInfo[]
     }
 
     return tableData ?? []

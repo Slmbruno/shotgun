@@ -10,7 +10,7 @@ type TokenMetadata = Record<
   {
     chain: ChainKeys
     token_address: string
-    decimals: number
+    decimals: number | null
     name: string
     denom: string
     image: string

@@ -7,7 +7,7 @@ import { CurveStatus } from "@shotgun/types/trending"
 interface Actions {
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
-  setTradingAmount: (amount: number, page: TPageKey) => void
+  setTradingAmount: (amount: string, page: TPageKey) => void
   setTPreset: (key: TPresetKey) => void
   updateTPreset: (key: TPresetKey, preset: TradingPreset) => void
   setTrenchPreset: (trench: CurveStatus, preset: TPresetKey) => void
@@ -47,6 +47,7 @@ export enum TPageKey {
   TRENCHES_NEW = "Trenches New",
   TRENCHES_GRADUATING = "Trenches Graduating",
   TRENCHES_GRADUATED = "Trenches Graduated",
+  SPOT_ADDRESS = "Spot Address",
 }
 
 export interface SettingsStoreState {
@@ -54,7 +55,7 @@ export interface SettingsStoreState {
     selectedPreset: TPresetKey
     trenchPreset: Record<CurveStatus, TPresetKey>
     presets: Record<TPresetKey, TradingPreset>
-    amount: Record<TPageKey, number>
+    amount: Record<TPageKey, string>
   }
   swap: TradingPresetSettings
   copyTrading: {
@@ -68,7 +69,7 @@ export interface SettingsStoreState {
   actions: Actions
 }
 
-const BASE_PRESET: TradingPresetSettings = {
+export const DEFAULT_PRESET: TradingPresetSettings = {
   antiMEV: false,
   slippage: "10",
   prioFee: "0.001",
@@ -78,15 +79,15 @@ const BASE_PRESET: TradingPresetSettings = {
 }
 
 const initialPresetsState: Record<TPresetKey, TradingPreset> = {
-  P1: { buy: BASE_PRESET, sell: BASE_PRESET },
-  P2: { buy: BASE_PRESET, sell: BASE_PRESET },
-  P3: { buy: BASE_PRESET, sell: BASE_PRESET },
+  P1: { buy: DEFAULT_PRESET, sell: DEFAULT_PRESET },
+  P2: { buy: DEFAULT_PRESET, sell: DEFAULT_PRESET },
+  P3: { buy: DEFAULT_PRESET, sell: DEFAULT_PRESET },
 }
 
 const initialCopyTradingState: Record<CTPresetKey, TradingPreset> = {
-  CT1: { buy: BASE_PRESET, sell: BASE_PRESET },
-  CT2: { buy: BASE_PRESET, sell: BASE_PRESET },
-  CT3: { buy: BASE_PRESET, sell: BASE_PRESET },
+  CT1: { buy: DEFAULT_PRESET, sell: DEFAULT_PRESET },
+  CT2: { buy: DEFAULT_PRESET, sell: DEFAULT_PRESET },
+  CT3: { buy: DEFAULT_PRESET, sell: DEFAULT_PRESET },
 }
 
 const initialState: Omit<SettingsStoreState, "actions"> = {
@@ -98,9 +99,9 @@ const initialState: Omit<SettingsStoreState, "actions"> = {
       [CurveStatus.GRADUATED]: TPresetKey.P1,
     },
     presets: initialPresetsState,
-    amount: Object.fromEntries(Object.values(TPageKey).map((page) => [page, 0.001])) as Record<
+    amount: Object.fromEntries(Object.values(TPageKey).map((page) => [page, "0.2"])) as Record<
       TPageKey,
-      number
+      string
     >,
   },
   copyTrading: {
@@ -111,7 +112,7 @@ const initialState: Omit<SettingsStoreState, "actions"> = {
     fr: [],
     oi: [],
   },
-  swap: BASE_PRESET,
+  swap: DEFAULT_PRESET,
 }
 
 const useSettingsStore = create<SettingsStoreState>()(
@@ -129,7 +130,7 @@ const useSettingsStore = create<SettingsStoreState>()(
               },
             }))
           },
-          setTradingAmount: (amount: number, page: TPageKey) => {
+          setTradingAmount: (amount, page) => {
             set((state) => ({
               ...state,
               trading: {
@@ -144,7 +145,30 @@ const useSettingsStore = create<SettingsStoreState>()(
           updateTPreset: (key, preset) => {
             set((state) => ({
               ...state,
-              trading: { ...state.trading, presets: { ...state.trading.presets, [key]: preset } },
+              trading: {
+                ...state.trading,
+                presets: {
+                  ...state.trading.presets,
+                  [key]: {
+                    buy: {
+                      antiMEV: preset.buy.antiMEV,
+                      autoFee: preset.buy.autoFee,
+                      prioFee: preset.buy.prioFee || DEFAULT_PRESET.prioFee,
+                      bribe: preset.buy.bribe || DEFAULT_PRESET.bribe,
+                      slippage: preset.buy.slippage || DEFAULT_PRESET.slippage,
+                      maxFee: preset.buy.maxFee || DEFAULT_PRESET.maxFee,
+                    },
+                    sell: {
+                      antiMEV: preset.sell.antiMEV,
+                      autoFee: preset.sell.autoFee,
+                      prioFee: preset.sell.prioFee || DEFAULT_PRESET.prioFee,
+                      bribe: preset.sell.bribe || DEFAULT_PRESET.bribe,
+                      slippage: preset.sell.slippage || DEFAULT_PRESET.slippage,
+                      maxFee: preset.sell.maxFee || DEFAULT_PRESET.maxFee,
+                    },
+                  },
+                },
+              },
             }))
           },
           setCTActivePreset: (preset: CTPresetKey) => {

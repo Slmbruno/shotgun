@@ -84,18 +84,19 @@ type SymbolInfo = LibrarySymbolInfo & {
 const SymbolNameSchema = z
   .string()
   .refine(
-    (val) => val.includes(":") && val.split(":").length === 3,
-    "Symbol name must be in the format 'NAME:TOKEN_ADDRESS:POOL_ADDRESS'"
+    (val) => val.includes(":") && val.split(":").length === 4,
+    "Symbol name must be in the format 'NAME:TOKEN_ADDRESS:POOL_ADDRESS:token_decimals'"
   )
   .transform((val) => {
-    const [name, tokenAddress, poolAddress] = val.split(":")
-    return { name, tokenAddress, poolAddress }
+    const [name, tokenAddress, poolAddress, token_decimals] = val.split(":")
+    return { name, tokenAddress, poolAddress, token_decimals }
   })
   .pipe(
     z.object({
       name: z.string(),
       tokenAddress: z.string(),
       poolAddress: z.string(),
+      token_decimals: z.string(),
     })
   )
   .transform((val) => {
@@ -104,6 +105,7 @@ const SymbolNameSchema = z
       // on zod 4 we could write a template literal and remove this last transform
       tokenAddress: val.tokenAddress,
       poolAddress: val.poolAddress,
+      token_decimals: val.token_decimals,
     }
   })
 
@@ -253,6 +255,10 @@ export const datafeed: IBasicDataFeed = {
   resolveSymbol: (symbolName, onResolve) => {
     const parsedSymbol = SymbolNameSchema.parse(symbolName)
 
+    const pricescale = 10 ** Number(parsedSymbol.token_decimals)
+
+    console.log("pricescale", pricescale)
+    console.log("parsedSymbol", parsedSymbol)
     onResolve({
       name: symbolName,
       timezone: "America/New_York",
@@ -262,7 +268,7 @@ export const datafeed: IBasicDataFeed = {
       has_intraday: true,
       description: `${parsedSymbol.name} / USDC`,
       type: "crypto",
-      pricescale: 1000000,
+      pricescale,
       ticker: parsedSymbol.name,
       exchange: "Solana",
       has_daily: true,

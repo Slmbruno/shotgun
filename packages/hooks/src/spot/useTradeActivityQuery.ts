@@ -15,16 +15,14 @@ export type TradeActivityQueryArgs = {
 
 // TODO: fix infinite query
 const useTradeActivityQuery = (baseUrl: string, args: TradeActivityQueryArgs) => {
-  const { chain, tokenAddress, walletAddress, next_cursor } = args
-
   return useInfiniteQuery({
     queryKey: queryKeys.tradeActivity(args),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/spot/${walletAddress}/get_defi_activities`)
+      const url = new URL(`${baseUrl}/spot/${args.walletAddress}/get_defi_activities`)
 
-      url.searchParams.append("chain", chain)
-      next_cursor && url.searchParams.append("next_cursor", next_cursor)
-      tokenAddress && url.searchParams.append("token_address", tokenAddress)
+      url.searchParams.append("chain", args.chain)
+      args.next_cursor && url.searchParams.append("next_cursor", args.next_cursor)
+      args.tokenAddress && url.searchParams.append("token_address", args.tokenAddress)
 
       const res = await fetch(url.toString())
 
@@ -43,7 +41,7 @@ const useTradeActivityQuery = (baseUrl: string, args: TradeActivityQueryArgs) =>
       return lastGroup.next_cursor
     },
     placeholderData: keepPreviousData,
-    enabled: !!walletAddress,
+    enabled: !!args.walletAddress,
   })
 }
 

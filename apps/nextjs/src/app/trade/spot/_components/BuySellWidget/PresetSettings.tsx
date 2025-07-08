@@ -10,7 +10,12 @@ import { Checkbox, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import { Label } from "~/components/ui/Label"
 
 import { useSettingsStore } from "@shotgun/zustand"
-import { TPresetKey, TradingPreset, TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
+import {
+  DEFAULT_PRESET,
+  TPresetKey,
+  TradingPreset,
+  TradingPresetSettings,
+} from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
 import { parseInputValue } from "./utils"
@@ -124,10 +129,12 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                   type="text"
                   inputMode="numeric"
                   pattern="[0-9]*[.,]?[0-9]*"
-                  placeholder="0.0"
+                  placeholder={DEFAULT_PRESET.prioFee}
                   suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
                   value={
-                    currentPreset.autoFee ? (recommendedFee?.medium.toString() ?? "0.001") : "0.001"
+                    currentPreset.autoFee
+                      ? (recommendedFee?.medium.toString() ?? DEFAULT_PRESET.prioFee)
+                      : currentPreset.prioFee
                   }
                   onChange={(e) => handleValueChange("prioFee", e.target.value)}
                 />
@@ -141,14 +148,14 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                 <Input
                   type="text"
                   inputMode="numeric"
-                  placeholder="0.0"
+                  placeholder={DEFAULT_PRESET.bribe}
                   pattern="[0-9]*[.,]?[0-9]*"
                   disabled={currentPreset.autoFee}
                   suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
                   value={
                     currentPreset.autoFee
-                      ? (recommendedBribe?.medium.toString() ?? "0.001")
-                      : "0.001"
+                      ? (recommendedBribe?.medium.toString() ?? DEFAULT_PRESET.bribe)
+                      : currentPreset.bribe
                   }
                   onChange={(e) => handleValueChange("bribe", e.target.value)}
                 />
@@ -163,7 +170,7 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                   type="text"
                   inputMode="numeric"
                   pattern="[0-9]*[.,]?[0-9]*"
-                  placeholder="0.0"
+                  placeholder={DEFAULT_PRESET.slippage}
                   value={currentPreset.slippage}
                   suffix="%"
                   onChange={(e) => handleValueChange("slippage", e.target.value)}
@@ -188,14 +195,14 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
 
               <Input
                 type="text"
+                prefix="Max Fee"
+                className="w-1/2"
                 inputMode="numeric"
                 pattern="[0-9]*[.,]?[0-9]*"
-                placeholder="0.0"
+                placeholder={DEFAULT_PRESET.maxFee}
                 disabled={!currentPreset.autoFee}
                 value={currentPreset.maxFee}
-                prefix="Max Fee"
                 suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
-                className="w-1/2"
                 onChange={(e) => handleValueChange("maxFee", e.target.value)}
               />
             </div>

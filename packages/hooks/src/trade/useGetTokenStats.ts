@@ -1,29 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { TrendingTokenTimeframe } from "@shotgun/types/trending"
+import { TokenStats, TrendingTokenTimeframe } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
-
-type TokenStats = {
-  txns: number
-  buys: number
-  sells: number
-  bought: number
-  sold: number
-  volume: number
-  volume_24h: number
-  price: number
-  price_change: {
-    "1m": number
-    "5m": number
-    "30m": number
-    "1h": number
-    "6h": number
-    "24h": number
-  }
-  net_volume: number
-}
 
 export type UseTokenInfoQueryArgs = {
   token: string

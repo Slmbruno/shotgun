@@ -1,1 +1,1 @@
-export { default as TokensTable } from "./TokensTable"
+export { default as TokensTable } from "./TrendingTokensTable"

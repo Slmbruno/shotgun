@@ -88,6 +88,12 @@ const useAccountStore = create<AccountStoreState>()(
             set({ currency: newCurrency }, false, `updateCurrency (${newCurrency.id})`)
           },
           setActiveWallet(address: string) {
+            const currentActiveWallets = get().activeWallets
+
+            if (currentActiveWallets.length === 1 && currentActiveWallets[0] === address) {
+              return
+            }
+
             set(
               (state) => ({
                 ...state,

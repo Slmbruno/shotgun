@@ -11,7 +11,7 @@ import { env } from "~/env"
 type PulsarTokenData = {
   raw_balance: string
   balance: string
-  decimals: number
+  decimals: number | null
   metadata: {
     name?: string
     "name:": string

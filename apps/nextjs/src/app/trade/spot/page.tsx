@@ -351,9 +351,7 @@ function SpotTradingPage() {
                           Price
                         </div>
                       </TooltipTrigger>
-                      <TooltipContent className="max-w-[300px]">
-                        Market Capitalization
-                      </TooltipContent>
+                      <TooltipContent className="max-w-[300px]">Token Price</TooltipContent>
                     </Tooltip>
                     <p className="font-medium">
                       {formatCurrency(token?.pool.price, { abbreviate: true, precision: 4 })}
@@ -371,7 +369,14 @@ function SpotTradingPage() {
                         Total liquidity in the pool
                       </TooltipContent>
                     </Tooltip>
-                    <p className="text-destructive-light font-medium">
+                    <p
+                      className={cn(
+                        "font-medium",
+                        token?.pool.liquidity && token.pool.liquidity < 500_000_000
+                          ? "text-alert-foreground"
+                          : "text-foreground"
+                      )}
+                    >
                       {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
                     </p>
                   </div>
@@ -396,7 +401,7 @@ function SpotTradingPage() {
                     <p className="text-muted-foreground whitespace-nowrap opacity-60">
                       Global Fees Paid
                     </p>
-                    <div className="flex items-center gap-1 font-medium">
+                    <div className="flex items-center gap-1 font-medium text-red-500">
                       <Image
                         src="/Solana.svg"
                         alt=""
@@ -404,14 +409,25 @@ function SpotTradingPage() {
                         height={12}
                         className="size-3 shrink-0 rounded-full border"
                       />
-                      {formatCurrency(token?.pool.global_fees, { abbreviate: true })}
+                      {formatAmount(token?.pool.global_fees, { abbreviate: true })}
                     </div>
                   </div>
 
                   {token?.pool.curve_percent !== 100 && (
                     <div className="text-xs">
-                      <p className="whitespace-nowrap">B. Curve</p>
-                      <Cell value={token?.pool.curve_percent} percentage />
+                      <Tooltip>
+                        <TooltipTrigger>
+                          <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                            B. Curve
+                          </div>
+                        </TooltipTrigger>
+                        <TooltipContent className="max-w-[300px]">
+                          Bonding Curve Percentage
+                        </TooltipContent>
+                      </Tooltip>
+                      <p className="font-medium">
+                        <Cell value={token?.pool.curve_percent} percentage colorCoded={false} />
+                      </p>
                     </div>
                   )}
 
@@ -485,7 +501,7 @@ function SpotTradingPage() {
                     token && (
                       <TVChartContainer
                         spot
-                        symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.pool.address}`}
+                        symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.pool.address}:${token.metadata.decimals}`}
                       />
                     )
                   )}
@@ -656,7 +672,14 @@ function SpotTradingPage() {
                       <div className="bg-card text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
                         <div className="flex items-center gap-1">
                           <File className="size-3" />
-                          <p>CA: {tokenAddress.slice(0, 26)}...</p>
+                          <Tooltip>
+                            <TooltipTrigger>
+                              <p>CA: {tokenAddress.slice(0, 26)}...</p>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>Contract Address</p>
+                            </TooltipContent>
+                          </Tooltip>
                         </div>
                         <CopyButton text={tokenAddress} />
                       </div>
@@ -664,7 +687,14 @@ function SpotTradingPage() {
                       <div className="bg-card text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
                         <div className="flex items-center gap-1">
                           <File className="size-3" />
-                          <p>DA: {token?.metadata.dev_address?.slice(0, 26)}...</p>
+                          <Tooltip>
+                            <TooltipTrigger>
+                              <p>DA: {token?.metadata.dev_address?.slice(0, 26)}...</p>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>Developer Address</p>
+                            </TooltipContent>
+                          </Tooltip>
                         </div>
                         <CopyButton text={token?.metadata.dev_address ?? ""} />
                       </div>

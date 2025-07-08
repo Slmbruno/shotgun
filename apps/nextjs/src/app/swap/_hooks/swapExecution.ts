@@ -1,7 +1,7 @@
 import { fetchRecommendedBribe } from "node_modules/@shotgun/hooks/src/swap/useGetRecommendedBribeQuery"
 import { fetchRecommendedFee } from "node_modules/@shotgun/hooks/src/swap/useGetRecommendedFeeQuery"
 
-import { txFailedToaster, txSubmittedToaster } from "../_components/SwapToaster"
+import { txFailedToaster } from "../_components/SwapToaster"
 
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
@@ -55,6 +55,10 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: number
   }
 }
 
+function isValidSolanaTx(hash: string) {
+  return /^[1-9A-HJ-NP-Za-km-z]{88}$/.test(hash)
+}
+
 export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<string | null> {
   const url = new URL(`${config.baseUrl}/users/me/swap`)
 
@@ -99,7 +103,7 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
   const decoder = new TextDecoder()
 
   let buffer = ""
-  let txHash = ""
+  let txHash: string | null = null
 
   try {
     while (true) {
@@ -125,17 +129,23 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
           try {
             const data = JSON.parse(jsonStr) as { message: string }
 
-            if (data.message.includes("failed")) {
-              txFailedToaster(txHash)
-              return null
+            const message = data.message
+
+            if (isValidSolanaTx(message)) {
+              txHash = message
+              return
             }
 
-            if (data.message.includes("submitted")) {
-              txSubmittedToaster(txHash)
-              return txHash
+            if (!message) {
+              txFailedToaster(txHash!)
+              txHash = null
+              return
             }
 
-            txHash = data.message
+            if (!message.includes("submitted")) {
+              txFailedToaster(txHash!, message)
+              txHash = null
+            }
           } catch (parseError) {
             alert(`Failed to parse JSON object: ${jsonStr} `)
             console.log("Failed to parse JSON object:", jsonStr, parseError)

@@ -16,7 +16,7 @@ const SpotTraderPageClient = () => {
 
       <SpotTraderOverview />
 
-      <SpotTraderTabs address={address} />
+      <SpotTraderTabs walletAddress={address} />
     </div>
   )
 }

@@ -3,8 +3,8 @@
 import React, { useState } from "react"
 import { ChevronDown, Settings2 } from "lucide-react"
 
-import TokensTable from "./_components/TokensTable"
 import TradeBar from "./_components/TradeBar"
+import TrendingTokensTable from "./_components/TrendingTokensTable"
 import { Button, TabSwitch } from "~/components/ui"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
@@ -40,13 +40,13 @@ const TokenDiscoveryPage = () => {
             <ChevronDown size={16} />
           </Button>
 
-          <WalletsDropdown />
+          <WalletsDropdown trading />
 
           <TradeBar amountPresetKey={TPageKey.TRENDING} settings />
         </div>
       </div>
 
-      <TokensTable tier={tier} />
+      <TrendingTokensTable tier={tier} />
     </div>
   )
 }

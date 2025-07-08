@@ -1,9 +1,10 @@
 import React, { useState } from "react"
 import Image from "next/image"
-import { Banana, Fuel, HandCoins, Info, Settings, ShieldOff } from "lucide-react"
+import { Banana, Fuel, HandCoins, Settings, Shield, ShieldOff } from "lucide-react"
 
-import { useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
+import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
+import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import { Button, Checkbox, Input, Switch, TabSwitch } from "~/components/ui"
 import {
   Dialog,
@@ -17,14 +18,19 @@ import {
 import { Label } from "~/components/ui/Label"
 
 import { useSettingsStore } from "@shotgun/zustand"
-import { TPresetKey, TradingPreset, TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
+import {
+  DEFAULT_PRESET,
+  TPresetKey,
+  TradingPreset,
+  TradingPresetSettings,
+} from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
 
-// TODO: reuse logic from swap
+// TODO: this is beeng used in multiple places, so we should try to refactor it (buysellwidget, swap, etc)
 const TradePresetsDialog = () => {
   const [open, setOpen] = useState(false)
-  const [activeTab, setActiveTab] = useState("buy")
+  const [presetType, setPresetType] = useState<"buy" | "sell">("buy")
 
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
   const presets = useSettingsStore((s) => s.trading.presets)
@@ -34,20 +40,41 @@ const TradePresetsDialog = () => {
   const [presetStates, setPresetStates] = useState<Record<TPresetKey, TradingPreset>>(presets)
 
   const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
+  const { data: recommendedBribe } = useGetRecommendedBribeQuery(executionApiBaseUrl)
 
-  const currentPreset = presetStates[selectedPreset]
+  const currentPreset = presetStates[selectedPreset][presetType]
 
-  const handleValueChange = (
-    key: keyof TradingPresetSettings,
-    value: TradingPresetSettings[keyof TradingPresetSettings]
-  ) => {
-    setPresetStates((prev) => ({
-      ...prev,
-      [selectedPreset]: {
-        ...prev[selectedPreset],
-        [key]: value,
-      },
-    }))
+  const handleValueChange = (key: keyof TradingPresetSettings, value: string | boolean) => {
+    let newPreset = presetStates[selectedPreset]
+
+    if (typeof value === "boolean") {
+      newPreset = {
+        ...newPreset,
+        [presetType]: { ...newPreset[presetType], [key]: value },
+      }
+    } else {
+      const sanitizedValue = parseInputValue(value)
+
+      newPreset = {
+        ...newPreset,
+        [presetType]: { ...newPreset[presetType], [key]: sanitizedValue },
+      }
+    }
+
+    setPresetStates((prev) => ({ ...prev, [selectedPreset]: newPreset }))
+    updateTPreset(selectedPreset, newPreset)
+  }
+
+  const handleMultipleValueChange = (updates: Partial<TradingPresetSettings>) => {
+    let newPreset = presetStates[selectedPreset]
+
+    newPreset = {
+      ...newPreset,
+      [presetType]: { ...newPreset[presetType], ...updates },
+    }
+
+    setPresetStates((prev) => ({ ...prev, [selectedPreset]: newPreset }))
+    updateTPreset(selectedPreset, newPreset)
   }
 
   const handleSave = () => {
@@ -81,9 +108,9 @@ const TradePresetsDialog = () => {
           />
           <TabSwitch
             role="buy-sell-tab"
-            activeTab={activeTab}
+            activeTab={presetType}
             variant="buy-sell"
-            onChange={setActiveTab}
+            onChange={setPresetType}
             tabs={[
               { label: "Buy", value: "buy" },
               { label: "Sell", value: "sell" },
@@ -97,21 +124,16 @@ const TradePresetsDialog = () => {
                 Priority Fee
               </p>
               <Input
-                disabled={currentPreset.buy.autoFee}
-                type="number"
-                suffix={
-                  <Image
-                    src="/Solana.svg"
-                    className="shrink-0"
-                    width={16}
-                    height={16}
-                    alt="Solana"
-                  />
-                }
+                disabled={currentPreset.autoFee}
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*[.,]?[0-9]*"
+                placeholder={DEFAULT_PRESET.prioFee}
+                suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
                 value={
-                  currentPreset.buy.autoFee
-                    ? (recommendedFee?.medium.toString() ?? "")
-                    : currentPreset.buy.prioFee.toString()
+                  currentPreset.autoFee
+                    ? (recommendedFee?.medium.toString() ?? DEFAULT_PRESET.prioFee)
+                    : currentPreset.prioFee
                 }
                 onChange={(e) => handleValueChange("prioFee", e.target.value)}
               />
@@ -123,9 +145,17 @@ const TradePresetsDialog = () => {
                 Bribe
               </p>
               <Input
-                type="number"
+                type="text"
+                inputMode="numeric"
+                placeholder={DEFAULT_PRESET.bribe}
+                pattern="[0-9]*[.,]?[0-9]*"
+                disabled={currentPreset.autoFee}
                 suffix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
-                value={currentPreset.buy.bribe}
+                value={
+                  currentPreset.autoFee
+                    ? (recommendedBribe?.medium.toString() ?? DEFAULT_PRESET.bribe)
+                    : currentPreset.bribe
+                }
                 onChange={(e) => handleValueChange("bribe", e.target.value)}
               />
             </div>
@@ -136,8 +166,11 @@ const TradePresetsDialog = () => {
                 Slippage
               </p>
               <Input
-                type="number"
-                value={currentPreset.buy.slippage}
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*[.,]?[0-9]*"
+                placeholder={DEFAULT_PRESET.slippage}
+                value={currentPreset.slippage}
                 suffix="%"
                 onChange={(e) => handleValueChange("slippage", e.target.value)}
               />
@@ -147,32 +180,43 @@ const TradePresetsDialog = () => {
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-2">
               <Checkbox
-                checked={currentPreset.buy.autoFee}
-                onCheckedChange={(checked) =>
-                  handleValueChange("autoFee", checked === "indeterminate" ? false : checked)
-                }
+                checked={currentPreset.autoFee}
+                onCheckedChange={(checked) => {
+                  handleMultipleValueChange({
+                    autoFee: checked === "indeterminate" ? false : checked,
+                    prioFee: checked ? (recommendedFee?.medium.toString() ?? "") : "",
+                    bribe: checked ? (recommendedBribe?.medium.toString() ?? "") : "",
+                  })
+                }}
               />
               <Label className="whitespace-nowrap">Auto Fee</Label>
             </div>
 
             <Input
-              type=""
-              placeholder="Max Fee"
-              disabled={!currentPreset.buy.autoFee}
-              value={currentPreset.buy.maxFee}
-              suffix={<Image src="/Solana.svg" width={16} height={16} alt="Solana" />}
+              type="text"
+              inputMode="numeric"
+              prefix="Max Fee"
+              className="w-1/2"
+              pattern="[0-9]*[.,]?[0-9]*"
+              placeholder={DEFAULT_PRESET.maxFee}
+              disabled={!currentPreset.autoFee}
+              value={currentPreset.maxFee}
+              suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
               onChange={(e) => handleValueChange("maxFee", e.target.value)}
             />
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2">
               <p className="text-muted-foreground flex items-center gap-1 whitespace-nowrap">
-                <ShieldOff className="size-3 shrink-0" />
+                {currentPreset.antiMEV ? (
+                  <Shield className="size-3 shrink-0" />
+                ) : (
+                  <ShieldOff className="size-3 shrink-0" />
+                )}
                 MEV Protection
-                <Info className="size-3 shrink-0" />
               </p>
 
               <Switch
-                checked={currentPreset.buy.antiMEV}
+                checked={currentPreset.antiMEV}
                 onCheckedChange={(checked) => handleValueChange("antiMEV", checked)}
               />
             </div>

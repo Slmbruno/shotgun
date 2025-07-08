@@ -5,13 +5,12 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
 
 import { SpotAvatar } from "~/app/trenches/_components/TokenRow"
-
-import { formatPercentage } from "@shotgun/utils/format"
+import { Cell } from "~/components/tableCells"
 
 import { solanaApiBaseUrl } from "~/constants"
 
 const TrendingTokensInsights = () => {
-  const { data } = useTrendingTokensQuery(solanaApiBaseUrl, "24h")
+  const { data } = useTrendingTokensQuery(solanaApiBaseUrl, { timeframe: "24h" })
 
   const { formatCurrency } = useCurrencyFormatter()
   return (
@@ -26,7 +25,7 @@ const TrendingTokensInsights = () => {
               address={token.metadata.address}
               size={28}
               token={token.metadata.symbol ?? ""}
-              market={token.pool.market ?? ""}
+              market={token.pool.market}
               percent={token.pool.curve_percent}
               image={token.metadata.image ?? ""}
             />
@@ -42,11 +41,11 @@ const TrendingTokensInsights = () => {
                   <span className="opacity-60">V </span>
                   {formatCurrency(token.pool.volume, { abbreviate: true, decimals: 1 })}
                 </p>
-                <p className="flex items-center text-red-500">
+                <p className="text-muted-foreground flex items-center">
                   <span className="opacity-60">
                     <User className="size-3" />
                   </span>
-                  {formatCurrency(0, { abbreviate: true, decimals: 1 })}
+                  {formatCurrency(token.holders.holders, { abbreviate: true, decimals: 1 })}
                 </p>
               </div>
             </div>
@@ -54,7 +53,14 @@ const TrendingTokensInsights = () => {
 
           <div className="flex flex-col gap-1 text-end">
             <p className="">{formatCurrency(token.pool.price)}</p>
-            <p className="text-red-500">{formatPercentage(0)}</p>
+            <p className="text-muted-foreground">
+              <Cell
+                value={token.stats.price_change["24h"] * 100}
+                percentage
+                precision={2}
+                decimals={2}
+              />
+            </p>
           </div>
         </div>
       ))}

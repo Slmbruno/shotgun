@@ -20,6 +20,36 @@ export enum CurveStatus {
   GRADUATED = "graduated",
 }
 
+export type TrendingTokenInfo = {
+  metadata: TokenMetadata
+  pool: Pool
+  risk: Risk
+  dex_paid: boolean
+  stats: TokenStats
+  holders: HoldersInfo
+  migrated: number | null
+}
+
+export type TokenStats = {
+  txns: number
+  buys: number
+  sells: number
+  bought: number
+  sold: number
+  volume: number
+  volume_24h: number
+  price: number
+  price_change: {
+    "1m": number
+    "5m": number
+    "30m": number
+    "1h": number
+    "6h": number
+    "24h": number
+  }
+  net_volume: number
+}
+
 export type TokenMetadata = {
   address: string
   dev_address: string | null
@@ -30,7 +60,7 @@ export type TokenMetadata = {
   website: string | null
   twitter: string | null
   discord: string | null
-  decimals: number
+  decimals: number | null
   telegram: string | null
   created_time: number | null
   migrated_time: number | null

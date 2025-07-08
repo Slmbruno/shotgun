@@ -1,10 +1,11 @@
 "use client"
 
-import React, { useCallback, useMemo } from "react"
+import React, { useMemo } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Banana, Fuel, HandCoins, Shield, ShieldOff, Zap } from "lucide-react"
 
+import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import { Input, Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -34,38 +35,19 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
 
   const activePreset = trenchType ? trenchSelectedPreset : selectedPreset
 
-  // Memoize the tab keys to prevent unnecessary re-renders
   const tabKeys = useMemo(() => Object.keys(tabs), [tabs])
-
-  // Memoize the amount change handler
-  const handleAmountChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      setTradingAmount(Number(e.target.value), amountPresetKey)
-    },
-    [setTradingAmount, amountPresetKey]
-  )
-
-  // Memoize the preset change handler
-  const handlePresetChange = useCallback(
-    (key: TPresetKey) => (e: React.MouseEvent) => {
-      e.stopPropagation()
-      trenchType ? setTrenchPreset(trenchType, key) : setTPreset(key)
-    },
-    [setTPreset, trenchType, setTrenchPreset]
-  )
 
   return (
     <div className="border-input flex h-9 items-center rounded-md border">
       <div className="flex items-center gap-1 pl-2.5">
         <Zap size={12} className="stroke-muted-foreground fill-muted-foreground" />
         <Input
-          type="number"
-          min={0}
-          step={0.0000000001}
+          type="text"
           className="h-8 w-12 border-none bg-transparent"
           value={amount}
+          placeholder="0.001"
           inputClassname="px-0! text-end"
-          onChange={handleAmountChange}
+          onChange={(e) => setTradingAmount(parseInputValue(e.target.value), amountPresetKey)}
         />
       </div>
 
@@ -81,7 +63,12 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
             <TooltipTrigger asChild>
               <button
                 type="button"
-                onClick={handlePresetChange(key as TPresetKey)}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  trenchType
+                    ? setTrenchPreset(trenchType, key as TPresetKey)
+                    : setTPreset(key as TPresetKey)
+                }}
                 className={cn(
                   "relative grid size-8 place-content-center rounded-sm whitespace-nowrap transition",
                   activePreset === (key as TPresetKey)
@@ -105,23 +92,23 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
               <div className="text-muted-foreground flex flex-col gap-1 text-xs">
                 <div className="flex items-center gap-1">
                   <Banana className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].sell.slippage}%</p>
+                  <p>{tabs[key as TPresetKey].buy.slippage}%</p>
                 </div>
                 <div className="flex items-center gap-1">
                   <Fuel className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].sell.prioFee}%</p>
+                  <p>{tabs[key as TPresetKey].buy.prioFee}%</p>
                 </div>
                 <div className="flex items-center gap-1">
                   <HandCoins className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].sell.bribe}%</p>
+                  <p>{tabs[key as TPresetKey].buy.bribe}%</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  {tabs[key as TPresetKey].sell.antiMEV ? (
+                  {tabs[key as TPresetKey].buy.antiMEV ? (
                     <Shield className="size-2.5 opacity-60" />
                   ) : (
                     <ShieldOff className="size-2.5 opacity-60" />
                   )}
-                  <p>{tabs[key as TPresetKey].sell.antiMEV ? "On" : "Off"}</p>
+                  <p>{tabs[key as TPresetKey].buy.antiMEV ? "On" : "Off"}</p>
                 </div>
               </div>
             </TooltipContent>

@@ -10,6 +10,7 @@ const useSpotSearchQuery = (baseUrl: string, query: string) => {
       const url = new URL(`${baseUrl}/tokens/search`)
 
       url.searchParams.append("query", query)
+      url.searchParams.append("sort_by", "market_cap_usd")
 
       const res = await fetch(url.toString())
 

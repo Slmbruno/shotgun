@@ -4,11 +4,11 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
-import { TokenInfo } from "@shotgun/types/trending"
+import { TrendingTokenInfo } from "@shotgun/types/trending"
 
 import WatchlistButton from "./WatchlistButton"
 
-const columnHelper = createColumnHelper<TokenInfo>()
+const columnHelper = createColumnHelper<TrendingTokenInfo>()
 
 export const calculateTimeElapsed = (updatedAt: number) => {
   const updatedDate = new Date(updatedAt)
@@ -55,25 +55,32 @@ export const columns = [
   }),
   columnHelper.display({
     header: "MCap",
-    cell: ({ row }) => <Cell value={row.original.pool.market_cap} colorCoded={false} />,
+    cell: ({ row }) => (
+      <Cell value={row.original.pool.market_cap} decimals={2} colorCoded={false} />
+    ),
   }),
   columnHelper.display({
     header: "Last Price",
-    cell: ({ row }) => <Cell value={row.original.pool.price} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.pool.price} colorCoded={false} precision={2} />,
   }),
   columnHelper.display({
     header: "24h Change",
-    cell: () => <Cell value={0} className="text-red-500" />,
+    cell: ({ row }) => (
+      <Cell
+        value={row.original.stats.price_change["24h"] * 100}
+        percentage
+        precision={2}
+        decimals={2}
+      />
+    ),
   }),
 
   columnHelper.display({
     header: "Volume",
-    cell: ({ row }) => (
-      <Cell value={row.original.pool.volume} colorCoded={false} className="text-red-500" />
-    ),
+    cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "Holders",
-    cell: () => <p className="text-red-500">--</p>,
+    cell: ({ row }) => <Cell value={row.original.holders.holders} colorCoded={false} />,
   }),
 ]

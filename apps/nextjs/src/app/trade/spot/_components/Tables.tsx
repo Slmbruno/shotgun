@@ -1,40 +1,36 @@
 import React, { useState } from "react"
 
-import { useGetDevInfo, useTopHoldersQuery } from "@shotgun/hooks/trade"
+import { useGetDevInfo, useGetTokenHolders } from "@shotgun/hooks/trade"
 
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { TokenInfo } from "@shotgun/types/trending"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { solanaApiBaseUrl } from "~/constants"
 import useWebsocketClient from "../WebsocketClient"
 import AllTradesTable from "./AllTradesTable"
 import DevTokensTable from "./DevTokensTable"
-import TopHoldersTable from "./TopHoldersTable"
+import HoldersTable from "./HoldersTable"
 import TopTradersTable from "./TopTradersTable"
 import WebsocketStatusButton from "./WebsocketStatusButton"
 import YourHoldingsTable from "./YourHoldingsTable"
 
-const tableTabs = [
-  "All Trades",
-  "Your Holdings",
-  "Top Holders",
-  "Top Traders",
-  "Dev Tokens",
-] as const
+const tableTabs = ["All Trades", "Your Holdings", "Holders", "Top Traders", "Dev Tokens"] as const
 type TableTab = (typeof tableTabs)[number]
 
 type Props = {
   token?: TokenInfo
 }
+
 const Tables = ({ token }: Props) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("All Trades")
 
   const { pause, resume, isPaused } = useWebsocketClient()
 
-  const { data: tableData } = useTopHoldersQuery(solanaApiBaseUrl, {
-    tokenAddress: token?.metadata.address ?? "",
+  const { data: holdersData } = useGetTokenHolders(solanaApiBaseUrl, {
+    token: token?.metadata.address ?? "",
   })
   const { data: devInfo } = useGetDevInfo(solanaApiBaseUrl, {
     token: token?.metadata.address ?? "",
@@ -51,8 +47,8 @@ const Tables = ({ token }: Props) => {
         )
       case "Your Holdings":
         return <YourHoldingsTable />
-      case "Top Holders":
-        return <TopHoldersTable address={token?.metadata.address ?? ""} />
+      case "Holders":
+        return <HoldersTable address={token?.metadata.address ?? ""} />
       case "Top Traders":
         return <TopTradersTable address={token?.metadata.address ?? ""} tokenData={token} />
       case "Dev Tokens":
@@ -82,9 +78,10 @@ const Tables = ({ token }: Props) => {
                   {tab}
                   <WebsocketStatusButton isPaused={isPaused} />
                 </>
-              ) : tab === "Top Holders" ? (
+              ) : tab === "Holders" ? (
                 <>
-                  {tab} ({tableData?.length ?? 0})
+                  {tab} (
+                  {formatAmount(holdersData?.holders ?? 0, { abbreviate: true, decimals: 0 })})
                 </>
               ) : tab === "Dev Tokens" ? (
                 <>

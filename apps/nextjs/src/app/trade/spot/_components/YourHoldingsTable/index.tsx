@@ -48,6 +48,7 @@ const YourHoldingsTable = () => {
       authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
     }
   )
+
   const tableData = useMemo(() => {
     if (!portfolioData?.wallets) return []
 
@@ -81,6 +82,8 @@ const YourHoldingsTable = () => {
           balance: Number(pulsarData.balance),
           balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
         })
+
+        // console.log("temp", temp)
       })
     })
 

@@ -61,13 +61,7 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(
-      () => ({
-        Actions: env.NEXT_PUBLIC_QA_TESTING === "true",
-        Holdings: true,
-      }),
-      []
-    )
+    useCallback(() => ({ Holdings: true }), [])
   )
 
   const tableData = useMemo(() => {

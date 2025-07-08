@@ -5,19 +5,20 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import useSpotWalletData from "../_hooks/useSpotWalletData"
 
+import TradeBar from "~/app/trending/_components/TradeBar"
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import TokenHoldingsTable from "./TokenHoldingsTable"
 import TokenPerformanceTable from "./TokenPerformanceTable"
 import TraderActivityTable from "./TraderActivityTable"
 
 const tabs = ["Token Holdings", "Token Performance", "Trader Activity"] as const
 
-const SpotTraderTabs = ({ address }: { address: string }) => {
+const SpotTraderTabs = ({ walletAddress }: { walletAddress: string }) => {
   const [{ tab }, setParams] = useQueryStates({
     tab: parseAsStringLiteral(tabs).withDefault("Token Holdings"),
     page: parseAsInteger.withDefault(0),
@@ -25,24 +26,24 @@ const SpotTraderTabs = ({ address }: { address: string }) => {
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const isDesktop = useIsDesktop()
+  // const isDesktop = useIsDesktop()
 
-  const walletData = useSpotWalletData(address)
+  const walletData = useSpotWalletData(walletAddress)
 
   const tableComponents = useMemo(
     () => ({
       "Token Holdings": <TokenHoldingsTable walletData={walletData} />,
       "Token Performance": <TokenPerformanceTable walletData={walletData} />,
-      "Trader Activity": <TraderActivityTable />,
+      "Trader Activity": <TraderActivityTable traderAddress={walletAddress} />,
     }),
-    [walletData]
+    [walletAddress, walletData]
   )
 
-  const Wrapper = isDesktop ? TableWrapper : "div"
+  // const Wrapper = isDesktop ? TableWrapper : "div"
 
   return (
-    <Wrapper className="bg-foreground/[0.01]! flex min-h-0 flex-1 flex-col">
-      <div className="bg-card border-b border-white/[0.03]">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="flex items-center justify-between">
         <MainTab
           role="spot-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit lg:overflow-hidden"
@@ -52,10 +53,12 @@ const SpotTraderTabs = ({ address }: { address: string }) => {
             await setParams({ tab, page: 0, pageSize: 20, sortDir: SortDir.DESC })
           }}
         />
+
+        <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />
       </div>
 
-      {tableComponents[tab]}
-    </Wrapper>
+      <TableWrapper>{tableComponents[tab]}</TableWrapper>
+    </div>
   )
 }
 
