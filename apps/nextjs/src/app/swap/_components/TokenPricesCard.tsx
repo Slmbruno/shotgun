@@ -41,8 +41,8 @@ const TokenPricesCard = ({
 
   const { inTokenChange, outTokenChange } = useMemo(() => {
     return {
-      inTokenChange: (watchlist?.[parseTokenAddress(inToken.address)]?.price_change ?? 0) * 100,
-      outTokenChange: (watchlist?.[parseTokenAddress(outToken.address)]?.price_change ?? 0) * 100,
+      inTokenChange: watchlist?.[parseTokenAddress(inToken.address)]?.price_change ?? 0,
+      outTokenChange: watchlist?.[parseTokenAddress(outToken.address)]?.price_change ?? 0,
     }
   }, [watchlist, inToken.address, outToken.address])
 

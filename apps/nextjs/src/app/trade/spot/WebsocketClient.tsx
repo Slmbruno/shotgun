@@ -24,7 +24,8 @@ export type SpotWatchlist = Record<
 
 type PriceUpdate = {
   price: number
-  price_change: number
+  price_change_1h: number
+  price_change_24h: number
 }
 
 type TokenRoom = `token:${string}:${string}`
@@ -125,7 +126,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
             [tokenAddress]: {
               denom: asset?.denom ?? "",
               price: payload.price,
-              price_change: payload.price_change,
+              price_change: payload.price_change_24h,
             },
           }
         })
