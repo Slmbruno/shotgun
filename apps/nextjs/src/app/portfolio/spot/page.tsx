@@ -5,9 +5,9 @@ import React, { useState } from "react"
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
 import SpotPortfolioStats from "./_components/SpotPortfolioStats"
-import PortfolioStats from "~/app/(traders)/perps/[address]/[protocol]/_components/PortfolioStats"
-import SpotTraderTabs from "~/app/(traders)/spot/[address]/_components/SpotTraderTabs"
 import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
+import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components/PortfolioStats"
+import SpotTraderTabs from "~/app/traders/spot/[address]/_components/SpotTraderTabs"
 
 import { ChainKeys } from "@shotgun/types/chains"
 import { PortfolioToken } from "@shotgun/types/portfolio"

@@ -95,14 +95,16 @@ const Header = () => {
   const isDesktop = useIsDesktop()
   const pathname = usePathname()
 
+  const startPath = pathname.split("/")[1]
+
   const authToken = useAccountStore((s) => s.authToken)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const navItems: NavigationRoute[] = [
     { text: "Overview", route: "/overview" },
     { text: "Trade", route: "/trade" },
-    { text: "Perps Traders", route: "/perps" },
-    { text: "Spot Traders", route: "/spot" },
+    { text: "Perps Traders", route: "/traders/perps" },
+    { text: "Spot Traders", route: "/traders/spot" },
     { text: "Orders", route: "/orders" },
     { text: "Copy Trade", route: "/copy-trades" },
     { text: "Markets", route: "/markets" },
@@ -138,7 +140,7 @@ const Header = () => {
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger
-                  className={cn({ "text-foreground!": pathname.includes("/trade") })}
+                  className={cn({ "text-foreground!": startPath === "trade" })}
                 >
                   Trade
                 </NavigationMenuTrigger>
@@ -164,7 +166,7 @@ const Header = () => {
 
               <NavigationMenuItem>
                 <NavigationMenuTrigger
-                  className={cn({ "text-foreground!": pathname.includes("/traders") })}
+                  className={cn({ "text-foreground!": startPath === "traders" })}
                 >
                   Top Traders
                 </NavigationMenuTrigger>
@@ -172,12 +174,12 @@ const Header = () => {
                   <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
-                        <Link href="/spot">
+                        <Link href="/traders/spot">
                           Spot <Coins size={16} />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/perps" className="group! relative">
+                        <Link href="/traders/perps" className="group! relative">
                           Perps
                           <AlignHorizontalDistributeCenter size={16} />
                         </Link>
@@ -191,7 +193,7 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-foreground!": pathname.includes("/trenches"),
+                    "text-foreground!": startPath === "trenches",
                   })}
                 >
                   <Link href="/trenches">Trenches</Link>
@@ -202,7 +204,7 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-foreground!": pathname.includes("/trending"),
+                    "text-foreground!": startPath === "trending",
                   })}
                 >
                   <Link href="/trending">Trending</Link>
@@ -211,7 +213,7 @@ const Header = () => {
 
               <NavigationMenuItem>
                 <NavigationMenuTrigger
-                  className={cn({ "text-foreground!": pathname.includes("/portfolio") })}
+                  className={cn({ "text-foreground!": startPath === "portfolio" })}
                 >
                   Portfolio
                 </NavigationMenuTrigger>
@@ -247,7 +249,7 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-foreground!": pathname.includes("/affiliates"),
+                    "text-foreground!": startPath === "affiliates",
                   })}
                 >
                   <Link href="/affiliates">Affiliates</Link>
@@ -258,7 +260,7 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-foreground!": pathname.includes("/swap"),
+                    "text-foreground!": startPath === "swap",
                   })}
                 >
                   <Link href="/swap">Swap</Link>
@@ -268,7 +270,7 @@ const Header = () => {
               <FeatureEnabled featureFlag="DEV_ENV">
                 <NavigationMenuItem>
                   <NavigationMenuTrigger
-                    className={cn({ "text-foreground!": pathname.includes("/stats") })}
+                    className={cn({ "text-foreground!": startPath === "stats" })}
                   >
                     Stats
                   </NavigationMenuTrigger>

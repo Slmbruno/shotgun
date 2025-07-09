@@ -29,8 +29,8 @@ export function TraderRow({ data, showHistory = false, onClose, setHistory }: Pr
       onClick={() => {
         router.push(
           data.protocol === SpotProtocolKeys.SOLANA
-            ? `/spot/${data.wallet}`
-            : `/perps/${data.wallet}/${data.protocol}`
+            ? `/traders/spot/${data.wallet}`
+            : `/traders/perps/${data.wallet}/${data.protocol}`
         )
         setHistory((prev) => [
           ...prev.filter((entry) => entry.type === "wallet" && entry.data.wallet !== data.wallet),

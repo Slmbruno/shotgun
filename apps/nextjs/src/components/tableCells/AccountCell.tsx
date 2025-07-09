@@ -4,7 +4,7 @@ import React from "react"
 
 import { useGetSeenWalletsQuery } from "@shotgun/hooks/account"
 
-import UserAvatar from "~/app/(traders)/perps/_components/UserAvatar"
+import UserAvatar from "~/app/traders/perps/_components/UserAvatar"
 
 import { TraderStats } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spot"

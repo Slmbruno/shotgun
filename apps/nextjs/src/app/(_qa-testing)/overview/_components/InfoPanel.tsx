@@ -4,7 +4,7 @@ import React from "react"
 
 import useGlobalActivityFeedQuery from "../_hooks/useGlobalActivityFeedQuery"
 
-import { ActivityFeed } from "~/app/(traders)/perps/_components"
+import { ActivityFeed } from "~/app/traders/perps/_components"
 import ExpandableCard from "~/components/ExpandableCard"
 import LoginDialog from "~/components/LoginDialog"
 

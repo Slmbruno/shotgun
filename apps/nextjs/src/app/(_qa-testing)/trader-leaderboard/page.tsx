@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react"
 
 import useTraderRankQuery, { TraderRank } from "./_hooks/useTraderRankQuery"
 
-import TraderRanksTable from "../../(traders)/perps/[address]/[protocol]/_components/TraderRanksTable"
+import TraderRanksTable from "~/app/traders/perps/[address]/[protocol]/_components/TraderRanksTable"
 import { TabSwitch } from "~/components/ui"
 
 import { statsKeysLabelMap, TierStatsKeys } from "@shotgun/types"

@@ -13,8 +13,8 @@ import {
 import { useTradesQuery } from "@shotgun/hooks/perps"
 import { useColumnVisibility } from "~/hooks"
 
-import TradeDetailsSheet from "../../../../(traders)/perps/_components/PerpsTradeDetailsSheet"
 import { FiltersDialog } from "~/app/(_qa-testing)/markets/_components"
+import TradeDetailsSheet from "~/app/traders/perps/_components/PerpsTradeDetailsSheet"
 import PerpsSwitch from "~/components/PerpsSwitch"
 import { Skeleton, TabSwitch } from "~/components/ui"
 import {

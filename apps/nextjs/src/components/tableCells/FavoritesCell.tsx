@@ -1,6 +1,6 @@
 import { Check } from "lucide-react"
 
-import { FavoritesButton } from "~/app/(traders)/favorites/_components"
+import { FavoritesButton } from "~/app/traders/favorites/_components"
 
 import { TraderStats, TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"

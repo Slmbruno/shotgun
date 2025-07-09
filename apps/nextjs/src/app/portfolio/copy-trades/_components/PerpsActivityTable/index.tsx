@@ -12,7 +12,7 @@ import {
 
 import { useTradesQuery } from "@shotgun/hooks/perps"
 
-import PerpsTradeDetailsSheet from "~/app/(traders)/perps/_components/PerpsTradeDetailsSheet"
+import PerpsTradeDetailsSheet from "~/app/traders/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,

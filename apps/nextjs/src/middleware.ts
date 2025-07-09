@@ -9,7 +9,7 @@ export function middleware(req: NextRequest) {
   const url = req.nextUrl.clone()
 
   if (url.pathname === "/") {
-    url.pathname = "/perps"
+    url.pathname = "/traders/spot"
     return NextResponse.redirect(url)
   }
 

@@ -18,7 +18,7 @@ import {
 import InfoPanel from "./_components/InfoPanel"
 import Referrals from "./_components/Referrals"
 import AddCommentDialog from "./_components/SocialFeed/AddCommentDialog"
-import { ActivityFeed } from "~/app/(traders)/perps/_components"
+import { ActivityFeed } from "~/app/traders/perps/_components"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import PerpsSwitch from "~/components/PerpsSwitch"
 import { Image } from "~/components/ui"

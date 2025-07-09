@@ -96,7 +96,7 @@ const FollowersTable = () => {
                 onClick={() =>
                   !isLoading &&
                   router.push(
-                    `/perps/${row.original.wallet_address}?protocol=${row.original.protocols[0]}`
+                    `/traders/perps/${row.original.wallet_address}?protocol=${row.original.protocols[0]}`
                   )
                 }
               >
