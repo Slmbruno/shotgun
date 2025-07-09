@@ -1,6 +1,5 @@
 import { AddWalletDialog, WalletsTable } from "./_components"
 import ImportWalletDialog from "./_components/ImportWalletDialog"
-import { FeatureEnabled } from "~/components/FeatureEnabled"
 
 const WalletManagementPage = () => {
   return (
@@ -14,9 +13,7 @@ const WalletManagementPage = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <FeatureEnabled featureFlag="DEV_ENV">
-            <ImportWalletDialog />
-          </FeatureEnabled>
+          <ImportWalletDialog />
 
           <AddWalletDialog />
         </div>

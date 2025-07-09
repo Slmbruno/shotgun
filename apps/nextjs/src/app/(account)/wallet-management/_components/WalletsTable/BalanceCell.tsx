@@ -15,12 +15,14 @@ type Props = {
 }
 
 const BalanceCell = ({ wallet }: Props) => {
+  const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
+
   const { formatCurrency } = useCurrencyFormatter()
-  const { totalSolAmount, totalSolValue } = useWalletBalances(wallet.address)
+  const { totalSolAmount, totalSolValue } = useWalletBalances(
+    isHyperliquidWallet ? "" : wallet.address
+  )
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
-
-  const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
   if (isHyperliquidWallet) {
     return (
