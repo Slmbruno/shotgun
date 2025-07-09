@@ -21,7 +21,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
         <Star className="size-4" />
-        <p>{formatAddress(row.original.wallet_address)}</p>
+        <p>{formatAddress(row.original.address)}</p>
       </div>
     ),
   }),
@@ -38,7 +38,7 @@ export const columns = [
     header: "Bought",
     cell: ({ row }) => (
       <div>
-        <Cell value={row.original.bought} colorCoded={false} className="text-red-500" />
+        <Cell value={row.original.bought_usd} colorCoded={false} />
         <p className="text-muted-foreground">
           {formatAmount(row.original.bought, { abbreviate: true })}{" "}
           {row.original.tokenInfo?.metadata.symbol}
@@ -50,7 +50,7 @@ export const columns = [
     header: "Sold",
     cell: ({ row }) => (
       <div>
-        <Cell value={row.original.sold} colorCoded={false} className="text-red-500" />
+        <Cell value={row.original.sold_usd} colorCoded={false} />
         <p className="text-muted-foreground">
           {formatAmount(row.original.sold, { abbreviate: true })}{" "}
           {row.original.tokenInfo?.metadata.symbol}

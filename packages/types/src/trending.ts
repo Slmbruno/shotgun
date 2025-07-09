@@ -126,15 +126,15 @@ export type HoldersInfo = {
 }
 
 export type TopTrader = {
-  wallet_address: string
-  pnl: number
+  address: string
+  remaining: number
+  remaining_percent: number
   bought: number
   sold: number
+  bought_usd: number
+  sold_usd: number
+  pnl: number
   buys: number
   sells: number
-  remaining: number
-  balance: {
-    current: number
-    max: number
-  }
+  txns: number
 }
