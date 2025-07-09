@@ -38,6 +38,9 @@ const TrenchesPage = () => {
         case CurveStatus.LATEST:
           latest.push(trench)
           break
+        default:
+          latest.push(trench)
+          break
       }
     })
 
