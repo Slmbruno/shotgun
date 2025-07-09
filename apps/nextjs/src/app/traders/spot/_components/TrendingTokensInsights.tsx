@@ -16,9 +16,10 @@ const TrendingTokensInsights = () => {
   return (
     <div className="flex h-full flex-col overflow-y-auto">
       {data?.map((token) => (
-        <div
+        <a
+          href={`/trade/spot?token=${token.metadata.address}`}
           key={token.metadata.address}
-          className="flex items-center justify-between gap-3 px-3 py-2 text-xs"
+          className="hover:bg-accent flex items-center justify-between gap-3 px-3 py-2 text-xs"
         >
           <div className="flex items-center gap-2">
             <SpotAvatar
@@ -62,7 +63,7 @@ const TrendingTokensInsights = () => {
               />
             </p>
           </div>
-        </div>
+        </a>
       ))}
     </div>
   )
