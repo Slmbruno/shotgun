@@ -54,7 +54,7 @@ const AccountMenu = () => {
 
           <DropdownMenuGroup className="flex flex-col gap-2">
             <DropdownMenuItem asChild>
-              <Link href="/favorites">
+              <Link href="/traders/favorites">
                 <span>Favorites</span>
                 <Star size={16} className="stroke-muted-foreground" />
               </Link>

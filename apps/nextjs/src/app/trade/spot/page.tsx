@@ -372,7 +372,7 @@ function SpotTradingPage() {
                     <p
                       className={cn(
                         "font-medium",
-                        token?.pool.liquidity && token.pool.liquidity < 500_000_000
+                        token?.pool.liquidity && token.pool.liquidity < 5_000
                           ? "text-alert-foreground"
                           : "text-foreground"
                       )}

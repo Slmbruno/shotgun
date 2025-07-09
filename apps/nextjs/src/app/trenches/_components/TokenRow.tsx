@@ -34,11 +34,13 @@ export const marketImageMap = {
   Raydium: "/Raydium.jpg",
   "Pump.fun": "/Pumpdotfun.jpg",
   Meteora: "/Meteora.jpg",
+  Bonk: "/Bonk.jpg",
 }
 
 export const getMarketDef = (market: string) => {
   if (market.includes("pump")) return "Pump.fun"
   if (market.includes("raydium")) return "Raydium"
+  if (market.includes("bonk")) return "Bonk"
   return "Meteora"
 }
 
@@ -46,6 +48,7 @@ export const colorMap = {
   Raydium: ["#BC05FB", "#3571FF", "#49D3C4"],
   "Pump.fun": ["#97E190", "#42703D"],
   Meteora: ["#FD8B02", "#FD8B02"],
+  Bonk: ["#e78c19", "#e78c19", "#e78c19"],
   GRADUATED: ["#E2AC4B", "#E1BA86", "#B27520"],
 }
 
@@ -56,20 +59,31 @@ export const SpotAvatar = ({
   image,
   size = 64,
   address,
+  graduated,
 }: {
   token: string
   market: string
   percent: number
+  graduated: boolean
   size?: number
   image: string | undefined
   address: string | undefined
 }) => {
   const marketDef = useMemo(() => getMarketDef(market), [market])
-  const colors = useMemo(() => colorMap[marketDef], [marketDef])
+  const colors = useMemo(
+    () => (graduated ? colorMap.GRADUATED : colorMap[marketDef]),
+    [graduated, marketDef]
+  )
 
   return (
     <div className="relative" style={{ width: size, height: size }}>
-      <CurveIndicator colors={colors} percent={percent} borderSize={3} size={size} opacity={0.6} />
+      <CurveIndicator
+        colors={colors}
+        percent={graduated ? 100 : percent}
+        borderSize={3}
+        size={size}
+        opacity={0.6}
+      />
 
       <Image
         alt=""
@@ -163,6 +177,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
             <div className="via-primary/20 animate-wave absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
           )}
           <SpotAvatar
+            graduated={data.curve_status === CurveStatus.GRADUATED}
             address={data.token_address}
             token={data.symbol ?? ""}
             market={data.market}

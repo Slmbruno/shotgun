@@ -17,6 +17,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex items-center gap-2.5">
         <SpotAvatar
+          graduated={row.original.metadata.curve_status === CurveStatus.GRADUATED}
           address={row.original.metadata.address}
           market={getMarketDef(row.original.pool.market)}
           percent={row.original.pool.curve_percent}

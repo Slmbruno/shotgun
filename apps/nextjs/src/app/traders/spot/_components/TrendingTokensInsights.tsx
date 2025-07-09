@@ -7,6 +7,8 @@ import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
 import { SpotAvatar } from "~/app/trenches/_components/TokenRow"
 import { Cell } from "~/components/tableCells"
 
+import { CurveStatus } from "@shotgun/types/trending"
+
 import { solanaApiBaseUrl } from "~/constants"
 
 const TrendingTokensInsights = () => {
@@ -17,12 +19,13 @@ const TrendingTokensInsights = () => {
     <div className="flex h-full flex-col overflow-y-auto">
       {data?.map((token) => (
         <a
-          href={`/trade/spot${token.metadata.address}`}
+          href={`/trade/spot?token=${token.metadata.address}`}
           key={token.metadata.address}
           className="hover:bg-accent flex items-center justify-between gap-3 px-3 py-2 text-xs"
         >
           <div className="flex items-center gap-2">
             <SpotAvatar
+              graduated={token.metadata.curve_status === CurveStatus.GRADUATED}
               address={token.metadata.address}
               size={28}
               token={token.metadata.symbol ?? ""}
