@@ -270,7 +270,9 @@ const ActionsContainer = ({
 
             <div className="flex items-center justify-end gap-2 overflow-hidden">
               <div className="text-muted-foreground font-mono text-lg">
-                {formatHyperliquidSize(Number(amount) / Number(derivedPrice || 1), szDecimals)}
+                {derivedPrice
+                  ? formatHyperliquidSize(Number(amount) / Number(derivedPrice), szDecimals)
+                  : 0}
               </div>
               <img src={getAssetLogoHyperliquid(assetName)} alt="" className="size-5" />
             </div>
