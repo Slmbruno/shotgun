@@ -232,7 +232,7 @@ const ActionsContainer = ({
         />
       </div>
 
-      <div className="flex flex-col gap-2 px-4 py-3">
+      <div className="flex flex-col gap-2 px-3 py-2">
         {filterTab === "Limit" && (
           <div className="flex gap-2">
             <Input
@@ -251,12 +251,31 @@ const ActionsContainer = ({
             </Button>
           </div>
         )}
-        <Input
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          suffix="USD"
-          placeholder="Size"
-        />
+
+        <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
+          <div className="flex items-center justify-between">
+            <div className="text-muted-foreground text-xs">Amount</div>
+            <div className="text-muted-foreground text-xs">{assetName}</div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <Input
+              type="number"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              placeholder="0.0 USDC"
+              className="flex-1 border-none hover:bg-transparent!"
+              inputClassname="text-xl text-foreground font-medium px-0"
+            />
+
+            <div className="flex items-center justify-end gap-2 overflow-hidden">
+              <div className="text-muted-foreground font-mono text-lg">
+                {formatHyperliquidSize(Number(amount) / Number(derivedPrice || 1), szDecimals)}
+              </div>
+              <img src={getAssetLogoHyperliquid(assetName)} alt="" className="size-5" />
+            </div>
+          </div>
+        </div>
 
         <div className="relative z-10 mt-4 mb-6 w-full">
           <Slider
