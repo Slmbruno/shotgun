@@ -5,7 +5,7 @@ import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { TokenInfo } from "@shotgun/types/trending"
+import { CurveStatus, TokenInfo } from "@shotgun/types/trending"
 import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
@@ -43,8 +43,12 @@ export const columns = [
   columnHelper.display({
     header: "Migrated",
     cell: ({ row }) => (
-      <Badge variant={row.original.pool.curve_percent === 100 ? "positive" : "destructive"}>
-        {row.original.pool.curve_percent === 100 ? "Yes" : "No"}
+      <Badge
+        variant={
+          row.original.metadata.curve_status === CurveStatus.GRADUATED ? "positive" : "destructive"
+        }
+      >
+        {row.original.metadata.curve_status === CurveStatus.GRADUATED ? "Yes" : "No"}
       </Badge>
     ),
   }),
