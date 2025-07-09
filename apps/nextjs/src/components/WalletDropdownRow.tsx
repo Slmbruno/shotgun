@@ -57,7 +57,7 @@ const WalletDropdownRow = ({ wallet }: Props) => {
       </div>
 
       <div className="flex items-center gap-1">
-        <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
+        <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
         <p className="text-muted-foreground text-xs">
           {formatAmount(totalSolAmount, { precision: 2 })} SOL
         </p>

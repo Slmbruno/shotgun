@@ -1,4 +1,5 @@
 import React from "react"
+import Image from "next/image"
 import { Wallet } from "lucide-react"
 
 import { cn } from "@shotgun/utils"
@@ -18,9 +19,16 @@ type Props = {
   size?: number
   className?: string
   simple?: boolean
+  hyperliquid?: boolean
 }
 
-const Identicon = ({ string, size = 28, className, simple = false }: Props) => {
+const Identicon = ({
+  string,
+  size = 28,
+  className,
+  simple = false,
+  hyperliquid = false,
+}: Props) => {
   const color = generateColorFromText(string)
 
   if (simple) {
@@ -35,6 +43,20 @@ const Identicon = ({ string, size = 28, className, simple = false }: Props) => {
       <div style={{ height: size, width: size, backgroundColor: color, opacity: 0.1 }} />
 
       <Wallet size={size / 2} className="absolute-center z-10" />
+
+      {hyperliquid && (
+        <Image
+          src="/protocols/HYPERLIQUID-logo.png"
+          alt="Hyperliquid"
+          width={size / 2}
+          height={size / 2}
+          style={{
+            right: -size / 6,
+            bottom: -size / 6,
+          }}
+          className="absolute rounded-full border"
+        />
+      )}
     </div>
   )
   // return (

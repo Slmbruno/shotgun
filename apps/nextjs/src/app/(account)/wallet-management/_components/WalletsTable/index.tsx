@@ -3,11 +3,13 @@
 import React, { useCallback, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { Search } from "lucide-react"
+import useLocalStorageState from "use-local-storage-state"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import { useColumnVisibility } from "~/hooks"
 
-import { Input, Skeleton } from "~/components/ui"
+import { Checkbox, Input, Skeleton } from "~/components/ui"
+import { Label } from "~/components/ui/Label"
 import {
   HeaderTableRow,
   Table,
@@ -21,14 +23,19 @@ import {
 } from "~/components/ui/Table"
 
 import { Wallet } from "@shotgun/types/account"
+import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { env } from "~/env"
 import { columns } from "./columns"
 
-const SentimentTable = () => {
+const WalletsTable = () => {
+  const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force-test-wallet", {
+    defaultValue: false,
+  })
   const [search, setSearch] = useState("")
 
   const isDesktop = useIsDesktop()
@@ -46,7 +53,21 @@ const SentimentTable = () => {
     )
   )
 
-  const { data: tableData, isLoading } = useGetUserWalletsQuery(executionApiBaseUrl)
+  const { data: spotWalletsData, isLoading } = useGetUserWalletsQuery(executionApiBaseUrl)
+
+  const hyperliquidWalletAddress = useAccountStore((s) => s.profile?.wallet.address)
+
+  const tableData = useMemo(() => {
+    return [
+      ...(spotWalletsData ?? []),
+      {
+        id: "hyperliquid-wallet",
+        chain: ChainKeys.HYPERLIQUID,
+        address: hyperliquidWalletAddress ?? "",
+        wallet_name: "Hyperliquid Wallet",
+      },
+    ]
+  }, [hyperliquidWalletAddress, spotWalletsData])
 
   //TODO => custom hook?
   const data = useMemo(() => {
@@ -54,12 +75,10 @@ const SentimentTable = () => {
       return Array(10).fill({}) as Wallet[]
     }
 
-    return (
-      tableData?.filter(
-        (wallet) =>
-          wallet.address.toLowerCase().includes(search.toLowerCase()) ||
-          wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
-      ) ?? []
+    return tableData.filter(
+      (wallet) =>
+        wallet.address.toLowerCase().includes(search.toLowerCase()) ||
+        wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
     )
   }, [isLoading, tableData, search])
 
@@ -84,7 +103,7 @@ const SentimentTable = () => {
   return (
     <TableWrapper>
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="border-b">
+        <div className="flex justify-between border-b">
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -93,6 +112,19 @@ const SentimentTable = () => {
             placeholder="Search by Address or Wallet Name"
             className="border-none"
           />
+
+          {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
+            <div className="flex items-center gap-2 pr-2">
+              <Label htmlFor="force-test" className="text-sm">
+                Test wallet
+              </Label>{" "}
+              <Checkbox
+                id="force-test"
+                checked={forceTestWallet}
+                onCheckedChange={(v) => setForceTestWallet(Boolean(v))}
+              />
+            </div>
+          )}
         </div>
 
         <table>
@@ -146,4 +178,4 @@ const SentimentTable = () => {
   )
 }
 
-export default SentimentTable
+export default WalletsTable

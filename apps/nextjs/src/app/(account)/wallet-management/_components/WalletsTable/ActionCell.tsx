@@ -7,6 +7,7 @@ import { buttonVariants } from "~/components/ui/Button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Wallet } from "@shotgun/types/account"
+import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -19,6 +20,12 @@ type Props = {
 const ActionCell = ({ wallet }: Props) => {
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const { setPrimaryWallet } = useAccountStore((s) => s.actions)
+
+  const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
+
+  if (isHyperliquidWallet) {
+    return null
+  }
 
   return (
     <div className="flex flex-[0.5] items-center justify-end gap-2">

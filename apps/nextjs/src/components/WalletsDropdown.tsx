@@ -14,8 +14,10 @@ import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { apiBaseUrl, executionApiBaseUrl } from "~/constants"
 import { env } from "~/env"
+import Identicon from "./Identicon"
 import { buttonVariants } from "./ui/Button"
 import Checkbox from "./ui/Checkbox"
 import CopyButton from "./ui/CopyButton"
@@ -49,6 +51,8 @@ const WalletsDropdown = ({ trading }: Props) => {
   const selectedWalletsBalances = activeWallets.reduce((acc, wallet) => {
     return acc + (balancesByWallet[wallet]?.solAmount ?? 0)
   }, 0)
+
+  const webData2 = useHyperliquidStore((state) => state.webData2)
 
   // TODO: this is a hack to set the primary wallet and active wallet when the user has no wallets
   useEffect(() => {
@@ -106,8 +110,10 @@ const WalletsDropdown = ({ trading }: Props) => {
                 height={12}
                 className="rounded-full border"
               />
-              <p className="text-xs font-medium text-red-500">
-                {formatAmount(totalWalletBalances.totalSolValue, { precision: 2 })}
+              <p className="text-xs font-medium">
+                {formatAmount(webData2?.clearinghouseState.marginSummary.accountValue, {
+                  precision: 2,
+                })}
               </p>
             </div>
           </>
@@ -143,30 +149,59 @@ const WalletsDropdown = ({ trading }: Props) => {
         ))}
 
         {!trading && (
-          <div className="flex items-center justify-between gap-2 p-4">
-            <div>
-              <p>Hyperliquid Wallet</p>
-              {userAccountQuery.data && (
-                <div className="flex items-center gap-1">
-                  <p className="text-muted-foreground text-xs">
-                    {formatAddress(userAccountQuery.data.wallet.address)}
-                  </p>
-                  <CopyButton text={userAccountQuery.data.wallet.address} size={12} />
-                </div>
-              )}
-            </div>
-            {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
-              <div className="flex items-center gap-2">
-                <Label htmlFor="force-test" className="text-sm">
-                  Test wallet
-                </Label>{" "}
-                <Checkbox
-                  id="force-test"
-                  checked={forceTestWallet}
-                  onCheckedChange={(v) => setForceTestWallet(Boolean(v))}
+          <>
+            <Separator />
+
+            <div className="flex w-full items-center justify-between px-4 py-3">
+              <div className="flex items-center">
+                <Checkbox checked={true} disabled />
+
+                <Identicon
+                  size={32}
+                  hyperliquid
+                  string={userAccountQuery.data?.wallet.address ?? ""}
+                  className="mr-2.5 ml-4"
                 />
+                <div>
+                  <p className="font-medium">Hyperliquid Wallet</p>
+
+                  <div className="flex items-center gap-1">
+                    <p className="text-muted-foreground text-xs">
+                      {formatAddress(userAccountQuery.data?.wallet.address ?? "")}
+                    </p>
+                    <CopyButton text={userAccountQuery.data?.wallet.address ?? ""} size={12} />
+                  </div>
+                </div>
               </div>
-            )}
+
+              <div className="flex items-center gap-1">
+                <Image
+                  src="/USD.png"
+                  alt="USD"
+                  width={16}
+                  height={16}
+                  className="rounded-full border"
+                />
+                <p className="text-xs font-medium">
+                  {formatAmount(webData2?.clearinghouseState.marginSummary.accountValue, {
+                    precision: 2,
+                  })}
+                </p>
+              </div>
+            </div>
+          </>
+        )}
+
+        {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
+          <div className="mx-auto flex items-center gap-2 pb-2">
+            <Label htmlFor="force-test" className="text-sm">
+              Test wallet
+            </Label>{" "}
+            <Checkbox
+              id="force-test"
+              checked={forceTestWallet}
+              onCheckedChange={(v) => setForceTestWallet(Boolean(v))}
+            />
           </div>
         )}
       </PopoverContent>

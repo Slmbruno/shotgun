@@ -255,7 +255,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           </form>
 
           {isSpot && (
-            <FeatureEnabled featureFlag="QA_TESTING">
+            <FeatureEnabled featureFlag="DEV_ENV">
               <Separator />
               <SpotFilter />
             </FeatureEnabled>
