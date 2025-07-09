@@ -373,7 +373,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                     <Image alt="" width={12} height={12} src="/Solana.svg" />
                     <span className="text-foreground">
                       {" "}
-                      {formatAmount(data.global_fees, { decimals: 0 })}
+                      {formatAmount(data.global_fees, { precision: 2 })}
                     </span>
                   </div>
                   <p className="text-muted-foreground">

@@ -17,7 +17,7 @@ const TrendingTokensInsights = () => {
     <div className="flex h-full flex-col overflow-y-auto">
       {data?.map((token) => (
         <a
-          href={`/trade/spot?token=${token.metadata.address}`}
+          href={`/trade/spot${token.metadata.address}`}
           key={token.metadata.address}
           className="hover:bg-accent flex items-center justify-between gap-3 px-3 py-2 text-xs"
         >
@@ -53,7 +53,7 @@ const TrendingTokensInsights = () => {
           </div>
 
           <div className="flex flex-col gap-1 text-end">
-            <p className="">{formatCurrency(token.pool.price)}</p>
+            <p className="">{formatCurrency(token.pool.price, { precision: 2 })}</p>
             <p className="text-muted-foreground">
               <Cell
                 value={token.stats.price_change["24h"] * 100}
