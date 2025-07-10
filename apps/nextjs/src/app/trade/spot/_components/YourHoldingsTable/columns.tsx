@@ -101,18 +101,18 @@ export const columns = [
           <Cell
             colorCoded={false}
             value={row.original.avgBuy}
-            decimals={4}
+            precision={4}
+            decimals={2}
             className="font-medium"
           />
 
-          <p className="text-muted-foreground">
-            <Cell
-              colorCoded={false}
-              value={calculatedPrice}
-              decimals={4}
-              className="text-muted-foreground"
-            />
-          </p>
+          <Cell
+            colorCoded={false}
+            value={calculatedPrice}
+            precision={4}
+            decimals={2}
+            className="text-muted-foreground"
+          />
         </div>
       )
     },
@@ -124,8 +124,14 @@ export const columns = [
 
       return (
         <div className="flex flex-col gap-0.5 text-xs">
-          <Cell colorCoded={false} value={row.original.avgSell} decimals={4} />
-          <Cell colorCoded={false} value={price} decimals={4} className="text-muted-foreground" />
+          <Cell colorCoded={false} value={row.original.avgSell} precision={4} decimals={2} />
+          <Cell
+            colorCoded={false}
+            value={price}
+            precision={4}
+            decimals={2}
+            className="text-muted-foreground"
+          />
         </div>
       )
     },
