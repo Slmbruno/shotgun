@@ -40,7 +40,7 @@ export const columns = [
   }),
   columnHelper.accessor("unrealized", {
     enableSorting: true,
-    header: () => <MinMaxPopver title="uPnL" />,
+    header: () => <MinMaxPopver title="Unr. PnL" />,
     cell: ({ row }) => {
       if (row.original.unrealized === 0 && row.original.unrealized_roi === 0) {
         return <Badge variant="secondary">SOLD ALL</Badge>

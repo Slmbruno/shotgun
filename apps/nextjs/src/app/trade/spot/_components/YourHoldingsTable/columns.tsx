@@ -45,7 +45,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: "uPnL",
+    header: "Unr. PnL",
     cell: ({ row }) => {
       if (row.original.unrealized === 0 && row.original.unrealized_roi === 0) {
         return <Badge variant="destructive">SOLD ALL</Badge>
@@ -92,7 +92,7 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: "Buy (Avg.)",
+    header: "Bought Avg.",
     cell: ({ row }) => {
       const calculatedPrice = row.original.current_value / row.original.holding
 
@@ -128,7 +128,7 @@ export const columns = [
     },
   }),
   columnHelper.display({
-    header: "Sell (Avg.)",
+    header: "Sold Avg.",
     cell: ({ row }) => {
       const price = row.original.current_value / row.original.holding
 
