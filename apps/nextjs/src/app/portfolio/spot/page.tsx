@@ -20,8 +20,10 @@ export type PortfolioTokenConverted = {
   wallet_address: string
   token_address: string
   decimals: number | null
-  balance?: number
-  balanceValue?: number
+  balance: number
+  balanceValue: number
+  avgBuy: number
+  avgSell: number
   token?: PulsarTokenMetadata
   price: number | null
 } & PortfolioToken

@@ -69,13 +69,13 @@ export const columns = [
       )
     },
   }),
-  columnHelper.accessor("holding", {
-    header: () => <MinMaxPopver title="Holdings Pulsar??Soltracker" />,
+  columnHelper.accessor("balanceValue", {
+    header: () => <MinMaxPopver title="Holdings" />,
     cell: ({ row }) => (
       <div className="flex flex-col gap-0.5">
         <Cell
           colorCoded={false}
-          value={row.original.balanceValue ?? row.original.holding} //TODO
+          value={row.original.balanceValue}
           decimals={2}
           className="text-base"
         />
@@ -86,31 +86,21 @@ export const columns = [
       </div>
     ),
   }),
-  columnHelper.accessor("total_invested", {
+  columnHelper.accessor("avgBuy", {
     header: () => <MinMaxPopver title="Avg Buy" />,
     cell: ({ row }) => {
       const calculatedPrice = row.original.current_value / row.original.holding
 
       return (
-        <div className="text-xs">
-          <p className="font-medium">
-            Bought:{" "}
-            <Cell
-              colorCoded={false}
-              value={row.original.total_invested / row.original.buy_transactions}
-              decimals={4}
-            />
-          </p>
-          <p className="font-medium">
-            Amount:{" "}
-            {formatAmount(row.original.average_buy_amount / calculatedPrice, {
-              abbreviate: true,
-              decimals: 2,
-            })}{" "}
-            {row.original.token?.symbol}
-          </p>
+        <div className="flex flex-col gap-0.5 text-xs">
+          <Cell
+            colorCoded={false}
+            value={row.original.avgBuy}
+            decimals={4}
+            className="font-medium"
+          />
+
           <p className="text-muted-foreground">
-            Price:{" "}
             <Cell
               colorCoded={false}
               value={calculatedPrice}
@@ -122,26 +112,15 @@ export const columns = [
       )
     },
   }),
-  columnHelper.accessor("total_sold", {
+  columnHelper.accessor("avgSell", {
     header: () => <MinMaxPopver title="Avg Sell" />,
     cell: ({ row }) => {
       const price = row.original.current_value / row.original.holding
 
       return (
-        <div className="text-xs">
-          <p>
-            Sold:{" "}
-            <Cell
-              colorCoded={false}
-              value={row.original.total_sold / row.original.sell_transactions}
-              decimals={4}
-            />
-          </p>
-          <p className="text-red-500">Amount: {}</p>
-          <p className="text-muted-foreground">
-            Price:{" "}
-            <Cell colorCoded={false} value={price} decimals={4} className="text-muted-foreground" />
-          </p>
+        <div className="flex flex-col gap-0.5 text-xs">
+          <Cell colorCoded={false} value={row.original.avgSell} decimals={4} />
+          <Cell colorCoded={false} value={price} decimals={4} className="text-muted-foreground" />
         </div>
       )
     },

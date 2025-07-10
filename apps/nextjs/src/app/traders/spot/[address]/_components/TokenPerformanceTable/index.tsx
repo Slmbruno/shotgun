@@ -46,14 +46,14 @@ const sortableKeys = [
   "realized",
   "unrealized",
   "total_transactions",
-  "total_invested",
-  "total_sold",
+  "avgBuy",
+  "avgSell",
 ] as const satisfies readonly (keyof PortfolioTokenConverted)[]
 const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
   const [{ page, pageSize, sortDir, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(sortableKeys).withDefault("holding"),
+    sortBy: parseAsStringLiteral(sortableKeys).withDefault("balanceValue"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
@@ -68,23 +68,22 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     if (!walletData?.data?.allTokens) return []
 
     const sortedTokens = [...walletData.data.allTokens].sort((a, b) => {
-      let aValue = a[sortBy as keyof PortfolioTokenConverted] as number
-      let bValue = b[sortBy as keyof PortfolioTokenConverted] as number
+      const aValue = Number(a[sortBy])
+      const bValue = Number(b[sortBy])
 
-      if (sortBy === "balanceValue") {
-        aValue = a.balanceValue ? a.balanceValue : a.holding
-        bValue = b.balanceValue ? b.balanceValue : b.holding
-      }
+      // Numeric comparison
+      const numericComparison = sortDir === SortDir.ASC ? aValue - bValue : bValue - aValue
 
-      if (aValue === bValue) {
+      // If values are equal, fallback to token address for consistent ordering
+      if (numericComparison === 0) {
         return a.token_address.localeCompare(b.token_address)
       }
 
-      return sortDir === SortDir.ASC ? aValue - bValue : bValue - aValue
+      return numericComparison
     })
 
     return sortedTokens.slice(page * pageSize, (page + 1) * pageSize)
-  }, [walletData?.data?.allTokens, page, pageSize, sortBy, sortDir])
+  }, [page, pageSize, sortBy, sortDir, walletData?.data?.allTokens])
 
   const { data: tokensMetadata } = useGetMultipleTokensMetadata(
     solanaApiBaseUrl,

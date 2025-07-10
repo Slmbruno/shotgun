@@ -36,6 +36,12 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
     const allTokens = Object.entries(portfolioData.tokens).reduce((acc, [tokenAddress, token]) => {
       const pulsarData = walletBalances[tokenAddress]
 
+      if (tokenAddress === "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump") {
+        console.log("Fartcoin", pulsarData)
+      }
+      if (tokenAddress === "HeLp6NuQkmYB4pYWo2zYs22mESHXPQYzXbB8n4V98jwC") {
+        console.log("AI16z", pulsarData)
+      }
       const mappedToken: PortfolioTokenConverted = pulsarData
         ? {
             ...token,
@@ -46,6 +52,8 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
             decimals: pulsarData.decimals,
             balance: Number(pulsarData.balance),
             balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
+            avgBuy: token.total_invested / token.buy_transactions,
+            avgSell: token.total_sold / token.sell_transactions,
           }
         : {
             ...token,
@@ -53,8 +61,10 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
             token_address: tokenAddress,
             token: undefined,
             price: null,
-            balance: undefined,
-            balanceValue: undefined,
+            balance: 0,
+            balanceValue: 0,
+            avgBuy: token.total_invested / token.buy_transactions,
+            avgSell: token.total_sold / token.sell_transactions,
           }
 
       return [...acc, mappedToken]
@@ -62,6 +72,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
 
     const tokensWithHoldings = allTokens.filter((t) => t.balanceValue && t.balanceValue > 0)
 
+    console.log("allTokens", allTokens)
     return { tokensWithHoldings, allTokens }
   }, [address, portfolioData?.tokens, walletBalances])
 
