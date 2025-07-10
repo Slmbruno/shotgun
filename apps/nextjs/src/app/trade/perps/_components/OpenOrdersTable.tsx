@@ -1,5 +1,6 @@
 import React, { useMemo } from "react"
 import * as hl from "@nktkas/hyperliquid"
+import { useMutation } from "@tanstack/react-query"
 import {
   createColumnHelper,
   flexRender,
@@ -8,10 +9,13 @@ import {
   useReactTable,
 } from "@tanstack/react-table"
 import { formatDistanceToNow } from "date-fns"
+import { toast } from "sonner"
 
+import { useExchangeClient } from "../_hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Badge } from "~/components/ui/Badge"
+import Button from "~/components/ui/Button"
 import {
   HeaderTableRow,
   Table,
@@ -24,7 +28,58 @@ import {
 } from "~/components/ui/table-v2"
 
 import { env } from "~/env"
+import { useHyperliquidStore } from "../hyperliquid-store"
 import { getAssetLogoHyperliquid } from "../utils"
+
+const CancelOrderButton = ({ coin, oid }: { coin: string; oid: number }) => {
+  const exchangeClientQuery = useExchangeClient()
+
+  const webData2 = useHyperliquidStore((state) => state.webData2)
+
+  const cancelOrderMutation = useMutation({
+    mutationFn: async (args: hl.CancelParameters) => {
+      if (!exchangeClientQuery.data) {
+        return
+      }
+
+      const cancelOrderResponse = exchangeClientQuery.data.cancel(args)
+
+      toast.promise(cancelOrderResponse, {
+        loading: "Cancelling order...",
+        success: "Order cancelled",
+        error: "There was an error cancelling the order",
+      })
+
+      return cancelOrderResponse
+    },
+  })
+
+  return (
+    <Button
+      variant="link"
+      size="sm"
+      className="text-primary ml-2 px-0"
+      onClick={() => {
+        const assetIndex = webData2?.meta.universe.findIndex((a) => a.name === coin)
+
+        if (assetIndex === undefined) {
+          return
+        }
+
+        void cancelOrderMutation.mutate({
+          cancels: [
+            {
+              a: assetIndex,
+              o: oid,
+            },
+          ],
+        })
+      }}
+    >
+      Cancel
+    </Button>
+  )
+}
 
 const STATIC_ARRAY: hl.WsWebData2["openOrders"] = []
 
@@ -91,6 +146,12 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
           return row.original.triggerCondition
         },
       }),
+      columnHelper.display({
+        header: "Cancel",
+        cell: ({ row }) => {
+          return <CancelOrderButton oid={row.original.oid} coin={row.original.coin} />
+        },
+      }),
     ]
   }, [formatCurrency])
 
@@ -99,6 +160,9 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    initialState: {
+      sorting: [{ id: "timestamp", desc: true }],
+    },
     debugTable: env.NODE_ENV === "development",
   })
 

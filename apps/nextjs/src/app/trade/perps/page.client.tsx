@@ -201,6 +201,36 @@ const ActionsContainer = ({
 
   const notEnoughMargin = Number(amount) > availableToTradeLeverageAdjusted
 
+  // TODO: calculate liquidation price
+  const liquidationPrice = useMemo(() => {
+    if (Number(amount) === 0 || leverage === 0) {
+      return null
+    }
+
+    // https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations
+
+    const positionSize = Number(amount) / Number(derivedPrice)
+
+    // liq_price = price - side * margin_available / position_size / (1 - l * side)
+    // l = 1 / MAINTENANCE_LEVERAGE
+
+    // side = 1 for long and -1 for short
+    // margin_available (cross) = account_value - maintenance_margin_required
+    // margin_available (isolated) = isolated_margin - maintenance_margin_required
+
+    const side = intent === "long" ? 1 : -1
+
+    // TODO: this might be wrong
+    const l = 1 / leverage
+
+    const marginAvailable = availableToTrade * 0.975
+
+    const computedLiquidationPrice =
+      Number(derivedPrice) - (side * marginAvailable) / positionSize / (1 - l * side)
+
+    return computedLiquidationPrice > 0 ? computedLiquidationPrice : null
+  }, [amount, availableToTrade, derivedPrice, intent, leverage]) // You might need more dependencies like 'walletBalance', 'mmr'
+
   return (
     <div>
       <div className="flex justify-center gap-1 px-2 py-3">
@@ -254,7 +284,7 @@ const ActionsContainer = ({
 
         <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
           <div className="flex items-center justify-between">
-            <div className="text-muted-foreground text-xs">Amount</div>
+            <div className="text-muted-foreground text-xs">USDC Amount</div>
             <div className="text-muted-foreground text-xs">{assetName}</div>
           </div>
 
@@ -263,7 +293,7 @@ const ActionsContainer = ({
               type="number"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              placeholder="0.0 USDC"
+              placeholder="0.0"
               className="flex-1 border-none hover:bg-transparent!"
               inputClassname="text-xl text-foreground font-medium px-0"
             />
@@ -279,7 +309,7 @@ const ActionsContainer = ({
           </div>
         </div>
 
-        <div className="relative z-10 mt-4 mb-6 w-full">
+        <div className="relative z-10 mt-4 mb-5 w-full">
           <Slider
             className="pb-8"
             max={availableToTradeLeverageAdjusted}
@@ -293,6 +323,7 @@ const ActionsContainer = ({
           />
 
           {/* TODO: this could be dynamic later on */}
+          {/* Check other sliders like limit / market close for same cleanup */}
           <div className="absolute inset-0 -z-10 mt-4">
             <div
               className={cn(
@@ -526,7 +557,29 @@ const ActionsContainer = ({
             : `${intent === "long" ? "Long" : "Short"} ${assetName} ${leverage}x`}
         </Button>
       </div>
-      <div className="bg-background-surface flex flex-col gap-2 p-3">
+      <div className="flex flex-col gap-2 border-b p-3">
+        <div className="flex justify-between">
+          <p className="text-muted-foreground">Est. Liquidation Price</p>
+          <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
+        </div>
+        {/* <div className="flex justify-between">
+          <p className="text-muted-foreground">Order Value</p>
+          <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-muted-foreground">Margin Required</p>
+          <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-muted-foreground">Slippage</p>
+          <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
+        </div>
+        <div className="flex justify-between">
+          <p className="text-muted-foreground">Fees</p>
+          <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
+        </div> */}
+      </div>
+      <div className="flex flex-col gap-2 p-3">
         <div className="flex justify-between">
           <p className="text-muted-foreground">Available to Trade</p>
           <p>{formatCurrency(availableToTrade)}</p>

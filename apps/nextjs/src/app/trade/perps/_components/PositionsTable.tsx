@@ -116,14 +116,15 @@ const TPSLDialogContent = ({
         return
       }
 
-      await exchangeClientQuery.data.cancel(args)
-    },
-    onSuccess: () => {
-      onClose()
-      toast.success("Cancelled order")
-    },
-    onError: () => {
-      toast.error("There was an error cancelling the order")
+      const cancelOrderResponse = exchangeClientQuery.data.cancel(args)
+
+      toast.promise(cancelOrderResponse, {
+        loading: "Cancelling order...",
+        success: "Order cancelled",
+        error: "There was an error cancelling the order",
+      })
+
+      return cancelOrderResponse
     },
   })
 
@@ -497,8 +498,9 @@ const MarketCloseDialog = ({
               placeholder="Size"
             />
 
-            <div className="mt-6 w-full">
+            <div className="relative z-10 mt-6 mb-5 w-full">
               <Slider
+                className="pb-8"
                 max={maxSize}
                 step={maxSize / 50}
                 onValueChange={(v) => {
@@ -508,6 +510,51 @@ const MarketCloseDialog = ({
                 }}
                 value={[Number(amount)]}
               />
+
+              {/* TODO: this could be dynamic later on */}
+              <div className="absolute inset-0 -z-10 mt-4">
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute left-0 text-xs transition-all",
+                    Number(amount) > 0 && "text-foreground"
+                  )}
+                >
+                  0%
+                </div>
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
+                    Number(amount) >= 0.25 * maxSize && "text-foreground"
+                  )}
+                >
+                  25%
+                </div>
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
+                    Number(amount) >= 0.5 * maxSize && "text-foreground"
+                  )}
+                >
+                  50%
+                </div>
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
+                    Number(amount) >= 0.75 * maxSize && "text-foreground"
+                  )}
+                >
+                  75%
+                </div>
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute right-0 text-xs transition-all",
+                    Number(amount) === Number(maxSize.toFixed(maxSizeInputDecimals)) &&
+                      "text-foreground"
+                  )}
+                >
+                  100%
+                </div>
+              </div>
             </div>
           </div>
         </DialogBody>
@@ -518,7 +565,10 @@ const MarketCloseDialog = ({
           <DialogClose asChild>
             <Button
               disabled={!isValid}
-              onClick={async () => {
+              onClick={() => {
+                // TODO: move this to use mutation
+                // improve feedback messages
+                // also applies to limit close and probably tp/sl
                 if (!exchangeClientQuery.data || !webData2) {
                   return
                 }
@@ -535,35 +585,43 @@ const MarketCloseDialog = ({
                 const size = Number(amount) / Number(midPrice)
                 const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
 
-                try {
-                  await exchangeClientQuery.data.order({
-                    grouping: "na",
-                    orders: [
-                      {
-                        a: assetIndex,
-                        // closing should make the opposite direction
-                        b: oppositeDir === "long",
-                        p:
-                          oppositeDir === "long"
-                            ? formatHyperliquidPrice(Number(midPrice) * 1.1, asset.szDecimals)
-                            : formatHyperliquidPrice(Number(midPrice) * 0.9, asset.szDecimals),
-                        r: true, // hyperliquid sets this to true when "cancelling"
-                        s: formattedSize,
-                        t: {
-                          limit: {
-                            tif: "FrontendMarket",
-                          },
+                const orderResponse = exchangeClientQuery.data.order({
+                  grouping: "na",
+                  orders: [
+                    {
+                      a: assetIndex,
+                      // closing should make the opposite direction
+                      b: oppositeDir === "long",
+                      p:
+                        oppositeDir === "long"
+                          ? formatHyperliquidPrice(Number(midPrice) * 1.1, asset.szDecimals)
+                          : formatHyperliquidPrice(Number(midPrice) * 0.9, asset.szDecimals),
+                      r: true, // hyperliquid sets this to true when "cancelling"
+                      s: formattedSize,
+                      t: {
+                        limit: {
+                          tif: "FrontendMarket",
                         },
                       },
-                    ],
-                  })
-                } catch (e) {
-                  if (e instanceof Error) {
-                    toast.error(e.message)
-                  } else {
-                    toast.error("There was an error closing the order")
-                  }
-                }
+                    },
+                  ],
+                })
+
+                toast.promise(orderResponse, {
+                  loading: "Placing order...",
+                  success: "Order placed",
+                  error: (e) => {
+                    if (e instanceof Error) {
+                      if (e.message.includes("Order must have minimum value of $10")) {
+                        return "Order must have minimum value of $10"
+                      } else {
+                        return e.message
+                      }
+                    } else {
+                      return "There was an error placing the order"
+                    }
+                  },
+                })
               }}
             >
               Confirm
@@ -631,8 +689,9 @@ const LimitCloseDialog = ({
               placeholder="Size"
             />
 
-            <div className="mt-6 w-full">
+            <div className="relative z-10 mt-6 mb-5 w-full">
               <Slider
+                className="pb-8"
                 max={maxSize}
                 step={maxSize / 50}
                 onValueChange={(v) => {
@@ -642,6 +701,51 @@ const LimitCloseDialog = ({
                 }}
                 value={[Number(amount)]}
               />
+
+              {/* TODO: this could be dynamic later on */}
+              <div className="absolute inset-0 -z-10 mt-4">
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute left-0 text-xs transition-all",
+                    Number(amount) > 0 && "text-foreground"
+                  )}
+                >
+                  0%
+                </div>
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
+                    Number(amount) >= 0.25 * maxSize && "text-foreground"
+                  )}
+                >
+                  25%
+                </div>
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
+                    Number(amount) >= 0.5 * maxSize && "text-foreground"
+                  )}
+                >
+                  50%
+                </div>
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
+                    Number(amount) >= 0.75 * maxSize && "text-foreground"
+                  )}
+                >
+                  75%
+                </div>
+                <div
+                  className={cn(
+                    "text-muted-foreground absolute right-0 text-xs transition-all",
+                    Number(amount) === Number(maxSize.toFixed(maxSizeInputDecimals)) &&
+                      "text-foreground"
+                  )}
+                >
+                  100%
+                </div>
+              </div>
             </div>
           </div>
         </DialogBody>
@@ -652,7 +756,7 @@ const LimitCloseDialog = ({
           <DialogClose asChild>
             <Button
               disabled={!isValid}
-              onClick={async () => {
+              onClick={() => {
                 if (!exchangeClientQuery.data || !webData2) {
                   return
                 }
@@ -669,32 +773,40 @@ const LimitCloseDialog = ({
                 const size = Number(amount) / Number(midPrice)
                 const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
 
-                try {
-                  await exchangeClientQuery.data.order({
-                    grouping: "na",
-                    orders: [
-                      {
-                        a: assetIndex,
-                        // closing should make the opposite direction
-                        b: oppositeDir === "long",
-                        p: formatHyperliquidPrice(Number(price), asset.szDecimals),
-                        r: true, // hyperliquid sets this to true when "cancelling"
-                        s: formattedSize,
-                        t: {
-                          limit: {
-                            tif: "Gtc",
-                          },
+                const orderResponse = exchangeClientQuery.data.order({
+                  grouping: "na",
+                  orders: [
+                    {
+                      a: assetIndex,
+                      // closing should make the opposite direction
+                      b: oppositeDir === "long",
+                      p: formatHyperliquidPrice(Number(price), asset.szDecimals),
+                      r: true, // hyperliquid sets this to true when "cancelling"
+                      s: formattedSize,
+                      t: {
+                        limit: {
+                          tif: "Gtc",
                         },
                       },
-                    ],
-                  })
-                } catch (e) {
-                  if (e instanceof Error) {
-                    toast.error(e.message)
-                  } else {
-                    toast.error("There was an error closing the order")
-                  }
-                }
+                    },
+                  ],
+                })
+
+                toast.promise(orderResponse, {
+                  loading: "Placing order...",
+                  success: "Order placed",
+                  error: (e) => {
+                    if (e instanceof Error) {
+                      if (e.message.includes("Order must have minimum value of $10")) {
+                        return "Order must have minimum value of $10"
+                      } else {
+                        return e.message
+                      }
+                    } else {
+                      return "There was an error placing the order"
+                    }
+                  },
+                })
               }}
             >
               Confirm
@@ -796,8 +908,20 @@ export default function PositionsTable({
           return <div>{formatCurrency(row.original.markPrice)}</div>
         },
       }),
+      columnHelper.accessor("position.liquidationPx", {
+        header: "Liq. Price",
+        cell: ({ row }) => {
+          return (
+            <div>
+              {row.original.position.liquidationPx
+                ? formatCurrency(row.original.position.liquidationPx)
+                : "N/A"}
+            </div>
+          )
+        },
+      }),
       columnHelper.accessor("position.unrealizedPnl", {
-        header: "PNL",
+        header: "PnL",
         cell: ({ row }) => {
           return (
             <div
@@ -817,24 +941,6 @@ export default function PositionsTable({
           return <div>{formatCurrency(row.original.position.marginUsed)}</div>
         },
       }),
-      columnHelper.accessor("position.liquidationPx", {
-        header: "Liq. Price",
-        cell: ({ row }) => {
-          return (
-            <div>
-              {row.original.position.liquidationPx
-                ? formatCurrency(row.original.position.liquidationPx)
-                : "N/A"}
-            </div>
-          )
-        },
-      }),
-      columnHelper.display({
-        header: "Close",
-        cell: ({ row }) => {
-          return <PositionActionsContainer position={row.original.position} />
-        },
-      }),
       columnHelper.display({
         header: "TP/SL",
         cell: ({ row }) => {
@@ -852,6 +958,12 @@ export default function PositionsTable({
           )
         },
       }),
+      columnHelper.display({
+        header: "Close",
+        cell: ({ row }) => {
+          return <PositionActionsContainer position={row.original.position} />
+        },
+      }),
     ]
   }, [formatCurrency, onAssetClick])
 
@@ -860,6 +972,9 @@ export default function PositionsTable({
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    initialState: {
+      sorting: [{ id: "position_positionValue", desc: true }],
+    },
     debugTable: env.NODE_ENV === "development",
   })
 

@@ -107,6 +107,9 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    initialState: {
+      sorting: [{ id: "time", desc: true }],
+    },
     debugTable: env.NODE_ENV === "development",
   })
 

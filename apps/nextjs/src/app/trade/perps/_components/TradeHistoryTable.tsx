@@ -26,12 +26,21 @@ import {
 import { env } from "~/env"
 import { getAssetLogoHyperliquid } from "../utils"
 
-const STATIC_ARRAY: hl.WsUserFills["fills"] = []
-
-const columnHelper = createColumnHelper<hl.WsUserFills["fills"][number]>()
+const columnHelper = createColumnHelper<hl.WsUserFills["fills"][number] & { tradeValue: number }>()
 
 export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills | null }) {
   const { formatCurrency } = useCurrencyFormatter()
+
+  const parsedData = useMemo(() => {
+    return (
+      data?.fills.map((entry) => {
+        return {
+          ...entry,
+          tradeValue: Number(entry.sz) * Number(entry.px),
+        }
+      }) ?? []
+    )
+  }, [data])
 
   const columns = useMemo(() => {
     return [
@@ -85,14 +94,35 @@ export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills | nu
           return formatCurrency(row.original.px)
         },
       }),
+      columnHelper.accessor("tradeValue", {
+        header: "Trade Value",
+        cell: ({ row }) => {
+          return formatCurrency(row.original.tradeValue)
+        },
+      }),
+      columnHelper.accessor("fee", {
+        header: "Fee",
+        cell: ({ row }) => {
+          return formatCurrency(row.original.fee)
+        },
+      }),
+      columnHelper.accessor("closedPnl", {
+        header: "Close PnL",
+        cell: ({ row }) => {
+          return formatCurrency(row.original.closedPnl)
+        },
+      }),
     ]
   }, [formatCurrency])
 
   const table = useReactTable({
-    data: data?.fills ?? STATIC_ARRAY,
+    data: parsedData,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    initialState: {
+      sorting: [{ id: "time", desc: true }],
+    },
     debugTable: env.NODE_ENV === "development",
   })
 

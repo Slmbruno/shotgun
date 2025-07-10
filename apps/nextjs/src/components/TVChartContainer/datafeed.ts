@@ -122,7 +122,16 @@ export const datafeed: IBasicDataFeed = {
               return {
                 id: entry.oid,
                 time: entry.time / 1000,
-                text: entry.side === "B" ? `Open Long at ${entry.px}` : `Open Short at ${entry.px}`,
+                text:
+                  entry.side === "B"
+                    ? `Open Long at ${new Intl.NumberFormat("en-US", {
+                        style: "currency",
+                        currency: "USD",
+                      }).format(Number(entry.px))} with ${entry.sz} ${entry.coin}`
+                    : `Open Short at ${new Intl.NumberFormat("en-US", {
+                        style: "currency",
+                        currency: "USD",
+                      }).format(Number(entry.px))} with ${entry.sz} ${entry.coin}`,
                 color: entry.side === "B" ? "green" : "red",
                 label: entry.side === "B" ? "B" : "S",
                 labelFontColor: "white",
