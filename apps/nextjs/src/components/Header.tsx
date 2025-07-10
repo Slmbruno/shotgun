@@ -140,7 +140,7 @@ const Header = () => {
 
         <nav className="mx-7 flex h-full items-center gap-4">
           <NavigationMenu viewport={false}>
-            <NavigationMenuList>
+            <NavigationMenuList className="">
               <NavigationMenuItem>
                 <NavigationMenuTrigger
                   className={cn({ "text-foreground!": startPath === "trade" })}
