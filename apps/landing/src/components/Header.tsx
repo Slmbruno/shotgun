@@ -18,13 +18,16 @@ const Header = ({ referralCode }: { referralCode?: string }) => {
   return (
     <header className="flex w-full items-center justify-between gap-[24px]">
       <Link href="/">
-        <Image
-          src="/Shotgun.Fun_Logo.svg"
-          alt="logo"
-          width={204}
-          height={32}
-          className="w-[128px] lg:w-[204px]"
-        />
+        <div className="relative flex h-8 items-center" style={{ width: 204 }}>
+          <Image
+            src="/Shotgun.Fun_Logo.svg"
+            alt="logo"
+            width={204}
+            height={32}
+            className="w-[128px] shrink-0 lg:w-[204px]"
+          />
+          <p className="text-muted-foreground absolute -top-1 right-0 shrink-0 text-[8px]">BETA</p>
+        </div>
       </Link>
 
       <div className="flex items-center gap-5">

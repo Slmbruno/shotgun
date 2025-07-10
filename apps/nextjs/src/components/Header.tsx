@@ -55,19 +55,22 @@ const ShotgunLogo = () => {
   const { theme } = useTheme()
 
   return (
-    <Image
-      alt="shotgun.fun-logo"
-      src={
-        theme === "light"
-          ? "/brand/logo/black.svg"
-          : theme === "acl-blue"
-            ? "/brand/logo/white.svg"
-            : "/brand/logo/green.svg"
-      }
-      height={80}
-      width={140}
-      className="shrink-0"
-    />
+    <div className="h-header relative flex items-center" style={{ width: 140 }}>
+      <Image
+        alt="shotgun.fun-logo"
+        src={
+          theme === "light"
+            ? "/brand/logo/black.svg"
+            : theme === "acl-blue"
+              ? "/brand/logo/white.svg"
+              : "/brand/logo/green.svg"
+        }
+        height={80}
+        width={140}
+        className="shrink-0"
+      />
+      <p className="text-muted-foreground absolute top-2 right-0 text-[8px]">BETA</p>
+    </div>
   )
 }
 
