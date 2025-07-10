@@ -18,6 +18,8 @@ export type Market =
   | "meteora"
   | "meteora-curve"
   | "meteora-curve-moonshot"
+  | "meteora-curve-jupiter"
+  | "meteora-curve-believe"
   | "meteora-dyn"
   | "moonshot"
   | ""
@@ -33,6 +35,8 @@ export const marketLabelMap: Record<Market, string> = {
   meteora: "Meteora",
   "meteora-curve": "Meteora Curve",
   "meteora-curve-moonshot": "Moonshot",
+  "meteora-curve-jupiter": "Jupiter",
+  "meteora-curve-believe": "Believe",
   "meteora-dyn": "Meteora Dyn",
   moonshot: "Moonit",
   boop: "Boop",
