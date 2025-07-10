@@ -97,25 +97,15 @@ export const columns = [
       const calculatedPrice = row.original.current_value / row.original.holding
 
       return (
-        <div className="text-xs!">
-          <p>
-            Bought:{" "}
-            <Cell
-              colorCoded={false}
-              value={row.original.total_invested / row.original.buy_transactions}
-              decimals={4}
-            />
-          </p>
-          <p>
-            Amount:{" "}
-            {formatAmount(row.original.average_buy_amount / calculatedPrice, {
-              decimals: 4,
-              abbreviate: true,
-            })}{" "}
-            {row.original.token?.symbol}
-          </p>
+        <div className="flex flex-col gap-0.5 text-xs">
+          <Cell
+            colorCoded={false}
+            value={row.original.avgBuy}
+            decimals={4}
+            className="font-medium"
+          />
+
           <p className="text-muted-foreground">
-            Price:{" "}
             <Cell
               colorCoded={false}
               value={calculatedPrice}
@@ -133,20 +123,9 @@ export const columns = [
       const price = row.original.current_value / row.original.holding
 
       return (
-        <div className="text-xs!">
-          <p>
-            Sold:{" "}
-            <Cell
-              colorCoded={false}
-              value={row.original.total_sold / row.original.sell_transactions}
-              decimals={4}
-            />
-          </p>
-          <p>Amount: {}</p>
-          <p className="text-muted-foreground">
-            Price:{" "}
-            <Cell colorCoded={false} value={price} decimals={4} className="text-muted-foreground" />
-          </p>
+        <div className="flex flex-col gap-0.5 text-xs">
+          <Cell colorCoded={false} value={row.original.avgSell} decimals={4} />
+          <Cell colorCoded={false} value={price} decimals={4} className="text-muted-foreground" />
         </div>
       )
     },
