@@ -134,9 +134,9 @@ const Header = () => {
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-[var(--spacing-header)] w-full items-center px-6">
-        <a href={env.NEXT_PUBLIC_LANDING_URL} target="_blank" rel="noopener noreferrer">
+        <Link href="/traders/spot">
           <ShotgunLogo />
-        </a>
+        </Link>
 
         <nav className="mx-7 flex h-full items-center gap-4">
           <NavigationMenu viewport={false}>
