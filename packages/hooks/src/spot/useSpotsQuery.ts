@@ -37,12 +37,6 @@ const useSpotsQuery = (
       url.searchParams.append("sort_direction", args.sortDir)
       args.sortBy && url.searchParams.append("sort_by", args.sortBy)
 
-      if (args.traderAddresses && args.traderAddresses.length > 0) {
-        args.traderAddresses.forEach((address) =>
-          url.searchParams.append("traders_address_list", address)
-        )
-      }
-
       args.topTraders && url.searchParams.append("top_traders_only", args.topTraders.toString())
 
       const res = await fetch(url.toString(), {
@@ -51,7 +45,10 @@ const useSpotsQuery = (
           accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(Object.values(args.filters).filter((filter) => filter.isActive)),
+        body: JSON.stringify({
+          traders_address_list: args.traderAddresses,
+          stats_filters: Object.values(args.filters).filter((filter) => filter.isActive),
+        }),
       })
 
       return handleApiResponse(res)
