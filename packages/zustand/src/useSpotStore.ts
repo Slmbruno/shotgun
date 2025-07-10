@@ -25,6 +25,7 @@ const initialState: Omit<SpotStoreState, "actions"> = {
   filters: {
     // IMP: DO NOT CHANGE WITHOUT CHECKING WITH THE BACKEND
     [SpotFilterKey.PNL]: SPOT_FILTERS_DEFAULTS[SpotFilterKey.PNL],
+    [SpotFilterKey.AVG_ORDER]: SPOT_FILTERS_DEFAULTS[SpotFilterKey.AVG_ORDER],
   },
   pagination: [[]],
 }

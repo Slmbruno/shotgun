@@ -8,6 +8,7 @@ import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun
 import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import { useBatchSwapMutation } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
+import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 import { Button } from "~/components/ui"
 
 import { CurveStatus } from "@shotgun/types/trending"
@@ -106,13 +107,17 @@ const BuyCell = React.memo(({ isMigrating = false, token, trenchType, pageKey }:
     }
 
     const args = {
-      amountWithDecimals: Number(amount) * 10 ** 9,
+      amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** 9)),
       from_token: EXECUTION_SOL_ADDRESS,
       to_token: token.address,
       preset: presets[activePreset].buy,
     }
 
-    const validatedArgs = valid.map((wallet) => ({ wallet_address: wallet, ...args }))
+    const validatedArgs = valid.map((wallet) => ({
+      ...args,
+      wallet_address: wallet,
+      useWSol: null,
+    }))
 
     invalidWallets.current = invalid
     validArgs.current = validatedArgs
@@ -124,33 +129,28 @@ const BuyCell = React.memo(({ isMigrating = false, token, trenchType, pageKey }:
 
     validateSwap()
 
-    if (invalidWallets.current.length > 0) {
-      txSendFailedToaster(invalidWallets.current)
-    }
-
     if (!validArgs.current) return
 
+    const { valid, invalid } = validateWallets({
+      swapArgs: validArgs.current,
+      walletBalances,
+      amount,
+      inDecimals: 9,
+      outDecimals: token.decimals,
+      currentPreset: presets[activePreset].buy,
+      isBuy: true,
+    })
+
+    const allInvalidWallets = [...invalidWallets.current, ...invalid]
+
+    if (allInvalidWallets.length) {
+      txSendFailedToaster(allInvalidWallets)
+    }
+
+    if (!valid.length) return
+
     try {
-      const tokenDecimals = token.decimals
-
-      if (!tokenDecimals) {
-        toast.error("No token decimals found for this token")
-        return
-      }
-
-      // const simulateResult = await simulateSwapMutation.mutateAsync({
-      //   wallet_address: validArgs.current[0].wallet_address,
-      //   from_token: validArgs.current[0].from_token,
-      //   to_token: validArgs.current[0].to_token,
-      //   amountWithDecimals: validArgs.current[0].amountWithDecimals,
-      //   slippage: 0.01,
-      // })
-
-      // console.log("simulateResult", simulateResult)
-
-      // return
-
-      const result = await batchSwapMutation.mutateAsync(validArgs.current)
+      const result = await batchSwapMutation.mutateAsync(valid)
 
       result
         .filter((hash) => hash !== null)
@@ -158,7 +158,7 @@ const BuyCell = React.memo(({ isMigrating = false, token, trenchType, pageKey }:
           sendTx({
             hash,
             inToken: { decimals: 9, symbol: "SOL" },
-            outToken: { decimals: tokenDecimals, symbol: token.symbol },
+            outToken: { decimals: token.decimals ?? 0, symbol: token.symbol },
           })
         )
     } catch (error) {

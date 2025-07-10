@@ -66,8 +66,11 @@ const YourHoldingsTable = () => {
             token_address: tokenAddress,
             token: undefined,
             price: null,
-            balance: undefined,
-            balanceValue: undefined,
+            decimals: token.decimals,
+            balance: 0,
+            balanceValue: 0,
+            avgBuy: token.total_invested / token.buy_transactions,
+            avgSell: token.total_sold / token.sell_transactions,
           })
 
           return
@@ -81,15 +84,16 @@ const YourHoldingsTable = () => {
           price: pulsarData.price,
           balance: Number(pulsarData.balance),
           balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
+          decimals: pulsarData.decimals,
+          avgBuy: token.total_invested / token.buy_transactions,
+          avgSell: token.total_sold / token.sell_transactions,
         })
-
-        // console.log("temp", temp)
       })
     })
 
     return temp
       .filter((entry) => entry.balanceValue)
-      .sort((a, b) => (b.balanceValue ?? 0) - (a.balanceValue ?? 0))
+      .sort((a, b) => b.balanceValue - a.balanceValue)
   }, [portfolioData?.wallets, walletBalances])
 
   const data = useMemo(() => {

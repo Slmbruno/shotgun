@@ -8,10 +8,11 @@ import { toast } from "sonner"
 import { executeSwap, SwapArgs } from "../_hooks/swapExecution"
 import useBuySellTokens from "../_hooks/useBuySellTokens"
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
-import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
+import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import TokenSelectDialog from "~/app/swap/_components/TokenSelectDialog"
+import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
@@ -27,6 +28,7 @@ import { executionApiBaseUrl } from "~/constants"
 import useTxClient from "~/context/TransactionsClientProvider"
 import { env } from "~/env"
 import SwapSettingsCard from "./SwapSettingsCard"
+import { txSendFailedToaster } from "./SwapToaster"
 import TokenPricesCard from "./TokenPricesCard"
 import WalletSelectDropdown from "./WalletSelectDropdown"
 
@@ -61,7 +63,7 @@ const Swap = () => {
   const [inToken, setInToken] = useState<SwapToken | null>(null)
   const [outToken, setOutToken] = useState<SwapToken | null>(null)
   const [outAmount, setOutAmount] = useState(0)
-  const [inAmount, setInAmount] = useState<string | undefined>()
+  const [inAmount, setInAmount] = useState<string>("")
   const [isSimulating, setIsSimulating] = useState(false)
   const [isRateInverted, setIsRateInverted] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
@@ -88,10 +90,10 @@ const Swap = () => {
   const swapMutation = useSwapMutation()
   const { mutateAsync: simulateSwapMutation } = useSimulateSwapMutation(executionApiBaseUrl)
 
-  const { data: walletBalances } = useGetSolanaWalletTokenBalancesQuery(
+  const { data: walletBalances } = useGetBatchSolanaWalletTokenBalancesQuery(
     env.NEXT_PUBLIC_PULSAR_API_URL,
     {
-      address: swapWallet,
+      addresses: [swapWallet],
       authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
     }
   )
@@ -106,17 +108,13 @@ const Swap = () => {
   }, [inAmount, outAmount, isRateInverted])
 
   const { inTokenBalance, outTokenBalance } = useMemo(() => {
-    const balances = Object.values(walletBalances ?? {})
+    if (!inToken || !outToken) return { inTokenBalance: 0, outTokenBalance: 0 }
 
     return {
-      inTokenBalance: inToken
-        ? Number(balances.find((token) => token.metadata?.symbol === inToken.denom)?.balance ?? 0)
-        : 0,
-      outTokenBalance: outToken
-        ? Number(balances.find((token) => token.metadata?.symbol === outToken.denom)?.balance ?? 0)
-        : 0,
+      inTokenBalance: Number(walletBalances[swapWallet]?.[inToken.address]?.balance ?? 0),
+      outTokenBalance: Number(walletBalances[swapWallet]?.[outToken.address]?.balance ?? 0),
     }
-  }, [inToken, outToken, walletBalances])
+  }, [inToken, outToken, walletBalances, swapWallet])
 
   const simulatedDiscrepancy = useMemo(() => {
     if (!outAmount || !inAmount || !inToken || !outToken) return 0
@@ -148,10 +146,11 @@ const Swap = () => {
 
     setArgs({
       wallet_address: swapWallet,
-      amountWithDecimals: Number(inAmount) * 10 ** inToken.decimals,
+      amountWithDecimals: BigInt(Math.floor(Number(inAmount) * 10 ** inToken.decimals)),
       from_token: inToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : inToken.address,
       to_token: outToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : outToken.address,
       preset: swapPreset,
+      useWSol: null, //TODO
     })
 
     if (Number(inAmount) > inTokenBalance) {
@@ -176,7 +175,7 @@ const Swap = () => {
 
       const res = await simulateSwapMutation({
         wallet_address: swapWallet,
-        amountWithDecimals: Number(inAmount) * 10 ** inToken.decimals,
+        amountWithDecimals: BigInt(Math.floor(Number(inAmount) * 10 ** inToken.decimals)),
         from_token:
           inToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : inToken.address,
         to_token:
@@ -185,13 +184,28 @@ const Swap = () => {
       })
 
       setOutAmount(res.amount_out / 10 ** outToken.decimals)
+
+      if (message === "Route not available") {
+        setMessage("valid")
+        return
+      }
+
       setIsSimulating(false)
     } catch (error) {
       console.log("Error:", error)
       setMessage("Route not available")
       setIsSimulating(false)
     }
-  }, [swapPreset, debouncedInAmount, inAmount, inToken, outToken, simulateSwapMutation, swapWallet])
+  }, [
+    swapPreset,
+    debouncedInAmount,
+    message,
+    inAmount,
+    inToken,
+    outToken,
+    simulateSwapMutation,
+    swapWallet,
+  ])
 
   useEffect(() => {
     if (!debouncedInAmount) {
@@ -218,36 +232,44 @@ const Swap = () => {
   }, [inAmount, inToken, outToken])
 
   const onSwap = async () => {
-    if (!args) return
+    if (!args || !inToken || !outToken) return
 
     setIsSwapLoading(true)
 
     try {
-      if (!inToken || !outToken) return
+      const { valid, invalid } = validateWallets({
+        swapArgs: [args],
+        walletBalances,
+        amount: inAmount,
+        inDecimals: inToken.decimals,
+        outDecimals: outToken.decimals,
+        currentPreset: swapPreset,
+        isBuy: inToken.address === EXECUTION_SOL_ADDRESS || inToken.address === PULSAR_SOL_ADDRESS, // TODO: CHECK
+      })
 
-      const inDecimals = inToken.decimals
-      const outDecimals = outToken.decimals
+      invalid.forEach((wallet) => {
+        txSendFailedToaster([{ address: wallet.address, error: wallet.error }])
+      })
 
-      if (!inDecimals || !outDecimals) {
-        toast.error("No token decimals found for this token")
-        return
-      }
+      if (!valid.length) return
 
-      const res = await swapMutation.mutateAsync(args)
+      const res = await swapMutation.mutateAsync(valid[0]!)
 
       if (!res) return
 
       sendTx({
         hash: res,
         inToken: {
-          decimals: inDecimals,
+          decimals: inToken.decimals ?? 0,
           symbol: inToken.denom ?? inToken.address,
         },
         outToken: {
-          decimals: outDecimals,
+          decimals: outToken.decimals ?? 0,
           symbol: outToken.denom ?? outToken.address,
         },
       })
+
+      setIsSwapLoading(false)
     } catch (error) {
       console.log("Error:", error)
       setIsSwapLoading(false)
@@ -333,7 +355,7 @@ const Swap = () => {
                   placeholder="0.0"
                   className="border-none hover:bg-transparent!"
                   inputClassname="text-3xl px-0 text-right"
-                  value={inAmount === undefined ? "" : inAmount}
+                  value={inAmount}
                   onChange={(e) =>
                     setInAmount(parseInputValue(e.target.value, inToken?.decimals ?? 0))
                   }

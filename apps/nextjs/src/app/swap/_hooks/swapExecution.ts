@@ -9,7 +9,8 @@ export type SwapArgs = {
   wallet_address: string
   from_token: string
   to_token: string
-  amountWithDecimals: number
+  amountWithDecimals: bigint
+  useWSol: boolean | null
   preset: TradingPresetSettings
 }
 
@@ -67,6 +68,7 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
   url.searchParams.set("to_token", args.to_token)
   url.searchParams.set("amount", args.amountWithDecimals.toString())
   url.searchParams.set("max_slippage_decimal", (Number(config.slippage) / 100).toString())
+  url.searchParams.set("close_wsol_account_before_swap", args.useWSol ? "true" : "false")
 
   const { bribe, prioFee } = await getAutoFees(config)
 
@@ -83,7 +85,7 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
       gas_price: prioFee,
       gas_limit: 0,
       use_jito: config.antiMEV,
-      jito_bribe: bribe,
+      jito_bribe: config.antiMEV ? bribe : 0,
       use_bloxroute: isbloxroute,
       bloxroute_bribe: isbloxroute ? bribe : 0,
     }),

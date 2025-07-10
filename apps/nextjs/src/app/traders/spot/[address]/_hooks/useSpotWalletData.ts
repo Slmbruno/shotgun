@@ -42,6 +42,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
       if (tokenAddress === "HeLp6NuQkmYB4pYWo2zYs22mESHXPQYzXbB8n4V98jwC") {
         console.log("AI16z", pulsarData)
       }
+      //todo: duplicated logic
       const mappedToken: PortfolioTokenConverted = pulsarData
         ? {
             ...token,
@@ -62,6 +63,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
             token: undefined,
             price: null,
             balance: 0,
+            decimals: token.decimals,
             balanceValue: 0,
             avgBuy: token.total_invested / token.buy_transactions,
             avgSell: token.total_sold / token.sell_transactions,

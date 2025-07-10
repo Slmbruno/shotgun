@@ -15,9 +15,10 @@ export type SimulateSwapArgs = {
   wallet_address: string
   from_token: string
   to_token: string
-  amountWithDecimals: number
+  amountWithDecimals: bigint
   slippage: number
 }
+
 const useSimulateSwapMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 

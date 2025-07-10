@@ -25,9 +25,9 @@ export type PerpsStoreState = {
 const initialState: Omit<PerpsStoreState, "actions"> = {
   filters: {
     // IMP: DO NOT CHANGE WITHOUT CHECKING WITH THE BACKEND
+    [PerpsFilterKey.PNL]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.PNL],
     [PerpsFilterKey.WIN_RATE]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.WIN_RATE],
     [PerpsFilterKey.TRADE_COUNT]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.TRADE_COUNT],
-    [PerpsFilterKey.FIRST_OPEN_TRADE]: PERPS_FILTERS_DEFAULTS[PerpsFilterKey.FIRST_OPEN_TRADE],
   },
   pagination: [[]],
 }

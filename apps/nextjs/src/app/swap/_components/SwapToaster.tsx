@@ -1,4 +1,4 @@
-import { CircleCheckBig, XCircle, XIcon } from "lucide-react"
+import { CircleCheckBig, Wallet, XCircle, XIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import Loader from "~/components/Loader"
@@ -155,7 +155,7 @@ export function txSubmittedToaster(hash: string) {
   ))
 }
 
-export function txFailedToaster(hash: string, message?: string) {
+export function txFailedToaster(hash?: string, message?: string) {
   return toast.custom((t) => (
     <div className="bg-muted text-foreground relative w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
       <div className="flex justify-between">
@@ -180,14 +180,16 @@ export function txFailedToaster(hash: string, message?: string) {
 
       <div className="flex items-center gap-2">
         <XCircle className="stroke-destructive shrink-0" size={16} aria-hidden="true" />
-        <a
-          target="_blank"
-          rel="noreferrer noopener"
-          href={`https://solscan.io/tx/${hash}`}
-          className="text-muted-foreground! hover:text-foreground! underline!"
-        >
-          View Transaction
-        </a>
+        {hash && (
+          <a
+            target="_blank"
+            rel="noreferrer noopener"
+            href={`https://solscan.io/tx/${hash}`}
+            className="text-muted-foreground! hover:text-foreground! underline!"
+          >
+            View Transaction
+          </a>
+        )}
       </div>
     </div>
   ))
@@ -197,7 +199,9 @@ export function txSendFailedToaster(invalidWallets: { address: string; error: st
   return toast.custom((t) => (
     <div className="bg-muted text-foreground relative w-full space-y-2 rounded-md border p-4 shadow-lg sm:w-[var(--width)]">
       <div className="flex justify-between">
-        <div className="space-y-2">
+        <div className="flex items-center gap-2">
+          <XCircle className="stroke-destructive shrink-0" size={16} aria-hidden="true" />
+
           <p className="text-base font-semibold">
             Transaction{invalidWallets.length > 1 ? "s" : ""} Failed to Send
           </p>
@@ -217,16 +221,17 @@ export function txSendFailedToaster(invalidWallets: { address: string; error: st
         </Button>
       </div>
 
-      {invalidWallets.map((wallet) => (
-        <div key={wallet.address} className="flex items-center gap-2">
-          <div className="flex items-center gap-2">
-            <XCircle className="stroke-destructive shrink-0" size={16} aria-hidden="true" />
-
-            <p>{formatAddress(wallet.address)}</p>
-            <p className="text-muted-foreground">{wallet.error}</p>
+      <div className="flex flex-col gap-2">
+        {invalidWallets.map((wallet) => (
+          <div key={wallet.address} className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
+              <Wallet size={12} className="shrink-0" />
+              <p className="shrink-0">{formatAddress(wallet.address)}</p>
+              <p className="text-muted-foreground">{wallet.error}</p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   ))
 }

@@ -87,7 +87,7 @@ export const columns = [
     ),
   }),
   columnHelper.accessor("avgBuy", {
-    header: () => <MinMaxPopver title="Avg Buy" />,
+    header: () => <MinMaxPopver title="Bought Avg" />,
     cell: ({ row }) => {
       const calculatedPrice = row.original.current_value / row.original.holding
 
@@ -113,7 +113,7 @@ export const columns = [
     },
   }),
   columnHelper.accessor("avgSell", {
-    header: () => <MinMaxPopver title="Avg Sell" />,
+    header: () => <MinMaxPopver title="Sold Avg" />,
     cell: ({ row }) => {
       const price = row.original.current_value / row.original.holding
 

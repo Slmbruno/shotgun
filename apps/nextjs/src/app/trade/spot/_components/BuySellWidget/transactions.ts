@@ -1,4 +1,11 @@
 import { Connection, ParsedInnerInstruction } from "@solana/web3.js"
+import { toast } from "sonner"
+
+import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
+
+import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
+
+import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 import { env } from "~/env"
 
@@ -107,55 +114,190 @@ export const checkTransactionStatus = async (
 }
 
 const FEE_PERCENT = 0.01
-const RENT_EXEMPTION_TOKEN_ACCOUNT = 2039280 // 0.00203928 SOL
+const RENT_EXEMPTION_TOKEN_ACCOUNT = 2039280n // 0.00203928 SOL
 
 type ArgsBase = {
-  solBalance: number
-  wsolBalance: number
-  priorityFee: number
-  bribe: number
-  outputTokenBalance: number
+  solBalance: bigint
+  wSolBalance: bigint
+  priorityFee: bigint
+  bribe: bigint
+  outputTokenBalance: bigint
   priceSol: number
-  buyWithSol: boolean
+  isInTokenSol: boolean
 }
 
 type Args =
   | {
-      buyWithSol: true
-      solAmount: number
+      isInTokenSol: true
+      solAmount: bigint
     }
   | {
-      buyWithSol: false
-      tokenAmount: number
+      isInTokenSol: false
+      tokenAmount: bigint
       tokenDecimals: number
       tokenPrice: number
     }
 
-export function hasEnoughSolanaForTx(args: ArgsBase & Args): boolean {
-  const { solBalance, wsolBalance, priorityFee, bribe, outputTokenBalance, priceSol } = args
+export function hasEnoughSolanaForTx(args: ArgsBase & Args): {
+  result: boolean
+  useWSol: boolean | null
+} {
+  const { solBalance, wSolBalance, priorityFee, bribe, outputTokenBalance, priceSol } = args
 
   let solExpected = priorityFee + bribe
 
-  if (wsolBalance == 0) {
+  if (wSolBalance === 0n) {
     solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
   }
 
-  if (outputTokenBalance == 0) {
+  if (outputTokenBalance === 0n) {
     solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
   }
 
-  if (args.buyWithSol) {
+  if (args.isInTokenSol) {
     solExpected += args.solAmount
-    solExpected += Math.floor(args.solAmount * FEE_PERCENT)
+    solExpected += BigInt(Math.floor(Number(args.solAmount) * FEE_PERCENT))
   } else {
-    const tokenAmount = args.tokenAmount / 10 ** args.tokenDecimals
-    const costInUSD = tokenAmount * args.tokenPrice
-    const costInSol = costInUSD / priceSol
+    const tokenAmount = args.tokenAmount / BigInt(10 ** args.tokenDecimals)
 
-    solExpected += Math.floor(costInSol * FEE_PERCENT)
+    console.log("tokenAmount", tokenAmount)
+    console.log("args.tokenPrice", args.tokenPrice)
+
+    const costInUSD = BigInt(Math.floor(Number(tokenAmount) * args.tokenPrice))
+    const costInSol = costInUSD / BigInt(Math.floor(priceSol))
+
+    solExpected += BigInt(Math.floor(Number(costInSol) * FEE_PERCENT))
   }
 
-  return solBalance + wsolBalance > solExpected
+  console.log("solExpected", solExpected)
+  if (solBalance > solExpected) {
+    return { result: true, useWSol: false }
+  }
+
+  const hasEnoughSolana = solBalance + wSolBalance > solExpected
+
+  return { result: hasEnoughSolana, useWSol: hasEnoughSolana ? true : null }
+}
+
+type WalletBalance = Record<
+  string,
+  {
+    balance: string
+    price: number | null
+  }
+>
+
+type WalletBalances = Record<string, WalletBalance>
+
+type ValidateWalletsParams = {
+  swapArgs: SwapArgs[]
+  walletBalances: WalletBalances
+  amount: string
+  isBuy: boolean
+  inDecimals?: number | null
+  outDecimals?: number | null
+  currentPreset: TradingPresetSettings
+}
+
+function getDecimals(
+  isBuy: boolean,
+  inDecimals?: number | null,
+  outDecimals?: number | null
+): { in: number; out: number } | null {
+  if (!inDecimals) {
+    toast.error("No token decimals found for the input token")
+    return null
+  }
+
+  let outTokenDecimals = outDecimals
+
+  if (isBuy && !outDecimals) {
+    outTokenDecimals = 0
+  }
+
+  if (!outTokenDecimals && outTokenDecimals !== 0) {
+    toast.error("No token decimals found for the output token")
+    return null
+  }
+
+  return { in: inDecimals, out: outTokenDecimals }
+}
+
+export const validateWallets = ({
+  swapArgs,
+  walletBalances,
+  amount,
+  inDecimals,
+  outDecimals,
+  currentPreset,
+  isBuy,
+}: ValidateWalletsParams): { valid: SwapArgs[]; invalid: { address: string; error: string }[] } => {
+  const invalidWallets: { address: string; error: string }[] = []
+
+  const decimals = getDecimals(isBuy, inDecimals, outDecimals)
+
+  if (!decimals) {
+    return { valid: [], invalid: [] }
+  }
+
+  const solMult = 10 ** 9
+  const inMult = 10 ** decimals.in
+  const outMult = 10 ** decimals.out
+
+  try {
+    const validatedArgs = swapArgs.reduce((acc, arg) => {
+      console.log("Wallet Balances", walletBalances)
+      const inToken =
+        walletBalances[arg.wallet_address]?.[
+          arg.from_token.includes("So1111111111") ? PULSAR_SOL_ADDRESS : arg.from_token
+        ]
+      const outToken =
+        walletBalances[arg.wallet_address]?.[
+          arg.to_token.includes("So1111111111") ? PULSAR_SOL_ADDRESS : arg.to_token
+        ]
+      const solToken = walletBalances[arg.wallet_address]?.[PULSAR_SOL_ADDRESS]
+      const wSolToken = walletBalances[arg.wallet_address]?.[EXECUTION_SOL_ADDRESS]
+
+      const solBalance = BigInt(Number(solToken?.balance ?? 0) * solMult)
+      const wSolBalance = BigInt(Number(wSolToken?.balance ?? 0) * solMult)
+      const outputTokenBalance = BigInt(Number(outToken?.balance ?? 0) * outMult)
+
+      const solPrice = Number(solToken?.price)
+      const inTokenPrice = Number(inToken?.price)
+
+      console.log("inToken", inToken)
+      console.log("inTokenPrice", inTokenPrice)
+      const { result, useWSol } = hasEnoughSolanaForTx({
+        solBalance,
+        wSolBalance,
+        priorityFee: BigInt(Math.floor(Number(currentPreset.prioFee) * solMult)),
+        bribe: BigInt(Math.floor(Number(currentPreset.bribe) * solMult)),
+        outputTokenBalance,
+        priceSol: solPrice,
+        isInTokenSol: isBuy,
+        solAmount: BigInt(Math.floor(Number(amount) * solMult)),
+        tokenAmount: BigInt(Math.floor(Number(amount) * inMult)),
+        tokenDecimals: decimals.in,
+        tokenPrice: inTokenPrice,
+      })
+
+      console.log("result", result)
+      if (!result) {
+        invalidWallets.push({
+          address: arg.wallet_address,
+          error: "Not enough SOL to complete the transaction with expected fees",
+        })
+        return acc
+      }
+
+      return [...acc, { ...arg, useWSol }]
+    }, [] as SwapArgs[])
+
+    return { valid: validatedArgs, invalid: invalidWallets }
+  } catch (error) {
+    console.log("Error: wallet validation", error)
+    return { valid: [], invalid: [] }
+  }
 }
 
 function handleTxError(err: TxError): TxStatusCheckResult | null {
