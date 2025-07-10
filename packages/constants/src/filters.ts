@@ -10,6 +10,7 @@ export const filterTypeLabelMap = {
 }
 
 export const SPOT_FILTERS_DEFAULTS: Filters<SpotFilterKey> = {
+  // IMP: DO NOT CHANGE WITHOUT CHECKING WITH THE BACKEND
   [SpotFilterKey.TOTAL_TRADES]: {
     filter: SpotFilterKey.TOTAL_TRADES,
     type: FilterType.GREATER_THAN_EQUALS,
@@ -18,6 +19,8 @@ export const SPOT_FILTERS_DEFAULTS: Filters<SpotFilterKey> = {
     value: 2,
     common: false,
   },
+
+  // NOT CURRENTLY AFFECTED BY BACKEND
   [SpotFilterKey.WIN_RATE]: {
     filter: SpotFilterKey.WIN_RATE,
     type: FilterType.GREATER_THAN_EQUALS,
@@ -58,6 +61,7 @@ export const SPOT_FILTERS_DEFAULTS: Filters<SpotFilterKey> = {
 }
 
 export const PERPS_FILTERS_DEFAULTS: Filters<PerpsFilterKey> = {
+  // IMP: DO NOT CHANGE WITHOUT CHECKING WITH THE BACKEND
   [PerpsFilterKey.TRADE_COUNT]: {
     filter: PerpsFilterKey.TRADE_COUNT,
     type: FilterType.GREATER_THAN_EQUALS,
@@ -78,10 +82,12 @@ export const PERPS_FILTERS_DEFAULTS: Filters<PerpsFilterKey> = {
     filter: PerpsFilterKey.PNL,
     type: FilterType.GREATER_THAN_EQUALS,
     isActive: false,
-    value: 1000,
+    value: 10,
     symbol: FILTER_SYMBOL.DOLLAR,
     common: true,
   },
+
+  // NOT CURRENTLY AFFECTED BY BACKEND
   [PerpsFilterKey.AVG_VOLUME]: {
     filter: PerpsFilterKey.AVG_VOLUME,
     type: FilterType.GREATER_THAN_EQUALS,

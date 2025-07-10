@@ -23,9 +23,8 @@ export type SpotStoreState = {
 
 const initialState: Omit<SpotStoreState, "actions"> = {
   filters: {
+    // IMP: DO NOT CHANGE WITHOUT CHECKING WITH THE BACKEND
     [SpotFilterKey.PNL]: SPOT_FILTERS_DEFAULTS[SpotFilterKey.PNL],
-    [SpotFilterKey.ROI]: SPOT_FILTERS_DEFAULTS[SpotFilterKey.ROI],
-    [SpotFilterKey.WIN_RATE]: SPOT_FILTERS_DEFAULTS[SpotFilterKey.WIN_RATE],
   },
   pagination: [[]],
 }

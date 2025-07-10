@@ -17,11 +17,13 @@ const useSpotQueryState = () => {
   return useQueryStates({
     tab: parseAsStringLiteral(["discovery", "favorites"]).withDefault("discovery"),
     page: parseAsInteger.withDefault(0),
+
+    // IMP: DO NOT CHANGE WITHOUT CHECKING WITH THE BACKEND
     pageSize: parseAsInteger.withDefault(50),
-    tier: parseAsStringLiteral(Object.values(SpotTier)).withDefault(SpotTier.ALL_TIME),
-    sortBy: parseAsStringLiteral(spotSortArray).withDefault("pnl"),
     topTraders: parseAsBoolean.withDefault(true),
+    sortBy: parseAsStringLiteral(spotSortArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
+    tier: parseAsStringLiteral(Object.values(SpotTier)).withDefault(SpotTier.ALL_TIME),
   })
 }
 
