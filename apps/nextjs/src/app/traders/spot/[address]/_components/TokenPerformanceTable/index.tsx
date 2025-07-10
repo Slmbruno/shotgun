@@ -141,13 +141,12 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
       }
 
       void setParams({
-        page,
-        pageSize,
+        page: 0,
         sortBy: headerName as (typeof sortableKeys)[number],
         sortDir: newSortDir,
       })
     },
-    [sortBy, setParams, page, pageSize, sortDir]
+    [sortBy, setParams, sortDir]
   )
 
   const handleRowClick = (row: PortfolioTokenConverted, event: React.MouseEvent) => {
