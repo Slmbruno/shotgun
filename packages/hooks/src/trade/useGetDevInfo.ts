@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { TokenInfo } from "@shotgun/types/trending"
+import { DevTokenInfo } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
 type DevInfo = {
-  total: 0
-  migrated: 0
-  tokens: TokenInfo[]
+  total: number
+  migrated: number
+  tokens: DevTokenInfo[]
 }
 
 export type UseTokenInfoQueryArgs = {

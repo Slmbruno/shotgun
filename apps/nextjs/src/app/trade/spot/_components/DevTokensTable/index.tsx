@@ -18,7 +18,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { TokenInfo } from "@shotgun/types/trending"
+import { DevTokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
 import { solanaApiBaseUrl } from "~/constants"
@@ -52,7 +52,7 @@ const DevTokensTable = ({ tokenAddress }: Props) => {
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(10).fill({}) as TokenInfo[]
+      return Array(10).fill({}) as DevTokenInfo[]
     }
 
     return tableData?.tokens ?? []
@@ -65,7 +65,6 @@ const DevTokensTable = ({ tokenAddress }: Props) => {
         : columns,
     [isLoading]
   )
-  console.log(data)
   const table = useReactTable({
     data,
     columns: columnsData,

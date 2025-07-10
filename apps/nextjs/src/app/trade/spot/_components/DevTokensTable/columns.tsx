@@ -5,11 +5,11 @@ import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { CurveStatus, TokenInfo } from "@shotgun/types/trending"
+import { CurveStatus, DevTokenInfo } from "@shotgun/types/trending"
 import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 
-const columnHelper = createColumnHelper<TokenInfo>()
+const columnHelper = createColumnHelper<DevTokenInfo>()
 
 export const columns = [
   columnHelper.display({
@@ -55,11 +55,32 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Liquidity",
-    cell: ({ row }) => <Cell value={row.original.pool.liquidity} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.pool.liquidity} colorCoded={false} decimals={2} />,
   }),
   columnHelper.display({
     header: "MCap",
-    cell: ({ row }) => <Cell value={row.original.pool.market_cap} colorCoded={false} />,
+    cell: ({ row }) => (
+      <Cell value={row.original.pool.market_cap} colorCoded={false} decimals={2} />
+    ),
+  }),
+  columnHelper.display({
+    header: "MCap ATH",
+    cell: ({ row }) => (
+      <div className="flex w-full flex-col gap-1.5">
+        <Cell value={row.original.ath.highest_market_cap} colorCoded={false} decimals={2} />
+
+        <div className="bg-foreground/20 h-1 w-full overflow-hidden rounded-full">
+          <span
+            className="bg-muted-foreground flex h-full"
+            style={{
+              width: `${
+                (row.original.pool.market_cap / row.original.ath.highest_market_cap) * 100
+              }%`,
+            }}
+          />
+        </div>
+      </div>
+    ),
   }),
   columnHelper.display({
     header: "Txns",

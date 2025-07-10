@@ -103,7 +103,14 @@ export type TokenInfo = {
   risk: Risk
   dex_paid: boolean
 }
-
+export type DevTokenInfo = TokenInfo & {
+  ath: {
+    highest_market_cap: number
+    highest_price: number
+    pool_id: string
+    timestamp: number
+  }
+}
 export type Holder = {
   address: string
   remaining: number
