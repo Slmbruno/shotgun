@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import _ from "lodash"
-import { Banana, Fuel, HandCoins, Shield, ShieldOff, Wallet } from "lucide-react"
+import { Banana, ChevronsRight, Fuel, HandCoins, Shield, ShieldOff, Wallet } from "lucide-react"
 import { toast } from "sonner"
 
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
@@ -13,10 +13,12 @@ import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun
 
 import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
+import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
+import { colorMap, getMarketDef, marketImageMap } from "~/app/trenches/_components/TokenRow"
 import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator, UnderlineTab } from "~/components/ui"
 
-import { TokenInfo } from "@shotgun/types/trending"
+import { CurveStatus, TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
@@ -81,6 +83,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
   const [tradeType, setTradeType] = useState<"buy" | "sell">(initialTradeType)
   const [isValidSwap, setIsValidSwap] = useState<string | null>("Enter an amount")
+
   const debouncedInAmount = useDebounce(amount, 500)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const activeWallets = useAccountStore((s) => s.activeWallets)
@@ -118,6 +121,16 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
   })
 
   const { data: watchlist } = useWatchlist()
+
+  const isMigrating = useMemo(() => {
+    if (!token) return false
+
+    console.log(token.metadata.curve_status, token.pool.curve_percent)
+    return (
+      token.metadata.curve_status === CurveStatus.GRADUATING && token.pool.curve_percent === 100
+    )
+  }, [token])
+
   // TODO: check
   useEffect(() => {
     setTradeType(initialTradeType)
@@ -400,106 +413,164 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         <WalletSelectionDropdown />
       </div>
 
-      <div className="px-3 pt-2">
-        <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
-          <div className="flex items-center justify-between">
-            <p className="text-muted-foreground text-xs">Amount</p>
-            {tradeType === "sell" && (
-              <div className="flex items-center gap-1">
-                <Wallet className="stroke-muted-foreground size-3" />
-                <p className="text-muted-foreground text-xs">
-                  {inTokenWalletBalance} {token?.metadata.symbol}
+      <div className="">
+        <div className="relative px-3 pt-2">
+          {isMigrating && token && (
+            <div className="bg-background/10 absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-md backdrop-blur-sm">
+              <div className="flex min-h-0 flex-1 flex-col items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="relative">
+                    <Image
+                      alt=""
+                      src={marketImageMap[getMarketDef(token.pool.market)]}
+                      className="absolute-center size-4 shrink-0 rounded-full border-2"
+                    />
+                    <CurveIndicator
+                      colors={colorMap[getMarketDef(token.pool.market)]}
+                      percent={100}
+                      size={16}
+                      borderSize={1}
+                      opacity={0.6}
+                    />
+                  </div>
+
+                  <div>
+                    <ChevronsRight className="size-3 stroke-[url(#grad)]" />
+
+                    <svg width="0" height="0" className="absolute-center">
+                      <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#E2AC4B" />
+                          <stop offset="50%" stopColor="#E1BA86" />
+                          <stop offset="100%" stopColor="#B27520" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+
+                  <div className="relative">
+                    <CurveIndicator colors={colorMap.GRADUATED} percent={100} size={16} />
+
+                    <Image
+                      alt=""
+                      src={marketImageMap[getMarketDef(token.pool.market)]}
+                      className="absolute-center size-4 shrink-0 rounded-full border-2"
+                    />
+                  </div>
+                </div>
+                <p className="text-muted-foreground text-center text-balance">
+                  This pair is currently migrating. This may take up to 30 minutes. In the meantime,
+                  you can still place limit orders, and buy or sell on migration!
                 </p>
               </div>
-            )}
-          </div>
+            </div>
+          )}
+          <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
+            <div className="flex items-center justify-between">
+              <p className="text-muted-foreground text-xs">Amount</p>
+              {tradeType === "sell" && (
+                <div className="flex items-center gap-1">
+                  <Wallet className="stroke-muted-foreground size-3" />
+                  <p className="text-muted-foreground text-xs">
+                    {inTokenWalletBalance} {token?.metadata.symbol}
+                  </p>
+                </div>
+              )}
+            </div>
 
-          <div className="flex items-center justify-between">
-            <Input
-              type="text"
-              inputMode="numeric"
-              pattern="[0-9]*[.,]?[0-9]*"
-              value={amount}
-              disabled={!token}
-              placeholder="0.00"
-              onChange={(e) => {
-                setAmount(
-                  parseInputValue(
-                    e.target.value,
-                    tradeType === "buy" ? 9 : (token?.metadata.decimals ?? 0)
-                  )
-                )
-              }}
-              className="w-full border-none hover:bg-transparent!"
-              inputClassname="text-2xl text-foreground font-medium px-0"
-            />
-
-            <p>{inSymbol}</p>
-          </div>
-
-          <div className="flex items-center justify-between opacity-50">
-            <p className="text-muted-foreground text-xs">{formatCurrency(inAmountUSD)}</p>
-
-            <p className="text-muted-foreground text-xs">
-              ≈ {formatAmount(Number(outAmount), { precision: 2 })} {outSymbol}
-            </p>
-          </div>
-        </div>
-
-        <p className="text-muted-foreground mt-2 text-xs">
-          1 {token?.metadata.symbol} ≈ {formatCurrency(token?.pool.price ?? 0, { precision: 2 })} (
-          <Cell value={tokenStats?.price_change["24h"]} percentage />)
-        </p>
-
-        <div
-          className={cn("mb-8 grid h-[94px] gap-1.5 py-2", {
-            "grid-cols-3": tradeType === "buy",
-            "grid-cols-4": tradeType === "sell",
-          })}
-        >
-          {tradeType === "buy"
-            ? SOL_BUY_AMOUNTS.map((amountValue) => (
-                <Button key={amountValue} variant="outline" onClick={() => setAmount(amountValue)}>
-                  <Image
-                    src="/Solana.svg"
-                    alt=""
-                    width={16}
-                    height={16}
-                    className="size-4 shrink-0 rounded-full border"
-                  />
-                  {amountValue}
-                </Button>
-              ))
-            : SELL_PERCENTAGES.map((percentageValue) => (
-                <Button
-                  key={percentageValue}
-                  onClick={() => {
-                    const calculatedAmount =
-                      (Number(percentageValue) / 100) * Number(inTokenWalletBalance)
-                    setAmount(
-                      isNaN(calculatedAmount)
-                        ? "0"
-                        : calculatedAmount.toFixed(token?.metadata.decimals ?? 0)
+            <div className="flex items-center justify-between">
+              <Input
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*[.,]?[0-9]*"
+                value={amount}
+                disabled={!token}
+                placeholder="0.00"
+                onChange={(e) => {
+                  setAmount(
+                    parseInputValue(
+                      e.target.value,
+                      tradeType === "buy" ? 9 : (token?.metadata.decimals ?? 0)
                     )
-                  }}
-                  variant="outline"
-                >
-                  {percentageValue}%
-                </Button>
-              ))}
-        </div>
+                  )
+                }}
+                className="w-full border-none hover:bg-transparent!"
+                inputClassname="text-2xl text-foreground font-medium px-0"
+              />
 
-        <Button
-          className={cn("w-full text-black transition-colors")}
-          variant={tradeType === "sell" ? "destructive" : "default"}
-          onClick={onSwap}
-          disabled={!!isValidSwap}
-        >
-          {isValidSwap ||
-            (tradeType === "sell"
-              ? "Sell " + token?.metadata.symbol
-              : "Buy " + token?.metadata.symbol)}
-        </Button>
+              <p>{inSymbol}</p>
+            </div>
+
+            <div className="flex items-center justify-between opacity-50">
+              <p className="text-muted-foreground text-xs">{formatCurrency(inAmountUSD)}</p>
+
+              <p className="text-muted-foreground text-xs">
+                ≈ {formatAmount(Number(outAmount), { precision: 2 })} {outSymbol}
+              </p>
+            </div>
+          </div>
+
+          <p className="text-muted-foreground mt-2 text-xs">
+            1 {token?.metadata.symbol} ≈ {formatCurrency(token?.pool.price ?? 0, { precision: 2 })}{" "}
+            (
+            <Cell value={tokenStats?.price_change["24h"]} percentage />)
+          </p>
+
+          <div
+            className={cn("mb-8 grid h-[94px] gap-1.5 py-2", {
+              "grid-cols-3": tradeType === "buy",
+              "grid-cols-4": tradeType === "sell",
+            })}
+          >
+            {tradeType === "buy"
+              ? SOL_BUY_AMOUNTS.map((amountValue) => (
+                  <Button
+                    key={amountValue}
+                    variant="outline"
+                    onClick={() => setAmount(amountValue)}
+                  >
+                    <Image
+                      src="/Solana.svg"
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="size-4 shrink-0 rounded-full border"
+                    />
+                    {amountValue}
+                  </Button>
+                ))
+              : SELL_PERCENTAGES.map((percentageValue) => (
+                  <Button
+                    key={percentageValue}
+                    onClick={() => {
+                      const calculatedAmount =
+                        (Number(percentageValue) / 100) * Number(inTokenWalletBalance)
+                      setAmount(
+                        isNaN(calculatedAmount)
+                          ? "0"
+                          : calculatedAmount.toFixed(token?.metadata.decimals ?? 0)
+                      )
+                    }}
+                    variant="outline"
+                  >
+                    {percentageValue}%
+                  </Button>
+                ))}
+          </div>
+        </div>
+        <div className="px-3">
+          <Button
+            className={cn("w-full text-black transition-colors")}
+            variant={tradeType === "sell" ? "destructive" : "default"}
+            onClick={onSwap}
+            disabled={!!isValidSwap || isMigrating}
+          >
+            {isValidSwap ||
+              (tradeType === "sell"
+                ? "Sell " + token?.metadata.symbol
+                : "Buy " + token?.metadata.symbol)}
+          </Button>
+        </div>
 
         <div className="flex items-center justify-center gap-2 py-2">
           <div className="text-muted-foreground flex items-center gap-1">
