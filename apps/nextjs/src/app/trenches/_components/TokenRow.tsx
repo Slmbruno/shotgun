@@ -22,7 +22,7 @@ import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { marketLabelMap, TrenchData } from "@shotgun/types/trenches"
+import { Market, marketLabelMap, TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
@@ -85,12 +85,19 @@ export const SpotAvatar = ({
         opacity={0.6}
       />
 
-      <Image
-        alt=""
-        src={marketImageMap[marketDef]}
-        style={{ width: size / 3, height: size / 3 }}
-        className="absolute right-0 bottom-0 z-10 shrink-0 rounded-full border-2"
-      />
+      <Tooltip>
+        <TooltipTrigger>
+          <Image
+            alt=""
+            src={marketImageMap[marketDef]}
+            style={{ width: size / 3, height: size / 3 }}
+            className="absolute right-0 bottom-0 z-10 shrink-0 rounded-full border-2"
+          />
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{marketLabelMap[market as Market]}</p>
+        </TooltipContent>
+      </Tooltip>
 
       {image ? (
         <Image
