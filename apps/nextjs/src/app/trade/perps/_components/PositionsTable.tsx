@@ -460,11 +460,9 @@ const TPSLDialogContent = ({
 
 const MarketCloseDialog = ({
   position,
-  webData2,
   midPrice,
 }: {
   position: hl.AssetPosition["position"]
-  webData2?: hl.WsWebData2
   midPrice: string
 }) => {
   const maxSizeInputDecimals = 2
@@ -473,6 +471,8 @@ const MarketCloseDialog = ({
   const [amount, setAmount] = useState(maxSize.toFixed(2))
 
   const exchangeClientQuery = useExchangeClient()
+
+  const webData2 = useHyperliquidStore((state) => state.webData2)
 
   const isValid = Number(amount) > 0
 
@@ -577,11 +577,9 @@ const MarketCloseDialog = ({
 
 const LimitCloseDialog = ({
   position,
-  webData2,
   midPrice,
 }: {
   position: hl.AssetPosition["position"]
-  webData2?: hl.WsWebData2
   midPrice: string
 }) => {
   const maxSizeInputDecimals = 2
@@ -591,6 +589,8 @@ const LimitCloseDialog = ({
   const [amount, setAmount] = useState(maxSize.toFixed(2))
 
   const exchangeClientQuery = useExchangeClient()
+
+  const webData2 = useHyperliquidStore((state) => state.webData2)
 
   const isValid = Number(amount) > 0 && Number(price) > 0
 
