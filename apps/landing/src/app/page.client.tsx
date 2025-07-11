@@ -13,7 +13,6 @@ import Button, { buttonVariants } from "../components/ui/Button"
 import AuthDialog from "~/components/AuthDialog"
 import Section1 from "~/components/Section1"
 import { DialogTrigger } from "~/components/ui/Dialog"
-import Loader from "~/components/ui/Loader"
 
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 
@@ -29,19 +28,10 @@ const Tag = ({ name }: { name: string }) => {
 }
 
 function HomePageClient({ referralCode }: { referralCode?: string }) {
-  const { isAuthenticating, isAuthenticated } = useAuth()
+  const { isAuthenticated } = useAuth()
 
   return (
     <div className="relative flex h-full min-h-svh w-full flex-col gap-28 overflow-hidden font-[family-name:var(--font-geist-sans)] lg:gap-36 xl:gap-44">
-      {isAuthenticating && (
-        <div className="bg-background/20 fixed inset-0 z-[9999] grid h-screen w-screen place-items-center backdrop-blur-[8px]">
-          <div className="flex flex-col items-center gap-4">
-            <Loader contained />
-            <p>Authenticating...</p>
-          </div>
-        </div>
-      )}
-
       <Hero referralCode={referralCode} />
       <Section1 referralCode={referralCode} />
       <Section2 />

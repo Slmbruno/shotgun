@@ -20,7 +20,6 @@ interface AuthContextType {
   isAlpha: boolean
   authToken: string | null
   isAuthenticated: boolean
-  isAuthenticating: boolean
   webAuth: auth0.WebAuth
   login: (connection?: string) => void
   logout: () => void
@@ -36,7 +35,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [authToken, setAuthToken] = useState<string | null>(null)
   const [isAlpha, setIsAlpha] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isAuthenticating, setIsAuthenticating] = useState(true)
 
   const router = useRouter()
 
@@ -74,14 +72,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }, [])
 
   useEffect(() => {
-    setIsAuthenticating(true)
-
     const initialize = async () => {
       const params = new URLSearchParams(window.location.search)
       const authToken = localStorage.getItem("authToken") ?? params.get("access_token")
 
       if (!authToken) {
-        setIsAuthenticating(false)
         return
       }
 
@@ -93,10 +88,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         window.history.replaceState({}, document.title, newUrl.toString())
 
         setIsAuthenticated(true)
-        setIsAuthenticating(false)
       } catch (e) {
         console.log(e)
-        setIsAuthenticating(false)
         params.delete("access_token")
       }
     }
@@ -113,8 +106,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const popupUrl = `${window.location.origin}/popup${connection ? `?connection=${connection}` : ""}`
 
     window.open(popupUrl, "windowPopup", `width=${width},height=${height},left=${left},top=${top}`)
-
-    setIsAuthenticating(true)
 
     window.addEventListener("storage", (e) => {
       if (e.key === "access_token") {
@@ -135,10 +126,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             }
 
             setIsAuthenticated(true)
-            setIsAuthenticating(false)
           } catch (e) {
             console.log(e)
-            setIsAuthenticating(false)
           }
         })()
       }
@@ -155,7 +144,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   return (
     <AuthContext.Provider
       value={{
-        isAuthenticating,
         authToken,
         isAuthenticated,
         isAlpha,
