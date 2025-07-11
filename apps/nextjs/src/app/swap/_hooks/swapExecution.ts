@@ -128,26 +128,26 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
 
         console.log("jsonObjects", jsonObjects)
         jsonObjects.forEach((jsonStr) => {
+          console.log("jsonStr", jsonStr)
           try {
             const data = JSON.parse(jsonStr) as { message: string }
 
             const message = data.message
 
+            console.log("message", message)
             if (isValidSolanaTx(message)) {
               txHash = message
+              console.log("isValid")
               return
             }
 
-            if (!message) {
-              txFailedToaster(txHash!)
-              txHash = null
+            if (message.includes("submitted")) {
               return
             }
 
-            if (!message.includes("submitted")) {
-              txFailedToaster(txHash!, message)
-              txHash = null
-            }
+            console.log("txFailedToaster")
+            txFailedToaster(txHash!, message)
+            txHash = null
           } catch (parseError) {
             alert(`Failed to parse JSON object: ${jsonStr} `)
             console.log("Failed to parse JSON object:", jsonStr, parseError)

@@ -364,7 +364,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
       if (invalidWallets.current.length) {
         txSendFailedToaster(invalidWallets.current)
       }
-
+      alert(`No valid wallets +${JSON.stringify(invalidWallets.current)} +${JSON.stringify(token)}`)
       return
     }
 
@@ -386,8 +386,13 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     if (allInvalidWallets.length) {
       txSendFailedToaster(allInvalidWallets)
     }
-
-    if (!valid.length) return
+    console.log("allInvalidWallets", allInvalidWallets)
+    console.log("valid", valid)
+    console.log("invalid", invalid)
+    if (!valid.length) {
+      alert("No valid wallets")
+      return
+    }
 
     try {
       const res = await batchSwapMutation.mutateAsync(valid)
