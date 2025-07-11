@@ -1,6 +1,7 @@
 import React from "react"
 
 import AuthenticationOverlay from "./AuthenticationOverlay"
+import FooterBar from "./FooterBar"
 import Header from "./Header"
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
@@ -12,9 +13,11 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
       <Header />
 
-      <div className="relative mt-[var(--spacing-mobile-header)] h-[calc(100vh-(var(--spacing-mobile-header)))] w-full overflow-auto lg:mt-[var(--spacing-header)] lg:h-[calc(100vh-(var(--spacing-header)))]">
+      <div className="relative mt-[var(--spacing-mobile-header)] mb-9 h-[calc(100vh-36px-(var(--spacing-mobile-header)))] w-full overflow-auto lg:mt-[var(--spacing-header)] lg:h-[calc(100vh-36px-(var(--spacing-header)))]">
         {children}
       </div>
+
+      <FooterBar />
     </div>
   )
 }

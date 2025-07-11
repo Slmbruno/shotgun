@@ -12,10 +12,31 @@ import { useRouter, useSearchParams } from "next/navigation"
 import * as auth0 from "auth0-js"
 
 import { UserProfile } from "@shotgun/types/account"
-import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
+
+async function fetchUser(authToken: string): Promise<UserProfile | undefined | null> {
+  const url = new URL(`${env.NEXT_PUBLIC_API_URL}/users/me`)
+
+  const res = await fetch(url.toString(), {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${authToken}`,
+    },
+  })
+
+  if (res.ok) {
+    return (await res.json()) as UserProfile
+  }
+
+  // SERVER DOWN
+  if (res.status === 500) {
+    return undefined
+  }
+
+  return null
+}
 
 interface AuthContextType {
   isAuthenticated: boolean
@@ -54,23 +75,16 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const getUser = useCallback(
     async (authToken: string) => {
-      async function fetchUser(authToken: string): Promise<UserProfile | null> {
-        const url = new URL(`${env.NEXT_PUBLIC_API_URL}/users/me`)
-
-        const res = await fetch(url.toString(), {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${authToken}`,
-          },
-        })
-
-        // TODO: when >500 don't throw error
-        return await handleApiResponse(res)
-      }
-
       const user = await fetchUser(authToken)
 
-      if (!user) {
+      if (user === undefined) {
+        alert("Server down")
+        router.push(env.NEXT_PUBLIC_LANDING_URL)
+        return
+      }
+
+      if (user === null) {
+        alert("No user found")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticated(false)
@@ -81,7 +95,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setAuthToken(authToken)
       return user
     },
-    [setAuthToken, setProfile]
+    [router, setAuthToken, setProfile]
   )
 
   useEffect(() => {

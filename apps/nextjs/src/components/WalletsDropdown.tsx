@@ -29,9 +29,10 @@ import WalletDropdownRow from "./WalletDropdownRow"
 type Props = {
   trading?: boolean
   selectedWallet?: string
+  size?: "sm" | "md"
 }
 
-const WalletsDropdown = ({ trading }: Props) => {
+const WalletsDropdown = ({ trading, size = "md" }: Props) => {
   const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force-test-wallet", {
     defaultValue: false,
   })
@@ -75,12 +76,16 @@ const WalletsDropdown = ({ trading }: Props) => {
     <Popover>
       <PopoverTrigger
         className={cn(
-          "hover:bg-accent flex h-fit shrink-0 items-center gap-2 rounded-md border px-3 py-2.5 text-xs whitespace-nowrap"
+          "hover:bg-accent flex shrink-0 items-center gap-2 rounded-md border text-xs whitespace-nowrap",
+          {
+            sm: "h-6 px-2",
+            md: "h-fit px-3 py-2.5",
+          }[size]
         )}
       >
         {trading ? (
           <>
-            <Wallet size={16} className="stroke-muted-foreground" />
+            <Wallet size={size === "sm" ? 12 : 16} className="stroke-muted-foreground" />
             <p className="text-muted-foreground font-medium">{activeWallets.length}</p>
             <div className="flex items-center gap-1">
               <p className="font-medium">
@@ -90,17 +95,17 @@ const WalletsDropdown = ({ trading }: Props) => {
           </>
         ) : (
           <>
-            <Wallet size={16} className="stroke-muted-foreground" />
+            <Wallet size={size === "sm" ? 12 : 16} className="stroke-muted-foreground" />
             <p className="text-muted-foreground font-medium">{activeWallets.length}</p>
 
             <div className="flex items-center gap-1">
               <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
               <p className="font-medium">
-                {formatAmount(totalWalletBalances.totalSolAmount, { precision: 3 })} SOL
+                {formatAmount(totalWalletBalances.totalSolAmount, { precision: 3 })}
               </p>
             </div>
 
-            <Separator orientation="vertical" className="mx-2 h-3" />
+            <Separator orientation="vertical" className="h-3" />
 
             <div className="flex items-center gap-1">
               <Image
@@ -118,14 +123,14 @@ const WalletsDropdown = ({ trading }: Props) => {
             </div>
           </>
         )}
-        <ChevronDown size={16} />
+        {size === "md" && <ChevronDown size={16} />}
       </PopoverTrigger>
 
       <PopoverContent
         className="ml-[20%] w-72 md:max-w-xs lg:ml-0"
         side="bottom"
         sideOffset={4}
-        align="end"
+        align={size === "sm" ? "center" : "end"}
       >
         {!trading && (
           <>
