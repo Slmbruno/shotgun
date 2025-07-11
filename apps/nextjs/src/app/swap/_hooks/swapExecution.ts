@@ -56,10 +56,6 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: number
   }
 }
 
-function isValidSolanaTx(hash: string) {
-  return /^[1-9A-HJ-NP-Za-km-z]{88}$/.test(hash)
-}
-
 export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<string | null> {
   const url = new URL(`${config.baseUrl}/users/me/swap`)
 
@@ -130,24 +126,25 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
         jsonObjects.forEach((jsonStr) => {
           console.log("jsonStr", jsonStr)
           try {
-            const data = JSON.parse(jsonStr) as { message: string }
+            const data = JSON.parse(jsonStr) as { message: string } | { tx_hash: string }
 
-            const message = data.message
-
-            console.log("message", message)
-            if (isValidSolanaTx(message)) {
-              txHash = message
+            if ("tx_hash" in data) {
+              txHash = data.tx_hash
               console.log("isValid")
               return
             }
 
-            if (message.includes("submitted")) {
-              return
+            if (!("message" in data)) {
+              throw new Error("Invalid JSON in response")
             }
 
-            console.log("txFailedToaster")
-            txFailedToaster(txHash!, message)
-            txHash = null
+            const message = data.message
+
+            if (!message.includes("submitted")) {
+              txFailedToaster(txHash!, message)
+              txHash = null
+              return
+            }
           } catch (parseError) {
             alert(`Failed to parse JSON object: ${jsonStr} `)
             console.log("Failed to parse JSON object:", jsonStr, parseError)
