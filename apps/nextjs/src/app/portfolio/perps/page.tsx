@@ -72,11 +72,16 @@ const CustomDay = ({ date, value }: CustomDayProps) => {
 }
 
 const CustomCalendar = ({ events }: { events?: Map<string, number> }) => {
+  // this is used just to conditional render the day component
+  // showOutsideDays doesn't work with a custom day component apparently
+  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth())
+
   return (
     <div className="mx-auto p-4">
       <h2 className="mb-4 text-lg font-semibold">PnL Calendar</h2>
       <Calendar
         mode="single"
+        onMonthChange={(date) => setSelectedMonth(date.getMonth())}
         classNames={{
           head_cell: "w-[100px] p-0",
           table: "w-auto border-separate border-spacing-2",
@@ -85,26 +90,18 @@ const CustomCalendar = ({ events }: { events?: Map<string, number> }) => {
           row: "flex",
         }}
         components={{
-          Day: (props) => (
-            <CustomDay date={props.date} value={events?.get(parseDate(props.date)) ?? null} />
-          ),
+          Day: (props) => {
+            if (props.date.getMonth() !== selectedMonth) {
+              return null
+            }
+
+            return (
+              <CustomDay date={props.date} value={events?.get(parseDate(props.date)) ?? null} />
+            )
+          },
         }}
       />
     </div>
-  )
-}
-
-export function CalendarDemo() {
-  const [date, setDate] = React.useState<Date | undefined>(new Date())
-
-  return (
-    <Calendar
-      mode="single"
-      selected={date}
-      onSelect={setDate}
-      className="rounded-md border shadow-sm"
-      captionLayout="dropdown"
-    />
   )
 }
 
@@ -300,12 +297,35 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     )
   }, [relevantDataSet, selectedChartTier])
 
-  const pnlPerDayMap = useMemo(() => {
-    return new Map(
+  const dailyPnlMap = useMemo(() => {
+    const localDailyPnlHistoryMap = new Map(
       perpsPortfolioQuery.data?.[7][1].pnlHistory.map((entry) => {
         const dateKey = parseDate(new Date(entry[0]))
 
         return [dateKey, Number(entry[1])]
+      })
+    )
+
+    // purpose of the code above is to remove duplicates from same day
+    const dailyTotalEntries = Array.from(localDailyPnlHistoryMap.entries())
+
+    return new Map(
+      perpsPortfolioQuery.data?.[7][1].pnlHistory.map((entry) => {
+        const dateKey = parseDate(new Date(entry[0]))
+
+        let closestValue = 0
+
+        dailyTotalEntries.some(([key, value]) => {
+          if (key !== dateKey) {
+            closestValue = value
+            return false
+          }
+
+          // stop loop
+          return true
+        })
+
+        return [dateKey, Number(entry[1]) - closestValue]
       })
     )
   }, [perpsPortfolioQuery.data])
@@ -322,7 +342,7 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
           </DialogTrigger>
           <DialogContent className="max-w-[800px]">
             <DialogTitle className="sr-only">PnL Calendar</DialogTitle>
-            <CustomCalendar events={pnlPerDayMap} />
+            <CustomCalendar events={dailyPnlMap} />
           </DialogContent>
         </Dialog>
       </div>

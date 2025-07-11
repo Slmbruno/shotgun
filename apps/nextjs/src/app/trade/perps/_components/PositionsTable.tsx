@@ -924,6 +924,27 @@ export default function PositionsTable({
           return <div>{formatCurrency(row.original.position.positionValue)}</div>
         },
       }),
+      columnHelper.accessor("position.unrealizedPnl", {
+        header: "PnL",
+        cell: ({ row }) => {
+          return (
+            <div
+              className={cn("p-2", {
+                "text-destructive": Number(row.original.position.unrealizedPnl) < 0,
+                "text-primary": Number(row.original.position.unrealizedPnl) > 0,
+              })}
+            >
+              {formatCurrency(row.original.position.unrealizedPnl)}
+            </div>
+          )
+        },
+      }),
+      columnHelper.accessor("position.marginUsed", {
+        header: "Margin",
+        cell: ({ row }) => {
+          return <div>{formatCurrency(row.original.position.marginUsed)}</div>
+        },
+      }),
       columnHelper.accessor("position.entryPx", {
         header: "Entry Price",
         cell: ({ row }) => {
@@ -946,27 +967,6 @@ export default function PositionsTable({
                 : "N/A"}
             </div>
           )
-        },
-      }),
-      columnHelper.accessor("position.unrealizedPnl", {
-        header: "PnL",
-        cell: ({ row }) => {
-          return (
-            <div
-              className={cn("p-2", {
-                "text-destructive": Number(row.original.position.unrealizedPnl) < 0,
-                "text-primary": Number(row.original.position.unrealizedPnl) > 0,
-              })}
-            >
-              {formatCurrency(row.original.position.unrealizedPnl)}
-            </div>
-          )
-        },
-      }),
-      columnHelper.accessor("position.marginUsed", {
-        header: "Margin",
-        cell: ({ row }) => {
-          return <div>{formatCurrency(row.original.position.marginUsed)}</div>
         },
       }),
       columnHelper.display({
