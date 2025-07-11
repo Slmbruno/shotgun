@@ -356,10 +356,17 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     currentPreset,
     simulateSwapMutation,
     isValidSwap,
+    outAmount,
   ])
 
   const onSwap = async () => {
-    if (!validArgs.current || !token) return
+    if (!validArgs.current || !token) {
+      if (invalidWallets.current.length) {
+        txSendFailedToaster(invalidWallets.current)
+      }
+
+      return
+    }
 
     const buy = tradeType === "buy"
     const tokenDecimals = token.metadata.decimals
