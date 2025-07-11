@@ -31,6 +31,8 @@ import WalletSelectionDropdown from "../WalletSelectionDropdown"
 import { validateWallets } from "./transactions"
 import { parseInputValue } from "./utils"
 
+const MIN_SOL_BUY_AMOUNT = 100000 / 10 ** 9
+
 const filterTabs = ["Market", "Limit", "Adv."] as const
 type FilterTab = (typeof filterTabs)[number]
 
@@ -173,8 +175,8 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         return null
       }
 
-      if (Number(amount) < 0.00001) {
-        toast.info("Minimum buy amount is 0.00001 SOL")
+      if (Number(amount) < MIN_SOL_BUY_AMOUNT) {
+        toast.info(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
         return null
       }
       // const solPrice = watchlist?.[EXECUTION_SOL_ADDRESS]?.price
@@ -200,9 +202,6 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
       for (const wallet of activeWallets) {
         const walletBalance = walletBalances[wallet]
 
-        console.log("wallet", wallet)
-        console.log("walletBalance", walletBalance)
-        console.log("walletBalances", walletBalances)
         if (!walletBalance) {
           throw new Error("wallet not found")
         }
@@ -210,7 +209,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         const inToken = walletBalance[buy ? PULSAR_SOL_ADDRESS : token.metadata.address]
 
         if (!inToken || !Number(inToken.balance)) {
-          invalid.push({ address: wallet, error: `No ${token.metadata.symbol} in wallet` })
+          invalid.push({ address: wallet, error: `No ${inToken?.metadata?.symbol}} in wallet` })
           continue
         }
 
@@ -294,6 +293,14 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         toast.error("No token decimals found for this token")
         return
       }
+
+      if (Number(debouncedInAmount) === 0) {
+        if (outAmount !== 0n) {
+          setOutAmount(0n)
+        }
+        return
+      }
+
       const restArgs = buy
         ? {
             from_token: EXECUTION_SOL_ADDRESS,
