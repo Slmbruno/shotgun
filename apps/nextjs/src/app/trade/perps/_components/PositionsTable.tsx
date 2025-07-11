@@ -472,8 +472,12 @@ const MarketCloseDialog = ({
   const [amount, setAmount] = useState(maxSize.toFixed(2))
 
   const exchangeClientQuery = useExchangeClient()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
+
+  const asset = webData2?.meta.universe.find((a) => a.name === position.coin)
+  const size = Number(amount) / Number(midPrice)
 
   const isValid = Number(amount) > 0
 
@@ -490,6 +494,25 @@ const MarketCloseDialog = ({
         </DialogHeader>
         <DialogBody>
           <p className="mb-5">This will attempt to immediately close the position.</p>
+
+          <div className="mb-5 flex flex-col gap-y-2">
+            <div className="flex justify-between">
+              <div className="text-muted-foreground">Size</div>
+              <div
+                className={cn({
+                  "text-destructive": Number(position.szi) > 0,
+                  "text-primary": Number(position.szi) < 0,
+                })}
+              >
+                {formatHyperliquidSize(size, asset?.szDecimals ?? 2)} {position.coin}
+              </div>
+            </div>
+            <div className="flex justify-between">
+              <div className="text-muted-foreground">Market Price</div>
+              <div>{formatCurrency(midPrice)}</div>
+            </div>
+          </div>
+
           <div>
             <Input
               value={amount}
@@ -574,7 +597,6 @@ const MarketCloseDialog = ({
                 }
 
                 const assetIndex = webData2.meta.universe.findIndex((a) => a.name === position.coin)
-                const asset = webData2.meta.universe.find((a) => a.name === position.coin)
 
                 if (!asset) return
 
@@ -582,7 +604,6 @@ const MarketCloseDialog = ({
                 // direction of the cancelation order
                 const oppositeDir = dir === "short" ? "long" : "short"
 
-                const size = Number(amount) / Number(midPrice)
                 const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
 
                 const orderResponse = exchangeClientQuery.data.order({
@@ -641,16 +662,21 @@ const LimitCloseDialog = ({
   midPrice: string
 }) => {
   const maxSizeInputDecimals = 2
-  const maxSize = Number(position.positionValue)
 
   const [price, setPrice] = useState("")
+
+  // calculate this
+  const maxSize = price
+    ? Number(Math.abs(Number(position.szi)) * Number(price))
+    : Number(position.positionValue)
+
   const [amount, setAmount] = useState(maxSize.toFixed(2))
 
   const exchangeClientQuery = useExchangeClient()
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
 
-  const isValid = Number(amount) > 0 && Number(price) > 0
+  const isValid = Number(amount) > 0 && Number(price) > 0 && Number(amount) <= maxSize
 
   return (
     <Dialog>
@@ -670,7 +696,9 @@ const LimitCloseDialog = ({
               <Input
                 className="flex-1"
                 value={price}
-                onChange={(e) => setPrice(e.target.value)}
+                onChange={(e) => {
+                  setPrice(e.target.value)
+                }}
                 placeholder="Price (USD)"
               />
               <Button
@@ -770,7 +798,7 @@ const LimitCloseDialog = ({
                 // direction of the cancelation order
                 const oppositeDir = dir === "short" ? "long" : "short"
 
-                const size = Number(amount) / Number(midPrice)
+                const size = Number(amount) / Number(price)
                 const formattedSize = formatHyperliquidSize(size, asset.szDecimals)
 
                 const orderResponse = exchangeClientQuery.data.order({

@@ -486,6 +486,8 @@ const ActionsContainer = ({
             const isLong = intent === "long"
             const formattedSize = formatHyperliquidSize(size, szDecimals)
 
+            const spread = filterTab === "Limit" ? 0 : 0.1
+
             const orderResponse = exchangeClientQuery.data.order({
               grouping: "na",
               orders: [
@@ -493,8 +495,8 @@ const ActionsContainer = ({
                   a: assetId,
                   b: isLong,
                   p: isLong
-                    ? formatHyperliquidPrice(Number(derivedPrice) * 1.1, szDecimals)
-                    : formatHyperliquidPrice(Number(derivedPrice) * 0.9, szDecimals),
+                    ? formatHyperliquidPrice(Number(derivedPrice) * (1 + spread), szDecimals)
+                    : formatHyperliquidPrice(Number(derivedPrice) * (1 - spread), szDecimals),
                   r: reduceOnly,
                   s: formattedSize,
                   t: {
