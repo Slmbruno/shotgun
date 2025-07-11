@@ -1,7 +1,8 @@
 "use client"
 
+import { useMemo } from "react"
 import { formatDate } from "date-fns"
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+import { Area, AreaChart, CartesianGrid, DotProps, XAxis } from "recharts"
 
 import {
   ChartConfig,
@@ -12,18 +13,36 @@ import {
 
 const chartConfig = {} satisfies ChartConfig
 
-export default function PnlChart({
-  data,
-  isNegative,
-}: {
-  data: { date: string; value: number; timestamp: number }[]
-  isNegative: boolean
-}) {
-  const colorVariable = isNegative ? "var(--destructive)" : "var(--positive)"
+type ChartData = {
+  date: string
+  value: number
+  timestamp: number
+}
+
+export default function PnlChart({ data }: { data: ChartData[] }) {
+  const gradientOffset = useMemo(() => {
+    const dataMax = Math.max(...data.map((i) => i.value))
+    const dataMin = Math.min(...data.map((i) => i.value))
+
+    if (dataMax <= 0) {
+      return 0
+    }
+    if (dataMin >= 0) {
+      return 1
+    }
+
+    return dataMax / (dataMax - dataMin)
+  }, [data])
 
   return (
     <ChartContainer config={chartConfig}>
       <AreaChart accessibilityLayer data={data}>
+        <defs>
+          <linearGradient id="splitColor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset={gradientOffset} stopColor="var(--positive)" stopOpacity={1} />
+            <stop offset={gradientOffset} stopColor="var(--destructive)" stopOpacity={1} />
+          </linearGradient>
+        </defs>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="date" tickLine={false} axisLine={false} minTickGap={60} />
         <ChartTooltip
@@ -58,9 +77,27 @@ export default function PnlChart({
         <Area
           dataKey="value"
           type="linear"
-          fill={colorVariable}
+          fill="url(#splitColor)"
           fillOpacity={0.1}
-          stroke={colorVariable}
+          stroke="url(#splitColor)"
+          activeDot={(
+            props: DotProps & {
+              payload: ChartData
+            }
+          ) => {
+            const dotColor = props.payload.value > 0 ? "var(--positive)" : "var(--destructive)"
+
+            return (
+              <circle
+                cx={props.cx}
+                cy={props.cy}
+                r={props.r}
+                fill={dotColor}
+                stroke={dotColor}
+                strokeWidth={2}
+              />
+            )
+          }}
         />
       </AreaChart>
     </ChartContainer>
