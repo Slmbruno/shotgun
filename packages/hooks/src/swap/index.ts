@@ -1,6 +1,5 @@
 export { default as useTokenPrices } from "./useTokenPrices"
 export { default as useBalancesQuery } from "./useBalancesQuery"
-export { default as useTokensSearchQuery } from "./useTokensSearchQuery"
 export { default as useSimulateSwapMutation } from "./useSimulateSwapMutation"
 export { default as useGetRecommendedFeeQuery } from "./useGetRecommendedFeeQuery"
 export { default as useGetMultipleTokensQuery } from "./useGetMultipleTokensQuery"

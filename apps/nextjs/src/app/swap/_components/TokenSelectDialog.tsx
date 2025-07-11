@@ -2,7 +2,7 @@ import React, { useId, useState } from "react"
 import { ChevronDown, Search, X } from "lucide-react"
 
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
-import { useTokensSearchQuery } from "@shotgun/hooks/swap"
+import { useSpotSearchQuery } from "@shotgun/hooks/spot"
 
 import Loader from "~/components/Loader"
 import { Button, Image, Input, Separator } from "~/components/ui"
@@ -18,7 +18,7 @@ import {
 import { SwapToken } from "@shotgun/types/swap"
 import { formatAddress } from "@shotgun/utils/format"
 
-import { executionApiBaseUrl } from "~/constants"
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 export type BuyToken = {
@@ -52,14 +52,13 @@ const TokenSelectDialog = ({
 }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState("")
-  const [page] = useState(1)
 
   const id = useId()
 
   const isDesktop = useIsDesktop()
   const debouncedInput = useDebounce(search, 500)
 
-  const { data: searchResults } = useTokensSearchQuery(executionApiBaseUrl, debouncedInput, page)
+  const { data: searchResults } = useSpotSearchQuery(solanaApiBaseUrl, debouncedInput)
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -151,7 +150,21 @@ const TokenSelectDialog = ({
               <Loader contained />
             ) : (
               (search !== ""
-                ? searchResults || []
+                ? (searchResults || []).map((entry) => {
+                    const token: SwapToken = {
+                      ...entry,
+                      address: entry.metadata.address,
+                      denom: entry.metadata.symbol ?? "",
+                      amount: 0,
+                      decimals: entry.metadata.decimals,
+                      image: entry.metadata.image ?? undefined,
+                      name: entry.metadata.name ?? "",
+                      price: entry.pool.price,
+                      price_change_24h: null,
+                    }
+
+                    return token
+                  })
                 : tokens.sort(
                     (a, b) => Number(b.amount) * (b.price ?? 0) - Number(a.amount) * (a.price ?? 0)
                   )
