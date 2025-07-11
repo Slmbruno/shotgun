@@ -12,7 +12,7 @@ export function parseInputValue(value: string, maxDecimals?: number): string {
     result = result.startsWith(".") ? "0" + result : result
   } else {
     result = sanitizedValue
-    if (sanitizedValue.length > 1 && sanitizedValue.startsWith(".")) {
+    if (sanitizedValue.startsWith(".")) {
       result = "0" + sanitizedValue
     }
   }

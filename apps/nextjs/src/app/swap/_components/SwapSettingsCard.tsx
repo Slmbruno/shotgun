@@ -119,7 +119,6 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
 
           <div className="flex items-center gap-3">
             <Switch
-              disabled
               checked={antiMEV}
               onCheckedChange={(checked) => setPreset({ ...preset, antiMEV: checked })}
             />

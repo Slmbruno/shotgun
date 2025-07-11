@@ -21,9 +21,9 @@ export type SwapConfig = {
 
 const SOL_TOKEN_DECIMALS = 10 ** 9
 
-export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: number; bribe: number }> {
-  const bribe = Number(config.bribe) * SOL_TOKEN_DECIMALS
-  const prioFee = Number(config.prioFee) * SOL_TOKEN_DECIMALS
+export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: bigint; bribe: bigint }> {
+  const bribe = BigInt(Math.floor(Number(config.bribe) * SOL_TOKEN_DECIMALS))
+  const prioFee = BigInt(Math.floor(Number(config.prioFee) * SOL_TOKEN_DECIMALS))
 
   if (!config.autoFee) return { prioFee, bribe }
 
@@ -41,8 +41,8 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: number
 
   if (totalFee < maxFee) {
     return {
-      prioFee: feeData.recommended_medium_fee,
-      bribe: bribeData.recommended_medium_bribe,
+      prioFee: BigInt(Math.floor(feeData.recommended_medium_fee)),
+      bribe: BigInt(Math.floor(bribeData.recommended_medium_bribe)),
     }
   }
 
@@ -51,8 +51,8 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: number
   const bribeRatio = bribeData.recommended_medium_bribe / totalFee
 
   return {
-    prioFee: prioFeeRatio * maxFee,
-    bribe: bribeRatio * maxFee,
+    prioFee: BigInt(Math.floor(prioFeeRatio * maxFee)),
+    bribe: BigInt(Math.floor(bribeRatio * maxFee)),
   }
 }
 
@@ -78,12 +78,12 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
       Authorization: `Bearer ${config.authToken}`,
     },
     body: JSON.stringify({
-      gas_price: prioFee,
+      gas_price: Number(prioFee),
       gas_limit: 0,
       use_jito: config.antiMEV,
-      jito_bribe: config.antiMEV ? bribe : 0,
+      jito_bribe: config.antiMEV ? Number(bribe) : 0,
       use_bloxroute: isbloxroute,
-      bloxroute_bribe: isbloxroute ? bribe : 0,
+      bloxroute_bribe: isbloxroute ? Number(bribe) : 0,
     }),
   })
 

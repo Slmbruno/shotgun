@@ -31,7 +31,7 @@ import WalletSelectionDropdown from "../WalletSelectionDropdown"
 import { validateWallets } from "./transactions"
 import { parseInputValue } from "./utils"
 
-const MIN_SOL_BUY_AMOUNT = 100000 / 10 ** 9
+export const MIN_SOL_BUY_AMOUNT = 100000 / 10 ** 9
 
 const filterTabs = ["Market", "Limit", "Adv."] as const
 type FilterTab = (typeof filterTabs)[number]
@@ -337,9 +337,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
       }
     }
 
-    if (debouncedInAmount) {
-      void runSimulation()
-    }
+    void runSimulation()
 
     const interval = setInterval(() => {
       if (debouncedInAmount) {

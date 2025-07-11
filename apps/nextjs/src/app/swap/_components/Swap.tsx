@@ -35,6 +35,29 @@ import WalletSelectDropdown from "./WalletSelectDropdown"
 export const PULSAR_SOL_ADDRESS = "So11111111111111111111111111111111111111111"
 export const EXECUTION_SOL_ADDRESS = "So11111111111111111111111111111111111111112"
 
+const SOL_TOKEN = {
+  address: "So11111111111111111111111111111111111111111",
+  name: "Solana",
+  denom: "SOL",
+  image: "https://pulsar-images.s3.eu-west-1.amazonaws.com/tokens/Solana.png",
+  decimals: 9,
+  amount: null,
+  price: null,
+  price_change_24h: null,
+}
+
+const USDC_TOKEN = {
+  address: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  name: "USD Coin",
+  denom: "USDC",
+  image:
+    "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png",
+  price: 1,
+  amount: null,
+  price_change_24h: null,
+  decimals: 6,
+}
+
 const SwitchButton = ({ onClick }: { onClick: () => void }) => (
   <div className="absolute-center">
     <button
@@ -60,8 +83,8 @@ const useSwapMutation = () => {
 const Swap = () => {
   const [args, setArgs] = useState<SwapArgs | null>(null)
   const [tab, setTab] = useState<"auto" | "manual">("auto")
-  const [inToken, setInToken] = useState<SwapToken | null>(null)
-  const [outToken, setOutToken] = useState<SwapToken | null>(null)
+  const [inToken, setInToken] = useState<SwapToken>(USDC_TOKEN)
+  const [outToken, setOutToken] = useState<SwapToken>(SOL_TOKEN)
   const [outAmount, setOutAmount] = useState(0)
   const [inAmount, setInAmount] = useState<string>("")
   const [isSimulating, setIsSimulating] = useState(false)
@@ -69,11 +92,7 @@ const Swap = () => {
   const [showSettings, setShowSettings] = useState(false)
   const [isSwapLoading, setIsSwapLoading] = useState(false)
   const [message, setMessage] = useState<
-    | "valid"
-    | "Route not available"
-    | `Insufficent ${string} funds`
-    | "Enter an amount"
-    | "Please select a token"
+    "valid" | "Route not available" | `Insufficent ${string} funds` | "Enter an amount"
   >("Enter an amount")
 
   const { sendTx } = useTxClient()
@@ -108,8 +127,6 @@ const Swap = () => {
   }, [inAmount, outAmount, isRateInverted])
 
   const { inTokenBalance, outTokenBalance } = useMemo(() => {
-    if (!inToken || !outToken) return { inTokenBalance: 0, outTokenBalance: 0 }
-
     return {
       inTokenBalance: Number(walletBalances[swapWallet]?.[inToken.address]?.balance ?? 0),
       outTokenBalance: Number(walletBalances[swapWallet]?.[outToken.address]?.balance ?? 0),
@@ -117,7 +134,7 @@ const Swap = () => {
   }, [inToken, outToken, walletBalances, swapWallet])
 
   const simulatedDiscrepancy = useMemo(() => {
-    if (!outAmount || !inAmount || !inToken || !outToken) return 0
+    if (!outAmount || !inAmount) return 0
 
     const buyAmountUSD = outAmount * (outToken.price ?? 0)
     const sellAmountUSD = Number(inAmount) * (inToken.price ?? 0)
@@ -126,17 +143,20 @@ const Swap = () => {
   }, [outAmount, inAmount, inToken, outToken])
 
   useEffect(() => {
-    if (!inToken || !outToken) {
-      setMessage("Please select a token")
-      setArgs(null)
-      return
-    }
-
+    console.log(inAmount)
+    console.log(Number(inAmount))
     if (!Number(inAmount)) {
       setMessage("Enter an amount")
       setArgs(null)
       return
     }
+
+    // TODO : convert to SOL first
+    // if (Number(inAmount) < MIN_SOL_BUY_AMOUNT) {
+    //   setMessage(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
+    //   setArgs(null)
+    //   return
+    // }
 
     if (!inToken.decimals) {
       toast.error("No token decimals found for this token")
@@ -150,7 +170,7 @@ const Swap = () => {
       from_token: inToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : inToken.address,
       to_token: outToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : outToken.address,
       preset: swapPreset,
-      useWSol: null, //TODO
+      useWSol: null,
     })
 
     if (Number(inAmount) > inTokenBalance) {
@@ -163,8 +183,6 @@ const Swap = () => {
   }, [inToken, outToken, inAmount, inTokenBalance, swapWallet, swapPreset])
 
   const runSimulation = useCallback(async () => {
-    if (!inToken || !outToken || !swapWallet || !debouncedInAmount) return
-
     setIsSimulating(true)
 
     try {
@@ -175,7 +193,7 @@ const Swap = () => {
 
       const res = await simulateSwapMutation({
         wallet_address: swapWallet,
-        amountWithDecimals: BigInt(Math.floor(Number(inAmount) * 10 ** inToken.decimals)),
+        amountWithDecimals: BigInt(Math.floor(Number(debouncedInAmount) * 10 ** inToken.decimals)),
         from_token:
           inToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : inToken.address,
         to_token:
@@ -183,12 +201,12 @@ const Swap = () => {
         slippage: Number(swapPreset.slippage),
       })
 
-      setOutAmount(res.amount_out / 10 ** outToken.decimals)
+      const newOutAmount = res.amount_out / 10 ** outToken.decimals
+      setOutAmount(newOutAmount)
 
-      if (message === "Route not available") {
-        setMessage("valid")
-        return
-      }
+      // if (message === "Route not available") {
+      //   setMessage("valid")
+      // }
 
       setIsSimulating(false)
     } catch (error) {
@@ -197,19 +215,20 @@ const Swap = () => {
       setIsSimulating(false)
     }
   }, [
-    swapPreset,
     debouncedInAmount,
-    message,
-    inAmount,
-    inToken,
-    outToken,
+    inToken.address,
+    inToken.decimals,
+    outToken.address,
+    outToken.decimals,
     simulateSwapMutation,
+    swapPreset.slippage,
     swapWallet,
   ])
 
   useEffect(() => {
-    if (!debouncedInAmount) {
+    if (!Number(debouncedInAmount)) {
       setOutAmount(0)
+      setIsSimulating(false)
       return
     }
 
@@ -222,17 +241,12 @@ const Swap = () => {
     return () => clearInterval(interval)
   }, [runSimulation, debouncedInAmount])
 
-  useEffect(() => {
-    if (!inAmount || !inToken || !outToken) return
-
-    const inAmountUSD = Number(inAmount) * (inToken.price ?? 0)
-    const calculatedOutAmount = inAmountUSD / (outToken.price ?? 0)
-
-    setOutAmount(calculatedOutAmount)
-  }, [inAmount, inToken, outToken])
-
   const onSwap = async () => {
-    if (!args || !inToken || !outToken) return
+    if (!args) {
+      console.log(args)
+      alert("No args or tokens")
+      return
+    }
 
     setIsSwapLoading(true)
 
@@ -260,11 +274,11 @@ const Swap = () => {
       sendTx({
         hash: res,
         inToken: {
-          decimals: inToken.decimals ?? 0,
+          decimals: inToken.decimals,
           symbol: inToken.denom ?? inToken.address,
         },
         outToken: {
-          decimals: outToken.decimals ?? 0,
+          decimals: outToken.decimals,
           symbol: outToken.denom ?? outToken.address,
         },
       })
@@ -332,11 +346,11 @@ const Swap = () => {
           <div className="relative flex flex-col gap-2">
             <SwapWrapper
               title="Selling"
-              denom={inToken?.denom ?? ""}
+              denom={inToken.denom}
               amount={inTokenBalance}
               activeWallets={activeWallets}
               setAmount={(amount) => setInAmount(amount.toString())}
-              decimals={inToken?.decimals ?? 0}
+              decimals={inToken.decimals}
             >
               <TokenSelectDialog
                 type="sell"
@@ -356,12 +370,18 @@ const Swap = () => {
                   className="border-none hover:bg-transparent!"
                   inputClassname="text-3xl px-0 text-right"
                   value={inAmount}
-                  onChange={(e) =>
-                    setInAmount(parseInputValue(e.target.value, inToken?.decimals ?? 0))
-                  }
+                  onChange={(e) => {
+                    const parsedInAmount = parseInputValue(e.target.value, inToken.decimals)
+
+                    if (Number(inAmount) !== Number(parsedInAmount)) {
+                      setIsSimulating(true)
+                    }
+
+                    setInAmount(parsedInAmount)
+                  }}
                 />
                 <p className="text-muted-foreground mt-2 text-end text-xs">
-                  {formatCurrency(inAmount ? Number(inAmount) * (inToken?.price ?? 0) : 0)}
+                  {formatCurrency(inAmount ? Number(inAmount) * (inToken.price ?? 0) : 0)}
                 </p>
               </div>
             </SwapWrapper>
@@ -370,16 +390,16 @@ const Swap = () => {
 
             <SwapWrapper
               title="Buying"
-              denom={outToken?.denom ?? ""}
+              denom={outToken.denom}
               amount={outTokenBalance}
               activeWallets={activeWallets}
             >
               <TokenSelectDialog
                 type="buy"
-                pairToken={inToken ?? null}
+                pairToken={inToken}
                 tokens={buyTokens}
                 switchTokens={switchTokens}
-                token={outToken ?? null}
+                token={outToken}
                 isLoading={isBuyTokensLoading}
                 onSubmit={(token) => setOutToken(token)}
               />
@@ -393,13 +413,13 @@ const Swap = () => {
                 <div>
                   <Input
                     disabled
-                    value={formatAmount(outAmount)}
+                    value={outAmount}
                     className="border-none hover:bg-transparent!"
                     inputClassname="text-3xl px-0 text-right"
                   />
                   <div className="flex items-center justify-end gap-2">
                     <p className="text-muted-foreground mt-2 text-end text-xs">
-                      {formatCurrency(outAmount * (outToken?.price ?? 0))}
+                      {formatCurrency(outAmount * (outToken.price ?? 0))}
                     </p>
 
                     {simulatedDiscrepancy < 0 && (
@@ -434,9 +454,9 @@ const Swap = () => {
               <div className="flex items-center gap-1 px-2">
                 <p className="text-muted-foreground">Rate</p>
                 <p>
-                  1 {isRateInverted ? outToken?.denom : inToken?.denom} ≈{" "}
+                  1 {isRateInverted ? outToken.denom : inToken.denom} ≈{" "}
                   {formatAmount(displayRate, { precision: 12 })}{" "}
-                  {isRateInverted ? inToken?.denom : outToken?.denom}
+                  {isRateInverted ? inToken.denom : outToken.denom}
                 </p>
                 <Button
                   variant="ghost"
@@ -464,15 +484,13 @@ const Swap = () => {
         >
           {tab === "manual" && (
             <SwapSettingsCard
-              solPrice={inToken?.price ?? 0}
+              solPrice={inToken.price ?? 0}
               onClose={() => setShowSettings(false)}
             />
           )}
         </div>
 
-        {inToken && outToken && (
-          <TokenPricesCard showSettings={showSettings} inToken={inToken} outToken={outToken} />
-        )}
+        <TokenPricesCard showSettings={showSettings} inToken={inToken} outToken={outToken} />
       </div>
     </WebSocketClientProvider>
   )
@@ -490,7 +508,7 @@ function SwapWrapper({
   children: React.ReactNode
   activeWallets: string[]
   amount: number
-  denom: string
+  denom: string | null
   title: string
   setAmount?: (amount: string) => void
   isSimulating?: boolean

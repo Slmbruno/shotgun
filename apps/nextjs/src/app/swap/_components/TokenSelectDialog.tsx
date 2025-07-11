@@ -156,7 +156,7 @@ const TokenSelectDialog = ({
                       address: entry.metadata.address,
                       denom: entry.metadata.symbol ?? "",
                       amount: 0,
-                      decimals: entry.metadata.decimals,
+                      decimals: entry.metadata.decimals ?? 0,
                       image: entry.metadata.image ?? undefined,
                       name: entry.metadata.name ?? "",
                       price: entry.pool.price,
