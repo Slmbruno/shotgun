@@ -285,8 +285,6 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     return perpsPortfolioQuery.data[7][1]
   }, [selectedChartTier, perpsPortfolioQuery.data])
 
-  const pnl = Number(relevantDataSet?.pnlHistory.at(-1)?.[1] ?? 0)
-
   const formattedData = useMemo(() => {
     return (
       relevantDataSet?.pnlHistory.map((entry) => ({
@@ -346,7 +344,7 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
           </DialogContent>
         </Dialog>
       </div>
-      <PnlChart data={formattedData} isNegative={Number(pnl) < 0} />
+      <PnlChart data={formattedData} />
     </div>
   )
 }
