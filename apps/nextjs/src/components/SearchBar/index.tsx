@@ -1,3 +1,5 @@
+"use client"
+
 import React, { useEffect, useId, useMemo, useRef, useState } from "react"
 import { Info, Search, X } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
