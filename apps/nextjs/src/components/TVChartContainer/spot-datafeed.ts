@@ -19,9 +19,9 @@ type Candle = {
 
 type Event = {
   kind: "DEV_BOUGHT" | "DEV_SOLD"
-  price: number
+  price: number | null
   time: number
-  volume: number
+  volume: number | null
 }
 
 type ChartData = {
@@ -73,7 +73,7 @@ const RESOLUTIONS_MAP = {
 type WebSocketMessage = {
   type: "join" | "leave" | "data"
   room: string
-  data: Candle | null
+  data: Candle | Event | null
 }
 
 // override charting symbol info to make ticker non optional
@@ -218,6 +218,7 @@ export const datafeed: IBasicDataFeed = {
       void console.log(e)
     }
   },
+
   subscribeBars: (symbolInfo: SymbolInfo, resolution, onRealtimeCallback) => {
     const parsedSymbol = SymbolNameSchema.parse(symbolInfo.name)
     const interval = RESOLUTIONS_MAP[resolution]
@@ -234,14 +235,17 @@ export const datafeed: IBasicDataFeed = {
 
       if (data.type === "data" && data.data) {
         console.log("data", data)
-        onRealtimeCallback({
-          time: data.data.start * 1000,
-          open: data.data.open,
-          high: data.data.high,
-          low: data.data.low,
-          close: data.data.close,
-          volume: data.data.volume,
-        })
+
+        if ("start" in data.data) {
+          onRealtimeCallback({
+            time: data.data.start * 1000,
+            open: data.data.open,
+            high: data.data.high,
+            low: data.data.low,
+            close: data.data.close,
+            volume: data.data.volume,
+          })
+        }
       }
     }
   },
