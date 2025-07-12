@@ -234,8 +234,6 @@ export const datafeed: IBasicDataFeed = {
       const data = JSON.parse(event.data as string) as WebSocketMessage
 
       if (data.type === "data" && data.data) {
-        console.log("data", data)
-
         if ("start" in data.data) {
           onRealtimeCallback({
             time: data.data.start * 1000,
@@ -260,8 +258,6 @@ export const datafeed: IBasicDataFeed = {
 
     const pricescale = 10 ** Number(parsedSymbol.token_decimals)
 
-    console.log("pricescale", pricescale)
-    console.log("parsedSymbol", parsedSymbol)
     onResolve({
       name: symbolName,
       timezone: "America/New_York",
