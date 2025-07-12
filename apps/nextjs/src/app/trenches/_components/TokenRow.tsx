@@ -208,7 +208,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                     {getTimeDifference(
                       data.curve_status === CurveStatus.GRADUATED
                         ? (data.migrated_time ?? 0) * 1000
-                        : (data.created_time ?? 0) * 1000,
+                        : data.created_time * 1000,
                       undefined,
                       true
                     )}
@@ -305,11 +305,10 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                   <TooltipTrigger>
                     <Badge
                       variant="outline"
-                      className={cn(
-                        /* data.dev_migrations < 1 ? */ "text-red-500" /* : "text-primary" */
-                      )}
+                      className={cn(data.dev_migrations < 1 ? "text-destructive" : "text-primary")}
                     >
-                      <Crown className="size-3" />0
+                      <Crown className="size-3" />
+                      {data.dev_migrations}
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
