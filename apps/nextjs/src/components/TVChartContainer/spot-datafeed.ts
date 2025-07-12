@@ -172,9 +172,7 @@ export const datafeed: IBasicDataFeed = {
     const parsedSymbol = SymbolNameSchema.parse(symbolInfo.name)
 
     try {
-      const url = new URL(
-        `${solanaApiBaseUrl}/tokens/${parsedSymbol.tokenAddress}/${parsedSymbol.poolAddress}/chart`
-      )
+      const url = new URL(`${solanaApiBaseUrl}/tokens/${parsedSymbol.tokenAddress}/chart`)
 
       const interval = RESOLUTIONS_MAP[resolution]
 
@@ -227,7 +225,7 @@ export const datafeed: IBasicDataFeed = {
     websocket.send(
       JSON.stringify({
         type: "join",
-        room: `candles:${parsedSymbol.tokenAddress}:${parsedSymbol.poolAddress}:${interval}`,
+        room: `candles:${parsedSymbol.tokenAddress}:${interval}`,
       })
     )
 
