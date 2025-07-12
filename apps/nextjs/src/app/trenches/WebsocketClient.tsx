@@ -11,7 +11,7 @@ type WebSocketMessage =
   | {
       room: string
       type: "data"
-      data: TrenchData
+      data: TrenchData[]
     }
   | {
       room: string
@@ -69,27 +69,51 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
           break
         }
         case "data": {
-          if (isPaused && payload.curve_status === isPaused) {
+          const pausedItems: Record<string, TrenchData> = {}
+          const newTempTrenches: Record<string, TrenchData> = {}
+          const regularItems: Record<string, TrenchData> = {}
+
+          // Process all items in the array
+          payload.forEach((item) => {
+            if (isPaused && item.curve_status === isPaused) {
+              pausedItems[item.token_address] = item
+            } else {
+              regularItems[item.token_address] = item
+            }
+          })
+
+          // Handle paused items
+          if (Object.keys(pausedItems).length > 0) {
             queryClient.setQueryData<Record<string, TrenchData>>(["trenches"], (old) => {
               if (!old) return
 
-              if (!old[payload.token_address]) {
-                setTempTrenches((prev) => ({ ...prev, [payload.token_address]: payload }))
-              } else {
-                return { ...old, [payload.token_address]: payload }
-              }
-            })
+              const updates: Record<string, TrenchData> = {}
 
-            break
+              Object.entries(pausedItems).forEach(([tokenAddress, item]) => {
+                if (!old[tokenAddress]) {
+                  newTempTrenches[tokenAddress] = item
+                } else {
+                  updates[tokenAddress] = item
+                }
+              })
+
+              if (Object.keys(newTempTrenches).length > 0) {
+                setTempTrenches((prev) => ({ ...prev, ...newTempTrenches }))
+              }
+
+              return Object.keys(updates).length > 0 ? { ...old, ...updates } : old
+            })
           }
 
-          queryClient.setQueryData<Record<string, TrenchData>>(["trenches"], (old) => {
-            if (!old) return { [payload.token_address]: payload }
-            return {
-              ...old,
-              [payload.token_address]: payload,
-            }
-          })
+          // Handle regular items
+          if (Object.keys(regularItems).length > 0) {
+            queryClient.setQueryData<Record<string, TrenchData>>(["trenches"], (old) => {
+              if (!old) return regularItems
+
+              return { ...old, ...regularItems }
+            })
+          }
+
           break
         }
         default:
