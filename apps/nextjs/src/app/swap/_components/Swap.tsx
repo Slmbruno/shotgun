@@ -333,8 +333,8 @@ const Swap = () => {
               >
                 <RefreshCcw
                   className={cn(
-                    "stroke-muted-foreground size-4",
-                    isSimulating ? "animate-spin" : ""
+                    "size-4",
+                    isSimulating ? "stroke-primary animate-spin" : "stroke-muted-foreground"
                   )}
                 />
               </Button>

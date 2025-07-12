@@ -32,9 +32,11 @@ async function fetchUser(authToken: string): Promise<UserProfile | undefined | n
 
   // SERVER DOWN
   if (res.status === 500) {
+    alert("Server down")
     return undefined
   }
 
+  alert("Unknown Server Error")
   return null
 }
 
@@ -78,13 +80,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const user = await fetchUser(authToken)
 
       if (user === undefined) {
-        alert("Server down")
+        alert("User undefined")
         router.push(env.NEXT_PUBLIC_LANDING_URL)
         return
       }
 
       if (user === null) {
-        alert("No user found")
+        alert("User null")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticated(false)
