@@ -233,6 +233,7 @@ export const datafeed: IBasicDataFeed = {
       const data = JSON.parse(event.data as string) as WebSocketMessage
 
       if (data.type === "data" && data.data) {
+        console.log("data", data)
         onRealtimeCallback({
           time: data.data.start * 1000,
           open: data.data.open,

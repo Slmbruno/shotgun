@@ -14,10 +14,11 @@ import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun
 import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
-import { colorMap, getMarketDef, marketImageMap } from "~/app/trenches/_components/TokenRow"
+import { GRADUATED_COLORS } from "~/app/trenches/_components/TokenRow"
 import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator, UnderlineTab } from "~/components/ui"
 
+import { marketColorMap, marketImageMap } from "@shotgun/types/trenches"
 import { CurveStatus, TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
@@ -201,8 +202,12 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
 
       for (const wallet of activeWallets) {
         const walletBalance = walletBalances[wallet]
-
+        console.log("activeWallets", activeWallets)
         if (!walletBalance) {
+          console.log("wallet not found", wallet)
+
+          console.log("walletBalances", walletBalances)
+          console.log("walletBalance", walletBalance)
           throw new Error("wallet not found")
         }
 
@@ -439,11 +444,11 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
                   <div className="relative">
                     <Image
                       alt=""
-                      src={marketImageMap[getMarketDef(token.pool.market)]}
+                      src={marketImageMap[token.pool.market]}
                       className="absolute-center size-4 shrink-0 rounded-full border-2"
                     />
                     <CurveIndicator
-                      colors={colorMap[getMarketDef(token.pool.market)]}
+                      colors={marketColorMap[token.pool.market]}
                       percent={100}
                       size={16}
                       borderSize={1}
@@ -466,11 +471,11 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
                   </div>
 
                   <div className="relative">
-                    <CurveIndicator colors={colorMap.GRADUATED} percent={100} size={16} />
+                    <CurveIndicator colors={GRADUATED_COLORS} percent={100} size={16} />
 
                     <Image
                       alt=""
-                      src={marketImageMap[getMarketDef(token.pool.market)]}
+                      src={marketImageMap[token.pool.market]}
                       className="absolute-center size-4 shrink-0 rounded-full border-2"
                     />
                   </div>

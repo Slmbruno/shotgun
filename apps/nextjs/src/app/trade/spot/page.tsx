@@ -44,7 +44,6 @@ import BuySellWidget from "./_components/BuySellWidget"
 import Tables from "./_components/Tables"
 import TradesPanel from "./_components/TradesPanel"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
-import { colorMap, getMarketDef, marketImageMap } from "~/app/trenches/_components/TokenRow"
 import { Card } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
@@ -55,6 +54,7 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
+import { marketColorMap, marketImageMap } from "@shotgun/types/trenches"
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
@@ -241,13 +241,13 @@ function SpotTradingPage() {
                             size={40}
                             opacity={0.6}
                             borderSize={3}
-                            colors={colorMap[getMarketDef(token.pool.market)]}
+                            colors={marketColorMap[token.pool.market]}
                             percent={token.pool.curve_percent}
                           />
 
                           <Image
                             alt=""
-                            src={marketImageMap[getMarketDef(token.pool.market)]}
+                            src={marketImageMap[token.pool.market]}
                             className="absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
                           />
                         </>

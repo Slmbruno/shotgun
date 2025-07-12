@@ -1,6 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { getMarketDef, SpotAvatar } from "~/app/trenches/_components/TokenRow"
+import { SpotAvatar } from "~/app/trenches/_components/TokenRow"
 import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
@@ -19,7 +19,7 @@ export const columns = [
         <SpotAvatar
           graduated={row.original.metadata.curve_status === CurveStatus.GRADUATED}
           address={row.original.metadata.address}
-          market={getMarketDef(row.original.pool.market)}
+          market={row.original.pool.market}
           percent={row.original.pool.curve_percent}
           token={row.original.metadata.address}
           image={row.original.metadata.image ?? undefined}

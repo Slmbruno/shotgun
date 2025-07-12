@@ -22,7 +22,13 @@ import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { Market, marketLabelMap, TrenchData } from "@shotgun/types/trenches"
+import {
+  Market,
+  marketColorMap,
+  marketImageMap,
+  marketLabelMap,
+  TrenchData,
+} from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
@@ -30,72 +36,55 @@ import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import CurveIndicator from "./CurveIndicator"
 
-export const marketImageMap = {
-  Raydium: "/Raydium.jpg",
-  "Pump.fun": "/Pumpdotfun.jpg",
-  Meteora: "/Meteora.jpg",
-  Bonk: "/Bonk.jpg",
-}
-
-export const getMarketDef = (market: string) => {
-  if (market.includes("pump")) return "Pump.fun"
-  if (market.includes("raydium")) return "Raydium"
-  if (market.includes("bonk")) return "Bonk"
-  return "Meteora"
-}
-
-export const colorMap = {
-  Raydium: ["#BC05FB", "#3571FF", "#49D3C4"],
-  "Pump.fun": ["#97E190", "#42703D"],
-  Meteora: ["#FD8B02", "#FD8B02"],
-  Bonk: ["#e78c19", "#e78c19", "#e78c19"],
-  GRADUATED: ["#E2AC4B", "#E1BA86", "#B27520"],
-}
+export const GRADUATED_COLORS = ["#E2AC4B", "#E1BA86", "#B27520"]
 
 export const SpotAvatar = ({
   token,
   market,
   percent,
   image,
-  size = 64,
+  size = 58,
   address,
   graduated,
 }: {
   token: string
-  market: string
+  market: Market
   percent: number
   graduated: boolean
   size?: number
   image: string | undefined
   address: string | undefined
 }) => {
-  const marketDef = useMemo(() => getMarketDef(market), [market])
-  const colors = useMemo(
-    () => (graduated ? colorMap.GRADUATED : colorMap[marketDef]),
-    [graduated, marketDef]
-  )
-
   return (
-    <div className="relative" style={{ width: size, height: size }}>
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
       <CurveIndicator
-        colors={colors}
+        colors={graduated ? GRADUATED_COLORS : marketColorMap[market]}
         percent={graduated ? 100 : percent}
-        borderSize={3}
+        borderSize={1}
         size={size}
         opacity={0.6}
       />
 
       <Tooltip>
-        <TooltipTrigger>
-          <Image
-            alt=""
-            src={marketImageMap[marketDef]}
-            style={{ width: size / 3, height: size / 3 }}
-            className="absolute right-0 bottom-0 z-10 shrink-0 rounded-full border-2"
-          />
+        <TooltipTrigger
+          style={{
+            width: size / 3.625,
+            height: size / 3.625,
+            background: `conic-gradient(from -90deg, ${marketColorMap[market][0]} 0%, ${marketColorMap[market][1]} 50%, ${marketColorMap[market][2]} 100%)`,
+          }}
+          className="absolute right-0 bottom-0 z-10 shrink-0 rounded-full"
+        >
+          <div className="relative p-2">
+            <Image
+              alt=""
+              src={marketImageMap[market]}
+              style={{ width: size / 3.9, height: size / 3.9 }}
+              className="bg-background absolute-center right-0 bottom-0 z-10 size-full shrink-0 rounded-full"
+            />
+          </div>
         </TooltipTrigger>
         <TooltipContent>
-          <p>{marketLabelMap[market as Market]}</p>
+          <p>{marketLabelMap[market]}</p>
         </TooltipContent>
       </Tooltip>
 
@@ -103,12 +92,12 @@ export const SpotAvatar = ({
         <Image
           alt=""
           src={image}
-          className="absolute-center border-background size-[58px] shrink-0 rounded-full border"
-          style={{ width: size - 4, height: size - 4 }}
+          className="absolute-center border-background size-[56px] shrink-0 rounded-full border"
+          style={{ width: size - 2, height: size - 2 }}
         />
       ) : token.length > 0 ? (
         <div
-          style={{ width: size - 4, height: size - 4 }}
+          style={{ width: size - 2, height: size - 2 }}
           className="absolute-center border-background rounded-full border-2"
         >
           <p className="absolute-center text-muted-foreground text-4xl capitalize">
@@ -118,8 +107,8 @@ export const SpotAvatar = ({
       ) : (
         <div
           style={{
-            width: size - 4,
-            height: size - 4,
+            width: size - 2,
+            height: size - 2,
             backgroundColor: generateColorFromText(address ?? ""),
           }}
           className="absolute-center border-background rounded-full border-2"
@@ -147,8 +136,6 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
     () => formatCurrency(data.volume, { abbreviate: true, decimals: 0 }),
     [data.volume, formatCurrency]
   )
-
-  const marketDef = getMarketDef(data.market)
 
   const redirectUrl = `/trade/spot?token=${data.token_address}`
 
@@ -344,11 +331,11 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                   <div className="relative">
                     <Image
                       alt=""
-                      src={marketImageMap[marketDef]}
+                      src={marketImageMap[data.market]}
                       className="absolute-center size-4 shrink-0 rounded-full border-2"
                     />
                     <CurveIndicator
-                      colors={colorMap[marketDef]}
+                      colors={marketColorMap[data.market]}
                       percent={data.curve_percent}
                       size={16}
                       borderSize={1}
@@ -371,11 +358,11 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                   </div>
 
                   <div className="relative">
-                    <CurveIndicator colors={colorMap.GRADUATED} percent={100} size={16} />
+                    <CurveIndicator colors={GRADUATED_COLORS} percent={100} size={16} />
 
                     <Image
                       alt=""
-                      src={marketImageMap[marketDef]}
+                      src={marketImageMap[data.market]}
                       className="absolute-center size-4 shrink-0 rounded-full border-2"
                     />
                   </div>
@@ -411,9 +398,20 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
         </div>
       </TooltipTrigger>
 
-      <TooltipContent side="top" sideOffset={-36}>
+      <TooltipContent side="top" sideOffset={-36} className="relative">
+        <div
+          className="absolute inset-0 rounded-md opacity-40"
+          style={{
+            background:
+              data.curve_status === CurveStatus.GRADUATED
+                ? `linear-gradient(135deg, ${marketColorMap[data.market].join(", ")})`
+                : marketColorMap[data.market][0],
+          }}
+        />
         {data.curve_status !== CurveStatus.GRADUATED ? (
-          <p className="text-primary">Bonding: {formatPercentage(data.curve_percent)}</p>
+          <p style={{ color: marketColorMap[data.market][0] }} className="relative z-40">
+            Bonding: {formatPercentage(data.curve_percent)}
+          </p>
         ) : (
           <p>{marketLabelMap[data.market]}</p>
         )}
