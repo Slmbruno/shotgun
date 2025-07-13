@@ -9,11 +9,11 @@ import { executeSwap, SwapArgs } from "../_hooks/swapExecution"
 import useBuySellTokens from "../_hooks/useBuySellTokens"
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
 import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
-import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import TokenSelectDialog from "~/app/swap/_components/TokenSelectDialog"
 import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
 import { Button, Input, Skeleton } from "~/components/ui"
@@ -26,7 +26,6 @@ import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 import { WebSocketClientProvider } from "~/app/trade/spot/WebsocketClient"
 import { executionApiBaseUrl } from "~/constants"
 import useTxClient from "~/context/TransactionsClientProvider"
-import { env } from "~/env"
 import SwapSettingsCard from "./SwapSettingsCard"
 import { txSendFailedToaster } from "./SwapToaster"
 import TokenPricesCard from "./TokenPricesCard"
@@ -109,13 +108,7 @@ const Swap = () => {
   const swapMutation = useSwapMutation()
   const { mutateAsync: simulateSwapMutation } = useSimulateSwapMutation(executionApiBaseUrl)
 
-  const { data: walletBalances } = useGetBatchSolanaWalletTokenBalancesQuery(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    {
-      addresses: [swapWallet],
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    }
-  )
+  const { walletBalances } = useWalletDataClient()
 
   const { buyTokens, sellTokens, isBuyTokensLoading, isSellTokensLoading } =
     useBuySellTokens(swapWallet)

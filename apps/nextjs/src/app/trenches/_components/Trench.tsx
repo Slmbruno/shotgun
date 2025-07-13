@@ -1,6 +1,7 @@
 "use client"
 
-import React from "react"
+import React, { useMemo, useRef } from "react"
+import { useVirtualizer } from "@tanstack/react-virtual"
 import { Settings2 } from "lucide-react"
 
 import WebsocketStatusButton from "~/app/trade/spot/_components/WebsocketStatusButton"
@@ -13,73 +14,102 @@ import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import useWebsocketClient from "../WebsocketClient"
+import useTrenchesStore from "../useTrenchesStore"
+import useTrenchesWebSocketClient from "../useTrenchesWebSocket"
 import TokenRow from "./TokenRow"
-
-const Header = ({
-  title,
-  pageKey,
-  isPaused,
-  trenchType,
-}: {
-  title: string
-  pageKey: TPageKey
-  trenchType: CurveStatus
-  isPaused: boolean
-}) => {
-  return (
-    <div className="bg-card flex items-center justify-between border-b py-3 pr-2 pl-4">
-      <div className="flex items-center gap-2">
-        <h1 className="text-base font-medium">{title}</h1>
-
-        <WebsocketStatusButton isPaused={isPaused} />
-      </div>
-
-      <div className="flex items-center gap-2">
-        <TradeBar amountPresetKey={pageKey} trenchType={trenchType} />
-
-        <FeatureEnabled featureFlag="DEV_ENV">
-          <Button variant="ghost" size="icon">
-            <Settings2 className="size-4" />
-          </Button>
-        </FeatureEnabled>
-      </div>
-    </div>
-  )
-}
-
-Header.displayName = "Header"
 
 type Props = {
   title: string
-  data: TrenchData[]
   pageKey: TPageKey
   trenchType: CurveStatus
 }
 
-const Trench = ({ title, data, pageKey, trenchType }: Props) => {
-  const { pause, resume, isPaused, isLoading } = useWebsocketClient()
+const sortBy: Record<CurveStatus, keyof TrenchData> = {
+  [CurveStatus.GRADUATED]: "migrated_time",
+  [CurveStatus.GRADUATING]: "curve_percent",
+  [CurveStatus.LATEST]: "created_time",
+}
+
+const Trench = ({ title, pageKey, trenchType }: Props) => {
+  const { pause, resume, isPaused } = useTrenchesWebSocketClient()
+  const parentRef = useRef<HTMLDivElement>(null)
+
+  const trenches = useTrenchesStore((s) => s.trenches)
+
+  const data = useMemo(() => {
+    return Object.values(trenches)
+      .filter((trench) =>
+        trench.curve_status ? trench.curve_status === trenchType : CurveStatus.LATEST
+      )
+      .sort((a, b) => Number(b[sortBy[trenchType]]) - Number(a[sortBy[trenchType]]))
+  }, [trenchType, trenches])
+
+  const virtualizer = useVirtualizer({
+    count: data.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => 125,
+    overscan: 5,
+  })
 
   return (
-    <div className="relative w-full overflow-hidden rounded-md border">
-      <Header
-        title={title}
-        pageKey={pageKey}
-        trenchType={trenchType}
-        isPaused={isPaused === trenchType}
-      />
+    <div className="relative flex h-full w-full flex-col overflow-hidden rounded-md border">
+      <div className="bg-card flex flex-shrink-0 items-center justify-between border-b py-3 pr-2 pl-4">
+        <div className="flex items-center gap-2">
+          <h1 className="text-base font-medium">{title}</h1>
+
+          <WebsocketStatusButton isPaused={isPaused === trenchType} />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <TradeBar amountPresetKey={pageKey} trenchType={trenchType} />
+
+          <FeatureEnabled featureFlag="DEV_ENV">
+            <Button variant="ghost" size="icon">
+              <Settings2 className="size-4" />
+            </Button>
+          </FeatureEnabled>
+        </div>
+      </div>
 
       <div
+        ref={parentRef}
         onMouseEnter={() => pause(trenchType)}
         onMouseLeave={resume}
-        className="custom-scrollbar flex h-full flex-col overflow-y-scroll"
+        className="custom-scrollbar flex flex-1 flex-col overflow-y-auto"
       >
-        {isLoading ? (
+        {Object.keys(trenches).length === 0 ? (
           <div className="flex h-full items-center justify-center">
             <Loader contained />
           </div>
         ) : (
-          data.map((token) => <TokenRow key={token.token_address} data={token} pageKey={pageKey} />)
+          <div
+            style={{
+              height: `${virtualizer.getTotalSize()}px`,
+              width: "100%",
+              position: "relative",
+            }}
+          >
+            {virtualizer.getVirtualItems().map((virtualItem) => {
+              const token = data[virtualItem.index]
+              if (!token) return null
+
+              return (
+                <div
+                  key={virtualItem.key}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: `${virtualItem.size}px`,
+                    transform: `translateY(${virtualItem.start}px)`,
+                  }}
+                >
+                  <TokenRow key={token.token_address} data={token} pageKey={pageKey} />
+                </div>
+              )
+            })}
+          </div>
         )}
       </div>
     </div>

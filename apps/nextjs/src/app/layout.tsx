@@ -9,6 +9,7 @@ import "./globals.css"
 
 import { Suspense } from "react"
 
+import { WalletDataProvider } from "./trade/spot/_components/useWalletData"
 import Layout from "~/components/Layout"
 import Loader from "~/components/Loader"
 import { ThemeProvider } from "~/components/ThemeProvider"
@@ -122,22 +123,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           <TanstackQueryClientProvider>
             <TxClientProvider>
-              <Suspense //TODO: CHECK
-                fallback={
-                  <div className="grid h-screen w-screen place-content-center">
-                    <Loader contained />
-                  </div>
-                }
-              >
-                <ScreenWidthProvider>
-                  <AuthProvider>
-                    <TooltipProvider delayDuration={0}>
-                      <Layout>{children}</Layout>
-                    </TooltipProvider>
-                    <Toaster richColors visibleToasts={9} />
-                  </AuthProvider>
-                </ScreenWidthProvider>
-              </Suspense>
+              <WalletDataProvider>
+                <Suspense //TODO: CHECK
+                  fallback={
+                    <div className="grid h-screen w-screen place-content-center">
+                      <Loader contained />
+                    </div>
+                  }
+                >
+                  <ScreenWidthProvider>
+                    <AuthProvider>
+                      <TooltipProvider delayDuration={0}>
+                        <Layout>{children}</Layout>
+                      </TooltipProvider>
+                      <Toaster richColors visibleToasts={9} />
+                    </AuthProvider>
+                  </ScreenWidthProvider>
+                </Suspense>
+              </WalletDataProvider>
             </TxClientProvider>
           </TanstackQueryClientProvider>
         </ThemeProvider>

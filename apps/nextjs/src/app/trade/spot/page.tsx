@@ -36,13 +36,13 @@ import {
   useGetTokenInfo,
   useGetTokenStats,
 } from "@shotgun/hooks/trade"
-import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import AssetDialogPopover from "../_components/AssetDialogPopover"
 import { Button, Image, Separator, Skeleton } from "../../../components/ui"
 import BuySellWidget from "./_components/BuySellWidget"
 import Tables from "./_components/Tables"
 import TradesPanel from "./_components/TradesPanel"
+import { useWalletDataClient } from "./_components/useWalletData"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
 import { Card } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -61,7 +61,6 @@ import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { env } from "~/env"
 import { SpotWatchlist, WebSocketClientProvider } from "./WebsocketClient"
 
 const WatchlistBar = () => {
@@ -143,13 +142,7 @@ function SpotTradingPage() {
     solanaApiBaseUrl,
     activeWallets
   )
-  const { data: walletBalances, pending: isLoading } = useGetBatchSolanaWalletTokenBalancesQuery(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    {
-      addresses: activeWallets,
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    }
-  )
+  const { walletBalances, isLoadingBalances } = useWalletDataClient()
   const { data: holders, isLoading: isHoldersLoading } = useGetTokenHolders(solanaApiBaseUrl, {
     token: tokenAddress,
   })
@@ -168,7 +161,7 @@ function SpotTradingPage() {
   const walletStats = useMemo(() => {
     const stats = { bought: 0, sold: 0, holdings: 0, pnl: 0, roi: 0 }
 
-    if (isPortfolioLoading || isLoading || !portfolioData?.wallets) return stats
+    if (isPortfolioLoading || isLoadingBalances || !portfolioData?.wallets) return stats
 
     Object.entries(portfolioData.wallets).forEach(([address, balances]) => {
       const tokenStats = balances.tokens[tokenAddress]
@@ -186,7 +179,7 @@ function SpotTradingPage() {
     })
 
     return stats
-  }, [isLoading, isPortfolioLoading, portfolioData?.wallets, tokenAddress, walletBalances])
+  }, [isLoadingBalances, isPortfolioLoading, portfolioData?.wallets, tokenAddress, walletBalances])
 
   // next head doesn't work with app router
   // this seems to be the best way to set the title dynamically

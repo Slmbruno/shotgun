@@ -15,6 +15,7 @@ import {
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
+import { TimeAgo } from "~/app/trade/spot/_components/AllTradesTable/columns"
 import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import { generateColorFromText } from "~/components/Identicon"
 import { Image } from "~/components/ui"
@@ -30,7 +31,7 @@ import {
   TrenchData,
 } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
-import { cn, getTimeDifference } from "@shotgun/utils"
+import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
@@ -129,13 +130,14 @@ export const SpotAvatar = ({
 }
 
 const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) => {
-  const router = useRouter()
   const { formatCurrency } = useCurrencyFormatter()
 
   const volumeFormatted = useMemo(
     () => formatCurrency(data.volume, { abbreviate: true, decimals: 0 }),
     [data.volume, formatCurrency]
   )
+
+  const router = useRouter()
 
   const redirectUrl = `/trade/spot?token=${data.token_address}`
 
@@ -157,8 +159,8 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
     <Tooltip>
       <TooltipTrigger asChild>
         <div
-          onMouseUp={onMouseUp}
           onClick={handleClick}
+          onMouseUp={onMouseUp}
           className={cn(
             "hover:bg-accent relative flex w-full cursor-pointer items-center gap-3 border-b px-4 py-3 transition-colors",
             {
@@ -191,15 +193,13 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <p className="text-positive-foreground">
-                    {getTimeDifference(
+                  <TimeAgo
+                    timestamp={
                       data.curve_status === CurveStatus.GRADUATED
-                        ? (data.migrated_time ?? 0) * 1000
-                        : data.created_time * 1000,
-                      undefined,
-                      true
-                    )}
-                  </p>
+                        ? (data.migrated_time ?? 0)
+                        : data.created_time
+                    }
+                  />
 
                   <div className="flex items-center gap-2">
                     <a

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
-import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import { Skeleton } from "~/components/ui"
 import {
@@ -24,7 +23,7 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/spot/page"
 import { solanaApiBaseUrl } from "~/constants"
-import { env } from "~/env"
+import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
 const getClassName = (id: string) =>
@@ -41,13 +40,7 @@ const YourHoldingsTable = () => {
     solanaApiBaseUrl,
     activeWallets
   )
-  const { data: walletBalances, pending: isLoading } = useGetBatchSolanaWalletTokenBalancesQuery(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    {
-      addresses: activeWallets,
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    }
-  )
+  const { walletBalances, isLoadingBalances: isLoading } = useWalletDataClient()
 
   const tableData = useMemo(() => {
     if (!portfolioData?.wallets) return []

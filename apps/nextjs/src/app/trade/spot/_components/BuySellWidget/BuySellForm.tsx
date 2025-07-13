@@ -5,11 +5,9 @@ import { Banana, ChevronsRight, Fuel, HandCoins, Shield, ShieldOff, Wallet } fro
 import { toast } from "sonner"
 
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
-import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
 import { useGetTokenStats } from "@shotgun/hooks/trade"
 import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
-import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
@@ -26,8 +24,8 @@ import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import useTxClient from "~/context/TransactionsClientProvider"
-import { env } from "~/env"
 import { SpotWatchlist } from "../../WebsocketClient"
+import { useWalletDataClient } from "../useWalletData"
 import WalletSelectionDropdown from "../WalletSelectionDropdown"
 import { validateWallets } from "./transactions"
 import { parseInputValue } from "./utils"
@@ -109,14 +107,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
 
   const { sendTx } = useTxClient()
 
-  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
-  const { data: walletBalances } = useGetBatchSolanaWalletTokenBalancesQuery(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    {
-      addresses: wallets?.map((wallet) => wallet.address) ?? [],
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    }
-  )
+  const { walletBalances } = useWalletDataClient()
 
   const { data: tokenStats } = useGetTokenStats(solanaApiBaseUrl, {
     token: token?.metadata.address ?? "",

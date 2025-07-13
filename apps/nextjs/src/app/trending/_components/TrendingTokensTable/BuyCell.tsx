@@ -3,12 +3,12 @@ import { Zap } from "lucide-react"
 import { toast } from "sonner"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
-import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import { useBatchSwapMutation } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/transactions"
+import { useWalletDataClient } from "~/app/trade/spot/_components/useWalletData"
 import { Button } from "~/components/ui"
 
 import { CurveStatus } from "@shotgun/types/trending"
@@ -16,7 +16,6 @@ import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import { env } from "~/env"
 import useTxClient from "../../../../context/TransactionsClientProvider"
 
 type Props = {
@@ -41,16 +40,9 @@ const BuyCell = React.memo(({ isMigrating = false, token, trenchType, pageKey }:
   const amount = useSettingsStore((s) => s.trading.amount[pageKey])
 
   const { sendTx } = useTxClient()
-
+  const { walletBalances } = useWalletDataClient()
   const batchSwapMutation = useBatchSwapMutation()
   // const simulateSwapMutation = useSimulateSwapMutation(executionApiBaseUrl)
-  const { data: walletBalances } = useGetBatchSolanaWalletTokenBalancesQuery(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    {
-      addresses: activeWallets,
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    }
-  )
 
   const validateSwap = useCallback(() => {
     if (Number(amount) < 0.00001) {
@@ -133,7 +125,7 @@ const BuyCell = React.memo(({ isMigrating = false, token, trenchType, pageKey }:
 
     const { valid, invalid } = validateWallets({
       swapArgs: validArgs.current,
-      walletBalances,
+      walletBalances: walletBalances,
       amount,
       inDecimals: 9,
       outDecimals: token.decimals,

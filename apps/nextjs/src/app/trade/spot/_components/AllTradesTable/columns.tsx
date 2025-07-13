@@ -14,7 +14,7 @@ import { SpotTradingTradeWithMaxValue } from "."
 const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
 
 // Component that updates time difference every second
-const TimeAgo = ({ timestamp }: { timestamp: number }) => {
+export const TimeAgo = ({ timestamp }: { timestamp: number }) => {
   const [timeAgo, setTimeAgo] = useState(getTimeDifference(timestamp))
 
   useEffect(() => {
