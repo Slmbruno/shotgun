@@ -29,7 +29,7 @@ const WatchlistButton = ({ data }: { data: TokenInfo }) => {
   }
 
   return (
-    <button onClick={handleClick}>
+    <button onClick={handleClick} onMouseUp={(e) => e.stopPropagation()}>
       <StarIcon
         className={cn(
           "size-3",

@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import NextImage from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Flame, Globe, Pill, Search, Star, User2 } from "lucide-react"
+import { Flame, Globe, Pill, Search, User2 } from "lucide-react"
 
+import WatchlistButton from "~/app/trade/_components/AssetDialogPopover/SpotSearchTable/WatchlistButton"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -57,7 +58,7 @@ export const columns = [
           <div className="flex items-center gap-1">
             <p className="truncate text-base font-medium">{row.original.metadata.symbol} </p>
             <CopyButton text={row.original.metadata.address} size={12} />
-            <Star className="size-3 stroke-red-500" />
+            <WatchlistButton data={row.original} />
           </div>
 
           <div className="flex items-center gap-1">

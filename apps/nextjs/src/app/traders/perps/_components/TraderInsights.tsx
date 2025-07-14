@@ -120,7 +120,7 @@ const TraderInsights = ({ query }: Props) => {
                     {formatPercentage(bullSentiment, { decimals: 0 })}
                   </span>
                   <span className="text-xs opacity-60">
-                    {formatAmount(bullOrders, { decimals: 2, abbreviate: true })} Open Orders
+                    {formatAmount(bullOrders, { decimals: 0, abbreviate: true })} Open Orders
                   </span>
                 </>
               )}
@@ -132,7 +132,7 @@ const TraderInsights = ({ query }: Props) => {
               ) : (
                 <>
                   <span className="text-xs opacity-60">
-                    {formatAmount(bearOrders, { decimals: 2, abbreviate: true })} Open Orders
+                    {formatAmount(bearOrders, { decimals: 0, abbreviate: true })} Open Orders
                   </span>
                   <span className="font-bold">
                     {formatPercentage(shortSentiment, { decimals: 0 })}
