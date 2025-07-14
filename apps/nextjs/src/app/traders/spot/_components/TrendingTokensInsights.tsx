@@ -8,6 +8,7 @@ import { SpotAvatar } from "~/app/trenches/_components/TokenRow"
 import { Cell } from "~/components/tableCells"
 
 import { CurveStatus } from "@shotgun/types/trending"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { solanaApiBaseUrl } from "~/constants"
 
@@ -49,7 +50,7 @@ const TrendingTokensInsights = () => {
                   <span className="opacity-60">
                     <User className="size-3" />
                   </span>
-                  {formatCurrency(token.holders.holders, { abbreviate: true, decimals: 1 })}
+                  {formatAmount(token.holders.holders, { abbreviate: true, decimals: 0 })}
                 </p>
               </div>
             </div>

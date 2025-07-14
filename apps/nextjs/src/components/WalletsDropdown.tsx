@@ -168,7 +168,7 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
                   className="mr-2.5 ml-4"
                 />
                 <div>
-                  <p className="font-medium">Hyperliquid Wallet</p>
+                  <p className="font-medium">Perps Wallet</p>
 
                   <div className="flex items-center gap-1">
                     <p className="text-muted-foreground text-xs">
@@ -183,14 +183,15 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
                 <Image
                   src="/USD.png"
                   alt="USD"
-                  width={16}
-                  height={16}
+                  width={12}
+                  height={12}
                   className="rounded-full border"
                 />
-                <p className="text-xs font-medium">
+                <p className="text-muted-foreground text-xs">
                   {formatAmount(webData2?.clearinghouseState.marginSummary.accountValue, {
                     precision: 2,
-                  })}
+                  })}{" "}
+                  USDC
                 </p>
               </div>
             </div>
