@@ -24,6 +24,7 @@ import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
 import { TxClientProvider } from "~/context/TransactionsClientProvider"
 import { env } from "~/env"
+import HyperliquidSubscriptions from "./trade/perps/hyperliquid-subscriptions"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -124,6 +125,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <TanstackQueryClientProvider>
             <TxClientProvider>
               <WalletDataProvider>
+                <HyperliquidSubscriptions />
+
                 <Suspense //TODO: CHECK
                   fallback={
                     <div className="grid h-screen w-screen place-content-center">
