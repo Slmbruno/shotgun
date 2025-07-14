@@ -19,7 +19,7 @@ import { Text } from "~/components/ui/text"
 
 import { PERPS_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
 import { statsKeysLabelMap, Tier, tierLabelMap } from "@shotgun/types"
-import { Filter, Filters } from "@shotgun/types/filters"
+import { Filter } from "@shotgun/types/filters"
 import { PerpsFilterKey } from "@shotgun/types/perps"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey, spotFilterMap } from "@shotgun/types/spot"
@@ -32,11 +32,15 @@ type Props = {
   modal?: boolean
   onSubmit?: () => void
   filters: Partial<Record<PerpsFilterKey, Filter<PerpsFilterKey>>>
-  setFilters: (filters: Filters<PerpsFilterKey>) => void
+  setFilter: (
+    filter: PerpsFilterKey | SpotFilterKey,
+    key: keyof Filter<PerpsFilterKey | SpotFilterKey>,
+    value: boolean | number | string
+  ) => void
   resetPagination: () => void
 }
 
-const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) => {
+const FiltersMenu = ({ filters, resetPagination, onSubmit }: Props) => {
   const [openOrders, setOpenOrders] = useState(false)
   const [tier, setTier] = useState<Tier>(Tier.ALL_TIME)
   const [protocols, setProtocols] = useState<PerpsProtocolKeys[]>(envEnabledProtocols)
@@ -112,13 +116,6 @@ const FiltersMenu = ({ filters, resetPagination, setFilters, onSubmit }: Props) 
   }
 
   const onSubmitClick = () => {
-    setFilters(
-      activeFilters.reduce(
-        (acc, entry) => ({ ...acc, [entry.filter]: entry }),
-        {} as Filters<PerpsFilterKey>
-      )
-    )
-
     resetPagination()
 
     setOpenOrders(isOpenOrders)

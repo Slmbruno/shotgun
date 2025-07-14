@@ -27,7 +27,7 @@ const SpotTradersPage = () => {
   const isDesktop = useIsDesktop()
 
   const filters = useSpotStore((s) => s.filters)
-  const { setFilters, resetPagination, resetFilters } = useSpotStore((s) => s.actions)
+  const { resetPagination, resetFilters, setFilter } = useSpotStore((s) => s.actions)
 
   const spotQuery = useSpotsQuery(spotApiBaseUrl, {
     chain: ChainKeys.SOLANA,
@@ -65,10 +65,10 @@ const SpotTradersPage = () => {
 
             <FiltersMenu
               filters={filters}
-              setFilters={setFilters}
               resetPagination={resetPagination}
               resetFilters={resetFilters}
               defaults={SPOT_FILTERS_DEFAULTS}
+              setFilter={setFilter}
             />
             {/* </Card> */}
 
@@ -103,10 +103,10 @@ const SpotTradersPage = () => {
 
           <FiltersSheet
             filters={filters}
-            setFilters={setFilters}
             resetPagination={resetPagination}
             defaults={SPOT_FILTERS_DEFAULTS}
             resetFilters={resetFilters}
+            setFilter={setFilter}
           />
         </div>
       </div>

@@ -19,6 +19,7 @@
   "dependencies": {
     "@shotgun/constants": "workspace:*",
     "@shotgun/types": "workspace:*",
+    "@shotgun/utils": "workspace:*",
     "immer": "catalog:",
     "zustand": "catalog:"
   },

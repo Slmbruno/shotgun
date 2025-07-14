@@ -1,15 +1,18 @@
 import React, { useCallback, useRef } from "react"
 import { TouchableOpacity } from "react-native"
 import { BottomSheetModal, BottomSheetView } from "@gorhom/bottom-sheet"
+import { Filter as FilterIcon } from "lucide-react"
 
+import { Filter } from "@shotgun/types/filters"
+import { PerpsFilterKey } from "@shotgun/types/perps"
+import { SpotFilterKey } from "@shotgun/types/spot"
 import { usePerpsStore } from "@shotgun/zustand"
 
-import { Filter } from "~/lib/icons/Filter"
 import FiltersMenu from "./FiltersMenu"
 
 const FiltersBottomSheet = () => {
   const filters = usePerpsStore((s) => s.filters)
-  const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
+  const { resetPagination, setFilter } = usePerpsStore((s) => s.actions)
 
   const sheetRef = useRef<BottomSheetModal>(null)
   const handlePresentModalPress = () => {
@@ -23,7 +26,7 @@ const FiltersBottomSheet = () => {
   return (
     <>
       <TouchableOpacity onPress={() => handlePresentModalPress()} className="p-4">
-        <Filter size={16} className="stroke-white" />
+        <FilterIcon size={16} className="stroke-white" />
       </TouchableOpacity>
 
       <BottomSheetModal
@@ -36,7 +39,13 @@ const FiltersBottomSheet = () => {
           <FiltersMenu
             filters={filters}
             resetPagination={resetPagination}
-            setFilters={setFilters}
+            setFilter={
+              setFilter as (
+                filter: PerpsFilterKey | SpotFilterKey,
+                key: keyof Filter<PerpsFilterKey | SpotFilterKey>,
+                value: boolean | number | string
+              ) => void
+            }
           />
         </BottomSheetView>
       </BottomSheetModal>

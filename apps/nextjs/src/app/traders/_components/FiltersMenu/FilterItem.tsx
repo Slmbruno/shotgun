@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 
 import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
+import { useDebounce } from "@shotgun/hooks"
 
 import { Checkbox, Input } from "~/components/ui"
 
@@ -15,33 +16,40 @@ import { cn } from "@shotgun/utils"
 
 type Props<T extends PerpsFilterKey | SpotFilterKey> = {
   filter: Filter<T>
-  index: number
-  onUpdate: (index: number, field: keyof Filter<T>, newValue: boolean | number | string) => void
-  onRemove: (index: number) => void
-  onSubmit: () => void
+  setFilter: (filter: T, key: keyof Filter<T>, value: boolean | number | string) => void
 }
 
-const FilterItem = ({
-  filter,
-  index,
-  onUpdate,
-  onSubmit,
-}: Props<PerpsFilterKey | SpotFilterKey>) => {
+const FilterItem = <T extends PerpsFilterKey | SpotFilterKey>({ filter, setFilter }: Props<T>) => {
   const [inputValue, setInputValue] = useState(String(filter.value))
 
   const [{ protocols }] = usePerpsQueryState()
+
+  const debouncedInputValue = useDebounce(inputValue, 500)
 
   const pathname = usePathname()
 
   const disabled =
     protocols.includes(PerpsProtocolKeys.HYPERLIQUID) &&
+    pathname.includes("perps") &&
     (filter.filter === PerpsFilterKey.AVG_VOLUME || filter.filter === PerpsFilterKey.ROI)
 
+  // Sync inputValue when filter value changes from external sources (like resetFilters)
   useEffect(() => {
-    if (disabled) {
-      onUpdate(index, "isActive", false)
+    setInputValue(String(filter.value))
+  }, [filter.value])
+
+  // Sync debounced input value back to store when user types
+  useEffect(() => {
+    if (debouncedInputValue && filter.isActive) {
+      setFilter(filter.filter, "value", Number(debouncedInputValue))
     }
-  }, [protocols, filter.filter, index, disabled])
+  }, [debouncedInputValue, setFilter, filter.filter, filter.isActive])
+
+  useEffect(() => {
+    if (disabled && filter.isActive) {
+      setFilter(filter.filter, "isActive", false)
+    }
+  }, [protocols, filter.filter, disabled, setFilter, filter.isActive])
 
   return (
     <div
@@ -51,7 +59,7 @@ const FilterItem = ({
         <Checkbox
           checked={filter.isActive}
           className="p-2 hover:bg-inherit!"
-          onCheckedChange={() => onUpdate(index, "isActive", !filter.isActive)}
+          onCheckedChange={() => setFilter(filter.filter, "isActive", !filter.isActive)}
         />
         <p className={cn("text-muted-foreground")}>
           {pathname.includes("spot")
@@ -69,17 +77,10 @@ const FilterItem = ({
           prefix={filterTypeLabelMap[filter.type]}
           onChange={(e) => {
             if (!filter.isActive) {
-              onUpdate(index, "isActive", true)
+              setFilter(filter.filter, "isActive", true)
             }
 
             setInputValue(e.target.value)
-            onUpdate(index, "value", Number(e.target.value))
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault()
-              onSubmit()
-            }
           }}
         />
       </div>

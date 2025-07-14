@@ -120,7 +120,7 @@ const BuyCell = React.memo(({ isMigrating = false, token, trenchType, pageKey }:
     e.preventDefault()
 
     validateSwap()
-
+    console.log("validArgs", validArgs.current)
     if (!validArgs.current) return
 
     const { valid, invalid } = validateWallets({

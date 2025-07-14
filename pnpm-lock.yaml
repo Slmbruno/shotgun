@@ -910,6 +910,9 @@ importers:
       '@shotgun/types':
         specifier: workspace:*
         version: link:../types
+      '@shotgun/utils':
+        specifier: workspace:*
+        version: link:../utils
       immer:
         specifier: 'catalog:'
         version: 10.1.1

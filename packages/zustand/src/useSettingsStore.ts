@@ -1,8 +1,10 @@
 import { create } from "zustand"
-import { devtools, persist } from "zustand/middleware"
+import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
 import { CurveStatus } from "@shotgun/types/trending"
+
+import { createOrUpdateUserStorage, getUserStorageByKey } from "./userStorageApi"
 
 interface Actions {
   toggleFRFavorite: (denom: string) => void
@@ -12,8 +14,10 @@ interface Actions {
   updateTPreset: (key: TPresetKey, preset: TradingPreset) => void
   setTrenchPreset: (trench: CurveStatus, preset: TPresetKey) => void
   setCTActivePreset: (key: CTPresetKey) => void
-  updateCTPreset: (key: CTPresetKey, preset: TradingPresetSettings) => void
+  updateCTPreset: (key: CTPresetKey, preset: TradingPreset) => void
   updateSwapPreset: (preset: TradingPresetSettings) => void
+  initializeSettings: (baseUrl: string, authToken: string | null) => Promise<void>
+  saveSettings: () => Promise<void>
 }
 
 export type TradingPreset = {
@@ -66,6 +70,10 @@ export interface SettingsStoreState {
     fr: string[]
     oi: string[]
   }
+  isLoading: boolean
+  isSaving: boolean
+  error: string | null
+  isInitialized: boolean
   actions: Actions
 }
 
@@ -90,7 +98,10 @@ const initialCopyTradingState: Record<CTPresetKey, TradingPreset> = {
   CT3: { buy: DEFAULT_PRESET, sell: DEFAULT_PRESET },
 }
 
-const initialState: Omit<SettingsStoreState, "actions"> = {
+const initialState: Omit<
+  SettingsStoreState,
+  "actions" | "isLoading" | "isSaving" | "error" | "isInitialized"
+> = {
   trading: {
     selectedPreset: TPresetKey.P1,
     trenchPreset: {
@@ -115,115 +126,201 @@ const initialState: Omit<SettingsStoreState, "actions"> = {
   swap: DEFAULT_PRESET,
 }
 
+const SETTINGS_STORAGE_KEY = "shotgun-settings"
+
+let apiConfig: { baseUrl: string; authToken: string | null } | null = null
+
 const useSettingsStore = create<SettingsStoreState>()(
   devtools(
-    persist(
-      immer((set) => ({
-        ...initialState,
-        actions: {
-          setTrenchPreset: (trench: CurveStatus, preset: TPresetKey) => {
-            set((state) => ({
-              ...state,
-              trading: {
-                ...state.trading,
-                trenchPreset: { ...state.trading.trenchPreset, [trench]: preset },
-              },
-            }))
-          },
-          setTradingAmount: (amount, page) => {
-            set((state) => ({
-              ...state,
-              trading: {
-                ...state.trading,
-                amount: { ...state.trading.amount, [page]: amount },
-              },
-            }))
-          },
-          setTPreset: (preset: TPresetKey) => {
-            set((state) => ({ ...state, trading: { ...state.trading, selectedPreset: preset } }))
-          },
-          updateTPreset: (key, preset) => {
-            set((state) => ({
-              ...state,
-              trading: {
-                ...state.trading,
-                presets: {
-                  ...state.trading.presets,
-                  [key]: {
-                    buy: {
-                      antiMEV: preset.buy.antiMEV,
-                      autoFee: preset.buy.autoFee,
-                      prioFee: preset.buy.prioFee || DEFAULT_PRESET.prioFee,
-                      bribe: preset.buy.bribe || DEFAULT_PRESET.bribe,
-                      slippage: preset.buy.slippage || DEFAULT_PRESET.slippage,
-                      maxFee: preset.buy.maxFee || DEFAULT_PRESET.maxFee,
-                    },
-                    sell: {
-                      antiMEV: preset.sell.antiMEV,
-                      autoFee: preset.sell.autoFee,
-                      prioFee: preset.sell.prioFee || DEFAULT_PRESET.prioFee,
-                      bribe: preset.sell.bribe || DEFAULT_PRESET.bribe,
-                      slippage: preset.sell.slippage || DEFAULT_PRESET.slippage,
-                      maxFee: preset.sell.maxFee || DEFAULT_PRESET.maxFee,
-                    },
-                  },
-                },
-              },
-            }))
-          },
-          setCTActivePreset: (preset: CTPresetKey) => {
-            set((state) => ({ ...state, ctActivePreset: preset }))
-          },
-          updateCTPreset: (key, preset) => {
-            set((state) => ({
-              ...state,
-              copyTrading: {
-                ...state.copyTrading,
-                ctPresets: { ...state.copyTrading.ctPresets, [key]: preset },
-              },
-            }))
-          },
-          toggleFRFavorite: (denom: string) => {
-            set(
-              (state) => ({
-                ...state,
-                favorites: {
-                  ...state.favorites,
-                  fr: state.favorites.fr.includes(denom)
-                    ? state.favorites.fr.filter((e) => e !== denom)
-                    : [...state.favorites.fr, denom],
-                },
-              }),
-              false,
-              `toggleFRFavorite: ${denom}`
-            )
-          },
-          toggleOIFavorite: (denom: string) => {
-            set(
-              (state) => ({
-                ...state,
-                favorites: {
-                  ...state.favorites,
-                  oi: state.favorites.oi.includes(denom)
-                    ? state.favorites.oi.filter((e) => e !== denom)
-                    : [...state.favorites.oi, denom],
-                },
-              }),
-              false,
-              `toggleOIFavorite: ${denom}`
-            )
-          },
-          updateSwapPreset: (preset: TradingPresetSettings) => {
-            set((state) => ({ ...state, swap: preset }))
-          },
+    immer((set, get) => ({
+      ...initialState,
+      isLoading: false,
+      isSaving: false,
+      error: null,
+      isInitialized: false,
+      actions: {
+        initializeSettings: async (baseUrl, authToken) => {
+          if (!authToken) return
+
+          apiConfig = { baseUrl, authToken }
+
+          set((state) => {
+            state.isLoading = true
+            state.error = null
+          })
+
+          try {
+            const settings = await getUserStorageByKey(baseUrl, authToken, SETTINGS_STORAGE_KEY)
+
+            const parsedSettings = JSON.parse(settings.data) as {
+              trading?: Partial<typeof initialState.trading>
+              swap?: Partial<TradingPresetSettings>
+              copyTrading?: Partial<typeof initialState.copyTrading>
+              favorites?: Partial<typeof initialState.favorites>
+            }
+
+            set((state) => {
+              if (parsedSettings.trading) {
+                state.trading = { ...state.trading, ...parsedSettings.trading }
+              }
+              if (parsedSettings.swap) {
+                state.swap = { ...state.swap, ...parsedSettings.swap }
+              }
+              if (parsedSettings.copyTrading) {
+                state.copyTrading = { ...state.copyTrading, ...parsedSettings.copyTrading }
+              }
+              if (parsedSettings.favorites) {
+                state.favorites = { ...state.favorites, ...parsedSettings.favorites }
+              }
+              state.isLoading = false
+              state.isInitialized = true
+            })
+          } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : String(error)
+            const is404 =
+              errorMessage.includes("404") ||
+              errorMessage.includes("not found") ||
+              errorMessage.includes("Not Found")
+
+            if (is404) {
+              // Use defaults silently
+              set((state) => {
+                state.isLoading = false
+                state.error = null
+                state.isInitialized = true
+              })
+            } else {
+              set((state) => {
+                state.isLoading = false
+                state.error = errorMessage
+                state.isInitialized = true
+              })
+            }
+          }
         },
-      })),
-      {
-        name: "persist: shotgun-settings",
-        partialize: (state) =>
-          Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
-      }
-    ),
+        saveSettings: async () => {
+          if (!apiConfig?.authToken) return
+
+          const state = get()
+
+          const settingsToSave = {
+            trading: state.trading,
+            swap: state.swap,
+            copyTrading: state.copyTrading,
+            favorites: state.favorites,
+          }
+
+          set((state) => {
+            state.isSaving = true
+            state.error = null
+          })
+
+          try {
+            await createOrUpdateUserStorage(
+              apiConfig.baseUrl,
+              apiConfig.authToken,
+              SETTINGS_STORAGE_KEY,
+              JSON.stringify(settingsToSave)
+            )
+
+            set((state) => {
+              state.isSaving = false
+            })
+          } catch (error) {
+            set((state) => {
+              state.isSaving = false
+              state.error = error instanceof Error ? error.message : "Failed to save settings"
+            })
+          }
+        },
+        setTrenchPreset: (trench: CurveStatus, preset: TPresetKey) => {
+          set((state) => {
+            state.trading.trenchPreset[trench] = preset
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setTradingAmount: (amount, page) => {
+          set((state) => {
+            state.trading.amount[page] = amount
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setTPreset: (preset: TPresetKey) => {
+          set((state) => {
+            state.trading.selectedPreset = preset
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        updateTPreset: (key, preset) => {
+          set((state) => {
+            state.trading.presets[key] = {
+              buy: {
+                antiMEV: preset.buy.antiMEV,
+                autoFee: preset.buy.autoFee,
+                prioFee: preset.buy.prioFee || DEFAULT_PRESET.prioFee,
+                bribe: preset.buy.bribe || DEFAULT_PRESET.bribe,
+                slippage: preset.buy.slippage || DEFAULT_PRESET.slippage,
+                maxFee: preset.buy.maxFee || DEFAULT_PRESET.maxFee,
+              },
+              sell: {
+                antiMEV: preset.sell.antiMEV,
+                autoFee: preset.sell.autoFee,
+                prioFee: preset.sell.prioFee || DEFAULT_PRESET.prioFee,
+                bribe: preset.sell.bribe || DEFAULT_PRESET.bribe,
+                slippage: preset.sell.slippage || DEFAULT_PRESET.slippage,
+                maxFee: preset.sell.maxFee || DEFAULT_PRESET.maxFee,
+              },
+            }
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setCTActivePreset: (preset) => {
+          set((state) => {
+            state.copyTrading.ctActivePreset = preset
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        updateCTPreset: (key, preset) => {
+          set((state) => {
+            state.copyTrading.ctPresets[key] = {
+              buy: preset.buy,
+              sell: preset.sell,
+            }
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+
+        toggleFRFavorite: (denom: string) => {
+          set((state) => {
+            const index = state.favorites.fr.indexOf(denom)
+
+            if (index >= 0) {
+              state.favorites.fr.splice(index, 1)
+            } else {
+              state.favorites.fr.push(denom)
+            }
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        toggleOIFavorite: (denom: string) => {
+          set((state) => {
+            const index = state.favorites.oi.indexOf(denom)
+            if (index >= 0) {
+              state.favorites.oi.splice(index, 1)
+            } else {
+              state.favorites.oi.push(denom)
+            }
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        updateSwapPreset: (preset: TradingPresetSettings) => {
+          set((state) => {
+            state.swap = preset
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+      },
+    })),
     {
       name: "Settings Store",
       enabled: process.env.NODE_ENV === "development",

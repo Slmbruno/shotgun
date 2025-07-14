@@ -2,43 +2,21 @@ import React from "react"
 import Image from "next/image"
 import { Check, ChevronDown } from "lucide-react"
 
+import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
+
 import { Button } from "~/components/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
-import { Filter } from "@shotgun/types/filters"
-import { PerpsFilterKey } from "@shotgun/types/perps"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
-import { SpotFilterKey } from "@shotgun/types/spot"
+import { usePerpsStore } from "@shotgun/zustand"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 
-type Props<T extends PerpsFilterKey | SpotFilterKey> = {
-  selectedProtocols: PerpsProtocolKeys[]
-  setSelectedProtocols: React.Dispatch<React.SetStateAction<PerpsProtocolKeys[]>>
-  setActiveFilters: (value: React.SetStateAction<Filter<T>[]>) => void
-}
-
-const ProtocolsPopover = <T extends PerpsFilterKey | SpotFilterKey>({
-  selectedProtocols,
-  setSelectedProtocols,
-  setActiveFilters,
-}: Props<T>) => {
+const ProtocolsPopover = () => {
+  const protocols = usePerpsStore((s) => s.protocols)
   return (
-    <Popover
-      onOpenChange={(open) =>
-        !open &&
-        setActiveFilters((prev) =>
-          selectedProtocols.includes(PerpsProtocolKeys.HYPERLIQUID)
-            ? prev.filter(
-                (filter) =>
-                  filter.filter !== PerpsFilterKey.AVG_VOLUME &&
-                  filter.filter !== PerpsFilterKey.ROI
-              )
-            : prev
-        )
-      }
-    >
+    <Popover>
       <PopoverTrigger
         onClick={(e) => e.stopPropagation()}
         asChild
@@ -49,7 +27,7 @@ const ProtocolsPopover = <T extends PerpsFilterKey | SpotFilterKey>({
           className="border-input bg-background/[0.01] hover:bg-accent/[0.04] flex h-9 w-full items-center justify-between rounded-lg border px-2"
         >
           <div className="flex items-center">
-            {selectedProtocols.map((entry) => (
+            {protocols.map((entry) => (
               <Image
                 alt=""
                 key={entry}
@@ -67,31 +45,27 @@ const ProtocolsPopover = <T extends PerpsFilterKey | SpotFilterKey>({
 
       <PopoverContent align="end">
         {envEnabledProtocols.map((entry) => (
-          <ProtocolItem
-            key={entry}
-            entry={entry}
-            selectedProtocols={selectedProtocols}
-            setSelectedProtocols={setSelectedProtocols}
-          />
+          <ProtocolItem key={entry} entry={entry} />
         ))}
       </PopoverContent>
     </Popover>
   )
 }
 
-function ProtocolItem({
-  entry,
-  selectedProtocols,
-  setSelectedProtocols,
-}: {
-  entry: PerpsProtocolKeys
-  selectedProtocols: PerpsProtocolKeys[]
-  setSelectedProtocols: React.Dispatch<React.SetStateAction<PerpsProtocolKeys[]>>
-}) {
-  const handleClick = () => {
-    setSelectedProtocols((prev) =>
-      prev.includes(entry) ? prev.filter((e) => e !== entry) : [...prev, entry]
-    )
+function ProtocolItem({ entry }: { entry: PerpsProtocolKeys }) {
+  const protocols = usePerpsStore((s) => s.protocols)
+  const setProtocols = usePerpsStore((s) => s.actions.setProtocols)
+  const [_, setPerpsParams] = usePerpsQueryState()
+
+  const handleClick = async () => {
+    if (protocols.length === 1 && protocols[0] === entry) return
+
+    const newProtocols = protocols.includes(entry)
+      ? protocols.filter((e) => e !== entry)
+      : [...protocols, entry]
+
+    setProtocols(newProtocols) // Update Zustand
+    await setPerpsParams({ protocols: newProtocols }) // Update URL
   }
 
   return (
@@ -111,7 +85,7 @@ function ProtocolItem({
         <p>{PERPS_PROTOCOLS[entry].name}</p>
       </div>
 
-      {selectedProtocols.includes(entry) && (
+      {protocols.includes(entry) && (
         <span className="absolute right-2 flex size-3.5 items-center justify-center">
           <Check className="stroke-primary size-4" />
         </span>

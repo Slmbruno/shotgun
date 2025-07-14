@@ -29,8 +29,7 @@ const PerpsPage = () => {
   const isDesktop = useIsDesktop()
 
   const filters = usePerpsStore((s) => s.filters)
-  const { resetFilters } = usePerpsStore((s) => s.actions)
-  const { setFilters, resetPagination } = usePerpsStore((s) => s.actions)
+  const { resetPagination, resetFilters, setFilter } = usePerpsStore((s) => s.actions)
 
   const insightsQuery = useTraderInsightsQuery(apiBaseUrl, { tier, protocols, filters })
 
@@ -70,9 +69,9 @@ const PerpsPage = () => {
             <FiltersMenu
               defaults={PERPS_FILTERS_DEFAULTS}
               filters={filters}
-              setFilters={setFilters}
               resetPagination={resetPagination}
               resetFilters={resetFilters}
+              setFilter={setFilter}
             />
             {/* </Card> */}
 
@@ -118,10 +117,10 @@ const PerpsPage = () => {
 
           <FiltersSheet
             filters={filters}
-            setFilters={setFilters}
             resetPagination={resetPagination}
             defaults={PERPS_FILTERS_DEFAULTS}
             resetFilters={resetFilters}
+            setFilter={setFilter}
           />
         </div>
       </div>

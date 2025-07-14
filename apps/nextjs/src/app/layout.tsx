@@ -12,6 +12,7 @@ import { Suspense } from "react"
 import { WalletDataProvider } from "./trade/spot/_components/useWalletData"
 import Layout from "~/components/Layout"
 import Loader from "~/components/Loader"
+import SettingsInitializer from "~/components/SettingsInitializer"
 import { ThemeProvider } from "~/components/ThemeProvider"
 import { Toaster } from "~/components/ui/Sonner"
 import { TooltipProvider } from "~/components/ui/Tooltip"
@@ -126,23 +127,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <TxClientProvider>
               <WalletDataProvider>
                 <HyperliquidSubscriptions />
-
-                <Suspense //TODO: CHECK
-                  fallback={
-                    <div className="grid h-screen w-screen place-content-center">
-                      <Loader contained />
-                    </div>
-                  }
-                >
-                  <ScreenWidthProvider>
-                    <AuthProvider>
-                      <TooltipProvider delayDuration={0}>
-                        <Layout>{children}</Layout>
-                      </TooltipProvider>
-                      <Toaster richColors visibleToasts={9} />
-                    </AuthProvider>
-                  </ScreenWidthProvider>
-                </Suspense>
+                <SettingsInitializer>
+                  <Suspense //TODO: CHECK
+                    fallback={
+                      <div className="grid h-screen w-screen place-content-center">
+                        <Loader contained />
+                      </div>
+                    }
+                  >
+                    <ScreenWidthProvider>
+                      <AuthProvider>
+                        <TooltipProvider delayDuration={0}>
+                          <Layout>{children}</Layout>
+                        </TooltipProvider>
+                        <Toaster richColors visibleToasts={9} />
+                      </AuthProvider>
+                    </ScreenWidthProvider>
+                  </Suspense>
+                </SettingsInitializer>
               </WalletDataProvider>
             </TxClientProvider>
           </TanstackQueryClientProvider>

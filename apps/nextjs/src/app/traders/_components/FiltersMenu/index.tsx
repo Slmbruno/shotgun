@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useMemo } from "react"
 import { usePathname } from "next/navigation"
 import { Filter as FilterIcon } from "lucide-react"
 
@@ -19,11 +19,11 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { SortDir, SpotTier, spotTierLabelMap, Tier, tierLabelMap } from "@shotgun/types"
+import { SpotTier, spotTierLabelMap, Tier, tierLabelMap } from "@shotgun/types"
 import { Filter, Filters } from "@shotgun/types/filters"
 import { PerpsFilterKey } from "@shotgun/types/perps"
-import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { SpotFilterKey } from "@shotgun/types/spot"
+import { usePerpsStore, useSpotStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FilterItem from "./FilterItem"
@@ -32,13 +32,12 @@ import SpotFilter from "./SpotFilter"
 
 type Props<T extends PerpsFilterKey | SpotFilterKey> = {
   modal?: boolean
-  onSubmit?: () => void
 
   filters: Filters<T>
   defaults: Filters<T>
-  setFilters: (filters: Filters<T>) => void
 
   resetPagination: () => void
+  setFilter: (filter: T, key: keyof Filter<T>, value: boolean | number | string) => void
   resetFilters: () => void
 }
 
@@ -46,17 +45,20 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   filters,
   modal,
   resetPagination,
-  setFilters,
   resetFilters,
-  onSubmit,
   defaults,
+  setFilter,
 }: Props<T>) => {
-  const [{ openOrders, tier, protocols }, setParams] = usePerpsQueryState()
-  const [{ topTraders }, setSpotParams] = useSpotQueryState()
+  const topTradersOnly = useSpotStore((s) => s.topTradersOnly)
+  const { toggleTopTraders } = useSpotStore((s) => s.actions)
 
-  const [isOpenOrders, setIsOpenOrders] = useState(openOrders)
-  const [selectedTier, setSelectedTier] = useState(tier)
-  const [selectedProtocols, setSelectedProtocols] = useState<PerpsProtocolKeys[]>(protocols)
+  const tier = usePerpsStore((s) => s.tier)
+  const openOrders = usePerpsStore((s) => s.openOrders)
+
+  const { toggleOpenOrders, setTier } = usePerpsStore((s) => s.actions)
+
+  const [, setSpotParams] = useSpotQueryState()
+  const [, setPerpsParams] = usePerpsQueryState()
 
   const pathname = usePathname()
   const isSpot = pathname.includes("spot")
@@ -75,68 +77,6 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
     [filters, defaults]
   )
 
-  const [activeFilters, setActiveFilters] = useState(filterState)
-
-  const hasChanged = useMemo(() => {
-    const deepCompareFilters = (arr1: Filter<T>[], arr2: Filter<T>[]) => {
-      return JSON.stringify(arr1) === JSON.stringify(arr2)
-    }
-
-    return (
-      !deepCompareFilters(filterState, activeFilters) ||
-      JSON.stringify(selectedProtocols) !== JSON.stringify(protocols) ||
-      selectedTier !== tier ||
-      isOpenOrders !== openOrders
-    )
-  }, [
-    activeFilters,
-    filterState,
-    isOpenOrders,
-    openOrders,
-    protocols,
-    selectedProtocols,
-    selectedTier,
-    tier,
-  ])
-
-  const handleFilterUpdate = (
-    index: number,
-    field: keyof Filter<T>,
-    newValue: boolean | number | string
-  ) => {
-    setActiveFilters((prevFilters) => {
-      const newFilters = [...prevFilters]
-
-      if (newFilters[index]) {
-        newFilters[index] = { ...newFilters[index], [field]: newValue }
-      }
-
-      return newFilters
-    })
-  }
-
-  const handleRemoveFilter = (index: number) => {
-    setActiveFilters((prev) => prev.filter((_, i) => i !== index))
-  }
-
-  const onSubmitClick = async () => {
-    setFilters(
-      activeFilters.reduce((acc, entry) => ({ ...acc, [entry.filter]: entry }), {} as Filters<T>)
-    )
-
-    resetPagination()
-
-    await setParams({
-      page: 0,
-      openOrders: isOpenOrders,
-      tier: selectedTier,
-      protocols: selectedProtocols,
-      sortDir: SortDir.DESC,
-    })
-
-    onSubmit && onSubmit()
-  }
-
   return (
     <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
       <CardHeader>
@@ -145,30 +85,18 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
             <FilterIcon className="stroke-muted-foreground size-4" />
             Filters
           </div>
-          <div className="flex">
-            <Button
-              size="sm"
-              type="submit"
-              onClick={async () => {
-                resetFilters()
-                resetPagination()
-                await setParams(null)
-              }}
-              variant="ghost"
-            >
-              Reset
-            </Button>
-            <Button
-              size="sm"
-              type="submit"
-              disabled={!hasChanged}
-              onClick={onSubmitClick}
-              variant="ghost"
-              className="text-primary"
-            >
-              Apply
-            </Button>
-          </div>
+          <Button
+            size="sm"
+            type="submit"
+            onClick={async () => {
+              resetFilters()
+              resetPagination()
+              await setPerpsParams(null)
+            }}
+            variant="ghost"
+          >
+            Reset
+          </Button>
         </CardTitle>
       </CardHeader>
       <CardContent className="relative flex min-h-0 flex-1 flex-col !p-0">
@@ -179,28 +107,47 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
         )}
 
         <div className="custom-scrollbar h-full overflow-auto">
-          {!isSpot && (
-            <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
-              <p className="text-muted-foreground">Open Orders</p>
+          <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
+            <p className="text-muted-foreground flex-1">
+              {isSpot ? "Top Traders Only" : "Open Orders"}
+            </p>
 
-              <div className="grid place-content-center">
+            <div className="flex flex-1 justify-end">
+              {isSpot ? (
                 <Switch
-                  checked={isOpenOrders}
-                  onCheckedChange={() => setIsOpenOrders((prev) => !prev)}
+                  checked={topTradersOnly}
+                  onCheckedChange={async () => {
+                    await setSpotParams({ topTraders: !topTradersOnly })
+                    toggleTopTraders()
+                    resetPagination()
+                  }}
                 />
-              </div>
+              ) : (
+                <Switch
+                  checked={openOrders}
+                  onCheckedChange={async () => {
+                    toggleOpenOrders() // Update Zustand
+                    await setPerpsParams({ openOrders: !openOrders }) // Update URL
+                    resetPagination()
+                  }}
+                />
+              )}
             </div>
-          )}
+          </div>
 
           <div className="flex w-full items-center gap-4 px-4 py-2">
             <p className="text-muted-foreground flex-1">Data Since</p>
 
             <div className="flex-1">
               <Select
-                defaultValue={selectedTier}
-                onValueChange={(val) => setSelectedTier(val as Tier)}
+                defaultValue={tier}
+                onValueChange={async (val) => {
+                  setTier(val as Tier) // Update Zustand
+                  await setPerpsParams({ tier: val as Tier }) // Update URL
+                  resetPagination()
+                }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full" disabled={isSpot}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -219,40 +166,14 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
               <p className="text-muted-foreground flex-1">Protocols</p>
 
               <div className="flex-1">
-                <ProtocolsPopover
-                  selectedProtocols={selectedProtocols}
-                  setSelectedProtocols={setSelectedProtocols}
-                  setActiveFilters={setActiveFilters}
-                />
+                <ProtocolsPopover />
               </div>
             </div>
           )}
 
-          {isSpot && (
-            <div className="flex w-full items-center gap-4 px-4 py-2">
-              <p className="text-muted-foreground flex-1">Top Traders Only</p>
-
-              <div className="flex flex-1 justify-end">
-                <Switch
-                  checked={topTraders}
-                  onCheckedChange={() => setSpotParams({ topTraders: !topTraders })}
-                />
-              </div>
-            </div>
-          )}
-
-          <form onSubmit={onSubmitClick}>
-            {activeFilters.map((entry, index) => (
-              <FilterItem
-                key={entry.filter}
-                index={index}
-                filter={entry}
-                onUpdate={handleFilterUpdate}
-                onRemove={handleRemoveFilter}
-                onSubmit={onSubmitClick}
-              />
-            ))}
-          </form>
+          {filterState.map((entry) => (
+            <FilterItem key={entry.filter} filter={entry} setFilter={setFilter} />
+          ))}
 
           {isSpot && (
             <FeatureEnabled featureFlag="DEV_ENV">

@@ -1,6 +1,7 @@
 import { parseAsBoolean, parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { SortDir, SpotTier } from "@shotgun/types"
+import { useSpotStore } from "@shotgun/zustand"
 
 export const spotSortArray = [
   "pnl",
@@ -14,13 +15,14 @@ export const spotSortArray = [
 export type SpotSortType = (typeof spotSortArray)[number]
 
 const useSpotQueryState = () => {
+  const topTradersOnly = useSpotStore((s) => s.topTradersOnly)
+
   return useQueryStates({
-    tab: parseAsStringLiteral(["discovery", "favorites"]).withDefault("discovery"),
     page: parseAsInteger.withDefault(0),
 
     // IMP: DO NOT CHANGE WITHOUT CHECKING WITH THE BACKEND
+    topTraders: parseAsBoolean.withDefault(topTradersOnly),
     pageSize: parseAsInteger.withDefault(50),
-    topTraders: parseAsBoolean.withDefault(true),
     sortBy: parseAsStringLiteral(spotSortArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
     tier: parseAsStringLiteral(Object.values(SpotTier)).withDefault(SpotTier.ALL_TIME),
