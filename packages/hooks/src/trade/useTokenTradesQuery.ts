@@ -15,7 +15,7 @@ const useTokenTradesQuery = (baseUrl: string, args: UseTokenTradesQueryArgs) => 
   return useQuery<SpotTransaction[]>({
     queryKey: queryKeys.tokenTrades(),
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/tokens/${args.tokenAddress}/${args.poolAddress}/trades`)
+      const url = new URL(`${baseUrl}/tokens/${args.tokenAddress}/trades`)
 
       url.searchParams.append("next_cursor", args.nextCursor)
 
