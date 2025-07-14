@@ -132,9 +132,7 @@ export const datafeed: IBasicDataFeed = {
     const parsedSymbol = SymbolNameSchema.parse(symbolInfo.name)
 
     try {
-      const url = new URL(
-        `${solanaApiBaseUrl}/tokens/${parsedSymbol.tokenAddress}/${parsedSymbol.poolAddress}/chart`
-      )
+      const url = new URL(`${solanaApiBaseUrl}/tokens/${parsedSymbol.tokenAddress}/chart`)
       const interval = RESOLUTIONS_MAP[resolution]
 
       if (!interval) throw new Error("Invalid resolution")
