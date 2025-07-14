@@ -21,7 +21,6 @@ import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
-import HyperliquidSubscriptions from "~/app/trade/perps/hyperliquid-subscriptions"
 import { infoClient } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
@@ -420,10 +419,5 @@ const Content = () => {
 }
 
 export default function PerpsPortfolioPage() {
-  return (
-    <>
-      <HyperliquidSubscriptions />
-      <Content />
-    </>
-  )
+  return <Content />
 }
