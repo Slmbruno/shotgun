@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useGetDevInfo } from "@shotgun/hooks/trade"
@@ -32,7 +33,7 @@ interface Props {
 
 const DevTokensTable = ({ tokenAddress }: Props) => {
   const isDesktop = useIsDesktop()
-
+  const router = useRouter()
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
@@ -75,6 +76,20 @@ const DevTokensTable = ({ tokenAddress }: Props) => {
     manualPagination: true,
   })
 
+  const onMouseUp = (event: React.MouseEvent, token: string) => {
+    if (event.button === 1) {
+      window.open(`/trade/spot?token=${token}`, "_blank")
+    }
+  }
+
+  const handleClick = (event: React.MouseEvent, token: string) => {
+    if (event.ctrlKey || event.metaKey) {
+      window.open(`/trade/spot?token=${token}`, "_blank")
+    } else {
+      router.push(`/trade/spot?token=${token}`)
+    }
+  }
+
   return (
     <>
       <table>
@@ -104,7 +119,11 @@ const DevTokensTable = ({ tokenAddress }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow
+                key={row.id}
+                onClick={(e) => handleClick(e, row.original.metadata.address)}
+                onMouseUp={(e) => onMouseUp(e, row.original.metadata.address)}
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}

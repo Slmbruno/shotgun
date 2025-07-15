@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useTokenTradesQuery } from "@shotgun/hooks/trade"
@@ -38,8 +39,8 @@ interface Props {
 }
 
 const TradesPanel = ({ tokenAddress, poolAddress }: Props) => {
+  const router = useRouter()
   const isDesktop = useIsDesktop()
-
   const { subscribe, pause, resume } = useWebsocketClient()
 
   useEffect(() => {
@@ -98,6 +99,20 @@ const TradesPanel = ({ tokenAddress, poolAddress }: Props) => {
     manualPagination: true,
   })
 
+  const onMouseUp = (event: React.MouseEvent, wallet: string) => {
+    if (event.button === 1) {
+      window.open(`/traders/spot/${wallet}`, "_blank")
+    }
+  }
+
+  const handleClick = (event: React.MouseEvent, wallet: string) => {
+    if (event.ctrlKey || event.metaKey) {
+      window.open(`/traders/spot/${wallet}`, "_blank")
+    } else {
+      router.push(`/traders/spot/${wallet}`)
+    }
+  }
+
   return (
     <div className="flex h-full w-[310px] flex-col border-l">
       <div className="flex items-center gap-2 border-b px-3 py-2.5">
@@ -133,7 +148,18 @@ const TradesPanel = ({ tokenAddress, poolAddress }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} className="relative">
+              <TableRow
+                key={row.id}
+                className="relative"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  handleClick(e, row.original.wallet)
+                }}
+                onMouseUp={(e) => {
+                  e.stopPropagation()
+                  onMouseUp(e, row.original.wallet)
+                }}
+              >
                 {row.getVisibleCells().map((cell, index) => (
                   <TableCell
                     key={cell.id}

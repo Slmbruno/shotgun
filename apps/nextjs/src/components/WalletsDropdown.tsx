@@ -85,8 +85,11 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
       >
         {trading ? (
           <>
-            <Wallet size={size === "sm" ? 12 : 16} className="stroke-muted-foreground" />
-            <p className="text-muted-foreground font-medium">{activeWallets.length}</p>
+            <div className="flex items-center gap-1">
+              <Wallet size={size === "sm" ? 12 : 16} className="stroke-muted-foreground" />
+              <p className="text-muted-foreground font-medium">{activeWallets.length}</p>
+              <Separator orientation="vertical" className="h-3" />
+            </div>
             <div className="flex items-center gap-1">
               <p className="font-medium">
                 {formatAmount(selectedWalletsBalances, { precision: 2 })} SOL
@@ -95,8 +98,10 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
           </>
         ) : (
           <>
-            <Wallet size={size === "sm" ? 12 : 16} className="stroke-muted-foreground" />
-            <p className="text-muted-foreground font-medium">{activeWallets.length}</p>
+            <div className="flex items-center gap-1">
+              <Wallet size={size === "sm" ? 12 : 16} className="stroke-muted-foreground" />
+              <p className="text-muted-foreground font-medium">{activeWallets.length}</p>
+            </div>
 
             <div className="flex items-center gap-1">
               <Image src="/Solana.svg" alt="SOL" width={10} height={10} />

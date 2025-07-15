@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useTopHoldersQuery } from "@shotgun/hooks/trade"
@@ -30,6 +31,7 @@ interface Props {
 }
 
 const HoldersTable = ({ address }: Props) => {
+  const router = useRouter()
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -57,7 +59,6 @@ const HoldersTable = ({ address }: Props) => {
     return tableData ?? []
   }, [isLoading, tableData])
 
-  console.log(data)
   const columnsData = useMemo(
     () =>
       isLoading
@@ -75,6 +76,20 @@ const HoldersTable = ({ address }: Props) => {
     debugTable: true,
     manualPagination: true,
   })
+
+  const onMouseUp = (event: React.MouseEvent, wallet: string) => {
+    if (event.button === 1) {
+      window.open(`/traders/spot/${wallet}`, "_blank")
+    }
+  }
+
+  const handleClick = (event: React.MouseEvent, wallet: string) => {
+    if (event.ctrlKey || event.metaKey) {
+      window.open(`/traders/spot/${wallet}`, "_blank")
+    } else {
+      router.push(`/traders/spot/${wallet}`)
+    }
+  }
 
   return (
     <>
@@ -94,7 +109,11 @@ const HoldersTable = ({ address }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow
+                key={row.id}
+                onClick={(e) => handleClick(e, row.original.address)}
+                onMouseUp={(e) => onMouseUp(e, row.original.address)}
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id} className="flex-1">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

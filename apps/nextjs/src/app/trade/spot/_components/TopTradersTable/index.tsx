@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { useTopTradersQuery } from "@shotgun/hooks/trade"
@@ -32,6 +33,7 @@ interface Props {
 }
 
 const TopTradersTable = ({ address, tokenData }: Props) => {
+  const router = useRouter()
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_DEV_ENV === "true" }), [])
   )
@@ -66,6 +68,20 @@ const TopTradersTable = ({ address, tokenData }: Props) => {
     manualPagination: true,
   })
 
+  const onMouseUp = (event: React.MouseEvent, wallet: string) => {
+    if (event.button === 1) {
+      window.open(`/traders/spot/${wallet}`, "_blank")
+    }
+  }
+
+  const handleClick = (event: React.MouseEvent, wallet: string) => {
+    if (event.ctrlKey || event.metaKey) {
+      window.open(`/traders/spot/${wallet}`, "_blank")
+    } else {
+      router.push(`/traders/spot/${wallet}`)
+    }
+  }
+
   return (
     <>
       <table>
@@ -88,7 +104,11 @@ const TopTradersTable = ({ address, tokenData }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow
+                key={row.id}
+                onClick={(e) => handleClick(e, row.original.address)}
+                onMouseUp={(e) => onMouseUp(e, row.original.address)}
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
