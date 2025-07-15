@@ -26,7 +26,9 @@ export function getTimeDifference(
   const weeks = Math.floor(days / 7)
   const years = Math.floor(days / 365.25)
 
-  if (timeDifferenceInSeconds < 60) {
+  if (timeDifferenceInSeconds < 1) {
+    return `0s`
+  } else if (timeDifferenceInSeconds < 60) {
     return `${Math.floor(timeDifferenceInSeconds)}s`
   } else if (minutes < 60) {
     return `${minutes}m`
