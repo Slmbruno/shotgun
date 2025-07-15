@@ -5,6 +5,7 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 
 import { TrendingTokenInfo } from "@shotgun/types/trending"
+import { formatAmount } from "@shotgun/utils/format"
 
 import WatchlistButton from "./WatchlistButton"
 
@@ -81,6 +82,8 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Holders",
-    cell: ({ row }) => <Cell value={row.original.holders.holders} colorCoded={false} />,
+    cell: ({ row }) => (
+      <p>{formatAmount(row.original.holders.holders, { abbreviate: true, precision: 2 })}</p>
+    ),
   }),
 ]
