@@ -5,6 +5,7 @@ import { useParams } from "next/navigation"
 
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
+import PnlChart from "~/app/portfolio/spot/_components/PnlChart"
 import SpotPortfolioStats from "~/app/portfolio/spot/_components/SpotPortfolioStats"
 import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components/PortfolioStats"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
@@ -24,10 +25,12 @@ const SpotTraderOverview = () => {
 
   if (isDesktop) {
     return (
-      <div className="mb-2 grid w-full grid-cols-2 gap-2">
+      <div className="mb-2 grid w-full grid-cols-3 gap-2">
         {/* <SpotTraderStats address={address} /> */}
 
         <SpotPortfolioStats summary={statsQuery.data?.summary} isLoading={statsQuery.isLoading} />
+
+        <PnlChart selectedWallet={address} />
 
         <PortfolioStats traderAddress={address} chains={[ChainKeys.SOLANA]} />
       </div>

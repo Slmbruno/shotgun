@@ -4,6 +4,7 @@ import React, { useState } from "react"
 
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
+import PnlChart from "./_components/PnlChart"
 import SpotPortfolioStats from "./_components/SpotPortfolioStats"
 import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
 import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components/PortfolioStats"
@@ -35,18 +36,21 @@ const SpotTraderPage = () => {
   const portfolioQuery = useSpotPortfolioQuery(solanaApiBaseUrl, selectedWallet)
 
   return (
-    <div className="mx-auto flex size-full max-w-6xl flex-col gap-2 pt-4 lg:p-5">
+    <div className="max-w-container mx-auto flex size-full flex-col gap-2 pt-4 lg:p-5">
       <div className="flex items-center justify-between">
         <p className="text-2xl">Spot Portfolio</p>
 
         <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
       </div>
 
-      <div className="grid w-full grid-cols-2 gap-2">
+      <div className="grid w-full grid-cols-3 gap-2">
         <SpotPortfolioStats
           summary={portfolioQuery.data?.summary}
           isLoading={portfolioQuery.isLoading}
         />
+
+        <PnlChart selectedWallet={selectedWallet} />
+
         <PortfolioStats traderAddress={selectedWallet} chains={[ChainKeys.SOLANA]} />
       </div>
 

@@ -70,7 +70,7 @@ const CustomDay = ({ date, value }: CustomDayProps) => {
   )
 }
 
-const CustomCalendar = ({ events }: { events?: Map<string, number> }) => {
+export const CustomCalendar = ({ events }: { events?: Map<string, number> }) => {
   // this is used just to conditional render the day component
   // showOutsideDays doesn't work with a custom day component apparently
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth())
