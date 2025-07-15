@@ -330,7 +330,7 @@ function SpotTradingPageInner() {
                   <p className="text-muted-foreground whitespace-nowrap opacity-60">
                     Global Fees Paid
                   </p>
-                  <div className="flex items-center gap-1 font-medium text-red-500">
+                  <div className="flex items-center gap-1 font-medium">
                     <Image
                       src="/Solana.svg"
                       alt=""
