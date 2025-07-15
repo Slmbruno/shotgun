@@ -84,18 +84,17 @@ type SymbolInfo = LibrarySymbolInfo & {
 const SymbolNameSchema = z
   .string()
   .refine(
-    (val) => val.includes(":") && val.split(":").length === 4,
-    "Symbol name must be in the format 'NAME:TOKEN_ADDRESS:POOL_ADDRESS:token_decimals'"
+    (val) => val.includes(":") && val.split(":").length === 3,
+    "Symbol name must be in the format 'NAME:TOKEN_ADDRESS:token_decimals'"
   )
   .transform((val) => {
-    const [name, tokenAddress, poolAddress, token_decimals] = val.split(":")
-    return { name, tokenAddress, poolAddress, token_decimals }
+    const [name, tokenAddress, token_decimals] = val.split(":")
+    return { name, tokenAddress, token_decimals }
   })
   .pipe(
     z.object({
       name: z.string(),
       tokenAddress: z.string(),
-      poolAddress: z.string(),
       token_decimals: z.string(),
     })
   )
@@ -104,7 +103,6 @@ const SymbolNameSchema = z
       name: val.name,
       // on zod 4 we could write a template literal and remove this last transform
       tokenAddress: val.tokenAddress,
-      poolAddress: val.poolAddress,
       token_decimals: val.token_decimals,
     }
   })

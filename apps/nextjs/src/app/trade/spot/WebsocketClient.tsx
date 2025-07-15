@@ -7,9 +7,10 @@ import { useFavoriteAssets } from "./hooks"
 import { EXECUTION_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 
 import { SpotTransaction } from "@shotgun/types/spot"
-import { HoldersInfo, Pool, TokenInfo, TokenMetadata } from "@shotgun/types/trending"
+import { Pool, TokenMetadata } from "@shotgun/types/trending"
 
 import { env } from "~/env"
+import useSpotTradingStore from "./useSpotTradingStore"
 
 type WSMessageType = "join" | "joined" | "data" | "leave"
 
@@ -28,7 +29,7 @@ type PriceUpdate = {
   price_change_24h: number
 }
 
-type TokenRoom = `token:${string}:${string}`
+type TokenRoom = `token:${string}`
 type PriceRoom = `price:${string}`
 type Room = TokenRoom | PriceRoom
 
@@ -53,7 +54,6 @@ type PriceMessage = {
 
 type WebSocketMessage = DataMessage | PriceMessage
 
-// Type predicates
 function isPriceMessage(data: WebSocketMessage): data is PriceMessage {
   return data.room.startsWith("price:")
 }
@@ -80,6 +80,8 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const [tempTransactions, setTempTransactions] = useState<SpotTransaction[]>([])
 
   const [favoriteAssets] = useFavoriteAssets()
+
+  const { currentTokenAddress, actions } = useSpotTradingStore()
 
   const queryClient = useQueryClient()
 
@@ -110,28 +112,25 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       if (!message.data) return
 
       const tokenAddress = message.room.split(":")[1]
-      const tokenInfoQueryKey = ["token-info", { interval: "24h", token: tokenAddress }]
-      const holdersInfoQueryKey = ["token-holders", { token: tokenAddress }]
 
       if (isPriceMessage(message)) {
-        // TypeScript now knows this is a PriceMessage with PriceUpdate data
         const payload = message.data
-        queryClient.setQueryData<SpotWatchlist>(["spot-watchlist"], (old) => {
-          const asset = favoriteAssets.find((e) => e.address === tokenAddress)
 
-          if (!tokenAddress) return
-
-          return {
-            ...old,
+        const asset = favoriteAssets.find((e) => e.address === tokenAddress)
+        if (tokenAddress && asset) {
+          actions.updateWatchlist({
             [tokenAddress]: {
-              denom: asset?.denom ?? "",
+              denom: asset.denom,
               price: payload.price,
               price_change: payload.price_change_24h,
             },
-          }
-        })
+          })
+        }
+
+        if (tokenAddress === currentTokenAddress) {
+          actions.updatePrice(tokenAddress, payload.price)
+        }
       } else if (isDataMessage(message)) {
-        // TypeScript now knows this is a DataMessage with DataRecord data
         const { data, type } = message
 
         switch (type) {
@@ -141,32 +140,24 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
           case "data": {
             switch (data.type) {
               case "pool":
-                queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
-                  if (!old) return
-
-                  return { ...old, pool: data }
-                })
+                if (tokenAddress === currentTokenAddress) {
+                  actions.updateTokenInfo(tokenAddress, { pool: data })
+                }
                 break
               case "price":
-                queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
-                  if (!old) return
-
-                  return { ...old, pool: { ...old.pool, price: data.price } }
-                })
+                if (tokenAddress === currentTokenAddress) {
+                  actions.updatePrice(tokenAddress, data.price)
+                }
                 break
               case "metadata":
-                queryClient.setQueryData<TokenInfo>(tokenInfoQueryKey, (old) => {
-                  if (!old) return
-
-                  return { ...old, metadata: data }
-                })
+                if (tokenAddress === currentTokenAddress) {
+                  actions.updateTokenInfo(tokenAddress, { metadata: data })
+                }
                 break
               case "holders":
-                queryClient.setQueryData<HoldersInfo>(holdersInfoQueryKey, (old) => {
-                  if (!old) return
-
-                  return { ...old, holders: data.holders }
-                })
+                if (tokenAddress === currentTokenAddress) {
+                  actions.updateHolders(tokenAddress, { holders: data.holders })
+                }
                 break
               case "transaction": {
                 if (isPaused) {
@@ -174,11 +165,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                   return
                 }
 
-                queryClient.setQueryData<SpotTransaction[]>(["token-trades"], (old) => {
-                  if (!old) return
-
-                  return [data, ...old].slice(0, 50)
-                })
+                actions.addTransaction(data)
 
                 break
               }
@@ -194,7 +181,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         }
       }
     },
-    [favoriteAssets, isLoading, isPaused, queryClient]
+    [currentTokenAddress, favoriteAssets, isLoading, isPaused, actions]
   )
 
   useEffect(() => {

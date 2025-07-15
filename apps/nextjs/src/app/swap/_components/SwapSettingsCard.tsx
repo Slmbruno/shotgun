@@ -139,7 +139,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                     setPreset({
                       ...preset,
                       autoFee: checked,
-                      prioFee: checked ? (recommendedFee?.medium.toString() ?? "") : "0.001",
+                      prioFee: checked ? (recommendedFee?.optimal.toString() ?? "") : "0.001",
                       bribe: checked ? (recommendedBribe?.medium.toString() ?? "") : "0.0",
                     })
                   }}

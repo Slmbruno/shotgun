@@ -4,12 +4,12 @@ import { Filter, Star } from "lucide-react"
 import { Cell } from "~/components/tableCells"
 import { Button } from "~/components/ui"
 
+import { TopTrader } from "@shotgun/types/trending"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
-import { TopTraderWithTokenInfo } from "."
-import RemainingCell from "../Cells/RemainingCell"
+import RemainingCell from "../HoldersTable/RemainingCell"
 
-const columnHelper = createColumnHelper<TopTraderWithTokenInfo>()
+const columnHelper = createColumnHelper<TopTrader>()
 
 export const columns = [
   columnHelper.display({
@@ -70,7 +70,7 @@ export const columns = [
 
   columnHelper.display({
     header: "Remaining",
-    cell: ({ row }) => <RemainingCell data={row.original} />,
+    cell: ({ row }) => <RemainingCell row={row.original} />,
   }),
   columnHelper.display({
     id: "Actions",

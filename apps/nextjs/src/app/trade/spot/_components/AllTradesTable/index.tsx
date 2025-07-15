@@ -1,10 +1,9 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo } from "react"
+import React, { useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useTokenTradesQuery } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -22,31 +21,19 @@ import {
 import { SpotTransaction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
-import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
-import useWebsocketClient from "../../WebsocketClient"
+import useSpotTradingStore from "../../useSpotTradingStore"
 import { columns } from "./columns"
 
 export type SpotTradingTradeWithMaxValue = SpotTransaction & {
   maxValue: number
 }
 
-interface Props {
-  tokenAddress?: string
-  poolAddress?: string
-}
-
-const AllTradesTable = ({ tokenAddress, poolAddress }: Props) => {
+const AllTradesTable = () => {
   const isDesktop = useIsDesktop()
   const router = useRouter()
-  const { subscribe } = useWebsocketClient()
-
-  useEffect(() => {
-    if (tokenAddress && poolAddress) {
-      subscribe(`token:${tokenAddress}:${poolAddress}`)
-    }
-  }, [tokenAddress, poolAddress, subscribe])
+  const { transactions: tableData, isTransactionsLoading: isLoading } = useSpotTradingStore()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -61,14 +48,8 @@ const AllTradesTable = ({ tokenAddress, poolAddress }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useTokenTradesQuery(solanaApiBaseUrl, {
-    tokenAddress,
-    poolAddress,
-    nextCursor: "",
-  })
-
   const maxUSDValue = useMemo(() => {
-    return Math.max(...(tableData?.map((trade) => trade.volume_usd) ?? []))
+    return Math.max(...tableData.map((trade) => trade.volume_usd))
   }, [tableData])
 
   const data = useMemo(() => {
@@ -76,7 +57,7 @@ const AllTradesTable = ({ tokenAddress, poolAddress }: Props) => {
       return Array(10).fill({}) as SpotTradingTradeWithMaxValue[]
     }
 
-    return tableData?.map((trade) => ({ ...trade, maxValue: maxUSDValue })) ?? []
+    return tableData.map((trade) => ({ ...trade, maxValue: maxUSDValue }))
   }, [isLoading, maxUSDValue, tableData])
 
   const columnsData = useMemo(

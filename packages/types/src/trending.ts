@@ -123,6 +123,10 @@ export type Holder = {
   buys: number
   sells: number
   txns: number
+
+  // Added by us
+  price?: number
+  supply?: number
 }
 
 export type HoldersInfo = {
@@ -144,4 +148,9 @@ export type TopTrader = {
   buys: number
   sells: number
   txns: number
+
+  // Added by us
+  tokenInfo?: TokenInfo
+  price?: number
+  supply?: number
 }

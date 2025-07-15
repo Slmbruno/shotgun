@@ -1,14 +1,12 @@
 import React, { useState } from "react"
 
-import { useGetDevInfo, useGetTokenHolders } from "@shotgun/hooks/trade"
-
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { TokenInfo } from "@shotgun/types/trending"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { solanaApiBaseUrl } from "~/constants"
+import useSpotTradingStore from "../useSpotTradingStore"
 import useWebsocketClient from "../WebsocketClient"
 import AllTradesTable from "./AllTradesTable"
 import DevTokensTable from "./DevTokensTable"
@@ -29,30 +27,20 @@ const Tables = ({ token }: Props) => {
 
   const { pause, resume, isPaused } = useWebsocketClient()
 
-  const { data: holdersData } = useGetTokenHolders(solanaApiBaseUrl, {
-    token: token?.metadata.address ?? "",
-  })
-  const { data: devInfo } = useGetDevInfo(solanaApiBaseUrl, {
-    token: token?.metadata.address ?? "",
-  })
+  const { holders: holdersData, devInfo } = useSpotTradingStore()
 
   const renderTable = () => {
     switch (activeTableTab) {
       case "All Trades":
-        return (
-          <AllTradesTable
-            tokenAddress={token?.metadata.address ?? ""}
-            poolAddress={token?.pool.address ?? ""}
-          />
-        )
+        return <AllTradesTable />
       case "Your Holdings":
         return <YourHoldingsTable />
       case "Holders":
-        return <HoldersTable address={token?.metadata.address ?? ""} />
+        return <HoldersTable />
       case "Top Traders":
-        return <TopTradersTable address={token?.metadata.address ?? ""} tokenData={token} />
+        return <TopTradersTable tokenData={token} />
       case "Dev Tokens":
-        return <DevTokensTable tokenAddress={token?.metadata.address ?? ""} />
+        return <DevTokensTable />
       default:
         return (
           <div className="text-muted-foreground grid size-full place-content-center">

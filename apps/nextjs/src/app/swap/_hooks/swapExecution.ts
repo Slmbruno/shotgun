@@ -30,24 +30,24 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: bigint
   const feeRes = await fetchRecommendedFee(config.baseUrl, config.authToken)
   const bribeRes = await fetchRecommendedBribe(config.baseUrl, config.authToken)
 
-  const feeData = (await feeRes.json()) as { recommended_medium_fee: number }
+  const feeData = (await feeRes.json()) as { recommended_optimal_fee: number }
   const bribeData = (await bribeRes.json()) as { recommended_medium_bribe: number }
 
   const maxFee = config.maxFee ? Number(config.maxFee) * SOL_TOKEN_DECIMALS : undefined
 
   if (!maxFee) return { prioFee, bribe }
 
-  const totalFee = feeData.recommended_medium_fee + bribeData.recommended_medium_bribe
+  const totalFee = feeData.recommended_optimal_fee + bribeData.recommended_medium_bribe
 
   if (totalFee < maxFee) {
     return {
-      prioFee: BigInt(Math.floor(feeData.recommended_medium_fee)),
+      prioFee: BigInt(Math.floor(feeData.recommended_optimal_fee)),
       bribe: BigInt(Math.floor(bribeData.recommended_medium_bribe)),
     }
   }
 
   // Split maxFee proportionally between prioFee and bribe
-  const prioFeeRatio = feeData.recommended_medium_fee / totalFee
+  const prioFeeRatio = feeData.recommended_optimal_fee / totalFee
   const bribeRatio = bribeData.recommended_medium_bribe / totalFee
 
   return {

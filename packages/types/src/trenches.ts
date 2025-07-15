@@ -24,6 +24,7 @@ export type Market =
   | "meteora-dlmm"
   | "meteora-dyn-v2"
   | "moonshot"
+  | "orca"
   | ""
 
 export const marketLabelMap: Record<Market, string> = {
@@ -44,6 +45,7 @@ export const marketLabelMap: Record<Market, string> = {
   "meteora-dyn": "Meteora Dyn",
   moonshot: "Moonit",
   boop: "Boop",
+  orca: "Orca",
   "": "Unknown",
 }
 
@@ -65,6 +67,7 @@ export const marketColorMap: Record<Market, string[]> = {
   "meteora-curve-jupiter": ["#FF997C", "#FF997C", "#FF997C"],
   "meteora-curve-believe": ["#00D945", "#00D945", "#00D945"],
   moonshot: ["#FF88FE", "#FF77FF", "#FF67FF"],
+  orca: ["#000000", "#000000", "#000000"],
   "": ["#000000", "#000000", "#000000"],
 }
 
@@ -86,6 +89,7 @@ export const marketImageMap: Record<Market, string> = {
   "meteora-curve-jupiter": "/markets/jup_studio.svg",
   "meteora-curve-believe": "/markets/believe.svg",
   moonshot: "/markets/moonit.svg",
+  orca: "/markets/orca.svg",
   "": "/markets/unknown.svg",
 }
 

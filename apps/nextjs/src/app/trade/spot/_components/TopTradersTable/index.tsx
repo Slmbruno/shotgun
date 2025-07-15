@@ -4,7 +4,6 @@ import React, { useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useTopTradersQuery } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -22,29 +21,25 @@ import {
 import { TokenInfo, TopTrader } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
-import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
+import useSpotTradingStore from "../../useSpotTradingStore"
 import { columns } from "./columns"
 
-export type TopTraderWithTokenInfo = TopTrader & { tokenInfo: TokenInfo | undefined }
 interface Props {
-  address: string
   tokenData: TokenInfo | undefined
 }
 
-const TopTradersTable = ({ address, tokenData }: Props) => {
+const TopTradersTable = ({ tokenData }: Props) => {
   const router = useRouter()
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_DEV_ENV === "true" }), [])
   )
 
-  const { data: tableData, isLoading } = useTopTradersQuery(solanaApiBaseUrl, {
-    tokenAddress: address,
-  })
+  const { topTraders: tableData, isTopTradersLoading: isLoading } = useSpotTradingStore()
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(10).fill({}) as TopTraderWithTokenInfo[]
+      return Array(10).fill({}) as TopTrader[]
     }
 
     return tableData?.map((e) => ({ ...e, tokenInfo: tokenData })) ?? []
@@ -58,7 +53,7 @@ const TopTradersTable = ({ address, tokenData }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<TopTraderWithTokenInfo>({
+  const table = useReactTable({
     data,
     columns: columnsData,
     state: { columnVisibility },

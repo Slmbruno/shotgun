@@ -1,9 +1,9 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { getTimeDifference } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { SpotTradingTradeWithMaxValue } from "."
+import { TimeAgo } from "../AllTradesTable/columns"
 import AmountCell from "./AmountCell"
 import AmountHeader from "./AmountHeader"
 import PriceCell from "./PriceCell"
@@ -44,8 +44,6 @@ export const columns = [
   columnHelper.accessor("time", {
     enableSorting: false,
     header: "Age",
-    cell: ({ row }) => (
-      <p className="text-muted-foreground opacity-60">{getTimeDifference(row.original.time)}</p>
-    ),
+    cell: ({ row }) => <TimeAgo timestamp={row.original.time} />,
   }),
 ]

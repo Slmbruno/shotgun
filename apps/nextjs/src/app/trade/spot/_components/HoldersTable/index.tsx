@@ -4,7 +4,6 @@ import React, { useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useTopHoldersQuery } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -21,16 +20,12 @@ import {
 
 import { Holder } from "@shotgun/types/trending"
 
-import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
+import useSpotTradingStore from "../../useSpotTradingStore"
 import { columns } from "./columns"
 
-interface Props {
-  address: string
-}
-
-const HoldersTable = ({ address }: Props) => {
+const HoldersTable = () => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
@@ -47,17 +42,15 @@ const HoldersTable = ({ address }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useTopHoldersQuery(solanaApiBaseUrl, {
-    tokenAddress: address,
-  })
+  const { topHolders: holdersData, isTopHoldersLoading: isLoading } = useSpotTradingStore()
 
   const data = useMemo(() => {
     if (isLoading) {
       return Array(10).fill({}) as Holder[]
     }
 
-    return tableData ?? []
-  }, [isLoading, tableData])
+    return holdersData ?? []
+  }, [isLoading, holdersData])
 
   const columnsData = useMemo(
     () =>

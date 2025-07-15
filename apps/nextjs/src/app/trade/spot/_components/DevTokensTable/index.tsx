@@ -4,7 +4,6 @@ import React, { useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useGetDevInfo } from "@shotgun/hooks/trade"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -22,16 +21,12 @@ import {
 import { DevTokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
-import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
+import useSpotTradingStore from "../../useSpotTradingStore"
 import { columns } from "./columns"
 
-interface Props {
-  tokenAddress: string
-}
-
-const DevTokensTable = ({ tokenAddress }: Props) => {
+const DevTokensTable = () => {
   const isDesktop = useIsDesktop()
   const router = useRouter()
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -47,9 +42,7 @@ const DevTokensTable = ({ tokenAddress }: Props) => {
     )
   )
 
-  const { data: tableData, isLoading } = useGetDevInfo(solanaApiBaseUrl, {
-    token: tokenAddress,
-  })
+  const { devInfo: tableData, isDevInfoLoading: isLoading } = useSpotTradingStore()
 
   const data = useMemo(() => {
     if (isLoading) {

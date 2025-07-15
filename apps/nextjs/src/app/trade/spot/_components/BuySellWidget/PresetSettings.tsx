@@ -133,7 +133,7 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                   suffix={<Image src="/Solana.svg" width={12} height={12} alt="Solana" />}
                   value={
                     currentPreset.autoFee
-                      ? (recommendedFee?.medium.toString() ?? DEFAULT_PRESET.prioFee)
+                      ? (recommendedFee?.optimal.toString() ?? DEFAULT_PRESET.prioFee)
                       : currentPreset.prioFee
                   }
                   onChange={(e) => handleValueChange("prioFee", e.target.value)}
@@ -185,7 +185,7 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                   onCheckedChange={(checked) => {
                     handleMultipleValueChange({
                       autoFee: checked === "indeterminate" ? false : checked,
-                      prioFee: checked ? (recommendedFee?.medium.toString() ?? "") : "",
+                      prioFee: checked ? (recommendedFee?.optimal.toString() ?? "") : "",
                       bribe: checked ? (recommendedBribe?.medium.toString() ?? "") : "",
                     })
                   }}

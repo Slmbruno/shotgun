@@ -1,10 +1,11 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
 import { Cell } from "~/components/tableCells"
-import { Badge } from "~/components/ui/Badge"
 
 import { Holder } from "@shotgun/types/trending"
-import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
+
+import RemainingCell from "./RemainingCell"
 
 const columnHelper = createColumnHelper<Holder>()
 
@@ -20,10 +21,6 @@ export const columns = [
         <p>{formatAddress(row.original.address, 3)}</p>
       </div>
     ),
-  }),
-  columnHelper.display({
-    header: "Token Amount",
-    cell: () => <p className="text-red-500">0</p>,
   }),
   columnHelper.display({
     header: "Bought",
@@ -53,22 +50,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Remaining",
-    cell: ({ row }) => (
-      <div className="w-full space-y-2">
-        <div className="flex items-center justify-between">
-          <p>{formatAmount(row.original.remaining, { abbreviate: true })}</p>
-          <Badge variant="secondary">
-            {formatPercentage(row.original.remaining_percent, { decimals: 2 })}
-          </Badge>
-        </div>
-
-        <div className="bg-input h-1 w-full rounded-full">
-          <div
-            className="bg-positive h-full rounded-full"
-            style={{ width: `${row.original.remaining_percent}%` }}
-          />
-        </div>
-      </div>
-    ),
+    cell: ({ row }) => <RemainingCell row={row.original} />,
   }),
 ]

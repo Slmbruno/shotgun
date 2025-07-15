@@ -18,6 +18,7 @@ type RecommendedFee = {
   recommended_low_fee: number
   recommended_high_fee: number
   recommended_medium_fee: number
+  recommended_optimal_fee: number
 }
 
 const useGetRecommendedFeeQuery = (baseUrl: string) => {
@@ -33,6 +34,7 @@ const useGetRecommendedFeeQuery = (baseUrl: string) => {
           low: data.recommended_low_fee / 10 ** 9,
           high: data.recommended_high_fee / 10 ** 9,
           medium: data.recommended_medium_fee / 10 ** 9,
+          optimal: data.recommended_optimal_fee / 10 ** 9,
         }
       })
     },
