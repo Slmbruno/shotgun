@@ -32,14 +32,11 @@ export function TraderRow({ data, showHistory = false, onClose, setHistory }: Pr
             ? `/traders/spot/${data.wallet}`
             : `/traders/perps/${data.wallet}/${data.protocol}`
         )
-        setHistory((prev) => [
-          ...prev.filter((entry) => entry.type === "wallet" && entry.data.wallet !== data.wallet),
-          {
-            type: "wallet",
-            data,
-            updatedAt: Date.now(),
-          },
-        ])
+        setHistory((prev) =>
+          prev.some((e) => e.type === "wallet" && e.data.wallet === data.wallet)
+            ? prev
+            : [...prev, { type: "wallet", data, updatedAt: Date.now() }]
+        )
         onClose?.()
       }}
       className="group flex cursor-pointer items-center justify-between rounded-md p-2 hover:bg-white/[0.03]"

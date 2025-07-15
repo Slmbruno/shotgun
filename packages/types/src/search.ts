@@ -1,4 +1,5 @@
 import { ProtocolKeys } from "./protocols"
+import { TokenInfo } from "./trending"
 
 export type SearchTokenData = {
   token_address: string
@@ -20,4 +21,4 @@ export type SearchWalletData = {
 
 export type SearchResponse =
   | { type: "wallet"; data: SearchWalletData }
-  | { type: "token"; data: SearchTokenData }
+  | { type: "token"; data: TokenInfo }

@@ -24,7 +24,14 @@ const SearchRow = ({ entry, handleOpenChange, setHistory }: Props) => {
     )
   }
 
-  return <TokenRow tokenData={item.data} key={item.data.token_address} setHistory={setHistory} />
+  return (
+    <TokenRow
+      tokenData={item.data}
+      key={item.data.metadata.address}
+      setHistory={setHistory}
+      onClose={handleOpenChange}
+    />
+  )
 }
 
 export default SearchRow

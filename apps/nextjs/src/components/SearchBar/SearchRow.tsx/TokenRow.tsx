@@ -1,8 +1,9 @@
+import Link from "next/link"
 import { X } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
-import { SearchTokenData } from "@shotgun/types/search"
+import { TokenInfo } from "@shotgun/types/trending"
 
 import { SearchHistory } from ".."
 import { Image } from "../../ui"
@@ -10,28 +11,42 @@ import { Badge } from "../../ui/Badge"
 import CopyButton from "../../ui/CopyButton"
 
 type Props = {
-  tokenData: SearchTokenData
+  tokenData: TokenInfo
   showHistory?: boolean
   setHistory: React.Dispatch<React.SetStateAction<SearchHistory>>
+  onClose: () => void
 }
 
-function TokenRow({ showHistory = false, tokenData, setHistory }: Props) {
+function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props) {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <li className="group flex cursor-pointer items-center rounded-md hover:bg-white/[0.03]">
+    <Link
+      onClick={() => {
+        setHistory((prev) =>
+          prev.some(
+            (e) => e.type === "token" && e.data.metadata.address === tokenData.metadata.address
+          )
+            ? prev
+            : [...prev, { type: "token", data: tokenData, updatedAt: Date.now() }]
+        )
+        onClose()
+      }}
+      href={`/trade/spot?token=${tokenData.metadata.address}`}
+      className="group flex cursor-pointer items-center rounded-md hover:bg-white/[0.03]"
+    >
       <div className="flex flex-[1.5] items-start gap-3 truncate p-4">
         <Image
-          src={tokenData.image_url !== "" ? tokenData.image_url : undefined}
-          alt={tokenData.symbol}
+          src={tokenData.metadata.image ?? undefined}
+          alt={tokenData.metadata.symbol ?? ""}
           className="size-14 shrink-0 rounded-full border"
         />
 
         <div className="space-y-1 truncate">
           <div className="flex items-center gap-2 text-base whitespace-nowrap">
-            <p>{tokenData.symbol}</p>
-            <p className="text-muted-foreground truncate">{tokenData.name}</p>
-            <CopyButton text={tokenData.token_address} />
+            <p>{tokenData.metadata.symbol}</p>
+            <p className="text-muted-foreground truncate">{tokenData.metadata.name}</p>
+            <CopyButton text={tokenData.metadata.address} />
           </div>
 
           <Badge variant="alert" className="w-fit" size="sm">
@@ -44,21 +59,21 @@ function TokenRow({ showHistory = false, tokenData, setHistory }: Props) {
         <div className="flex w-full items-center gap-1 p-4">
           <p className="text-muted-foreground text-xs">Vol</p>
           <span className="font-semibold">
-            {formatCurrency(tokenData.volume, { abbreviate: true })}
+            {formatCurrency(tokenData.pool.volume, { abbreviate: true })}
           </span>
         </div>
 
         <div className="flex w-full items-center gap-1 p-4">
           <p className="text-muted-foreground text-xs">MC</p>
           <span className="font-semibold">
-            {formatCurrency(tokenData.market_cap, { abbreviate: true })}
+            {formatCurrency(tokenData.pool.market_cap, { abbreviate: true })}
           </span>
         </div>
 
         <div className="flex w-full items-center gap-1 p-4">
           <p className="text-muted-foreground text-xs">Liq</p>
           <span className="font-semibold">
-            {formatCurrency(tokenData.liquidity, { abbreviate: true })}
+            {formatCurrency(tokenData.pool.liquidity, { abbreviate: true })}
           </span>
         </div>
       </div>
@@ -69,7 +84,7 @@ function TokenRow({ showHistory = false, tokenData, setHistory }: Props) {
             e.stopPropagation()
             setHistory((prev) => [
               ...prev.filter(
-                (e) => e.type === "token" && e.data.token_address !== tokenData.token_address
+                (e) => e.type === "token" && e.data.metadata.address !== tokenData.metadata.address
               ),
             ])
           }}
@@ -78,7 +93,7 @@ function TokenRow({ showHistory = false, tokenData, setHistory }: Props) {
           <X size={16} className="stroke-text-muted hover:stroke-destructive shrink-0" />
         </button>
       )}
-    </li>
+    </Link>
   )
 }
 export default TokenRow

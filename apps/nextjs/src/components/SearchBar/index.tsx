@@ -187,7 +187,7 @@ const SearchBar = () => {
                         key={
                           entry.type === "wallet"
                             ? entry.data.wallet + entry.data.protocol
-                            : entry.data.token_address
+                            : entry.data.metadata.address
                         }
                         entry={{ ...entry, updatedAt: Date.now() }}
                         setHistory={setHistory}
@@ -206,7 +206,7 @@ const SearchBar = () => {
                         key={
                           entry.type === "wallet"
                             ? entry.data.wallet + entry.data.protocol
-                            : entry.data.token_address
+                            : entry.data.metadata.address
                         }
                         entry={entry}
                         handleOpenChange={handleOpenChange}
@@ -242,9 +242,9 @@ function filterItem(item: SearchHistoryItem, query: string) {
   }
 
   return (
-    item.data.token_address.includes(query) ||
-    item.data.symbol.includes(query) ||
-    item.data.name.includes(query)
+    item.data.metadata.address.toLowerCase().includes(query.toLowerCase()) ||
+    item.data.metadata.symbol?.toLowerCase().includes(query.toLowerCase()) ||
+    item.data.metadata.name?.toLowerCase().includes(query.toLowerCase())
   )
 }
 
