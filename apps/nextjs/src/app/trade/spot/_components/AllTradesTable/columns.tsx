@@ -17,6 +17,11 @@ const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
 export const TimeAgo = ({ timestamp }: { timestamp: number }) => {
   const [timeAgo, setTimeAgo] = useState(getTimeDifference(timestamp))
 
+  // Update immediately when timestamp changes
+  useEffect(() => {
+    setTimeAgo(getTimeDifference(timestamp))
+  }, [timestamp])
+
   useEffect(() => {
     const interval = setInterval(() => {
       setTimeAgo(getTimeDifference(timestamp))

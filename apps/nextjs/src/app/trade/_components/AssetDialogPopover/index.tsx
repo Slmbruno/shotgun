@@ -59,7 +59,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
   ])
 
   const isDesktop = useIsDesktop()
-
+  console.log(spotSearchData)
   if (isDesktop) {
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -67,7 +67,6 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
         <PopoverContent className="w-[900px]" align="start">
           <div className="px-4 pt-4 pb-2">
             <Input
-              disabled
               prefix={<SearchIcon className="size-4" />}
               placeholder="Search for Token or CA"
               value={searchTerm}
