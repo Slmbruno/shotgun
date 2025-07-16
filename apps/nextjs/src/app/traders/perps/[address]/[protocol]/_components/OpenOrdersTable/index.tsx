@@ -78,7 +78,6 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
     },
     { enabled: !isHyperLiquid }
   )
-  console.log(perpsData)
 
   const { data: hyperLiquidData, isLoading: isHyperLiquidLoading } = useHyperliquidQuery(
     perpsApiBaseUrl,

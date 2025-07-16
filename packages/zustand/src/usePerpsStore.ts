@@ -192,7 +192,6 @@ const usePerpsStore = create<PerpsStoreState>()(
           )
         },
         resetFilters: () => {
-          console.log("resetFilters", initialState.filters)
           set(
             (state) => ({
               ...state,

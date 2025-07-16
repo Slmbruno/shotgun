@@ -40,7 +40,6 @@ interface Props {
 const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
   const [activeTab, setActiveTab] = useState<Tab>("Trade Details")
 
-  console.log(trade)
   const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
 
   const isDesktop = useIsDesktop()

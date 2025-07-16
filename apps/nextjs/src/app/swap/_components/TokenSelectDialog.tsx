@@ -173,10 +173,7 @@ const TokenSelectDialog = ({
                 return (
                   <button
                     key={token.address}
-                    onClick={() => {
-                      console.log("onClick", token)
-                      checkTokenPair(token.address, token)
-                    }}
+                    onClick={() => checkTokenPair(token.address, token)}
                     className="flex items-center justify-between gap-2 rounded-md p-2 hover:bg-white/[0.02]"
                   >
                     <div className="flex items-center gap-3">

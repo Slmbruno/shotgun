@@ -171,7 +171,6 @@ function SpotTradingPageInner() {
                     />
                     {token?.pool.market && (
                       <>
-                        {console.log(token.pool.market)}
                         <CurveIndicator
                           size={40}
                           opacity={0.6}

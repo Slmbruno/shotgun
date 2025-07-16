@@ -205,8 +205,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
             let topHolders = data as Holder[] | null
 
             const tokenInfo = get().tokenInfo
+
             if (tokenInfo) {
-              console.log("tokenInfo")
               topHolders = (data as Holder[]).map((holder) => ({
                 ...holder,
                 price: tokenInfo.pool.price,

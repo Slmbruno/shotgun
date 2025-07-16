@@ -39,7 +39,6 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
 
   const isDesktop = useIsDesktop()
 
-  console.log(traderAddress, address)
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
     walletAddress: traderAddress ?? address,
     chain: ChainKeys.SOLANA,
