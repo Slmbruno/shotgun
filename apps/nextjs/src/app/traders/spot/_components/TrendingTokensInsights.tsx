@@ -4,7 +4,7 @@ import { User } from "lucide-react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
 
-import { SpotAvatar } from "~/app/trenches/_components/TokenRow"
+import { SpotAvatar } from "~/app/trenches/_components/SpotAvatar"
 import { Cell } from "~/components/tableCells"
 
 import { CurveStatus } from "@shotgun/types/trending"

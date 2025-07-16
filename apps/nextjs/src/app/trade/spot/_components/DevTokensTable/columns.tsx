@@ -1,6 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { SpotAvatar } from "~/app/trenches/_components/TokenRow"
+import { SpotAvatar } from "~/app/trenches/_components/SpotAvatar"
 import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"

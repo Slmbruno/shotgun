@@ -63,7 +63,7 @@ const CustomDay = ({ date, value }: CustomDayProps) => {
             }
           )}
         >
-          {formatCurrency(value)}
+          {formatCurrency(value, { abbreviate: true })}
         </div>
       )}
     </div>

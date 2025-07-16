@@ -1,8 +1,10 @@
 "use client"
 
-import React, { useMemo, useRef } from "react"
+import React, { useEffect, useMemo, useRef } from "react"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { Settings2 } from "lucide-react"
+
+import { useMediaQuery } from "~/hooks/useMediaQuery"
 
 import WebsocketStatusButton from "~/app/trade/spot/_components/WebsocketStatusButton"
 import TradeBar from "~/app/trending/_components/TradeBar"
@@ -44,12 +46,19 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
       .sort((a, b) => Number(b[sortBy[trenchType]]) - Number(a[sortBy[trenchType]]))
   }, [trenchType, trenches])
 
+  const isLarge = useMediaQuery("(min-width: 1536px)")
+
   const virtualizer = useVirtualizer({
     count: data.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 125,
+    estimateSize: () => (isLarge ? 102 : 140),
     overscan: 5,
   })
+
+  // Remeasure all items when screen size changes
+  useEffect(() => {
+    virtualizer.measure()
+  }, [isLarge, virtualizer])
 
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-md border">
