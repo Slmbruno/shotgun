@@ -98,6 +98,10 @@ const TokenSelectDialog = ({
 
         <DialogBody className="h-[500px] !p-0">
           <div className="relative p-2">
+            <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
+              <Search size={16} aria-hidden="true" />
+            </div>
+
             <Input
               id={id}
               className="peer text-muted-foreground border-none! ps-9 pe-9"
@@ -106,20 +110,17 @@ const TokenSelectDialog = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
-            <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
-              <Search size={16} aria-hidden="true" />
-            </div>
 
-            <div className="text-muted-foreground absolute inset-y-0 end-0 z-30 flex items-center justify-center pe-2 lg:pointer-events-none">
-              {isDesktop ? (
+            <div className="absolute inset-y-0 end-0 z-30 flex items-center justify-center pe-2">
+              {/* {isDesktop ? (
                 <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
                   Esc
                 </kbd>
-              ) : (
-                <button onClick={handleOpenChange}>
-                  <X size={16} />
-                </button>
-              )}
+              ) : ( */}
+              <Button variant="ghost" size="icon" onClick={handleOpenChange}>
+                <X size={16} />
+              </Button>
+              {/* )} */}
             </div>
           </div>
 
