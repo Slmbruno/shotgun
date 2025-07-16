@@ -1,8 +1,7 @@
 import React, { useId, useState } from "react"
-import { ChevronDown, Search, X } from "lucide-react"
+import { ChevronDown, Search, User2, X } from "lucide-react"
 
-import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
-import { useSpotSearchQuery } from "@shotgun/hooks/spot"
+import { useCurrencyFormatter, useDebounce, useSearchQuery } from "@shotgun/hooks"
 
 import Loader from "~/components/Loader"
 import { Button, Image, Input, Separator } from "~/components/ui"
@@ -14,11 +13,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/Dialog"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { SwapToken } from "@shotgun/types/swap"
-import { formatAddress } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
-import { solanaApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 export type BuyToken = {
@@ -58,7 +58,9 @@ const TokenSelectDialog = ({
   const isDesktop = useIsDesktop()
   const debouncedInput = useDebounce(search, 500)
 
-  const { data: searchResults } = useSpotSearchQuery(solanaApiBaseUrl, debouncedInput)
+  const { data: searchResults } = useSearchQuery(apiBaseUrl, {
+    query: debouncedInput,
+  })
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -151,27 +153,30 @@ const TokenSelectDialog = ({
               <Loader contained />
             ) : (
               (search !== ""
-                ? (searchResults || []).map((entry) => {
-                    const token: SwapToken = {
-                      ...entry,
-                      address: entry.metadata.address,
-                      denom: entry.metadata.symbol ?? "",
-                      amount: 0,
-                      decimals: entry.metadata.decimals ?? 0,
-                      image: entry.metadata.image ?? undefined,
-                      name: entry.metadata.name ?? "",
-                      price: entry.pool.price,
-                      price_change_24h: null,
-                    }
+                ? (searchResults || [])
+                    .filter((e) => e.type === "token")
+                    .map((entry) => {
+                      const token: SwapToken = {
+                        ...entry,
+                        address: entry.data.metadata.address,
+                        denom: entry.data.metadata.symbol ?? "",
+                        amount: 0,
+                        image: entry.data.metadata.image ?? undefined,
+                        name: entry.data.metadata.name ?? "",
+                        price: entry.data.pool.price,
+                        price_change_24h: null,
+                        holders: entry.data.holders,
+                        decimals: entry.data.metadata.decimals ?? 0,
+                      }
 
-                    return token
-                  })
+                      return token
+                    })
                 : tokens.sort(
                     (a, b) => Number(b.amount) * (b.price ?? 0) - Number(a.amount) * (a.price ?? 0)
                   )
               ).map((token) => {
                 return (
-                  <button
+                  <div
                     key={token.address}
                     onClick={() => checkTokenPair(token.address, token)}
                     className="flex items-center justify-between gap-2 rounded-md p-2 hover:bg-white/[0.02]"
@@ -186,7 +191,20 @@ const TokenSelectDialog = ({
                       <div className="text-start">
                         <div className="flex items-center gap-1">
                           <p className="font-semibold">{token.denom}</p>
-                          {/* <Verified className="stroke-background size-4 fill-white" /> */}
+
+                          {token.holders && (
+                            <Tooltip>
+                              <TooltipTrigger>
+                                <div className="text-muted-foreground flex items-center gap-1 text-xs">
+                                  <User2 className="size-3" />
+                                  {formatAmount(token.holders, { precision: 2, abbreviate: true })}
+                                </div>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>Holders</p>
+                              </TooltipContent>
+                            </Tooltip>
+                          )}
                         </div>
 
                         <p className="text-muted-foreground">
@@ -207,7 +225,7 @@ const TokenSelectDialog = ({
                         <p className="text-muted-foreground">{formatCurrency(token.price ?? 0)}</p>
                       </div>
                     )}
-                  </button>
+                  </div>
                 )
               })
             )}

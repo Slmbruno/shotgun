@@ -7,4 +7,5 @@ export type SwapToken = {
   amount: number | null
   price_change_24h: number | null
   decimals: number
+  holders: number | null
 }

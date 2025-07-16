@@ -26,6 +26,7 @@ const useSearchQuery = (
       return handleApiResponse(res)
     },
     ...options,
+    enabled: args.query !== "",
   })
 }
 

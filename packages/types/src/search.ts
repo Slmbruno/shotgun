@@ -21,4 +21,4 @@ export type SearchWalletData = {
 
 export type SearchResponse =
   | { type: "wallet"; data: SearchWalletData }
-  | { type: "token"; data: TokenInfo }
+  | { type: "token"; data: TokenInfo & { holders: number } }

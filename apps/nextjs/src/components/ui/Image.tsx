@@ -31,7 +31,9 @@ const Image = ({ fallback = "/Shotgun.Fun_Logomark_40x40.svg", src, ...restProps
     imgElement.src = fallback
   }
 
-  return <img {...restProps} alt="" src={src ?? fallback} onError={handleError} />
+  return (
+    <img {...restProps} alt="" src={src && src !== "" ? src : fallback} onError={handleError} />
+  )
 }
 
 export default Image
