@@ -116,7 +116,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         )}
       </head>
 
-      <body className={cn("antialiased", geistSans.variable, geistMono.variable)}>
+      <body
+        suppressHydrationWarning
+        className={cn("antialiased", geistSans.variable, geistMono.variable)}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
