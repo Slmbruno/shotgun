@@ -95,18 +95,18 @@ export default function TVChartContainer({
             void tvWidget.headerReady().then(() => {
               const button = tvWidget.createButton()
 
-              button.setAttribute("title", "Hide Marks")
-              button.textContent = "Hide Marks"
+              button.setAttribute("title", "Hide Bubbles")
+              button.textContent = "Hide Bubbles"
 
               button.addEventListener("click", function () {
-                if (button.textContent === "Show Marks") {
+                if (button.textContent === "Show Bubbles") {
                   tvWidget.chart().refreshMarks()
-                  button.setAttribute("title", "Hide Marks")
-                  button.textContent = "Hide Marks"
+                  button.setAttribute("title", "Hide Bubbles")
+                  button.textContent = "Hide Bubbles"
                 } else {
                   tvWidget.chart().clearMarks()
-                  button.setAttribute("title", "Show Marks")
-                  button.textContent = "Show Marks"
+                  button.setAttribute("title", "Show Bubbles")
+                  button.textContent = "Show Bubbles"
                 }
               })
             })
