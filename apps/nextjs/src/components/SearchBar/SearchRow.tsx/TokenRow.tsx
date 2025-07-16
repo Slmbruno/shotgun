@@ -1,9 +1,12 @@
 import Link from "next/link"
-import { X } from "lucide-react"
+import { User2, X } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
+
 import { TokenInfo } from "@shotgun/types/trending"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { SearchHistory } from ".."
 import { Image } from "../../ui"
@@ -11,7 +14,7 @@ import { Badge } from "../../ui/Badge"
 import CopyButton from "../../ui/CopyButton"
 
 type Props = {
-  tokenData: TokenInfo
+  tokenData: TokenInfo & { holders: number }
   showHistory?: boolean
   setHistory: React.Dispatch<React.SetStateAction<SearchHistory>>
   onClose: () => void
@@ -56,13 +59,19 @@ function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props
       </div>
 
       <div className="flex flex-[2] items-center gap-2">
-        <div className="flex w-full items-center gap-1 p-4">
-          <p className="text-muted-foreground text-xs">Vol</p>
-          <span className="font-semibold">
-            {formatCurrency(tokenData.pool.volume, { abbreviate: true })}
-          </span>
-        </div>
-
+        <Tooltip>
+          <TooltipTrigger>
+            <div className="flex w-full items-center gap-1 p-4">
+              <p className="text-muted-foreground text-xs">
+                <User2 className="size-3" />
+              </p>
+              <span className="font-semibold">
+                {formatAmount(tokenData.holders, { precision: 2, abbreviate: true })}
+              </span>
+            </div>
+          </TooltipTrigger>
+          <TooltipContent>Holders</TooltipContent>
+        </Tooltip>
         <div className="flex w-full items-center gap-1 p-4">
           <p className="text-muted-foreground text-xs">MC</p>
           <span className="font-semibold">
