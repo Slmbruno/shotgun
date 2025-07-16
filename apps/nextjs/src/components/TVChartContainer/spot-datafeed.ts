@@ -268,6 +268,7 @@ export const datafeed: IBasicDataFeed = {
       exchange: "Solana",
       has_daily: true,
       format: "price",
+      has_seconds: true,
     } satisfies SymbolInfo)
   },
 }

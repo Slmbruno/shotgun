@@ -68,11 +68,13 @@ export default function TVChartContainer({
               "use_localstorage_for_settings",
               "symbol_info",
               // removes some noise from the header to keep it more minimal
-              "header_screenshot",
-              "header_settings",
-              "header_undo_redo",
+              "header_quick_search",
             ],
-            enabled_features: ["timeframes_toolbar"],
+            enabled_features: [
+              "timeframes_toolbar",
+              "two_character_bar_marks_labels",
+              "seconds_resolution",
+            ],
             overrides: {
               // https://www.tradingview.com/charting-library-docs/latest/customization/styles/
               "paneProperties.background":
@@ -85,7 +87,30 @@ export default function TVChartContainer({
           }
 
           const tvWidget = new widget(widgetOptions)
+
           setWidgetState(tvWidget)
+
+          tvWidget.onChartReady(() => {
+            // https://github.com/tradingview/charting-library-examples/blob/master/react-typescript/src/components/TVChartContainer/index.tsx
+            void tvWidget.headerReady().then(() => {
+              const button = tvWidget.createButton()
+
+              button.setAttribute("title", "Hide Marks")
+              button.textContent = "Hide Marks"
+
+              button.addEventListener("click", function () {
+                if (button.textContent === "Show Marks") {
+                  tvWidget.chart().refreshMarks()
+                  button.setAttribute("title", "Hide Marks")
+                  button.textContent = "Hide Marks"
+                } else {
+                  tvWidget.chart().clearMarks()
+                  button.setAttribute("title", "Show Marks")
+                  button.textContent = "Show Marks"
+                }
+              })
+            })
+          })
         }
       }}
       className="size-full"
