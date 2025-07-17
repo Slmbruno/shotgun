@@ -142,11 +142,13 @@ const Header = () => {
           <NavigationMenu viewport={false}>
             <NavigationMenuList className="">
               <NavigationMenuItem>
-                <NavigationMenuTrigger
-                  className={cn({ "text-foreground!": startPath === "trade" })}
-                >
-                  Trade
-                </NavigationMenuTrigger>
+                <Link href="/trade/spot">
+                  <NavigationMenuTrigger
+                    className={cn({ "text-foreground!": startPath === "trade" })}
+                  >
+                    Trade
+                  </NavigationMenuTrigger>
+                </Link>
                 <NavigationMenuContent>
                   <ul className="grid w-[190px] gap-4">
                     <li>
