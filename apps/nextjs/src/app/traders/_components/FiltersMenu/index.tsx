@@ -1,8 +1,8 @@
 "use client"
 
 import React, { useMemo } from "react"
-import { usePathname } from "next/navigation"
 import { Filter as FilterIcon } from "lucide-react"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
 import useSpotQueryState from "../../spot/_hooks/useSpotQueryState"
@@ -49,6 +49,11 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   defaults,
   setFilter,
 }: Props<T>) => {
+  const [traderType] = useQueryState(
+    "traderType",
+    parseAsStringEnum(["Spot", "Perps"]).withDefault("Spot")
+  )
+
   const topTradersOnly = useSpotStore((s) => s.topTradersOnly)
   const { toggleTopTraders } = useSpotStore((s) => s.actions)
 
@@ -60,8 +65,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   const [, setSpotParams] = useSpotQueryState()
   const [, setPerpsParams] = usePerpsQueryState()
 
-  const pathname = usePathname()
-  const isSpot = pathname.includes("spot")
+  const isSpot = traderType === "Spot"
 
   const isDesktop = useIsDesktop()
 

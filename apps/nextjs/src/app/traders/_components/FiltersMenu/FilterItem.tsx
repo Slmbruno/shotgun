@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { usePathname } from "next/navigation"
+import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
 import { useDebounce } from "@shotgun/hooks"
@@ -20,17 +20,19 @@ type Props<T extends PerpsFilterKey | SpotFilterKey> = {
 }
 
 const FilterItem = <T extends PerpsFilterKey | SpotFilterKey>({ filter, setFilter }: Props<T>) => {
-  const [inputValue, setInputValue] = useState(String(filter.value))
-
   const [{ protocols }] = usePerpsQueryState()
+  const [traderType] = useQueryState(
+    "traderType",
+    parseAsStringEnum(["Spot", "Perps"]).withDefault("Spot")
+  )
+
+  const [inputValue, setInputValue] = useState(String(filter.value))
 
   const debouncedInputValue = useDebounce(inputValue, 500)
 
-  const pathname = usePathname()
-
   const disabled =
     protocols.includes(PerpsProtocolKeys.HYPERLIQUID) &&
-    pathname.includes("perps") &&
+    traderType === "Perps" &&
     (filter.filter === PerpsFilterKey.AVG_VOLUME || filter.filter === PerpsFilterKey.ROI)
 
   // Sync inputValue when filter value changes from external sources (like resetFilters)
@@ -62,7 +64,7 @@ const FilterItem = <T extends PerpsFilterKey | SpotFilterKey>({ filter, setFilte
           onCheckedChange={() => setFilter(filter.filter, "isActive", !filter.isActive)}
         />
         <p className={cn("text-muted-foreground")}>
-          {pathname.includes("spot")
+          {traderType === "Spot"
             ? spotFilterMap[filter.filter as SpotFilterKey]
             : statsKeysLabelMap[filter.filter as PerpsFilterKey]}
         </p>
