@@ -5,7 +5,7 @@ import { ArrowBigLeftDash } from "lucide-react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import CopyTradeForm from "../perps/[address]/[protocol]/_components/CopyTradeForm"
-import CopyTradeActionsCell from "~/app/portfolio/copy-trades/_components/CopiersTable/CopyTradeActionsCell"
+import CopyTradeActionsCell from "~/app/portfolio/_components/CopyTrading/CopiersTable/CopyTradeActionsCell"
 import TraderActivityTable from "~/app/traders/spot/[address]/_components/TraderActivityTable"
 import Identicon from "~/components/Identicon"
 import MainTab from "~/components/MainTab"

@@ -5,8 +5,8 @@ import { useParams } from "next/navigation"
 
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
-import PnlChart from "~/app/portfolio/spot/_components/PnlChart"
-import SpotPortfolioStats from "~/app/portfolio/spot/_components/SpotPortfolioStats"
+import PnlChart from "~/app/portfolio/_components/Spot/PnlChart"
+import SpotPortfolioStats from "~/app/portfolio/_components/Spot/SpotPortfolioStats"
 import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components/PortfolioStats"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 

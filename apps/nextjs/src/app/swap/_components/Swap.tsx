@@ -43,6 +43,7 @@ const SOL_TOKEN = {
   amount: null,
   price: null,
   price_change_24h: null,
+  holders: null,
 }
 
 const USDC_TOKEN = {
@@ -55,6 +56,7 @@ const USDC_TOKEN = {
   amount: null,
   price_change_24h: null,
   decimals: 6,
+  holders: null,
 }
 
 const SwitchButton = ({ onClick }: { onClick: () => void }) => (

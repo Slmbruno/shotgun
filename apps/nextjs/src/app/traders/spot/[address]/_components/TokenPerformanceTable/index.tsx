@@ -9,6 +9,7 @@ import { SpotWalletData } from "../../_hooks/useSpotWalletData"
 import { useGetMultipleTokensMetadata } from "@shotgun/hooks/spot"
 import { useColumnVisibility } from "~/hooks"
 
+import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -25,7 +26,6 @@ import {
 import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
-import { PortfolioTokenConverted } from "~/app/portfolio/spot/page"
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"

@@ -24,12 +24,12 @@
   }
 }
 
-/* @layer base {
+@layer base {
   button,
   [role="button"] {
     cursor: pointer;
   }
-} */
+}
 
 @utility scrollbar-hide {
   &::-webkit-scrollbar {

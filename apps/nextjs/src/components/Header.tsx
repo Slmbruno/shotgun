@@ -215,29 +215,31 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger
-                  className={cn({ "text-foreground!": startPath === "portfolio" })}
-                >
-                  Portfolio
-                </NavigationMenuTrigger>
+                <Link href="/portfolio">
+                  <NavigationMenuTrigger
+                    className={cn({ "text-foreground!": startPath === "portfolio" })}
+                  >
+                    Portfolio
+                  </NavigationMenuTrigger>
+                </Link>
                 <NavigationMenuContent>
                   <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
-                        <Link href="/portfolio/spot">
+                        <Link href="/portfolio?traderType=Spot">
                           Spot
                           <Coins size={16} />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/portfolio/perps">
+                        <Link href="/portfolio?traderType=Perps">
                           Perps
                           <AlignHorizontalDistributeCenter size={16} />
                         </Link>
                       </NavigationMenuLink>
                       <FeatureEnabled featureFlag="DEV_ENV">
                         <NavigationMenuLink asChild>
-                          <Link href="/portfolio/copy-trades">
+                          <Link href="/portfolio?traderType=CopyTrading">
                             Copy Trades
                             <Link2 size={16} />
                           </Link>

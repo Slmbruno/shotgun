@@ -12,7 +12,7 @@ import handleApiResponse from "@shotgun/utils/api"
 import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { CustomCalendar } from "../../perps/page"
+import { CustomCalendar } from "../PerpsPortfolio"
 
 const parseDate = (date: Date) => {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`

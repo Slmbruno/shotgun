@@ -4,7 +4,7 @@ import { toast } from "sonner"
 
 import CopierSheet from "../../_components/CopierSheet"
 import CopyTradeSheet from "../[address]/[protocol]/_components/CopyTradeSheet"
-import { Copier } from "~/app/portfolio/copy-trades/_components/CopiersTable"
+import { Copier } from "~/app/portfolio/_components/CopyTrading/CopiersTable"
 import { Button } from "~/components/ui"
 
 import { TraderStats, TraderType } from "@shotgun/types"

@@ -1,5 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
@@ -9,8 +10,6 @@ import CopyButton from "~/components/ui/CopyButton"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
-
-import { PortfolioTokenConverted } from "~/app/portfolio/spot/page"
 
 const columnHelper = createColumnHelper<PortfolioTokenConverted>()
 

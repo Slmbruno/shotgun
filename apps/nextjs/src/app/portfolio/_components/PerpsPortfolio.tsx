@@ -8,7 +8,6 @@ import { CalendarIcon } from "lucide-react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
 
-import PnlChart from "./_components/pnl-chart"
 import AccountTable from "~/app/trade/perps/_components/account-table"
 import TopTradedAssets from "~/app/traders/perps/[address]/[protocol]/_components/TopTradedAssets"
 import { Card } from "~/components/Card"
@@ -23,6 +22,7 @@ import { cn } from "@shotgun/utils"
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { infoClient } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import PnlChart from "./Perps/pnl-chart"
 
 const parseDate = (date: Date) => {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
@@ -356,7 +356,7 @@ const Content = () => {
 
   if (isDesktop) {
     return (
-      <div className="grid h-full grid-cols-3 grid-rows-[auto_314px_1fr] gap-2 p-6">
+      <div className="grid h-full grid-cols-3 grid-rows-[auto_314px_1fr] gap-2">
         <div className="col-span-3 flex justify-end gap-4">
           {chartTiers.map((tier) => (
             <button
@@ -418,6 +418,6 @@ const Content = () => {
   )
 }
 
-export default function PerpsPortfolioPage() {
+export default function PerpsPortfolio() {
   return <Content />
 }

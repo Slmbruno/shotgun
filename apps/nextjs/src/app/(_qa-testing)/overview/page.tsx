@@ -7,7 +7,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import useGlobalActivityFeedQuery from "./_hooks/useGlobalActivityFeedQuery"
 
-import CopiersTable from "../../portfolio/copy-trades/_components/CopiersTable"
+import CopiersTable from "../../portfolio/_components/CopyTrading/CopiersTable"
 import {
   FollowersTable,
   MarketStatsTable,

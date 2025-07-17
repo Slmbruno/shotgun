@@ -6,6 +6,7 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 
 import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
 
+import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -21,7 +22,6 @@ import {
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { PortfolioTokenConverted } from "~/app/portfolio/spot/page"
 import { solanaApiBaseUrl } from "~/constants"
 import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"

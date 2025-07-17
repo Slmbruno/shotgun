@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import Head from "next/head"
 import { Pause, Play } from "lucide-react"
 import {
   parseAsArrayOf,
@@ -13,9 +12,9 @@ import {
 } from "nuqs"
 import { toast } from "sonner"
 
+import CopiersTable from "../_components/CopyTrading/CopiersTable"
+import PerpsActivityTable from "../_components/CopyTrading/PerpsActivityTable"
 import MainTab from "../../../components/MainTab"
-import CopiersTable from "./_components/CopiersTable"
-import PerpsActivityTable from "./_components/PerpsActivityTable"
 import CopyTradeSheet from "~/app/traders/perps/[address]/[protocol]/_components/CopyTradeSheet"
 import TraderActivityTable from "~/app/traders/spot/[address]/_components/TraderActivityTable"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -26,7 +25,7 @@ import { allProtocols } from "@shotgun/constants/protocols"
 
 const tabs = ["copy-trade", "perps-activity", "spot-activity"] as const
 
-const CopyTradingPage = () => {
+const CopyTradingPortfolio = () => {
   const [isPaused, setIsPaused] = useState(false)
 
   const [{ activeTab }, setParams] = useQueryStates({
@@ -39,11 +38,7 @@ const CopyTradingPage = () => {
   })
 
   return (
-    <div className="flex size-full flex-col gap-3 lg:px-6 lg:pt-2 lg:pb-6">
-      <Head>
-        <title>Copy Trade</title>
-      </Head>
-
+    <>
       <div className="flex w-full flex-col-reverse justify-between lg:flex-row lg:items-center">
         <MainTab
           activeTab={activeTab}
@@ -109,8 +104,8 @@ const CopyTradingPage = () => {
           <TraderActivityTable trader />
         )}
       </div>
-    </div>
+    </>
   )
 }
 
-export default CopyTradingPage
+export default CopyTradingPortfolio

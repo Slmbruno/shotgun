@@ -29,6 +29,7 @@ const useBuySellTokens = (swapWallet: string) => {
         amount: Number(token.balance),
         price_change_24h: null,
         decimals: token.decimals ?? 0,
+        holders: null,
       })),
     [tokenBalances]
   )
@@ -50,6 +51,7 @@ const useBuySellTokens = (swapWallet: string) => {
           amount: 0,
           price_change_24h: token.stats24h.priceChange,
           decimals: token.decimals,
+          holders: null,
         }))
 
         setBuyTokens(tokens)

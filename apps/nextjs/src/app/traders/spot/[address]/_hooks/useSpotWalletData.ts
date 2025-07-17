@@ -3,7 +3,8 @@ import { useMemo } from "react"
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 
-import { PortfolioTokenConverted } from "~/app/portfolio/spot/page"
+import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
+
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 
