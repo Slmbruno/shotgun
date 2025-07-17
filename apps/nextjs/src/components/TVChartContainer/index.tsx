@@ -6,19 +6,153 @@ import type {
   IChartingLibraryWidget,
   ResolutionString,
 } from "../../../public/static/charting_library"
-import { env } from "~/env"
 import { widget } from "../../../public/static/charting_library"
 import { datafeed } from "./datafeed"
-import { datafeed as spotDatafeed } from "./spot-datafeed"
+import { datafeed as spotDatafeed, SymbolNameSchema } from "./spot-datafeed"
 
-export default function TVChartContainer({
-  symbolName,
-  spot = false,
-}: {
+function createWidgetOptions(
+  symbolName: string,
+  spot: boolean,
+  defaultInterval: ResolutionString,
+  container: HTMLDivElement,
+  theme: string | undefined
+): ChartingLibraryWidgetOptions {
+  return {
+    symbol: symbolName,
+    datafeed: spot ? spotDatafeed : datafeed,
+    interval: defaultInterval,
+    container,
+    library_path: "/static/charting_library/",
+    locale: "en",
+    custom_formatters: {
+      priceFormatterFactory: (symbolInfo) => {
+        if (symbolInfo === null) {
+          return null
+        }
+
+        return {
+          format: (price) => {
+            if (price >= 1_000_000_000_000) {
+              return `${(price / 1_000_000_000_000).toFixed(3)}T`
+            }
+            if (price >= 1_000_000_000) {
+              return `${(price / 1_000_000_000).toFixed(3)}B`
+            }
+
+            if (price >= 1000000) {
+              return `${(price / 1_000_000).toFixed(3)}M`
+            }
+
+            if (price >= 1_000) {
+              return `${(price / 1_000).toFixed(3)}K`
+            }
+
+            return price.toPrecision(3)
+          },
+        }
+      },
+    },
+    fullscreen: false,
+    autosize: true,
+    theme: theme === "system" ? "dark" : theme === "dark" ? "dark" : "light",
+    disabled_features: [
+      "timeframes_toolbar",
+      "go_to_date",
+      "header_compare",
+      "header_saveload",
+      "popup_hints",
+      "header_symbol_search",
+      "horz_touch_drag_scroll",
+      "vert_touch_drag_scroll",
+      "main_series_scale_menu",
+      "use_localstorage_for_settings",
+      "symbol_info",
+      // removes some noise from the header to keep it more minimal
+      "header_quick_search",
+    ],
+    enabled_features: [
+      "timeframes_toolbar",
+      "two_character_bar_marks_labels",
+      "seconds_resolution",
+    ],
+    overrides: {
+      // https://www.tradingview.com/charting-library-docs/latest/customization/styles/
+      "paneProperties.background":
+        theme === "system" ? "#1E1D1D" : theme === "dark" ? "#1E1D1D" : "#fff",
+      "paneProperties.backgroundType": "solid",
+      "mainSeriesProperties.candleStyle.drawBorder": false,
+    },
+    custom_css_url: "/tradingview.css",
+    debug: false,
+  }
+}
+
+function setupButtons(
+  tvWidget: IChartingLibraryWidget,
+  spot: boolean,
+  defaultInterval: ResolutionString,
+  containerRef: React.RefObject<HTMLDivElement | null>,
+  theme: string | undefined
+) {
+  tvWidget.onChartReady(() => {
+    // https://github.com/tradingview/charting-library-examples/blob/master/react-typescript/src/components/TVChartContainer/index.tsx
+
+    void tvWidget.headerReady().then(() => {
+      const button = tvWidget.createButton()
+
+      button.setAttribute("title", "Hide Bubbles")
+      button.textContent = "Hide Bubbles"
+
+      button.addEventListener("click", function () {
+        if (button.textContent === "Show Bubbles") {
+          tvWidget.chart().refreshMarks()
+          button.setAttribute("title", "Hide Bubbles")
+          button.textContent = "Hide Bubbles"
+        } else {
+          tvWidget.chart().clearMarks()
+          button.setAttribute("title", "Show Bubbles")
+          button.textContent = "Show Bubbles"
+        }
+      })
+
+      if (spot) {
+        const symbol = tvWidget.chart().symbolExt()?.full_name
+        const parsedSymbol = SymbolNameSchema.parse(symbol?.split(":").slice(1).join(":"))
+
+        // Market Cap/Price button
+        const mcapButton = tvWidget.createButton()
+        mcapButton.setAttribute("title", "Market Cap/Price")
+        if (parsedSymbol.marketCap) {
+          mcapButton.innerHTML = "<p><span style='color: #7ed676;'>Market Cap</span>/Price</p>"
+        } else {
+          mcapButton.innerHTML = "<p>Market Cap/<span style='color: #7ed676;'>Price</span></p>"
+        }
+
+        mcapButton.addEventListener("click", function () {
+          const newMarketCap = !parsedSymbol.marketCap
+          const newSymbol = `${parsedSymbol.name}:${parsedSymbol.tokenAddress}:${parsedSymbol.token_decimals}:${newMarketCap}:${parsedSymbol.supply}`
+
+          // Trigger re-creation with new symbol
+          tvWidget.remove()
+
+          const newTvWidget = new widget(
+            createWidgetOptions(newSymbol, spot, defaultInterval, containerRef.current!, theme)
+          )
+          setupButtons(newTvWidget, spot, defaultInterval, containerRef, theme)
+        })
+      }
+    })
+  })
+}
+
+type Props = {
   symbolName: string
   spot?: boolean
-}) {
+}
+
+export default function TVChartContainer({ symbolName, spot = false }: Props) {
   const [widgetState, setWidgetState] = useState<IChartingLibraryWidget>()
+  const containerRef = React.useRef<HTMLDivElement | null>(null)
 
   const { theme } = useTheme()
 
@@ -42,76 +176,21 @@ export default function TVChartContainer({
   return (
     <div
       ref={(node) => {
-        if (!node) return
+        if (!node || widgetState) return
 
-        if (!widgetState) {
-          const widgetOptions: ChartingLibraryWidgetOptions = {
-            symbol: symbolName,
-            datafeed: spot ? spotDatafeed : datafeed,
-            interval: defaultInterval,
-            container: node,
-            library_path: "/static/charting_library/",
-            locale: "en",
-            fullscreen: false,
-            autosize: true,
-            theme: theme === "system" ? "dark" : theme === "dark" ? "dark" : "light",
-            disabled_features: [
-              "timeframes_toolbar",
-              "go_to_date",
-              "header_compare",
-              "header_saveload",
-              "popup_hints",
-              "header_symbol_search",
-              "horz_touch_drag_scroll",
-              "vert_touch_drag_scroll",
-              "main_series_scale_menu",
-              "use_localstorage_for_settings",
-              "symbol_info",
-              // removes some noise from the header to keep it more minimal
-              "header_quick_search",
-            ],
-            enabled_features: [
-              "timeframes_toolbar",
-              "two_character_bar_marks_labels",
-              "seconds_resolution",
-            ],
-            overrides: {
-              // https://www.tradingview.com/charting-library-docs/latest/customization/styles/
-              "paneProperties.background":
-                theme === "system" ? "#1E1D1D" : theme === "dark" ? "#1E1D1D" : "#fff",
-              "paneProperties.backgroundType": "solid",
-              "mainSeriesProperties.candleStyle.drawBorder": false,
-            },
-            custom_css_url: "/tradingview.css",
-            debug: env.NODE_ENV === "development",
-          }
+        containerRef.current = node
 
-          const tvWidget = new widget(widgetOptions)
+        const tvWidget = new widget(
+          createWidgetOptions(symbolName, spot, defaultInterval, node, theme)
+        )
 
-          setWidgetState(tvWidget)
+        setupButtons(tvWidget, spot, defaultInterval, containerRef, theme)
 
-          tvWidget.onChartReady(() => {
-            // https://github.com/tradingview/charting-library-examples/blob/master/react-typescript/src/components/TVChartContainer/index.tsx
-            void tvWidget.headerReady().then(() => {
-              const button = tvWidget.createButton()
+        // const priceScale = tvWidget.chart().getPanes()[0]?.getMainSourcePriceScale()
 
-              button.setAttribute("title", "Hide Bubbles")
-              button.textContent = "Hide Bubbles"
+        // priceScale && priceScale.setAutoScale(true)
 
-              button.addEventListener("click", function () {
-                if (button.textContent === "Show Bubbles") {
-                  tvWidget.chart().refreshMarks()
-                  button.setAttribute("title", "Hide Bubbles")
-                  button.textContent = "Hide Bubbles"
-                } else {
-                  tvWidget.chart().clearMarks()
-                  button.setAttribute("title", "Show Bubbles")
-                  button.textContent = "Show Bubbles"
-                }
-              })
-            })
-          })
-        }
+        setWidgetState(tvWidget)
       }}
       className="size-full"
     />

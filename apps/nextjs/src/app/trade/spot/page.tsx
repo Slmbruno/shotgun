@@ -424,7 +424,7 @@ function SpotTradingPageInner() {
                   token && (
                     <TVChartContainer
                       spot
-                      symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.metadata.decimals}`}
+                      symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.metadata.decimals}:${true}:${token.pool.supply}`}
                     />
                   )
                 )}

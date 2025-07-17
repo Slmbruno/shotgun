@@ -81,21 +81,29 @@ type SymbolInfo = LibrarySymbolInfo & {
   ticker: string
 }
 
-const SymbolNameSchema = z
+export const SymbolNameSchema = z
   .string()
   .refine(
-    (val) => val.includes(":") && val.split(":").length === 3,
-    "Symbol name must be in the format 'NAME:TOKEN_ADDRESS:token_decimals'"
+    (val) => val.includes(":") && val.split(":").length === 5,
+    "Symbol name must be in the format 'NAME:TOKEN_ADDRESS:TOKEN_DECIMALS:MCAP_BOOLEAN:SUPPLY_NUMBER'"
   )
   .transform((val) => {
-    const [name, tokenAddress, token_decimals] = val.split(":")
-    return { name, tokenAddress, token_decimals }
+    const [name, tokenAddress, token_decimals, marketCap, supply] = val.split(":")
+    return {
+      name,
+      tokenAddress,
+      token_decimals,
+      marketCap: marketCap === "true",
+      supply: Number(supply),
+    }
   })
   .pipe(
     z.object({
       name: z.string(),
       tokenAddress: z.string(),
       token_decimals: z.string(),
+      marketCap: z.boolean(),
+      supply: z.number(),
     })
   )
   .transform((val) => {
@@ -104,12 +112,14 @@ const SymbolNameSchema = z
       // on zod 4 we could write a template literal and remove this last transform
       tokenAddress: val.tokenAddress,
       token_decimals: val.token_decimals,
+      marketCap: val.marketCap,
+      supply: val.supply,
     }
   })
 
 const websocket = new WebSocket("wss://soltracker.pulsar.finance/ws")
 websocket.onopen = () => {
-  console.log("connected")
+  console.log("connected to websocket")
 }
 export const datafeed: IBasicDataFeed = {
   onReady: (callback) => {
@@ -142,18 +152,19 @@ export const datafeed: IBasicDataFeed = {
         url.searchParams.set("time_from", periodParams.from.toFixed(0))
         url.searchParams.set("time_to", periodParams.to.toFixed(0))
       }
-      // url.searchParams.set("market_cap", "null")
 
       const data = (await fetch(url.toString()).then((res) => res.json())) as ChartData
+
+      const multiplier = parsedSymbol.marketCap ? parsedSymbol.supply : 1
 
       onHistoryCallback(
         data.candles.map((entry) => {
           return {
             time: entry.start * 1000,
-            open: entry.open,
-            high: entry.high,
-            low: entry.low,
-            close: entry.close,
+            open: entry.open * multiplier,
+            high: entry.high * multiplier,
+            low: entry.low * multiplier,
+            close: entry.close * multiplier,
             volume: entry.volume,
           }
         }),
@@ -225,6 +236,7 @@ export const datafeed: IBasicDataFeed = {
         room: `candles:${parsedSymbol.tokenAddress}:${interval}`,
       })
     )
+    const multiplier = parsedSymbol.marketCap ? parsedSymbol.supply : 1
 
     websocket.onmessage = (event) => {
       const data = JSON.parse(event.data as string) as WebSocketMessage
@@ -233,10 +245,10 @@ export const datafeed: IBasicDataFeed = {
         if ("start" in data.data) {
           onRealtimeCallback({
             time: data.data.start * 1000,
-            open: data.data.open,
-            high: data.data.high,
-            low: data.data.low,
-            close: data.data.close,
+            open: data.data.open * multiplier,
+            high: data.data.high * multiplier,
+            low: data.data.low * multiplier,
+            close: data.data.close * multiplier,
             volume: data.data.volume,
           })
         }
