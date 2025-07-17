@@ -3,16 +3,15 @@
 import React from "react"
 import { Info, Sparkles } from "lucide-react"
 
-import usePerpsQueryState from "./_hooks/usePerpsQueryState"
+import usePerpsQueryState from "../perps/_hooks/usePerpsQueryState"
 import { useTraderInsightsQuery, useTradersQuery } from "@shotgun/hooks/perps"
 
-import FiltersMenu from "../_components/FiltersMenu"
-import { PerpsTable, TraderInsights } from "./_components"
-import FiltersSheet from "./_components/FiltersSheet"
-import FlashBuySheet from "./_components/FlashBuySheet"
-import InsightsDrawer from "./_components/InsightsDrawer"
-import PerpsCard, { SkeletonTraderCard } from "./_components/PerpsCard"
-import SortDrawer from "./_components/SortDrawer"
+import { PerpsTable, TraderInsights } from "../perps/_components"
+import FiltersSheet from "../perps/_components/FiltersSheet"
+import FlashBuySheet from "../perps/_components/FlashBuySheet"
+import InsightsDrawer from "../perps/_components/InsightsDrawer"
+import PerpsCard, { SkeletonTraderCard } from "../perps/_components/PerpsCard"
+import SortDrawer from "../perps/_components/SortDrawer"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -22,8 +21,9 @@ import { usePerpsStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import FiltersMenu from "./FiltersMenu"
 
-const PerpsPage = () => {
+const PerpsTraders = () => {
   const [{ tier, openOrders, protocols, sortBy, sortDir, page, pageSize }] = usePerpsQueryState()
 
   const isDesktop = useIsDesktop()
@@ -47,18 +47,11 @@ const PerpsPage = () => {
 
   if (isDesktop) {
     return (
-      <div className="max-w-container mx-auto flex size-full flex-col gap-2 px-6 pt-2 pb-6">
-        <div className="flex items-center justify-between py-3">
-          <h1 className="text-2xl">Discover Top Traders</h1>
-          <FeatureEnabled featureFlag="QA_TESTING">
-            <FlashBuySheet />
-          </FeatureEnabled>
-        </div>
-        <div className="flex min-h-0 flex-1 gap-3">
-          <PerpsTable query={perpsQuery} />
+      <div className="flex min-h-0 flex-1 gap-3">
+        <PerpsTable query={perpsQuery} />
 
-          <div className="flex h-full w-[363px] shrink-0 flex-col gap-3">
-            {/* <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
+        <div className="flex h-full w-[363px] shrink-0 flex-col gap-3">
+          {/* <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
                   <Filter className="stroke-muted-foreground size-4" />
@@ -66,36 +59,35 @@ const PerpsPage = () => {
                 </CardTitle>
               </CardHeader> */}
 
-            <FiltersMenu
-              defaults={PERPS_FILTERS_DEFAULTS}
-              filters={filters}
-              resetPagination={resetPagination}
-              resetFilters={resetFilters}
-              setFilter={setFilter}
-            />
-            {/* </Card> */}
+          <FiltersMenu
+            defaults={PERPS_FILTERS_DEFAULTS}
+            filters={filters}
+            resetPagination={resetPagination}
+            resetFilters={resetFilters}
+            setFilter={setFilter}
+          />
+          {/* </Card> */}
 
-            <Card title="Insights" className="min-h-0 flex-1">
-              <CardHeader>
-                <CardTitle>
-                  <Sparkles className="stroke-muted-foreground size-4" />
-                  Trader Insights
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <Info className="size-3 opacity-60" />
-                    </TooltipTrigger>
-                    <TooltipContent className="flex max-w-[330px] flex-col gap-1">
-                      <p>
-                        Trader insights breakdown and their average performance - Long VS Short. Not
-                        considering Hyperliquid.
-                      </p>
-                    </TooltipContent>
-                  </Tooltip>
-                </CardTitle>
-              </CardHeader>
-              <TraderInsights query={insightsQuery} />
-            </Card>
-          </div>
+          <Card title="Insights" className="min-h-0 flex-1">
+            <CardHeader>
+              <CardTitle>
+                <Sparkles className="stroke-muted-foreground size-4" />
+                Trader Insights
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="size-3 opacity-60" />
+                  </TooltipTrigger>
+                  <TooltipContent className="flex max-w-[330px] flex-col gap-1">
+                    <p>
+                      Trader insights breakdown and their average performance - Long VS Short. Not
+                      considering Hyperliquid.
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              </CardTitle>
+            </CardHeader>
+            <TraderInsights query={insightsQuery} />
+          </Card>
         </div>
       </div>
     )
@@ -136,4 +128,4 @@ const PerpsPage = () => {
   )
 }
 
-export default PerpsPage
+export default PerpsTraders

@@ -2,15 +2,13 @@
 
 import { TrendingUp, Zap } from "lucide-react"
 
-import useSpotQueryState from "./_hooks/useSpotQueryState"
+import useSpotQueryState from "../spot/_hooks/useSpotQueryState"
 import { useSpotsQuery } from "@shotgun/hooks/spot"
 
-import FiltersMenu from "../_components/FiltersMenu"
 import FiltersSheet from "../perps/_components/FiltersSheet"
-import FlashBuySheet from "../perps/_components/FlashBuySheet"
-import SpotCard, { SkeletonSpotCard } from "./_components/SpotCard"
-import SpotTable from "./_components/SpotTable"
-import TrendingTokensInsights from "./_components/TrendingTokensInsights"
+import SpotCard, { SkeletonSpotCard } from "../spot/_components/SpotCard"
+import SpotTable from "../spot/_components/SpotTable"
+import TrendingTokensInsights from "../spot/_components/TrendingTokensInsights"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 
@@ -20,6 +18,7 @@ import { useSpotStore } from "@shotgun/zustand"
 
 import { spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import FiltersMenu from "./FiltersMenu"
 
 const SpotTradersPage = () => {
   const [{ sortBy, sortDir, tier, page, pageSize, topTraders }] = useSpotQueryState()
@@ -43,19 +42,11 @@ const SpotTradersPage = () => {
 
   if (isDesktop) {
     return (
-      <div className="max-w-container mx-auto flex size-full flex-col gap-3 px-6 pt-2 pb-6">
-        <div className="flex items-center justify-between py-3">
-          <h1 className="text-2xl">Discover Top Traders</h1>
-          <FeatureEnabled featureFlag="QA_TESTING">
-            <FlashBuySheet />
-          </FeatureEnabled>
-        </div>
+      <div className="flex min-h-0 flex-1 gap-3">
+        <SpotTable query={spotQuery} />
 
-        <div className="flex min-h-0 flex-1 gap-3">
-          <SpotTable query={spotQuery} />
-
-          <div className="flex h-full w-[363px] shrink-0 flex-col gap-3">
-            {/* <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
+        <div className="flex h-full w-[363px] shrink-0 flex-col gap-3">
+          {/* <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
                   <Filter className="stroke-muted-foreground size-3" />
@@ -63,25 +54,24 @@ const SpotTradersPage = () => {
                 </CardTitle>
               </CardHeader> */}
 
-            <FiltersMenu
-              filters={filters}
-              resetPagination={resetPagination}
-              resetFilters={resetFilters}
-              defaults={SPOT_FILTERS_DEFAULTS}
-              setFilter={setFilter}
-            />
-            {/* </Card> */}
+          <FiltersMenu
+            filters={filters}
+            resetPagination={resetPagination}
+            resetFilters={resetFilters}
+            defaults={SPOT_FILTERS_DEFAULTS}
+            setFilter={setFilter}
+          />
+          {/* </Card> */}
 
-            <Card title="Insights" className="min-h-0 flex-1">
-              <CardHeader>
-                <CardTitle>
-                  <TrendingUp className="stroke-muted-foreground size-4" />
-                  Trending Tokens <span className="text-muted-foreground">24h</span>
-                </CardTitle>
-              </CardHeader>
-              <TrendingTokensInsights />
-            </Card>
-          </div>
+          <Card title="Insights" className="min-h-0 flex-1">
+            <CardHeader>
+              <CardTitle>
+                <TrendingUp className="stroke-muted-foreground size-4" />
+                Trending Tokens <span className="text-muted-foreground">24h</span>
+              </CardTitle>
+            </CardHeader>
+            <TrendingTokensInsights />
+          </Card>
         </div>
       </div>
     )

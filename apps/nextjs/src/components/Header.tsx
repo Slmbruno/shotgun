@@ -168,21 +168,23 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger
-                  className={cn({ "text-foreground!": startPath === "traders" })}
-                >
-                  Top Traders
-                </NavigationMenuTrigger>
+                <Link href="/traders">
+                  <NavigationMenuTrigger
+                    className={cn({ "text-foreground!": startPath === "traders" })}
+                  >
+                    Top Traders
+                  </NavigationMenuTrigger>
+                </Link>
                 <NavigationMenuContent>
                   <ul className="grid w-[190px] gap-4">
                     <li>
                       <NavigationMenuLink asChild>
-                        <Link href="/traders/spot">
+                        <Link href="/traders?traderType=Spot">
                           Spot <Coins size={16} />
                         </Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
-                        <Link href="/traders/perps" className="group! relative">
+                        <Link href="/traders?traderType=Perps" className="group! relative">
                           Perps
                           <AlignHorizontalDistributeCenter size={16} />
                         </Link>
