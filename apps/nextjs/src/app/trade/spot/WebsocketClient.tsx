@@ -29,9 +29,27 @@ type PriceUpdate = {
   price_change_24h: number
 }
 
+export type Candle = {
+  close: number
+  end: number
+  high: number
+  low: number
+  open: number
+  start: number
+  volume: number
+}
+
+export type Event = {
+  kind: "DEV_BOUGHT" | "DEV_SOLD"
+  price: number | null
+  time: number
+  volume: number | null
+}
+
 type TokenRoom = `token:${string}`
 type PriceRoom = `price:${string}`
-type Room = TokenRoom | PriceRoom
+type CandleRoom = `candles:${string}:${string}` // candles:tokenAddress:interval
+type Room = TokenRoom | PriceRoom | CandleRoom
 
 type DataRecord =
   | (Pool & { type: "pool" })
@@ -52,15 +70,69 @@ type PriceMessage = {
   data: PriceUpdate | null
 }
 
-type WebSocketMessage = DataMessage | PriceMessage
+type CandleMessage = {
+  room: CandleRoom
+  type: "data"
+  data: Candle | Event | null
+}
+
+type WebSocketMessage = DataMessage | PriceMessage | CandleMessage
 
 function isPriceMessage(data: WebSocketMessage): data is PriceMessage {
   return data.room.startsWith("price:")
 }
 
-function isDataMessage(data: WebSocketMessage): data is DataMessage {
-  return !data.room.startsWith("price:")
+function isCandleMessage(data: WebSocketMessage): data is CandleMessage {
+  return data.room.startsWith("candles:")
 }
+
+function isDataMessage(data: WebSocketMessage): data is DataMessage {
+  return !data.room.startsWith("price:") && !data.room.startsWith("candles:")
+}
+
+export interface SpotSubscription {
+  unsubscribe: () => void
+}
+
+/**
+ * TODO: See if there is a better way to handle candle subscriptions
+ * Subscription client based on hyperliquid's pattern to keep consistency on candle subscriptions
+ */
+class SpotSubscriptionClient {
+  private sendMessage: ((message: { type: string; room: string }) => void) | null = null
+  private candleCallbacks = new Map<CandleRoom, (data: Candle | Event) => void>()
+
+  setWebSocketSender(sender: (message: { type: string; room: string }) => void) {
+    this.sendMessage = sender
+  }
+
+  handleMessage(message: WebSocketMessage) {
+    if (isCandleMessage(message) && message.data) {
+      const callback = this.candleCallbacks.get(message.room)
+      callback?.(message.data)
+    }
+  }
+
+  candle(room: CandleRoom, callback: (data: Candle | Event) => void): SpotSubscription {
+    this.candleCallbacks.set(room, callback)
+
+    if (this.sendMessage) {
+      this.sendMessage({ type: "join", room })
+    }
+
+    return {
+      unsubscribe: () => {
+        this.candleCallbacks.delete(room)
+
+        if (this.sendMessage) {
+          this.sendMessage({ type: "leave", room })
+        }
+      },
+    }
+  }
+}
+
+export const subscriptionClient = new SpotSubscriptionClient()
 
 const WebSocketClientContext = createContext<{
   isLoading: boolean
@@ -91,6 +163,10 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     reconnectAttempts: 10,
   })
 
+  useEffect(() => {
+    subscriptionClient.setWebSocketSender(sendJsonMessage)
+  }, [sendJsonMessage])
+
   const handlePause = useCallback(() => {
     setIsPaused(true)
   }, [])
@@ -110,6 +186,8 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       if (isLoading) setIsLoading(false)
 
       if (!message.data) return
+
+      subscriptionClient.handleMessage(message)
 
       const tokenAddress = message.room.split(":")[1]
 
@@ -215,6 +293,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     },
     [readyState, sendJsonMessage]
   )
+
   useEffect(() => {
     subscribe(`price:${EXECUTION_SOL_ADDRESS}`)
     // favoriteAssets.forEach((asset) => {
@@ -252,5 +331,4 @@ const useWebsocketClient = () => {
 
   return context
 }
-
 export default useWebsocketClient

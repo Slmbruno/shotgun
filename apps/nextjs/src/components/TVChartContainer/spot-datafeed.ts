@@ -5,24 +5,9 @@ import type {
 } from "public/static/charting_library/charting_library"
 import { z } from "zod"
 
+import type { Candle, Event, SpotSubscription } from "~/app/trade/spot/WebsocketClient"
+import { subscriptionClient } from "~/app/trade/spot/WebsocketClient"
 import { solanaApiBaseUrl } from "~/constants"
-
-type Candle = {
-  close: number
-  end: number
-  high: number
-  low: number
-  open: number
-  start: number
-  volume: number
-}
-
-type Event = {
-  kind: "DEV_BOUGHT" | "DEV_SOLD"
-  price: number | null
-  time: number
-  volume: number | null
-}
 
 type ChartData = {
   candles: Candle[]
@@ -30,6 +15,8 @@ type ChartData = {
 }
 
 // track subscriptions with a Map to handle multiple symbols/resolutions
+const subscriptions = new Map<string, SpotSubscription>()
+
 type SHOTGUN_RESOLUTIONS =
   | "1s"
   | "5s"
@@ -69,12 +56,6 @@ const RESOLUTIONS_MAP = {
   "1W": "1w",
   "1M": "1mn",
 } as Record<ResolutionString, SHOTGUN_RESOLUTIONS>
-
-type WebSocketMessage = {
-  type: "join" | "leave" | "data"
-  room: string
-  data: Candle | Event | null
-}
 
 // override charting symbol info to make ticker non optional
 type SymbolInfo = LibrarySymbolInfo & {
@@ -117,10 +98,6 @@ export const SymbolNameSchema = z
     }
   })
 
-const websocket = new WebSocket("wss://soltracker.pulsar.finance/ws")
-websocket.onopen = () => {
-  console.log("connected to websocket")
-}
 export const datafeed: IBasicDataFeed = {
   onReady: (callback) => {
     callback({
@@ -226,37 +203,31 @@ export const datafeed: IBasicDataFeed = {
     }
   },
 
-  subscribeBars: (symbolInfo: SymbolInfo, resolution, onRealtimeCallback) => {
+  subscribeBars: (symbolInfo: SymbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
     const parsedSymbol = SymbolNameSchema.parse(symbolInfo.name)
     const interval = RESOLUTIONS_MAP[resolution]
-
-    websocket.send(
-      JSON.stringify({
-        type: "join",
-        room: `candles:${parsedSymbol.tokenAddress}:${interval}`,
-      })
-    )
     const multiplier = parsedSymbol.marketCap ? parsedSymbol.supply : 1
 
-    websocket.onmessage = (event) => {
-      const data = JSON.parse(event.data as string) as WebSocketMessage
-
-      if (data.type === "data" && data.data) {
-        if ("start" in data.data) {
+    const subscription = subscriptionClient.candle(
+      `candles:${parsedSymbol.tokenAddress}:${interval}`,
+      (data) => {
+        if ("start" in data) {
           onRealtimeCallback({
-            time: data.data.start * 1000,
-            open: data.data.open * multiplier,
-            high: data.data.high * multiplier,
-            low: data.data.low * multiplier,
-            close: data.data.close * multiplier,
-            volume: data.data.volume,
+            time: data.start * 1000,
+            open: data.open * multiplier,
+            high: data.high * multiplier,
+            low: data.low * multiplier,
+            close: data.close * multiplier,
+            volume: data.volume,
           })
         }
       }
-    }
+    )
+
+    subscriptions.set(listenerGuid, subscription)
   },
-  unsubscribeBars() {
-    websocket.send(JSON.stringify({ type: "leave" }))
+  unsubscribeBars: (listenerGuid: string) => {
+    void subscriptions.get(listenerGuid)?.unsubscribe()
   },
   searchSymbols: () => {
     return
