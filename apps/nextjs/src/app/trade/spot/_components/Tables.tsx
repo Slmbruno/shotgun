@@ -51,7 +51,7 @@ const Tables = ({ token }: Props) => {
   }
 
   return (
-    <TableWrapper className="flex min-h-0 flex-1 flex-col">
+    <TableWrapper className="flex h-[700px] flex-col">
       <div className="flex items-center justify-between border-b">
         <MainTab
           role="perps-trader-tab"

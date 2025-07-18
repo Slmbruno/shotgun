@@ -152,290 +152,302 @@ function SpotTradingPageInner() {
   }
 
   return (
-    <div className="flex size-full flex-col">
+    <div>
       {favoriteAssets.length > 0 && <WatchlistBar />}
 
       <div className="relative flex size-full gap-1 overflow-y-auto p-1">
-        <section id="left" className="flex max-h-screen flex-1 flex-col gap-1 overflow-auto">
-          <Card className="scrollbar-hide flex w-full items-center justify-between overflow-x-scroll p-2">
-            <div className="flex items-center gap-10">
-              <AssetDialogPopover selectedTab={TraderType.SPOT}>
-                <div className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
-                  <div className="relative size-10">
-                    <Image
-                      src={token?.metadata.image ?? undefined}
-                      alt=""
-                      width={36}
-                      height={36}
-                      className="absolute-center size-9 rounded-full border"
-                    />
-                    {token?.pool.market && (
-                      <>
-                        <CurveIndicator
-                          size={40}
-                          opacity={0.6}
-                          borderSize={3}
-                          colors={marketColorMap[token.pool.market]}
-                          percent={token.pool.curve_percent}
-                        />
+        <section id="left" className="flex flex-1 flex-col gap-1 overflow-auto">
+          <div className="flex flex-col gap-1">
+            <Card className="scrollbar-hide flex w-full items-center justify-between overflow-x-scroll p-2">
+              <div className="flex items-center gap-10">
+                <AssetDialogPopover selectedTab={TraderType.SPOT}>
+                  <div className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
+                    <div className="relative size-10">
+                      <Image
+                        src={token?.metadata.image ?? undefined}
+                        alt=""
+                        width={36}
+                        height={36}
+                        className="absolute-center size-9 rounded-full border"
+                      />
+                      {token?.pool.market && (
+                        <>
+                          <CurveIndicator
+                            size={40}
+                            opacity={0.6}
+                            borderSize={3}
+                            colors={marketColorMap[token.pool.market]}
+                            percent={token.pool.curve_percent}
+                          />
 
-                        <Image
-                          alt=""
-                          src={marketImageMap[token.pool.market]}
-                          className="absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
-                        />
-                      </>
-                    )}
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 whitespace-nowrap">
-                      <p className="text-base font-medium">{token?.metadata.symbol}</p>
-                      <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
-                      <CopyButton text={tokenAddress} size={12} />
+                          <Image
+                            alt=""
+                            src={marketImageMap[token.pool.market]}
+                            className="absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
+                          />
+                        </>
+                      )}
                     </div>
-                    <div className="flex items-center gap-2">
-                      <p className="text-positive-foreground">
-                        {getTimeDifference(Number(token?.metadata.created_time))}
-                      </p>
-                      <div className="flex items-center gap-1.5">
-                        <a
-                          onClick={(e) => e.stopPropagation()}
-                          target="_blank"
-                          rel="noopener,noreferer"
-                          href={`https://pump.fun/coin/${tokenAddress}`}
-                        >
-                          <Pill className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                        </a>
-                        {token?.metadata.twitter && (
+
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-1.5 whitespace-nowrap">
+                        <p className="text-base font-medium">{token?.metadata.symbol}</p>
+                        <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
+                        <CopyButton text={tokenAddress} size={12} />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <p className="text-positive-foreground">
+                          {getTimeDifference(Number(token?.metadata.created_time))}
+                        </p>
+                        <div className="flex items-center gap-1.5">
                           <a
                             onClick={(e) => e.stopPropagation()}
                             target="_blank"
                             rel="noopener,noreferer"
-                            href={token.metadata.twitter}
+                            href={`https://pump.fun/coin/${tokenAddress}`}
                           >
-                            <Image
-                              src="/X.svg"
-                              alt=""
-                              width={16}
-                              height={16}
-                              className="stroke-muted-foreground hover:stroke-foreground size-2.5"
-                            />
+                            <Pill className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
                           </a>
-                        )}
-                        {token?.metadata.telegram && (
+                          {token?.metadata.twitter && (
+                            <a
+                              onClick={(e) => e.stopPropagation()}
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              href={token.metadata.twitter}
+                            >
+                              <Image
+                                src="/X.svg"
+                                alt=""
+                                width={16}
+                                height={16}
+                                className="stroke-muted-foreground hover:stroke-foreground size-2.5"
+                              />
+                            </a>
+                          )}
+                          {token?.metadata.telegram && (
+                            <a
+                              onClick={(e) => e.stopPropagation()}
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              href={token.metadata.telegram}
+                            >
+                              <Telescope className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                            </a>
+                          )}
+                          {token?.metadata.website && (
+                            <a
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              href={token.metadata.website}
+                            >
+                              <Globe className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                            </a>
+                          )}
+
                           <a
                             onClick={(e) => e.stopPropagation()}
                             target="_blank"
                             rel="noopener,noreferer"
-                            href={token.metadata.telegram}
+                            className="text-muted-foreground! group group-hover:text-foreground! flex items-center text-xs"
+                            href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
                           >
-                            <Telescope className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                            <Search className="group-hover:stroke-foreground size-2.5" /> CA
                           </a>
-                        )}
-                        {token?.metadata.website && (
-                          <a target="_blank" rel="noopener,noreferer" href={token.metadata.website}>
-                            <Globe className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                          </a>
-                        )}
-
-                        <a
-                          onClick={(e) => e.stopPropagation()}
-                          target="_blank"
-                          rel="noopener,noreferer"
-                          className="text-muted-foreground! group group-hover:text-foreground! flex items-center text-xs"
-                          href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
-                        >
-                          <Search className="group-hover:stroke-foreground size-2.5" /> CA
-                        </a>
+                        </div>
                       </div>
                     </div>
+
+                    <ChevronDown />
                   </div>
+                </AssetDialogPopover>
 
-                  <ChevronDown />
-                </div>
-              </AssetDialogPopover>
-
-              <div className="flex items-center gap-5">
-                <div className="text-xs">
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                        MCap
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-[300px]">Market Capitalization</TooltipContent>
-                  </Tooltip>
-
-                  <p className="font-medium">
-                    {formatCurrency(token?.pool.market_cap, { abbreviate: true })}
-                  </p>
-                </div>
-
-                <div className="text-xs">
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                        Price
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-[300px]">Token Price</TooltipContent>
-                  </Tooltip>
-                  <p className="font-medium">
-                    {formatCurrency(token?.pool.price, { abbreviate: true, precision: 4 })}
-                  </p>
-                </div>
-
-                <div className="text-xs">
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                        Liquidity
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-[300px]">
-                      Total liquidity in the pool
-                    </TooltipContent>
-                  </Tooltip>
-                  <p
-                    className={cn(
-                      "font-medium",
-                      token?.pool.liquidity && token.pool.liquidity < 5_000
-                        ? "text-alert-foreground"
-                        : "text-foreground"
-                    )}
-                  >
-                    {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
-                  </p>
-                </div>
-
-                <div className="text-xs">
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                        Supply
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-[300px]">
-                      Total Supply of the token
-                    </TooltipContent>
-                  </Tooltip>
-                  <p className="font-medium">
-                    {formatCurrency(token?.pool.supply, { abbreviate: true })}
-                  </p>
-                </div>
-
-                <div className="text-xs">
-                  <p className="text-muted-foreground whitespace-nowrap opacity-60">
-                    Global Fees Paid
-                  </p>
-                  <div className="flex items-center gap-1 font-medium">
-                    <Image
-                      src="/Solana.svg"
-                      alt=""
-                      width={12}
-                      height={12}
-                      className="size-3 shrink-0 rounded-full border"
-                    />
-                    {formatAmount(token?.pool.global_fees, { abbreviate: true })}
-                  </div>
-                </div>
-
-                {token?.pool.curve_percent !== 100 && (
+                <div className="flex items-center gap-5">
                   <div className="text-xs">
                     <Tooltip>
                       <TooltipTrigger>
                         <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                          B. Curve
+                          MCap
                         </div>
                       </TooltipTrigger>
                       <TooltipContent className="max-w-[300px]">
-                        Bonding Curve Percentage
+                        Market Capitalization
+                      </TooltipContent>
+                    </Tooltip>
+
+                    <p className="font-medium">
+                      {formatCurrency(token?.pool.market_cap, { abbreviate: true })}
+                    </p>
+                  </div>
+
+                  <div className="text-xs">
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                          Price
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">Token Price</TooltipContent>
+                    </Tooltip>
+                    <p className="font-medium">
+                      {formatCurrency(token?.pool.price, { abbreviate: true, precision: 4 })}
+                    </p>
+                  </div>
+
+                  <div className="text-xs">
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                          Liquidity
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        Total liquidity in the pool
+                      </TooltipContent>
+                    </Tooltip>
+                    <p
+                      className={cn(
+                        "font-medium",
+                        token?.pool.liquidity && token.pool.liquidity < 5_000
+                          ? "text-alert-foreground"
+                          : "text-foreground"
+                      )}
+                    >
+                      {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
+                    </p>
+                  </div>
+
+                  <div className="text-xs">
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                          Supply
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-[300px]">
+                        Total Supply of the token
                       </TooltipContent>
                     </Tooltip>
                     <p className="font-medium">
-                      <Cell value={token?.pool.curve_percent} percentage colorCoded={false} />
+                      {formatCurrency(token?.pool.supply, { abbreviate: true })}
                     </p>
                   </div>
-                )}
 
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="ml-1 flex items-center gap-1.5 font-medium">
-                      <Crown className="stroke-alert-foreground size-4" />
-                      {isDevInfoLoading ? (
-                        <Skeleton className="h-4 w-4" />
-                      ) : (
-                        <p>{devInfo?.migrated}</p>
-                      )}
+                  <div className="text-xs">
+                    <p className="text-muted-foreground whitespace-nowrap opacity-60">
+                      Global Fees Paid
+                    </p>
+                    <div className="flex items-center gap-1 font-medium">
+                      <Image
+                        src="/Solana.svg"
+                        alt=""
+                        width={12}
+                        height={12}
+                        className="size-3 shrink-0 rounded-full border"
+                      />
+                      {formatAmount(token?.pool.global_fees, { abbreviate: true })}
                     </div>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>Dev Migrations</p>
-                  </TooltipContent>
-                </Tooltip>
+                  </div>
+
+                  {token?.pool.curve_percent !== 100 && (
+                    <div className="text-xs">
+                      <Tooltip>
+                        <TooltipTrigger>
+                          <div className="text-muted-foreground underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                            B. Curve
+                          </div>
+                        </TooltipTrigger>
+                        <TooltipContent className="max-w-[300px]">
+                          Bonding Curve Percentage
+                        </TooltipContent>
+                      </Tooltip>
+                      <p className="font-medium">
+                        <Cell value={token?.pool.curve_percent} percentage colorCoded={false} />
+                      </p>
+                    </div>
+                  )}
+
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <div className="ml-1 flex items-center gap-1.5 font-medium">
+                        <Crown className="stroke-alert-foreground size-4" />
+                        {isDevInfoLoading ? (
+                          <Skeleton className="h-4 w-4" />
+                        ) : (
+                          <p>{devInfo?.migrated}</p>
+                        )}
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Dev Migrations</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+
+                <FeatureEnabled featureFlag="DEV_ENV">
+                  <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
+                    <Share className="size-4" />
+                    <p className="whitespace-nowrap">Share PnL</p>
+                  </div>
+                </FeatureEnabled>
               </div>
 
-              <FeatureEnabled featureFlag="DEV_ENV">
-                <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
-                  <Share className="size-4" />
-                  <p className="whitespace-nowrap">Share PnL</p>
-                </div>
-              </FeatureEnabled>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => {
-                  void navigator.clipboard.writeText(window.location.href)
-                  toast.success("Copied to clipboard")
-                }}
-              >
-                <Share2 className="stroke-muted-foreground size-6" />
-              </Button>
-              <Button variant="ghost" size="icon" onClick={handleClick}>
-                <Star
-                  className={cn(
-                    "size-6",
-                    isFavorite
-                      ? "stroke-primary"
-                      : "stroke-muted-foreground hover:stroke-foreground"
-                  )}
-                />
-              </Button>
-
-              <FeatureEnabled featureFlag="DEV_ENV">
-                <Button variant="ghost" size="icon">
-                  <Settings2 className="size-6 stroke-red-500" />
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(window.location.href)
+                    toast.success("Copied to clipboard")
+                  }}
+                >
+                  <Share2 className="stroke-muted-foreground size-6" />
                 </Button>
-              </FeatureEnabled>
-            </div>
-          </Card>
+                <Button variant="ghost" size="icon" onClick={handleClick}>
+                  <Star
+                    className={cn(
+                      "size-6",
+                      isFavorite
+                        ? "stroke-primary"
+                        : "stroke-muted-foreground hover:stroke-foreground"
+                    )}
+                  />
+                </Button>
 
-          {/* 890 is somewhat of a magic number here which represents the entries orderbook is displaying without scrolling */}
-          <ResizableDiv initialHeight={550} minHeight={200} maxHeight={890} persistKey="trade-spot">
-            <div className="flex h-full gap-1 pb-2">
-              <Card className="flex-1">
-                {isTokenLoading ? (
-                  <Loader contained />
-                ) : (
-                  token && (
-                    <TVChartContainer
-                      spot
-                      symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.metadata.decimals}:${true}:${token.pool.supply}`}
-                    />
-                  )
-                )}
-              </Card>
+                <FeatureEnabled featureFlag="DEV_ENV">
+                  <Button variant="ghost" size="icon">
+                    <Settings2 className="size-6 stroke-red-500" />
+                  </Button>
+                </FeatureEnabled>
+              </div>
+            </Card>
 
-              <Card>
-                <TradesPanel />
-              </Card>
-            </div>
-          </ResizableDiv>
+            {/* 890 is somewhat of a magic number here which represents the entries orderbook is displaying without scrolling */}
+            <ResizableDiv
+              initialHeight={550}
+              minHeight={200}
+              maxHeight={890}
+              persistKey="trade-spot"
+            >
+              <div className="flex h-full gap-1 pb-2">
+                <Card className="flex-1">
+                  {isTokenLoading ? (
+                    <Loader contained />
+                  ) : (
+                    token && (
+                      <TVChartContainer
+                        spot
+                        symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.metadata.decimals}:${true}:${token.pool.supply}`}
+                      />
+                    )
+                  )}
+                </Card>
 
+                <Card>
+                  <TradesPanel />
+                </Card>
+              </div>
+            </ResizableDiv>
+          </div>
           <Tables />
         </section>
 
