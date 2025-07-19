@@ -1,5 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import SharePnLDialog from "../../../_components/SharePnLDialog"
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import MinMaxPopver from "~/components/MinMaxPopver"
@@ -147,14 +148,25 @@ export const columns = [
   columnHelper.display({
     id: "Actions",
     cell: ({ row }) => (
-      <BuyCell
-        pageKey={TPageKey.SPOT_ADDRESS}
-        token={{
-          address: row.original.token_address,
-          symbol: row.original.token?.symbol ?? "",
-          decimals: row.original.decimals,
-        }}
-      />
+      <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
+        <BuyCell
+          pageKey={TPageKey.SPOT_ADDRESS}
+          token={{
+            address: row.original.token_address,
+            symbol: row.original.token?.symbol ?? "",
+            decimals: row.original.decimals,
+          }}
+        />
+        <SharePnLDialog
+          data={{
+            pnl: row.original.realized,
+            roi: row.original.roi,
+            bought: row.original.avgBuy,
+            sold: row.original.avgSell,
+            leverage: null,
+          }}
+        />
+      </div>
     ),
   }),
 ]

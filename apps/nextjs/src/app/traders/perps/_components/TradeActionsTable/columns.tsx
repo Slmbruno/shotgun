@@ -118,12 +118,12 @@ export const columns = [
     id: "Coll. Delta",
     enableSorting: false,
     header: () => <MinMaxPopver title="Coll. Delta" />,
-    cell: ({ row }) => <p>{formatAmount(row.original.collateral_delta, { signal: true })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.collateral_delta, { signed: true })}</p>,
   }),
   columnHelper.accessor("size_delta", {
     enableSorting: false,
     header: () => <MinMaxPopver title="Size Delta" />,
-    cell: ({ row }) => <p>{formatAmount(row.original.size_delta, { signal: true })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.size_delta, { signed: true })}</p>,
   }),
   columnHelper.display({
     header: "Copied By",

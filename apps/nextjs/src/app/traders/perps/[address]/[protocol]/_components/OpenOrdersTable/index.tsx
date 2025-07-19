@@ -187,8 +187,10 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                   sortDir={sortDir}
                   onSortClick={() => onHeaderClick(header.id)}
                   className={cn({
-                    "flex-[1.5]": header.id === "Asset" || header.id === "Type",
-                    "flex-[3]": header.id !== "Asset" && header.id !== "Type",
+                    "flex-[1.5]":
+                      header.id === "Asset" || header.id === "Type" || header.id === "Share",
+                    "flex-[3]":
+                      header.id !== "Asset" && header.id !== "Type" && header.id !== "Share",
                     // ["justify-end"]: header.id !== "Unr. PnL" && header.id !== "Entry Price",
                   })}
                 />

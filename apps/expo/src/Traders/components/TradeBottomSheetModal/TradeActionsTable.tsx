@@ -70,7 +70,7 @@ const TradeActionsTable = () => {
                     <ActionsCell action={tradeAction} />
                   </TableCell>
                   <TableCell style={{ width: columnWidths[2] }}>
-                    <Text>{formatAmount(tradeAction.collateral_delta, { signal: true })}</Text>
+                    <Text>{formatAmount(tradeAction.collateral_delta, { signed: true })}</Text>
                   </TableCell>
                 </TableRow>
               )

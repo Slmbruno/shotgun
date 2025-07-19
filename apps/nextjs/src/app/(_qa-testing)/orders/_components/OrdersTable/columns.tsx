@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Skull } from "lucide-react"
 
+import SharePnLDialog from "~/app/traders/spot/_components/SharePnLDialog"
 import { DateHeader } from "~/components/DateHeader"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, DateCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
@@ -86,9 +87,25 @@ export const columns = [
       </div>
     ),
   }),
-
   columnHelper.display({
     header: "Fills",
     cell: ({ row }) => <p>{row.original.fills}</p>,
+  }),
+  columnHelper.display({
+    header: "Share",
+    cell: ({ row }) => (
+      <div onClick={(e) => e.stopPropagation()}>
+        <SharePnLDialog
+          data={{
+            pnl: row.original.realised_pnl ?? 0,
+            roi: row.original.roi ?? 0,
+            bought: row.original.size,
+            leverage: row.original.leverage,
+            sold: row.original.size,
+            type: row.original.is_long ? "long" : "short",
+          }}
+        />
+      </div>
+    ),
   }),
 ]

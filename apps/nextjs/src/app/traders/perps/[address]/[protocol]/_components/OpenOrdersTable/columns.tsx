@@ -26,12 +26,6 @@ export const columns = [
       </Badge>
     ),
   }),
-  // columnHelper.display({
-  //   header: "Protocol",
-  //   cell: ({ row }) => (
-  //     <Image className="size-4 rounded-full" alt="" src={PERPS_PROTOCOLS[row.original.protocol].image} />
-  //   ),
-  // }),
   columnHelper.accessor("size", {
     id: "Size",
     header: () => <MinMaxPopver title="Size" />,

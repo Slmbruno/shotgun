@@ -16,7 +16,7 @@ export const formatAddress = (address: string, addressCap?: number) => {
 interface FormatOptions {
   decimals?: number
   abbreviate?: boolean
-  signal?: boolean
+  signed?: boolean
   absolute?: boolean
   precision?: number
 }
@@ -27,7 +27,7 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
   const numberValue = Number(value)
   const absValue = Math.abs(numberValue)
 
-  const prefix = numberValue < 0 && !options?.absolute ? "-" : options?.signal ? "+" : ""
+  const prefix = numberValue < 0 && !options?.absolute ? "-" : options?.signed ? "+" : ""
 
   if (options?.abbreviate && absValue >= 1_000) {
     return prefix + abbreviate(absValue, options.decimals)

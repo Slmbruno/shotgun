@@ -8,6 +8,7 @@ import useCurrenciesApi from "./useCurrenciesApi"
 interface FormatCurrencyOptions {
   abbreviate?: boolean
   decimals?: number
+  signed?: boolean
   precision?: number
 }
 
@@ -40,9 +41,13 @@ const useCurrencyFormatter = () => {
 
       const numberValue = switchCurrencies(value)
 
-      const sign = numberValue < 0 ? "-" : ""
+      const sign = numberValue < 0 ? "-" : options?.signed ? "+" : ""
 
-      const formattedValue = formatAmount(numberValue, { ...options, absolute: true })
+      const formattedValue = formatAmount(numberValue, {
+        ...options,
+        absolute: true,
+        signed: false,
+      })
 
       return sign + prefix + formattedValue + suffix
     },
