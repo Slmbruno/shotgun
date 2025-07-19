@@ -48,7 +48,28 @@ const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
       })
     )
 
-    return localDailyPnlHistoryMap
+    // purpose of the code above is to remove duplicates from same day
+    const dailyTotalEntries = Array.from(localDailyPnlHistoryMap.entries())
+
+    return new Map(
+      Object.entries(data?.timeseries ?? {}).map((entry) => {
+        const dateKey = parseDate(new Date(Number(entry[0]) * 1000))
+
+        let closestValue = 0
+
+        dailyTotalEntries.some(([key, value]) => {
+          if (key !== dateKey) {
+            closestValue = value
+            return false
+          }
+
+          // stop loop
+          return true
+        })
+
+        return [dateKey, Number(entry[1]) - closestValue]
+      })
+    )
   }, [data?.timeseries])
 
   return (
