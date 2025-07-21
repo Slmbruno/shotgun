@@ -115,7 +115,7 @@ export const CustomCalendar = ({
   const [selectedMonth, setSelectedMonth] = useState(new Date())
 
   return (
-    <div className="w-full">
+    <div className="flex h-full w-full flex-col">
       <div className="flex justify-between px-4 py-3">
         <h2 className="text-lg font-semibold">PnL Calendar</h2>
       </div>
@@ -157,7 +157,7 @@ export const CustomCalendar = ({
         }}
       />
 
-      <div className="flex items-center justify-between px-4 py-3">
+      <div className="mt-auto flex items-center justify-between px-4 py-3">
         <p className="text-muted-foreground rounded-md border px-2 py-1 text-sm">
           Best Positive Streak in {format(selectedMonth, "MMMM yyyy")}:{" "}
           <span className="text-foreground">
