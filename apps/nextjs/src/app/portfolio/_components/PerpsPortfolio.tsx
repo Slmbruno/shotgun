@@ -1,9 +1,10 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
+import Image from "next/image"
 import { useQuery } from "@tanstack/react-query"
 import { format, formatDate, isToday } from "date-fns"
-import { CalendarIcon } from "lucide-react"
+import { CalendarIcon, ChevronLeft, ChevronRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
@@ -31,75 +32,141 @@ const parseDate = (date: Date) => {
 type CustomDayProps = {
   date: Date
   value: number | null
+  isTopPnl: boolean
 }
 
 /**
  * Custom day content: replaces the default number with custom JSX
  */
-const CustomDay = ({ date, value }: CustomDayProps) => {
+const CustomDay = ({ date, value, isTopPnl }: CustomDayProps) => {
   const dayNumber = format(date, "d")
 
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
     <div
-      className={cn("relative h-full p-4", {
-        "bg-destructive/5": value && value < 0,
-        "bg-positive/5": value && value > 0,
+      className={cn("relative h-full rounded p-1", {
+        "bg-destructive/[0.04]": value && value < 0,
+        "bg-destructive/[0.08]": value && value < -250,
+        "bg-destructive/[0.16]": value && value < -1_500,
+        "bg-positive/[0.04]": value && value > 0,
+        "bg-positive/[0.08]": value && value > 250,
+        "bg-positive/[0.16]": value && value > 1_500,
+        "bg-alert/[0.16]": isTopPnl,
       })}
     >
       <span
-        className={`text-xs ${isToday(date) ? "text-foreground font-bold" : "text-muted-foreground"}`}
+        className={cn("text-xs opacity-30", {
+          "text-muted-foreground": value === 0,
+          "text-destructive/80": value && value < 0,
+          "text-positive/80": value && value > 0,
+          "text-foreground font-bold": isToday(date),
+          "text-alert": isTopPnl,
+        })}
       >
         {dayNumber}
       </span>
-      {value && (
+
+      {value ? (
         <div
           className={cn(
             "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] font-mono text-sm font-medium",
             {
-              "text-destructive": value < 0,
-              "text-primary": value > 0,
+              "text-muted-foreground": value === 0,
+              "text-destructive/80": value < 0,
+              "text-destructive/90": value < -250,
+              "text-destructive": value < -1_500,
+              "text-positive/80": value > 0,
+              "text-positive/90": value > 250,
+              "text-positive": value > 1_500,
+              "text-alert": isTopPnl,
             }
           )}
         >
-          {formatCurrency(value, { abbreviate: true })}
+          {formatCurrency(value, { abbreviate: true, signed: true, precision: 2 })}
+        </div>
+      ) : (
+        <div
+          className={cn(
+            "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] font-mono text-sm font-medium text-[#838790]"
+          )}
+        >
+          0
         </div>
       )}
     </div>
   )
 }
 
-export const CustomCalendar = ({ events }: { events?: Map<string, number> }) => {
+export const CustomCalendar = ({
+  events,
+  monthStreak,
+  firstMonth,
+  lastMonth,
+}: {
+  events: Map<string, { value: number; isTopPnl: boolean }>
+  monthStreak: Map<number, { currStreak: number; maxStreak: number }>
+  firstMonth: Date
+  lastMonth: Date
+}) => {
   // this is used just to conditional render the day component
   // showOutsideDays doesn't work with a custom day component apparently
-  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth())
+
+  const [selectedMonth, setSelectedMonth] = useState(new Date())
 
   return (
-    <div className="mx-auto p-4">
-      <h2 className="mb-4 text-lg font-semibold">PnL Calendar</h2>
+    <div className="w-full">
+      <div className="flex justify-between px-4 py-3">
+        <h2 className="text-lg font-semibold">PnL Calendar</h2>
+      </div>
       <Calendar
+        month={selectedMonth}
+        fromMonth={firstMonth}
+        toMonth={lastMonth}
         mode="single"
-        onMonthChange={(date) => setSelectedMonth(date.getMonth())}
+        onMonthChange={(date) => setSelectedMonth(date)}
         classNames={{
-          head_cell: "w-[100px] p-0",
+          head_cell: "w-[88px] p-0 text-muted-foreground px-6 py-3",
+          head_row: "flex gap-1 border-b w-full",
           table: "w-auto border-separate border-spacing-2",
           day: "p-0",
-          cell: "w-[100px] h-[100px] p-0",
-          row: "flex",
+          cell: "w-[88px] h-[68px] p-0 my-0.5",
+          row: "grid grid-cols-7 gap-1",
+          tbody: "p-4",
         }}
         components={{
           Day: (props) => {
-            if (props.date.getMonth() !== selectedMonth) {
+            if (props.date.getMonth() !== selectedMonth.getMonth()) {
               return null
             }
 
             return (
-              <CustomDay date={props.date} value={events?.get(parseDate(props.date)) ?? null} />
+              <CustomDay
+                date={props.date}
+                value={events.get(parseDate(props.date))?.value ?? null}
+                isTopPnl={events.get(parseDate(props.date))?.isTopPnl ?? false}
+              />
             )
           },
+          IconLeft: ({ className, ...props }) => (
+            <ChevronLeft className={cn("size-4 shrink-0", className)} {...props} />
+          ),
+          IconRight: ({ className, ...props }) => (
+            <ChevronRight className={cn("size-4 shrink-0", className)} {...props} />
+          ),
         }}
       />
+
+      <div className="flex items-center justify-between px-4 py-3">
+        <p className="text-muted-foreground rounded-md border px-2 py-1 text-sm">
+          Best Positive Streak in {format(selectedMonth, "MMMM yyyy")}:{" "}
+          <span className="text-foreground">
+            {monthStreak.get(selectedMonth.getMonth())?.maxStreak} days
+          </span>
+        </p>
+
+        <Image src="/Powered-by-Shotgun.svg" alt="poweredy" width={209} height={24} />
+      </div>
     </div>
   )
 }
@@ -294,7 +361,7 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     )
   }, [relevantDataSet, selectedChartTier])
 
-  const dailyPnlMap = useMemo(() => {
+  const { dailyPnlMap, monthStreaks, firstMonth, lastMonth } = useMemo(() => {
     const localDailyPnlHistoryMap = new Map(
       perpsPortfolioQuery.data?.[7][1].pnlHistory.map((entry) => {
         const dateKey = parseDate(new Date(entry[0]))
@@ -306,27 +373,82 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     // purpose of the code above is to remove duplicates from same day
     const dailyTotalEntries = Array.from(localDailyPnlHistoryMap.entries())
 
-    return new Map(
-      perpsPortfolioQuery.data?.[7][1].pnlHistory.map((entry) => {
-        const dateKey = parseDate(new Date(entry[0]))
+    const dailyPnL: [string, number][] = []
+    const topPnlMap = new Map<number, { day: number; value: number }>()
+    const monthStreaks = new Map<number, { currStreak: number; maxStreak: number }>()
 
-        let closestValue = 0
+    perpsPortfolioQuery.data?.[7][1].pnlHistory.forEach((entry) => {
+      const dateKey = parseDate(new Date(entry[0]))
 
-        dailyTotalEntries.some(([key, value]) => {
-          if (key !== dateKey) {
-            closestValue = value
-            return false
-          }
+      let closestValue = 0
 
-          // stop loop
-          return true
-        })
+      dailyTotalEntries.some(([key, value]) => {
+        if (key !== dateKey) {
+          closestValue = value
+          return false
+        }
 
-        return [dateKey, Number(entry[1]) - closestValue]
+        // stop loop
+        return true
       })
-    )
-  }, [perpsPortfolioQuery.data])
 
+      const dayPnL = Number(entry[1]) - closestValue
+
+      const month = dateKey.split("-")[1]
+
+      if (dayPnL > 0) {
+        const updatedCurrStreak = (monthStreaks.get(Number(month))?.currStreak ?? 0) + 1
+
+        const updatedMaxStreak = Math.max(
+          updatedCurrStreak,
+          monthStreaks.get(Number(month))?.maxStreak ?? 0
+        )
+
+        monthStreaks.set(Number(month), {
+          currStreak: updatedCurrStreak,
+          maxStreak: updatedMaxStreak,
+        })
+      } else {
+        monthStreaks.set(Number(month), {
+          currStreak: 0,
+          maxStreak: monthStreaks.get(Number(month))?.maxStreak ?? 0,
+        })
+      }
+
+      const currentMonthValue = topPnlMap.get(Number(month))
+
+      if (!currentMonthValue || currentMonthValue.value < dayPnL) {
+        topPnlMap.set(Number(month), {
+          day: Number(dateKey.split("-")[2]),
+          value: dayPnL,
+        })
+      }
+
+      dailyPnL.push([dateKey, dayPnL])
+    })
+
+    return {
+      dailyPnlMap: new Map(
+        dailyPnL.map(([date, pnl]) => [
+          date,
+          { value: pnl, isTopPnl: topPnlMap.get(Number(date.split("-")[1]))?.value === pnl },
+        ])
+      ),
+      monthStreaks,
+      firstMonth: new Date(Number(perpsPortfolioQuery.data?.[7][1].pnlHistory[0]?.[0])),
+      lastMonth: new Date(
+        Number(
+          perpsPortfolioQuery.data?.[7][1].pnlHistory[
+            perpsPortfolioQuery.data[7][1].pnlHistory.length - 1
+          ]?.[0]
+        )
+      ),
+    }
+  }, [perpsPortfolioQuery.data])
+  console.log("dailyPnlMap", dailyPnlMap)
+  console.log("monthStreaks", monthStreaks)
+  console.log("firstMonth", firstMonth)
+  console.log("lastMonth", lastMonth)
   return (
     <div>
       <div className="mb-5 flex justify-between">
@@ -337,9 +459,14 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
               <CalendarIcon className="size-4" />
             </button>
           </DialogTrigger>
-          <DialogContent className="max-w-[800px]">
+          <DialogContent className="max-w-[669px]">
             <DialogTitle className="sr-only">PnL Calendar</DialogTitle>
-            <CustomCalendar events={dailyPnlMap} />
+            <CustomCalendar
+              events={dailyPnlMap}
+              monthStreak={monthStreaks}
+              firstMonth={firstMonth}
+              lastMonth={lastMonth}
+            />
           </DialogContent>
         </Dialog>
       </div>

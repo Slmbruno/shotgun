@@ -40,7 +40,7 @@ const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
     return mapTimeSeriesData(Object.entries(data?.timeseries ?? {}))
   }, [data?.timeseries])
 
-  const dailyPnlMap = useMemo(() => {
+  const { dailyPnlMap, monthStreaks, firstMonth, lastMonth } = useMemo(() => {
     const localDailyPnlHistoryMap = new Map(
       Object.entries(data?.timeseries ?? {}).map(([date, pnl]) => {
         const dateKey = parseDate(new Date(Number(date) * 1000))
@@ -48,28 +48,75 @@ const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
       })
     )
 
-    // purpose of the code above is to remove duplicates from same day
     const dailyTotalEntries = Array.from(localDailyPnlHistoryMap.entries())
 
-    return new Map(
-      Object.entries(data?.timeseries ?? {}).map((entry) => {
-        const dateKey = parseDate(new Date(Number(entry[0]) * 1000))
+    const dailyPnL: [string, number][] = []
 
-        let closestValue = 0
+    const topPnlMap = new Map<number, { day: number; value: number }>()
+    const monthStreaks = new Map<number, { currStreak: number; maxStreak: number }>()
 
-        dailyTotalEntries.some(([key, value]) => {
-          if (key !== dateKey) {
-            closestValue = value
-            return false
-          }
+    for (const [dateKey, pnl] of dailyTotalEntries) {
+      const month = dateKey.split("-")[1]
 
-          // stop loop
-          return true
-        })
+      let closestValue = 0
 
-        return [dateKey, Number(entry[1]) - closestValue]
+      dailyTotalEntries.some(([key, value]) => {
+        if (key !== dateKey) {
+          closestValue = value
+          return false
+        }
+
+        return true
       })
-    )
+
+      const dayPnL = Number(pnl) - closestValue
+
+      if (dayPnL > 0) {
+        const updatedCurrStreak = (monthStreaks.get(Number(month))?.currStreak ?? 0) + 1
+
+        const updatedMaxStreak = Math.max(
+          updatedCurrStreak,
+          monthStreaks.get(Number(month))?.maxStreak ?? 0
+        )
+
+        monthStreaks.set(Number(month), {
+          currStreak: updatedCurrStreak,
+          maxStreak: updatedMaxStreak,
+        })
+      } else {
+        monthStreaks.set(Number(month), {
+          currStreak: 0,
+          maxStreak: monthStreaks.get(Number(month))?.maxStreak ?? 0,
+        })
+      }
+
+      const currentMonthValue = topPnlMap.get(Number(month))
+
+      if (!currentMonthValue || currentMonthValue.value < dayPnL) {
+        topPnlMap.set(Number(month), {
+          day: Number(dateKey.split("-")[2]),
+          value: dayPnL,
+        })
+      }
+
+      dailyPnL.push([dateKey, dayPnL])
+    }
+
+    return {
+      dailyPnlMap: new Map(
+        dailyPnL.map(([date, pnl]) => [
+          date,
+          { value: pnl, isTopPnl: topPnlMap.get(Number(date.split("-")[1]))?.value === pnl },
+        ])
+      ),
+      monthStreaks,
+      firstMonth: new Date(Number(Object.keys(data?.timeseries ?? {})[0]) * 1000),
+      lastMonth: new Date(
+        Number(
+          Object.keys(data?.timeseries ?? {})[Object.keys(data?.timeseries ?? {}).length - 1]
+        ) * 1000
+      ),
+    }
   }, [data?.timeseries])
 
   return (
@@ -84,9 +131,26 @@ const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
                 <Calendar size={16} className="stroke-muted-foreground" />
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-[800px]">
+
+            <DialogContent className="max-w-[669px]">
               <DialogTitle className="sr-only">PnL Calendar</DialogTitle>
-              <CustomCalendar events={dailyPnlMap} />
+              <CustomCalendar
+                events={dailyPnlMap}
+                monthStreak={monthStreaks}
+                firstMonth={firstMonth}
+                lastMonth={lastMonth}
+              />
+
+              {/* <DialogFooter className="mt-auto">
+                <Button variant="outline">
+                  <Download className="size-4" />
+                  Save
+                </Button>
+                <Button variant="outline">
+                  <Copy className="size-4" />
+                  Copy
+                </Button>
+              </DialogFooter> */}
             </DialogContent>
           </Dialog>
         </div>

@@ -275,7 +275,7 @@ function SpotTradingPageInner() {
                     </Tooltip>
 
                     <p className="font-medium">
-                      {formatCurrency(token?.pool.market_cap, { abbreviate: true })}
+                      {formatCurrency(token?.pool.market_cap, { abbreviate: true, precision: 2 })}
                     </p>
                   </div>
 
@@ -289,7 +289,7 @@ function SpotTradingPageInner() {
                       <TooltipContent className="max-w-[300px]">Token Price</TooltipContent>
                     </Tooltip>
                     <p className="font-medium">
-                      {formatCurrency(token?.pool.price, { abbreviate: true, precision: 4 })}
+                      {formatCurrency(token?.pool.price, { abbreviate: true, precision: 2 })}
                     </p>
                   </div>
 
@@ -312,7 +312,7 @@ function SpotTradingPageInner() {
                           : "text-foreground"
                       )}
                     >
-                      {formatCurrency(token?.pool.liquidity, { abbreviate: true })}
+                      {formatCurrency(token?.pool.liquidity, { abbreviate: true, precision: 2 })}
                     </p>
                   </div>
 
@@ -328,7 +328,7 @@ function SpotTradingPageInner() {
                       </TooltipContent>
                     </Tooltip>
                     <p className="font-medium">
-                      {formatCurrency(token?.pool.supply, { abbreviate: true })}
+                      {formatCurrency(token?.pool.supply, { abbreviate: true, precision: 2 })}
                     </p>
                   </div>
 
@@ -344,7 +344,7 @@ function SpotTradingPageInner() {
                         height={12}
                         className="size-3 shrink-0 rounded-full border"
                       />
-                      {formatAmount(token?.pool.global_fees, { abbreviate: true })}
+                      {formatAmount(token?.pool.global_fees, { abbreviate: true, precision: 2 })}
                     </div>
                   </div>
 
