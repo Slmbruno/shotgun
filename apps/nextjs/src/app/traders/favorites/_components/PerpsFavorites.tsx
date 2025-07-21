@@ -93,7 +93,7 @@ const PerpsFavorites = () => {
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
           <FavoritesCard />
 
-          <Card title="Insights" className="min-h-0 flex-1">
+          <Card title="Insights" className="flex min-h-0 flex-1 flex-col">
             <CardHeader>
               <CardTitle>
                 <Sparkles size={16} className="stroke-muted-foreground size-4" />

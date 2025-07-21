@@ -81,7 +81,7 @@ const SpotFavorites = () => {
           <FavoritesCard />
 
           <FeatureEnabled featureFlag="DEV_ENV">
-            <Card title="Top Buys (7d)" className="min-h-0 flex-1">
+            <Card title="Top Buys (7d)" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
                   <Sparkles className="stroke-muted-foreground size-4" />

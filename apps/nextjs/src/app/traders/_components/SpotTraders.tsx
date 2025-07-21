@@ -63,7 +63,7 @@ const SpotTradersPage = () => {
           />
           {/* </Card> */}
 
-          <Card title="Insights" className="min-h-0 flex-1">
+          <Card title="Insights" className="flex min-h-0 flex-1 flex-col">
             <CardHeader>
               <CardTitle>
                 <TrendingUp className="stroke-muted-foreground size-4" />

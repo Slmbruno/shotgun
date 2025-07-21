@@ -16,7 +16,7 @@ const FavoritesCard = () => {
   const [{ traderType }] = useFavoritesQueryState()
 
   return (
-    <Card title="My Favorites Lists" className="min-h-0 flex-1">
+    <Card title="My Favorites Lists" className="flex min-h-0 flex-1 flex-col">
       <CardHeader className="py-2!">
         <CardTitle>
           <Star className="stroke-muted-foreground size-4" />
