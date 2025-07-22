@@ -16,6 +16,9 @@ export const env = createEnv({
     NEXT_PUBLIC_PULSAR_API_URL: z.string().url(),
     NEXT_PUBLIC_PULSAR_AUTH_TOKEN: z.string().optional(),
 
+    // Ably
+    NEXT_PUBLIC_ABLY_API_KEY: z.string(),
+
     // API paths
     NEXT_PUBLIC_API_URL: z.string().url(),
     NEXT_PUBLIC_SPOT_API_PATH: z.string(),
@@ -50,6 +53,8 @@ export const env = createEnv({
     NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
     NEXT_PUBLIC_PULSAR_API_URL: process.env.NEXT_PUBLIC_PULSAR_API_URL,
     NEXT_PUBLIC_PULSAR_AUTH_TOKEN: process.env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN,
+
+    NEXT_PUBLIC_ABLY_API_KEY: process.env.NEXT_PUBLIC_ABLY_API_KEY,
 
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
     NEXT_PUBLIC_SPOT_API_PATH: process.env.NEXT_PUBLIC_SPOT_API_PATH,

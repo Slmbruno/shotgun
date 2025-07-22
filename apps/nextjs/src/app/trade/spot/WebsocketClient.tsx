@@ -1,6 +1,15 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { useQueryClient } from "@tanstack/react-query"
-import useWebSocket, { ReadyState } from "react-use-websocket"
+import * as Ably from "ably"
+import { useAbly } from "ably/react"
 
 import { useFavoriteAssets } from "./hooks"
 
@@ -9,10 +18,9 @@ import { EXECUTION_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { SpotTransaction } from "@shotgun/types/spot"
 import { Pool, TokenMetadata } from "@shotgun/types/trending"
 
-import { env } from "~/env"
 import useSpotTradingStore from "./useSpotTradingStore"
 
-type WSMessageType = "join" | "joined" | "data" | "leave"
+type WSMessageType = "join" | "data" | "leave"
 
 export type SpotWatchlist = Record<
   string,
@@ -137,7 +145,6 @@ export const subscriptionClient = new SpotSubscriptionClient()
 const WebSocketClientContext = createContext<{
   isLoading: boolean
   isPaused: boolean
-  readyState: ReadyState
   pause: () => void
   resume: () => void
   subscribe: (room: Room) => void
@@ -157,15 +164,10 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   const queryClient = useQueryClient()
 
-  const { sendJsonMessage, readyState, lastMessage } = useWebSocket(env.NEXT_PUBLIC_WS_URL, {
-    shouldReconnect: () => true,
-    reconnectInterval: 3000,
-    reconnectAttempts: 10,
-  })
+  const client = useAbly()
 
-  useEffect(() => {
-    subscriptionClient.setWebSocketSender(sendJsonMessage)
-  }, [sendJsonMessage])
+  // Track subscribed channels and their handlers
+  const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
 
   const handlePause = useCallback(() => {
     setIsPaused(true)
@@ -212,9 +214,6 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         const { data, type } = message
 
         switch (type) {
-          case "joined": {
-            break
-          }
           case "data": {
             switch (data.type) {
               case "pool":
@@ -262,36 +261,84 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     [currentTokenAddress, favoriteAssets, isLoading, isPaused, actions]
   )
 
-  useEffect(() => {
-    if (lastMessage?.data) {
-      try {
-        const data = JSON.parse(lastMessage.data as string) as WebSocketMessage
-        onWSMessage(data)
-      } catch (error: unknown) {
-        console.error(
-          "Failed to parse WebSocket message:",
-          error instanceof Error ? error.message : String(error)
-        )
+  const sendJsonMessage = useCallback(
+    (message: { type: string; room: string }) => {
+      if (message.type === "join") {
+        const channelName = message.room
+
+        // Check if already subscribed to prevent duplicates
+        if (channelHandlers.current.has(channelName)) {
+          return
+        }
+
+        const channel = client.channels.get(channelName)
+
+        const messageHandler = (ablyMessage: Ably.Message) => {
+          const room = message.room as Room
+
+          let wsMessage: WebSocketMessage
+          if (room.startsWith("price:")) {
+            wsMessage = {
+              room: room as PriceRoom,
+              type: "data",
+              data: ablyMessage.data as PriceUpdate,
+            }
+          } else if (room.startsWith("candles:")) {
+            wsMessage = {
+              room: room as CandleRoom,
+              type: "data",
+              data: ablyMessage.data as Candle | Event,
+            }
+          } else {
+            wsMessage = {
+              room: room as TokenRoom,
+              type: "data",
+              data: ablyMessage.data as DataRecord,
+            }
+          }
+
+          onWSMessage(wsMessage)
+        }
+
+        // Store the handler reference for proper cleanup
+        channelHandlers.current.set(channelName, messageHandler)
+        void channel.subscribe(messageHandler)
+      } else if (message.type === "leave") {
+        const channelName = message.room
+        const handler = channelHandlers.current.get(channelName)
+
+        if (handler) {
+          const channel = client.channels.get(channelName)
+          void channel.unsubscribe(handler)
+          void channel.publish("leave", { room: channelName })
+          channelHandlers.current.delete(channelName)
+          void channel.detach()
+        }
       }
-    }
-  }, [lastMessage, onWSMessage])
+    },
+    [client, onWSMessage]
+  )
+
+  useEffect(() => {
+    subscriptionClient.setWebSocketSender(sendJsonMessage)
+  }, [sendJsonMessage])
 
   const subscribe = useCallback(
     (room: Room) => {
-      if (readyState === ReadyState.OPEN) {
+      if (client.connection.state === "connected") {
         sendJsonMessage({ type: "join", room })
       }
     },
-    [readyState, sendJsonMessage]
+    [client.connection.state, sendJsonMessage]
   )
 
   const unsubscribe = useCallback(
     (room: Room) => {
-      if (readyState === ReadyState.OPEN) {
+      if (client.connection.state === "connected") {
         sendJsonMessage({ type: "leave", room })
       }
     },
-    [readyState, sendJsonMessage]
+    [client.connection.state, sendJsonMessage]
   )
 
   useEffect(() => {
@@ -300,19 +347,18 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     //   subscribe(`price:${asset.address}`)
     // })
     return () => unsubscribe(`price:${EXECUTION_SOL_ADDRESS}`)
-  }, [subscribe, unsubscribe])
+  }, [])
 
   const contextValue = useMemo(
     () => ({
       isLoading,
       isPaused,
-      readyState,
       subscribe,
       unsubscribe,
       pause: handlePause,
       resume: handleResume,
     }),
-    [isLoading, isPaused, readyState, subscribe, handlePause, handleResume, unsubscribe]
+    [isLoading, isPaused, subscribe, handlePause, handleResume, unsubscribe]
   )
 
   return (
@@ -331,4 +377,5 @@ const useWebsocketClient = () => {
 
   return context
 }
+
 export default useWebsocketClient

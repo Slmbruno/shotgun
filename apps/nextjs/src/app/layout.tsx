@@ -20,6 +20,7 @@ import { TooltipProvider } from "~/components/ui/Tooltip"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
 
+import { AblyClientProvider } from "~/context/AblyClientProvider"
 import { AuthProvider } from "~/context/AuthContext"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
@@ -129,25 +130,27 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <TanstackQueryClientProvider>
             <TxClientProvider>
               <WalletDataProvider>
-                <HyperliquidSubscriptions />
-                <SettingsInitializer>
-                  <Suspense //TODO: CHECK
-                    fallback={
-                      <div className="grid h-screen w-screen place-content-center">
-                        <Loader contained />
-                      </div>
-                    }
-                  >
-                    <ScreenWidthProvider>
-                      <AuthProvider>
-                        <TooltipProvider delayDuration={0}>
-                          <Layout>{children}</Layout>
-                        </TooltipProvider>
-                        <Toaster richColors visibleToasts={9} />
-                      </AuthProvider>
-                    </ScreenWidthProvider>
-                  </Suspense>
-                </SettingsInitializer>
+                <AblyClientProvider>
+                  <HyperliquidSubscriptions />
+                  <SettingsInitializer>
+                    <Suspense //TODO: CHECK
+                      fallback={
+                        <div className="grid h-screen w-screen place-content-center">
+                          <Loader contained />
+                        </div>
+                      }
+                    >
+                      <ScreenWidthProvider>
+                        <AuthProvider>
+                          <TooltipProvider delayDuration={0}>
+                            <Layout>{children}</Layout>
+                          </TooltipProvider>
+                          <Toaster richColors visibleToasts={9} />
+                        </AuthProvider>
+                      </ScreenWidthProvider>
+                    </Suspense>
+                  </SettingsInitializer>
+                </AblyClientProvider>
               </WalletDataProvider>
             </TxClientProvider>
           </TanstackQueryClientProvider>

@@ -1,7 +1,8 @@
 "use client"
 
-import React from "react"
+import React, { useState } from "react"
 import Image from "next/image"
+import { useAbly, useConnectionStateListener } from "ably/react"
 import { Settings2 } from "lucide-react"
 
 import { useSettingsStore } from "@shotgun/zustand"
@@ -16,6 +17,14 @@ function getPresetLabel(preset: string) {
 
 const FooterBar = () => {
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
+
+  const ably = useAbly()
+
+  const [connectionState, setConnectionState] = useState(ably.connection.state)
+
+  useConnectionStateListener((stateChange) => {
+    setConnectionState(stateChange.current)
+  })
 
   return (
     <div className="bg-background fixed right-0 bottom-0 left-0 flex h-9 items-center justify-between border-t px-6 py-1.5">
@@ -32,7 +41,7 @@ const FooterBar = () => {
           <div className="bg-primary/40 animate relative flex size-3 items-center gap-1 rounded-full">
             <div className="text-primary bg-primary absolute-center size-2 animate-ping rounded-full" />
           </div>
-          Connection is stable
+          <p>Status: {connectionState}!</p>
         </Badge>
 
         <Separator orientation="vertical" className="h-3" />

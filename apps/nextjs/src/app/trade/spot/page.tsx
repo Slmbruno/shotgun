@@ -123,7 +123,7 @@ function SpotTradingPageInner() {
     return () => {
       unsubscribe(`token:${tokenAddress}`)
     }
-  }, [subscribe, tokenAddress, unsubscribe])
+  }, [tokenAddress])
 
   // next head doesn't work with app router
   // this seems to be the best way to set the title dynamically
@@ -808,6 +808,7 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                   <p className="text-positive">
                     <span>{formatAmount(stats?.buys, { abbreviate: true, decimals: 0 })}</span>/
                     <span>{formatCurrency(stats?.bought, { abbreviate: true, decimals: 1 })}</span>
+                    xw
                   </p>
                 )}
               </div>
