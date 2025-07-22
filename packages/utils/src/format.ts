@@ -58,7 +58,7 @@ export const formatPercentage = (
   return prefix + formatValue(absValue, options?.decimals ?? 2) + "%"
 }
 
-function formatValueWithPrecision(value: number, precision: number): string {
+export function formatValueWithPrecision(value: number, precision: number): string {
   // Use toPrecision to handle precision, ensuring the result is not in exponential form
   let formattedValue = value.toPrecision(precision)
 

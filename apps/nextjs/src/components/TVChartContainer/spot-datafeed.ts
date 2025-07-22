@@ -5,6 +5,8 @@ import type {
 } from "public/static/charting_library/charting_library"
 import { z } from "zod"
 
+import { formatValueWithPrecision } from "@shotgun/utils/format"
+
 import type { Candle, Event, SpotSubscription } from "~/app/trade/spot/WebsocketClient"
 import { subscriptionClient } from "~/app/trade/spot/WebsocketClient"
 import { solanaApiBaseUrl } from "~/constants"
@@ -172,16 +174,8 @@ export const datafeed: IBasicDataFeed = {
         .then((data) => {
           onDataCallback(
             data.events.map((entry) => {
-              const volume = new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "USD",
-              }).format(Number(entry.volume))
-
-              const price = new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "USD",
-                maximumFractionDigits: 6,
-              }).format(Number(entry.price))
+              const volume = "$" + formatValueWithPrecision(Number(entry.volume), 2)
+              const price = "$" + formatValueWithPrecision(Number(entry.price), 2)
 
               return {
                 id: entry.time + entry.kind + entry.price + entry.volume,
