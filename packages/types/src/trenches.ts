@@ -101,6 +101,7 @@ export type TrenchData = {
   discord: string | null
   global_fees: number
   holders: number
+  insiders_percent: number
   image_url: string
   liquidity: number
   market: Market

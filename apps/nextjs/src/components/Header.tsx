@@ -134,7 +134,7 @@ const Header = () => {
   if (isDesktop) {
     return (
       <header className="fixed top-0 z-20 mx-auto flex h-[var(--spacing-header)] w-full items-center px-6">
-        <Link href="/traders/spot">
+        <Link href="/traders?traderType=Spot">
           <ShotgunLogo />
         </Link>
 

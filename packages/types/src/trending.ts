@@ -132,6 +132,7 @@ export type Holder = {
 export type HoldersInfo = {
   holders: number
   dev_percent: number
+  insiders_percent: number
   top_10_percent: number
   snipers_percent: number
 }

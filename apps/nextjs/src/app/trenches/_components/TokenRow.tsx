@@ -1,6 +1,6 @@
 import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { ChefHat, ChevronsRight, Crosshair, UserRoundCheck } from "lucide-react"
+import { ChefHat, ChevronsRight, Crosshair, Ghost, UserRoundCheck } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
@@ -74,6 +74,21 @@ export const Badges = ({
         </TooltipTrigger>
         <TooltipContent side="bottom">
           <p>Snipers</p>
+        </TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger>
+          <Badge
+            variant="outline"
+            className={cn("h-5", data.insiders_percent > 5 ? "text-destructive" : "text-primary")}
+          >
+            <Ghost className="size-3" />
+            {formatPercentage(data.insiders_percent, { decimals: 0 })}
+          </Badge>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">
+          <p>Insiders</p>
         </TooltipContent>
       </Tooltip>
     </div>

@@ -8,7 +8,9 @@ import {
   Crown,
   File,
   Flame,
+  Ghost,
   Globe,
+  Origami,
   Pill,
   Search,
   Settings2,
@@ -535,6 +537,25 @@ function SpotTradingPageInner() {
                   <div
                     className={cn(
                       "flex flex-col items-center gap-1",
+                      holders?.insiders_percent && holders.insiders_percent > 5
+                        ? "text-destructive"
+                        : "text-primary"
+                    )}
+                  >
+                    <div className="flex items-center gap-1">
+                      <Ghost className="size-3" />
+                      {isHoldersLoading ? (
+                        <Skeleton className="h-5 w-12" />
+                      ) : (
+                        <p className="font-medium">{formatPercentage(holders?.insiders_percent)}</p>
+                      )}
+                    </div>
+                    <p className="text-muted-foreground text-xs">Insiders</p>
+                  </div>
+
+                  <div
+                    className={cn(
+                      "flex flex-col items-center gap-1",
                       holders?.snipers_percent && holders.snipers_percent > 5
                         ? "text-destructive"
                         : "text-primary"
@@ -549,6 +570,28 @@ function SpotTradingPageInner() {
                       )}
                     </div>
                     <p className="text-muted-foreground text-xs">Snipers</p>
+                  </div>
+
+                  <div
+                    className={cn(
+                      "flex flex-col items-center gap-1",
+                      devInfo?.migrated && devInfo.migrated > 0
+                        ? "text-positive"
+                        : "text-muted-foreground"
+                    )}
+                  >
+                    <div className="flex items-center gap-1">
+                      <Origami className="size-3" />
+                      {isDevInfoLoading ? (
+                        <Skeleton className="h-5 w-12" />
+                      ) : (
+                        <p className="font-medium">
+                          {devInfo?.migrated}{" "}
+                          <span className="text-muted-foreground">/ {devInfo?.total}</span>
+                        </p>
+                      )}
+                    </div>
+                    <p className="text-muted-foreground text-xs">Migrated</p>
                   </div>
 
                   <div className="flex flex-col items-center gap-1">
