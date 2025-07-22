@@ -112,13 +112,13 @@ function formatValue(value: number, decimals: number) {
   const sign = value < 0 ? "-" : ""
 
   // Split into integer and decimal parts
-  const [intPart = "0", decPart] = absValue.toFixed(decimals).split(".")
+  const [integerPart = "0", decimalPart] = absValue.toFixed(decimals).split(".")
 
   // Format only the integer part with commas
-  const formattedIntPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  const formattedIntPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 
   // Recombine parts
-  const formattedValue = decPart ? `${formattedIntPart}.${decPart}` : formattedIntPart
+  const formattedValue = decimalPart ? `${formattedIntPart}.${decimalPart}` : formattedIntPart
 
   if (decimals === 0) {
     return sign + formattedValue.replace(/\.00$/, "")
