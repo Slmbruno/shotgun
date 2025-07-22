@@ -134,7 +134,7 @@ const TradesPanel = () => {
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}
-                className="relative"
+                className="group relative"
                 onClick={(e) => {
                   e.stopPropagation()
                   handleClick(e, row.original.wallet)
