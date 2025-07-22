@@ -808,7 +808,6 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
                   <p className="text-positive">
                     <span>{formatAmount(stats?.buys, { abbreviate: true, decimals: 0 })}</span>/
                     <span>{formatCurrency(stats?.bought, { abbreviate: true, decimals: 1 })}</span>
-                    xw
                   </p>
                 )}
               </div>
