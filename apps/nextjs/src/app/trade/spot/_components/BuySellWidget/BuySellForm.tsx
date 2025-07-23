@@ -145,14 +145,21 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     }
   }, [tradeType, amount, token, watchlist])
 
-  const inTokenWalletBalance = useMemo(() => {
+  const inTokenBalance = useMemo(() => {
     if (!token) return 0
 
-    return Object.entries(walletBalances).reduce(
-      (acc, [_, entry]) => acc + Number(entry[token.metadata.address]?.balance ?? 0),
-      0
-    )
-  }, [walletBalances, token])
+    let value = 0
+
+    Object.entries(walletBalances)
+      .filter(([wallet]) => activeWallets.includes(wallet))
+      .forEach(([_, entry]) => {
+        const walletBalance = Number(entry[token.metadata.address]?.balance ?? 0)
+
+        value = Math.max(value, walletBalance)
+      })
+
+    return value
+  }, [walletBalances, token, activeWallets])
 
   useEffect(() => {
     function validateSwap() {
@@ -485,7 +492,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
                 <div className="flex items-center gap-1">
                   <Wallet className="stroke-muted-foreground size-3" />
                   <p className="text-muted-foreground text-xs">
-                    {inTokenWalletBalance} {token?.metadata.symbol}
+                    {inTokenBalance} {token?.metadata.symbol}
                   </p>
                 </div>
               )}
@@ -557,7 +564,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
                     key={percentageValue}
                     onClick={() => {
                       const calculatedAmount =
-                        (Number(percentageValue) / 100) * Number(inTokenWalletBalance)
+                        (Number(percentageValue) / 100) * Number(inTokenBalance)
                       setAmount(
                         isNaN(calculatedAmount)
                           ? "0"
