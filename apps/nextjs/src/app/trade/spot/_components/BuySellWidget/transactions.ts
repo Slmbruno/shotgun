@@ -324,47 +324,52 @@ function handleTxError(err: TxError): TxStatusCheckResult | null {
 function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
   const allInstructions: InstructionInfo[] = []
 
-  for (const innerInstruction of innerInstructions) {
-    const instructions = innerInstruction.instructions.filter((i) => "parsed" in i)
+  try {
+    for (const innerInstruction of innerInstructions) {
+      const instructions = innerInstruction.instructions.filter((i) => "parsed" in i)
 
-    console.log("instructions", instructions)
-    allInstructions.push(...(instructions as unknown as InstructionInfo[]))
-  }
+      console.log("instructions", instructions)
+      allInstructions.push(...(instructions as unknown as InstructionInfo[]))
+    }
 
-  console.log("allInstructions", allInstructions)
+    console.log("allInstructions", allInstructions)
 
-  if (allInstructions.length === 0) {
-    console.log("Transaction has no instructions.")
+    if (allInstructions.length === 0) {
+      console.log("Transaction has no instructions.")
+      return null
+    }
+
+    let first: InstructionInfo | null = null
+
+    for (const instruction of allInstructions) {
+      if (isInstructionValid(instruction)) {
+        first = instruction
+        break
+      }
+    }
+
+    let last: InstructionInfo | null = null
+
+    for (let i = allInstructions.length - 1; i >= 0; i--) {
+      const instruction = allInstructions[i]
+
+      if (!instruction) continue
+
+      if (isInstructionValid(instruction)) {
+        last = instruction
+        break
+      }
+    }
+
+    if (!first?.parsed || !last?.parsed) {
+      throw new Error("Missing Instruction")
+    }
+
+    return { first: first.parsed, last: last.parsed }
+  } catch (error) {
+    console.error("Error: processTxInstructions", error, innerInstructions)
     return null
   }
-
-  let first: InstructionInfo | null = null
-
-  for (const instruction of allInstructions) {
-    if (isInstructionValid(instruction)) {
-      first = instruction
-      break
-    }
-  }
-
-  let last: InstructionInfo | null = null
-
-  for (let i = allInstructions.length - 1; i >= 0; i--) {
-    const instruction = allInstructions[i]
-
-    if (!instruction) continue
-
-    if (isInstructionValid(instruction)) {
-      last = instruction
-      break
-    }
-  }
-
-  if (!first?.parsed || !last?.parsed) {
-    throw new Error("Missing Instruction")
-  }
-
-  return { first: first.parsed, last: last.parsed }
 }
 
 function isInstructionValid(instruction: InstructionInfo) {
