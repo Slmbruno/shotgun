@@ -97,7 +97,7 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
       columnHelper.accessor("midPx", {
         header: "Last Price",
         cell: ({ row }) => {
-          return formatCurrency(row.original.midPx)
+          return formatCurrency(row.original.midPx, { abbreviate: true, precision: 3 })
         },
       }),
       columnHelper.accessor("priceChange", {
@@ -118,19 +118,19 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
       columnHelper.accessor("funding", {
         header: "8h Funding",
         cell: ({ row }) => {
-          return <div>{(Number(row.original.funding) * 100).toFixed(4)}%</div>
+          return <div>{(Number(row.original.funding) * 100).toPrecision(3)}%</div>
         },
       }),
       columnHelper.accessor("dayNtlVlm", {
         header: "Volume",
         cell: ({ row }) => {
-          return formatCurrency(row.original.dayNtlVlm)
+          return formatCurrency(row.original.dayNtlVlm, { abbreviate: true })
         },
       }),
       columnHelper.accessor("openInterest", {
         header: "Open Interest",
         cell: ({ row }) => {
-          return formatCurrency(row.original.openInterest)
+          return formatCurrency(row.original.openInterest, { abbreviate: true })
         },
       }),
     ]
@@ -204,6 +204,7 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
               <TableRow
                 key={row.id}
                 style={{ contentVisibility: "auto" }}
+                className="cursor-pointer"
                 onClick={() => {
                   onSelect?.(row.original.name)
                   router.push(`/trade/perps?asset=${row.original.name}`)

@@ -26,10 +26,7 @@ import { solanaApiBaseUrl } from "~/constants"
 import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
-const getClassName = (id: string) =>
-  cn("min-w-36 flex-1", {
-    "": id === "Asset",
-  })
+const getClassName = (id: string) => cn("min-w-36 flex-1", { "": id === "Asset" })
 
 const YourHoldingsTable = () => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
