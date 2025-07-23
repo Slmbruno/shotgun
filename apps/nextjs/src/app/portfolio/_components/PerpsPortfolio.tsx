@@ -445,10 +445,7 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
       ),
     }
   }, [perpsPortfolioQuery.data])
-  console.log("dailyPnlMap", dailyPnlMap)
-  console.log("monthStreaks", monthStreaks)
-  console.log("firstMonth", firstMonth)
-  console.log("lastMonth", lastMonth)
+
   return (
     <div>
       <div className="mb-5 flex justify-between">

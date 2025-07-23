@@ -27,6 +27,13 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   const isJoinedRef = useRef(false)
   const channelRef = useRef<Ably.RealtimeChannel | null>(null)
 
+  // Keep ref in sync with state to avoid stale closures in websocket callback
+  const isPausedRef = useRef(isPaused)
+
+  useEffect(() => {
+    isPausedRef.current = isPaused
+  }, [isPaused])
+
   const trenches = useTrenchesStore((s) => s.trenches)
   const updateTrenches = useTrenchesStore((s) => s.actions.updateTrenches)
 
@@ -50,7 +57,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
       const regularItems: Record<string, TrenchData> = {}
 
       payload.forEach((item) => {
-        if (isPaused && item.curve_status === isPaused) {
+        if (isPausedRef.current && item.curve_status === isPausedRef.current) {
           pausedItems[item.token_address] = item
         } else {
           regularItems[item.token_address] = item
@@ -67,7 +74,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
         updateTrenches(regularItems)
       }
     },
-    [isPaused, updateTrenches]
+    [updateTrenches]
   )
 
   const joinChannel = useCallback(() => {

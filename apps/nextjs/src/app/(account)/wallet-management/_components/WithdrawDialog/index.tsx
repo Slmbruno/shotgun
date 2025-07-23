@@ -17,6 +17,7 @@ import { useSolNativeTransferMutation } from "@shotgun/hooks/execution"
 import { useWalletBalances } from "~/hooks"
 
 import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
+import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import Loader from "~/components/Loader"
 import { Button, Image, Input, Separator } from "~/components/ui"
 import { buttonVariants } from "~/components/ui/Button"
@@ -55,7 +56,7 @@ const formSchema = z.object({
     .trim()
     .min(1, "Address is required")
     .refine((address) => /^([1-9A-HJ-NP-Za-km-z]{32,44})$/.test(address), "Invalid Solana address"),
-  amount: z.number().min(0, "Amount must be greater than 0"),
+  amount: z.string(),
 })
 
 type Props = {
@@ -77,7 +78,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
     mode: "onSubmit",
     defaultValues: {
       to_address: "",
-      amount: 0,
+      amount: "0.00",
     },
   })
   const { formatCurrency } = useCurrencyFormatter()
@@ -119,11 +120,11 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
         {
           wallet_address: selectedWallet,
           to_address: receiverAddress,
-          sol_amount_in: (amount - SOL_FEE).toString(),
+          sol_amount_in: (Number(amount) - SOL_FEE).toString(),
         },
         {
           onSuccess: (data) => {
-            successToast(data, receiverAddress, amount)
+            successToast(data, receiverAddress, Number(amount))
             setIsWithdrawing(false)
             setIsOpen(false)
           },
@@ -221,10 +222,28 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                                 </div>
 
                                 <div className="flex items-center gap-1.5">
-                                  <button className="bg-input rounded-md px-2 py-1 hover:bg-white/10">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      form.setValue(
+                                        "amount",
+                                        parseInputValue((totalSolAmount / 2).toString(), 9)
+                                      )
+                                    }
+                                    className="bg-input rounded-md px-2 py-1 hover:bg-white/10"
+                                  >
                                     HALF
                                   </button>
-                                  <button className="bg-input rounded-md px-2 py-1 hover:bg-white/10">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      form.setValue(
+                                        "amount",
+                                        parseInputValue(totalSolAmount.toString(), 9)
+                                      )
+                                    }
+                                    className="bg-input rounded-md px-2 py-1 hover:bg-white/10"
+                                  >
                                     MAX
                                   </button>
                                 </div>
@@ -247,17 +266,20 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                                   <FormControl>
                                     <Input
                                       {...field}
-                                      type="number"
-                                      min={0}
+                                      type="text"
+                                      inputMode="numeric"
+                                      pattern="[0-9]*[.,]?[0-9]*"
                                       max={totalSolAmount}
                                       placeholder="0.00"
-                                      step={0.0000000001}
                                       className="border-none hover:bg-transparent!"
                                       inputClassname="text-3xl px-0 text-right"
+                                      onChange={(e) =>
+                                        field.onChange(parseInputValue(e.target.value, 9))
+                                      }
                                     />
                                   </FormControl>
                                   <p className="text-muted-foreground mt-2 text-end text-xs">
-                                    {formatCurrency(field.value * solValue)}
+                                    {formatCurrency(Number(field.value) * solValue)}
                                   </p>
                                   <FormMessage />
                                 </div>
@@ -325,7 +347,12 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
 
           <Button
             className="w-full gap-2"
-            disabled={!selectedWallet || form.getValues("amount") <= 0 || isWithdrawing}
+            disabled={
+              !selectedWallet ||
+              Number(form.getValues("amount")) <= 0 ||
+              isWithdrawing ||
+              !form.getValues("to_address")
+            }
             onClick={handleWithdraw}
           >
             {isWithdrawing ? <Loader size={16} /> : <CircleArrowUp size={16} />} Withdraw

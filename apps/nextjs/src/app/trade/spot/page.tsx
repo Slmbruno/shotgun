@@ -51,7 +51,7 @@ import { TraderType } from "@shotgun/types"
 import { marketColorMap, marketImageMap } from "@shotgun/types/trenches"
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
-import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { formatAmount, formatPercentage, formatValueWithPrecision } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
@@ -129,10 +129,7 @@ function SpotTradingPageInner() {
   // this seems to be the best way to set the title dynamically
   useEffect(() => {
     if (token) {
-      document.title = `${new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(Number(token.pool.price))} | ${token.metadata.symbol} | Shotgun.fun`
+      document.title = `$${formatValueWithPrecision(Number(token.pool.price), 2)} | ${token.metadata.symbol} | Shotgun.fun`
     }
   }, [token])
 

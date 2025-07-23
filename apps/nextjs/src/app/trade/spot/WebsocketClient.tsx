@@ -168,6 +168,13 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   // Track subscribed channels and their handlers
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
 
+  // Keep ref in sync with state to avoid stale closures in websocket callback
+  const isPausedRef = useRef(isPaused)
+
+  useEffect(() => {
+    isPausedRef.current = isPaused
+  }, [isPaused])
+
   const handlePause = useCallback(() => {
     setIsPaused(true)
   }, [])
@@ -236,7 +243,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                 }
                 break
               case "transaction": {
-                if (isPaused) {
+                if (isPausedRef.current) {
                   setTempTransactions((old) => [data, ...old])
                   return
                 }
@@ -257,7 +264,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         }
       }
     },
-    [currentTokenAddress, favoriteAssets, isLoading, isPaused, actions]
+    [currentTokenAddress, favoriteAssets, isLoading, actions]
   )
 
   const sendJsonMessage = useCallback(

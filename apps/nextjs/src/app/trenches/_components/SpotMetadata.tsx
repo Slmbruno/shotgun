@@ -34,9 +34,7 @@ const SpotMetadata = ({ data, pageKey }: Props) => {
           <TimeAgo
             className="text-primary"
             timestamp={
-              data.curve_status === CurveStatus.GRADUATED
-                ? (data.migrated_time ?? 0)
-                : data.created_time
+              data.curve_status === CurveStatus.GRADUATED ? data.migrated_time : data.created_time
             }
           />
 

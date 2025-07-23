@@ -28,13 +28,14 @@ type Props = {
   icon?: boolean
 }
 
-const DEFAULT_PK =
-  "****** ****** ****** ****** ****** ****** ****** ****** ****** ****** ****** ******"
+const DEFAULT_PK = "******************************************************"
 
 const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
   const [showPrivateKey, setShowPrivateKey] = useState(false)
 
-  const { data } = useExportPrivateKeyQuery(executionApiBaseUrl)
+  const { data } = useExportPrivateKeyQuery(executionApiBaseUrl, wallet.address, {
+    enabled: showPrivateKey && wallet.address !== "",
+  })
 
   return (
     <Dialog>
@@ -86,8 +87,9 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
                 )}
               </Button>
             </div>
-            <div className="flex justify-between rounded-md border p-2">
-              {showPrivateKey ? data : DEFAULT_PK} <CopyButton text={data ?? ""} />
+            <div className="flex justify-between gap-2 truncate rounded-md border p-2">
+              <p className="truncate">{showPrivateKey ? (data ?? DEFAULT_PK) : DEFAULT_PK}</p>
+              <CopyButton text={data ?? ""} />
             </div>
           </div>
 
