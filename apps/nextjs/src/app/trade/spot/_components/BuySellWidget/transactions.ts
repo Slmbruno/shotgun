@@ -332,7 +332,13 @@ function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
       allInstructions.push(...(instructions as unknown as InstructionInfo[]))
     }
 
-    console.log("allInstructions", allInstructions)
+    console.log(
+      "transfer instructions",
+      allInstructions.filter(
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+        (i) => i.parsed.type === "transfer" || i.parsed.type === "transferChecked"
+      )
+    )
 
     if (allInstructions.length === 0) {
       console.log("Transaction has no instructions.")
@@ -367,7 +373,7 @@ function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
 
     return { first: first.parsed, last: last.parsed }
   } catch (error) {
-    console.error("Error: processTxInstructions", error, innerInstructions)
+    console.log("Error: processTxInstructions", error, innerInstructions)
     return null
   }
 }
