@@ -168,6 +168,9 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   // Track subscribed channels and their handlers
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
 
+  // Queue for pending subscription/unsubscription requests
+  const messageQueue = useRef<{ type: "join" | "leave"; room: Room }[]>([])
+
   // Keep ref in sync with state to avoid stale closures in websocket callback
   const isPausedRef = useRef(isPaused)
 
@@ -329,22 +332,53 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     subscriptionClient.setWebSocketSender(sendJsonMessage)
   }, [sendJsonMessage])
 
+  const processQueueOnWebsocketStateChange = useCallback(() => {
+    if (client.connection.state === "connected" && messageQueue.current.length > 0) {
+      const queue = [...messageQueue.current]
+      messageQueue.current = []
+
+      queue.forEach((message) => {
+        sendJsonMessage(message)
+      })
+    }
+  }, [client.connection.state, sendJsonMessage])
+
+  useEffect(() => {
+    processQueueOnWebsocketStateChange()
+  }, [client.connection.state, processQueueOnWebsocketStateChange])
+
+  const removeFromQueue = useCallback((type: "join" | "leave", room: Room) => {
+    const index = messageQueue.current.findIndex((msg) => msg.type === type && msg.room === room)
+    if (index !== -1) messageQueue.current.splice(index, 1)
+  }, [])
+
+  const existsInQueue = useCallback((type: "join" | "leave", room: Room) => {
+    return messageQueue.current.find((msg) => msg.type === type && msg.room === room)
+  }, [])
+
   const subscribe = useCallback(
     (room: Room) => {
       if (client.connection.state === "connected") {
-        sendJsonMessage({ type: "join", room })
+        return sendJsonMessage({ type: "join", room })
       }
+
+      if (existsInQueue("join", room)) return
+
+      removeFromQueue("leave", room)
+      messageQueue.current.push({ type: "join", room })
     },
-    [client.connection.state, sendJsonMessage]
+    [client.connection.state, sendJsonMessage, existsInQueue, removeFromQueue]
   )
 
   const unsubscribe = useCallback(
     (room: Room) => {
       if (client.connection.state === "connected") {
-        sendJsonMessage({ type: "leave", room })
+        return sendJsonMessage({ type: "leave", room })
       }
+
+      removeFromQueue("join", room)
     },
-    [client.connection.state, sendJsonMessage]
+    [client.connection.state, sendJsonMessage, removeFromQueue]
   )
 
   useEffect(() => {
@@ -353,7 +387,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     //   subscribe(`price:${asset.address}`)
     // })
     return () => unsubscribe(`price:${WSOL_ADDRESS}`)
-  }, [])
+  }, [subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({

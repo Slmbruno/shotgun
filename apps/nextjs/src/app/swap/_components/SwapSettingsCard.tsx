@@ -13,7 +13,7 @@ import { useSettingsStore } from "@shotgun/zustand"
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
+import { WSOL_ADDRESS } from "~/constants/solana"
 
 const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }) => {
   const swapPreset = useSettingsStore((s) => s.swap)
