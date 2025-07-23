@@ -101,7 +101,7 @@ const PerpTraderTabs = () => {
       case "Open Orders":
         return <OpenOrdersTable address={address} protocol={protocol} />
       case "Order History":
-        return <OrdersHistoryTable address={address} />
+        return <OrdersHistoryTable address={address} protocol={protocol} />
       case "Activity Feed":
         return <ActivityFeed query={activityFeedQuery} className="rounded-lg bg-white/2" />
       default:

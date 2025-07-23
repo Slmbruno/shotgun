@@ -201,10 +201,10 @@ async function buildTradeSummaries(
 
       // If starting a new position (startPosition = 0 and opening a new trade)
       if (Number(fill.startPosition) === 0 && isOpening) {
-        fillMatched = true
-
         // If there was a previous trade, finalize it and add to closed trades
         if (currTrade.fills && currTrade.fills.length > 0) {
+          fillMatched = true //TODO: check if this is correct
+
           const trade = formatClosedTrade(currTrade, address, tokensMetadata)
 
           if (trade) {
@@ -519,7 +519,6 @@ export async function fetchHyperliquidData(
     apiBaseUrl,
     metaAndAssetCtxs
   )
-
   const bias = getBias(trades.closed)
   const statsByAsset = getTopAssets(trades.closed)
   const traderStats = getTraderStats(trades.closed, address)

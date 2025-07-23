@@ -1,7 +1,6 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { useParams } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import usePerpTraderParams from "../../_hooks/usePerpTraderParams"
@@ -35,11 +34,10 @@ import { env } from "~/env"
 
 interface Props {
   address: string
+  protocol: PerpsProtocolKeys
 }
 
-const OrdersHistoryTable = ({ address }: Props) => {
-  const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
-
+const OrdersHistoryTable = ({ address, protocol }: Props) => {
   const [{ closedTradeId, page, pageSize, sortBy, sortDir }, setParams] = usePerpTraderParams()
 
   const [isDialogOpen, setIsDialogOpen] = useState(false)

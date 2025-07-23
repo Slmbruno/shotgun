@@ -24,6 +24,7 @@ import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { infoClient } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import PnlChart from "./Perps/pnl-chart"
+import TopTradedAssetsHyperliquid from "./TopTradedAssetsHyperliquid"
 
 const parseDate = (date: Date) => {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
@@ -478,6 +479,8 @@ const Content = () => {
   const userAddress = useHyperliquidAddressWithFallback()
   const isDesktop = useIsDesktop()
 
+  const userFills = useHyperliquidStore((state) => state.userFills)
+
   if (isDesktop) {
     return (
       <div className="grid h-full grid-cols-3 grid-rows-[auto_314px_1fr] gap-2">
@@ -507,7 +510,7 @@ const Content = () => {
         {/* <Card className="flex flex-col p-4">
           <h2 className="mb-5 text-sm font-medium">Portfolio</h2>
         </Card> */}
-        <TopTradedAssets traderAddress={userAddress} protocol={PerpsProtocolKeys.HYPERLIQUID} />
+        <TopTradedAssetsHyperliquid fills={userFills?.fills ?? []} />
         <Card className="col-span-3 overflow-auto">
           <AccountTable />
         </Card>
