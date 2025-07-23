@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { SortDir } from "@shotgun/types"
 import { TokenPerformance } from "@shotgun/types/perps"
@@ -13,7 +13,11 @@ type TokenPerformanceQueryArgs = {
   address: string
 }
 
-const useTokenPerformanceQuery = (baseUrl: string, args: TokenPerformanceQueryArgs) => {
+const useTokenPerformanceQuery = (
+  baseUrl: string,
+  args: TokenPerformanceQueryArgs,
+  options?: Partial<UseQueryOptions<TokenPerformance[]>>
+) => {
   return useQuery<TokenPerformance[]>({
     queryKey: ["token-performance", args],
     queryFn: async () => {
@@ -28,7 +32,8 @@ const useTokenPerformanceQuery = (baseUrl: string, args: TokenPerformanceQueryAr
 
       return handleApiResponse(res)
     },
-    enabled: !!args.address,
+    ...options,
+    enabled: !!args.address && options?.enabled !== false,
   })
 }
 

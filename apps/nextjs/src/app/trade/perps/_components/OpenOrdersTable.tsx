@@ -1,4 +1,5 @@
 import React, { useMemo } from "react"
+import { useRouter } from "next/navigation"
 import * as hl from "@nktkas/hyperliquid"
 import { useMutation } from "@tanstack/react-query"
 import {
@@ -86,6 +87,8 @@ const STATIC_ARRAY: hl.WsWebData2["openOrders"] = []
 const columnHelper = createColumnHelper<hl.WsWebData2["openOrders"][number]>()
 
 export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOrders"] }) {
+  const router = useRouter()
+
   const { formatCurrency } = useCurrencyFormatter()
 
   const columns = useMemo(() => {
@@ -106,7 +109,7 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
           return (
             <div className="flex items-center gap-x-2">
               <img src={getAssetLogoHyperliquid(row.original.coin)} className="h-5 w-5" />
-              <div className="font-medium">{row.original.coin}</div>
+              <div className="font-medium group-hover:underline">{row.original.coin}</div>
             </div>
           )
         },
@@ -166,6 +169,20 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
     debugTable: env.NODE_ENV === "development",
   })
 
+  const onMouseUp = (event: React.MouseEvent, coin: string) => {
+    if (event.button === 1) {
+      window.open(`/trade/perps?asset=${coin}`, "_blank")
+    }
+  }
+
+  const handleClick = (event: React.MouseEvent, coin: string) => {
+    if (event.ctrlKey || event.metaKey) {
+      window.open(`/trade/perps?asset=${coin}`, "_blank")
+    } else {
+      router.push(`/trade/perps?asset=${coin}`)
+    }
+  }
+
   return (
     <Table>
       <TableHeader>
@@ -184,7 +201,12 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
       <TableBody>
         {table.getRowModel().rows.length ? (
           table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id}>
+            <TableRow
+              key={row.id}
+              className="group cursor-pointer"
+              onClick={(e) => handleClick(e, row.original.coin)}
+              onMouseUp={(e) => onMouseUp(e, row.original.coin)}
+            >
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

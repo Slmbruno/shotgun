@@ -35,13 +35,17 @@ const TopTradedAssets = ({ traderAddress, protocol }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const { data: hyperliquidData } = useHyperliquidQuery(perpsApiBaseUrl, traderAddress, protocol)
-  const { data: tokenPerformanceData } = useTokenPerformanceQuery(perpsApiBaseUrl, {
-    protocol,
-    sort_by: sortBy,
-    sort_direction: SortDir.DESC,
-    limit: 5,
-    address: traderAddress,
-  })
+  const { data: tokenPerformanceData } = useTokenPerformanceQuery(
+    perpsApiBaseUrl,
+    {
+      protocol,
+      sort_by: sortBy,
+      sort_direction: SortDir.DESC,
+      limit: 5,
+      address: traderAddress,
+    },
+    { enabled: protocol !== PerpsProtocolKeys.HYPERLIQUID }
+  )
 
   const data = useMemo<TokenPerformance[]>(() => {
     if (protocol === PerpsProtocolKeys.HYPERLIQUID) {
