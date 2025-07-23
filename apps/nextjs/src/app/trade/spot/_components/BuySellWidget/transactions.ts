@@ -370,6 +370,8 @@ function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
       throw new Error("Missing Instruction")
     }
 
+    console.log("first", first.parsed)
+    console.log("last", last.parsed)
     return { first: first.parsed, last: last.parsed }
   } catch (error) {
     console.log("Error: processTxInstructions", error, innerInstructions)
@@ -379,10 +381,14 @@ function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
 
 function isInstructionValid(instruction: InstructionInfo) {
   if (instruction.parsed.type === "transfer") {
-    return true
+    if ("amount" in instruction.parsed.info) {
+      return true
+    }
   }
 
-  if ((instruction.parsed as ParsedInfo).type === "transferChecked") {
-    return true
+  if (instruction.parsed.type === "transferChecked") {
+    if ("tokenAmount" in instruction.parsed.info) {
+      return true
+    }
   }
 }

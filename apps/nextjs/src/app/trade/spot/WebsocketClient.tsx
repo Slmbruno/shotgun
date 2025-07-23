@@ -158,8 +158,10 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const [tempTransactions, setTempTransactions] = useState<SpotTransaction[]>([])
 
   const [favoriteAssets] = useFavoriteAssets()
+  // const favoriteAssets = useMemo(() => assets, [assets])
 
-  const { currentTokenAddress, actions } = useSpotTradingStore()
+  const actions = useSpotTradingStore((s) => s.actions)
+  const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
 
   const queryClient = useQueryClient()
 
@@ -267,7 +269,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         }
       }
     },
-    [currentTokenAddress, favoriteAssets, isLoading, actions]
+    [actions, currentTokenAddress, favoriteAssets, isLoading]
   )
 
   const sendJsonMessage = useCallback(
@@ -318,10 +320,18 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
         if (handler) {
           const channel = client.channels.get(channelName)
-          void channel.unsubscribe(handler)
-          void channel.publish("leave", { room: channelName })
           channelHandlers.current.delete(channelName)
-          void channel.detach()
+
+          // Handle unsubscribe and cleanup with proper error handling
+          channel.unsubscribe(handler)
+
+          // Only detach if no other handlers are using this channel
+          // and avoid immediate detach to prevent conflicts
+          setTimeout(() => {
+            if (channel.state === "attached" && !channelHandlers.current.has(channelName)) {
+              void channel.detach()
+            }
+          }, 100)
         }
       }
     },

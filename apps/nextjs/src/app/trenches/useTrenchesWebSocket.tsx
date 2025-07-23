@@ -103,8 +103,18 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   useEffect(() => {
     return () => {
       if (channelRef.current) {
-        void channelRef.current.publish("leave", { room: "trenches" })
-        void channelRef.current.detach()
+        const channel = channelRef.current
+
+        channel.unsubscribe()
+
+        // Delay detach to avoid conflicts with subsequent operations
+        setTimeout(() => {
+          if (channel.state === "attached") {
+            void channel.detach()
+            channelRef.current = null
+          }
+        }, 100)
+
         channelRef.current = null
       }
       isJoinedRef.current = false
