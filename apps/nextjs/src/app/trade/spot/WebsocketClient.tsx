@@ -160,8 +160,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const [favoriteAssets] = useFavoriteAssets()
   // const favoriteAssets = useMemo(() => assets, [assets])
 
-  const actions = useSpotTradingStore((s) => s.actions)
-  const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
+  const { currentTokenAddress, actions } = useSpotTradingStore()
 
   const queryClient = useQueryClient()
 
