@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { ChevronDown, Star, Wallet } from "lucide-react"
 
-import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import usePortfolioBalances from "~/hooks/usePortfolioBalances"
 
 import Identicon from "~/components/Identicon"
@@ -11,12 +10,11 @@ import { Checkbox } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { executionApiBaseUrl } from "~/constants"
+import useWalletDataClient from "./useWalletData"
 
 const WalletSelectionDropdown = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -24,13 +22,11 @@ const WalletSelectionDropdown = () => {
   const profile = useAccountStore((s) => s.profile)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
-  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
+  const { spotWallets } = useWalletDataClient()
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const { balancesByWallet } = usePortfolioBalances(
-    wallets
-      ?.filter((wallet) => wallet.chain === ChainKeys.SOLANA)
-      .map((wallet) => wallet.address) ?? []
+    spotWallets?.map((wallet) => wallet.address) ?? []
   )
 
   const { setActiveWallet } = useAccountStore((s) => s.actions)
@@ -39,7 +35,7 @@ const WalletSelectionDropdown = () => {
     return acc + (balancesByWallet[wallet]?.solAmount ?? 0)
   }, 0)
 
-  if (!wallets || wallets.length === 0 || !profile) {
+  if (!spotWallets || spotWallets.length === 0 || !profile) {
     return <></>
   }
 
@@ -67,7 +63,7 @@ const WalletSelectionDropdown = () => {
         sideOffset={4}
         align="end"
       >
-        {wallets.map((entry) => (
+        {spotWallets.map((entry) => (
           <div
             key={entry.address}
             className={cn(

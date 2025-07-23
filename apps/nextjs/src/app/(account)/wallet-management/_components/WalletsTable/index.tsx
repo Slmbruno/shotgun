@@ -5,9 +5,9 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { Search } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
-import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import { useColumnVisibility } from "~/hooks"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Checkbox, Input, Skeleton } from "~/components/ui"
 import { Label } from "~/components/ui/Label"
 import {
@@ -26,7 +26,6 @@ import { Wallet } from "@shotgun/types/account"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { executionApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
@@ -52,28 +51,28 @@ const WalletsTable = () => {
     )
   )
 
-  const { data: spotWalletsData, isLoading } = useGetUserWalletsQuery(executionApiBaseUrl)
+  const { wallets, isLoadingWallets } = useWalletDataClient()
 
   const data = useMemo(() => {
-    if (isLoading) {
+    if (isLoadingWallets) {
       return Array(10).fill({}) as Wallet[]
     }
 
     return (
-      spotWalletsData?.filter(
+      wallets?.filter(
         (wallet) =>
           wallet.address.toLowerCase().includes(search.toLowerCase()) ||
           wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
       ) ?? []
     )
-  }, [isLoading, spotWalletsData, search])
+  }, [isLoadingWallets, wallets, search])
 
   const columnsData = useMemo(
     () =>
-      isLoading
+      isLoadingWallets
         ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-4 w-full" /> }))
         : columns,
-    [isLoading]
+    [isLoadingWallets]
   )
 
   const table = useReactTable({

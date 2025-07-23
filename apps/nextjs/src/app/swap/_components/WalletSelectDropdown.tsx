@@ -3,8 +3,7 @@
 import { useState } from "react"
 import { ChevronDown, Wallet } from "lucide-react"
 
-import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
-
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import Identicon from "~/components/Identicon"
 import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
@@ -12,8 +11,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
-
-import { executionApiBaseUrl } from "~/constants"
 
 const WalletSelectDropdown = ({
   wallet,
@@ -26,9 +23,9 @@ const WalletSelectDropdown = ({
 
   const profile = useAccountStore((s) => s.profile)
 
-  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
+  const { spotWallets } = useWalletDataClient()
 
-  if (!wallets || wallets.length === 0 || !profile) {
+  if (!spotWallets || spotWallets.length === 0 || !profile) {
     return <></>
   }
 
@@ -40,7 +37,7 @@ const WalletSelectDropdown = ({
       >
         <Wallet className="stroke-muted-foreground size-3" />
         <p className="text-xs font-medium">
-          {wallets.find((w) => w.address === wallet)?.wallet_name ?? formatAddress(wallet)}
+          {spotWallets.find((w) => w.address === wallet)?.wallet_name ?? formatAddress(wallet)}
         </p>
         <ChevronDown className="stroke-muted-foreground size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
       </PopoverTrigger>
@@ -51,7 +48,7 @@ const WalletSelectDropdown = ({
         sideOffset={4}
         align="end"
       >
-        {wallets.map((entry) => (
+        {spotWallets.map((entry) => (
           <div
             key={entry.address}
             className={cn(

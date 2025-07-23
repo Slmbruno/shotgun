@@ -5,8 +5,7 @@ import bs58 from "bs58"
 import { AlertTriangle, Eye, EyeOff, Import } from "lucide-react"
 import { toast } from "sonner"
 
-import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
-
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Button, Input } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
@@ -50,7 +49,7 @@ const ImportWalletDialog = () => {
 
   const authToken = useAccountStore((s) => s.authToken)
 
-  const wallets = useGetUserWalletsQuery(executionApiBaseUrl)
+  const { spotWallets } = useWalletDataClient()
 
   async function onSubmit() {
     if (!privateKey || !walletName) {
@@ -108,7 +107,7 @@ const ImportWalletDialog = () => {
           <div className="flex flex-col gap-1">
             <Label className="text-muted-foreground">Wallet Name</Label>
             <Input
-              placeholder={`Wallet ${(wallets.data?.length ?? 0) + 2}`}
+              placeholder={`Wallet ${(spotWallets?.length ?? 0) + 2}`}
               value={walletName}
               onChange={(e) => setWalletName(e.target.value)}
             />

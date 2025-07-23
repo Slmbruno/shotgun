@@ -1,16 +1,12 @@
 import React, { useState } from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
 
-import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
-
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import Identicon from "~/components/Identicon"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { Wallet } from "@shotgun/types/account"
-import { ChainKeys } from "@shotgun/types/chains"
 import { formatAddress } from "@shotgun/utils/format"
-
-import { executionApiBaseUrl } from "~/constants"
 
 type Props = {
   walletAddress: string
@@ -20,7 +16,7 @@ type Props = {
 const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
+  const { spotWallets } = useWalletDataClient()
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -29,10 +25,8 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
       </PopoverTrigger>
 
       <PopoverContent align="end" className="w-[430px]">
-        {wallets
-          ?.filter(
-            (wallet) => wallet.address !== walletAddress && wallet.chain === ChainKeys.SOLANA
-          )
+        {spotWallets
+          ?.filter((wallet) => wallet.address !== walletAddress)
           .map((wallet) => (
             <button
               key={wallet.address}
