@@ -11,6 +11,7 @@ import { Checkbox } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
+import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -25,7 +26,12 @@ const WalletSelectionDropdown = () => {
 
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
   const activeWallets = useAccountStore((s) => s.activeWallets)
-  const { balancesByWallet } = usePortfolioBalances(wallets?.map((wallet) => wallet.address) ?? [])
+
+  const { balancesByWallet } = usePortfolioBalances(
+    wallets
+      ?.filter((wallet) => wallet.chain === ChainKeys.SOLANA)
+      .map((wallet) => wallet.address) ?? []
+  )
 
   const { setActiveWallet } = useAccountStore((s) => s.actions)
 

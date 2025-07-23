@@ -6,25 +6,24 @@ import Link from "next/link"
 import { ChevronDown, Wallet } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
-import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import usePortfolioBalances from "~/hooks/usePortfolioBalances"
 
+import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
-import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
-import { apiBaseUrl, executionApiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import Identicon from "./Identicon"
+import PerpsWalletDropdownRow from "./PerpsWalletDropdownRow"
+import SpotWalletDropdownRow from "./SpotWalletDropdownRow"
 import { buttonVariants } from "./ui/Button"
 import Checkbox from "./ui/Checkbox"
-import CopyButton from "./ui/CopyButton"
 import { Label } from "./ui/Label"
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/Popover"
 import Separator from "./ui/Separator"
-import WalletDropdownRow from "./WalletDropdownRow"
 
 type Props = {
   trading?: boolean
@@ -43,10 +42,11 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
   const { setPrimaryWallet, setActiveWallet } = useAccountStore((s) => s.actions)
 
   const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   const { totalWalletBalances, balancesByWallet } = usePortfolioBalances(
-    wallets?.map((wallet) => wallet.address) ?? []
+    wallets
+      ?.filter((wallet) => wallet.chain === ChainKeys.SOLANA)
+      .map((wallet) => wallet.address) ?? []
   )
 
   const selectedWalletsBalances = activeWallets.reduce((acc, wallet) => {
@@ -154,11 +154,15 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
           </>
         )}
 
-        {wallets.map((wallet, index) => (
-          <WalletDropdownRow key={index} wallet={wallet} />
-        ))}
+        {wallets.map((wallet, index) =>
+          wallet.chain === ChainKeys.SOLANA ? (
+            <SpotWalletDropdownRow key={index} wallet={wallet} />
+          ) : (
+            <PerpsWalletDropdownRow key={index} wallet={wallet} />
+          )
+        )}
 
-        {!trading && (
+        {/* {!trading && (
           <>
             <Separator />
 
@@ -201,7 +205,7 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
               </div>
             </div>
           </>
-        )}
+        )} */}
 
         {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
           <div className="mx-auto flex items-center gap-2 pb-2">

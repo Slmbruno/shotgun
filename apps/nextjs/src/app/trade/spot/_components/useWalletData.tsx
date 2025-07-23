@@ -6,6 +6,7 @@ import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
 
 import { Wallet } from "@shotgun/types/account"
+import { ChainKeys } from "@shotgun/types/chains"
 import { PulsarTokenData } from "@shotgun/types/pulsar"
 
 import { executionApiBaseUrl } from "~/constants"
@@ -28,7 +29,10 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
 
   const { data: walletBalances, pending: isLoadingBalances } =
     useGetBatchSolanaWalletTokenBalancesQuery(env.NEXT_PUBLIC_PULSAR_API_URL, {
-      addresses: wallets?.map((wallet) => wallet.address) ?? [],
+      addresses:
+        wallets
+          ?.filter((wallet) => wallet.chain === ChainKeys.SOLANA)
+          .map((wallet) => wallet.address) ?? [],
       authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
     })
 

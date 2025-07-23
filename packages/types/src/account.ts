@@ -1,7 +1,6 @@
 import { ChainKeys } from "./chains"
 
 export type Wallet = {
-  id: string
   chain: ChainKeys
   address: string
   wallet_name: string

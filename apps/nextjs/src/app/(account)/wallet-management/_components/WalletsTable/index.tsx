@@ -23,7 +23,6 @@ import {
 } from "~/components/ui/Table"
 
 import { Wallet } from "@shotgun/types/account"
-import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -55,32 +54,19 @@ const WalletsTable = () => {
 
   const { data: spotWalletsData, isLoading } = useGetUserWalletsQuery(executionApiBaseUrl)
 
-  const hyperliquidWalletAddress = useAccountStore((s) => s.profile?.wallet.address)
-
-  const tableData = useMemo(() => {
-    return [
-      ...(spotWalletsData ?? []),
-      {
-        id: "hyperliquid-wallet",
-        chain: ChainKeys.HYPERLIQUID,
-        address: hyperliquidWalletAddress ?? "",
-        wallet_name: "Hyperliquid Wallet",
-      },
-    ]
-  }, [hyperliquidWalletAddress, spotWalletsData])
-
-  //TODO => custom hook?
   const data = useMemo(() => {
     if (isLoading) {
       return Array(10).fill({}) as Wallet[]
     }
 
-    return tableData.filter(
-      (wallet) =>
-        wallet.address.toLowerCase().includes(search.toLowerCase()) ||
-        wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
+    return (
+      spotWalletsData?.filter(
+        (wallet) =>
+          wallet.address.toLowerCase().includes(search.toLowerCase()) ||
+          wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
+      ) ?? []
     )
-  }, [isLoading, tableData, search])
+  }, [isLoading, spotWalletsData, search])
 
   const columnsData = useMemo(
     () =>
@@ -90,7 +76,7 @@ const WalletsTable = () => {
     [isLoading]
   )
 
-  const table = useReactTable<Wallet>({
+  const table = useReactTable({
     data,
     columns: columnsData,
     state: { columnVisibility },

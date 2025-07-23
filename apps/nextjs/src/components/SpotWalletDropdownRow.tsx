@@ -17,12 +17,11 @@ type Props = {
   wallet: Wallet
 }
 
-const WalletDropdownRow = ({ wallet }: Props) => {
+const SpotWalletDropdownRow = ({ wallet }: Props) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const setActiveWallet = useAccountStore((s) => s.actions.setActiveWallet)
-
   const { totalSolAmount } = useWalletBalances(wallet.address)
 
   return (
@@ -66,4 +65,4 @@ const WalletDropdownRow = ({ wallet }: Props) => {
   )
 }
 
-export default WalletDropdownRow
+export default SpotWalletDropdownRow

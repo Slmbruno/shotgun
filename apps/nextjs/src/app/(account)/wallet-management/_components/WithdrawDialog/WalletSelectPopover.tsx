@@ -7,6 +7,7 @@ import Identicon from "~/components/Identicon"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { Wallet } from "@shotgun/types/account"
+import { ChainKeys } from "@shotgun/types/chains"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { executionApiBaseUrl } from "~/constants"
@@ -29,7 +30,9 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
 
       <PopoverContent align="end" className="w-[430px]">
         {wallets
-          ?.filter((wallet) => wallet.address !== walletAddress)
+          ?.filter(
+            (wallet) => wallet.address !== walletAddress && wallet.chain === ChainKeys.SOLANA
+          )
           .map((wallet) => (
             <button
               key={wallet.address}
