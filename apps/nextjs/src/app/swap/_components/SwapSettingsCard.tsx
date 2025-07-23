@@ -13,7 +13,7 @@ import { useSettingsStore } from "@shotgun/zustand"
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
-import { EXECUTION_SOL_ADDRESS } from "./Swap"
+import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 
 const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }) => {
   const swapPreset = useSettingsStore((s) => s.swap)
@@ -24,7 +24,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
   const { antiMEV, autoFee, bribe, maxFee, prioFee, slippage } = preset
 
   const { data: watchlist } = useWatchlist()
-  const solPrice = useMemo(() => watchlist?.[EXECUTION_SOL_ADDRESS]?.price ?? 0, [watchlist])
+  const solPrice = useMemo(() => watchlist?.[WSOL_ADDRESS]?.price ?? 0, [watchlist])
 
   const { updateSwapPreset } = useSettingsStore((s) => s.actions)
 

@@ -9,10 +9,10 @@ import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import useWebsocketClient from "~/app/trade/spot/WebsocketClient"
-import { EXECUTION_SOL_ADDRESS } from "./Swap"
+import { WSOL_ADDRESS } from "~/constants/solana"
 
 function parseTokenAddress(address: string) {
-  return address.includes("So1111111") ? EXECUTION_SOL_ADDRESS : address
+  return address.includes("So1111111") ? WSOL_ADDRESS : address
 }
 
 const TokenPricesCard = ({

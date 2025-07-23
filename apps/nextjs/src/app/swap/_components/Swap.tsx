@@ -25,14 +25,12 @@ import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { WebSocketClientProvider } from "~/app/trade/spot/WebsocketClient"
 import { executionApiBaseUrl } from "~/constants"
+import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
 import SwapSettingsCard from "./SwapSettingsCard"
 import { txSendFailedToaster } from "./SwapToaster"
 import TokenPricesCard from "./TokenPricesCard"
 import WalletSelectDropdown from "./WalletSelectDropdown"
-
-export const PULSAR_SOL_ADDRESS = "So11111111111111111111111111111111111111111"
-export const EXECUTION_SOL_ADDRESS = "So11111111111111111111111111111111111111112"
 
 const SOL_TOKEN = {
   address: "So11111111111111111111111111111111111111111",
@@ -162,8 +160,8 @@ const Swap = () => {
     setArgs({
       wallet_address: swapWallet,
       amountWithDecimals: BigInt(Math.floor(Number(inAmount) * 10 ** inToken.decimals)),
-      from_token: inToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : inToken.address,
-      to_token: outToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : outToken.address,
+      from_token: inToken.address === SOL_ADDRESS ? WSOL_ADDRESS : inToken.address,
+      to_token: outToken.address === SOL_ADDRESS ? WSOL_ADDRESS : outToken.address,
       preset: swapPreset,
       useWSol: null,
     })
@@ -189,10 +187,8 @@ const Swap = () => {
       const res = await simulateSwapMutation({
         wallet_address: swapWallet,
         amountWithDecimals: BigInt(Math.floor(Number(debouncedInAmount) * 10 ** inToken.decimals)),
-        from_token:
-          inToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : inToken.address,
-        to_token:
-          outToken.address === PULSAR_SOL_ADDRESS ? EXECUTION_SOL_ADDRESS : outToken.address,
+        from_token: inToken.address === SOL_ADDRESS ? WSOL_ADDRESS : inToken.address,
+        to_token: outToken.address === SOL_ADDRESS ? WSOL_ADDRESS : outToken.address,
         slippage: Number(swapPreset.slippage),
       })
 
@@ -253,7 +249,7 @@ const Swap = () => {
         inDecimals: inToken.decimals,
         outDecimals: outToken.decimals,
         currentPreset: swapPreset,
-        isBuy: inToken.address === EXECUTION_SOL_ADDRESS || inToken.address === PULSAR_SOL_ADDRESS, // TODO: CHECK
+        isBuy: inToken.address === WSOL_ADDRESS || inToken.address === SOL_ADDRESS, // TODO: CHECK
       })
 
       invalid.forEach((wallet) => {

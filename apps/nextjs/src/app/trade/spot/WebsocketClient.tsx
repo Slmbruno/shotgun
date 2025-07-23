@@ -13,11 +13,10 @@ import { useAbly } from "ably/react"
 
 import { useFavoriteAssets } from "./hooks"
 
-import { EXECUTION_SOL_ADDRESS } from "~/app/swap/_components/Swap"
-
 import { SpotTransaction } from "@shotgun/types/spot"
 import { Pool, TokenMetadata } from "@shotgun/types/trending"
 
+import { WSOL_ADDRESS } from "~/constants/solana"
 import useSpotTradingStore from "./useSpotTradingStore"
 
 type WSMessageType = "join" | "data" | "leave"
@@ -342,11 +341,11 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   )
 
   useEffect(() => {
-    subscribe(`price:${EXECUTION_SOL_ADDRESS}`)
+    subscribe(`price:${WSOL_ADDRESS}`)
     // favoriteAssets.forEach((asset) => {
     //   subscribe(`price:${asset.address}`)
     // })
-    return () => unsubscribe(`price:${EXECUTION_SOL_ADDRESS}`)
+    return () => unsubscribe(`price:${WSOL_ADDRESS}`)
   }, [])
 
   const contextValue = useMemo(

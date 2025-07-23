@@ -4,7 +4,6 @@ import { toast } from "sonner"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
-import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import { useBatchSwapMutation } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/transactions"
@@ -17,6 +16,7 @@ import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
+import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "../../../../context/TransactionsClientProvider"
 
 type Props = {
@@ -70,7 +70,7 @@ const BuyCell = React.memo(
           throw new Error("wallet not found")
         }
 
-        const inToken = walletBalance[PULSAR_SOL_ADDRESS]
+        const inToken = walletBalance[SOL_ADDRESS]
 
         if (!inToken || !Number(inToken.balance)) {
           invalid.push({ address: wallet, error: `No SOL in wallet` })
@@ -103,7 +103,7 @@ const BuyCell = React.memo(
 
       const args = {
         amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** 9)),
-        from_token: EXECUTION_SOL_ADDRESS,
+        from_token: WSOL_ADDRESS,
         to_token: token.address,
         preset: presets[activePreset].buy,
       }

@@ -3,10 +3,9 @@ import { toast } from "sonner"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
-import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
-
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
+import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import { env } from "~/env"
 
 const connection = new Connection(env.NEXT_PUBLIC_SOLANA_RPC_URL, "confirmed")
@@ -251,14 +250,14 @@ export const validateWallets = ({
       console.log("Wallet Balances", walletBalances)
       const inToken =
         walletBalances[arg.wallet_address]?.[
-          arg.from_token.includes("So1111111111") ? PULSAR_SOL_ADDRESS : arg.from_token
+          arg.from_token.includes("So1111111111") ? SOL_ADDRESS : arg.from_token
         ]
       const outToken =
         walletBalances[arg.wallet_address]?.[
-          arg.to_token.includes("So1111111111") ? PULSAR_SOL_ADDRESS : arg.to_token
+          arg.to_token.includes("So1111111111") ? SOL_ADDRESS : arg.to_token
         ]
-      const solToken = walletBalances[arg.wallet_address]?.[PULSAR_SOL_ADDRESS]
-      const wSolToken = walletBalances[arg.wallet_address]?.[EXECUTION_SOL_ADDRESS]
+      const solToken = walletBalances[arg.wallet_address]?.[SOL_ADDRESS]
+      const wSolToken = walletBalances[arg.wallet_address]?.[WSOL_ADDRESS]
 
       console.log("BUG", 1)
       const solBalance = BigInt(Math.floor(Number(solToken?.balance ?? 0) * solMult))

@@ -9,7 +9,6 @@ import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
 import { useGetTokenStats } from "@shotgun/hooks/trade"
 import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
-import { EXECUTION_SOL_ADDRESS, PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
 import { GRADUATED_COLORS } from "~/app/trenches/_components/TokenRow"
@@ -23,6 +22,7 @@ import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
+import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
 import { SpotWatchlist } from "../../WebsocketClient"
 import { useWalletDataClient } from "../useWalletData"
@@ -131,7 +131,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
   }, [initialTradeType])
 
   const { inAmountUSD, outSymbol, inSymbol } = useMemo(() => {
-    const solPrice = watchlist?.[EXECUTION_SOL_ADDRESS]?.price
+    const solPrice = watchlist?.[WSOL_ADDRESS]?.price
 
     if (!solPrice) return { inAmountUSD: 0, outSymbol: "SOL" }
 
@@ -171,7 +171,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         toast.info(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
         return null
       }
-      // const solPrice = watchlist?.[EXECUTION_SOL_ADDRESS]?.price
+      // const solPrice = watchlist?.[WSOL_ADDRESS]?.price
       // if (solPrice ) {
       //   const inTokenPrice = tradeType === "buy" ? solPrice : token.pool.price
       //   const outTokenPrice = tradeType === "buy" ? token.pool.price : solPrice
@@ -202,7 +202,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
           throw new Error("wallet not found")
         }
 
-        const inToken = walletBalance[buy ? PULSAR_SOL_ADDRESS : token.metadata.address]
+        const inToken = walletBalance[buy ? SOL_ADDRESS : token.metadata.address]
 
         if (!inToken || !Number(inToken.balance)) {
           invalid.push({ address: wallet, error: `No ${inToken?.metadata?.symbol}} in wallet` })
@@ -240,7 +240,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
 
       let args = {
         amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** 9)),
-        from_token: EXECUTION_SOL_ADDRESS,
+        from_token: WSOL_ADDRESS,
         to_token: token.metadata.address,
         preset: currentPreset,
       }
@@ -254,7 +254,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         args = {
           amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** token.metadata.decimals)),
           from_token: token.metadata.address,
-          to_token: EXECUTION_SOL_ADDRESS,
+          to_token: WSOL_ADDRESS,
           preset: currentPreset,
         }
       }
@@ -299,13 +299,13 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
 
       const restArgs = buy
         ? {
-            from_token: EXECUTION_SOL_ADDRESS,
+            from_token: WSOL_ADDRESS,
             to_token: token.metadata.address,
             amountWithDecimals: BigInt(Math.floor(Number(debouncedInAmount) * 10 ** 9)),
           }
         : {
             from_token: token.metadata.address,
-            to_token: EXECUTION_SOL_ADDRESS,
+            to_token: WSOL_ADDRESS,
             amountWithDecimals: BigInt(
               Math.floor(Number(debouncedInAmount) * 10 ** token.metadata.decimals)
             ),

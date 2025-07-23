@@ -1,10 +1,9 @@
 import { useMemo } from "react"
 import { useQueries } from "@tanstack/react-query"
 
-import { PULSAR_SOL_ADDRESS } from "~/app/swap/_components/Swap"
-
 import handleApiResponse from "@shotgun/utils/api"
 
+import { SOL_ADDRESS } from "~/constants/solana"
 import { env } from "~/env"
 
 // TODO: DUPLICATED
@@ -60,7 +59,7 @@ const usePortfolioBalances = (addresses: string[]) => {
 
         if (!address) return acc
 
-        const solData = query.data[PULSAR_SOL_ADDRESS]
+        const solData = query.data[SOL_ADDRESS]
 
         const solAmount = Number(solData?.balance ?? 0)
 
