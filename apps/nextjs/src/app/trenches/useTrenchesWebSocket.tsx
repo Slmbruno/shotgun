@@ -35,9 +35,18 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   }, [isPaused])
 
   const trenches = useTrenchesStore((s) => s.trenches)
+  const isInitialized = useTrenchesStore((s) => s.isInitialized)
+  const isInitializing = useTrenchesStore((s) => s.isInitializing)
   const updateTrenches = useTrenchesStore((s) => s.actions.updateTrenches)
+  const initializeStore = useTrenchesStore((s) => s.actions.initializeStore)
 
   const client = useAbly()
+
+  useEffect(() => {
+    if (!isInitialized && !isInitializing) {
+      void initializeStore()
+    }
+  }, [isInitialized, isInitializing, initializeStore])
 
   const pause = (trenchType: CurveStatus) => {
     setIsPaused(trenchType)
@@ -95,10 +104,10 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   }, [client, onWSMessage])
 
   useEffect(() => {
-    if (client.connection.state === "connected") {
+    if (client.connection.state === "connected" && isInitialized) {
       joinChannel()
     }
-  }, [client.connection.state, joinChannel])
+  }, [client.connection.state, isInitialized, joinChannel])
 
   useEffect(() => {
     return () => {

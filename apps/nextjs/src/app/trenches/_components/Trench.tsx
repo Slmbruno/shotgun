@@ -9,6 +9,7 @@ import { useMediaQuery } from "~/hooks/useMediaQuery"
 import WebsocketStatusButton from "~/app/trade/spot/_components/WebsocketStatusButton"
 import TradeBar from "~/app/trending/_components/TradeBar"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
+import Loader from "~/components/Loader"
 import { Button } from "~/components/ui"
 
 import { TrenchData } from "@shotgun/types/trenches"
@@ -36,7 +37,9 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
   const parentRef = useRef<HTMLDivElement>(null)
 
   const trenches = useTrenchesStore((s) => s.trenches)
-
+  const isLoading = useTrenchesStore(
+    (s) => s.isLoadingLatest || s.isLoadingGraduating || s.isLoadingGraduated
+  )
   const data = useMemo(() => {
     return Object.values(trenches)
       .filter((trench) =>
@@ -85,41 +88,41 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
         onMouseLeave={resume}
         className="custom-scrollbar flex flex-1 flex-col overflow-y-auto"
       >
-        {/* {Object.keys(trenches).length === 0 ? (
+        {isLoading ? (
           <div className="flex h-full items-center justify-center">
             <Loader contained />
           </div>
-        ) : ( */}
-        <div
-          style={{
-            height: `${virtualizer.getTotalSize()}px`,
-            width: "100%",
-            position: "relative",
-          }}
-        >
-          {virtualizer.getVirtualItems().map((virtualItem) => {
-            const token = data[virtualItem.index]
+        ) : (
+          <div
+            style={{
+              height: `${virtualizer.getTotalSize()}px`,
+              width: "100%",
+              position: "relative",
+            }}
+          >
+            {virtualizer.getVirtualItems().map((virtualItem) => {
+              const token = data[virtualItem.index]
 
-            if (!token) return null
+              if (!token) return null
 
-            return (
-              <div
-                key={virtualItem.key}
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  width: "100%",
-                  height: `${virtualItem.size}px`,
-                  transform: `translateY(${virtualItem.start}px)`,
-                }}
-              >
-                <TokenRow key={token.token_address} data={token} pageKey={pageKey} />
-              </div>
-            )
-          })}
-        </div>
-        {/* )} */}
+              return (
+                <div
+                  key={virtualItem.key}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: `${virtualItem.size}px`,
+                    transform: `translateY(${virtualItem.start}px)`,
+                  }}
+                >
+                  <TokenRow key={token.token_address} data={token} pageKey={pageKey} />
+                </div>
+              )
+            })}
+          </div>
+        )}
       </div>
     </div>
   )
