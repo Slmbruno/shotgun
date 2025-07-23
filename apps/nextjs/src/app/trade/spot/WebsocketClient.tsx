@@ -160,7 +160,8 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const [favoriteAssets] = useFavoriteAssets()
   // const favoriteAssets = useMemo(() => assets, [assets])
 
-  const { currentTokenAddress, actions } = useSpotTradingStore()
+  const actions = useSpotTradingStore((s) => s.actions)
+  const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
 
   const queryClient = useQueryClient()
 
@@ -342,19 +343,25 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   }, [sendJsonMessage])
 
   const processQueueOnWebsocketStateChange = useCallback(() => {
-    if (client.connection.state === "connected" && messageQueue.current.length > 0) {
-      const queue = [...messageQueue.current]
-      messageQueue.current = []
+    if (!messageQueue.current.length) return
 
-      queue.forEach((message) => {
-        sendJsonMessage(message)
-      })
-    }
-  }, [client.connection.state, sendJsonMessage])
+    const queue = [...messageQueue.current]
+    messageQueue.current = []
+
+    queue.forEach((message) => sendJsonMessage(message))
+  }, [sendJsonMessage])
+
+  const [connectionState, setConnectionState] = useState(client.connection.state)
 
   useEffect(() => {
-    processQueueOnWebsocketStateChange()
-  }, [client.connection.state, processQueueOnWebsocketStateChange])
+    const updateState = () => setConnectionState(client.connection.state)
+    client.connection.on("connected", updateState)
+    return () => client.connection.off("connected", updateState)
+  }, [])
+
+  useEffect(() => {
+    if (connectionState === "connected") processQueueOnWebsocketStateChange()
+  }, [connectionState, processQueueOnWebsocketStateChange])
 
   const removeFromQueue = useCallback((type: "join" | "leave", room: Room) => {
     const index = messageQueue.current.findIndex((msg) => msg.type === type && msg.room === room)
