@@ -79,7 +79,7 @@ export interface SettingsStoreState {
 
 export const DEFAULT_PRESET: TradingPresetSettings = {
   antiMEV: false,
-  slippage: "10",
+  slippage: "20",
   prioFee: "0.001",
   bribe: "0.001",
   autoFee: false,
