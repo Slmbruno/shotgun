@@ -14,7 +14,6 @@ import { ChainKeys } from "@shotgun/types/chains"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import SpotTraderStats from "./SpotTraderStats"
 
 const SpotTraderOverview = () => {
   const { address } = useParams<{ address: string }>()
@@ -26,8 +25,6 @@ const SpotTraderOverview = () => {
   if (isDesktop) {
     return (
       <div className="mb-2 grid w-full grid-cols-3 gap-2">
-        {/* <SpotTraderStats address={address} /> */}
-
         <SpotPortfolioStats summary={statsQuery.data?.summary} isLoading={statsQuery.isLoading} />
 
         <PnlChart selectedWallet={address} />
@@ -45,7 +42,7 @@ const SpotTraderOverview = () => {
     >
       <CarouselContent>
         <CarouselItem>
-          <SpotTraderStats address={address} />
+          <SpotPortfolioStats summary={statsQuery.data?.summary} isLoading={statsQuery.isLoading} />
         </CarouselItem>
 
         <CarouselItem>

@@ -10,47 +10,31 @@ import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import InlineEditableText from "~/components/ui/InlineEditableText"
 
-import { TraderStats } from "@shotgun/types"
 import { Favorite } from "@shotgun/types/favorites"
-import { Spot } from "@shotgun/types/spot"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
 
-interface TraderHeaderProps<T extends TraderStats | Spot> {
+interface TraderHeaderProps {
   address: string
   favoriteUser?: Favorite
-  statsQuery: UseQueryResult<T>
   favoritesQuery: UseQueryResult<Favorite[]>
-  volumeField?: keyof T
+  volume: number
   hasOpenTrade?: boolean
 }
 
-const TraderHeader = <T extends TraderStats | Spot>({
+const TraderHeader = ({
   address,
   favoriteUser,
-  statsQuery,
   favoritesQuery,
-  volumeField = "avg_volume" as keyof T, //TODO: check
+  volume,
   hasOpenTrade = false,
-}: TraderHeaderProps<T>) => {
+}: TraderHeaderProps) => {
   const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl)
-
-  const volume = React.useMemo(() => {
-    if (!statsQuery.data || !volumeField) return 0
-
-    const value = statsQuery.data[volumeField]
-
-    return typeof value === "number" ? value : 0
-  }, [statsQuery.data, volumeField])
 
   return (
     <div className="flex items-center gap-2">
-      {statsQuery.isLoading ? (
-        <Skeleton className="flex size-8 rounded-full" />
-      ) : (
-        <UserAvatar size={32} address={address} volume={volume} hasOpenTrade={hasOpenTrade} />
-      )}
+      <UserAvatar size={32} address={address} volume={volume} hasOpenTrade={hasOpenTrade} />
 
       <div className="flex flex-col truncate">
         <div className="flex items-center gap-1">

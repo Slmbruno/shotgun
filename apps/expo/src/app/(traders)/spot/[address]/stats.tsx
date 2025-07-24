@@ -4,8 +4,7 @@ import { Link } from "expo-router"
 import { useHeaderHeight } from "@react-navigation/elements"
 import { RouteProp, useRoute } from "@react-navigation/native"
 
-import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useSpotAddressStatsQuery, useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
+import { useSpotUnrealizedStatsQuery } from "@shotgun/hooks/spot"
 
 import Cell from "~/components/Cell"
 import CopyButton from "~/components/CopyButton"
@@ -14,7 +13,7 @@ import { Text } from "~/components/ui/text"
 
 import { SpotTier } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
-import { cn, getSpotTag } from "@shotgun/utils"
+import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { spotApiBaseUrl } from "~/constants"
@@ -44,22 +43,12 @@ const SpotPage = () => {
   const { address } = route.params
   const headerHeight = useHeaderHeight()
 
-  const { formatCurrency } = useCurrencyFormatter()
-
-  const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
-    address,
-    chain: ChainKeys.SOLANA,
-    tier: SpotTier.WEEK,
-  })
-
   const spotUnrealizedStatsQuery = useSpotUnrealizedStatsQuery(spotApiBaseUrl, {
     address,
     chain: ChainKeys.SOLANA,
     tier: SpotTier.WEEK,
   })
-
-  const tag = getSpotTag(spotAddressStatsQuery.data?.avg_buy_amount ?? 0)
-
+  return null
   return (
     <ScrollView style={{ marginTop: headerHeight }} className="bg-background h-full p-3">
       <View className="mb-4 flex-row items-center gap-3 truncate">
@@ -73,8 +62,6 @@ const SpotPage = () => {
           {/* <p className="truncate text-base">{favoriteUser?.user_name}</Text> */}
           <Text>{formatAddress(address)}</Text>
         </View>
-
-        {spotAddressStatsQuery.isLoading ? <></> : <Text>{tag}</Text>}
 
         <View className="bg-border-secondary mr-1 h-4 w-px" />
 
@@ -107,7 +94,7 @@ const SpotPage = () => {
         <View className="flex-row flex-wrap gap-2">
           <Wrapper className="flex-1 flex-row items-center justify-between gap-1">
             <View className="gap-1">
-              <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} />
+              {/* <Cell className="font-bold" value={spotAddressStatsQuery.data?.pnl} /> */}
               <Text className="text-[#ABAEB9]">Realized PnL</Text>
             </View>
           </Wrapper>
@@ -122,7 +109,7 @@ const SpotPage = () => {
               percentage
               className="font-bold"
               colorCoded={false}
-              value={spotAddressStatsQuery.data?.roi}
+              // value={spotAddressStatsQuery.data?.roi}
             />
             <Text className="text-[#ABAEB9]">Real. ROI</Text>
           </Wrapper>
@@ -139,13 +126,13 @@ const SpotPage = () => {
 
         <View className="flex-row flex-wrap gap-2">
           <Wrapper className="flex-1 space-y-1">
-            <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.win_rate} />
+            {/* <Cell percentage className="font-bold" value={spotAddressStatsQuery.data?.win_rate} /> */}
             <Text className="text-[#ABAEB9]">Win Rate</Text>
           </Wrapper>
 
           <Wrapper className="flex-1 space-y-1">
             <Text className="font-bold">
-              {Number(spotAddressStatsQuery.data?.total_trades)}{" "}
+              {/* {Number(spotAddressStatsQuery.data?.total_trades)}{" "} */}
               <Text className="text-xs font-normal text-[#80C69A]">
                 --/-- / <Text className="font-normal text-[#E57070]">--/--</Text>
               </Text>
@@ -168,9 +155,9 @@ const SpotPage = () => {
           <View className="flex-row items-center justify-between gap-4 whitespace-nowrap">
             <Text className="text-[#ABAEB9]">Avg. Order</Text>
             <Text>
-              {formatCurrency(spotAddressStatsQuery.data?.avg_buy_amount ?? null, {
-                abbreviate: true,
-              })}
+              {/* {formatCurrency(spotAddressStatsQuery.data?.avg_buy_amount ?? null, { */}
+              {/* abbreviate: true, */}
+              {/* })} */}
             </Text>
           </View>
 

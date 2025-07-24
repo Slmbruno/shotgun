@@ -62,7 +62,7 @@ const PerpTraderHeader = () => {
           <TraderHeader
             address={address}
             favoriteUser={favoriteUser}
-            statsQuery={perpsAllTimeStatsQuery}
+            volume={perpsAllTimeStatsQuery.data?.avg_volume ?? 0}
             favoritesQuery={favoritesQuery}
           />
 
@@ -113,7 +113,7 @@ const PerpTraderHeader = () => {
           <TraderHeader
             address={address}
             favoriteUser={favoriteUser}
-            statsQuery={perpsAllTimeStatsQuery}
+            volume={perpsAllTimeStatsQuery.data?.avg_volume ?? 0}
             favoritesQuery={favoritesQuery}
           />
 

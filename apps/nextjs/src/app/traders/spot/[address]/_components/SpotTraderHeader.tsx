@@ -4,41 +4,32 @@ import React from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
-import useSpotAddressQueryState from "../_hooks/useSpotAddressQueryState"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
-import { useSpotAddressStatsQuery } from "@shotgun/hooks/spot"
+import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
 import TraderHeader from "~/app/traders/_components/TraderHeader"
 import TraderOptions from "~/app/traders/_components/TraderOptions"
 import { FavoritesButton } from "~/app/traders/favorites/_components"
-import CopyTradeSheet from "~/app/traders/perps/[address]/[protocol]/_components/CopyTradeSheet"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
-import { ChainKeys } from "@shotgun/types/chains"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 
-import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
+import { apiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 
 const SpotTraderHeader = () => {
-  const [{ tier }] = useSpotAddressQueryState()
-
   const { address } = useParams<{ address: string }>()
 
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
-  const spotAddressStatsQuery = useSpotAddressStatsQuery(spotApiBaseUrl, {
-    address,
-    tier,
-    chain: ChainKeys.SOLANA,
-  })
+  const statsQuery = useSpotPortfolioQuery(solanaApiBaseUrl, address)
 
+  const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
   const favoriteUser = React.useMemo(
     () => favoritesQuery.data?.find((t) => t.wallet === address),
     [address, favoritesQuery.data]
@@ -58,9 +49,8 @@ const SpotTraderHeader = () => {
           <TraderHeader
             address={address}
             favoriteUser={favoriteUser}
-            statsQuery={spotAddressStatsQuery}
             favoritesQuery={favoritesQuery}
-            volumeField="avg_buy_amount"
+            volume={statsQuery.data?.summary.total_invested ?? 0}
           />
 
           <Separator orientation="vertical" className="h-4" />
@@ -103,13 +93,13 @@ const SpotTraderHeader = () => {
           <TraderOptions />
         </div>
 
-        <FeatureEnabled featureFlag="QA_TESTING">
+        {/* <FeatureEnabled featureFlag="QA_TESTING">
           <CopyTradeSheet data={spotAddressStatsQuery.data}>
             <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
               COPY TRADER
             </button>
           </CopyTradeSheet>
-        </FeatureEnabled>
+        </FeatureEnabled> */}
       </div>
     )
   }
@@ -120,21 +110,20 @@ const SpotTraderHeader = () => {
         <TraderHeader
           address={address}
           favoriteUser={favoriteUser}
-          statsQuery={spotAddressStatsQuery}
+          volume={statsQuery.data?.summary.total_invested ?? 0}
           favoritesQuery={favoritesQuery}
-          volumeField="avg_buy_amount"
         />
 
         <TraderOptions />
       </div>
-
+      {/* 
       <FeatureEnabled featureFlag="QA_TESTING">
         <CopyTradeSheet data={spotAddressStatsQuery.data}>
           <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
             Copy Trader
           </button>
         </CopyTradeSheet>
-      </FeatureEnabled>
+      </FeatureEnabled> */}
     </div>
   )
 }
