@@ -16,11 +16,11 @@ const SizeCell = ({ row }: Props) => {
   const isHyperLiquid = row.original.protocol === PerpsProtocolKeys.HYPERLIQUID
 
   const sizeAmount = isHyperLiquid
-    ? row.original.size
+    ? row.original.uiSize
     : row.original.size / row.original.entry_price
 
   const sizeValue = isHyperLiquid
-    ? row.original.size * (row.original.index_token.price ?? 0)
+    ? row.original.uiSize * (row.original.index_token.price ?? 0)
     : row.original.size
 
   return (
