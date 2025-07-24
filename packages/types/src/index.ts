@@ -272,6 +272,7 @@ export interface Trade {
   roi: number | null
   unrealised_roi: number | null
   size: number
+  uiSize: number
   status: TradeStatus
   fills?: number
 }

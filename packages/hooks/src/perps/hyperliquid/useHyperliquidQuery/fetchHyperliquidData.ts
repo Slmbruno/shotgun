@@ -57,6 +57,7 @@ function formatOpenTrade(
     realised_pnl: null,
     unrealised_pnl: Number(position.unrealizedPnl),
     size: Number(position.szi) /*  * Number(position.entryPx) */, // TODO : check if this is correct
+    uiSize: Math.abs(Number(position.szi)),
     status: TradeStatus.OPEN,
 
     // Unavailable
@@ -124,6 +125,7 @@ function formatClosedTrade(
     realised_pnl: netPnl,
     unrealised_pnl: null,
     size: /* trade.position ?? */ size, // TODO : check if position is correct
+    uiSize: /* trade.position ?? */ Math.abs(size), // TODO : check if position is correct
     status: TradeStatus.CLOSE,
     fills: fills.length,
 
