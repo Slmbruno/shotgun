@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import _ from "lodash"
-import { Banana, ChevronsRight, Fuel, HandCoins, Shield, ShieldOff, Wallet } from "lucide-react"
+import { ChevronsRight, Wallet } from "lucide-react"
 import { toast } from "sonner"
 
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
@@ -18,7 +18,7 @@ import { Button, Image, Input, Separator, UnderlineTab } from "~/components/ui"
 import { marketColorMap, marketImageMap } from "@shotgun/types/trenches"
 import { CurveStatus, TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
-import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
@@ -590,32 +590,6 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
                 ? "Sell " + token?.metadata.symbol
                 : "Buy " + token?.metadata.symbol)}
           </Button>
-        </div>
-
-        <div className="flex items-center justify-center gap-2 py-2">
-          <div className="text-muted-foreground flex items-center gap-1">
-            <Banana className="size-3 opacity-50" />
-            {formatPercentage(currentPreset.slippage)}
-          </div>
-          <Separator orientation="vertical" />
-          <div className="text-muted-foreground flex items-center gap-1">
-            <Fuel className="size-3 opacity-50" />
-            {formatAmount(currentPreset.prioFee, { precision: 2 })}
-          </div>
-          <Separator orientation="vertical" />
-          <div className="text-muted-foreground flex items-center gap-1">
-            <HandCoins className="size-3 opacity-50" />
-            {formatAmount(currentPreset.bribe, { precision: 2 })}
-          </div>
-          <Separator orientation="vertical" />
-          <div className="text-muted-foreground flex items-center gap-1">
-            {currentPreset.antiMEV ? (
-              <Shield className="size-3 opacity-50" />
-            ) : (
-              <ShieldOff className="size-3 opacity-50" />
-            )}
-            {currentPreset.antiMEV ? "On" : "Off"}
-          </div>
         </div>
       </div>
     </>

@@ -83,6 +83,7 @@ function SpotTradingPageInner() {
     solanaApiBaseUrl,
     activeWallets
   )
+
   const { walletBalances, isLoadingBalances } = useWalletDataClient()
 
   const isFavorite = useMemo(
