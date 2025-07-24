@@ -1,14 +1,13 @@
 import React from "react"
 import Image from "next/image"
 
-import { useGetUserAccountQuery } from "@shotgun/hooks/account"
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
-import { apiBaseUrl } from "~/constants"
 import Identicon from "./Identicon"
 import { Checkbox } from "./ui"
 import CopyButton from "./ui/CopyButton"
@@ -18,8 +17,9 @@ type Props = {
 }
 
 const PerpsWalletDropdownRow = ({ wallet }: Props) => {
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
   const webData2 = useHyperliquidStore((state) => state.webData2)
+
+  const { perpsWallet } = useWalletDataClient()
 
   if (wallet.chain !== ChainKeys.SOLANA)
     return (
@@ -30,7 +30,7 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
           <Identicon
             size={32}
             hyperliquid
-            string={userAccountQuery.data?.wallet.address ?? ""}
+            string={perpsWallet?.address ?? ""}
             className="mr-2.5 ml-4"
           />
           <div>
@@ -38,9 +38,9 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
 
             <div className="flex items-center gap-1">
               <p className="text-muted-foreground text-xs">
-                {formatAddress(userAccountQuery.data?.wallet.address ?? "")}
+                {formatAddress(perpsWallet?.address ?? "")}
               </p>
-              <CopyButton text={userAccountQuery.data?.wallet.address ?? ""} size={12} />
+              <CopyButton text={perpsWallet?.address ?? ""} size={12} />
             </div>
           </div>
         </div>

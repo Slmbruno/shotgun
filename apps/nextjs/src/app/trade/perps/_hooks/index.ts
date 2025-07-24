@@ -6,6 +6,8 @@ import { privateKeyToAccount } from "viem/accounts"
 
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
+import useWalletDataClient from "../../spot/_components/useWalletData"
+
 import { apiBaseUrl } from "~/constants"
 import { decodeData } from "~/lib/decoder"
 import { useHyperliquidStore } from "../hyperliquid-store"
@@ -17,26 +19,28 @@ const TEST_WALLET_PRIVATE_KEY = process.env.NEXT_PUBLIC_HYPERLIQUID_PK as `0x${s
 const OX_ADDRESS = "0x0000000000000000000000000000000000000000"
 
 export const useHyperliquidPrivateKey = () => {
+  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
+
+  const { perpsWallet } = useWalletDataClient()
+
   const [forceTestWallet] = useLocalStorageState("force-test-wallet", {
     defaultValue: false,
   })
 
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
-
   return useQuery({
-    queryKey: ["decoded", { id: userAccountQuery.data?.wallet.address, isTest: forceTestWallet }],
+    queryKey: ["decoded", { id: perpsWallet?.address, isTest: forceTestWallet }],
     queryFn: forceTestWallet
       ? () => TEST_WALLET_PRIVATE_KEY
       : userAccountQuery.data
         ? async () => {
-            const data = await decodeData(userAccountQuery.data.wallet.private_key)
+            const res = await decodeData(userAccountQuery.data.session_id)
 
-            if (!data) {
+            if (!res) {
               throw new Error("Failed to decode data")
             }
 
             // would be better to do runtime validation with something like zod but we can just assume the hex string is valid for now
-            return data as `0x${string}`
+            return res as `0x${string}`
           }
         : skipToken,
     staleTime: Infinity,
@@ -48,14 +52,14 @@ export const useHyperliquidAddressWithFallback = () => {
     defaultValue: false,
   })
 
-  const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
+  const { perpsWallet } = useWalletDataClient()
 
   if (forceTestWallet) {
     const wallet = privateKeyToAccount(TEST_WALLET_PRIVATE_KEY)
     return wallet.address
   }
 
-  return userAccountQuery.data?.wallet.address ?? OX_ADDRESS
+  return (perpsWallet?.address ?? OX_ADDRESS) as `0x${string}`
 }
 
 export const useExchangeClient = () => {

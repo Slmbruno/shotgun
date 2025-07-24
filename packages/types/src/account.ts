@@ -7,16 +7,12 @@ export type Wallet = {
 }
 
 export type UserProfile = {
-  id: string
   email: string
+  id: string
   name: string
-  settings: string
   profile_pic: string
   created_at: number
-  last_logged_at: number
+  session_id: string
+  settings: string
   tags: string[]
-  wallet: {
-    address: `0x${string}`
-    private_key: string
-  }
 }
