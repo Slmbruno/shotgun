@@ -19,6 +19,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
+import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -27,6 +28,18 @@ import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
 const getClassName = (id: string) => cn("min-w-36 flex-1", { "": id === "Asset" })
+
+export type PortfolioHoldings =
+  | PortfolioTokenConverted
+  | {
+      wallet_address: string
+      token_address: string
+      token: PulsarTokenMetadata
+      price: number
+      decimals: number
+      balance: number
+      balanceValue: number
+    }
 
 const YourHoldingsTable = () => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
@@ -42,25 +55,22 @@ const YourHoldingsTable = () => {
   const tableData = useMemo(() => {
     if (!portfolioData?.wallets) return []
 
-    const temp: PortfolioTokenConverted[] = []
+    const temp: PortfolioHoldings[] = []
 
     //todo: duplicated  logic
-    Object.entries(portfolioData.wallets).forEach(([walletAddress, portfolio]) => {
-      Object.entries(portfolio.tokens).forEach(([tokenAddress, token]) => {
-        const pulsarData = walletBalances[walletAddress]?.[tokenAddress]
+    Object.entries(walletBalances).forEach(([walletAddress, tokenBalances]) => {
+      Object.entries(tokenBalances).forEach(([tokenAddress, pulsarData]) => {
+        const token = portfolioData.wallets[walletAddress]?.tokens[tokenAddress]
 
-        if (!pulsarData) {
+        if (!token) {
           temp.push({
-            ...token,
             wallet_address: walletAddress,
             token_address: tokenAddress,
-            token: undefined,
-            price: null,
-            decimals: token.decimals,
-            balance: 0,
-            balanceValue: 0,
-            avgBuy: token.total_invested / token.buy_transactions,
-            avgSell: token.total_sold / token.sell_transactions,
+            token: pulsarData.metadata!,
+            price: pulsarData.price || 0,
+            decimals: pulsarData.decimals || 0,
+            balance: Number(pulsarData.balance),
+            balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
           })
 
           return
@@ -102,7 +112,7 @@ const YourHoldingsTable = () => {
     [isLoading, isLoadingPortfolio]
   )
 
-  const table = useReactTable<PortfolioTokenConverted>({
+  const table = useReactTable({
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
@@ -110,13 +120,13 @@ const YourHoldingsTable = () => {
     manualPagination: true,
   })
 
-  const handleMouseUp = (event: React.MouseEvent, row: PortfolioTokenConverted) => {
+  const handleMouseUp = (event: React.MouseEvent, row: PortfolioHoldings) => {
     if (event.button === 1) {
       window.open(`/trade/spot?token=${row.token_address}`, "_blank")
     }
   }
 
-  const handleRowClick = (event: React.MouseEvent, row: PortfolioTokenConverted) => {
+  const handleRowClick = (event: React.MouseEvent, row: PortfolioHoldings) => {
     if (isLoading) return
 
     const url = `/trade/spot?token=${row.token_address}`

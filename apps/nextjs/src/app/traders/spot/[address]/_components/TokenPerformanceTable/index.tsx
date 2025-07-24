@@ -10,6 +10,7 @@ import { useGetMultipleTokensMetadata } from "@shotgun/hooks/spot"
 import { useColumnVisibility } from "~/hooks"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
+import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -49,6 +50,7 @@ const sortableKeys = [
   "avgBuy",
   "avgSell",
 ] as const satisfies readonly (keyof PortfolioTokenConverted)[]
+
 const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
   const [{ page, pageSize, sortDir, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -92,7 +94,7 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
 
   const data = useMemo(() => {
     if (walletData?.isLoading) {
-      return Array(20).fill({}) as PortfolioTokenConverted[]
+      return Array(20).fill({}) as PortfolioHoldings[]
     }
 
     return tableData.map((token) => ({
@@ -149,7 +151,7 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     [sortBy, setParams, sortDir]
   )
 
-  const handleRowClick = (row: PortfolioTokenConverted, event: React.MouseEvent) => {
+  const handleRowClick = (row: PortfolioHoldings, event: React.MouseEvent) => {
     if (walletData?.isLoading) return
 
     const isCtrlClick = event.ctrlKey || event.metaKey

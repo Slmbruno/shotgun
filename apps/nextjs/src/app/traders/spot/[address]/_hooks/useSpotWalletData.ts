@@ -4,13 +4,14 @@ import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
+import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 
 export type SpotWalletData = {
   data: {
-    tokensWithHoldings: PortfolioTokenConverted[]
+    tokenHoldings: PortfolioHoldings[]
     allTokens: PortfolioTokenConverted[]
   } | null
   isLoading: boolean
@@ -29,7 +30,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
       authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
     })
 
-  const processedData = useMemo(() => {
+  const processedData = useMemo<SpotWalletData["data"]>(() => {
     if (!portfolioData?.tokens || !walletBalances) {
       return null
     }
@@ -67,9 +68,47 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
       return [...acc, mappedToken]
     }, [] as PortfolioTokenConverted[])
 
-    const tokensWithHoldings = allTokens.filter((t) => t.balanceValue && t.balanceValue > 0)
+    // const tokensWithHoldings = allTokens.filter((t) => t.balanceValue && t.balanceValue > 0)
 
-    return { tokensWithHoldings, allTokens }
+    const tokenHoldings: PortfolioHoldings[] = []
+
+    Object.entries(walletBalances).forEach(([tokenAddress, pulsarData]) => {
+      const token = portfolioData.tokens[tokenAddress]
+
+      if (!token) {
+        tokenHoldings.push({
+          wallet_address: address,
+          token_address: tokenAddress,
+          token: pulsarData.metadata!,
+          price: pulsarData.price || 0,
+          decimals: pulsarData.decimals || 0,
+          balance: Number(pulsarData.balance),
+          balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
+        })
+
+        return
+      }
+
+      tokenHoldings.push({
+        ...token,
+        wallet_address: address,
+        token_address: tokenAddress,
+        token: pulsarData.metadata!,
+        price: pulsarData.price,
+        decimals: pulsarData.decimals,
+        balance: Number(pulsarData.balance),
+        balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
+        avgBuy: token.total_invested / token.buy_transactions,
+        avgSell: token.total_sold / token.sell_transactions,
+      })
+    })
+
+    return {
+      tokenHoldings: tokenHoldings
+        .filter((t) => t.balanceValue > 0)
+        .sort((a, b) => b.balanceValue - a.balanceValue),
+      allTokens,
+    }
   }, [address, portfolioData?.tokens, walletBalances])
 
   return {

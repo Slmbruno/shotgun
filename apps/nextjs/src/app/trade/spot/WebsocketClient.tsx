@@ -356,7 +356,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   useEffect(() => {
     const updateState = () => setConnectionState(client.connection.state)
     client.connection.on("connected", updateState)
-    return () => client.connection.off("connected", updateState)
+    client.connection.off("connected", updateState)
   }, [])
 
   useEffect(() => {

@@ -12,15 +12,20 @@ import { TableWrapper } from "~/components/ui/Table"
 import { SortDir } from "@shotgun/types"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
+import TokenHoldingsTable from "./TokenHoldingsTable"
 // import TokenHoldingsTable from "./TokenHoldingsTable"
 import TokenPerformanceTable from "./TokenPerformanceTable"
 import TraderActivityTable from "./TraderActivityTable"
 
-const tabs = ["Token Performance", "Trader Activity"] as const
-
-const SpotTraderTabs = ({ walletAddress }: { walletAddress: string }) => {
+const SpotTraderTabs = ({
+  walletAddress,
+  tabs = ["Token Performance", "Trader Activity"],
+}: {
+  walletAddress: string
+  tabs?: readonly string[]
+}) => {
   const [{ tab }, setParams] = useQueryStates({
-    tab: parseAsStringLiteral(tabs).withDefault("Token Performance"),
+    tab: parseAsStringLiteral(tabs).withDefault(tabs[0]!),
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
@@ -32,7 +37,7 @@ const SpotTraderTabs = ({ walletAddress }: { walletAddress: string }) => {
 
   const tableComponents = useMemo(
     () => ({
-      // "Token Holdings": <TokenHoldingsTable walletData={walletData} />,
+      "Token Holdings": <TokenHoldingsTable walletData={walletData} />,
       "Token Performance": <TokenPerformanceTable walletData={walletData} />,
       "Trader Activity": <TraderActivityTable traderAddress={walletAddress} />,
     }),
@@ -57,7 +62,7 @@ const SpotTraderTabs = ({ walletAddress }: { walletAddress: string }) => {
         <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />
       </div>
 
-      <TableWrapper>{tableComponents[tab]}</TableWrapper>
+      <TableWrapper>{tableComponents[tab as keyof typeof tableComponents]}</TableWrapper>
     </div>
   )
 }

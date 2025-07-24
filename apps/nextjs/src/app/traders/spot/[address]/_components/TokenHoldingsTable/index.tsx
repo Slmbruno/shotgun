@@ -8,7 +8,7 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 import { SpotWalletData } from "../../_hooks/useSpotWalletData"
 import { useColumnVisibility } from "~/hooks"
 
-import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
+import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -55,11 +55,11 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
   )
 
   const data = useMemo(() => {
-    if (walletData?.isLoading) return Array(20).fill({}) as PortfolioTokenConverted[]
+    if (walletData?.isLoading) return Array(20).fill({}) as PortfolioHoldings[]
 
-    if (!walletData?.data?.tokensWithHoldings) return []
+    if (!walletData?.data?.tokenHoldings) return []
 
-    const sortedHoldings = [...walletData.data.tokensWithHoldings].sort((a, b) => {
+    const sortedHoldings = [...walletData.data.tokenHoldings].sort((a, b) => {
       const aBalance = a.balanceValue || 0
       const bBalance = b.balanceValue || 0
 
@@ -71,7 +71,7 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
     })
 
     return sortedHoldings.slice(page * pageSize, (page + 1) * pageSize)
-  }, [walletData?.data?.tokensWithHoldings, walletData?.isLoading, sortDir, page, pageSize])
+  }, [walletData?.data?.tokenHoldings, walletData?.isLoading, sortDir, page, pageSize])
 
   const columnsData = useMemo(() => {
     if (walletData?.isLoading)
@@ -111,7 +111,7 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
     [page, pageSize, sortDir, setParams]
   )
 
-  const handleRowClick = (row: PortfolioTokenConverted, event: React.MouseEvent) => {
+  const handleRowClick = (row: PortfolioHoldings, event: React.MouseEvent) => {
     if (walletData?.isLoading) return
 
     const isCtrlClick = event.ctrlKey || event.metaKey
@@ -169,8 +169,8 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
           pageSize={pageSize}
           label="Tokens found"
           isLoading={false}
-          total={walletData?.data?.tokensWithHoldings.length}
-          hasData={Boolean(walletData?.data?.tokensWithHoldings)}
+          total={walletData?.data?.tokenHoldings.length}
+          hasData={Boolean(walletData?.data?.tokenHoldings)}
           setParams={setParams}
         />
       </>
@@ -216,8 +216,8 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
         pageSize={pageSize}
         label="Tokens found"
         isLoading={false}
-        total={walletData?.data?.tokensWithHoldings.length}
-        hasData={Boolean(walletData?.data?.tokensWithHoldings)}
+        total={walletData?.data?.tokenHoldings.length}
+        hasData={Boolean(walletData?.data?.tokenHoldings)}
         setParams={setParams}
       />
     </>
