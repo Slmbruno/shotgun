@@ -200,14 +200,16 @@ function SpotTradingPageInner() {
                           {getTimeDifference(Number(token?.metadata.created_time))}
                         </p>
                         <div className="flex items-center gap-1.5">
-                          <a
-                            onClick={(e) => e.stopPropagation()}
-                            target="_blank"
-                            rel="noopener,noreferer"
-                            href={`https://pump.fun/coin/${tokenAddress}`}
-                          >
-                            <Pill className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                          </a>
+                          {tokenAddress.endsWith("pump") && (
+                            <a
+                              onClick={(e) => e.stopPropagation()}
+                              target="_blank"
+                              rel="noopener,noreferer"
+                              href={`https://pump.fun/coin/${tokenAddress}`}
+                            >
+                              <Pill className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
+                            </a>
+                          )}
                           {token?.metadata.twitter && (
                             <a
                               onClick={(e) => e.stopPropagation()}
@@ -328,7 +330,7 @@ function SpotTradingPageInner() {
                       </TooltipContent>
                     </Tooltip>
                     <p className="font-medium">
-                      {formatCurrency(token?.pool.supply, { abbreviate: true, precision: 2 })}
+                      {formatAmount(token?.pool.supply, { abbreviate: true, precision: 2 })}
                     </p>
                   </div>
 

@@ -39,13 +39,16 @@ const SpotMetadata = ({ data, pageKey }: Props) => {
           />
 
           <div className="flex items-center gap-2">
-            <a
-              target="_blank"
-              rel="noopener,noreferer"
-              href={`https://pump.fun/coin/${data.token_address}`}
-            >
-              <Pill className="stroke-muted-foreground size-3" />
-            </a>
+            {data.token_address.endsWith("pump") && (
+              <a
+                target="_blank"
+                rel="noopener,noreferer"
+                href={`https://pump.fun/coin/${data.token_address}`}
+              >
+                <Pill className="stroke-muted-foreground size-3" />
+              </a>
+            )}
+
             {data.twitter && (
               <a target="_blank" rel="noopener,noreferer" href={data.twitter}>
                 <Image src="/X.svg" alt="X" width={10} height={10} />

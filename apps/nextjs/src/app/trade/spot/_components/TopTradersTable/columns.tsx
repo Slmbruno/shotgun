@@ -30,7 +30,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex flex-col">
         <Cell value={row.original.pnl} precision={2} />
-        <Cell value={row.original.pnl} precision={2} percentage />
+        <Cell value={row.original.pnl} precision={2} percentage className="text-red-500" />
       </div>
     ),
   }),
@@ -67,7 +67,6 @@ export const columns = [
       </p>
     ),
   }),
-
   columnHelper.display({
     header: "Remaining",
     cell: ({ row }) => <RemainingCell row={row.original} />,
