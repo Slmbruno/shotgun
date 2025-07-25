@@ -20,6 +20,7 @@ export type Market =
   | "meteora-curve-moonshot"
   | "meteora-curve-jupiter"
   | "meteora-curve-believe"
+  | "meteora-curve-bags"
   | "meteora-dyn"
   | "meteora-dlmm"
   | "meteora-dyn-v2"
@@ -42,6 +43,7 @@ export const marketLabelMap: Record<Market, string> = {
   "meteora-curve-moonshot": "Moonshot",
   "meteora-curve-jupiter": "Jupiter Studio",
   "meteora-curve-believe": "Believe",
+  "meteora-curve-bags": "Bags",
   "meteora-dyn": "Meteora Dyn",
   moonshot: "Moonit",
   boop: "Boop",
@@ -62,6 +64,7 @@ export const marketColorMap: Record<Market, string[]> = {
   "meteora-curve": ["#FF9D00", "#FF6044", "#FF2189"],
   "meteora-dyn": ["#FF9D00", "#FF6044", "#FF2189"],
   "meteora-dlmm": ["#FF9D00", "#FF6044", "#FF2189"],
+  "meteora-curve-bags": ["#FF9D00", "#FF6044", "#FF2189"],
   "meteora-dyn-v2": ["#FF9D00", "#FF6044", "#FF2189"],
   "meteora-curve-moonshot": ["#DEFE18", "#DEFE18", "#DEFE18"],
   "meteora-curve-jupiter": ["#FF997C", "#FF997C", "#FF997C"],
@@ -88,6 +91,7 @@ export const marketImageMap: Record<Market, string> = {
   "meteora-curve-moonshot": "/markets/moonshot.svg",
   "meteora-curve-jupiter": "/markets/jup_studio.svg",
   "meteora-curve-believe": "/markets/believe.svg",
+  "meteora-curve-bags": "/markets/bags.svg",
   moonshot: "/markets/moonit.svg",
   orca: "/markets/orca.svg",
   "": "/markets/unknown.svg",

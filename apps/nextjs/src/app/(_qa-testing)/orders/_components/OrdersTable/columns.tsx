@@ -79,10 +79,12 @@ export const columns = [
     header: () => <MinMaxPopver title="PnL" />,
     cell: ({ row }) => (
       <div className="flex flex-col gap-1 text-end">
-        {row.original.status === TradeStatus.LIQUIDATED && (
-          <Skull size={8} className="stroke-destructive-foreground size-3 lg:size-4" />
-        )}
-        <Cell value={row.original.realised_pnl} decimals={2} className="text-base font-medium" />
+        <div className="flex items-center gap-1">
+          {row.original.status === TradeStatus.LIQUIDATED && (
+            <Skull size={8} className="stroke-destructive-foreground size-3 lg:size-4" />
+          )}
+          <Cell value={row.original.realised_pnl} decimals={2} className="text-base font-medium" />
+        </div>
         <Cell value={row.original.roi} decimals={2} percentage className="text-xs opacity-60" />
       </div>
     ),
