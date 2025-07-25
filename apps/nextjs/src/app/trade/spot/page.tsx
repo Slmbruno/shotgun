@@ -124,7 +124,7 @@ function SpotTradingPageInner() {
     return () => {
       unsubscribe(`token:${tokenAddress}`)
     }
-  }, [tokenAddress])
+  }, [subscribe, tokenAddress, unsubscribe])
 
   // next head doesn't work with app router
   // this seems to be the best way to set the title dynamically

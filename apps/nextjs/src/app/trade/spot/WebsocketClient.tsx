@@ -351,17 +351,11 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     queue.forEach((message) => sendJsonMessage(message))
   }, [sendJsonMessage])
 
-  const [connectionState, setConnectionState] = useState(client.connection.state)
-
   useEffect(() => {
-    const updateState = () => setConnectionState(client.connection.state)
-    client.connection.on("connected", updateState)
-    client.connection.off("connected", updateState)
-  }, [])
-
-  useEffect(() => {
-    if (connectionState === "connected") processQueueOnWebsocketStateChange()
-  }, [connectionState, processQueueOnWebsocketStateChange])
+    if (client.connection.state === "connected") {
+      processQueueOnWebsocketStateChange()
+    }
+  }, [client.connection.state, processQueueOnWebsocketStateChange])
 
   const removeFromQueue = useCallback((type: "join" | "leave", room: Room) => {
     const index = messageQueue.current.findIndex((msg) => msg.type === type && msg.room === room)
@@ -398,12 +392,15 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   )
 
   useEffect(() => {
-    subscribe(`price:${WSOL_ADDRESS}`)
-    // favoriteAssets.forEach((asset) => {
-    //   subscribe(`price:${asset.address}`)
-    // })
+    if (client.connection.state === "connected") {
+      subscribe(`price:${WSOL_ADDRESS}`)
+      // favoriteAssets.forEach((asset) => {
+      //   subscribe(`price:${asset.address}`)
+      // })
+    }
+
     return () => unsubscribe(`price:${WSOL_ADDRESS}`)
-  }, [subscribe, unsubscribe])
+  }, [client.connection.state, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({
