@@ -4,7 +4,6 @@ import { Info } from "lucide-react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
-import { useWatchlist } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import { Button, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -12,6 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { useSettingsStore } from "@shotgun/zustand"
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
+import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { executionApiBaseUrl } from "~/constants"
 import { WSOL_ADDRESS } from "~/constants/solana"
 
@@ -23,8 +23,9 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
   const [preset, setPreset] = useState<TradingPresetSettings>(swapPreset)
   const { antiMEV, autoFee, bribe, maxFee, prioFee, slippage } = preset
 
-  const { data: watchlist } = useWatchlist()
-  const solPrice = useMemo(() => watchlist?.[WSOL_ADDRESS]?.price ?? 0, [watchlist])
+  const watchlist = useSpotTradingStore((s) => s.watchlist)
+
+  const solPrice = useMemo(() => watchlist[WSOL_ADDRESS]?.price ?? 0, [watchlist])
 
   const { updateSwapPreset } = useSettingsStore((s) => s.actions)
 

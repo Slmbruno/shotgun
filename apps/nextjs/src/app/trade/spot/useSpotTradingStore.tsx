@@ -89,7 +89,7 @@ const initialState: Omit<SpotTradingState, "actions"> = {
   topTraders: null,
   transactions: [],
 
-  watchlist: {}, // TODO: add check
+  watchlist: {},
 
   isTokenInfoLoading: false,
   isTokenStatsLoading: false,

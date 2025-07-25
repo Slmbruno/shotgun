@@ -2,12 +2,11 @@ import React, { useEffect, useMemo } from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
-import { useWatchlist } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
-
 import { SwapToken } from "@shotgun/types/swap"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
+import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import useWebsocketClient from "~/app/trade/spot/WebsocketClient"
 import { WSOL_ADDRESS } from "~/constants/solana"
 
@@ -26,7 +25,7 @@ const TokenPricesCard = ({
 }) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: watchlist } = useWatchlist()
+  const watchlist = useSpotTradingStore((s) => s.watchlist)
 
   const { subscribe, unsubscribe } = useWebsocketClient()
 
@@ -41,8 +40,8 @@ const TokenPricesCard = ({
 
   const { inTokenChange, outTokenChange } = useMemo(() => {
     return {
-      inTokenChange: watchlist?.[parseTokenAddress(inToken.address)]?.price_change ?? 0,
-      outTokenChange: watchlist?.[parseTokenAddress(outToken.address)]?.price_change ?? 0,
+      inTokenChange: watchlist[parseTokenAddress(inToken.address)]?.price_change ?? 0,
+      outTokenChange: watchlist[parseTokenAddress(outToken.address)]?.price_change ?? 0,
     }
   }, [watchlist, inToken.address, outToken.address])
 

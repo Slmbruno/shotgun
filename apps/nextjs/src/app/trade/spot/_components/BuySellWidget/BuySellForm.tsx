@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
-import { useMutation, useQuery } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 import _ from "lodash"
 import { ChevronsRight, Wallet } from "lucide-react"
 import { toast } from "sonner"
@@ -24,7 +24,7 @@ import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
-import { SpotWatchlist } from "../../WebsocketClient"
+import useSpotTradingStore from "../../useSpotTradingStore"
 import { useWalletDataClient } from "../useWalletData"
 import WalletSelectionDropdown from "../WalletSelectionDropdown"
 import { validateWallets } from "./transactions"
@@ -66,18 +66,6 @@ type Props = {
   initialTradeType: "buy" | "sell"
 }
 
-export const useWatchlist = () => {
-  return useQuery<SpotWatchlist | undefined>({
-    queryKey: ["spot-watchlist"],
-    queryFn: () => {
-      return {}
-    },
-    // Enable real-time updates via WebSocket
-    refetchInterval: false, // Disable polling since WebSocket handles updates
-    staleTime: 0, // Always consider data stale to allow WebSocket updates
-  })
-}
-
 const BuySellForm = ({ token, initialTradeType }: Props) => {
   const [amount, setAmount] = useState<string>("")
   const [outAmount, setOutAmount] = useState<bigint>(0n)
@@ -114,7 +102,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     timeframe: "24h",
   })
 
-  const { data: watchlist } = useWatchlist()
+  const watchlist = useSpotTradingStore((s) => s.watchlist)
 
   const isMigrating = useMemo(() => {
     if (!token) return false
@@ -131,7 +119,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
   }, [initialTradeType])
 
   const { inAmountUSD, outSymbol, inSymbol } = useMemo(() => {
-    const solPrice = watchlist?.[WSOL_ADDRESS]?.price
+    const solPrice = watchlist[WSOL_ADDRESS]?.price
 
     if (!solPrice) return { inAmountUSD: 0, outSymbol: "SOL" }
 

@@ -157,8 +157,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   const [tempTransactions, setTempTransactions] = useState<SpotTransaction[]>([])
 
-  const [favoriteAssets] = useFavoriteAssets()
-  // const favoriteAssets = useMemo(() => assets, [assets])
+  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
 
   const actions = useSpotTradingStore((s) => s.actions)
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
@@ -208,6 +207,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         const payload = message.data
 
         const asset = favoriteAssets.find((e) => e.address === tokenAddress)
+
         if (tokenAddress && asset) {
           actions.updateWatchlist({
             [tokenAddress]: {
@@ -393,14 +393,24 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   useEffect(() => {
     if (client.connection.state === "connected") {
-      subscribe(`price:${WSOL_ADDRESS}`)
-      // favoriteAssets.forEach((asset) => {
-      //   subscribe(`price:${asset.address}`)
-      // })
+      const assets = favoriteAssets.map((asset) => asset.address)
+
+      if (!assets.includes(WSOL_ADDRESS)) {
+        setFavoriteAssets((prev) => [
+          ...prev,
+          { address: WSOL_ADDRESS, denom: "SOL", poolAddress: "" },
+        ])
+      }
+
+      favoriteAssets.forEach((asset) => {
+        if (messageQueue.current.find((msg) => msg.room === `price:${WSOL_ADDRESS}`)) return
+
+        subscribe(`price:${asset.address}`)
+      })
     }
 
     return () => unsubscribe(`price:${WSOL_ADDRESS}`)
-  }, [client.connection.state, subscribe, unsubscribe])
+  }, [client.connection.state, favoriteAssets, setFavoriteAssets, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({
