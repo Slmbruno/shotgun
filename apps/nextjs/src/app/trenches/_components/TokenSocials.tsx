@@ -56,7 +56,9 @@ const TokenSocials = ({ data }: Props) => {
           rel="noopener,noreferer"
           href={data.website}
         >
-          {data.website.includes("instagram.com") ? (
+          {data.website.includes("pinterest.com") ? (
+            <></>
+          ) : data.website.includes("instagram.com") ? (
             <Instagram className="stroke-muted-foreground hover:stroke-foreground size-3" />
           ) : data.website.includes("tiktok.com") ? (
             <Music2 className="stroke-muted-foreground hover:stroke-foreground size-3" />
