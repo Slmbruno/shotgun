@@ -91,7 +91,11 @@ const Swap = () => {
   const [showSettings, setShowSettings] = useState(false)
   const [isSwapLoading, setIsSwapLoading] = useState(false)
   const [message, setMessage] = useState<
-    "valid" | "Route not available" | `Insufficent ${string} funds` | "Enter an amount"
+    | "valid"
+    | "Route not available"
+    | `Insufficent ${string} funds`
+    | "Enter an amount"
+    | "Low SOL amount for swap"
   >("Enter an amount")
 
   const { sendTx } = useTxClient()
@@ -192,6 +196,16 @@ const Swap = () => {
         slippage: Number(swapPreset.slippage),
       })
 
+      if ("error" in res) {
+        if (res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP") {
+          setMessage("Low SOL amount for swap")
+          return
+        }
+
+        setMessage("Route not available") // TODO: add error message
+        return
+      }
+
       const newOutAmount = res.amount_out / 10 ** outToken.decimals
       setOutAmount(newOutAmount)
 
@@ -263,6 +277,7 @@ const Swap = () => {
       if (!res) return
 
       sendTx({
+        type: "buy",
         hash: res,
         inToken: {
           decimals: inToken.decimals,

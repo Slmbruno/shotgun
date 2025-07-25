@@ -68,7 +68,7 @@ type Props = {
 
 const BuySellForm = ({ token, initialTradeType }: Props) => {
   const [amount, setAmount] = useState<string>("")
-  const [outAmount, setOutAmount] = useState<bigint>(0n)
+  const [outAmount, setOutAmount] = useState<string>("0")
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
   const [tradeType, setTradeType] = useState<"buy" | "sell">(initialTradeType)
   const [isValidSwap, setIsValidSwap] = useState<string | null>("Enter an amount")
@@ -107,7 +107,6 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
   const isMigrating = useMemo(() => {
     if (!token) return false
 
-    console.log(token.metadata.curve_status, token.pool.curve_percent)
     return (
       token.metadata.curve_status === CurveStatus.GRADUATING && token.pool.curve_percent === 100
     )
@@ -158,7 +157,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
 
       if (!Number(amount)) {
         setIsValidSwap("Enter an amount")
-        setOutAmount(0n)
+        setOutAmount("0")
         return null
       }
 
@@ -197,16 +196,19 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
           throw new Error("wallet not found")
         }
 
-        const inToken = walletBalance[buy ? SOL_ADDRESS : token.metadata.address]
+        const inTokenBalance = walletBalance[buy ? SOL_ADDRESS : token.metadata.address]
 
-        if (!inToken || !Number(inToken.balance)) {
-          invalid.push({ address: wallet, error: `No ${inToken?.metadata?.symbol}} in wallet` })
+        if (!inTokenBalance || !Number(inTokenBalance.balance)) {
+          invalid.push({
+            address: wallet,
+            error: `No ${buy ? "SOL" : token.metadata.symbol} in wallet`,
+          })
           continue
         }
 
         noBalances = false
 
-        if (Number(inToken.balance) < Number(amount)) {
+        if (Number(inTokenBalance.balance) < Number(amount)) {
           console.log("insufficient balance", wallet)
           invalid.push({ address: wallet, error: "Insufficient Balance" })
           continue
@@ -271,7 +273,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     if (!token || !primaryWallet) return
 
     if (!debouncedInAmount) {
-      setOutAmount(0n)
+      setOutAmount("0")
       return
     }
 
@@ -286,8 +288,8 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
       }
 
       if (Number(debouncedInAmount) === 0) {
-        if (outAmount !== 0n) {
-          setOutAmount(0n)
+        if (outAmount !== "0") {
+          setOutAmount("0")
         }
         return
       }
@@ -313,11 +315,20 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
           ...restArgs,
         })
 
+        if ("error" in res) {
+          if (res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP") {
+            setIsValidSwap("Low SOL amount for swap")
+            return
+          }
+
+          setIsValidSwap(res.error)
+          return
+        }
+
         const decimals = buy ? token.metadata.decimals : 9
+        const newAmount = res.amount_out / 10 ** decimals
 
-        const newAmount = BigInt(Math.floor(res.amount_out / 10 ** decimals))
-
-        setOutAmount(newAmount)
+        setOutAmount(newAmount.toString())
 
         if (isValidSwap === "Route not available") {
           setIsValidSwap("")
@@ -350,10 +361,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
 
   const onSwap = async () => {
     if (!validArgs.current || !token) {
-      if (invalidWallets.current.length) {
-        txSendFailedToaster(invalidWallets.current)
-      }
-      alert(`No valid wallets +${JSON.stringify(invalidWallets.current)} +${JSON.stringify(token)}`)
+      console.log("no valid args or token", validArgs.current, token)
       return
     }
 
@@ -378,10 +386,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
     console.log("allInvalidWallets", allInvalidWallets)
     console.log("valid", valid)
     console.log("invalid", invalid)
-    if (!valid.length) {
-      alert("No valid wallets")
-      return
-    }
+    if (!valid.length) return
 
     try {
       const res = await batchSwapMutation.mutateAsync(valid)
@@ -390,6 +395,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
         .filter((hash) => hash !== null)
         .forEach((hash) => {
           sendTx({
+            type: tradeType,
             hash,
             inToken: {
               decimals: buy ? 9 : (tokenDecimals ?? 0),
@@ -513,7 +519,7 @@ const BuySellForm = ({ token, initialTradeType }: Props) => {
               <p className="text-muted-foreground text-xs">{formatCurrency(inAmountUSD)}</p>
 
               <p className="text-muted-foreground text-xs">
-                ≈ {formatAmount(Number(outAmount), { precision: 2 })} {outSymbol}
+                ≈ {formatAmount(Number(outAmount), { precision: 4 })} {outSymbol}
               </p>
             </div>
           </div>

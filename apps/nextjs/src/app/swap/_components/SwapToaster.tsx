@@ -8,6 +8,7 @@ import { formatAddress } from "@shotgun/utils/format"
 
 type TxToasterSuccessData = {
   status: "success"
+  type: "buy" | "sell"
   hash: string
   inAmount?: number | null
   outAmount?: number | null
@@ -60,10 +61,17 @@ export function txToaster(res: Promise<TxToasterData>) {
             </Button>
           </div>
 
-          <p>
-            Successfully bought {data.outAmount} {data.outTokenSymbol} for {data.inAmount}{" "}
-            {data.inTokenSymbol}
-          </p>
+          {data.type === "buy" ? (
+            <p>
+              Successfully bought {data.outAmount} {data.outTokenSymbol} for {data.inAmount}{" "}
+              {data.inTokenSymbol}
+            </p>
+          ) : (
+            <p>
+              Successfully sold {data.outAmount} {data.outTokenSymbol} for {data.inAmount}{" "}
+              {data.inTokenSymbol}
+            </p>
+          )}
           <div className="flex items-center gap-2">
             <CircleCheckBig className="stroke-positive shrink-0" size={16} aria-hidden="true" />
             <a

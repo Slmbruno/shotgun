@@ -115,12 +115,10 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
     console.log("buffer", buffer)
     if (buffer.trim()) {
       try {
-        const jsonObjects = buffer.split("}{").map((obj, index, array) => {
-          if (array.length === 1) return obj // Single JSON object, no reconstruction needed
-          if (index === 0) return obj + "}"
-          if (index === array.length - 1) return "{" + obj
-          return "{" + obj + "}"
-        })
+        const jsonObjects = buffer
+          .split("\n")
+          .filter((line) => line.trim())
+          .map((line) => line.trim())
 
         console.log("jsonObjects", jsonObjects)
         jsonObjects.forEach((jsonStr) => {

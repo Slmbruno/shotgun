@@ -8,6 +8,7 @@ import { checkTransactionStatus } from "~/app/trade/spot/_components/BuySellWidg
 
 type TxInfo = {
   hash: string
+  type: "buy" | "sell"
   inToken: {
     decimals: number
     symbol: string
@@ -52,6 +53,7 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
               }
 
               resolve({
+                type: tx.type,
                 hash: tx.hash,
                 status: "success" as const,
                 inAmount: Number(res.inAmount) / 10 ** tx.inToken.decimals,

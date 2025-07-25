@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query"
 
-import { ExecutionApiError, handleExecutionApiResponse } from "@shotgun/utils/api"
+import { ExecutionApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 type Response = {
@@ -22,7 +22,11 @@ export type SimulateSwapArgs = {
 const useSimulateSwapMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useMutation<Response, ExecutionApiError, SimulateSwapArgs>({
+  return useMutation<
+    Response | { error: string; error_type: string },
+    ExecutionApiError,
+    SimulateSwapArgs
+  >({
     mutationFn: async (args: SimulateSwapArgs) => {
       const url = new URL(`${baseUrl}/swap/simulate`)
 
@@ -41,7 +45,18 @@ const useSimulateSwapMutation = (baseUrl: string) => {
         },
       })
 
-      return handleExecutionApiResponse(res)
+      if (!res.ok) {
+        const error = (await res.json()) as { error: string; error_type: string }
+
+        console.log("error", error)
+
+        return {
+          error: error.error,
+          error_type: error.error_type,
+        }
+      }
+
+      return res.json() as Promise<Response>
     },
   })
 }
