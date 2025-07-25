@@ -1,6 +1,12 @@
 import React from "react"
-import Image from "next/image"
-import { Feather, Globe, Instagram, Music2, Pill, Search, Users, Youtube } from "lucide-react"
+import { Feather, Globe, Pill, Search, Users } from "lucide-react"
+import FacebookIcon from "public/socials/FacebookIcon"
+import InstagramIcon from "public/socials/InstagramIcon"
+import PinterestIcon from "public/socials/PinterestIcon"
+import TelegramIcon from "public/socials/TelegramIcon"
+import TiktokIcon from "public/socials/TiktokIcon"
+import XIcon from "public/socials/XIcon"
+import YoutubeIcon from "public/socials/YoutubeIcon"
 
 import { TokenMetadata } from "@shotgun/types/trending"
 
@@ -28,7 +34,7 @@ const TokenSocials = ({ data }: Props) => {
           rel="noopener,noreferer"
           href={`https://pump.fun/coin/${data.address}`}
         >
-          <Pill className="stroke-muted-foreground size-3" />
+          <Pill className="fill-muted-foreground size-3" />
         </a>
       )}
 
@@ -44,7 +50,7 @@ const TokenSocials = ({ data }: Props) => {
           ) : data.twitter.includes("/status/") ? (
             <Feather className="stroke-muted-foreground hover:stroke-foreground size-3" />
           ) : (
-            <Image src="/X.svg" alt="X" width={10} height={10} />
+            <XIcon className="fill-muted-foreground hover:fill-foreground size-3" />
           )}
         </a>
       )}
@@ -57,13 +63,15 @@ const TokenSocials = ({ data }: Props) => {
           href={data.website}
         >
           {data.website.includes("pinterest.com") ? (
-            <></>
+            <PinterestIcon className="fill-muted-foreground hover:fill-foreground size-3" />
+          ) : data.website.includes("facebook.com") ? (
+            <FacebookIcon className="fill-muted-foreground hover:fill-foreground size-3" />
           ) : data.website.includes("instagram.com") ? (
-            <Instagram className="stroke-muted-foreground hover:stroke-foreground size-3" />
+            <InstagramIcon className="fill-muted-foreground hover:fill-foreground size-3" />
           ) : data.website.includes("tiktok.com") ? (
-            <Music2 className="stroke-muted-foreground hover:stroke-foreground size-3" />
+            <TiktokIcon className="fill-muted-foreground hover:fill-foreground size-3" />
           ) : data.website.includes("youtube.com") ? (
-            <Youtube className="stroke-muted-foreground hover:stroke-foreground size-3" />
+            <YoutubeIcon className="fill-muted-foreground hover:fill-foreground size-3" />
           ) : (
             <Globe className="stroke-muted-foreground hover:stroke-foreground size-3" />
           )}
@@ -77,13 +85,7 @@ const TokenSocials = ({ data }: Props) => {
           rel="noopener,noreferer"
           href={data.telegram}
         >
-          <Image
-            src="/Telegram.png"
-            className="stroke-muted-foreground size-3"
-            alt="logo"
-            width={12}
-            height={12}
-          />
+          <TelegramIcon className="fill-muted-foreground hover:fill-foreground size-3" />
         </a>
       )}
 

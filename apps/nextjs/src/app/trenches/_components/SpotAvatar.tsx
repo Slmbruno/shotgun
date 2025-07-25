@@ -26,6 +26,7 @@ export const SpotAvatar = ({
   address,
   graduated,
 }: Props) => {
+  console.log(size)
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <CurveIndicator
@@ -45,7 +46,7 @@ export const SpotAvatar = ({
           }}
           className="absolute right-0 bottom-0 z-10 shrink-0 rounded-full"
         >
-          <div className="relative p-2">
+          <div className="relative">
             <Image
               alt=""
               src={marketImageMap[market]}

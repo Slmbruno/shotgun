@@ -123,6 +123,7 @@ export type Holder = {
   buys: number
   sells: number
   txns: number
+  tag: string | null
 
   // Added by us
   price?: number
