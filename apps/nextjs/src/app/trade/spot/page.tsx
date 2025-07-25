@@ -9,16 +9,12 @@ import {
   File,
   Flame,
   Ghost,
-  Globe,
   Origami,
-  Pill,
-  Search,
   Settings2,
   Share,
   Share2,
   Star,
   Store,
-  Telescope,
   UserRoundCheck,
   UsersRound,
 } from "lucide-react"
@@ -38,6 +34,7 @@ import TradesPanel from "./_components/TradesPanel"
 import { useWalletDataClient } from "./_components/useWalletData"
 import { WatchlistBar } from "./_components/WatchlistBar"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
+import TokenSocials from "~/app/trenches/_components/TokenSocials"
 import { Card } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
@@ -199,63 +196,8 @@ function SpotTradingPageInner() {
                         <p className="text-positive-foreground">
                           {getTimeDifference(Number(token?.metadata.created_time))}
                         </p>
-                        <div className="flex items-center gap-1.5">
-                          {tokenAddress.endsWith("pump") && (
-                            <a
-                              onClick={(e) => e.stopPropagation()}
-                              target="_blank"
-                              rel="noopener,noreferer"
-                              href={`https://pump.fun/coin/${tokenAddress}`}
-                            >
-                              <Pill className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                            </a>
-                          )}
-                          {token?.metadata.twitter && (
-                            <a
-                              onClick={(e) => e.stopPropagation()}
-                              target="_blank"
-                              rel="noopener,noreferer"
-                              href={token.metadata.twitter}
-                            >
-                              <Image
-                                src="/X.svg"
-                                alt=""
-                                width={16}
-                                height={16}
-                                className="stroke-muted-foreground hover:stroke-foreground size-2.5"
-                              />
-                            </a>
-                          )}
-                          {token?.metadata.telegram && (
-                            <a
-                              onClick={(e) => e.stopPropagation()}
-                              target="_blank"
-                              rel="noopener,noreferer"
-                              href={token.metadata.telegram}
-                            >
-                              <Telescope className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                            </a>
-                          )}
-                          {token?.metadata.website && (
-                            <a
-                              target="_blank"
-                              rel="noopener,noreferer"
-                              href={token.metadata.website}
-                            >
-                              <Globe className="stroke-muted-foreground hover:stroke-foreground size-2.5" />
-                            </a>
-                          )}
 
-                          <a
-                            onClick={(e) => e.stopPropagation()}
-                            target="_blank"
-                            rel="noopener,noreferer"
-                            className="text-muted-foreground! group group-hover:text-foreground! flex items-center text-xs"
-                            href={`https://x.com/search?q=${tokenAddress}&src=typed_query&f=live`}
-                          >
-                            <Search className="group-hover:stroke-foreground size-2.5" /> CA
-                          </a>
-                        </div>
+                        {token?.metadata && <TokenSocials data={token.metadata} />}
                       </div>
                     </div>
 

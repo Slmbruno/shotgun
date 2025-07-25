@@ -1,6 +1,5 @@
 import React from "react"
-import Image from "next/image"
-import { Crown, Globe, Pill, Telescope, User2 } from "lucide-react"
+import { Crown, User2 } from "lucide-react"
 
 import { TimeAgo } from "~/app/trade/spot/_components/AllTradesTable/columns"
 import CopyButton from "~/components/ui/CopyButton"
@@ -12,6 +11,7 @@ import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { Badges } from "./TokenRow"
+import TokenSocials from "./TokenSocials"
 
 type Props = {
   data: TrenchData
@@ -38,33 +38,16 @@ const SpotMetadata = ({ data, pageKey }: Props) => {
             }
           />
 
-          <div className="flex items-center gap-2">
-            {data.token_address.endsWith("pump") && (
-              <a
-                target="_blank"
-                rel="noopener,noreferer"
-                href={`https://pump.fun/coin/${data.token_address}`}
-              >
-                <Pill className="stroke-muted-foreground size-3" />
-              </a>
-            )}
-
-            {data.twitter && (
-              <a target="_blank" rel="noopener,noreferer" href={data.twitter}>
-                <Image src="/X.svg" alt="X" width={10} height={10} />
-              </a>
-            )}
-            {data.telegram && (
-              <a target="_blank" rel="noopener,noreferer" href={data.telegram}>
-                <Telescope className="stroke-muted-foreground size-3" />
-              </a>
-            )}
-            {data.website && (
-              <a target="_blank" rel="noopener,noreferer" href={data.website}>
-                <Globe className="stroke-muted-foreground size-3" />
-              </a>
-            )}
-          </div>
+          <TokenSocials
+            data={{
+              address: data.token_address,
+              symbol: data.symbol,
+              twitter: data.twitter,
+              telegram: data.telegram,
+              website: data.website,
+              discord: "",
+            }}
+          />
         </div>
 
         <div className="flex items-center gap-1.5 text-[11px] font-medium">

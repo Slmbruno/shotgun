@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
-import NextImage from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Flame, Globe, Pill, Search, User2 } from "lucide-react"
+import { Flame, User2 } from "lucide-react"
 
 import WatchlistButton from "~/app/trade/_components/AssetDialogPopover/SpotSearchTable/WatchlistButton"
+import TokenSocials from "~/app/trenches/_components/TokenSocials"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -61,65 +61,7 @@ export const columns = [
             <WatchlistButton data={row.original} />
           </div>
 
-          <div className="flex items-center gap-1">
-            {row.original.metadata.twitter && (
-              <a target="_blank" rel="noopener,noreferer" href={row.original.metadata.twitter}>
-                <NextImage
-                  src="/X.svg"
-                  className="fill-primary size-3"
-                  alt="logo"
-                  width={12}
-                  height={12}
-                />
-              </a>
-            )}
-
-            {row.original.metadata.website && (
-              <a target="_blank" rel="noopener,noreferer" href={row.original.metadata.website}>
-                <Globe className="stroke-muted-foreground size-3" />
-              </a>
-            )}
-
-            {row.original.metadata.address.endsWith("pump") && (
-              <a
-                target="_blank"
-                rel="noopener,noreferer"
-                href={`https://pump.fun/coin/${row.original.metadata.address}`}
-              >
-                <Pill className="stroke-muted-foreground size-3" />
-              </a>
-            )}
-            {row.original.metadata.telegram && (
-              <a target="_blank" rel="noopener,noreferer" href={row.original.metadata.telegram}>
-                <NextImage
-                  src="/Telegram.png"
-                  className="stroke-muted-foreground size-3"
-                  alt="logo"
-                  width={12}
-                  height={12}
-                />
-              </a>
-            )}
-
-            <a
-              target="_blank"
-              rel="noopener,noreferer"
-              // href={`https://x.com/search?q=(${row.original.metadata.symbol} OR ${row.original.address})&src=typed_query&f=live`}
-              href={`https://x.com/search?q=${row.original.metadata.symbol}&src=typed_query&f=live`}
-              className="text-muted-foreground! flex items-center text-xs"
-            >
-              <Search className="size-3" /> TT
-            </a>
-
-            <a
-              target="_blank"
-              rel="noopener,noreferer"
-              className="text-muted-foreground! flex items-center text-xs"
-              href={`https://x.com/search?q=${row.original.metadata.address}&src=typed_query&f=live`}
-            >
-              <Search className="size-3" /> CA
-            </a>
-          </div>
+          <TokenSocials data={row.original.metadata} />
         </div>
       </div>
     ),
