@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import {
+  AlertTriangle,
   ChefHat,
   ChevronDown,
   Crosshair,
@@ -76,6 +77,8 @@ function SpotTradingPageInner() {
     actions: { initializeStore },
   } = useSpotTradingStore()
 
+  const [showRuggedWarning, setShowRuggedWarning] = useState(token?.risk.rugged === true)
+
   const { data: portfolioData, isLoading: isPortfolioLoading } = useBatchPortfolioQuery(
     solanaApiBaseUrl,
     activeWallets
@@ -147,6 +150,10 @@ function SpotTradingPageInner() {
       ])
     }
   }
+
+  useEffect(() => {
+    setShowRuggedWarning(token?.risk.rugged === true)
+  }, [token?.risk.rugged])
 
   return (
     <div>
@@ -372,7 +379,25 @@ function SpotTradingPageInner() {
               maxHeight={890}
               persistKey="trade-spot"
             >
-              <div className="flex h-full gap-1 pb-2">
+              <div
+                className="flex h-full gap-1 pb-2"
+                onMouseEnter={() => setShowRuggedWarning(false)}
+                onMouseLeave={() => setShowRuggedWarning(true)}
+              >
+                {token?.risk.rugged === true && (
+                  <div
+                    className={cn(
+                      "absolute inset-0 z-10 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
+                      { "-z-10 opacity-0": !showRuggedWarning }
+                    )}
+                  >
+                    <div className="flex items-center gap-3">
+                      <AlertTriangle className="stroke-alert size-6" />
+                      <p className="text-white">This token has been Rugged</p>
+                    </div>
+                  </div>
+                )}
+
                 <Card className="flex-1">
                   {isTokenLoading ? (
                     <Loader contained />

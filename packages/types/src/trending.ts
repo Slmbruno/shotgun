@@ -86,7 +86,7 @@ export type Pool = {
 }
 
 type Risk = {
-  rugged: false
+  rugged: boolean
   risks: {
     name: string
     description: string
