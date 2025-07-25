@@ -6,17 +6,14 @@ import { JupToken } from "../_components/jup"
 
 import { SwapToken } from "@shotgun/types/swap"
 
-import { env } from "~/env"
+import { solanaApiBaseUrl } from "~/constants"
 
 const useBuySellTokens = (swapWallet: string) => {
   const [buyTokens, setBuyTokens] = useState<SwapToken[]>([])
   const [isBuyTokensLoading, setIsBuyTokensLoading] = useState(true)
 
   const { data: tokenBalances, isLoading: isSellTokensLoading } =
-    useGetSolanaWalletTokenBalancesQuery(env.NEXT_PUBLIC_PULSAR_API_URL, {
-      address: swapWallet,
-      authToken: env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN!,
-    })
+    useGetSolanaWalletTokenBalancesQuery(solanaApiBaseUrl, { address: swapWallet })
 
   const sellTokens: SwapToken[] = useMemo(
     () =>

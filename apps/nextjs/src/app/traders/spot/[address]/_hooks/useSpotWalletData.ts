@@ -7,7 +7,6 @@ import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfol
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { env } from "~/env"
 
 export type SpotWalletData = {
   data: {
@@ -25,10 +24,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
   )
 
   const { data: walletBalances, isLoading: isLoadingWalletBalances } =
-    useGetSolanaWalletTokenBalancesQuery(env.NEXT_PUBLIC_PULSAR_API_URL, {
-      address,
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    })
+    useGetSolanaWalletTokenBalancesQuery(solanaApiBaseUrl, { address })
 
   const processedData = useMemo<SpotWalletData["data"]>(() => {
     if (!portfolioData?.tokens || !walletBalances) {

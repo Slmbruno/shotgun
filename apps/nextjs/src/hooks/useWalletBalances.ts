@@ -2,17 +2,13 @@ import { useMemo } from "react"
 
 import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
 
+import { solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS } from "~/constants/solana"
-import { env } from "~/env"
 
 const useWalletBalances = (walletAddress: string) => {
-  const { data: walletBalances } = useGetSolanaWalletTokenBalancesQuery(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    {
-      address: walletAddress,
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    }
-  )
+  const { data: walletBalances } = useGetSolanaWalletTokenBalancesQuery(solanaApiBaseUrl, {
+    address: walletAddress,
+  })
 
   return useMemo(() => {
     const data = walletBalances?.[SOL_ADDRESS]

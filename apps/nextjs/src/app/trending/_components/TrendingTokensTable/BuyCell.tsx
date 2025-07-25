@@ -152,6 +152,7 @@ const BuyCell = React.memo(
           .forEach((hash) =>
             sendTx({
               hash,
+              type: "buy",
               inToken: { decimals: 9, symbol: "SOL" },
               outToken: { decimals: token.decimals ?? 0, symbol: token.symbol },
             })

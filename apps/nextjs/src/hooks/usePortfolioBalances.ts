@@ -3,8 +3,8 @@ import { useQueries } from "@tanstack/react-query"
 
 import handleApiResponse from "@shotgun/utils/api"
 
+import { solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS } from "~/constants/solana"
-import { env } from "~/env"
 
 // TODO: DUPLICATED
 type PulsarTokenData = {
@@ -23,25 +23,14 @@ type PulsarTokenData = {
 const usePortfolioBalances = (addresses: string[]) => {
   const queries = useQueries({
     queries: addresses.map((address) => ({
-      queryKey: [
-        "get-solana-wallet-token-balances",
-        {
-          address,
-          authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-        },
-      ],
+      queryKey: ["get-solana-wallet-token-balances", { address }],
       //TODO: DUPLICATED
       queryFn: async (): Promise<Record<string, PulsarTokenData>> => {
-        const url = new URL(
-          `${env.NEXT_PUBLIC_PULSAR_API_URL}/wallet/solana/tokens/${address}/balances`
-        )
+        const url = new URL(`${solanaApiBaseUrl}/wallet/${address}/tokens/balances`)
         url.searchParams.append("prices", "true")
         url.searchParams.append("use_cache", "false")
         url.searchParams.append("add_metadata", "true")
 
-        if (env.NEXT_PUBLIC_DEV_ENV) {
-          url.searchParams.append("auth_token", env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN!)
-        }
         const res = await fetch(url.toString())
         return handleApiResponse(res)
       },

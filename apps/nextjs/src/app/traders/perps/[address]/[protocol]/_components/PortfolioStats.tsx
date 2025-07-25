@@ -10,7 +10,7 @@ import { Image, Separator, Skeleton } from "~/components/ui"
 import { CHAINS } from "@shotgun/constants/chains"
 import { ChainKeys } from "@shotgun/types/chains"
 
-import { env } from "~/env"
+import { solanaApiBaseUrl } from "~/constants"
 import PieChart from "./PieChart"
 
 type Props = {
@@ -22,11 +22,8 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const { data: walletBalances, isLoading } = useGetSolanaWalletTokenBalancesQuery(
-    env.NEXT_PUBLIC_PULSAR_API_URL,
-    {
-      address: traderAddress,
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
-    }
+    solanaApiBaseUrl,
+    { address: traderAddress }
   )
 
   const { tokenData, totalAssetsValue } = useMemo(() => {

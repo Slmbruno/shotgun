@@ -9,8 +9,7 @@ import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
 import { PulsarTokenData } from "@shotgun/types/pulsar"
 
-import { executionApiBaseUrl } from "~/constants"
-import { env } from "~/env"
+import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 
 const WalletDataContext = createContext<{
   wallets: Wallet[] | undefined
@@ -38,9 +37,8 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
   }, [wallets])
 
   const { data: walletBalances, pending: isLoadingBalances } =
-    useGetBatchSolanaWalletTokenBalancesQuery(env.NEXT_PUBLIC_PULSAR_API_URL, {
+    useGetBatchSolanaWalletTokenBalancesQuery(solanaApiBaseUrl, {
       addresses: spotWallets?.map((wallet) => wallet.address) ?? [],
-      authToken: env.NEXT_PUBLIC_DEV_ENV ? env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN! : null,
     })
 
   const value = useMemo(
