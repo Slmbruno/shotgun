@@ -403,11 +403,19 @@ TableCaption.displayName = "TableCaption"
 
 const TableFallback = React.forwardRef<
   HTMLTableRowElement,
-  React.HTMLAttributes<HTMLTableRowElement> & { colSpan: number; text?: string }
->(({ colSpan, className, text, ...props }, ref) => (
+  React.HTMLAttributes<HTMLTableRowElement> & {
+    colSpan: number
+    text?: string
+    node?: React.ReactNode
+  }
+>(({ colSpan, className, text, node, ...props }, ref) => (
   <tr ref={ref} className={cn("grid h-full place-content-center", className)} {...props}>
-    <td colSpan={colSpan} className="text-muted-foreground text-base">
+    <td
+      colSpan={colSpan}
+      className="text-muted-foreground flex flex-col items-center gap-5 text-base"
+    >
       {text ?? "No results found."}
+      {node}
     </td>
   </tr>
 ))

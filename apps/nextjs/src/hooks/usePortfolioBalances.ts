@@ -35,6 +35,7 @@ const usePortfolioBalances = (addresses: string[]) => {
         return handleApiResponse(res)
       },
       enabled: !!address,
+      retry: false,
     })),
   })
 

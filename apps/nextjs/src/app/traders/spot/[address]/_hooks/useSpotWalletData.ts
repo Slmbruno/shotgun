@@ -7,9 +7,11 @@ import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfol
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 
 import { solanaApiBaseUrl } from "~/constants"
+import { SOL_ADDRESS } from "~/constants/solana"
 
 export type SpotWalletData = {
   data: {
+    hasHoldings: boolean
     tokenHoldings: PortfolioHoldings[]
     allTokens: PortfolioTokenConverted[]
   } | null
@@ -99,7 +101,13 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
       })
     })
 
+    const userWithoutHoldings =
+      tokenHoldings.length === 1 &&
+      tokenHoldings[0]?.token_address === SOL_ADDRESS &&
+      tokenHoldings[0].balanceValue === 0
+
     return {
+      hasHoldings: !userWithoutHoldings,
       tokenHoldings: tokenHoldings
         .filter((t) => t.balanceValue > 0)
         .sort((a, b) => b.balanceValue - a.balanceValue),

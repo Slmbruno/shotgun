@@ -40,6 +40,7 @@ export const useGetBatchSolanaWalletTokenBalancesQuery = (baseUrl: string, args:
       queryKey: ["get-solana-wallet-token-balances", address],
       queryFn: () => fetchWalletBalances(baseUrl, address),
       enabled: !!address,
+      retry: false,
     })),
     combine: (results) => {
       const balances = results.reduce(

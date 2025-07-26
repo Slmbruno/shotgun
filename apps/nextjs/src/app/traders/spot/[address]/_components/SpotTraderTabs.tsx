@@ -37,7 +37,9 @@ const SpotTraderTabs = ({
 
   const tableComponents = useMemo(
     () => ({
-      "Token Holdings": <TokenHoldingsTable walletData={walletData} />,
+      "Token Holdings": (
+        <TokenHoldingsTable walletData={walletData} walletAddress={walletAddress} />
+      ),
       "Token Performance": <TokenPerformanceTable walletData={walletData} />,
       "Trader Activity": <TraderActivityTable traderAddress={walletAddress} />,
     }),

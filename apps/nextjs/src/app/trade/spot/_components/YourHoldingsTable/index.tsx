@@ -24,6 +24,7 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
+import { SOL_ADDRESS } from "~/constants/solana"
 import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
@@ -52,8 +53,8 @@ const YourHoldingsTable = () => {
   )
   const { walletBalances, isLoadingBalances: isLoading } = useWalletDataClient()
 
-  const tableData = useMemo(() => {
-    if (!portfolioData?.wallets) return []
+  const { tableData, hasHoldings } = useMemo(() => {
+    if (!portfolioData?.wallets) return { tableData: [], hasHoldings: false }
 
     const temp: PortfolioHoldings[] = []
 
@@ -91,10 +92,15 @@ const YourHoldingsTable = () => {
       })
     })
 
-    return temp
-      .filter((entry) => entry.balanceValue)
-      .sort((a, b) => b.balanceValue - a.balanceValue)
-  }, [portfolioData?.wallets, walletBalances])
+    return {
+      tableData: temp
+        .filter((entry) => entry.balanceValue)
+        .sort((a, b) => b.balanceValue - a.balanceValue),
+      hasHoldings:
+        temp.length === activeWallets.length &&
+        temp.every((entry) => entry.token_address === SOL_ADDRESS && entry.balanceValue === 0),
+    }
+  }, [activeWallets.length, portfolioData?.wallets, walletBalances])
 
   const data = useMemo(() => {
     if (isLoading || isLoadingPortfolio) {
@@ -168,7 +174,10 @@ const YourHoldingsTable = () => {
               </TableRow>
             ))
           ) : (
-            <TableFallback text="No Holdings Detected" colSpan={columns.length} />
+            <TableFallback
+              text={hasHoldings ? "The selected wallets have no balances" : "No balances found"}
+              colSpan={columns.length}
+            />
           )}
         </TableBody>
       </Table>

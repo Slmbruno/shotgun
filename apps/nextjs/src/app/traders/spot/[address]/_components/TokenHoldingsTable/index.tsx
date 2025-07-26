@@ -8,6 +8,7 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 import { SpotWalletData } from "../../_hooks/useSpotWalletData"
 import { useColumnVisibility } from "~/hooks"
 
+import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import { Skeleton } from "~/components/ui"
 import {
@@ -37,18 +38,19 @@ const getClassName = (id: string) =>
 const sortBy = "Holdings"
 
 type TokenHoldingsTableProps = {
+  walletAddress: string
   walletData: SpotWalletData | null
 }
 
-const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
+const TokenHoldingsTable = ({ walletAddress, walletData }: TokenHoldingsTableProps) => {
   const [{ page, pageSize, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const isDesktop = useIsDesktop()
   const router = useRouter()
+  const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
@@ -125,6 +127,7 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
       router.push(url)
     }
   }
+  console.log(rows.length)
 
   if (isDesktop)
     return (
@@ -160,7 +163,19 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
                 </TableRow>
               ))
             ) : (
-              <TableFallback text="No Tokens Found" colSpan={columns.length} />
+              <TableFallback
+                text={
+                  walletData?.data?.hasHoldings === false
+                    ? "This wallet has no balances"
+                    : "No balances found"
+                }
+                colSpan={columns.length}
+                node={
+                  walletData?.data?.hasHoldings === false ? (
+                    <DepositDialog address={walletAddress} />
+                  ) : null
+                }
+              />
             )}
           </TableBody>
         </Table>
@@ -207,7 +222,11 @@ const TokenHoldingsTable = ({ walletData }: TokenHoldingsTableProps) => {
               </TableRow>
             ))
           ) : (
-            <TableFallback text="No Tokens Found" colSpan={columns.length} />
+            <TableFallback
+              text={"This wallet has no balances"}
+              colSpan={columns.length}
+              node={<DepositDialog address={walletAddress} />}
+            />
           )}
         </TableBody>
       </Table>
