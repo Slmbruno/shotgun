@@ -150,6 +150,7 @@ export type TopTrader = {
   buys: number
   sells: number
   txns: number
+  tag: string | null
 
   // Added by us
   tokenInfo?: TokenInfo

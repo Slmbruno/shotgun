@@ -1,5 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Filter, Star } from "lucide-react"
+import { Droplets, Filter, Star } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
 import { Button } from "~/components/ui"
@@ -20,8 +20,17 @@ export const columns = [
     header: "Trader",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <Star className="size-4" />
-        <p>{formatAddress(row.original.address)}</p>
+        {row.original.tag ? (
+          <>
+            <Droplets className="size-3 stroke-blue-400" />
+            <p className="text-muted-foreground">{row.original.tag}</p>
+          </>
+        ) : (
+          <>
+            <Star className="size-3" />
+            <p>{formatAddress(row.original.address, 3)}</p>
+          </>
+        )}
       </div>
     ),
   }),

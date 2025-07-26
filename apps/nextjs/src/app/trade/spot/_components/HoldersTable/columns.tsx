@@ -1,4 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
+import { Droplets, Star } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
 
@@ -17,8 +18,18 @@ export const columns = [
   columnHelper.display({
     header: "Trader",
     cell: ({ row }) => (
-      <div className="flex items-center gap-2">
-        <p>{formatAddress(row.original.address, 3)}</p>
+      <div className="flex items-center gap-1.5">
+        {row.original.tag ? (
+          <>
+            <Droplets className="size-3 stroke-blue-400" />
+            <p className="text-muted-foreground">{row.original.tag}</p>
+          </>
+        ) : (
+          <>
+            <Star className="size-3" />
+            <p>{formatAddress(row.original.address, 3)}</p>
+          </>
+        )}
       </div>
     ),
   }),

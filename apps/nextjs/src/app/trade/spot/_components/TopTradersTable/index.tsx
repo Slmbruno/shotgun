@@ -39,10 +39,16 @@ const TopTradersTable = ({ tokenData }: Props) => {
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(10).fill({}) as TopTrader[]
+      return Array.from({ length: 10 }, () => ({})) as TopTrader[]
     }
 
-    return tableData?.map((e) => ({ ...e, tokenInfo: tokenData })) ?? []
+    const mappedData = tableData?.map((e) => ({ ...e, tokenInfo: tokenData })) ?? []
+
+    return mappedData.sort((a, b) => {
+      if (a.tag && !b.tag) return -1
+      if (!a.tag && b.tag) return 1
+      return b.remaining - a.remaining
+    })
   }, [isLoading, tableData, tokenData])
 
   const columnsData = useMemo(
@@ -53,6 +59,7 @@ const TopTradersTable = ({ tokenData }: Props) => {
     [isLoading]
   )
 
+  console.log(data)
   const table = useReactTable({
     data,
     columns: columnsData,
