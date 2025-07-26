@@ -5,6 +5,7 @@ import type {
   ChartingLibraryWidgetOptions,
   IChartingLibraryWidget,
   ResolutionString,
+  Timezone,
 } from "../../../public/static/charting_library"
 import { widget } from "../../../public/static/charting_library"
 import { datafeed } from "./datafeed"
@@ -54,6 +55,7 @@ function createWidgetOptions(
     },
     fullscreen: false,
     autosize: true,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone as Timezone,
     theme: theme === "system" ? "dark" : theme === "dark" ? "dark" : "light",
     disabled_features: [
       "timeframes_toolbar",

@@ -5,6 +5,7 @@ import type {
   IBasicDataFeed,
   LibrarySymbolInfo,
   ResolutionString,
+  Timezone,
 } from "../../../public/static/charting_library/charting_library"
 import { infoClient, subscriptionClient } from "~/app/trade/perps/utils"
 
@@ -182,7 +183,7 @@ export const datafeed: IBasicDataFeed = {
 
     onResolve({
       name: symbolName,
-      timezone: "America/New_York",
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone as Timezone,
       minmov: 1,
       listed_exchange: "",
       session: "24x7",
