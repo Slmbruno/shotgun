@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import { useTheme } from "next-themes"
 
 import type {
@@ -150,15 +150,35 @@ function setupButtons(
 type Props = {
   symbolName: string
   spot?: boolean
+  createdTime?: number
 }
 
-export default function TVChartContainer({ symbolName, spot = false }: Props) {
+export default function TVChartContainer({ symbolName, spot = false, createdTime }: Props) {
   const [widgetState, setWidgetState] = useState<IChartingLibraryWidget>()
   const containerRef = React.useRef<HTMLDivElement | null>(null)
 
   const { theme } = useTheme()
 
-  const defaultInterval = (spot ? "1" : "60") as ResolutionString
+  const defaultInterval = useMemo(() => {
+    if (!createdTime) {
+      return "60" as ResolutionString
+    }
+
+    const now = Date.now()
+
+    // if the token is less than 1 minute old, use 1s resolution
+    if (now - createdTime * 1000 < 1000 * 60) {
+      return "1S" as ResolutionString
+    }
+
+    // if the token is less than 1 hour old, use 1m resolution
+    if (now - createdTime * 1000 < 1000 * 60 * 60) {
+      return "1" as ResolutionString
+    }
+
+    // otherwise, use 1h resolution
+    return "60" as ResolutionString
+  }, [createdTime])
 
   useEffect(() => {
     return () => {

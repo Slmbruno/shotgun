@@ -406,6 +406,7 @@ function SpotTradingPageInner() {
                       <TVChartContainer
                         spot
                         symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.metadata.decimals}:${true}:${token.pool.supply}`}
+                        createdTime={Number(token.metadata.created_time)}
                       />
                     )
                   )}
