@@ -12,7 +12,7 @@ export type UseTokenInfoQueryArgs = {
 
 const useGetTokenStats = (baseUrl: string, args: UseTokenInfoQueryArgs) => {
   return useQuery<TokenStats>({
-    queryKey: queryKeys.tokenStats(args),
+    queryKey: queryKeys.tokenStats(args.token, args.timeframe),
     queryFn: async () => {
       const url = new URL(`${baseUrl}/tokens/${args.token}/stats/${args.timeframe}`)
 

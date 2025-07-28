@@ -2,10 +2,10 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { Badge } from "~/components/ui/Badge"
 
-import { Holder, TopTrader } from "@shotgun/types/trending"
+import { TopTrader } from "@shotgun/types/trending"
 import { formatPercentage } from "@shotgun/utils/format"
 
-const RemainingCell = ({ row }: { row: Holder | TopTrader }) => {
+const RemainingCell = ({ row }: { row: TopTrader }) => {
   const { remaining, remaining_percent } = row
 
   const { formatCurrency } = useCurrencyFormatter()

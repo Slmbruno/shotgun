@@ -3,12 +3,12 @@ import { Droplets, Star } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
 
-import { Holder } from "@shotgun/types/trending"
+import { TopTrader } from "@shotgun/types/trending"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import RemainingCell from "./RemainingCell"
 
-const columnHelper = createColumnHelper<Holder>()
+const columnHelper = createColumnHelper<TopTrader>()
 
 export const columns = [
   columnHelper.display({

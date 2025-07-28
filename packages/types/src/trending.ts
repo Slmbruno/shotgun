@@ -111,24 +111,6 @@ export type DevTokenInfo = TokenInfo & {
     timestamp: number
   }
 }
-export type Holder = {
-  address: string
-  remaining: number
-  remaining_percent: number
-  bought: number
-  sold: number
-  bought_usd: number
-  sold_usd: number
-  pnl: number
-  buys: number
-  sells: number
-  txns: number
-  tag: string | null
-
-  // Added by us
-  price?: number
-  supply?: number
-}
 
 export type HoldersInfo = {
   holders: number
@@ -147,6 +129,7 @@ export type TopTrader = {
   bought_usd: number
   sold_usd: number
   pnl: number
+  roi: number
   buys: number
   sells: number
   txns: number

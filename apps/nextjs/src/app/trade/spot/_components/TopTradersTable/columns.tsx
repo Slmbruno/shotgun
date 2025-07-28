@@ -39,7 +39,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex flex-col">
         <Cell value={row.original.pnl} precision={2} />
-        <Cell value={row.original.pnl} precision={2} percentage className="text-red-500" />
+        <Cell value={row.original.roi} precision={2} percentage />
       </div>
     ),
   }),

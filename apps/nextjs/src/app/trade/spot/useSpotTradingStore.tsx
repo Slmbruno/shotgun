@@ -5,7 +5,6 @@ import { immer } from "zustand/middleware/immer"
 import { SpotTransaction } from "@shotgun/types/spot"
 import {
   DevTokenInfo,
-  Holder,
   HoldersInfo,
   TokenInfo,
   TokenStats,
@@ -38,7 +37,7 @@ interface SpotTradingState {
   tokenInfo: TokenInfo | null
   tokenStats: TokenStats | null
   holders: HoldersInfo | null
-  topHolders: Holder[] | null
+  topHolders: TopTrader[] | null
   devInfo: DevInfo | null
   topTraders: TopTrader[] | null
   transactions: SpotTransaction[]
@@ -202,12 +201,12 @@ const useSpotTradingStore = create<SpotTradingState>()(
             const res = await fetch(url.toString())
             const data = await handleApiResponse(res)
 
-            let topHolders = data as Holder[] | null
+            let topHolders = data as TopTrader[] | null
 
             const tokenInfo = get().tokenInfo
 
             if (tokenInfo) {
-              topHolders = (data as Holder[]).map((holder) => ({
+              topHolders = (data as TopTrader[]).map((holder) => ({
                 ...holder,
                 price: tokenInfo.pool.price,
                 supply: tokenInfo.pool.supply,
@@ -392,7 +391,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
   )
 )
 
-function updateHolderWithTransaction<T extends Holder | TopTrader>(
+function updateHolderWithTransaction<T extends TopTrader>(
   holder: T,
   transaction: SpotTransaction
 ): T {

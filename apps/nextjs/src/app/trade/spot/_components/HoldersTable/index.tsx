@@ -18,7 +18,7 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { Holder } from "@shotgun/types/trending"
+import { TopTrader } from "@shotgun/types/trending"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
@@ -46,7 +46,7 @@ const HoldersTable = () => {
 
   const data = useMemo(() => {
     if (isLoading) {
-      return Array(10).fill({}) as Holder[]
+      return Array(10).fill({}) as TopTrader[]
     }
 
     return [...(holdersData ?? [])].sort((a, b) => {
@@ -64,7 +64,7 @@ const HoldersTable = () => {
     [isLoading]
   )
 
-  const table = useReactTable<Holder>({
+  const table = useReactTable({
     data,
     columns: columnsData,
     state: { columnVisibility },
