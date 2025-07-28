@@ -384,21 +384,21 @@ function SpotTradingPageInner() {
                 onMouseEnter={() => setShowRuggedWarning(false)}
                 onMouseLeave={() => setShowRuggedWarning(true)}
               >
-                {token?.risk.rugged === true && (
-                  <div
-                    className={cn(
-                      "absolute inset-0 z-10 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
-                      { "-z-10 opacity-0": !showRuggedWarning }
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <AlertTriangle className="stroke-alert size-6" />
-                      <p className="text-white">This token has been Rugged</p>
+                <Card className="relative flex-1">
+                  {token?.risk.rugged === true && (
+                    <div
+                      className={cn(
+                        "absolute inset-0 z-10 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
+                        { "-z-10 opacity-0": !showRuggedWarning }
+                      )}
+                    >
+                      <div className="flex items-center gap-3">
+                        <AlertTriangle className="stroke-alert size-6" />
+                        <p className="text-white">This token has been Rugged</p>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                <Card className="flex-1">
                   {isTokenLoading ? (
                     <Loader contained />
                   ) : (
