@@ -17,8 +17,19 @@ type ChartData = {
   events: Event[]
 }
 
+type CandleData = {
+  time: number
+  open: number
+  high: number
+  low: number
+  close: number
+  volume: number
+}
+
 // track subscriptions with a Map to handle multiple symbols/resolutions
 const subscriptions = new Map<string, SpotSubscription>()
+// track last candle for each subscription to handle race conditions
+const lastCandles = new Map<string, CandleData>()
 
 type SHOTGUN_RESOLUTIONS =
   | "1s"
@@ -137,19 +148,24 @@ export const datafeed: IBasicDataFeed = {
 
       const multiplier = parsedSymbol.marketCap ? parsedSymbol.supply : 1
 
-      onHistoryCallback(
-        data.candles.map((entry) => {
-          return {
-            time: entry.start * 1000,
-            open: entry.open * multiplier,
-            high: entry.high * multiplier,
-            low: entry.low * multiplier,
-            close: entry.close * multiplier,
-            volume: entry.volume,
-          }
-        }),
-        { noData: true }
-      )
+      const candleData = data.candles.map((entry): CandleData => {
+        return {
+          time: entry.start * 1000,
+          open: entry.open * multiplier,
+          high: entry.high * multiplier,
+          low: entry.low * multiplier,
+          close: entry.close * multiplier,
+          volume: entry.volume,
+        }
+      })
+
+      onHistoryCallback(candleData, { noData: true })
+
+      if (candleData.length > 0) {
+        const lastCandle = candleData[candleData.length - 1]!
+        const key = `${parsedSymbol.tokenAddress}:${RESOLUTIONS_MAP[resolution]}`
+        lastCandles.set(key, lastCandle)
+      }
     } catch (error) {
       void onErrorCallback(error instanceof Error ? error.message : "Failed to fetch bars")
     }
@@ -203,18 +219,53 @@ export const datafeed: IBasicDataFeed = {
     const interval = RESOLUTIONS_MAP[resolution]
     const multiplier = parsedSymbol.marketCap ? parsedSymbol.supply : 1
 
+    const sendAndStoreCandle = (candle: CandleData) => {
+      onRealtimeCallback(candle)
+      const key = `${parsedSymbol.tokenAddress}:${interval}`
+      lastCandles.set(key, candle)
+    }
+
+    const lastCandleNeedsCorrection = (
+      lastCandle: CandleData | undefined,
+      newCandle: CandleData
+    ): boolean => {
+      if (!lastCandle) return false
+      if (newCandle.time === lastCandle.time) return false
+      if (lastCandle.close === newCandle.open) return false
+
+      return true
+    }
+
     const subscription = subscriptionClient.candle(
       `candles:${parsedSymbol.tokenAddress}:${interval}`,
       (data) => {
         if ("start" in data) {
-          onRealtimeCallback({
+          const newCandle: CandleData = {
             time: data.start * 1000,
             open: data.open * multiplier,
             high: data.high * multiplier,
             low: data.low * multiplier,
             close: data.close * multiplier,
             volume: data.volume,
-          })
+          }
+
+          const key = `${parsedSymbol.tokenAddress}:${interval}`
+          const lastCandle = lastCandles.get(key)
+
+          // in case we are updating an older candle, avoids error time violation from lib
+          if (lastCandle && newCandle.time < lastCandle.time) return
+
+          if (lastCandleNeedsCorrection(lastCandle, newCandle)) {
+            const correctedLastCandle: CandleData = {
+              ...lastCandle!,
+              close: newCandle.open,
+              high: Math.max(lastCandle!.high, newCandle.open),
+              low: Math.min(lastCandle!.low, newCandle.open),
+            }
+            sendAndStoreCandle(correctedLastCandle)
+          }
+
+          sendAndStoreCandle(newCandle)
         }
       }
     )
@@ -223,6 +274,7 @@ export const datafeed: IBasicDataFeed = {
   },
   unsubscribeBars: (listenerGuid: string) => {
     void subscriptions.get(listenerGuid)?.unsubscribe()
+    subscriptions.delete(listenerGuid)
   },
   searchSymbols: () => {
     return
