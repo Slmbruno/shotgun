@@ -35,10 +35,9 @@ const isPrivateKeyValid = (privateKey: string) => {
     return false
   }
 
-  if (decoded.length === 32 || decoded.length === 64) return true // Solana keys must be 32 or 64 bytes
+  if (decoded.length === 32 || decoded.length === 64) return true
 
-  // Check if it's a valid Hex (EVM)
-  return /^0x[a-fA-F0-9]{64}$/.test(privateKey)
+  return false
 }
 
 const ImportWalletDialog = () => {
@@ -61,7 +60,7 @@ const ImportWalletDialog = () => {
       toast.error("Invalid private key")
       return
     }
-    // 5vrf5XfHxrFfrJCLyY1hjg52QoCRtosWsU1TVSzCDesTt1rKEgz9Kz3QCurvXeg8BezCFU6VSQUGytAFRUqTvb9k
+
     try {
       const url = new URL(`${executionApiBaseUrl}/users/me/import-private-key`)
 
