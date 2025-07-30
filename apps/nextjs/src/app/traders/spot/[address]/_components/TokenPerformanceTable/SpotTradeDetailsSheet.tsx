@@ -3,6 +3,7 @@
 import React, { useState } from "react"
 import { useParams } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
+import SolscanIcon from "public/external/SolscanIcon"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useSpotTradeDetailsQuery } from "@shotgun/hooks/spot"
@@ -259,11 +260,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                     rel="noopener noreferrer"
                     className="group text-muted-foreground flex items-center gap-1 lg:gap-2"
                   >
-                    <Image
-                      alt=""
-                      src="/Solscan-logo2.svg"
-                      className="fill-muted-foreground group-hover:fill-foreground size-5"
-                    />
+                    <SolscanIcon className="fill-muted-foreground hover:fill-foreground size-4" />
                     <p className="underline">Solscan</p>
                     <ArrowUpRight className="size-3" />
                   </a>

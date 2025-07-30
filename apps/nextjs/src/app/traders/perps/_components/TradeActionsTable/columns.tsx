@@ -1,8 +1,8 @@
 "use client"
 
-import Image from "next/image"
 import { createColumnHelper } from "@tanstack/react-table"
 import { ArrowBigDown, ArrowBigUp, ArrowRightLeft, Circle, CircleOff, Skull } from "lucide-react"
+import SolscanIcon from "public/external/SolscanIcon"
 
 import { Cell, DateCell } from "../../../../../components/tableCells"
 import { DateHeader } from "~/components/DateHeader"
@@ -155,13 +155,7 @@ export const columns = [
         target="_blank"
         href={`${PERPS_PROTOCOLS[row.original.protocol].explorer}/tx/${row.original.tx_hash}`}
       >
-        <Image
-          src="/Solscan-logo2.svg"
-          alt="Solscan"
-          width={16}
-          height={16}
-          className="fill-muted-foreground hover:fill-foreground"
-        />
+        <SolscanIcon className="fill-muted-foreground hover:fill-foreground size-4" />
       </a>
     ),
   }),

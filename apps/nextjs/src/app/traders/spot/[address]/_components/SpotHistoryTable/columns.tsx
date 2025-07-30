@@ -1,11 +1,11 @@
 "use client"
 
 import { createColumnHelper } from "@tanstack/react-table"
+import SolscanIcon from "public/external/SolscanIcon"
 
 import { DateHeader } from "~/components/DateHeader"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell, DateCell } from "~/components/tableCells"
-import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 
 import { TradeActivity } from "@shotgun/types/spot"
@@ -64,13 +64,7 @@ export const columns = [
     header: "Tx",
     cell: ({ row }) => (
       <a href={`https://solscan.io/tx/${row.original.transaction_id}`} target="_blank">
-        <Image
-          src="/Solscan-logo2.svg"
-          alt="Solscan"
-          width={16}
-          height={16}
-          className="fill-muted-foreground hover:fill-foreground"
-        />
+        <SolscanIcon className="fill-muted-foreground hover:fill-foreground size-4" />
       </a>
     ),
   }),
