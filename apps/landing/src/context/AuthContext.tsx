@@ -8,7 +8,7 @@ import React, {
   useEffect,
   useState,
 } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import * as auth0 from "auth0-js"
 
 import { UserProfile } from "@shotgun/types/account"
@@ -35,6 +35,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [authToken, setAuthToken] = useState<string | null>(null)
   const [isAlpha, setIsAlpha] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
+
+  const searchParams = useSearchParams()
 
   const router = useRouter()
 
@@ -71,31 +73,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   }, [])
 
-  useEffect(() => {
-    const initialize = async () => {
-      const params = new URLSearchParams(window.location.search)
-      const authToken = localStorage.getItem("authToken") ?? params.get("access_token")
-
-      if (!authToken) {
-        return
-      }
-
-      try {
-        await getUser(authToken)
-
-        const newUrl = new URL(window.location.href)
-        newUrl.searchParams.delete("access_token")
-        window.history.replaceState({}, document.title, newUrl.toString())
-
-        setIsAuthenticated(true)
-      } catch (e) {
-        console.log(e)
-        params.delete("access_token")
-      }
-    }
-
-    void initialize()
-  }, [getUser])
+  const logout = useCallback(() => {
+    setAuthToken(null)
+    setIsAuthenticated(false)
+    router.push(env.NEXT_PUBLIC_LANDING_URL)
+  }, [router])
 
   const login = (connection?: string) => {
     const width = 500
@@ -134,12 +116,50 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     })
   }
 
-  const logout = () => {
-    localStorage.removeItem("authToken")
-    setAuthToken(null)
-    setIsAuthenticated(false)
-    router.push(env.NEXT_PUBLIC_LANDING_URL)
-  }
+  useEffect(() => {
+    const logoutParam = searchParams.get("logout")
+
+    if (logoutParam) {
+      const authToken = localStorage.getItem("authToken")
+
+      if (authToken) {
+        localStorage.removeItem("authToken")
+        setAuthToken(null)
+        setIsAuthenticated(false)
+        setIsAlpha(false)
+      }
+
+      const newUrl = new URL(window.location.href)
+      newUrl.searchParams.delete("logout")
+      window.history.replaceState({}, document.title, newUrl.toString())
+    }
+  }, [logout, searchParams])
+
+  useEffect(() => {
+    const initialize = async () => {
+      const params = new URLSearchParams(window.location.search)
+      const authToken = localStorage.getItem("authToken") ?? params.get("access_token")
+
+      if (!authToken) {
+        return
+      }
+
+      try {
+        await getUser(authToken)
+
+        const newUrl = new URL(window.location.href)
+        newUrl.searchParams.delete("access_token")
+        window.history.replaceState({}, document.title, newUrl.toString())
+
+        setIsAuthenticated(true)
+      } catch (e) {
+        console.log(e)
+        params.delete("access_token")
+      }
+    }
+
+    void initialize()
+  }, [getUser])
 
   return (
     <AuthContext.Provider

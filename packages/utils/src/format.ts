@@ -13,7 +13,7 @@ export const formatAddress = (address: string, addressCap?: number) => {
   return formattedAddress
 }
 
-interface FormatOptions {
+export type FormatOptions = {
   decimals?: number
   abbreviate?: boolean
   signed?: boolean

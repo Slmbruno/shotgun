@@ -172,7 +172,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setIsAuthenticated(false)
 
     if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {
-      router.push(env.NEXT_PUBLIC_LANDING_URL)
+      router.push(env.NEXT_PUBLIC_LANDING_URL + "?logout=true")
     } else {
       router.push(env.NEXT_PUBLIC_APP_URL)
     }

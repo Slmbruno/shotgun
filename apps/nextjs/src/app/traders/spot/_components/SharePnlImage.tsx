@@ -6,14 +6,14 @@ import { Cell } from "~/components/tableCells"
 import { Image, Separator } from "~/components/ui"
 
 import { cn } from "@shotgun/utils"
-import { formatAmount } from "@shotgun/utils/format"
+import { formatAmount, FormatOptions } from "@shotgun/utils/format"
 
 import { PnLShareData } from "./types"
 
 interface Props {
   data: PnLShareData
   affiliateCode: string | undefined
-  formatCurrency: (value: number, options?: { signed?: boolean }) => string
+  formatCurrency: (value: number, options?: FormatOptions) => string
 }
 
 const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
@@ -48,7 +48,7 @@ const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
             </div>
 
             <p className="mt-4 text-7xl font-bold italic text-shadow-green-600">
-              {formatCurrency(data.pnl, { signed: true })}
+              {formatCurrency(data.pnl, { signed: true, precision: 2 })}
             </p>
 
             <Separator className="mt-4 mb-7 w-2/3" />
@@ -56,7 +56,7 @@ const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
             <div className="flex items-center gap-2">
               <div>
                 <p className="text-foreground/50 text-lg">ROI</p>
-                <Cell value={data.roi} className="text-2xl font-medium" percentage />
+                <Cell value={data.roi} precision={2} className="text-2xl font-medium" percentage />
               </div>
 
               <Separator orientation="vertical" className="mx-3 h-8" />
@@ -65,6 +65,7 @@ const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
                 <p className="text-foreground/50 text-lg">ENTRY</p>
                 <Cell
                   value={data.bought}
+                  precision={2}
                   className="text-foreground/80 text-2xl font-medium"
                   colorCoded={false}
                 />
