@@ -139,12 +139,12 @@ const useSpotTradingStore = create<SpotTradingState>()(
             const res = await fetch(url.toString())
 
             // Check for redirect in response headers
-            const redirectTo = res.headers.get("redirect-to")
+            const redirectTo = res.headers.get("Redirect-To")
 
             if (redirectTo) {
               console.log("Redirect detected:", redirectTo)
               // Handle redirect logic here
-              window.location.href = redirectTo
+              window.location.href = window.location.origin + `trade/spot?${redirectTo}`
             }
 
             const data = await handleApiResponse(res)

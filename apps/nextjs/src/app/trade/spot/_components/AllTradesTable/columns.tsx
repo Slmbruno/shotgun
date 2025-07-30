@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowUpRight, Filter } from "lucide-react"
+import { Filter } from "lucide-react"
 
-import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { cn, getTimeDifference } from "@shotgun/utils"
-import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { SpotTradingTradeWithMaxValue } from "."
+import SpotTraderCell from "./SpotTraderCell"
 
 const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
 
@@ -43,7 +44,20 @@ export const columns = [
   columnHelper.accessor("time", {
     enableSorting: false,
     header: "Age",
-    cell: ({ row }) => <TimeAgo timestamp={row.original.time} />,
+    cell: ({ row }) => (
+      <Tooltip>
+        <TooltipTrigger
+          className="hover:underline"
+          onClick={(e) => {
+            e.stopPropagation()
+            window.open(`https://solscan.io/tx/${row.original.hash}`, "_blank")
+          }}
+        >
+          <TimeAgo timestamp={row.original.time} />
+        </TooltipTrigger>
+        <TooltipContent>Open in Solscan</TooltipContent>
+      </Tooltip>
+    ),
   }),
   columnHelper.display({
     header: "Type",
@@ -92,21 +106,13 @@ export const columns = [
 
   columnHelper.display({
     header: "Trader",
-    cell: ({ row }) => (
+    cell: ({ row }) => <SpotTraderCell data={row.original} />,
+  }),
+  columnHelper.display({
+    id: "Actions",
+    cell: () => (
       <div className="flex items-center gap-2.5">
-        <p>{formatAddress(row.original.wallet)}</p>
-
-        <FeatureEnabled featureFlag="DEV_ENV">
-          <Filter className="size-4 text-red-500" />
-        </FeatureEnabled>
-
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href={`https://solscan.io/tx/${row.original.hash}`}
-        >
-          <ArrowUpRight className="stroke-muted-foreground hover:stroke-foreground size-4" />
-        </a>
+        <Filter className="size-4 text-red-500" />
       </div>
     ),
   }),

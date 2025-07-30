@@ -43,6 +43,7 @@ const AllTradesTable = () => {
         Leverage: isDesktop,
         Health: isDesktop,
         Protocol: isDesktop,
+        Actions: env.NEXT_PUBLIC_DEV_ENV === "true",
       }),
       [isDesktop]
     )
@@ -125,7 +126,7 @@ const AllTradesTable = () => {
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      "relative",
+                      "group relative",
                       cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1",
                       {
                         "justify-end": cell.column.id === "Trader",
