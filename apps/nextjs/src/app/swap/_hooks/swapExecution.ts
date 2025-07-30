@@ -56,7 +56,10 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: bigint
   }
 }
 
-export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<string | null> {
+export async function executeSwap(
+  args: SwapArgs,
+  config: SwapConfig
+): Promise<{ hash: string | null; wallet_address: string }> {
   const url = new URL(`${config.baseUrl}/users/me/swap`)
 
   url.searchParams.set("wallet_address", args.wallet_address)
@@ -159,5 +162,5 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<s
     reader.releaseLock()
   }
 
-  return txHash
+  return { hash: txHash, wallet_address: args.wallet_address }
 }

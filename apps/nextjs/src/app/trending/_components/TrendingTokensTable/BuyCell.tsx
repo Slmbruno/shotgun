@@ -60,7 +60,7 @@ const BuyCell = React.memo(
       const invalid: { address: string; error: string }[] = []
 
       for (const wallet of activeWallets) {
-        const walletBalance = walletBalances[wallet]
+        const walletBalance = walletBalances?.[wallet]
 
         console.log("wallet", wallet)
         console.log("walletBalance", walletBalance)
@@ -128,7 +128,7 @@ const BuyCell = React.memo(
 
       const { valid, invalid } = validateWallets({
         swapArgs: validArgs.current,
-        walletBalances: walletBalances,
+        walletBalances: walletBalances ?? {},
         amount,
         inDecimals: 9,
         outDecimals: token.decimals,
@@ -148,13 +148,14 @@ const BuyCell = React.memo(
         const result = await batchSwapMutation.mutateAsync(valid)
 
         result
-          .filter((hash) => hash !== null)
-          .forEach((hash) =>
+          .filter((entry) => entry.hash !== null)
+          .forEach((entry) =>
             sendTx({
-              hash,
+              hash: entry.hash ?? "",
               type: "buy",
               inToken: { decimals: 9, symbol: "SOL" },
               outToken: { decimals: token.decimals ?? 0, symbol: token.symbol },
+              wallet_address: entry.wallet_address,
             })
           )
       } catch (error) {

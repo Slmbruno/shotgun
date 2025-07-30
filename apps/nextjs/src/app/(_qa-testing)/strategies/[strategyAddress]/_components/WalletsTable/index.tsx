@@ -32,7 +32,6 @@ const WalletsTable = () => {
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

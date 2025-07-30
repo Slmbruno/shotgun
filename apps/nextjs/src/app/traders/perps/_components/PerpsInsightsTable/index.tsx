@@ -50,7 +50,6 @@ const PerpsInsightsTable = ({ tableData, isLoading }: Props) => {
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

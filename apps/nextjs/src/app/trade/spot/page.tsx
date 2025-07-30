@@ -51,6 +51,7 @@ import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage, formatValueWithPrecision } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
+import Loading from "~/app/loading"
 import { solanaApiBaseUrl } from "~/constants"
 import useSpotTradingStore from "./useSpotTradingStore"
 import useWebsocketClient, { WebSocketClientProvider } from "./WebsocketClient"
@@ -60,23 +61,25 @@ function SpotTradingPageInner() {
     "token",
     parseAsString.withDefault("9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump")
   )
+
   const [showTokenInfo, setShowTokenInfo] = useState(true)
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const { formatCurrency } = useCurrencyFormatter()
   const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
-  const { subscribe, unsubscribe } = useWebsocketClient()
-  const {
-    tokenInfo: token,
-    holders,
-    devInfo,
-    isHoldersLoading,
-    isDevInfoLoading,
-    actions: { initializeStore, resetStore },
-  } = useSpotTradingStore()
 
-  const [showRuggedWarning, setShowRuggedWarning] = useState(token?.risk.rugged === true)
-  const tokenInfo = useSpotTradingStore((s) => s.chartTokenInfo)
+  const { subscribe, unsubscribe } = useWebsocketClient()
+
+  const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
+  const realTimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
+  const holders = useSpotTradingStore((s) => s.holders)
+  const devInfo = useSpotTradingStore((s) => s.devInfo)
+  const isHoldersLoading = useSpotTradingStore((s) => s.isHoldersLoading)
+  const isDevInfoLoading = useSpotTradingStore((s) => s.isDevInfoLoading)
+
+  const { initializeStore, resetStore } = useSpotTradingStore((s) => s.actions)
+
+  const [showRuggedWarning, setShowRuggedWarning] = useState(tokenInfo?.risk.rugged === true)
 
   const { data: portfolioData, isLoading: isPortfolioLoading } = useBatchPortfolioQuery(
     solanaApiBaseUrl,
@@ -95,18 +98,21 @@ function SpotTradingPageInner() {
 
     if (isPortfolioLoading || isLoadingBalances || !portfolioData?.wallets) return stats
 
-    Object.entries(portfolioData.wallets).forEach(([address, balances]) => {
+    Object.entries(portfolioData.wallets).forEach(([walletAddress, balances]) => {
       const tokenStats = balances.tokens[tokenAddress]
-      const pulsarData = walletBalances[address]?.[tokenAddress]
 
-      if (!tokenStats || !pulsarData) return
+      if (tokenStats) {
+        stats.bought += tokenStats.total_invested
+        stats.sold += tokenStats.sold_usd
+        stats.pnl += tokenStats.realized
+      }
+      const pulsarData = walletBalances?.[walletAddress]?.[tokenAddress]
 
-      const balanceUsd = Number(pulsarData.balance) * (pulsarData.price || 0)
+      if (pulsarData) {
+        const balanceUsd = Number(pulsarData.balance) * (pulsarData.price || 0)
+        stats.holdings += balanceUsd
+      }
 
-      stats.bought += tokenStats.total_invested
-      stats.sold += tokenStats.sold_usd
-      stats.holdings += balanceUsd
-      stats.pnl += tokenStats.realized
       stats.roi = (stats.pnl / stats.bought) * 100
     })
 
@@ -132,10 +138,10 @@ function SpotTradingPageInner() {
   // next head doesn't work with app router
   // this seems to be the best way to set the title dynamically
   useEffect(() => {
-    if (token) {
-      document.title = `$${formatValueWithPrecision(Number(token.pool.price), 2)} | ${token.metadata.symbol} | Shotgun.fun`
+    if (realTimeTokenInfo) {
+      document.title = `$${formatValueWithPrecision(Number(realTimeTokenInfo.pool.price), 2)} | ${realTimeTokenInfo.metadata.symbol} | Shotgun.fun`
     }
-  }, [token])
+  }, [realTimeTokenInfo])
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
@@ -147,16 +153,16 @@ function SpotTradingPageInner() {
         ...prev,
         {
           address: tokenAddress,
-          denom: token?.metadata.symbol ?? "",
-          poolAddress: token?.pool.address ?? "",
+          denom: tokenInfo?.metadata.symbol ?? "",
+          poolAddress: tokenInfo?.pool.address ?? "",
         },
       ])
     }
   }
 
   useEffect(() => {
-    setShowRuggedWarning(token?.risk.rugged === true)
-  }, [token?.risk.rugged])
+    setShowRuggedWarning(realTimeTokenInfo?.risk.rugged === true)
+  }, [realTimeTokenInfo?.risk.rugged])
 
   return (
     <div>
@@ -171,25 +177,25 @@ function SpotTradingPageInner() {
                   <div className="hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
                     <div className="relative size-10">
                       <Image
-                        src={token?.metadata.image ?? undefined}
+                        src={realTimeTokenInfo?.metadata.image ?? undefined}
                         alt=""
                         width={36}
                         height={36}
                         className="absolute-center size-9 rounded-full border"
                       />
-                      {token?.pool.market && (
+                      {realTimeTokenInfo?.pool.market && (
                         <>
                           <CurveIndicator
                             size={40}
                             opacity={0.6}
                             borderSize={3}
-                            colors={marketColorMap[token.pool.market]}
-                            percent={token.pool.curve_percent}
+                            colors={marketColorMap[realTimeTokenInfo.pool.market]}
+                            percent={realTimeTokenInfo.pool.curve_percent}
                           />
 
                           <Image
                             alt=""
-                            src={marketImageMap[token.pool.market]}
+                            src={marketImageMap[realTimeTokenInfo.pool.market]}
                             className="absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
                           />
                         </>
@@ -198,16 +204,22 @@ function SpotTradingPageInner() {
 
                     <div className="space-y-1">
                       <div className="flex items-center gap-1.5 whitespace-nowrap">
-                        <p className="text-base font-medium">{token?.metadata.symbol}</p>
-                        <p className="text-muted-foreground text-xs">{token?.metadata.name}</p>
+                        <p className="text-base font-medium">
+                          {realTimeTokenInfo?.metadata.symbol}
+                        </p>
+                        <p className="text-muted-foreground text-xs">
+                          {realTimeTokenInfo?.metadata.name}
+                        </p>
                         <CopyButton text={tokenAddress} size={12} />
                       </div>
                       <div className="flex items-center gap-2">
                         <p className="text-positive-foreground">
-                          {getTimeDifference(Number(token?.metadata.created_time))}
+                          {getTimeDifference(Number(realTimeTokenInfo?.metadata.created_time))}
                         </p>
 
-                        {token?.metadata && <TokenSocials data={token.metadata} />}
+                        {realTimeTokenInfo?.metadata && (
+                          <TokenSocials data={realTimeTokenInfo.metadata} />
+                        )}
                       </div>
                     </div>
 
@@ -229,7 +241,10 @@ function SpotTradingPageInner() {
                     </Tooltip>
 
                     <p className="font-medium">
-                      {formatCurrency(token?.pool.market_cap, { abbreviate: true, precision: 2 })}
+                      {formatCurrency(realTimeTokenInfo?.pool.market_cap, {
+                        abbreviate: true,
+                        precision: 2,
+                      })}
                     </p>
                   </div>
 
@@ -243,7 +258,10 @@ function SpotTradingPageInner() {
                       <TooltipContent className="max-w-[300px]">Token Price</TooltipContent>
                     </Tooltip>
                     <p className="font-medium">
-                      {formatCurrency(token?.pool.price, { abbreviate: true, precision: 2 })}
+                      {formatCurrency(realTimeTokenInfo?.pool.price, {
+                        abbreviate: true,
+                        precision: 2,
+                      })}
                     </p>
                   </div>
 
@@ -261,12 +279,16 @@ function SpotTradingPageInner() {
                     <p
                       className={cn(
                         "font-medium",
-                        token?.pool.liquidity && token.pool.liquidity < 5_000
+                        realTimeTokenInfo?.pool.liquidity &&
+                          realTimeTokenInfo.pool.liquidity < 5_000
                           ? "text-alert-foreground"
                           : "text-foreground"
                       )}
                     >
-                      {formatCurrency(token?.pool.liquidity, { abbreviate: true, precision: 2 })}
+                      {formatCurrency(realTimeTokenInfo?.pool.liquidity, {
+                        abbreviate: true,
+                        precision: 2,
+                      })}
                     </p>
                   </div>
 
@@ -282,7 +304,10 @@ function SpotTradingPageInner() {
                       </TooltipContent>
                     </Tooltip>
                     <p className="font-medium">
-                      {formatAmount(token?.pool.supply, { abbreviate: true, precision: 2 })}
+                      {formatAmount(realTimeTokenInfo?.pool.supply, {
+                        abbreviate: true,
+                        precision: 2,
+                      })}
                     </p>
                   </div>
 
@@ -298,11 +323,14 @@ function SpotTradingPageInner() {
                         height={12}
                         className="size-3 shrink-0 rounded-full border"
                       />
-                      {formatAmount(token?.pool.global_fees, { abbreviate: true, precision: 2 })}
+                      {formatAmount(realTimeTokenInfo?.pool.global_fees, {
+                        abbreviate: true,
+                        precision: 2,
+                      })}
                     </div>
                   </div>
 
-                  {token?.pool.curve_percent !== 100 && (
+                  {realTimeTokenInfo?.pool.curve_percent !== 100 && (
                     <div className="text-xs">
                       <Tooltip>
                         <TooltipTrigger>
@@ -315,7 +343,11 @@ function SpotTradingPageInner() {
                         </TooltipContent>
                       </Tooltip>
                       <p className="font-medium">
-                        <Cell value={token?.pool.curve_percent} percentage colorCoded={false} />
+                        <Cell
+                          value={realTimeTokenInfo?.pool.curve_percent}
+                          percentage
+                          colorCoded={false}
+                        />
                       </p>
                     </div>
                   )}
@@ -387,7 +419,7 @@ function SpotTradingPageInner() {
                 onMouseEnter={() => setShowRuggedWarning(false)}
                 onMouseLeave={() => setShowRuggedWarning(true)}
               >
-                {token?.risk.rugged === true && (
+                {realTimeTokenInfo?.risk.rugged === true && (
                   <div
                     className={cn(
                       "absolute inset-0 z-10 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
@@ -402,7 +434,7 @@ function SpotTradingPageInner() {
                 )}
 
                 <Card className="flex-1">
-                  {tokenInfo && <SpotTradingViewChart tokenInfo={tokenInfo} />}
+                  {tokenInfo ? <SpotTradingViewChart tokenInfo={tokenInfo} /> : <Loading />}
                 </Card>
 
                 <Card>
@@ -418,26 +450,27 @@ function SpotTradingPageInner() {
           <div className="bg-card col-span-4 flex rounded-md border py-2">
             <div className="flex-1 space-y-1 px-2 text-center">
               <p className="text-muted-foreground">Bought</p>
-              <Cell value={walletStats.bought} />
+              <Cell value={walletStats.bought} precision={2} />
             </div>
             <Separator orientation="vertical" />
             <div className="flex-1 space-y-1 px-2 text-center">
               <p className="text-muted-foreground">Holdings</p>
-              <Cell value={walletStats.holdings} colorCoded={false} />
+              <Cell value={walletStats.holdings} colorCoded={false} precision={2} />
             </div>
             <Separator orientation="vertical" />
             <div className="flex-1 space-y-1 px-2 text-center">
               <p className="text-muted-foreground">Sold</p>
-              <Cell value={walletStats.sold} />
+              <Cell value={walletStats.sold} precision={2} />
             </div>
             <Separator orientation="vertical" />
             <div className="flex-1 space-y-1 px-2 text-center whitespace-nowrap">
               <p className="text-muted-foreground">PnL</p>
-              <Cell value={walletStats.pnl} /> (<Cell value={walletStats.roi} percentage />)
+              <Cell value={walletStats.pnl} precision={2} /> (
+              <Cell value={walletStats.roi} percentage />)
             </div>
           </div>
 
-          <BuySellWidget token={token ?? undefined} />
+          <BuySellWidget />
 
           <VolumeInsights tokenAddress={tokenAddress} />
 
@@ -559,13 +592,15 @@ function SpotTradingPageInner() {
                     <div
                       className={cn(
                         "flex items-center gap-1",
-                        token?.pool.burnt && token.pool.burnt > 50
+                        realTimeTokenInfo?.pool.burnt && realTimeTokenInfo.pool.burnt > 50
                           ? "text-positive"
                           : "text-destructive"
                       )}
                     >
                       <Flame className="size-3" />
-                      <p className="font-medium">{formatPercentage(token?.pool.burnt)}</p>
+                      <p className="font-medium">
+                        {formatPercentage(realTimeTokenInfo?.pool.burnt)}
+                      </p>
                     </div>
                     <p className="text-muted-foreground text-xs">LP Burned</p>
                   </div>
@@ -588,11 +623,13 @@ function SpotTradingPageInner() {
                     <div
                       className={cn(
                         "flex items-center gap-1",
-                        token?.dex_paid ? "text-positive" : "text-destructive"
+                        realTimeTokenInfo?.dex_paid ? "text-positive" : "text-destructive"
                       )}
                     >
                       <Store className={cn("size-3")} />
-                      <p className="font-medium">{token?.dex_paid ? "Paid" : "Unpaid"}</p>
+                      <p className="font-medium">
+                        {realTimeTokenInfo?.dex_paid ? "Paid" : "Unpaid"}
+                      </p>
                     </div>
                     <p className="text-muted-foreground text-xs">Dex Paid</p>
                   </div>
@@ -622,14 +659,14 @@ function SpotTradingPageInner() {
                         <File className="size-3" />
                         <Tooltip>
                           <TooltipTrigger>
-                            <p>DA: {token?.metadata.dev_address?.slice(0, 26)}...</p>
+                            <p>DA: {realTimeTokenInfo?.metadata.dev_address?.slice(0, 26)}...</p>
                           </TooltipTrigger>
                           <TooltipContent>
                             <p>Developer Address</p>
                           </TooltipContent>
                         </Tooltip>
                       </div>
-                      <CopyButton text={token?.metadata.dev_address ?? ""} />
+                      <CopyButton text={realTimeTokenInfo?.metadata.dev_address ?? ""} />
                     </div>
                   </div>
                 </div>

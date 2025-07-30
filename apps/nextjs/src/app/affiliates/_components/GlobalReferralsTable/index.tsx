@@ -79,7 +79,6 @@ const GlobalReferralsTable = () => {
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
-    debugTable: true,
     manualPagination: true,
   })
 

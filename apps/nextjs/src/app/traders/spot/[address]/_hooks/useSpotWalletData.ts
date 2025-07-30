@@ -1,7 +1,7 @@
 import { useMemo } from "react"
 
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
-import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
+import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
@@ -25,16 +25,18 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
     address
   )
 
-  const { data: walletBalances, isLoading: isLoadingWalletBalances } =
-    useGetSolanaWalletTokenBalancesQuery(solanaApiBaseUrl, { address })
+  const { data: walletBalances, pending: isLoadingWalletBalances } = useGetWalletBalancesQuery(
+    solanaApiBaseUrl,
+    { addresses: [address] }
+  )
 
   const processedData = useMemo<SpotWalletData["data"]>(() => {
-    if (!portfolioData?.tokens || !walletBalances) {
+    if (!portfolioData?.tokens) {
       return null
     }
 
     const allTokens = Object.entries(portfolioData.tokens).reduce((acc, [tokenAddress, token]) => {
-      const pulsarData = walletBalances[tokenAddress]
+      const pulsarData = walletBalances[address]?.[tokenAddress]
 
       //todo: duplicated logic
       const mappedToken: PortfolioTokenConverted = pulsarData
@@ -70,7 +72,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
 
     const tokenHoldings: PortfolioHoldings[] = []
 
-    Object.entries(walletBalances).forEach(([tokenAddress, pulsarData]) => {
+    Object.entries(walletBalances[address] ?? {}).forEach(([tokenAddress, pulsarData]) => {
       const token = portfolioData.tokens[tokenAddress]
 
       if (!token) {

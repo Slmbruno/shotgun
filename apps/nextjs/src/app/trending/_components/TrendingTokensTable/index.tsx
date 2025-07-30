@@ -53,7 +53,6 @@ const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

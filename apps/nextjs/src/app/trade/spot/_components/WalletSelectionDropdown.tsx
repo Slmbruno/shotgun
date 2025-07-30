@@ -3,8 +3,6 @@
 import { useState } from "react"
 import { ChevronDown, Star, Wallet } from "lucide-react"
 
-import usePortfolioBalances from "~/hooks/usePortfolioBalances"
-
 import Identicon from "~/components/Identicon"
 import { Checkbox } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
@@ -25,12 +23,13 @@ const WalletSelectionDropdown = () => {
   const { spotWallets } = useWalletDataClient()
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
-  const { balancesByWallet } = usePortfolioBalances(
-    spotWallets?.map((wallet) => wallet.address) ?? []
-  )
+  const { balancesByWallet } = useWalletDataClient()
 
   const { setActiveWallet } = useAccountStore((s) => s.actions)
 
+  // console.log("balancesByWallet", balancesByWallet)
+  // console.log("spotWallets", spotWallets)
+  // console.log("activeWallets", activeWallets)
   const selectedWalletsBalances = activeWallets.reduce((acc, wallet) => {
     return acc + (balancesByWallet[wallet]?.solAmount ?? 0)
   }, 0)

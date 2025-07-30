@@ -63,7 +63,6 @@ const TraderRanksTable = ({ tableData, isLoading, tab }: Props) => {
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
-    debugTable: true,
     manualPagination: true,
   })
 

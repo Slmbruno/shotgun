@@ -9,6 +9,7 @@ import { checkTransactionStatus } from "~/app/trade/spot/_components/BuySellWidg
 type TxInfo = {
   hash: string
   type: "buy" | "sell"
+  wallet_address: string
   inToken: {
     decimals: number
     symbol: string
@@ -39,6 +40,25 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
             clearInterval(interval)
           }
 
+          async function refetchBalances(tx: TxInfo) {
+            for (let i = 0; i < 10; i++) {
+              await queryClient
+                .refetchQueries({
+                  queryKey: ["wallet-token-balances", tx.wallet_address],
+                  exact: false,
+                })
+                .then(() => {
+                  console.log(`[REFETCHING] wallet-token-balances (${i + 1}/10)`)
+                })
+
+              if (i < 9) {
+                await new Promise((resolve) => setTimeout(resolve, 2000))
+              }
+            }
+          }
+
+          const successTxs: TxInfo[] = []
+
           txs.forEach((tx) => {
             void checkTransactionStatus(tx.hash).then((res) => {
               if (!res || res.status === "pending") return
@@ -52,6 +72,8 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
                 return
               }
 
+              successTxs.push(tx)
+
               resolve({
                 type: tx.type,
                 hash: tx.hash,
@@ -62,15 +84,14 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
                 outTokenSymbol: tx.outToken.symbol,
               })
 
-              // Update wallet balances
-              void queryClient.invalidateQueries({
-                queryKey: ["get-solana-wallet-token-balances"],
-              })
+              // Update wallet balances and portfolio data
+              // Refetch 5 times with 3-second intervals
+              void refetchBalances(tx)
 
               cleanUp(tx.hash)
             })
           })
-        }, 2000)
+        }, 3000)
       })
     )
   }, [queryClient, txs])
@@ -84,6 +105,7 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
 
 const useTxClient = () => {
   const context = useContext(TxClientContext)
+
   if (!context) {
     throw new Error("useTxClient must be used within TxClientProvider")
   }

@@ -73,7 +73,7 @@ const useSwapMutation = () => {
 
   const swapPreset = useSettingsStore((s) => s.swap)
 
-  return useMutation<string | null, Error, SwapArgs>({
+  return useMutation<{ hash: string | null; wallet_address: string }, Error, SwapArgs>({
     mutationFn: async (args) =>
       executeSwap(args, { baseUrl: executionApiBaseUrl, authToken, ...swapPreset }),
   })
@@ -125,8 +125,8 @@ const Swap = () => {
 
   const { inTokenBalance, outTokenBalance } = useMemo(() => {
     return {
-      inTokenBalance: Number(walletBalances[swapWallet]?.[inToken.address]?.balance ?? 0),
-      outTokenBalance: Number(walletBalances[swapWallet]?.[outToken.address]?.balance ?? 0),
+      inTokenBalance: Number(walletBalances?.[swapWallet]?.[inToken.address]?.balance ?? 0),
+      outTokenBalance: Number(walletBalances?.[swapWallet]?.[outToken.address]?.balance ?? 0),
     }
   }, [inToken, outToken, walletBalances, swapWallet])
 
@@ -258,7 +258,7 @@ const Swap = () => {
     try {
       const { valid, invalid } = validateWallets({
         swapArgs: [args],
-        walletBalances,
+        walletBalances: walletBalances ?? {},
         amount: inAmount,
         inDecimals: inToken.decimals,
         outDecimals: outToken.decimals,
@@ -274,11 +274,11 @@ const Swap = () => {
 
       const res = await swapMutation.mutateAsync(valid[0]!)
 
-      if (!res) return
+      if (!res.hash) return
 
       sendTx({
         type: "buy",
-        hash: res,
+        hash: res.hash,
         inToken: {
           decimals: inToken.decimals,
           symbol: inToken.denom ?? inToken.address,
@@ -287,6 +287,7 @@ const Swap = () => {
           decimals: outToken.decimals,
           symbol: outToken.denom ?? outToken.address,
         },
+        wallet_address: res.wallet_address,
       })
 
       setIsSwapLoading(false)

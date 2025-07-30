@@ -40,7 +40,6 @@ const CopyTradeFailedTable = () => {
     data: data as TempTokenAction[],
     columns,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

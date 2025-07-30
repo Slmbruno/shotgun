@@ -1,17 +1,17 @@
 import { useMemo } from "react"
 
-import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
+import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS } from "~/constants/solana"
 
 const useWalletBalances = (walletAddress: string) => {
-  const { data: walletBalances } = useGetSolanaWalletTokenBalancesQuery(solanaApiBaseUrl, {
-    address: walletAddress,
+  const queries = useGetWalletBalancesQuery(solanaApiBaseUrl, {
+    addresses: [walletAddress],
   })
 
   return useMemo(() => {
-    const data = walletBalances?.[SOL_ADDRESS]
+    const data = queries.data[walletAddress]?.[SOL_ADDRESS]
 
     const balance = Number(data?.balance ?? 0)
     const price = Number(data?.price ?? 0)
@@ -21,7 +21,7 @@ const useWalletBalances = (walletAddress: string) => {
       totalSolValue: balance * price,
       solValue: price,
     }
-  }, [walletBalances])
+  }, [queries.data, walletAddress])
 }
 
 export default useWalletBalances

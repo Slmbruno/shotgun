@@ -1,5 +1,6 @@
 export { default as useSpotsQuery } from "./useSpotsQuery"
 export { default as useSpotSearchQuery } from "./useSpotSearchQuery"
+export { useGetWalletBalancesQuery } from "./useGetWalletBalancesQuery"
 export { default as useTradeActivityQuery } from "./useTradeActivityQuery"
 export { default as useSpotTradeDetailsQuery } from "./useSpotTradeDetailsQuery"
 export { default as useSpotTokenActionsQuery } from "./useSpotTokenActionsQuery"

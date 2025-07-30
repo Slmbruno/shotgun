@@ -124,7 +124,6 @@ const TradeActionsTable = ({ trade }: Props) => {
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

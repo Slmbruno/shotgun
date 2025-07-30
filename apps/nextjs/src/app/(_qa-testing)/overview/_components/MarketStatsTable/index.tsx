@@ -69,7 +69,6 @@ const MarketStatsTable = ({ protocol }: Props) => {
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

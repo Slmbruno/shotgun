@@ -131,7 +131,6 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

@@ -79,7 +79,6 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
     state: { columnVisibility },
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

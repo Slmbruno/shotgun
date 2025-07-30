@@ -81,7 +81,6 @@ const WalletsTable = () => {
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
-    debugTable: true,
     manualPagination: true,
   })
 

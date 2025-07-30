@@ -68,8 +68,8 @@ export function txToaster(res: Promise<TxToasterData>) {
             </p>
           ) : (
             <p>
-              Successfully sold {data.outAmount} {data.outTokenSymbol} for {data.inAmount}{" "}
-              {data.inTokenSymbol}
+              Successfully sold {data.inAmount} {data.inTokenSymbol} for {data.outAmount}{" "}
+              {data.outTokenSymbol}
             </p>
           )}
           <div className="flex items-center gap-2">

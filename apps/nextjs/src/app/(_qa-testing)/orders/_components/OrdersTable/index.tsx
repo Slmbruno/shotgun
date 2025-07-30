@@ -115,7 +115,6 @@ const OrdersTable = ({ withFilters = true, protocols = [], tokens = [] }: Props)
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
-    debugTable: true,
     manualPagination: true,
   })
 

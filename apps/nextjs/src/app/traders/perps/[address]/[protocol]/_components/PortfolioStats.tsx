@@ -2,7 +2,7 @@ import React, { useMemo } from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useGetSolanaWalletTokenBalancesQuery } from "@shotgun/hooks/pulsar"
+import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
 
 import { Card, CardContent } from "~/components/Card"
 import { Image, Separator, Skeleton } from "~/components/ui"
@@ -21,17 +21,18 @@ type Props = {
 const PortfolioStats = ({ traderAddress, chains }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: walletBalances, isLoading } = useGetSolanaWalletTokenBalancesQuery(
-    solanaApiBaseUrl,
-    { address: traderAddress }
-  )
+  const { data: walletBalances, pending: isLoading } = useGetWalletBalancesQuery(solanaApiBaseUrl, {
+    addresses: [traderAddress],
+  })
 
   const { tokenData, totalAssetsValue } = useMemo(() => {
-    const parsedData = Object.entries(walletBalances || {}).map(([address, value]) => {
-      const usdValue = (value.price ?? 0) * Number(value.balance)
+    const parsedData = Object.entries(walletBalances[traderAddress] ?? {}).map(
+      ([address, value]) => {
+        const usdValue = (value.price ?? 0) * Number(value.balance)
 
-      return { denom: value.metadata?.symbol, usdValue, amount: Number(value.balance), address }
-    })
+        return { denom: value.metadata?.symbol, usdValue, amount: Number(value.balance), address }
+      }
+    )
 
     const totalAssetsValue = parsedData.reduce((acc, curr) => acc + curr.usdValue, 0)
 
@@ -47,7 +48,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
       }))
 
     return { tokenData: mappedEntries, totalAssetsValue }
-  }, [walletBalances])
+  }, [traderAddress, walletBalances])
 
   return (
     <Card className="size-full">

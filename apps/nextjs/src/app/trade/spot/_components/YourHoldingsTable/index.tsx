@@ -59,7 +59,9 @@ const YourHoldingsTable = () => {
     const temp: PortfolioHoldings[] = []
 
     //todo: duplicated  logic
-    Object.entries(walletBalances).forEach(([walletAddress, tokenBalances]) => {
+    Object.entries(walletBalances ?? {}).forEach(([walletAddress, tokenBalances]) => {
+      if (!activeWallets.includes(walletAddress)) return
+
       Object.entries(tokenBalances).forEach(([tokenAddress, pulsarData]) => {
         const token = portfolioData.wallets[walletAddress]?.tokens[tokenAddress]
 
@@ -100,7 +102,7 @@ const YourHoldingsTable = () => {
         temp.length === activeWallets.length &&
         temp.every((entry) => entry.token_address === SOL_ADDRESS && entry.balanceValue === 0),
     }
-  }, [activeWallets.length, portfolioData?.wallets, walletBalances])
+  }, [activeWallets, portfolioData?.wallets, walletBalances])
 
   const data = useMemo(() => {
     if (isLoading || isLoadingPortfolio) {
@@ -122,7 +124,6 @@ const YourHoldingsTable = () => {
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

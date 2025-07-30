@@ -3,31 +3,28 @@
 import { createContext, ReactNode, useContext, useMemo } from "react"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
-import { useGetBatchSolanaWalletTokenBalancesQuery } from "node_modules/@shotgun/hooks/src/pulsar/useGetSolanaWalletTokenBalancesQuery"
+import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
+import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalletBalancesQuery"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
-import { PulsarTokenData } from "@shotgun/types/pulsar"
 
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
+import { SOL_ADDRESS } from "~/constants/solana"
 
 const WalletDataContext = createContext<{
   wallets: Wallet[] | undefined
   spotWallets: Wallet[] | undefined
   perpsWallet: Wallet | undefined
-  walletBalances: Record<string, Record<string, PulsarTokenData>>
+  walletBalances: WalletBalances | undefined
   isLoadingWallets: boolean
   isLoadingBalances: boolean
-  error: unknown
+  totalWalletBalances: { totalSolAmount: number; totalSolValue: number }
+  balancesByWallet: Record<string, { solValue: number; solAmount: number }>
 } | null>(null)
 
-// TODO: check if portfolio balances should be here
 export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
-  const {
-    data: wallets,
-    isLoading: isLoadingWallets,
-    error: walletsError,
-  } = useGetUserWalletsQuery(executionApiBaseUrl)
+  const { data: wallets, isLoading: isLoadingWallets } = useGetUserWalletsQuery(executionApiBaseUrl)
 
   const { spotWallets, perpsWallet } = useMemo(() => {
     return {
@@ -36,29 +33,61 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [wallets])
 
-  const { data: walletBalances, pending: isLoadingBalances } =
-    useGetBatchSolanaWalletTokenBalancesQuery(solanaApiBaseUrl, {
-      addresses: spotWallets?.map((wallet) => wallet.address) ?? [],
-    })
+  const walletAddresses = useMemo(() => {
+    return spotWallets?.map((wallet) => wallet.address) ?? []
+  }, [spotWallets])
+
+  const { data: tokenBalancesByWallet, pending: isLoadingBalances } = useGetWalletBalancesQuery(
+    solanaApiBaseUrl,
+    { addresses: walletAddresses }
+  )
+
+  const { totalWalletBalances, balancesByWallet } = useMemo(() => {
+    const balancesByWallet: Record<string, { solValue: number; solAmount: number }> = {}
+
+    const totalWalletBalances = Object.entries(tokenBalancesByWallet).reduce(
+      (acc, [address, tokenBalances]) => {
+        if (!address) return acc
+
+        const solData = tokenBalances[SOL_ADDRESS]
+
+        const solAmount = Number(solData?.balance ?? 0)
+
+        const solValue = solAmount * (solData?.price ?? 0)
+
+        balancesByWallet[address] = { solValue, solAmount }
+
+        return {
+          totalSolAmount: acc.totalSolAmount + solAmount,
+          totalSolValue: acc.totalSolValue + solValue,
+        }
+      },
+      { totalSolAmount: 0, totalSolValue: 0 }
+    )
+
+    return { totalWalletBalances, balancesByWallet }
+  }, [tokenBalancesByWallet])
 
   const value = useMemo(
     () => ({
       wallets,
       spotWallets,
       perpsWallet,
-      walletBalances,
+      walletBalances: tokenBalancesByWallet,
       isLoadingWallets,
+      totalWalletBalances,
+      balancesByWallet,
       isLoadingBalances,
-      error: walletsError,
     }),
     [
       wallets,
       spotWallets,
       perpsWallet,
-      walletBalances,
+      tokenBalancesByWallet,
       isLoadingWallets,
+      totalWalletBalances,
+      balancesByWallet,
       isLoadingBalances,
-      walletsError,
     ]
   )
 

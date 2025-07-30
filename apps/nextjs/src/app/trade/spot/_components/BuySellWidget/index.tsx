@@ -1,12 +1,10 @@
 import { useState } from "react"
 
-import { TokenInfo } from "@shotgun/types/trending"
-
 import TabSwitchV2 from "../TabSwitchV2"
 import BuySellForm from "./BuySellForm"
 import PresetSettings from "./PresetSettings"
 
-const BuySellWidget = ({ token }: { token?: TokenInfo }) => {
+const BuySellWidget = () => {
   const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
 
   return (
@@ -24,7 +22,7 @@ const BuySellWidget = ({ token }: { token?: TokenInfo }) => {
         />
       </div>
 
-      <BuySellForm token={token} initialTradeType={tradeType} />
+      <BuySellForm initialTradeType={tradeType} />
 
       <PresetSettings tradeType={tradeType} />
     </div>

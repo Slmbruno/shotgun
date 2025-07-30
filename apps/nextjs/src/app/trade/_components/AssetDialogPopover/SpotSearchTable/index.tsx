@@ -54,7 +54,6 @@ const SpotSearchTable = ({ tableData, isLoading, onClose, className }: Props) =>
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

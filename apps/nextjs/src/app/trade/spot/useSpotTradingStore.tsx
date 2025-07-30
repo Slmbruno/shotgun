@@ -36,8 +36,8 @@ interface SpotTradingState {
 
   marks: Event[]
 
-  chartTokenInfo: TokenInfo | null
   tokenInfo: TokenInfo | null
+  realTimeTokenInfo: TokenInfo | null
   tokenStats: TokenStats | null
   holders: HoldersInfo | null
   topHolders: TopTrader[] | null
@@ -84,8 +84,10 @@ interface SpotTradingState {
 const initialState: Omit<SpotTradingState, "actions"> = {
   currentTokenAddress: null,
   marks: [],
-  chartTokenInfo: null,
+
   tokenInfo: null,
+  realTimeTokenInfo: null,
+
   tokenStats: null,
   holders: null,
   topHolders: null,
@@ -138,8 +140,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
             const data = await handleApiResponse(res)
 
             set((state) => {
-              state.chartTokenInfo = data as TokenInfo
               state.tokenInfo = data as TokenInfo
+              state.realTimeTokenInfo = data as TokenInfo
               state.isTokenInfoLoading = false
             })
           } catch {
@@ -204,7 +206,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
 
             let topHolders = data as TopTrader[] | null
 
-            const tokenInfo = get().tokenInfo
+            const tokenInfo = get().realTimeTokenInfo
 
             if (tokenInfo) {
               topHolders = (data as TopTrader[]).map((holder) => ({
@@ -300,8 +302,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
         },
         updateTokenInfo: (tokenAddress, data) => {
           set((state) => {
-            if (state.currentTokenAddress === tokenAddress && state.tokenInfo) {
-              state.tokenInfo = { ...state.tokenInfo, ...data }
+            if (state.currentTokenAddress === tokenAddress && state.realTimeTokenInfo) {
+              state.realTimeTokenInfo = { ...state.realTimeTokenInfo, ...data }
             }
           })
         },
@@ -321,8 +323,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
         },
         updatePrice: (tokenAddress, price) => {
           set((state) => {
-            if (state.currentTokenAddress === tokenAddress && state.tokenInfo) {
-              state.tokenInfo.pool.price = price
+            if (state.currentTokenAddress === tokenAddress && state.realTimeTokenInfo) {
+              state.realTimeTokenInfo.pool.price = price
             }
 
             if (state.topHolders) {

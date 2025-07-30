@@ -133,7 +133,6 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
     data,
     columns: columnsData,
     getCoreRowModel: getCoreRowModel(),
-    debugTable: true,
     manualPagination: true,
   })
 

@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import { useQueryClient } from "@tanstack/react-query"
 import bs58 from "bs58"
 import { AlertTriangle, Eye, EyeOff, Import } from "lucide-react"
 import { toast } from "sonner"
@@ -49,6 +50,7 @@ const ImportWalletDialog = () => {
   const authToken = useAccountStore((s) => s.authToken)
 
   const { spotWallets } = useWalletDataClient()
+  const queryClient = useQueryClient()
 
   async function onSubmit() {
     if (!privateKey || !walletName) {
@@ -78,6 +80,7 @@ const ImportWalletDialog = () => {
 
       if (res.status === 200) {
         toast.success("Wallet Imported")
+        await queryClient.invalidateQueries({ queryKey: ["getUserWallets"] })
         setOpen(false)
       } else if (res.status === 409) {
         toast.error("This wallet already exists or is associated with another account")

@@ -96,7 +96,6 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
     state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
-    debugTable: true,
   })
 
   const onHeaderClick = async (headerName: string) => {

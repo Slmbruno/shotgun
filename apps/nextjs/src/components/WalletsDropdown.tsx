@@ -6,11 +6,8 @@ import Link from "next/link"
 import { ChevronDown, Wallet } from "lucide-react"
 import useLocalStorageState from "use-local-storage-state"
 
-import usePortfolioBalances from "~/hooks/usePortfolioBalances"
-
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
-import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -41,13 +38,7 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const { setPrimaryWallet, setActiveWallet } = useAccountStore((s) => s.actions)
 
-  const { spotWallets, perpsWallet } = useWalletDataClient()
-
-  const { totalWalletBalances, balancesByWallet } = usePortfolioBalances(
-    spotWallets
-      ?.filter((wallet) => wallet.chain === ChainKeys.SOLANA)
-      .map((wallet) => wallet.address) ?? []
-  )
+  const { spotWallets, perpsWallet, totalWalletBalances, balancesByWallet } = useWalletDataClient()
 
   const selectedWalletsBalances = activeWallets.reduce((acc, wallet) => {
     return acc + (balancesByWallet[wallet]?.solAmount ?? 0)
