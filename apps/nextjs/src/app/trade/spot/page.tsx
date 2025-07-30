@@ -668,6 +668,21 @@ function SpotTradingPageInner() {
                       </div>
                       <CopyButton text={realTimeTokenInfo?.metadata.dev_address ?? ""} />
                     </div>
+
+                    <div className="bg-card text-muted-foreground flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+                      <div className="flex items-center gap-1">
+                        <File className="size-3" />
+                        <Tooltip>
+                          <TooltipTrigger>
+                            <p>PA: {realTimeTokenInfo?.pool.address.slice(0, 26)}...</p>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>Pool Address</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </div>
+                      <CopyButton text={realTimeTokenInfo?.pool.address ?? ""} />
+                    </div>
                   </div>
                 </div>
               </>
