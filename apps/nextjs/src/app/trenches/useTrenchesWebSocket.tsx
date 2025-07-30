@@ -89,6 +89,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   const joinChannel = useCallback(() => {
     if (isJoinedRef.current) return
 
+    console.log("joining channel")
     const channel = client.channels.get("trenches")
     channelRef.current = channel
 
@@ -113,16 +114,13 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
     return () => {
       if (channelRef.current) {
         const channel = channelRef.current
+        console.log("unsubscribing")
 
-        channel.unsubscribe()
-
-        // Delay detach to avoid conflicts with subsequent operations
-        setTimeout(() => {
-          if (channel.state === "attached") {
-            void channel.detach()
-            channelRef.current = null
-          }
-        }, 100)
+        // Only unsubscribe if we're actually subscribed
+        if (channel.state === "attached") {
+          channel.unsubscribe()
+          void channel.detach()
+        }
 
         channelRef.current = null
       }

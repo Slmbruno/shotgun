@@ -26,7 +26,6 @@ export const SpotAvatar = ({
   address,
   graduated,
 }: Props) => {
-  console.log(size)
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <CurveIndicator

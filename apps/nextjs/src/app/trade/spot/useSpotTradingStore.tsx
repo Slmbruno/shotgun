@@ -15,7 +15,7 @@ import handleApiResponse from "@shotgun/utils/api"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import { SpotWatchlist } from "./WebsocketClient"
+import { Event, SpotWatchlist } from "./WebsocketClient"
 
 export type DevInfo = {
   total: number
@@ -34,6 +34,9 @@ export type WalletStats = {
 interface SpotTradingState {
   currentTokenAddress: string | null
 
+  marks: Event[]
+
+  chartTokenInfo: TokenInfo | null
   tokenInfo: TokenInfo | null
   tokenStats: TokenStats | null
   holders: HoldersInfo | null
@@ -56,7 +59,7 @@ interface SpotTradingState {
 
   actions: {
     setCurrentToken: (tokenAddress: string) => void
-
+    addMarks: (marks: Event[]) => void
     initializeStore: (tokenAddress: string) => Promise<void>
 
     fetchTokenInfo: () => Promise<void>
@@ -74,12 +77,14 @@ interface SpotTradingState {
     addTransaction: (transaction: SpotTransaction) => void
     updateWatchlist: (watchlist: SpotWatchlist) => void
 
-    resetTokenData: () => void
+    resetStore: () => void
   }
 }
 
 const initialState: Omit<SpotTradingState, "actions"> = {
   currentTokenAddress: null,
+  marks: [],
+  chartTokenInfo: null,
   tokenInfo: null,
   tokenStats: null,
   holders: null,
@@ -106,11 +111,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
     immer((set, get) => ({
       ...initialState,
       actions: {
-        setCurrentToken: (tokenAddress) => {
-          set((state) => {
-            state.currentTokenAddress = tokenAddress
-          })
-        },
         initializeStore: async (tokenAddress) => {
           set((state) => {
             state.currentTokenAddress = tokenAddress
@@ -138,6 +138,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
             const data = await handleApiResponse(res)
 
             set((state) => {
+              state.chartTokenInfo = data as TokenInfo
               state.tokenInfo = data as TokenInfo
               state.isTokenInfoLoading = false
             })
@@ -370,16 +371,22 @@ const useSpotTradingStore = create<SpotTradingState>()(
             state.watchlist = watchlist
           })
         },
-        resetTokenData: () => {
+        setCurrentToken: (tokenAddress) => {
           set((state) => {
-            state.tokenInfo = null
-            state.tokenStats = null
-            state.holders = null
-            state.topHolders = null
-            state.devInfo = null
-            state.topTraders = null
-            state.transactions = []
+            state.currentTokenAddress = tokenAddress
           })
+        },
+        addMarks: (marks) => {
+          set(
+            (state) => {
+              state.marks = [...marks, ...state.marks]
+            },
+            false,
+            "addMarks"
+          )
+        },
+        resetStore: () => {
+          set(initialState)
         },
       },
     })),

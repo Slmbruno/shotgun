@@ -47,7 +47,7 @@ export type Candle = {
 }
 
 export type Event = {
-  kind: "DEV_BOUGHT" | "DEV_SOLD"
+  kind: "DEV_BOUGHT" | "DEV_SOLD" | "MIGRATED"
   price: number | null
   time: number
   volume: number | null
@@ -83,7 +83,13 @@ type CandleMessage = {
   data: Candle | Event | null
 }
 
-type WebSocketMessage = DataMessage | PriceMessage | CandleMessage
+type EventMessage = {
+  room: `events:${string}`
+  type: "data"
+  data: Event | null
+}
+
+type WebSocketMessage = DataMessage | PriceMessage | CandleMessage | EventMessage
 
 function isPriceMessage(data: WebSocketMessage): data is PriceMessage {
   return data.room.startsWith("price:")
@@ -107,7 +113,7 @@ export interface SpotSubscription {
  */
 class SpotSubscriptionClient {
   private sendMessage: ((message: { type: string; room: string }) => void) | null = null
-  private candleCallbacks = new Map<CandleRoom, (data: Candle | Event) => void>()
+  private subscriptions = new Map<CandleRoom, (data: Candle | Event) => void>()
 
   setWebSocketSender(sender: (message: { type: string; room: string }) => void) {
     this.sendMessage = sender
@@ -115,13 +121,13 @@ class SpotSubscriptionClient {
 
   handleMessage(message: WebSocketMessage) {
     if (isCandleMessage(message) && message.data) {
-      const callback = this.candleCallbacks.get(message.room)
+      const callback = this.subscriptions.get(message.room)
       callback?.(message.data)
     }
   }
 
   candle(room: CandleRoom, callback: (data: Candle | Event) => void): SpotSubscription {
-    this.candleCallbacks.set(room, callback)
+    this.subscriptions.set(room, callback)
 
     if (this.sendMessage) {
       this.sendMessage({ type: "join", room })
@@ -129,8 +135,9 @@ class SpotSubscriptionClient {
 
     return {
       unsubscribe: () => {
-        this.candleCallbacks.delete(room)
+        this.subscriptions.delete(room)
 
+        // TODO: check if this is needed
         if (this.sendMessage) {
           this.sendMessage({ type: "leave", room })
         }
@@ -199,11 +206,25 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
       if (!message.data) return
 
-      subscriptionClient.handleMessage(message)
-
       const tokenAddress = message.room.split(":")[1]
 
-      if (isPriceMessage(message)) {
+      if (isCandleMessage(message)) {
+        subscriptionClient.handleMessage(message)
+
+        const payload = message.data
+
+        if ("kind" in payload) {
+          console.log("ADD MARK", payload)
+          actions.addMarks([
+            {
+              kind: payload.kind,
+              price: payload.price,
+              time: Number(payload.time.toFixed(0)),
+              volume: payload.volume,
+            },
+          ])
+        }
+      } else if (isPriceMessage(message)) {
         const payload = message.data
 
         const asset = favoriteAssets.find((e) => e.address === tokenAddress)

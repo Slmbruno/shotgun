@@ -115,6 +115,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {env.NODE_ENV === "development" && (
           <Script src="//unpkg.com/react-scan/dist/auto.global.js" strategy="beforeInteractive" />
         )}
+        <Script
+          strategy="beforeInteractive"
+          src="/static/charting_library/charting_library.standalone.js"
+        />
       </head>
 
       <body

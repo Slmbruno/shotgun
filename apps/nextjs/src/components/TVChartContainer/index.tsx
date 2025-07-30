@@ -9,18 +9,16 @@ import type {
 } from "../../../public/static/charting_library"
 import { widget } from "../../../public/static/charting_library"
 import { datafeed } from "./datafeed"
-import { datafeed as spotDatafeed, SymbolNameSchema } from "./spot-datafeed"
 
 function createWidgetOptions(
   symbolName: string,
-  spot: boolean,
   defaultInterval: ResolutionString,
   container: HTMLDivElement,
   theme: string | undefined
 ): ChartingLibraryWidgetOptions {
   return {
     symbol: symbolName,
-    datafeed: spot ? spotDatafeed : datafeed,
+    datafeed: datafeed,
     interval: defaultInterval,
     container,
     library_path: "/static/charting_library/",
@@ -89,13 +87,7 @@ function createWidgetOptions(
   }
 }
 
-function setupButtons(
-  tvWidget: IChartingLibraryWidget,
-  spot: boolean,
-  defaultInterval: ResolutionString,
-  containerRef: React.RefObject<HTMLDivElement | null>,
-  theme: string | undefined
-) {
+function setupButtons(tvWidget: IChartingLibraryWidget) {
   tvWidget.onChartReady(() => {
     // https://github.com/tradingview/charting-library-examples/blob/master/react-typescript/src/components/TVChartContainer/index.tsx
 
@@ -116,44 +108,16 @@ function setupButtons(
           button.textContent = "Show Bubbles"
         }
       })
-
-      if (spot) {
-        const symbol = tvWidget.chart().symbolExt()?.full_name
-        const parsedSymbol = SymbolNameSchema.parse(symbol?.split(":").slice(1).join(":"))
-
-        // Market Cap/Price button
-        const mcapButton = tvWidget.createButton()
-        mcapButton.setAttribute("title", "Market Cap/Price")
-        if (parsedSymbol.marketCap) {
-          mcapButton.innerHTML = "<p><span style='color: #7ed676;'>Market Cap</span>/Price</p>"
-        } else {
-          mcapButton.innerHTML = "<p>Market Cap/<span style='color: #7ed676;'>Price</span></p>"
-        }
-
-        mcapButton.addEventListener("click", function () {
-          const newMarketCap = !parsedSymbol.marketCap
-          const newSymbol = `${parsedSymbol.name}:${parsedSymbol.tokenAddress}:${parsedSymbol.token_decimals}:${newMarketCap}:${parsedSymbol.supply}`
-
-          // Trigger re-creation with new symbol
-          tvWidget.remove()
-
-          const newTvWidget = new widget(
-            createWidgetOptions(newSymbol, spot, defaultInterval, containerRef.current!, theme)
-          )
-          setupButtons(newTvWidget, spot, defaultInterval, containerRef, theme)
-        })
-      }
     })
   })
 }
 
 type Props = {
   symbolName: string
-  spot?: boolean
   createdTime?: number
 }
 
-export default function TVChartContainer({ symbolName, spot = false, createdTime }: Props) {
+export default function TVChartContainer({ symbolName, createdTime }: Props) {
   const [widgetState, setWidgetState] = useState<IChartingLibraryWidget>()
   const containerRef = React.useRef<HTMLDivElement | null>(null)
 
@@ -202,11 +166,9 @@ export default function TVChartContainer({ symbolName, spot = false, createdTime
 
         containerRef.current = node
 
-        const tvWidget = new widget(
-          createWidgetOptions(symbolName, spot, defaultInterval, node, theme)
-        )
+        const tvWidget = new widget(createWidgetOptions(symbolName, defaultInterval, node, theme))
 
-        setupButtons(tvWidget, spot, defaultInterval, containerRef, theme)
+        setupButtons(tvWidget)
 
         // const priceScale = tvWidget.chart().getPanes()[0]?.getMainSourcePriceScale()
 

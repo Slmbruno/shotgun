@@ -30,6 +30,7 @@ import { useGetTokenStats } from "@shotgun/hooks/trade"
 import AssetDialogPopover from "../_components/AssetDialogPopover"
 import { Button, Image, Separator, Skeleton } from "../../../components/ui"
 import BuySellWidget from "./_components/BuySellWidget"
+import { SpotTradingViewChart } from "./_components/SpotTradingViewChart"
 import Tables from "./_components/Tables"
 import TradesPanel from "./_components/TradesPanel"
 import { useWalletDataClient } from "./_components/useWalletData"
@@ -38,10 +39,8 @@ import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
 import TokenSocials from "~/app/trenches/_components/TokenSocials"
 import { Card } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import Loader from "~/components/Loader"
 import ResizableDiv from "~/components/ResizeableDiv"
 import { Cell } from "~/components/tableCells"
-import TVChartContainer from "~/components/TVChartContainer"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -71,13 +70,13 @@ function SpotTradingPageInner() {
     tokenInfo: token,
     holders,
     devInfo,
-    isTokenInfoLoading: isTokenLoading,
     isHoldersLoading,
     isDevInfoLoading,
-    actions: { initializeStore },
+    actions: { initializeStore, resetStore },
   } = useSpotTradingStore()
 
   const [showRuggedWarning, setShowRuggedWarning] = useState(token?.risk.rugged === true)
+  const tokenInfo = useSpotTradingStore((s) => s.chartTokenInfo)
 
   const { data: portfolioData, isLoading: isPortfolioLoading } = useBatchPortfolioQuery(
     solanaApiBaseUrl,
@@ -116,7 +115,11 @@ function SpotTradingPageInner() {
 
   useEffect(() => {
     void initializeStore(tokenAddress)
-  }, [tokenAddress, initializeStore])
+
+    return () => {
+      resetStore()
+    }
+  }, [tokenAddress, initializeStore, resetStore])
 
   useEffect(() => {
     subscribe(`token:${tokenAddress}`)
@@ -384,32 +387,22 @@ function SpotTradingPageInner() {
                 onMouseEnter={() => setShowRuggedWarning(false)}
                 onMouseLeave={() => setShowRuggedWarning(true)}
               >
-                <Card className="relative flex-1">
-                  {token?.risk.rugged === true && (
-                    <div
-                      className={cn(
-                        "absolute inset-0 z-10 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
-                        { "-z-10 opacity-0": !showRuggedWarning }
-                      )}
-                    >
-                      <div className="flex items-center gap-3">
-                        <AlertTriangle className="stroke-alert size-6" />
-                        <p className="text-white">This token has been Rugged</p>
-                      </div>
+                {token?.risk.rugged === true && (
+                  <div
+                    className={cn(
+                      "absolute inset-0 z-10 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
+                      { "-z-10 opacity-0": !showRuggedWarning }
+                    )}
+                  >
+                    <div className="flex items-center gap-3">
+                      <AlertTriangle className="stroke-alert size-6" />
+                      <p className="text-white">This token has been Rugged</p>
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  {isTokenLoading ? (
-                    <Loader contained />
-                  ) : (
-                    token && (
-                      <TVChartContainer
-                        spot
-                        symbolName={`${token.metadata.symbol}:${tokenAddress}:${token.metadata.decimals}:${true}:${token.pool.supply}`}
-                        createdTime={Number(token.metadata.created_time)}
-                      />
-                    )
-                  )}
+                <Card className="flex-1">
+                  {tokenInfo && <SpotTradingViewChart tokenInfo={tokenInfo} />}
                 </Card>
 
                 <Card>
