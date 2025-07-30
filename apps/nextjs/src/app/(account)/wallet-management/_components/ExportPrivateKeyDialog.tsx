@@ -88,8 +88,8 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
               </Button>
             </div>
             <div className="flex justify-between gap-2 truncate rounded-md border p-2">
-              <p className="truncate">{showPrivateKey ? (data ?? DEFAULT_PK) : DEFAULT_PK}</p>
-              <CopyButton text={data ?? ""} />
+              <p className="truncate">{showPrivateKey ? (data?.key ?? DEFAULT_PK) : DEFAULT_PK}</p>
+              <CopyButton text={data?.key ?? ""} />
             </div>
           </div>
 

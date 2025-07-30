@@ -1,30 +1,22 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
-import { Wallet } from "@shotgun/types/account"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { queryKeys } from "./queryKeys"
 
-export type ImportPrivateKeyMutationsArgs = {
-  wallet_name: string
-  private_key: string
-}
-
-const useImportPrivateKeyMutation = (baseUrl: string) => {
+const useAddWalletMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
   const queryClient = useQueryClient()
 
-  return useMutation<Wallet, ApiError, ImportPrivateKeyMutationsArgs>({
-    mutationFn: async ({ private_key, wallet_name }) => {
-      const url = new URL(`${baseUrl}/users/me/import-private-key`)
-
-      url.searchParams.set("private_key", btoa(private_key))
-      url.searchParams.set("wallet_name", wallet_name)
+  //TODO: optimistic update
+  return useMutation<Record<string, string>, ApiError, { public_key: string }>({
+    mutationFn: async ({ public_key }) => {
+      const url = new URL(`${baseUrl}/users/me/wallets/${public_key}`)
 
       const res = await fetch(url.toString(), {
-        method: "POST",
+        method: "DELETE",
         headers: {
           accept: "application/json",
           "Content-Type": "application/json",
@@ -40,4 +32,4 @@ const useImportPrivateKeyMutation = (baseUrl: string) => {
   })
 }
 
-export default useImportPrivateKeyMutation
+export default useAddWalletMutation

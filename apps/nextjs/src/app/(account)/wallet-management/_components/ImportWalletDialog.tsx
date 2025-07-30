@@ -7,6 +7,7 @@ import { AlertTriangle, Eye, EyeOff, Import } from "lucide-react"
 import { toast } from "sonner"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
+import Loader from "~/components/Loader"
 import { Button, Input } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
@@ -42,6 +43,7 @@ const isPrivateKeyValid = (privateKey: string) => {
 }
 
 const ImportWalletDialog = () => {
+  const [isLoading, setIsLoading] = useState(false)
   const [open, setOpen] = useState(false)
   const [privateKey, setPrivateKey] = useState("")
   const [walletName, setWalletName] = useState("")
@@ -63,8 +65,10 @@ const ImportWalletDialog = () => {
       return
     }
 
+    setIsLoading(true)
+
     try {
-      const url = new URL(`${executionApiBaseUrl}/users/me/import-private-key`)
+      const url = new URL(`${executionApiBaseUrl}/users/me/wallets/import-private-key`)
 
       url.searchParams.set("private_key", btoa(privateKey))
       url.searchParams.set("wallet_name", walletName)
@@ -87,7 +91,10 @@ const ImportWalletDialog = () => {
       } else {
         toast.error("Error importing wallet")
       }
+      setIsLoading(false)
     } catch {
+      setIsLoading(false)
+
       toast.error("Error importing wallet. Please try again.")
     }
   }
@@ -145,8 +152,12 @@ const ImportWalletDialog = () => {
         </DialogBody>
 
         <DialogFooter>
-          <Button className="w-fit" disabled={!privateKey || !walletName} onClick={onSubmit}>
-            Import
+          <Button
+            className="w-fit"
+            disabled={!privateKey || !walletName || isLoading}
+            onClick={onSubmit}
+          >
+            {isLoading ? <Loader size={16} /> : "Import"}
           </Button>
         </DialogFooter>
       </DialogContent>

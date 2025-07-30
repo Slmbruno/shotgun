@@ -1,13 +1,8 @@
 import { ExportPrivateKeyMutationsArgs } from "./useExportPrivateKeyQuery"
-import { ImportPrivateKeyMutationsArgs } from "./useImportPrivateKeyMutation"
 
 export const queryKeys = {
   getUserWallets: ["getUserWallets"],
   exportWalletMnemonic: (args: ExportPrivateKeyMutationsArgs) => ["exportPrivateKey", args],
-  importPrivateKeyMutations: (args: ImportPrivateKeyMutationsArgs) => [
-    "importPrivateKeyMutations",
-    args,
-  ],
   getTokensSearch: (query: string) => ["getTokensSearch", query],
   getTokenSearchByTokenAddress: (tokenAddress: string) => [
     "getTokenSearchByTokenAddress",

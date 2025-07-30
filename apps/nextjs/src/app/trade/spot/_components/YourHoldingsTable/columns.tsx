@@ -54,8 +54,13 @@ export const columns = [
 
         return (
           <div className="flex flex-col">
-            <Cell value={row.original.unrealized} decimals={2} className="text-base font-medium" />
-            <Cell value={row.original.unrealized_roi} percentage className="text-xs" />
+            <Cell value={row.original.unrealized} precision={2} className="text-base font-medium" />
+            <Cell
+              value={row.original.unrealized_roi}
+              precision={2}
+              percentage
+              className="text-xs"
+            />
           </div>
         )
       }
@@ -73,8 +78,8 @@ export const columns = [
 
         return (
           <div className="flex flex-col">
-            <Cell value={row.original.realized} decimals={2} className="text-base font-medium" />
-            <Cell value={row.original.roi} percentage className="text-xs" />
+            <Cell value={row.original.realized} precision={2} className="text-base font-medium" />
+            <Cell value={row.original.roi} precision={2} percentage className="text-xs" />
           </div>
         )
       }

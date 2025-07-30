@@ -10,16 +10,14 @@ export type ExportPrivateKeyMutationsArgs = {
 const useExportPrivateKeyMutation = (
   baseUrl: string,
   public_key: string,
-  queryOptions?: Partial<UseQueryOptions<string, ApiError, string>>
+  queryOptions?: Partial<UseQueryOptions<Record<string, string>, ApiError, Record<string, string>>>
 ) => {
   const authToken = useAccountStore((s) => s.authToken)
 
-  return useQuery<string, ApiError, string>({
+  return useQuery({
     queryKey: ["export-private-key"],
     queryFn: async () => {
-      const url = new URL(`${baseUrl}/users/me/export-private-key`)
-
-      url.searchParams.set("public_key", public_key)
+      const url = new URL(`${baseUrl}/users/me/wallets/${public_key}/export-private-key`)
 
       const res = await fetch(url.toString(), {
         headers: {
@@ -29,7 +27,7 @@ const useExportPrivateKeyMutation = (
         },
       })
 
-      return handleApiResponse(res)
+      return handleApiResponse<Record<string, string>>(res)
     },
     ...queryOptions,
   })

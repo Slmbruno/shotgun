@@ -14,7 +14,7 @@ const useAddWalletMutation = (baseUrl: string) => {
   //TODO: optimistic update
   return useMutation<Wallet, ApiError, { wallet_name: string }>({
     mutationFn: async ({ wallet_name }) => {
-      const url = new URL(`${baseUrl}/users/me/add-wallet`)
+      const url = new URL(`${baseUrl}/users/me/wallets/create`)
 
       url.searchParams.set("wallet_name", wallet_name)
 

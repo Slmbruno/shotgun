@@ -49,8 +49,13 @@ export const columns = [
 
         return (
           <div className="flex flex-col gap-0.5">
-            <Cell value={row.original.unrealized} decimals={2} className="text-base" />
-            <Cell value={row.original.unrealized_roi} percentage className="text-xs opacity-60" />
+            <Cell value={row.original.unrealized} precision={2} className="text-base" />
+            <Cell
+              value={row.original.unrealized_roi}
+              precision={2}
+              percentage
+              className="text-xs opacity-60"
+            />
           </div>
         )
       }
@@ -68,8 +73,13 @@ export const columns = [
       if ("realized" in row.original) {
         return (
           <div className="flex flex-col gap-0.5">
-            <Cell value={row.original.realized} decimals={2} className="text-base" />
-            <Cell value={row.original.roi} percentage className="text-xs opacity-60" />
+            <Cell value={row.original.realized} precision={2} className="text-base" />
+            <Cell
+              value={row.original.roi}
+              precision={2}
+              percentage
+              className="text-xs opacity-60"
+            />
           </div>
         )
       }
