@@ -336,7 +336,7 @@ const Swap = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => void runSimulation()}
-                disabled={isSimulating}
+                disabled={isSimulating || !inAmount}
               >
                 <RefreshCcw
                   className={cn(

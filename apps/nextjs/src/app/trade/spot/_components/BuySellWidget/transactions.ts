@@ -47,7 +47,7 @@ type TxError = {
 const txErrorMap = {
   6001: {
     name: "Slippage Tolerance Exceeded",
-    msg: "Try higher fixed slippage or try dynamicSlippage",
+    msg: "Try higher fixed slippage or Auto Fees",
   },
   6008: {
     name: "Not Enough Account Keys",

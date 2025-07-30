@@ -137,6 +137,16 @@ const useSpotTradingStore = create<SpotTradingState>()(
           try {
             const url = new URL(`${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/info`)
             const res = await fetch(url.toString())
+
+            // Check for redirect in response headers
+            const redirectTo = res.headers.get("redirect-to")
+
+            if (redirectTo) {
+              console.log("Redirect detected:", redirectTo)
+              // Handle redirect logic here
+              window.location.href = redirectTo
+            }
+
             const data = await handleApiResponse(res)
 
             set((state) => {

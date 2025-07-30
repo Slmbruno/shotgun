@@ -6,6 +6,16 @@ import { useQueryClient } from "@tanstack/react-query"
 import { txToaster, TxToasterData } from "~/app/swap/_components/SwapToaster"
 import { checkTransactionStatus } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 
+const TimeoutError = (tx: TxInfo) =>
+  new Error(
+    JSON.stringify({
+      hash: tx.hash,
+      status: "failed",
+      error: "TransactionTimeout",
+      message: "Transaction timed out after 10 seconds.",
+    })
+  )
+
 type TxInfo = {
   hash: string
   type: "buy" | "sell"
@@ -28,72 +38,105 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
   const [txs, setTxs] = useState<TxInfo[]>([])
 
   const queryClient = useQueryClient()
-
   useEffect(() => {
     if (txs.length === 0) return
 
-    txToaster(
-      new Promise<TxToasterData>((resolve, reject) => {
-        const interval = setInterval(() => {
-          function cleanUp(hash: string) {
-            setTxs(txs.filter((t) => t.hash !== hash))
-            clearInterval(interval)
+    txs.forEach((tx) => {
+      // Check if this transaction already has an active promise/toaster instance
+      // This prevents creating multiple toasters for the same pending transaction
+      const existingPromise = queryClient.getQueryData(["txToaster", tx.hash])
+
+      if (existingPromise) return
+
+      const txPromise = new Promise<TxToasterData>((resolve, reject) => {
+        const startTime = Date.now()
+
+        let intervalId: NodeJS.Timeout | null = null
+        let timeoutId: NodeJS.Timeout | null = null
+
+        const cleanUp = (hash: string) => {
+          if (intervalId) {
+            clearInterval(intervalId)
+            intervalId = null
           }
 
-          async function refetchBalances(tx: TxInfo) {
-            for (let i = 0; i < 10; i++) {
-              await queryClient
-                .refetchQueries({
-                  queryKey: ["wallet-token-balances", tx.wallet_address],
-                  exact: false,
-                })
-                .then(() => {
-                  console.log(`[REFETCHING] wallet-token-balances (${i + 1}/10)`)
-                })
-
-              if (i < 9) {
-                await new Promise((resolve) => setTimeout(resolve, 2000))
-              }
-            }
+          if (timeoutId) {
+            clearTimeout(timeoutId)
+            timeoutId = null
           }
 
-          const successTxs: TxInfo[] = []
+          setTxs((prevTxs) => prevTxs.filter((t) => t.hash !== hash))
 
-          txs.forEach((tx) => {
-            void checkTransactionStatus(tx.hash).then((res) => {
-              if (!res || res.status === "pending") return
+          void queryClient.invalidateQueries({ queryKey: ["txToaster", hash], exact: true })
+        }
 
-              // Remove from active transactions
-              // cleanUp(tx.hash)
-
-              if (res.status === "failed") {
-                reject(new Error(JSON.stringify({ hash: tx.hash, ...res })))
-                cleanUp(tx.hash)
-                return
-              }
-
-              successTxs.push(tx)
-
-              resolve({
-                type: tx.type,
-                hash: tx.hash,
-                status: "success" as const,
-                inAmount: Number(res.inAmount) / 10 ** tx.inToken.decimals,
-                outAmount: Number(res.outAmount) / 10 ** tx.outToken.decimals,
-                inTokenSymbol: tx.inToken.symbol,
-                outTokenSymbol: tx.outToken.symbol,
+        const refetchBalances = async (tx: TxInfo) => {
+          for (let i = 0; i < 10; i++) {
+            await queryClient
+              .invalidateQueries({
+                queryKey: ["wallet-token-balances", tx.wallet_address],
+                exact: true,
+              })
+              .then(() => {
+                console.log(`[REFETCHING] wallet-token-balances (${i + 1}/10)`)
               })
 
-              // Update wallet balances and portfolio data
-              // Refetch 5 times with 3-second intervals
-              void refetchBalances(tx)
+            if (i < 9) {
+              await new Promise((resolve) => setTimeout(resolve, 2000))
+            }
+          }
+        }
 
+        const checkStatus = async () => {
+          const res = await checkTransactionStatus(tx.hash)
+
+          if (!res || res.status === "pending") {
+            // Check for timeout if still pending
+            if (Date.now() - startTime >= 10000) {
+              reject(TimeoutError(tx))
               cleanUp(tx.hash)
-            })
+              return
+            }
+            return // Still pending, continue checking
+          }
+
+          if (res.status === "failed") {
+            reject(new Error(JSON.stringify({ hash: tx.hash, ...res })))
+            cleanUp(tx.hash)
+            return
+          }
+
+          resolve({
+            type: tx.type,
+            hash: tx.hash,
+            status: "success" as const,
+            inAmount: Number(res.inAmount) / 10 ** tx.inToken.decimals,
+            outAmount: Number(res.outAmount) / 10 ** tx.outToken.decimals,
+            inTokenSymbol: tx.inToken.symbol,
+            outTokenSymbol: tx.outToken.symbol,
           })
-        }, 3000)
+
+          void refetchBalances(tx)
+
+          cleanUp(tx.hash)
+        }
+
+        void checkStatus()
+
+        intervalId = setInterval(() => void checkStatus(), 3000)
+
+        timeoutId = setTimeout(() => {
+          if (intervalId) {
+            reject(TimeoutError(tx))
+            cleanUp(tx.hash)
+          }
+        }, 10_000)
       })
-    )
+
+      queryClient.setQueryData(["txToaster", tx.hash], txPromise)
+
+      txToaster(txPromise)
+    })
   }, [queryClient, txs])
 
   const sendTx = (txInfo: TxInfo) => {
