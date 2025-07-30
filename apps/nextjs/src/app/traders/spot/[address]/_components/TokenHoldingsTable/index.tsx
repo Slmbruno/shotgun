@@ -127,7 +127,6 @@ const TokenHoldingsTable = ({ walletAddress, walletData }: TokenHoldingsTablePro
       router.push(url)
     }
   }
-  console.log(rows.length)
 
   if (isDesktop)
     return (

@@ -60,7 +60,7 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
       setIsLoading(false)
     }
   }, [fills])
-  console.log(data)
+
   return (
     <Card className="size-full h-[314px]">
       <CardContent className="flex size-full flex-col">

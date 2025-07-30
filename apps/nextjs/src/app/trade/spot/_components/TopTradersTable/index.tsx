@@ -59,7 +59,6 @@ const TopTradersTable = ({ tokenData }: Props) => {
     [isLoading]
   )
 
-  console.log(data)
   const table = useReactTable({
     data,
     columns: columnsData,
