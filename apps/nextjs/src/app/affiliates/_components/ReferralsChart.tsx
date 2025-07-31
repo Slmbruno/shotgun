@@ -92,7 +92,7 @@ const ReferralsChart = ({ data }: Props) => {
         data: tier2Series,
       },
       {
-        name: "Cum. Users",
+        name: "Cummulative Users",
         type: "line",
         yAxis: 1,
         color: "var(--primary)",
