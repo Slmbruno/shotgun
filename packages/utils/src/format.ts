@@ -30,7 +30,7 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
   const prefix = numberValue < 0 && !options?.absolute ? "-" : options?.signed ? "+" : ""
 
   if (options?.abbreviate && absValue >= 1_000) {
-    return prefix + abbreviate(absValue, options.decimals)
+    return prefix + abbreviate(absValue, options)
   }
 
   if (options?.precision) {
@@ -52,7 +52,7 @@ export const formatPercentage = (
   const prefix = numberValue < 0 ? "-" : ""
 
   if (options?.abbreviate && absValue >= 1_000) {
-    return prefix + abbreviate(absValue, options.decimals) + "%"
+    return prefix + abbreviate(absValue, options) + "%"
   }
 
   return prefix + formatValue(absValue, options?.decimals ?? 2) + "%"
@@ -127,10 +127,10 @@ function formatValue(value: number, decimals: number) {
   return sign + formattedValue
 }
 
-export function abbreviate(num: number, decimals?: number) {
+export function abbreviate(num: number, options?: FormatOptions) {
   // Prevent displaying 1.62k, since 1620 has the same character count
   if (num < 1_000) {
-    return formatValue(num, 0)
+    return formatValue(num, options?.decimals ?? 0)
   }
 
   const si = [
@@ -158,5 +158,5 @@ export function abbreviate(num: number, decimals?: number) {
     throw new Error("Incompatible abbreviation")
   }
 
-  return (num / val.v).toFixed(decimals ?? 2).replace(/\.0+$|(\.[0-9]*[1-9])0+$/, "$1") + val.s
+  return (num / val.v).toFixed(options?.precision ?? 2) + val.s
 }

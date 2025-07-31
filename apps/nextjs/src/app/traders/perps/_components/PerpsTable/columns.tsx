@@ -89,7 +89,7 @@ export const columns = [
   }),
   columnHelper.accessor("pnl", {
     header: statsKeysLabelMap.pnl,
-    cell: ({ row }) => <Cell value={row.original.pnl} />,
+    cell: ({ row }) => <Cell value={row.original.pnl} precision={3} />,
   }),
   columnHelper.display({
     id: "Copy",

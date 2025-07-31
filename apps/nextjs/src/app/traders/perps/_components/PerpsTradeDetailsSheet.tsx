@@ -49,7 +49,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
         <div className="flex size-full flex-col">
-          <SheetHeader>
+          <SheetHeader className="pt-4">
             <DialogTitle>Trade Details</DialogTitle>
             <SheetDescription />
           </SheetHeader>
