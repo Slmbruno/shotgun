@@ -9,7 +9,6 @@ import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun
 import { Checkbox, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import { Label } from "~/components/ui/Label"
 
-import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useSettingsStore } from "@shotgun/zustand"
 import {
   DEFAULT_PRESET,
@@ -19,6 +18,7 @@ import {
 } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
+import CurrentPresetListing from "../CurrentPresetListing"
 import { parseInputValue } from "./utils"
 
 const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?: boolean }) => {
@@ -77,34 +77,11 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
 
   return (
     <>
-      <div
-        className="flex cursor-pointer items-center justify-center gap-2 py-2 hover:underline"
+      <CurrentPresetListing
+        currentPreset={currentPreset}
+        className="cursor-pointer justify-center py-2 hover:underline"
         onClick={() => setShowPresetSettings(!showPresetSettings)}
-      >
-        <div className="text-muted-foreground flex items-center gap-1">
-          <Banana className="size-3 opacity-50" />
-          {formatPercentage(currentPreset.slippage)}
-        </div>
-        <Separator orientation="vertical" />
-        <div className="text-muted-foreground flex items-center gap-1">
-          <Fuel className="size-3 opacity-50" />
-          {formatAmount(currentPreset.prioFee, { precision: 2 })}
-        </div>
-        <Separator orientation="vertical" />
-        <div className="text-muted-foreground flex items-center gap-1">
-          <HandCoins className="size-3 opacity-50" />
-          {formatAmount(currentPreset.bribe, { precision: 2 })}
-        </div>
-        <Separator orientation="vertical" />
-        <div className="text-muted-foreground flex items-center gap-1">
-          {currentPreset.antiMEV ? (
-            <Shield className="size-3 opacity-50" />
-          ) : (
-            <ShieldOff className="size-3 opacity-50" />
-          )}
-          {currentPreset.antiMEV ? "On" : "Off"}
-        </div>
-      </div>
+      />
 
       <Separator />
 

@@ -40,9 +40,14 @@ const sortBy = "Holdings"
 type TokenHoldingsTableProps = {
   walletAddress: string
   walletData: SpotWalletData | null
+  userHoldings?: boolean
 }
 
-const TokenHoldingsTable = ({ walletAddress, walletData }: TokenHoldingsTableProps) => {
+const TokenHoldingsTable = ({
+  walletAddress,
+  walletData,
+  userHoldings,
+}: TokenHoldingsTableProps) => {
   const [{ page, pageSize, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
@@ -53,7 +58,13 @@ const TokenHoldingsTable = ({ walletAddress, walletData }: TokenHoldingsTablePro
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(() => ({ Actions: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
+    useCallback(
+      () => ({
+        SellActions: userHoldings ?? false,
+        BuyActions: env.NEXT_PUBLIC_QA_TESTING === "true" && !userHoldings,
+      }),
+      [userHoldings]
+    )
   )
 
   const data = useMemo(() => {

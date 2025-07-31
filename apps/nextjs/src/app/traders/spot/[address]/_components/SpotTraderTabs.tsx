@@ -20,9 +20,11 @@ import TraderActivityTable from "./TraderActivityTable"
 const SpotTraderTabs = ({
   walletAddress,
   tabs = ["Token Performance", "Trader Activity"],
+  userHoldings = false,
 }: {
   walletAddress: string
   tabs?: readonly string[]
+  userHoldings?: boolean
 }) => {
   const [{ tab }, setParams] = useQueryStates({
     tab: parseAsStringLiteral(tabs).withDefault(tabs[0]!),
@@ -38,12 +40,16 @@ const SpotTraderTabs = ({
   const tableComponents = useMemo(
     () => ({
       "Token Holdings": (
-        <TokenHoldingsTable walletData={walletData} walletAddress={walletAddress} />
+        <TokenHoldingsTable
+          walletData={walletData}
+          walletAddress={walletAddress}
+          userHoldings={userHoldings}
+        />
       ),
       "Token Performance": <TokenPerformanceTable walletData={walletData} />,
       "Trader Activity": <TraderActivityTable traderAddress={walletAddress} />,
     }),
-    [walletAddress, walletData]
+    [walletAddress, walletData, userHoldings]
   )
 
   // const Wrapper = isDesktop ? TableWrapper : "div"

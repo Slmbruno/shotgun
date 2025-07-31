@@ -1,6 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
@@ -8,9 +7,9 @@ import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
-import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { PortfolioHoldings } from "."
+import SellCell from "./SellCell"
 
 const columnHelper = createColumnHelper<PortfolioHoldings>()
 
@@ -180,13 +179,14 @@ export const columns = [
   columnHelper.display({
     id: "Actions",
     cell: ({ row }) => (
-      <BuyCell
-        pageKey={TPageKey.SPOT_ADDRESS}
+      <SellCell
         token={{
           address: row.original.token_address,
           symbol: row.original.token?.symbol ?? "",
           decimals: row.original.decimals,
+          image: row.original.token?.image ?? "",
         }}
+        walletAddress={row.original.wallet_address}
       />
     ),
   }),

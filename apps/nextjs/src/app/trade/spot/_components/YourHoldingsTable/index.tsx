@@ -42,7 +42,7 @@ export type PortfolioHoldings =
       balanceValue: number
     }
 
-const YourHoldingsTable = () => {
+const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const router = useRouter()
@@ -96,13 +96,13 @@ const YourHoldingsTable = () => {
 
     return {
       tableData: temp
-        .filter((entry) => entry.balanceValue)
+        .filter((entry) => entry.balanceValue && (!hideLowHoldings || entry.balanceValue > 0.1))
         .sort((a, b) => b.balanceValue - a.balanceValue),
       hasHoldings:
         temp.length === activeWallets.length &&
         temp.every((entry) => entry.token_address === SOL_ADDRESS && entry.balanceValue === 0),
     }
-  }, [activeWallets, portfolioData?.wallets, walletBalances])
+  }, [activeWallets, portfolioData?.wallets, walletBalances, hideLowHoldings])
 
   const data = useMemo(() => {
     if (isLoading || isLoadingPortfolio) {

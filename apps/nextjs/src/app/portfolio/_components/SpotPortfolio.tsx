@@ -44,7 +44,11 @@ const SpotPortfolio = ({ selectedWallet }: { selectedWallet: string }) => {
         <PortfolioStats traderAddress={selectedWallet} chains={[ChainKeys.SOLANA]} />
       </div>
 
-      <SpotTraderTabs walletAddress={selectedWallet} tabs={["Token Holdings", "Trader Activity"]} />
+      <SpotTraderTabs
+        walletAddress={selectedWallet}
+        tabs={["Token Holdings", "Trader Activity"]}
+        userHoldings={true}
+      />
     </>
   )
 }

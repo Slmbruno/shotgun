@@ -1,7 +1,9 @@
 import React, { useState } from "react"
 
 import MainTab from "~/components/MainTab"
+import { Button } from "~/components/ui"
 import { TableWrapper } from "~/components/ui/Table"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TokenInfo } from "@shotgun/types/trending"
 import { formatAmount } from "@shotgun/utils/format"
@@ -23,6 +25,7 @@ type Props = {
 }
 
 const Tables = ({ token }: Props) => {
+  const [hideLowHoldings, setHideLowHoldings] = useState(true)
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("All Trades")
 
   const { pause, resume, isPaused } = useWebsocketClient()
@@ -34,7 +37,7 @@ const Tables = ({ token }: Props) => {
       case "All Trades":
         return <AllTradesTable />
       case "Your Holdings":
-        return <YourHoldingsTable />
+        return <YourHoldingsTable hideLowHoldings={hideLowHoldings} />
       case "Holders":
         return <HoldersTable />
       case "Top Traders":
@@ -80,6 +83,23 @@ const Tables = ({ token }: Props) => {
               ),
           }))}
         />
+
+        {activeTableTab === "Your Holdings" && (
+          <div className="flex items-center gap-2">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setHideLowHoldings(!hideLowHoldings)}
+                >
+                  {hideLowHoldings ? "Show <$0.1" : "Hide <$0.1"}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Hide holdings below $0.1</TooltipContent>
+            </Tooltip>
+          </div>
+        )}
       </div>
 
       <div

@@ -141,7 +141,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
             const redirectTo = res.headers.get("Redirect-To")
 
             if (redirectTo) {
-              console.log("Redirect detected:", redirectTo)
               window.location.href = window.location.origin + `/trade/spot?token=${redirectTo}`
             }
 
