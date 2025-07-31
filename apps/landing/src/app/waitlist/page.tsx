@@ -1,9 +1,8 @@
 "use client"
 
-import React, { useEffect } from "react"
+import React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { Loader } from "lucide-react"
 
 import { useAffiliateQuery } from "@shotgun/hooks/affiliates"
@@ -42,19 +41,11 @@ const Key = () => (
 )
 
 const Waitlist = () => {
-  const router = useRouter()
-
-  const { isAlpha, authToken } = useAuth()
+  const { authToken } = useAuth()
 
   const { data, isLoading } = useAffiliateQuery(env.NEXT_PUBLIC_API_URL, authToken)
 
   const { data: waitingListData, isLoading: isWaitingListLoading } = useWaitingListQuery(authToken)
-
-  useEffect(() => {
-    if (!isLoading && isAlpha) {
-      router.replace("/")
-    }
-  }, [router, isLoading, isAlpha])
 
   const referralCode = `${window.location.host}/@${data?.affiliate_code ?? ""}`
 
