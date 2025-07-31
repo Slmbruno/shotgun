@@ -28,7 +28,7 @@ const Tag = ({ name }: { name: string }) => {
 }
 
 function HomePageClient({ referralCode }: { referralCode?: string }) {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, isLoading } = useAuth()
 
   return (
     <div className="relative flex h-full min-h-svh w-full flex-col gap-28 overflow-hidden font-[family-name:var(--font-geist-sans)] lg:gap-36 xl:gap-44">
@@ -119,7 +119,9 @@ function HomePageClient({ referralCode }: { referralCode?: string }) {
                 <Image src="/Telegram.svg" alt="Telegram" width={20} height={20} />{" "}
               </Link>
 
-              {isAuthenticated ? (
+              {isLoading ? (
+                <div className="h-10 w-fit animate-pulse rounded bg-gray-300" />
+              ) : isAuthenticated ? (
                 <WaitlistButton />
               ) : (
                 <AuthDialog referralCode={referralCode}>

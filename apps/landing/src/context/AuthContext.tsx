@@ -20,6 +20,7 @@ interface AuthContextType {
   isAlpha: boolean
   authToken: string | null
   isAuthenticated: boolean
+  isLoading: boolean
   webAuth: auth0.WebAuth
   login: (connection?: string) => void
   logout: () => void
@@ -32,9 +33,10 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const [authToken, setAuthToken] = useState<string | null>(null)
   const [isAlpha, setIsAlpha] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [authToken, setAuthToken] = useState<string | null>(null)
 
   const searchParams = useSearchParams()
 
@@ -141,6 +143,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const authToken = localStorage.getItem("authToken") ?? params.get("access_token")
 
       if (!authToken) {
+        setIsLoading(false)
         return
       }
 
@@ -155,6 +158,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       } catch (e) {
         console.log(e)
         params.delete("access_token")
+      } finally {
+        setIsLoading(false)
       }
     }
 
@@ -167,6 +172,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         authToken,
         isAuthenticated,
         isAlpha,
+        isLoading,
         webAuth,
         login,
         logout,
