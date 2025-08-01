@@ -136,7 +136,7 @@ const WalletsTable = () => {
                 <TableRow
                   key={row.id}
                   className={cn({
-                    "from-primary/[0.02] to-primary/10 bg-gradient-to-r":
+                    "from-primary/[0.02] to-primary/10 cursor-auto! bg-gradient-to-r":
                       primaryWallet === row.original.address,
                   })}
                 >

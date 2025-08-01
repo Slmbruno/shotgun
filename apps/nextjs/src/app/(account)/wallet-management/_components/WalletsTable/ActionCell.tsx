@@ -11,6 +11,7 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
+import DeleteWalletDialog from "../DeleteWalletDialog"
 import ExportPrivateKeyDialog from "../ExportPrivateKeyDialog"
 
 type Props = {
@@ -20,7 +21,6 @@ type Props = {
 const ActionCell = ({ wallet }: Props) => {
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const { setPrimaryWallet } = useAccountStore((s) => s.actions)
-
   const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
   if (isHyperliquidWallet) {
@@ -58,6 +58,8 @@ const ActionCell = ({ wallet }: Props) => {
           <p>{primaryWallet === wallet.address ? "Primary wallet" : "Set as primary wallet"}</p>
         </TooltipContent>
       </Tooltip>
+
+      <DeleteWalletDialog wallet={wallet} />
     </div>
   )
 }
