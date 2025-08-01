@@ -289,12 +289,10 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         return
       }
 
-      // if (Number(debouncedInAmount) === 0) {
-      //   if (outAmount !== "0") {
-      //     setOutAmount("0")
-      //   }
-      //   return
-      // }
+      if (Number(debouncedInAmount) === 0) {
+        setOutAmount("0")
+        return
+      }
 
       const restArgs = buy
         ? {
@@ -318,11 +316,15 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         })
 
         if ("error" in res) {
-          if (res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP") {
+          if (
+            res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP" ||
+            res.error_type === "LowSolAmountForSwapException"
+          ) {
             setIsValidSwap("Low SOL amount for swap")
+            clearInterval(interval)
             return
           }
-
+          clearInterval(interval)
           setIsValidSwap(res.error)
           return
         }
