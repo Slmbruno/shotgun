@@ -66,29 +66,30 @@ type Props = {
 
 const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
-  const [isWithdrawing, setIsWithdrawing] = useState(false)
   const [confirmation, setConfirmation] = useState(false)
-
-  const [selectedWallet, setSelectedWallet] = useState<string>(wallet.address)
-  const [selectedReceiverWallet, setSelectedReceiverWallet] = useState<string>("")
   const [isValidating, setIsValidating] = useState(false)
+  const [isWithdrawing, setIsWithdrawing] = useState(false)
+
+  const [fromWallet, setFromWallet] = useState<string>(wallet.address)
+  const [toWallet, setToWallet] = useState<string>("")
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     mode: "onSubmit",
     defaultValues: {
       to_address: "",
-      amount: "0.00",
+      amount: "",
     },
   })
   const { formatCurrency } = useCurrencyFormatter()
 
   const { isSubmitted, errors } = form.formState
+
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
 
-  const { totalSolAmount, solValue } = useWalletBalances(selectedWallet)
+  const { totalSolAmount, solValue } = useWalletBalances(fromWallet)
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     try {
@@ -118,7 +119,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
     try {
       solNativeTransferMutation.mutate(
         {
-          wallet_address: selectedWallet,
+          wallet_address: fromWallet,
           to_address: receiverAddress,
           sol_amount_in: (Number(amount) - SOL_FEE).toString(),
         },
@@ -134,8 +135,8 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
           onSettled: () => {
             form.reset()
             setConfirmation(false)
-            setSelectedWallet(wallet.address)
-            setSelectedReceiverWallet("")
+            setFromWallet(wallet.address)
+            setToWallet("")
           },
         }
       )
@@ -143,6 +144,9 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
       console.log(error)
     }
   }
+
+  const isValidAmount =
+    Number(form.getValues("amount")) > 0 && Number(form.getValues("amount")) <= totalSolAmount
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -171,13 +175,11 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
             <p>From</p>
 
             <WalletSelectDropdown
-              wallet={selectedWallet}
-              setSelectedWallet={(wallet) => {
-                setSelectedWallet(wallet)
-              }}
+              wallet={fromWallet}
+              setSelectedWallet={(wallet) => setFromWallet(wallet)}
             />
           </div>
-          {confirmation && activeWallets.length > 0 && selectedReceiverWallet ? (
+          {confirmation && activeWallets.length > 0 && toWallet ? (
             <>
               <div className="text-center">
                 <p className="mb-3 text-base">({formatAddress(wallet.address)}) sending</p>
@@ -256,7 +258,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                               <>
                                 <div className="flex items-center gap-2">
                                   <Image
-                                    src="https://assets.coingecko.com/coins/images/4128/standard/solana.png?1718769756"
+                                    src="/Solana.svg"
                                     alt=""
                                     className="size-6 shrink-0 rounded-full border"
                                   />
@@ -291,9 +293,9 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                     )}
                   />
 
-                  <button className="bg-background border-muted mx-auto my-4 grid size-9 shrink-0 place-content-center rounded-full border-2 hover:bg-white/10">
+                  <div className="bg-background border-muted mx-auto my-4 grid size-9 shrink-0 place-content-center rounded-full border-2 hover:bg-white/10">
                     <ArrowDown className="stroke-text-secondary size-4" />
-                  </button>
+                  </div>
 
                   <FormField
                     control={form.control}
@@ -312,9 +314,9 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                             disabled={isValidating}
                             suffix={
                               <WalletSelectPopover
-                                walletAddress={selectedWallet}
+                                walletAddress={fromWallet}
                                 onSubmit={(wallet) => {
-                                  setSelectedReceiverWallet(wallet.address)
+                                  setToWallet(wallet.address)
                                   form.setValue("to_address", wallet.address)
                                 }}
                               />
@@ -348,10 +350,11 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
           <Button
             className="w-full gap-2"
             disabled={
-              !selectedWallet ||
-              Number(form.getValues("amount")) <= 0 ||
+              !fromWallet ||
+              !isValidAmount ||
               isWithdrawing ||
-              !form.getValues("to_address")
+              !form.getValues("to_address") ||
+              !form.getValues("amount")
             }
             onClick={handleWithdraw}
           >

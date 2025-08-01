@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
@@ -28,6 +29,7 @@ const useAddWalletMutation = (baseUrl: string) => {
     },
     onSettled: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.getUserWallets })
+      toast.success("Wallet deleted successfully!")
     },
   })
 }

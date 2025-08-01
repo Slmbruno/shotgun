@@ -9,7 +9,6 @@ import { buttonVariants } from "~/components/ui/Button"
 import {
   Dialog,
   DialogBody,
-  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -56,19 +55,20 @@ const DeleteWalletDialog = ({ wallet }: Props) => {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete Wallet</DialogTitle>
+          <DialogTitle>
+            Delete Wallet: {spotWallets?.find((w) => w.address === wallet.address)?.wallet_name}
+          </DialogTitle>
         </DialogHeader>
+
         <DialogBody>
           <p className="text-muted-foreground">
-            Are you sure you want to delete this wallet? This action cannot be undone.
+            This will PERMANENTLY remove this wallet from your list. You will only be able to
+            re-import it using its private key.{" "}
           </p>
         </DialogBody>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
-          </DialogClose>
 
-          <Button variant="destructive" onClick={onDeleteWallet}>
+        <DialogFooter>
+          <Button variant="destructive" className="w-full" onClick={onDeleteWallet}>
             Delete
           </Button>
         </DialogFooter>
