@@ -12,6 +12,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --spacing-header: 52px;
+  --spacing-footer: 36px;
   --spacing-mobile-header: 56px;
 }
 

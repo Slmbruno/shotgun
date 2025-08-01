@@ -1,0 +1,641 @@
+import React, { useEffect, useMemo, useState } from "react"
+import Image from "next/image"
+import { RefreshCcw, Settings2 } from "lucide-react"
+
+import MainTab from "~/components/MainTab"
+import { Button, Checkbox, Input, Separator } from "~/components/ui"
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "~/components/ui/Dialog"
+
+import { marketImageMap, marketLabelMap, markets } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
+import { cn } from "@shotgun/utils"
+
+import useTrenchesStore, { TrenchFilters } from "../useTrenchesStore"
+
+interface MinMaxInputProps {
+  label: string
+  value?: {
+    min: number | null
+    max: number | null
+  }
+  minPlaceholder?: string
+  maxPlaceholder?: string
+  filterKey: keyof TrenchFilters
+  className?: string
+  currentFilter: TrenchFilters
+  onChange: (filter: TrenchFilters) => void
+}
+
+const MinMaxInput: React.FC<MinMaxInputProps> = ({
+  label,
+  value = { min: null, max: null },
+  minPlaceholder = "Min",
+  maxPlaceholder = "Max",
+  className = "",
+  onChange,
+  filterKey,
+  currentFilter,
+}) => {
+  const [min, setMin] = useState(value.min)
+  const [max, setMax] = useState(value.max)
+
+  const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value
+    const numValue = val === "" ? undefined : Number(val)
+    setMin(numValue ?? null)
+    onChange({ ...currentFilter, [filterKey]: { min: numValue ?? null, max } })
+  }
+
+  const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value
+    const numValue = val === "" ? undefined : Number(val)
+    setMax(numValue ?? null)
+    onChange({ ...currentFilter, [filterKey]: { min, max: numValue ?? null } })
+  }
+
+  return (
+    <div className={className}>
+      <p className="text-muted-foreground text-xs">{label}</p>
+      <div className="mt-1 flex gap-2">
+        <Input
+          inputSize="large"
+          placeholder={minPlaceholder}
+          className="w-full"
+          type="number"
+          value={min?.toString() ?? ""}
+          onChange={handleMinChange}
+        />
+        <Input
+          inputSize="large"
+          placeholder={maxPlaceholder}
+          className="w-full"
+          type="number"
+          value={max?.toString() ?? ""}
+          onChange={handleMaxChange}
+        />
+      </div>
+    </div>
+  )
+}
+
+enum FilterType {
+  AUDIT,
+  METRICS,
+  SOCIALS,
+}
+
+type Props = {
+  trenchType: CurveStatus
+}
+
+const TRENCHES_FILTERS_DEFAULT: TrenchFilters = {
+  markets: [],
+  include: [],
+  exclude: [],
+  caEndsInPump: false,
+  dexPaid: false,
+  curvePercent: { min: null, max: null },
+  age: { min: null, max: null },
+  top10Percent: { min: null, max: null },
+  devPercent: { min: null, max: null },
+  snipersPercent: { min: null, max: null },
+  insidersPercent: { min: null, max: null },
+  holders: { min: null, max: null },
+  devMigrations: { min: null, max: null },
+  liquidityUsd: { min: null, max: null },
+  volumeUsd: { min: null, max: null },
+  marketCapUsd: { min: null, max: null },
+  globalFeesSol: { min: null, max: null },
+  txns: { min: null, max: null },
+  buys: { min: null, max: null },
+  sells: { min: null, max: null },
+  discord: false,
+  twitter: false,
+  website: false,
+  telegram: false,
+  anySocial: false,
+}
+
+const countChangedFilters = (filters: TrenchFilters, type: FilterType): number => {
+  let count = 0
+
+  if (type === FilterType.AUDIT) {
+    if (filters.dexPaid === true) count++
+    if (filters.caEndsInPump === true) count++
+
+    const rangeFilters = [
+      "age",
+      "top10Percent",
+      "devPercent",
+      "snipersPercent",
+      "insidersPercent",
+      "holders",
+      "devMigrations",
+    ]
+    rangeFilters.forEach((key) => {
+      const filter = filters[key as keyof TrenchFilters] as {
+        min: number | null
+        max: number | null
+      }
+      if (filter.min !== null || filter.max !== null) count++
+    })
+  } else if (type === FilterType.METRICS) {
+    const metricsFilters = [
+      "liquidityUsd",
+      "volumeUsd",
+      "marketCapUsd",
+      "globalFeesSol",
+      "txns",
+      "buys",
+      "sells",
+    ]
+    metricsFilters.forEach((key) => {
+      const filter = filters[key as keyof TrenchFilters] as {
+        min: number | null
+        max: number | null
+      }
+      if (filter.min !== null || filter.max !== null) count++
+    })
+  } else {
+    if (filters.twitter === true) count++
+    if (filters.website === true) count++
+    if (filters.telegram === true) count++
+    if (filters.anySocial === true) count++
+  }
+
+  return count
+}
+const TrenchFiltersDialog = ({ trenchType }: Props) => {
+  const [isOpen, setIsOpen] = useState(false)
+  const [filtersType, setFiltersType] = useState<FilterType>(FilterType.AUDIT)
+  const [selectedCurveStatus, setSelectedCurveStatus] = useState<CurveStatus>(trenchType)
+
+  const filters = useTrenchesStore((s) => s.filters)
+  const setFiltersForType = useTrenchesStore((s) => s.actions.setFiltersForType)
+
+  const [selectedFilters, setSelectedFilters] = useState<Record<CurveStatus, TrenchFilters>>({
+    [CurveStatus.LATEST]: TRENCHES_FILTERS_DEFAULT,
+    [CurveStatus.GRADUATING]: TRENCHES_FILTERS_DEFAULT,
+    [CurveStatus.GRADUATED]: TRENCHES_FILTERS_DEFAULT,
+  })
+  const [changedFilters, setChangedFilters] = useState<Set<CurveStatus>>(new Set())
+
+  useEffect(() => {
+    setSelectedFilters({
+      [CurveStatus.LATEST]: filters[CurveStatus.LATEST] ?? TRENCHES_FILTERS_DEFAULT,
+      [CurveStatus.GRADUATING]: filters[CurveStatus.GRADUATING] ?? TRENCHES_FILTERS_DEFAULT,
+      [CurveStatus.GRADUATED]: filters[CurveStatus.GRADUATED] ?? TRENCHES_FILTERS_DEFAULT,
+    })
+    setChangedFilters(new Set())
+  }, [filters])
+
+  const currentSelectedFilter = useMemo(
+    () => selectedFilters[selectedCurveStatus],
+    [selectedFilters, selectedCurveStatus]
+  )
+
+  const setCurrentSelectedFilter = (filter: TrenchFilters) => {
+    setSelectedFilters((prev) => ({ ...prev, [selectedCurveStatus]: filter }))
+
+    setChangedFilters((prev) => {
+      const newSet = new Set(prev)
+      newSet.add(selectedCurveStatus)
+      return newSet
+    })
+  }
+
+  const currentChangedFilters = useMemo(() => {
+    return {
+      [FilterType.AUDIT]: countChangedFilters(
+        selectedFilters[selectedCurveStatus],
+        FilterType.AUDIT
+      ),
+      [FilterType.METRICS]: countChangedFilters(
+        selectedFilters[selectedCurveStatus],
+        FilterType.METRICS
+      ),
+      [FilterType.SOCIALS]: countChangedFilters(
+        selectedFilters[selectedCurveStatus],
+        FilterType.SOCIALS
+      ),
+    }
+  }, [selectedFilters, selectedCurveStatus])
+
+  const totalChangedFilters = useMemo(() => {
+    return {
+      [CurveStatus.LATEST]:
+        countChangedFilters(selectedFilters[CurveStatus.LATEST], FilterType.AUDIT) +
+        countChangedFilters(selectedFilters[CurveStatus.LATEST], FilterType.METRICS) +
+        countChangedFilters(selectedFilters[CurveStatus.LATEST], FilterType.SOCIALS),
+      [CurveStatus.GRADUATING]:
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATING], FilterType.AUDIT) +
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATING], FilterType.METRICS) +
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATING], FilterType.SOCIALS),
+      [CurveStatus.GRADUATED]:
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATED], FilterType.AUDIT) +
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATED], FilterType.METRICS) +
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATED], FilterType.SOCIALS),
+    }
+  }, [selectedFilters])
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant="ghost" size="icon">
+          <Settings2 className="size-4" />
+        </Button>
+      </DialogTrigger>
+
+      <DialogContent
+        width="lg"
+        className="h-[908px] max-h-[calc(100vh-var(--spacing-header)-var(--spacing-footer))]"
+      >
+        <DialogHeader>
+          <DialogTitle>Filters</DialogTitle>
+        </DialogHeader>
+
+        <div className="flex justify-between border-b pr-4">
+          <MainTab
+            activeTab={selectedCurveStatus}
+            tabs={[
+              {
+                value: CurveStatus.LATEST,
+                label: (
+                  <div className="text-xs">
+                    Latest
+                    <span className="text-muted-foreground">
+                      {totalChangedFilters[CurveStatus.LATEST] > 0 && (
+                        <span className="text-primary">
+                          {" "}
+                          ({totalChangedFilters[CurveStatus.LATEST]})
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                ),
+              },
+              {
+                value: CurveStatus.GRADUATING,
+                label: (
+                  <div className="text-xs">
+                    Graduating
+                    <span className="text-muted-foreground">
+                      {totalChangedFilters[CurveStatus.GRADUATING] > 0 && (
+                        <span className="text-muted-foreground">
+                          {" "}
+                          ({totalChangedFilters[CurveStatus.GRADUATING]})
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                ),
+              },
+              {
+                value: CurveStatus.GRADUATED,
+                label: (
+                  <div className="text-xs">
+                    Graduated
+                    {totalChangedFilters[CurveStatus.GRADUATED] > 0 && (
+                      <span className="text-muted-foreground">
+                        {" "}
+                        ({totalChangedFilters[CurveStatus.GRADUATED]})
+                      </span>
+                    )}
+                  </div>
+                ),
+              },
+            ]}
+            onChange={setSelectedCurveStatus}
+          />
+
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground hover:text-foreground! gap-2!"
+            onClick={() => setCurrentSelectedFilter(TRENCHES_FILTERS_DEFAULT)}
+          >
+            <RefreshCcw size={12} />
+            Reset
+          </Button>
+        </div>
+
+        <div className="flex flex-col gap-4 px-4 py-3">
+          <p className="text-foreground">Protocols</p>
+          <div className="flex flex-wrap gap-3">
+            {markets.map((market) => (
+              <Button
+                variant="outline"
+                className={cn(
+                  currentSelectedFilter.markets.includes(market) &&
+                    "border-primary bg-primary/10 text-primary"
+                )}
+                key={market}
+                size="sm"
+                onClick={() => {
+                  setCurrentSelectedFilter({
+                    ...currentSelectedFilter,
+                    markets: currentSelectedFilter.markets.includes(market)
+                      ? currentSelectedFilter.markets.filter((m) => m !== market)
+                      : [...currentSelectedFilter.markets, market],
+                  })
+                }}
+              >
+                <Image
+                  src={marketImageMap[market]}
+                  alt={marketLabelMap[market]}
+                  width={12}
+                  height={12}
+                />
+                {marketLabelMap[market]}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <Separator />
+
+        <div className="flex flex-col gap-4 p-4">
+          <div className="flex gap-4">
+            <div>
+              <p className="text-muted-foreground mb-1 text-xs">Include Keyword</p>
+              <Input
+                inputSize="large"
+                placeholder="Keyword 1,Keyword 2,..."
+                value={currentSelectedFilter.include}
+                onChange={(e) =>
+                  setCurrentSelectedFilter({
+                    ...currentSelectedFilter,
+                    include: e.target.value.split(","),
+                  })
+                }
+              />
+            </div>
+
+            <div>
+              <p className="text-muted-foreground mb-1 text-xs">Exclude Keyword</p>
+              <Input
+                inputSize="large"
+                placeholder="Keyword 1,Keyword 2,..."
+                value={currentSelectedFilter.exclude}
+                onChange={(e) =>
+                  setCurrentSelectedFilter({
+                    ...currentSelectedFilter,
+                    exclude: e.target.value.split(","),
+                  })
+                }
+              />
+            </div>
+          </div>
+
+          <MinMaxInput
+            label="Bonding Curve %"
+            filterKey="curvePercent"
+            currentFilter={currentSelectedFilter}
+            onChange={setCurrentSelectedFilter}
+          />
+        </div>
+
+        <Separator />
+
+        <div className="mb-2 flex gap-2 px-4 py-3">
+          <Button variant="secondary" size="sm" onClick={() => setFiltersType(FilterType.AUDIT)}>
+            Audit
+            {currentChangedFilters[FilterType.AUDIT] > 0 && (
+              <span className="text-primary"> ({currentChangedFilters[FilterType.AUDIT]})</span>
+            )}
+          </Button>
+
+          <Button variant="secondary" size="sm" onClick={() => setFiltersType(FilterType.METRICS)}>
+            Metrics
+            {currentChangedFilters[FilterType.METRICS] > 0 && (
+              <span className="text-primary"> ({currentChangedFilters[FilterType.METRICS]})</span>
+            )}
+          </Button>
+          <Button variant="secondary" size="sm" onClick={() => setFiltersType(FilterType.SOCIALS)}>
+            Socials
+            {currentChangedFilters[FilterType.SOCIALS] > 0 && (
+              <span className="text-primary"> ({currentChangedFilters[FilterType.SOCIALS]})</span>
+            )}
+          </Button>
+        </div>
+
+        <div className="overflow-y-auto px-4 pb-3">
+          {filtersType === FilterType.AUDIT ? (
+            <>
+              <div className="mb-4 grid grid-cols-2 gap-4">
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    checked={currentSelectedFilter.dexPaid ?? false}
+                    onCheckedChange={() => {
+                      setCurrentSelectedFilter({
+                        ...currentSelectedFilter,
+                        dexPaid: !currentSelectedFilter.dexPaid,
+                      })
+                    }}
+                  />
+                  Dex Paid
+                </div>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    checked={currentSelectedFilter.caEndsInPump ?? false}
+                    onCheckedChange={() => {
+                      setCurrentSelectedFilter({
+                        ...currentSelectedFilter,
+                        caEndsInPump: !currentSelectedFilter.caEndsInPump,
+                      })
+                    }}
+                  />
+                  CA ends in "pump"
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-4">
+                <MinMaxInput
+                  label="Age (mins)"
+                  value={currentSelectedFilter.age}
+                  filterKey="age"
+                  currentFilter={currentSelectedFilter}
+                  onChange={setCurrentSelectedFilter}
+                />
+                <MinMaxInput
+                  label="Top 10 Holders %"
+                  value={currentSelectedFilter.top10Percent}
+                  filterKey="top10Percent"
+                  currentFilter={currentSelectedFilter}
+                  onChange={setCurrentSelectedFilter}
+                />
+                <MinMaxInput
+                  label="Dev Holdings %"
+                  value={currentSelectedFilter.devPercent}
+                  filterKey="devPercent"
+                  currentFilter={currentSelectedFilter}
+                  onChange={setCurrentSelectedFilter}
+                />
+                <MinMaxInput
+                  label="Snipers %"
+                  value={currentSelectedFilter.snipersPercent}
+                  filterKey="snipersPercent"
+                  currentFilter={currentSelectedFilter}
+                  onChange={setCurrentSelectedFilter}
+                />
+                <MinMaxInput
+                  label="Insiders %"
+                  value={currentSelectedFilter.insidersPercent}
+                  filterKey="insidersPercent"
+                  currentFilter={currentSelectedFilter}
+                  onChange={setCurrentSelectedFilter}
+                />
+                {/* <MinMaxInput label="Bundle %" value={filters?.bundlePercent} /> */}
+                <MinMaxInput
+                  label="Holders"
+                  value={currentSelectedFilter.holders}
+                  filterKey="holders"
+                  currentFilter={currentSelectedFilter}
+                  onChange={setCurrentSelectedFilter}
+                />
+                {/* <MinMaxInput label="Pro Traders" value={filters?.proTraders} /> */}
+                <MinMaxInput
+                  label="Dev Migrations"
+                  value={currentSelectedFilter.devMigrations}
+                  filterKey="devMigrations"
+                  currentFilter={currentSelectedFilter}
+                  onChange={setCurrentSelectedFilter}
+                />
+              </div>
+            </>
+          ) : filtersType === FilterType.METRICS ? (
+            <div className="flex flex-col gap-4">
+              <MinMaxInput
+                label="Liquidity ($)"
+                value={currentSelectedFilter.liquidityUsd}
+                filterKey="liquidityUsd"
+                currentFilter={currentSelectedFilter}
+                onChange={setCurrentSelectedFilter}
+              />
+              <MinMaxInput
+                label="Volume ($)"
+                value={currentSelectedFilter.volumeUsd}
+                filterKey="volumeUsd"
+                currentFilter={currentSelectedFilter}
+                onChange={setCurrentSelectedFilter}
+              />
+              <MinMaxInput
+                label="Market Cap ($)"
+                value={currentSelectedFilter.marketCapUsd}
+                filterKey="marketCapUsd"
+                currentFilter={currentSelectedFilter}
+                onChange={setCurrentSelectedFilter}
+              />
+              <MinMaxInput
+                label="Global Fees Paid (SOL)"
+                value={currentSelectedFilter.globalFeesSol}
+                filterKey="globalFeesSol"
+                currentFilter={currentSelectedFilter}
+                onChange={setCurrentSelectedFilter}
+              />
+              <MinMaxInput
+                label="Txns"
+                value={currentSelectedFilter.txns}
+                filterKey="txns"
+                currentFilter={currentSelectedFilter}
+                onChange={setCurrentSelectedFilter}
+              />
+              <MinMaxInput
+                label="Number of Buys"
+                value={currentSelectedFilter.buys}
+                filterKey="buys"
+                currentFilter={currentSelectedFilter}
+                onChange={setCurrentSelectedFilter}
+              />
+              <MinMaxInput
+                label="Number of Sells"
+                value={currentSelectedFilter.sells}
+                filterKey="sells"
+                currentFilter={currentSelectedFilter}
+                onChange={setCurrentSelectedFilter}
+              />
+            </div>
+          ) : (
+            <div className="flex flex-col gap-4">
+              {/* <MinMaxInput label="Twitter Reuses" value={filters?.twitterReuses} /> */}
+              <div className="grid grid-cols-3 gap-2">
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    checked={currentSelectedFilter.twitter ?? false}
+                    onCheckedChange={() => {
+                      setCurrentSelectedFilter({
+                        ...currentSelectedFilter,
+                        twitter: !currentSelectedFilter.twitter,
+                      })
+                    }}
+                  />
+                  Twitter
+                </div>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    checked={currentSelectedFilter.website ?? false}
+                    onCheckedChange={() => {
+                      setCurrentSelectedFilter({
+                        ...currentSelectedFilter,
+                        website: !currentSelectedFilter.website,
+                      })
+                    }}
+                  />
+                  Website
+                </div>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    checked={currentSelectedFilter.telegram ?? false}
+                    onCheckedChange={() => {
+                      setCurrentSelectedFilter({
+                        ...currentSelectedFilter,
+                        telegram: !currentSelectedFilter.telegram,
+                      })
+                    }}
+                  />
+                  Telegram
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  checked={currentSelectedFilter.anySocial ?? false}
+                  onCheckedChange={() => {
+                    setCurrentSelectedFilter({
+                      ...currentSelectedFilter,
+                      anySocial: !currentSelectedFilter.anySocial,
+                    })
+                  }}
+                />
+                At least one social
+              </div>
+            </div>
+          )}
+        </div>
+
+        <DialogFooter>
+          <Button
+            onClick={async () => {
+              // Apply filters for each changed trench type
+              const promises = Array.from(changedFilters).map((trenchType) =>
+                setFiltersForType(trenchType, selectedFilters[trenchType])
+              )
+              await Promise.all(promises)
+              setIsOpen(false)
+            }}
+          >
+            Apply All
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default TrenchFiltersDialog

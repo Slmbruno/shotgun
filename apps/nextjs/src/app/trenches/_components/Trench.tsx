@@ -2,15 +2,12 @@
 
 import React, { useEffect, useMemo, useRef } from "react"
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { Settings2 } from "lucide-react"
 
 import { useMediaQuery } from "~/hooks/useMediaQuery"
 
 import WebsocketStatusButton from "~/app/trade/spot/_components/WebsocketStatusButton"
 import TradeBar from "~/app/trending/_components/TradeBar"
-import { FeatureEnabled } from "~/components/FeatureEnabled"
 import Loader from "~/components/Loader"
-import { Button } from "~/components/ui"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
@@ -18,7 +15,9 @@ import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import useTrenchesStore from "../useTrenchesStore"
 import useTrenchesWebSocketClient from "../useTrenchesWebSocket"
+import { isFilterValid } from "../utils"
 import TokenRow from "./TokenRow"
+import TrenchFiltersDialog from "./TrenchFiltersDialog"
 
 type Props = {
   title: string
@@ -36,17 +35,20 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
   const { pause, resume, isPaused } = useTrenchesWebSocketClient()
   const parentRef = useRef<HTMLDivElement>(null)
 
+  const filters = useTrenchesStore((s) => s.filters)
   const trenches = useTrenchesStore((s) => s.trenches)
   const isLoading = useTrenchesStore(
-    (s) => s.isLoadingLatest || s.isLoadingGraduating || s.isLoadingGraduated
+    (s) =>
+      (trenchType === CurveStatus.LATEST && s.isLoadingLatest) ||
+      (trenchType === CurveStatus.GRADUATING && s.isLoadingGraduating) ||
+      (trenchType === CurveStatus.GRADUATED && s.isLoadingGraduated)
   )
+
   const data = useMemo(() => {
     return Object.values(trenches)
-      .filter((trench) =>
-        trench.curve_status ? trench.curve_status === trenchType : CurveStatus.LATEST
-      )
+      .filter((trench) => trench.curve_status === trenchType && isFilterValid(trench, filters))
       .sort((a, b) => Number(b[sortBy[trenchType]]) - Number(a[sortBy[trenchType]]))
-  }, [trenchType, trenches])
+  }, [filters, trenchType, trenches])
 
   const isLarge = useMediaQuery("(min-width: 1536px)")
 
@@ -57,7 +59,6 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
     overscan: 5,
   })
 
-  // Remeasure all items when screen size changes
   useEffect(() => {
     virtualizer.measure()
   }, [isLarge, virtualizer])
@@ -73,12 +74,7 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
 
         <div className="flex items-center gap-2">
           <TradeBar amountPresetKey={pageKey} trenchType={trenchType} />
-
-          <FeatureEnabled featureFlag="DEV_ENV">
-            <Button variant="ghost" size="icon">
-              <Settings2 className="size-4" />
-            </Button>
-          </FeatureEnabled>
+          <TrenchFiltersDialog trenchType={trenchType} />
         </div>
       </div>
 

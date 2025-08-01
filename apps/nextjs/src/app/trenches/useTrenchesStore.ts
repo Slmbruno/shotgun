@@ -2,62 +2,206 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { TrenchData } from "@shotgun/types/trenches"
+import { Market, TrenchData } from "@shotgun/types/trenches"
+import { CurveStatus } from "@shotgun/types/trending"
+import { createOrUpdateUserStorage } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 
+const mapFiltersToApi = (filters: TrenchFilters) => {
+  return {
+    include: filters.include,
+    exclude: filters.exclude,
+    curve_percent_min: filters.curvePercent.min,
+    curve_percent_max: filters.curvePercent.max,
+    markets: filters.markets,
+    dex_paid: filters.dexPaid,
+    ca_ends_in_pump: filters.caEndsInPump,
+    min_age: filters.age.min ? filters.age.min * 60 : null,
+    max_age: filters.age.max ? filters.age.max * 60 : null,
+    top_10_percent_min: filters.top10Percent.min,
+    top_10_percent_max: filters.top10Percent.max,
+    dev_percent_min: filters.devPercent.min,
+    dev_percent_max: filters.devPercent.max,
+    snipers_percent_min: filters.snipersPercent.min,
+    snipers_percent_max: filters.snipersPercent.max,
+    insiders_percent_min: filters.insidersPercent.min,
+    insiders_percent_max: filters.insidersPercent.max,
+    holders_min: filters.holders.min,
+    holders_max: filters.holders.max,
+    dev_migrations_min: filters.devMigrations.min,
+    dev_migrations_max: filters.devMigrations.max,
+    liquidity_usd_min: filters.liquidityUsd.min,
+    liquidity_usd_max: filters.liquidityUsd.max,
+    volume_usd_min: filters.volumeUsd.min,
+    volume_usd_max: filters.volumeUsd.max,
+    market_cap_usd_min: filters.marketCapUsd.min,
+    market_cap_usd_max: filters.marketCapUsd.max,
+    global_fees_sol_min: filters.globalFeesSol.min,
+    global_fees_sol_max: filters.globalFeesSol.max,
+    txns_min: filters.txns.min,
+    txns_max: filters.txns.max,
+    buys_min: filters.buys.min,
+    buys_max: filters.buys.max,
+    sells_min: filters.sells.min,
+    sells_max: filters.sells.max,
+    discord: filters.discord,
+    twitter: filters.twitter,
+    website: filters.website,
+    telegram: filters.telegram,
+    any_social: filters.anySocial,
+  }
+}
+
 interface Actions {
-  initializeStore: () => Promise<void>
+  initializeStore: (baseUrl: string, authToken: string | null) => Promise<void>
   fetchLatestTrenches: () => Promise<Record<string, TrenchData> | null>
   fetchGraduatingTrenches: () => Promise<Record<string, TrenchData> | null>
   fetchGraduatedTrenches: () => Promise<Record<string, TrenchData> | null>
   updateTrenches: (trenches: Record<string, TrenchData>) => void
   clearTrenches: () => void
+  setFilters: (allFilters: Record<CurveStatus, TrenchFilters | null>) => void
+  setFiltersForType: (trenchType: CurveStatus, filters: TrenchFilters | null) => Promise<void>
+  saveFilters: () => Promise<void>
+}
+
+export type MinMaxFilter = {
+  min: number | null
+  max: number | null
+}
+
+export type TrenchFilters = {
+  markets: Market[]
+  dexPaid: boolean | null
+  include: string[]
+  exclude: string[]
+  caEndsInPump: boolean | null
+  curvePercent: MinMaxFilter
+  age: MinMaxFilter
+  top10Percent: MinMaxFilter
+  devPercent: MinMaxFilter
+  snipersPercent: MinMaxFilter
+  insidersPercent: MinMaxFilter
+  holders: MinMaxFilter
+  devMigrations: MinMaxFilter
+  liquidityUsd: MinMaxFilter
+  volumeUsd: MinMaxFilter
+  marketCapUsd: MinMaxFilter
+  globalFeesSol: MinMaxFilter
+  txns: MinMaxFilter
+  buys: MinMaxFilter
+  sells: MinMaxFilter
+  discord: boolean | null
+  twitter: boolean | null
+  website: boolean | null
+  telegram: boolean | null
+  anySocial: boolean | null
 }
 
 export interface TrenchesStoreState {
   trenches: Record<string, TrenchData>
+  filters: Record<CurveStatus, TrenchFilters | null>
+  isLoading: boolean
+  isSaving: boolean
+  error: string | null
   isInitialized: boolean
   isInitializing: boolean
   isLoadingLatest: boolean
   isLoadingGraduating: boolean
   isLoadingGraduated: boolean
+  isSavingFilters: boolean
+  filtersError: string | null
   actions: Actions
 }
 
-const initialState: Omit<TrenchesStoreState, "actions"> = {
+const initialState: Omit<
+  TrenchesStoreState,
+  | "actions"
+  | "isLoading"
+  | "isSaving"
+  | "error"
+  | "isInitialized"
+  | "isInitializing"
+  | "isLoadingLatest"
+  | "isLoadingGraduating"
+  | "isLoadingGraduated"
+  | "isSavingFilters"
+  | "filtersError"
+> = {
   trenches: {},
-  isInitialized: false,
-  isInitializing: false,
-  isLoadingLatest: false,
-  isLoadingGraduating: false,
-  isLoadingGraduated: false,
+  filters: {
+    [CurveStatus.LATEST]: null,
+    [CurveStatus.GRADUATING]: null,
+    [CurveStatus.GRADUATED]: null,
+  },
 }
+
+const TRENCHES_FILTERS_STORAGE_KEY = "shotgun-trench-filters"
+
+let apiConfig: { baseUrl: string; authToken: string | null } | null = null
 
 const useTrenchesStore = create<TrenchesStoreState>()(
   devtools(
     immer((set, get) => ({
       ...initialState,
+      isLoading: false,
+      isSaving: false,
+      error: null,
+      isInitialized: false,
+      isInitializing: false,
+      isLoadingLatest: false,
+      isLoadingGraduating: false,
+      isLoadingGraduated: false,
+      isSavingFilters: false,
+      filtersError: null,
       actions: {
-        initializeStore: async () => {
+        initializeStore: async (baseUrl, authToken) => {
           const currentState = get()
+
           if (currentState.isInitialized || currentState.isInitializing) {
             return
           }
 
-          set(
-            (state) => {
-              state.isInitializing = true
-              state.isLoadingLatest = true
-              state.isLoadingGraduating = true
-              state.isLoadingGraduated = true
-            },
-            false,
-            "setInitializing"
-          )
+          apiConfig = { baseUrl, authToken }
+
+          set((state) => {
+            state.isInitializing = true
+            state.isLoadingLatest = true
+            state.isLoadingGraduating = true
+            state.isLoadingGraduated = true
+            state.error = null
+            state.filtersError = null
+          })
 
           try {
+            if (authToken) {
+              try {
+                const response = await fetch(
+                  `${baseUrl}/user-storage/${TRENCHES_FILTERS_STORAGE_KEY}`,
+                  {
+                    headers: {
+                      Authorization: `Bearer ${authToken}`,
+                    },
+                  }
+                )
+
+                if (response.ok) {
+                  const filters = (await response.json()) as { data: string }
+                  const parsedFilters = JSON.parse(filters.data) as Record<
+                    CurveStatus,
+                    TrenchFilters | null
+                  >
+
+                  set((state) => {
+                    state.filters = parsedFilters
+                  })
+                }
+              } catch (error) {
+                console.warn("Could not load saved filters:", error)
+              }
+            }
+
             const [latestResult, graduatingResult, graduatedResult] = await Promise.allSettled([
               get().actions.fetchLatestTrenches(),
               get().actions.fetchGraduatingTrenches(),
@@ -76,39 +220,48 @@ const useTrenchesStore = create<TrenchesStoreState>()(
               Object.assign(allTrenches, graduatedResult.value)
             }
 
-            set(
-              (state) => {
-                state.trenches = allTrenches
-                state.isInitialized = true
-                state.isInitializing = false
-                state.isLoadingLatest = false
-                state.isLoadingGraduating = false
-                state.isLoadingGraduated = false
-              },
-              false,
-              "setInitialized"
-            )
+            set((state) => {
+              state.trenches = allTrenches
+              state.isInitialized = true
+              state.isInitializing = false
+              state.isLoadingLatest = false
+              state.isLoadingGraduating = false
+              state.isLoadingGraduated = false
+            })
           } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : String(error)
             console.error("Error during store initialization:", error)
-            set(
-              (state) => {
-                state.isInitializing = false
-                state.isLoadingLatest = false
-                state.isLoadingGraduating = false
-                state.isLoadingGraduated = false
-              },
-              false,
-              "setInitializingError"
-            )
+            set((state) => {
+              state.isInitializing = false
+              state.isLoadingLatest = false
+              state.isLoadingGraduating = false
+              state.isLoadingGraduated = false
+              state.error = errorMessage
+              state.isInitialized = true
+            })
           }
         },
         fetchLatestTrenches: async (): Promise<Record<string, TrenchData> | null> => {
+          const filters = get().filters[CurveStatus.LATEST]
+
           try {
             const url = new URL(
               `${solanaApiBaseUrl}/tokens/trenches/latest`,
               window.location.origin
             )
-            const res = await fetch(url.toString())
+
+            const reqInit = filters
+              ? {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                  },
+                  body: JSON.stringify(mapFiltersToApi(filters)),
+                }
+              : { method: "GET" }
+
+            const res = await fetch(url.toString(), reqInit)
 
             if (!res.ok) throw new Error("Failed to fetch latest trenches")
 
@@ -127,12 +280,26 @@ const useTrenchesStore = create<TrenchesStoreState>()(
           }
         },
         fetchGraduatingTrenches: async (): Promise<Record<string, TrenchData> | null> => {
+          const filters = get().filters[CurveStatus.GRADUATING]
+
           try {
             const url = new URL(
               `${solanaApiBaseUrl}/tokens/trenches/graduating`,
               window.location.origin
             )
-            const res = await fetch(url.toString())
+
+            const reqInit = filters
+              ? {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                  },
+                  body: JSON.stringify(mapFiltersToApi(filters)),
+                }
+              : { method: "GET" }
+
+            const res = await fetch(url.toString(), reqInit)
 
             if (!res.ok) throw new Error("Failed to fetch graduating trenches")
 
@@ -151,12 +318,26 @@ const useTrenchesStore = create<TrenchesStoreState>()(
           }
         },
         fetchGraduatedTrenches: async (): Promise<Record<string, TrenchData> | null> => {
+          const filters = get().filters[CurveStatus.GRADUATED]
+
           try {
             const url = new URL(
               `${solanaApiBaseUrl}/tokens/trenches/graduated`,
               window.location.origin
             )
-            const res = await fetch(url.toString())
+
+            const reqInit = filters
+              ? {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                  },
+                  body: JSON.stringify(mapFiltersToApi(filters)),
+                }
+              : { method: "GET" }
+
+            const res = await fetch(url.toString(), reqInit)
 
             if (!res.ok) throw new Error("Failed to fetch graduated trenches")
 
@@ -175,16 +356,102 @@ const useTrenchesStore = create<TrenchesStoreState>()(
           }
         },
         updateTrenches: (trenches) => {
-          set(
-            (state) => {
-              state.trenches = { ...state.trenches, ...trenches }
-            },
-            false,
-            "updateTrenches"
-          )
+          set((state) => {
+            state.trenches = { ...state.trenches, ...trenches }
+          })
         },
         clearTrenches: () => {
-          set({ trenches: {} }, false, "clearTrenches")
+          set({ trenches: {} })
+        },
+        setFilters: (filters) => {
+          set((state) => {
+            state.filters = filters
+          })
+          setTimeout(() => void get().actions.saveFilters(), 0)
+        },
+        setFiltersForType: async (trenchType, filters) => {
+          set((state) => {
+            state.filters[trenchType] = filters
+          })
+
+          set((state) => {
+            if (trenchType === CurveStatus.LATEST) {
+              state.isLoadingLatest = true
+            } else if (trenchType === CurveStatus.GRADUATING) {
+              state.isLoadingGraduating = true
+            } else {
+              state.isLoadingGraduated = true
+            }
+          })
+
+          try {
+            let newTrenches: Record<string, TrenchData> | null = null
+
+            if (trenchType === CurveStatus.LATEST) {
+              newTrenches = await get().actions.fetchLatestTrenches()
+            } else if (trenchType === CurveStatus.GRADUATING) {
+              newTrenches = await get().actions.fetchGraduatingTrenches()
+            } else {
+              newTrenches = await get().actions.fetchGraduatedTrenches()
+            }
+
+            if (newTrenches) {
+              set((state) => {
+                const currentTrenches = { ...state.trenches }
+
+                Object.keys(currentTrenches).forEach((address) => {
+                  const trench = currentTrenches[address]
+                  if (trench && trench.curve_status === trenchType) {
+                    delete currentTrenches[address]
+                  }
+                })
+
+                state.trenches = { ...currentTrenches, ...newTrenches }
+              })
+            }
+          } catch (error) {
+            console.error(`Error fetching ${trenchType} trenches:`, error)
+          } finally {
+            set((state) => {
+              if (trenchType === CurveStatus.LATEST) {
+                state.isLoadingLatest = false
+              } else if (trenchType === CurveStatus.GRADUATING) {
+                state.isLoadingGraduating = false
+              } else {
+                state.isLoadingGraduated = false
+              }
+            })
+          }
+
+          setTimeout(() => void get().actions.saveFilters(), 0)
+        },
+        saveFilters: async () => {
+          if (!apiConfig?.authToken) return
+
+          const state = get()
+
+          set((state) => {
+            state.isSavingFilters = true
+            state.filtersError = null
+          })
+
+          try {
+            await createOrUpdateUserStorage(
+              apiConfig.baseUrl,
+              apiConfig.authToken,
+              TRENCHES_FILTERS_STORAGE_KEY,
+              JSON.stringify(state.filters)
+            )
+
+            set((state) => {
+              state.isSavingFilters = false
+            })
+          } catch (error) {
+            set((state) => {
+              state.isSavingFilters = false
+              state.filtersError = error instanceof Error ? error.message : "Failed to save filters"
+            })
+          }
         },
       },
     })),

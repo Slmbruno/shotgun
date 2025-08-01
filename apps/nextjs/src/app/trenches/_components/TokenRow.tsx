@@ -95,20 +95,11 @@ export const Badges = ({
 
     {data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING ? (
       <div className="absolute right-4 bottom-4 flex items-center gap-2">
-        <div className="relative">
-          <Image
-            alt=""
-            src={marketImageMap[data.market]}
-            className="absolute-center size-4 shrink-0 rounded-full border-2"
-          />
-          <CurveIndicator
-            colors={marketColorMap[data.market]}
-            percent={data.curve_percent}
-            size={16}
-            borderSize={1}
-            opacity={0.6}
-          />
-        </div>
+        <Image
+          alt=""
+          src={marketImageMap[data.market]}
+          className="absolute-center size-4 shrink-0 rounded-full border-2"
+        />
 
         <div>
           <ChevronsRight className="size-3 stroke-[url(#grad)]" />
@@ -255,7 +246,6 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           <Badges data={data} className="flex 2xl:hidden" pageKey={pageKey} />
         </div>
       </TooltipTrigger>
-
       <TooltipContent side="top" sideOffset={-36} className="relative">
         <div
           className="absolute inset-0 rounded-md opacity-40"

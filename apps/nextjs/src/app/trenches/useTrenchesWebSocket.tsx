@@ -4,7 +4,9 @@ import { useAbly } from "ably/react"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
+import { useAccountStore } from "@shotgun/zustand"
 
+import { env } from "~/env"
 import useTrenchesStore from "./useTrenchesStore"
 
 type WebSocketMessage = {
@@ -42,11 +44,13 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
 
   const client = useAbly()
 
+  const authToken = useAccountStore((s) => s.authToken)
+
   useEffect(() => {
     if (!isInitialized && !isInitializing) {
-      void initializeStore()
+      void initializeStore(env.NEXT_PUBLIC_API_URL, authToken)
     }
-  }, [isInitialized, isInitializing, initializeStore])
+  }, [isInitialized, isInitializing, initializeStore, authToken])
 
   const pause = (trenchType: CurveStatus) => {
     setIsPaused(trenchType)
@@ -89,7 +93,6 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   const joinChannel = useCallback(() => {
     if (isJoinedRef.current) return
 
-    console.log("joining channel")
     const channel = client.channels.get("trenches")
     channelRef.current = channel
 
@@ -114,9 +117,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
     return () => {
       if (channelRef.current) {
         const channel = channelRef.current
-        console.log("unsubscribing")
 
-        // Only unsubscribe if we're actually subscribed
         if (channel.state === "attached") {
           channel.unsubscribe()
           void channel.detach()

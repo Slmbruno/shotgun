@@ -11,7 +11,6 @@ import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
-import { GRADUATED_COLORS } from "~/app/trenches/_components/TokenRow"
 import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator, UnderlineTab } from "~/components/ui"
 
@@ -469,15 +468,11 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                     </svg>
                   </div>
 
-                  <div className="relative">
-                    <CurveIndicator colors={GRADUATED_COLORS} percent={100} size={16} />
-
-                    <Image
-                      alt=""
-                      src={marketImageMap[tokenInfo.pool.market]}
-                      className="absolute-center size-4 shrink-0 rounded-full border-2"
-                    />
-                  </div>
+                  <Image
+                    alt=""
+                    src={marketImageMap[tokenInfo.pool.market]}
+                    className="absolute-center size-4 shrink-0 rounded-full border-2"
+                  />
                 </div>
                 <p className="text-muted-foreground text-center text-balance">
                   This pair is currently migrating. This may take up to 30 minutes. In the meantime,

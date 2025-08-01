@@ -6,95 +6,116 @@ type Risk = {
   value: string
 }
 
-export type Market =
-  | "boop"
-  | "pumpfun"
-  | "pumpfun-amm"
-  | "raydium"
-  | "raydium-launchpad"
-  | "raydium-launchpad-bonk"
-  | "raydium-clmm"
-  | "raydium-cpmm"
-  | "meteora"
-  | "meteora-curve"
-  | "meteora-curve-moonshot"
-  | "meteora-curve-jupiter"
-  | "meteora-curve-believe"
-  | "meteora-curve-bags"
-  | "meteora-dyn"
-  | "meteora-dlmm"
-  | "meteora-dyn-v2"
-  | "moonshot"
-  | "orca"
-  | ""
+export enum Market {
+  BOOP = "boop",
+  PUMPFUN = "pumpfun",
+  PUMPFUN_AMM = "pumpfun-amm",
+  RAYDIUM = "raydium",
+  RAYDIUM_LAUNCHPAD = "raydium-launchpad",
+  RAYDIUM_LAUNCHPAD_BONK = "raydium-launchpad-bonk",
+  RAYDIUM_CLMM = "raydium-clmm",
+  RAYDIUM_CPMM = "raydium-cpmm",
+  METEORA = "meteora",
+  METEORA_CURVE = "meteora-curve",
+  METEORA_CURVE_MOONSHOT = "meteora-curve-moonshot",
+  METEORA_CURVE_JUPITER = "meteora-curve-jupiter",
+  METEORA_CURVE_BAGS = "meteora-curve-bags",
+  METEORA_CURVE_BELIEVE = "meteora-curve-believe",
+  METEORA_CURVE_DLMM = "meteora-dlmm",
+  METEORA_CURVE_DYN = "meteora-dyn",
+  METEORA_CURVE_DYN_V2 = "meteora-dyn-v2",
+  MOONSHOT = "moonshot",
+  ORCA = "orca",
+}
+
+export const markets = Object.values(Market) as Market[]
 
 export const marketLabelMap: Record<Market, string> = {
-  pumpfun: "Pump.fun",
-  "pumpfun-amm": "Pump.fun AMM",
-  raydium: "Raydium",
-  "raydium-launchpad": "Raydium Launchpad",
-  "raydium-cpmm": "Raydium CPMM",
-  "raydium-clmm": "Raydium CLMM",
-  "raydium-launchpad-bonk": "Bonk Launchpad",
-  meteora: "Meteora",
-  "meteora-curve": "Meteora Curve",
-  "meteora-dlmm": "Meteora DLMM",
-  "meteora-dyn-v2": "Meteora Dyn V2",
-  "meteora-curve-moonshot": "Moonshot",
-  "meteora-curve-jupiter": "Jupiter Studio",
-  "meteora-curve-believe": "Believe",
-  "meteora-curve-bags": "Bags",
-  "meteora-dyn": "Meteora Dyn",
-  moonshot: "Moonit",
-  boop: "Boop",
-  orca: "Orca",
-  "": "Unknown",
+  [Market.BOOP]: "Boop",
+  [Market.PUMPFUN]: "Pump.fun",
+  [Market.PUMPFUN_AMM]: "Pump.fun AMM",
+  [Market.RAYDIUM]: "Raydium",
+  [Market.RAYDIUM_LAUNCHPAD]: "Raydium Launchpad",
+  [Market.RAYDIUM_CPMM]: "Raydium CPMM",
+  [Market.RAYDIUM_CLMM]: "Raydium CLMM",
+  [Market.RAYDIUM_LAUNCHPAD_BONK]: "Bonk Launchpad",
+  [Market.METEORA]: "Meteora",
+  [Market.METEORA_CURVE]: "Meteora Curve",
+  [Market.METEORA_CURVE_DLMM]: "Meteora DLMM",
+  [Market.METEORA_CURVE_DYN_V2]: "Meteora Dyn V2",
+  [Market.METEORA_CURVE_MOONSHOT]: "Moonshot",
+  [Market.METEORA_CURVE_JUPITER]: "Jupiter Studio",
+  [Market.METEORA_CURVE_BELIEVE]: "Believe",
+  [Market.METEORA_CURVE_BAGS]: "Bags",
+  [Market.METEORA_CURVE_DYN]: "Meteora Dyn",
+  [Market.MOONSHOT]: "Moonit",
+  [Market.ORCA]: "Orca",
 }
 
 export const marketColorMap: Record<Market, string[]> = {
-  boop: ["#e78c19", "#e78c19", "#e78c19"],
-  pumpfun: ["#53D38E", "#53D38E", "#53D38E"],
-  "pumpfun-amm": ["#53D38E", "#53D38E", "#53D38E"],
-  raydium: ["#B50CFB", "#3D6DFF", "#4DC5CA"],
-  "raydium-launchpad": ["#B50CFB", "#3D6DFF", "#4DC5CA"],
-  "raydium-cpmm": ["#B50CFB", "#3D6DFF", "#4DC5CA"],
-  "raydium-clmm": ["#4BBCCF", "#4BBCCF", "#4BBCCF"],
-  "raydium-launchpad-bonk": ["#e78c19", "#e78c19", "#e78c19"],
-  meteora: ["#FF9D00", "#FF6044", "#FF2189"],
-  "meteora-curve": ["#FF9D00", "#FF6044", "#FF2189"],
-  "meteora-dyn": ["#FF9D00", "#FF6044", "#FF2189"],
-  "meteora-dlmm": ["#FF9D00", "#FF6044", "#FF2189"],
-  "meteora-curve-bags": ["#FF9D00", "#FF6044", "#FF2189"],
-  "meteora-dyn-v2": ["#FF9D00", "#FF6044", "#FF2189"],
-  "meteora-curve-moonshot": ["#DEFE18", "#DEFE18", "#DEFE18"],
-  "meteora-curve-jupiter": ["#FF997C", "#FF997C", "#FF997C"],
-  "meteora-curve-believe": ["#00D945", "#00D945", "#00D945"],
-  moonshot: ["#FF88FE", "#FF77FF", "#FF67FF"],
-  orca: ["#000000", "#000000", "#000000"],
-  "": ["#000000", "#000000", "#000000"],
+  [Market.BOOP]: ["#e78c19", "#e78c19", "#e78c19"],
+  [Market.PUMPFUN]: ["#53D38E", "#53D38E", "#53D38E"],
+  [Market.PUMPFUN_AMM]: ["#53D38E", "#53D38E", "#53D38E"],
+  [Market.RAYDIUM]: ["#B50CFB", "#3D6DFF", "#4DC5CA"],
+  [Market.RAYDIUM_LAUNCHPAD]: ["#B50CFB", "#3D6DFF", "#4DC5CA"],
+  [Market.RAYDIUM_CPMM]: ["#B50CFB", "#3D6DFF", "#4DC5CA"],
+  [Market.RAYDIUM_CLMM]: ["#4BBCCF", "#4BBCCF", "#4BBCCF"],
+  [Market.RAYDIUM_LAUNCHPAD_BONK]: ["#e78c19", "#e78c19", "#e78c19"],
+  [Market.METEORA]: ["#FF9D00", "#FF6044", "#FF2189"],
+  [Market.METEORA_CURVE]: ["#FF9D00", "#FF6044", "#FF2189"],
+  [Market.METEORA_CURVE_DYN]: ["#FF9D00", "#FF6044", "#FF2189"],
+  [Market.METEORA_CURVE_DLMM]: ["#FF9D00", "#FF6044", "#FF2189"],
+  [Market.METEORA_CURVE_BAGS]: ["#FF9D00", "#FF6044", "#FF2189"],
+  [Market.METEORA_CURVE_DYN_V2]: ["#FF9D00", "#FF6044", "#FF2189"],
+  [Market.METEORA_CURVE_MOONSHOT]: ["#DEFE18", "#DEFE18", "#DEFE18"],
+  [Market.METEORA_CURVE_JUPITER]: ["#FF997C", "#FF997C", "#FF997C"],
+  [Market.METEORA_CURVE_BELIEVE]: ["#00D945", "#00D945", "#00D945"],
+  [Market.MOONSHOT]: ["#FF88FE", "#FF77FF", "#FF67FF"],
+  [Market.ORCA]: ["#000000", "#000000", "#000000"],
 }
 
 export const marketImageMap: Record<Market, string> = {
-  boop: "/markets/boop.svg",
-  pumpfun: "/markets/pumpdotfun.svg",
-  "pumpfun-amm": "/markets/pumpdotfun.svg",
-  raydium: "/markets/raydium.svg",
-  "raydium-launchpad": "/markets/raydium.svg",
-  "raydium-cpmm": "/markets/raydium.svg",
-  "raydium-clmm": "/markets/raydium.svg",
-  "raydium-launchpad-bonk": "/markets/bonk.svg",
-  meteora: "/markets/meteora.svg",
-  "meteora-curve": "/markets/meteora.svg",
-  "meteora-dyn": "/markets/meteora.svg",
-  "meteora-dlmm": "/markets/meteora.svg",
-  "meteora-dyn-v2": "/markets/meteora.svg",
-  "meteora-curve-moonshot": "/markets/moonshot.svg",
-  "meteora-curve-jupiter": "/markets/jup_studio.svg",
-  "meteora-curve-believe": "/markets/believe.svg",
-  "meteora-curve-bags": "/markets/bags.svg",
-  moonshot: "/markets/moonit.svg",
-  orca: "/markets/orca.svg",
-  "": "/markets/unknown.svg",
+  [Market.BOOP]: "/markets/with-border/boop.svg",
+  [Market.PUMPFUN]: "/markets/with-border/pumpdotfun.svg",
+  [Market.PUMPFUN_AMM]: "/markets/with-border/pumpdotfun.svg",
+  [Market.RAYDIUM]: "/markets/with-border/raydium.svg",
+  [Market.RAYDIUM_LAUNCHPAD]: "/markets/with-border/launch_lab.svg",
+  [Market.RAYDIUM_CPMM]: "/markets/with-border/raydium.svg",
+  [Market.RAYDIUM_CLMM]: "/markets/with-border/raydium.svg",
+  [Market.RAYDIUM_LAUNCHPAD_BONK]: "/markets/with-border/bonk.svg",
+  [Market.METEORA]: "/markets/with-border/meteora.svg",
+  [Market.METEORA_CURVE]: "/markets/with-border/meteora.svg",
+  [Market.METEORA_CURVE_DYN]: "/markets/with-border/meteora.svg",
+  [Market.METEORA_CURVE_DLMM]: "/markets/with-border/meteora.svg",
+  [Market.METEORA_CURVE_DYN_V2]: "/markets/with-border/meteora.svg",
+  [Market.METEORA_CURVE_MOONSHOT]: "/markets/with-border/moonshot.svg",
+  [Market.METEORA_CURVE_JUPITER]: "/markets/with-border/jup_studio.svg",
+  [Market.METEORA_CURVE_BELIEVE]: "/markets/with-border/believe.svg",
+  [Market.METEORA_CURVE_BAGS]: "/markets/with-border/bags.svg",
+  [Market.MOONSHOT]: "/markets/with-border/moonit.svg",
+  [Market.ORCA]: "/markets/with-border/orca.svg",
+}
+
+export const marketGraduatedImageMap: Record<Market, string> = {
+  [Market.BOOP]: "/markets/graduated/with-border/boop.svg",
+  [Market.PUMPFUN]: "/markets/graduated/with-border/pumpdotfun.svg",
+  [Market.PUMPFUN_AMM]: "/markets/graduated/with-border/pumpdotfun.svg",
+  [Market.RAYDIUM]: "/markets/graduated/with-border/raydium.svg",
+  [Market.RAYDIUM_LAUNCHPAD]: "/markets/graduated/with-border/launch_lab.svg",
+  [Market.RAYDIUM_CPMM]: "/markets/graduated/with-border/raydium.svg",
+  [Market.RAYDIUM_CLMM]: "/markets/graduated/with-border/raydium.svg",
+  [Market.RAYDIUM_LAUNCHPAD_BONK]: "/markets/graduated/with-border/bonk.svg",
+  [Market.METEORA]: "/markets/graduated/with-border/meteora.svg",
+  [Market.METEORA_CURVE]: "/markets/graduated/with-border/meteora.svg",
+  [Market.METEORA_CURVE_DYN]: "/markets/graduated/with-border/meteora.svg",
+  [Market.METEORA_CURVE_DLMM]: "/markets/graduated/with-border/meteora.svg",
+  [Market.METEORA_CURVE_DYN_V2]: "/markets/graduated/with-border/meteora.svg",
+  [Market.METEORA_CURVE_MOONSHOT]: "/markets/graduated/with-border/moonshot.svg",
+  [Market.METEORA_CURVE_JUPITER]: "/markets/graduated/with-border/jup_studio.svg",
+  [Market.METEORA_CURVE_BELIEVE]: "/markets/graduated/with-border/believe.svg",
+  [Market.METEORA_CURVE_BAGS]: "/markets/graduated/with-border/bags.svg",
+  [Market.MOONSHOT]: "/markets/graduated/with-border/moonit.svg",
+  [Market.ORCA]: "/markets/graduated/with-border/orca.svg",
 }
 
 export type TrenchData = {
@@ -105,6 +126,7 @@ export type TrenchData = {
   discord: string | null
   global_fees: number
   holders: number
+  dex_paid: boolean
   insiders_percent: number
   image_url: string
   liquidity: number
@@ -114,17 +136,24 @@ export type TrenchData = {
   migrated_time: number | null
   name: string
   pool_address: string
-  risks: Risk[]
+  risk: {
+    snipers_percent: number
+    risks: Risk[]
+    insiders_percent: number
+    top_10_percent: number
+    score: number
+    rugged: boolean
+  }
   price: number
   decimals: number | null
   price_sol: number
   sells: number
-  snipers_percent: number
   symbol: string | null
   telegram: string | null
+  snipers_percent: number
   token_address: string
   top_10_percent: number
-  curve_status: CurveStatus | null
+  curve_status: CurveStatus
   twitter: string
   txns: number
   volume: number

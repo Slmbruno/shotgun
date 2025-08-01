@@ -2,7 +2,13 @@ import { generateColorFromText } from "~/components/Identicon"
 import { Image } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { Market, marketColorMap, marketImageMap, marketLabelMap } from "@shotgun/types/trenches"
+import {
+  Market,
+  marketColorMap,
+  marketGraduatedImageMap,
+  marketImageMap,
+  marketLabelMap,
+} from "@shotgun/types/trenches"
 
 import CurveIndicator from "./CurveIndicator"
 import { GRADUATED_COLORS } from "./TokenRow"
@@ -41,14 +47,13 @@ export const SpotAvatar = ({
           style={{
             width: size / 3.625,
             height: size / 3.625,
-            background: `conic-gradient(from -90deg, ${marketColorMap[market][0]} 0%, ${marketColorMap[market][1]} 50%, ${marketColorMap[market][2]} 100%)`,
           }}
           className="absolute right-0 bottom-0 z-10 shrink-0 rounded-full"
         >
           <div className="relative">
             <Image
               alt=""
-              src={marketImageMap[market]}
+              src={graduated ? marketGraduatedImageMap[market] : marketImageMap[market]}
               style={{ width: size / 3.9, height: size / 3.9 }}
               className="bg-background absolute-center right-0 bottom-0 z-10 size-full shrink-0 rounded-full"
             />

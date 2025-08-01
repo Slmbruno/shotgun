@@ -35,7 +35,6 @@ import Tables from "./_components/Tables"
 import TradesPanel from "./_components/TradesPanel"
 import { useWalletDataClient } from "./_components/useWalletData"
 import { WatchlistBar } from "./_components/WatchlistBar"
-import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
 import TokenSocials from "~/app/trenches/_components/TokenSocials"
 import { Card } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -45,7 +44,7 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
-import { marketColorMap, marketImageMap } from "@shotgun/types/trenches"
+import { marketImageMap } from "@shotgun/types/trenches"
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount, formatPercentage, formatValueWithPrecision } from "@shotgun/utils/format"
@@ -183,22 +182,13 @@ function SpotTradingPageInner() {
                         height={36}
                         className="absolute-center size-9 rounded-full border"
                       />
-                      {realTimeTokenInfo?.pool.market && (
-                        <>
-                          <CurveIndicator
-                            size={40}
-                            opacity={0.6}
-                            borderSize={3}
-                            colors={marketColorMap[realTimeTokenInfo.pool.market]}
-                            percent={realTimeTokenInfo.pool.curve_percent}
-                          />
 
-                          <Image
-                            alt=""
-                            src={marketImageMap[realTimeTokenInfo.pool.market]}
-                            className="absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
-                          />
-                        </>
+                      {realTimeTokenInfo?.pool.market && (
+                        <Image
+                          alt=""
+                          src={marketImageMap[realTimeTokenInfo.pool.market]}
+                          className="absolute right-0.5 bottom-0.5 z-10 size-3 shrink-0 rounded-full border-2"
+                        />
                       )}
                     </div>
 
