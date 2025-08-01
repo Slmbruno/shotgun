@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo } from "react"
-import { useRouter } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
@@ -10,6 +10,7 @@ import { useGetMultipleTokensMetadata } from "@shotgun/hooks/spot"
 import { useColumnVisibility } from "~/hooks"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import { Skeleton } from "~/components/ui"
 import {
@@ -59,11 +60,21 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
+  const { address } = useParams()
+  const { spotWallets } = useWalletDataClient()
+
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(() => ({ Holdings: true }), [])
+    useCallback(
+      () => ({
+        Holdings: true,
+        SellActions: spotWallets?.some((wallet) => wallet.address === address) ?? false,
+        BuyActions: spotWallets?.every((wallet) => wallet.address !== address) ?? false,
+      }),
+      [address, spotWallets]
+    )
   )
 
   const tableData = useMemo(() => {
