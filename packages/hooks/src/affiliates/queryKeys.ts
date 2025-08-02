@@ -8,6 +8,7 @@ import { UserReferralStatsArgs } from "./useUserLeaderboardQuery"
 export const queryKeys = {
   affiliate: () => ["affiliate"],
   referralStats: () => ["referralStats"],
+  getClaimable: (type: string) => ["claimable", type],
   referralTimeSeries: (args: ReferralTimeSeriesQueryArgs) => ["referralTimeSeries", args],
   globalLeaderboard: (args: GlobalLeaderboardArgs) => ["globalLeaderboard", args],
   userLeaderboard: (args: UserReferralStatsArgs) => ["userLeaderboard", args],

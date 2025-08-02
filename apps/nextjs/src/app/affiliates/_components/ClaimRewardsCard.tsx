@@ -1,0 +1,94 @@
+"use client"
+
+import { useState } from "react"
+import Image from "next/image"
+import { toast } from "sonner"
+
+import { useClaimableQuery, useClaimRewardsMutation } from "@shotgun/hooks"
+
+import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
+import { Card, CardContent } from "~/components/Card"
+import { Button } from "~/components/ui"
+
+import { ClaimableType } from "@shotgun/types/affiliates"
+import { formatSolAmount, lamportsToSol } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
+
+import { apiBaseUrl } from "~/constants"
+
+type ClaimRewardsCardProps = {
+  type: ClaimableType
+}
+
+const MIN_LAMPORTS = 0.1 * 1e9 // 0.1 SOL in lamports
+
+const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
+  const claimableQuery = useClaimableQuery(apiBaseUrl, type)
+
+  const primaryWallet = useAccountStore((s) => s.primaryWallet)
+  const [selectedWallet, setSelectedWallet] = useState<string>(primaryWallet ?? "")
+  const [claimLoading, setClaimLoading] = useState(false)
+
+  const claimMutation = useClaimRewardsMutation()
+
+  const handleClaim = async () => {
+    if (!selectedWallet) {
+      toast.error("Please select a wallet")
+      return
+    }
+    setClaimLoading(true)
+    try {
+      await claimMutation.mutateAsync({
+        baseUrl: apiBaseUrl,
+        type,
+        wallet_address: selectedWallet,
+      })
+      toast.success(`Claim initiated for wallet: ${selectedWallet}`)
+    } catch {
+      toast.error("Failed to claim rewards")
+    } finally {
+      setClaimLoading(false)
+    }
+  }
+
+  const claimableLamports = claimableQuery.data?.amount ?? 0
+  const isClaimDisabled =
+    !selectedWallet || claimableQuery.isLoading || claimLoading || claimableLamports < MIN_LAMPORTS
+
+  let buttonText = "Claim Rewards"
+  if (isClaimDisabled && claimableLamports < MIN_LAMPORTS) {
+    buttonText = `Claimable amount below ${formatSolAmount(lamportsToSol(MIN_LAMPORTS))} SOL`
+  } else if (claimLoading) {
+    buttonText = "Claiming..."
+  }
+
+  return (
+    <Card className="col-span-1 overflow-visible!">
+      <CardContent className="flex h-full flex-col justify-between">
+        <p className="text-muted-foreground">Rewards</p>
+        <div className="flex flex-col gap-7">
+          <div className="text-destructive flex items-center gap-2 text-5xl font-semibold">
+            {claimableQuery.isLoading ? "..." : formatSolAmount(lamportsToSol(claimableLamports))}
+            <Image src="/Solana.svg" alt="SOL" width={32} height={32} />
+          </div>
+          <div className="flex flex-col gap-3">
+            <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
+            <Button disabled={isClaimDisabled} onClick={handleClaim}>
+              {buttonText}
+            </Button>
+          </div>
+        </div>
+        <Image
+          className="absolute -top-5 -right-5"
+          src="/affiliates/lock&key.png"
+          alt="lock & key"
+          width={150}
+          height={155}
+          quality={100}
+        />
+      </CardContent>
+    </Card>
+  )
+}
+
+export default ClaimRewardsCard

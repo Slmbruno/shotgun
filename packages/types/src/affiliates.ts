@@ -1,5 +1,7 @@
 import { ChainKeys } from "./chains"
 
+export type ClaimableType = "affiliate" | "cashback"
+
 export type Affiliate = {
   _id: string
   user_id: string

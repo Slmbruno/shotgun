@@ -160,3 +160,13 @@ export function abbreviate(num: number, options?: FormatOptions) {
 
   return (num / val.v).toFixed(options?.precision ?? 2) + val.s
 }
+
+export function lamportsToSol(lamports: number): number {
+  return lamports / 1_000_000_000
+}
+
+export function formatSolAmount(value?: number | string | null): string {
+  return Number(value) < 1
+    ? formatAmount(value, { precision: 2 })
+    : formatAmount(value, { decimals: 2 })
+}

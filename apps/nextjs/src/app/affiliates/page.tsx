@@ -6,7 +6,6 @@ import { UserPlus } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 import { toast } from "sonner"
 
-import { useCurrencyFormatter } from "@shotgun/hooks"
 import {
   useAffiliateFeesTimeseriesQuery,
   useAffiliateQuery,
@@ -18,6 +17,7 @@ import {
 
 import { Button, TabButton } from "../../components/ui"
 import { GlobalReferralsTable, MyReferralsTable } from "./_components"
+import ClaimRewardsCard from "./_components/ClaimRewardsCard"
 import EditAffiliateCodeDialog from "./_components/EditAffiliateCodeDialog"
 import GraphCard from "./_components/GraphCard"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
@@ -31,6 +31,7 @@ import {
 } from "~/components/ui/Select"
 
 import { ReferralTier, referralTierLabelMap } from "@shotgun/types/affiliates"
+import { formatSolAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
@@ -45,8 +46,6 @@ const ReferralsPage = () => {
     "tier",
     parseAsStringEnum(Object.values(ReferralTier)).withDefault(ReferralTier.MONTH)
   )
-
-  const { formatCurrency } = useCurrencyFormatter()
 
   const authToken = useAccountStore((s) => s.authToken)
 
@@ -128,7 +127,10 @@ const ReferralsPage = () => {
                 <CardContent>
                   <p className="text-muted-foreground">Total Volume</p>
                   <p className="text-2xl font-semibold">
-                    {formatCurrency(affiliateSummaryQuery.data?.total_volume)}
+                    <span className="flex items-center gap-2">
+                      {formatSolAmount(affiliateSummaryQuery.data?.total_volume ?? 0)}
+                      <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
+                    </span>
                   </p>
                 </CardContent>
               </Card>
@@ -137,31 +139,17 @@ const ReferralsPage = () => {
                 <CardContent>
                   <p className="text-muted-foreground">Total Fees</p>
                   <p className="text-2xl font-semibold">
-                    {formatCurrency(affiliateSummaryQuery.data?.total_fees)}
+                    <span className="flex items-center gap-2">
+                      {formatSolAmount(affiliateSummaryQuery.data?.total_fees ?? 0)}
+                      <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
+                    </span>
                   </p>
                 </CardContent>
               </Card>
             </CardContent>
           </Card>
 
-          <Card className="col-span-1 overflow-visible!">
-            <CardContent className="flex h-full flex-col justify-between">
-              <p className="text-muted-foreground">Rewards</p>
-              <div className="flex flex-col gap-7">
-                <p className="text-destructive text-5xl font-semibold">0.21 SOL</p>
-                <Button>Claim Rewards</Button>
-              </div>
-
-              <Image
-                className="absolute -top-5 -right-5"
-                src="/affiliates/lock&key.png"
-                alt="lock & key"
-                width={150}
-                height={155}
-                quality={100}
-              />
-            </CardContent>
-          </Card>
+          <ClaimRewardsCard type="affiliate" />
         </div>
       </div>
 
