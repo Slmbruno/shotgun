@@ -42,7 +42,7 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
 
 export const formatPercentage = (
   number?: number | string | null,
-  options?: Omit<FormatOptions, "absolute" | "absolute" | "precision">
+  options?: Omit<FormatOptions, "absolute" | "absolute">
 ) => {
   if (number === undefined || number === null) return "--/--"
 
@@ -53,6 +53,10 @@ export const formatPercentage = (
 
   if (options?.abbreviate && absValue >= 1_000) {
     return prefix + abbreviate(absValue, options) + "%"
+  }
+
+  if (options?.precision) {
+    return prefix + formatValueWithPrecision(absValue, options.precision) + "%"
   }
 
   return prefix + formatValue(absValue, options?.decimals ?? 2) + "%"

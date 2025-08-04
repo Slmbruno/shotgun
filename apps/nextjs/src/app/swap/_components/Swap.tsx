@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import { ArrowRightLeft, ArrowUpDown, RefreshCcw, Rocket, Settings, Wallet } from "lucide-react"
 import { toast } from "sonner"
 
@@ -79,6 +79,17 @@ const useSwapMutation = () => {
   })
 }
 
+const useSolanaPrice = () => {
+  return useQuery({
+    queryKey: ["solana-price"],
+    queryFn: async () => {
+      const res = await fetch(
+        "https://shotgun-api.pulsar.finance/solana/tokens/So11111111111111111111111111111111111111112/price?price_change=false"
+      )
+      return (await res.json()) as { price: number }
+    },
+  })
+}
 const Swap = () => {
   const [args, setArgs] = useState<SwapArgs | null>(null)
   const [tab, setTab] = useState<"auto" | "manual">("auto")
@@ -114,6 +125,20 @@ const Swap = () => {
 
   const { walletBalances } = useWalletDataClient()
 
+  const { data: solanaPrice } = useSolanaPrice()
+
+  // Update SOL price of initial outToken
+  useEffect(() => {
+    setOutToken((prev) =>
+      prev.denom === "SOL"
+        ? {
+            ...prev,
+            price: solanaPrice?.price ?? 0,
+          }
+        : prev
+    )
+  }, [solanaPrice])
+
   const { buyTokens, sellTokens, isBuyTokensLoading, isSellTokensLoading } =
     useBuySellTokens(swapWallet)
 
@@ -140,8 +165,6 @@ const Swap = () => {
   }, [outAmount, inAmount, inToken, outToken])
 
   useEffect(() => {
-    console.log(inAmount)
-    console.log(Number(inAmount))
     if (!Number(inAmount)) {
       setMessage("Enter an amount")
       setArgs(null)
@@ -431,7 +454,7 @@ const Swap = () => {
 
                     {simulatedDiscrepancy < 0 && (
                       <p className="text-muted-foreground/50 mt-2 text-end text-xs">
-                        ({formatPercentage(simulatedDiscrepancy)})
+                        ({formatPercentage(simulatedDiscrepancy, { precision: 2 })})
                       </p>
                     )}
                   </div>
