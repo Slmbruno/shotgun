@@ -69,12 +69,72 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
       const pausedItems: Record<string, TrenchData> = {}
       const regularItems: Record<string, TrenchData> = {}
 
-      payload.forEach((item) => {
-        if (isPausedRef.current && item.curve_status === isPausedRef.current) {
-          pausedItems[item.token_address] = item
-        } else {
-          regularItems[item.token_address] = item
+      payload.forEach((updatedToken) => {
+        const currentToken = trenches[updatedToken.token_address]
+
+        // Not paused
+        if (isPausedRef.current === null) {
+          regularItems[updatedToken.token_address] = updatedToken
+          return
         }
+
+        // New Token
+        if (!currentToken) {
+          // New Token in the paused trench
+          if (updatedToken.curve_status === isPausedRef.current) {
+            pausedItems[updatedToken.token_address] = updatedToken
+          } else {
+            regularItems[updatedToken.token_address] = updatedToken
+          }
+
+          return
+        }
+
+        // Token to be updated is not on the paused trench
+        if (isPausedRef.current !== currentToken.curve_status) {
+          if (isPausedRef.current === CurveStatus.LATEST) {
+            regularItems[updatedToken.token_address] = updatedToken
+            return
+          }
+
+          // Token is changing trenches
+          if (
+            isPausedRef.current === CurveStatus.GRADUATING &&
+            updatedToken.curve_status === CurveStatus.GRADUATING
+          ) {
+            pausedItems[updatedToken.token_address] = updatedToken
+            return
+          }
+
+          if (
+            isPausedRef.current === CurveStatus.GRADUATED &&
+            updatedToken.curve_status === CurveStatus.GRADUATED
+          ) {
+            pausedItems[updatedToken.token_address] = updatedToken
+            return
+          }
+        }
+
+        // Token is on the paused trench
+
+        // Token has changed status
+        if (currentToken.curve_status !== updatedToken.curve_status) {
+          pausedItems[updatedToken.token_address] = updatedToken
+          return
+        }
+
+        // Special case for Graduating trench since the sorting is based on curve_percent which can change
+        if (isPausedRef.current === CurveStatus.GRADUATING) {
+          if (currentToken.curve_percent !== updatedToken.curve_percent) {
+            pausedItems[updatedToken.token_address] = updatedToken
+          } else {
+            regularItems[updatedToken.token_address] = updatedToken
+          }
+          return
+        }
+
+        // Token is on the paused trench and has not changed status
+        regularItems[updatedToken.token_address] = updatedToken
       })
 
       if (Object.keys(pausedItems).length > 0) {
@@ -87,7 +147,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
         updateTrenches(regularItems)
       }
     },
-    [updateTrenches]
+    [trenches, updateTrenches]
   )
 
   const joinChannel = useCallback(() => {
